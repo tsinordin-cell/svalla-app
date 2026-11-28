@@ -8,22 +8,14 @@ import { REVENUE_YEARLY_SEK, TRAFFIC_OVERRIDE } from '@/app/admin/malet/config'
 import { baraManniskor } from '@/lib/analytics-filter'
 import { getGsc, summarize } from '@/lib/gsc'
 import { getStripeIntakt } from '@/lib/stripe-intakt'
-import type { KpiValues } from './roadmap-config'
+import type { KpiValues, KpiKey, KpiMal } from './roadmap-config'
 import type { Milestone, RoadmapMerits, RoadmapTraffic } from './RoadmapView'
 import { adminRad } from '@/lib/adminRad'
+import { TEAM_NAMN } from '@/lib/teamNamn'
 
 export const dynamic = 'force-dynamic'
 
-// users.username är ett sajt-brett fält (profilsidor, forum, loppis,
-// @mentions m.m. — se src/app/u/[username]) så vi byter INTE värdet i
-// databasen. Overriden här gäller bara vad /team visar, för visningsnamn
-// och avatar-initialer som inte matchar det publika användarnamnet.
-// Nycklarna är de faktiska username-värdena i databasen (verifierade mot
-// produktion: 'tsinordin' och 'Matte') — matchas skiftlägesokänsligt.
-const TEAM_DISPLAY: Record<string, { name: string; initials: string }> = {
-  tsinordin: { name: 'Tom', initials: 'TN' },
-  matte: { name: 'Max', initials: 'MB' },
-}
+// Visningsnamn och initialer per användar-id: src/lib/teamNamn.ts (2026-11-28).
 
 type TeamDisplayUser = {
   id: string
@@ -33,7 +25,7 @@ type TeamDisplayUser = {
 }
 
 function applyTeamDisplay(u: { id: string; username: string; avatar?: string | null }): TeamDisplayUser {
-  const override = TEAM_DISPLAY[u.username.toLowerCase()]
+  const override = TEAM_NAMN[u.id]
   return {
     id: u.id,
     username: override?.name ?? u.username,
@@ -68,6 +60,7 @@ export default async function TeamPage() {
     { data: prompts },
     { data: activity },
     { data: milestones },
+    { data: malRader },
     usersCount,
     subsCount,
     partnersCount,
@@ -86,6 +79,8 @@ export default async function TeamPage() {
     service.from('team_activity').select('*').order('created_at', { ascending: false }).limit(60),
     // ── Roadmap: milstolpar + live-siffror (samma räkning som /admin/malet) ──
     service.from('team_milestones').select('*').order('sort', { ascending: true }),
+    // Teamets ändrade mål (2026-11-28). Saknas tabellen eller rader gäller standardmålen.
+    service.from('team_kpi_mal').select('kpi, steg1, steg2, steg3'),
     service.from('users').select('*', { count: 'exact', head: true }),
     service.from('email_subscribers').select('*', { count: 'exact', head: true }).eq('unsubscribed', false),
     // Betalande = Stripe-prenumeration aktiv. Webhooken sätter status='closed'
@@ -142,6 +137,9 @@ export default async function TeamPage() {
       : { ok: false, reason: gsc.reason, clientEmail: gsc.clientEmail ?? null },
   }
 
+  const mal: KpiMal = Object.fromEntries((malRader ?? []).map(r =>
+    [r.kpi as KpiKey, [Number(r.steg1), Number(r.steg2), Number(r.steg3)] as [number, number, number]]))
+
   return (
     <TeamDashboardClient
       currentUser={applyTeamDisplay({ id: user.id, username: userRow.username })}
@@ -150,7 +148,7 @@ export default async function TeamPage() {
       initialTasks={tasks ?? []}
       initialPrompts={prompts ?? []}
       initialActivity={activity ?? []}
-      roadmap={{ kpis, merits, traffic, milestones: (milestones ?? []) as Milestone[] }}
+      roadmap={{ kpis, merits, traffic, milestones: (milestones ?? []) as Milestone[], mal }}
     />
   )
 }

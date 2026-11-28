@@ -1,5 +1,6 @@
 'use client'
 import { ruttArAnvandbar, harTal } from '@/lib/dela-klistermarken'
+import { kortPlats, oarForPlats } from '@/lib/loggade-oar'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useRef } from 'react'
@@ -225,7 +226,14 @@ function PhotoCarousel({
   )
 }
 
-export default function TripCard({ trip, priority = false }: { trip: Trip; priority?: boolean }) {
+/**
+ * variant 'kort' (standard): det rundade kortet, som på /tagg och tidigare i flödet.
+ * variant 'band' (flödet, 2026-11-27, förhandsvisning): "loggbok i band". Inlägget
+ * går kant i kant i kolumnen, platsen är en tagg (2026-11-27), siffrorna står under texten och
+ * bilden eller kartan ligger kant i kant. Bara FeedTabs skickar 'band'.
+ */
+export default function TripCard({ trip, priority = false, variant = 'kort' }: { trip: Trip; priority?: boolean; variant?: 'kort' | 'band' }) {
+  const band = variant === 'band'
   const router = useRouter()
   const [imgErr,        setImgErr]        = useState(false)
   const [expanded,      setExpanded]      = useState(false)
@@ -280,145 +288,79 @@ export default function TripCard({ trip, priority = false }: { trip: Trip; prior
     ? caption.slice(0, MAX_CAPTION) + '…'
     : caption
 
-  return (
-    <article
-      onClick={() => router.push(`/tur/${trip.id}`)}
-      className="trip-card card-hover"
-      style={{
-        background: 'var(--surface, #ffffff)',
-        borderRadius: 22,
-        overflow: 'hidden',
-        boxShadow: 'var(--shadow-card, 0 4px 24px rgba(0,45,60,0.10))',
-        border: '1px solid var(--hairline)',
-        WebkitTapHighlightColor: 'transparent',
-        cursor: 'pointer',
-      }}
-    >
-      {/* Hela kortet är klickbart med mus, men ett klick på <article> når inte
-          tangentbord eller skärmläsare. Länken syns först när den får fokus
-          (granskningen 2026-11-22). */}
-      <Link
-        href={`/tur/${trip.id}`}
-        onClick={e => e.stopPropagation()}
-        className="sr-only focus:not-sr-only focus:block focus:px-5 focus:pt-3 text-sm font-semibold"
-        style={{ color: 'var(--sea)' }}
-      >
-        Öppna turen{trip.location_name ? `: ${trip.location_name}` : ''}
-      </Link>
+  // ── Delarna. Kortet visar media, siffror, text. Bandet visar taggar, text, siffror, media.
+  // Bandet (2026-11-27, Toms önskan): platsen är en tagg, inte en rubrik. Bara första
+  // delen av det geokodade namnet ("Vaxholm, Stockholms län, Sverige" → "Vaxholm").
+  // Finns platsen som ösida på Svalla blir taggen en länk dit.
+  const malPlats   = trip.location_name ? kortPlats(trip.location_name) : ''
+  const startPlats = trip.start_location ? kortPlats(trip.start_location) : ''
+  const platsText  = startPlats && malPlats && startPlats !== malPlats
+    ? `${startPlats} → ${malPlats}`
+    : (malPlats || startPlats)
+  const platsSlug  = band && malPlats ? (oarForPlats(malPlats)[0] ?? null) : null
+  const magisk     = trip.pinnar_rating === 3
 
-      {/* ── 1. Header ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 20px 14px' }}>
-        <Link
-          href={`/u/${encodeURIComponent(username)}`}
-          onClick={e => e.stopPropagation()}
-          style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', flex: 1, minWidth: 0 }}
-        >
-          {/* Avatar — long-press visar teaser */}
-          <ProfileTeaserPopover username={username}>
-            <div style={{
-              width: 40, height: 40, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-              position: 'relative',
-              background: 'var(--grad-sea)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: fontSize.small, fontWeight: fontWeight.semibold, color: '#fff',
-              border: '1px solid var(--hairline)',
-            }}>
-              {avatar
-                ? <Image src={avatar} alt={username} fill sizes="40px" style={{ objectFit: 'cover' }} />
-                : username[0]?.toUpperCase() ?? '?'}
-            </div>
-          </ProfileTeaserPopover>
+  const magiskEl = magisk ? (
+    <div style={{
+      flexShrink: 0,
+      display: 'inline-flex', alignItems: 'center', gap: 5,
+      padding: '4px 10px 4px 8px',
+      borderRadius: 999,
+      background: 'var(--amber-50, #fbefe4)',
+      border: '1px solid rgba(201,110,42,0.18)',
+      color: 'var(--amber, #c96e2a)',
+      fontSize: 11, fontWeight: 600, letterSpacing: '0.04em',
+    }}>
+      <span style={{ display: 'inline-flex', gap: 1 }}>
+        {[0,1,2].map(i => (
+          <svg key={i} width={9} height={9} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 20c4-4 16-4 20 0M12 4C8 8 4 10 2 20M12 4c4 4 8 6 10 16" />
+          </svg>
+        ))}
+      </span>
+      Magisk tur
+    </div>
+  ) : null
 
-          {/* Name + meta */}
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--ink, #162d3a)', lineHeight: 1.2 }}>
-              {username}
-            </div>
-            <div style={{
-              fontSize: 12.5, color: 'var(--ink-muted, #6a8a96)', marginTop: 2, fontWeight: 500,
-              display: 'flex', alignItems: 'center', gap: 5,
-              overflow: 'hidden', whiteSpace: 'nowrap',
-            }}>
-              <span suppressHydrationWarning title={absoluteDate(trip.created_at)} style={{ flexShrink: 0, cursor: 'help' }}>{timeAgoKompakt(trip.created_at)}</span>
-              {trip.boat_type && (
-                <>
-                  <span style={{ opacity: 0.35, flexShrink: 0 }}>·</span>
-                  <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-                    <BoatIcon type={trip.boat_type} size={12} />
-                    {trip.boat_type}
-                  </span>
-                </>
-              )}
-              {trip.location_name && (
-                <>
-                  <span style={{ opacity: 0.35, flexShrink: 0 }}>·</span>
-                  {/* minWidth 0 + en egen textspann: annars klipps namnet tvärt utan
-                      tre punkter (text-overflow verkar inte på en flex-behållare). */}
-                  <span style={{ minWidth: 0, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-                    <svg width={11} height={11} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0Z" /><circle cx="12" cy="10" r="3" />
-                    </svg>
-                    <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{trip.location_name}</span>
-                  </span>
-                </>
-              )}
-            </div>
-          </div>
-        </Link>
+  const platsTaggStil: React.CSSProperties = {
+    display: 'inline-flex', alignItems: 'center', gap: 4, minWidth: 0, maxWidth: '100%',
+    padding: '4px 10px 4px 8px', borderRadius: 999,
+    background: 'var(--teal-12)', color: 'var(--ink, #162d3a)',
+    fontSize: 12, fontWeight: 600, lineHeight: 1.3, textDecoration: 'none',
+  }
+  const platsInnehall = (
+    <>
+      <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.75 }} aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0Z" /><circle cx="12" cy="10" r="3" />
+      </svg>
+      <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{platsText}</span>
+    </>
+  )
 
-        {/* Magisk badge */}
-        {trip.pinnar_rating === 3 && (
-          <div style={{
-            flexShrink: 0,
-            display: 'inline-flex', alignItems: 'center', gap: 5,
-            padding: '4px 10px 4px 8px',
-            borderRadius: 999,
-            background: 'var(--amber-50, #fbefe4)',
-            border: '1px solid rgba(201,110,42,0.18)',
-            color: 'var(--amber, #c96e2a)',
-            fontSize: 11, fontWeight: 600, letterSpacing: '0.04em',
-          }}>
-            <span style={{ display: 'inline-flex', gap: 1 }}>
-              {[0,1,2].map(i => (
-                <svg key={i} width={9} height={9} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2 20c4-4 16-4 20 0M12 4C8 8 4 10 2 20M12 4c4 4 8 6 10 16" />
-                </svg>
-              ))}
-            </span>
-            Magisk tur
-          </div>
-        )}
+  const taggarEl = band && (platsText || magisk) ? (
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '10px 16px 0' }}>
+      {platsText && (platsSlug
+        ? <Link href={`/o/${platsSlug}`} onClick={e => e.stopPropagation()} aria-label={`Plats: ${platsText}. Öppna ${malPlats} på Svalla`} style={platsTaggStil}>{platsInnehall}</Link>
+        : <span aria-label={`Plats: ${platsText}`} style={platsTaggStil}>{platsInnehall}</span>)}
+      {magiskEl}
+    </div>
+  ) : null
 
-        {/* Tre-punkts-meny. Dela och kopiera syns för alla.
-            Egna turer: redigera, exportera, ta bort. Andras: anmälan sist. */}
-        <div onClick={e => e.stopPropagation()} style={{ flexShrink: 0 }}>
-          <TripActions
-            tripId={trip.id}
-            ownerId={trip.user_id}
-            username={trip.users?.username ?? null}
-            locationName={trip.location_name}
-            utanCirkel
-          />
-        </div>
-
-      </div>
-
-      {/* ── 2. Media (foto + karta) ── */}
-      {hasMedia && (
-        <div>
+  const mediaEl = hasMedia && (
+        <div style={band ? { marginTop: 12 } : undefined}>
           {hasPhoto && hasRoute ? (
             /* 50/50 grid med padding och rundade inre hörn */
             <div style={{
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
-              gap: 3,
-              padding: '0 16px',
-              marginBottom: 12,
+              gap: band ? 2 : 3,
+              padding: band ? 0 : '0 16px',
+              marginBottom: band ? 0 : 12,
             }}>
               <div
                 style={{
                   aspectRatio: '1/1',
-                  borderRadius: '14px 4px 4px 14px',
+                  borderRadius: band ? 0 : '14px 4px 4px 14px',
                   overflow: 'hidden',
                   position: 'relative',
                   background: 'var(--teal-12)',
@@ -461,7 +403,7 @@ export default function TripCard({ trip, priority = false }: { trip: Trip; prior
               <div
                 style={{
                   aspectRatio: '1/1',
-                  borderRadius: '4px 14px 14px 4px',
+                  borderRadius: band ? 0 : '4px 14px 14px 4px',
                   overflow: 'hidden',
                   position: 'relative',
                   background: 'var(--map-preview-bg)',
@@ -512,9 +454,9 @@ export default function TripCard({ trip, priority = false }: { trip: Trip; prior
             </div>
           ) : (
             /* Bara rutt */
-            <div style={{ padding: '0 16px', marginBottom: 12 }}>
+            <div style={band ? undefined : { padding: '0 16px', marginBottom: 12 }}>
               <div
-                style={{ position: 'relative', width: '100%', aspectRatio: '16/7', borderRadius: 14, overflow: 'hidden', background: 'var(--map-preview-bg)', cursor: 'zoom-in' }}
+                style={{ position: 'relative', width: '100%', aspectRatio: band ? '16/8' : '16/7', borderRadius: band ? 0 : 14, overflow: 'hidden', background: 'var(--map-preview-bg)', cursor: 'zoom-in' }}
                 onClick={e => { e.stopPropagation(); setLightbox('map') }}
               >
                 <RouteMapSVG points={routePoints!} w={600} h={262} />
@@ -522,10 +464,26 @@ export default function TripCard({ trip, priority = false }: { trip: Trip; prior
             </div>
           )}
         </div>
-      )}
+      )
 
-      {/* ── 3. Stats row ── */}
-      {statsRow.length > 0 && <div style={{
+  // Bandet: siffrorna vänsterställda, etikett över värdet, utan ram runt raden.
+  const statsEl = band
+    ? statsRow.length > 0 && (
+      <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 22, rowGap: 6, padding: '10px 16px 0' }}>
+        {statsRow.map(s => (
+          <div key={s.label}>
+            <div style={{ fontSize: 11, color: 'var(--ink-muted, #54737f)', fontWeight: 500 }}>{s.label}</div>
+            <div style={{ fontSize: 19, fontWeight: 700, color: 'var(--ink, #162d3a)', lineHeight: 1.15, fontVariantNumeric: 'tabular-nums' }}>
+              {s.value}
+              {s.unit && (
+                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-muted, #54737f)', marginLeft: 2 }}>{s.unit}</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+    : statsRow.length > 0 && <div style={{
         display: 'flex',
         borderTop: '1px solid var(--hairline, rgba(22,45,58,0.08))',
         borderBottom: '1px solid var(--hairline, rgba(22,45,58,0.08))',
@@ -558,13 +516,11 @@ export default function TripCard({ trip, priority = false }: { trip: Trip; prior
             </div>
           </div>
         ))}
-      </div>}
+      </div>
 
-      {/* ── 4. Caption ── */}
-      {caption ? (
-        <div style={{ padding: '14px 22px 4px', fontSize: 14, color: 'var(--ink, #162d3a)', lineHeight: 1.55 }}>
-          <span style={{ fontWeight: 600 }}>{username}</span>
-          {' '}
+  const captionEl = caption ? (
+        <div style={{ padding: band ? `${taggarEl ? 8 : 10}px 16px 0` : '14px 22px 4px', fontSize: 14, color: 'var(--ink, #162d3a)', lineHeight: band ? 1.5 : 1.55 }}>
+          {!band && <><span style={{ fontWeight: 600 }}>{username}</span>{' '}</>}
           <span>{renderMentions(captionTruncated)}</span>
           {caption.length > MAX_CAPTION && (
             <button
@@ -578,11 +534,123 @@ export default function TripCard({ trip, priority = false }: { trip: Trip; prior
             </button>
           )}
         </div>
-      ) : null}
+      ) : null
+
+  return (
+    <article
+      onClick={() => router.push(`/tur/${trip.id}`)}
+      className={band ? 'trip-band' : 'trip-card card-hover'}
+      style={band ? {
+        background: 'var(--surface, #ffffff)',
+        overflow: 'hidden',
+        WebkitTapHighlightColor: 'transparent',
+        cursor: 'pointer',
+      } : {
+        background: 'var(--surface, #ffffff)',
+        borderRadius: 22,
+        overflow: 'hidden',
+        boxShadow: 'var(--shadow-card, 0 4px 24px rgba(0,45,60,0.10))',
+        border: '1px solid var(--hairline)',
+        WebkitTapHighlightColor: 'transparent',
+        cursor: 'pointer',
+      }}
+    >
+      {/* Hela kortet är klickbart med mus, men ett klick på <article> når inte
+          tangentbord eller skärmläsare. Länken syns först när den får fokus
+          (granskningen 2026-11-22). */}
+      <Link
+        href={`/tur/${trip.id}`}
+        onClick={e => e.stopPropagation()}
+        className="sr-only focus:not-sr-only focus:block focus:px-5 focus:pt-3 text-sm font-semibold"
+        style={{ color: 'var(--sea)' }}
+      >
+        Öppna turen{trip.location_name ? `: ${trip.location_name}` : ''}
+      </Link>
+
+      {/* ── 1. Header ── */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: band ? '14px 16px 0' : '16px 20px 14px' }}>
+        <Link
+          href={`/u/${encodeURIComponent(username)}`}
+          onClick={e => e.stopPropagation()}
+          style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', flex: 1, minWidth: 0 }}
+        >
+          {/* Avatar — long-press visar teaser */}
+          <ProfileTeaserPopover username={username}>
+            <div style={{
+              width: 40, height: 40, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
+              position: 'relative',
+              background: 'var(--grad-sea)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: fontSize.small, fontWeight: fontWeight.semibold, color: '#fff',
+              border: '1px solid var(--hairline)',
+            }}>
+              {avatar
+                ? <Image src={avatar} alt={username} fill sizes="40px" style={{ objectFit: 'cover' }} />
+                : username[0]?.toUpperCase() ?? '?'}
+            </div>
+          </ProfileTeaserPopover>
+
+          {/* Name + meta */}
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: band ? 14 : 15, fontWeight: 600, color: 'var(--ink, #162d3a)', lineHeight: 1.2 }}>
+              {username}
+            </div>
+            <div style={{
+              fontSize: band ? 12 : 12.5, color: 'var(--ink-muted, #6a8a96)', marginTop: 2, fontWeight: 500,
+              display: 'flex', alignItems: 'center', gap: 5,
+              overflow: 'hidden', whiteSpace: 'nowrap',
+            }}>
+              <span suppressHydrationWarning title={absoluteDate(trip.created_at)} style={{ flexShrink: 0, cursor: 'help' }}>{timeAgoKompakt(trip.created_at)}</span>
+              {trip.boat_type && !(band && trip.boat_type === 'Annat') && (
+                <>
+                  <span style={{ opacity: 0.35, flexShrink: 0 }}>·</span>
+                  <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                    <BoatIcon type={trip.boat_type} size={12} />
+                    {trip.boat_type}
+                  </span>
+                </>
+              )}
+              {trip.location_name && !band && (
+                <>
+                  <span style={{ opacity: 0.35, flexShrink: 0 }}>·</span>
+                  {/* minWidth 0 + en egen textspann: annars klipps namnet tvärt utan
+                      tre punkter (text-overflow verkar inte på en flex-behållare). */}
+                  <span style={{ minWidth: 0, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                    <svg width={11} height={11} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0Z" /><circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{trip.location_name}</span>
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+        </Link>
+
+        {/* Magisk badge: i kortet uppe i huvudet, i bandet i taggraden. */}
+        {!band && magiskEl}
+
+        {/* Tre-punkts-meny. Dela och kopiera syns för alla.
+            Egna turer: redigera, exportera, ta bort. Andras: anmälan sist. */}
+        <div onClick={e => e.stopPropagation()} style={{ flexShrink: 0 }}>
+          <TripActions
+            tripId={trip.id}
+            ownerId={trip.user_id}
+            username={trip.users?.username ?? null}
+            locationName={trip.location_name}
+            utanCirkel
+          />
+        </div>
+
+      </div>
+
+      {band
+        ? <>{taggarEl}{captionEl}{statsEl}{mediaEl}</>
+        : <>{mediaEl}{statsEl}{captionEl}</>}
 
       {/* ── 5. Actions ── */}
-      <div onClick={e => e.stopPropagation()} style={{ padding: '12px 22px 16px' }}>
-        <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>
+      <div onClick={e => e.stopPropagation()} style={{ padding: band ? '10px 16px 12px' : '12px 22px 16px' }}>
+        <div style={{ display: 'flex', gap: band ? 18 : 20, alignItems: 'center' }}>
           <LikeButton
             tripId={trip.id}
             initialCount={trip.likes_count}
@@ -619,7 +687,7 @@ export default function TripCard({ trip, priority = false }: { trip: Trip; prior
       {trip.tagged_users && trip.tagged_users.length > 0 && (
         <div
           onClick={e => e.stopPropagation()}
-          style={{ padding: '0 22px 14px', fontSize: 12.5, color: 'var(--ink-muted, #6a8a96)', display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}
+          style={{ padding: band ? '0 16px 12px' : '0 22px 14px', fontSize: 12.5, color: 'var(--ink-muted, #6a8a96)', display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} style={{ width: 13, height: 13, flexShrink: 0, opacity: 0.6 }}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />

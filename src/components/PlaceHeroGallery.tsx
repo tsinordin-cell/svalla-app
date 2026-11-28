@@ -18,9 +18,15 @@ import Image from 'next/image'
 interface Props {
   photos: string[]
   alt: string                       // Plats-namnet, för aria/alt
+  /**
+   * Fotograf och licens per bild-URL (2026-11-28). Fritt licensierade bilder
+   * (Wikimedia Commons, CC BY och CC BY-SA) kräver att fotografen anges.
+   * Visas i bildens nederkant och länkar till bildens sida när länk finns.
+   */
+  credits?: Record<string, { text: string; href?: string | null }>
 }
 
-export default function PlaceHeroGallery({ photos: incomingPhotos, alt }: Props) {
+export default function PlaceHeroGallery({ photos: incomingPhotos, alt, credits }: Props) {
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(false)
@@ -79,14 +85,15 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt }: Props)
     return (
       <div style={{
         width: '100%',
-        minHeight: 280,
+        // 180 i stället för 280 (2026-11-28): ytan utan bild tog en halv mobilskärm.
+        minHeight: 180,
         background: 'linear-gradient(180deg, var(--sea-l, #d8e9f0) 0%, var(--bg) 100%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
         gap: 10,
-        padding: '32px 16px',
+        padding: 'calc(56px + env(safe-area-inset-top, 0px)) 16px 24px',
       }}>
         <svg viewBox="0 0 24 24" width="42" height="42" fill="none"
           stroke="rgba(10, 123, 140, 0.45)" strokeWidth={1.6}
@@ -113,6 +120,7 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt }: Props)
       <div
         ref={scrollerRef}
         className="phg-scroller"
+        data-antal={photos.length > 2 ? 'flera' : String(photos.length)}
         style={{
           display: 'flex',
           gap: 4,
@@ -142,7 +150,7 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt }: Props)
               src={src}
               alt={`${alt} bild ${i + 1}`}
               fill
-              sizes="(max-width: 720px) 90vw, 33vw"
+              sizes={photos.length === 1 ? '100vw' : '(max-width: 720px) 90vw, 50vw'}
               style={{ objectFit: 'cover' }}
               priority={i === 0}
               unoptimized={src.startsWith('/api/places/photo/')}
@@ -153,6 +161,13 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt }: Props)
               loading={src.startsWith('/api/places/photo/') ? 'eager' : undefined}
               onError={() => markBroken(src)}
             />
+            {credits?.[src] && (
+              credits[src]!.href ? (
+                <a href={credits[src]!.href!} target="_blank" rel="noopener noreferrer license" className="phg-credit">{credits[src]!.text}</a>
+              ) : (
+                <span className="phg-credit">{credits[src]!.text}</span>
+              )
+            )}
           </div>
         ))}
       </div>
@@ -222,6 +237,13 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt }: Props)
           }
         }
 
+        /* En eller två bilder fyller hela bredden (2026-11-28). Förut var varje
+           bild en tredjedel av bredden på dator och resten stod tomt, och på
+           mobil syntes en tom remsa till höger. */
+        .phg-scroller[data-antal="1"] { --phg-card-w: 100%; }
+        @media (min-width: 720px) {
+          .phg-scroller[data-antal="2"] { --phg-card-w: calc(50% - 2px); }
+        }
         /* Pilarna har samma stil som övriga bildknappar (.bild-knapp).
            På dator syns de bara när musen är över bilderna. På pekskärm
            göms de: där sveper man, och nästa bild sticker fram i kanten. */
@@ -257,6 +279,17 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt }: Props)
         @media (max-width: 719px) {
           .phg-raknare { bottom: 40px; }
         }
+      `}</style>
+      <style>{`
+        .phg-credit {
+          position: absolute; left: 6px; bottom: 6px; z-index: 2;
+          max-width: calc(100% - 12px);
+          font-size: 10px; line-height: 1.3; color: #fff;
+          background: rgba(0, 0, 0, 0.45); padding: 2px 6px; border-radius: 4px;
+          text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        /* Rubrikkortet ligger 28 px över bildens nederkant på mobil. */
+        @media (max-width: 719px) { .phg-credit { bottom: 40px; max-width: calc(100% - 90px); } }
       `}</style>
     </div>
   )

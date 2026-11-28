@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react'
+import { Fragment, useState, useEffect, useRef, useCallback, type ReactNode } from 'react'
 import Link from 'next/link'
 import { Sparkles } from '@/components/icons/LucideIcons'
 import TripCard from '@/components/TripCard'
@@ -100,6 +100,8 @@ export default function FeedTabs({ allTrips, followingTrips, isLoggedIn }: { all
     return (Number.isFinite(bMs) ? bMs : 0) - (Number.isFinite(aMs) ? aMs : 0)
   })
   const trips   = sorted.slice(0, visible)
+  // Förslagen syns som förut bara för inloggade utan turer från folk de följer.
+  const visaForslag = isLoggedIn && followingTrips.length === 0
   const hasMore = visible < sorted.length
 
   // Infinite scroll via IntersectionObserver
@@ -122,7 +124,7 @@ export default function FeedTabs({ allTrips, followingTrips, isLoggedIn }: { all
       {/* Flikarna Flöde · Forum · Topplista ligger sedan 2026-11-24 överst på sidan (feed/page.tsx). */}
       {/* ── Filters — sort pills + en båttyp-chip som öppnar sheet ── */}
       <div style={{ marginBottom: 16 }}>
-        <div className="filter-scroll" style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2, scrollbarWidth: 'none' }}>
+        <div className="filter-scroll flode-sortrad" style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2, scrollbarWidth: 'none' }}>
           {SORT_OPTIONS.map(s => (
             <Pill
               key={s.value}
@@ -219,7 +221,10 @@ export default function FeedTabs({ allTrips, followingTrips, isLoggedIn }: { all
       {/* ── Discovery — seglare att följa, visas om inloggad men följer ingen ── */}
       {/* .feed-suggested-mobile döljs vid ≥1280px där sidopanelen visar samma lista
           (granskningen 2026-11-22: listan syntes två gånger på desktop). */}
-      {!initialLoad && isLoggedIn && followingTrips.length === 0 && (
+      {/* 2026-11-27: i bandet visas förslagen för alla inloggade efter tredje inlägget
+          (se nedan), även för den som följer folk. Ovanför listan bara när listan är tom
+          och man saknar turer från folk man följer, som förut. */}
+      {!initialLoad && visaForslag && trips.length === 0 && (
         <div className="feed-suggested-mobile"><SuggestedUsers /></div>
       )}
 
@@ -244,7 +249,17 @@ export default function FeedTabs({ allTrips, followingTrips, isLoggedIn }: { all
             )
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              {trips.map((trip, idx) => <TripCard key={trip.id} trip={trip} priority={idx === 0} />)}
+              {/* Loggbok i band (2026-11-27): inläggen kant i kant med en smal sandrand emellan. */}
+              <div className="flode-band">
+                {trips.map((trip, idx) => (
+                  <Fragment key={trip.id}>
+                    <TripCard trip={trip} priority={idx === 0} variant="band" />
+                    {isLoggedIn && idx === Math.min(2, trips.length - 1) && (
+                      <div className="feed-suggested-mobile"><SuggestedUsers iBand /></div>
+                    )}
+                  </Fragment>
+                ))}
+              </div>
 
               {/* Infinite scroll sentinel */}
               <div ref={sentinelRef} style={{ height: 1 }} />

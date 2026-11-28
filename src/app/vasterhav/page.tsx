@@ -79,7 +79,7 @@ export default function VasterhavetPage() {
  {
  '@type': 'Question',
  name: 'Hur skiljer sig Västerhavet från Östersjön att segla?',
- acceptedAnswer: { '@type': 'Answer', text: 'Tidvatten och strömmar är mycket märkbara på Västerhavet, något som nästan helt saknas i Östersjön. Vinden är också ofta starkare. Det kräver mer erfarenhet att segla på Västerhavet, men belöningen är en mycket mer dramatisk och varierad segelupplevelse.' },
+ acceptedAnswer: { '@type': 'Answer', text: 'Tidvattnet är litet även här, några centimeter till några decimeter enligt SMHI, men vind och lufttryck kan ändra vattenståndet märkbart. Havet är öppnare och sjön kan bli grövre än i den skyddade skärgården. Det kräver mer erfarenhet att segla på Västerhavet, men belöningen är en mycket mer dramatisk och varierad segelupplevelse.' },
  },
  {
  '@type': 'Question',
@@ -124,7 +124,7 @@ export default function VasterhavetPage() {
  intro={
  <>
  <p>
- Västerhavet, Kattegatt och Skagerrak, är Nordens öppna seglarvatten. <strong>Tidvatten, tydliga strömmar och friska vindar</strong> gör det mer krävande än den lugna skärgården, men också mer belönande. Från Hallands sandstränder och moderna marinaer i söder till Bohusläns dramatiska granitskär och de djupa fjordarna vid norska gränsen erbjuder Västerhavet oslagbar varierad segling.
+ Västerhavet, Kattegatt och Skagerrak, är Nordens öppna seglarvatten. <strong>Öppet hav och friska vindar</strong> gör det mer krävande än den skyddade skärgården, men också mer belönande. Från Hallands sandstränder och moderna marinaer i söder till Bohusläns dramatiska granitskär och de djupa fjordarna vid norska gränsen erbjuder Västerhavet oslagbar varierad segling.
  </p>
  <p>
  Med Svalla loggar du alla etapper längs kusten, dokumenterar väder och vind, och hittar de bästa hamnarna, ankringsplatserna och sjömatkrogarna på vägen. Oavsett om du seglat i år eller du är erfaren skeppare vet du att planering är nyckeln: tidvatten, strömmar och väderförhållanden kan förändra allt mellan två dagar.
@@ -143,16 +143,17 @@ export default function VasterhavetPage() {
  <RegionOar rubrik="Öar längs Västerhavet" etiketter={['Göteborgs södra skärgård', 'Göteborgs norra skärgård', 'Göteborgs skärgård', 'Bohuslän', 'Halland', 'Hallands skärgård']} />
 
  <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '0 0 12px' }}>
- Halland: sandstränder och moderna marinaer
+ Halland: sandstränder och hamnar i åmynningar
  </h2>
+ {/* KÄLLOR (lästa 2026-11-28): gasthamnsguiden.se region Halland (Tylösand, Apelviken, Skrea); guidebook-sweden.com Varbergs fästning; Varbergs kommun, taxa för Varbergs hamn (gästande fritidsfartyg); falkenberg.se Falkenbergs gästhamn och Glommens gästhamn; gasthamnsguiden.se Halmstad gästhamn; NV Cruising Guide via boatview.io (ström i Nissan); naturkartan.se Kullaviks hamn. Texten skrevs om 2026-11-28: förra versionen hade påståenden utan källa (skyddade ankarplatser, lugnare vatten, "Morup fiskehamn"). */}
  <p>
- Hallandskusten är perfekt för familjesegling och mindre erfarna seglare. <strong>Långa, fina sandstränder</strong> gör ankringsplatserna lätta att hitta, och vattnets är lugnare här än längre norrut. Många av ankarplatserna är väl skyddade från västvinden.
+ Hallandskusten är känd för sina sandstränder, som <strong>Tylösand</strong>, <strong>Apelviken</strong> och <strong>Skrea strand</strong>. Hamnarna ligger ofta i städerna och i åarnas mynningar.
  </p>
  <p>
- <strong>Varberg</strong> är en klassisk utflyktsdestination med den historiska fästningen, en surfkultur och en välutrustad gästhamn. Marina är helt moderna med alla faciliteter för längre vistelse. <strong>Falkenberg</strong> norra port är Morup fiskehamn, en charmig liten hamn med frisk fisk direkt från båtarna. <strong>Halmstad</strong> har en större gästhamn med shopping nära till, perfekt om du behöver förnödenheter eller bara vill ha en större stad att utforska.
+ I <strong>Varberg</strong> tar innerhamnen emot gästande båtar, intill <strong>Varbergs fästning</strong> från tidigt 1600-tal. I <strong>Falkenberg</strong> ligger gästhamnen i Ätran, en sjömil innanför hamninloppet, och drivs av Falkenbergs Båtsällskap. I kommunen ligger också det gamla fiskeläget <strong>Glommen</strong> med gästhamn, och fyren på Morups tånge syns långt ut. I <strong>Halmstad</strong> ligger gästhamnen i Nissan mitt emot slottet. Där kan strömmen i ån vara stark, så räkna med den när du lägger till.
  </p>
  <p>
- Halland är hemmet till många seglarvänliga naturhamnar. Använd Svallas karta för att hitta dolda ankringsplatser längs kusten där få andra ankrar.
+ I norra Halland, kring <strong>Kullavik</strong> i Kungsbacka, finns en skärgård med skyddade naturhamnar och badvikar. Svallas karta visar gästhamnar, bryggor och bad längs hela kusten.
  </p>
 
  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--txt)', margin: '20px 0 8px' }}>
@@ -189,7 +190,7 @@ export default function VasterhavetPage() {
  <strong>Strömmar</strong> kan förekomma vid trånga sund. Hakefjorden mellan Tjörn och fastlandet, och passagen vid Marstrand, är platser där tidigare seglare brukar nämna märkbar ström. Planera passagerna och kolla aktuella strömprognoser i tveksamma fall.
  </p>
  <p>
- <strong>Sydvästvinden dominerar</strong> under seglarsäsongen (maj till september). Det är gynnsamt för nordgående segling längs Bohuslän men kan ge hårt väder i utsatta lägen. <strong>Dimma</strong> kan vara ett problem vid Hallandskusten, särskilt tidigt och sent på säsongen. SMHI:s app och varningar är ett bra komplement till lokala prognoser. Kolla dem innan varje passage.
+ <strong>Sydvästvinden dominerar</strong> under seglarsäsongen (maj till september). Det är gynnsamt för nordgående segling längs Bohuslän men kan ge hårt väder i utsatta lägen. SMHI:s app och varningar är ett bra komplement till lokala prognoser. Kolla dem innan varje passage.
  </p>
 
  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--txt)', margin: '20px 0 8px' }}>
@@ -197,7 +198,7 @@ export default function VasterhavetPage() {
  </h3>
  <p>
  <strong>Hur skiljer sig Västerhavet från Östersjön att segla?</strong><br />
- Tidvatten och strömmar är mycket märkbara på Västerhavet, något som nästan helt saknas i Östersjön. Vinden är också ofta starkare här. Det kräver mer erfarenhet att segla på Västerhavet, men belöningen är en mycket mer dramatisk och varierad segelupplevelse. Många seglare säger att en vecka på Västerhavet är värd två veckor på Östersjön.
+ Tidvattnet är litet även här, några centimeter till några decimeter enligt SMHI, men vind och lufttryck kan ändra vattenståndet märkbart. Havet är öppnare och sjön kan bli grövre än i den skyddade skärgården. Det kräver mer erfarenhet att segla på Västerhavet, men belöningen är en mycket mer dramatisk och varierad segelupplevelse. Många seglare säger att en vecka på Västerhavet är värd två veckor på Östersjön.
  </p>
  <p>
  <strong>Kan man segla till Norge från Västerhavet?</strong><br />

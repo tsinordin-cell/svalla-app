@@ -30,9 +30,9 @@ export type SvallaEvent =
   | { name: 'account_deleted'; props: Record<string, never> }
 
   // Onboarding
-  | { name: 'onboarding_started';  props: { step: number } }
-  | { name: 'onboarding_step';     props: { step: number; skipped?: boolean } }
-  | { name: 'onboarding_completed'; props: { duration_seconds: number } }
+  | { name: 'onboarding_started';  props: { step: number; version?: number; befintligt?: boolean } }
+  | { name: 'onboarding_step';     props: { step: number; skipped?: boolean; steg?: string; version?: number; film_scen?: number; film_klar?: boolean } }
+  | { name: 'onboarding_completed'; props: { duration_seconds: number; version?: number; befintligt?: boolean } }
 
   // Trips (logging)
   | { name: 'trip_logging_started'; props: Record<string, never> }
@@ -124,7 +124,6 @@ export type Vidareklickkategori = 'mat' | 'boende' | 'resa' | 'hamn' | 'hantverk
 
 interface PostHogLike {
   capture: (eventName: string, properties?: Record<string, unknown>) => void
-  identify?: (id: string, props?: Record<string, unknown>) => void
 }
 
 declare global {
@@ -233,13 +232,3 @@ function ursprungForSession(): string | undefined {
   }
 }
 
-/**
- * Identifierar inloggad användare för PostHog. Anropa efter login.
- */
-export function identifyUser(userId: string, traits?: Record<string, unknown>): void {
-  if (typeof window === 'undefined') return
-  if (!hasAnalyticsConsent()) return
-  const ph = window.posthog
-  if (!ph?.identify) return
-  ph.identify(userId, traits)
-}

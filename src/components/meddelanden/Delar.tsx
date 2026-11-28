@@ -45,7 +45,7 @@ export const IKON = {
   kuvert: 'M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zM3.5 7l8.5 6 8.5-6',
   kuvertOppet: 'M3 10l9-6 9 6v9a1 1 0 01-1 1H4a1 1 0 01-1-1zM3.5 10.5l8.5 5.5 8.5-5.5',
   klocka: 'M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0',
-  klockaAv: 'M6 16V11a6 6 0 019.3-5M18 11v5l1.5 2H8M10 20.5a2 2 0 004 0M4 4l16 16',
+  klockaAv: 'M14.6 18H4.5L6 16v-5a6 6 0 01.18-1.44M9.13 5.73A6 6 0 0118 11v3.6M10 20.5a2 2 0 004 0M4 4l16 16',
 } as const
 
 export function Ikon({ d, s = 20, w = 2 }: { d: string; s?: number; w?: number }) {
@@ -208,10 +208,19 @@ export function dagEtikett(iso: string | null | undefined): string {
   return `${d.getDate()} ${d.toLocaleDateString('sv-SE', { month: 'long' })}`
 }
 
-export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer }: {
+export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer, laddar }: {
   namn: string; nyckel: string; bild: string | null; profilHref: string | null; under?: string; onMer: () => void
+  /** Namnet är inte hämtat än: visa en neutral platshållare i stället för "?" (2026-11-27) */
+  laddar?: boolean
 }) {
-  const vem = (
+  const vem = laddar ? (
+    <>
+      <div className="md-skel" style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0 }} aria-hidden="true" />
+      <div className="md-sam-text" style={{ flex: 1 }}>
+        <div className="md-skel" style={{ width: 120, maxWidth: '60%', height: 14 }} aria-label="Laddar" />
+      </div>
+    </>
+  ) : (
     <>
       <Avatar namn={namn} nyckel={nyckel} bild={bild} s={40} />
       <div className="md-sam-text">
@@ -225,7 +234,7 @@ export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer }: {
       <Link href="/meddelanden" className="md-rund md-bara-mobil" aria-label="Tillbaka till meddelanden">
         <Ikon d={IKON.bak} s={22} w={2.4} />
       </Link>
-      {profilHref
+      {profilHref && !laddar
         ? <Link href={profilHref} className="md-sam-vem">{vem}</Link>
         : <div className="md-sam-vem">{vem}</div>}
       <button type="button" className="md-rund" aria-label="Fler val" onClick={onMer}>
@@ -282,14 +291,22 @@ export function TextBubbla({ text }: { text: string }) {
   return <div className="md-bubbla">{text}</div>
 }
 
-export function BildBubbla({ src, onFel }: { src: string | undefined; onFel?: () => void }) {
+/**
+ * Bild i ett meddelande. Med onTryck öppnas bilden stort inne i Svalla (Tom 2026-11-27:
+ * tidigare var bilden en länk till själva lagringsadressen, så man lämnade sajten och
+ * fick en nedladdningsrad i webbläsaren). Utan onTryck, t.ex. i den upplyfta menyn, går
+ * den inte att trycka på.
+ */
+export function BildBubbla({ src, onFel, onTryck }: { src: string | undefined; onFel?: () => void; onTryck?: () => void }) {
   if (!src) return <div className="md-bild" aria-label="Bilden laddas" />
+  /* Privat hink: visas via tidsbegränsad länk, inte via Next bildtjänst (som annars kunde cacha den öppet). */
+  // eslint-disable-next-line @next/next/no-img-element
+  const bild = <img src={src} alt="Skickad bild" onError={onFel} />
+  if (!onTryck) return <div className="md-bild">{bild}</div>
   return (
-    <a href={src} target="_blank" rel="noopener noreferrer" className="md-bild">
-      {/* Privat hink: visas via tidsbegränsad länk, inte via Next bildtjänst (som annars kunde cacha den öppet). */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="Skickad bild" onError={onFel} />
-    </a>
+    <button type="button" className="md-bild" onClick={onTryck} aria-label="Visa bilden stort">
+      {bild}
+    </button>
   )
 }
 

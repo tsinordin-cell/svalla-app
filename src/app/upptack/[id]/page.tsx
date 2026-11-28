@@ -15,6 +15,7 @@ import PlaceFactsSection from '@/components/PlaceFactsSection'
 import PlaceFAQSection from '@/components/PlaceFAQSection'
 import PlaceHeroGallery from '@/components/PlaceHeroGallery'
 import PlaceMiniMap from '@/components/PlaceMiniMap'
+import { platsKategori } from '@/lib/platskategori'
 import TrackPlaceView from '@/components/TrackPlaceView'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import type { Metadata } from 'next'
@@ -66,6 +67,9 @@ export async function generateStaticParams() {
  * Slugs är kortare och innehåller bara a-z/0-9/-. Vi försöker slug först
  * (snyggare URL), fallback till UUID för bakåtkompatibilitet.
  */
+// Platstyper som ingen driver som verksamhet.
+const UTAN_DRIFT = new Set(['pier', 'nature_harbor', 'anchorage', 'beach', 'pumpout', 'nature'])
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 async function fetchRestaurant(rawIdOrSlug: string, columns: string) {
   // Next avkodar inte dynamiska segment (CLAUDE.md p13/p33): /upptack/svartsö-…
@@ -94,6 +98,8 @@ const META_TYP_ORD: Record<string, string> = {
   // Vandrarhem och stugor fanns i databasen utan typord ("Möja vandrarhem · Hotell", full-19 k036), och camping
   // läggs till enligt Toms beslut 4 (mallarnas runda 5, 2026-11-10; boendetyperna i src/lib/platstyper.ts).
   hostel: 'vandrarhem', cabin: 'stugor', camping: 'camping',
+  // Omtaget av /upptack 2026-11-27 (Toms beslut A).
+  pier: 'brygga', pumpout: 'tömningsstation', service: 'båtservice',
 }
 
 /**
@@ -108,6 +114,7 @@ const SCHEMA_TYP: Record<string, string> = {
   nature: 'TouristAttraction', attraction: 'TouristAttraction', sauna: 'TouristAttraction',
   marina: 'TouristAttraction', harbor: 'TouristAttraction',
   anchorage: 'TouristAttraction', nature_harbor: 'TouristAttraction',
+  pier: 'TouristAttraction', shop: 'Store',
 }
 
 /** Öns sida på Svalla, om platsens ö-fält motsvarar en ö vi har (exakt namn). */
@@ -247,7 +254,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  ] = await Promise.all([
    supabase
      .from('place_photos')
-     .select('url, credit, sort_order, is_hero')
+     .select('url, credit, source, source_ref, sort_order, is_hero')
      .eq('place_id', id)
      .order('is_hero', { ascending: false })
      .order('sort_order', { ascending: true })
@@ -260,7 +267,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      .is('deleted_at', null)
      .not('image', 'is', null)
      .order('created_at', { ascending: false })
-     .limit(6),
+     .limit(60),
    r.latitude && r.longitude
      ? supabase
          .from('tours')
@@ -282,9 +289,24 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      : Promise.resolve({ data: null }),
  ])
 
- const placePhotoRows = (placePhotoRowsRaw ?? []) as Array<{ url: string; credit: string | null; sort_order: number | null; is_hero: boolean | null }>
+ const placePhotoRows = (placePhotoRowsRaw ?? []) as Array<{ url: string; credit: string | null; source: string | null; source_ref: string | null; sort_order: number | null; is_hero: boolean | null }>
+ // Fotograf och licens för bilder som kräver det (Wikimedia Commons, 2026-11-28).
+ const fotoKrediter: Record<string, { text: string; href: string | null }> = Object.fromEntries(
+   placePhotoRows.filter(p => p.credit && p.source === 'wikimedia').map(p => [p.url, { text: p.credit!, href: p.source_ref }]),
+ )
 
- const tripUids = [...new Set((recentTripsRaw ?? []).map((t: { user_id: string }) => t.user_id).filter(Boolean))]
+ // Turer på platssidan (2026-11-28): förut visades de sex senaste turerna i
+ // hela skärgården på varje platssida, även på en brygga på Möja. Nu bara
+ // turer vars plats (första delen av location_name) är platsens ö eller namn.
+ // Inga träffar ger ingen sektion.
+ const platsOrd = [r.island, r.name].filter(Boolean).map(v => String(v).toLowerCase().trim())
+ const tripsHar = ((recentTripsRaw ?? []) as Array<{ location_name: string | null; user_id: string }>)
+   .filter(t => {
+     const plats = ((t.location_name ?? '').split(',')[0] ?? '').toLowerCase().trim()
+     return plats.length > 0 && platsOrd.includes(plats)
+   })
+   .slice(0, 6)
+ const tripUids = [...new Set(tripsHar.map((t: { user_id: string }) => t.user_id).filter(Boolean))]
  const { data: tripUserRows } = tripUids.length
  ? await supabase.from('users').select('id, username').in('id', tripUids)
  : { data: [] }
@@ -293,7 +315,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  if (u?.id) tripUmap[u.id] = u.username ?? 'Seglare'
  }
  // eslint-disable-next-line @typescript-eslint/no-explicit-any
- const recentTrips = (recentTripsRaw ?? []).map((t: any) => ({ ...t, users: { username: tripUmap[t.user_id] ?? 'Seglare' } }))
+ const recentTrips = tripsHar.map((t: any) => ({ ...t, users: { username: tripUmap[t.user_id] ?? 'Seglare' } }))
 
  // Rutter som passerar nära platsen (allTours hämtas parallellt ovan)
  function haversineNM(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -304,14 +326,22 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))
  }
 
+ // Rutter som passar (2026-11-28): gränsen var 25 sjömil, vilket gav
+ // Stockholm–Fjäderholmarna på Möjas sidor. Nu krävs att rutten har en
+ // punkt inom 3 sjömil, och de närmaste visas först.
  type TourRad = { waypoints: { lat: number; lng: number }[] }
+ const RUTT_MAX_NM = 3
  const nearbyTours = r.latitude && r.longitude
- ? ((allTours ?? []) as TourRad[]).filter((t: TourRad) =>
- Array.isArray(t.waypoints) &&
- t.waypoints.some((wp: { lat: number; lng: number }) =>
- haversineNM(r.latitude!, r.longitude!, wp.lat, wp.lng) <= 25
- )
- ).slice(0, 3)
+ ? ((allTours ?? []) as TourRad[])
+     .filter((t: TourRad) => Array.isArray(t.waypoints) && t.waypoints.length > 0)
+     .map((t: TourRad) => ({
+       t,
+       nm: Math.min(...t.waypoints.map((wp: { lat: number; lng: number }) => haversineNM(r.latitude!, r.longitude!, wp.lat, wp.lng))),
+     }))
+     .filter(x => x.nm <= RUTT_MAX_NM)
+     .sort((a, b) => a.nm - b.nm)
+     .slice(0, 3)
+     .map(x => x.t)
  : []
 
  // I närheten (SEO + nytta, Tom 2026-09-23): de sex närmaste synliga
@@ -450,6 +480,18 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  })()
 
  /**
+  * Beskrivningen under rubriken (2026-11-28): första meningen visas redan som
+  * one-liner i rubrikkortet. Rutan visar resten, så att samma text inte står
+  * två gånger. Kapades meningen (…) visas hela beskrivningen.
+  */
+ const beskrivningResten: string | null = (() => {
+   if (!r.description) return null
+   if (r.core_experience || !oneLiner || oneLiner.endsWith('…')) return r.description
+   const rest = r.description.slice(r.description.indexOf(oneLiner) + oneLiner.length).trim()
+   return rest.length > 0 ? rest : null
+ })()
+
+ /**
   * Mappa rå type → svensk label för PremiumHeader och FactsSection.
   */
  const TYPE_LABEL_MAP: Record<string, string> = {
@@ -459,35 +501,13 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    beach: 'Bad', sauna: 'Bastu', shop: 'Butik', hotel: 'Hotell', nature: 'Naturplats',
    attraction: 'Sevärdhet',
    hostel: 'Vandrarhem', cabin: 'Stugor', camping: 'Camping',
+   pier: 'Brygga', pumpout: 'Tömning', service: 'Service',
  }
  const typeLabel = r.type ? (TYPE_LABEL_MAP[r.type] ?? null) : null
 
- /**
-  * Pin-färg + ikon för mini-kartan — matchar UpptackExplorer's
-  * kategori-färgschema så användaren känner igen markeringen.
-  */
- const PIN_BY_TYPE: Record<string, { color: string; icon: string }> = {
-   restaurant: { color: '#c96e2a', icon: '<path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
-   cafe:       { color: '#c96e2a', icon: '<path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
-   bar:        { color: '#c96e2a', icon: '<path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
-   marina:     { color: '#1d4ed8', icon: '<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>' },
-   harbor:     { color: '#1d4ed8', icon: '<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>' },
-   anchorage:  { color: '#0a7b3c', icon: '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/>' },
-   nature_harbor: { color: '#0a7b3c', icon: '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/>' },
-   sauna:      { color: '#9d174d', icon: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>' },
-   fuel:       { color: '#525252', icon: '<line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>' },
-   fuel_station: { color: '#525252', icon: '<line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>' },
-   hotel:      { color: '#6d28d9', icon: '<path d="M2 4v16"/><path d="M22 4v16"/><path d="M2 8h20"/><path d="M2 16h20"/><path d="M2 12h20"/><circle cx="7" cy="10" r="2"/><path d="M9 12h11v-2H9"/>' },
-   hostel:     { color: '#6d28d9', icon: '<path d="M2 4v16"/><path d="M22 4v16"/><path d="M2 8h20"/><path d="M2 16h20"/><path d="M2 12h20"/><circle cx="7" cy="10" r="2"/><path d="M9 12h11v-2H9"/>' },
-   cabin:      { color: '#6d28d9', icon: '<path d="M2 4v16"/><path d="M22 4v16"/><path d="M2 8h20"/><path d="M2 16h20"/><path d="M2 12h20"/><circle cx="7" cy="10" r="2"/><path d="M9 12h11v-2H9"/>' },
-   // tent — samma tält som Icon.tsx (camping, Toms beslut 4)
-   camping:    { color: '#6d28d9', icon: '<path d="M12 4 3 20h18z"/><path d="M12 4v16"/><path d="M8.5 20 12 13l3.5 7"/>' },
-   beach:      { color: '#0a7b8c', icon: '<path d="M2 21h20"/><path d="M5 21V11a4 4 0 0 1 8 0v10"/><path d="M5 14a3 3 0 0 1 4 0 3 3 0 0 0 4 0"/>' },
- }
- const pinTypeKey = r.type && PIN_BY_TYPE[r.type] ? r.type : 'marina'
- const pinDef = PIN_BY_TYPE[pinTypeKey] ?? PIN_BY_TYPE.marina!
- const MAP_PIN_COLOR = pinDef.color
- const MAP_PIN_ICON = pinDef.icon
+ // Mini-kartans nål: samma kategori och samma nål som på Utforska.
+ const kartKategori = platsKategori(r as Restaurant & { categories?: string[] | null })
+ const kartaSomToppbild = placePhotos.length === 0 && !!r.latitude && !!r.longitude
 
  return (
  <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 16px)' }}>
@@ -515,10 +535,24 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  <div style={{ position: 'relative' }}>
    {/* SEO: rikare alt-text för Google Image Search.
        Ex: "Bistro Sands — Restaurang på Sandhamn" */}
-   <PlaceHeroGallery
-     photos={placePhotos}
-     alt={`${r.name}${typeLabel ? ': ' + typeLabel : ''}${r.island ? ' på ' + r.island : ''}`}
-   />
+   {/* Utan foto visas kartan överst i stället för en tom yta (2026-11-28,
+       Tom: förslag A). Då visas den inte en gång till längre ned. */}
+   {kartaSomToppbild ? (
+     <PlaceMiniMap
+       lat={r.latitude!}
+       lng={r.longitude!}
+       name={r.name}
+       kategori={kartKategori}
+       placeId={r.id}
+       hero
+     />
+   ) : (
+     <PlaceHeroGallery
+       photos={placePhotos}
+       credits={fotoKrediter}
+       alt={`${r.name}${typeLabel ? ': ' + typeLabel : ''}${r.island ? ' på ' + r.island : ''}`}
+     />
+   )}
 
    {/* Knappar ovanpå bilden: tillbaka till vänster, dela + spara till höger.
        2026-11-23 (Tom: "kladdigt ... klumpigt"): förut fyra olika stilar
@@ -579,45 +613,20 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    placeId={r.id}
  />
 
- {/* ── Why Layer: core_experience ── */}
- {r.core_experience && (
- <div style={{
- background: 'linear-gradient(135deg, rgba(30,92,130,0.07), rgba(45,125,138,0.04))',
- border: '1.5px solid rgba(30,92,130,0.14)',
- borderRadius: 18, padding: '14px 18px', marginBottom: 14,
- }}>
- <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--sea)', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 6 }}>
- Varför hit?
- </div>
- <p style={{ fontSize: 14, color: 'var(--sea)', lineHeight: 1.6, margin: 0, fontWeight: 500 }}>
- {r.core_experience}
- </p>
- </div>
- )}
+ {/* Rutan "Varför hit?" borttagen 2026-11-28: den visade core_experience,
+     som redan står som one-liner i rubrikkortet, så samma mening stod två
+     gånger direkt efter varandra (t.ex. Artipelag). */}
 
- {/* ── Tags ── */}
- {r.tags && r.tags.length > 0 && (
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
- {r.tags.map((tag: string) => (
- <span key={tag} style={{
- padding: '5px 12px', borderRadius: 20,
- background: 'rgba(10,123,140,0.07)',
- border: '1px solid rgba(10,123,140,0.13)',
- fontSize: 12, fontWeight: 600, color: 'var(--sea)',
- }}>
- {tag}
- </span>
- ))}
- </div>
- )}
+ {/* Taggraden borttagen 2026-11-28: rå taggar med liten bokstav ("boende",
+     "b&b") stod lösa under rubriken och upprepade Egenskaper längre ned. */}
 
- {/* ── Description ── */}
- {r.description && (
+ {/* ── Description (resten efter one-linern) ── */}
+ {beskrivningResten && (
  <div style={{
  background: 'var(--white)', borderRadius: 18, padding: '16px 18px', marginBottom: 14,
  boxShadow: '0 2px 10px rgba(0,45,60,0.06)',
  }}>
- <p style={{ fontSize: 14, color: 'var(--txt2)', lineHeight: 1.65, margin: 0 }}>{r.description}</p>
+ <p style={{ fontSize: 14, color: 'var(--txt2)', lineHeight: 1.65, margin: 0 }}>{beskrivningResten}</p>
  </div>
  )}
 
@@ -627,16 +636,18 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    email={(r as Restaurant & { email?: string | null }).email}
    website={r.website}
    menuUrl={(r as Restaurant & { menu_url?: string | null }).menu_url}
-   bookingUrl={(r as Restaurant & { booking_url?: string | null }).booking_url}
+   // Boka bord och Google-betyget står redan i rubrikkortet (2026-11-28).
+   bookingUrl={null}
    instagram={(r as Restaurant & { instagram?: string | null }).instagram}
    facebook={(r as Restaurant & { facebook?: string | null }).facebook}
    formattedAddress={
      (r as Restaurant & { formatted_address?: string | null }).formatted_address
-       ?? [r.postal_code, r.city].filter(Boolean).join(' ')
-       ?? null
+       || [r.postal_code, r.city].filter(Boolean).join(' ')
+       || null
    }
-   googleRating={(r as Restaurant & { google_rating?: number | null }).google_rating}
-   googleRatingsTotal={(r as Restaurant & { google_ratings_total?: number | null }).google_ratings_total}
+   googleRating={null}
+   googleRatingsTotal={null}
+   googleKalla={!!(r as Restaurant & { google_rating?: number | null }).google_rating}
    googlePlaceId={(r as Restaurant & { google_place_id?: string | null }).google_place_id}
    // Obekräftade öppettider skickas inte ens med till klienten (de hamnade annars i RSC-datat).
    openingHours={(r as Restaurant & { verified_at?: string | null }).verified_at ? (r as Restaurant & { opening_hours?: string | null }).opening_hours : null}
@@ -651,20 +662,21 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  {/* Väg att rätta eller ta bort uppgifter (2026-10-07). Platssidorna visar
      verksamheters kontaktuppgifter, ibland ett mobilnummer. Policyn lovar att
      den som driver stället kan få det ändrat eller borttaget. */}
+ {/* Bryggor, naturhamnar, badplatser m.fl. har ingen som "driver" dem
+     (2026-11-28). Där frågar vi efter fel i stället; vägen att rätta finns kvar. */}
  <p style={{ fontSize: 12.5, color: 'var(--txt3)', margin: '-4px 2px 14px', lineHeight: 1.5 }}>
-   Driver du {r.name}? Skriv till{' '}
+   {UTAN_DRIFT.has(r.type ?? '') ? <>Ser något fel ut om {r.name}?</> : <>Driver du {r.name}?</>} Skriv till{' '}
    <a href="mailto:info@svalla.se" style={{ color: 'var(--sea)', fontWeight: 600 }}>info@svalla.se</a>{' '}
-   om du vill ändra eller ta bort något.
+   {UTAN_DRIFT.has(r.type ?? '') ? 'så rättar vi.' : 'om du vill ändra eller ta bort något.'}
  </p>
 
  {/* ── Mini-karta — visar var platsen ligger, knapp för vägbeskrivning ── */}
- {r.latitude && r.longitude && (
+ {r.latitude && r.longitude && !kartaSomToppbild && (
    <PlaceMiniMap
      lat={r.latitude}
      lng={r.longitude}
      name={r.name}
-     pinColor={MAP_PIN_COLOR}
-     pinIcon={MAP_PIN_ICON}
+     kategori={kartKategori}
      placeId={r.id}
    />
  )}
@@ -752,9 +764,9 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  {recentTrips && recentTrips.length > 0 && (
  <div style={{ marginBottom: 14 }}>
  <h2 style={{ fontSize: 11, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 10 }}>
- Senaste turer i skärgården
+ Turer till {r.island ?? r.name}
  </h2>
- <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
+ <div className="chiprad-kant" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
  {recentTrips.map((t: { id: string; image: string; location_name: string | null; created_at: string; users?: { username: string } | { username: string }[] | null }) => (
  <Link key={t.id} href={`/tur/${t.id}`} style={{ textDecoration: 'none', flexShrink: 0 }}>
  <div style={{
@@ -799,7 +811,9 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  width: 42, height: 42, borderRadius: 12, flexShrink: 0,
  background: 'var(--grad-sea)',
  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20,
- }}> </div>
+ }}>
+ <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>
+ </div>
  <div style={{ flex: 1, minWidth: 0 }}>
  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--txt)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
  {t.title}

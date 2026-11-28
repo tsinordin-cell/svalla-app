@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase'
 import SvallaLogo from '@/components/SvallaLogo'
 import Icon from '@/components/Icon'
 import RoadmapView, { type Milestone, type RoadmapMerits, type RoadmapTraffic } from './RoadmapView'
-import type { KpiValues } from './roadmap-config'
+import type { KpiValues, KpiMal } from './roadmap-config'
 
 // ── Typer ─────────────────────────────────────────────────────────────────
 
@@ -209,10 +209,25 @@ const TASK_COLORS: { value: string; label: string }[] = [
 
 const AVATAR_PALETTE = ['#1e5c82', '#c96e2a', '#0a7b8c', '#7c3aed', '#0a7b3c', '#9d174d']
 
+// Fasta färger för den som valt en (Tom 2026-11-28: Claes rosa). Övriga får en ur paletten.
+const AVATAR_FARG: Record<string, string> = {
+  '08b47ca6-cfb0-4b52-9458-f4b7f67b76d3': '#c75b82', // Claes Dahlstrand
+}
+
 function avatarColor(id: string): string {
+  if (AVATAR_FARG[id]) return AVATAR_FARG[id]!
   let hash = 0
   for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0
   return AVATAR_PALETTE[hash % AVATAR_PALETTE.length]!
+}
+
+// Notis i klockan, push och mejl till den som fick uppgiften (2026-11-28, Toms ja).
+// Servern läser uppgiften själv och avgör om något ska skickas. Går det fel
+// påverkar det inte uppgiften.
+function meddelaMottagare(taskId: string) {
+  void fetch('/api/team/delegera', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taskId }),
+  }).catch(() => {})
 }
 
 function relativeTime(iso: string): string {
@@ -801,11 +816,11 @@ export default function TeamDashboardClient({
   initialTasks: Task[]
   initialPrompts: Prompt[]
   initialActivity: Activity[]
-  roadmap: { kpis: KpiValues; merits: RoadmapMerits; traffic: RoadmapTraffic; milestones: Milestone[] }
+  roadmap: { kpis: KpiValues; merits: RoadmapMerits; traffic: RoadmapTraffic; milestones: Milestone[]; mal: KpiMal }
 }) {
   const supabase = useMemo(() => createClient(), [])
 
-  const [tab, setTab] = useState<Tab>('roadmap')
+  const [tab, setTab] = useState<Tab>('tasks')
   const [projects, setProjects] = useState<Project[]>(initialProjects)
   const [tasks, setTasks] = useState<Task[]>(initialTasks)
   const [prompts, setPrompts] = useState<Prompt[]>(initialPrompts)
@@ -867,6 +882,7 @@ export default function TeamDashboardClient({
       .single()
     if (error || !data) return null
     setTasks(prev => [data as Task, ...prev])
+    if (input.assignee_id && input.assignee_id !== currentUser.id) meddelaMottagare((data as Task).id)
     return (data as Task).id
   }, [supabase, currentUser.id])
 
@@ -890,8 +906,9 @@ export default function TeamDashboardClient({
 
   const updateTaskAssignee = useCallback(async (id: string, assignee_id: string | null) => {
     setTasks(prev => prev.map(t => t.id === id ? { ...t, assignee_id } : t))
-    await supabase.from('team_tasks').update({ assignee_id }).eq('id', id)
-  }, [supabase])
+    const { error } = await supabase.from('team_tasks').update({ assignee_id }).eq('id', id)
+    if (!error && assignee_id && assignee_id !== currentUser.id) meddelaMottagare(id)
+  }, [supabase, currentUser.id])
 
   const deleteTask = useCallback(async (id: string) => {
     // Läs bilagorna först — annars blir filerna kvar i bucketen för alltid
@@ -1028,10 +1045,11 @@ export default function TeamDashboardClient({
   const TAB_TITLE: Record<Tab, string> = { roadmap: 'Roadmap', tasks: 'Uppgifter', routines: 'Rutiner', prompts: 'Promptbibliotek', activity: 'Aktivitet' }
 
   const navItems: Array<{ key: Tab; label: string; icon: React.ReactNode }> = [
-    { key: 'roadmap', label: 'Roadmap', icon: <IcoRoadmap /> },
+    // Ordning enligt Tom 2026-11-28: Uppgifter först, Roadmap ovanför Aktivitet.
     { key: 'tasks', label: 'Uppgifter', icon: <IcoTasks /> },
     { key: 'routines', label: 'Rutiner', icon: <IcoRoutine /> },
     { key: 'prompts', label: 'Promptbibliotek', icon: <IcoPrompt /> },
+    { key: 'roadmap', label: 'Roadmap', icon: <IcoRoadmap /> },
     { key: 'activity', label: 'Aktivitet', icon: <IcoActivity /> },
   ]
 
@@ -1157,7 +1175,8 @@ export default function TeamDashboardClient({
                   {memberInitials(m)}
                 </div>
               ))}
-              <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>Tom &amp; Max</span>
+              {/* Namnen ur teamlistan, inte hårdkodade: Claes kom med 2026-11-28. */}
+              <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>{teamMembers.map(m => m.username).join(', ').replace(/, ([^,]*)$/, ' och $1')}</span>
             </div>
             <Link href="/feed" style={{
               display: 'flex', alignItems: 'center', gap: 6, padding: '8px 10px',
@@ -1236,6 +1255,7 @@ export default function TeamDashboardClient({
                 merits={roadmap.merits}
                 traffic={roadmap.traffic}
                 initialMilestones={roadmap.milestones}
+                initialMal={roadmap.mal}
                 currentUserId={currentUser.id}
                 onLog={message => { void postNote(message, null) }}
               />
@@ -1407,7 +1427,8 @@ function Pulse({
   const andra = teamMembers
     .filter(m => m.id !== currentUser.id)
     .map(m => ({ m, antal: aktiva.filter(t => t.assignee_id === m.id).length }))
-    .filter(x => x.antal > 0)
+  // Alla i teamet syns, även med 0 uppgifter (Tom 2026-11-28: Claes försvann ur raden
+  // eftersom han inte hade några uppgifter än).
 
   if (!aktiva.length && !granska) return null
 
@@ -1468,6 +1489,11 @@ function TasksBoard({ tasks, projects, projectById, memberById, teamMembers, cur
   const [showForm, setShowForm] = useState(false)
   const [showDetails, setShowDetails] = useState(false)
   const [openTaskId, setOpenTaskId] = useState<string | null>(null)
+  // Länken i notisen och mejlet: /team?uppgift=<id> öppnar uppgiften direkt.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('uppgift')
+    if (id) setOpenTaskId(id)
+  }, [])
   const [title, setTitle] = useState('')
   const [notes, setNotes] = useState('')
   const [projectId, setProjectId] = useState('')
@@ -2734,7 +2760,7 @@ function ActivityFeed({ activity, projects, memberById, currentUser, onPost }: {
           value={message}
           onChange={e => setMessage(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') submit() }}
-          placeholder="Dela en uppdatering med Max/Tom…"
+          placeholder="Dela en uppdatering med teamet…"
           className="svt-input"
           style={{ ...inputStyle, flex: 1, minWidth: 200 }}
         />
