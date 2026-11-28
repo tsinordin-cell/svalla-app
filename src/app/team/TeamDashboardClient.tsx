@@ -24,7 +24,7 @@ type Project = {
   created_at: string
 }
 
-// Claude-arbetsflöde: Att göra → Claude jobbar → Redo att granska → Klart.
+// Claude-arbetsflöde: Att göra → Arbete pågår → Redo att granska → Klart.
 // Matchar hur uppgifter faktiskt rör sig här — de flesta är "Claude-uppdrag",
 // inte ett generiskt kanban-flöde.
 type TaskStatus = 'todo' | 'working' | 'review' | 'done'
@@ -95,7 +95,7 @@ type Tab = 'roadmap' | 'tasks' | 'routines' | 'prompts' | 'activity'
 
 const STATUS_LABEL: Record<TaskStatus, string> = {
   todo: 'Att göra',
-  working: 'Claude jobbar',
+  working: 'Arbete pågår',
   review: 'Redo att granska',
   done: 'Klart',
 }
