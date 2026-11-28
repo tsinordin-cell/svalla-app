@@ -127,7 +127,7 @@ export default function FikaCafePage() {
       }
       cta={{
         label: 'Planera din tur med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Alla krogar & mat',
         secondaryHref: '/krogar-och-mat',
       }}
@@ -136,7 +136,7 @@ export default function FikaCafePage() {
         { label: 'Fisk & skaldjur', href: '/krogar-och-mat/fisk-skaldjur' },
         { label: 'Takeaway & kiosker', href: '/krogar-och-mat/take-away-kiosker' },
         { label: 'Boende', href: '/boende' },
-        { label: 'Populära öar', href: '/o' },
+        { label: 'Populära öar', href: '/oar' },
       ]}
     />
   )

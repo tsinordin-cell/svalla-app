@@ -140,7 +140,7 @@ export default function FiskSkaldjurPage() {
       }
       cta={{
         label: 'Hitta rätt ö med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Alla krogar & mat',
         secondaryHref: '/krogar-och-mat',
       }}
@@ -149,7 +149,7 @@ export default function FiskSkaldjurPage() {
         { label: 'Fika & café', href: '/krogar-och-mat/fika-cafe' },
         { label: 'Takeaway & kiosker', href: '/krogar-och-mat/take-away-kiosker' },
         { label: 'Hamnar & bryggor', href: '/hamnar-och-bryggor' },
-        { label: 'Populära öar', href: '/o' },
+        { label: 'Populära öar', href: '/oar' },
       ]}
     />
   )

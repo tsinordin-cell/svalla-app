@@ -212,7 +212,7 @@ export default function RegionGuides({ regionSlug }: { regionSlug: string }) {
           <p style={{ fontSize: 14, color: 'var(--ink-muted)', marginBottom: 20, lineHeight: 1.6 }}>
             Spara rutter, dokumentera besök och dela upplevelser med andra kustälskare.
           </p>
-          <Link href="/registrera" style={{
+          <Link href="/kom-igang" style={{
             display: 'inline-block', background: 'var(--sea)', color: 'var(--white)',
             padding: '12px 24px', borderRadius: 50, fontWeight: 700, fontSize: 15, textDecoration: 'none',
           }}>

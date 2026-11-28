@@ -336,7 +336,7 @@ export default function StockholmArchipelagoTrailPage() {
               äta på ön. Thorkel föreslår etapp, båttider och vad du ska packa.
             </p>
             <Link
-              href="/thorkel"
+              href="/guide"
               style={{
                 display: 'inline-block', padding: '12px 24px',
                 background: '#fff', color: '#1e5c82',

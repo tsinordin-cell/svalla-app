@@ -94,7 +94,7 @@ export default function CookieConsent() {
       }}>
         <strong style={{ color: 'var(--txt)', fontWeight: 700 }}>Cookies:</strong>{' '}
         nödvändiga för inloggning, analys (PostHog) bara om du godkänner.{' '}
-        <a href="/integritetspolicy" style={{ color: 'var(--sea)', textDecoration: 'underline' }}>Läs mer</a>
+        <a href="/integritetspolicy" style={{ color: 'var(--sea)', textDecoration: 'underline' }}>Läs mer om cookies</a>
       </p>
 
       <div style={{ display: 'flex', gap: 6, flex: '1 1 auto', flexWrap: 'wrap' }}>

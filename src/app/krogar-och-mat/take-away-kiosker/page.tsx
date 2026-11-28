@@ -140,7 +140,7 @@ export default function TakeAwayKioskerPage() {
       }
       cta={{
         label: 'Planera din tur med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Alla krogar & mat',
         secondaryHref: '/krogar-och-mat',
       }}
@@ -149,7 +149,7 @@ export default function TakeAwayKioskerPage() {
         { label: 'Fisk & skaldjur', href: '/krogar-och-mat/fisk-skaldjur' },
         { label: 'Fika & café', href: '/krogar-och-mat/fika-cafe' },
         { label: 'Boende', href: '/boende' },
-        { label: 'Populära öar', href: '/o' },
+        { label: 'Populära öar', href: '/oar' },
       ]}
     />
   )

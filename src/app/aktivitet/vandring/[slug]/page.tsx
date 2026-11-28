@@ -351,7 +351,7 @@ export default async function VandringHikePage({ params }: Props) {
               Thorkel sätter ihop färjor, tider och mat. Du berättar bara vad du vill.
             </p>
             <Link
-              href="/thorkel"
+              href="/guide"
               style={{
                 display: 'inline-block', padding: '10px 20px',
                 background: '#fff', color: '#1e5c82',
