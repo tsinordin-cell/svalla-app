@@ -4,10 +4,11 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { emojiToIcon } from '@/lib/iconMap'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
   title: 'Thorkel: AI-planeraren för skärgården',
-  description: 'Planera din perfekta skärgårdsdag med AI. Thorkel hittar rätt ö, rätt båt och rätt restaurang på sekunder, inklusive Waxholmsbolagets tidtabeller. Ingen båt krävs.',
+  description: metaBeskrivning('Planera din perfekta skärgårdsdag med AI. Thorkel hittar rätt ö, rätt båt och rätt restaurang på sekunder, inklusive Waxholmsbolagets tidtabeller. Ingen båt krävs.'),
   keywords: [
     'ai planerare skärgård',
     'planera skärgårdsdag ai',

@@ -9,6 +9,7 @@ import LoppisGrid, { type ThreadWithListing } from './LoppisGrid'
 import { ogSida } from '@/lib/og-standard'
 import { arRedaktionellt } from '@/lib/redaktionellt'
 import RedaktionellEtikett from '@/components/RedaktionellEtikett'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 function CategoryIcon({ iconName }: { iconName: IconName }) {
  return <Icon name={iconName} size={18} stroke={1.85} />
@@ -52,12 +53,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  const canonicalUrl = `https://svalla.se/forum/${kategori}`
  return {
   title: { absolute: `${cat.name} | Svalla Forum` },
-  description: cat.description ?? undefined,
+  description: metaBeskrivning(cat.description ?? undefined),
   alternates: { canonical: canonicalUrl },
   openGraph: {
    images: ogSida(canonicalUrl),
    title: `${cat.name} | Svalla Forum`,
-   description: cat.description ?? undefined,
+   description: metaBeskrivning(cat.description ?? undefined),
    url: canonicalUrl,
    type: 'website',
   },

@@ -20,6 +20,7 @@ import StickyNewsletterBar from '@/components/StickyNewsletterBar'
 import { emojiToIcon } from '@/lib/iconMap'
 import Icon from '@/components/Icon'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -55,13 +56,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const meta = REGION_META[region]
     return {
       title: meta.title,
-      description: meta.description,
+      description: metaBeskrivning(meta.description),
       keywords: meta.keywords,
       alternates: { canonical: `https://svalla.se/guider/${slug}` },
       openGraph: {
         images: ogSida(`https://svalla.se/guider/${slug}`),
         title: `${meta.title} | Svalla`,
-        description: meta.description,
+        description: metaBeskrivning(meta.description),
         url: `https://svalla.se/guider/${slug}`,
         type: 'website',
       },
@@ -77,13 +78,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) notFound()
   return {
     title: guide.title,
-    description: guide.excerpt,
+    description: metaBeskrivning(guide.excerpt),
     alternates: { canonical: `https://svalla.se/guider/${slug}` },
     // Platshållare utan innehåll indexeras inte (se GUIDER_UTAN_INNEHALL).
     ...(GUIDER_UTAN_INNEHALL.has(slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${guide.title} | Svalla`,
-      description: guide.excerpt,
+      description: metaBeskrivning(guide.excerpt),
       url: `https://svalla.se/guider/${slug}`,
       type: 'article',
       images: [{
@@ -96,7 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: `${guide.title} | Svalla`,
-      description: guide.excerpt,
+      description: metaBeskrivning(guide.excerpt),
       images: [`https://svalla.se/guider/${slug}/opengraph-image`],
     },
   }

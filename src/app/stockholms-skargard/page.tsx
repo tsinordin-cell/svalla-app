@@ -4,10 +4,11 @@ import RegionNav from '@/components/RegionNav'
 import { byggRegionNavEtiketter } from '@/lib/region-nav'
 import CategoryLanding, { type LandingItem } from '@/components/CategoryLanding'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
  title: 'Stockholms skärgård: Guide till öar, hamnar och segling 2026',
- description: 'Komplett guide till Stockholms skärgård 2026. Sandhamn, Utö, Vaxholm, Grinda, Möja: avstånd, färjetider, naturhamnar och seglingstips. 30 000 öar från innerskärgård till ytterskärgård.',
+ description: metaBeskrivning('Komplett guide till Stockholms skärgård 2026. Sandhamn, Utö, Vaxholm, Grinda, Möja: avstånd, färjetider, naturhamnar och seglingstips. 30 000 öar från innerskärgård till ytterskärgård.'),
  keywords: [
  'stockholms skärgård',
  'skärgårdsapp stockholm',

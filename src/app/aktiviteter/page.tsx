@@ -4,10 +4,11 @@ import OmradesVal from '@/components/OmradesVal'
 import { byggOmraden, bildFor } from '@/lib/omraden'
 import CategoryLanding, { type LandingItem } from '@/components/CategoryLanding'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
   title: 'Vattenaktiviteter i Sverige: Segling, kajak, fiske och bad',
-  description: 'Komplett guide till vattenaktiviteter längs hela Svenska kusten. Segling från Bohuslän till Gotland, havskajak, fiske, bad och friluftsliv. Nybörjarvänligt och avancerat.',
+  description: metaBeskrivning('Komplett guide till vattenaktiviteter längs hela Svenska kusten. Segling från Bohuslän till Gotland, havskajak, fiske, bad och friluftsliv. Nybörjarvänligt och avancerat.'),
   keywords: [
     'vattenaktiviteter sverige',
     'segling sverige',

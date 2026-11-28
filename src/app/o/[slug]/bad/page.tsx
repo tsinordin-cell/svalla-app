@@ -11,6 +11,7 @@ import { getIslandPlaces, utanDubbletter, normaliseraPlatsnamn } from '@/lib/isl
 import { omBad } from '@/lib/mallRegler'
 import { lage, aktivitetensLage, grannoarIData, LAGESORD } from '@/lib/badLage'
 import { getIslandTransit } from '@/lib/transit-stops'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 // ISR: badplatserna ur platsdatabasen hämtas vid bygget och uppdateras varje timme.
 export const revalidate = 3600
@@ -64,9 +65,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const utanBad = utanBadText(island)
   return {
     title: `Bad på och nära ${island.name}`,
-    description: harBad
+    description: metaBeskrivning(harBad
       ? `Badplatser på och nära ${island.name}${medBeskrivning ? ', med beskrivning och' : ' och'} vad allemansrätten säger om att bada.`
-      : utanBad,
+      : utanBad),
     keywords: [
       `bada på ${island.name.toLowerCase()}`,
       `badplatser ${island.name.toLowerCase()}`,
@@ -78,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       images: ogO(island.slug),
       title: `Bad på och nära ${island.name}`,
-      description: harBad ? `Badplatser på och nära ${island.name}.` : utanBad,
+      description: metaBeskrivning(harBad ? `Badplatser på och nära ${island.name}.` : utanBad),
       url: `https://svalla.se/o/${slug}/bad`,
     },
     alternates: { canonical: `https://svalla.se/o/${slug}/bad` },

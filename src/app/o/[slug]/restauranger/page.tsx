@@ -8,6 +8,7 @@ import IslandPlacesList from '@/components/IslandPlacesList'
 import { krogarIDatabasen } from '@/lib/islandPlaces'
 import { arButik } from '@/lib/mallRegler'
 import { ogO } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -53,12 +54,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `Vi har inga restauranger registrerade på ${island.name}. Kolla säsong och öppettider innan du åker.`
   return {
     title: rubrik,
-    description: beskrivning,
+    description: metaBeskrivning(beskrivning),
     keywords: [`${island.name.toLowerCase()} restaurang`, `${island.name.toLowerCase()} krog`, `${island.name.toLowerCase()} café`, `mat på ${island.name.toLowerCase()}`],
     openGraph: {
       images: ogO(island.slug),
       title: rubrik,
-      description: finns ? `Ställen att äta och dricka på ${island.name}.` : beskrivning,
+      description: metaBeskrivning(finns ? `Ställen att äta och dricka på ${island.name}.` : beskrivning),
       url: `https://svalla.se/o/${slug}/restauranger`,
     },
     alternates: { canonical: `https://svalla.se/o/${slug}/restauranger` },

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import CategoryLanding, { type LandingItem } from '@/components/CategoryLanding'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
   title: 'Värdshus och restauranger i skärgården',
-  description: 'Klassiska skärgårdsvärdshus och sommarrestauranger: Sandhamns Värdshus, Utö Värdshus, Grinda Wärdshus och Fjäderholmarnas Krog. Öppettider och bokningslänkar.',
+  description: metaBeskrivning('Klassiska skärgårdsvärdshus och sommarrestauranger: Sandhamns Värdshus, Utö Värdshus, Grinda Wärdshus och Fjäderholmarnas Krog. Öppettider och bokningslänkar.'),
   keywords: [
     'värdshus skärgård',
     'skärgårdsrestaurang stockholm',

@@ -7,6 +7,7 @@ import PublicFooter from '@/components/PublicFooter'
 import { DAG_HUBS, dagIslands } from '@/lib/dagsplan'
 import UtflyktClient from './UtflyktClient'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 /**
  * /utflykt — "Din dag i skärgården" (2026-09-28).
@@ -20,7 +21,7 @@ import { ogSida } from '@/lib/og-standard'
 
 export const metadata: Metadata = {
   title: 'Planera din dag i skärgården: utflykt med båttider, öar och tips',
-  description: 'Välj var du startar, vilken dag och vad du vill göra: bad, krog, barn, natur. Få öar som nås därifrån, restid från ösidan och båttider för dagen från Trafiklab, inklusive sista båten hem.',
+  description: metaBeskrivning('Välj var du startar, vilken dag och vad du vill göra: bad, krog, barn, natur. Få öar som nås därifrån, restid från ösidan och båttider för dagen från Trafiklab, inklusive sista båten hem.'),
   alternates: { canonical: 'https://svalla.se/utflykt' },
   openGraph: {
     images: ogSida('https://svalla.se/utflykt'),

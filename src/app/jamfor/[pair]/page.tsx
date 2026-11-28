@@ -7,6 +7,7 @@ import { getIsland, type Island } from '@/app/o/island-data'
 import Icon from '@/components/Icon'
 import { emojiToIcon } from '@/lib/iconMap'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ pair: string }> }
 
@@ -126,12 +127,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a || !b) return {}
   return {
     title: `${a.name} eller ${b.name}? Jämför öarna`,
-    description: `Sandhamn eller Grinda? Vi jämför ${a.name} och ${b.name} sida vid sida: restider, restauranger, bästa-för, fakta. Hjälper dig välja rätt skärgårdsdestination.`.replace('Sandhamn eller Grinda? ', ''),
+    description: metaBeskrivning(`Sandhamn eller Grinda? Vi jämför ${a.name} och ${b.name} sida vid sida: restider, restauranger, bästa-för, fakta. Hjälper dig välja rätt skärgårdsdestination.`.replace('Sandhamn eller Grinda? ', '')),
     keywords: [`${a.name.toLowerCase()} eller ${b.name.toLowerCase()}`, `${a.name.toLowerCase()} vs ${b.name.toLowerCase()}`, 'jämför skärgårdsöar'],
     openGraph: {
       images: ogSida(`https://svalla.se/jamfor/${pair}`),
       title: `${a.name} vs ${b.name}, vilken passar dig?`,
-      description: `Jämför ${a.name} och ${b.name} sida vid sida.`,
+      description: metaBeskrivning(`Jämför ${a.name} och ${b.name} sida vid sida.`),
       url: `https://svalla.se/jamfor/${pair}`,
     },
     alternates: { canonical: `https://svalla.se/jamfor/${pair}` },

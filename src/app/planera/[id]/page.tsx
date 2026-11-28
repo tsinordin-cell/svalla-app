@@ -18,6 +18,7 @@ import RouteDisclaimer from '@/components/RouteDisclaimer'
 import RouteFeedbackButton from '@/components/RouteFeedbackButton'
 import RouteWeatherStrip from '@/components/RouteWeatherStrip'
 import SaveRouteCTA from '@/components/SaveRouteCTA'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -100,10 +101,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  return {
  robots,
  title: `${data.start_name} → ${data.end_name}`,
- description: desc,
+ description: metaBeskrivning(desc),
  openGraph: {
  title: `${data.start_name} → ${data.end_name} | Svalla`,
- description: desc,
+ description: metaBeskrivning(desc),
  images: [{ url: ogImage, width: 1200, height: 630, alt: `${data.start_name} → ${data.end_name}` }],
  url: `https://svalla.se/planera/${id}`,
  type: 'article',
@@ -111,7 +112,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  twitter: {
  card: 'summary_large_image',
  title: `${data.start_name} → ${data.end_name} | Svalla`,
- description: desc,
+ description: metaBeskrivning(desc),
  images: [ogImage],
  },
  alternates: { canonical: `https://svalla.se/planera/${id}` },

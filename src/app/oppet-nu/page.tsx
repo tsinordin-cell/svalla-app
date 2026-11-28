@@ -14,6 +14,7 @@ import EmailSignup from '@/components/EmailSignup'
 import Icon from '@/components/Icon'
 import { todayStockholm } from '@/lib/transitDate'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 // ISR en gång i timmen i stället för force-dynamic (revision 2026-10-02).
 // Sidan läser inga cookies, headers eller searchParams, bara statisk ödata och
@@ -76,12 +77,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Öppet i skärgården i ${monthName}, vilka öar kan du besöka?`,
     // 2026-10-21: sidan visar öar från alla regioner och byter månad automatiskt; den uppdateras inte för hand varje månad.
-    description: `Se vilka skärgårdsöar som är öppna i ${monthName} ${year}: med restauranger, gästhamnar och service. Sidan visar alltid aktuell månad.`,
+    description: metaBeskrivning(`Se vilka skärgårdsöar som är öppna i ${monthName} ${year}: med restauranger, gästhamnar och service. Sidan visar alltid aktuell månad.`),
     alternates: { canonical: 'https://svalla.se/oppet-nu' },
     openGraph: {
       images: ogSida('https://svalla.se/oppet-nu'),
       title: `Vad är öppet i skärgården i ${monthName}?`,
-      description: `Uppdaterad guide till öppna öar i skärgården: högsäsong, fullt öppet och begränsad service i ${monthName}.`,
+      description: metaBeskrivning(`Uppdaterad guide till öppna öar i skärgården: högsäsong, fullt öppet och begränsad service i ${monthName}.`),
       url: 'https://svalla.se/oppet-nu',
       type: 'website',
     },

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import TripCard from '@/components/TripCard'
 import TagFollowButton from '@/components/TagFollowButton'
 import Icon from '@/components/Icon'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 // ÄRLIGT DYNAMISK (2026-08-02): den här sidan deklarerade `revalidate` men
 // läser cookies/auth/searchParams, vilket tvingar dynamisk rendering — så
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  const tag = decodeURIComponent(slug).toLowerCase()
  return {
  title: `#${tag}`,
- description: `Turer taggade med #${tag} på Svalla`,
+ description: metaBeskrivning(`Turer taggade med #${tag} på Svalla`),
  alternates: { canonical: `https://svalla.se/tagg/${slug}` },
  }
 }

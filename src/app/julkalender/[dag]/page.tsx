@@ -8,6 +8,7 @@ import { JulkalenderVisad, JulkalenderLoggaIn } from '../JulkalenderMatning'
 import SvallaLogo from '@/components/SvallaLogo'
 import { JULKALENDER_CSS, LANDSKAP_SVG, tonFor, ikonFor } from '../julkalender-stil'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,9 +34,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const beskrivning = oppen ? lucka.teaser : `Lucka ${lucka.dag} öppnas ${lucka.dag} december.`
   return {
     title: titel,
-    description: beskrivning,
+    description: metaBeskrivning(beskrivning),
     alternates: { canonical: `https://svalla.se/julkalender/${lucka.dag}` },
-    openGraph: { images: ogSida(`https://svalla.se/julkalender/${lucka.dag}`), title: titel, description: beskrivning, url: `https://svalla.se/julkalender/${lucka.dag}` },
+    openGraph: { images: ogSida(`https://svalla.se/julkalender/${lucka.dag}`), title: titel, description: metaBeskrivning(beskrivning), url: `https://svalla.se/julkalender/${lucka.dag}` },
     ...(sp.forhand ? { robots: { index: false, follow: false } } : {}),
   }
 }

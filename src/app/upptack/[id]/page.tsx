@@ -22,6 +22,7 @@ import type { Metadata } from 'next'
 import { fixMojibake, fixMojibakeLista } from '@/lib/mojibake'
 import { regionEtikett } from '@/lib/regionEtikett'
 import { ALL_ISLANDS } from '@/app/o/island-data'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 // PRESTANDA (2026-08-02): stod tidigare på 60 s "för att uppdatera recensioner
 // ofta". Med 699 platssidor hann cachen nästan alltid gå ut mellan två besök på
@@ -182,12 +183,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
  return {
  title: titel,
- description: desc,
+ description: metaBeskrivning(desc),
  keywords,
  alternates: { canonical: `${SITE}/upptack/${canonicalPath}` },
  openGraph: {
  title: `${data.name} | Svalla`,
- description: desc,
+ description: metaBeskrivning(desc),
  images: [{ url: ogUrl, width: ogWidth, height: ogHeight, alt: data.name }],
  url: `${SITE}/upptack/${canonicalPath}`,
  type: 'website',
@@ -196,7 +197,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
  twitter: {
  card: 'summary_large_image',
  title: `${data.name} | Svalla`,
- description: desc,
+ description: metaBeskrivning(desc),
  images: [ogUrl],
  },
  }

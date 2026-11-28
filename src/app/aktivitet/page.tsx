@@ -6,10 +6,11 @@ import PublicFooter from '@/components/PublicFooter'
 import { ACTIVITY_LIST } from './activity-data'
 import { ogSida } from '@/lib/og-standard'
 import { islandsForActivity } from './activity-islands'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
   title: 'Aktiviteter i skärgården: segling, cykling, bad, vandring, mat',
-  description: 'Hitta segling, cykling, bad, vandring och bra mat i Stockholms skärgård och Bohuslän. Vägledning per aktivitet och ö: vad du ska packa, bästa säsong och vilka öar som passar.',
+  description: metaBeskrivning('Hitta segling, cykling, bad, vandring och bra mat i Stockholms skärgård och Bohuslän. Vägledning per aktivitet och ö: vad du ska packa, bästa säsong och vilka öar som passar.'),
   alternates: { canonical: 'https://svalla.se/aktivitet' },
   openGraph: {
     images: ogSida('https://svalla.se/aktivitet'),

@@ -2,10 +2,11 @@ import { serializeForScript } from '@/lib/serializeForScript'
 import type { Metadata } from 'next'
 import CategoryLanding, { type LandingItem } from '@/components/CategoryLanding'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
   title: 'Naturhamnar i Stockholms skärgård: Ankringsguide',
-  description: 'Guide till naturhamnar i Stockholms skärgård 2026. Möja, Nämdö, Ornö, Nåttarö, Grinda och fler, vindskydd och läge för varje ankringsplats. Gratis ankring via allemansrätten.',
+  description: metaBeskrivning('Guide till naturhamnar i Stockholms skärgård 2026. Möja, Nämdö, Ornö, Nåttarö, Grinda och fler, vindskydd och läge för varje ankringsplats. Gratis ankring via allemansrätten.'),
   keywords: [
     'naturhamnar stockholms skärgård',
     'ankra stockholms skärgård',

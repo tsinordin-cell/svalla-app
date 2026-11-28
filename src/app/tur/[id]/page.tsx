@@ -25,6 +25,7 @@ import { getTripWeather, windDirectionLabel, buildWindArrowSamples } from '@/lib
 import type { Metadata } from 'next'
 import ViewerGate from '@/components/ViewerGate'
 import TripSignupCta from '@/components/TripSignupCta'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
  const { id } = await params
@@ -59,13 +60,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
  return {
  title,
- description: desc,
+ description: metaBeskrivning(desc),
  // Tredje gången auto-verktyget stryker denna (07-24, 07-29). Se
  // CLAUDE.md punkt 1 innan den tas bort igen.
  alternates: { canonical: `https://svalla.se/tur/${id}` },
  openGraph: {
  title: `${title} | Svalla`,
- description: desc,
+ description: metaBeskrivning(desc),
  images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
  url: `https://svalla.se/tur/${id}`,
  type: 'article',
@@ -73,7 +74,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
  twitter: {
  card: 'summary_large_image',
  title: `${title} | Svalla`,
- description: desc,
+ description: metaBeskrivning(desc),
  images: [ogImageUrl],
  },
  }

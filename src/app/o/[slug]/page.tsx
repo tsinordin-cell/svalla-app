@@ -43,6 +43,7 @@ import { krogarIDatabasen } from '@/lib/islandPlaces'
 import OsidaForslag from '@/components/OsidaForslag'
 import { commonsTumme } from '@/lib/commonsTumme'
 import { platsbild } from '@/lib/platsbilder'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -86,7 +87,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  return {
  // Faktagranskningen 2026-11-02 (mall-0002): "restauranger" stämde inte för Husarö (kafé i lanthandeln).
  title: island.seoTitle ? `${island.seoTitle}` : `${island.name} 2026: ${amnen.length > 1 ? `${amnen.slice(0, -1).join(', ')} & ${amnen[amnen.length - 1]}` : amnen[0]}`,
- description: island.seoDescription ?? `Guide till ${island.name}: ${beskrAmnen.slice(0, -1).join(', ')} och ${beskrAmnen[beskrAmnen.length - 1]}. ${island.tagline}`,
+ description: metaBeskrivning(island.seoDescription ?? `Guide till ${island.name}: ${beskrAmnen.slice(0, -1).join(', ')} och ${beskrAmnen[beskrAmnen.length - 1]}. ${island.tagline}`),
  keywords: [
   `${island.name.toLowerCase()} guide`,
   `${island.name.toLowerCase()} restaurang`,
@@ -101,7 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  },
  openGraph: {
  title: `${island.name}, ${island.tagline}`,
- description: `Guide till ${island.name}${island.regionLabel ? `, ${island.regionLabel}` : ''}.`,
+ description: metaBeskrivning(`Guide till ${island.name}${island.regionLabel ? `, ${island.regionLabel}` : ''}.`),
  url: `https://svalla.se/o/${slug}`,
  type: 'article',
  images: [{
@@ -114,7 +115,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  card: 'summary_large_image',
  title: `${island.name}, ${island.tagline}`,
  // Samma som og:description: "Guide till Tynningö i ." och "göteborgs södra skärgård" (2026-11-02, omarbete).
- description: `Guide till ${island.name}${island.regionLabel ? `, ${island.regionLabel}` : ''}.`,
+ description: metaBeskrivning(`Guide till ${island.name}${island.regionLabel ? `, ${island.regionLabel}` : ''}.`),
  images: [`https://svalla.se/api/og/island/${slug}`],
  },
  }

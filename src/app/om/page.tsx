@@ -12,6 +12,7 @@ import SidHuvud from '@/components/SidHuvud'
 import { KALLOR_PER_O } from '@/app/o/kallor.generated'
 import { OAR, ANTAL_OAR } from '@/app/o/island-data'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 /**
  * Källsiffrorna räknas fram ur kallor.generated.ts vid varje bygge, så de kan
@@ -35,7 +36,7 @@ function kallsiffror() {
 
 export const metadata: Metadata = {
   title: { absolute: 'Om Svalla | så bygger vi Sveriges skärgårdsguide' },
-  description: 'Svalla är en digital guide till svenska skärgården, byggd av skärgårdsälskare med stöd av Thorkel, vår AI-skeppare. Läs om hur vi samlar data, verifierar fakta och tänker kring innehållet.',
+  description: metaBeskrivning('Svalla är en digital guide till svenska skärgården, byggd av skärgårdsälskare med stöd av Thorkel, vår AI-skeppare. Läs om hur vi samlar data, verifierar fakta och tänker kring innehållet.'),
   alternates: { canonical: 'https://svalla.se/om' },
   openGraph: {
     images: ogSida('https://svalla.se/om'),

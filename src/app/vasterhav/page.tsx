@@ -3,10 +3,11 @@ import type { Metadata } from 'next'
 import CategoryLanding, { type LandingItem } from '@/components/CategoryLanding'
 import RegionOar from '@/components/RegionOar'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
  title: 'Västerhavet: Segla Kattegatt & Skagerrak',
- description: 'Utforska Västerhavet med Svalla. Logga båtturer i Kattegatt och Skagerrak med tidvatteninfo, vind och djupdata. Hitta gästhamnar, naturhamnar och kustrestauranger längs svenska västkusten.',
+ description: metaBeskrivning('Utforska Västerhavet med Svalla. Logga båtturer i Kattegatt och Skagerrak med tidvatteninfo, vind och djupdata. Hitta gästhamnar, naturhamnar och kustrestauranger längs svenska västkusten.'),
  keywords: [
  'västerhavet segla',
  'kattegatt segling',

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { EXPERIENCES, PROVISION_AKTIV, getExperience } from '../experiences-data'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -16,12 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!exp) return {}
   return {
     title: `${exp.name} på ${exp.islandName}`,
-    description: exp.description,
+    description: metaBeskrivning(exp.description),
     alternates: { canonical: `https://svalla.se/upplevelser/${slug}` },
     openGraph: {
       images: ogSida(`https://svalla.se/upplevelser/${slug}`),
       title: `${exp.name} på ${exp.islandName} | Svalla`,
-      description: exp.description,
+      description: metaBeskrivning(exp.description),
       url: `https://svalla.se/upplevelser/${slug}`,
     },
   }
