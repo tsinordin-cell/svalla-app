@@ -71,3 +71,20 @@ function kategoriUtanTyp(p: PlatsForKategori, cats: string[]): PlatsKategori {
   if (cats.some(c => ['beach', 'bad', 'strand', 'badplats'].includes(c)) || n.includes('badplats') || n.includes('strand') || d.includes('badplats')) return 'bad'
   return 'annat'
 }
+
+/**
+ * Alla kategorier en plats ska synas under i filtren. Första värdet är
+ * platsKategori (nålens färg och etikett), resten är extra filter.
+ *
+ * Tillagt 2026-11-28 (omtaget av /upptack): krogar och hamnar med rum, som
+ * Grinda Wärdshus och Sandhamns Värdshus, visas som boende men syntes då inte
+ * när man valde Krogar eller Hamnar. Nu finns de under båda.
+ */
+export function platsKategorier(p: PlatsForKategori): PlatsKategori[] {
+  const forsta = platsKategori(p)
+  if (forsta !== 'boende') return [forsta]
+  const t = (p.type ?? '').toLowerCase()
+  if (['restaurant', 'bar', 'cafe', 'kafe'].includes(t)) return ['boende', 'krog']
+  if (t === 'harbor' || t === 'marina') return ['boende', 'hamn']
+  return ['boende']
+}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { platsKategori } from './platskategori'
+import { platsKategori, platsKategorier } from './platskategori'
 
 describe('platsKategori', () => {
   it('låter typen restaurang vinna över hamnstopp-etiketten', () => {
@@ -55,3 +55,18 @@ describe('platsKategori', () => {
     expect(platsKategori({ name: 'Fjällbacka Bensinstation', type: 'fuel_station', categories: ['fuel', 'shop'] })).toBe('bensin')
   })
 })
+
+describe('platsKategorier', () => {
+  it('krog med rum syns under både boende och krogar', () => {
+    expect(platsKategorier({ name: 'Grinda Wärdshus', type: 'restaurant', categories: ['restaurant', 'accommodation', 'hotel'] })).toEqual(['boende', 'krog'])
+    expect(platsKategorier({ name: 'Sandhamns Värdshus', type: 'restaurant', categories: ['accommodation', 'bnb'] })).toEqual(['boende', 'krog'])
+  })
+  it('hamn med rum syns under både boende och hamnar', () => {
+    expect(platsKategorier({ type: 'harbor', categories: ['accommodation'] })).toEqual(['boende', 'hamn'])
+  })
+  it('rent boende och vanliga krogar har en kategori', () => {
+    expect(platsKategorier({ type: 'hotel', categories: ['hotel'] })).toEqual(['boende'])
+    expect(platsKategorier({ type: 'restaurant', categories: ['restaurant'] })).toEqual(['krog'])
+  })
+})
+
