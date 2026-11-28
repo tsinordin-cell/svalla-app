@@ -88,6 +88,9 @@ function PillShell({
 // ── Weather pill ─────────────────────────────────────────────────────────────
 export function WeatherPill({ lat, lng }: { lat: number; lng: number }) {
   const [data,  setData]  = useState<WeatherPoint | null>(null)
+  // Vädret gick inte att hämta (t.ex. 429 från Open-Meteo). Då göms rutan i
+  // stället för att visa "Laddar väder…" för alltid (2026-11-28).
+  const [fel,   setFel]   = useState(false)
   const [place, setPlace] = useState<string | null>(null)
   const abortRef = useRef<AbortController | null>(null)
   const placeAbortRef = useRef<AbortController | null>(null)
@@ -97,8 +100,9 @@ export function WeatherPill({ lat, lng }: { lat: number; lng: number }) {
     const ctrl = new AbortController()
     abortRef.current = ctrl
 
+    setFel(false)
     fetchWeatherAt(lat, lng, ctrl.signal)
-      .then(w => { if (!ctrl.signal.aborted) setData(w) })
+      .then(w => { if (!ctrl.signal.aborted) { setData(w); setFel(w === null) } })
       .catch(() => { /* aborted — ignore */ })
 
     return () => ctrl.abort()
@@ -116,6 +120,7 @@ export function WeatherPill({ lat, lng }: { lat: number; lng: number }) {
     return () => ctrl.abort()
   }, [lat, lng])
 
+  if (!data && fel) return null
   if (!data) {
     return (
       <PillShell ariaLabel="Laddar väder">
