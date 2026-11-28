@@ -613,21 +613,9 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    placeId={r.id}
  />
 
- {/* ── Why Layer: core_experience ── */}
- {r.core_experience && (
- <div style={{
- background: 'linear-gradient(135deg, rgba(30,92,130,0.07), rgba(45,125,138,0.04))',
- border: '1.5px solid rgba(30,92,130,0.14)',
- borderRadius: 18, padding: '14px 18px', marginBottom: 14,
- }}>
- <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--sea)', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 6 }}>
- Varför hit?
- </div>
- <p style={{ fontSize: 14, color: 'var(--sea)', lineHeight: 1.6, margin: 0, fontWeight: 500 }}>
- {r.core_experience}
- </p>
- </div>
- )}
+ {/* Rutan "Varför hit?" borttagen 2026-11-28: den visade core_experience,
+     som redan står som one-liner i rubrikkortet, så samma mening stod två
+     gånger direkt efter varandra (t.ex. Artipelag). */}
 
  {/* Taggraden borttagen 2026-11-28: rå taggar med liten bokstav ("boende",
      "b&b") stod lösa under rubriken och upprepade Egenskaper längre ned. */}

@@ -120,6 +120,7 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt, credits 
       <div
         ref={scrollerRef}
         className="phg-scroller"
+        data-antal={photos.length > 2 ? 'flera' : String(photos.length)}
         style={{
           display: 'flex',
           gap: 4,
@@ -149,7 +150,7 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt, credits 
               src={src}
               alt={`${alt} bild ${i + 1}`}
               fill
-              sizes="(max-width: 720px) 90vw, 33vw"
+              sizes={photos.length === 1 ? '100vw' : '(max-width: 720px) 90vw, 50vw'}
               style={{ objectFit: 'cover' }}
               priority={i === 0}
               unoptimized={src.startsWith('/api/places/photo/')}
@@ -236,6 +237,13 @@ export default function PlaceHeroGallery({ photos: incomingPhotos, alt, credits 
           }
         }
 
+        /* En eller två bilder fyller hela bredden (2026-11-28). Förut var varje
+           bild en tredjedel av bredden på dator och resten stod tomt, och på
+           mobil syntes en tom remsa till höger. */
+        .phg-scroller[data-antal="1"] { --phg-card-w: 100%; }
+        @media (min-width: 720px) {
+          .phg-scroller[data-antal="2"] { --phg-card-w: calc(50% - 2px); }
+        }
         /* Pilarna har samma stil som övriga bildknappar (.bild-knapp).
            På dator syns de bara när musen är över bilderna. På pekskärm
            göms de: där sveper man, och nästa bild sticker fram i kanten. */
