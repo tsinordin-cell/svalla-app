@@ -115,6 +115,10 @@ import { POST } from './route'
 
 const ID = '11111111-1111-4111-8111-111111111111'
 const ANNAN = '22222222-2222-4222-8222-222222222222'
+// Sökvägar i dm-bilder är tre uuid:n: samtal/avsändare/fil (lib/dmBilder.ts).
+const K1 = '33333333-3333-4333-8333-333333333333'
+const K2 = '44444444-4444-4444-8444-444444444444'
+const FIL = '55555555-5555-4555-8555-555555555555'
 
 const post = (body: unknown) => POST(new NextRequest('https://svalla.se/api/account/delete', {
   method: 'POST',
@@ -229,18 +233,18 @@ describe('/api/account/delete: allt tas bort', () => {
     s.filer[`trip-images/checkin/${ID}`] = [{ name: 'a.jpg' }, { name: 'b.jpg' }]
     s.filer['trips/'] = [{ name: `${ID}-1.jpg` }]
     s.meddelanden = [
-      { conversation_id: 'k1', attachment_url: `k1/${ID}/egen.jpg` },
-      { conversation_id: 'k1', attachment_url: `k1/${ANNAN}/annans.jpg` },
-      { conversation_id: 'k1', attachment_url: `k2/${ID}/fel-samtal.jpg` },
+      { conversation_id: K1, attachment_url: `${K1}/${ID}/${FIL}.jpg` },
+      { conversation_id: K1, attachment_url: `${K1}/${ANNAN}/${FIL}.jpg` },
+      { conversation_id: K1, attachment_url: `${K2}/${ID}/${FIL}.jpg` },
     ]
-    s.samtal = [{ conversation_id: 'k1' }]
+    s.samtal = [{ conversation_id: K1 }]
 
     await post({ confirm: 'RADERA' })
     expect(s.logg).toContain(`remove:images:avatars/${ID}.jpg`)
     expect(s.logg).toContain(`remove:trip-images:checkin/${ID}/a.jpg,checkin/${ID}/b.jpg`)
     expect(s.logg).toContain(`remove:trips:${ID}-1.jpg`)
-    expect(s.logg).toContain(`dmbilder:k1/${ID}/egen.jpg`)
-    expect(s.logg).toContain('samtal:k1')
+    expect(s.logg).toContain(`dmbilder:${K1}/${ID}/${FIL}.jpg`)
+    expect(s.logg).toContain(`samtal:${K1}`)
   })
 
   it('säger upp en aktiv prenumeration, och ett Stripe-fel stoppar inte raderingen', async () => {
