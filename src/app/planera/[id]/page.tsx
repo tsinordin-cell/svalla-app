@@ -84,6 +84,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  // Genom funktionen planerad_rutt: rutter går inte längre att lista i
  // tabellen för andra än ägaren (2026-11-20), men den som har länken ser rutten.
  const { data: rad } = await supabase.rpc('planerad_rutt', { p_id: id }).maybeSingle()
+ // Samma villkor som sidan. notFound() här ger riktig 404-status, eftersom
+ // loading.tsx annars hinner skicka 200 innan sidan säger notFound().
+ if (!rad || (rad as { status: string }).status === 'draft') notFound()
  const data = rad && (rad as { status: string }).status === 'published'
  ? (rad as { start_name: string; end_name: string })
  : null
