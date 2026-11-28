@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/build-email-templates.mjs && node scripts/guard-cache-regler.mjs && node scripts/schemakontroll.mjs && node scripts/verify-claims.mjs && node scripts/generera-kallor.mjs --kontroll && node scripts/generera-uppskattningar.mjs --kontroll && vitest run src/lib && node scripts/hamta-obilder.mjs --stada --kontroll",
+    "prebuild": "node scripts/build-email-templates.mjs && node scripts/guard-cache-regler.mjs && node scripts/schemakontroll.mjs && node scripts/verify-claims.mjs && node scripts/generera-kallor.mjs --kontroll && node scripts/generera-uppskattningar.mjs --kontroll && vitest run src/lib src/app && node scripts/hamta-obilder.mjs --stada --kontroll",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -12,7 +12,7 @@
     "cap:sync": "npx cap sync",
     "ios:open": "npx cap open ios",
     "android:open": "npx cap open android",
-    "test": "vitest run src/lib",
+    "test": "vitest run src/lib src/app",
     "db:migrate": "supabase db push",
     "db:lint": "supabase db lint",
     "db:diff": "supabase db diff",

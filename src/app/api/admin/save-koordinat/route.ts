@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { adminRad } from '@/lib/adminRad'
+import { kontrolleraSvallaKoordinat } from '@/lib/coordValidation'
 
 export async function POST(request: NextRequest) {
   // 1. Verifiera att inloggad användare är admin
@@ -28,6 +29,13 @@ export async function POST(request: NextRequest) {
 
   if (!id || typeof latitude !== 'number' || typeof longitude !== 'number') {
     return NextResponse.json({ error: 'Ogiltiga parametrar' }, { status: 400 })
+  }
+
+  // Rimlighetskontroll före UPDATE (2026-11-28, granskningskort 9f910c97):
+  // förut sparades vilka tal som helst, även NaN, 0,0 och omkastade värden.
+  const kontroll = kontrolleraSvallaKoordinat(latitude, longitude)
+  if (!kontroll.ok) {
+    return NextResponse.json({ error: kontroll.reason }, { status: 400 })
   }
 
   // 3. Använd service-role-klient för att kringgå RLS

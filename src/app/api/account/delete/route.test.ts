@@ -1,0 +1,274 @@
+// Kontoraderingen går sönder tyst om en tabell eller ett steg faller bort:
+// användaren får "ok" men data ligger kvar (granskningen 2026-11-27, kort 1432b8e0).
+// Testet låser vad rutten tar bort, att inget rörs utan bekräftelse och att
+// auth-användaren raderas sist.
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { NextRequest } from 'next/server'
+
+type Anrop = { tabell: string; metod: string; rad?: unknown; filter: unknown[] }
+
+const s = vi.hoisted(() => ({
+  anrop: [] as Anrop[],
+  logg: [] as string[],
+  user: null as null | { id: string; email: string; identities: { provider: string }[] },
+  farsk: false,
+  losenordFel: false,
+  tillaten: true,
+  prenumeration: null as null | { stripe_subscription_id: string; stripe_customer_id: string; status: string },
+  stripeFel: false,
+  authFel: false,
+  meddelanden: [] as { conversation_id: string; attachment_url: string }[],
+  samtal: [] as { conversation_id: string }[],
+  filer: {} as Record<string, { name: string }[]>,
+}))
+
+vi.mock('next/headers', () => ({ cookies: async () => ({ getAll: () => [] }) }))
+vi.mock('@/lib/logger', () => ({ logger: { error: () => {}, info: () => {}, warn: () => {}, debug: () => {} } }))
+vi.mock('@/lib/rateLimit', () => ({ checkRateLimit: async () => s.tillaten }))
+vi.mock('@/lib/kontoBekraftelse', async (orig) => ({
+  ...(await orig<typeof import('@/lib/kontoBekraftelse')>()),
+  farskInloggning: () => s.farsk,
+}))
+vi.mock('@/lib/kontoRadering', () => ({
+  stadaPersonuppgifter: async (_db: unknown, id: string, epost: string | null) => { s.logg.push(`stada:${id}:${epost}`) },
+  rapporteraRaderingsfel: (steg: string) => { s.logg.push(`rapport:${steg}`) },
+}))
+vi.mock('@/lib/dmBilderRensning', () => ({
+  taBortDmBilder: async (_db: unknown, sokvagar: string[]) => { s.logg.push(`dmbilder:${sokvagar.join(',')}`); return sokvagar.length },
+  rensaBilderForRaderadeSamtal: async (_db: unknown, ids: string[]) => { s.logg.push(`samtal:${ids.join(',')}`); return 0 },
+}))
+vi.mock('stripe', () => ({
+  default: class {
+    subscriptions = {
+      cancel: async (id: string) => {
+        s.logg.push(`stripe-cancel:${id}`)
+        if (s.stripeFel) throw new Error('stripe nere')
+      },
+    }
+  },
+}))
+vi.mock('@/lib/supabase-server', () => ({
+  createServerSupabaseClient: async () => ({
+    auth: {
+      getUser: async () => ({ data: { user: s.user }, error: s.user ? null : { message: 'ingen session' } }),
+      getSession: async () => ({ data: { session: { access_token: 'x' } } }),
+      signInWithPassword: async () => ({ error: s.losenordFel ? { message: 'fel' } : null }),
+    },
+  }),
+}))
+
+function svar(steg: Anrop) {
+  if (steg.metod !== 'select') return { data: null, error: null }
+  if (steg.tabell === 'subscriptions') return { data: s.prenumeration, error: null }
+  if (steg.tabell === 'messages') return { data: s.meddelanden, error: null }
+  if (steg.tabell === 'conversation_participants') return { data: s.samtal, error: null }
+  return { data: [], error: null }
+}
+
+interface Byggare {
+  select: () => Byggare
+  delete: () => Byggare
+  update: (rad: unknown) => Byggare
+  insert: (rad: unknown) => Byggare
+  eq: (k: string, v: unknown) => Byggare
+  or: (q: string) => Byggare
+  in: (k: string, v: unknown) => Byggare
+  range: () => Byggare
+  maybeSingle: () => Byggare
+  then: (ok: (v: unknown) => unknown, fel?: (e: unknown) => unknown) => Promise<unknown>
+}
+
+function byggare(tabell: string): Byggare {
+  const steg: Anrop = { tabell, metod: '', filter: [] }
+  const b: Byggare = {
+    select: () => { if (!steg.metod) steg.metod = 'select'; return b },
+    delete: () => { steg.metod = 'delete'; return b },
+    update: (rad: unknown) => { steg.metod = 'update'; steg.rad = rad; return b },
+    insert: (rad: unknown) => { steg.metod = 'insert'; steg.rad = rad; return b },
+    eq: (k: string, v: unknown) => { steg.filter.push(['eq', k, v]); return b },
+    or: (q: string) => { steg.filter.push(['or', q]); return b },
+    in: (k: string, v: unknown) => { steg.filter.push(['in', k, v]); return b },
+    range: () => b,
+    maybeSingle: () => b,
+    then: (ok: (v: unknown) => unknown, fel?: (e: unknown) => unknown) => {
+      s.anrop.push(steg)
+      s.logg.push(`${steg.metod}:${tabell}`)
+      return Promise.resolve(svar(steg)).then(ok, fel)
+    },
+  }
+  return b
+}
+
+vi.mock('@/lib/supabase-admin', () => ({
+  getAdminClient: () => ({
+    from: (tabell: string) => byggare(tabell),
+    storage: {
+      from: (hink: string) => ({
+        list: async (mapp: string) => ({ data: s.filer[`${hink}/${mapp}`] ?? [], error: null }),
+        remove: async (sokvagar: string[]) => { s.logg.push(`remove:${hink}:${sokvagar.join(',')}`); return { error: null } },
+      }),
+    },
+    auth: { admin: { deleteUser: async (id: string) => { s.logg.push(`deleteUser:${id}`); return { error: s.authFel ? { message: 'auth nere' } : null } } } },
+  }),
+}))
+
+import { POST } from './route'
+
+const ID = '11111111-1111-4111-8111-111111111111'
+const ANNAN = '22222222-2222-4222-8222-222222222222'
+// Sökvägar i dm-bilder är tre uuid:n: samtal/avsändare/fil (lib/dmBilder.ts).
+const K1 = '33333333-3333-4333-8333-333333333333'
+const K2 = '44444444-4444-4444-8444-444444444444'
+const FIL = '55555555-5555-4555-8555-555555555555'
+
+const post = (body: unknown) => POST(new NextRequest('https://svalla.se/api/account/delete', {
+  method: 'POST',
+  body: typeof body === 'string' ? body : JSON.stringify(body),
+}))
+
+// Tabellerna rutten tömmer med user_id. Tas en bort ur rutten ska testet larma.
+const TABELLER = [
+  'forum_post_likes', 'forum_subscriptions', 'trip_likes', 'trip_comments', 'bookmarks',
+  'visited_islands', 'push_subscriptions', 'partner_inquiries', 'reports', 'message_reactions',
+  'messages', 'conversation_participants', 'planned_routes', 'notifications', 'loppis_saves',
+  'stories', 'story_views', 'check_ins', 'likes', 'comments', 'achievement_events',
+  'trip_highlights', 'trip_tags', 'place_photos', 'place_reviews', 'gps_points', 'invites',
+  'reposts', 'tag_follows', 'club_members', 'event_attendees', 'follow_prefs', 'user_presence',
+  'push_log', 'trips', 'subscriptions',
+]
+
+const raderingar = () => s.anrop.filter(a => a.metod === 'delete')
+const raderadMed = (tabell: string, filter: unknown) =>
+  raderingar().some(a => a.tabell === tabell && JSON.stringify(a.filter) === JSON.stringify([filter]))
+
+beforeEach(() => {
+  s.anrop.length = 0
+  s.logg.length = 0
+  s.user = { id: ID, email: 'test@example.com', identities: [{ provider: 'google' }] }
+  s.farsk = true
+  s.losenordFel = false
+  s.tillaten = true
+  s.prenumeration = null
+  s.stripeFel = false
+  s.authFel = false
+  s.meddelanden = []
+  s.samtal = []
+  s.filer = {}
+  vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x')
+  vi.stubEnv('RESEND_API_KEY', '')
+})
+
+describe('/api/account/delete: inget raderas utan bekräftelse', () => {
+  it('kräver inloggning', async () => {
+    s.user = null
+    expect((await post({ confirm: 'RADERA' })).status).toBe(401)
+    expect(s.logg).toHaveLength(0)
+  })
+
+  it('stoppas av gränsen för antal försök', async () => {
+    s.tillaten = false
+    expect((await post({ confirm: 'RADERA' })).status).toBe(429)
+    expect(s.logg).toHaveLength(0)
+  })
+
+  it('kräver texten RADERA', async () => {
+    expect((await post({ confirm: 'radera' })).status).toBe(400)
+    expect((await post('inte json')).status).toBe(400)
+    expect(s.logg).toHaveLength(0)
+  })
+
+  it('konto med lösenord och gammal inloggning: fel lösenord stoppar', async () => {
+    s.user = { id: ID, email: 'test@example.com', identities: [{ provider: 'email' }] }
+    s.farsk = false
+    s.losenordFel = true
+    expect((await post({ confirm: 'RADERA', password: 'fellosen' })).status).toBe(401)
+    expect(s.logg).toHaveLength(0)
+  })
+
+  it('gammal inloggning utan lösenord: ber om ny inloggning', async () => {
+    s.farsk = false
+    const res = await post({ confirm: 'RADERA' })
+    expect(res.status).toBe(401)
+    expect((await res.json()).kravNyInloggning).toBe(true)
+    expect(s.logg).toHaveLength(0)
+  })
+})
+
+describe('/api/account/delete: allt tas bort', () => {
+  it('tömmer varje tabell, rensar följ och block åt båda håll och raderar users-raden', async () => {
+    const res = await post({ confirm: 'RADERA' })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ ok: true })
+
+    for (const t of TABELLER) expect(raderadMed(t, ['eq', 'user_id', ID]), t).toBe(true)
+    expect(raderadMed('follows', ['or', `follower_id.eq.${ID},following_id.eq.${ID}`])).toBe(true)
+    expect(raderadMed('user_blocks', ['or', `blocker_id.eq.${ID},blocked_id.eq.${ID}`])).toBe(true)
+    expect(raderadMed('users', ['eq', 'id', ID])).toBe(true)
+    expect(s.logg).toContain(`stada:${ID}:test@example.com`)
+  })
+
+  it('maskerar forumtexterna i stället för att radera trådarna', async () => {
+    await post({ confirm: 'RADERA' })
+    const maskning = s.anrop.filter(a => a.metod === 'update' && a.tabell.startsWith('forum_'))
+    expect(maskning.map(a => a.tabell).sort()).toEqual(['forum_posts', 'forum_threads'])
+    for (const a of maskning) {
+      expect(a.filter).toEqual([['eq', 'user_id', ID]])
+      expect(a.rad).toMatchObject({ body: '[Borttaget av användare]' })
+    }
+  })
+
+  it('raderar auth-användaren efter all data och loggar bara en hash', async () => {
+    await post({ confirm: 'RADERA' })
+    const sista = Math.max(...s.logg.map((r, i) => (r.startsWith('delete:') ? i : -1)))
+    const auth = s.logg.indexOf(`deleteUser:${ID}`)
+    expect(auth).toBeGreaterThan(sista)
+    expect(s.logg.filter(r => r.startsWith('deleteUser:'))).toHaveLength(1)
+
+    const logg = s.anrop.find(a => a.tabell === 'account_deletions' && a.metod === 'insert')
+    expect(logg).toBeDefined()
+    expect(JSON.stringify(logg!.rad)).not.toContain(ID)
+    expect((logg!.rad as { user_id_hash: string }).user_id_hash).toMatch(/^[0-9a-f]{64}$/)
+  })
+
+  it('tar bort avatar, turbilder och bara användarens egna bilder i meddelanden', async () => {
+    s.filer['images/avatars'] = [{ name: `${ID}.jpg` }]
+    s.filer[`trip-images/checkin/${ID}`] = [{ name: 'a.jpg' }, { name: 'b.jpg' }]
+    s.filer['trips/'] = [{ name: `${ID}-1.jpg` }]
+    s.meddelanden = [
+      { conversation_id: K1, attachment_url: `${K1}/${ID}/${FIL}.jpg` },
+      { conversation_id: K1, attachment_url: `${K1}/${ANNAN}/${FIL}.jpg` },
+      { conversation_id: K1, attachment_url: `${K2}/${ID}/${FIL}.jpg` },
+    ]
+    s.samtal = [{ conversation_id: K1 }]
+
+    await post({ confirm: 'RADERA' })
+    expect(s.logg).toContain(`remove:images:avatars/${ID}.jpg`)
+    expect(s.logg).toContain(`remove:trip-images:checkin/${ID}/a.jpg,checkin/${ID}/b.jpg`)
+    expect(s.logg).toContain(`remove:trips:${ID}-1.jpg`)
+    expect(s.logg).toContain(`dmbilder:${K1}/${ID}/${FIL}.jpg`)
+    expect(s.logg).toContain(`samtal:${K1}`)
+  })
+
+  it('säger upp en aktiv prenumeration, och ett Stripe-fel stoppar inte raderingen', async () => {
+    s.prenumeration = { stripe_subscription_id: 'sub_9', stripe_customer_id: 'cus_9', status: 'active' }
+    s.stripeFel = true
+    expect((await post({ confirm: 'RADERA' })).status).toBe(200)
+    expect(s.logg).toContain('stripe-cancel:sub_9')
+    expect(s.logg).toContain(`deleteUser:${ID}`)
+  })
+
+  it('svarar med fel om inloggningen inte gick att ta bort, och loggar ingen radering', async () => {
+    s.authFel = true
+    const res = await post({ confirm: 'RADERA' })
+    expect(res.status).toBe(500)
+    expect((await res.json()).error).toBeTruthy()
+    expect(s.logg).toContain('rapport:auth')
+    expect(s.anrop.some(a => a.tabell === 'account_deletions')).toBe(false)
+  })
+
+  it('säger inte upp en redan avslutad prenumeration', async () => {
+    s.prenumeration = { stripe_subscription_id: 'sub_9', stripe_customer_id: 'cus_9', status: 'canceled' }
+    await post({ confirm: 'RADERA' })
+    expect(s.logg.some(r => r.startsWith('stripe-cancel:'))).toBe(false)
+  })
+})

@@ -128,3 +128,35 @@ export function parseCoordString(input: string): { lat: number; lng: number } | 
 
   return null
 }
+
+/**
+ * Rimlighetskontroll för hela Svallas område (2026-11-28, granskningskort 9f910c97).
+ *
+ * Skärgårdsrutan ovan täcker bara Stockholm, men Svalla har platser från
+ * Skåne till Höga kusten och västkusten. Mätt i restaurants 2026-11-28:
+ * lat 55,76 till 60,43, lng 11,01 till 21,05 (979 platser).
+ *
+ * Rutan är en generös ruta runt Sverige med vatten omkring, så att Åland,
+ * Bornholm och Oslofjorden också ryms om Svalla växer i Norden. Den fångar
+ * de vanliga felen: lat och lng omkastade, Null Island, ett tappat
+ * decimaltecken och platser på fel halvklot.
+ */
+export const SVALLA_OMRADE = {
+  minLat: 54.5,
+  maxLat: 69.5,
+  minLng: 10.0,
+  maxLng: 24.5,
+} as const
+
+export function kontrolleraSvallaKoordinat(lat: unknown, lng: unknown): CoordCheckResult {
+  if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng)) {
+    return { ok: false, reason: 'Ogiltig koordinat (inte ett tal)', lat: Number(lat), lng: Number(lng) }
+  }
+  if (lat === 0 && lng === 0) return { ok: false, reason: 'Null Island: koordinat saknas', lat, lng }
+  const inne = (la: number, ln: number) =>
+    la >= SVALLA_OMRADE.minLat && la <= SVALLA_OMRADE.maxLat &&
+    ln >= SVALLA_OMRADE.minLng && ln <= SVALLA_OMRADE.maxLng
+  if (inne(lat, lng)) return { ok: true }
+  if (inne(lng, lat)) return { ok: false, reason: 'Latitud och longitud verkar omkastade', lat, lng }
+  return { ok: false, reason: 'Punkten ligger utanför Sverige och vattnen runt omkring', lat, lng }
+}
