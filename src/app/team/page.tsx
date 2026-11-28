@@ -11,21 +11,11 @@ import { getStripeIntakt } from '@/lib/stripe-intakt'
 import type { KpiValues, KpiKey, KpiMal } from './roadmap-config'
 import type { Milestone, RoadmapMerits, RoadmapTraffic } from './RoadmapView'
 import { adminRad } from '@/lib/adminRad'
+import { TEAM_NAMN } from '@/lib/teamNamn'
 
 export const dynamic = 'force-dynamic'
 
-// users.username är ett sajt-brett fält (profilsidor, forum, loppis,
-// @mentions m.m. — se src/app/u/[username]) så vi byter INTE värdet i
-// databasen. Overriden här gäller bara vad /team visar, för visningsnamn
-// och avatar-initialer som inte matchar det publika användarnamnet.
-// Nycklarna är de faktiska username-värdena i databasen (verifierade mot
-// produktion: 'tsinordin', 'Matte' och 'claes') — matchas skiftlägesokänsligt.
-const TEAM_DISPLAY: Record<string, { name: string; initials: string }> = {
-  tsinordin: { name: 'Tom', initials: 'TN' },
-  matte: { name: 'Max', initials: 'MB' },
-  // Claes Dahlstrand blev admin 2026-11-28 (Toms ja).
-  claes: { name: 'Claes', initials: 'CD' },
-}
+// Visningsnamn och initialer per användar-id: src/lib/teamNamn.ts (2026-11-28).
 
 type TeamDisplayUser = {
   id: string
@@ -35,7 +25,7 @@ type TeamDisplayUser = {
 }
 
 function applyTeamDisplay(u: { id: string; username: string; avatar?: string | null }): TeamDisplayUser {
-  const override = TEAM_DISPLAY[u.username.toLowerCase()]
+  const override = TEAM_NAMN[u.id]
   return {
     id: u.id,
     username: override?.name ?? u.username,
