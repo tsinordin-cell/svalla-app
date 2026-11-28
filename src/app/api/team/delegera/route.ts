@@ -4,15 +4,13 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { adminRad } from '@/lib/adminRad'
+import { teamNamn } from '@/lib/teamNamn'
 import { notifyWithRetry } from '@/lib/notifyWithRetry'
 import { sendEmail } from '@/lib/email'
 import {
   UPPGIFT_NOTIS_TYP, UPPGIFT_DUBBLETT_MIN, skaNotifiera, sakerTitel, uppgiftPush, uppgiftLank,
 } from '@/lib/uppgiftsnotis'
 
-// Visningsnamn i notisen. Samma som på /team (src/app/team/page.tsx), som inte
-// byter användarnamnet på sajten.
-const NAMN: Record<string, string> = { tsinordin: 'Tom', matte: 'Max', claes: 'Claes' }
 
 /**
  * POST /api/team/delegera  { taskId }
@@ -59,7 +57,7 @@ export async function POST(req: NextRequest) {
     .eq('user_id', mottagare!).eq('type', UPPGIFT_NOTIS_TYP).eq('reference_id', taskId).gte('created_at', sedan).limit(1)
   if (nyss && nyss.length > 0) return NextResponse.json({ ok: true, skickat: false, orsak: 'redan notifierad' })
 
-  const avsandare = NAMN[(fran?.username ?? '').toLowerCase()] ?? fran?.username ?? 'Någon i teamet'
+  const avsandare = teamNamn(user.id, fran?.username)
   const titel = String(task.title ?? '')
 
   // 1. Klockan i appen
