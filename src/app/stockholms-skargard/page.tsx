@@ -43,7 +43,7 @@ const ITEMS: LandingItem[] = [
  title: 'Sandhamn',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se/images/pdf/distanstabeller.pdf, läst 2026-08-16): Stockholm–Sandhamn 31 nm. Egen ruttmotor mäter 33,7 nm — 31 är tabellvärdet längs utprickad led.
  description: 'KSSS:s hemmahamn och ytterskärgårdens kronjuvel. Ca 31 sjömil (57 km) från Stockholm, 5 till 8 timmars segling. Sandhamns Värdshus, flera gästhamnar och ett livligt sommarliv. Cinderella trafikerar linjen dagligen under säsong.',
- href: '/sandhamn',
+ href: '/o/sandhamn',
  meta: 'Yttre skärgården · 31 sjömil · Cinderella',
  },
  {
@@ -54,7 +54,7 @@ const ITEMS: LandingItem[] = [
  // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "Men från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året." (läst 2026-11-09)
  // KÄLLA: https://kund.printhuset-sthlm.se/wa/h21.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "21A ÅRSTA – UTÖ"; uppmätt i tabellen: Årsta brygga–Gruvbryggan (Utö) 35–75 min (läst 2026-11-09)
  description: 'Södra skärgårdens unika ö, en före detta järngruva med pittoresk by. Utö Värdshus, cykelleder och naturreservat. Nås året om med Waxholmsbolaget från Årsta brygga i Haninge, 35 till 75 min. Fantastisk höstdestination när trängseln försvunnit.',
- href: '/uto',
+ href: '/o/uto',
  meta: 'Södra skärgården · Via Årsta brygga · 35 till 75 min',
  },
  {
@@ -62,14 +62,14 @@ const ITEMS: LandingItem[] = [
  title: 'Vaxholm',
   // KÄLLA: src/lib/data/precomputed-routes.json (validated=true) stromkajen_to_vaxholm 20,3 km = 11,0 sjömil; går i öppet vatten (Lilla Värtan) och berörs inte av vattenmask-buggen i Skurusundet. Tidigare stod 20 sjömil — km lästa som sjömil.
  description: 'Skärgårdens infartsport: ungefär en timme från Strömkajen med Waxholmsbolaget, 50 min med buss 670, eller ca 11 sjömil med segelbåt. Vaxholms kastell (nuvarande byggnad 1833 till 1863; platsen befästes redan i början av 1500-talet och Gustav Vasas kraftigare fästning kom 1548), charmig trästad, gästhamn och restauranger. Perfekt för en dagsutflykt eller stopphav på väg ut.',
- href: '/vaxholm',
+ href: '/o/vaxholm',
  meta: 'Innerskärgården · ca 1 tim med båt',
  },
  {
  icon: '🌿',
  title: 'Grinda',
  description: 'STF-ö i inre mellanskärgården: enkel att nå, vacker att vara på. Waxholmsbolaget tar dig hit direkt från Stockholm. Välskyddat ankringsvatten, café och restaurang. Perfekt för nybörjare eller en avslappnad weekend.',
- href: '/grinda',
+ href: '/o/grinda',
  meta: 'Mellanskärgården · Nybörjarvänlig',
  },
  {
@@ -77,7 +77,7 @@ const ITEMS: LandingItem[] = [
  title: 'Möja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
  description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Drygt 30 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
- href: '/moja',
+ href: '/o/moja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
     // UPPMÄTT: precomputed-routes stromkajen_to_moja 58,7 km = 31,7 NM, validated (2026-08-23). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
     meta: 'Mellanskärgården · 30 sjömil',

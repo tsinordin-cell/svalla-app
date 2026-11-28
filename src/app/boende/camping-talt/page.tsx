@@ -165,7 +165,7 @@ export default function CampingPage() {
       }
       cta={{
         label: 'Planera en naturnära tur med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Vandring & natur',
         secondaryHref: '/vandring-och-natur',
       }}

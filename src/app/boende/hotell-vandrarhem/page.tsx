@@ -44,7 +44,7 @@ const ITEMS: LandingItem[] = [
     icon: '🗺',
     title: 'Kombinera boende med dagsplan',
     description: 'Boka övernattning och lägg sedan upp dagen kring aktiviteter, mat och utflykter. Thorkel hjälper dig sätta ihop helheten.',
-    href: '/thorkel',
+    href: '/guide',
   },
 ]
 
@@ -174,7 +174,7 @@ export default function HotellPage() {
       }
       cta={{
         label: 'Hitta en helgplan med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Alla öar',
         secondaryHref: '/resmal',
       }}

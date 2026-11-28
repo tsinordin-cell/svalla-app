@@ -366,7 +366,7 @@ export default function AIGuidePage() {
           Planera med Thorkel →
         </Link>
         <p style={{ marginTop: 14, fontSize: 13, color: 'rgba(255,255,255,0.45)' }}>
-          Eller läs mer om <Link href="/guider" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'underline' }}>våra guider</Link> och <Link href="/o" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'underline' }}>alla öar</Link>
+          Eller läs mer om <Link href="/guider" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'underline' }}>våra guider</Link> och <Link href="/oar" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'underline' }}>alla öar</Link>
         </p>
       </div>
     </div>

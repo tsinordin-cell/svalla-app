@@ -180,7 +180,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2011,
     "fotograf": "Sune Hamrin",
     "licens": "CC0",
-    "licensUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "kalla": "https://commons.wikimedia.org/wiki/File:Snickarg%C3%A5rden,_Norr%C3%B6ra.JPG"
   },
   "nattaro": {
@@ -210,7 +210,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2006,
     "fotograf": "Unsound at Swedish Wikipedia",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:Wikipedia_namdobote.jpg"
   },
   "svartso": {
@@ -470,7 +470,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2009,
     "fotograf": "Christopher Björk",
     "licens": "CC0",
-    "licensUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "kalla": "https://commons.wikimedia.org/wiki/File:Gr%C3%A4sk%C3%B6huset.jpg"
   },
   "storholmen": {
@@ -540,7 +540,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2005,
     "fotograf": "Gamborg",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:Vrango.JPG"
   },
   "donso": {
@@ -570,7 +570,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2004,
     "fotograf": "Alex Peterson",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:BirkaExcavation1.png"
   },
   "lilla-karlso": {
@@ -770,7 +770,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2007,
     "fotograf": "Ingmar Thoresson",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:Hamburgsund_sundet.jpg"
   },
   "karingon": {
@@ -780,7 +780,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2006,
     "fotograf": "Greverod (sv.wikipedia)",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:K%C3%A4ring%C3%B6n_01.jpg"
   },
   "orust": {
@@ -790,7 +790,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2006,
     "fotograf": "Västgöten (Harri Blomberg)",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:Hen%C3%A5n,_den_18_aug_2006,_bild_1.JPG"
   },
   "tjorn": {
@@ -830,7 +830,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2007,
     "fotograf": "9or Svensson",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:Vinga.jpg"
   },
   "hono": {
@@ -840,7 +840,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2006,
     "fotograf": "Tor Svensson",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%B6n%C3%B6_kyrka.jpg"
   },
   "gullholmen": {
@@ -1030,7 +1030,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2021,
     "fotograf": "Tulipasylvestris",
     "licens": "CC0",
-    "licensUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "kalla": "https://commons.wikimedia.org/wiki/File:Stend%C3%B6rrens_naturreservat_utsikt_%C3%B6ver_sk%C3%A4rg%C3%A5rden.jpg"
   },
   "granso": {
@@ -1080,7 +1080,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2006,
     "fotograf": "Gustavb",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:Ark%C3%B6sund.jpg"
   },
   "furon": {
@@ -1220,7 +1220,7 @@ export const OBILDER: Record<string, Obild> = {
     "ar": 2006,
     "fotograf": "Harri Blomberg",
     "licens": "CC BY-SA 3.0",
-    "licensUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "kalla": "https://commons.wikimedia.org/wiki/File:L%C3%A4ck%C3%B6_slott,_den_13_juli_2006,_bild_1.JPG"
   },
   "utklippan": {

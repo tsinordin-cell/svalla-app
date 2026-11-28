@@ -136,7 +136,7 @@ export default function VardshusRestaurangerPage() {
       }
       cta={{
         label: 'Planera din skärgårdstur med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Alla krogar & mat',
         secondaryHref: '/krogar-och-mat',
       }}

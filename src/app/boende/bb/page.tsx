@@ -44,7 +44,7 @@ const ITEMS: LandingItem[] = [
     icon: '🍽',
     title: 'Kombinera med restaurang och bad',
     description: 'Välj ett B&B nära en av skärgårdens krogar eller en bra badplats. Thorkel hjälper dig hitta kombinationen som passar.',
-    href: '/thorkel',
+    href: '/guide',
   },
 ]
 
@@ -159,7 +159,7 @@ export default function BBPage() {
       }
       cta={{
         label: 'Planera en lugn helg med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Alla resmål',
         secondaryHref: '/resmal',
       }}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { OG_STANDARD } from '@/lib/og-standard'
 import SidHuvud from '@/components/SidHuvud'
 import PublicFooter from '@/components/PublicFooter'
 
@@ -7,6 +8,12 @@ export const metadata: Metadata = {
   title: 'Integritetspolicy',
   description: 'Hur Svalla hanterar dina personuppgifter i enlighet med GDPR.',
   alternates: { canonical: 'https://svalla.se/integritetspolicy' },
+  openGraph: {
+    images: OG_STANDARD,
+    title: 'Integritetspolicy | Svalla',
+    description: 'Hur Svalla hanterar dina personuppgifter i enlighet med GDPR.',
+    url: 'https://svalla.se/integritetspolicy',
+  },
 }
 
 const h2: React.CSSProperties = { color: 'var(--txt)', fontSize: 18 }

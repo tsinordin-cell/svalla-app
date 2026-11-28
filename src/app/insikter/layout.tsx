@@ -7,6 +7,8 @@ import type { Metadata } from 'next'
  */
 export const metadata: Metadata = {
   title: 'Insikter',
+  // Intern sida. robots.txt stoppar bara crawling, inte indexering (granskningen 2026-11-27).
+  robots: { index: false, follow: false },
 }
 
 export default function InsikterLayout({ children }: { children: React.ReactNode }) {
