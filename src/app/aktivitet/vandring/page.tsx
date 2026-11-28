@@ -207,7 +207,7 @@ const STARTED_CARDS = [
     situation: 'Planera din perfekta vandring',
     name: 'Thorkel',
     desc: 'Berätta vad du vill. Thorkel sätter ihop hela dagen.',
-    slug: '/thorkel',
+    slug: '/guide',
   },
 ]
 
@@ -613,7 +613,7 @@ export default function VandringPage() {
               Berätta om du vill ta färjan eller har bil. Hur lång tid du har. Om du vill bada, äta lunch eller se solnedgången från en klippa. Thorkel sätter ihop ett förslag som passar just din dag.
             </p>
             <Link
-              href="/thorkel"
+              href="/guide"
               style={{
                 display: 'inline-block', padding: '12px 24px',
                 background: '#fff', color: '#1e5c82',
@@ -673,7 +673,7 @@ export default function VandringPage() {
                 { label: 'Kajakpaddling', href: '/aktivitet/kajak' },
                 { label: 'Segling', href: '/aktivitet/segling' },
                 { label: 'Dagsutflykter', href: '/upplevelser' },
-                { label: 'Planera med Thorkel', href: '/thorkel' },
+                { label: 'Planera med Thorkel', href: '/guide' },
               ].map(link => (
                 <Link
                   key={link.href}

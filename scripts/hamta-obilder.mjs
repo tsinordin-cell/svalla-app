@@ -69,6 +69,12 @@ const arFri = (licens) => !!licens && FRIA.some(r => r.test(licens.trim()))
  * author" ar samma ord dubblerat av mallen. Vi maste ange fotograf for att fa
  * publicera bilden, sa strangen ska vara lasbar for en manniska.
  */
+/** Commons ger ibland http://creativecommons.org, som svarar 500. https svarar 200 (granskningen 2026-11-27). */
+function stadaLicensUrl(url) {
+  if (!url) return null
+  return url.replace(/^http:\/\/creativecommons\.org\//, 'https://creativecommons.org/')
+}
+
 function stadaFotograf(ra) {
   if (!ra) return ''
   let n = ra.trim()
@@ -160,7 +166,7 @@ async function filinfo(filnamn) {
     bredd: ii.thumbwidth || ii.width,
     hojd: ii.thumbheight || ii.height,
     licens: rensa(em.LicenseShortName),
-    licensUrl: rensa(em.LicenseUrl) || null,
+    licensUrl: stadaLicensUrl(rensa(em.LicenseUrl)),
     fotograf: stadaFotograf(rensa(em.Artist)),
     ar: arArtal(em),
     beskrivningssida: ii.descriptionurl,
@@ -312,7 +318,7 @@ function sallaBort(urval) {
      * spårningsparametrar från våra sidor.
      */
     // Fotografen städas också i ett färdigt urval (--stada), inte bara vid hämtning (mallarnas runda 5).
-    kvar[slug] = { ...b, fotograf: stadaFotograf(b.fotograf), url: (b.url || '').split('?')[0] }
+    kvar[slug] = { ...b, fotograf: stadaFotograf(b.fotograf), licensUrl: stadaLicensUrl(b.licensUrl), url: (b.url || '').split('?')[0] }
   }
 
   const perUrl = {}

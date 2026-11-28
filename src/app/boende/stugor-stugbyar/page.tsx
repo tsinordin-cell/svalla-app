@@ -44,7 +44,7 @@ const ITEMS: LandingItem[] = [
     icon: '🗺',
     title: 'Planera en helg runt boendet',
     description: 'Låt boendet styra upplägget. Thorkel sätter ihop färjetider, aktiviteter och mat utifrån vilken ö du bor på.',
-    href: '/thorkel',
+    href: '/guide',
   },
 ]
 
@@ -163,7 +163,7 @@ export default function StugorPage() {
       }
       cta={{
         label: 'Planera din vistelse med Thorkel',
-        href: '/thorkel',
+        href: '/guide',
         secondaryLabel: 'Alla öar',
         secondaryHref: '/resmal',
       }}
