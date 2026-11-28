@@ -1,6 +1,6 @@
 /**
  * Admin password gate.
- * POST /api/admin/auth { password, csrfToken } → sätter HttpOnly-cookie 'svalla_admin' i 30 dagar.
+ * POST /api/admin/auth { password, csrfToken } → sätter HttpOnly-cookie 'svalla_admin' i 7 dagar.
  *   Cookievärdet är ett HMAC-SHA256-token (ej statisk sträng).
  *   csrfToken valideras mot 'csrf_admin'-cookie (double-submit CSRF-skydd).
  * DELETE /api/admin/auth → loggar ut (rensar cookien).
@@ -10,14 +10,15 @@
  */
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
-import { computeAdminToken } from '@/lib/adminToken'
+import { computeAdminToken, ADMIN_TOKEN_MAX_AGE_MS } from '@/lib/adminToken'
 import { checkRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD
 const COOKIE_NAME = 'svalla_admin'
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 30 // 30 dagar
+// Samma livslängd som servern godtar i verifyAdminToken (7 dagar).
+const COOKIE_MAX_AGE = ADMIN_TOKEN_MAX_AGE_MS / 1000
 
 /** Konstant-tids strängjämförelse för att undvika timing-attacker. */
 function safeEqual(a: string, b: string): boolean {
