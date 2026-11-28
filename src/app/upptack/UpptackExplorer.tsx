@@ -32,7 +32,7 @@ import { WeatherPill } from '@/components/MapCornerPills'
 import { STANDARD_VADERPUNKT } from '@/lib/weatherGrid'
 import { samladVaderpunkt } from '@/lib/samladVaderpunkt'
 import { track } from '@/lib/analytics-events'
-import { platsKategori, type PlatsKategori } from '@/lib/platskategori'
+import { platsKategori, platsKategorier, type PlatsKategori } from '@/lib/platskategori'
 import { pinHtml } from '@/lib/kartnal'
 
 // ── Types ────────────────────────────────────────────────────────────────
@@ -61,6 +61,8 @@ interface Bounds {
 // ── Kategori-mapper ──────────────────────────────────────────────────────
 // Platsens egen typ avgör först, se src/lib/platskategori.ts.
 const categorize = (p: Poi): Category => platsKategori(p)
+// Filtren: en krog med rum ska synas både under Boende och Krogar.
+const iValdaKat = (p: Poi, valda: Set<Category>): boolean => platsKategorier(p).some(k => valda.has(k))
 
 const CATEGORY_META: Record<Category, { label: string; color: string }> = {
   krog:       { label: 'Krogar',      color: '#c96e2a' },
@@ -414,7 +416,7 @@ export default function UpptackExplorer() {
         if (upptackRegion(p) !== selectedRegion) return false
       }
       // Multi-select: tomt set = visa allt; annars måste platsens kategori finnas i set
-      if (!isAllMode && !activeCats.has(categorize(p))) return false
+      if (!isAllMode && !iValdaKat(p, activeCats)) return false
       if (sokTraffar && !sokTraffar.has(p)) return false
       if (bounds) {
         if (
@@ -460,7 +462,7 @@ export default function UpptackExplorer() {
         ) continue
       }
       counts.all++
-      counts[categorize(p)]++
+      for (const k of platsKategorier(p)) counts[k]++
     }
     return counts
   }, [pois, selectedRegion, sokTraffar, bounds])
@@ -671,7 +673,7 @@ export default function UpptackExplorer() {
     // Markörer på kartan följer ENDAST kategori + sök (inte bounds), så att
     // nålar i intilliggande områden syns när man panorerar.
     const visiblePois = pois.filter(p => {
-      if (!isAllMode && !activeCats.has(categorize(p))) return false
+      if (!isAllMode && !iValdaKat(p, activeCats)) return false
       if (sokTraffar && !sokTraffar.has(p)) return false
       return true
     })
@@ -707,7 +709,7 @@ export default function UpptackExplorer() {
   // /upptack?q=Utö inte fastnar på startvyns väder.
   useEffect(() => {
     if (!sokTraffar) { if (vaderLasRef.current) setVaderLas(null); return }
-    const traffar = pois.filter(p => sokTraffar.has(p) && (isAllMode || activeCats.has(categorize(p))))
+    const traffar = pois.filter(p => sokTraffar.has(p) && (isAllMode || iValdaKat(p, activeCats)))
     const samlad = samladVaderpunkt(traffar)
     if (samlad) { setVaderLas(samlad); return }
     if (!vaderLasRef.current) setVaderLas(mapCenterRef.current)
@@ -719,7 +721,7 @@ export default function UpptackExplorer() {
       const map = mapRef.current
       if (!map) return
       // Samma träffar som listan och pinnarna (sokTraffar), inom valda kategorier.
-      const traffar = pois.filter(p => sokTraffar.has(p) && (isAllMode || activeCats.has(categorize(p))))
+      const traffar = pois.filter(p => sokTraffar.has(p) && (isAllMode || iValdaKat(p, activeCats)))
       if (traffar.length === 0) return
       // Mobil: listan ligger ovanpå kartans nedre del. Helskärmslistan döljer
       // kartan, så där zoomar vi inte (det görs när listan fälls ned igen).
