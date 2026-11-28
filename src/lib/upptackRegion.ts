@@ -18,7 +18,8 @@ export type UpptackRegion = 'stockholm' | 'goteborg' | 'bohuslan' | 'halland' | 
 // sortera platser i rätt flik, inte dra administrativa gränser.
 const RUTOR: Array<[UpptackRegion, number, number, number, number]> = [
   ['aland', 59.75, 60.75, 19.5, 21.2],
-  ['stockholm', 58.6, 60.35, 17.6, 19.5],
+  // Östra gränsen 19.6 så att Svenska Högarna (19.51) kommer med (2026-11-28).
+  ['stockholm', 58.6, 60.35, 17.6, 19.6],
   ['gotland', 56.85, 58.05, 17.9, 19.4],
   ['oland', 56.15, 57.4, 16.3, 17.2],
   ['goteborg', 57.4, 57.85, 11.4, 12.3],

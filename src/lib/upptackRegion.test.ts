@@ -20,4 +20,8 @@ describe('upptackRegion', () => {
     expect(upptackRegion({ latitude: null, longitude: null, archipelago_region: 'north' })).toBe('stockholm')
     expect(upptackRegion({ latitude: 56.16, longitude: 15.59, archipelago_region: 'blekinge' })).toBeNull()
   })
+  it('Svenska Högarna hör till Stockholm, Åland vinner norr om 59.75', () => {
+    expect(upptackRegion({ latitude: 59.4417, longitude: 19.5083 })).toBe('stockholm')
+    expect(upptackRegion({ latitude: 60.1, longitude: 19.55 })).toBe('aland')
+  })
 })
