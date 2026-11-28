@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { TRIPS, getTrip, type TripDifficulty } from '../trips-data'
 import Icon, { type IconName } from '@/components/Icon'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -19,12 +20,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!trip) return {}
   return {
     title: `${trip.title}`,
-    description: trip.tagline,
+    description: metaBeskrivning(trip.tagline),
     alternates: { canonical: `https://svalla.se/resetips/${slug}` },
     openGraph: {
       images: ogSida(`https://svalla.se/resetips/${slug}`),
       title: `${trip.title} | Svalla`,
-      description: trip.tagline,
+      description: metaBeskrivning(trip.tagline),
       url: `https://svalla.se/resetips/${slug}`,
     },
   }

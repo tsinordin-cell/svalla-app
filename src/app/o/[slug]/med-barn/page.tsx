@@ -12,6 +12,7 @@ import { stryksKlockslag } from '@/lib/klockslagStrykning'
 import { aktivitetensLage, grannoarIData, LAGESORD } from '@/lib/badLage'
 import { getIslandTransit } from '@/lib/transit-stops'
 import { ogO } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!island) notFound()
   return {
     title: `${island.name} med barn: bad, mat och resväg`,
-    description: `Bad, mat och resväg för dig som åker till ${island.name} med barn.`,
+    description: metaBeskrivning(`Bad, mat och resväg för dig som åker till ${island.name} med barn.`),
     keywords: [
       `${island.name.toLowerCase()} med barn`,
       `${island.name.toLowerCase()} barnfamilj`,
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       images: ogO(island.slug),
       title: `${island.name} med barn: bad, mat och resväg`,
-      description: `Bad, mat och resväg för dig som åker till ${island.name} med barn.`,
+      description: metaBeskrivning(`Bad, mat och resväg för dig som åker till ${island.name} med barn.`),
       url: `https://svalla.se/o/${slug}/med-barn`,
     },
     alternates: { canonical: `https://svalla.se/o/${slug}/med-barn` },

@@ -8,6 +8,7 @@ import { HIKES, REGIONS, type Hike } from '../hike-data'
 import { HIKE_DESCRIPTIONS } from '../hike-descriptions'
 import Icon, { type IconName } from '@/components/Icon'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const region = REGIONS.find(r => r.id === hike.region)
   return {
     title: `Vandra ${hike.name}: guide, led och tips`,
-    description: `${hike.tagline} ${hike.distanceKm > 0 ? `${hike.distanceKm} km, ` : ''}${hike.durationMin} till ${hike.durationMax} timmar. ${hike.transport}.`,
+    description: metaBeskrivning(`${hike.tagline} ${hike.distanceKm > 0 ? `${hike.distanceKm} km, ` : ''}${hike.durationMin} till ${hike.durationMax} timmar. ${hike.transport}.`),
     keywords: [
       `vandra ${hike.name.toLowerCase()}`,
       `vandring ${hike.name.toLowerCase()}`,
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       images: ogSida(`https://svalla.se/aktivitet/vandring/${hike.slug}`),
       title: `Vandra ${hike.name}`,
-      description: hike.tagline,
+      description: metaBeskrivning(hike.tagline),
       url: `https://svalla.se/aktivitet/vandring/${hike.slug}`,
     },
   }

@@ -11,6 +11,7 @@ import { OBILDER } from '@/app/o/obilder.generated'
 import { commonsThumb } from '@/lib/commonsBild'
 import Bildkallor from '@/components/Bildkallor'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ kategori: string }> }
 
@@ -25,13 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const count = islandsForCategory(kategori).length
   return {
     title: `${cat.title}, ${count} öar`,
-    description: cat.description,
+    description: metaBeskrivning(cat.description),
     keywords: cat.searchTerms,
     alternates: { canonical: `https://svalla.se/oar/${cat.slug}` },
     openGraph: {
       images: ogSida(`https://svalla.se/oar/${cat.slug}`),
       title: cat.title,
-      description: cat.hero,
+      description: metaBeskrivning(cat.hero),
       url: `https://svalla.se/oar/${cat.slug}`,
     },
   }

@@ -8,6 +8,7 @@ import { HYRBAT_SUBS } from '../hyrbat-data'
 import Icon from '@/components/Icon'
 import { emojiToIcon } from '@/lib/iconMap'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -21,12 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {}
   return {
     title: page.title,
-    description: page.metaDescription,
+    description: metaBeskrivning(page.metaDescription),
     alternates: { canonical: `https://svalla.se/hyra-bat/${slug}` },
     openGraph: {
       images: ogSida(`https://svalla.se/hyra-bat/${slug}`),
       title: page.title,
-      description: page.metaDescription,
+      description: metaBeskrivning(page.metaDescription),
       url: `https://svalla.se/hyra-bat/${slug}`,
       type: 'article',
     },

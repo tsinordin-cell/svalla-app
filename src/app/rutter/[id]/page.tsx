@@ -11,6 +11,7 @@ import Icon from '@/components/Icon'
 import BookmarkButton from '@/components/BookmarkButton'
 import type { Metadata } from 'next'
 import { emojiToIcon } from '@/lib/iconMap'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 // CACHEBAR (rester efter revisionen, 2026-10-07): sidan läser bara publik
 // data (tours och restaurants har publik läspolicy) och behöver inte veta vem
@@ -56,12 +57,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   ].filter(Boolean) as string[]
   return {
     title: data.title,
-    description: desc,
+    description: metaBeskrivning(desc),
     keywords,
     alternates: { canonical: `https://svalla.se/rutter/${id}` },
     openGraph: {
       title: `${data.title} | Svalla`,
-      description: desc,
+      description: metaBeskrivning(desc),
       url: `https://svalla.se/rutter/${id}`,
       type: 'website',
       locale: 'sv_SE',
@@ -71,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     twitter: {
       card: 'summary_large_image',
       title: `${data.title} | Svalla`,
-      description: desc,
+      description: metaBeskrivning(desc),
       images: [`https://svalla.se/api/og/rutt/${id}`],
     },
   }

@@ -22,6 +22,7 @@ import { formatForumDate } from '@/lib/forum'
 import Icon from '@/components/Icon'
 import { emojiToIcon } from '@/lib/iconMap'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const revalidate = 60
 
@@ -86,7 +87,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
 
  return {
  title: `${username}`,
- description: `Se ${username}s seglarturer på Svalla.`,
+ description: metaBeskrivning(`Se ${username}s seglarturer på Svalla.`),
  openGraph: { images: ogSida(`https://svalla.se/u/${encodeURIComponent(username)}`), title: `${username} på Svalla`, url: `https://svalla.se/u/${encodeURIComponent(username)}` },
  alternates: { canonical: `https://svalla.se/u/${encodeURIComponent(username)}` },
  // MEDVETET noindex (2026-08-01). Sidan hade index:true samtidigt som

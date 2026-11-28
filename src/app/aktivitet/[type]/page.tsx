@@ -9,6 +9,7 @@ import { ACTIVITY_LIST, getActivity, type ActivityType } from '../activity-data'
 import type { Island } from '../../o/island-data'
 import { ogSida } from '@/lib/og-standard'
 import { islandsForActivity } from '@/app/aktivitet/activity-islands'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ type: string }> }
 
@@ -25,13 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const islandCount = islandsForActivity(activity.slug).length
   return {
     title: `${activity.name} i skärgården, ${islandCount} öar att välja mellan`,
-    description: `Hitta de bästa öarna för ${activity.name.toLowerCase()} i Stockholms och Bohusläns skärgård. ${activity.description.split('.')[0]}.`,
+    description: metaBeskrivning(`Hitta de bästa öarna för ${activity.name.toLowerCase()} i Stockholms och Bohusläns skärgård. ${activity.description.split('.')[0]}.`),
     keywords: [`${activity.name.toLowerCase()} skärgården`, `${activity.name.toLowerCase()} stockholm`, `${activity.name.toLowerCase()} bohuslän`, 'skärgården'],
     alternates: { canonical: `https://svalla.se/aktivitet/${activity.slug}` },
     openGraph: {
       images: ogSida(`https://svalla.se/aktivitet/${activity.slug}`),
       title: `${activity.name} i skärgården`,
-      description: activity.hero,
+      description: metaBeskrivning(activity.hero),
       url: `https://svalla.se/aktivitet/${activity.slug}`,
     },
   }

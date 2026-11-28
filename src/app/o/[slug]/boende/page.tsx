@@ -12,6 +12,7 @@ import { ogO } from '@/lib/og-standard'
 import { BOENDETYPER, BOENDE_ETIKETT, arBoendetyp, boendeINamnet } from '@/lib/platstyper'
 import { klockslagsregler, arOrt } from '@/lib/mallRegler'
 import { stryksKlockslag } from '@/lib/klockslagStrykning'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!island) notFound()
   return {
     title: `Boende på ${island.name}`,
-    description: `Boende på ${island.name} som vi har uppgifter om.`,
+    description: metaBeskrivning(`Boende på ${island.name} som vi har uppgifter om.`),
     keywords: [
       `${island.name.toLowerCase()} hotell`,
       `${island.name.toLowerCase()} boende`,
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       images: ogO(island.slug),
       title: `Boende på ${island.name}`,
-      description: `Boende på ${island.name}.`,
+      description: metaBeskrivning(`Boende på ${island.name}.`),
       url: `https://svalla.se/o/${slug}/boende`,
     },
     alternates: { canonical: `https://svalla.se/o/${slug}/boende` },

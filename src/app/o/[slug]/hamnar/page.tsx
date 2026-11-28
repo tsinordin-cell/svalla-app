@@ -8,6 +8,7 @@ import Icon from '@/components/Icon'
 import IslandPlacesList from '@/components/IslandPlacesList'
 import { getIslandPlaces, utanDubbletter } from '@/lib/islandPlaces'
 import { ogO } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -71,12 +72,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = hamnrubriker(island, await hamnarIDatabasen(island))
   return {
     title: r.titel,
-    description: r.beskrivning,
+    description: metaBeskrivning(r.beskrivning),
     keywords: [`${island.name.toLowerCase()} gästhamn`, `${island.name.toLowerCase()} brygga`, `båt till ${island.name.toLowerCase()}`],
     openGraph: {
       images: ogO(island.slug),
       title: r.titel,
-      description: r.og,
+      description: metaBeskrivning(r.og),
       url: `https://svalla.se/o/${slug}/hamnar`,
     },
     alternates: { canonical: `https://svalla.se/o/${slug}/hamnar` },

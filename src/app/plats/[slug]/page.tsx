@@ -13,6 +13,7 @@ import { ALL_ISLANDS } from '@/app/o/island-data'
 import { OBILDER } from '@/app/o/obilder.generated'
 import { commonsThumb } from '@/lib/commonsBild'
 import { regionEtikett } from '@/lib/regionEtikett'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 const VISA_SASONG = false as boolean
 
@@ -121,10 +122,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  const desc = data.core_experience || (data.description?.slice(0, 155) ?? '')
  return {
  title: `${data.name}`,
- description: desc,
+ description: metaBeskrivning(desc),
  openGraph: {
  title: `${data.name} | Svalla`,
- description: desc,
+ description: metaBeskrivning(desc),
  // Samma bild som platssidan /upptack (gemensam mall, 2026-11-19); tidigare råbilden eller ingen.
  images: [{ url: `https://svalla.se/api/og/upptack/${encodeURIComponent(slug)}`, width: 1200, height: 630, alt: data.name }],
  },

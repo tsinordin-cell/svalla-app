@@ -2196,12 +2196,12 @@ export async function generateMetadata({
  if (!post) return { title: 'Artikel hittades inte' }
  return {
  title: post.title,
- description: post.excerpt,
+ description: metaBeskrivning(post.excerpt),
  keywords: post.tags,
  alternates: { canonical: `https://svalla.se/blogg/${slug}` },
  openGraph: {
  title: post.title,
- description: post.excerpt,
+ description: metaBeskrivning(post.excerpt),
  url: `https://svalla.se/blogg/${slug}`,
  type: 'article',
  locale: 'sv_SE',
@@ -2212,7 +2212,7 @@ export async function generateMetadata({
  twitter: {
  card: 'summary_large_image',
  title: post.title,
- description: post.excerpt,
+ description: metaBeskrivning(post.excerpt),
  images: [`https://svalla.se/api/og/blogg/${slug}`],
  },
  }
@@ -2379,6 +2379,7 @@ const REGION_LINKS: Record<string, { href: string; label: string }[]> = {
 
 import React from 'react'
 import { emojiToIcon } from '@/lib/iconMap'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export default async function BloggPostPage({
  params,

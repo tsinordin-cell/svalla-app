@@ -7,6 +7,7 @@ import Vidareklick from '@/components/Vidareklick'
 import HantverkarKort, { nasUtanBat } from '@/components/HantverkarKort'
 import Icon, { type IconName } from '@/components/Icon'
 import { ogO } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -66,11 +67,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `Hantverkare och service på ${n}: ${antal} företag`
       : `Hantverkare och service på ${n}`,
     // Yrkeslistan stod på alla ösidor, även utan poster (2026-11-02, mall-0234–0237).
-    description: antal > 0
+    description: metaBeskrivning(antal > 0
       ? `${fraga}${antal === 1 ? 'Ett företag som självt uppger att det arbetar' : `${antal} företag som själva uppger att de arbetar`} på ön. Varje uppgift med källa och läsdatum.`
       // Inte "inga kontrollerade uppgifter": ösidan kan ha belagd text om hantverk (Fjäderholmarnas hantverksateljéer),
       // och sidan listar bara företag som själva uppger att de arbetar på ön (Fjäderholmarnas Granskare; mallarnas runda 5).
-      : `Vi har inga företag registrerade som själva uppger att de arbetar på ${n}.`,
+      : `Vi har inga företag registrerade som själva uppger att de arbetar på ${n}.`),
     keywords: [
       `hantverkare ${n.toLowerCase()}`, `snickare ${n.toLowerCase()}`,
       `elektriker ${n.toLowerCase()}`, `båttaxi ${n.toLowerCase()}`,
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       images: ogO(island.slug),
       title: `Hantverkare och service på ${n}`,
-      description: antal > 0 ? `${antal} företag som själva uppger att de arbetar på ${n}.` : `Vi har inga företag registrerade som själva uppger att de arbetar på ${n}.`,
+      description: metaBeskrivning(antal > 0 ? `${antal} företag som själva uppger att de arbetar på ${n}.` : `Vi har inga företag registrerade som själva uppger att de arbetar på ${n}.`),
       url: `https://svalla.se/o/${slug}/hantverkare`,
     },
     alternates: { canonical: `https://svalla.se/o/${slug}/hantverkare` },

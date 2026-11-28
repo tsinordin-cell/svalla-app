@@ -2,10 +2,11 @@ import { serializeForScript } from '@/lib/serializeForScript'
 import type { Metadata } from 'next'
 import CategoryLanding, { type LandingItem } from '@/components/CategoryLanding'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const metadata: Metadata = {
   title: 'Cinderellabåten: Tidtabell, hållplatser & biljetter 2026',
-  description: 'Cinderellabåtarna går från Strandvägen i Stockholm till Sandhamn via Vaxholm, Grinda och Gällnö. Restider, hållplatser och säsong 2026, enligt operatören Strömma.',
+  description: metaBeskrivning('Cinderellabåtarna går från Strandvägen i Stockholm till Sandhamn via Vaxholm, Grinda och Gällnö. Restider, hållplatser och säsong 2026, enligt operatören Strömma.'),
   keywords: [
     'cinderella båten',
     'cinderellabåten',

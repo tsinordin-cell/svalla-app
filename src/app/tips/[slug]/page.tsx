@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getArticleBySlug, listPublishedArticles, renderMarkdown } from '@/lib/articles'
 import EmailSignup from '@/components/EmailSignup'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 export const revalidate = 300
 
@@ -33,13 +34,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogUrl = `https://svalla.se/api/og/tips/${a.slug}`
   return {
     title: a.title,
-    description: a.excerpt || 'Redaktionellt innehåll från Svalla.',
+    description: metaBeskrivning(a.excerpt || 'Redaktionellt innehåll från Svalla.'),
     // Tredje gången auto-verktyget stryker denna (07-24, 07-29). Se
     // CLAUDE.md punkt 1 innan den tas bort igen.
     alternates: { canonical: `https://svalla.se/tips/${a.slug}` },
     openGraph: {
       title: a.title,
-      description: a.excerpt || '',
+      description: metaBeskrivning(a.excerpt || ''),
       url: `https://svalla.se/tips/${a.slug}`,
       images: [{ url: ogUrl, width: 1200, height: 630 }],
       type: 'article',
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: a.title,
-      description: a.excerpt || '',
+      description: metaBeskrivning(a.excerpt || ''),
       images: [ogUrl],
     },
   }

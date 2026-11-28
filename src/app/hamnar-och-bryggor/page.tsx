@@ -5,6 +5,7 @@ import { byggOmraden, bildFor } from '@/lib/omraden'
 import Link from 'next/link'
 import CategoryLanding, { type LandingItem } from '@/components/CategoryLanding'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 /*
  * Omskriven 2026-09-20 efter besökargenomgången "seglare med egen båt, naturhamn i
@@ -21,7 +22,7 @@ import { ogSida } from '@/lib/og-standard'
 
 export const metadata: Metadata = {
   title: 'Svenska gästhamnar och naturhamnar: Hamnar & bryggor',
-  description: 'Gästhamnar och naturhamnar i Sverige: vad allemansrätten säger om att ankra och låna brygga, hur VHF-kanal 16 och kustradion fungerar, och fem gästhamnar vi kan stå för: Sandhamn, Marstrand, Smögen, Visby och Karlskrona.',
+  description: metaBeskrivning('Gästhamnar och naturhamnar i Sverige: vad allemansrätten säger om att ankra och låna brygga, hur VHF-kanal 16 och kustradion fungerar, och fem gästhamnar vi kan stå för: Sandhamn, Marstrand, Smögen, Visby och Karlskrona.'),
   keywords: [
     'gästhamnar sverige',
     'naturhamnar sverige',

@@ -20,6 +20,7 @@ import Icon from '@/components/Icon'
 import { emojiToIcon } from '@/lib/iconMap'
 import EmailSignup from '@/components/EmailSignup'
 import { ogSida } from '@/lib/og-standard'
+import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!season) return {}
   return {
     title: `Skärgården på ${season.name.toLowerCase()}en, guide & tips ${season.monthsLabel}`,
-    description: `${season.tagline} Vad förändras, vad ska du tänka på och vilka öar är öppna under ${season.monthsLabel}?`,
+    description: metaBeskrivning(`${season.tagline} Vad förändras, vad ska du tänka på och vilka öar är öppna under ${season.monthsLabel}?`),
     keywords: [
       `skärgården ${season.name.toLowerCase()}`,
       `skärgård ${season.name.toLowerCase()}`,
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       images: ogSida(`https://svalla.se/sasong/${slug}`),
       title: `Skärgården på ${season.name.toLowerCase()}en`,
-      description: season.tagline,
+      description: metaBeskrivning(season.tagline),
       url: `https://svalla.se/sasong/${slug}`,
       type: 'article',
     },
