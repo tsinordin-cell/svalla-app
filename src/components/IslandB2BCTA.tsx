@@ -41,6 +41,7 @@ export default function IslandB2BCTA({ islandName, islandSlug: _islandSlug }: Pr
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
+        marginBottom: 14, // luft till rubriken när ikonen hamnar ovanför texten (Max 2026-11-28)
       }}>
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20 }}>
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
