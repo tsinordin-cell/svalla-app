@@ -45,6 +45,8 @@ Möja är ön dit man åker för att äta räkor på en klippa med utsikt mot in
 [Öppna din profil](https://svalla.se/min-skargard)
 :::
 
+Hittade du det här brevet i skräpposten? Flytta det till inkorgen och lägg till info@svalla.se i dina kontakter, så hittar nästa brev rätt.
+
 :::signatur
 Glad sommar. Vi syns på vattnet.
 — Team Svalla
