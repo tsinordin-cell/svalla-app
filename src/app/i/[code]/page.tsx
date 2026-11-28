@@ -2,13 +2,11 @@
  * Landning för inbjudningslänk /i/[code]
  * - Validerar koden
  * - Visar inbjudaren (om möjligt) och CTA till signup/login
- * - Sparar koden i cookie så den kan lösas in efter auth
  *
  * Server-komponent: läser koden + visar statiskt innehåll.
  */
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import Link from 'next/link'
-import { cookies } from 'next/headers'
 import type { Metadata } from 'next'
 import InviteRedeemClient from './InviteRedeemClient'
 import Icon from '@/components/Icon'
@@ -33,13 +31,9 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
  const upper = code.toUpperCase()
  const supabase = await createServerSupabaseClient()
 
- // Spara koden i cookie så den kan lösas in efter signup
- const cookieStore = await cookies()
- cookieStore.set('svalla_invite', upper, {
- maxAge: 60 * 60 * 24 * 30, // 30 dagar
- path: '/',
- sameSite: 'lax',
- })
+ // Koden följer med i länkarna nedan (?invite=). Den sparades tidigare även i en
+ // kaka här, men Next tillåter inte att sidkomponenter sätter kakor och kakan
+ // lästes aldrig någonstans (Sentry SVALLA-APP-9).
 
  // Hämta publik info om koden
  const { data: inv } = await supabase
