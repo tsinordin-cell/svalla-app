@@ -246,7 +246,7 @@ export default function StartKarta() {
     <div className="skn" ref={rot}>
       <style>{SKN_CSS}</style>
       <div className="skn-ram">
-        <div ref={kartDiv} className="skn-karta" aria-label="Karta över skärgården med öar, krogar, hamnar och boenden" />
+        <div ref={kartDiv} className="skn-karta" role="region" aria-label="Karta över skärgården med öar, krogar, hamnar och boenden" />
 
         <div className="skn-panel">
           <div className="skn-tagg">Svalla-kartan</div>

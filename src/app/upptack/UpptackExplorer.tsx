@@ -361,9 +361,7 @@ export default function UpptackExplorer() {
     // Hämtningen startades redan i UpptackLoader (se platsdata.ts).
     tagPlatssvar()
       .then(svar => {
-        if (svar.status === 401) {
-          throw new Error('Logga in för att se Upptäck-kartan')
-        }
+        // API:t är öppet för alla, så 401-grenen ("Logga in för att se") är borta.
         if (!svar.ok) throw new Error(`HTTP ${svar.status}`)
         return svar.data as Poi[]
       })
@@ -388,7 +386,11 @@ export default function UpptackExplorer() {
       })
       .catch(err => {
         if (cancelled) return
-        setError(err.message ?? 'Kunde inte ladda platser')
+        // Vänligt meddelande i stället för "HTTP 500". Listan öppnas till
+        // halvskärm på mobil så att meddelandet syns och inte bara en tom karta.
+        console.warn('[upptack] platser kunde inte hämtas', err)
+        setError('Vi kunde inte hämta platserna just nu.')
+        setSheetState(prev => (prev === 'min' ? 'half' : prev))
         setLoading(false)
       })
     return () => { cancelled = true }
@@ -1006,7 +1008,9 @@ export default function UpptackExplorer() {
           </button>
 
           <div className="upx-list-meta">
-            <span className="upx-list-count">{filteredPois.length} platser i denna vy</span>
+            <span className="upx-list-count">
+              {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : `${filteredPois.length} platser i denna vy`}
+            </span>
             <button
               type="button"
               className="upx-list-toggle"
@@ -1031,9 +1035,9 @@ export default function UpptackExplorer() {
           {error && (
             <div className="upx-empty">
               <p>{error}</p>
-              {error.includes('Logga in') && (
-                <Link href="/logga-in?returnTo=/upptack" className="upx-empty-cta">Logga in</Link>
-              )}
+              <button type="button" className="upx-empty-cta" onClick={() => window.location.reload()}>
+                Försök igen
+              </button>
             </div>
           )}
 
@@ -1543,6 +1547,9 @@ export default function UpptackExplorer() {
           font-weight: 600;
           font-size: 14px;
           text-decoration: none;
+          border: none;
+          cursor: pointer;
+          font-family: inherit;
         }
 
         .upx-map-wrap {
