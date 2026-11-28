@@ -16,6 +16,7 @@ const s = vi.hoisted(() => ({
   tillaten: true,
   prenumeration: null as null | { stripe_subscription_id: string; stripe_customer_id: string; status: string },
   stripeFel: false,
+  authFel: false,
   meddelanden: [] as { conversation_id: string; attachment_url: string }[],
   samtal: [] as { conversation_id: string }[],
   filer: {} as Record<string, { name: string }[]>,
@@ -30,7 +31,7 @@ vi.mock('@/lib/kontoBekraftelse', async (orig) => ({
 }))
 vi.mock('@/lib/kontoRadering', () => ({
   stadaPersonuppgifter: async (_db: unknown, id: string, epost: string | null) => { s.logg.push(`stada:${id}:${epost}`) },
-  rapporteraRaderingsfel: () => {},
+  rapporteraRaderingsfel: (steg: string) => { s.logg.push(`rapport:${steg}`) },
 }))
 vi.mock('@/lib/dmBilderRensning', () => ({
   taBortDmBilder: async (_db: unknown, sokvagar: string[]) => { s.logg.push(`dmbilder:${sokvagar.join(',')}`); return sokvagar.length },
@@ -107,7 +108,7 @@ vi.mock('@/lib/supabase-admin', () => ({
         remove: async (sokvagar: string[]) => { s.logg.push(`remove:${hink}:${sokvagar.join(',')}`); return { error: null } },
       }),
     },
-    auth: { admin: { deleteUser: async (id: string) => { s.logg.push(`deleteUser:${id}`); return { error: null } } } },
+    auth: { admin: { deleteUser: async (id: string) => { s.logg.push(`deleteUser:${id}`); return { error: s.authFel ? { message: 'auth nere' } : null } } } },
   }),
 }))
 
@@ -149,6 +150,7 @@ beforeEach(() => {
   s.tillaten = true
   s.prenumeration = null
   s.stripeFel = false
+  s.authFel = false
   s.meddelanden = []
   s.samtal = []
   s.filer = {}
@@ -253,6 +255,15 @@ describe('/api/account/delete: allt tas bort', () => {
     expect((await post({ confirm: 'RADERA' })).status).toBe(200)
     expect(s.logg).toContain('stripe-cancel:sub_9')
     expect(s.logg).toContain(`deleteUser:${ID}`)
+  })
+
+  it('svarar med fel om inloggningen inte gick att ta bort, och loggar ingen radering', async () => {
+    s.authFel = true
+    const res = await post({ confirm: 'RADERA' })
+    expect(res.status).toBe(500)
+    expect((await res.json()).error).toBeTruthy()
+    expect(s.logg).toContain('rapport:auth')
+    expect(s.anrop.some(a => a.tabell === 'account_deletions')).toBe(false)
   })
 
   it('säger inte upp en redan avslutad prenumeration', async () => {

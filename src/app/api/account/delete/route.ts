@@ -310,8 +310,16 @@ export async function POST(req: NextRequest) {
   const { error: authDelErr } = await s.auth.admin.deleteUser(userId)
   if (authDelErr) {
     logger.error('account-delete', 'auth deleteUser failed', { e: authDelErr.message, userId })
-    // Detta är ett kritiskt fel — datat är raderat men auth-row finns kvar.
-    // Returnera ändå ok (data är borta) men logga för manuell cleanup.
+    // revision 2026-11-28 (granskningskort f946efef): datat är raderat men
+    // inloggningen finns kvar. Förut svarade rutten ok ändå, så användaren
+    // fick "kontot raderat" och kunde sedan logga in på ett tomt konto.
+    // Nu svarar rutten med fel och behåller sessionen, så att ett nytt
+    // försök kan ta bort inloggningen. Felet går även till Sentry.
+    rapporteraRaderingsfel('auth', authDelErr, userId)
+    return NextResponse.json(
+      { error: 'Din data är borttagen, men kontot kunde inte tas bort helt. Försök igen om en stund.' },
+      { status: 500 },
+    )
   }
 
   // ─── Steg 6: GDPR-audit log (ingen PII — bara hash + tidstämpel) ──────

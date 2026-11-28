@@ -7,6 +7,8 @@ import {
   InvalidCoordError,
   checkCoord,
   parseCoordString,
+  kontrolleraSvallaKoordinat,
+  SVALLA_OMRADE,
 } from './coordValidation'
 
 // Known valid archipelago coordinates
@@ -186,5 +188,43 @@ describe('parseCoordString', () => {
       expect(parseCoordString('not coordinates')).toBeNull()
       expect(parseCoordString('abc, def')).toBeNull()
     })
+  })
+})
+
+// ── kontrolleraSvallaKoordinat (2026-11-28) ──────────────────────────────────
+
+describe('kontrolleraSvallaKoordinat', () => {
+  it('godtar platser i hela Svallas område, inte bara Stockholm', () => {
+    expect(kontrolleraSvallaKoordinat(STOCKHOLM.lat, STOCKHOLM.lng).ok).toBe(true)
+    expect(kontrolleraSvallaKoordinat(57.7, 11.9).ok).toBe(true)    // Göteborg
+    expect(kontrolleraSvallaKoordinat(55.6, 13.0).ok).toBe(true)    // Malmö
+    expect(kontrolleraSvallaKoordinat(62.9, 18.4).ok).toBe(true)    // Höga kusten
+    // Ytterpunkterna i restaurants 2026-11-28
+    expect(kontrolleraSvallaKoordinat(55.75667, 11.008749).ok).toBe(true)
+    expect(kontrolleraSvallaKoordinat(60.4322226, 21.0499979).ok).toBe(true)
+  })
+
+  it('godtar rutans kanter', () => {
+    expect(kontrolleraSvallaKoordinat(SVALLA_OMRADE.minLat, SVALLA_OMRADE.minLng).ok).toBe(true)
+    expect(kontrolleraSvallaKoordinat(SVALLA_OMRADE.maxLat, SVALLA_OMRADE.maxLng).ok).toBe(true)
+  })
+
+  it('säger till när latitud och longitud är omkastade', () => {
+    const r = kontrolleraSvallaKoordinat(STOCKHOLM.lng, STOCKHOLM.lat)
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.reason).toContain('omkastade')
+  })
+
+  it('avvisar Null Island, NaN, oändligt och text', () => {
+    expect(kontrolleraSvallaKoordinat(0, 0).ok).toBe(false)
+    expect(kontrolleraSvallaKoordinat(NaN, 18).ok).toBe(false)
+    expect(kontrolleraSvallaKoordinat(59, Infinity).ok).toBe(false)
+    expect(kontrolleraSvallaKoordinat('59', '18').ok).toBe(false)
+  })
+
+  it('avvisar punkter långt bort och ett tappat decimaltecken', () => {
+    expect(kontrolleraSvallaKoordinat(PARIS.lat, PARIS.lng).ok).toBe(false)
+    expect(kontrolleraSvallaKoordinat(-59.33, 18.07).ok).toBe(false)
+    expect(kontrolleraSvallaKoordinat(593.3, 18.07).ok).toBe(false)
   })
 })
