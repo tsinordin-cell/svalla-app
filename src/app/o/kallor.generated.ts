@@ -2305,6 +2305,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/dokument-kultur/dokument-riksintressen-i-norrtalje-kommun/arholma.pdf",
+      "org": "norrtalje.se",
+      "vad": "s. 16: \"Arholma var en av de byar som drabbades av ryssarnas framfart. Här brändes troligtvis flertalet byggnader, den nybyggda båken samt all gröda. Djuren stals eller slaktades av ryssarna och befolkningen flydde. Återuppbyggnaden av gårdarna tog flera år.\"",
+      "last": "2026-11-29",
+      "myndighet": true
+    },
+    {
       "url": "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/fastningar/arholma-nord",
       "org": "sfv.se",
       "vad": "anläggningen stod färdig 1968; bergrum \"i fyra nivåer\" med \"stridsledningscentral, kraftaggregatsrum, verkstäder, logement, kök med kantin, sjukvårdrum och operationssal\"; ca 110 man; 10,5 cm kustartilleripjäs; sista kanonskottet 1992; statligt byggnadsminne våren 2007; SFV tog över förvaltningen 2008",
@@ -2563,6 +2570,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "ornoskargardshotell.se",
       "vad": "ljusa och ombonade dubbelrum samt flera välplanerade lägenheter / I alla rums/lägenhetspriser ingår frukostbuffé varje dag året om. / precis vid vattenbrynet / Vi har öppet varje dag året runt . Adress Brunnsviken, 130 55 Ornö.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://ornoskargardshotell.se/mat-dryck",
+      "org": "ornoskargardshotell.se",
+      "vad": "Hon byggde ett familjehotell med restaurangverksamhet på platsen där sågverket en gång stod., Under lågsäsong så stänger vår egen restaurang, Restaurang Sågverket.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -3193,7 +3207,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.svenskaturistforeningen.se/boende/stf-gallno-vandrarhem/",
       "org": "svenskaturistforeningen.se",
       "vad": "Skärgårdsbåten lägger till vid Gällnö brygga. Därifrån slingrar en grusväg mot Gällnöby. Vandrarhemmet ligger ca 1,2 km från bryggan. Vid bryggan finns ett par dragkärror att låna för bagaget., Väl framme vid ångbåtsbryggan på Gällnö väntar en 15 minuters vacker promenad till Gällnö By",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -4074,8 +4088,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://ytterbygruva.se/",
       "org": "ytterbygruva.se",
-      "vad": "Lördag 5 september …, Observera att visningar kan bli fullbokade och att visningarna inte inkluderar underjordsanläggningen.",
-      "last": "2026-09-27",
+      "vad": "Sunday 28th of june …, Lördag 11 juli …, Söndag 16 augusti … (föranmälan krävs), Lördag 5 september …, Datum och tider för de publika visningarna sommaren 2027 släpps under våren.",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -6154,8 +6168,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://sjobodentoro.se/oppettider/",
       "org": "sjobodentoro.se",
-      "vad": "Efter den 16 August har vi öppet på helgerna; Lördag den 12 September …",
-      "last": "2026-09-27",
+      "vad": "Nu har vi stängt för säsongen., Vi öppnar två helger i December, 5-6 samt 12 och 13 December för vårt klassiska julbord.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13060,7 +13074,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser",
       "org": "Orust kommun",
       "vad": "nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken; simskola sommartid vid Småholmarna och flera badplatser som sköts av föreningar med kommunalt stöd",
-      "last": "2026-09-16",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -13095,7 +13109,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "http://www.bryggvingen.se",
       "org": "bryggvingen.se",
       "vad": "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang och fiskaffär., Kom med båt eller ta färjan som går dagligen.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13108,8 +13122,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.hallberg-rassy.com/sv/nyheter/oeppet-varv",
       "org": "Hallberg-Rassy",
-      "vad": "Öppet Varv i Ellös på Orust kommer 2026 att gå den 21-23 augusti.",
-      "last": "2026-09-27",
+      "vad": "Öppet Varv i Ellös på Orust kommer 2027 att gå den 27-29 augusti.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13124,6 +13138,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "kobbaroskar.com",
       "vad": "Vi hyr ut charmiga stugor på Orust & Tjörn",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://kobbaroskar.com/om-oss/",
+      "org": "kobbaroskar.com",
+      "vad": "Kobbar & Skär är en lokal stugförmedling på Orust & Tjörn med lång erfarenhet och stort hjärta., Ljungdalsgatan 4, 426 69 Västra Frölunda",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13201,6 +13222,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "vastsverige.com",
       "vad": "restaurang och fiskaffär på Lyr, Orust",
       "last": "2026-09-16",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.wards.se/en/",
+      "org": "wards.se",
+      "vad": "Closed for the season.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -14037,8 +14065,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.saltosill.se/fragor-svar/",
       "org": "saltosill.se",
-      "vad": "Kopplade, Nära sin ägare, Under uppsikt — hundrum kan förbokas, hundar tillåtna i restaurangens övre del men inte inomhus under julbord, påsk- och midsommarbuffé; hundar kan läggas längs uteserveringen",
-      "last": "2026-09-27",
+      "vad": "Du kan boka särskilda hundrum i utvalda standardrum (med eller utan havsutsikt) samt i vår lägenhet ”Lilla Salt”., Hundar är varmt välkomna i den övre delen av restaurangen., Assistanshundar är självklart alltid välkomna – även vid dessa serveringar.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {

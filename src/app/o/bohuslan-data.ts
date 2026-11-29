@@ -1137,8 +1137,10 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
       'Käringön, Mollösund, Gullholmen och Härmanö är enligt Orust kommun exempel på platser som ligger inom riksintresse för kulturmiljövården. De flesta byggnaderna i dessa områden är q-märkta och detaljplanen innehåller strikta regler för hur byggnationer får utföras. Generella varsamhetskrav och förvanskningsförbud enligt plan- och bygglagen gäller även utanför de orter där byggnaderna är skyddsmärkta.',
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Färja Tuvesvik–Gullholmen–Käringön — Västtrafiks personfärja linje 381 till Gullholmen, Härmanö och Käringön — https://www.vastsverige.com/orust/produkter/farja-tuvesvik-gullholmen-karingon/ (läst 2026-09-16)
       'Från Tuvesvik går Västtrafiks personfärja linje 381 ut till Gullholmen, Härmanö och Käringön.',
+      // Rättad 2026-11-29 (f105-orust-012): simskolan hålls på föreningarnas badplatser, inte på Småholmarna.
+      // KÄLLA: https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser — "Förutom Småholmarnas badplats i Henån finns det flera badplatser som sköts av föreningar med kommunalt stöd.", "På dessa badplatser anordnas simskola sommartid." (läst 2026-11-29)
       // KÄLLA: Orust kommun, Badplatser — nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken; simskola sommartid vid Småholmarna och flera badplatser som sköts av föreningar med kommunalt stöd — https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser (läst 2026-09-16)
-      'Orust kommun har nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken. Småholmarna sköts av kommunen och har simskola sommartid; de övriga drivs av föreningar med kommunalt stöd.',
+      'Orust kommun har nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken. Förutom Småholmarna i Henån sköts flera av badplatserna av föreningar med kommunalt stöd, och på dem anordnas simskola sommartid.',
     ],
     facts: {
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Mollösund — cirka 80 minuter med bil från Göteborg — https://www.vastsverige.com/en/orust/products/mollosund/ (läst 2026-09-16)
@@ -1160,8 +1162,10 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
       { icon: '⛵', name: 'Varven i Ellös', desc: 'Hallberg-Rassy har byggt båtar på Orust sedan 1943, sedan mitten av 1960-talet i Ellös, och levererat omkring 9 800 båtar.' },
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Mollösund — utsiktsplatsen Klockeberget med träskulpturen av fiskarkvinnan med barn — https://www.vastsverige.com/en/orust/products/mollosund/ (läst 2026-09-16)
       { icon: '🥾', name: 'Mollösunds klippvandring', desc: 'Klockeberget i Mollösund, utsiktsplats med träskulpturen av fiskarkvinnan med barn.' },
-      // KÄLLA: Orust kommun, Badplatser — nio badplatser, simskola sommartid vid Småholmarna i Henån, Kattevik i Mollösund — https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser (läst 2026-09-16)
-      { icon: '🏊', name: 'Badplatser', desc: 'Nio badplatser i kommunen, bland dem Småholmarna i Henån med simskola sommartid och Kattevik i Mollösund.' },
+      // Rättad 2026-11-29 (f105-orust-019).
+      // KÄLLA: https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser — "Förutom Småholmarnas badplats i Henån finns det flera badplatser som sköts av föreningar med kommunalt stöd.", "På dessa badplatser anordnas simskola sommartid." (läst 2026-11-29)
+      // KÄLLA: Orust kommun, Badplatser — nio badplatser, Kattevik i Mollösund — https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser (läst 2026-09-16)
+      { icon: '🏊', name: 'Badplatser', desc: 'Nio badplatser i kommunen, bland dem Småholmarna i Henån och Kattevik i Mollösund. Simskola anordnas sommartid på de badplatser som sköts av föreningar med kommunalt stöd.' },
     ],
     accommodation: [
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Prästgårdens Pensionat — Kyrkvägen 1, 47470 Mollösund, i en byggnad från 1893 — https://www.vastsverige.com/en/orust/products/prastgardens-pensionat/ (läst 2026-09-16)
@@ -1169,7 +1173,9 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
       { name: 'Prästgårdens Pensionat', type: 'Pensionat', desc: 'Pensionat i Mollösund, Kyrkvägen 1, i en byggnad från 1893.' },
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Kobbar & Skär — stugförmedlare för Orust och Tjörn, Tyfta 560, 473 98 Henån — https://www.vastsverige.com/orust/produkter/kobbar-skar/ (läst 2026-09-16)
       // KÄLLA: https://kobbaroskar.com/ — "Vi hyr ut charmiga stugor på Orust & Tjörn" (läst 2026-09-27)
-      { name: 'Kobbar & Skär', type: 'Stugförmedling', desc: 'Stugförmedling för Orust och Tjörn, med kontor i Henån.' },
+      // Rättad 2026-11-29 (f105-orust-021): förmedlingens egen sajt anger adress i Västra Frölunda, inget kontor i Henån.
+      // KÄLLA: https://kobbaroskar.com/om-oss/ — "Kobbar & Skär är en lokal stugförmedling på Orust & Tjörn med lång erfarenhet och stort hjärta.", "Ljungdalsgatan 4, 426 69 Västra Frölunda" (läst 2026-11-29)
+      { name: 'Kobbar & Skär', type: 'Stugförmedling', desc: 'Lokal stugförmedling som hyr ut semesterstugor på Orust och Tjörn. Företaget har sin adress i Västra Frölunda.' },
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Slussens Pensionat — Slussen 415, 47392 Henån, pensionat med restaurang och konferens — https://www.vastsverige.com/en/orust/products/slussens-pensionat/ (läst 2026-09-16)
       // KÄLLA: https://www.slussenspensionat.se/ — "På norra Orust, i innerskärgården, ligger en plats", "Sedan 1987 har det här lilla stället funnits här" (läst 2026-09-27)
       { name: 'Slussens Pensionat', type: 'Pensionat', desc: 'Pensionat med restaurang och musikscen i innerskärgården på norra Orust, i Slussen utanför Henån, sedan 1987.' },
@@ -1192,11 +1198,13 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     ],
     restaurants: [
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Wärds Mollösund — hotell och restaurang med cocktailbar, Kyrkvägen 9, 474 70 Mollösund — https://www.vastsverige.com/orust/produkter/wards-i-mollosund/ (läst 2026-09-16)
+      // KÄLLA: https://www.wards.se/en/ — "Closed for the season." (läst 2026-11-29)
       // KÄLLA: https://wards.se/ — "Sedan 1860 har Mollösunds Wärdshus stått stolt i en av Sveriges äldsta fiskebyar.", "Vi öppnar ibland ad hoc — hör gärna av dig, så berättar vi mer.", "För bordsbokning ring" (läst 2026-09-27)
-      { name: 'Mollösunds Wärdshus (Wärds)', type: 'Värdshus', desc: 'Värdshus sedan 1860 i Mollösund, Kyrkvägen 9, några meter från hamnen. Öppnar ibland ad hoc, kontakta värdshuset och boka bord i förväg.' },
+      { name: 'Mollösunds Wärdshus (Wärds)', type: 'Värdshus', desc: 'Värdshus sedan 1860 i Mollösund, Kyrkvägen 9, några meter från hamnen. Öppnar ibland ad hoc, kontakta värdshuset och boka bord i förväg. I slutet av november 2026 anger värdshuset att det har stängt för säsongen.' },
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Bryggvingen Restaurang & Fiskaffär — restaurang och fiskaffär på Lyr, Orust — https://www.vastsverige.com/en/orust/products/restaurang-cafe-bryggvingen/ (läst 2026-09-16)
+      // KÄLLA: http://www.bryggvingen.se — "Öppet Mars – December", "Julbord serveras v. 48 – v.51", "Fiskaffären har stängt för säsongen och öppnar återigen till påsk 2027." (läst 2026-11-29)
       // KÄLLA: http://www.bryggvingen.se — "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang och fiskaffär.", "Kom med båt eller ta färjan som går dagligen." (läst 2026-09-27)
-      { name: 'Bryggvingen Restaurang & Fiskaffär', type: 'Restaurang', desc: 'Fisk- och skaldjursrestaurang och fiskaffär på ön Lyr vid sydvästra Orust. Dit kommer man med egen båt eller med färjan, som går dagligen.' },
+      { name: 'Bryggvingen Restaurang & Fiskaffär', type: 'Restaurang', desc: 'Fisk- och skaldjursrestaurang och fiskaffär på ön Lyr vid sydvästra Orust. Dit kommer man med egen båt eller med färjan, som går dagligen. Säsongen 2026 har restaurangen öppet mars till december, och just nu serveras julbord veckorna 48 till 51. Fiskaffären har stängt för säsongen och öppnar igen till påsk 2027.' },
     ],
     // KÄLLA: Orust kommun, Kulturhistoriska byggnader och kulturmiljöer — Käringön, Mollösund, Gullholmen och Härmanö är riksintressen — https://www.orust.se/bygga-bo-och-miljo/bygga-nytt-andra-eller-riva/kulturhistoriska-byggnader-kulturmiljoer (läst 2026-09-16)
     // KÄLLA: Turistrådet Västsverige (vastsverige.com), Färja Tuvesvik–Gullholmen–Käringön — personfärjan går till Gullholmen, Härmanö och Käringön — https://www.vastsverige.com/orust/produkter/farja-tuvesvik-gullholmen-karingon/ (läst 2026-09-16)
@@ -1213,8 +1221,9 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
       best: 'Juni eller September',
       // KÄLLA: https://www.orust.se/kommun-och-politik/kommunfakta — "Sommartid när de flesta fritidshusen är bebodda och campingplatser, gästhamnar, hotell och vandrarhemmet mera är fyllda av besökare, kanske antalet människor i kommunen närmar sig 40 000 personer." (läst 2026-09-27)
       // KÄLLA: https://www.orust.se/uppleva-och-gora/gasthamnar/mollosunds-gasthamn — "Sugtömningsstation där fritidsbåtar kan tömma sin latrintank, mellan 1 april och 31 oktober." (läst 2026-09-27)
+      // KÄLLA: https://www.hallberg-rassy.com/sv/nyheter/oeppet-varv — "Öppet Varv i Ellös på Orust kommer 2027 att gå den 27-29 augusti." (läst 2026-11-29)
       // KÄLLA: https://www.hallberg-rassy.com/sv/nyheter/oeppet-varv — "Öppet Varv i Ellös på Orust kommer 2026 att gå den 21-23 augusti." (läst 2026-09-27); https://www.orust.se/jobb-och-foretagande/foretag-stod-och-radgivning/fakta-om-naringslivet — "Hallberg Rassy anordnar varje år Öppet Varv, Skandinaviens största Segelbåtmässa." (läst 2026-09-27)
-      bestReason: 'Sommartid, när fritidshus, campingplatser och gästhamnar är fulla, kan antalet människor i kommunen närma sig 40 000. Juni och september ligger utanför den toppen, och gästhamnarnas sugtömning är öppen 1 april till 31 oktober. Hallberg-Rassys årliga båtmässa Öppet Varv i Ellös hölls 2026 den 21 till 23 augusti.',
+      bestReason: 'Sommartid, när fritidshus, campingplatser och gästhamnar är fulla, kan antalet människor i kommunen närma sig 40 000. Juni och september ligger utanför den toppen, och gästhamnarnas sugtömning är öppen 1 april till 31 oktober. Hallberg-Rassys årliga båtmässa Öppet Varv i Ellös hölls 2026 den 21 till 23 augusti, och 2027 går den 27 till 29 augusti.',
       warning: '',
       months: ['limited','limited','limited','limited','open','open','peak','peak','open','open','limited','limited'],
     },
@@ -1925,7 +1934,9 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     ],
     dog_friendly: true,
     // KÄLLA: https://www.saltosill.se/fragor-svar/ — "Kopplade, Nära sin ägare, Under uppsikt" — hundrum kan förbokas, hundar tillåtna i restaurangens övre del men inte inomhus under julbord, påsk- och midsommarbuffé; hundar kan läggas längs uteserveringen (läst 2026-09-27)
-    dog_notes: 'Salt & Sill har hundrum som förbokas. I restaurangens övre del är hundar välkomna om de är kopplade och hålls nära ägaren, dock inte inomhus under julbord, påsk- och midsommarbuffé. Hundar kan också följa med på uteserveringen.',
+    // Rättad 2026-11-29 (f105-kladesholmen-037): meningen om uteserveringen gällde båtar som lägger till, inte hundar.
+    // KÄLLA: https://www.saltosill.se/fragor-svar/ — "Du kan boka särskilda hundrum i utvalda standardrum (med eller utan havsutsikt) samt i vår lägenhet ”Lilla Salt”.", "Hundar är varmt välkomna i den övre delen av restaurangen.", "Assistanshundar är självklart alltid välkomna – även vid dessa serveringar." (läst 2026-11-29)
+    dog_notes: 'Salt & Sill har hundrum i utvalda standardrum och i lägenheten Lilla Salt, som förbokas. I restaurangens övre del är hundar välkomna om de är kopplade, hålls nära ägaren och är under uppsikt, dock inte inomhus under julbord, påskbuffé och midsommarbuffé. Assistanshundar är alltid välkomna, även vid de serveringarna.',
     // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/tjorn-pa-hosten-och-vintern/tjorn-och-sillen — "Ända sedan 1500-talet har Klädesholmen varit en viktig plats för sillhandeln.", "Riktig fart tog det under den stora sillperioden på 1700-talet", "Nästa sillperiod kom runt 1870.", "1967 fanns det 26 fabriker på Klädesholmen.", "Vid millennieskiftet var det tre fabriker kvar som bestämde sig för att gå samman.", "Sill som räckte både till föda och till gatlyktorna i Paris, som lär ha spridit sitt sken med hjälp av sillolja från Bohuslän." (läst 2026-09-27)
     did_you_know: 'Sillen har gått till i Bohuslän i återkommande perioder. Klädesholmen var med redan under 1500-talets sillhandel, och under den stora sillperioden på 1700-talet räckte sillen enligt Tjörns kommun både till föda och till gatlyktorna i Paris, som lär ha lysts upp med sillolja från Bohuslän. En ny sillperiod följde runt 1870. År 1967 fanns 26 fabriker på ön: vid millennieskiftet återstod tre, som gick samman.',
     amenities: {

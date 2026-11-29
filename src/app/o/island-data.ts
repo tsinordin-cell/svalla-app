@@ -2635,8 +2635,10 @@ export const ISLANDS: Island[] = [
     related: ['blido', 'furusund', 'norrora'],
     tags: ['ytterst', 'orört', 'norra', 'vilt', 'segling'],
     // KÄLLA: https://stockholmslansmuseum.se/besoksmal/arholma/ — "Arholma nämns redan på 1200-talet i en beskrivning av segelleden längs den svenska kusten"; "Arholma och Arholma by omtalas 1547 i Gustav Vasas räkenskaper"; "År 1719 anföll ryssarna Stockholms skärgård och brände alla hus på ön" (läst 2026-09-27)
+    // Rättad 2026-11-29 (f105-arholma-047): kommunens kulturmiljöutredning skriver troligtvis flertalet byggnader, inte alla hus.
+    // KÄLLA: https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/dokument-kultur/dokument-riksintressen-i-norrtalje-kommun/arholma.pdf — s. 16: "Arholma var en av de byar som drabbades av ryssarnas framfart. Här brändes troligtvis flertalet byggnader, den nybyggda båken samt all gröda. Djuren stals eller slaktades av ryssarna och befolkningen flydde. Återuppbyggnaden av gårdarna tog flera år." (läst 2026-11-29)
     // KÄLLA: https://www.arholma.nu/resa-hit — "Resan tar cirka 15 minuter" (läst 2026-09-27)
-    did_you_know: 'Arholma nämns redan på 1200-talet i en beskrivning av segelleden längs den svenska kusten, och Arholma by omtalas 1547 i Gustav Vasas räkenskaper. År 1719 brände ryssarna alla hus på ön, och det dröjde några år innan byn byggdes upp igen. Ön har ingen bilfärja, passbåten från Simpnäs tar ungefär en kvart.',
+    did_you_know: 'Arholma nämns redan på 1200-talet i en beskrivning av segelleden längs den svenska kusten, och Arholma by omtalas 1547 i Gustav Vasas räkenskaper. När ryssarna härjade 1719 brändes enligt Norrtälje kommun troligtvis flertalet byggnader på ön, den nybyggda båken och all gröda, och återuppbyggnaden av gårdarna tog flera år. Ön har ingen bilfärja, passbåten från Simpnäs tar ungefär en kvart.',
     insiderTips: [
       // KÄLLA: https://skargardsstiftelsen.se/omraden/arholma/ — "Arholma är en av de nordligaste öarna i Stockholms skärgård" (läst 2026-09-27)
       // KÄLLA: https://www.arholma.nu/resa-hit — "Härifrån går passbåten Monsun till Arholma året runt. Resan tar cirka 15 minuter" (läst 2026-09-27)
@@ -2773,8 +2775,10 @@ export const ISLANDS: Island[] = [
       // ut säsong där källan anger den, men inga öppettider per dag.
       // KÄLLA: https://orno.se/ata-bo/resturang-cafe/ (Ornö Skärgård, öns egen sajt), läst 2026-09-24 , "Ornö Krog i Bygdegården vid Kyrkviken som ansvarar för maten i Ornö skola serverar också dagens lunch vardagar."
       { name: 'Ornö Krog', type: 'Krog', desc: 'Ligger i Bygdegården vid Kyrkviken. Ansvarar för skolmaten och serverar dagens lunch på vardagar.' },
+      // Rättad 2026-11-29 (f105-orno-039).
+      // KÄLLA: https://ornoskargardshotell.se/mat-dryck — "Hon byggde ett familjehotell med restaurangverksamhet på platsen där sågverket en gång stod.", "Under lågsäsong så stänger vår egen restaurang, Restaurang Sågverket." (läst 2026-11-29)
       // KÄLLA: https://orno.se/ata-bo/resturang-cafe/ (Ornö Skärgård, öns egen sajt), läst 2026-09-24 , "Restaurang Sågverket ligger liksom hotellet i det som tidigare var Sågen vid Brunnsviken på södra Ornö. Hotellet är öppet året runt men restaurangen endast juni till augusti."
-      { name: 'Restaurang Sågverket', type: 'Restaurang', desc: 'Vid Brunnsviken på södra Ornö, i det som tidigare var sågen. Hör till Ornö Skärgårdshotell.', open_season: 'Juni till augusti' },
+      { name: 'Restaurang Sågverket', type: 'Restaurang', desc: 'Vid Brunnsviken på södra Ornö, på platsen där sågverket en gång stod. Hör till Ornö Skärgårdshotell och stänger under lågsäsong.', open_season: 'Juni till augusti' },
       // KÄLLA: https://orno.se/ata-bo/resturang-cafe/ (Ornö Skärgård, öns egen sajt), läst 2026-09-24 , "Vid Pizzaboden i Kyrkviken kan man under säsong äta pizza och dricka en öl eller ett glas vin på Bodens fina trädäck alldeles vid vattnet."
       { name: 'Pizzaboden', type: 'Pizzeria', desc: 'Trädäck vid vattnet i Kyrkviken. Pizza, öl och vin, kaffe och smörgås.', open_season: 'Säsongsöppet' },
       // KÄLLA: https://orno.se/ata-bo/resturang-cafe/ (Ornö Skärgård, öns egen sajt), läst 2026-09-24 , "Caféet som är inrymt i en av de två stora ladorna vid Sundby Gård har under säsongen gräddglass från Engelholms Glass, hembakat, lättare luncher samt flera sorters kaffe."
@@ -3285,8 +3289,10 @@ export const ISLANDS: Island[] = [
       'Gällnö by är öns kärna, och Skärgårdsstiftelsen beskriver den som rödmålade hus, båthus och bodar under knotiga äppelträd, med utsikt över Hemfladen. Ön ligger i mellanskärgården mellan Värmdö och Möja, med badstränder och skyddade naturhamnar på flera håll.',
       // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/karklo.html — "Skyddat sedan: 2017", "Storlek: 123 hektar varav land 59 hektar", "Förvaltare: Skärgårdsstiftelsen", "Vid Vambö och Kolfatet gränsar reservatet till Gällnö naturreservat i sydost", "Den lilla ön Kolfatet", "På ön finns en grov döende ek, troligen upp emot 300 år gammal", "Det finns en markerad strövstig på Karklö som hör samman med båtluffarleden", "Badplats finns utanför reservatet, i närheten av ångbåtsbryggan", "På Karklö-Vambö bedrivs ett aktivt jordbruk med boskapsskötsel" (läst 2026-09-27); https://skargardsstiftelsen.se/omraden/gallno-karklo/ — "Ett smalt sund skiljer Gällnö från grannön Karklö" (läst 2026-09-27)
       'Grannön Karklö, skild från Gällnö av ett smalt sund, blev eget naturreservat 2017 till 123 hektar varav 59 land, också det förvaltat av Skärgårdsstiftelsen. Vid Vambö och Kolfatet gränsar de två reservaten till varandra. Även på Karklö-Vambö drivs jordbruk med boskap. På den lilla ön Kolfatet står en grov döende ek som troligen är upp emot 300 år gammal, och på Karklö går en markerad strövstig som hör ihop med båtluffarleden. Badplatsen ligger utanför reservatet, nära ångbåtsbryggan.',
+      // Rättad 2026-11-29 (f105-gallno-016): STF skriver både 1709 och 1700-talet; rysshärjningarna var 1719 (Länsstyrelsen, Sundby: "brändes av ryssarna 1719"). Årtalet ströks.
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-gallno-vandrarhem/ — "På östra delen finns en ryssugn från 1700-talet som användes till att baka bröd i." (läst 2026-11-29)
       // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-gallno-vandrarhem/ — "På den fyra kilometer långa Gällnöstigen kan man lära sig om Gällnös historia samt om flora och fauna. Långt in i skogen finns också en gammal ryssugn som minner om ryssarnas härjningar i Skärgården 1709. Gällnö är ungefär 500 hektar stor och ca 8 km lång." (läst 2026-09-27)
-      'Hela Gällnö är ungefär 500 hektar och cirka 8 kilometer långt, enligt STF. Den fyra kilometer långa Gällnöstigen berättar om öns historia, flora och fauna, och långt inne i skogen finns en gammal ryssugn som minner om ryssarnas härjningar i skärgården 1709.',
+      'Hela Gällnö är ungefär 500 hektar och cirka 8 kilometer långt, enligt STF. Den fyra kilometer långa Gällnöstigen berättar om öns historia, flora och fauna, och långt inne i skogen finns en gammal ryssugn från 1700-talet som minner om ryssarnas härjningar i skärgården.',
     ],
 
     facts: {
@@ -3672,7 +3678,9 @@ export const ISLANDS: Island[] = [
       bestReason: 'Då har man enligt Stockholm Archipelago Trail mer eller mindre hela ön för sig själv, samtidigt som stugor, vandrarhem och camping har öppet.',
       // KÄLLA: https://nattaro.se/mat-pa-on/ — "(se öppettider under respektive restaurang.)" (läst 2026-09-27)
       warning: 'Båttrafik och krogens öppettider varierar under säsongen. Kontrollera aktuell tidtabell på waxholmsbolaget.se och nattaro.se. Matutbudet på ön är begränsat, ta med matsäck som komplement.',
-      months: ['off','off','off','limited','limited','open','peak','open','limited','limited','limited','limited'],
+      // Rättad 2026-11-29 (f105-nattaro-066): vintertabellen är publicerad.
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ", "ONSDAG FREDAG LÖRDAG SÖNDAG" (läst 2026-11-29)
+      months: ['limited','limited','limited','limited','limited','open','peak','open','limited','limited','limited','limited'],
     },
   },
   // ─── INGMARSÖ ────────────────────────────────────────────────
@@ -4308,9 +4316,10 @@ export const ISLANDS: Island[] = [
       // UPPSKATTNING: badsäsong och sommarvisningar av Ytterby gruva gör juli–augusti till högsäsong.
       peak: 'Juli till Augusti',
       best: 'Juni eller September',
-      // KÄLLA: https://ytterbygruva.se/ — "Söndag 7 juni kl 10.30", "Lördag 5 september kl 10.30" (läst 2026-09-27)
+      // Rättad 2026-11-29 (f105-resaro-025): visningarna 2026 låg 28 juni, 11 juli, 16 augusti och 5 september.
+      // KÄLLA: https://ytterbygruva.se/ — "Sunday 28th of june 10.30 am", "Lördag 11 juli kl 10.30", "Söndag 16 augusti kl 10.30 (föranmälan krävs)", "Lördag 5 september kl 10.30", "Datum och tider för de publika visningarna sommaren 2027 släpps under våren." (läst 2026-11-29)
       // KÄLLA: https://kund.printhuset-sthlm.se/sl/h682.pdf — "Giltig 17 augusti–12 december 2026" (läst 2026-09-27)
-      bestReason: 'Ytterby gruvas allmänna visningar låg 2026 mellan maj och början av september (bland annat 7 juni och 5 september), och buss 682 går hela året.',
+      bestReason: 'Ytterby gruvas allmänna visningar låg 2026 mellan slutet av juni och början av september (28 juni, 11 juli, 16 augusti och 5 september), och buss 682 går hela året. Datum och tider för visningarna sommaren 2027 släpps under våren.',
       // Rättad 2026-10-20: december var 'off' fast buss 682 går alla dagar enligt tidtabellen (giltig till 12 december). Januari till mars ligger utanför tabellen och är oförändrade.
       // KÄLLA: https://kund.printhuset-sthlm.se/sl/h682.pdf — "Giltig 17 augusti–12 december 2026"; "Måndag–fredag"; "Lördag, söndag och helgdag" (läst 2026-10-20)
       months: ['off','off','off','limited','open','open','peak','peak','open','open','limited','limited'],
@@ -7743,7 +7752,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://nynashamn.se/uppleva/skargard--batliv/toro — "Här finns både sommaröppna restaurangen" (läst 2026-09-27)
       // KÄLLA: https://sjobodentoro.se/om-oss/ — "På Sjöboden serverar vi en utvald A´ la Carte meny med inslag av svensk husmans"; "Sjöboden Torö med egen brygga"; "i väntan på Landsorts färjan smita in för en snabb öl eller en go fika" (läst 2026-09-27)
       // KÄLLA: https://sjobodentoro.se/oppettider/ — "Efter den 16 August har vi öppet på helgerna"; "Lördag den 12 September kl 11.00 till 22.00" (läst 2026-09-27)
-      { name: 'Restaurang Sjöboden Torö', type: 'Restaurang', desc: 'Sommaröppen sjökrog med egen brygga vid Ankarudden, där Landsortsbåten går. À la carte med inslag av svensk husman, och det går också bra att sitta med en öl eller fika i väntan på båten.', open_season: 'Sommar; 2026 helgöppet från mitten av augusti till mitten av september', websiteUrl: 'https://sjobodentoro.se/' },
+      // KÄLLA: https://sjobodentoro.se/oppettider/ — "Nu har vi stängt för säsongen.", "Vi öppnar två helger i December, 5-6 samt 12 och 13 December för vårt klassiska julbord." (läst 2026-11-29)
+      { name: 'Restaurang Sjöboden Torö', type: 'Restaurang', desc: 'Sommaröppen sjökrog med egen brygga vid Ankarudden, där Landsortsbåten går. À la carte med inslag av svensk husman, och det går också bra att sitta med en öl eller fika i väntan på båten.', open_season: 'Sommar; 2026 helgöppet från mitten av augusti till mitten av september. Nu stängt för säsongen, men öppet två helger i december, 5–6 och 12–13 december, för julbord', websiteUrl: 'https://sjobodentoro.se/' },
     ],
     tips: [
       // KÄLLA: https://www.sjofartsverket.se/sv/tjanster/kanaler-slussar-broar/tottnasbron/ — "1 juni - 31 augusti"; "Broöppning kan erhållas dagligen varje hel timme kl 0800 - 2000" (läst 2026-09-27)
@@ -7767,7 +7777,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://nynashamn.se/uppleva/skargard--batliv/orens-naturreservat — "För den som vill se rovfåglarnas höstflyttning är Ören en av länets främsta platser" (läst 2026-09-27)
       // KÄLLA: https://nynashamn.se/uppleva/natur--aventyr/fiska — "på Torö stenstrand och Yxlöviken under mars-maj och oktober-november" (läst 2026-09-27)
       // KÄLLA: https://sjobodentoro.se/oppettider/ — "Lördag den 12 September kl 11.00 till 22.00" (läst 2026-09-27)
-      bestReason: 'Hösten är Örens stora fågeltid med rovfåglarnas flyttning, och oktober till november är en av kommunens bra perioder för havsöring vid stenstranden. Sjöboden på Ankarudden höll 2026 öppet på helger till mitten av september, därefter behöver du matsäck.',
+      // KÄLLA: https://sjobodentoro.se/oppettider/ — "Nu har vi stängt för säsongen.", "Vi öppnar två helger i December, 5-6 samt 12 och 13 December för vårt klassiska julbord." (läst 2026-11-29)
+      bestReason: 'Hösten är Örens stora fågeltid med rovfåglarnas flyttning, och oktober till november är en av kommunens bra perioder för havsöring vid stenstranden. Sjöboden på Ankarudden höll 2026 öppet på helger till mitten av september, därefter behöver du matsäck. Två helger i december, 5–6 och 12–13 december, öppnar Sjöboden igen för julbord.',
       // UPPSKATTNING: reservatet, surfen och buss 852 finns året runt, servering bara sommar; vintermånaderna 'limited' i stället för 'off'
       months: ['limited','limited','limited','open','open','open','peak','peak','open','open','limited','limited'],
     },
