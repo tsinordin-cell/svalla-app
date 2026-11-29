@@ -14,6 +14,7 @@ import { verkligtDatum } from '@/lib/sidodatum'
 import { TRIPS } from './resetips/trips-data'
 import { SEASON_GUIDES } from './guide/stockholm/season-data'
 import { islandsForActivity } from '@/app/aktivitet/activity-islands'
+import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
 
 
 // Jämförelsesidor — speglar PAIRS i jamfor/[pair]/page.tsx
@@ -418,7 +419,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { data: forumCats, error: forumCatsErr },
       { data: forumThreads, error: forumThreadsErr },
     ] = await Promise.all([
-      supabase.from('restaurants').select('id, slug, updated_at, archipelago_region, type').order('id'),
+      hamtaAllaSidor((fran, till) => supabase.from('restaurants').select('id, slug, updated_at, archipelago_region, type').order('id').range(fran, till)),
       supabase.from('tours').select('id, created_at').order('id'),
       supabase.from('articles').select('slug, updated_at, published').eq('published', true),
       supabase.from('forum_categories').select('id'),

@@ -12,7 +12,7 @@ vi.mock('next/cache', () => ({ unstable_cache: <T,>(fn: T) => fn }))
 vi.mock('@/lib/supabase-server', () => {
   const fraga = () => {
     const q: Record<string, unknown> = {}
-    for (const m of ['select', 'is', 'in', 'limit', 'or', 'ilike', 'order']) q[m] = () => q
+    for (const m of ['select', 'is', 'in', 'limit', 'or', 'ilike', 'order', 'range']) q[m] = () => q
     q.then = (res: (v: unknown) => void) => res({ data: rader, error: null })
     return q
   }

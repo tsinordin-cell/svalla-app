@@ -4,6 +4,7 @@ import { getAdminClient } from '@/lib/supabase-admin'
 import { suggestStops, type Interest, type PlaceInput } from '@/lib/planner'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
+import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
 // TODO: wrap handlers with withSentrySimple(handler, 'planera') — se src/lib/api-handler.ts
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -49,14 +50,15 @@ export async function POST(req: NextRequest) {
     }
 
     // Hämta alla platser
-    const { data: places, error: placesErr } = await supabase
+    // 2026-11-28: tabellen passerade 1000 synliga platser (Supabases tak per
+    // anrop), så frågan hämtas nu sida för sida.
+    const { data: places, error: placesErr } = await hamtaAllaSidor((fran, till) => supabase
       .from('restaurants')
       .select('id, name, latitude, longitude, type, categories, tags, island')
       // Dolda platser (hidden_at) föreslås inte som stopp (granskning 2026-11-22).
       .is('hidden_at', null)
-      // 2026-09-28: var 300, men tabellen har 699 platser — mer än hälften kunde
-      // aldrig bli stopp. 1000 är Supabases tak per anrop; höj om tabellen växer förbi.
-      .limit(1000)
+      .order('id')
+      .range(fran, till))
 
     if (placesErr) {
       return NextResponse.json({ error: 'Kunde inte hämta platser' }, { status: 500 })
