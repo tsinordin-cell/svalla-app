@@ -2,14 +2,15 @@
 
 Steg 4 i planen "Plan: tidtabellerna håller sig uppdaterade" (Toms "Ja, båda", 2026-11-29).
 
-- Läser Samtrafikens GTFS Sweden 3, statisk data, med GitHub-hemligheten `TRAFIKLAB_KEY`.
-- Körs i `.github/workflows/tidtabellsvakt.yml` (jobbet `trafiklab`), varje måndag, ett anrop per körning. Bronze-nivån tillåter 50 anrop i månaden.
-- Ändrar inget på sajten. Skriver bara kort på /team när flödet och sajten inte stämmer.
+- Läser Samtrafikens GTFS Regional, statisk data, med GitHub-hemligheten `TRAFIKLAB_KEY` (nyckeln för "GTFS Regional Static data" i Trafiklab-projektet).
+- Körs i `.github/workflows/tidtabellsvakt.yml` (jobbet `trafiklab`) varje måndag. Ett anrop per flöde: `sl` och `vt` blir högst 10 av 65 anrop per 30 dagar.
+- Jämför flödets riktiga trafikdagar (calendar och calendar_dates) med perioderna i sajtens KÄLLA-rader, per linje: Waxholmsbolagets tabell N (`wa:N`, tryckeriets PDF:er), SL:s pendelbåtar (`sl:N`) och Västtrafiks linjesidor (`vt:<linje-id>`).
+- Tre slags fynd, bara inom flödets horisont: turer som ingen citerad period täcker, citerade perioder utan turer i flödet, och Waxholmsbolagets linjer som sajten inte citerar alls.
+- Ändrar inget på sajten. Skriver ett kort per flöde på /team (Tom som skapare och ansvarig), uppdaterar det varje vecka och stänger det när flödet och sajten stämmer. Flödet är inte operatörens tabell: rättelsen görs mot operatörens egen tabell.
+- Manuell körning (Actions, workflow_dispatch) är torr som standard: rapport i loggen, inga kort.
 - `TRAFIKLAB_REALTIME_KEY` används inte ännu.
 
-Första steget kartlägger vilka bolag och båtlinjer flödet har (`--utforska`), så att jämförelsen byggs på mätt data.
+## Logg
 
-Första provkörningen 2026-11-29 15:26Z: TRAFIKLAB_KEY finns men flödet svarar 403 "Key does not have access to file".
-Andra provkörningen 15:27Z: båda hemligheterna finns (32 tecken, inga mellanslag). Kontrollen utan gzip-huvud gav 406, alltså ofullständig.
-Tredje provkörningen 15:28Z: TRAFIKLAB_REALTIME_KEY fungerar mot realtid (200). TRAFIKLAB_KEY nekades (403). Tom bytte TRAFIKLAB_KEY 15:49Z.
-Tom 15:55Z: projektet har nycklarna GTFS Regional Static data (65 anrop/30 dagar) och GTFS Sweden 3 Realtime. Ingen Sweden 3 Static. Larmet läser därför GTFS Regional.
+- 2026-11-29 15:26–15:49Z: TRAFIKLAB_KEY nekades av GTFS Sweden 3 (403). Projektet har Regional Static, inte Sweden 3 Static.
+- 2026-11-29 15:56Z, ett anrop mot `sl`: HTTP 200. Waxholmsbolaget har 26 båtlinjer i flödet (short_name = tabellnummer). Flödet räcker till 2027-04-11.
