@@ -142,7 +142,7 @@ export default async function IslandHarborsPage({ params }: Props) {
                   )}
                   {h.service?.map(s => (
                     <span key={s} style={{ padding: '4px 10px', borderRadius: 999, background: 'var(--surface-2)', color: 'var(--txt2)' }}>
-                      ✓ {serviceEtikett(s)}
+                      <Icon name="check" size={12} stroke={2.4} style={{ verticalAlign: '-1px' }} /> {serviceEtikett(s)}
                     </span>
                   ))}
                 </div>

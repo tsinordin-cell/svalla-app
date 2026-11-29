@@ -19,6 +19,7 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import SvallaLogo from '@/components/SvallaLogo'
 import { createClient } from '@/lib/supabase'
+import Icon from '@/components/Icon'
 
 type Zon = 'ost' | 'vast' | 'syd' | 'norr' | 'sjo'
 type Lank = { text: string; href: string; zon?: Zon }
@@ -329,7 +330,7 @@ export default function MegaMeny({ overStart = false }: { overStart?: boolean })
       <div id="mm-mobil" className={mobil ? 'mm-mob oppen' : 'mm-mob'} role="dialog" aria-modal="true" aria-label="Meny" aria-hidden={!mobil}>
         <div className="mm-mob-topp">
           <Link href="/" aria-label="Svalla, till startsidan" onClick={() => setMobil(false)}><SvallaLogo height={22} color="#14202a" /></Link>
-          <button type="button" className="mm-mob-stang" onClick={() => setMobil(false)}>Stäng ✕</button>
+          <button type="button" className="mm-mob-stang" onClick={() => setMobil(false)}>Stäng <Icon name="x" size={18} stroke={2.2} style={{ verticalAlign: '-4px' }} /></button>
         </div>
         <div className={niva2 ? 'mm-mob-spar niva2' : 'mm-mob-spar'}>
           <div className="mm-mob-niva">
