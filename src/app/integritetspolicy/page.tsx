@@ -83,7 +83,7 @@ export default function IntegritetspolicyPage() {
           <h2 style={h2}>5. Dina rättigheter</h2>
           <p>Du kan begära tillgång, rättelse, radering, begränsning och dataportabilitet, och du kan invända mot behandling som stöds av berättigat intresse. Samtycke tar du tillbaka när du vill: välj Endast nödvändiga, avregistrera nyhetsbrevet eller stäng av julkalenderns påminnelse. Det påverkar inte sådant vi redan gjort.</p>
           <p>Du kan också klaga hos <a href="https://www.imy.se" target="_blank" rel="noopener noreferrer" style={lank}>Integritetsskyddsmyndigheten (IMY)</a>.</p>
-          <p>Skriv till <a href="mailto:info@svalla.se" style={lank}>info@svalla.se</a>. Säg vilken rätt det gäller och vilken e-postadress kontot har. Radering kan du också göra själv via Radera mitt konto.</p>
+          <p>Skriv till <a href="mailto:info@svalla.se" style={lank}>info@svalla.se</a>. Säg vilken rätt det gäller och vilken e-postadress kontot har. Radering kan du också göra själv via Radera mitt konto. Dina uppgifter kan du också ladda ner själv under Inställningar, via Ladda ner mina uppgifter.</p>
 
           <h2 style={h2}>6. Barn</h2>
           <p>I <Link href="/anvandarvillkor" style={lank}>användarvillkoren</Link> står att du måste vara minst 13 år för att skapa ett konto.</p>
