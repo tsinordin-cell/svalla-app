@@ -4774,10 +4774,31 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.ul.se/tidtabeller/",
+      "org": "ul.se",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ul.se/globalassets/tidtabeller/nya/Regionbuss/261213_270613/Regionbuss_811_261213_270613.pdf",
+      "org": "ul.se",
+      "vad": "Buss 17 augusti – 12 december 2026. / \"Buss 13 december 2026 – 13 juni 2027.\" (ul.se/tidtabeller, 811 Öregrund - Östhammar - Gimo - Alunda - Uppsala finns i båda perioderna) | \"811 Öregrund - Östhammar - Gimo - Alunda - Uppsala\" / \"13 december 2026 - 13 juni 2027\"",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
       "url": "https://www.ul.se/globalassets/tidtabeller/nya/Regionbuss/260817_261212/Regionbuss_854_260817_261212.pdf",
       "org": "ul.se",
       "vad": "854 Öregrund - Norra Gräsö; Helgfri måndag - fredag; A Turen körs endast skoldagar; U … Turen måste förbeställas på tel. 018-617 57 02 senast 3 tim. före avresa",
       "last": "2026-11-17",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ul.se/globalassets/tidtabeller/nya/Regionbuss/261213_270613/Regionbuss_854_261213_270613.pdf",
+      "org": "ul.se",
+      "vad": "Buss 13 december 2026 – 13 juni 2027. (ul.se/tidtabeller, 854 Öregrund - Norra Gräsö finns med) | \"854 Öregrund - Norra Gräsö\" / \"13 december 2026 - 13 juni 2027\" / \"Helgfri måndag - fredag\" / \"A Turen körs endast skoldagar.\" / \"E Turen körs endast skolans lovdagar.\" / \"U Bokas i mån av plats. Begränsat antal resande (Taxibil). Turen måste förbeställas på\" \"tel. 018-617 57 02 senast 3 tim. före avresa.\"",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -5808,7 +5829,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/sodermanland/besoksmal/naturreservat/asko.html",
       "org": "Länsstyrelsen Södermanland",
       "vad": "Askö är länets första marina naturreservat., Här finns värdefulla undervattensängar av ålgräs och stora bälten av blåstång., Askölaboratoriet samordnar svensk marin forskning och miljöövervakning inom Östersjön och tar emot studenter och forskare från hela världen. Mycket av den kunskap vi idag har om Östersjön härstammar från Askölaboratoriet., tack vare det är undervattensmiljöerna väl dokumenterade",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -5836,7 +5857,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://trosa.com/skargardstrafik-i-trosa/",
       "org": "trosa.com",
       "vad": "Skärgårdstrafik trafikerar Trosa skärgård från 11 juni till 2 augusti + 6 till 9 augusti 2026.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -7855,7 +7876,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.destinationgotland.se/allt-om-resan/infor-resan/anslutningstrafik-till-gotlandsfarjan/",
       "org": "destinationgotland.se",
       "vad": "rekommenderar vi att du planerar att anlända till Nynäshamn minst en timme före din färjeavgång",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -7868,8 +7889,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.destinationgotland.se/allt-om-resan/infor-resan/batbussen-hallplatser/",
       "org": "destinationgotland.se",
-      "vad": "Linköping-Norrköping-Västervik-Oskarshamn; Jönköping-Nässjö-Vetlanda-Oskarshamn; Växjö-Lessebo-Kalmar-Oskarshamn",
-      "last": "2026-09-27",
+      "vad": "Linköping-Norrköping-Västervik-Oskarshamn* / \"Jönköping-Nässjö-Vetlanda-Oskarshamn*\" / \"Växjö-Lessebo-Kalmar-Oskarshamn*\" / \"Tillgängligt 12/6-16/8-2026\"",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -8330,14 +8351,35 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://transdev.se/wp-content/uploads/sites/5/2026/07/Hosttidtabell-281-282-Liggande-A3.pdf",
       "org": "transdev.se",
       "vad": "282 Stenpiren-Saltholmen-Köpstadsö-Styrsö Bratten-Styrsö Tången-Brännö Husvik och omvänt, Hösttidtabell 20260823 - 20261212 . Raden Brännö Husvik har måndag–fredag ankomsterna …, lördag …, söndag ….",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://transdev.se/wp-content/uploads/sites/5/2026/07/Hosttidtabell-283-Liggande-A4.pdf",
       "org": "transdev.se",
       "vad": "283 Hösttidtabell 20260824 - 20261212, Saltholmen-Asperö-Brännö Rödsten . Restiden räknad ur tabellen, måndag–fredag: Saltholmen … → Brännö Rödsten … (18 min), … (23 min via Asperö Östra).",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/11/L-283-vintertidtabell.pdf",
+      "org": "transdev.se",
+      "vad": "283 Hösttidtabell 20260824 - 20261212 / 24/08 2026 - 12/12 2026 | 281-284 Vinter- och vårtidtabell 20261213-20270606 / 13/12 2026 - 06/06 2027 | vinter mån–fre: Saltholmen - … / Brännö Rödsten - …",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/11/L-281-282-20261213-20270606-Vardag.pdf",
+      "org": "transdev.se",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/11/L-281-282-20261213-20270606-Lord-sond.pdf",
+      "org": "transdev.se",
+      "vad": "23/08 2026 - 12/12 2026 / [mån–fre mot Husvik] Brännö Husvik - - - … - - - … - - - - - … - - - - - - - - - - / [lör] Brännö Husvik - - - - … - - - - - … - - - - - - - - - - / [sön] Brännö Husvik - - … - - - - - - … - - - - - - - - - - | 281-282 Vinter- och vårtidtabell 20261213-20270606 / Måndag till fredag / Brännö Husvik - - - … - - - … - - - - - … - - - - - - - - - | [lör] Brännö Husvik - - - - … - - - - - … - - - - - - - - - - - / [sön] Brännö Husvik - - … - - - - - - … - - - - - - - - - -",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -8898,7 +8940,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://transdev.se/wp-content/uploads/sites/5/2026/07/Hosttidtabell-283-Liggande-A4.pdf",
       "org": "transdev.se",
       "vad": "283 Hösttidtabell 20260824 - 20261212; 283 Stenpiren- Saltholmen-Asperö-Brännö Rödsten och omvänt — Asperö Norra på alla turer, Asperö Östra på vissa; Asperö Norra … → Brännö Rödsten … (4 min)",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/11/L-283-vintertidtabell.pdf",
+      "org": "transdev.se",
+      "vad": "[höst mån–fre] \"Stenpiren - - - - - - … - - - - - - … - - - - - - - -\" / \"Saltholmen - - - - - - … - - - - - - … - - - - - - - -\" / \"Asperö Östra - - - - - - … - - - - - … - - - - - -\" | [vinter mån–fre] \"Stenpiren - - - - - - … - - - - - - … - - - - - - - -\" / \"Saltholmen - - - - - - … - - - - - - … - - - - - - - -\" / \"Asperö Östra - - - - - - … - - - - - … - - - - -\"",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -9348,8 +9397,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://naturskyddsforeningengotland.se/fastigheter/lilla_karlso",
       "org": "naturskyddsforeningengotland.se",
-      "vad": "Du kan boka resor under perioden, 15 juni 2026, 15 augusti 2026, Guidad rundvandring ingår i priset, max 6 personer, Resan erbjuds av Gotland Sea Guides i samarbete med Naturskyddsföreningen Gotland, Varmt välkommen, att besöka Lilla Karlsö med egen båt",
-      "last": "2026-09-27",
+      "vad": "Resan erbjuds av Gotland Sea Guides i samarbete med Naturskyddsföreningen Gotland / \"Turlista Lilla Karlsö 2026\" / \"Du kan boka resor under perioden 15 juni 2026 - 15 augusti 2026\" / \"(vid lämpliga väderförhållanden)\" / \"Avgång … från Djupvik\" / \"Återresa och ankomst till Djupvik senast …\"",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9385,8 +9434,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.lansstyrelsen.se/gotland/om-oss/nyheter-och-press/nyheter---gotland/2026-01-23-bokning-till-gotska-sandon-ar-oppen.html",
       "org": "Länsstyrelsen Gotland",
-      "vad": "Båten går onsdagar, fredagar och söndar förutom under midsommarveckan då båten går tisdag, torsdag och söndag",
-      "last": "2026-09-27",
+      "vad": "Under sommaren går turbåtar från Nynäshamn och Fårösund till Gotska Sandön, tre dagar i veckan, \"mellan den 28 maj–29 augusti 2027.\" / \"Båten går onsdagar, fredagar och söndagar.\" / \"Onsdagar vecka 22 och 23 går båten inte från Fårösund.\" | \"Turbåten till Gotska Sandön kommer gå tre dagar per vecka mellan den 29 maj och 30 augusti från Nynäshamn och Fårösund.\" / \"Båten går onsdagar, fredagar och söndar förutom under midsommarveckan då båten går tisdag, torsdag och söndag.\" / \"Publiceringsdatum: 23 januari 2026\"",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9414,7 +9463,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/tips-och-guider/turbat-och-boende-pa-gotska-sandon",
       "org": "Sveriges Nationalparker",
       "vad": "Du kan göra dagsturer till Gotska Sandön från Nynäshamn under perioden mellan den 29 maj–21 juni och den 29 juli–30 augusti, Bokning av dagsbesök från Nynäshamn kan göras tidigast sju dagar innan avgångsdagen, 50 platser per avgång är möjliga att boka för dagsturer, Du behöver köpa biljett till turbåten i förväg",
-      "last": "2026-11-02",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9455,8 +9504,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/hitta-hit",
       "org": "Sveriges Nationalparker",
-      "vad": "Det går givetvis bra att besöka Gotska Sandön med egen båt året runt, Det finns ingen hamn så du får ankra utanför på en läsida, Det är ankringsförbud vid Tärnudden",
-      "last": "2026-09-27",
+      "vad": "Under sommaren går turbåtar från Nynäshamn och Fårösund till Gotska Sandön, tre dagar i veckan, \"mellan den 28 maj–29 augusti 2027.\" / \"Båten går onsdagar, fredagar och söndagar.\" / \"Onsdagar vecka 22 och 23 går båten inte från Fårösund.\"",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9500,7 +9549,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/",
       "org": "Trafikverket",
       "vad": "Aspöleden går mellan Karlskrona och Aspö i Karlskrona skärgård. Färjeledens längd är 6700 meter och överfartstiden är cirka 25 minuter. Resan med vägfärjan är avgiftsfri., Med vår app Trafikinfo Färjerederiet får du tillgång till tidtabeller och trafikinformation.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/om-oss/nyheter/lansnyheter/blekinge/2026/november/ny-tidtabell-okar-tillgangligheten-pa-aspo/",
+      "org": "Trafikverket",
+      "vad": "Med vår app Trafikinfo Färjerederiet får du tillgång till tidtabeller och trafikinformation. / \"Ny tidtabell för Aspöleden från den 1 januari 2027\" / \"Nu är arbetet klart och den nya tidtabellen börjar gälla den 1 januari 2027.\" | \"Ny tidtabell ökar tillgängligheten på Aspö\" / \"Publicerad 9 nov. 2026\" / \"införs nu nattrafik på Aspöleden.\" / \"För att undvika att det körs tomma färjor under sena kvällar och nätter kommer vissa turer vara kallelseturer.\"",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9521,7 +9577,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona/",
       "org": "blekingetrafiken.se",
       "vad": "22 juni - 16 augusti, Aspö Djupvik; måndag–fredag Handelshamnen … → Aspö Djupvik …",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Mellan Handelshamnen och Hasslö finns det skärgårdstrafik året runt och många öbor väljer att pendla vattenvägen. / \"Sidan uppdaterad: 2026-06-22 …\" (Aspö Djupvik nämns inte på någon av sidorna)",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9790,8 +9853,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.solkustturer.se/viktigt-att-veta",
       "org": "solkustturer.se",
-      "vad": "Man ska då hålla sig på behörigt avstånd från vattnet eftersom det rullar in stora vågor med risk för att man dras ut i vattnet.",
-      "last": "2026-11-25",
+      "vad": "Välkomna till Säsongen 2027 / \"Lågsäsong maj till midsommar går dagsturer lördagar eller söndagar\" / \"Högsäsong från midsommar till 20 august dagligen avgång … och åter i Oskarshamn …\" / \"Alla turer måste förbokas för att man ska få information om avvikelse eller inställda turer.\" | \"Turer till Blå Jungfrun bör man förboka eftersom de alltid är fullsatta vid bra väder\"",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9805,14 +9868,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.solkustturer.se/general-8",
       "org": "solkustturer.se",
       "vad": "Vecka 25 & 34: Guidning om stenbrytningen., Vecka 26: Guidning om Heidenstams bröllop., Vecka 33: Guidning om öns geologi.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://www.solkustturer.se/blåjungfrunnationalpark",
       "org": "solkustturer.se",
       "vad": "Välkomna till Säsongen 2027; Lågsäsong maj till midsommar går dagsturer lördagar eller söndagar; Högsäsong från midsommar till 20 august dagligen; tid på Blå Jungfrun 3,5 timmar",
-      "last": "2026-11-25",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10203,7 +10266,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.mfulvon.se/turlistor",
       "org": "mfulvon.se",
       "vad": "Turlista 14 sep - 31 okt 2026; turerna till Trysunda går fram och tillbaka från Köpmanholmen, medan Ulvöturerna går via Strängöarna och Fjären",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10211,6 +10274,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "mfulvon.se",
       "vad": "Alla våra turer till Strängöarna, Trysunda och Ulvön utgår från Köpmanholmens färjeläge",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.mfulvon.se/download/18.4c79dab71a0f7d3d19e19fb/1790929130231/%C3%96vik_HAMN_Tidtabell_Ulvon_202609_1nov-23dec.pdf",
+      "org": "mfulvon.se",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.mfulvon.se/download/18.4c79dab71a0f7d3d19e19fc/1790929130253/%C3%96vik_HAMN_Tidtabell_Ulvon_202609_24-31dec.pdf",
+      "org": "mfulvon.se",
+      "vad": "Turlista 1 nov - 23 dec 2026 / \"Turlista 24 - 31 december 2026\" (turlistor) | \"Turlista 1 november–23 december 2026\" / \"M/F Ulvön avgår från Köpmanholmen\" / \"* Turen går endast med förbokade biljetter\" / \"1 nov–21 dec utförs turen endast på torsdagar\"",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10488,8 +10565,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/visingsoleden/",
       "org": "Trafikverket",
-      "vad": "Visingsöleden går mellan Gränna och Visingsö i Vättern i Jönköpings län och är en betalled. Färjeledens längd är 6200 meter",
-      "last": "2026-09-27",
+      "vad": "Färjeledens längd är 6200 meter lång och överfartstiden är cirka 30 minuter. / \"Aktuell turlista för Visingsöleden hittar du på Jönköpings kommuns webbplats.\"",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -10722,7 +10799,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://ventrafiken.se/tidtabell/",
       "org": "ventrafiken.se",
       "vad": "Överfarten tar cirka 30 minuter; Skeppsbron – Bäckviken; Gäller fr.o.m. 2022-01-01 t.o.m. 2026-12-31; Gäller fr.o.m. 2026-06-27 t.o.m. 2026-08-16 . Tabellen: Landskrona→Ven … (ej helg), …; Ven→Landskrona … (ej helg), …; sommaren 27/6–16/8 sex extra turer i vardera riktningen.",
-      "last": "2026-10-19",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10758,8 +10835,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlshamn/",
       "org": "blekingetrafiken.se",
-      "vad": "Karlshamn–Tjärö, 19 juni - 16 augusti, Karlshamn–Tärnö–Tjärö, 17 augusti - 6 september; Karlshamn … → Matvik … → Tjärö … (80 min), …",
-      "last": "2026-09-27",
+      "vad": "Karlshamn–Tjärö / \"Karlshamn–Tärnö–Tjärö\" / \"Nu tar båttrafiken paus och är tillbaka sommaren 2027.\" / \"Nu tar båttrafiken en välförtjänt paus efter en fantastisk säsong.\" \"Vi ses igen sommaren 2027!\"",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlshamn-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10772,15 +10856,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://tjaro.com/farjeavgangar/",
       "org": "tjaro.com",
-      "vad": "Färjan tar 15 minuter enkel väg. Färjan går inte att förboka och åker fram och tillbaka tills alla kommit över., Biljett köpes på Tjärö och visas upp på hemvägen.",
-      "last": "2026-09-27",
+      "vad": "Tjärö håller öppet den 30 april - 12 september 2027 / \"Just nu finns det ingen aktuell avgång. Ordinarie avgång börjar gå den 30 april - 12 september 2027.\" (tjaro.com) | \"Färjan går inte att förboka och åker fram och tillbaka tills alla kommit över.\" / \"Biljett köpes på Tjärö och visas upp på hemvägen.\" / \"Färjan tar 15 minuter enkel väg.\" (farjeavgangar)",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://tjaro.com/",
       "org": "tjaro.com",
       "vad": "Tjärö håller öppet mellan den 30 april - 20 september 2026",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10927,16 +11011,30 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20260817__20261212__392b5cc8-4462-460d-b9ed-07c70df4464b__0%2C0__2808493.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "290 Burö–Göteborg, Gäller 17 aug - 12 dec 2026, Linjen trafikeras av Connect Bus. ; tabellen måndag–fredag: Nils Ericson Terminalen … → Öckerö färjeläge …; inga helgturer i tabellen.",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/5206__0__LINE__20260817__20261212__f9ebc54c-e160-4a9f-80a3-948f860fcbd6__0%2C0__2796081.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "Landvetter–Göteborg–Lilla Varholmen, Gäller 17 aug - 12 dec 2026; vardagar dagtid t.ex. Drottningtorget … → Lilla Varholmen …, därefter var 15:e minut",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014629000000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell linje 290 / 2026-08-17 till 2026-12-12 / 2026-12-13 till 2027-12-11 | Tidtabell för buss linje 290: Burö - Göteborg / Gäller 13 dec 2026 – 11 dec 2027 / Linjen trafikeras av Connect Bus. / MÅNDAG – FREDAG",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -11020,14 +11118,28 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20260817__20261212__392b5cc8-4462-460d-b9ed-07c70df4464b__0%2C0__2808493.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "290 Burö–Göteborg och omvänt, Nils Ericson Terminalen, Burö färjeläge, Gäller 17 aug - 12 dec 2026",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014629000000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html",
+      "org": "Västtrafik",
+      "vad": "Gäller 13 dec 2026 – 11 dec 2027 / MÅNDAG – FREDAG / Göteborg–Burö, Nils Ericson Terminalen → Burö färjeläge: …; turerna … har tid vid Öckerö färjeläge (…) men ingen vid Burö färjeläge",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6281__0__LINE__20251214__20261212__1b7d89b9-d2d4-4151-a903-70a45274103d__0%2C0__2628605.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "Burö–Öckerö–Hönö och omvänt, Hönö färjeläge, Gäller 14 dec 2025 - 12 dec 2026  — Hönö färjeläge–Burö färjeläge 20–21 min, måndag–fredag varje halvtimme dagtid.",
       "last": "2026-09-27",
       "myndighet": false
@@ -11522,6 +11634,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.sotenas.se/taxorochavgifter/bussbatochtag.4.5d92f42815befa72d8ea31ef.html",
+      "org": "sotenas.se",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": true
+    },
+    {
       "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/smogen",
       "org": "sotenas.se",
       "vad": "Badplatsen Sandö på Smögen, Sandstrand med bryggor, badstegar och handikapptrappa. Omklädningsrum, toalett och handikapptoalett. Där finns också gillplats och parkering.",
@@ -11621,9 +11740,30 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4860__0__LINE__20251214__20261212__9f3324f3-f11e-41b4-82f9-35990c574266__1%2C0__2611184.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "Smögen–Kungshamn–Uddevalla–Trollhättan, Linjen trafikeras av Vy Buss., Gäller 14 dec 2025 - 12 dec 2026, Smögen busstation … — t.ex. lör/sön Uddevalla central … → Smögen busstation … (88 min); Torp Terminalen … → Smögen … (72 min)",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014486000000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4860__0__LINE__20261213__20270613__600d82fa-f771-4873-98d4-6513d0fb44a2__1,0__2827407.html",
+      "org": "Västtrafik",
+      "vad": "Gäller 2025-12-14 till 2026-12-12 / \"Gäller 2026-12-13 till 2027-06-13\" (linjesidan, Buss 860: Smögen - Kungshamn - Uddevalla - Trollhättan) | \"Tidtabell för buss linje 860: Smögen - Kungshamn - Uddevalla - Trollhättan\" / \"Gäller 13 dec 2026 – 13 jun 2027\" / \"Linjen trafikeras av Vy Buss.\"",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014486100000/",
+      "org": "Västtrafik",
+      "vad": "Direktbussar till Sotenäs går från bland annat Kampenhof, Uddevalla och Nils Ericson-terminalen, Göteborg. / \"Senast ändrad: 02 september 2024\" | \"Tidtabell linje 861\" / \"Vi har tyvärr ingen tidtabell för linjen.\"",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -11812,16 +11952,30 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4841__0__LINE__20260817__20261212__dab04179-6e0d-43b0-a0e6-a6dfd3d216d6__0%2C0__2824773.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "841 Lysekil–Torp–Göteborg och omvänt; Gäller 20 aug - 12 dec 2026; Linjen trafikeras av Vy Buss. . Måndag–fredag går bussen från Nils Ericson Terminalen ungefär en gång i timmen (…), lördag och söndag varannan timme; … → Lysekil södra hamnen ….",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4847__1__LINE__20260101__20261211__e8375385-c9fa-43eb-880d-cff01ed9acbf__1%2C0__2697062.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "847 Lysekil–Skaftö; Ångbåtsbryggan; Fiskebäckskil brygga; Turen måste förbeställas; Gäller 1 jan - 12 dec 2026 utom 15 juni - 16 aug . Restid ur tabellen: Ångbåtsbryggan … → Fiskebäckskil brygga ….",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014484700000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4847__0__LINE__20261213__20271211__44e04bac-4d0d-4adb-9cfa-d94edeb2c650__1,0__2827813.html",
+      "org": "Västtrafik",
+      "vad": "Gäller 2026-01-01 till 2026-12-11 / \"Gäller 2026-12-13 till 2027-12-11\" (linjesidan) | \"Tidtabell för färja linje 847: Lysekil - Skaftö\" / \"Gäller 13 dec 2026 – 11 dec 2027 utom 14 jun – 15 aug\" / \"Avgång …. Ankommer till Lysekil Ångbåtsbryggan ….\" / \"Avgång …. Ankommer till Lysekil Ångbåtsbryggan ….\" / \"Avgång …. Ankommer till Lysekil Ångbåtsbryggan ….\" / \"Avgång …. Ankommer till Östersidans färjeläge …. Ankommer till Fiskebäckskil brygga ….\"",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -11978,6 +12132,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "899 Strömstad–Kosteröarna–Strömstad, Gäller 27 sept - 12 dec 2026",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014489900000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4899__0__LINE__20261213__20270515__469013e1-096e-4d5f-b42f-2844747584ee__0,0__2831489.html",
+      "org": "Västtrafik",
+      "vad": "Gäller 2026-09-27 till 2026-12-12 / \"Gäller 2026-12-13 till 2027-05-15\" (linjesidan) | \"Tidtabell för färja linje 899: Strömstad - Kosteröarna - Strömstad\" / \"Gäller 13 dec 2026 – 15 maj 2027\" / \"Linjen trafikeras av Kosterlinjen.\" / \"Anmärkning C. Går endast Fredag.\" / \"Anmärkning D. Går inte Fredag.\" / \"Anmärkning E. Går endast Lördag.\" / \"Anmärkning G. Turen måste förbeställas på tel: 0526-141 41, senast 1 timme före avgång.\"",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -12138,16 +12306,44 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4877__0__LINE__20260817__20261212__9d26ba47-e7c4-4a38-b1c9-09f2b69a0feb__2%2C0__2767448.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "Havstenssund–Tanumshede och omvänt, Gäller 17 aug - 12 dec 2026, Tanumshede centrum …, Grebbestad busstation … = 10 min, … = 14 min",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4878__0__LINE__20260817__20261212__77a1bfb5-4966-45e6-89b6-e487842a0851__1%2C0__2767487.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "Tanumshede–Grebbestad–Sportshopen och omvänt — Tanumshede centrum … → Grebbestad busstation … = 18 min",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014487500000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4875__0__LINE__20261213__20270613__1debc177-9a15-477d-a045-17cb08425e64__1,0__2845277.html",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014487800000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014487700000/",
+      "org": "Västtrafik",
+      "vad": "Gäller 2026-12-13 till 2027-06-13 (linjesida 875) | \"Gäller 13 dec 2026 – 13 jun 2027\" / \"Linjen trafikeras av Bivab.\" / \"875Tanumshede–Fjällbacka–Dingle–Håby\" / \"MÅNDAG – FREDAG\" / \"Avgång ….\" ... \"Ankommer till Grebbestad busstation ….\" / \"Avgång ….\" ... \"Ankommer till Tanum station …. Ankommer till Grebbestad busstation ….\" | 878: \"Gäller 2026-12-13 till 2027-06-13\"",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -13406,6 +13602,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "vad": "",
       "last": "2026-09-16",
       "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014629000000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell linje 290 / hållplatstabeller Nils Ericson Terminalen 25 (Göteborg - Burö), Järnvågen B (Göteborg - Burö) | Gäller 13 dec 2026 – 11 dec 2027 / MÅNDAG – FREDAG / hållplatser Göteborg–Burö: Nils Ericson Terminalen, Järnvågen, Vädermotet, Sörredsmotet, Amhult Resecentrum, Hönö färjeläge, Hönö norra, …, Burö färjeläge",
+      "last": "2026-11-29",
+      "myndighet": false
     }
   ],
   "gullholmen": [
@@ -13502,9 +13712,23 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6381__0__LINE__20260915__20261031__de9ca77a-74b2-4c80-a07f-0e9d5aafbcd8__0%2C0__2790296.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "Tuvesvik–Gullholmen–Käringön, Gäller 15 sept - 31 okt 2026 . Från Tuvesvik mån–fre 9 avgångar varav 8 angör Gullholmen (… går direkt till Käringön), lördag 7 och söndag 7 avgångar som alla angör Gullholmen; restid 5 min.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014638100000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html",
+      "org": "Västtrafik",
+      "vad": "Gäller 2026-11-01 till 2026-12-12 / \"Gäller 2026-12-13 till 2027-12-11\" (linjesidan) | \"Tidtabell för färja linje 381: Käringön - Gullholmen - Tuvesvik\" / \"Gäller 13 dec 2026 – 11 dec 2027 utom 01 apr – 31 okt\" / \"Linjen trafikeras av Käringötrafiken.\"",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -13679,9 +13903,16 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6208__0__LINE__20251214__20261212__943570e0-dc73-40ba-8902-068c3d54c30d__0%2C0__2597259.pdf",
-      "org": "Västtrafik (tidtabell)",
+      "org": "Västtrafik",
       "vad": "Tjörn–Stenungsund/Göteborg, Gäller 14 dec 2025 - 12 dec 2026, Klädesholmen östra …, Stenungsunds station …, Klädesholmen östra …, Nils Ericson Terminalen … — lör/sön Klädesholmen östra … → Stenungsunds station … (55 min); vardagar Klädesholmen östra … → Nils Ericson Terminalen … (92 min)",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014620800000/",
+      "org": "Västtrafik",
+      "vad": "Gäller 2025-12-14 till 2026-12-12 (enda perioden på linjesidan för TEXP, Tjörn - Stenungsund/Göteborg)",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -13796,6 +14027,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "Tjörn–Stenungsund/Göteborg, Nils Ericson Terminalen, J Efter Aröd fortsätter bussen som ny tur mot Bäckevik, Rönnäng och, Gäller 14 dec 2025 - 12 dec 2026",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014636100000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html",
+      "org": "Västtrafik",
+      "vad": "Gäller 2026-12-13 till 2027-06-13 (linjesidan, som länkar HTML-tabellen) | \"Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng\" / \"Gäller 13 dec 2026 – 13 jun 2027\" / \"Linjen trafikeras av Tjörns Hamnar AB.\" / \"Avgång …. Ankommer till Åstol …. Ankommer till Dyrön norra ….\" / \"Avgång …. Ankommer till Tjörnekalv …. Ankommer till Dyrön norra ….\" \"Ankommer till Åstol …. Ankommer till Rönnängs brygga ….\"",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -14015,6 +14260,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "Gäller 1 okt - 31 okt 2026, Resan måste förbeställas senast tre timmar före avgång",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014632600000/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6326__0__LINE__20261213__20270331__182bf520-69ad-496b-82ce-c22c06fcac5c__0,0__2827272.html",
+      "org": "Västtrafik",
+      "vad": "Gäller 2026-11-01 till 2026-12-12 / \"Gäller 2026-12-13 till 2027-03-31\" (linjesidan) | \"Tidtabell för färja linje 326: Dyrön – Rökan – Rörtången\" / \"Gäller 13 dec 2026 – 31 mar 2027\" / \"Linjen trafikeras av Gunnars Båtturer.\" / \"Anmärkning C. Turen måste förbeställas senast tre timmar före avgång på tel 0706-775855, helst via sms.\" / \"Anmärkning D. Turen måste förbeställas senast …, dagen före avresa, på tel 0706-775855, helst via sms.\"",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
