@@ -8,12 +8,26 @@ on:
   schedule:
     - cron: '0 5 * * 1'
   workflow_dispatch:
+    inputs:
+      jobb:
+        description: 'Vilken del som körs'
+        type: choice
+        options: [alla, vakt, trafiklab]
+        default: alla
+      floden:
+        description: 'GTFS Regional-flöden för Trafiklab-larmet, med mellanslag'
+        default: 'sl vt'
+      torr:
+        description: 'Trafiklab-larmet skriver inga kort (bara rapport i loggen)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 jobs:
   vakt:
+    if: github.event_name == 'schedule' || inputs.jobb != 'trafiklab'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,3 +45,47 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+  # Trafiklab-larmet: läser Samtrafikens GTFS Regional (statisk) och jämför
+  # flödets trafikdagar med perioderna i sajtens KÄLLA-rader. Ändrar inget på
+  # sajten, skriver bara ett kort per flöde på /team. Nyckeln TRAFIKLAB_KEY
+  # skrivs aldrig ut. Ett anrop per flöde och körning: två flöden varje måndag
+  # är högst 10 av de 65 anrop i månaden som Bronze-nivån tillåter.
+  trafiklab:
+    if: github.event_name == 'schedule' || inputs.jobb != 'vakt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts/trafiklab-larm.mjs
+            scripts/tidtabellsvakt.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Hämta flödena och jämför
+        env:
+          TRAFIKLAB_KEY: ${{ secrets.TRAFIKLAB_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FLODEN: ${{ inputs.floden || 'sl vt' }}
+          TORR: ${{ github.event_name == 'workflow_dispatch' && inputs.torr && '--torr' || '' }}
+        run: |
+          if [ -z "$TRAFIKLAB_KEY" ]; then echo "TRAFIKLAB_KEY saknas i GitHub"; exit 1; fi
+          fel=0
+          for f in $FLODEN; do
+            case "$f" in *[!a-z]*|'') echo "Ogiltigt flöde"; exit 1;; esac
+            echo "::group::Flödet $f"
+            kod=$(curl -sS --compressed -o "$f.zip" -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs/${f}/${f}.zip?key=${TRAFIKLAB_KEY}" || echo 000)
+            echo "HTTP $kod"
+            if [ "$kod" != "200" ]; then head -c 300 "$f.zip" | tr -cd '[:print:]\n'; echo; fel=1; echo "::endgroup::"; continue; fi
+            mkdir -p "gtfs-$f"
+            unzip -q -o "$f.zip" agency.txt routes.txt trips.txt calendar.txt calendar_dates.txt feed_info.txt -d "gtfs-$f" || true
+            rm -f "$f.zip"
+            node scripts/trafiklab-larm.mjs --larm --flode="$f" --katalog="gtfs-$f" $TORR || fel=1
+            echo "::endgroup::"
+          done
+          exit $fel
