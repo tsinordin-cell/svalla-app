@@ -108,9 +108,15 @@ export default function InstallningarInnehall() {
             Logga ut
           </button>
           <div style={{ borderTop: '1px solid rgba(10,123,140,0.10)', margin: '6px 0' }} />
-          <Link href="/profil/installningar/radera" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 4px', fontSize: 13, color: 'var(--txt2)', textDecoration: 'underline' }}>
-            Radera mitt konto
-          </Link>
+          {/* Dataexport (granskningskort cf891314, 2026-11-29): samma stil som Radera mitt konto. */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+            <a href="/api/account/export" download style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 4px', fontSize: 13, color: 'var(--txt2)', textDecoration: 'underline' }}>
+              Ladda ner mina uppgifter
+            </a>
+            <Link href="/profil/installningar/radera" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 4px', fontSize: 13, color: 'var(--txt2)', textDecoration: 'underline' }}>
+              Radera mitt konto
+            </Link>
+          </div>
         </section>
       </div>
     </div>
