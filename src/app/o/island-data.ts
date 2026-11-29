@@ -11066,7 +11066,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://www.lansstyrelsen.se/gotland/besoksmal/nationalparker/gotska-sandons-nationalpark.html — "Sanden täcker hela Gotska Sandön, med undantag av klapperstränder främst i sydväst", "Öns högsta punkt, krönet av sanddynen Höga åsen, ligger 42 meter över havet", "närmast havet finns de vandrande vita dynerna som förflyttar sig upp till sex meter per år"; https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon — "Under Gotska Sandön ligger det fasta berget ungefär 70 meter ner" (läst 2026-09-27)
       'Sand täcker hela ön, utom klapperstränder främst i sydväst, och det fasta berget ligger ungefär 70 meter ner. Vinden har byggt upp sanddyner som vegetationen sedan stabiliserat. Den högsta, Höga åsen, når 42 meter över havet. Närmast havet vandrar vita dyner upp till sex meter per år.',
       // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/tips-och-guider/turbat-och-boende-pa-gotska-sandon — "Turbåten till Gotska Sandön går tre dagar per vecka under sommaren, mellan den 29 maj till den 30 augusti, från Nynäshamn och Fårösund", "Resan till Gotska Sandön tar ungefär 3 timmar och 30 minuter från Nynäshamn och 2 timmar och 15 minuter från Fårösund"; https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken — "På Gotska Sandön finns ingen hamn" (läst 2026-09-27)
-      'Turbåten går från Nynäshamn och Fårösund tre dagar i veckan, 29 maj till 30 augusti 2026. Resan tar ungefär 3 timmar och 30 minuter från Nynäshamn och 2 timmar och 15 minuter från Fårösund. Ön saknar hamn, så båten lägger till vid stranden eller så får passagerarna gå över till gummibåt.',
+      // Tillagt 2026-11-29 (f107-gotska-sandon). KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/tips-och-guider/turbat-och-boende-pa-gotska-sandon — "tre dagar i veckan, mellan den 28 maj–29 augusti 2027" (läst 2026-11-29)
+      'Turbåten går från Nynäshamn och Fårösund tre dagar i veckan, 29 maj till 30 augusti 2026, och 2027 mellan 28 maj och 29 augusti. Resan tar ungefär 3 timmar och 30 minuter från Nynäshamn och 2 timmar och 15 minuter från Fårösund. Ön saknar hamn, så båten lägger till vid stranden eller så får passagerarna gå över till gummibåt.',
     ],
     facts: {
       // KÄLLA: https://www.lansstyrelsen.se/gotland/besoksmal/nationalparker/gotska-sandons-nationalpark.html — "Ön är 36 kvadratkilometer stor" (läst 2026-09-27)
@@ -11076,7 +11077,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon — "Bildades", "1909", "Ön är väldigt kuperad eftersom den består av flygsand"; https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/att-gora-i-parken/aktiviteter/besok-salarna — "Innanför Säludden finns ett gömsle som ger dig möjlighet att se vilande sälar på nära avstånd" (läst 2026-09-27)
       known_for: 'Nationalpark sedan 1909, sanddyner, gammal tallskog, sälar',
       // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/tips-och-guider/turbat-och-boende-pa-gotska-sandon — "mellan den 29 maj till den 30 augusti" (läst 2026-09-27)
-      season: '29 maj till 30 augusti 2026 (turbåt)',
+      // Tillagt 2026-11-29 (f107-gotska-sandon). KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/tips-och-guider/turbat-och-boende-pa-gotska-sandon — "tre dagar i veckan, mellan den 28 maj–29 augusti 2027" (läst 2026-11-29)
+      season: '29 maj till 30 augusti 2026 (turbåt); 2027: 28 maj till 29 augusti',
     
       // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/tips-och-guider/turbat-och-boende-pa-gotska-sandon — "Resan till Gotska Sandön tar ungefär 3 timmar och 30 minuter från Nynäshamn och 2 timmar och 15 minuter från Fårösund" (läst 2026-09-27)
       travel_time: 'Turbåt 3 tim 30 min från Nynäshamn, 2 tim 15 min från Fårösund',
@@ -11194,7 +11196,9 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://www.karlskrona.se/hitta-verksamheter/badplatser/aspo-havsbad — "Långgrund sandstrand i skärgårdsmiljö. Stor gräsyta samt lekplats.", "Ta färjan till badplatsen." (läst 2026-09-27)
       { icon: '🏊', name: 'Aspö havsbad', desc: 'Kommunal badplats med långgrund sandstrand i skärgårdsmiljö, stor gräsyta och lekplats.' },
       // KÄLLA: https://www.visitkarlskrona.se/sv/drottningskars-kastell-aspo — "uppfördes i huvudsak under 1600-talets sista årtionden och anses vara en av den svenska fortifikationens främsta skapelser" (läst 2026-09-27); https://www.visitkarlskrona.se/sv/drottningskarskastell — "Följ med på guidning, känn 1600-talets vingslag" (läst 2026-09-27)
-      { icon: '🏰', name: 'Drottningskärs kastell', desc: 'Försvarsverk från stormaktstiden, uppfört i huvudsak under 1600-talets sista årtionden. Sommartid finns guidade visningar och aktiviteter för barn; aktuella tider på kastellets sida.' },
+      // Tillagt 2026-11-29 (f107-aspo-blekinge).
+      // KÄLLA: https://www.visitkarlskrona.se/sv/drottningskarskastell — "Drottningskärs kastell är nu stängt och öppnar portarna igen sommaren 2027.", "Vid särskilda tillfällen håller kastellet öppet även under resten av året." (läst 2026-11-29)
+      { icon: '🏰', name: 'Drottningskärs kastell', desc: 'Försvarsverk från stormaktstiden, uppfört i huvudsak under 1600-talets sista årtionden. Sommartid finns guidade visningar och aktiviteter för barn; aktuella tider på kastellets sida. Kastellet är stängt för säsongen och öppnar igen sommaren 2027, men vid särskilda tillfällen är det öppet även under resten av året.' },
       // KÄLLA: https://www.visitkarlskrona.se/sv/ark56-leder-vandring-cykel-paddling-och-segling — "I Karlskrona finns följande åtta nav längs arkipelagrutten: Hasslö (Garpahamnen), Aspö (Lökanabben)", "Du väljer själv om du vill uppleva natur och kultur till fots, med cykel, i kajak eller med båt." (läst 2026-09-27)
       { icon: '🥾', name: 'Vandring och cykel', desc: 'Aspö ligger längs ARK56, lederna för vandring, cykel, paddling och segling genom Blekinges skärgård. Navet på ön är Lökanabben.' },
       // KÄLLA: http://www.dragso.se/aktiviteter/uthyrning/ — "Uthyrning av SUP, Kajak, Kanot, cykel eller motorbåt" (läst 2026-09-27); https://www.visitkarlskrona.se/sv/ark56-leder-vandring-cykel-paddling-och-segling — "består av flera ”nav” som är mötes-, informations- och serviceplatser" (läst 2026-09-27)
@@ -11293,7 +11297,8 @@ export const ISLANDS: Island[] = [
       known_for: 'Blekinges största ö, Uttorps kustheder, Sturköstenen, Sturkö skans, camping',
       // KÄLLA: https://www.visitblekinge.se/en/sturko-a-picturesque-island — "Sturkö is the largest island in the Blekinge archipelago, where nature, history and coastal living come together throughout the year." (läst 2026-09-27)
       // KÄLLA: https://caravanclub.se/camping/sturko/ — "Helsäsong Medlem 27 mars -27 sept" (läst 2026-09-27)
-      season: 'Året runt (bro); campingen har säsong 27 mars till 27 september',
+      // Tillagt 2026-11-29 (f107-sturko). KÄLLA: https://caravanclub.se/camping/sturko/ — "Säsong 2027", "20 mars – 3 oktober", "Stängt för säsongen.", "5 enklare stugor, ej vatten och WC" (läst 2026-11-29)
+      season: 'Året runt (bro); campingen hade säsong 27 mars till 27 september 2026 och har säsong 20 mars till 3 oktober 2027',
     
       // KÄLLA: https://www.visitkarlskrona.se/en/guest-harbour-ekenabben-sturko — "It takes about 25 minutes by car to Karlskrona, about 30 kilometers from Karlskrona." (läst 2026-09-27)
       // KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/ — "Handelshamnen–Sturkö"; Sturköpendeln 17 aug–20 dec 2026 vardagar Handelshamnen 06.40/07.40/14.40/15.40/16.50 → Bredavik 07.00/08.00/15.00/16.00/17.10 (20 min), avläst ur tidtabellsdatan på sidan (läst 2026-09-27)
@@ -11319,7 +11324,8 @@ export const ISLANDS: Island[] = [
     ],
     accommodation: [
       // KÄLLA: https://caravanclub.se/camping/sturko/ — "Välkommen till Sturkö Camping"; "5 enklare stugor, ej vatten och WC"; "Helsäsong Medlem 27 mars -27 sept"; "Idrottsvägen 11, 373 62 Sturkö" (läst 2026-09-27)
-      { name: 'Sturkö Camping (Caravan Club)', type: 'Camping', desc: 'Camping på södra Sturkö, bland annat med fem enklare stugor utan vatten och WC. Säsong 27 mars till 27 september.' },
+      // Tillagt 2026-11-29 (f107-sturko). KÄLLA: https://caravanclub.se/camping/sturko/ — "Säsong 2027", "20 mars – 3 oktober", "Stängt för säsongen.", "5 enklare stugor, ej vatten och WC" (läst 2026-11-29)
+      { name: 'Sturkö Camping (Caravan Club)', type: 'Camping', desc: 'Camping på södra Sturkö, bland annat med fem enklare stugor utan vatten och WC. Säsong 27 mars till 27 september 2026; säsongen 2027 är 20 mars till 3 oktober.' },
       // KÄLLA: https://www.visitkarlskrona.se/en/guest-harbour-ekenabben-sturko — "RV parking at the beginning of the harbor." (läst 2026-09-27)
       { name: 'Ställplats Ekenabben', type: 'Ställplats', desc: 'Ställplats för husbil vid infarten till Ekenabbens hamn.' },
     ],
@@ -11373,9 +11379,11 @@ export const ISLANDS: Island[] = [
       best: 'Augusti eller September',
       // KÄLLA: https://www.visitkarlskrona.se/en/caferunda-pa-sturko-blekinges-storsta-o — "The heath glows a beautiful purple in late summer and fall." (läst 2026-09-27)
       // KÄLLA: https://caravanclub.se/camping/sturko/ — "Helsäsong Medlem 27 mars -27 sept" (läst 2026-09-27)
-      bestReason: 'Sent på sommaren och på hösten blommar ljungheden i Uttorp lila, och campingen har öppet till 27 september.',
+      // Tillagt 2026-11-29 (f107-sturko). KÄLLA: https://caravanclub.se/camping/sturko/ — "Säsong 2027", "20 mars – 3 oktober", "Stängt för säsongen.", "5 enklare stugor, ej vatten och WC" (läst 2026-11-29)
+      bestReason: 'Sent på sommaren och på hösten blommar ljungheden i Uttorp lila, och campingen hade öppet till 27 september 2026; 2027 har den öppet till 3 oktober.',
       // KÄLLA: https://caravanclub.se/camping/sturko/ — "Helsäsong Medlem 27 mars -27 sept" (läst 2026-09-27); https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/ — "Sturköpendeln har juluppehåll 21 december - 6 januari." (läst 2026-09-27)
-      warning: 'Campingen har säsong 27 mars till 27 september. Båtpendeln har juluppehåll 21 december till 6 januari, då går buss 123.',
+      // Tillagt 2026-11-29 (f107-sturko). KÄLLA: https://caravanclub.se/camping/sturko/ — "Säsong 2027", "20 mars – 3 oktober", "Stängt för säsongen.", "5 enklare stugor, ej vatten och WC" (läst 2026-11-29)
+      warning: 'Campingen hade säsong 27 mars till 27 september 2026 och har säsong 20 mars till 3 oktober 2027. Båtpendeln har juluppehåll 21 december till 6 januari, då går buss 123.',
       // KÄLLA: https://www.ica.se/butiker/nara/karlskrona/ica-nara-sturkohallen-1003743/ — "Butiken öppet: Alla dagar 9 till 19" (läst 2026-09-27); https://www.visitkarlskrona.se/en/sturko-kvarncafe-kvarnmagasinets-pizzeria — "Open all year round in the mill warehouse" (läst 2026-09-27); https://www.visitkarlskrona.se/en/caferunda-pa-sturko-blekinges-storsta-o — "The bakery is open on Saturdays year-round" (läst 2026-09-27)
       months: ['limited','limited','limited','limited','limited','open','peak','peak','open','limited','limited','limited'],
     },
@@ -11518,7 +11526,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://se.hemsofastning.se/naturupplevelse/ — "Hemsön ligger i världsarvet Höga kusten." (läst 2026-09-27)
       known_for: 'Hemsö fästning, världsarvet Höga kusten',
       // KÄLLA: https://www.hogakusten.com/sv/upplevelser/natur-friluftsliv/skargard/farja — "Till Hemsön går det bilfärja varje dag. Under sommaren går den mer frekvent, en gång varje hel- och halvtimme. Färjan är avgiftsfri och avgår från Strinningen." (läst 2026-09-27); https://se.hemsofastning.se/oppettider/ — "förbokade grupper året runt" (läst 2026-09-27)
-      season: 'Året runt (fästningens öppna visningar främst sommartid)',
+      // Tillagt 2026-11-29 (f107-hemson). KÄLLA: https://se.hemsofastning.se/oppettider/ — "Vi kommer att ha fortsatt stängt för allmänheten närmaste tiden för att återställa mm.", "Grupper på min 15 pers kan dock fortsatt boka besök" (läst 2026-11-29)
+      season: 'Året runt (fästningens öppna visningar främst sommartid). I slutet av november 2026 har fästningen fortsatt stängt för allmänheten, men grupper på minst 15 personer kan boka besök.',
     
       // KÄLLA: https://www.hogakusten.com/sv/hemso-fastning — "Hemsön ligger mittemellan Härnösand och Höga Kusten bron, ca 20 min från vardera." (läst 2026-09-27)
       travel_time: 'ca 20 min från Härnösand med bil och vägfärja',
@@ -11528,7 +11537,8 @@ export const ISLANDS: Island[] = [
     },
     activities: [
       // KÄLLA: https://se.hemsofastning.se/guidade-turer/ — "En tur nere i anläggningen tar drygt en timme", "de gigantiska 15,2 cm torndubbel pjäser(kanoner) som kröner bergets topp", "ett helt litet samhälle nere i berget på 5000 kvm", "verkstäder, storkök, sjukvårdsavdelning, logement" (läst 2026-09-27); https://www.hogakusten.com/sv/hemso-fastning-historia-havsutsikt — "Sveriges bäst bevarade kustförsvarsanläggning" (läst 2026-09-27)
-      { icon: '🏰', name: 'Hemsö fästning', desc: 'Guidad tur på drygt en timme: först vid 15,2 cm-kanonerna på bergets topp, sedan 40 meter ner i berget till logement, storkök, sjukvårdsavdelning och verkstäder på totalt 5 000 kvadratmeter. Hogakusten.com kallar anläggningen Sveriges bäst bevarade kustförsvarsanläggning.' },
+      // Tillagt 2026-11-29 (f107-hemson). KÄLLA: https://se.hemsofastning.se/oppettider/ — "Vi kommer att ha fortsatt stängt för allmänheten närmaste tiden för att återställa mm.", "Grupper på min 15 pers kan dock fortsatt boka besök" (läst 2026-11-29)
+      { icon: '🏰', name: 'Hemsö fästning', desc: 'Guidad tur på drygt en timme: först vid 15,2 cm-kanonerna på bergets topp, sedan 40 meter ner i berget till logement, storkök, sjukvårdsavdelning och verkstäder på totalt 5 000 kvadratmeter. Hogakusten.com kallar anläggningen Sveriges bäst bevarade kustförsvarsanläggning. I slutet av november 2026 har fästningen fortsatt stängt för allmänheten, och grupper på minst 15 personer kan boka besök.' },
       // KÄLLA: https://www.hogakusten.com/sv/hultomsberget — "Här finns en vacker stig som tar er genom trollska skogspartier upp på Hultomsbergets topp", "Leden börjar lite norr om Hultom och det finns parkeringsmöjligheter.", "Vägen kan bitvis vara brant och stenig" (läst 2026-09-27)
       { icon: '🥾', name: 'Vandring till Hultomsberget', desc: 'Leden börjar norr om Hultom och går genom skogspartier upp till Hultomsbergets topp, med utsikt från Högbonden till Högakustenbron. Bitvis brant och stenig.' },
       // KÄLLA: https://se.hemsofastning.se/bad/ — "Sågsand", "En trevlig badplats på Hemsön endast 9 km från Hemsö fästning" (läst 2026-09-27)
@@ -11560,7 +11570,8 @@ export const ISLANDS: Island[] = [
     ],
     restaurants: [
       // KÄLLA: https://se.hemsofastning.se/ — "Därför driver vi hela verksamheten med både guidningar och restaurang" (läst 2026-09-27); https://se.hemsofastning.se/oppettider/ — "Våra öppettider är från och med måndagen den 17 augusti", "vår buffé serveras 11.00 til 16.00" (läst 2026-09-27); https://se.hemsofastning.se/guidade-turer/ — "avslutas direkt på den nybyggda restaurangens farstukvist" (läst 2026-09-27)
-      { name: 'Restaurangen på Hemsö fästning', type: 'Restaurang', desc: 'Restaurang vid fästningen, där den guidade turen slutar. Serverar buffé; se fästningens sida för aktuella tider.', websiteUrl: 'https://se.hemsofastning.se/' },
+      // Tillagt 2026-11-29 (f107-hemson). KÄLLA: https://se.hemsofastning.se/oppettider/ — "Öppnar igen senare i höst" (läst 2026-11-29)
+      { name: 'Restaurangen på Hemsö fästning', type: 'Restaurang', desc: 'Restaurang vid fästningen, där den guidade turen slutar. Serverar buffé; se fästningens sida för aktuella tider. I slutet av november 2026 anger fästningen att restaurangen öppnar igen senare i höst.', websiteUrl: 'https://se.hemsofastning.se/' },
     ],
     tips: [
       // KÄLLA: https://se.hemsofastning.se/hur-gor-jag/ — "Biljett till guidad tur köper du i entrén som du hittar i direkt anslutning till parkeringen.", "Parkering, Den är fri och det finns plats även för husbilar och husvagnar." (läst 2026-09-27); https://se.hemsofastning.se/oppettider/ — "förbokade grupper året runt" (läst 2026-09-27)

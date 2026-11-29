@@ -9814,8 +9814,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.visitkarlskrona.se/sv/drottningskarskastell",
       "org": "visitkarlskrona.se",
-      "vad": "Drottningskärs kastell är en del av världsarvet Örlogsstaden Karlskrona, Själva fastigheten förvaltas av Statens fastighetsverk",
-      "last": "2026-09-27",
+      "vad": "Drottningskärs kastell är nu stängt och öppnar portarna igen sommaren 2027., Vid särskilda tillfällen håller kastellet öppet även under resten av året.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9915,7 +9915,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://caravanclub.se/camping/sturko/",
       "org": "caravanclub.se",
       "vad": "Sturkö camping har en barnvänlig badstrand och stora grönområde för lek och avkoppling. Vill du aktivera dig finns cyklar för uthyrning samt kajak och sup",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10184,8 +10184,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://se.hemsofastning.se/oppettider/",
       "org": "se.hemsofastning.se",
-      "vad": "Våra öppettider är från och med måndagen den 17 augusti, vår buffé serveras … til …",
-      "last": "2026-09-27",
+      "vad": "Vi kommer att ha fortsatt stängt för allmänheten närmaste tiden för att återställa mm., Grupper på min 15 pers kan dock fortsatt boka besök",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -12753,14 +12753,21 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.pellesrokeri.com/",
       "org": "pellesrokeri.com",
       "vad": "Pelles rökeri i Grundsund, Tack för sommaren 2026 - Vi ses den 30 april 2027, Hugos bu, Bar & café, Terrassen pizza & lounge, Här serveras mat inspirerad av havet – lagad från grunden, både till lunch och middag",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://www.smultrontang.se/",
       "org": "smultrontang.se",
       "vad": "En pub & restaurang, Västkust - Klassiskt - Medelhav, Nu har vi stängt för i år och vi tackar er alla för säsongen 2026, Västra Kajen 11",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/lysekils-pastorat/grundsunds-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Samtidigt avlägsnades 32 kyrkbänkar vilket resulterade i att kyrkan kan ta emot 500 besökare.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -12860,7 +12867,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.tanum.se/kommunpolitik/kommunfakta/kommunenshistoria/ortsinformation/hamburgsund.4.7664b4813898b7df9844de1.html",
       "org": "tanum.se",
       "vad": "Förledet kommer från önamnet Hornbora, som syftar på Hamburgös utskjutande uddar i söder och väster, Namnet Hamburgsund har ingen koppling till den tyska staden Hamburg, Traditionen säger att under medeltiden fanns tingsplatsen för Viken vid södra delen Hamburgsundet, Viken var det administrativa område som bestod av norra Bohuslän och det nu norska området runt Oslofjorden, Hamburgsund omtalas redan 1585 som tullstation, Under 1700-taletets sillperiod inbjöd det skyddade läget längs sundet till att bygga ett flertal trankokerier, tog fart när befolkningen började bedriva fraktfart, Under senare delen av 1800-talet fanns två stenhuggerier i Hamburgsund, Hamburgsund var i början av 1900-talet ett av Bohusläns största skutsamhällen, Hamburgsund är hemmahamn för en stor del av kommunens fiskeflotta, Husen ligger i enkla rader på båda sidor om sundet",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -12888,14 +12895,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.hjalmars.se/",
       "org": "hjalmars.se",
       "vad": "Välkommen till Hjalmars i Hamburgsund, Med en fantastisk utsikt över sundet, Smaker från havet i en oslagbar miljö, Strandvägen 8, 457 45 Hamburgsund, sista öppetdagen sön 27 sept",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://www.rorvikscamping.se/",
       "org": "rorvikscamping.se",
       "vad": "Campingen ligger 1.5 km söder om kustsamhället Hamburgsund, Vi erbjuder campingtomter för husvagn/husbil/tält, stugor, rum/vandrarhem med 24 bäddar samt säsongs- och båtplatser, barnvänlig sandstrand",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13690,8 +13697,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/ersdalen.html",
       "org": "Länsstyrelsen Västra Götaland",
-      "vad": "bildat 1999, cirka 529 hektar på nordvästra Hönö i Öckerö kommun, \"Strandlinjen är sönderskuren i vikar och uddar och här finns ett rikt fågelliv\", hedar och lavklädda hällar, skalrik jord, grusade stigar, klippformationen Kröckle Kyrka, Kråkudden med fågelskådarskydd, grillplats, torrdass, bad, informationstavla och cykelled",
-      "last": "2026-09-27",
+      "vad": "Bildat: 1999, Areal: cirka 529 hektar, Landskapet är bergigt och jordfattigt och präglas av väder och vind., Rishedar och lavhedar dominerar., Några mindre skogsbestånd finns framförallt i lägre delar av området., Trots kargheten är floran relativt artrik, på grund av innehåll av skalgrus i marken., En grusad stig leder ut till en stor strandäng i norra delen samt ut mot klippstränderna i södra delen av området., fortsätta åt nordost över stiglösa hällmarker och besöka Kröckle kyrka, Längst ut på Kråkudden finns ett vindskydd för fågelskådning, Här hittar du eldplats, torrdass och badplats., grillplats finns i mitten av reservatet",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -13706,6 +13713,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Öckerö kommun",
       "vad": "Öckerö kommun ligger i Göteborgs skärgård och består av cirka 1000 öar och skär. På våra tio bebodda öar bor det nästan 13 000 personer, högsta punkten på Röseberget på norra Björkö cirka 50 meter över havet",
       "last": "2026-09-16",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/lapposands-badplats",
+      "org": "Öckerö kommun",
+      "vad": "Lapposands badplats ligger på Hönö.",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
