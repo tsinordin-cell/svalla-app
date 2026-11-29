@@ -28,5 +28,5 @@ jobs:
         with:
           name: innehall-${{ github.run_id }}
           path: backup/
-          retention-days: 90
+          retention-days: 14
           if-no-files-found: ignore
