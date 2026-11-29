@@ -1,0 +1,33 @@
+# Tidtabellsvakten: varje måndag 06:00 svensk vintertid. Läser KÄLLA-raderna i
+# koden och lägger kort på /team när en citerad tidtabell går ut inom 21 dagar,
+# plus ett kort för guidemeningar med passerade datum. Ändrar inget på sajten.
+# Samma hemligheter som hälsovakten, ingen ny.
+name: Tidtabellsvakten
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vakt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts/tidtabellsvakt.mjs
+            scripts/utgangna-datum.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/tidtabellsvakt.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
