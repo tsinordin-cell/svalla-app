@@ -5,7 +5,8 @@
  * rapporteras och nästa steg körs ändå, så att kontot fortfarande kan tas bort.
  *
  * PostHog-personen raderas inte. Det kräver en personlig API-nyckel, och
- * någon sådan finns varken i koden eller i .env.local.example.
+ * någon sådan finns varken i koden eller i .env.local.example. Koden har
+ * bara projektnyckeln NEXT_PUBLIC_POSTHOG_KEY, som inte kan radera personer.
  */
 import * as Sentry from '@sentry/nextjs'
 import { logger } from '@/lib/logger'
@@ -134,10 +135,10 @@ export interface StadSteg {
 }
 
 /**
- * Mejllogg, nyhetsbrev och användarens egna bildmappar.
- * Forum-bilder ligger i forum-images/{konto}. Stories ligger i
- * trip-images/stories/{konto}. Övriga hinkar (avatar, turbilder, chatt)
- * städas redan av själva raderingsrutten.
+ * Mejllogg, nyhetsbrev och användarens egen bildmapp.
+ * Forum-bilder ligger i forum-images/{konto}. Hinken trip-images finns
+ * inte i Storage (kontrollerat 2026-11-29), så den städas inte. Övriga
+ * hinkar (avatar, turbilder, chatt) städas redan av själva raderingsrutten.
  */
 export function personuppgiftssteg(
   db: RaderingsDb,
@@ -157,7 +158,6 @@ export function personuppgiftssteg(
   }
   steg.push(
     { namn: 'forum-images', kor: () => raderaLagringsmapp(db, 'forum-images', userId) },
-    { namn: 'trip-images/stories', kor: () => raderaLagringsmapp(db, 'trip-images', `stories/${userId}`) },
   )
   return steg
 }
