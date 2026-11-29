@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { perioderI, sajtnyckel, jamfor, FLODEN } from '../../scripts/trafiklab-larm.mjs'
+import { perioderI, sajtnyckel, jamfor, kalldelar, FLODEN } from '../../scripts/trafiklab-larm.mjs'
 
 describe('Trafiklab-larmet', () => {
   it('läser perioder i citaten', () => {
@@ -11,6 +11,14 @@ describe('Trafiklab-larmet', () => {
     expect(perioderI('2025-12-14 till 2026-12-12')).toEqual([{ start: '2025-12-14', slut: '2026-12-12' }])
     expect(perioderI('20261213-20270620')).toEqual([{ start: '2026-12-13', slut: '2027-06-20' }])
     expect(perioderI('Går under perioden 2 april - 18 juni.')).toEqual([])
+  })
+
+  it('ger varje adress på en KÄLLA-rad sina egna citat', () => {
+    const delar = kalldelar(' https://kund.printhuset-sthlm.se/wa/s15.pdf — "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026" (läst 2026-09-27); https://kund.printhuset-sthlm.se/wa/h11.pdf — linje 11, "GÄLLER 17 AUGUSTI 2026 – 12 DECEMBER 2026" -->')
+    expect(delar.map(d => [d.url, perioderI(d.citat)])).toEqual([
+      ['https://kund.printhuset-sthlm.se/wa/s15.pdf', [{ start: '2026-06-19', slut: '2026-08-16' }]],
+      ['https://kund.printhuset-sthlm.se/wa/h11.pdf', [{ start: '2026-08-17', slut: '2026-12-12' }]],
+    ])
   })
 
   it('ger linjenycklar för tryckeriet och Västtrafik', () => {

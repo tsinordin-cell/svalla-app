@@ -195,18 +195,30 @@ export function sajtnyckel(url) {
   return vt ? `vt:${vt[1]}` : null
 }
 
+/** Delar texten efter KÄLLA: i en del per adress, med citaten som står efter den. */
+export function kalldelar(text) {
+  const adresser = [...text.matchAll(/https?:\/\/[^\s;,"<>)]+/g)]
+  return adresser.map((a, i) => {
+    const slut = i + 1 < adresser.length ? adresser[i + 1].index : text.length
+    const del = text.slice(a.index + a[0].length, slut)
+    return { url: a[0], citat: [...del.matchAll(/"([^"]*)"/g)].map(c => c[1]).join(' ') }
+  })
+}
+
 /** Sajtens citerade perioder per linje: Map nyckel -> [{ start, slut, fil, rad }]. */
 export function sajtensPerioder(rot = ROT) {
   const ut = new Map()
   for (const fil of filer(join(rot, 'src'))) {
     readFileSync(fil, 'utf8').split('\n').forEach((text, i) => {
-      const m = text.match(/KÄLLA:\s*(https?:\/\/\S+)\s+—\s+(.*)$/)
-      if (!m) return
-      const nyckel = sajtnyckel(m[1])
-      if (!nyckel) return
-      const citat = [...m[2].matchAll(/"([^"]*)"/g)].map(c => c[1]).join(' ')
-      const lista = ut.get(nyckel) ?? ut.set(nyckel, []).get(nyckel)
-      for (const p of perioderI(citat)) lista.push({ ...p, fil: relative(rot, fil), rad: i + 1 })
+      const k = text.indexOf('KÄLLA:')
+      if (k < 0) return
+      // En KÄLLA-rad kan ha flera adresser. Citaten hör till adressen före dem.
+      for (const { url, citat } of kalldelar(text.slice(k + 6))) {
+        const nyckel = sajtnyckel(url)
+        if (!nyckel) continue
+        const lista = ut.get(nyckel) ?? ut.set(nyckel, []).get(nyckel)
+        for (const p of perioderI(citat)) lista.push({ ...p, fil: relative(rot, fil), rad: i + 1 })
+      }
     })
   }
   return ut
