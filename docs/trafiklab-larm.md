@@ -11,3 +11,4 @@ Första steget kartlägger vilka bolag och båtlinjer flödet har (`--utforska`)
 
 Första provkörningen 2026-11-29 15:26Z: TRAFIKLAB_KEY finns men flödet svarar 403 "Key does not have access to file".
 Andra provkörningen 15:27Z: båda hemligheterna finns (32 tecken, inga mellanslag). Kontrollen utan gzip-huvud gav 406, alltså ofullständig.
+Tredje provkörningen 15:28Z: TRAFIKLAB_REALTIME_KEY fungerar mot realtid (200). TRAFIKLAB_KEY nekades (403). Tom bytte TRAFIKLAB_KEY 15:49Z.
