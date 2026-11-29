@@ -4,6 +4,7 @@ import { getAdminClient } from '@/lib/supabase-admin'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
+import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
 
 
 export async function GET(req: Request) {
@@ -57,11 +58,14 @@ export async function GET(req: Request) {
   }
 
   if (type === 'poi') {
-    const { data, error } = await supabase
+    // Sida för sida: Supabase ger högst 1000 rader per anrop (se hamtaAllaSidor).
+    const { data, error } = await hamtaAllaSidor((fran, till) => supabase
       .from('restaurants')
       .select('id, name, latitude, longitude, type, categories, description, image_url, slug, island, archipelago_region, google_photo_refs, endast_medlemmar')
       .not('latitude', 'is', null)
       .not('longitude', 'is', null)
+      .order('id')
+      .range(fran, till))
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 

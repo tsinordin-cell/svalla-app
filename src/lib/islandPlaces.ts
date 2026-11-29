@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { ISLAND_COORD_MAP } from '@/lib/islandCoords'
+import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
 
 /**
  * Platser ur platsdatabasen (tabellen restaurants) som hör till en ö.
@@ -110,12 +111,13 @@ type Platsrad = {
 const hamtaAllaPlatser = unstable_cache(
   async (): Promise<Platsrad[]> => {
     const supabase = createPublicSupabaseClient()
-    const { data, error } = await supabase
+    const { data, error } = await hamtaAllaSidor((fran, till) => supabase
       .from('restaurants')
       .select('slug, name, type, description, island, latitude, longitude')
       .is('hidden_at', null)
       .order('slug', { ascending: true })
-      .limit(5000)
+      .order('id', { ascending: true })
+      .range(fran, till))
     if (error) throw new Error(`islandPlaces: ${error.message}`)
     if (!data || data.length === 0) throw new Error('islandPlaces: tom platslista')
     return data as Platsrad[]
