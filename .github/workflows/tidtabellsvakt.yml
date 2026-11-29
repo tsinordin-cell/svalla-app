@@ -14,6 +14,9 @@ on:
         type: choice
         options: [alla, vakt, trafiklab]
         default: alla
+      flode:
+        description: 'GTFS Regional-flöde för Trafiklab-larmet'
+        default: sl
 
 permissions:
   contents: read
@@ -39,9 +42,9 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
-  # Trafiklab-larmet: läser Samtrafikens GTFS Sweden 3 (statisk) och jämför med
+  # Trafiklab-larmet: läser Samtrafikens GTFS Regional (statisk) och jämför med
   # sajten. Ändrar inget. Nyckeln TRAFIKLAB_KEY skrivs aldrig ut. Ett anrop per
-  # körning (Bronze-nivån tillåter 50 i månaden).
+  # körning (Bronze-nivån tillåter 65 i månaden för Regional).
   trafiklab:
     if: github.event_name == 'schedule' || inputs.jobb != 'vakt'
     runs-on: ubuntu-latest
@@ -57,12 +60,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Hämta GTFS Sweden 3
+      - name: Hämta GTFS Regional
         env:
           TRAFIKLAB_KEY: ${{ secrets.TRAFIKLAB_KEY }}
+          FLODE: ${{ inputs.flode || 'sl' }}
         run: |
+          case "$FLODE" in *[!a-z]*|'') echo "Ogiltigt flöde"; exit 1;; esac
           if [ -z "$TRAFIKLAB_KEY" ]; then echo "TRAFIKLAB_KEY saknas i GitHub"; exit 1; fi
-          kod=$(curl -sS --compressed -o sweden.zip -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs-sweden/sweden.zip?key=${TRAFIKLAB_KEY}")
+          kod=$(curl -sS --compressed -o sweden.zip -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs/${FLODE}/${FLODE}.zip?key=${TRAFIKLAB_KEY}")
           echo "HTTP $kod"
           if [ "$kod" != "200" ]; then head -c 300 sweden.zip | tr -cd '[:print:]\n'; echo; exit 1; fi
           ls -l sweden.zip
