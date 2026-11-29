@@ -22,6 +22,7 @@ import { vagDitText } from '@/lib/ingen-trafik'
 import { getIslandTransit, getReseplanerare } from '@/lib/transit-stops'
 import { arBatben } from '@/lib/batben'
 import { utanLangVantan, batenGarEfterMidnatt } from '@/lib/langa-resor'
+import { dagEtikett } from '@/lib/transitDate'
 
 interface TripLeg {
   category: string
@@ -379,6 +380,7 @@ function TripRow({ trip, originName, destName, reseplanerareUrl }: { trip: TripS
   const delayMin = trip.maxDelayMin ?? 0
   const hasDelay = trip.hasDelay === true && delayMin >= 1
   const rtStartTime = trip.legs[0]?.rtFromTime
+  const dag = dagEtikett(trip.startDate)
 
   // Färgkodning: röd = inställd, gul = försenad, default = som tidigare
   const accent = isCancelled
@@ -404,6 +406,12 @@ function TripRow({ trip, originName, destName, reseplanerareUrl }: { trip: TripS
     >
       {/* Tid: stor avgång + mindre ankomst (med realtid-overlay om tillgänglig) */}
       <div style={{ flexShrink: 0, minWidth: 86 }}>
+        {/* Toms ja 2026-11-29: "i morgon" framför avgångar som går nästa dag (src/lib/transitDate.ts). */}
+        {dag && (
+          <div style={{ fontSize: 11, fontWeight: 700, color: '#ffd28a', marginBottom: 3, letterSpacing: 0.2 }}>
+            {dag.charAt(0).toUpperCase() + dag.slice(1)}
+          </div>
+        )}
         <div style={{
           fontSize: 19, fontWeight: 700, lineHeight: 1,
           fontVariantNumeric: 'tabular-nums',

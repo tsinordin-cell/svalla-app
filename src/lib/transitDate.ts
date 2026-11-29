@@ -33,3 +33,27 @@ export function parseTransitDate(raw: string | null | undefined, now: Date = new
   if (new Date(ms).toISOString().slice(0, 10) !== v) return 'ogiltigt'
   return v
 }
+
+/**
+ * Dagsmärkning för en avgång i avgångsrutan (Toms ja 2026-11-29: "i morgon" framför
+ * avgångar som går nästa dag). Sent på kvällen visade rutan 05:08 och 06:01 vid
+ * Sandhamn utan dag, så de såg ut att gå samma kväll.
+ *
+ * Returnerar null för dagens datum (eller okänt/ogiltigt datum), "i morgon" för
+ * nästa dag och veckodagens förkortning (t.ex. "lör") längre fram, så att en resa
+ * två dagar bort inte heller ser ut att gå i dag. Kalenderdagen räknas i
+ * Europe/Stockholm, som resten av transit-koden.
+ */
+const VECKODAGAR = ['sön', 'mån', 'tis', 'ons', 'tors', 'fre', 'lör']
+
+export function dagEtikett(startDate: string | undefined, now: Date = new Date()): string | null {
+  if (!startDate || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) return null
+  const today = todayStockholm(now)
+  const ms = Date.parse(`${startDate}T12:00:00Z`)
+  const todayMs = Date.parse(`${today}T12:00:00Z`)
+  if (Number.isNaN(ms) || Number.isNaN(todayMs)) return null
+  const diffDays = Math.round((ms - todayMs) / 86_400_000)
+  if (diffDays <= 0) return null
+  if (diffDays === 1) return 'i morgon'
+  return VECKODAGAR[new Date(ms).getUTCDay()] ?? null
+}
