@@ -59,7 +59,10 @@ export function laggTillBaskarta(L: LeafletNS, map: LeafletMap): void {
     L.tileLayer(CARTO_TILE_LIGHT, { attribution: CARTO_ATTR, maxZoom: 18, pane: PANEL }).addTo(map)
   }
 
-  import('@maplibre/maplibre-gl-leaflet')
+  // CJS-bygget med flit: ESM-bygget gör `import * as maplibregl` och får då
+  // inte fram maplibregl.Map i vår bundling (maplibre-gl är ett UMD-paket),
+  // så kartan föll tillbaka på OSM. CJS-bygget hämtar paketen med require.
+  import('@maplibre/maplibre-gl-leaflet/leaflet-maplibre-gl.js')
     .then((mod) => {
       if (borta) return
       const skapa = mod.maplibreGL ?? mod.default
@@ -84,5 +87,8 @@ export function laggTillBaskarta(L: LeafletNS, map: LeafletMap): void {
       obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
       map.once('unload', () => obs.disconnect())
     })
-    .catch(reserv)
+    .catch((fel) => {
+      console.warn('[baskarta] OpenFreeMap kunde inte ritas, visar OSM i stället', fel)
+      reserv()
+    })
 }
