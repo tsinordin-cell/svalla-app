@@ -1139,7 +1139,7 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
       'Från Tuvesvik går Västtrafiks personfärja linje 381 ut till Gullholmen, Härmanö och Käringön.',
       // Rättad 2026-11-29 (f105-orust-012): simskolan hålls på föreningarnas badplatser, inte på Småholmarna.
       // KÄLLA: https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser — "Förutom Småholmarnas badplats i Henån finns det flera badplatser som sköts av föreningar med kommunalt stöd.", "På dessa badplatser anordnas simskola sommartid." (läst 2026-11-29)
-      // KÄLLA: Orust kommun, Badplatser — nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken; simskola sommartid vid Småholmarna och flera badplatser som sköts av föreningar med kommunalt stöd — https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser (läst 2026-09-16)
+      // KÄLLA: Orust kommun, Badplatser — nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken — https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser (läst 2026-09-16)
       'Orust kommun har nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken. Förutom Småholmarna i Henån sköts flera av badplatserna av föreningar med kommunalt stöd, och på dem anordnas simskola sommartid.',
     ],
     facts: {

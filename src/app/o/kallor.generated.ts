@@ -4788,8 +4788,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.herrang.com/",
       "org": "herrang.com",
-      "vad": "3 — 31 JULY 2027, Registration opens in December . «Herrängs Dansbana» är inte lägrets namn.",
+      "vad": "3 — 31 JULY 2027 . UPPSKATTNING: sommaren som säsong för båtliv i kanalen.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.herrang.com/2027/overview",
+      "org": "herrang.com",
+      "vad": "Registrations for 2027 will open in January!",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -7203,6 +7210,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.varmdo.se/arkiv/nyheter/brunnsnaturreservatarnuinvigt.5.6b20f8c19d9a5610f22af.html",
+      "org": "varmdo.se",
+      "vad": "Fredagen den 24 april invigdes Brunns naturreservat på Ingarö., Publicerad 27 april 2026",
+      "last": "2026-11-29",
+      "myndighet": true
+    },
+    {
       "url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/badplatserivarmdo.4.18c983316e0536cb189a176.html",
       "org": "varmdo.se",
       "vad": "Ingarö havscamping, Södersved, Björkviks badplats, Återvalls träsk",
@@ -7256,6 +7270,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "igk.se",
       "vad": "Vi har öppet för pizza och à la carte i restaurangen.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.igk.se/",
+      "org": "igk.se",
+      "vad": "Restaurang & kiosker Stängda",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.igk.se/stora-mangder-regn-har-kommit/",
+      "org": "igk.se",
+      "vad": "Restaurangen & kioskerna stängde för säsongen 13/10.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -8256,7 +8284,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.borgholmsslott.se/",
       "org": "borgholmsslott.se",
       "vad": "I 900 år har Borgholms slott stått på sin klippkant och blickat ut över Kalmarsund, innan palatset förstördes vid en brand i början av 1800-talet, Guidade turer",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -8302,10 +8330,24 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://skordefest.nu/",
+      "org": "skordefest.nu",
+      "vad": "Ölands Skördefest pågår 30/9 – 3/10 2027.",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
       "url": "https://www.sollidensslott.se/",
       "org": "sollidensslott.se",
       "vad": "Öppet dagligen 7 maj - 27 september 2026, Kungafamiljens privata foton från Solliden, deras privata miljö på Solliden, På natursköna Kaffetorpet njuter du av mat, smörgåsar och härliga bakverk från eget bageri",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://sollidensslott.se/besok/oppettider/",
+      "org": "sollidensslott.se",
+      "vad": "Vi öppnar igen 13 maj 2027., Öppettider Sollidens Slottspark 2027, Öppet dagligen 13 maj – 3 oktober",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -8966,7 +9008,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://donsohamn.se/",
       "org": "donsohamn.se",
       "vad": "Alla priser är inklusive el, vatten, dusch och toalett.; Tillgång till internet via hamnens wifi.; Även tillgång till tvättmaskin; Istappen, sjömack; Gästhamnen är öppen året runt.; Cirka 100 st på insidan av västra piren i hamnen.; Grillplatser finns på den yttersta piren.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9035,8 +9077,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://manshamnkafe.se/",
       "org": "manshamnkafe.se",
-      "vad": "Vi är en liten familjerestaurang i Donsö hamn.; Nybakad pizza, gott från grillen och något kallt att dricka - mitt i Donsö hamn.; Uppdaterad 30 augusti 2026",
-      "last": "2026-09-27",
+      "vad": "Vi är en liten familjerestaurang i hamnen., Pizza, lunch och något kallt att dricka. Mitt i Donsö hamn; menyn har pizza, Från köket med bland annat hamburgare och kebabtallrik, och Från baren",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -11278,6 +11320,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://magasinetroro.se/",
+      "org": "magasinetroro.se",
+      "vad": "På övervåningen finns sju rum med totalt sjutton bäddar, Hela magasinet disponeras exklusivt av er grupp, I hjärtat av Rörös gästhamn, Bynsvägen 4",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
       "url": "https://rorofiskeboakrog.se/",
       "org": "rorofiskeboakrog.se",
       "vad": "I Fiskeboa kan ni köpa nykokta kräftor, räkor och fisk av olika slag, Vi har både lunch och middagsservering, På Wilmas så serverar vi fish & chips, Vi använder oss av Kolja, Kommer ni med båt är vi precis vid gästhamnen, Copyright © 2026 Rörö Fiskeboa & Krog",
@@ -13073,7 +13122,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser",
       "org": "Orust kommun",
-      "vad": "nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken; simskola sommartid vid Småholmarna och flera badplatser som sköts av föreningar med kommunalt stöd",
+      "vad": "Förutom Småholmarnas badplats i Henån finns det flera badplatser som sköts av föreningar med kommunalt stöd., På dessa badplatser anordnas simskola sommartid.",
       "last": "2026-11-29",
       "myndighet": true
     },
