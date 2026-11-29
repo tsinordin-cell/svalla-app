@@ -2,6 +2,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { redirect } from 'next/navigation'
 import PlatsAdminClient from './PlatsAdminClient'
 import { adminRad } from '@/lib/adminRad'
+import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -16,10 +17,12 @@ export default async function AdminPlatserPage() {
 
   if (!userRow?.is_admin) redirect('/feed')
 
-  const { data: restaurants } = await supabase
+  const { data: restaurants } = await hamtaAllaSidor((fran, till) => supabase
     .from('restaurants')
     .select('id, name, island, contact_phone, website, booking_url, opening_hours, type')
     .order('name', { ascending: true })
+    .order('id', { ascending: true })
+    .range(fran, till))
 
   return (
     <div style={{ minHeight: '100dvh', background: 'var(--bg)', padding: '24px 16px 80px' }}>
