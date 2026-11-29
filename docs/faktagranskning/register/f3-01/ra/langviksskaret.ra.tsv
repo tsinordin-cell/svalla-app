@@ -1,0 +1,3 @@
+id	sida	fil:rad	fält	påstående	typ	befintlig källa
+langviksskaret-0022	/o/langviksskaret	src/app/o/island-data.ts:5802	getting_there[0].method	Egen båt eller båttaxi		KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/langviksskar.html — \"Hit tar du dig med båt eller med båttaxi. Det går inte några reguljära turer till Långviksskär.\" (läst 2026-09-27)
+langviksskaret-0023	/o/langviksskaret	src/app/o/island-data.ts:5802	getting_there[0].desc	Inga reguljära turer går till Långviksskär.		KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/langviksskar.html — \"Hit tar du dig med båt eller med båttaxi. Det går inte några reguljära turer till Långviksskär.\" (läst 2026-09-27)
