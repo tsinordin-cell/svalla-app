@@ -935,7 +935,8 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-0231): "Styrsöbåt" stod inte i källan; restiden är uppmätt i tabellen (Saltholmen 05:20, Asperö Norra 05:34; Saltholmen 09:24, Asperö Norra 09:43).
     // Runda 3 (2026-11-28, f300a-0231): 51 turer Saltholmen–Asperö Norra, 40 direkt på 14 minuter och 11 via Asperö Östra på 18 till 20 minuter (MÄTT i tabellen).
     // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/5283__0__LINE__20260824__20261212__247f5756-c8cb-4894-9e61-df69039cf68b__0,0__.pdf — "Saltholmen–Asperö–Brännö Rödsten och omvänt", "Asperö Östra", "Asperö Norra", "Gäller 24 aug – 12 dec 2026" (läst 2026-11-28)
-    note: 'Västtrafiks linje 283 går från Saltholmen till Asperö Norra på 14 minuter direkt eller 18 till 20 minuter via Asperö Östra, enligt tidtabellen 24 augusti till 12 december 2026.',
+    // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014528300000/ — "Gäller 2026-12-13 till 2027-06-06"; https://transdev.se/wp-content/uploads/sites/5/2026/11/L-283-vintertidtabell.pdf — "L 283, Södra Skärgården 13/12 2026 - 06/06 2027" (läst 2026-11-29)
+    note: 'Västtrafiks linje 283 går från Saltholmen till Asperö Norra på 14 minuter direkt eller 18 till 20 minuter via Asperö Östra, enligt tidtabellen 24 augusti till 12 december 2026. Från 13 december 2026 till 6 juni 2027 gäller en ny tabell för linje 283, där Asperö Norra och Asperö Östra finns med.',
   },
   tynningo: {
     // 128 min, 2 byten, uppmätt 2026-08-05
