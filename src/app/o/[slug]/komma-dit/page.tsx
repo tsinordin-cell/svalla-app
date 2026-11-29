@@ -202,6 +202,8 @@ export default async function IslandKommaDitPage({ params }: Props) {
       <IslandSubPageHeader
         island={island}
         tab="komma-dit"
+        // Toms ändring 2026-11-29: "Komma dit på Bullerö" lät konstigt. "till" fungerar för alla öar, till skillnad från på/i.
+        title={`Så tar du dig till ${island.name}`}
         subtitle={`${restid ? `Restid: ${restid}.` : ''}${kollektivt ? `${restid ? ' ' : ''}${vag ? 'Ingen egen båt krävs.' : 'Utan egen båt kommer du dit med trafiken nedan, när den går.'}` : ''}`}
       />
 

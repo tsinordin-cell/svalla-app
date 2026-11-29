@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react'
 import { vagDitText } from '@/lib/ingen-trafik'
 import { getIslandTransit, getReseplanerare } from '@/lib/transit-stops'
 import { arBatben } from '@/lib/batben'
-import { korta, batenGarEfterMidnatt } from '@/lib/langa-resor'
+import { utanLangVantan, batenGarEfterMidnatt } from '@/lib/langa-resor'
 
 interface TripLeg {
   category: string
@@ -201,8 +201,8 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
     )
   }
 
-  // Toms beslut 2026-11-29: resor över 3 timmar döljs (src/lib/langa-resor.ts).
-  const visade = data ? korta(data.trips) : []
+  // Toms beslut 2026-11-29 ("Dölj lång väntan"): resor med över 2 timmars väntan vid ett byte döljs (src/lib/langa-resor.ts).
+  const visade = data ? utanLangVantan(data.trips) : []
   const allaDolda = Boolean(data && data.trips.length > 0 && visade.length === 0)
   const forstaDolda = allaDolda ? data?.trips[0] : undefined
   const nattresa = forstaDolda ? batenGarEfterMidnatt(forstaDolda, arBatben) : false
@@ -284,7 +284,7 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
                   Första resan vi hittar är framme {forstaDolda.endTime} i morgon.
                 </>
               ) : (
-                <>Ingen resa hit som tar under 3 timmar just nu.</>
+                <>Ingen resa hit utan lång väntan vid ett byte just nu.</>
               )}{' '}
               Se{' '}
               <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer"
