@@ -4,6 +4,20 @@ Senaste raden överst. Varje session börjar här. Tider är svensk tid.
 
 
 
+## 2026-11-29 — fas 3 batch 01 (mellersta skärgården): register och första granskningen
+
+- Gren `faktagranskning-fas3-batch01` (från `faktagranskning-fas3` ad1f046). Bara `docs/` ändrat; `island-data.ts` och `src/` orörda.
+- Register: `register/f3-01/<slug>.tsv`, en fil per ö, och grundregistret (`faktaregister.mjs --register`, bara `getting_there`) i `register/f3-01/ra/`. Formkontrollen (`kontrollera_register.py`) är grön för alla 21 öar (MÄTT).
+- Omfång (MÄTT): 21 öar, 45 `getting_there`-poster, 221 enheter, som blev 332 atomära registerrader. Slugs: finnhamn, ljustero, gallno, ingmarso, namdo, svartso, runmaro, resaro, rindo, bullero, vindo, adelsjo (Adelsö), ingaro, ekno, hasselo, ormsko (Ormskär), langviksskaret, langskar, storskar, djuro, birka. Raderna ligger på island-data.ts rad 1180–7360; uppdragets ungefärliga 1411–10724 stämmer inte med filen på ad1f046.
+- Domar (MÄTT, 332 rader): rätt 223, fel 1, kan inte beläggas 96, BESKRIVNING (ingen sakuppgift, ingen dom) 12. Domorden följer uppdraget (rätt / fel / kan inte beläggas). Orsaken (OBELAGD, EJ NÅBAR, DELVIS, RESONERAT, MISSTÄNKT FEL) står först i kolumnen rätt uppgift.
+- Fel: adelsjo getting_there[1] (rad 5313). "Senaste tidtabell som PDF gällde 14 december 2025–18 juni 2026" är inaktuell: SL:s v312.pdf har "Giltig 13 december 2026 - 20 juni 2027". Förslag i kolumnen ny text.
+- Misstänkt fel, inte belagt (RESONERAT): djuro rad 7238, att 433 på helger dagtid slutar vid Stavsnäs vinterhamn. Läsningen av h433.pdf visar inte det, men kolumnerna är osäkra. svartso rad 3404, Cinderella till Alsvik/Skälvik: Strömmas sidor nämner inte Svartsö. ljustero rad 1750, "vissa turer byter båt i Vaxholm": tabell 9 har ingen sådan fotnot.
+- Föreskrift/skyddsstatus på nivå 2: birka rad 7360 (ankringsförbud, fornlämningsområde) har bara Strömmas sida. Nivå 1 behövs.
+- Källor: bara myndigheter och operatörer (Trafikverket, SL och Waxholmsbolagets tabell-PDF:er på kund.printhuset-sthlm.se, Strömma inklusive birkavikingastaden.se (© Strömma Turism & Sjöfart AB), Stavsnäs Båttaxi, Länsstyrelsen, sverigesnationalparker.se, Skärgårdsstiftelsen, Värmdö kommun). Rader som bara vilar på krogar, föreningar, STF, ytterbygruva.se, djuronaset.com och liknande är "kan inte beläggas".
+- Läsmetod (MÄTT): curl stoppas av arbetsytans proxy (403 på CONNECT), och Chromium/playwright finns inte, så alla källor lästes med WebFetch 2026-11-29. Citaten är verktygets ordagranna utdrag. waxholmsbolaget.se/reseplanering/resmal/* ger bara "Vi använder Javascript" och är EJ NÅBAR. Tabell-PDF:erna tappar kolumnerna, så restider, klockslag och antal turer kan inte paras med bryggor. Det är den största gruppen av "kan inte beläggas" (åtgärd PRÖVA). Värmdö kommuns Runmarö-PDF gick inte att läsa.
+- Tidskänsligt: nästan alla belagda tabellrader gäller till 12 december 2026. De ska läsas om mot vintertabellerna efter 13 december, tillsammans med det schemalagda bytet.
+- Återstår: läsa PDF:erna med kolumner (Chromium eller pdftotext i en miljö där nätet släpper igenom) för de cirka 50 PRÖVA-raderna om tider och turer. Läsa SL 311, 438 och 670, Waxholmsbolagets vintertabeller och Strömmas Cinderellatabell. Skribent, Vakt och en oberoende Kontrollant (kolumnen kontrollant är tom).
+
 ## 2026-11-28 kväll — fas 3 batch 00 publicerad
 
 - PR #814 (7c8e096): transit-stops.ts, rutorna Avgångar och Sista båten, /farjor, /ta-dig-till, /vintertidtabeller, komma-dit-mallen. Fyra kontrollomgångar utan kvarstående FEL. Verifierat på svalla.se.
