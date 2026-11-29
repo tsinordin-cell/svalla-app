@@ -13,7 +13,7 @@
  *
  *   node scripts/trafiklab-larm.mjs --utforska --katalog=gtfs
  */
-import { createReadStream, existsSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 
@@ -55,7 +55,14 @@ export async function lasGtfs(fil, fn) {
 const BATTYPER = new Set(['4', '1000', '1200'])
 const isoAv = (d) => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`
 
-async function utforska(katalog) {
+const csvFalt = (v) => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v)
+function skrivCsv(fil, rader) {
+  if (rader.length === 0) { writeFileSync(fil, ''); return }
+  const k = Object.keys(rader[0])
+  writeFileSync(fil, [k.join(','), ...rader.map(r => k.map(x => csvFalt(r[x] ?? '')).join(','))].join('\n') + '\n')
+}
+
+async function utforska(katalog, ut) {
   const bolag = new Map()
   await lasGtfs(join(katalog, 'agency.txt'), a => bolag.set(a.agency_id, { namn: a.agency_name, linjer: 0, typer: new Map() }))
   const linjer = new Map()
@@ -82,9 +89,11 @@ async function utforska(katalog) {
   console.log(`\ncalendar.txt ${harKalender ? 'finns' : 'saknas'}, calendar_dates.txt ${harDatum ? 'finns' : 'saknas'}.`)
 
   const batTurer = new Map()
+  const turRader = []
   await lasGtfs(join(katalog, 'trips.txt'), t => {
     const r = linjer.get(t.route_id)
     if (!r || !BATTYPER.has(r.route_type)) return
+    turRader.push(t)
     const x = batTurer.get(t.route_id) || { turer: 0, min: '99999999', max: '00000000' }
     x.turer++
     const s = dagar.get(t.service_id)
@@ -100,11 +109,52 @@ async function utforska(katalog) {
   for (const r of rader) {
     console.log(`${r.bolag}\t${r.kort}\t${r.lang}\ttyp ${r.typ}\t${r.turer} turer\t${r.min === '99999999' ? '?' : isoAv(r.min)} till ${r.max === '00000000' ? '?' : isoAv(r.max)}`)
   }
+
+  // Hållplatser på båtturerna: en exempeltur per linje, och en delmängd att spara.
+  const batTurId = new Set(turRader.map(t => t.trip_id))
+  const tiderRader = []
+  await lasGtfs(join(katalog, 'stop_times.txt'), st => { if (batTurId.has(st.trip_id)) tiderRader.push(st) })
+  const hpId = new Set(tiderRader.map(r => r.stop_id))
+  const hpRader = []
+  const hpNamn = new Map()
+  await lasGtfs(join(katalog, 'stops.txt'), h => {
+    if (hpId.has(h.stop_id) || hpId.has(h.parent_station)) { hpRader.push(h); hpNamn.set(h.stop_id, h.stop_name) }
+  })
+  console.log(`\n${tiderRader.length} hållplatstider på ${batTurId.size} båtturer, ${hpRader.length} hållplatser.\n`)
+  const perTur = new Map()
+  for (const r of tiderRader) (perTur.get(r.trip_id) ?? perTur.set(r.trip_id, []).get(r.trip_id)).push(r)
+  const sett = new Set()
+  for (const t of turRader) {
+    if (sett.has(t.route_id)) continue
+    sett.add(t.route_id)
+    const r = linjer.get(t.route_id)
+    const st = (perTur.get(t.trip_id) || []).sort((a, b) => Number(a.stop_sequence) - Number(b.stop_sequence))
+    console.log(`${bolag.get(r.agency_id)?.namn || r.agency_id} ${r.route_short_name}: ${st.map(x => `${hpNamn.get(x.stop_id) || x.stop_id} ${x.departure_time.slice(0, 5)}`).join(' – ')}`)
+  }
+
+  if (ut) {
+    mkdirSync(ut, { recursive: true })
+    const linjeId = new Set(turRader.map(t => t.route_id))
+    const tjanst = new Set(turRader.map(t => t.service_id))
+    const agRader = []
+    await lasGtfs(join(katalog, 'agency.txt'), a => agRader.push(a))
+    const kal = []; await lasGtfs(join(katalog, 'calendar.txt'), c => { if (tjanst.has(c.service_id)) kal.push(c) })
+    const kd = []; await lasGtfs(join(katalog, 'calendar_dates.txt'), c => { if (tjanst.has(c.service_id)) kd.push(c) })
+    skrivCsv(join(ut, 'agency.txt'), agRader)
+    skrivCsv(join(ut, 'routes.txt'), [...linjer.values()].filter(r => linjeId.has(r.route_id)))
+    skrivCsv(join(ut, 'trips.txt'), turRader)
+    skrivCsv(join(ut, 'stop_times.txt'), tiderRader)
+    skrivCsv(join(ut, 'stops.txt'), hpRader)
+    skrivCsv(join(ut, 'calendar.txt'), kal)
+    skrivCsv(join(ut, 'calendar_dates.txt'), kd)
+    skrivCsv(join(ut, 'feed_info.txt'), fi)
+    console.log(`\nDelmängd för båtlinjerna sparad i ${ut}.`)
+  }
 }
 
 const arg = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true] }))
 if (import.meta.url === `file://${process.argv[1]}`) {
   const katalog = arg.katalog || 'gtfs'
-  if (arg.utforska) await utforska(katalog)
+  if (arg.utforska) await utforska(katalog, typeof arg.ut === 'string' ? arg.ut : null)
   else { console.error('Ange --utforska. Jämförelsen byggs när flödet är kartlagt.'); process.exit(2) }
 }

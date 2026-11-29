@@ -57,20 +57,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Kontrollera nycklarna (skriver aldrig ut dem)
-        env:
-          TRAFIKLAB_KEY: ${{ secrets.TRAFIKLAB_KEY }}
-          TRAFIKLAB_REALTIME_KEY: ${{ secrets.TRAFIKLAB_REALTIME_KEY }}
-        run: |
-          for namn in TRAFIKLAB_KEY TRAFIKLAB_REALTIME_KEY; do
-            v="${!namn}"
-            if [ -z "$v" ]; then echo "$namn: saknas"; continue; fi
-            if [[ "$v" =~ [[:space:]] ]]; then echo "$namn: innehåller mellanslag eller radbrytning"; fi
-            echo "$namn: ${#v} tecken"
-            s=$(curl -sS --compressed -o /dev/null -r 0-99 -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs-sweden/sweden.zip?key=${v}")
-            r=$(curl -sS --compressed -o /dev/null -r 0-99 -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs-rt-sweden/sl/ServiceAlertsSweden.pb?key=${v}")
-            echo "$namn: statisk Sweden 3 HTTP $s, realtid Sweden 3 HTTP $r"
-          done
       - name: Hämta GTFS Sweden 3
         env:
           TRAFIKLAB_KEY: ${{ secrets.TRAFIKLAB_KEY }}
@@ -82,6 +68,12 @@ jobs:
           ls -l sweden.zip
           unzip -l sweden.zip
           mkdir -p gtfs
-          unzip -q -o sweden.zip agency.txt routes.txt trips.txt calendar.txt calendar_dates.txt feed_info.txt -d gtfs || true
+          unzip -q -o sweden.zip agency.txt routes.txt trips.txt stop_times.txt stops.txt calendar.txt calendar_dates.txt feed_info.txt -d gtfs || true
           ls -l gtfs
-      - run: node scripts/trafiklab-larm.mjs --utforska --katalog=gtfs
+      - run: node scripts/trafiklab-larm.mjs --utforska --katalog=gtfs --ut=gtfs-bat
+      # Bara båtlinjerna, så att jämförelsen kan byggas utan fler anrop. CC0-data.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gtfs-bat
+          path: gtfs-bat
+          retention-days: 7
