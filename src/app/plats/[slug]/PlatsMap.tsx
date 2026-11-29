@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import 'leaflet/dist/leaflet.css'
-import { baseTile, SEAMARK_TILE, SEAMARK_ATTR } from '@/lib/map-tiles'
+import { SEAMARK_TILE, SEAMARK_ATTR } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 
 interface Props { lat: number; lng: number; name: string }
 
@@ -34,8 +35,7 @@ export default function PlatsMap({ lat, lng, name }: Props) {
         boxZoom: false,
       })
 
-      const { url: tileUrl, attr: tileAttr } = baseTile()
-      L.tileLayer(tileUrl, { maxZoom: 18, attribution: tileAttr }).addTo(map)
+      laggTillBaskarta(L, map)
 
       L.tileLayer(SEAMARK_TILE, {
         maxZoom: 18, opacity: 0.85, crossOrigin: '', attribution: SEAMARK_ATTR,

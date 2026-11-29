@@ -26,7 +26,7 @@ export default function UpptackPage() {
   // återanvända det förladdade. Preconnect sparar uppkopplingen till
   // kartrutornas servrar; den största rutan är sidans LCP-element.
   preload(PLATSDATA_URL, { as: 'fetch', crossOrigin: 'anonymous' })
-  preconnect('https://tile.openstreetmap.org')
+  preconnect('https://tiles.openfreemap.org')
   preconnect('https://tiles.openseamap.org')
   return (
     <div className="upptack-shell">

@@ -5,7 +5,8 @@ import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap, LayerGroup } from 'leaflet'
 import type { WindArrowSample } from '@/lib/weather'
 import { windColor, windDirectionLabel } from '@/lib/weather'
-import { baseTile, SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
+import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 import { speedRuns } from '@/lib/speedColor'
 
 type LeafletNS = typeof import('leaflet')
@@ -103,8 +104,7 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
  L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
  mapInstanceRef.current = map
 
- const { url: tileUrl, attr: tileAttr } = baseTile()
- L.tileLayer(tileUrl, { attribution: tileAttr, maxZoom: 18 }).addTo(map)
+ laggTillBaskarta(L, map)
 
  // Sjökort-overlay (OpenSeaMap) — Svallas visuella signatur
  L.tileLayer(SEAMARK_TILE, { maxZoom: 18, opacity: 0.85, crossOrigin: '' }).addTo(map)

@@ -2,7 +2,8 @@
 import { useEffect, useRef } from 'react'
 import type { TourWaypoint } from '@/lib/supabase'
 import type { Map as LeafletMap, Polyline } from 'leaflet'
-import { CARTO_TILE_DARK, CARTO_TILE_LIGHT, CARTO_ATTR, ZOOM_SV } from '@/lib/map-tiles'
+import { ZOOM_SV } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 
 interface Props {
  waypoints: TourWaypoint[]
@@ -37,15 +38,8 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
  })
  mapRef.current = map
 
- // Tile layer
- const isDark = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
- // Se src/lib/map-tiles.ts — CARTO kräver API-nyckel sedan 2026, OSM används i båda teman.
- const tileUrl = isDark ? CARTO_TILE_DARK : CARTO_TILE_LIGHT
- const tileAttr = CARTO_ATTR
- L.tileLayer(tileUrl, {
- attribution: tileAttr,
- maxZoom: 18,
- }).addTo(map)
+ // Baskarta: OpenFreeMap, se src/lib/baskarta.ts
+ laggTillBaskarta(L, map)
 
  // Sjökort-overlay (OpenSeaMap)
  L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {

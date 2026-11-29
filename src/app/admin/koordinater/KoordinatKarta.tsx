@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { baseTile, SEAMARK_TILE } from '@/lib/map-tiles'
+import { SEAMARK_TILE } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 
 type Place = {
   id: string
@@ -66,8 +67,7 @@ export default function KoordinatKarta({ places }: { places: Place[] }) {
         zoomControl: true,
       })
 
-      const { url: tileUrl, attr: tileAttr } = baseTile()
-      L.tileLayer(tileUrl, { attribution: tileAttr, maxZoom: 19 }).addTo(map)
+      laggTillBaskarta(L, map)
 
       // Sjökort-overlay (OpenSeaMap)
       L.tileLayer(SEAMARK_TILE, { maxZoom: 18, opacity: 0.85, crossOrigin: '' }).addTo(map)

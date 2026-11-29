@@ -2,7 +2,8 @@
 
 import { decimal } from '@/lib/gps'
 import { useEffect, useRef, useState } from 'react'
-import { baseTile, SEAMARK_TILE } from '@/lib/map-tiles'
+import { SEAMARK_TILE } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 import { speedRuns } from '@/lib/speedColor'
 // Leaflet CSS — bundled by Next.js, served from same origin (no CDN dependency, no CSP issues)
 import 'leaflet/dist/leaflet.css'
@@ -74,12 +75,7 @@ export default function LiveTrackMap({
         scrollWheelZoom: false,
       }).setView([59.3293, 18.0686], 13)
 
-      const { url: tileUrl, attr: tileAttr } = baseTile()
-      L.tileLayer(tileUrl, {
-        attribution: tileAttr,
-        maxZoom: 18,
-        maxNativeZoom: 18,
-      }).addTo(mapInstance.current)
+      laggTillBaskarta(L, mapInstance.current)
 
       // Nautical overlay
       L.tileLayer(SEAMARK_TILE, { opacity: 0.5, maxZoom: 18 }).addTo(mapInstance.current)
