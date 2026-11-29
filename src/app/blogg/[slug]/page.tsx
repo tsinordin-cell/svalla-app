@@ -2551,7 +2551,7 @@ export default async function BloggPostPage({
  padding: '8px 16px', borderRadius: 20, textDecoration: 'none',
  background: 'rgba(30,92,130,0.07)', border: '1.5px solid rgba(30,92,130,0.15)',
  color: 'var(--sea)', fontSize: 13, fontWeight: 600,
- }}>{link.icon && <Icon name={link.icon} size={14} stroke={2} style={{ verticalAlign: '-2px', marginRight: 5 }} />}{link.label}</Link>
+ }}>{link.icon && <Icon name={link.icon} size={14} stroke={2} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: 5 }} />}{link.label}</Link>
  ))}
  </div>
  </div>

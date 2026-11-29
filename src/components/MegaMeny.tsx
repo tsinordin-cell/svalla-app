@@ -331,7 +331,7 @@ export default function MegaMeny({ overStart = false }: { overStart?: boolean })
       <div id="mm-mobil" className={mobil ? 'mm-mob oppen' : 'mm-mob'} role="dialog" aria-modal="true" aria-label="Meny" aria-hidden={!mobil}>
         <div className="mm-mob-topp">
           <Link href="/" aria-label="Svalla, till startsidan" onClick={() => setMobil(false)}><SvallaLogo height={22} color="#14202a" /></Link>
-          <button type="button" className="mm-mob-stang" onClick={() => setMobil(false)}>Stäng <Icon name="x" size={18} stroke={2.2} style={{ verticalAlign: '-4px' }} /></button>
+          <button type="button" className="mm-mob-stang" onClick={() => setMobil(false)}>Stäng <Icon name="x" size={18} stroke={2.2} style={{ display: 'inline-block', verticalAlign: '-4px' }} /></button>
         </div>
         <div className={niva2 ? 'mm-mob-spar niva2' : 'mm-mob-spar'}>
           <div className="mm-mob-niva">

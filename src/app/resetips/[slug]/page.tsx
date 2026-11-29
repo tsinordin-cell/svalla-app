@@ -95,7 +95,7 @@ export default async function ResetipsDetailPage({ params }: Props) {
               background: 'var(--sea, #0a7b8c)',
               padding: '4px 10px', borderRadius: 20,
             }}>
-              <Icon name="star" size={11} stroke={1.5} style={{ fill: 'currentColor', verticalAlign: '-1px' }} /> Redaktionens val
+              <Icon name="star" size={11} stroke={1.5} style={{ display: 'inline-block', fill: 'currentColor', verticalAlign: '-1px' }} /> Redaktionens val
             </span>
           )}
           <span style={{
