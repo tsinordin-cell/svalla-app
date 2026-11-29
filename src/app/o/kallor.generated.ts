@@ -2860,7 +2860,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://hotellfurusund.se/historia/",
       "org": "Hotell Furusund",
       "vad": "August Strindberg kom till Furusund sommaren 1899, hitlockad av sin syster och svåger; På Furusund kom Strindberg även att vistas med tid med Harriet Bosse i villan Isola Bella; Strindbergs verk från 1902 kallade Furusund Fagervik och grannön Köpmanholm Skamsund (2026-09-14)",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -2889,6 +2889,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Hotell Furusund",
       "vad": "sista bussen går vid … på fredagar från Furusunds hotellplan som ligger 400 meter från hotellet",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://hotellfurusund.se/menyer/",
+      "org": "Hotell Furusund",
+      "vad": "Nu gäller endast vårt julbord!",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://hotellfurusund.se/julbord/",
+      "org": "Hotell Furusund",
+      "vad": "",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -3593,7 +3607,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/namdo.html",
       "org": "Länsstyrelsen Stockholm",
       "vad": "ön ligger i \"södra skärgårdens urkalkstensbälte\", vilket ger en flora rik på ormbunkar och orkidéer; kalkbergen vid Östanvik och skogarna på Nämdö Böte och Skabban är botaniskt värdefulla och hyser signalarter och rödlistade arter (2026-09-14)",
-      "last": "2026-11-17",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -6034,7 +6048,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://galohavsbad.se/",
       "org": "galohavsbad.se",
       "vad": "Hyr kajaker, kanoter, trampbåtar, SUP m.m!",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6103,8 +6117,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.stegsholmsgard.se/",
       "org": "stegsholmsgard.se",
-      "vad": "vi finns på Gålö i Haninge som är en halvö i Stockholms södra skärgård",
-      "last": "2026-09-27",
+      "vad": "Nu är Cafét stängt för säsongen., Cafét öppnar 1 Maj, Söndagen den 13 December är det julmarknad, denna dag är cafét självklart öppet.",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -9366,7 +9380,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hamnskogen-eriksberg.html",
       "org": "Länsstyrelsen Stockholm",
       "vad": "Hamnskogen-Eriksbergs naturreservat är ett kommunalt reservat som omfattar cirka 35 hektar skärgårdsnatur, i huvudsak skog.; Områdets variation med tät och öppnare skog och vida utblickar över fjärdar ger stora upplevelsevärden.; Bad/badplats; Vandringsled; De som besöker reservatet med bil kan parkera i Björkås eller på två mindre parkeringar",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9387,7 +9401,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/badplatserivarmdo/vitagrindarnadjurohavsbad.4.18c983316e0536cb189a2ae.html",
       "org": "varmdo.se",
       "vad": "Buss: Hållplats Djurö kyrka. Omkring 200 meters gångväg ner till vattnet.; Omkring 2 km efter Djuröbron, strax före ICA-affären, ligger Vita grindarna på vänster sida av vägen. Parkering finns på området.",
-      "last": "2026-11-17",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -12236,7 +12250,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/sevardheter/naturum-kosterhavet",
       "org": "Sveriges Nationalparker",
       "vad": "På naturum Kosterhavet finns utställningar, filmer och bildspel om nationalparken och naturen i området. Här finns också ett klappakvarium där du kan titta och känna på Kosterhavet, Naturum ordnar guidningar och föredrag, visningar och turer på stränderna i närområdet, 23 februari–26 april, 26 oktober-1 november (Höstlov)",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
