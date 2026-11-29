@@ -3412,7 +3412,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Under våren, sommaren och hösten kommer du till Norröra och Söderöra genom att åka från Strömkajen.", "Under vintern och början av våren behöver du åka från Köpmanholm på Yxlan för att ta dig till Norröra eller Söderöra." (läst 2026-11-17)
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h26.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026", "26A STOCKHOLM – VAXHOLM – NORRSUND – RÖDLÖGA", "Strömkajen (Stockholm)", "Norrsund (Blidö)", "Svartlöga", "Rödlöga" (läst 2026-11-17)
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/s26.pdf — "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026", "26A STOCKHOLM – VAXHOLM – NORRSUND – RÖDLÖGA", "Norrsund (Blidö)", "Svartlöga", "Rödlöga" (läst 2026-11-17)
-      season: 'Båt från Strömkajen under våren, sommaren och hösten (2026: 2 april till 1 november), under vintern och början av våren från Köpmanholm',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA", "Furusund", "Köpmanholm (Yxlan)", "Norröra" (läst 2026-11-29)
+      season: 'Båt från Strömkajen under våren, sommaren och hösten (2026: 2 april till 1 november), under vintern och början av våren från Köpmanholm, och med linje 28 även från Furusund (vintertabell 13 december 2026 till 11 april 2027)',
       // UPPSKATTNING: målgrupp bedömd utifrån Saltkråkan-kopplingen och att ön saknar affär och restaurang
       best_for: 'Saltkråkan-fans, barnfamiljer, dagstur med matsäck',
     },
@@ -3480,11 +3481,12 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Under våren, sommaren och hösten kommer du till Norröra och Söderöra genom att åka från Strömkajen.", "Under vintern och början av våren behöver du åka från Köpmanholm på Yxlan för att ta dig till Norröra eller Söderöra." (läst 2026-11-17)
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h26.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026", "26A STOCKHOLM – VAXHOLM – NORRSUND – RÖDLÖGA", "Strömkajen (Stockholm)", "Norrsund (Blidö)", "Svartlöga", "Rödlöga" (läst 2026-11-17)
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/s26.pdf — "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026", "26A STOCKHOLM – VAXHOLM – NORRSUND – RÖDLÖGA", "Norrsund (Blidö)", "Svartlöga", "Rödlöga" (läst 2026-11-17)
-      open: 'Båt året runt: från Strömkajen under våren, sommaren och hösten (2026: 2 april till 1 november), under vintern och början av våren från Köpmanholm',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA", "Furusund", "Köpmanholm (Yxlan)", "Norröra" (läst 2026-11-29)
+      open: 'Båt året runt: från Strömkajen under våren, sommaren och hösten (2026: 2 april till 1 november), under vintern och början av våren från Köpmanholm och Furusund med linje 28 (vintertabell 13 december 2026 till 11 april 2027)',
       peak: '19 juni till 16 augusti',
       best: 'Vår till höst',
-      bestReason: 'Linje 26 från Strömkajen gick 2026 från 2 april till 1 november, med sommartabell 19 juni till 16 augusti. Under vintern och början av våren åker du från Köpmanholm på Yxlan.',
-      warning: 'Ingen affär eller restaurang på ön. Vintertid går båten bara från Köpmanholm på Yxlan.',
+      bestReason: 'Linje 26 från Strömkajen gick 2026 från 2 april till 1 november, med sommartabell 19 juni till 16 augusti. Under vintern och början av våren åker du med linje 28 från Köpmanholm på Yxlan eller från Furusund; vintertabellen gäller 13 december 2026 till 11 april 2027.',
+      warning: 'Ingen affär eller restaurang på ön. Vintertid går båten (linje 28) från Furusund och Köpmanholm på Yxlan, inte från Strömkajen.',
       months: ['limited','limited','limited','limited','open','open','peak','open','open','limited','limited','limited'],
     },
 
@@ -3547,7 +3549,8 @@ export const ISLANDS: Island[] = [
       character: 'Sandstränder, tallskog och marint naturreservat',
       // KÄLLA: https://nattaro.se/boende/praktisk-information-om-vistelsen-pa-nattaro/ — "Öppen hela säsongen (valborg till sista helgen i september)" (om dygnscampingen) (läst 2026-09-27)
       // KÄLLA: Waxholmsbolaget, linje 22, https://kund.printhuset-sthlm.se/wa/h22.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-09-27)
-      season: 'Boende och camping valborg till sista helgen i september; båttrafik april till december',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ", turer onsdag, fredag, lördag och söndag, "Beställ resan i SL-appen" (läst 2026-11-29)
+      season: 'Boende och camping valborg till sista helgen i september; båttrafik april till december, och vintertid onsdagar, fredagar, lördagar och söndagar enligt vintertabellen 13 december 2026 till 11 april 2027 (turerna måste beställas)',
       // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "Nåttarö är ett älskat badparadis med härliga sandstränder." / "Östermarsfladen i norr är mycket populär bland båtfolk." (läst 2026-09-27)
       best_for: 'Strandbad, båtfolk, vandring och dagsutflykt från Nynäshamn',
     },
@@ -4536,8 +4539,9 @@ export const ISLANDS: Island[] = [
     did_you_know: 'När koleran svepte över Europa 1892 uppfördes i all hast en karantänstation på Fejan för fartyg som misstänktes bära smitta. Doktorsvillan är ett monteringsfärdigt trähus som var på väg till Kongo som missionsstation men exproprierades vid utskeppningskajen och sattes upp på Fejan. Byggnaderna är bevarade, och ön har senare varit både flyktingförläggning och lotsmiljö. Vandrarhemmet håller stängt under 2026.',
     seasonal: {
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h31.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-09-27); https://fejanoutdoor.se/om-fejan-outdoor/oppettider/ — "Öppettider burgarbaren", "25 juni – 16 augusti" (läst 2026-09-27); https://fejan.com/gasthamn — "Det innebär att dusch/WC, sophantering och el är avstängt" (läst 2026-09-27)
-      // UPPSKATTNING: juli som högsäsong och jan–mars som stängt (vintertabell för linje 31 är inte publicerad nu).
-      open: 'Juni till augusti (krog, café, glamping); båt april till december',
+      // UPPSKATTNING: juli som högsäsong och jan–mars som stängt (krog, café och glamping stängda; vintertabell för linje 31 publicerades i november 2026).
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w31.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "31A RÄFSNÄS – TJOCKÖ – FEJAN", "Tjockö ångbåtsbrygga", "Fejan" (läst 2026-11-29)
+      open: 'Juni till augusti (krog, café, glamping); båt april till december, och vintertid enligt vintertabellen 13 december 2026 till 11 april 2027',
       peak: 'Juli',
       best: 'Slutet av juni till mitten av augusti',
       bestReason: 'Då har både sjökrogen och Fejan Outdoor öppet, burgarbaren höll 2026 öppet 25 juni till 16 augusti, och gästhamnens dusch, WC och el är i drift.',
@@ -4862,7 +4866,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://www.graddosjomack.se/ — "Gräddö ligger längst ut på Rådmansö vid Norrtäljevikens mynning" (läst 2026-09-27); https://kund.printhuset-sthlm.se/wa/h31.pdf — "31A RÄFSNÄS – TJOCKÖ – FEJAN" (läst 2026-09-27)
       character: 'Hamnby längst ut på Rådmansö: nära Räfsnäs, där båten går till Tjockö, Lidö och Fejan',
       // KÄLLA: https://caravanclub.se/camping/bjorko-orn/ — "Allmän Camping - Året runt", "restaurang med fulla rättigheter som har öppet året om men endast på helger under vintersäsongen" (läst 2026-09-27); https://www.graddosjomack.se/ — "Bränsle kan tankas även under lågsäsong." (läst 2026-09-27); https://kund.printhuset-sthlm.se/wa/h31.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-09-27). «April–Oktober» stämde inte: campingen, krogen och sjömacken har öppet året runt och linje 31 har tabell april–december.
-      season: 'Året runt: camping, krog och sjömack; båt till Fejan april till december',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w31.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "31A RÄFSNÄS – TJOCKÖ – FEJAN", "Tjockö ångbåtsbrygga", "Fejan" (läst 2026-11-29)
+      season: 'Året runt: camping, krog och sjömack; båt till Fejan året runt (hösttabell till 12 december 2026, vintertabell 13 december 2026 till 11 april 2027)',
       // UPPSKATTNING: målgrupper härledda ur belagda anläggningar (väg utan färja, camping med husbilsplatser, linje 31, kajakbas).
       best_for: 'Bilburna, husbil och camping, ö-hopp till Tjockö och Fejan, kajak',
     },
@@ -4933,11 +4938,12 @@ export const ISLANDS: Island[] = [
     seasonal: {
       // KÄLLA: https://caravanclub.se/camping/bjorko-orn/ — "Allmän Camping - Året runt" (läst 2026-09-27); https://www.graddosparla.se/ — "Under vintern har vi endast öppet på fredagar och lördagar." (läst 2026-09-27); https://kund.printhuset-sthlm.se/wa/h31.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-09-27)
       open: 'Året runt',
-      // UPPSKATTNING: högsäsong juli–augusti; ingen källa för besökstryck. Månaderna januari–mars och oktober–december är satta till limited eftersom krogen då bara har öppet fredag–lördag och ingen vintertabell för linje 31 är publicerad.
+      // UPPSKATTNING: högsäsong juli–augusti; ingen källa för besökstryck. Månaderna januari–mars och oktober–december är satta till limited eftersom krogen då bara har öppet fredag–lördag; linje 31 går även vintertid enligt vintertabellen 13 december 2026 till 11 april 2027 (w31.pdf, läst 2026-11-29).
       peak: 'Juli',
       best: 'Juni eller September',
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h31.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-09-27); https://caravanclub.se/camping/bjorko-orn/ — "Allmän Camping - Året runt" (läst 2026-09-27). «Lugnare i hamnen och på campingen utanför juli» saknade källa.
-      bestReason: 'Fram till 18 juni och från 17 augusti går linje 31 till Tjockö och Fejan enligt publicerad tabell, och campingen, krogen och sjömacken har öppet.',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w31.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "31A RÄFSNÄS – TJOCKÖ – FEJAN", "Tjockö ångbåtsbrygga", "Fejan" (läst 2026-11-29)
+      bestReason: 'Fram till 18 juni och från 17 augusti går linje 31 till Tjockö och Fejan enligt publicerad tabell (hösttabellen gäller till 12 december 2026 och vintertabellen 13 december 2026 till 11 april 2027), och campingen, krogen och sjömacken har öppet.',
       months: ['limited','limited','limited','limited','open','open','peak','peak','open','limited','limited','limited'],
     },
 
@@ -10865,7 +10871,8 @@ export const ISLANDS: Island[] = [
       from_nearest_hub_min: 85,
       operator: 'Strömma',
       line: 'M/S Mälar Victoria',
-      frequency: 'En tur per trafikdag 7 maj till 25 okt 2026; dagligen 22 juni till 28 aug',
+      // KÄLLA: https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/2027/v44_birka_tidtabell_stockholm_a3s.pdf — "5 MAJ – 24 OKTOBER, 2027", "14 - 23 juni" Dagligen, "28 juni - 8 aug" Dagligen, "9 - 29 aug" Måndag - fredag / Lördag - söndag, "20 sep - 24 okt" Lördag - söndag (läst 2026-11-29)
+      frequency: 'En tur per trafikdag 7 maj till 25 okt 2026; dagligen 22 juni till 28 aug. 2027: 5 maj till 24 okt, dagligen 14 till 23 juni och 28 juni till 8 aug',
       booking_url: 'https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/birka-vikingastaden/',
       car_parking: 'Stockholm: parkering längs Norr Mälarstrand, minst 10 min promenad till Klara Mälarstrand. Hovgården: parkering vid hembygdsgården.',
     },
@@ -10919,9 +10926,11 @@ export const ISLANDS: Island[] = [
       best: 'Juni till augusti',
       // KÄLLA: https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/2026/birka_tidtabell_stockholm_webb.pdf — "22 JUN – 9 AUG"; "10 – 28 AUG" (daglig trafik) (läst 2026-09-27)
       // KÄLLA: https://www.birkavikingastaden.se/hitta-pa-birka/ — "Öppet dagligen 22 juni–9 augusti 2026." (läst 2026-09-27)
-      bestReason: 'Mellan 22 juni och 28 augusti går båten från Klara Mälarstrand varje dag, och Café Eldrimner har öppet dagligen 22 juni till 9 augusti. I maj, september och oktober går båten bara vissa veckodagar.',
+      // KÄLLA: https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/2027/v44_birka_tidtabell_stockholm_a3s.pdf — "5 MAJ – 24 OKTOBER, 2027", "14 - 23 juni" Dagligen, "28 juni - 8 aug" Dagligen, "9 - 29 aug" Måndag - fredag / Lördag - söndag, "20 sep - 24 okt" Lördag - söndag (läst 2026-11-29)
+      bestReason: 'Mellan 22 juni och 28 augusti 2026 gick båten från Klara Mälarstrand varje dag, och Café Eldrimner hade öppet dagligen 22 juni till 9 augusti 2026. Enligt Strömmas tidtabell för 2027 går båten varje dag 14 till 23 juni och 28 juni till 8 augusti, och 9 till 29 augusti både vardagar och helger; 24 till 27 juni har tabellen inga turer. I maj, september och oktober går båten bara vissa veckodagar.',
       // KÄLLA: https://www.birkavikingastaden.se/resa-hit/ — "Under lågsäsong (november–april) är museet och restaurangen stängda och det finns ingen ordinarie båttrafik till ön." (läst 2026-09-27)
-      warning: 'Museet och restaurangen är stängda november till april, och då går ingen ordinarie båt. Från 21 september går Strömmas båt bara lördagar och söndagar.',
+      // KÄLLA: https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/2027/v44_birka_tidtabell_stockholm_a3s.pdf — "5 MAJ – 24 OKTOBER, 2027", "14 - 23 juni" Dagligen, "28 juni - 8 aug" Dagligen, "9 - 29 aug" Måndag - fredag / Lördag - söndag, "20 sep - 24 okt" Lördag - söndag (läst 2026-11-29)
+      warning: 'Museet och restaurangen är stängda november till april, och då går ingen ordinarie båt. Från 21 september 2026 gick Strömmas båt bara lördagar och söndagar. År 2027 går den bara lördagar och söndagar 20 september till 24 oktober, och 30 augusti till 19 september har tabellen inga turer.',
       // UPPSKATTNING: maj, september och oktober limited eftersom båten då bara går vissa veckodagar
       months: ['off','off','off','off','limited','open','peak','peak','limited','limited','off','off'],
     },
