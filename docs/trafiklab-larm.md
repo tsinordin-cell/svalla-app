@@ -8,3 +8,5 @@ Steg 4 i planen "Plan: tidtabellerna håller sig uppdaterade" (Toms "Ja, båda",
 - `TRAFIKLAB_REALTIME_KEY` används inte ännu.
 
 Första steget kartlägger vilka bolag och båtlinjer flödet har (`--utforska`), så att jämförelsen byggs på mätt data.
+
+Första provkörningen 2026-11-29 15:26Z: TRAFIKLAB_KEY finns men flödet svarar 403 "Key does not have access to file".
