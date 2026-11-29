@@ -1996,14 +1996,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://klintsundetmarina.se/",
       "org": "klintsundetmarina.se",
       "vad": "Vår marina har ca 60 st permanenta båtplatser vid Y-bommar. Utöver dessa så erbjuder vi ett fåtal för korttidsuthyrning och som gästhamnsplatser, Vi har Blyfri 98, RME-fri diesel",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://klintsundetmarina.se/kajak-1/",
       "org": "klintsundetmarina.se",
       "vad": "Vi har 4 st enkel (K1) och en dubbelkajak (K2) till uthyrning, Kajakerna är beläget vid Klintsundet, sundet mellan Västra och Östra Lagnö",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
