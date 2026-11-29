@@ -6909,8 +6909,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/sl/v312.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Ringlinje. (buss 312 på Adelsö)",
-      "last": "2026-09-27",
+      "vad": "312 (Sjöängen-) Adelsö (-Sjöängen - Ekerö centrum); Giltig 13 december 2026 - 20 juni 2027",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
