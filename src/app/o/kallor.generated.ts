@@ -5201,7 +5201,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html",
       "org": "Länsstyrelsen Kalmar län",
       "vad": "Under tiden 1 april till 10 juli inom områden markerade med röd raster på bifogad beslutskarta ... uppehålla sig på eller färdas på närmare avstånd än 100 meter från öar och skär.",
-      "last": "2026-11-17",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -5463,8 +5463,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit",
       "org": "Sveriges Nationalparker",
-      "vad": "på öarna är det skoterförbud. Stugägare får dock köra närmaste väg till huset.",
-      "last": "2026-11-17",
+      "vad": "Från Haparanda hamn i Nikkala går turbåtar till Sandskär. / \"Sommartid finns det viss turtrafik.\" / \"Bokning av turer och stugboende görs via Haparanda turistbyrå.\"",
+      "last": "2026-11-29",
       "myndighet": true
     }
   ],
@@ -12124,7 +12124,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vasttrafik.se/info/kosterbatarna/",
       "org": "Västtrafik",
       "vad": "Kosterbåtarna - linje 899, Köp biljett i appen Västtrafik To Go, Köp biljett av däcksman ombord på båten, Du kan ta med dig cykel ombord i mån av plats, Från januari 2027 kommer Kosteröarna istället ingå i zon C",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -12145,6 +12145,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4899__0__LINE__20261213__20270515__469013e1-096e-4d5f-b42f-2844747584ee__0,0__2831489.html",
       "org": "Västtrafik",
       "vad": "Gäller 2026-09-27 till 2026-12-12 / \"Gäller 2026-12-13 till 2027-05-15\" (linjesidan) | \"Tidtabell för färja linje 899: Strömstad - Kosteröarna - Strömstad\" / \"Gäller 13 dec 2026 – 15 maj 2027\" / \"Linjen trafikeras av Kosterlinjen.\" / \"Anmärkning C. Går endast Fredag.\" / \"Anmärkning D. Går inte Fredag.\" / \"Anmärkning E. Går endast Lördag.\" / \"Anmärkning G. Turen måste förbeställas på tel: 0526-141 41, senast 1 timme före avgång.\"",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/resa-med-oss/under-resan/cykel/",
+      "org": "Västtrafik",
+      "vad": "",
       "last": "2026-11-29",
       "myndighet": false
     }
