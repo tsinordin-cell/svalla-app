@@ -5972,8 +5972,7 @@ export const ISLANDS: Island[] = [
     accommodation: [],
     getting_there: [
       // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Den mest tillgängliga hamnen finns i Klintemåla." (läst 2026-11-17)
-      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — Den mest tillgängliga hamnen finns i Klintemåla. / "Det finns ingen reguljär båttrafik, så för att ta sig ut i skärgården krävs att man har egen båt." (läst 2026-11-29)
-      { method: 'Båt', from: 'Klintemåla', desc: 'Den mest tillgängliga hamnen finns i Klintemåla. Enligt Länsstyrelsen finns ingen reguljär båttrafik, så du behöver egen båt.', icon: '⛵' },
+      { method: 'Båt', from: 'Klintemåla', desc: 'Den mest tillgängliga hamnen finns i Klintemåla.', icon: '⛵' },
     ],
     harbors: [],
     restaurants: [],
@@ -6437,8 +6436,7 @@ export const ISLANDS: Island[] = [
     accommodation: [],
     getting_there: [
       // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit — "Från Haparanda hamn i Nikkala går turbåtar till Sandskär." (läst 2026-11-17)
-      // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit — Från Haparanda hamn i Nikkala går turbåtar till Sandskär. / "Sommartid finns det viss turtrafik." / "Bokning av turer och stugboende görs via Haparanda turistbyrå." (läst 2026-11-29)
-      { method: 'Turbåt', from: 'Haparanda hamn, Nikkala', desc: 'Från Haparanda hamn i Nikkala går turbåtar till Sandskär. Det finns viss turtrafik sommartid, och turerna bokas via Haparanda turistbyrå.', icon: '⛴', url: 'https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit' },
+      { method: 'Turbåt', from: 'Haparanda hamn, Nikkala', desc: 'Från Haparanda hamn i Nikkala går turbåtar till Sandskär.', icon: '⛴', url: 'https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit' },
     ],
     harbors: [],
     restaurants: [],

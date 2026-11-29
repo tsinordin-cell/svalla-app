@@ -5201,7 +5201,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html",
       "org": "Länsstyrelsen Kalmar län",
       "vad": "Under tiden 1 april till 10 juli inom områden markerade med röd raster på bifogad beslutskarta ... uppehålla sig på eller färdas på närmare avstånd än 100 meter från öar och skär.",
-      "last": "2026-11-29",
+      "last": "2026-11-17",
       "myndighet": true
     },
     {
@@ -5463,8 +5463,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit",
       "org": "Sveriges Nationalparker",
-      "vad": "Från Haparanda hamn i Nikkala går turbåtar till Sandskär. / \"Sommartid finns det viss turtrafik.\" / \"Bokning av turer och stugboende görs via Haparanda turistbyrå.\"",
-      "last": "2026-11-29",
+      "vad": "på öarna är det skoterförbud. Stugägare får dock köra närmaste väg till huset.",
+      "last": "2026-11-17",
       "myndighet": true
     }
   ],
