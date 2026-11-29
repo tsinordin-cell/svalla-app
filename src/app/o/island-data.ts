@@ -3205,8 +3205,8 @@ export const ISLANDS: Island[] = [
       { name: 'Blidö Brygga (Stämmarsund)', desc: 'Hamn i skyddat läge vid restaurangen, cirka 50 gästplatser med boj, mooring eller långsides. Går inte att förboka. Duschar och toaletter, vatten i dunk, ingen el på bryggan.', spots: 50, fuel: false, service: ['vatten', 'dusch', 'toilet'] },
     ],
     restaurants: [
-      // KÄLLA: https://www.blidorestaurang.se/ — "Från början av juni till mitten av augusti har vi öppet för lunch och middag", "Onsdagar förgyller vi med trubadur", "Man kan inte boka bord hos oss", "Vi har nu stängt för säsongen" (läst 2026-09-27); adress Stämmarsundsbacken 7 enligt https://www.explorearchipelago.com/sv/sthlm/norra-skargarden/blido/blido-brygga-och-bistro-vandrarhem
-      { name: 'Blidö Brygga & Bistro', type: 'Restaurang', desc: 'Sommarkrog vid gästbryggan i Stämmarsund med lunch och middag från början av juni till mitten av augusti, trubadur på onsdagar. Bordsbokning tas inte emot.', websiteUrl: 'https://www.blidorestaurang.se' },
+      // KÄLLA: https://www.blidorestaurang.se/ — "Från början av juni till mitten av augusti har vi öppet för lunch och middag", "Onsdagar förgyller vi med trubadur", "Man kan inte boka bord hos oss", "Vi har nu stängt för säsongen" (läst 2026-09-27); adress Stämmarsundsbacken 7 enligt https://www.explorearchipelago.com/sv/sthlm/norra-skargarden/blido/blido-brygga-och-bistro-vandrarhem ; https://www.blidorestaurang.se/ — "Vi har nu stängt för säsongen", öppnar igen "en bit in" i Juni 2027 (läst 2026-11-29)
+      { name: 'Blidö Brygga & Bistro', type: 'Restaurang', desc: 'Sommarkrog vid gästbryggan i Stämmarsund med lunch och middag från början av juni till mitten av augusti, trubadur på onsdagar. Bordsbokning tas inte emot. Krogen har stängt för säsongen och öppnar igen en bit in i juni 2027.', websiteUrl: 'https://www.blidorestaurang.se' },
       // Blidö hade noll ställen inlagda trots att regionens officiella
       // besökssajt listar fyra under Mat och dryck. Tillagt 2026-09-28.
       // Källan ger bara namn, inga öppettider och ingen säsong.
@@ -3231,7 +3231,8 @@ export const ISLANDS: Island[] = [
       peak: 'Juli till Augusti',
       best: 'Juni till mitten av augusti',
       // KÄLLA: https://www.blidorestaurang.se/ — "Från början av juni till mitten av augusti har vi öppet för lunch och middag" (läst 2026-09-27); https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-norrtalje-kommun/blido-radmansholmen.html — provsvar 2026-05-25 till 2026-08-17 "Tjänligt" (läst 2026-09-27)
-      bestReason: 'Krogen och vandrarhemmet vid Stämmarsund har öppet från början av juni till mitten av augusti, och EU-badet vid Rådmansholmen provtas under sommaren (alla prov maj till augusti 2026 var tjänliga).',
+      // KÄLLA: https://www.blidorestaurang.se/ — "Från början av juni till mitten av augusti har vi öppet för lunch och middag.", "Vi har nu stängt för säsongen" (läst 2026-11-29)
+      bestReason: 'Krogen vid Stämmarsund har öppet för lunch och middag från början av juni till mitten av augusti, och EU-badet vid Rådmansholmen provtas under sommaren (alla prov maj till augusti 2026 var tjänliga).',
       months: ['limited','limited','limited','open','open','open','peak','peak','open','open','limited','limited'],
     },
   },
@@ -8077,7 +8078,7 @@ export const ISLANDS: Island[] = [
     related: ['orno', 'dalaro', 'nattaro'],
     tags: ['Strindberg', 'literär', 'orört', 'historia', 'mellersta'],
     // KÄLLA: https://ny.kymendo.com/kymendo-historia/ — "Romanen har blivit film fyra gånger, två av dem är inspelade på Kymendö." (läst 2026-09-27)
-    did_you_know: 'Hemsöborna har filmats fyra gånger, och två av filmerna spelades in på Kymmendö. Där romanens förebilder levde.',
+    did_you_know: 'Hemsöborna har filmats fyra gånger, och två av filmerna spelades in på Kymmendö, där romanens förebilder levde.',
     seasonal: {
       open: 'Maj till September',
       peak: 'Juli',
@@ -8532,8 +8533,8 @@ export const ISLANDS: Island[] = [
     ],
     // KÄLLA: https://www.upplevekero.se/se--gora/natur--friluftsliv/vandringsleder/adelso-vandringsled — "Ta egen båt till gästhamnen i Byviken vid Sättra gård." (läst 2026-09-27); http://www.xn--sttragrd-0zap.se/b%C3%A5tklubben-17456658 — "Välkommen till Piren och Byviken", "Piren drivs och sköts av Sättra Gårds Båtklubb" (läst 2026-09-27)
     harbors: [{ name: 'Gästhamnen i Byviken (Sättra)', desc: 'Piren i Byviken vid Sättra gård tar emot gästbåtar. Den sköts av Sättra Gårds Båtklubb; kontakta hamnkaptenen för plats.' }],
-    // KÄLLA: https://www.cafehovgarden.se/ — "Mitt i världsarvet", "kom & njut av gott kaffe, bakverk, kulglass mjukglass och en bit mat!", "Våra öppettider varierar över säsongen likaså menyn!", "Tack alla för 2026!" (läst 2026-09-27)
-    restaurants: [{ name: 'Café Hovgården', type: 'Kafé', desc: 'Kafé mitt i världsarvet Hovgården med kaffe, bakverk, glass och lunch. Öppet under säsong; öppettider och meny varierar.' }],
+    // KÄLLA: https://www.cafehovgarden.se/ — "Mitt i världsarvet", "kom & njut av gott kaffe, bakverk, kulglass mjukglass och en bit mat!", "Våra öppettider varierar över säsongen likaså menyn!", "Tack alla för 2026!" (läst 2026-09-27); "Stängt för säsongen", "vi öppnar åter för säsongen" "i maj 2027" (läst 2026-11-29)
+    restaurants: [{ name: 'Café Hovgården', type: 'Kafé', desc: 'Kafé mitt i världsarvet Hovgården med kaffe, bakverk, kulglass, mjukglass och en bit mat. Öppet under säsong; öppettider och meny varierar. Kaféet har stängt för säsongen och öppnar igen i maj 2027.' }],
     // Rättad 2026-11-17 (Lag 3, andra omgången, del A; oar-runda10.md): «ca 7 minuters promenad från Adelsö kyrka» (Birkas sida); Strömma anger minst 15 minuter från parkeringen vid hembygdsgården.
     // KÄLLA: https://www.birkavikingastaden.se/resa-hit/ — "Båttaxi med särimner taxi"; "Hovgården – Birka:"; "Hovgårdens brygga ligger vid Adelsö kyrka. Vägen ner är stängd för fordonstrafik" (läst 2026-11-17)
     // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/birka-vikingastaden/ — "Resa från/till Hovgården måste alltid förbokas"; "Parkeringsplatser finns vid Hembyggdsgården. Gångavstånd till avgångsplats är minst 15 minuter på grusväg genom en kohage." (läst 2026-11-17)

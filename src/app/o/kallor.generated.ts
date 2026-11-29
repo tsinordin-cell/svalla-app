@@ -2967,7 +2967,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.blidorestaurang.se/",
       "org": "blidorestaurang.se",
       "vad": "Från början av juni till mitten av augusti har vi öppet för lunch och middag, Onsdagar förgyller vi med trubadur, Man kan inte boka bord hos oss, Vi har nu stängt för säsongen ; adress Stämmarsundsbacken 7 enligt",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6965,7 +6965,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.cafehovgarden.se/",
       "org": "cafehovgarden.se",
-      "vad": "Mitt i världsarvet, kom & njut av gott kaffe, bakverk, kulglass mjukglass och en bit mat!, Våra öppettider varierar över säsongen likaså menyn!, Tack alla för 2026!",
+      "vad": "Mitt i världsarvet, kom & njut av gott kaffe, bakverk, kulglass mjukglass och en bit mat!, Våra öppettider varierar över säsongen likaså menyn!, Tack alla för 2026! ; Stängt för säsongen, vi öppnar åter för säsongen i maj 2027",
       "last": "2026-09-27",
       "myndighet": false
     },
@@ -12721,8 +12721,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.orust.se/bygga-bo-och-miljo/bygga-nytt-andra-eller-riva/kulturhistoriska-byggnader-kulturmiljoer",
       "org": "orust.se",
-      "vad": "Käringön, Mollösund, Gullholmen och Härmanö är exempel på platser som ligger inom riksintresse för kulturmiljövården, De flesta byggnader i dessa områden är q-märkta och detaljplanen innehåller strikta regler för hur byggnationer får utföras, Generella varsamhetskrav och förvanskningsförbud enligt Plan- och bygglagen gäller även utanför de orter där byggnaderna är skyddsmärkta, I de skyddade miljöerna kan bygglov krävas för åtgärder som i normala fall inte är bygglovspliktiga, Till exempel staket, altaner, trädäck, Attefallsåtgärder eller solceller.",
-      "last": "2026-09-27",
+      "vad": "Käringön, Mollösund, Gullholmen och Härmanö är exempel på platser som ligger inom riksintresse för kulturmiljövården, De flesta byggnader i dessa områden är q-märkta och detaljplanen innehåller strikta regler för hur byggnationer får utföras, Generella varsamhetskrav och förvanskningsförbud enligt Plan- och bygglagen gäller även utanför de orter där byggnaderna är skyddsmärkta, I de skyddade miljöerna kan bygglov krävas för åtgärder som i normala fall inte är bygglovspliktiga, Till exempel altaner, mur, fasadändring, tillbyggnad (tidigare Attefallstillbyggnad), nybyggnad (tidigare Attefallshus) och andra åtgärder som är undantagna från lovplikten i gällande lagstiftning",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
