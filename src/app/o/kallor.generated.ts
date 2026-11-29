@@ -3464,7 +3464,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.ingmarso.se/vi-p%C3%A5-%C3%B6n",
       "org": "ingmarso.se",
-      "vad": "Ingmarsö har ett väl fungerande räddningsvärn med 9 frivilliga brandmän; skolverksamhet har bedrivits på ön i över hundra år, skolan är för närvarande inte i full drift medan förskolan tar omkring fem barn och äldre elever går på Svartsö och Ljusterö (2026-09-14)",
+      "vad": "Ingmarsö har ett väl fungerande räddningsvärn med 9 frivilliga brandmän ; Det har funnits skolverksamhet på Ingmarsö sedan över 100 år tillbaka., Just nu är själva skolan malpåse men i förskolan går det ca 5 barn. De större barnen åker till närliggande öar som Svartsö och Ljusterö för att gå i skolan.",
       "last": "2026-09-27",
       "myndighet": false
     },
@@ -4298,7 +4298,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://rodlogaboden.se/",
       "org": "rodlogaboden.se",
       "vad": "Gästbryggan ligger inne i byviken, nedanför Café Truten.; Ej nattförtöjning (gäller ej fartyg med särskilt tillstånd), endast stävtillägg och båtvikt max 3 ton gäller för bryggan.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -4695,8 +4695,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.kajak-uteliv.com/kajakbasen-graddo/",
       "org": "Kajak & Uteliv",
-      "vad": "Bokning är nödvändig minst 24 timmar innan avfärd. .  — kanoter och stand up paddle-boards för uthyrning . Tidigare källa visitskargarden.se ersatt med företagets egen sida.",
-      "last": "2026-09-27",
+      "vad": "Du kan alltid hyra kajak till … även på lördagar. (Gräddö) och Bokning är nödvändig minst 24 timmar innan avfärd. (står under Furusund) . — kanoter och stand up paddle-boards för uthyrning . Tidigare källa visitskargarden.se ersatt med företagets egen sida.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6178,14 +6178,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://skargardsstiftelsen.se/omraden/fjardlang/",
       "org": "Skärgårdsstiftelsen",
       "vad": "där du belönas med vidsträckt utsikt över öar och hav, Stockholms Archipelago Trail sträcker sig över Fjärdlång med en etapp som är totalt 11,7 kilometer. . «Vandra längs östkusten för dramatiska havsvyer» saknade källa.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://skargardsstiftelsen.se/boka-boende/",
       "org": "Skärgårdsstiftelsen",
-      "vad": "Stugan Norrötorpet är öppet under perioden 8 maj-20 september., torp på 33 kvm med ett rum, kök och sovloft, Här bor du enkelt utan el, med vatten i gårdspump, utedass och bastu vid egen brygga. Du tar med egen mat och hit kommer man med reguljär Waxholmsbåt eller med egen båt.",
-      "last": "2026-09-27",
+      "vad": "Stugan Norrötorpet är öppen från början av maj till början av oktober., Vi öppnar bokningen igen i januari 2027. Exakt datum för när bokningen öppnar kommer att publiceras innan jul. ; torp på 33 kvm med ett rum, kök och sovloft, Här bor du enkelt utan el, med vatten i gårdspump, utedass och bastu vid egen brygga. Du tar med egen mat och hit kommer man med reguljär Waxholmsbåt eller med egen båt.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6206,14 +6206,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vitsgarn.se/om-vitsgarn/fjardlang",
       "org": "vitsgarn.se",
       "vad": "Vandrarhem och korttidsuthyrning på Fjärdlång, Vandrarhemet och stuguthyrningen är öppen under hela sommaren och vi har samlat information om den verksamheten på www.visitfjardlang.se",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/h19.pdf",
       "org": "Waxholmsbolaget linje 19",
       "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, 19A STOCKHOLM – DALARÖ – ORNÖ (ÖSTRA SIDAN) – UTÖ, Dalarö avg., Fjärdlång, Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst . Räknat Dalarö avg. → Fjärdlång: ons …, fre …, lör … (2/4–18/6), … (17/8–12/12), … (2/4–18/6), sön … = 50 min–1 h 35 min; tis … bara 8/5–18/6 och 17/8–13/9. Fredag från Strömkajen … → Fjärdlång …. Turerna ons …, lör … (2/4–7/5), sön … (2/4–7/5 och 14/9–12/12) samt fre … (17/8–13/9) angör Fjärdlång bara efter beställning (b). Tidigare källrad pekade på v19.pdf; h19.pdf är den tabell Waxholmsbolaget länkar för perioden.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -6529,7 +6529,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.naturvardsverket.se/4a47fc/globalassets/nfs/2025/nfs-2025-3.pdf",
       "org": "Naturvårdsverket",
       "vad": "tält högst \"sju dygn i följd på samma plats inom område markerat på karta i bilaga 3:5\" . Stod tomt trots att gästhem finns.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -6598,8 +6598,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/namdoskargardens-nationalpark/besok-parken/overnatta-i-parken",
       "org": "Sveriges Nationalparker",
-      "vad": "På nationalparkens huvudö Bullerö finns Gästhemmet som består av Parstugan och Sjögrenska villan. Parstugan har egen ingång, eget kök och fem bäddar.; Gästhemmet är öppet för bokning mellan den 1 maj–2 november.; Bokning av Gästhemmet på Bullerö och torpen på öarna hanteras av By Nordiq.; På Bullerö finns en anvisad plats för tältning – tältängen. Det kostar ingenting att tälta där; servicehus med dricksvatten, toalett och dusch, grill och utekök",
-      "last": "2026-09-27",
+      "vad": "På Bullerö finns möjlighet till övernattning i parstugan och Sjögrenska villan. Parstugan har egen ingång, kök och fem bäddar fördelat på två rum. I Sjögrenska villan finns det flera olika rum med del i kök. Gästhem och torp är öppet för övernattning från Valborg till allhelgahelgen. Datum släpps i början på året.; Bokning av övernattning på Bullerö och torpen på öarna hanteras av By Nordiq. ; På Bullerö finns en anvisad plats för tältning – tältängen. Det kostar ingenting att tälta där; servicehus med dricksvatten, toalett och dusch, grill och utekök",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -8279,7 +8279,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vinga.html",
       "org": "Länsstyrelsen Västra Götaland",
       "vad": "bildat 1987, cirka 559 hektar, \"Klipphällar möter buskiga snår av slån, björnbär, nypon och vinbär\", sparris, västkustarv, strandkål och marviol, gök och näktergal, Koholmen som häckningsplats",
-      "last": "2026-10-19",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -8307,7 +8307,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vastsverige.com/visitockero/produkter/on-vinga/",
       "org": "Västsverige/Visit Öckerö",
       "vad": "cirka fyra timmar på ön med turbåten från Hönö Klåva, kiosk och grillplatsen \"Brända Fläsket\"",
-      "last": "2026-09-16",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10549,8 +10549,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Svartl%C3%B6ga",
       "org": "minkarta.lantmateriet.se",
-      "vad": "Lantmäteriet Min Karta, sökning \"Svartlöga\" → Svartlöga | Norrtälje | Natur- och terrängnamn, SWEREF 99 TM omräknat till WGS 84",
-      "last": "2026-09-29",
+      "vad": "Lantmäteriet Min Karta, sökning \"Svartlöga\" → Svartlöga | Norrtälje | Natur- och terrängnamn, SWEREF 99 TM E 728421, N 6611145, omräknat till WGS 84",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
