@@ -11970,7 +11970,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vasttrafik.se/info/kosterbatarna/",
       "org": "Västtrafik",
       "vad": "Kosterbåtarna - linje 899, Köp biljett i appen Västtrafik To Go, Köp biljett av däcksman ombord på båten, Du kan ta med dig cykel ombord i mån av plats, Från januari 2027 kommer Kosteröarna istället ingå i zon C",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -11978,6 +11978,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "899 Strömstad–Kosteröarna–Strömstad, Gäller 27 sept - 12 dec 2026",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/resa-med-oss/under-resan/cykel/",
+      "org": "Västtrafik",
+      "vad": "",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
