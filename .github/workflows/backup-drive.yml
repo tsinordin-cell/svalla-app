@@ -1,0 +1,105 @@
+name: Krypterad backup till Drive
+
+# Varje vecka: en krypterad kopia av databasen (public, auth, storage) och av
+# filerna i Storage till Svallas delade Drive, alltså hos en annan leverantör
+# än Supabase. Kort d122cbc6, 612b36c3 och 00e17d2c.
+#
+# Allt krypteras med rclone crypt innan det lämnar körningen. Utan lösenfrasen
+# går filerna i Drive inte att läsa, varken av Google eller av någon annan.
+# Repot är publikt, så loggen skriver aldrig ut filnamn eller innehåll.
+#
+# Hemligheter (Settings > Secrets and variables > Actions). Saknas någon
+# stoppar körningen med fel i stället för att låtsas att den lyckats:
+#   SUPABASE_DB_URL              anslutningssträng, Session pooler (port 5432)
+#   SUPABASE_S3_ACCESS_KEY_ID    Storage > S3 Connection > New access key
+#   SUPABASE_S3_SECRET_ACCESS_KEY
+#   GDRIVE_SA_JSON               tjänstekontots JSON-nyckel, hela filen
+#   GDRIVE_SHARED_DRIVE_ID       id för den delade enheten Svalla
+#   BACKUP_PASSPHRASE            lösenfras för krypteringen, sparas även hos Tom
+#
+# Inget raderas i Drive. Databaskopian är cirka 90 MB okomprimerad i dag.
+#
+# Återställning: se docs/RUNBOOK_BACKUP_RESTORE.md, avsnittet om Drive.
+
+on:
+  schedule:
+    - cron: '30 3 * * 1'   # måndagar 03:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      S3_KEY: ${{ secrets.SUPABASE_S3_ACCESS_KEY_ID }}
+      S3_SECRET: ${{ secrets.SUPABASE_S3_SECRET_ACCESS_KEY }}
+      GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+      GDRIVE_SHARED_DRIVE_ID: ${{ secrets.GDRIVE_SHARED_DRIVE_ID }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Kontrollera att alla hemligheter finns
+        run: |
+          saknas=0
+          for n in SUPABASE_DB_URL S3_KEY S3_SECRET GDRIVE_SA_JSON GDRIVE_SHARED_DRIVE_ID BACKUP_PASSPHRASE; do
+            if [ -z "${!n}" ]; then echo "::error::Hemligheten för $n saknas"; saknas=1; fi
+          done
+          exit $saknas
+
+      - name: Installera pg_dump 17 och rclone
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17 rclone > /dev/null
+          /usr/lib/postgresql/17/bin/pg_dump --version
+          rclone version | head -1
+
+      - name: Ställ in rclone
+        run: |
+          printf '%s' "$GDRIVE_SA_JSON" > "$RUNNER_TEMP/sa.json"
+          obs=$(rclone obscure "$BACKUP_PASSPHRASE")
+          echo "::add-mask::$obs"
+          {
+            echo "RCLONE_CONFIG_GDRIVE_TYPE=drive"
+            echo "RCLONE_CONFIG_GDRIVE_SCOPE=drive"
+            echo "RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_FILE=$RUNNER_TEMP/sa.json"
+            echo "RCLONE_CONFIG_GDRIVE_TEAM_DRIVE=$GDRIVE_SHARED_DRIVE_ID"
+            echo "RCLONE_CONFIG_KRYPT_TYPE=crypt"
+            echo "RCLONE_CONFIG_KRYPT_REMOTE=gdrive:svalla-backup"
+            echo "RCLONE_CONFIG_KRYPT_PASSWORD=$obs"
+            echo "RCLONE_CONFIG_SUPA_TYPE=s3"
+            echo "RCLONE_CONFIG_SUPA_PROVIDER=Other"
+            echo "RCLONE_CONFIG_SUPA_ENDPOINT=https://oiklttwylndesewauytj.storage.supabase.co/storage/v1/s3"
+            echo "RCLONE_CONFIG_SUPA_REGION=eu-north-1"
+            echo "RCLONE_CONFIG_SUPA_FORCE_PATH_STYLE=true"
+            echo "RCLONE_CONFIG_SUPA_ACCESS_KEY_ID=$S3_KEY"
+            echo "RCLONE_CONFIG_SUPA_SECRET_ACCESS_KEY=$S3_SECRET"
+          } >> "$GITHUB_ENV"
+
+      - name: Databasen till Drive
+        run: |
+          set -o pipefail
+          dag=$(date -u +%Y-%m-%d)
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+            --schema=public --schema=auth --schema=storage \
+            --no-owner --quote-all-identifiers \
+            | gzip -9 | rclone rcat -q "krypt:db/svalla-$dag.sql.gz"
+          storlek=$(rclone size --json "krypt:db/svalla-$dag.sql.gz" | python3 -c 'import json,sys; print(json.load(sys.stdin)["bytes"])')
+          echo "Databaskopia: $storlek byte"
+          [ "$storlek" -gt 100000 ] || { echo "::error::Databaskopian är misstänkt liten"; exit 1; }
+
+      - name: Storage till Drive (bara nya och ändrade filer)
+        run: |
+          for b in images forum-images trips team-attachments dm-bilder; do
+            rclone copy -q --transfers 8 "supa:$b" "krypt:storage/$b"
+          done
+          rclone size "krypt:storage" | tail -2
+
+      - name: Städa
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"

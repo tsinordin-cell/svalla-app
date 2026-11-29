@@ -78,6 +78,24 @@ Om inga backups syns: kontakta Supabase-support direkt — `support@supabase.com
 
 7. **Ta ner staging vid behov:** Behåll staging om du tänker återanvända för pre-deploy-tester. Annars: pausa eller ta bort projektet i Supabase Dashboard.
 
+## Krypterad kopia i Drive (veckovis)
+
+Arbetsflödet `.github/workflows/backup-drive.yml` lägger varje måndag 03:30 UTC en krypterad kopia i den delade enheten Svalla, mappen `svalla-backup`:
+
+- `db/svalla-ÅÅÅÅ-MM-DD.sql.gz`: pg_dump av schemana public, auth och storage.
+- `storage/<bucket>/`: filerna i Storage. Bara nya och ändrade filer kopieras.
+
+Filnamnen och innehållet är krypterade med rclone crypt. Lösenfrasen finns som GitHub-hemligheten `BACKUP_PASSPHRASE` och hos Tom. Utan den går kopian inte att läsa.
+
+Återställa från Drive:
+
+1. Installera rclone och ställ in en drive-remote mot den delade enheten och en crypt-remote med samma lösenfras (`rclone config`).
+2. `rclone copy krypt:db/svalla-ÅÅÅÅ-MM-DD.sql.gz .` och `gunzip` filen.
+3. Skapa ett nytt Supabase-projekt och kör `psql "<nya projektets anslutning>" -f svalla-ÅÅÅÅ-MM-DD.sql`.
+4. Filerna: `rclone copy krypt:storage/<bucket> <s3-remote mot nya projektet>:<bucket>`.
+
+Inget raderas automatiskt i Drive. Kopior av raderade konton ligger alltså kvar tills någon tar bort gamla kopior.
+
 ## Om produktion kraschar (incident-flöde)
 
 **OBS:** Restore över produktion är destruktiv — all data efter senaste backup går förlorad.
