@@ -156,7 +156,7 @@ function KomIgangInner() {
  if (m.includes('invalid login credentials') || m.includes('invalid credentials')) return 'Fel e-post eller lösenord.'
  if (m.includes('email not confirmed')) return 'Bekräfta din e-postadress. Kolla inkorgen.'
  if (m.includes('user already registered') || m.includes('already been registered')) return 'En användare med den e-postadressen finns redan.'
- if (m.includes('password should be at least')) return 'Lösenordet måste vara minst 6 tecken.'
+ if (m.includes('password should be at least')) return 'Lösenordet måste vara minst 8 tecken.'
  if (m.includes('too many requests') || m.includes('rate limit')) return 'För många försök, vänta en stund och försök igen.'
  if (m.includes('network') || m.includes('fetch')) return 'Nätverksfel. Kontrollera din anslutning.'
  if (m.includes('email address') && m.includes('valid')) return 'Ogiltig e-postadress.'
@@ -191,7 +191,7 @@ function KomIgangInner() {
  const validate = useCallback((): string | null => {
  if (!email.trim()) return 'Ange din e-postadress.'
  if (!/\S+@\S+\.\S+/.test(email)) return 'Ogiltig e-postadress.'
- if (password.length < 6) return 'Lösenordet måste vara minst 6 tecken.'
+ if (password.length < 8) return 'Lösenordet måste vara minst 8 tecken.'
  if (password !== confirmPw) return 'Lösenorden matchar inte.'
  if (!villkorOk) return 'Du behöver godkänna användarvillkoren för att skapa ett konto.'
  // Username validerades ALDRIG här tidigare — därför kunde en hel
@@ -662,10 +662,10 @@ function KomIgangInner() {
  <input
  id="signup-password"
  type={showPw ? 'text' : 'password'}
- placeholder="Minst 6 tecken"
+ placeholder="Minst 8 tecken"
  value={password}
  onChange={e => { setPassword(e.target.value); setErr('') }}
- required minLength={6}
+ required minLength={8}
  style={{
  ...INPUT,
  background: 'rgba(10,123,140,0.05)',
