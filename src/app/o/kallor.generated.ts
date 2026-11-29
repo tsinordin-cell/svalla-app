@@ -1359,7 +1359,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://finnhamn.se/ata/",
       "org": "finnhamn.se",
-      "vad": "Finnhamns krog är belägen nere vid ångbåtsbryggan … klassisk inriktning på lunchen och en á la carte meny som varierar under säsongen",
+      "vad": "Krogen har nu stängt för säsongen., Vi tackar alla våra gäster för 2026 och välkomnar er tillbaka till Valborg 2027., Ragnar kiosk är öppen från mitten juni till mitten augusti., Lanthandeln är öppen dagligen juni till augusti., Visst nödsortiment finns under lågsäsong",
       "last": "2026-10-01",
       "myndighet": false
     },
@@ -2151,8 +2151,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.dalarobageri.se/",
       "org": "dalarobageri.se",
-      "vad": "Odinsvägen 15, Veckans lunch, Cafémeny, Kvällsöppet",
-      "last": "2026-09-27",
+      "vad": "Odinsvägen 15, Dagens lunch, Cafémeny, Kvällsöppet",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9195,8 +9195,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tynning%C3%B6",
       "org": "minkarta.lantmateriet.se",
-      "vad": "Lantmäteriet Min Karta, sökning \"Tynningö\" → Tynningö | Vaxholm | Natur- och terrängnamn, SWEREF 99 TM omräknat till WGS 84",
-      "last": "2026-09-29",
+      "vad": "Lantmäteriet Min Karta, sökning \"Tynningö\" → Tynningö | Vaxholm | Natur- och terrängnamn, SWEREF 99 TM E 692477, N 6587392, omräknat till WGS 84",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9244,8 +9244,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.tynningo.se/foreningar/",
       "org": "tynningo.se",
-      "vad": "förvaltar Tynningös stamfastighet; där vi tillsammans bevarar och utvecklar Tynningös kulturlandskap genom miljövänlig fastighetsförvaltning, jord- och skogsbruk",
-      "last": "2026-09-27",
+      "vad": "TGEF förvaltar Tynningös stamfastighet.; Välkommen till Tynningö Gård Ekonomiska Förening (TGEF), där vi tillsammans bevarar och utvecklar Tynningös kulturlandskap genom miljövänlig fastighetsförvaltning, jord- och skogsbruk.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {

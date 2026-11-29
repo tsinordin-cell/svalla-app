@@ -1556,8 +1556,8 @@ export const ISLANDS: Island[] = [
       'Bor du på ön behöver du inte bära: bagaget hämtas vid ångbåtsbryggan vid alla båtar mellan 11 och 14, och vid avfärd hämtas det vid vandrarhemmet och stugbyn kl. 10.45.',
       // KÄLLA: https://finnhamn.se/aktiviteter — "Vi har 11 nybörjarkajaker som är enkla och stabila.", "lär dig paddla i den skyddade Paradisviken", "Vi har nio brädor" (läst 2026-09-27)
       'Vid Ragnars kiosk hyrs elva nybörjarkajaker och nio SUP-brädor ut. Den skyddade Paradisviken är bra för att lära sig paddla.',
-      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-finnhamns-vandrarhem/ — "Juni till augusti är allt öppet på Finnhamn", "Övriga tider är det en begränsad öppethållning." (läst 2026-09-27); https://finnhamn.se/boende — "Bor ni i Stugbyn eller Sjölängorna kan ni köpa er frukost i butiken eller kiosken." (läst 2026-09-27)
-      'Utanför juni till augusti har krog, kiosk och butik begränsade öppettider. Kolla finnhamn.se och ta med proviant om du kommer sent eller utanför högsäsong.',
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-finnhamns-vandrarhem/ — "Juni till augusti är allt öppet på Finnhamn", "Övriga tider är det en begränsad öppethållning." (läst 2026-09-27); https://finnhamn.se/boende — "Bor ni i Stugbyn eller Sjölängorna kan ni köpa er frukost i butiken eller kiosken." (läst 2026-09-27); https://finnhamn.se/ata/ — "Krogen har nu stängt för säsongen.", "Vi tackar alla våra gäster för 2026 och välkomnar er tillbaka till Valborg 2027.", "Ragnar kiosk är öppen från mitten juni till mitten augusti.", "Lanthandeln är öppen dagligen juni till augusti.", "Visst nödsortiment finns under lågsäsong" (läst 2026-11-29)
+      'Utanför juni till augusti har krog, kiosk och butik begränsade öppettider eller håller stängt. Efter säsongen 2026 har krogen stängt och öppnar igen till valborg 2027, Ragnars kiosk har öppet från mitten av juni till mitten av augusti, och lanthandeln har öppet dagligen juni till augusti och har visst nödsortiment under lågsäsongen. Kolla finnhamn.se och ta med proviant om du kommer sent eller utanför högsäsong.',
     ],
     seasonal: {
       // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-finnhamns-vandrarhem/ — "Juni till augusti är allt öppet på Finnhamn och Waxholmsbolaget trafikerar bryggan med flera turer varje dag. Övriga tider är det en begränsad öppethållning." (läst 2026-09-27); https://skargardsstiftelsen.se/omraden/finnhamn/ — "ett av de mest välbesökta utflyktsmålen i Stockholms skärgård" (läst 2026-09-27)
@@ -2442,8 +2442,8 @@ export const ISLANDS: Island[] = [
     restaurants: [
       // KÄLLA: https://www.tullhuset.nu/ — "Tullhuset Restaurant & Bar är en skärgårdskrog som huserar i anrika Dalarö Tullhus", "Från och med måndagen den 17 augusti välkomnar vi er följande tider" (17 augusti är en måndag 2026) (läst 2026-09-27); https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/oevrigt/dalaro-tullhus — "här finns också Tullhuset Restaurant & Bar" (läst 2026-09-27)
       { name: 'Tullhuset Restaurant & Bar', type: 'Restaurang', desc: 'Skärgårdskrog i Dalarö tullhus med säsongsmeny, luncher och middagar. Har hösttider från mitten av augusti, se webbplatsen.', websiteUrl: 'https://www.tullhuset.nu' },
-      // KÄLLA: https://www.dalarobageri.se/ — "Odinsvägen 15", "Veckans lunch", "Cafémeny", "Kvällsöppet" (läst 2026-09-27)
-      { name: 'Dalarö Bageri', type: 'Bageri', desc: 'Bageri och café på Odinsvägen 15 med veckans lunch och cafémeny.', websiteUrl: 'https://www.dalarobageri.se' },
+      // KÄLLA: https://www.dalarobageri.se/ — "Odinsvägen 15", "Dagens lunch", "Cafémeny", "Kvällsöppet" (läst 2026-11-29)
+      { name: 'Dalarö Bageri', type: 'Bageri', desc: 'Bageri och café på Odinsvägen 15 med dagens lunch och cafémeny.', websiteUrl: 'https://www.dalarobageri.se' },
     ],
     tips: [
       // KÄLLA: https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/fastningar/dalaro-skans — skansen anlades från 1656 och är statligt byggnadsminne
@@ -10521,9 +10521,9 @@ export const ISLANDS: Island[] = [
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h2.pdf — "2A STOCKHOLM – HÖGANÄS – VAXHOLM" (läst 2026-09-27)
     // KÄLLA: https://www.vaxholm.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser — "Badet Myrholmsmaren ligger vid sjön Stora Maren." (läst 2026-09-27)
     tagline: 'Sommarvillornas ö mellan Vaxholm och Värmdö: klippor, en insjö att bada i och två vägar dit.',
-    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tynning%C3%B6 — Lantmäteriet Min Karta, sökning "Tynningö" → Tynningö | Vaxholm | Natur- och terrängnamn, SWEREF 99 TM omräknat till WGS 84 (läst 2026-09-29)
-    lat: 59.3783,
-    lng: 18.3775,
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tynning%C3%B6 — Lantmäteriet Min Karta, sökning "Tynningö" → Tynningö | Vaxholm | Natur- och terrängnamn, SWEREF 99 TM E 692477, N 6587392, omräknat till WGS 84 (läst 2026-11-29)
+    lat: 59.3811,
+    lng: 18.3887,
     seoTitle: 'Tynningö: färja, badplats & sommarvillornas ö',
     seoDescription: 'Tynningö nära Vaxholm: Waxholmsbåt till Höganäs och Norra Tynningö eller avgiftsfri vägfärja från Lagnö, badplatsen Myrholmsmaren vid insjön Stora Maren, Tynningö klack och villorna från ångbåtstiden.',
     // Ifylld 2026-09-21 efter Toms beslut "fyll ut med belagt innehåll". Huvudkälla: Vaxholms stads "Kulturmiljöunderlag och landskapsanalys, Tynningö" (Sweco för Vaxholms stad, slutversion 2020-04-24), https://www.vaxholm.se/download/18.7540ce651827e350272a8e08/1661434105419/Bilaga%203%20-%20Kulturmilj%C3%B6underlag%20o%20.pdf — läst 2026-09-21. Restaurang/affär: sökt, ingen operatörssida hittad — står därför inte här.
@@ -10560,8 +10560,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://www.vaxholm.se/download/18.7540ce651827e350272a8e08/1661434105419/Bilaga%203%20-%20Kulturmilj%C3%B6underlag%20o%20.pdf — "Här finns en rik uppsättning av sommarvillor uppförda 1870–1920 i välexponerade lägen på klippor och tomter utmed vattnet till vilka man tog sig med ångbåt."; "Ofta har fastigheterna privata stränder med egna bryggor."; "Många av de större husen är lokaliserade i strandzonen och är svåra att se från öns huvudvägar, men lättare att observera från vattnet." (PDF) (läst 2026-09-27)
       { icon: '🏛', name: 'Sommarvillorna', desc: 'Villor från 1870 till 1920 i välexponerade lägen på klippor och strandtomter, byggda för sommargäster som kom med ångbåt. Fastigheterna har ofta privata stränder med egna bryggor, och många av de större husen ligger i strandzonen. De är svåra att se från vägarna men syns bättre från vattnet.' },
       // KÄLLA: https://www.vaxholm.se/download/18.7540ce651827e350272a8e08/1661434105419/Bilaga%203%20-%20Kulturmilj%C3%B6underlag%20o%20.pdf — "Över ön löper stigar och stråk som kopplar ihop öns olika delar för fotgängaren, vissa av dessa är markerade och andra inte." (PDF, s. 19) (läst 2026-09-27)
-      // KÄLLA: https://www.tynningo.se/foreningar/ — "förvaltar Tynningös stamfastighet"; "där vi tillsammans bevarar och utvecklar Tynningös kulturlandskap genom miljövänlig fastighetsförvaltning, jord- och skogsbruk" (läst 2026-09-27)
-      { icon: '🚶', name: 'Vägar och stigar', desc: 'Över ön går stigar och stråk för fotgängare, en del markerade och andra inte. Mycket av marken förvaltas av Tynningö Gård Ekonomisk Förening (TGEF), som äger öns stamfastighet och sköter kulturlandskapet med jord- och skogsbruk.' },
+      // KÄLLA: https://www.tynningo.se/foreningar/ — "TGEF förvaltar Tynningös stamfastighet."; "Välkommen till Tynningö Gård Ekonomiska Förening (TGEF), där vi tillsammans bevarar och utvecklar Tynningös kulturlandskap genom miljövänlig fastighetsförvaltning, jord- och skogsbruk." (läst 2026-11-29)
+      { icon: '🚶', name: 'Vägar och stigar', desc: 'Över ön går stigar och stråk för fotgängare, en del markerade och andra inte. Tynningö Gård Ekonomiska Förening (TGEF) förvaltar öns stamfastighet och bevarar och utvecklar kulturlandskapet genom miljövänlig fastighetsförvaltning, jord- och skogsbruk.' },
     ],
     accommodation: [],
     getting_there: [
