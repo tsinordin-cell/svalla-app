@@ -2429,6 +2429,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026; 30A SIMPNÄS – ARHOLMA; Simpnäs (Björkö) …; Arholma …",
       "last": "2026-09-27",
       "myndighet": false
+    },
+    {
+      "url": "http://kund.printhuset-sthlm.se/wa/w30.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 30A SIMPNÄS – ARHOLMA GÄLLER ISFRI PERIOD; Simpnäs (Björkö) …; Arholma …",
+      "last": "2026-11-29",
+      "myndighet": false
     }
   ],
   "orno": [
@@ -4281,6 +4288,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "http://kund.printhuset-sthlm.se/wa/w28.pdf",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA; Gräskö, Svartlöga, Rödlöga",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
       "url": "https://waxholmsbolaget.linjetidtabeller.se/",
       "org": "waxholmsbolaget.linjetidtabeller.se",
       "vad": "Beställ tryckta tidtabeller, Furusund - Östernäs - Söderöra - Bromskär / Rödlöga, Furusund - Högmarsö - Solö; listan har ingen tabell för linje 24 eller 26",
@@ -4506,6 +4520,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 22 JUNI 2026 – 16 AUGUSTI 2026, 40A NORDSYDLINJEN: NORRTÄLJE / ARHOLMA – SANDHAMN – NYNÄSHAMN, Norrtälje hamn …, Lidö …",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "http://kund.printhuset-sthlm.se/wa/w31.pdf",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 31A RÄFSNÄS – TJOCKÖ – FEJAN; Lidö",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -7388,7 +7409,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/wa/h28.pdf",
       "org": "Waxholmsbolaget (tryckt tidtabell)",
       "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 30 SEPTEMBER 2026; Furusund …; Gräskö …; GÄLLER 1 OKTOBER 2026 – 12 DECEMBER 2026 — Furusund …, Gräskö … = 25 min; Gräskö finns även i höst-/vintertabellen 1 oktober–12 december",
-      "last": "2026-11-17",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -7403,6 +7424,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget (tryckt tidtabell)",
       "vad": "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026, 27A STOCKHOLM – VAXHOLM – NORRSUND – ARHOLMA / NORRTÄLJE, Gräskö",
       "last": "2026-11-17",
+      "myndighet": false
+    },
+    {
+      "url": "http://kund.printhuset-sthlm.se/wa/w28.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA; Gräskö, Svartlöga, Rödlöga",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9037,6 +9065,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "vad": "4A STOCKHOLM – VAXHOLM – RAMSÖSUND – ÅLSTÄKET; GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026; Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 minst 1 timme innan avgång — Strömkajen … → Norra Tynningö …; Vaxholm … → Norra Tynningö …",
       "last": "2026-09-27",
       "myndighet": false
+    },
+    {
+      "url": "http://kund.printhuset-sthlm.se/wa/w2.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 2A STOCKHOLM – HÖGANÄS – VAXHOLM; Höganäs (Tynningö)",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://kund.printhuset-sthlm.se/wa/w4.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 4A STOCKHOLM – VAXHOLM – RAMSÖSUND – ÅLSTÄKET; bryggor Rindöbaden (Rindö), Norra Tynningö, Ramsö; Norehill och Orrlunda finns inte i tabellen",
+      "last": "2026-11-29",
+      "myndighet": false
     }
   ],
   "djuro": [
@@ -10362,6 +10404,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget (tryckt tidtabell)",
       "vad": "GÄLLER 1 OKTOBER 2026 – 12 DECEMBER 2026; 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA — onsdag tur 2819 Furusund …, Svartlöga …; fredag, lördag och söndag Furusund …, Svartlöga …; lördag retur tur 2852 Svartlöga …, Furusund …",
       "last": "2026-11-17",
+      "myndighet": false
+    },
+    {
+      "url": "http://kund.printhuset-sthlm.se/wa/w28.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA; Gräskö, Svartlöga, Rödlöga",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
