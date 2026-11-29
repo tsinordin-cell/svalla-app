@@ -280,9 +280,9 @@ section{padding:100px 40px}
 .split-feature-icon{width:36px;height:36px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--teal);}
 .split-pane.explorer .split-feature-icon{background:rgba(45,125,138,.1)}
 .split-pane.owner .split-feature-icon{background:rgba(255,255,255,.1);color:#fff}
-.split-feature-text h5{font-size:14px;font-weight:600;margin-bottom:3px}
+.split-feature-text h3{font-size:14px;font-weight:600;margin-bottom:3px}
 .split-feature-text p{font-size:13px;color:var(--muted);line-height:1.5}
-.split-pane.owner .split-feature-text h5{color:var(--white)}
+.split-pane.owner .split-feature-text h3{color:var(--white)}
 .split-pane.owner .split-feature-text p{color:rgba(255,255,255,.75)}
 .stats-section{background:linear-gradient(135deg,var(--sea-dark),var(--sea-mid))}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08)}
@@ -316,7 +316,7 @@ footer{background:var(--sea-dark);color:rgba(255,255,255,.5);padding:64px 40px 3
 .footer-brand .logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--white);margin-bottom:12px;display:flex;align-items:center;gap:6px}
 .footer-brand .logo span{color:var(--accent)}
 .footer-brand p{font-size:13.5px;line-height:1.65;max-width:280px}
-.footer-col h5{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:16px}
+.footer-col h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:16px}
 .footer-col ul{list-style:none}
 .footer-col ul li{margin-bottom:10px}
 .footer-col ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13.5px;transition:.2s}
@@ -475,7 +475,7 @@ a.dest-island:hover{background:rgba(255,255,255,.28);color:#fff}
  .footer-brand{grid-column:1/-1}
  .footer-brand p{display:none}
  .footer-brand .logo{margin-bottom:0}
- .footer-col h5{font-size:11px;margin-bottom:8px}
+ .footer-col h3{font-size:11px;margin-bottom:8px}
  .footer-col ul li{margin-bottom:5px}
  .footer-col ul li a{font-size:12.5px}
  /* Solen ritas på H*0.092 med radie H*0.034 (se HeroAnimation) — på mobil
@@ -931,9 +931,9 @@ __MOB_NAV__ </nav>
  <h2 class="section-title">Din guide ute på vattnet</h2>
  <p class="section-sub">Allt du behöver för att planera och logga dina turer, utan kostnad.</p>
  <div class="split-features">
- <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><div class="split-feature-text"><h5>Logga turen på 10 sek</h5><p>Foto + plats. Klart. Din dagbok byggs automatiskt.</p></div></div>
- <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><div class="split-feature-text"><h5>Hitta krogar & platser</h5><p>Bastun, bryggor och krogar längs din rutt</p></div></div>
- <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="split-feature-text"><h5>Community-feed</h5><p>Se andras turer. Bli inspirerad. Ge igen.</p></div></div>
+ <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><div class="split-feature-text"><h3>Logga turen på 10 sek</h3><p>Foto + plats. Klart. Din dagbok byggs automatiskt.</p></div></div>
+ <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><div class="split-feature-text"><h3>Hitta krogar & platser</h3><p>Bastun, bryggor och krogar längs din rutt</p></div></div>
+ <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="split-feature-text"><h3>Community-feed</h3><p>Se andras turer. Bli inspirerad. Ge igen.</p></div></div>
  </div>
  <a href="/kom-igang" class="btn btn-teal btn-lg">Kom igång &rarr;</a>
  </div>
@@ -942,9 +942,9 @@ __MOB_NAV__ </nav>
  <h2 class="section-title">Sätt er krog på kartan</h2>
  <p class="section-sub">Nå gäster som planerar att åka ut. Det kostar ingenting att finnas med.</p>
  <div class="split-features">
- <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="split-feature-text"><h5>Er plats på kartan</h5><p>Med adress, kontakt och länk till er webbplats</p></div></div>
- <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="split-feature-text"><h5>Syns på ösidan</h5><p>Där gästerna läser på innan de åker ut</p></div></div>
- <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg></div><div class="split-feature-text"><h5>Kostar ingenting</h5><p>Ni bestämmer vad som står, och kan be oss ändra när som helst</p></div></div>
+ <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="split-feature-text"><h3>Er plats på kartan</h3><p>Med adress, kontakt och länk till er webbplats</p></div></div>
+ <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="split-feature-text"><h3>Syns på ösidan</h3><p>Där gästerna läser på innan de åker ut</p></div></div>
+ <div class="split-feature"><div class="split-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg></div><div class="split-feature-text"><h3>Kostar ingenting</h3><p>Ni bestämmer vad som står, och kan be oss ändra när som helst</p></div></div>
  </div>
  <a href="/registrera-krog" class="btn btn-accent btn-lg">Registrera er krog &rarr;</a>
  </div>
@@ -977,7 +977,7 @@ __MOB_NAV__ </nav>
  <p>Skärgården börjar här. Öar, krogar, hamnar och båttider längs hela kusten, från Bohuslän till Höga kusten.</p>
  </div>
  <div class="footer-col">
- <h5>Utforska</h5>
+ <h3>Utforska</h3>
  <ul>
  <li><a href="/upptack">Platser & krogar</a></li>
  <li><a href="/rutter">Rutter</a></li>
@@ -991,7 +991,7 @@ __MOB_NAV__ </nav>
  </ul>
  </div>
  <div class="footer-col">
- <h5>Konto</h5>
+ <h3>Konto</h3>
  <ul>
  <li><a href="/logga-in">Logga in</a></li>
  <li><a href="/logga-in">Skapa konto</a></li>
@@ -1000,7 +1000,7 @@ __MOB_NAV__ </nav>
  </ul>
  </div>
  <div class="footer-col">
- <h5>Om oss</h5>
+ <h3>Om oss</h3>
  <ul>
  <li><a href="/om">Om Svalla</a></li>
  <li><a href="/faq">Vanliga frågor</a></li>
@@ -1010,7 +1010,7 @@ __MOB_NAV__ </nav>
  </ul>
  </div>
  <div class="footer-col">
- <h5>Regioner</h5>
+ <h3>Regioner</h3>
  <ul>
  <li><a href="/stockholms-skargard">Stockholms skärgård</a></li>
  <li><a href="/bohuslan">Bohuslän</a></li>

@@ -302,8 +302,10 @@ function SokPageInner() {
  href: `/rutter/${t.id}`,
  })),
  ...(placesRes.data ?? []).map(r => {
- // Föredra Google-foto framför seedade fallback-bilder
- const ref = r.google_photo_refs?.[0]?.reference
+ // Samma ordning som Upptäck (api/discovery): platsens egen bild först.
+ // Alla platser med Google-referens har en kopia i vår lagring, så Googles
+ // bildtjänst behöver bara frågas när ingen egen bild finns.
+ const ref = r.image_url ? null : r.google_photo_refs?.[0]?.reference
  // Inte Buffer#toString('base64url'): polyfillen i webbläsaren kastar
  // "Unknown encoding: base64url" och då fastnar hela träfflistan på snurran.
  const googleImg = ref ? `/api/places/photo/${utf8TillBas64url(ref)}?w=400` : null
@@ -312,7 +314,7 @@ function SokPageInner() {
  id: r.id,
  title: r.name,
  subtitle: r.island ?? '',
- image: googleImg ?? r.image_url ?? undefined,
+ image: r.image_url ?? googleImg ?? undefined,
  href: `/upptack/${r.id}`,
  }
  }),

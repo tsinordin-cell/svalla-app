@@ -9,6 +9,7 @@
 function startaSentry() {
   import('../sentry.client.config')
     .then(async () => {
+      void kopplaAnvandarId()
       // Provfel: svalla.se/?sentry-prov=1 skickar ett fel till Sentry, så att vi
       // kan bevisa hela kedjan (webbläsare → /api/sentry-tunnel → Sentry).
       if (new URLSearchParams(window.location.search).get('sentry-prov') !== '1') return
@@ -20,6 +21,24 @@ function startaSentry() {
     .catch(() => {
       /* Sentry får aldrig fälla sidan */
     })
+}
+
+// Felen får bara kontots id (inget namn, ingen e-post), så att Sentry kan
+// räkna hur många som drabbas av ett fel. Sessionen läses lokalt i
+// webbläsaren (INITIAL_SESSION), inget extra nätverksanrop. 2026-11-29.
+async function kopplaAnvandarId() {
+  try {
+    const [Sentry, { createClient }] = await Promise.all([
+      import('@sentry/nextjs'),
+      import('@/lib/supabase'),
+    ])
+    createClient().auth.onAuthStateChange((_, session) => {
+      const id = session?.user?.id
+      Sentry.setUser(id ? { id } : null)
+    })
+  } catch {
+    /* Sentry får aldrig fälla sidan */
+  }
 }
 
 if (typeof window !== 'undefined') {
