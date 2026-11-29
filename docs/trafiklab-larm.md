@@ -1,0 +1,10 @@
+# Trafiklab-larmet
+
+Steg 4 i planen "Plan: tidtabellerna håller sig uppdaterade" (Toms "Ja, båda", 2026-11-29).
+
+- Läser Samtrafikens GTFS Sweden 3, statisk data, med GitHub-hemligheten `TRAFIKLAB_KEY`.
+- Körs i `.github/workflows/tidtabellsvakt.yml` (jobbet `trafiklab`), varje måndag, ett anrop per körning. Bronze-nivån tillåter 50 anrop i månaden.
+- Ändrar inget på sajten. Skriver bara kort på /team när flödet och sajten inte stämmer.
+- `TRAFIKLAB_REALTIME_KEY` används inte ännu.
+
+Första steget kartlägger vilka bolag och båtlinjer flödet har (`--utforska`), så att jämförelsen byggs på mätt data.
