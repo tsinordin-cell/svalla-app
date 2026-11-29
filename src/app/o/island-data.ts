@@ -10543,7 +10543,7 @@ export const ISLANDS: Island[] = [
       from_nearest_hub_min: 7,
       operator: 'Waxholmsbolaget',
       line: '2, 4',
-      frequency: 'Linje 2 till Höganäs och linje 4 till Norra Tynningö flera gånger om dagen alla veckodagar; Norehill och Orrlunda utan fast tid eller efter beställning, men inte alls i vintertabellen 13 december 2026 till 11 april 2027',
+      frequency: 'Linje 2 till Höganäs och linje 4 till Norra Tynningö flera gånger om dagen alla veckodagar; Norehill och Orrlunda utan fast tid eller efter beställning (inte 13 december 2026 till 11 april 2027)',
     },
     harbors: [
     ],
