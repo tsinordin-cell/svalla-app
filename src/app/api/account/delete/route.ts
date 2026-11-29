@@ -202,6 +202,9 @@ export async function POST(req: NextRequest) {
     'follow_prefs',
     'user_presence',
     'push_log',
+    // Saknar främmande nyckel till users, så user_id låg kvar efter raderingen (2026-11-29).
+    'route_metrics',
+    'route_reports',
   ]
 
   // user_blocks har blocker_id/blocked_id, inte user_id (tabellen finns sedan 2026-10-11).
@@ -243,16 +246,8 @@ export async function POST(req: NextRequest) {
     logger.error('account-delete', 'avatar storage cleanup failed', { e: String(e), userId })
   }
 
-  // Trip-bilder: trip-images-bucket, prefix checkin/{userId}/
-  try {
-    const { data: checkinFiles } = await s.storage.from('trip-images').list(`checkin/${userId}`)
-    if (checkinFiles && checkinFiles.length > 0) {
-      const paths = checkinFiles.map(f => `checkin/${userId}/${f.name}`)
-      await s.storage.from('trip-images').remove(paths)
-    }
-  } catch (e) {
-    logger.error('account-delete', 'trip-images storage cleanup failed', { e: String(e), userId })
-  }
+  // Hinken trip-images finns inte i Storage (kontrollerat 2026-11-29), så
+  // det finns inga incheckningsbilder att städa där. Steget är borttaget.
 
   // Bilder i direktmeddelanden: dm-bilder, sökväg {konversation}/{userId}/{fil}.jpg.
   // Anmälda bilder ligger kvar som underlag för admin (2026-11-26).
@@ -277,10 +272,10 @@ export async function POST(req: NextRequest) {
   }
 
   // ─── Steg 3c: Mejllogg, nyhetsbrev och användarens bildmappar ─────────
-  // email_log (konto och adress), email_subscribers, forum-images/{id}
-  // och trip-images/stories/{id}. Ett steg som fallerar stoppar inte
-  // raderingen. Felet går till Sentry. PostHog-personen tas inte bort:
-  // ingen personlig API-nyckel finns i koden eller i env-exemplet.
+  // email_log (konto och adress), email_subscribers och forum-images/{id}.
+  // Ett steg som fallerar stoppar inte raderingen. Felet går till Sentry.
+  // PostHog-personen tas inte bort: koden har bara projektnyckeln
+  // NEXT_PUBLIC_POSTHOG_KEY, och radering kräver en personlig API-nyckel.
   await stadaPersonuppgifter(s, userId, userEmail ?? null, (steg, fel) => {
     rapporteraRaderingsfel(steg, fel, userId)
   })
@@ -298,7 +293,7 @@ export async function POST(req: NextRequest) {
           from: process.env.EMAIL_FROM ?? 'hello@svalla.se',
           to: userEmail,
           subject: 'Ditt Svallakonto har raderats',
-          text: 'Hej,\n\nDitt Svallakonto har raderats permanent. All din personliga data har tagits bort enligt GDPR.\n\nTack för tiden hos oss. Du är välkommen tillbaka när som helst.\n\n— Svalla',
+          text: 'Hej,\n\nDitt Svallakonto har raderats permanent. Din personliga data har tagits bort enligt GDPR. Dina foruminlägg visas som borttagna, och anonym statistik sparas utan koppling till dig.\n\nTack för tiden hos oss. Du är välkommen tillbaka när som helst.\n\n— Svalla',
         }),
       })
     } catch (e) {
@@ -352,6 +347,7 @@ export async function POST(req: NextRequest) {
   }
   clearSupabaseAuthCookies(res, cookieNames, process.env.NEXT_PUBLIC_SUPABASE_URL)
 
-  logger.info('account-delete', 'completed', { userId, email: userEmail })
+  // Bara konto-id i loggen, aldrig e-postadressen (granskningskort 71d388b8).
+  logger.info('account-delete', 'completed', { userId })
   return res
 }
