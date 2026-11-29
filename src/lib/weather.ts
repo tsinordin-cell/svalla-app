@@ -1,3 +1,4 @@
+import { openMeteoUrl } from '@/lib/openMeteo'
 /**
  * Historisk väder-data från Open-Meteo Archive (ERA5).
  *
@@ -112,16 +113,16 @@ export async function getTripWeather(
   let windResult: TripWeather['wind'] = null
   let hourlyWind: HourlyWind[] = []
   try {
-    const url = new URL('https://archive-api.open-meteo.com/v1/archive')
-    url.searchParams.set('latitude', lat.toFixed(4))
-    url.searchParams.set('longitude', lng.toFixed(4))
-    url.searchParams.set('start_date', startDate)
-    url.searchParams.set('end_date', endDate)
-    url.searchParams.set('hourly', 'wind_speed_10m,wind_direction_10m,wind_gusts_10m')
-    url.searchParams.set('wind_speed_unit', 'ms')
-    url.searchParams.set('timezone', 'UTC')
+    const url = new URLSearchParams()
+    url.set('latitude', lat.toFixed(4))
+    url.set('longitude', lng.toFixed(4))
+    url.set('start_date', startDate)
+    url.set('end_date', endDate)
+    url.set('hourly', 'wind_speed_10m,wind_direction_10m,wind_gusts_10m')
+    url.set('wind_speed_unit', 'ms')
+    url.set('timezone', 'UTC')
 
-    const res = await fetch(url.toString(), { next: { revalidate: 24 * 3600 } })
+    const res = await fetch(openMeteoUrl('archive', url), { next: { revalidate: 24 * 3600 } })
     if (res.ok) {
       const data = (await res.json()) as { hourly?: OpenMeteoHourlyResponse }
       const h = data.hourly
@@ -169,15 +170,15 @@ export async function getTripWeather(
   const tripStartMs = new Date(startAt).getTime()
   if (tripStartMs > ninetyDaysAgoMs) {
     try {
-      const url = new URL('https://marine-api.open-meteo.com/v1/marine')
-      url.searchParams.set('latitude', lat.toFixed(4))
-      url.searchParams.set('longitude', lng.toFixed(4))
-      url.searchParams.set('start_date', startDate)
-      url.searchParams.set('end_date', endDate)
-      url.searchParams.set('hourly', 'wave_height')
-      url.searchParams.set('timezone', 'UTC')
+      const url = new URLSearchParams()
+      url.set('latitude', lat.toFixed(4))
+      url.set('longitude', lng.toFixed(4))
+      url.set('start_date', startDate)
+      url.set('end_date', endDate)
+      url.set('hourly', 'wave_height')
+      url.set('timezone', 'UTC')
 
-      const res = await fetch(url.toString(), { next: { revalidate: 24 * 3600 } })
+      const res = await fetch(openMeteoUrl('marine', url), { next: { revalidate: 24 * 3600 } })
       if (res.ok) {
         const data = (await res.json()) as { hourly?: MarineHourly }
         const h = data.hourly

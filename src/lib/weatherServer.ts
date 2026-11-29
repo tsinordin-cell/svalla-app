@@ -1,3 +1,4 @@
+import { openMeteoUrl } from '@/lib/openMeteo'
 /**
  * weatherServer.ts — väderhämtning på servern.
  *
@@ -29,10 +30,10 @@ export interface CurrentWeather {
 export async function fetchCurrentWeather(
   lat: number, lng: number,
 ): Promise<CurrentWeather | null> {
-  const url = 'https://api.open-meteo.com/v1/forecast'
-    + `?latitude=${lat}&longitude=${lng}`
+  const url = openMeteoUrl('forecast',
+    `latitude=${lat}&longitude=${lng}`
     + '&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code,is_day'
-    + '&wind_speed_unit=ms&timezone=Europe/Stockholm'
+    + '&wind_speed_unit=ms&timezone=Europe/Stockholm')
   // 2026-08-05, andra försöket. Första versionen skickade med
   // signal: AbortSignal.timeout(6000) tillsammans med next.revalidate.
   // Resultatet i produktion blev att pillen försvann helt: "Laddar väder…"

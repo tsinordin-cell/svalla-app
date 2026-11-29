@@ -3,8 +3,8 @@ import { kortOrtnamn } from './vaderOrtnamn'
 // Hämtar aktuell vind + temperatur från Open-Meteo i ett zoom-adaptivt rutnät
 // och exponerar rena helpers för rendering (SVG-pilar, färger, Beaufort).
 //
-// Inga API-nycklar — Open-Meteo är gratis och accepterar batch-requests
-// (flera lat/lng i en query). In-memory cache 10 min per grid-punkt.
+// Går via /api/vader, som lägger på Open-Meteos nyckel på servern (se
+// src/lib/openMeteo.ts). Open-Meteo accepterar flera lat/lng i en query. In-memory cache 10 min per grid-punkt.
 
 export interface WeatherPoint {
  lat: number
@@ -167,9 +167,7 @@ export async function fetchWeatherGrid(
  const lats = toFetch.map(p => p.lat.toFixed(3)).join(',')
  const lngs = toFetch.map(p => p.lng.toFixed(3)).join(',')
  const url =
- `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}` +
- `&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code,is_day` +
- `&wind_speed_unit=ms&timezone=Europe/Stockholm`
+ `/api/vader?latitude=${lats}&longitude=${lngs}`
 
  try {
  const res = await fetch(url, { signal })
@@ -256,9 +254,7 @@ export async function fetchWeatherAt(
  if (entry && entry.expires > Date.now()) return entry.data
 
  const url =
- `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}` +
- `&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code,is_day` +
- `&wind_speed_unit=ms&timezone=Europe/Stockholm`
+ `/api/vader?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}`
 
  try {
  const res = await fetch(url, { signal })
