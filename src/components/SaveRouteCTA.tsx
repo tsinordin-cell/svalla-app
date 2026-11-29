@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Icon from '@/components/Icon'
-import { hamtaAnsprak, glomAnsprak } from '@/lib/ruttAnsprakKlient'
+import { hamtaAnsprak, glomAnsprak, sparaAnsprak, nyckelFranUrl, ansprakRetur } from '@/lib/ruttAnsprakKlient'
 
 type Props = {
   routeId: string
@@ -37,7 +37,22 @@ export default function SaveRouteCTA({ routeId, hasOwner, isLoggedIn, ownsRoute 
   const [showToast, setShowToast] = useState(false)
   // undefined = inte läst än (localStorage finns bara i webbläsaren)
   const [nyckel, setNyckel] = useState<string | null | undefined>(undefined)
-  useEffect(() => { setNyckel(hamtaAnsprak(routeId)) }, [routeId])
+  useEffect(() => {
+    const sparad = hamtaAnsprak(routeId)
+    if (sparad) { setNyckel(sparad); return }
+    // Inloggning på en annan enhet: nyckeln följer med i länken (?k=…)
+    const franLank = nyckelFranUrl(searchParams.get('k'))
+    if (franLank) {
+      sparaAnsprak(routeId, franLank)
+      // Ta bort nyckeln ur adressfältet direkt, så att den inte hamnar i
+      // historik, delade länkar eller sidvisningsstatistik.
+      const url = new URL(window.location.href)
+      url.searchParams.delete('k')
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+    }
+    // Utan localStorage (privat läge) behålls nyckeln i minnet när k tagits bort
+    setNyckel(prev => franLank ?? prev ?? null)
+  }, [routeId, searchParams])
 
   // Auto-claim om ?claim=1 + inloggad + rutten saknar ägare
   useEffect(() => {
@@ -197,7 +212,7 @@ export default function SaveRouteCTA({ routeId, hasOwner, isLoggedIn, ownsRoute 
             </p>
             <div style={{ display: 'flex', gap: 8 }}>
               <Link
-                href={`/logga-in?returnTo=${encodeURIComponent(`/planera/${routeId}?claim=1`)}`}
+                href={`/logga-in?returnTo=${encodeURIComponent(ansprakRetur(routeId, nyckel))}`}
                 style={{
                   flex: 1.4, padding: '10px 14px', borderRadius: 10,
                   background: 'var(--sea-knapp)', color: '#fff',
@@ -208,7 +223,7 @@ export default function SaveRouteCTA({ routeId, hasOwner, isLoggedIn, ownsRoute 
                 Skapa konto + spara
               </Link>
               <Link
-                href={`/logga-in?returnTo=${encodeURIComponent(`/planera/${routeId}?claim=1`)}&existing=1`}
+                href={`/logga-in?returnTo=${encodeURIComponent(ansprakRetur(routeId, nyckel))}&existing=1`}
                 style={{
                   flex: 1, padding: '10px 14px', borderRadius: 10,
                   background: 'transparent',
