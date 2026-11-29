@@ -153,6 +153,14 @@ const nextConfig: NextConfig = {
         hostname: 'upload.wikimedia.org',
         pathname: '/wikipedia/commons/**',
       },
+      // Commons-miniatyrer på startsidan och i menyn går via bildoptimeringen sedan 2026-11-29,
+      // så att Wikimedia inte ser besökaren före kakvalet (kort f53e5aa0). De flesta
+      // miniatyrerna i obilder.generated.ts och MegaMeny ligger på thumb.wikimedia.org.
+      {
+        protocol: 'https',
+        hostname: 'thumb.wikimedia.org',
+        pathname: '/wikipedia/commons/thumb/**',
+      },
       // Ösidornas museibilder med fri licens (Kringla, RAÄ, DigitaltMuseum, Sörmlands och Norrbottens museum), 2026-11-28.
       // Originalen är stora, så de visas via Next bildoptimering i stället för direkt.
       { protocol: 'https', hostname: 'pub.raa.se' },

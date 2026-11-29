@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { arInbyggdApp, efterCookievalOchTid, paRutsida } from '@/lib/forstaRutor'
 import { useForstaRuta } from '@/lib/useForstaRuta'
+import Icon from '@/components/Icon'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>
@@ -184,7 +185,7 @@ export default function InstallPrompt() {
           width: 28, height: 28, cursor: 'pointer', color: 'rgba(255,255,255,0.7)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 16, flexShrink: 0,
-        }}>×</button>
+        }}><Icon name="x" size={16} /></button>
       )}
 
       <style>{`

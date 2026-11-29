@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import RelatedPosts from '@/components/RelatedPosts'
 import { getRelatedPosts } from '@/lib/postRelated'
-import Icon from '@/components/Icon'
+import Icon, { type IconName } from '@/components/Icon'
 import EmailSignup from '@/components/EmailSignup'
 import CopyLinkButton from '@/components/CopyLinkButton'
 
@@ -2350,28 +2350,28 @@ function renderContent(content: string) {
 
 // ─── Region crosslinks per post ───────────────────────────────────────────────
 
-const REGION_LINKS: Record<string, { href: string; label: string }[]> = {
+const REGION_LINKS: Record<string, { href: string; label: string; icon?: IconName }[]> = {
  'basta-restaurangerna-sandhamn': [{ href: '/o/sandhamn', label: 'Sandhamn: ön' }, { href: '/o/sandhamn/komma-dit', label: 'Båt till Sandhamn' }, { href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
- 'kajak-stockholms-skargard-nyborjare': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
+ 'kajak-stockholms-skargard-nyborjare': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
  'dolda-parlor-moja': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
  'bransle-ankring-skargard': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/hamnar-och-bryggor', label: 'Hamnar & bryggor' }],
- 'sommar-skargard-tips': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
+ 'sommar-skargard-tips': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
  'fjaderholmarna-dagstur': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
  'vaxholm-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
  'uto-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
  'segling-nyborjare-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/nyborjare-segling', label: 'Börja segla: nybörjarguide' }, { href: '/segelrutter', label: 'Segelrutter' }],
- 'basta-badplatserna': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
- 'vandring-orno-uto': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
- 'cykling-moja-gallno': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
- 'fiske-skargard-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
+ 'basta-badplatserna': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
+ 'vandring-orno-uto': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
+ 'cykling-moja-gallno': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
+ 'fiske-skargard-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
  'gasthamnar-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/hamnar-och-bryggor', label: 'Hamnar & bryggor' }],
  'vinter-skargard': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
- 'barnfamilj-skargard': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
+ 'barnfamilj-skargard': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
  'svenska-hoar-sandhamn': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
  'grilla-naturhamn': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
  'norrtelje-norra-skargard': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }],
  'packlista-bat': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/hamnar-och-bryggor', label: 'Hamnar & bryggor' }],
- 'havsbastu-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: '🎯 Aktiviteter i skärgården' }],
+ 'havsbastu-guide': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/aktiviteter', label: 'Aktiviteter i skärgården', icon: 'target' }],
  'segling-klassiska-leder': [{ href: '/stockholms-skargard', label: 'Stockholms skärgård' }, { href: '/segelrutter', label: 'Segelrutter' }],
 }
 
@@ -2551,7 +2551,7 @@ export default async function BloggPostPage({
  padding: '8px 16px', borderRadius: 20, textDecoration: 'none',
  background: 'rgba(30,92,130,0.07)', border: '1.5px solid rgba(30,92,130,0.15)',
  color: 'var(--sea)', fontSize: 13, fontWeight: 600,
- }}>{link.label}</Link>
+ }}>{link.icon && <Icon name={link.icon} size={14} stroke={2} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: 5 }} />}{link.label}</Link>
  ))}
  </div>
  </div>

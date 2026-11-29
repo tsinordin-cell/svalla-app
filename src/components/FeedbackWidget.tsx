@@ -238,7 +238,7 @@ export default function FeedbackWidget() {
                     color: 'var(--ink-muted)', flexShrink: 0, marginLeft: 12,
                   }}
                 >
-                  ×
+                  <Icon name="x" size={18} />
                 </button>
               </div>
 
