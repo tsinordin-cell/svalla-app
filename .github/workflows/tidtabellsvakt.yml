@@ -8,12 +8,19 @@ on:
   schedule:
     - cron: '0 5 * * 1'
   workflow_dispatch:
+    inputs:
+      jobb:
+        description: 'Vilken del som körs'
+        type: choice
+        options: [alla, vakt, trafiklab]
+        default: alla
 
 permissions:
   contents: read
 
 jobs:
   vakt:
+    if: github.event_name == 'schedule' || inputs.jobb != 'trafiklab'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,3 +38,36 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+  # Trafiklab-larmet: läser Samtrafikens GTFS Sweden 3 (statisk) och jämför med
+  # sajten. Ändrar inget. Nyckeln TRAFIKLAB_KEY skrivs aldrig ut. Ett anrop per
+  # körning (Bronze-nivån tillåter 50 i månaden).
+  trafiklab:
+    if: github.event_name == 'schedule' || inputs.jobb != 'vakt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts/trafiklab-larm.mjs
+            scripts/tidtabellsvakt.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Hämta GTFS Sweden 3
+        env:
+          TRAFIKLAB_KEY: ${{ secrets.TRAFIKLAB_KEY }}
+        run: |
+          if [ -z "$TRAFIKLAB_KEY" ]; then echo "TRAFIKLAB_KEY saknas i GitHub"; exit 1; fi
+          kod=$(curl -sS --compressed -o sweden.zip -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs-sweden/sweden.zip?key=${TRAFIKLAB_KEY}")
+          echo "HTTP $kod"
+          if [ "$kod" != "200" ]; then head -c 300 sweden.zip | tr -cd '[:print:]\n'; echo; exit 1; fi
+          ls -l sweden.zip
+          unzip -l sweden.zip
+          mkdir -p gtfs
+          unzip -q -o sweden.zip agency.txt routes.txt trips.txt calendar.txt calendar_dates.txt feed_info.txt -d gtfs || true
+          ls -l gtfs
+      - run: node scripts/trafiklab-larm.mjs --utforska --katalog=gtfs
