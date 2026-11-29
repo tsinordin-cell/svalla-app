@@ -350,9 +350,9 @@ function LoginContent() {
             <div style={{ position: 'relative' }}>
               <input
                 type={showPwd ? 'text' : 'password'}
-                placeholder={isNew ? 'Välj lösenord (min 6 tecken)' : 'Lösenord'}
+                placeholder={isNew ? 'Välj lösenord (min 8 tecken)' : 'Lösenord'}
                 value={password} onChange={e => setPassword(e.target.value)}
-                required minLength={6}
+                required minLength={isNew ? 8 : 6}
                 style={{ ...inputStyle, paddingRight: 44 }}
                 autoComplete={isNew ? 'new-password' : 'current-password'}
               />
@@ -409,7 +409,7 @@ function LoginContent() {
             {isNew && password.length > 0 && (() => {
               const hasNum = /\d/.test(password)
               const hasSpec = /[^a-zA-Z0-9]/.test(password)
-              const strength = password.length < 6 ? 0
+              const strength = password.length < 8 ? 0
                 : password.length >= 12 && (hasNum || hasSpec) ? 3
                 : password.length >= 8 || hasNum ? 2
                 : 1

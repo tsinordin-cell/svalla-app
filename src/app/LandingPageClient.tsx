@@ -624,7 +624,7 @@ __MITT_SVALLA__ </div></div>
 <div class="mob-drawer" id="mobDrawer">
  <div class="mob-drawer-head">
  <span class="mob-drawer-logo">SVALLA</span>
- <button class="mob-drawer-close" id="mobDrawerClose">×</button>
+ <button class="mob-drawer-close" id="mobDrawerClose" aria-label="Stäng"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
  </div>
  <nav class="mob-flat-nav">
 __MOB_NAV__ </nav>

@@ -4,6 +4,7 @@ import SvallaLogo from '@/components/SvallaLogo'
 import { OBILDER } from '@/app/o/obilder.generated'
 import { ALL_ISLANDS, ANTAL_OAR } from '@/app/o/island-data'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
+import Icon from '@/components/Icon'
 
 /**
  * SÄLJSIDA TILL HOTELL 2026-11-21 (Max): "Vi vill ha med er på Svalla".
@@ -104,9 +105,9 @@ export default function HotellSida() {
         </div>
         <div className="ht-fyra">
           <article><span className="ht-ikon">0</span><b>Det kostar ingenting</b><p>Det kostar inget att finnas på Svalla och inget att be oss rätta era uppgifter.</p></article>
-          <article><span className="ht-ikon">✓</span><b>Inget avtal</b><p>Ni skriver inte på något. Vill ni inte vara med längre tar vi bort er sida.</p></article>
-          <article><span className="ht-ikon">✎</span><b>Ni bestämmer vad som står</b><p>Era bilder, er text och era uppgifter. Är något fel ändrar vi det.</p></article>
-          <article><span className="ht-ikon">→</span><b>Gästen bokar hos er</b><p>Knappen på er sida leder till er egen bokning. Gästen bokar direkt hos er.</p></article>
+          <article><span className="ht-ikon"><Icon name="check" size={20} stroke={2.4} /></span><b>Inget avtal</b><p>Ni skriver inte på något. Vill ni inte vara med längre tar vi bort er sida.</p></article>
+          <article><span className="ht-ikon"><Icon name="edit" size={18} stroke={2.2} /></span><b>Ni bestämmer vad som står</b><p>Era bilder, er text och era uppgifter. Är något fel ändrar vi det.</p></article>
+          <article><span className="ht-ikon"><Icon name="arrowRight" size={20} stroke={2.4} /></span><b>Gästen bokar hos er</b><p>Knappen på er sida leder till er egen bokning. Gästen bokar direkt hos er.</p></article>
         </div>
       </section>
 
@@ -126,7 +127,7 @@ export default function HotellSida() {
                 <b>Ert hotell</b>
                 <p>Rum med utsikt över hamnen, frukost i solen och båten till stan några minuter bort.</p>
                 <div className="ht-skarm-knappar"><span>Boka rum</span><span className="ljus">Hemsida</span></div>
-                <div className="ht-skarm-forman"><i>✦</i><span><b>Sen utcheckning</b><small>För Svallas besökare</small></span><em>Svalla-förmån</em></div>
+                <div className="ht-skarm-forman"><i><Icon name="sparkles" size={16} stroke={1.5} style={{ fill: 'currentColor' }} /></i><span><b>Sen utcheckning</b><small>För Svallas besökare</small></span><em>Svalla-förmån</em></div>
               </div>
             </div>
           </div>
@@ -151,7 +152,7 @@ export default function HotellSida() {
           <article className="ht-yta">
             <div className="ht-yta-mock ht-mock-lista">
               <small>{oNamn} <Ex /></small>
-              <div className="ht-rad du"><i>★</i><span><b>Ert hotell</b><small>Hotell · vid hamnen</small></span></div>
+              <div className="ht-rad du"><i><Icon name="star" size={12} stroke={1.5} style={{ fill: 'currentColor' }} /></i><span><b>Ert hotell</b><small>Hotell · vid hamnen</small></span></div>
               {grannar.map(g => <div className="ht-rad" key={g.namn}><i>·</i><span><b>{g.namn}</b><small>{g.typ}</small></span></div>)}
             </div>
             <b>Ösidan</b><p>Varje ö har en egen sida med boenden, krogar, hamnar och båtar dit.</p>

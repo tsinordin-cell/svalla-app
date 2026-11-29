@@ -24,6 +24,7 @@ import { THORKEL } from '@/lib/thorkel/persona'
 import { createClient } from '@/lib/supabase'
 import { track } from '@/lib/analytics-events'
 import { FRAGOR, tipsFor, lasProfil, sparaProfil, VISAD_SESSION, KONTO_KLICK } from '@/components/ForstaBesok'
+import Icon from '@/components/Icon'
 
 const HALSNING_GAST = 'Får jag ställa dig tre frågor, så kan du fråga mig om vilka tips som helst om skärgården?'
 const HALSNING_MEDLEM = 'Fråga mig något om din nästa skärgårdsresa.'
@@ -100,7 +101,7 @@ export default function ThorkelHero() {
         </button>
         {oppen && (
           <div className="th-bubbla" role="region" aria-label="Thorkel, Svallas skärgårdsguide">
-            <button type="button" className="th-stang" onClick={() => { setOppen(false); if (gast) track('forsta_besok', { steg: 'nej' }) }} aria-label="Dölj Thorkel">×</button>
+            <button type="button" className="th-stang" onClick={() => { setOppen(false); if (gast) track('forsta_besok', { steg: 'nej' }) }} aria-label="Dölj Thorkel"><Icon name="x" size={17} style={{ display: 'block' }} /></button>
             <div className="th-namn">{THORKEL.name}<span>{THORKEL.title}</span></div>
 
             {/* Hälsningen, eller tackraden när frågorna är besvarade */}

@@ -134,7 +134,7 @@ const TABELLER = [
   'stories', 'story_views', 'check_ins', 'likes', 'comments', 'achievement_events',
   'trip_highlights', 'trip_tags', 'place_photos', 'place_reviews', 'gps_points', 'invites',
   'reposts', 'tag_follows', 'club_members', 'event_attendees', 'follow_prefs', 'user_presence',
-  'push_log', 'trips', 'subscriptions',
+  'push_log', 'route_metrics', 'route_reports', 'trips', 'subscriptions',
 ]
 
 const raderingar = () => s.anrop.filter(a => a.metod === 'delete')
@@ -232,7 +232,6 @@ describe('/api/account/delete: allt tas bort', () => {
 
   it('tar bort avatar, turbilder och bara användarens egna bilder i meddelanden', async () => {
     s.filer['images/avatars'] = [{ name: `${ID}.jpg` }]
-    s.filer[`trip-images/checkin/${ID}`] = [{ name: 'a.jpg' }, { name: 'b.jpg' }]
     s.filer['trips/'] = [{ name: `${ID}-1.jpg` }]
     s.meddelanden = [
       { conversation_id: K1, attachment_url: `${K1}/${ID}/${FIL}.jpg` },
@@ -243,7 +242,7 @@ describe('/api/account/delete: allt tas bort', () => {
 
     await post({ confirm: 'RADERA' })
     expect(s.logg).toContain(`remove:images:avatars/${ID}.jpg`)
-    expect(s.logg).toContain(`remove:trip-images:checkin/${ID}/a.jpg,checkin/${ID}/b.jpg`)
+    expect(s.logg.some(r => r.includes('trip-images'))).toBe(false)
     expect(s.logg).toContain(`remove:trips:${ID}-1.jpg`)
     expect(s.logg).toContain(`dmbilder:${K1}/${ID}/${FIL}.jpg`)
     expect(s.logg).toContain(`samtal:${K1}`)

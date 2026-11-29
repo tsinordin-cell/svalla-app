@@ -454,7 +454,7 @@ export default async function IslandPage({ params }: Props) {
  <div style={{ fontSize: 13, fontWeight: 600, color: '#fff', lineHeight: 1.4 }}>{f.value}</div>
 						{prov && (
 							<div style={{ marginTop: 6, fontSize: 10, fontWeight: 500, letterSpacing: 0.2, display: 'inline-flex', alignItems: 'center', gap: 4, color: prov === 'matt' ? 'rgba(190,236,208,0.82)' : 'rgba(255,255,255,0.62)' }}>
-								<span aria-hidden="true">{prov === 'matt' ? '✓' : '≈'}</span>
+								{prov === 'matt' ? <Icon name="check" size={11} stroke={2.4} /> : <span aria-hidden="true">≈</span>}
 								<span>{prov === 'matt' ? 'Källbelagd' : 'Vår bedömning'}</span>
 							</div>
 						)}

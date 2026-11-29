@@ -28,7 +28,8 @@ import FeedbackWidget from '@/components/FeedbackWidget'
 import ForstaBesok from '@/components/ForstaBesok'
 import GuideKontroll from '@/components/GuideKontroll'
 import AppLankLyssnare from '@/components/AppLankLyssnare'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+// Speed Insights laddas först efter samtycke till analys (kort b03754f5, 2026-11-29).
+import SpeedInsightsSamtycke from '@/components/SpeedInsightsSamtycke'
 // Note: Leaflet CSS is imported dynamically in client components that need it, not here
 
 export const metadata: Metadata = {
@@ -200,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ForstaBesok />
             <GuideKontroll />
             <AppLankLyssnare />
-            <SpeedInsights />
+            <SpeedInsightsSamtycke />
           </ThemeProvider>
         </PostHogProvider>
       </body>

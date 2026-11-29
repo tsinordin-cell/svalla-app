@@ -97,7 +97,7 @@ export default async function RaderaKontoPage() {
         <section style={kort}>
           <h2 style={kortRubrik}>Det här blir kvar, utan ditt namn</h2>
           <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--txt2)' }}>
-            Dina forumtrådar och svar visas som &ldquo;[Borttaget av användare]&rdquo;, så att andras diskussioner hänger ihop. Ditt namn kopplas inte till dem.
+            Dina forumtrådar och svar visas som &ldquo;[Borttaget av användare]&rdquo;, så att andras diskussioner hänger ihop. Ditt namn kopplas inte till dem. Anonym besöksstatistik och feedback du har skickat sparas också, utan koppling till ditt konto.
           </p>
         </section>
 
