@@ -2578,6 +2578,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "vad": "19A STOCKHOLM – DALARÖ – ORNÖ (ÖSTRA SIDAN) – UTÖ; bryggorna Ornöboda (Ornö), Söderviken (Ornö) och Ornö Kyrka",
       "last": "2026-09-27",
       "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w20.pdf",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 20A DALARÖ – ORNÖ (VÄSTRA SIDAN); bryggor Hässelmara (Ornö), Björkösund (Ornö); Lättinge finns inte i tabellen",
+      "last": "2026-11-29",
+      "myndighet": false
     }
   ],
   "landsort": [
@@ -2733,6 +2740,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026; ANKARUDDEN – LANDSORT; Ankarudden …; Landsort …",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w29.pdf",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 29A ANKARUDDEN – LANDSORT; … Ankarudden, … Landsort; alla turer 40 min",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -3359,6 +3373,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget",
       "vad": "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ; … (från Nynäshamn); Nåttarö … (gäller 2 april–18 juni och 17 augusti–12 december 2026)",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w22.pdf",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; ONSDAG FREDAG LÖRDAG SÖNDAG; H Går under isfri period.; I Går under isperiod.; … Nynäshamn, … Nåttarö; b: minst 1 timme innan avgång från aktuell brygga, dock senast …",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -6801,7 +6822,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/sl/v727.pdf",
       "org": "SL (tryckt tidtabell)",
       "vad": "Tumba station …, Skanssundet …, Giltig 14 december 2025–18 juni 2026 samt 17 augusti–12 december 2026",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6873,7 +6894,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/sl/v849.pdf",
       "org": "SL (tryckt tidtabell)",
       "vad": "Ösmo centrum–Muskö, Giltig 14 december 2025–18 juni 2026 samt 17 augusti–12 december 2026 (buss året runt; lördag Ösmo centrum … → Hyttan …)",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
