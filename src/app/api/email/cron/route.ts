@@ -21,6 +21,7 @@ import { sendEmail } from '@/lib/email'
 import { korAvstangdaFloden } from './floden'
 import { hamtaEngagemang } from './engagemang'
 import { stadaTurbilder, type Stadresultat } from '@/lib/turbildStadning'
+import { openMeteoUrl } from '@/lib/openMeteo'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -369,10 +370,9 @@ async function handle(req: Request) {
     try {
       // Centralpunkt i Stockholms skärgård (Värmdö/Sandhamn-hållet)
       const forecastUrl =
-        'https://api.open-meteo.com/v1/forecast' +
-        '?latitude=59.35&longitude=18.9' +
+        openMeteoUrl('forecast', 'latitude=59.35&longitude=18.9' +
         '&daily=temperature_2m_max,precipitation_probability_max,wind_speed_10m_max' +
-        '&wind_speed_unit=ms&timezone=Europe%2FStockholm&forecast_days=7'
+        '&wind_speed_unit=ms&timezone=Europe%2FStockholm&forecast_days=7')
 
       const res = await fetch(forecastUrl, { signal: AbortSignal.timeout(10_000) })
       if (res.ok) {

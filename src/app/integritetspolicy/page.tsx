@@ -29,7 +29,7 @@ export default function IntegritetspolicyPage() {
       }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <h1 style={{ fontSize: 28, fontWeight: 700, color: '#fff', margin: '0 0 6px' }}>Integritetspolicy</h1>
-          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-11-27</p>
+          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-11-29</p>
         </div>
       </div>
 
@@ -65,8 +65,8 @@ export default function IntegritetspolicyPage() {
             <li><strong>Stripe</strong> tar emot betalningen hos Stripe i USA. Överföringen stöds av EU-US Data Privacy Framework och EU:s standardavtalsklausuler, enligt <a href="https://stripe.com/legal/dta" target="_blank" rel="noopener noreferrer" style={lank}>Stripes överföringsvillkor</a>.</li>
             <li><strong>Google</strong> lämnar vissa platsbilder. Vi skickar inte ditt konto dit. En länk till Google Maps öppnas först när du klickar.</li>
             <li><strong>Anthropic</strong> skriver turberättelsen och Thorkels svar, på servrar i USA. Enligt deras integritetspolicy används standardavtalsklausuler, eller ett beslut om adekvat skyddsnivå, när uppgifter lämnar EU. <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" style={lank}>Anthropics integritetspolicy</a>.</li>
-            <li><strong>Open-Meteo</strong>, i Schweiz, lämnar vädret. Webbläsaren skickar öns koordinater, så de ser din IP-adress och de koordinaterna. Det är öns läge, inte din position. Enligt <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer" style={lank}>leverantörens villkor</a>.</li>
-            <li><strong>OpenStreetMap, OpenSeaMap och Wikimedia.</strong> När kartan eller en öbild visas hämtar webbläsaren den därifrån. De ser din IP-adress och vilken bild det är. Kartan på svalla.se/upptack kontaktar OpenFreeMap, OpenStreetMap, OpenSeaMap, Open-Meteo och Nominatim, OpenStreetMaps platssök, redan när sidan öppnas, så de ser din IP-adress.</li>
+            <li><strong>Open-Meteo</strong>, i Schweiz, lämnar vädret. Vår server hämtar vädret och skickar bara koordinater, så Open-Meteo ser inte din IP-adress. Oftast är det en ös eller kartans läge. I flödet är det din position, avrundad till ungefär 100 meter, om du har gett webbläsaren lov att visa den. Enligt <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer" style={lank}>leverantörens villkor</a>.</li>
+            <li><strong>OpenFreeMap, OpenStreetMap, OpenSeaMap och Wikimedia.</strong> När kartan eller en öbild visas hämtar webbläsaren den därifrån. De ser din IP-adress och vilken bild det är. Kartan på svalla.se/upptack kontaktar OpenFreeMap, OpenStreetMap, OpenSeaMap och Nominatim, OpenStreetMaps platssök, redan när sidan öppnas, så de ser din IP-adress.</li>
             <li><strong>Upstash</strong> kan spara en kortlivad räknare, som kan innehålla din IP-adress eller ditt konto, i datacenter i olika länder. Bolaget finns i USA. Överföringen stöds av EU-US Data Privacy Framework eller standardavtalsklausuler, enligt <a href="https://upstash.com/trust/privacy" target="_blank" rel="noopener noreferrer" style={lank}>Upstashs integritetspolicy</a>.</li>
           </ul>
 

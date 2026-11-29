@@ -1,3 +1,4 @@
+import { openMeteoUrl } from '@/lib/openMeteo'
 /**
  * routeForecast.ts — vindprognos för en planerad rutt.
  *
@@ -81,7 +82,7 @@ type OpenMeteoResponse = {
  */
 async function fetchPointForecast(lat: number, lng: number): Promise<WindForecast | null> {
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=ms&forecast_days=2`
+    const url = openMeteoUrl('forecast', `latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=ms&forecast_days=2`)
     const res = await fetch(url, { next: { revalidate: 1800 } })  // cache 30 min
     if (!res.ok) return null
     const data = await res.json() as OpenMeteoResponse

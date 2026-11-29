@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { baseTile, SEAMARK_TILE } from '@/lib/map-tiles'
+import { SEAMARK_TILE } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 
 type Place = {
   id: string
@@ -53,9 +54,9 @@ export default function KoordinatKarta({ places }: { places: Place[] }) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       delete (L.Icon.Default.prototype as any)._getIconUrl
       L.Icon.Default.mergeOptions({
-        iconUrl:       'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-        iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-        shadowUrl:     'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+        iconUrl:       '/leaflet/marker-icon.png',
+        iconRetinaUrl: '/leaflet/marker-icon-2x.png',
+        shadowUrl:     '/leaflet/marker-shadow.png',
       })
 
       const map = L.map(mapRef.current!, {
@@ -66,8 +67,7 @@ export default function KoordinatKarta({ places }: { places: Place[] }) {
         zoomControl: true,
       })
 
-      const { url: tileUrl, attr: tileAttr } = baseTile()
-      L.tileLayer(tileUrl, { attribution: tileAttr, maxZoom: 19 }).addTo(map)
+      laggTillBaskarta(L, map)
 
       // Sjökort-overlay (OpenSeaMap)
       L.tileLayer(SEAMARK_TILE, { maxZoom: 18, opacity: 0.85, crossOrigin: '' }).addTo(map)
