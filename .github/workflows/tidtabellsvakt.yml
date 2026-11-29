@@ -57,6 +57,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Kontrollera nycklarna (skriver aldrig ut dem)
+        env:
+          TRAFIKLAB_KEY: ${{ secrets.TRAFIKLAB_KEY }}
+          TRAFIKLAB_REALTIME_KEY: ${{ secrets.TRAFIKLAB_REALTIME_KEY }}
+        run: |
+          for namn in TRAFIKLAB_KEY TRAFIKLAB_REALTIME_KEY; do
+            v="${!namn}"
+            if [ -z "$v" ]; then echo "$namn: saknas"; continue; fi
+            if [[ "$v" =~ [[:space:]] ]]; then echo "$namn: innehåller mellanslag eller radbrytning"; fi
+            echo "$namn: ${#v} tecken"
+            s=$(curl -sS -o /dev/null -r 0-99 -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs-sweden/sweden.zip?key=${v}")
+            r=$(curl -sS -o /dev/null -r 0-99 -w '%{http_code}' "https://opendata.samtrafiken.se/gtfs-rt-sweden/sl/ServiceAlertsSweden.pb?key=${v}")
+            echo "$namn: statisk Sweden 3 HTTP $s, realtid Sweden 3 HTTP $r"
+          done
       - name: Hämta GTFS Sweden 3
         env:
           TRAFIKLAB_KEY: ${{ secrets.TRAFIKLAB_KEY }}
