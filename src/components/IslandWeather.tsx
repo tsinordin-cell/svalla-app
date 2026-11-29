@@ -56,7 +56,8 @@ export default function IslandWeather({ lat, lng }: { lat: number; lng: number; 
  const [error, setError] = useState(false)
 
  useEffect(() => {
- const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,wind_speed_10m,weather_code,is_day&wind_speed_unit=ms&timezone=Europe/Stockholm`
+ // Via /api/vader, så att Open-Meteos nyckel stannar på servern.
+ const url = `/api/vader?latitude=${lat}&longitude=${lng}`
 
  fetch(url, { signal: AbortSignal.timeout(6000) })
  .then(r => r.json())
