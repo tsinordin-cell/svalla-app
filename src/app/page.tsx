@@ -16,11 +16,14 @@
  * 2026-11-21: fotomappen hämtas inte längre. Korten som använde den togs bort
  * 2026-11-20, och Google Places svarar fortfarande 403/429. Kvar är känslorutornas
  * Commons-foton, som miniatyrer via commonsTumme (originalfilerna svarar 429).
+ *
+ * 2026-11-29: miniatyrerna går via Svallas egen bildoptimering (commonsViaSvalla), så att
+ * Wikimedia inte ser besökaren eller sätter kakor före valet i kakbannern (kort f53e5aa0).
  */
 import type { Metadata } from 'next'
 import { OBILDER } from '@/app/o/obilder.generated'
 import LandingPageClient from './LandingPageClient'
-import { commonsTumme } from '@/lib/commonsTumme'
+import { commonsViaSvalla } from '@/lib/commonsTumme'
 import { ANTAL_OAR, ALL_ISLANDS } from '@/app/o/island-data'
 import { OAR_CATEGORIES, islandsForCategory } from '@/app/oar/oar-categories'
 import type { StartKansla } from '@/components/StartDelar'
@@ -60,7 +63,7 @@ export default async function Page() {
       ?? oar.find(x => OBILDER[x.slug] && !anvanda.has(x.slug)) ?? oar.find(x => OBILDER[x.slug])
     if (o) anvanda.add(o.slug)
     const b = o ? OBILDER[o.slug] : undefined
-    return [{ href: `/oar/${slug}`, kansla, rubrik: kat.kort, antal: oar.length, bild: b ? { url: commonsTumme(b.url, 960), fotograf: b.fotograf, licens: b.licens } : null }]
+    return [{ href: `/oar/${slug}`, kansla, rubrik: kat.kort, antal: oar.length, bild: b ? { url: commonsViaSvalla(b.url, 960), fotograf: b.fotograf, licens: b.licens } : null }]
   })
   const antalKrogar = ALL_ISLANDS.reduce((n, o) => n + (o.restaurants?.length ?? 0), 0)
 

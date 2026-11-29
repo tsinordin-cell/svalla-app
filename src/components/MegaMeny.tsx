@@ -19,6 +19,7 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import SvallaLogo from '@/components/SvallaLogo'
 import { createClient } from '@/lib/supabase'
+import { commonsViaSvalla } from '@/lib/commonsTumme'
 
 type Zon = 'ost' | 'vast' | 'syd' | 'norr' | 'sjo'
 type Lank = { text: string; href: string; zon?: Zon }
@@ -376,8 +377,9 @@ function UtvaltKort({ u, onKlick }: { u: Utvalt; onKlick: () => void }) {
       <Link href={u.href} onClick={onKlick} className="mm-utvalt-lank">
         {u.bild && (
           <span className="mm-utvalt-bild">
+            {/* Via Svallas bildoptimering, så att Wikimedia inte ser besökaren före kakvalet (kort f53e5aa0). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={u.bild.url} alt={u.bild.plats} loading="lazy" decoding="async" />
+            <img src={commonsViaSvalla(u.bild.url, 960)} alt={u.bild.plats} loading="lazy" decoding="async" />
           </span>
         )}
         {u.thorkel && (
