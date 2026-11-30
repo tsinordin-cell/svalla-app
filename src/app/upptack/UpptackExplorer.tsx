@@ -26,6 +26,8 @@ import { SEAMARK_TILE } from '@/lib/map-tiles'
 import { kartytaFor } from '@/lib/kartvy'
 import { tagPlatssvar } from './platsdata'
 import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema } from './maplibre'
+import { bevakaKartfel, giltigtCentrum, kartanSitterKvar, webglFinns } from '@/lib/kartskydd'
+import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import type { Map as MLMap, Marker as MLMarker, Popup as MLPopup } from 'maplibre-gl'
 import Icon from '@/components/Icon'
 import { WeatherPill } from '@/components/MapCornerPills'
@@ -338,6 +340,7 @@ export default function UpptackExplorer() {
   // Refs
   const mapDivRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MLMap | null>(null)
+  const [utanWebgl, setUtanWebgl] = useState(false)
   // Klustringen räknas med supercluster i Leaflet-skala (samma radier som förut).
   const klusterRef = useRef<Supercluster<{ id: string }> | null>(null)
   // Synliga platser efter filter, i den ordning de lades in i klustret.
@@ -492,9 +495,13 @@ export default function UpptackExplorer() {
     const map = mapRef.current
     if (selectedRegion !== 'all') {
       const regionConfig = REGION_CONFIG[selectedRegion]
-      map.flyTo({ center: [regionConfig.center[1], regionConfig.center[0]], zoom: tillMaplibreZoom(regionConfig.zoom), duration: 800 })
-    } else {
-      // "Alla" — flyg tillbaka till initial view
+      const lat = regionConfig.center[0]
+      const lng = regionConfig.center[1]
+      if (kartanSitterKvar(map) && giltigtCentrum(lng, lat)) {
+        map.flyTo({ center: [lng, lat], zoom: tillMaplibreZoom(regionConfig.zoom), duration: 800 })
+      }
+    } else if (kartanSitterKvar(map) && giltigtCentrum(INITIAL_CENTER[1], INITIAL_CENTER[0])) {
+      // "Alla": flyg tillbaka till initial view
       map.flyTo({ center: [INITIAL_CENTER[1], INITIAL_CENTER[0]], zoom: tillMaplibreZoom(INITIAL_ZOOM), duration: 800 })
     }
   }, [selectedRegion])
@@ -514,22 +521,49 @@ export default function UpptackExplorer() {
       const yta = kartytaFor(startVy.center, startVy.zoom, r.width, r.height)
       if (yta) setBounds(prev => prev ?? yta)
     }
+    // Ingen WebGL: rita ingen karta. new Map kastar annars ett ohanterat fel.
+    if (!webglFinns()) {
+      setUtanWebgl(true)
+      return
+    }
     ;(async () => {
+      let skapad: MLMap | null = null
+      try {
       const maplibregl = await hamtaMaplibre()
       if (cancelled || !mapDivRef.current) return
 
       // Hann besökaren välja en annan region medan kartan laddades? Då sätts vyn här.
       const vy = vyFor(selectedRegionRef.current)
-      const map = new maplibregl.Map({
-        container: mapDivRef.current,
-        style: aktuellKartstil(),
-        center: [vy.center[1], vy.center[0]],
-        zoom: tillMaplibreZoom(vy.zoom),
-        maxZoom: tillMaplibreZoom(18),
-        attributionControl: false,
-        dragRotate: false,
-        pitchWithRotate: false,
-        locale: { 'NavigationControl.ZoomIn': 'Zooma in', 'NavigationControl.ZoomOut': 'Zooma ut' },
+      const centerLng = vy.center[1]
+      const centerLat = vy.center[0]
+      if (!giltigtCentrum(centerLng, centerLat)) {
+        setUtanWebgl(true)
+        return
+      }
+      let map: MLMap
+      try {
+        map = new maplibregl.Map({
+          container: mapDivRef.current,
+          style: aktuellKartstil(),
+          center: [centerLng, centerLat],
+          zoom: tillMaplibreZoom(vy.zoom),
+          maxZoom: tillMaplibreZoom(18),
+          attributionControl: false,
+          dragRotate: false,
+          pitchWithRotate: false,
+          locale: { 'NavigationControl.ZoomIn': 'Zooma in', 'NavigationControl.ZoomOut': 'Zooma ut' },
+        })
+      } catch {
+        if (!cancelled) setUtanWebgl(true)
+        return
+      }
+      skapad = map
+      bevakaKartfel(map, () => {
+        if (cancelled) return
+        try { map.remove() } catch { /* redan borta */ }
+        if (mapRef.current === map) mapRef.current = null
+        setKartaKlar(false)
+        setUtanWebgl(true)
       })
       map.touchZoomRotate.disableRotation()
       map.keyboard.disableRotation()
@@ -537,7 +571,7 @@ export default function UpptackExplorer() {
       foljTema(map)
       // 'style.load' körs också efter temabyte (ny kartstil), då läggs lagren om.
       map.on('style.load', () => {
-        if (map.getSource('sjomarken')) return
+        if (!kartanSitterKvar(map) || map.getSource('sjomarken')) return
         // Sjömärken från mellannivå: på översikten tog de fokus från nålarna.
         map.addSource('sjomarken', { type: 'raster', tiles: [SEAMARK_TILE], tileSize: 256, maxzoom: 18 })
         map.addLayer({ id: 'sjomarken', type: 'raster', source: 'sjomarken', minzoom: 10, paint: { 'raster-opacity': 0.6 } })
@@ -572,8 +606,17 @@ export default function UpptackExplorer() {
       // Containern kan sakna storlek vid montering (mobilens lista visas först).
       const retries = [50, 200, 500, 1000]
       retries.forEach(ms => {
-        setTimeout(() => { mapRef.current?.resize() }, ms)
+        setTimeout(() => {
+          const karta = mapRef.current
+          if (!kartanSitterKvar(karta)) return
+          try { karta.resize() } catch { /* kartan borta */ }
+        }, ms)
       })
+      } catch {
+        try { skapad?.remove() } catch { /* redan borta */ }
+        if (mapRef.current === skapad) mapRef.current = null
+        if (!cancelled) setUtanWebgl(true)
+      }
     })()
     const markersMap = markersRef.current
     return () => {
@@ -600,6 +643,7 @@ export default function UpptackExplorer() {
     const kvar = new Set<string>()
     for (const d of delar) {
       const [lng, lat] = d.geometry.coordinates as [number, number]
+      if (!giltigtCentrum(lng, lat)) continue
       const props = d.properties as { cluster?: boolean; cluster_id?: number; point_count?: number; id?: string }
       if (props.cluster && props.cluster_id !== undefined) {
         const nyckel = `k${props.cluster_id}-${z}`
@@ -615,6 +659,7 @@ export default function UpptackExplorer() {
         el.addEventListener('click', (e) => {
           e.stopPropagation()
           const zIn = index.getClusterExpansionZoom(klusterId)
+          if (!kartanSitterKvar(map) || !giltigtCentrum(lng, lat)) return
           map.easeTo({ center: [lng, lat], zoom: tillMaplibreZoom(Math.min(zIn, 13)), duration: 500 })
         })
         const marker = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map)
@@ -686,7 +731,7 @@ export default function UpptackExplorer() {
       extent: 256,
       maxZoom: 12,
     })
-    index.load(visiblePois.map(p => ({
+    index.load(visiblePois.filter(p => giltigtCentrum(p.longitude, p.latitude)).map(p => ({
       type: 'Feature' as const,
       properties: { id: p.id },
       geometry: { type: 'Point' as const, coordinates: [p.longitude, p.latitude] },
@@ -721,9 +766,9 @@ export default function UpptackExplorer() {
     if (!kartaKlar) return
     const id = setTimeout(async () => {
       const map = mapRef.current
-      if (!map) return
+      if (!kartanSitterKvar(map)) return
       // Samma träffar som listan och pinnarna (sokTraffar), inom valda kategorier.
-      const traffar = pois.filter(p => sokTraffar.has(p) && (isAllMode || iValdaKat(p, activeCats)))
+      const traffar = pois.filter(p => sokTraffar.has(p) && (isAllMode || iValdaKat(p, activeCats)) && giltigtCentrum(p.longitude, p.latitude))
       if (traffar.length === 0) return
       // Mobil: listan ligger ovanpå kartans nedre del. Helskärmslistan döljer
       // kartan, så där zoomar vi inte (det görs när listan fälls ned igen).
@@ -754,6 +799,7 @@ export default function UpptackExplorer() {
       const maplibregl = await hamtaMaplibre()
       const ram = new maplibregl.LngLatBounds()
       for (const p of traffar) ram.extend([p.longitude, p.latitude])
+      if (!kartanSitterKvar(map)) return
       autoFlyttRef.current = true
       map.fitBounds(ram, { padding: { top: 48, left: 48, right: 48, bottom: 48 + tacktNere }, maxZoom: tillMaplibreZoom(13), duration: 600 })
       // Om kartan redan stod rätt kommer ingen moveend; släpp flaggan ändå.
@@ -787,7 +833,12 @@ export default function UpptackExplorer() {
     setMobileTab(tab)
     if (tab === 'map') {
       // Vänta en tick så DOM hunnit uppdateras
-      setTimeout(() => { mapRef.current?.resize() }, 50)
+      setTimeout(() => {
+        const karta = mapRef.current
+        if (kartanSitterKvar(karta)) {
+          try { karta.resize() } catch { /* kartan borta */ }
+        }
+      }, 50)
     }
   }, [])
 
@@ -796,7 +847,7 @@ export default function UpptackExplorer() {
     if (typeof navigator === 'undefined' || !navigator.geolocation) return
     if (gpsState === 'denied') return
     const map = mapRef.current
-    if (!map) return
+    if (!kartanSitterKvar(map)) return
 
     setGpsState('loading')
     const maplibregl = await hamtaMaplibre()
@@ -804,6 +855,10 @@ export default function UpptackExplorer() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const { latitude: lat, longitude: lng, accuracy } = pos.coords
+        if (!kartanSitterKvar(map) || !giltigtCentrum(lng, lat)) {
+          setGpsState('idle')
+          return
+        }
         gpsMarkerRef.current?.remove()
         const kalla = map.getSource('gps-noggrannhet') as { setData?: (d: unknown) => void } | undefined
         gpsDataRef.current = {
@@ -838,15 +893,20 @@ export default function UpptackExplorer() {
         window.localStorage.setItem('upx-list-collapsed', next ? '1' : '0')
       }
       // Vänta tills CSS-transition börjat så kartan räknar om containern
-      setTimeout(() => { mapRef.current?.resize() }, 280) // matchar grid-transition-duration
+      setTimeout(() => {
+        const karta = mapRef.current
+        if (kartanSitterKvar(karta)) {
+          try { karta.resize() } catch { /* kartan borta */ }
+        }
+      }, 280) // matchar grid-transition-duration
       return next
     })
   }, [])
 
   // ── Klick på listrad → fly till plats ──────────────────────────────────
   const flyTo = useCallback(async (poi: Poi) => {
-    if (!mapRef.current) return
     const map = mapRef.current
+    if (!kartanSitterKvar(map) || !giltigtCentrum(poi.longitude, poi.latitude)) return
     map.flyTo({ center: [poi.longitude, poi.latitude], zoom: tillMaplibreZoom(15), duration: 800 })
     setHoveredId(poi.id)
     // Öppna popup efter flygturen, när nålen ritats ur sitt kluster
@@ -1110,6 +1170,11 @@ export default function UpptackExplorer() {
         {/* Karta */}
         <div className={`upx-map-wrap ${mobileTab === 'map' ? 'mob-show' : 'mob-hide'}`}>
           <div ref={mapDivRef} className="upx-map" />
+          {utanWebgl && (
+            <div className="upx-map-reserv">
+              <KartaUtanWebGL />
+            </div>
+          )}
           <a
             className="upx-attr"
             href="https://www.openstreetmap.org/copyright"
@@ -1561,6 +1626,7 @@ export default function UpptackExplorer() {
           height: 100%;
           background: #b8d4dc;
         }
+        .upx-map-reserv { position: absolute; inset: 0; z-index: 3; }
         /* OSM-attribution. Liten rad i nederkanten, som på en vanlig karta.
            På dator sitter den till vänster om "Tipsa oss" och under vädret.
            Ingen kapsel och ingen skugga. */

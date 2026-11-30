@@ -59,7 +59,7 @@ export function foljTema(map: import('maplibre-gl').Map): void {
     const ny = aktuellKartstil()
     if (ny === nu) return
     nu = ny
-    map.setStyle(ny, { diff: false })
+    try { map.setStyle(ny, { diff: false }) } catch { /* kartan borta */ }
   })
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   map.once('remove', () => obs.disconnect())
