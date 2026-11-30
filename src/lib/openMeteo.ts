@@ -2,8 +2,9 @@
 //
 // 2026-11-29: Svalla är kommersiellt, och Open-Meteos gratisplan är bara för
 // icke-kommersiellt bruk (open-meteo.com/en/pricing, läst 2026-11-29). Tom
-// valde planen Professional, eftersom den har både historik (vädret på
-// loggade turer) och våghöjd.
+// valde planen Standard (2026-11-29). Den saknar historik-API:et, så vädret
+// på loggade turer hämtas från prognos-API:et, högst 92 dagar bakåt (se
+// src/lib/weather.ts). Adressen för historik nedan används inte längre.
 //
 // Så länge OPEN_METEO_API_KEY saknas används gratisadresserna, precis som
 // förut. När nyckeln finns i Vercel går alla anrop till kundadresserna med

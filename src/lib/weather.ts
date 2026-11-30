@@ -1,14 +1,28 @@
 import { openMeteoUrl } from '@/lib/openMeteo'
 /**
- * Historisk väder-data från Open-Meteo Archive (ERA5).
+ * Väder för en loggad tur, från Open-Meteo.
  *
  * Används av tur-sidan för att visa vind/våg-förhållanden som rådde
- * vid turens tidpunkt. Ingen API-nyckel krävs, Open-Meteo är gratis
- * för icke-kommersiell och måttlig kommersiell användning.
+ * vid turens tidpunkt.
  *
- * Arkivet går tillbaka till 1940 för vind (ERA5 reanalysis).
- * Vågor finns bara via Marine API de senaste ~92 dagarna.
+ * 2026-11-29: Tom valde Open-Meteos plan Standard, som saknar historik-API:et
+ * (open-meteo.com/en/pricing, läst 2026-11-29: Historical Weather är inte med
+ * i Standard). Vinden hämtas därför från prognos-API:et, som också ger de
+ * senaste dagarna bakåt (past_days högst 92 enligt open-meteo.com/en/docs).
+ * Turer som startade för mer än 92 dagar sedan får inget väder.
+ * Vågor kommer som förut från Marine API, samma 92-dagarsgräns.
  */
+
+/** Hur långt bakåt prognos- och våg-API:et har data, i dagar. */
+export const VADER_DAGAR_BAKAT = 92
+
+/** Sant om turen startade så nyligen att Open-Meteo har väder för den. */
+export function harVaderData(startAt: string, nuMs: number = Date.now()): boolean {
+  const t = new Date(startAt).getTime()
+  if (!Number.isFinite(t)) return false
+  // Marginal på ett dygn, så att första dagen i fönstret inte faller utanför.
+  return t > nuMs - (VADER_DAGAR_BAKAT - 1) * 24 * 3600 * 1000
+}
 
 export type HourlyWind = {
   /** ISO-timestamp i UTC */
@@ -33,10 +47,10 @@ export type TripWeather = {
   /** Per-timme-data mellan start och end — används av kartan för att rita vind-pilar. */
   hourly: HourlyWind[]
   /** Indikerar datakälla — för debug och UI-fallbacks */
-  source: 'archive' | 'archive+marine' | 'marine' | 'empty'
+  source: 'forecast' | 'forecast+marine' | 'marine' | 'empty'
 }
 
-// Shape av Open-Meteos hourly-block i archive-svaret. Intern, exporteras inte.
+// Shape av Open-Meteos hourly-block i prognos-svaret. Intern, exporteras inte.
 type OpenMeteoHourlyResponse = {
   time: string[]
   wind_speed_10m: (number | null)[]
@@ -105,11 +119,16 @@ export async function getTripWeather(
     return { wind: null, wave: null, hourly: [], source: 'empty' }
   }
 
+  // Äldre turer: prognos- och våg-API:et har inga data så långt bakåt.
+  if (!harVaderData(startAt)) {
+    return { wind: null, wave: null, hourly: [], source: 'empty' }
+  }
+
   const effectiveEnd = endAt ?? startAt
   const startDate = isoDate(startAt)
   const endDate = isoDate(effectiveEnd)
 
-  // ── Vind (ERA5 archive, finns för alla datum sedan 1940) ───────────────
+  // ── Vind (prognos-API:et, de senaste 92 dagarna) ───────────────────────
   let windResult: TripWeather['wind'] = null
   let hourlyWind: HourlyWind[] = []
   try {
@@ -122,7 +141,7 @@ export async function getTripWeather(
     url.set('wind_speed_unit', 'ms')
     url.set('timezone', 'UTC')
 
-    const res = await fetch(openMeteoUrl('archive', url), { next: { revalidate: 24 * 3600 } })
+    const res = await fetch(openMeteoUrl('forecast', url), { next: { revalidate: 24 * 3600 } })
     if (res.ok) {
       const data = (await res.json()) as { hourly?: OpenMeteoHourlyResponse }
       const h = data.hourly
@@ -164,38 +183,34 @@ export async function getTripWeather(
     // Tyst degradering — väder är garnering, inte kritiskt
   }
 
-  // ── Vågor (Marine API, bara senaste ~92 dagar) ─────────────────────────
+  // ── Vågor (Marine API, samma 92 dagar) ─────────────────────────────────
   let waveResult: TripWeather['wave'] = null
-  const ninetyDaysAgoMs = Date.now() - 90 * 24 * 3600 * 1000
-  const tripStartMs = new Date(startAt).getTime()
-  if (tripStartMs > ninetyDaysAgoMs) {
-    try {
-      const url = new URLSearchParams()
-      url.set('latitude', lat.toFixed(4))
-      url.set('longitude', lng.toFixed(4))
-      url.set('start_date', startDate)
-      url.set('end_date', endDate)
-      url.set('hourly', 'wave_height')
-      url.set('timezone', 'UTC')
+  try {
+    const url = new URLSearchParams()
+    url.set('latitude', lat.toFixed(4))
+    url.set('longitude', lng.toFixed(4))
+    url.set('start_date', startDate)
+    url.set('end_date', endDate)
+    url.set('hourly', 'wave_height')
+    url.set('timezone', 'UTC')
 
-      const res = await fetch(openMeteoUrl('marine', url), { next: { revalidate: 24 * 3600 } })
-      if (res.ok) {
-        const data = (await res.json()) as { hourly?: MarineHourly }
-        const h = data.hourly
-        if (h?.time && h.time.length > 0) {
-          const idx = filterByRange(h.time, startAt, effectiveEnd)
-          const use = idx.length > 0 ? idx : [Math.floor(h.time.length / 2)]
-          const heights = use.map(i => h.wave_height[i])
-          const heightM = avg(heights)
-          if (heightM != null) waveResult = { heightM }
-        }
+    const res = await fetch(openMeteoUrl('marine', url), { next: { revalidate: 24 * 3600 } })
+    if (res.ok) {
+      const data = (await res.json()) as { hourly?: MarineHourly }
+      const h = data.hourly
+      if (h?.time && h.time.length > 0) {
+        const idx = filterByRange(h.time, startAt, effectiveEnd)
+        const use = idx.length > 0 ? idx : [Math.floor(h.time.length / 2)]
+        const heights = use.map(i => h.wave_height[i])
+        const heightM = avg(heights)
+        if (heightM != null) waveResult = { heightM }
       }
-    } catch { /* tyst */ }
-  }
+    }
+  } catch { /* tyst */ }
 
   const source: TripWeather['source'] =
-    windResult && waveResult ? 'archive+marine'
-    : windResult ? 'archive'
+    windResult && waveResult ? 'forecast+marine'
+    : windResult ? 'forecast'
     : waveResult ? 'marine'
     : 'empty'
 
