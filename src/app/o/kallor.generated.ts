@@ -4275,14 +4275,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://fejanoutdoor.se/",
       "org": "fejanoutdoor.se",
       "vad": "Hos oss kan du hyra stabila singel- och dubbelkajaker, Utrustning, paddelteknik och tips på rutter ingår",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
       "url": "https://fejanoutdoor.se/om-fejan-outdoor/oppettider/",
       "org": "fejanoutdoor.se",
       "vad": "Öppettider burgarbaren, 25 juni – 16 augusti",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -8041,6 +8041,41 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
   ],
   "gotland": [
     {
+      "url": "https://gotland.se/trafik-gator-och-parker/hamnar/hamnar-for-fritidsbat",
+      "org": "gotland.se",
+      "vad": "Här finns det fem gästbåtsplatser.",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://gotland.se/rg/almedalsveckan/det-har-ar-almedalsveckan/almedalsveckan-in-english",
+      "org": "gotland.se",
+      "vad": "In 2027, Almedalsveckan will be held in Visby from June 28 to July 2.",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-pa-gotland/ljugarn.html",
+      "org": "havochvatten.se",
+      "vad": "Badstranden är ca 1 km lång, relativt långgrund med sanddynor",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/gotland/besoksmal/naturreservat/digerhuvud.html",
+      "org": "Länsstyrelsen Gotland",
+      "vad": "bildades i ett tropiskt hav för cirka 430 miljoner år sedan",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/gotland/samhalle/kulturmiljo/kyrkliga-kulturminnen.html",
+      "org": "Länsstyrelsen Gotland",
+      "vad": "I Gotlands län finns 99 kyrkomiljöer varav 92 är medeltida kyrkor.",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
       "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Gotland",
       "org": "minkarta.lantmateriet.se",
       "vad": "Lantmäteriet Min Karta, sökning \"Gotland\" → Gotland | Gotland | Natur- och terrängnamn (mittpunkt av tre), SWEREF 99 TM omräknat till WGS 84",
@@ -8191,7 +8226,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.krakas.se/",
       "org": "krakas.se",
       "vad": "Vi har öppet till den 20 september 2026; Hos oss serveras samtliga gäster en avsmakningsmeny; Hos oss på Krakas finns fem dubbelrum avsedda för restaurangens gäster",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.medeltidsveckan.se/",
+      "org": "medeltidsveckan.se",
+      "vad": "under vecka 32 på Gotland",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -8199,6 +8241,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "strawberryhotels.com",
       "vad": "conveniently situated within Visby's medieval city wall; The 212 hotel rooms; Pool entrance is not included in the room rate; Friheten Bistro & Bar, Kaptenshuset and Vinterträdgården",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/visbystift/appen--100-kyrkornas-o--ett-nytt-satt-att-upptacka-gotlands-kyrkor",
+      "org": "svenskakyrkan.se",
+      "vad": "Under hela sommaren, från den 15 maj till den 15 september, är kyrkorna öppna för besök dagtid.",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -9157,7 +9206,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://knutssonsskafferi.se/index.php/cafe/",
       "org": "knutssonsskafferi.se",
       "vad": "Vi är familjen Knutsson som förra året öppnade café i vår trädgård! Vi serverar allt från kaffe och glass till räksmörgåsar och baskisk cheesecake.; Vi är belägna på Asperö",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -11861,7 +11910,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar/smogens-gasthamn",
       "org": "sotenas.se",
       "vad": "Gästhamnen ligger vid den berömda Smögenbryggan och drivs av Sotenäs kommun., Antal platser: ca 120 st, Förtöjning: Fastförtöjning, Vattendjup: 3-5 m, WC, färskvatten, el, wifi, tvättmaskin/torktumlare, sopor och dusch, Hamnkontoret är beläget i början på bryggan/Ringareskäret, Öppet alla dagar under perioden v25-33., Bokning sker via Dockspot.se",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": true
     },
     {
@@ -11924,7 +11973,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://skaretskrog.se/",
       "org": "skaretskrog.se",
       "vad": "Restaurang på Smögen · Hamnen 1, I början av Smögenbryggan, i samma lokaler där räkmackan såg dagens ljus 1931, lagas och bakas fortfarande allt från grunden., Klassiska västkustsmaker med modern twist., Sveriges pianistelit på scen, Café & Bistro",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -12058,8 +12107,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.grandhotellysekil.se/",
       "org": "grandhotellysekil.se",
-      "vad": "har varit hotell ända sedan huset uppfördes 1878",
-      "last": "2026-09-27",
+      "vad": "Kungstorget, mitt på torget i Lysekil, ända sedan huset uppfördes 1878",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -12459,6 +12508,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/grebbestad-guest-harbour/",
+      "org": "gasthamnsbolaget.se",
+      "vad": "Grebbestad Guest Harbour has around 150 berths and stays open all year.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://grebys.se/hotell",
       "org": "grebys.se",
       "vad": "Hotellet med totalt 9 unika rum stod klart sommaren 2013., Vi har ett dubbelrum med eget badrum samt ett famliljerum med gemensam wc/dusch där hundar är tillåtna.",
@@ -12632,7 +12688,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.brygganfjallbacka.se/",
       "org": "Bryggan Fjällbacka",
       "vad": "Höstens stora händelse längs med kusten är hummersäsongen, vars premiär äger rum varje år den första måndagen efter 20 september; Restaurang Matilda: Öppnar åter under hummerfisket",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -12646,7 +12702,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://gasthamnsbolaget.se/boende-i-bohuslan/badholmens-vandrarhem/",
       "org": "gasthamnsbolaget.se",
       "vad": "Öppet året runt; 3 fyrbäddsrum och 1 tvåbäddsrum; Gemensamt kök, dusch, WC och bastu; Köket är nyrenoverat 2025; Vandrarhemmets café är öppet hela sommaren",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -13370,7 +13426,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.bistroportsud.se/",
       "org": "bistroportsud.se",
       "vad": "Södra Hamnen 8, 471 32 Skärhamn, Mat, Dryck & Logi vid bryggkanten i Skärhamn",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -13399,6 +13455,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "restaurangvatten.se",
       "vad": "belägen strax intill Nordiska Akvarellmuseet, Med havet som närmsta granne präglas menyn förstås av fisk och skaldjur, men där finns även alternativ för den som föredrar kött eller vegetariskt, Copyright 2026",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.saltosill.se/aktiviteter/bad-och-bastubaten/",
+      "org": "saltosill.se",
+      "vad": "Förtöjd vid Salt & Sills brygga ligger S/S Silla",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {

@@ -4513,7 +4513,8 @@ export const ISLANDS: Island[] = [
     ],
     accommodation: [
       // KÄLLA: https://fejanoutdoor.se/ — "Sov i en riktig säng intill vedeldad kamin", "Vi har stängt och öppnar igen sommaren 2027" (läst 2026-09-27)
-      { name: 'Fejan Glamping', type: 'Glamping', desc: 'Glampingtält hos Fejan Outdoor med riktig säng och vedeldad kamin. Stängt för säsongen, öppnar igen sommaren 2027.', websiteUrl: 'https://fejanoutdoor.se/' },
+      // Tillagt 2026-11-30 (f109-fejan-020). KÄLLA: https://fejanoutdoor.se/ — "Bokningen för sommaren 2027 öppnar den 3 december kl. 15:00!" (läst 2026-11-30)
+      { name: 'Fejan Glamping', type: 'Glamping', desc: 'Glampingtält hos Fejan Outdoor med riktig säng och vedeldad kamin. Stängt för säsongen, öppnar igen sommaren 2027. Bokningen för sommaren 2027 öppnar den 3 december kl. 15.00.', websiteUrl: 'https://fejanoutdoor.se/' },
       // KÄLLA: https://skargardsstiftelsen.se/omraden/fejan/ — "För övernattning finns glampingtält hos Fejan Outdoor samt gästhamn för dig som kommer med egen båt. Under 2026 håller vandrarhemmet stängt." (läst 2026-09-27). Fejan är inte naturreservat; «tältning på anvisad plats i naturreservat» var fel.
       { name: 'Gästhamnen', type: 'Gästhamn', desc: 'Övernattning i egen båt i gästhamnen vid Fejans sjökrog. Vandrarhemmet håller stängt under 2026.' },
     ],
@@ -4535,7 +4536,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://skargardsstiftelsen.se/omraden/fejan/ — "På Fejan finns restaurangen Fejans sjökrog med servering precis vid vattnet samt café under sommarsäsongen" (läst 2026-09-27); https://fejan.com/ — "Vi är en cash-free restaurang", "Nu har vi stängt för sommaren" (läst 2026-09-27)
       { name: 'Fejans sjökrog', type: 'Restaurang', desc: 'Krog vid bryggan med servering precis vid vattnet. Sommaröppen och kontantfri.', websiteUrl: 'https://fejan.com/' },
       // KÄLLA: https://fejanoutdoor.se/ — "Besök vår burgarbar och ät en smarrig burgare – högrev, grillost eller växtbaserad" (läst 2026-09-27); https://fejanoutdoor.se/om-fejan-outdoor/oppettider/ — "Öppettider burgarbaren", "25 juni – 16 augusti" (läst 2026-09-27)
-      { name: 'Burgarbaren, Fejan Outdoor', type: 'Burgarbar', desc: 'Burgare på högrev, grillost eller växtbaserat hos Fejan Outdoor i det gamla gasverket. Sommaröppen (2026: 25 juni till 16 augusti).', websiteUrl: 'https://fejanoutdoor.se/' },
+      // Tillagt 2026-11-30 (f109-fejan-027). KÄLLA: https://fejanoutdoor.se/om-fejan-outdoor/oppettider/ — "Öppettiderna publiceras under våren 2027" (läst 2026-11-30)
+      { name: 'Burgarbaren, Fejan Outdoor', type: 'Burgarbar', desc: 'Burgare på högrev, grillost eller växtbaserat hos Fejan Outdoor i det gamla gasverket. Sommaröppen (2026: 25 juni till 16 augusti). Öppettiderna för 2027 publiceras under våren 2027.', websiteUrl: 'https://fejanoutdoor.se/' },
     ],
     tips: [
       // KÄLLA: https://fejan.com/ — "Vi är en cash-free restaurang" (läst 2026-09-27)
@@ -4557,7 +4559,7 @@ export const ISLANDS: Island[] = [
       open: 'Juni till augusti (krog, café, glamping); båt april till december, och vintertid enligt vintertabellen 13 december 2026 till 11 april 2027',
       peak: 'Juli',
       best: 'Slutet av juni till mitten av augusti',
-      bestReason: 'Då har både sjökrogen och Fejan Outdoor öppet, burgarbaren höll 2026 öppet 25 juni till 16 augusti, och gästhamnens dusch, WC och el är i drift.',
+      bestReason: 'Då har både sjökrogen och Fejan Outdoor öppet, burgarbaren höll 2026 öppet 25 juni till 16 augusti, och gästhamnens dusch, WC och el är i drift. Burgarbarens öppettider för 2027 publiceras under våren 2027.',
       warning: 'Utanför sommaren är krog, café och glamping stängda och gästhamnens dusch/WC, sophantering och el avstängda. Båten från Räfsnäs går vår och höst, men många turer måste beställas i förväg.',
       months: ['off','off','off','limited','limited','open','peak','open','limited','limited','limited','limited'],
     },
@@ -9492,11 +9494,13 @@ export const ISLANDS: Island[] = [
       'Visby är Gotlands medeltida hansestad och sedan 1995 världsarv. Innanför ringmuren, som stod färdig 1288 och är cirka 3,5 km lång, finns vallgravar, kyrkoruiner och det medeltida gatunätet, blandat med vardagsliv och uteserveringar.',
       // KÄLLA: https://gotland.com/besoka-uppleva/friluftsliv-natur/tio-raukomraden-pa-gotland/ — "En rauk är en stor stenformation som Östersjöns vågor mejslat fram under tusentals år"; "För 400 miljoner år sedan var Gotland havsbotten på ett tropiskt hav" (läst 2026-09-27)
       // KÄLLA: https://www.smhi.se/kunskapsbanken/klimat/klimatet-i-sveriges-landskap/gotlands-klimat — "en rimlig bedömning är att det är flest soltimmar på södra Bottenhavet och på Östersjön"; "Visby och Hoburg på Gotland som har lite drygt 2000 soltimmar per år"; "I juli är medeltemperaturen strax över 17° på praktiskt taget hela ön" (läst 2026-09-27)
-      'Raukarna är kalkstenspelare som Östersjöns vågor mejslat fram ur korallrev från den tid, för 400 miljoner år sedan, då Gotland var havsbotten i ett tropiskt hav. Enligt SMHI är det troligen soligast i Sverige över södra Bottenhavet och Östersjön; Visby och Hoburg har lite drygt 2 000 soltimmar om året, och i juli är medeltemperaturen strax över 17 grader på nästan hela ön.',
+      // Rättad 2026-11-30 (f109-gotland-010). KÄLLA: https://www.lansstyrelsen.se/gotland/besoksmal/naturreservat/digerhuvud.html — "bildades i ett tropiskt hav för cirka 430 miljoner år sedan" (läst 2026-11-30)
+      'Raukarna är kalkstenspelare som Östersjöns vågor mejslat fram ur korallrev som enligt Länsstyrelsen bildades i ett tropiskt hav för cirka 430 miljoner år sedan. Enligt SMHI är det troligen soligast i Sverige över södra Bottenhavet och Östersjön; Visby och Hoburg har lite drygt 2 000 soltimmar om året, och i juli är medeltemperaturen strax över 17 grader på nästan hela ön.',
       // KÄLLA: https://gotland.com/companies/de-hundra-kyrkornas-o/ — "100 kyrkor, varav 92 är medeltida, och alla är de i bruk för gudstjänst" (läst 2026-09-27)
       // KÄLLA: https://gotland.com/besoka-uppleva/mat-dryck/ — "Visste du att Gotland är bryggeritätast i Sverige?" (läst 2026-09-27)
       // KÄLLA: https://gotland.com/besoka-uppleva/friluftsliv-natur/tio-raukomraden-pa-gotland/ — "de finns till och med avbildade på Sveriges 200-kronorssedel tillsammans med Fåröbon Ingmar Bergman" (läst 2026-09-27)
-      'Utanför Visby finns 100 kyrkor, varav 92 medeltida och alla fortfarande i bruk, och Gotland är enligt Region Gotland det bryggeritätaste landskapet i Sverige. På Fårö i norr bodde Ingmar Bergman; han och raukarna vid Langhammars finns tillsammans på 200-kronorssedeln.',
+      // Rättad 2026-11-30 (f109-gotland-012). KÄLLA: https://www.lansstyrelsen.se/gotland/samhalle/kulturmiljo/kyrkliga-kulturminnen.html — "I Gotlands län finns 99 kyrkomiljöer varav 92 är medeltida kyrkor." (läst 2026-11-30)
+      'På Gotland finns 99 kyrkomiljöer, varav 92 medeltida kyrkor och alla fortfarande i bruk, och Gotland är enligt Region Gotland det bryggeritätaste landskapet i Sverige. På Fårö i norr bodde Ingmar Bergman; han och raukarna vid Langhammars finns tillsammans på 200-kronorssedeln.',
     ],
     facts: {
       // KÄLLA: https://gotland.com/resa-hit-runt/ — "Oavsett vilken hamn du reser från så är restiden drygt tre timmar" (läst 2026-09-27)
@@ -9515,7 +9519,8 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://gotland.com/besoka-uppleva/friluftsliv-natur/tio-raukomraden-pa-gotland/ — "Digerhuvud är Sveriges största raukområde och sträcker sig 3500 meter längs Fårös västra kust"; "Här finns Gotlands högsta rauk ”Jungfrun” som är hela 12 meter hög"; "Här hittar du den kände ”Hoburgsgubben”" (läst 2026-09-27)
       { icon: '🪨', name: 'Raukar', desc: 'Digerhuvud på Fårö är Sveriges största raukområde, 3,5 km längs västkusten. Jungfrun vid Lickershamn är med 12 meter Gotlands högsta rauk, och vid Hoburgen längst i söder står Hoburgsgubben.' },
       // KÄLLA: https://gotland.com/besoka-uppleva/friluftsliv-natur/strandhang-och-bad-gotland/ — "En av Gotlands populäraste badstränder"; "Bra bussförbindelse med buss 10 från Visby"; "Flera kilometer lång sandstrand"; "Idealisk för barnfamiljer med mjuk len sand och långgrunt vatten" (läst 2026-09-27)
-      { icon: '🏖', name: 'Stränder', desc: 'Tofta, en av de populäraste stränderna, nås med buss 10 från Visby. Ljugarn har flera kilometer sandstrand, och Sudersand på Fårö har mjuk sand och långgrunt vatten som passar barnfamiljer.' },
+      // Rättad 2026-11-30 (f109-gotland-028). KÄLLA: https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-pa-gotland/ljugarn.html — "Badstranden är ca 1 km lång, relativt långgrund med sanddynor" (läst 2026-11-30)
+      { icon: '🏖', name: 'Stränder', desc: 'Tofta, en av de populäraste stränderna, nås med buss 10 från Visby. Ljugarn har en cirka 1 km lång, relativt långgrund sandstrand med sanddynor, och Sudersand på Fårö har mjuk sand och långgrunt vatten som passar barnfamiljer.' },
       // KÄLLA: https://gotland.com/resa-hit-runt/ — "Det finns bilfri cykelväg längs med länsväg 140 från Visby till Klintehamn och längs länsväg 149 från Visby till Lummelunda"; "Gotlandsleden tar dig runt ön på mindre vägar"; "Det finns möjlighet att hyra cykel i Visby och flera andra platser på ön" (läst 2026-09-27)
       { icon: '🚲', name: 'Cykling', desc: 'Bilfri cykelväg längs väg 140 till Klintehamn och väg 149 till Lummelunda, och Gotlandsleden runt ön på mindre vägar. Cykel går att hyra i Visby och på flera andra platser.' },
       // KÄLLA: https://gotland.com/besoka-uppleva/mat-dryck/ — "Visste du att Gotland är bryggeritätast i Sverige?" (läst 2026-09-27)
@@ -9559,25 +9564,29 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://gotland.com/companies/visby-gasthamn/ — "Platser finns både i inre hamnen, i fiskehamnen samt på norra vågbrytaren … 250 platser … hamndjupet är 3-6 m"; gotland.se listar "Visby gästhamn". Service anges inte av Region Gotland. (läst 2026-09-30)
       { name: 'Visby Gästhamn', desc: 'Gästhamn i centrala Visby med 250 platser i inre hamnen, fiskehamnen och på norra vågbrytaren. Hamndjup 3 till 6 m.', fuel: false, service: [] },
       // KÄLLA: https://gotland.com/companies/klintehamn-gasthamn/ — 10 gästplatser, djup 1,8–2,5 m; gotland.se (hamnar för fritidsbåt) — "tillgång till toalett, dusch och tvättstuga", "Hamncaféet ligger i anslutning" (läst 2026-09-30)
-      { name: 'Klintehamn Gästhamn', desc: 'Gästhamn på Gotlands västkust med tio gästplatser, hamndjup 1,8 till 2,5 m. Toalett, dusch och tvättstuga; hamncafé intill.', fuel: false, service: ['dusch', 'tvätt'] },
+      // Rättad 2026-11-30 (f109-gotland-040). KÄLLA: https://gotland.se/trafik-gator-och-parker/hamnar/hamnar-for-fritidsbat — "Här finns det fem gästbåtsplatser." (läst 2026-11-30)
+      { name: 'Klintehamn Gästhamn', desc: 'Gästhamn på Gotlands västkust med fem gästbåtsplatser, hamndjup 1,8 till 2,5 m. Toalett, dusch och tvättstuga; hamncafé intill.', fuel: false, service: ['dusch', 'tvätt'] },
     ],
     restaurants: [
       // KÄLLA: https://gotland.com/companies/bakfickan/ — "en fisk- och skaldjursrestaurang", Stora Torget 1, "Året runt"; bakfickanvisby.se (läst 2026-09-30)
       { name: 'Bakfickan Visby', type: 'Restaurang', desc: 'Fisk- och skaldjursrestaurang vid Stora Torget i Visby. Lunch och middag. Öppet året runt.', websiteUrl: 'https://www.bakfickanvisby.se/' },
       // KÄLLA: https://gotland.com/companies/krakas-krog/ — "Restaurang i gamla bankhuset i Kräklingbo", "Fine dining", "menyn följer … säsongerna"; krakas.se — säsong 2026 (läst 2026-09-30)
       // KÄLLA: https://www.krakas.se/ — "Vi har öppet till den 20 september 2026"; "Hos oss serveras samtliga gäster en avsmakningsmeny"; "Hos oss på Krakas finns fem dubbelrum avsedda för restaurangens gäster" (läst 2026-09-27)
-      { name: 'Krakas Krog', type: 'Restaurang', desc: 'Säsongsbaserad avsmakningsmeny i gamla bankhuset i Kräklingbo på östra Gotland, med fem dubbelrum för restaurangens gäster. Säsongen 2026 slutade 20 september.', open_season: 'Sommar (2026 till 20 september)', websiteUrl: 'https://www.krakas.se/' },
+      // Tillagt 2026-11-30 (f109-gotland-043). KÄLLA: https://www.krakas.se/ — "Vi har öppet 11 juni-19 september 2027, torsdag-söndag från kl. 18.30." (läst 2026-11-30)
+      { name: 'Krakas Krog', type: 'Restaurang', desc: 'Säsongsbaserad avsmakningsmeny i gamla bankhuset i Kräklingbo på östra Gotland, med fem dubbelrum för restaurangens gäster. Säsongen 2026 slutade 20 september. 2027 har krogen öppet 11 juni till 19 september, torsdag till söndag från kl. 18.30.', open_season: 'Sommar (2026 till 20 september; 2027: 11 juni till 19 september)', websiteUrl: 'https://www.krakas.se/' },
     ],
     tips: [
       // KÄLLA: https://gotland.com/almedalsveckan/ — "Almedalsveckan 2026 genomförs i Visby och inleds den 22 juni"; "Det blir snabbt fullbokat så kontakta företaget för att se tillgänglighet och var ute i god tid" (läst 2026-09-27)
       // KÄLLA: https://gotland.com/medeltidsveckan/ — "Välkommen till Medeltidsveckan 2026, 2-9 augusti!" (läst 2026-09-27)
-      'Under Almedalsveckan (2026 från 22 juni) och Medeltidsveckan (2 till 9 augusti 2026) blir boendet i Visby snabbt fullbokat. Boka tidigt om du ska dit då.',
+      // Tillagt 2026-11-30 (f109-gotland-045). KÄLLA: https://gotland.se/rg/almedalsveckan/det-har-ar-almedalsveckan/almedalsveckan-in-english — "In 2027, Almedalsveckan will be held in Visby from June 28 to July 2."; https://www.medeltidsveckan.se/ — "under vecka 32 på Gotland" (läst 2026-11-30)
+      'Under Almedalsveckan (2026 från 22 juni) och Medeltidsveckan (2 till 9 augusti 2026) blir boendet i Visby snabbt fullbokat. Boka tidigt om du ska dit då. År 2027 hålls Almedalsveckan 28 juni till 2 juli, och Medeltidsveckan hålls varje år under vecka 32.',
       // KÄLLA: https://gotland.com/resa-hit-runt/ — "Färjan till Fårö går året runt, under sommaren utökas antalet turer. Resan tar ca sex minuter och är gratis" (läst 2026-09-27)
       'Fåröfärjan från Fårösund går året runt, är gratis och tar ungefär sex minuter.',
       // KÄLLA: https://gotland.com/besoka-uppleva/friluftsliv-natur/strandhang-och-bad-gotland/ — "Under sommaren finns bussförbindelse med buss 20" (läst 2026-09-27)
       'Utan bil når du Sudersand på Fårö med buss 20 under sommaren.',
       // KÄLLA: https://gotland.com/companies/de-hundra-kyrkornas-o/ — "Gotlands 92 medeltida kyrkor är *alla öppna dagtid"; "Med reservation för kyrkor som repareras och enstaka med andra öppettider" (läst 2026-09-27)
-      'Gotlands 92 medeltida kyrkor är öppna dagtid, med undantag för kyrkor under reparation och enstaka med andra tider.',
+      // Rättad 2026-11-30 (f109-gotland-049). KÄLLA: https://www.svenskakyrkan.se/visbystift/appen--100-kyrkornas-o--ett-nytt-satt-att-upptacka-gotlands-kyrkor — "Under hela sommaren, från den 15 maj till den 15 september, är kyrkorna öppna för besök dagtid." (läst 2026-11-30)
+      'Under sommaren, från 15 maj till 15 september, är Gotlands 92 medeltida kyrkor öppna för besök dagtid, med undantag för kyrkor under reparation och enstaka med andra tider.',
     ],
     related: ['sandhamn', 'arholma', 'ulvon'],
     tags: ['gotland', 'visby', 'medeltid', 'stränder', 'raukar', 'cykling', 'mat', 'världsarv', 'färja'],
@@ -9607,9 +9616,10 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://www.strawberryhotels.com/hotels/sweden/visby/clarion-hotel-wisby/ — "For a quieter experience with lower prices, May-June and September are excellent" (läst 2026-09-27)
       // KÄLLA: https://www.destinationgotland.se/ — "Gotland Taste Festival den 25–27 september" (läst 2026-09-27)
       // KÄLLA: https://www.smhi.se/kunskapsbanken/klimat/klimatet-i-sveriges-landskap/gotlands-klimat — "I juli är medeltemperaturen strax över 17°" (läst 2026-09-27)
-      bestReason: 'Clarion Hotel Wisby pekar själv ut maj till juni och september som lugnare och billigare än högsommaren. Juni ger långa dagar före Medeltidsveckan (men märk Almedalsveckan från 22 juni 2026); i september hålls Gotland Taste Festival.',
+      bestReason: 'Clarion Hotel Wisby pekar själv ut maj till juni och september som lugnare och billigare än högsommaren. Juni ger långa dagar före Medeltidsveckan (men märk Almedalsveckan från 22 juni 2026 och 28 juni till 2 juli 2027); i september hålls Gotland Taste Festival.',
       // KÄLLA: https://gotland.com/almedalsveckan/ — "Det blir snabbt fullbokat så kontakta företaget för att se tillgänglighet och var ute i god tid" (läst 2026-09-27)
-      warning: 'Under Almedalsveckan (från 22 juni 2026) och Medeltidsveckan (2 till 9 augusti 2026) blir boendet i Visby snabbt fullbokat. Boka i god tid.',
+      // Tillagt 2026-11-30 (f109-gotland-064/065). KÄLLA: https://gotland.se/rg/almedalsveckan/det-har-ar-almedalsveckan/almedalsveckan-in-english — "In 2027, Almedalsveckan will be held in Visby from June 28 to July 2."; https://www.medeltidsveckan.se/ — "under vecka 32 på Gotland" (läst 2026-11-30)
+      warning: 'Under Almedalsveckan (från 22 juni 2026; 28 juni till 2 juli 2027) och Medeltidsveckan (2 till 9 augusti 2026; varje år under vecka 32) blir boendet i Visby snabbt fullbokat. Boka i god tid.',
       // UPPSKATTNING: färja, flyg och kollektivtrafik året runt; vintermånaderna 'limited' i stället för 'off'
       months: ['limited','limited','limited','limited','open','open','peak','peak','open','limited','limited','limited'],
     },
@@ -10412,7 +10422,8 @@ export const ISLANDS: Island[] = [
     restaurants: [
       // KÄLLA: https://knutssonsskafferi.se/index.php/cafe/ — "Vi är familjen Knutsson som förra året öppnade café i vår trädgård! Vi serverar allt från kaffe och glass till räksmörgåsar och baskisk cheesecake."; "Vi är belägna på Asperö" (läst 2026-09-27)
       // KÄLLA: https://www.goteborg.com/platser/knutssons-tradgardscafe-aspero/ — "Asperös första kafé öppnade lagom till påsken 2025 och håller öppet hela sommaren."; "smörgåsar med räkor, fisk och grönsaker som går att förbeställa via sms"; "Gålebergsvägen 29" (läst 2026-09-27)
-      { name: 'Knutssons Trädgårdscafé', type: 'Café', desc: 'Asperös första kafé, som familjen Knutsson öppnade i sin trädgård på Gålebergsvägen 29 till påsken 2025. Här finns kaffe, glass, räksmörgåsar och baskisk cheesecake, och smörgåsarna går att förbeställa via sms. Öppet under sommaren.', websiteUrl: 'https://knutssonsskafferi.se/index.php/cafe/' },
+      // Tillagt 2026-11-30 (f110-asperon-028). KÄLLA: https://knutssonsskafferi.se/index.php/cafe/ — "Stängt för säsongen!" (läst 2026-11-30)
+      { name: 'Knutssons Trädgårdscafé', type: 'Café', desc: 'Asperös första kafé, som familjen Knutsson öppnade i sin trädgård på Gålebergsvägen 29 till påsken 2025. Här finns kaffe, glass, räksmörgåsar och baskisk cheesecake, och smörgåsarna går att förbeställa via sms. Öppet under sommaren. Enligt kaféets egen webbplats är det just nu stängt för säsongen.', websiteUrl: 'https://knutssonsskafferi.se/index.php/cafe/' },
     ],
     tips: [
       // KÄLLA: https://www.goteborg.com/platser/knutssons-tradgardscafe-aspero/ — "håller öppet hela sommaren" (läst 2026-09-27)
