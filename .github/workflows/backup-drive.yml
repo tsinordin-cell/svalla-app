@@ -253,13 +253,13 @@ jobs:
       db:
         image: postgres:17
         env:
-          POSTGRES_USER: restore
+          POSTGRES_USER: postgres
           POSTGRES_PASSWORD: restoretest
           POSTGRES_DB: svalla
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U restore -d svalla"
+          --health-cmd "pg_isready -U postgres -d svalla"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 30
@@ -269,7 +269,7 @@ jobs:
       PGPASSWORD: restoretest
       PGHOST: localhost
       PGPORT: 5432
-      PGUSER: restore
+      PGUSER: postgres
       PGDATABASE: svalla
     steps:
       - name: Hämta krypterad artifact
