@@ -337,16 +337,15 @@ jobs:
           psql_local() { /usr/lib/postgresql/17/bin/psql -v ON_ERROR_STOP=1 "$@"; }
           psql_local <<'SQL'
           DROP SCHEMA IF EXISTS public CASCADE;
-          CREATE SCHEMA public;
-          CREATE SCHEMA IF NOT EXISTS auth;
-          CREATE SCHEMA IF NOT EXISTS storage;
+          DROP SCHEMA IF EXISTS auth CASCADE;
+          DROP SCHEMA IF EXISTS storage CASCADE;
           DO $$
           DECLARE r text;
           BEGIN
             FOREACH r IN ARRAY ARRAY[
               'anon','authenticated','service_role','authenticator',
               'supabase_auth_admin','supabase_storage_admin','supabase_admin',
-              'dashboard_user','pgbouncer','supabase_auth_admin','supabase_replication_admin'
+              'dashboard_user','pgbouncer','supabase_replication_admin'
             ]
             LOOP
               IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
@@ -354,13 +353,6 @@ jobs:
               END IF;
             END LOOP;
           END $$;
-          CREATE EXTENSION IF NOT EXISTS pgcrypto;
-          CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-          CREATE EXTENSION IF NOT EXISTS citext;
-          CREATE EXTENSION IF NOT EXISTS pg_trgm;
-          CREATE EXTENSION IF NOT EXISTS unaccent;
-          CREATE EXTENSION IF NOT EXISTS btree_gist;
-          CREATE EXTENSION IF NOT EXISTS btree_gin;
           SQL
 
           if ! psql_local -f "$RUNNER_TEMP/dump.sql" > "$RUNNER_TEMP/psql.out" 2> "$RUNNER_TEMP/psql.err"; then
