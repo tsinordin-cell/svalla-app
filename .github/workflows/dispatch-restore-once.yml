@@ -1,7 +1,7 @@
 name: Dispatcha återställningstest en gång
 
 # Engångs: agentens token får inte anropa workflow_dispatch.
-# Repots GITHUB_TOKEN får det. Filen tas bort när testet är klart.
+# Repots GITHUB_TOKEN får det. Filen tas bort när testet har gått klart.
 
 on:
   push:
