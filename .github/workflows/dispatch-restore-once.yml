@@ -1,4 +1,4 @@
-name: Dispatcha backup en gång
+name: Dispatcha återställningstest en gång
 
 # Engångs: agentens token får inte anropa workflow_dispatch.
 # Repots GITHUB_TOKEN får det. Filen tas bort när körningen är igång.
@@ -8,7 +8,7 @@ on:
     branches:
       - cursor/backup-artifact-fallback-7e09
     paths:
-      - .github/workflows/dispatch-backup-once.yml
+      - .github/workflows/dispatch-restore-once.yml
 
 permissions:
   actions: write
@@ -18,11 +18,13 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Starta workflow_dispatch för backup-drive
+      - name: Starta workflow_dispatch för restore-test
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --method POST \
             -H "Accept: application/vnd.github+json" \
-            "/repos/${{ github.repository }}/actions/workflows/backup-drive.yml/dispatches" \
-            -f "ref=cursor/backup-artifact-fallback-7e09"
+            "/repos/${{ github.repository }}/actions/workflows/restore-test.yml/dispatches" \
+            -f "ref=cursor/backup-artifact-fallback-7e09" \
+            -f "inputs[run_id]=46485150144" \
+            -f "inputs[artifact]=svalla-backup-2026-11-30"

@@ -1,0 +1,292 @@
+name: Återställningstest av backup
+
+# workflow_dispatch only. Hämtar en krypterad artifact från backup-drive,
+# dekrypterar den med BACKUP_PASSPHRASE och läser in dumpen i en tom
+# postgres:17. Jämför radantal för de 15 största public-tabellerna med
+# källan (bara SELECT). Kontrollerar fem Storage-objekt i arkivet.
+# Skriver aldrig till produktion och skriver aldrig ut hemligheter.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Id för backup-körningen
+        required: true
+        type: string
+      artifact:
+        description: Artifactnamn, svalla-backup-ÅÅÅÅ-MM-DD
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: restore
+          POSTGRES_PASSWORD: restoretest
+          POSTGRES_DB: svalla
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U restore -d svalla"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      PGPASSWORD: restoretest
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: restore
+      PGDATABASE: svalla
+    steps:
+      - name: Hämta krypterad artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: krypt-in
+
+      - name: Installera psql 17 och rclone
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17 rclone > /dev/null
+          /usr/lib/postgresql/17/bin/psql --version
+          rclone version | head -1
+
+      - name: Dekryptera och återställ
+        env:
+          ARTIFACT: ${{ inputs.artifact }}
+        run: |
+          set -o pipefail
+          if [ -z "$BACKUP_PASSPHRASE" ]; then echo "::error::BACKUP_PASSPHRASE saknas"; exit 1; fi
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::SUPABASE_DB_URL saknas"; exit 1; fi
+          dag=${ARTIFACT#svalla-backup-}
+          case "$dag" in
+            [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+            *) echo "::error::Artifactnamnet saknar datum"; exit 1 ;;
+          esac
+
+          obs=$(rclone obscure "$BACKUP_PASSPHRASE")
+          echo "::add-mask::$obs"
+          rot=$(python3 - <<'PY'
+          import os, sys
+          from pathlib import Path
+          magic = b"RCLONE\x00\x00"
+          root = Path("krypt-in")
+          candidates = [root]
+          candidates.extend(p for p in root.iterdir() if p.is_dir())
+          for cand in candidates:
+              for dirpath, _, names in os.walk(cand):
+                  for name in names:
+                      with open(os.path.join(dirpath, name), "rb") as fh:
+                          if fh.read(len(magic)) == magic:
+                              print(cand)
+                              sys.exit(0)
+          sys.exit("ingen rclone-krypterad fil i artifacten")
+          PY
+          )
+          export RCLONE_CONFIG_KRYPT_TYPE=crypt
+          export RCLONE_CONFIG_KRYPT_FILENAME_ENCRYPTION=standard
+          export RCLONE_CONFIG_KRYPT_DIRECTORY_NAME_ENCRYPTION=true
+          export RCLONE_CONFIG_KRYPT_PASSWORD="$obs"
+          export RCLONE_CONFIG_KRYPT_REMOTE="$rot"
+
+          mkdir -p "$RUNNER_TEMP/plain"
+          rclone copy -q "krypt:db/svalla-$dag.sql.gz" "$RUNNER_TEMP/plain/"
+          gzip -dc "$RUNNER_TEMP/plain/svalla-$dag.sql.gz" > "$RUNNER_TEMP/dump.sql"
+          rm -f "$RUNNER_TEMP/plain/svalla-$dag.sql.gz"
+          echo "Dumpfil: $(wc -c < "$RUNNER_TEMP/dump.sql") byte okomprimerad"
+
+          psql_local() { /usr/lib/postgresql/17/bin/psql -v ON_ERROR_STOP=1 "$@"; }
+          psql_local <<'SQL'
+          DROP SCHEMA IF EXISTS public CASCADE;
+          CREATE SCHEMA public;
+          CREATE SCHEMA IF NOT EXISTS auth;
+          CREATE SCHEMA IF NOT EXISTS storage;
+          DO $$
+          DECLARE r text;
+          BEGIN
+            FOREACH r IN ARRAY ARRAY[
+              'anon','authenticated','service_role','authenticator',
+              'supabase_auth_admin','supabase_storage_admin','supabase_admin',
+              'dashboard_user','pgbouncer','supabase_auth_admin','supabase_replication_admin'
+            ]
+            LOOP
+              IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
+                EXECUTE format('CREATE ROLE %I NOLOGIN', r);
+              END IF;
+            END LOOP;
+          END $$;
+          CREATE EXTENSION IF NOT EXISTS pgcrypto;
+          CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+          CREATE EXTENSION IF NOT EXISTS citext;
+          CREATE EXTENSION IF NOT EXISTS pg_trgm;
+          CREATE EXTENSION IF NOT EXISTS unaccent;
+          CREATE EXTENSION IF NOT EXISTS btree_gist;
+          CREATE EXTENSION IF NOT EXISTS btree_gin;
+          SQL
+
+          if ! psql_local -f "$RUNNER_TEMP/dump.sql" > "$RUNNER_TEMP/psql.out" 2> "$RUNNER_TEMP/psql.err"; then
+            echo "::error::Återställning till den lokala databasen misslyckades"
+            sed -E 's#[a-zA-Z][a-zA-Z0-9+.-]*://[^[:space:]]*#<borttaget>#g' "$RUNNER_TEMP/psql.err" | tail -40
+            exit 1
+          fi
+          rm -f "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err"
+
+          psql_local -At -F "$(printf '\t')" -c "
+            WITH sizes AS (
+              SELECT c.relname AS tabell,
+                     (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from public.%I', c.relname), false, true, '')))[1]::text::bigint AS n
+              FROM pg_class c
+              JOIN pg_namespace n ON n.oid = c.relnamespace
+              WHERE n.nspname = 'public' AND c.relkind = 'r'
+            )
+            SELECT tabell, n FROM sizes ORDER BY n DESC, tabell ASC LIMIT 15;
+          " > "$RUNNER_TEMP/kopia.tsv"
+
+          # Bygg läsfrågor från kopians tabellnamn. Den lokala databasen citerar dem.
+          python3 - "$RUNNER_TEMP/kopia.tsv" "$RUNNER_TEMP/names.sql" <<'PY'
+          import sys
+          from pathlib import Path
+          src, dst = sys.argv[1:]
+          names = []
+          for line in Path(src).read_text().splitlines():
+              if not line.strip():
+                  continue
+              names.append(line.split("\t", 1)[0])
+          # Namnen citeras av psql via en VALUES-lista med dollar-quoting per rad.
+          lines = ["SELECT format('SELECT %L AS tabell, count(*)::bigint AS n FROM public.%I;', tabell, tabell)"]
+          lines.append("FROM (VALUES")
+          vals = []
+          for name in names:
+              safe = name.replace("'", "''")
+              vals.append(f"  ('{safe}')")
+          lines.append(",\n".join(vals))
+          lines.append(") AS t(tabell);")
+          Path(dst).write_text("\n".join(lines) + "\n")
+          PY
+          psql_local -At -f "$RUNNER_TEMP/names.sql" -o "$RUNNER_TEMP/kalla.sql"
+
+          {
+            echo "BEGIN READ ONLY;"
+            echo "SET LOCAL row_security = off;"
+            echo "SET LOCAL statement_timeout = '120s';"
+            cat "$RUNNER_TEMP/kalla.sql"
+            echo "COMMIT;"
+          } > "$RUNNER_TEMP/kalla-run.sql"
+
+          if ! /usr/lib/postgresql/17/bin/psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -F "$(printf '\t')" -f "$RUNNER_TEMP/kalla-run.sql" > "$RUNNER_TEMP/kalla.tsv" 2> "$RUNNER_TEMP/kalla.err"; then
+            echo "::error::Jämförelsen mot källan misslyckades"
+            sed -E 's#[a-zA-Z][a-zA-Z0-9+.-]*://[^[:space:]]*#<borttaget>#g' "$RUNNER_TEMP/kalla.err" | tail -40
+            exit 1
+          fi
+
+          # Fem Storage-objekt: storlek och filtyp, inte innehållet.
+          rclone lsf "krypt:storage" --recursive --files-only > "$RUNNER_TEMP/storage.list"
+          python3 - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+          lines = [ln.strip() for ln in Path(os.environ["RUNNER_TEMP"] + "/storage.list").read_text().splitlines() if ln.strip()]
+          sample = lines[:5]
+          if len(sample) < 5:
+              print(f"::error::Arkivet har bara {len(sample)} Storage-objekt, behöver 5")
+              sys.exit(1)
+          out = Path(os.environ["RUNNER_TEMP"] + "/storage.tsv")
+          rows = []
+          for rel in sample:
+              remote = "krypt:storage/" + rel
+              size = subprocess.check_output(["rclone", "size", "--json", remote], text=True)
+              import json
+              nbytes = json.loads(size)["bytes"]
+              proc = subprocess.Popen(["rclone", "cat", remote], stdout=subprocess.PIPE)
+              head = proc.stdout.read(16)
+              proc.kill()
+              proc.wait()
+              kind = "okänd"
+              if head.startswith(b"\xff\xd8\xff"):
+                  kind = "jpeg"
+              elif head.startswith(b"\x89PNG"):
+                  kind = "png"
+              elif head.startswith(b"GIF8"):
+                  kind = "gif"
+              elif head.startswith(b"RIFF") and b"WEBP" in head:
+                  kind = "webp"
+              elif head.startswith(b"%PDF"):
+                  kind = "pdf"
+              elif head[4:8] == b"ftyp":
+                  kind = "mp4"
+              elif nbytes > 0:
+                  kind = "binär"
+              if nbytes <= 0 or not head:
+                  print("::error::Ett Storage-objekt i urvalet är tomt")
+                  sys.exit(1)
+              rows.append(f"{nbytes}\t{kind}\t{rel}")
+          out.write_text("\n".join(rows) + "\n")
+          print(f"Storage-urval: {len(rows)} objekt")
+          PY
+
+          python3 - <<'PY'
+          import os, sys
+          from pathlib import Path
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          kopia = {}
+          order = []
+          for line in (tmp / "kopia.tsv").read_text().splitlines():
+              if not line.strip():
+                  continue
+              name, n = line.split("\t")
+              kopia[name] = int(n)
+              order.append(name)
+          kalla = {}
+          for line in (tmp / "kalla.tsv").read_text().splitlines():
+              if not line.strip() or "\t" not in line:
+                  continue
+              name, n = line.split("\t", 1)
+              if name in ("BEGIN", "COMMIT", "SET"):
+                  continue
+              kalla[name] = int(n)
+          mismatch = 0
+          lines = [
+              "## Återställningstest",
+              "",
+              "| Tabell | Kopia | Källa |",
+              "| --- | ---: | ---: |",
+          ]
+          for name in order:
+              src = kalla.get(name)
+              lines.append(f"| {name} | {kopia[name]} | {src if src is not None else 'saknas'} |")
+              if src != kopia[name]:
+                  mismatch += 1
+          lines.append("")
+          lines.append("| Storage-objekt | Byte | Typ |")
+          lines.append("| --- | ---: | --- |")
+          for line in (tmp / "storage.tsv").read_text().splitlines():
+              nbytes, kind, rel = line.split("\t", 2)
+              lines.append(f"| {rel} | {nbytes} | {kind} |")
+          text = "\n".join(lines) + "\n"
+          print(text)
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          summary.write_text(summary.read_text() + text if summary.exists() else text)
+          if mismatch:
+              print(f"::error::{mismatch} tabeller skiljer sig mellan kopia och källa")
+              sys.exit(1)
+          print(f"Alla {len(order)} tabeller stämmer")
+          PY
+
+      - name: Städa
+        if: always()
+        run: rm -f "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err" "$RUNNER_TEMP/kalla-run.sql" "$RUNNER_TEMP/kalla.sql"
