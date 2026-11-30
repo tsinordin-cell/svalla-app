@@ -4,6 +4,7 @@ import type { TourWaypoint } from '@/lib/supabase'
 import type { Map as LeafletMap, Polyline } from 'leaflet'
 import { ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
+import { giltigtCentrum, kartanSitterKvar } from '@/lib/kartskydd'
 
 interface Props {
  waypoints: TourWaypoint[]
@@ -81,6 +82,7 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
 
  // Click route → highlight + fitBounds
  polyline.on('click', () => {
+ if (!kartanSitterKvar(map)) return
  polyline.setStyle({ color: 'var(--acc)', weight: 3.5, opacity: 0.85, dashArray: '4, 8' })
  map.fitBounds(bounds, { padding: [24, 24], animate: true, duration: 0.5 })
  setTimeout(() => {
@@ -166,7 +168,7 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
 
  marker.on('click', () => {
  marker.openPopup()
- map.panTo([w.lat, w.lng], { animate: true, duration: 0.4 })
+ if (kartanSitterKvar(map) && giltigtCentrum(w.lng, w.lat)) map.panTo([w.lat, w.lng], { animate: true, duration: 0.4 })
  })
 
  marker.on('mouseover', () => {
@@ -177,7 +179,7 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
  })
  })
 
- map.fitBounds(bounds, { padding: [28, 28] })
+ if (kartanSitterKvar(map)) map.fitBounds(bounds, { padding: [28, 28] })
 
  // Zoom controls
  L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
@@ -240,7 +242,7 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
  <button
  key={`${w.lat}-${w.lng}`}
  onClick={() => {
- if (!mapRef.current) return
+ if (!mapRef.current || !kartanSitterKvar(mapRef.current) || !giltigtCentrum(w.lng, w.lat)) return
  mapRef.current.flyTo([w.lat, w.lng], 13, { animate: true, duration: 0.6 })
  }}
  style={{

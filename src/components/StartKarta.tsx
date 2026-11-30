@@ -17,6 +17,8 @@ import Supercluster from 'supercluster'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Map as MLMap, Marker as MLMarker } from 'maplibre-gl'
 import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, aktuellKartstil, foljTema } from '@/app/upptack/maplibre'
+import { bevakaKartfel, giltigtCentrum, kartanSitterKvar, webglFinns } from '@/lib/kartskydd'
+import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import { SEAMARK_TILE } from '@/lib/map-tiles'
 import SnabbSok, { hamtaSokindex, type Post } from './SnabbSok'
 import { platsKategori } from '@/lib/platskategori'
@@ -70,6 +72,7 @@ export default function StartKarta() {
   const markorer = useRef(new Map<string, MLMarker>())
   const [synlig, setSynlig] = useState(false)
   const [kartaKlar, setKartaKlar] = useState(false)
+  const [utanWebgl, setUtanWebgl] = useState(false)
   const [punkter, setPunkter] = useState<Punkt[] | null>(null)
   const [fel, setFel] = useState(false)
   const [vald, setVald] = useState<Kat | 'alla'>('alla')
@@ -118,22 +121,39 @@ export default function StartKarta() {
 
   // Skapa kartan (MapLibre och skärgårdsstilen, samma som Utforska sedan 2026-11-28).
   useEffect(() => {
-    if (!synlig || !kartDiv.current || karta.current) return
+    if (!synlig || !kartDiv.current || karta.current || utanWebgl) return
+    if (!webglFinns()) {
+      setUtanWebgl(true)
+      return
+    }
     let avbruten = false
     hamtaMaplibre().then(ml => {
       if (avbruten || !kartDiv.current || karta.current) return
       const arMobil = window.matchMedia('(max-width: 820px)').matches
-      const m = new ml.Map({
-        container: kartDiv.current,
-        style: aktuellKartstil(),
-        center: START.center,
-        zoom: START.zoom,
-        maxZoom: tillMaplibreZoom(18),
-        attributionControl: false,
-        dragRotate: false,
-        pitchWithRotate: false,
-        scrollZoom: false,
-        locale: { 'NavigationControl.ZoomIn': 'Zooma in', 'NavigationControl.ZoomOut': 'Zooma ut' },
+      let m: MLMap
+      try {
+        m = new ml.Map({
+          container: kartDiv.current,
+          style: aktuellKartstil(),
+          center: START.center,
+          zoom: START.zoom,
+          maxZoom: tillMaplibreZoom(18),
+          attributionControl: false,
+          dragRotate: false,
+          pitchWithRotate: false,
+          scrollZoom: false,
+          locale: { 'NavigationControl.ZoomIn': 'Zooma in', 'NavigationControl.ZoomOut': 'Zooma ut' },
+        })
+      } catch {
+        if (!avbruten) setUtanWebgl(true)
+        return
+      }
+      bevakaKartfel(m, () => {
+        if (avbruten) return
+        try { m.remove() } catch { /* redan borta */ }
+        if (karta.current === m) karta.current = null
+        setKartaKlar(false)
+        setUtanWebgl(true)
       })
       m.touchZoomRotate.disableRotation()
       m.keyboard.disableRotation()
@@ -143,24 +163,27 @@ export default function StartKarta() {
       m.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right')
       foljTema(m)
       m.on('style.load', () => {
-        if (m.getSource('sjomarken')) return
+        if (!kartanSitterKvar(m) || m.getSource('sjomarken')) return
         m.addSource('sjomarken', { type: 'raster', tiles: [SEAMARK_TILE], tileSize: 256, maxzoom: 18 })
         m.addLayer({ id: 'sjomarken', type: 'raster', source: 'sjomarken', minzoom: 10, paint: { 'raster-opacity': 0.6 } })
       })
       m.on('moveend', () => { void ritaRef.current() })
       karta.current = m
       setKartaKlar(true)
-    }).catch(() => setFel(true))
+    }).catch(() => { if (!avbruten) setUtanWebgl(true) })
     return () => { avbruten = true }
-  }, [synlig])
+  }, [synlig, utanWebgl])
 
-  useEffect(() => () => { karta.current?.remove(); karta.current = null }, [])
+  useEffect(() => () => {
+    try { karta.current?.remove() } catch { /* redan borta */ }
+    karta.current = null
+  }, [])
 
   // Rita nålar och kluster för det som syns. Klustringen räknas i Leaflet-skala
   // (256 px rutor) som förut och släpps från zoomnivå 13.
   const rita = useCallback(async () => {
     const m = karta.current, idx = index.current
-    if (!m || !idx) return
+    if (!kartanSitterKvar(m) || !idx) return
     const ml = await hamtaMaplibre()
     const b = m.getBounds()
     const z = Math.round(tillLeafletZoom(m.getZoom()))
@@ -168,6 +191,7 @@ export default function StartKarta() {
     const kvar = new Set<string>()
     for (const d of delar) {
       const [lng, lat] = d.geometry.coordinates as [number, number]
+      if (!giltigtCentrum(lng, lat)) continue
       const pr = d.properties as { cluster?: boolean; cluster_id?: number; point_count?: number; i?: number }
       if (pr.cluster && pr.cluster_id !== undefined) {
         const nyckel = `k${pr.cluster_id}-${z}`
@@ -185,6 +209,7 @@ export default function StartKarta() {
         el.addEventListener('click', e => {
           e.stopPropagation()
           const zIn = idx.getClusterExpansionZoom(kid)
+          if (!kartanSitterKvar(m) || !giltigtCentrum(lng, lat)) return
           m.easeTo({ center: [lng, lat], zoom: tillMaplibreZoom(Math.min(zIn, 13)), duration: 500 })
         })
         markorer.current.set(nyckel, new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(m))
@@ -215,18 +240,21 @@ export default function StartKarta() {
   // Nytt urval: bygg om klustren, rita om och passa in vyn.
   useEffect(() => {
     const m = karta.current
-    if (!m || !kartaKlar || !punkter) return
+    if (!kartanSitterKvar(m) || !kartaKlar || !punkter) return
+    const giltiga = visade.filter(p => giltigtCentrum(p.lng, p.lat))
     const idx = new Supercluster<{ i: number }>({ radius: 50, extent: 256, maxZoom: 12 })
-    idx.load(visade.map((p, i) => ({ type: 'Feature' as const, properties: { i }, geometry: { type: 'Point' as const, coordinates: [p.lng, p.lat] } })))
+    idx.load(giltiga.map((p, i) => ({ type: 'Feature' as const, properties: { i }, geometry: { type: 'Point' as const, coordinates: [p.lng, p.lat] } })))
     index.current = idx
-    visadeRef.current = visade
+    visadeRef.current = giltiga
     for (const mk of markorer.current.values()) mk.remove()
     markorer.current.clear()
-    if (visade.length) {
-      let v = visade[0]!.lng, o = v, s = visade[0]!.lat, n = s
-      for (const p of visade) { v = Math.min(v, p.lng); o = Math.max(o, p.lng); s = Math.min(s, p.lat); n = Math.max(n, p.lat) }
-      const desk = window.matchMedia('(min-width: 821px)').matches
-      m.fitBounds([[v, s], [o, n]], { padding: desk ? { top: 30, left: 300, right: 30, bottom: 90 } : { top: 120, left: 30, right: 30, bottom: 100 }, maxZoom: tillMaplibreZoom(11), duration: 0 })
+    if (giltiga.length) {
+      let v = giltiga[0]!.lng, o = v, s = giltiga[0]!.lat, n = s
+      for (const p of giltiga) { v = Math.min(v, p.lng); o = Math.max(o, p.lng); s = Math.min(s, p.lat); n = Math.max(n, p.lat) }
+      if (giltigtCentrum(v, s) && giltigtCentrum(o, n)) {
+        const desk = window.matchMedia('(min-width: 821px)').matches
+        m.fitBounds([[v, s], [o, n]], { padding: desk ? { top: 30, left: 300, right: 30, bottom: 90 } : { top: 120, left: 30, right: 30, bottom: 100 }, maxZoom: tillMaplibreZoom(11), duration: 0 })
+      }
     }
     void rita()
   }, [punkter, visade, kartaKlar, rita])
@@ -246,7 +274,13 @@ export default function StartKarta() {
     <div className="skn" ref={rot}>
       <style>{SKN_CSS}</style>
       <div className="skn-ram">
-        <div ref={kartDiv} className="skn-karta" role="region" aria-label="Karta över skärgården med öar, krogar, hamnar och boenden" />
+        <div ref={kartDiv} className="skn-karta" role="region" aria-label="Karta över skärgården med öar, krogar, hamnar och boenden">
+          {utanWebgl && (
+            <div style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
+              <KartaUtanWebGL text="Den här webbläsaren saknar stöd för kartgrafik." />
+            </div>
+          )}
+        </div>
 
         <div className="skn-panel">
           <div className="skn-tagg">Svalla-kartan</div>

@@ -13,12 +13,14 @@
  *
  * MapLibre laddas först när komponenten visas (dynamisk import).
  */
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { SEAMARK_TILE, SEAMARK_ATTR } from '@/lib/map-tiles'
 import { track } from '@/lib/analytics-events'
 import { pinHtml } from '@/lib/kartnal'
 import { aktuellKartstil, foljTema } from '@/app/upptack/maplibre'
+import { bevakaKartfel, giltigtCentrum, kartanSitterKvar, webglFinns } from '@/lib/kartskydd'
+import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import type { PlatsKategori } from '@/lib/platskategori'
 
 /**
@@ -45,73 +47,101 @@ interface Props {
 
 export default function PlaceMiniMap({ lat, lng, name, kategori, placeId, hero = false }: Props) {
   const mapDivRef = useRef<HTMLDivElement>(null)
+  const [utanWebgl, setUtanWebgl] = useState(false)
+  const koordinatOk = giltigtCentrum(lng, lat)
 
   useEffect(() => {
+    if (!koordinatOk) return
     let cancelled = false
     let map: import('maplibre-gl').Map | null = null
 
+    if (!webglFinns()) {
+      setUtanWebgl(true)
+      return
+    }
+
     ;(async () => {
-      const maplibregl = (await import('maplibre-gl')).default
-      if (cancelled || !mapDivRef.current) return
+      try {
+        const maplibregl = (await import('maplibre-gl')).default
+        if (cancelled || !mapDivRef.current || !maplibregl) {
+          if (!cancelled && !maplibregl) setUtanWebgl(true)
+          return
+        }
 
-      map = new maplibregl.Map({
-        container: mapDivRef.current,
-        style: aktuellKartstil(),
-        center: [lng, lat],
-        zoom: hero ? 12 : 12.5,
-        scrollZoom: false,             // tillåt scroll på sidan, inte zoom
-        cooperativeGestures: hero,
-        locale: {
-          'CooperativeGesturesHandler.WindowsHelpText': 'Håll Ctrl och skrolla för att zooma',
-          'CooperativeGesturesHandler.MacHelpText': 'Håll ⌘ och skrolla för att zooma',
-          'CooperativeGesturesHandler.MobileHelpText': 'Använd två fingrar för att flytta kartan',
-        },
-        dragRotate: false,
-        pitchWithRotate: false,
-        attributionControl: false,
-      })
-      // Källhänvisningen nere till vänster, så att den inte hamnar under
-      // knappen Vägbeskrivning nere till höger.
-      map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: SEAMARK_ATTR }), 'bottom-left')
-      map.touchZoomRotate.disableRotation()
+        try {
+          map = new maplibregl.Map({
+            container: mapDivRef.current,
+            style: aktuellKartstil(),
+            center: [lng, lat],
+            zoom: hero ? 12 : 12.5,
+            scrollZoom: false,             // tillåt scroll på sidan, inte zoom
+            cooperativeGestures: hero,
+            locale: {
+              'CooperativeGesturesHandler.WindowsHelpText': 'Håll Ctrl och skrolla för att zooma',
+              'CooperativeGesturesHandler.MacHelpText': 'Håll ⌘ och skrolla för att zooma',
+              'CooperativeGesturesHandler.MobileHelpText': 'Använd två fingrar för att flytta kartan',
+            },
+            dragRotate: false,
+            pitchWithRotate: false,
+            attributionControl: false,
+          })
+        } catch {
+          if (!cancelled) setUtanWebgl(true)
+          return
+        }
+        const skapad = map
+        bevakaKartfel(skapad, () => {
+          if (cancelled) return
+          try { skapad.remove() } catch { /* redan borta */ }
+          map = null
+          setUtanWebgl(true)
+        })
+        // Källhänvisningen nere till vänster, så att den inte hamnar under
+        // knappen Vägbeskrivning nere till höger.
+        map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: SEAMARK_ATTR }), 'bottom-left')
+        map.touchZoomRotate.disableRotation()
 
-      foljTema(map)
-      map.on('style.load', () => {
-        if (!map || map.getSource('sjomarken')) return
-        // Sjökortsmärken-overlay
-        map.addSource('sjomarken', { type: 'raster', tiles: [SEAMARK_TILE], tileSize: 256, maxzoom: 18 })
-        // Bara när man zoomat in: på översiktsnivån tog bågar och stolpar fokus från platsen (Tom 2026-11-28).
-        map.addLayer({ id: 'sjomarken', type: 'raster', source: 'sjomarken', minzoom: 14, paint: { 'raster-opacity': 0.85 } })
-      })
+        foljTema(map)
+        map.on('style.load', () => {
+          if (!map || !kartanSitterKvar(map) || map.getSource('sjomarken')) return
+          // Sjökortsmärken-overlay
+          map.addSource('sjomarken', { type: 'raster', tiles: [SEAMARK_TILE], tileSize: 256, maxzoom: 18 })
+          // Bara när man zoomat in: på översiktsnivån tog bågar och stolpar fokus från platsen (Tom 2026-11-28).
+          map.addLayer({ id: 'sjomarken', type: 'raster', source: 'sjomarken', minzoom: 14, paint: { 'raster-opacity': 0.85 } })
+        })
 
-      // Nålen: samma SVG som på Utforska. Spetsen sitter längst ned i mitten.
-      // revision 2026-10-02: nålen gör inget när man klickar, så den får ingen knapproll.
-      const el = document.createElement('div')
-      el.innerHTML = pinHtml(kategori)
-      el.setAttribute('aria-hidden', 'true')
-      new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 1] })
-        .setLngLat([lng, lat])
-        .addTo(map)
-      // MapLibre gör nålen till en fokuserbar knapp med namnet "Map marker".
-      // Den gör inget vid klick, så knapprollen tas bort (samma som för Leaflet 2026-10-02).
-      el.removeAttribute('role')
-      el.removeAttribute('tabindex')
-      el.removeAttribute('aria-label')
+        // Nålen: samma SVG som på Utforska. Spetsen sitter längst ned i mitten.
+        // revision 2026-10-02: nålen gör inget när man klickar, så den får ingen knapproll.
+        const el = document.createElement('div')
+        el.innerHTML = pinHtml(kategori)
+        el.setAttribute('aria-hidden', 'true')
+        new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 1] })
+          .setLngLat([lng, lat])
+          .addTo(map)
+        // MapLibre gör nålen till en fokuserbar knapp med namnet "Map marker".
+        // Den gör inget vid klick, så knapprollen tas bort (samma som för Leaflet 2026-10-02).
+        el.removeAttribute('role')
+        el.removeAttribute('tabindex')
+        el.removeAttribute('aria-label')
 
-      // Källhänvisningen syns först och fälls ihop till en i-knapp efter fem
-      // sekunder. OSM:s riktlinjer kräver att den syns utan att man klickar,
-      // men tillåter att den fälls ihop efter fem sekunder (läst 2026-11-28).
-      const ihop = setTimeout(() => {
-        mapDivRef.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
-      }, 5000)
-      map.once('remove', () => clearTimeout(ihop))
+        // Källhänvisningen syns först och fälls ihop till en i-knapp efter fem
+        // sekunder. OSM:s riktlinjer kräver att den syns utan att man klickar,
+        // men tillåter att den fälls ihop efter fem sekunder (läst 2026-11-28).
+        const ihop = setTimeout(() => {
+          mapDivRef.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
+        }, 5000)
+        map.once('remove', () => clearTimeout(ihop))
+      } catch {
+        try { map?.remove() } catch { /* redan borta */ }
+        if (!cancelled) setUtanWebgl(true)
+      }
     })()
 
     return () => {
       cancelled = true
-      map?.remove()
+      try { map?.remove() } catch { /* redan borta */ }
     }
-  }, [lat, lng, kategori, hero])
+  }, [lat, lng, kategori, hero, koordinatOk])
 
   // URLs för riktnings-knappar
   const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent)
@@ -128,7 +158,13 @@ export default function PlaceMiniMap({ lat, lng, name, kategori, placeId, hero =
       boxShadow: '0 2px 12px rgba(0, 30, 45, 0.10)',
       border: '1px solid rgba(10, 123, 140, 0.10)',
     }}>
-      <div ref={mapDivRef} className="place-mini-map" />
+      {utanWebgl || !koordinatOk ? (
+        <div className="place-mini-map">
+          <KartaUtanWebGL text="Den här webbläsaren saknar stöd för kartgrafik. Vägbeskrivningen fungerar ändå." />
+        </div>
+      ) : (
+        <div ref={mapDivRef} className="place-mini-map" />
+      )}
 
       {/* Vägbeskrivning-knapp */}
       <a
