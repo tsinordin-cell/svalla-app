@@ -11507,7 +11507,8 @@ export const ISLANDS: Island[] = [
       'Håll avstånd till vattenbrynet när Gotlandsfärjan passerar, svallvågorna kan bli upp till två meter.',
     ],
     related: ['oland', 'gotland', 'faro'],
-    tags: ['nationalpark', 'historia', 'naturreservat', 'dagsutflykt', 'mystik', 'kalmarsund'],
+    // Rättad 2026-11-30 enligt Toms beslut: Blå Jungfrun är nationalpark, inte naturreservat. KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/bla-jungfrun-nationalpark — "Blå Jungfruns nationalpark" (läst 2026-11-29)
+    tags: ['nationalpark', 'historia', 'dagsutflykt', 'mystik', 'kalmarsund'],
     insiderTips: [
       // KÄLLA: https://www.solkustturer.se/general-4 — "tar parkvakter emot er och hänvisar er till plats för information på Svenska eller Engelska", "Den obligatorista informationen fokuserar på säkerhet" (läst 2026-09-27); https://www.jungfruturer.se/ — "för en kostnad av 100 kr/person!", "Då förlängs vistelsen på ön till hela 5h 15min!" (läst 2026-09-27)
       'Vid ankomst ger parkvakterna obligatorisk säkerhetsinformation på svenska eller engelska; sedan vandrar man på egen hand. Vid dubbelturer från Byxelkrok kan man ombord boka om hemresan till den andra turen för 100 kr och få 5 tim 15 min på ön.',
