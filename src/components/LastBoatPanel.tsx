@@ -120,7 +120,8 @@ export default function LastBoatPanel({ islandSlug, islandName }: Props) {
   if (loading) return null
   if (error) return null
   if (!data || data.error === 'unknown_destination') return null
-  if (!data.return) return null  // ingen sista båt idag (redan gått, eller helg utan trafik)
+  // Hemresan kan saknas, eller sakna ben. .length på benen kastar annars.
+  if (!data.return || !Array.isArray(data.return.legs) || data.return.legs.length === 0) return null
 
   const lastTrip = data.return
   const effectiveStartTime = lastTrip.legs[0]?.rtFromTime || lastTrip.startTime
