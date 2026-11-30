@@ -36,7 +36,7 @@ export const DAGAR_VARSEL = 21
 export const TOM = '9520b990-4818-45aa-88bc-c21081fdb05a'
 export const DATUM_TITEL = 'DATUM: Guider med datum som har passerat eller passerar inom 21 dagar'
 
-const MANADER = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
+export const MANADER = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
 
 // Trafikbolagens domäner. Andra källor (myndigheter, verksamheter) räknas bara
 // om citatet själv säger tidtabell.
@@ -89,7 +89,7 @@ export function linjenyckel(url) {
   return m ? `${m[1].toLowerCase()}:${m[2].toLowerCase()}` : url
 }
 
-function filer(katalog) {
+export function filer(katalog) {
   const ut = []
   for (const namn of readdirSync(katalog)) {
     const vag = join(katalog, namn)
@@ -174,7 +174,7 @@ function guidedatum(idag) {
   }
 }
 
-async function supabase(vag, init = {}) {
+export async function supabase(vag, init = {}) {
   const url = process.env.SUPABASE_URL
   const nyckel = process.env.SUPABASE_SERVICE_ROLE_KEY
   const r = await fetch(`${url}/rest/v1/${vag}`, {
@@ -186,7 +186,7 @@ async function supabase(vag, init = {}) {
 }
 
 /** Skapar kortet, eller uppdaterar texten på ett öppet kort med samma titel. */
-async function skrivKort({ titel, text, prioritet, forfaller }) {
+export async function skrivKort({ titel, text, prioritet, forfaller }) {
   const oppna = await supabase(`team_tasks?select=id&title=eq.${encodeURIComponent(titel)}&status=neq.done`)
   if (oppna.length > 0) {
     await supabase(`team_tasks?id=eq.${oppna[0].id}`, { method: 'PATCH', body: JSON.stringify({ description: text, updated_at: new Date().toISOString() }) })
@@ -199,7 +199,7 @@ async function skrivKort({ titel, text, prioritet, forfaller }) {
   return 'skapat'
 }
 
-function stampel() {
+export function stampel() {
   return new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Stockholm', hour12: false }).slice(0, 16)
 }
 

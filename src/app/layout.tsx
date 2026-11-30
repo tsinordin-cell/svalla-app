@@ -28,7 +28,8 @@ import FeedbackWidget from '@/components/FeedbackWidget'
 import ForstaBesok from '@/components/ForstaBesok'
 import GuideKontroll from '@/components/GuideKontroll'
 import AppLankLyssnare from '@/components/AppLankLyssnare'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+// Speed Insights laddas först efter samtycke till analys (kort b03754f5, 2026-11-29).
+import SpeedInsightsSamtycke from '@/components/SpeedInsightsSamtycke'
 // Note: Leaflet CSS is imported dynamically in client components that need it, not here
 
 export const metadata: Metadata = {
@@ -122,8 +123,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Preconnect to Supabase — reduces connection latency for API + image CDN */}
         <link rel="preconnect" href="https://oiklttwylndesewauytj.supabase.co" />
         <link rel="dns-prefetch" href="https://oiklttwylndesewauytj.supabase.co" />
-        {/* Preconnect to OSM tile servers for Leaflet maps */}
-        <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+        {/* Kartornas rutservrar: OpenFreeMap (baskartan sedan 2026-11-29) och OpenSeaMap */}
+        <link rel="dns-prefetch" href="https://tiles.openfreemap.org" />
         <link rel="dns-prefetch" href="https://tiles.openseamap.org" />
         {/* (Preconnect till PostHog borttagen 2026-10-02: den kontaktade PostHog
             innan besökaren gett samtycke, och pekade dessutom på EU-regionen
@@ -200,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ForstaBesok />
             <GuideKontroll />
             <AppLankLyssnare />
-            <SpeedInsights />
+            <SpeedInsightsSamtycke />
           </ThemeProvider>
         </PostHogProvider>
       </body>

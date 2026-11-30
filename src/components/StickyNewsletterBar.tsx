@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 
 /**
  * Dyker upp efter 60% scroll på sidan.
@@ -111,7 +112,7 @@ export default function StickyNewsletterBar() {
           fontSize: 16, lineHeight: 1,
         }}
       >
-        ✕
+        <Icon name="x" size={20} stroke={2} style={{ display: 'block' }} />
       </button>
     </div>
   )

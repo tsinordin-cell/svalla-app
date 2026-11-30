@@ -396,7 +396,11 @@ export async function sendEmail(opts: {
   const vars = { email: opts.to, ...opts.vars, avreg_url: avreg.replace(/&/g, '&amp;') }
   // Loggan bäddas in inline (cid:) → syns även med externa bilder avstängda.
   const { subject, html, meta } = build(opts.template, vars, `cid:${LOGO_CID}`)
-  const from = process.env.EMAIL_FROM || meta.from || 'Svalla <info@svalla.se>'
+  // Utskick och dagmejl går från underdomänen mail.svalla.se (mallens from), så att
+  // svalla.se, som inloggningsmejlen går från, inte drabbas av utskickens rykte.
+  // Resends råd: en underdomän per mejltyp. Toms ja 2026-11-30. EMAIL_FROM gäller
+  // bara om en mall saknar from. Svar går till info@svalla.se (reply_to nedan).
+  const from = meta.from || process.env.EMAIL_FROM || 'Team Svalla <hej@mail.svalla.se>'
 
   try {
     const res = await fetch('https://api.resend.com/emails', {

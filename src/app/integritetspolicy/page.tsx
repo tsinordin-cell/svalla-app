@@ -29,7 +29,7 @@ export default function IntegritetspolicyPage() {
       }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <h1 style={{ fontSize: 28, fontWeight: 700, color: '#fff', margin: '0 0 6px' }}>Integritetspolicy</h1>
-          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-11-27</p>
+          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-11-29</p>
         </div>
       </div>
 
@@ -49,7 +49,7 @@ export default function IntegritetspolicyPage() {
             <li><strong>Analys.</strong> Samtycke, om du väljer Acceptera alla. Vi skickar sidans adress, att du lämnar en sida, och klick. Inte din e-post eller ditt användarnamn, och ingen inspelning av besöket. Samma godkända händelser sparas hos oss. Är du inloggad kan de knytas till kontot, tillsammans med sidans sökväg, webbläsartyp och land utifrån var du ansluter.</li>
             <li><strong>Betalning.</strong> Avtal, om du köper Svalla Pro, lyfter en loppisannons eller betalar en partnersida. Kortuppgifterna fyller du i på Stripes sida. Vi skickar e-postadress och konto. För en partnersida även företagsnamn och telefon om du angett den.</li>
             <li><strong>Turberättelse och Thorkel.</strong> Avtal, bara när du själv ber om det. Vi skickar det du skrivit. För Thorkel även dina senaste turer: rubrik, platsnamn och distans. Inte din e-post.</li>
-            <li><strong>Fel och att sidan ska ladda.</strong> Berättigat intresse: att sajten ska fungera. Felrapporter går till Sentry. Hur snabbt sidan laddades, och vilken sida det var, går till Vercel på varje sida, utan att vänta på ditt val om kakor.</li>
+            <li><strong>Fel och att sidan ska ladda.</strong> Berättigat intresse: att sajten ska fungera. Felrapporter går till Sentry. Hur snabbt sidan laddades, och vilken sida det var, går till Vercel, men bara om du väljer Acceptera alla.</li>
             <li><strong>Anmälningar.</strong> Berättigat intresse: att hålla Svalla tryggt. En människa hos oss läser det anmälda meddelandet och upp till tio meddelanden före det. Vi fattar inga beslut om dig som enbart bygger på automatisk behandling.</li>
             <li><strong>Verksamheter och hantverkare.</strong> Berättigat intresse: att det ska gå att hitta en verksamhet som själv har publicerat namn, adress, telefon, e-post, webbplats, öppettider eller, för hantverkare, yrke och vilka öar de tar uppdrag på. Källan är det de själva lagt ut. För en enskild firma kan det vara personuppgifter. Skriv till oss om något ska ändras eller tas bort.</li>
           </ul>
@@ -65,8 +65,8 @@ export default function IntegritetspolicyPage() {
             <li><strong>Stripe</strong> tar emot betalningen hos Stripe i USA. Överföringen stöds av EU-US Data Privacy Framework och EU:s standardavtalsklausuler, enligt <a href="https://stripe.com/legal/dta" target="_blank" rel="noopener noreferrer" style={lank}>Stripes överföringsvillkor</a>.</li>
             <li><strong>Google</strong> lämnar vissa platsbilder. Vi skickar inte ditt konto dit. En länk till Google Maps öppnas först när du klickar.</li>
             <li><strong>Anthropic</strong> skriver turberättelsen och Thorkels svar, på servrar i USA. Enligt deras integritetspolicy används standardavtalsklausuler, eller ett beslut om adekvat skyddsnivå, när uppgifter lämnar EU. <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" style={lank}>Anthropics integritetspolicy</a>.</li>
-            <li><strong>Open-Meteo</strong>, i Schweiz, lämnar vädret. Webbläsaren skickar öns koordinater, så de ser din IP-adress och de koordinaterna. Det är öns läge, inte din position. Enligt <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer" style={lank}>leverantörens villkor</a>.</li>
-            <li><strong>OpenStreetMap, OpenSeaMap och Wikimedia.</strong> När kartan eller en öbild visas hämtar webbläsaren den därifrån. De ser din IP-adress och vilken bild det är.</li>
+            <li><strong>Open-Meteo</strong>, i Schweiz, lämnar vädret. Vår server hämtar vädret och skickar bara koordinater, så Open-Meteo ser inte din IP-adress. Oftast är det en ös eller kartans läge. I flödet är det din position, avrundad till ungefär 100 meter, om du har gett webbläsaren lov att visa den. Enligt <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer" style={lank}>leverantörens villkor</a>.</li>
+            <li><strong>OpenFreeMap, OpenStreetMap, OpenSeaMap och Wikimedia.</strong> När kartan eller en öbild visas hämtar webbläsaren den därifrån. De ser din IP-adress och vilken bild det är. Kartan på svalla.se/upptack kontaktar OpenFreeMap, OpenStreetMap, OpenSeaMap och Nominatim, OpenStreetMaps platssök, redan när sidan öppnas, så de ser din IP-adress.</li>
             <li><strong>Upstash</strong> kan spara en kortlivad räknare, som kan innehålla din IP-adress eller ditt konto, i datacenter i olika länder. Bolaget finns i USA. Överföringen stöds av EU-US Data Privacy Framework eller standardavtalsklausuler, enligt <a href="https://upstash.com/trust/privacy" target="_blank" rel="noopener noreferrer" style={lank}>Upstashs integritetspolicy</a>.</li>
           </ul>
 
@@ -83,7 +83,7 @@ export default function IntegritetspolicyPage() {
           <h2 style={h2}>5. Dina rättigheter</h2>
           <p>Du kan begära tillgång, rättelse, radering, begränsning och dataportabilitet, och du kan invända mot behandling som stöds av berättigat intresse. Samtycke tar du tillbaka när du vill: välj Endast nödvändiga, avregistrera nyhetsbrevet eller stäng av julkalenderns påminnelse. Det påverkar inte sådant vi redan gjort.</p>
           <p>Du kan också klaga hos <a href="https://www.imy.se" target="_blank" rel="noopener noreferrer" style={lank}>Integritetsskyddsmyndigheten (IMY)</a>.</p>
-          <p>Skriv till <a href="mailto:info@svalla.se" style={lank}>info@svalla.se</a>. Säg vilken rätt det gäller och vilken e-postadress kontot har. Radering kan du också göra själv via Radera mitt konto.</p>
+          <p>Skriv till <a href="mailto:info@svalla.se" style={lank}>info@svalla.se</a>. Säg vilken rätt det gäller och vilken e-postadress kontot har. Radering kan du också göra själv via Radera mitt konto. Dina uppgifter kan du också ladda ner själv under Inställningar, via Ladda ner mina uppgifter.</p>
 
           <h2 style={h2}>6. Barn</h2>
           <p>I <Link href="/anvandarvillkor" style={lank}>användarvillkoren</Link> står att du måste vara minst 13 år för att skapa ett konto.</p>

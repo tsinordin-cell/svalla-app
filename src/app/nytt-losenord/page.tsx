@@ -28,7 +28,7 @@ type Lage = 'kontrollerar' | 'formular' | 'ogiltig' | 'klar'
 function felText(m: string): string {
   const s = m.toLowerCase()
   if (s.includes('should be different') || s.includes('same_password')) return 'Välj ett annat lösenord än det du hade.'
-  if (s.includes('at least') || s.includes('weak')) return 'Lösenordet måste vara minst 6 tecken.'
+  if (s.includes('at least') || s.includes('weak')) return 'Lösenordet måste vara minst 8 tecken.'
   if (s.includes('session') || s.includes('jwt') || s.includes('expired')) return 'Länken har gått ut. Begär en ny länk och försök igen.'
   return 'Det gick inte att byta lösenord. Försök igen, eller begär en ny länk.'
 }
@@ -110,7 +110,7 @@ export default function NyttLosenordPage() {
   async function spara(e: React.FormEvent) {
     e.preventDefault()
     setFel('')
-    if (losen.length < 6) { setFel('Lösenordet måste vara minst 6 tecken.'); return }
+    if (losen.length < 8) { setFel('Lösenordet måste vara minst 8 tecken.'); return }
     if (losen !== igen) { setFel('Lösenorden matchar inte.'); return }
     setSparar(true)
     const { error } = await supabase.auth.updateUser({ password: losen })
@@ -160,11 +160,11 @@ export default function NyttLosenordPage() {
 
           {lage === 'formular' && (
             <form onSubmit={spara} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <label htmlFor="nytt-losen" style={{ fontSize: 13, fontWeight: 600, color: 'var(--txt2)' }}>Nytt lösenord (minst 6 tecken)</label>
-              <input id="nytt-losen" type={visa ? 'text' : 'password'} autoComplete="new-password" minLength={6} required
+              <label htmlFor="nytt-losen" style={{ fontSize: 13, fontWeight: 600, color: 'var(--txt2)' }}>Nytt lösenord (minst 8 tecken)</label>
+              <input id="nytt-losen" type={visa ? 'text' : 'password'} autoComplete="new-password" minLength={8} required
                 value={losen} onChange={e => setLosen(e.target.value)} style={falt} />
               <label htmlFor="nytt-losen-igen" style={{ fontSize: 13, fontWeight: 600, color: 'var(--txt2)' }}>Skriv lösenordet igen</label>
-              <input id="nytt-losen-igen" type={visa ? 'text' : 'password'} autoComplete="new-password" minLength={6} required
+              <input id="nytt-losen-igen" type={visa ? 'text' : 'password'} autoComplete="new-password" minLength={8} required
                 value={igen} onChange={e => setIgen(e.target.value)} style={falt} />
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--txt2)' }}>
                 <input type="checkbox" checked={visa} onChange={e => setVisa(e.target.checked)} /> Visa lösenord

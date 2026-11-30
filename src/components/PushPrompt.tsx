@@ -153,7 +153,7 @@ export default function PushPrompt() {
         width: 28, height: 28, cursor: 'pointer', color: 'rgba(255,255,255,0.7)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 16, flexShrink: 0,
-      }}>×</button>
+      }}><Icon name="x" size={16} /></button>
 
       <style>{`
         @keyframes slideUp {

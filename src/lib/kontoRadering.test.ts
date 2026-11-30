@@ -101,8 +101,6 @@ describe('stadaPersonuppgifter', () => {
         { hink: 'forum-images', sokvag: `${ID}/a.jpg` },
         { hink: 'forum-images', sokvag: `${ID}/b.jpg` },
         { hink: 'forum-images', sokvag: 'annan/c.jpg' },
-        { hink: 'trip-images', sokvag: `stories/${ID}/s.jpg` },
-        { hink: 'trip-images', sokvag: `checkin/${ID}/x.jpg` },
       ],
     })
     const fel: string[] = []
@@ -118,7 +116,6 @@ describe('stadaPersonuppgifter', () => {
     ])
     expect(k.borttag).toEqual([
       { hink: 'forum-images', sokvagar: [`${ID}/a.jpg`, `${ID}/b.jpg`] },
-      { hink: 'trip-images', sokvagar: [`stories/${ID}/s.jpg`] },
     ])
   })
 
@@ -150,7 +147,8 @@ describe('stadaPersonuppgifter', () => {
     expect(fel).toEqual(['email_log', 'forum-images'])
     expect(k.raderingar.some(r => r.tabell === 'email_subscribers')).toBe(true)
     expect(k.raderingar.some(r => r.tabell === 'email_log' && r.kolumn === 'email')).toBe(true)
-    expect(k.listor.some(l => l.hink === 'trip-images')).toBe(true)
+    // Hinken trip-images finns inte och ska inte listas.
+    expect(k.listor.some(l => l.hink === 'trip-images')).toBe(false)
   })
 
   it('kastar inte om felrapporten själv kastar', async () => {

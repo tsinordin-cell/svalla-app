@@ -122,7 +122,7 @@ export default function SeasonToolBanner() {
           cursor: 'pointer',
         }}
       >
-        ×
+        <Icon name="x" size={14} style={{ display: 'block', margin: '0 auto' }} />
       </button>
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
         <div style={{

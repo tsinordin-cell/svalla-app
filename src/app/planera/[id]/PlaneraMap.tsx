@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react'
 import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
-import { baseTile, SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
+import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 
 type Stop = {
   lat: number
@@ -77,8 +78,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       })
       mapRef.current = map
 
-      const { url: tileUrl, attr: tileAttr } = baseTile()
-      L.tileLayer(tileUrl, { maxZoom: 18, attribution: tileAttr }).addTo(map)
+      laggTillBaskarta(L, map)
 
       L.tileLayer(SEAMARK_TILE, {
         maxZoom: 18, opacity: 0.85, crossOrigin: '',

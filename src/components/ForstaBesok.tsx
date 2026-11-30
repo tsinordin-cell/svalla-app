@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import { track } from '@/lib/analytics-events'
+import Icon from '@/components/Icon'
 
 const PROFIL = 'svalla_profil'
 export const KONTO_KLICK = 'svalla_forsta_besok'          // 'konto' = har gått vidare till kontoskapande
@@ -130,7 +131,7 @@ export default function ForstaBesok() {
           <img src="/thorkel-avatar.svg" alt="" width={32} height={32} />
           <span>{lage === 'tillbaka' ? 'Thorkel har tips utifrån dina svar' : 'Thorkel vill hjälpa dig hitta rätt'}</span>
         </button>
-        <button type="button" className="fb-stang fb-stang-liten" aria-label="Stäng" onClick={() => stang('nej')}>×</button>
+        <button type="button" className="fb-stang fb-stang-liten" aria-label="Stäng" onClick={() => stang('nej')}><Icon name="x" size={22} style={{ display: 'block' }} /></button>
         <style>{`
           .fb-liten-ruta{position:fixed;left:12px;right:84px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;background:#fff;border-radius:999px;padding:6px 40px 6px 6px;box-shadow:0 10px 30px rgba(7,26,44,.22);animation:fbIn .35s ease-out}
           /* Ovanför bottenmenyn där den finns, annars låg rutan över Utforska, Planera, Logga tur och Flöde (500 px, 22 nov 2026). */
@@ -147,7 +148,7 @@ export default function ForstaBesok() {
   const tips = (lage === 'klar' || lage === 'tillbaka') ? tipsFor(svar) : []
   return (
     <div className="fb-ruta" role="dialog" aria-label="Thorkel, Svallas skärgårdsguide">
-      <button type="button" className="fb-stang" aria-label="Stäng" onClick={() => stang('nej')}>×</button>
+      <button type="button" className="fb-stang" aria-label="Stäng" onClick={() => stang('nej')}><Icon name="x" size={22} style={{ display: 'block' }} /></button>
       <div className="fb-topp">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/thorkel-avatar.svg" alt="" width={40} height={40} />

@@ -21,6 +21,8 @@ import { useEffect, useState } from 'react'
 import { vagDitText } from '@/lib/ingen-trafik'
 import { getIslandTransit, getReseplanerare } from '@/lib/transit-stops'
 import { arBatben } from '@/lib/batben'
+import { utanLangVantan, batenGarEfterMidnatt } from '@/lib/langa-resor'
+import { dagEtikett } from '@/lib/transitDate'
 
 interface TripLeg {
   category: string
@@ -200,6 +202,12 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
     )
   }
 
+  // Toms beslut 2026-11-29 ("Dölj lång väntan"): resor med över 2 timmars väntan vid ett byte döljs (src/lib/langa-resor.ts).
+  const visade = data ? utanLangVantan(data.trips) : []
+  const allaDolda = Boolean(data && data.trips.length > 0 && visade.length === 0)
+  const forstaDolda = allaDolda ? data?.trips[0] : undefined
+  const nattresa = forstaDolda ? batenGarEfterMidnatt(forstaDolda, arBatben) : false
+
   // Rubriken hette "Hur du tar dig till X" fram till 2026-09-19. Ö-sidan har
   // redan en statisk sektion "Ta sig dit" längre ner; två rubriker som lovar
   // samma sak läste som dubblett. Widgeten visar avgångar — säg det.
@@ -264,17 +272,35 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
           <div style={{
             display: 'flex', flexDirection: 'column', gap: 10,
           }}>
-            {data.trips.slice(0, 3).map((t, i) => (
+            {visade.slice(0, 3).map((t, i) => (
               <TripRow key={i} trip={t} originName={data.originName} destName={data.destName} reseplanerareUrl={reseplanerare.url} />
             ))}
           </div>
+
+          {allaDolda && (
+            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)', margin: 0, lineHeight: 1.5 }}>
+              {nattresa && forstaDolda ? (
+                <>
+                  <strong style={{ color: '#fff' }}>Ingen båt i kväll.</strong>{' '}
+                  Första resan vi hittar är framme {forstaDolda.endTime} i morgon.
+                </>
+              ) : (
+                <>Ingen resa hit utan lång väntan vid ett byte just nu.</>
+              )}{' '}
+              Se{' '}
+              <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer"
+                 style={{ color: '#ffd28a', textDecoration: 'underline' }}>
+                {reseplanerare.namn}
+              </a>.
+            </p>
+          )}
 
           {/* P0 24 (2026-11-17, Kontrollanten MÄTT på /o/moja): rutan visade en resa 14:45 till
               Möjaström med ankomst 18:49. Den genomgående turen 1441 (onsdag och torsdag) har Xb vid
               Möjaström i Waxholmsbolagets tabell 14: ingen fast tid, och resan måste beställas.
               ResRobot säger inte vilka turer som kräver beställning, så på öar med bestallningTabell
               står det direkt under tiderna. KÄLLA-raderna står vid värdet i transit-stops.ts. */}
-          {bestallningTabell && (
+          {bestallningTabell && !allaDolda && (
             <p role="note" style={{
               fontSize: 12.5, color: '#fff', fontWeight: 700,
               margin: '10px 0 0', lineHeight: 1.5,
@@ -354,6 +380,7 @@ function TripRow({ trip, originName, destName, reseplanerareUrl }: { trip: TripS
   const delayMin = trip.maxDelayMin ?? 0
   const hasDelay = trip.hasDelay === true && delayMin >= 1
   const rtStartTime = trip.legs[0]?.rtFromTime
+  const dag = dagEtikett(trip.startDate)
 
   // Färgkodning: röd = inställd, gul = försenad, default = som tidigare
   const accent = isCancelled
@@ -379,6 +406,12 @@ function TripRow({ trip, originName, destName, reseplanerareUrl }: { trip: TripS
     >
       {/* Tid: stor avgång + mindre ankomst (med realtid-overlay om tillgänglig) */}
       <div style={{ flexShrink: 0, minWidth: 86 }}>
+        {/* Toms ja 2026-11-29: "i morgon" framför avgångar som går nästa dag (src/lib/transitDate.ts). */}
+        {dag && (
+          <div style={{ fontSize: 11, fontWeight: 700, color: '#ffd28a', marginBottom: 3, letterSpacing: 0.2 }}>
+            {dag.charAt(0).toUpperCase() + dag.slice(1)}
+          </div>
+        )}
         <div style={{
           fontSize: 19, fontWeight: 700, lineHeight: 1,
           fontVariantNumeric: 'tabular-nums',

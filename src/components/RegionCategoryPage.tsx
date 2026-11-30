@@ -8,6 +8,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
+import Icon from '@/components/Icon'
 
 // koder: alla archipelago_region-koder som hör till regionen. Tidigare matchades
 // bara en exakt kod, så t.ex. 'bohuslan_nord' föll bort från /bohuslan/* (mätt
@@ -229,7 +230,7 @@ export default async function RegionCategoryPage({
                   {p.endast_medlemmar && <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--txt-muted, #555)' }}>Endast medlemmar</div>}
                   {p.google_rating != null && (
                     <div style={{ fontSize: 14, color: 'var(--txt-muted, #555)', marginTop: 4 }}>
-                      ★ {p.google_rating.toFixed(1).replace('.', ',')} på Google {p.google_ratings_total != null && <span style={{ opacity: 0.7 }}>({p.google_ratings_total} recensioner)</span>}
+                      <Icon name="star" size={13} stroke={1.5} style={{ display: 'inline-block', fill: 'currentColor', verticalAlign: '-1px' }} /> {p.google_rating.toFixed(1).replace('.', ',')} på Google {p.google_ratings_total != null && <span style={{ opacity: 0.7 }}>({p.google_ratings_total} recensioner)</span>}
                     </div>
                   )}
                 </div>

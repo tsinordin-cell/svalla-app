@@ -4,7 +4,8 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
-import { baseTile, SEAMARK_TILE } from '@/lib/map-tiles'
+import { SEAMARK_TILE } from '@/lib/map-tiles'
+import { laggTillBaskarta } from '@/lib/baskarta'
 import { splitAtAnomalies } from '@/lib/routeSmooth'
 
 /**
@@ -56,7 +57,7 @@ export default function TurKartvisare({
       if (avbruten) return
 
       karta = L.map(el, { zoomControl: false, attributionControl: false, zoomSnap: 0.25 })
-      L.tileLayer(baseTile().url, { maxZoom: 18 }).addTo(karta)
+      laggTillBaskarta(L, karta)
       L.tileLayer(SEAMARK_TILE, { maxZoom: 18, opacity: 0.9 }).addTo(karta)
 
       // Samma linje som i turkortet: orange, bruten där spåret har ett hopp.

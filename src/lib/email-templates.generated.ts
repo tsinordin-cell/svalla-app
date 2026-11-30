@@ -723,7 +723,7 @@ layout: fullt
 subject_options:
   - "{{avsandare}} gav dig en uppgift: {{titel}}"
 preheader: "{{titel}}"
-from: "Svalla Team <hej@mail.svalla.se>"
+from: "Team Svalla <hej@mail.svalla.se>"
 ---
 
 # Du har fått en uppgift
