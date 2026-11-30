@@ -80,12 +80,14 @@ Om inga backups syns: kontakta Supabase-support direkt — `support@supabase.com
 
 ## Krypterad kopia i Drive (veckovis)
 
-Arbetsflödet `.github/workflows/backup-drive.yml` lägger varje måndag 03:30 UTC en krypterad kopia i den delade enheten Svalla, mappen `svalla-backup`:
+Arbetsflödet `.github/workflows/backup-drive.yml` tar varje måndag 03:30 UTC en krypterad kopia:
 
 - `db/svalla-ÅÅÅÅ-MM-DD.sql.gz`: pg_dump av schemana public, auth och storage.
 - `storage/<bucket>/`: filerna i Storage. Bara nya och ändrade filer kopieras.
 
-Filnamnen och innehållet är krypterade med rclone crypt. Lösenfrasen finns som GitHub-hemligheten `BACKUP_PASSPHRASE` och hos Tom. Utan den går kopian inte att läsa.
+Filnamnen och innehållet är krypterade med rclone crypt. Lösenfrasen finns som GitHub-hemligheten `BACKUP_PASSPHRASE` och hos Tom. Utan den går kopian inte att läsa. Inget okrypterat laddas upp.
+
+Finns både `GDRIVE_SA_JSON` och `GDRIVE_SHARED_DRIVE_ID` läggs kopian i den delade enheten Svalla, mappen `svalla-backup`. Saknas någon av dem skrivs en varning i loggen (inte ett fel), Drive hoppas över, och de krypterade filerna laddas upp som GitHub-artifact `svalla-backup-ÅÅÅÅ-MM-DD` med 30 dagars retention. Körningen skriver en kort sammanfattning till step summary: storlek på databasfilen, antal tabeller i dumpen, antal Storage-objekt och deras sammanlagda storlek.
 
 Återställa från Drive:
 
@@ -93,6 +95,8 @@ Filnamnen och innehållet är krypterade med rclone crypt. Lösenfrasen finns so
 2. `rclone copy krypt:db/svalla-ÅÅÅÅ-MM-DD.sql.gz .` och `gunzip` filen.
 3. Skapa ett nytt Supabase-projekt och kör `psql "<nya projektets anslutning>" -f svalla-ÅÅÅÅ-MM-DD.sql`.
 4. Filerna: `rclone copy krypt:storage/<bucket> <s3-remote mot nya projektet>:<bucket>`.
+
+Återställa från artifact: ladda ner `svalla-backup-ÅÅÅÅ-MM-DD` från körningen i GitHub Actions och packa upp den. Ställ in en crypt-remote med samma lösenfras vars remote pekar på den uppackade mappen (lokal sökväg, utan kolon). Därefter samma `rclone copy` som ovan. Artifacten försvinner efter 30 dagar.
 
 Inget raderas automatiskt i Drive. Kopior av raderade konton ligger alltså kvar tills någon tar bort gamla kopior.
 
