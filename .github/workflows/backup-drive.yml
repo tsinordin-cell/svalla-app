@@ -1,21 +1,28 @@
 name: Krypterad backup till Drive
 
 # Varje vecka: en krypterad kopia av databasen (public, auth, storage) och av
-# filerna i Storage till Svallas delade Drive, alltså hos en annan leverantör
-# än Supabase. Kort d122cbc6, 612b36c3 och 00e17d2c.
+# filerna i Storage. Finns båda Drive-hemligheterna laddas kopian upp till
+# Svallas delade Drive, alltså hos en annan leverantör än Supabase. Saknas
+# någon av dem hoppas Drive över och samma krypterade arkiv sparas som
+# GitHub-artifact i 30 dagar. Kort d122cbc6, 612b36c3 och 00e17d2c.
 #
 # Allt krypteras med rclone crypt innan det lämnar körningen. Utan lösenfrasen
-# går filerna i Drive inte att läsa, varken av Google eller av någon annan.
-# Repot är publikt, så loggen skriver aldrig ut filnamn eller innehåll.
+# går filerna inte att läsa, varken i Drive eller i artifacten. Repot är
+# publikt, så loggen skriver aldrig ut hemligheter, filnamn eller innehåll.
+# Inget okrypterat laddas upp.
 #
-# Hemligheter (Settings > Secrets and variables > Actions). Saknas någon
-# stoppar körningen med fel i stället för att låtsas att den lyckats:
+# Obligatoriska hemligheter (Settings > Secrets and variables > Actions).
+# Saknas någon stoppar körningen med fel i stället för att låtsas att den
+# lyckats:
 #   SUPABASE_DB_URL              anslutningssträng, Session pooler (port 5432)
 #   SUPABASE_S3_ACCESS_KEY_ID    Storage > S3 Connection > New access key
 #   SUPABASE_S3_SECRET_ACCESS_KEY
+#   BACKUP_PASSPHRASE            lösenfras för krypteringen, sparas även hos Tom
+#
+# Drive, valfria. Båda krävs för uppladdning dit. Saknas någon skrivs en
+# varning (inte ett fel) och de krypterade arkiven blir en artifact:
 #   GDRIVE_SA_JSON               tjänstekontots JSON-nyckel, hela filen
 #   GDRIVE_SHARED_DRIVE_ID       id för den delade enheten Svalla
-#   BACKUP_PASSPHRASE            lösenfras för krypteringen, sparas även hos Tom
 #
 # Inget raderas i Drive. Databaskopian är cirka 90 MB okomprimerad i dag.
 #
@@ -28,6 +35,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   backup:
@@ -41,13 +49,28 @@ jobs:
       GDRIVE_SHARED_DRIVE_ID: ${{ secrets.GDRIVE_SHARED_DRIVE_ID }}
       BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
     steps:
-      - name: Kontrollera att alla hemligheter finns
+      - name: Kontrollera hemligheter
+        id: koll
         run: |
           saknas=0
-          for n in SUPABASE_DB_URL S3_KEY S3_SECRET GDRIVE_SA_JSON GDRIVE_SHARED_DRIVE_ID BACKUP_PASSPHRASE; do
-            if [ -z "${!n}" ]; then echo "::error::Hemligheten för $n saknas"; saknas=1; fi
-          done
-          exit $saknas
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::Hemligheten SUPABASE_DB_URL saknas"; saknas=1; fi
+          if [ -z "$S3_KEY" ]; then echo "::error::Hemligheten SUPABASE_S3_ACCESS_KEY_ID saknas"; saknas=1; fi
+          if [ -z "$S3_SECRET" ]; then echo "::error::Hemligheten SUPABASE_S3_SECRET_ACCESS_KEY saknas"; saknas=1; fi
+          if [ -z "$BACKUP_PASSPHRASE" ]; then echo "::error::Hemligheten BACKUP_PASSPHRASE saknas"; saknas=1; fi
+          if [ "$saknas" -ne 0 ]; then exit 1; fi
+
+          dag=$(date -u +%Y-%m-%d)
+          echo "dag=$dag" >> "$GITHUB_OUTPUT"
+          echo "BACKUP_DAG=$dag" >> "$GITHUB_ENV"
+
+          if [ -n "$GDRIVE_SA_JSON" ] && [ -n "$GDRIVE_SHARED_DRIVE_ID" ]; then
+            echo "drive=true" >> "$GITHUB_OUTPUT"
+            echo "DRIVE_ENABLED=true" >> "$GITHUB_ENV"
+          else
+            echo "drive=false" >> "$GITHUB_OUTPUT"
+            echo "DRIVE_ENABLED=false" >> "$GITHUB_ENV"
+            echo "::warning::GDRIVE_SA_JSON eller GDRIVE_SHARED_DRIVE_ID saknas. Hoppar över uppladdning till Drive och laddar upp krypterade arkiv som artifact."
+          fi
 
       - name: Installera pg_dump 17 och rclone
         run: |
@@ -61,17 +84,10 @@ jobs:
 
       - name: Ställ in rclone
         run: |
-          printf '%s' "$GDRIVE_SA_JSON" > "$RUNNER_TEMP/sa.json"
           obs=$(rclone obscure "$BACKUP_PASSPHRASE")
           echo "::add-mask::$obs"
+          mkdir -p "$RUNNER_TEMP/krypterat"
           {
-            echo "RCLONE_CONFIG_GDRIVE_TYPE=drive"
-            echo "RCLONE_CONFIG_GDRIVE_SCOPE=drive"
-            echo "RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_FILE=$RUNNER_TEMP/sa.json"
-            echo "RCLONE_CONFIG_GDRIVE_TEAM_DRIVE=$GDRIVE_SHARED_DRIVE_ID"
-            echo "RCLONE_CONFIG_KRYPT_TYPE=crypt"
-            echo "RCLONE_CONFIG_KRYPT_REMOTE=gdrive:svalla-backup"
-            echo "RCLONE_CONFIG_KRYPT_PASSWORD=$obs"
             echo "RCLONE_CONFIG_SUPA_TYPE=s3"
             echo "RCLONE_CONFIG_SUPA_PROVIDER=Other"
             echo "RCLONE_CONFIG_SUPA_ENDPOINT=https://oiklttwylndesewauytj.storage.supabase.co/storage/v1/s3"
@@ -79,27 +95,131 @@ jobs:
             echo "RCLONE_CONFIG_SUPA_FORCE_PATH_STYLE=true"
             echo "RCLONE_CONFIG_SUPA_ACCESS_KEY_ID=$S3_KEY"
             echo "RCLONE_CONFIG_SUPA_SECRET_ACCESS_KEY=$S3_SECRET"
+            echo "RCLONE_CONFIG_KRYPT_TYPE=crypt"
+            echo "RCLONE_CONFIG_KRYPT_FILENAME_ENCRYPTION=standard"
+            echo "RCLONE_CONFIG_KRYPT_DIRECTORY_NAME_ENCRYPTION=true"
+            echo "RCLONE_CONFIG_KRYPT_PASSWORD=$obs"
+            if [ "$DRIVE_ENABLED" = "true" ]; then
+              printf '%s' "$GDRIVE_SA_JSON" > "$RUNNER_TEMP/sa.json"
+              echo "RCLONE_CONFIG_GDRIVE_TYPE=drive"
+              echo "RCLONE_CONFIG_GDRIVE_SCOPE=drive"
+              echo "RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_FILE=$RUNNER_TEMP/sa.json"
+              echo "RCLONE_CONFIG_GDRIVE_TEAM_DRIVE=$GDRIVE_SHARED_DRIVE_ID"
+              echo "RCLONE_CONFIG_KRYPT_REMOTE=gdrive:svalla-backup"
+            else
+              echo "RCLONE_CONFIG_KRYPT_REMOTE=$RUNNER_TEMP/krypterat"
+            fi
           } >> "$GITHUB_ENV"
 
-      - name: Databasen till Drive
+      - name: Databasen, krypterad
         run: |
           set -o pipefail
-          dag=$(date -u +%Y-%m-%d)
-          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+          dag="$BACKUP_DAG"
+          tabellfil="$RUNNER_TEMP/tabeller.txt"
+          fel="$RUNNER_TEMP/pgdump.err"
+          if ! /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
             --schema=public --schema=auth --schema=storage \
             --no-owner --quote-all-identifiers \
-            | gzip -9 | rclone rcat -q "krypt:db/svalla-$dag.sql.gz"
+            2>"$fel" \
+            | awk -v ut="$tabellfil" '
+                BEGIN { n = 0 }
+                /^CREATE TABLE / { n++ }
+                { print }
+                END { printf("%d\n", n) > ut }
+              ' \
+            | gzip -9 \
+            | rclone rcat -q "krypt:db/svalla-$dag.sql.gz"
+          then
+            echo "::error::Databasdumpen eller krypteringen misslyckades"
+            if [ -s "$fel" ]; then
+              sed -E 's#[a-zA-Z][a-zA-Z0-9+.-]*://[^[:space:]]*#<borttaget>#g' "$fel"
+            fi
+            rm -f "$fel" "$tabellfil"
+            exit 1
+          fi
+          rm -f "$fel"
+          tabeller=$(cat "$tabellfil")
+          rm -f "$tabellfil"
           storlek=$(rclone size --json "krypt:db/svalla-$dag.sql.gz" | python3 -c 'import json,sys; print(json.load(sys.stdin)["bytes"])')
-          echo "Databaskopia: $storlek byte"
+          echo "Databaskopia: $storlek byte, $tabeller tabeller"
           [ "$storlek" -gt 100000 ] || { echo "::error::Databaskopian är misstänkt liten"; exit 1; }
+          [ "$tabeller" -gt 0 ] || { echo "::error::Dumpen innehåller inga tabeller"; exit 1; }
+          echo "BACKUP_DB_BYTES=$storlek" >> "$GITHUB_ENV"
+          echo "BACKUP_TABLES=$tabeller" >> "$GITHUB_ENV"
 
-      - name: Storage till Drive (bara nya och ändrade filer)
+      - name: Storage, krypterad (bara nya och ändrade filer)
         run: |
+          objekt=0
+          byte=0
           for b in images forum-images trips team-attachments dm-bilder; do
+            json=$(rclone size --json "supa:$b")
+            n=$(printf '%s' "$json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["count"])')
+            s=$(printf '%s' "$json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["bytes"])')
+            objekt=$((objekt + n))
+            byte=$((byte + s))
             rclone copy -q --transfers 8 "supa:$b" "krypt:storage/$b"
           done
-          rclone size "krypt:storage" | tail -2
+          echo "Storage-objekt: $objekt"
+          echo "Storage-byte: $byte"
+          echo "BACKUP_STORAGE_COUNT=$objekt" >> "$GITHUB_ENV"
+          echo "BACKUP_STORAGE_BYTES=$byte" >> "$GITHUB_ENV"
+          if [ "$DRIVE_ENABLED" != "true" ]; then
+            # Avbryt innan artifact om någon fil saknar rclone crypt-headern.
+            # Headern är RCLONE följt av två nollbyte. Inget filnamn skrivs ut.
+            python3 - <<'PY'
+          import os, sys
+          root = os.path.join(os.environ["RUNNER_TEMP"], "krypterat")
+          magic = b"RCLONE\x00\x00"
+          files = 0
+          for dirpath, _, names in os.walk(root):
+              for name in names:
+                  files += 1
+                  with open(os.path.join(dirpath, name), "rb") as fh:
+                      if fh.read(len(magic)) != magic:
+                          print("::error::En fil i backupkatalogen är inte rclone-krypterad. Avbryter uppladdningen.")
+                          sys.exit(1)
+          if files == 0:
+              print("::error::Inga krypterade filer skapades")
+              sys.exit(1)
+          print(f"Krypteringskontroll: {files} filer")
+          PY
+            enc=$(du -sb "$RUNNER_TEMP/krypterat" | awk '{print $1}')
+            echo "Krypterad katalog: $enc byte"
+            echo "BACKUP_ENC_BYTES=$enc" >> "$GITHUB_ENV"
+          fi
+
+      - name: Sammanfattning
+        if: success()
+        run: |
+          {
+            echo "## Krypterad backup"
+            echo ""
+            echo "| Uppgift | Värde |"
+            echo "| --- | --- |"
+            echo "| Datum | ${BACKUP_DAG} |"
+            if [ "$DRIVE_ENABLED" = "true" ]; then
+              echo "| Destination | Google Drive, mappen svalla-backup |"
+            else
+              echo "| Destination | GitHub artifact svalla-backup-${BACKUP_DAG} (30 dagar) |"
+              echo "| Krypterad katalog | ${BACKUP_ENC_BYTES} byte |"
+            fi
+            echo "| Databasfil (gzip) | ${BACKUP_DB_BYTES} byte |"
+            echo "| Tabeller i dumpen | ${BACKUP_TABLES} |"
+            echo "| Storage-objekt | ${BACKUP_STORAGE_COUNT} |"
+            echo "| Storage, filstorlek | ${BACKUP_STORAGE_BYTES} byte |"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Ladda upp krypterad kopia som artifact
+        if: steps.koll.outputs.drive != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: svalla-backup-${{ steps.koll.outputs.dag }}
+          path: ${{ runner.temp }}/krypterat
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+          include-hidden-files: true
 
       - name: Städa
         if: always()
-        run: rm -f "$RUNNER_TEMP/sa.json"
+        run: rm -f "$RUNNER_TEMP/sa.json" "$RUNNER_TEMP/tabeller.txt" "$RUNNER_TEMP/pgdump.err"
