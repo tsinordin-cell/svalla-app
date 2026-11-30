@@ -24,7 +24,8 @@ jobs:
         run: |
           gh api --method POST \
             -H "Accept: application/vnd.github+json" \
-            "/repos/${{ github.repository }}/actions/workflows/restore-test.yml/dispatches" \
+            "/repos/${{ github.repository }}/actions/workflows/backup-drive.yml/dispatches" \
+            -f "inputs[jobb]=restore" \
             -f "ref=cursor/backup-artifact-fallback-7e09" \
             -f "inputs[run_id]=46485150144" \
             -f "inputs[artifact]=svalla-backup-2026-11-30"
