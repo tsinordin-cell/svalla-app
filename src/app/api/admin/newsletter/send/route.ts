@@ -129,7 +129,9 @@ export async function POST(req: Request) {
 
   const service = getAdminClient()
   const apiKey = process.env.RESEND_API_KEY
-  const from = process.env.EMAIL_FROM || 'Svalla <info@svalla.se>'
+  // Nyhetsbrevet går från underdomänen mail.svalla.se, som dagmejlen (se src/lib/email.ts).
+  // Toms ja 2026-11-30. Svar går till info@svalla.se, eftersom mail.svalla.se saknar MX-post.
+  const from = process.env.NEWSLETTER_FROM || 'Team Svalla <hej@mail.svalla.se>'
 
   if (!apiKey && !dry_run) {
     return NextResponse.json({ error: 'RESEND_API_KEY saknas' }, { status: 500 })
@@ -209,6 +211,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           from,
           to: email,
+          reply_to: process.env.EMAIL_REPLY_TO || 'info@svalla.se',
           subject,
           html: personalizedHtml,
           // One-click unsubscribe (RFC 8058) – Gmail och Yahoo kräver det för massutskick.
