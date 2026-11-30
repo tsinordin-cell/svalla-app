@@ -423,7 +423,9 @@ export default function UpptackExplorer() {
       // Multi-select: tomt set = visa allt; annars måste platsens kategori finnas i set
       if (!isAllMode && !iValdaKat(p, activeCats)) return false
       if (sokTraffar && !sokTraffar.has(p)) return false
-      if (bounds) {
+      // Utan karta finns ingen yta att panorera. Listan följer region, kategori
+      // och sök, inte en kartvy som aldrig blir till.
+      if (!utanWebgl && bounds) {
         if (
           p.latitude < bounds.swLat || p.latitude > bounds.neLat ||
           p.longitude < bounds.swLng || p.longitude > bounds.neLng
@@ -431,7 +433,7 @@ export default function UpptackExplorer() {
       }
       return true
     })
-  }, [pois, selectedRegion, isAllMode, activeCats, sokTraffar, bounds])
+  }, [pois, selectedRegion, isAllMode, activeCats, sokTraffar, bounds, utanWebgl])
 
   // Listan i ordning efter avstånd till kartans mitt (2026-11-28). Förut kom
   // platserna i databasens ordning, så det första kortet kunde ligga i kanten
@@ -460,7 +462,7 @@ export default function UpptackExplorer() {
         if (upptackRegion(p) !== selectedRegion) continue
       }
       if (sokTraffar && !sokTraffar.has(p)) continue
-      if (bounds) {
+      if (!utanWebgl && bounds) {
         if (
           p.latitude < bounds.swLat || p.latitude > bounds.neLat ||
           p.longitude < bounds.swLng || p.longitude > bounds.neLng
@@ -470,7 +472,7 @@ export default function UpptackExplorer() {
       for (const k of platsKategorier(p)) counts[k]++
     }
     return counts
-  }, [pois, selectedRegion, sokTraffar, bounds])
+  }, [pois, selectedRegion, sokTraffar, bounds, utanWebgl])
 
   // ── URL-sync (debounced så vi inte spammar history) ────────────────────
   // Multi-select: ?typ=krog,hamn  (alfabetisk för deterministisk URL)
@@ -906,6 +908,11 @@ export default function UpptackExplorer() {
   // ── Klick på listrad → fly till plats ──────────────────────────────────
   const flyTo = useCallback(async (poi: Poi) => {
     const map = mapRef.current
+    // Ingen karta att flyga till: kortet öppnar platsen.
+    if (utanWebgl) {
+      if (poi.slug) router.push(`/upptack/${poi.slug}`)
+      return
+    }
     if (!kartanSitterKvar(map) || !giltigtCentrum(poi.longitude, poi.latitude)) return
     map.flyTo({ center: [poi.longitude, poi.latitude], zoom: tillMaplibreZoom(15), duration: 800 })
     setHoveredId(poi.id)
@@ -914,7 +921,7 @@ export default function UpptackExplorer() {
       const m = markersRef.current.get(poi.id)
       if (m && !m.marker.getPopup()?.isOpen()) m.marker.togglePopup()
     }, 900)
-  }, [])
+  }, [utanWebgl, router])
 
   // 2026-11-23 (menyförslaget): toppraden och upx-header mäts, så att kartans och
   // listans höjd på mobil räknas från den verkliga höjden. Förut stod en gissning
@@ -1069,7 +1076,7 @@ export default function UpptackExplorer() {
 
           <div className="upx-list-meta">
             <span className="upx-list-count">
-              {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : `${filteredPois.length} platser i denna vy`}
+              {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : utanWebgl ? `${filteredPois.length} platser` : `${filteredPois.length} platser i denna vy`}
             </span>
             <button
               type="button"
@@ -1112,7 +1119,7 @@ export default function UpptackExplorer() {
                   </Link>
                 </>
               ) : (
-                <p>Inga platser här. Panorera kartan eller justera filtret.</p>
+                <p>{utanWebgl ? 'Inga platser med det här urvalet.' : 'Inga platser här. Panorera kartan eller justera filtret.'}</p>
               )}
             </div>
           )}
