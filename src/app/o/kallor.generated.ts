@@ -10692,6 +10692,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.hano.nu/g%C3%B6ra/sev%C3%A4rdheter-33705523",
+      "org": "hano.nu",
+      "vad": "HMS Plymouth 21st of June 1973 lyder skriften på korset som härstammar från en mast på ett engelskt fartyg.; Det finns även en liten grav tio meter söder om kyrko-gården; Här ligger Karna Mattsdotter och hennes bägge barn begravda. De dog i en koleraepidemi 1834.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/g%C3%B6ra/vandra-33709369",
+      "org": "hano.nu",
+      "vad": "På den norra delen finns en handikappvänlig stig som tar dig till Bönsäcken och; På den södra sidan vandrar du på lite mer krävande stigar genom trolsk avenbokskog",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.hano.nu/äta-33688902",
       "org": "hano.nu",
       "vad": "öns egen sida, Hanö Hamn- och Byalag: \"Öppet dagligen under sommaren.\" (Fisky Business); \"Glasskiosken i hamnen håller öppet under högsäsong.\"; \"I hamnen finns en liten lanthandel som har öppet under högsäsong.\"",
@@ -10699,9 +10713,44 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.hano.nu/g%C3%B6ra/bada-33709445",
+      "org": "hano.nu",
+      "vad": "I hamnen finns möjlighet att ta ett dopp från Giselas brygga och simma ut till flotten som ligger förtöjd ca 15-20 meter från kajen.; Ca 5 minuters promenad norrut från hamnen finns en liten badstrand med brygga. Rekommenderas för barnfamiljer.; På öns östra sida, hittar du klippbadet Vindhalla. Det tar ca 30 minuter att promenera dit, en vacker men ansträngande promenad; I anslutning till badplatsen finns grillplats",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/g%C3%B6ra/f%C3%A5gelsk%C3%A5da-33719534",
+      "org": "hano.nu",
+      "vad": "Om du besöker Hanö i maj får du höra näktergalens (Luscinia luscinia) kraftfulla sång.; Öster om Bönsäcken, i vattnet och på klipporna, har du chans att få se en av landets alkor, nämligen tordmulen; I den förtrollande aven-bokskogen kan du, med lite tur, möta den sällsamma mindre flugsnapparen; Sölvesborgs kommun har byggt en fågeltorn på Äspudden under hösten 2024.; längst nere i söder på Hanö",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/bo-33719234",
+      "org": "hano.nu",
+      "vad": "Efter 400 meters vandring hittar du Vandrarhemmet Hanö; Fyrvaktarbostaden ägs numera av Hanö Hamn- och Byalag.; Där finns två lägenheter att hyra med två rum och kök. I varje lägenhet finns 4 bäddar.; Lägenheterna hyrs ut veckovis, långhelg eller kortvecka.; Medtag sängkläder. Djur tillåtet, lägenheterna är rökfria.; Bo granne med Hanö fyr",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/ta-sig-hit-33942765",
+      "org": "hano.nu",
+      "vad": "Återfärd till Nogersund sker oftast direkt efter omlastning.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.hano.nu/hamnen-33705539",
       "org": "hano.nu",
       "vad": "hamnens egen sida (Hanö Hamn- och Byalag driver hamnen): \"Gästplatser: 75 i hela hamnen utom i färjeläget dagtid. Det går inte att boka båtplatser.\"",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/%C3%A4ta-33688902",
+      "org": "hano.nu",
+      "vad": "Här kan man köpa basala livsmedel och hushållprodukter samt nybakade frallor på morgonen.",
       "last": "2026-11-30",
       "myndighet": false
     },
