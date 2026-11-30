@@ -8,6 +8,7 @@ import { ALL_ISLANDS, getIsland } from '../island-data'
 import SvallaLogo from '@/components/SvallaLogo'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { ISLAND_COORD_MAP } from '@/lib/islandCoords'
+import { planeraHamnForO } from '@/lib/planner-client'
 import IslandWeatherClient from '@/components/IslandWeatherClient'
 import SaveIslandButton from '@/components/SaveIslandButton'
 import MarkVisitedButton from '@/components/MarkVisitedButton'
@@ -1206,6 +1207,32 @@ export default async function IslandPage({ params }: Props) {
     {/* Flyttat hit från heron 2026-09-19: logga besök, forum, nyhetsbrev. */}
     <div style={{ display: 'flex', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
      <MarkVisitedButton islandSlug={island.slug} islandName={island.name} variant="sektion" />
+     {/* Kort B2 (beslut 2026-10-13): ösidan får en väg in i appens funktioner. */}
+     {(() => {
+      const hamn = planeraHamnForO(
+       island.name,
+       island.lat ?? ISLAND_COORD_MAP[island.slug]?.lat,
+       island.lng ?? ISLAND_COORD_MAP[island.slug]?.lng,
+      )
+      return hamn ? (
+       <Link href={`/planera/ny?till=${encodeURIComponent(hamn.id)}`} style={{
+         display: 'inline-flex', alignItems: 'center', gap: 8,
+         padding: '10px 18px', borderRadius: 999,
+         border: '1px solid var(--surface-3)', background: 'var(--white)',
+         color: 'var(--sea)', fontSize: 13.5, fontWeight: 700, textDecoration: 'none',
+        }}>
+        <Icon name="route" size={15} stroke={2} /> Planera en rutt hit
+       </Link>
+      ) : null
+     })()}
+     <Link href="/logga" style={{
+       display: 'inline-flex', alignItems: 'center', gap: 8,
+       padding: '10px 18px', borderRadius: 999,
+       border: '1px solid var(--surface-3)', background: 'var(--white)',
+       color: 'var(--sea)', fontSize: 13.5, fontWeight: 700, textDecoration: 'none',
+      }}>
+      <Icon name="sailboat" size={15} stroke={2} /> Logga en tur
+     </Link>
      <Link href={`/forum/o/${island.slug}`} style={{
        display: 'inline-flex', alignItems: 'center', gap: 8,
        padding: '10px 18px', borderRadius: 999,
