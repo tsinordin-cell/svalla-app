@@ -7529,7 +7529,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://hhif.se/uppdrag/bryggor/hasselo/",
       "org": "hhif.se",
       "vad": "1984–85 var det dags för föreningens tredje bryggbygge., Man projekterade en brygga som vilar på ett ”rör” med ett jättestort ”lock” som spänts fast med wirar., Locket/bryggdäcket lyftes på plats av jättekranen Lodbrok.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -9247,10 +9247,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Yttre%20G%C3%A5rden",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Yttre Gården | Nynäshamn | Natur- och terrängnamn, x 670774 / y 6529350, omräknat till WGS 84",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
       "url": "https://www.naturvardsverket.se/4a622a/contentassets/66a1a996e37b4ecd872d9df8b73a4387/statlig-skog-skyddsvarda-stockholm-objekt.pdf",
       "org": "Naturvårdsverket",
       "vad": "Ett parti med lövskog sträcker sig från den västra stranden, ungefär mitt på ön, nedanför en brant, i nordostlig riktning in mot mitten av ön.; I den sydvästra delen består lövskogen av gamla ekar med inslag av eklågor samt död ved av främst gran.; Av karta från 1800-talets slut framgår att denna del även då var lövträdsdominerad.; I den nordöstra delen övergår lövskogen till en ungskog dominerad av björk och asp.; en del mindre avverkningar har gjorts i anslutning till militära anläggningar som numer är rivna; Rödlistade arter noterade för området är stor klipptuss och mindre hackspett. (PDF, s. 1)",
-      "last": "2026-11-25",
+      "last": "2026-11-30",
       "myndighet": true
     },
     {
@@ -9313,7 +9320,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.kayakomat.com/sv/location/62b4ecb11cfae6aacec5e0ef",
       "org": "kayakomat.com",
       "vad": "KAYAKOMAT Nynäshamn Nickstabadet; Kajak och SUP-uthyrning via self service; Flytväst ingår; Uthyrning för korta utflykter på två timmar, upp till flera dagars äventyr.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10078,7 +10085,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/bla-jungfrun-nationalpark/att-gora-i-parken/aktiviteter/bla-jungfrun-runt",
       "org": "Sveriges Nationalparker",
       "vad": "Den här vandringsleden tar dig runt hela Blå jungfrun. Du passerar sevärdheter som Jättegrytan, Stensliperiet, labyrinten Trojeborg, grottan Kyrkan och upp på toppen. Du kan starta din vandring från alla tre entréerna.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": true
     },
     {
@@ -10124,6 +10131,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.solkustturer.se/kopia-p%C3%A5-labryrinten",
+      "org": "solkustturer.se",
+      "vad": "",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.solkustturer.se/viktigt-att-veta",
       "org": "solkustturer.se",
       "vad": "Välkomna till Säsongen 2027 / \"Lågsäsong maj till midsommar går dagsturer lördagar eller söndagar\" / \"Högsäsong från midsommar till 20 august dagligen avgång … och åter i Oskarshamn …\" / \"Alla turer måste förbokas för att man ska få information om avvikelse eller inställda turer.\" | \"Turer till Blå Jungfrun bör man förboka eftersom de alltid är fullsatta vid bra väder\"",
@@ -10141,7 +10155,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.solkustturer.se/general-8",
       "org": "solkustturer.se",
       "vad": "Vecka 25 & 34: Guidning om stenbrytningen., Vecka 26: Guidning om Heidenstams bröllop., Vecka 33: Guidning om öns geologi.",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10359,6 +10373,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://bergmangardarna.se/",
+      "org": "bergmangardarna.se",
+      "vad": "Ingmar Bergman lived and worked on the island of Fårö for over 40 years.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.destinationgotland.se/resa/",
       "org": "destinationgotland.se",
       "vad": "Res från Nynäshamn eller Oskarshamn, På omkring tre timmar är du framme i Visby",
@@ -10375,8 +10396,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://farogarden.se/",
       "org": "farogarden.se",
-      "vad": "boende på vandrarhemmet, Vi har lunchöppet",
-      "last": "2026-09-27",
+      "vad": "Nu har vi på Fårögården stängt för i år., välkomna er tillbaka till våren 2027",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10887,8 +10908,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.visingsopensionat.se/",
       "org": "visingsopensionat.se",
-      "vad": "Pensionatet är öppet för boende året runt; Husdjur är hjärtligt välkomna till oss",
-      "last": "2026-09-27",
+      "vad": "Restaurangen & vårt sommarcafé har öppet dagligen under sommartid., Under lågsäsong har vi begränsade öppettider och ett lite mindre utbud.",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10937,7 +10958,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.wisingso.se/restaurang",
       "org": "wisingso.se",
       "vad": "Restaurang Framnäs på Visingsö är en restaurang; i en unik miljö med fullständiga rättigheter",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     }
   ],
@@ -11144,7 +11165,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://tjaro.com/",
       "org": "tjaro.com",
       "vad": "Tjärö håller öppet mellan den 30 april - 20 september 2026",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -11172,7 +11193,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://tjaro.com/restaurang-cafe-2/",
       "org": "tjaro.com",
       "vad": "I vår restaurang nere vid vattenbrynet serveras frukost, lunch och på kvällen buffé eller à la carte., är restaurangen helt öppen för frukost, lunch och middag., Det går enbart att boka bord på kvällen hos oss på Tjärö.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     }
   ],
