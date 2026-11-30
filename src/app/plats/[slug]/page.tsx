@@ -409,6 +409,33 @@ export default async function PlatsPage({ params }: { params: Promise<{ slug: st
  </div>
  )}
 
+ {/* Kontakt (övriga platstyper: boenden, bad, natur m.m.) */}
+ {!isEatery(p.type) && !isMarina(p.type) && (p.contact_phone || p.website || p.booking_url) && (
+ <div style={{ marginBottom: 22 }}>
+ <SectionTitle>Kontakt & Bokning</SectionTitle>
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+ {p.contact_phone && (
+ <a href={`tel:${p.contact_phone}`} style={ctaStyle('#1e5c82')}>
+ <Icon name="phone" size={14} style={{ color: '#fff' }} aria-hidden />
+ {p.contact_phone}
+ </a>
+ )}
+ {p.website && (
+ <a href={p.website} target="_blank" rel="noopener noreferrer" style={ctaStyle('var(--teal)')}>
+ <Icon name="globe" size={14} style={{ color: '#fff' }} aria-hidden />
+ Webbplats
+ </a>
+ )}
+ {p.booking_url && (
+ <a href={p.booking_url} target="_blank" rel="noopener noreferrer" style={ctaStyle('var(--acc)')}>
+ <Icon name="calendar" size={14} style={{ color: '#fff' }} aria-hidden />
+ Boka
+ </a>
+ )}
+ </div>
+ </div>
+ )}
+
  {/* Beskrivning */}
  {p.description && (
  <div style={{ marginBottom: 22 }}>
