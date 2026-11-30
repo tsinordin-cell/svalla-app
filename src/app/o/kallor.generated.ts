@@ -7563,6 +7563,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/7200/978-91-620-7202-5.pdf",
+      "org": "Naturvårdsverket",
+      "vad": "Grunda hårdbottnar och rev finns bland annat kring Långviksskär och Koskären-Ormskär. . Meningarna om lagunerna kring Ormskär och parkens västra gräns finns inte i de delar av den slutliga planen som gick att läsa; de bygger på dokument 1031975, som inte går att öppna härifrån.",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
       "url": "https://www.naturvardsverket.se/4a47fc/globalassets/nfs/2025/nfs-2025-3.pdf",
       "org": "Naturvårdsverket",
       "vad": "förbjudet att \"ankra eller förtöja farkost på samma plats mer än två dygn i följd\" och att \"ta med okopplad hund eller annat husdjur som inte är kopplat\"",
@@ -10685,10 +10692,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.hano.nu/äta-33688902",
+      "org": "hano.nu",
+      "vad": "öns egen sida, Hanö Hamn- och Byalag: \"Öppet dagligen under sommaren.\" (Fisky Business); \"Glasskiosken i hamnen håller öppet under högsäsong.\"; \"I hamnen finns en liten lanthandel som har öppet under högsäsong.\"",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.hano.nu/hamnen-33705539",
       "org": "hano.nu",
       "vad": "hamnens egen sida (Hanö Hamn- och Byalag driver hamnen): \"Gästplatser: 75 i hela hamnen utom i färjeläget dagtid. Det går inte att boka båtplatser.\"",
-      "last": "2026-10-20",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
