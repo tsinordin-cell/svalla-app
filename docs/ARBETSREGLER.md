@@ -79,9 +79,21 @@ omärkta stycken.
 Tillåtna källor: myndighet (Länsstyrelsen, Naturvårdsverket,
 sverigesnationalparker.se, Riksantikvarieämbetet, Statens fastighetsverk,
 Sjöfartsverket, Trafikverket), operatör (SL, Waxholmsbolaget, Strömma för egna
-linjer), kommunen, Skärgårdsstiftelsen, STF, visitskargarden.se, kommunala
-destinationsbolag, och verksamhetens egen webbplats. Som reservkälla för
-gästhamnar: gasthamnsguide.se — märk den som reservkälla.
+linjer), kommunen, Skärgårdsstiftelsen, STF, visitskargarden.se och
+verksamhetens egen webbplats. Som reservkälla för gästhamnar:
+gasthamnsguide.se — märk den som reservkälla.
+
+Kommunala destinationsbolag (Toms beslut 2026-11-30): goteborg.com och
+liknande bolag som marknadsför en kommun eller region räknas inte som källa,
+även om kommunen äger dem. Använd kommunens egen webbplats eller
+verksamhetens egen sida i stället.
+
+Föreningar och museer (Toms beslut 2026-11-30): en förening (samhällsförening,
+hembygdsförening, idrottsförening) eller ett museum räknas som källa för
+uppgifter om sig själv och sin egen verksamhet, till exempel föreningens
+bastu eller museets samlingar och historia. Inte för uppgifter om ön i
+övrigt. Turistsajter som skriver om andra (gotland.com, vastsverige.com,
+hogakusten.com, roslagen.se och liknande) räknas fortfarande inte.
 
 Förbjudna: Wikipedia, bloggar, TripAdvisor, Booking/Airbnb, ruttdirekt,
 rome2rio, moovit, restaurangguider, bokningsplattformar som ensam källa,

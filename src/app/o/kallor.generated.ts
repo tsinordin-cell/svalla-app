@@ -1359,7 +1359,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://finnhamn.se/ata/",
       "org": "finnhamn.se",
-      "vad": "Finnhamns krog är belägen nere vid ångbåtsbryggan … klassisk inriktning på lunchen och en á la carte meny som varierar under säsongen",
+      "vad": "Krogen har nu stängt för säsongen., Vi tackar alla våra gäster för 2026 och välkomnar er tillbaka till Valborg 2027., Ragnar kiosk är öppen från mitten juni till mitten augusti., Lanthandeln är öppen dagligen juni till augusti., Visst nödsortiment finns under lågsäsong",
       "last": "2026-10-01",
       "myndighet": false
     },
@@ -1996,14 +1996,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://klintsundetmarina.se/",
       "org": "klintsundetmarina.se",
       "vad": "Vår marina har ca 60 st permanenta båtplatser vid Y-bommar. Utöver dessa så erbjuder vi ett fåtal för korttidsuthyrning och som gästhamnsplatser, Vi har Blyfri 98, RME-fri diesel",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://klintsundetmarina.se/kajak-1/",
       "org": "klintsundetmarina.se",
       "vad": "Vi har 4 st enkel (K1) och en dubbelkajak (K2) till uthyrning, Kajakerna är beläget vid Klintsundet, sundet mellan Västra och Östra Lagnö",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -2151,8 +2151,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.dalarobageri.se/",
       "org": "dalarobageri.se",
-      "vad": "Odinsvägen 15, Veckans lunch, Cafémeny, Kvällsöppet",
-      "last": "2026-09-27",
+      "vad": "Odinsvägen 15, Dagens lunch, Cafémeny, Kvällsöppet",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -2302,6 +2302,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "norrtalje.se",
       "vad": "Norrtälje kommun har 31 badplatser (listan på sidan: ingen av dem ligger på Arholma)",
       "last": "2026-11-17",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/dokument-kultur/dokument-riksintressen-i-norrtalje-kommun/arholma.pdf",
+      "org": "norrtalje.se",
+      "vad": "s. 16: \"Arholma var en av de byar som drabbades av ryssarnas framfart. Här brändes troligtvis flertalet byggnader, den nybyggda båken samt all gröda. Djuren stals eller slaktades av ryssarna och befolkningen flydde. Återuppbyggnaden av gårdarna tog flera år.\"",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -2563,6 +2570,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "ornoskargardshotell.se",
       "vad": "ljusa och ombonade dubbelrum samt flera välplanerade lägenheter / I alla rums/lägenhetspriser ingår frukostbuffé varje dag året om. / precis vid vattenbrynet / Vi har öppet varje dag året runt . Adress Brunnsviken, 130 55 Ornö.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://ornoskargardshotell.se/mat-dryck",
+      "org": "ornoskargardshotell.se",
+      "vad": "Hon byggde ett familjehotell med restaurangverksamhet på platsen där sågverket en gång stod., Under lågsäsong så stänger vår egen restaurang, Restaurang Sågverket.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -2846,7 +2860,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://hotellfurusund.se/historia/",
       "org": "Hotell Furusund",
       "vad": "August Strindberg kom till Furusund sommaren 1899, hitlockad av sin syster och svåger; På Furusund kom Strindberg även att vistas med tid med Harriet Bosse i villan Isola Bella; Strindbergs verk från 1902 kallade Furusund Fagervik och grannön Köpmanholm Skamsund (2026-09-14)",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -2875,6 +2889,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Hotell Furusund",
       "vad": "sista bussen går vid … på fredagar från Furusunds hotellplan som ligger 400 meter från hotellet",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://hotellfurusund.se/menyer/",
+      "org": "Hotell Furusund",
+      "vad": "Nu gäller endast vårt julbord!",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://hotellfurusund.se/julbord/",
+      "org": "Hotell Furusund",
+      "vad": "",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -3002,7 +3030,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.blidorestaurang.se/",
       "org": "blidorestaurang.se",
       "vad": "Från början av juni till mitten av augusti har vi öppet för lunch och middag, Onsdagar förgyller vi med trubadur, Man kan inte boka bord hos oss, Vi har nu stängt för säsongen ; adress Stämmarsundsbacken 7 enligt",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -3193,7 +3221,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.svenskaturistforeningen.se/boende/stf-gallno-vandrarhem/",
       "org": "svenskaturistforeningen.se",
       "vad": "Skärgårdsbåten lägger till vid Gällnö brygga. Därifrån slingrar en grusväg mot Gällnöby. Vandrarhemmet ligger ca 1,2 km från bryggan. Vid bryggan finns ett par dragkärror att låna för bagaget., Väl framme vid ångbåtsbryggan på Gällnö väntar en 15 minuters vacker promenad till Gällnö By",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -3471,7 +3499,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.ingmarso.se/vi-p%C3%A5-%C3%B6n",
       "org": "ingmarso.se",
-      "vad": "Ingmarsö har ett väl fungerande räddningsvärn med 9 frivilliga brandmän; skolverksamhet har bedrivits på ön i över hundra år, skolan är för närvarande inte i full drift medan förskolan tar omkring fem barn och äldre elever går på Svartsö och Ljusterö (2026-09-14)",
+      "vad": "Ingmarsö har ett väl fungerande räddningsvärn med 9 frivilliga brandmän ; Det har funnits skolverksamhet på Ingmarsö sedan över 100 år tillbaka., Just nu är själva skolan malpåse men i förskolan går det ca 5 barn. De större barnen åker till närliggande öar som Svartsö och Ljusterö för att gå i skolan.",
       "last": "2026-09-27",
       "myndighet": false
     },
@@ -3579,7 +3607,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/namdo.html",
       "org": "Länsstyrelsen Stockholm",
       "vad": "ön ligger i \"södra skärgårdens urkalkstensbälte\", vilket ger en flora rik på ormbunkar och orkidéer; kalkbergen vid Östanvik och skogarna på Nämdö Böte och Skabban är botaniskt värdefulla och hyser signalarter och rödlistade arter (2026-09-14)",
-      "last": "2026-11-17",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -4074,8 +4102,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://ytterbygruva.se/",
       "org": "ytterbygruva.se",
-      "vad": "Lördag 5 september …, Observera att visningar kan bli fullbokade och att visningarna inte inkluderar underjordsanläggningen.",
-      "last": "2026-09-27",
+      "vad": "Sunday 28th of june …, Lördag 11 juli …, Söndag 16 augusti … (föranmälan krävs), Lördag 5 september …, Datum och tider för de publika visningarna sommaren 2027 släpps under våren.",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -4247,14 +4275,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://fejanoutdoor.se/",
       "org": "fejanoutdoor.se",
       "vad": "Hos oss kan du hyra stabila singel- och dubbelkajaker, Utrustning, paddelteknik och tips på rutter ingår",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
       "url": "https://fejanoutdoor.se/om-fejan-outdoor/oppettider/",
       "org": "fejanoutdoor.se",
       "vad": "Öppettider burgarbaren, 25 juni – 16 augusti",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -4312,7 +4340,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://rodlogaboden.se/",
       "org": "rodlogaboden.se",
       "vad": "Gästbryggan ligger inne i byviken, nedanför Café Truten.; Ej nattförtöjning (gäller ej fartyg med särskilt tillstånd), endast stävtillägg och båtvikt max 3 ton gäller för bryggan.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -4709,8 +4737,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.kajak-uteliv.com/kajakbasen-graddo/",
       "org": "Kajak & Uteliv",
-      "vad": "Bokning är nödvändig minst 24 timmar innan avfärd. .  — kanoter och stand up paddle-boards för uthyrning . Tidigare källa visitskargarden.se ersatt med företagets egen sida.",
-      "last": "2026-09-27",
+      "vad": "Du kan alltid hyra kajak till … även på lördagar. (Gräddö) och Bokning är nödvändig minst 24 timmar innan avfärd. (står under Furusund) . — kanoter och stand up paddle-boards för uthyrning . Tidigare källa visitskargarden.se ersatt med företagets egen sida.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -4774,8 +4802,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.herrang.com/",
       "org": "herrang.com",
-      "vad": "3 — 31 JULY 2027, Registration opens in December . «Herrängs Dansbana» är inte lägrets namn.",
+      "vad": "3 — 31 JULY 2027 . UPPSKATTNING: sommaren som säsong för båtliv i kanalen.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.herrang.com/2027/overview",
+      "org": "herrang.com",
+      "vad": "Registrations for 2027 will open in January!",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6013,7 +6048,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://galohavsbad.se/",
       "org": "galohavsbad.se",
       "vad": "Hyr kajaker, kanoter, trampbåtar, SUP m.m!",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6082,8 +6117,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.stegsholmsgard.se/",
       "org": "stegsholmsgard.se",
-      "vad": "vi finns på Gålö i Haninge som är en halvö i Stockholms södra skärgård",
-      "last": "2026-09-27",
+      "vad": "Nu är Cafét stängt för säsongen., Cafét öppnar 1 Maj, Söndagen den 13 December är det julmarknad, denna dag är cafét självklart öppet.",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -6154,8 +6189,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://sjobodentoro.se/oppettider/",
       "org": "sjobodentoro.se",
-      "vad": "Efter den 16 August har vi öppet på helgerna; Lördag den 12 September …",
-      "last": "2026-09-27",
+      "vad": "Nu har vi stängt för säsongen., Vi öppnar två helger i December, 5-6 samt 12 och 13 December för vårt klassiska julbord.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6199,14 +6234,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://skargardsstiftelsen.se/omraden/fjardlang/",
       "org": "Skärgårdsstiftelsen",
       "vad": "där du belönas med vidsträckt utsikt över öar och hav, Stockholms Archipelago Trail sträcker sig över Fjärdlång med en etapp som är totalt 11,7 kilometer. . «Vandra längs östkusten för dramatiska havsvyer» saknade källa.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://skargardsstiftelsen.se/boka-boende/",
       "org": "Skärgårdsstiftelsen",
-      "vad": "Stugan Norrötorpet är öppet under perioden 8 maj-20 september., torp på 33 kvm med ett rum, kök och sovloft, Här bor du enkelt utan el, med vatten i gårdspump, utedass och bastu vid egen brygga. Du tar med egen mat och hit kommer man med reguljär Waxholmsbåt eller med egen båt.",
-      "last": "2026-09-27",
+      "vad": "Stugan Norrötorpet är öppen från början av maj till början av oktober., Vi öppnar bokningen igen i januari 2027. Exakt datum för när bokningen öppnar kommer att publiceras innan jul. ; torp på 33 kvm med ett rum, kök och sovloft, Här bor du enkelt utan el, med vatten i gårdspump, utedass och bastu vid egen brygga. Du tar med egen mat och hit kommer man med reguljär Waxholmsbåt eller med egen båt.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -6227,14 +6262,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vitsgarn.se/om-vitsgarn/fjardlang",
       "org": "vitsgarn.se",
       "vad": "Vandrarhem och korttidsuthyrning på Fjärdlång, Vandrarhemet och stuguthyrningen är öppen under hela sommaren och vi har samlat information om den verksamheten på www.visitfjardlang.se",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/h19.pdf",
       "org": "Waxholmsbolaget linje 19",
       "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, 19A STOCKHOLM – DALARÖ – ORNÖ (ÖSTRA SIDAN) – UTÖ, Dalarö avg., Fjärdlång, Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst . Räknat Dalarö avg. → Fjärdlång: ons …, fre …, lör … (2/4–18/6), … (17/8–12/12), … (2/4–18/6), sön … = 50 min–1 h 35 min; tis … bara 8/5–18/6 och 17/8–13/9. Fredag från Strömkajen … → Fjärdlång …. Turerna ons …, lör … (2/4–7/5), sön … (2/4–7/5 och 14/9–12/12) samt fre … (17/8–13/9) angör Fjärdlång bara efter beställning (b). Tidigare källrad pekade på v19.pdf; h19.pdf är den tabell Waxholmsbolaget länkar för perioden.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -6550,7 +6585,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.naturvardsverket.se/4a47fc/globalassets/nfs/2025/nfs-2025-3.pdf",
       "org": "Naturvårdsverket",
       "vad": "tält högst \"sju dygn i följd på samma plats inom område markerat på karta i bilaga 3:5\" . Stod tomt trots att gästhem finns.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -6619,8 +6654,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/namdoskargardens-nationalpark/besok-parken/overnatta-i-parken",
       "org": "Sveriges Nationalparker",
-      "vad": "På nationalparkens huvudö Bullerö finns Gästhemmet som består av Parstugan och Sjögrenska villan. Parstugan har egen ingång, eget kök och fem bäddar.; Gästhemmet är öppet för bokning mellan den 1 maj–2 november.; Bokning av Gästhemmet på Bullerö och torpen på öarna hanteras av By Nordiq.; På Bullerö finns en anvisad plats för tältning – tältängen. Det kostar ingenting att tälta där; servicehus med dricksvatten, toalett och dusch, grill och utekök",
-      "last": "2026-09-27",
+      "vad": "På Bullerö finns möjlighet till övernattning i parstugan och Sjögrenska villan. Parstugan har egen ingång, kök och fem bäddar fördelat på två rum. I Sjögrenska villan finns det flera olika rum med del i kök. Gästhem och torp är öppet för övernattning från Valborg till allhelgahelgen. Datum släpps i början på året.; Bokning av övernattning på Bullerö och torpen på öarna hanteras av By Nordiq. ; På Bullerö finns en anvisad plats för tältning – tältängen. Det kostar ingenting att tälta där; servicehus med dricksvatten, toalett och dusch, grill och utekök",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -7091,7 +7126,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.cafehovgarden.se/",
       "org": "cafehovgarden.se",
-      "vad": "Mitt i världsarvet, kom & njut av gott kaffe, bakverk, kulglass mjukglass och en bit mat!, Våra öppettider varierar över säsongen likaså menyn!, Tack alla för 2026!",
+      "vad": "Mitt i världsarvet, kom & njut av gott kaffe, bakverk, kulglass mjukglass och en bit mat!, Våra öppettider varierar över säsongen likaså menyn!, Tack alla för 2026! ; Stängt för säsongen, vi öppnar åter för säsongen i maj 2027",
       "last": "2026-09-27",
       "myndighet": false
     },
@@ -7189,6 +7224,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.varmdo.se/arkiv/nyheter/brunnsnaturreservatarnuinvigt.5.6b20f8c19d9a5610f22af.html",
+      "org": "varmdo.se",
+      "vad": "Fredagen den 24 april invigdes Brunns naturreservat på Ingarö., Publicerad 27 april 2026",
+      "last": "2026-11-29",
+      "myndighet": true
+    },
+    {
       "url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/badplatserivarmdo.4.18c983316e0536cb189a176.html",
       "org": "varmdo.se",
       "vad": "Ingarö havscamping, Södersved, Björkviks badplats, Återvalls träsk",
@@ -7242,6 +7284,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "igk.se",
       "vad": "Vi har öppet för pizza och à la carte i restaurangen.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.igk.se/",
+      "org": "igk.se",
+      "vad": "Restaurang & kiosker Stängda",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.igk.se/stora-mangder-regn-har-kommit/",
+      "org": "igk.se",
+      "vad": "Restaurangen & kioskerna stängde för säsongen 13/10.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -7473,7 +7529,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://hhif.se/uppdrag/bryggor/hasselo/",
       "org": "hhif.se",
       "vad": "1984–85 var det dags för föreningens tredje bryggbygge., Man projekterade en brygga som vilar på ett ”rör” med ett jättestort ”lock” som spänts fast med wirar., Locket/bryggdäcket lyftes på plats av jättekranen Lodbrok.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -7504,6 +7560,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Naturvårdsverket",
       "vad": "Lagunerna är talrika kring de större öarna Koskären, Brunskär, Ormskär, Braka, Söderö och Långviksskär i den sydvästra delen av nationalparken; De större öarna i västra delen av nationalparken är i stor utsträckning tallskogsbevuxna; Grunda hårdbottnar och rev finns kring, och öster om, bland annat Långviksskär och Koskären-Ormskär; dominerande arter på de grunda reven är blåstång, rödalger och blåmusslor",
       "last": "2026-09-27",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/7200/978-91-620-7202-5.pdf",
+      "org": "Naturvårdsverket",
+      "vad": "Grunda hårdbottnar och rev finns bland annat kring Långviksskär och Koskären-Ormskär. . Meningarna om lagunerna kring Ormskär och parkens västra gräns finns inte i de delar av den slutliga planen som gick att läsa; de bygger på dokument 1031975, som inte går att öppna härifrån.",
+      "last": "2026-11-30",
       "myndighet": true
     },
     {
@@ -7985,6 +8048,41 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
   ],
   "gotland": [
     {
+      "url": "https://gotland.se/trafik-gator-och-parker/hamnar/hamnar-for-fritidsbat",
+      "org": "gotland.se",
+      "vad": "Här finns det fem gästbåtsplatser.",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://gotland.se/rg/almedalsveckan/det-har-ar-almedalsveckan/almedalsveckan-in-english",
+      "org": "gotland.se",
+      "vad": "In 2027, Almedalsveckan will be held in Visby from June 28 to July 2.",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-pa-gotland/ljugarn.html",
+      "org": "havochvatten.se",
+      "vad": "Badstranden är ca 1 km lång, relativt långgrund med sanddynor",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/gotland/besoksmal/naturreservat/digerhuvud.html",
+      "org": "Länsstyrelsen Gotland",
+      "vad": "bildades i ett tropiskt hav för cirka 430 miljoner år sedan",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/gotland/samhalle/kulturmiljo/kyrkliga-kulturminnen.html",
+      "org": "Länsstyrelsen Gotland",
+      "vad": "I Gotlands län finns 99 kyrkomiljöer varav 92 är medeltida kyrkor.",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
       "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Gotland",
       "org": "minkarta.lantmateriet.se",
       "vad": "Lantmäteriet Min Karta, sökning \"Gotland\" → Gotland | Gotland | Natur- och terrängnamn (mittpunkt av tre), SWEREF 99 TM omräknat till WGS 84",
@@ -8135,7 +8233,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.krakas.se/",
       "org": "krakas.se",
       "vad": "Vi har öppet till den 20 september 2026; Hos oss serveras samtliga gäster en avsmakningsmeny; Hos oss på Krakas finns fem dubbelrum avsedda för restaurangens gäster",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.medeltidsveckan.se/",
+      "org": "medeltidsveckan.se",
+      "vad": "under vecka 32 på Gotland",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -8143,6 +8248,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "strawberryhotels.com",
       "vad": "conveniently situated within Visby's medieval city wall; The 212 hotel rooms; Pool entrance is not included in the room rate; Friheten Bistro & Bar, Kaptenshuset and Vinterträdgården",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/visbystift/appen--100-kyrkornas-o--ett-nytt-satt-att-upptacka-gotlands-kyrkor",
+      "org": "svenskakyrkan.se",
+      "vad": "Under hela sommaren, från den 15 maj till den 15 september, är kyrkorna öppna för besök dagtid.",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -8242,7 +8354,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.borgholmsslott.se/",
       "org": "borgholmsslott.se",
       "vad": "I 900 år har Borgholms slott stått på sin klippkant och blickat ut över Kalmarsund, innan palatset förstördes vid en brand i början av 1800-talet, Guidade turer",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -8288,10 +8400,24 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://skordefest.nu/",
+      "org": "skordefest.nu",
+      "vad": "Ölands Skördefest pågår 30/9 – 3/10 2027.",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
       "url": "https://www.sollidensslott.se/",
       "org": "sollidensslott.se",
       "vad": "Öppet dagligen 7 maj - 27 september 2026, Kungafamiljens privata foton från Solliden, deras privata miljö på Solliden, På natursköna Kaffetorpet njuter du av mat, smörgåsar och härliga bakverk från eget bageri",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://sollidensslott.se/besok/oppettider/",
+      "org": "sollidensslott.se",
+      "vad": "Vi öppnar igen 13 maj 2027., Öppettider Sollidens Slottspark 2027, Öppet dagligen 13 maj – 3 oktober",
+      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -8300,7 +8426,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vinga.html",
       "org": "Länsstyrelsen Västra Götaland",
       "vad": "bildat 1987, cirka 559 hektar, \"Klipphällar möter buskiga snår av slån, björnbär, nypon och vinbär\", sparris, västkustarv, strandkål och marviol, gök och näktergal, Koholmen som häckningsplats",
-      "last": "2026-10-19",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -8328,7 +8454,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vastsverige.com/visitockero/produkter/on-vinga/",
       "org": "Västsverige/Visit Öckerö",
       "vad": "cirka fyra timmar på ön med turbåten från Hönö Klåva, kiosk och grillplatsen \"Brända Fläsket\"",
-      "last": "2026-09-16",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -8952,7 +9078,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://donsohamn.se/",
       "org": "donsohamn.se",
       "vad": "Alla priser är inklusive el, vatten, dusch och toalett.; Tillgång till internet via hamnens wifi.; Även tillgång till tvättmaskin; Istappen, sjömack; Gästhamnen är öppen året runt.; Cirka 100 st på insidan av västra piren i hamnen.; Grillplatser finns på den yttersta piren.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9021,8 +9147,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://manshamnkafe.se/",
       "org": "manshamnkafe.se",
-      "vad": "Vi är en liten familjerestaurang i Donsö hamn.; Nybakad pizza, gott från grillen och något kallt att dricka - mitt i Donsö hamn.; Uppdaterad 30 augusti 2026",
-      "last": "2026-09-27",
+      "vad": "Vi är en liten familjerestaurang i hamnen., Pizza, lunch och något kallt att dricka. Mitt i Donsö hamn; menyn har pizza, Från köket med bland annat hamburgare och kebabtallrik, och Från baren",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9087,7 +9213,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://knutssonsskafferi.se/index.php/cafe/",
       "org": "knutssonsskafferi.se",
       "vad": "Vi är familjen Knutsson som förra året öppnade café i vår trädgård! Vi serverar allt från kaffe och glass till räksmörgåsar och baskisk cheesecake.; Vi är belägna på Asperö",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -9128,10 +9254,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Yttre%20G%C3%A5rden",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Yttre Gården | Nynäshamn | Natur- och terrängnamn, x 670774 / y 6529350, omräknat till WGS 84",
+      "last": "2026-11-30",
+      "myndighet": true
+    },
+    {
       "url": "https://www.naturvardsverket.se/4a622a/contentassets/66a1a996e37b4ecd872d9df8b73a4387/statlig-skog-skyddsvarda-stockholm-objekt.pdf",
       "org": "Naturvårdsverket",
       "vad": "Ett parti med lövskog sträcker sig från den västra stranden, ungefär mitt på ön, nedanför en brant, i nordostlig riktning in mot mitten av ön.; I den sydvästra delen består lövskogen av gamla ekar med inslag av eklågor samt död ved av främst gran.; Av karta från 1800-talets slut framgår att denna del även då var lövträdsdominerad.; I den nordöstra delen övergår lövskogen till en ungskog dominerad av björk och asp.; en del mindre avverkningar har gjorts i anslutning till militära anläggningar som numer är rivna; Rödlistade arter noterade för området är stor klipptuss och mindre hackspett. (PDF, s. 1)",
-      "last": "2026-11-25",
+      "last": "2026-11-30",
       "myndighet": true
     },
     {
@@ -9194,7 +9327,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.kayakomat.com/sv/location/62b4ecb11cfae6aacec5e0ef",
       "org": "kayakomat.com",
       "vad": "KAYAKOMAT Nynäshamn Nickstabadet; Kajak och SUP-uthyrning via self service; Flytväst ingår; Uthyrning för korta utflykter på två timmar, upp till flera dagars äventyr.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -9216,8 +9349,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tynning%C3%B6",
       "org": "minkarta.lantmateriet.se",
-      "vad": "Lantmäteriet Min Karta, sökning \"Tynningö\" → Tynningö | Vaxholm | Natur- och terrängnamn, SWEREF 99 TM omräknat till WGS 84",
-      "last": "2026-09-29",
+      "vad": "Lantmäteriet Min Karta, sökning \"Tynningö\" → Tynningö | Vaxholm | Natur- och terrängnamn, SWEREF 99 TM E 692477, N 6587392, omräknat till WGS 84",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9265,8 +9398,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.tynningo.se/foreningar/",
       "org": "tynningo.se",
-      "vad": "förvaltar Tynningös stamfastighet; där vi tillsammans bevarar och utvecklar Tynningös kulturlandskap genom miljövänlig fastighetsförvaltning, jord- och skogsbruk",
-      "last": "2026-09-27",
+      "vad": "TGEF förvaltar Tynningös stamfastighet.; Välkommen till Tynningö Gård Ekonomiska Förening (TGEF), där vi tillsammans bevarar och utvecklar Tynningös kulturlandskap genom miljövänlig fastighetsförvaltning, jord- och skogsbruk.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9310,7 +9443,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hamnskogen-eriksberg.html",
       "org": "Länsstyrelsen Stockholm",
       "vad": "Hamnskogen-Eriksbergs naturreservat är ett kommunalt reservat som omfattar cirka 35 hektar skärgårdsnatur, i huvudsak skog.; Områdets variation med tät och öppnare skog och vida utblickar över fjärdar ger stora upplevelsevärden.; Bad/badplats; Vandringsled; De som besöker reservatet med bil kan parkera i Björkås eller på två mindre parkeringar",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9331,7 +9464,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/badplatserivarmdo/vitagrindarnadjurohavsbad.4.18c983316e0536cb189a2ae.html",
       "org": "varmdo.se",
       "vad": "Buss: Hållplats Djurö kyrka. Omkring 200 meters gångväg ner till vattnet.; Omkring 2 km efter Djuröbron, strax före ICA-affären, ligger Vita grindarna på vänster sida av vägen. Parkering finns på området.",
-      "last": "2026-11-17",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9758,8 +9891,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.visitkarlskrona.se/sv/drottningskarskastell",
       "org": "visitkarlskrona.se",
-      "vad": "Drottningskärs kastell är en del av världsarvet Örlogsstaden Karlskrona, Själva fastigheten förvaltas av Statens fastighetsverk",
-      "last": "2026-09-27",
+      "vad": "Drottningskärs kastell är nu stängt och öppnar portarna igen sommaren 2027., Vid särskilda tillfällen håller kastellet öppet även under resten av året.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9859,7 +9992,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://caravanclub.se/camping/sturko/",
       "org": "caravanclub.se",
       "vad": "Sturkö camping har en barnvänlig badstrand och stora grönområde för lek och avkoppling. Vill du aktivera dig finns cyklar för uthyrning samt kajak och sup",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -9945,7 +10078,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/bla-jungfrun-nationalpark",
       "org": "Sveriges Nationalparker",
       "vad": "Blå Jungfruns nationalpark är en isolerad ö i Kalmarsund med branta klippor, blockterräng och höjder som reser sig över havet, Öns har fått sin runda form av inlandsisen, Under istiden bildades också öns många jättegrytor",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -9959,7 +10092,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/bla-jungfrun-nationalpark/att-gora-i-parken/aktiviteter/bla-jungfrun-runt",
       "org": "Sveriges Nationalparker",
       "vad": "Den här vandringsleden tar dig runt hela Blå jungfrun. Du passerar sevärdheter som Jättegrytan, Stensliperiet, labyrinten Trojeborg, grottan Kyrkan och upp på toppen. Du kan starta din vandring från alla tre entréerna.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": true
     },
     {
@@ -10005,6 +10138,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.solkustturer.se/kopia-p%C3%A5-labryrinten",
+      "org": "solkustturer.se",
+      "vad": "",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.solkustturer.se/viktigt-att-veta",
       "org": "solkustturer.se",
       "vad": "Välkomna till Säsongen 2027 / \"Lågsäsong maj till midsommar går dagsturer lördagar eller söndagar\" / \"Högsäsong från midsommar till 20 august dagligen avgång … och åter i Oskarshamn …\" / \"Alla turer måste förbokas för att man ska få information om avvikelse eller inställda turer.\" | \"Turer till Blå Jungfrun bör man förboka eftersom de alltid är fullsatta vid bra väder\"",
@@ -10022,7 +10162,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.solkustturer.se/general-8",
       "org": "solkustturer.se",
       "vad": "Vecka 25 & 34: Guidning om stenbrytningen., Vecka 26: Guidning om Heidenstams bröllop., Vecka 33: Guidning om öns geologi.",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10128,8 +10268,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://se.hemsofastning.se/oppettider/",
       "org": "se.hemsofastning.se",
-      "vad": "Våra öppettider är från och med måndagen den 17 augusti, vår buffé serveras … til …",
-      "last": "2026-09-27",
+      "vad": "Vi kommer att ha fortsatt stängt för allmänheten närmaste tiden för att återställa mm., Grupper på min 15 pers kan dock fortsatt boka besök",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -10240,6 +10380,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://bergmangardarna.se/",
+      "org": "bergmangardarna.se",
+      "vad": "Ingmar Bergman lived and worked on the island of Fårö for over 40 years.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.destinationgotland.se/resa/",
       "org": "destinationgotland.se",
       "vad": "Res från Nynäshamn eller Oskarshamn, På omkring tre timmar är du framme i Visby",
@@ -10256,8 +10403,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://farogarden.se/",
       "org": "farogarden.se",
-      "vad": "boende på vandrarhemmet, Vi har lunchöppet",
-      "last": "2026-09-27",
+      "vad": "Nu har vi på Fårögården stängt för i år., välkomna er tillbaka till våren 2027",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10545,10 +10692,66 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.hano.nu/g%C3%B6ra/sev%C3%A4rdheter-33705523",
+      "org": "hano.nu",
+      "vad": "HMS Plymouth 21st of June 1973 lyder skriften på korset som härstammar från en mast på ett engelskt fartyg.; Det finns även en liten grav tio meter söder om kyrko-gården; Här ligger Karna Mattsdotter och hennes bägge barn begravda. De dog i en koleraepidemi 1834.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/g%C3%B6ra/vandra-33709369",
+      "org": "hano.nu",
+      "vad": "På den norra delen finns en handikappvänlig stig som tar dig till Bönsäcken och; På den södra sidan vandrar du på lite mer krävande stigar genom trolsk avenbokskog",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/äta-33688902",
+      "org": "hano.nu",
+      "vad": "öns egen sida, Hanö Hamn- och Byalag: \"Öppet dagligen under sommaren.\" (Fisky Business); \"Glasskiosken i hamnen håller öppet under högsäsong.\"; \"I hamnen finns en liten lanthandel som har öppet under högsäsong.\"",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/g%C3%B6ra/bada-33709445",
+      "org": "hano.nu",
+      "vad": "I hamnen finns möjlighet att ta ett dopp från Giselas brygga och simma ut till flotten som ligger förtöjd ca 15-20 meter från kajen.; Ca 5 minuters promenad norrut från hamnen finns en liten badstrand med brygga. Rekommenderas för barnfamiljer.; På öns östra sida, hittar du klippbadet Vindhalla. Det tar ca 30 minuter att promenera dit, en vacker men ansträngande promenad; I anslutning till badplatsen finns grillplats",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/g%C3%B6ra/f%C3%A5gelsk%C3%A5da-33719534",
+      "org": "hano.nu",
+      "vad": "Om du besöker Hanö i maj får du höra näktergalens (Luscinia luscinia) kraftfulla sång.; Öster om Bönsäcken, i vattnet och på klipporna, har du chans att få se en av landets alkor, nämligen tordmulen; I den förtrollande aven-bokskogen kan du, med lite tur, möta den sällsamma mindre flugsnapparen; Sölvesborgs kommun har byggt en fågeltorn på Äspudden under hösten 2024.; längst nere i söder på Hanö",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/bo-33719234",
+      "org": "hano.nu",
+      "vad": "Efter 400 meters vandring hittar du Vandrarhemmet Hanö; Fyrvaktarbostaden ägs numera av Hanö Hamn- och Byalag.; Där finns två lägenheter att hyra med två rum och kök. I varje lägenhet finns 4 bäddar.; Lägenheterna hyrs ut veckovis, långhelg eller kortvecka.; Medtag sängkläder. Djur tillåtet, lägenheterna är rökfria.; Bo granne med Hanö fyr",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/ta-sig-hit-33942765",
+      "org": "hano.nu",
+      "vad": "Återfärd till Nogersund sker oftast direkt efter omlastning.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://www.hano.nu/hamnen-33705539",
       "org": "hano.nu",
       "vad": "hamnens egen sida (Hanö Hamn- och Byalag driver hamnen): \"Gästplatser: 75 i hela hamnen utom i färjeläget dagtid. Det går inte att boka båtplatser.\"",
-      "last": "2026-10-20",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hano.nu/%C3%A4ta-33688902",
+      "org": "hano.nu",
+      "vad": "Här kan man köpa basala livsmedel och hushållprodukter samt nybakade frallor på morgonen.",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10570,8 +10773,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Svartl%C3%B6ga",
       "org": "minkarta.lantmateriet.se",
-      "vad": "Lantmäteriet Min Karta, sökning \"Svartlöga\" → Svartlöga | Norrtälje | Natur- och terrängnamn, SWEREF 99 TM omräknat till WGS 84",
-      "last": "2026-09-29",
+      "vad": "Lantmäteriet Min Karta, sökning \"Svartlöga\" → Svartlöga | Norrtälje | Natur- och terrängnamn, SWEREF 99 TM E 728421, N 6611145, omräknat till WGS 84",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -10768,8 +10971,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.visingsopensionat.se/",
       "org": "visingsopensionat.se",
-      "vad": "Pensionatet är öppet för boende året runt; Husdjur är hjärtligt välkomna till oss",
-      "last": "2026-09-27",
+      "vad": "Restaurangen & vårt sommarcafé har öppet dagligen under sommartid., Under lågsäsong har vi begränsade öppettider och ett lite mindre utbud.",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -10818,7 +11021,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.wisingso.se/restaurang",
       "org": "wisingso.se",
       "vad": "Restaurang Framnäs på Visingsö är en restaurang; i en unik miljö med fullständiga rättigheter",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     }
   ],
@@ -11025,7 +11228,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://tjaro.com/",
       "org": "tjaro.com",
       "vad": "Tjärö håller öppet mellan den 30 april - 20 september 2026",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -11053,7 +11256,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://tjaro.com/restaurang-cafe-2/",
       "org": "tjaro.com",
       "vad": "I vår restaurang nere vid vattenbrynet serveras frukost, lunch och på kvällen buffé eller à la carte., är restaurangen helt öppen för frukost, lunch och middag., Det går enbart att boka bord på kvällen hos oss på Tjärö.",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     }
   ],
@@ -11261,6 +11464,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "goteborg.com",
       "vad": "hamburgare och gelato",
       "last": "2026-09-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://magasinetroro.se/",
+      "org": "magasinetroro.se",
+      "vad": "På övervåningen finns sju rum med totalt sjutton bäddar, Hela magasinet disponeras exklusivt av er grupp, I hjärtat av Rörös gästhamn, Bynsvägen 4",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -11784,7 +11994,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar/smogens-gasthamn",
       "org": "sotenas.se",
       "vad": "Gästhamnen ligger vid den berömda Smögenbryggan och drivs av Sotenäs kommun., Antal platser: ca 120 st, Förtöjning: Fastförtöjning, Vattendjup: 3-5 m, WC, färskvatten, el, wifi, tvättmaskin/torktumlare, sopor och dusch, Hamnkontoret är beläget i början på bryggan/Ringareskäret, Öppet alla dagar under perioden v25-33., Bokning sker via Dockspot.se",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": true
     },
     {
@@ -11847,7 +12057,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://skaretskrog.se/",
       "org": "skaretskrog.se",
       "vad": "Restaurang på Smögen · Hamnen 1, I början av Smögenbryggan, i samma lokaler där räkmackan såg dagens ljus 1931, lagas och bakas fortfarande allt från grunden., Klassiska västkustsmaker med modern twist., Sveriges pianistelit på scen, Café & Bistro",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -11981,8 +12191,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.grandhotellysekil.se/",
       "org": "grandhotellysekil.se",
-      "vad": "har varit hotell ända sedan huset uppfördes 1878",
-      "last": "2026-09-27",
+      "vad": "Kungstorget, mitt på torget i Lysekil, ända sedan huset uppfördes 1878",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -12173,7 +12383,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/sevardheter/naturum-kosterhavet",
       "org": "Sveriges Nationalparker",
       "vad": "På naturum Kosterhavet finns utställningar, filmer och bildspel om nationalparken och naturen i området. Här finns också ett klappakvarium där du kan titta och känna på Kosterhavet, Naturum ordnar guidningar och föredrag, visningar och turer på stränderna i närområdet, 23 februari–26 april, 26 oktober-1 november (Höstlov)",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -12382,6 +12592,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/grebbestad-guest-harbour/",
+      "org": "gasthamnsbolaget.se",
+      "vad": "Grebbestad Guest Harbour has around 150 berths and stays open all year.",
+      "last": "2026-11-30",
+      "myndighet": false
+    },
+    {
       "url": "https://grebys.se/hotell",
       "org": "grebys.se",
       "vad": "Hotellet med totalt 9 unika rum stod klart sommaren 2013., Vi har ett dubbelrum med eget badrum samt ett famliljerum med gemensam wc/dusch där hundar är tillåtna.",
@@ -12555,7 +12772,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.brygganfjallbacka.se/",
       "org": "Bryggan Fjällbacka",
       "vad": "Höstens stora händelse längs med kusten är hummersäsongen, vars premiär äger rum varje år den första måndagen efter 20 september; Restaurang Matilda: Öppnar åter under hummerfisket",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -12569,7 +12786,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://gasthamnsbolaget.se/boende-i-bohuslan/badholmens-vandrarhem/",
       "org": "gasthamnsbolaget.se",
       "vad": "Öppet året runt; 3 fyrbäddsrum och 1 tvåbäddsrum; Gemensamt kök, dusch, WC och bastu; Köket är nyrenoverat 2025; Vandrarhemmets café är öppet hela sommaren",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -12690,14 +12907,21 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.pellesrokeri.com/",
       "org": "pellesrokeri.com",
       "vad": "Pelles rökeri i Grundsund, Tack för sommaren 2026 - Vi ses den 30 april 2027, Hugos bu, Bar & café, Terrassen pizza & lounge, Här serveras mat inspirerad av havet – lagad från grunden, både till lunch och middag",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://www.smultrontang.se/",
       "org": "smultrontang.se",
       "vad": "En pub & restaurang, Västkust - Klassiskt - Medelhav, Nu har vi stängt för i år och vi tackar er alla för säsongen 2026, Västra Kajen 11",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/lysekils-pastorat/grundsunds-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Samtidigt avlägsnades 32 kyrkbänkar vilket resulterade i att kyrkan kan ta emot 500 besökare.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -12797,7 +13021,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.tanum.se/kommunpolitik/kommunfakta/kommunenshistoria/ortsinformation/hamburgsund.4.7664b4813898b7df9844de1.html",
       "org": "tanum.se",
       "vad": "Förledet kommer från önamnet Hornbora, som syftar på Hamburgös utskjutande uddar i söder och väster, Namnet Hamburgsund har ingen koppling till den tyska staden Hamburg, Traditionen säger att under medeltiden fanns tingsplatsen för Viken vid södra delen Hamburgsundet, Viken var det administrativa område som bestod av norra Bohuslän och det nu norska området runt Oslofjorden, Hamburgsund omtalas redan 1585 som tullstation, Under 1700-taletets sillperiod inbjöd det skyddade läget längs sundet till att bygga ett flertal trankokerier, tog fart när befolkningen började bedriva fraktfart, Under senare delen av 1800-talet fanns två stenhuggerier i Hamburgsund, Hamburgsund var i början av 1900-talet ett av Bohusläns största skutsamhällen, Hamburgsund är hemmahamn för en stor del av kommunens fiskeflotta, Husen ligger i enkla rader på båda sidor om sundet",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -12825,14 +13049,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.hjalmars.se/",
       "org": "hjalmars.se",
       "vad": "Välkommen till Hjalmars i Hamburgsund, Med en fantastisk utsikt över sundet, Smaker från havet i en oslagbar miljö, Strandvägen 8, 457 45 Hamburgsund, sista öppetdagen sön 27 sept",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
       "url": "https://www.rorvikscamping.se/",
       "org": "rorvikscamping.se",
       "vad": "Campingen ligger 1.5 km söder om kustsamhället Hamburgsund, Vi erbjuder campingtomter för husvagn/husbil/tält, stugor, rum/vandrarhem med 24 bäddar samt säsongs- och båtplatser, barnvänlig sandstrand",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -12882,8 +13106,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.orust.se/bygga-bo-och-miljo/bygga-nytt-andra-eller-riva/kulturhistoriska-byggnader-kulturmiljoer",
       "org": "orust.se",
-      "vad": "Käringön, Mollösund, Gullholmen och Härmanö är exempel på platser som ligger inom riksintresse för kulturmiljövården, De flesta byggnader i dessa områden är q-märkta och detaljplanen innehåller strikta regler för hur byggnationer får utföras, Generella varsamhetskrav och förvanskningsförbud enligt Plan- och bygglagen gäller även utanför de orter där byggnaderna är skyddsmärkta, I de skyddade miljöerna kan bygglov krävas för åtgärder som i normala fall inte är bygglovspliktiga, Till exempel staket, altaner, trädäck, Attefallsåtgärder eller solceller.",
-      "last": "2026-09-27",
+      "vad": "Käringön, Mollösund, Gullholmen och Härmanö är exempel på platser som ligger inom riksintresse för kulturmiljövården, De flesta byggnader i dessa områden är q-märkta och detaljplanen innehåller strikta regler för hur byggnationer får utföras, Generella varsamhetskrav och förvanskningsförbud enligt Plan- och bygglagen gäller även utanför de orter där byggnaderna är skyddsmärkta, I de skyddade miljöerna kan bygglov krävas för åtgärder som i normala fall inte är bygglovspliktiga, Till exempel altaner, mur, fasadändring, tillbyggnad (tidigare Attefallstillbyggnad), nybyggnad (tidigare Attefallshus) och andra åtgärder som är undantagna från lovplikten i gällande lagstiftning",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -13059,8 +13283,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.orust.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badplatser",
       "org": "Orust kommun",
-      "vad": "nio badplatser: Småholmarna i Henån, Sörkilen i Ellös, Hälleviksstrand, Kungsviken, Kattevik i Mollösund, Nösund, Svanesund, Slussen och Hagen i Stocken; simskola sommartid vid Småholmarna och flera badplatser som sköts av föreningar med kommunalt stöd",
-      "last": "2026-09-16",
+      "vad": "Förutom Småholmarnas badplats i Henån finns det flera badplatser som sköts av föreningar med kommunalt stöd., På dessa badplatser anordnas simskola sommartid.",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -13095,7 +13319,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "http://www.bryggvingen.se",
       "org": "bryggvingen.se",
       "vad": "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang och fiskaffär., Kom med båt eller ta färjan som går dagligen.",
-      "last": "2026-09-27",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13108,8 +13332,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.hallberg-rassy.com/sv/nyheter/oeppet-varv",
       "org": "Hallberg-Rassy",
-      "vad": "Öppet Varv i Ellös på Orust kommer 2026 att gå den 21-23 augusti.",
-      "last": "2026-09-27",
+      "vad": "Öppet Varv i Ellös på Orust kommer 2027 att gå den 27-29 augusti.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13124,6 +13348,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "kobbaroskar.com",
       "vad": "Vi hyr ut charmiga stugor på Orust & Tjörn",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://kobbaroskar.com/om-oss/",
+      "org": "kobbaroskar.com",
+      "vad": "Kobbar & Skär är en lokal stugförmedling på Orust & Tjörn med lång erfarenhet och stort hjärta., Ljungdalsgatan 4, 426 69 Västra Frölunda",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
@@ -13204,6 +13435,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.wards.se/en/",
+      "org": "wards.se",
+      "vad": "Closed for the season.",
+      "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
       "url": "https://wards.se/",
       "org": "wards.se",
       "vad": "Sedan 1860 har Mollösunds Wärdshus stått stolt i en av Sveriges äldsta fiskebyar., Vi öppnar ibland ad hoc — hör gärna av dig, så berättar vi mer., För bordsbokning ring",
@@ -13272,7 +13510,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.bistroportsud.se/",
       "org": "bistroportsud.se",
       "vad": "Södra Hamnen 8, 471 32 Skärhamn, Mat, Dryck & Logi vid bryggkanten i Skärhamn",
-      "last": "2026-09-27",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -13301,6 +13539,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "restaurangvatten.se",
       "vad": "belägen strax intill Nordiska Akvarellmuseet, Med havet som närmsta granne präglas menyn förstås av fisk och skaldjur, men där finns även alternativ för den som föredrar kött eller vegetariskt, Copyright 2026",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.saltosill.se/aktiviteter/bad-och-bastubaten/",
+      "org": "saltosill.se",
+      "vad": "Förtöjd vid Salt & Sills brygga ligger S/S Silla",
+      "last": "2026-11-30",
       "myndighet": false
     },
     {
@@ -13613,8 +13858,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/ersdalen.html",
       "org": "Länsstyrelsen Västra Götaland",
-      "vad": "bildat 1999, cirka 529 hektar på nordvästra Hönö i Öckerö kommun, \"Strandlinjen är sönderskuren i vikar och uddar och här finns ett rikt fågelliv\", hedar och lavklädda hällar, skalrik jord, grusade stigar, klippformationen Kröckle Kyrka, Kråkudden med fågelskådarskydd, grillplats, torrdass, bad, informationstavla och cykelled",
-      "last": "2026-09-27",
+      "vad": "Bildat: 1999, Areal: cirka 529 hektar, Landskapet är bergigt och jordfattigt och präglas av väder och vind., Rishedar och lavhedar dominerar., Några mindre skogsbestånd finns framförallt i lägre delar av området., Trots kargheten är floran relativt artrik, på grund av innehåll av skalgrus i marken., En grusad stig leder ut till en stor strandäng i norra delen samt ut mot klippstränderna i södra delen av området., fortsätta åt nordost över stiglösa hällmarker och besöka Kröckle kyrka, Längst ut på Kråkudden finns ett vindskydd för fågelskådning, Här hittar du eldplats, torrdass och badplats., grillplats finns i mitten av reservatet",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -13629,6 +13874,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Öckerö kommun",
       "vad": "Öckerö kommun ligger i Göteborgs skärgård och består av cirka 1000 öar och skär. På våra tio bebodda öar bor det nästan 13 000 personer, högsta punkten på Röseberget på norra Björkö cirka 50 meter över havet",
       "last": "2026-09-16",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/lapposands-badplats",
+      "org": "Öckerö kommun",
+      "vad": "Lapposands badplats ligger på Hönö.",
+      "last": "2026-11-29",
       "myndighet": true
     },
     {
@@ -14037,8 +14289,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.saltosill.se/fragor-svar/",
       "org": "saltosill.se",
-      "vad": "Kopplade, Nära sin ägare, Under uppsikt — hundrum kan förbokas, hundar tillåtna i restaurangens övre del men inte inomhus under julbord, påsk- och midsommarbuffé; hundar kan läggas längs uteserveringen",
-      "last": "2026-09-27",
+      "vad": "Du kan boka särskilda hundrum i utvalda standardrum (med eller utan havsutsikt) samt i vår lägenhet ”Lilla Salt”., Hundar är varmt välkomna i den övre delen av restaurangen., Assistanshundar är självklart alltid välkomna – även vid dessa serveringar.",
+      "last": "2026-11-29",
       "myndighet": false
     },
     {
