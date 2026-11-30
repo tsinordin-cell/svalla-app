@@ -250,8 +250,8 @@ function StoryViewer({
         <div style={{ flex: 1 }} />
         {meIsOwner && (
           <button onClick={() => onDelete(story.id)} aria-label="Ta bort"
-            style={{ border: 'none', background: 'transparent', color: '#fff', cursor: 'pointer', fontSize: 14, opacity: 0.8 }}>
-            🗑
+            style={{ border: 'none', background: 'transparent', color: '#fff', cursor: 'pointer', fontSize: 14, opacity: 0.8, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="trash" size={14} stroke={1.8} />
           </button>
         )}
         <button onClick={onClose} aria-label="Stäng"

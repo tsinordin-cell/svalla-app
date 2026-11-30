@@ -1612,7 +1612,7 @@ export default function UpptackExplorer() {
         .upx-empty-cta {
           display: inline-block;
           margin-top: 10px;
-          background: var(--sea, #1e5c82);
+          background: var(--sea-knapp, #1e5c82);
           color: #fff;
           padding: 9px 18px;
           border-radius: 10px;

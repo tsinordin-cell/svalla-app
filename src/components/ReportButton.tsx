@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
+import Icon from '@/components/Icon'
 import { REASON_LABELS } from '@/lib/moderation'
 import type { ReportReason, ReportTargetType } from '@/lib/moderation'
 
@@ -137,7 +138,9 @@ export default function ReportButton({
             {done ? (
               /* Bekräftelse */
               <div style={{ textAlign: 'center', paddingBottom: 10 }}>
-                <div style={{ fontSize: 40, marginBottom: 12 }}>{done === 'sent' ? '✅' : 'ℹ️'}</div>
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, color: done === 'sent' ? 'var(--green, #22c55e)' : 'var(--sea)' }} aria-hidden>
+                  <Icon name={done === 'sent' ? 'check' : 'info'} size={40} stroke={1.6} />
+                </div>
                 <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', marginBottom: 8 }}>
                   {done === 'sent' ? 'Anmälan skickad' : 'Redan anmält'}
                 </div>

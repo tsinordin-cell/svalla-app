@@ -85,7 +85,7 @@ export default function PlaceNotFound() {
         />
         <button type="submit" style={{
           padding: '13px 20px',
-          background: 'var(--sea, #1e5c82)',
+          background: 'var(--sea-knapp, #1e5c82)',
           color: '#fff',
           border: 'none',
           borderRadius: 12,

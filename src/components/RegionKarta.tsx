@@ -134,7 +134,7 @@ const RK_CSS = `
 .rk-regioner{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 18px}
 .rk-regioner a{font-size:14px;font-weight:600;color:var(--sea,#1e5c82);text-decoration:none;border-bottom:1px solid rgba(30,92,130,.3)}
 .rk-regioner a:hover{border-bottom-color:var(--sea,#1e5c82)}
-.rk-knapp{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--sea,#1e5c82);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.rk-knapp{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--sea-knapp,#1e5c82);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
 .rk-karta{width:100%;height:auto;max-height:480px;overflow:visible}
 /* Bred skärm: kartan lyfts upp bredvid rubriken, så att delen blir kortare (Max 2026-11-20). */
 @media (min-width:1180px){.rk-karta{margin-top:-190px}}

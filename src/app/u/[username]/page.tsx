@@ -357,7 +357,7 @@ export default async function PublicProfilePage({
  )}
  {pub.includes('website') && u.website && (
  <a href={u.website} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, color: 'var(--sea)', fontWeight: 600, textDecoration: 'none', marginBottom: 8 }}>
- 🌐 {u.website.replace(/^https?:\/\//, '')}
+ <Icon name="globe" size={14} stroke={1.8} />{u.website.replace(/^https?:\/\//, '')}
  </a>
  )}
  {/* Info chips */}
@@ -378,8 +378,8 @@ export default async function PublicProfilePage({
  </span>
  )}
  {pub.includes('home_port') && u.home_port && (
- <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--txt2)', background: 'rgba(10,123,140,0.07)', borderRadius: 20, padding: '4px 10px' }}>
- 🏠 {u.home_port}
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 600, color: 'var(--txt2)', background: 'rgba(10,123,140,0.07)', borderRadius: 20, padding: '4px 10px' }}>
+ <Icon name="home" size={12} stroke={1.9} />{u.home_port}
  </span>
  )}
  </div>

@@ -118,7 +118,7 @@ export default function ShareButton({ title, description, url, surface = 'place'
           gap: 8,
           padding: '11px 20px',
           // Revision 2026-11-13 (Claes): tydligare. Ljus variant är nu fylld havsblå, mörk variant vit med blå text.
-          background: ljus ? 'var(--sea, #1e5c82)' : '#fff',
+          background: ljus ? 'var(--sea-knapp, #1e5c82)' : '#fff',
           color: ljus ? '#fff' : 'var(--sea, #1e5c82)',
           borderRadius: 50,
           border: 'none',

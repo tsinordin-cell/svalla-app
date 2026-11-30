@@ -152,6 +152,7 @@ const PATHS = {
   tower:       '<path d="M9.5 21 12 3l2.5 18"/><path d="M8 13h8"/><path d="M6 21h12"/>',
   tree:        '<path d="M12 2 5 12h4l-4 6h14l-4-6h4z"/><path d="M12 18v4"/>',
   walk:        '<circle cx="13" cy="4" r="2"/><path d="m9.5 21 2.5-6 1-3-1-4"/><path d="m12 12 3 2 1.5 4"/><path d="m8 11 4-3"/><path d="M15 21h-2"/>',
+  run:         '<circle cx="16" cy="4.5" r="2"/><path d="M14 8.2 9 13"/><path d="M14 8.2 19 7"/><path d="M14 8.2 16.5 14"/><path d="m16.5 14 4 4.5"/><path d="M16.5 14 12 20.5"/><path d="m9 13-3 4"/>',
   wheat:       '<path d="M12 22V8"/><path d="M12 12c-2.2-.8-3.2-2.8-2.2-4.8 2.2.2 3.4 2 2.2 4.8z"/><path d="M12 12c2.2-.8 3.2-2.8 2.2-4.8-2.2.2-3.4 2-2.2 4.8z"/><path d="M12 17c-2.2-.8-3.2-2.8-2.2-4.8 2.2.2 3.4 2 2.2 4.8z"/><path d="M12 17c2.2-.8 3.2-2.8 2.2-4.8-2.2.2-3.4 2-2.2 4.8z"/>',
   // Tillagda 2026-08-17: teambuilding-aktiviteterna
   pan:          '<path d="M3 11h13v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M16 11h3a2.5 2.5 0 0 0 0-5h-1.5"/><path d="m6.5 8 1-2.2"/><path d="m10.5 8 1-2.2"/>',

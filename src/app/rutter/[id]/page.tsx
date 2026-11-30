@@ -238,7 +238,7 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
                   padding: '10px 13px', borderRadius: 12,
                   background: 'var(--white)', border: '1px solid rgba(10,123,140,0.09)',
                 }}>
-                  <span style={{ fontSize: 16 }}>✦</span>
+                  <span style={{ display: 'inline-flex', color: 'var(--txt)' }} aria-hidden><Icon name="sparkles" size={16} stroke={1.8} /></span>
                   <span style={{ fontSize: 13, color: 'var(--txt2)', fontWeight: 500 }}>{h}</span>
                 </div>
               ))}

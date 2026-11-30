@@ -145,7 +145,9 @@ function CheckInPage() {
           marginBottom: 14,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ fontSize: 22 }}>{pos ? '📍' : '🧭'}</div>
+            <div style={{ lineHeight: 0, color: 'var(--sea)' }} aria-hidden>
+              <Icon name={pos ? 'pin' : 'compass'} size={22} stroke={1.8} />
+            </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               {pos ? (
                 <>

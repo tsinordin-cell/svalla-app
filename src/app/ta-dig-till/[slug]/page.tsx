@@ -236,7 +236,7 @@ export default async function TaDigTillPage({ params }: Props) {
         <div style={{ textAlign: 'center', padding: '24px 0' }}>
           <Link href={`/o/${island.slug}`} style={{
             display: 'inline-block',
-            background: 'var(--sea)',
+            background: 'var(--sea-knapp)',
             color: 'var(--white)',
             padding: '14px 28px',
             borderRadius: 50,

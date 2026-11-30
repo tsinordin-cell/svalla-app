@@ -155,11 +155,13 @@ export default function EventDetailPage() {
 
           <div style={{ padding: 14, borderRadius: 14, background: 'rgba(30,92,130,0.06)', marginBottom: 14 }}>
             <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--sea)', marginBottom: 4 }}>
-              📅 {formatEventDate(ev.starts_at, ev.ends_at)}
+              <Icon name="calendar" size={14} stroke={1.9} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+              {formatEventDate(ev.starts_at, ev.ends_at)}
             </div>
             {ev.location_name && (
               <div style={{ fontSize: 13, color: 'var(--txt2)' }}>
-                📍 {ev.location_name}
+                <Icon name="pin" size={13} stroke={1.9} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                {ev.location_name}
               </div>
             )}
             {ev.club_name && (

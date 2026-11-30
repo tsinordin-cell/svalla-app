@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import SvallaLogo from '@/components/SvallaLogo'
+import Icon from '@/components/Icon'
 
 /* ─────────────────────────────────────────────────────────────────────────────
  /registrera-krog — Lead form för krogägare
@@ -111,10 +112,9 @@ export default function RegistreraKrogPage() {
  background: 'linear-gradient(135deg, #e8924a, #f4a450)',
  display: 'flex', alignItems: 'center', justifyContent: 'center',
  marginBottom: 28, boxShadow: '0 8px 32px rgba(232,146,74,0.4)',
- fontSize: 42,
  animation: 'popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both',
  }}>
- ✓
+ <Icon name="check" size={42} stroke={2.2} />
  </div>
 
  <h2 style={{

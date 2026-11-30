@@ -6,6 +6,30 @@ import { bildFor } from '@/lib/omraden'
 import { RadKort, Fotokrediter, ListRubrik, KORT_CSS, type KortBild } from '@/components/SvallaKort'
 
 /**
+ * Foton som sidan annars hämtar från Wikimedia, sparade under public/regioner
+ * så webbläsaren inte anropar Wikimedia innan cookievalet.
+ * Fotograf, licens, beskärning och länk till Commons är oförändrade.
+ */
+const SPEGLAD_BILD: Record<string, string> = {
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/LemlandReefs.jpg/500px-LemlandReefs.jpg': '/regioner/lemland-reefs.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/9/96/Kl%C3%A4desholmen1.jpg': '/regioner/kladesholmen.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/5/5b/Vinga.jpg': '/regioner/vinga.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Nidingen_-_KMB_-_16000700003133.jpg/500px-Nidingen_-_KMB_-_16000700003133.jpg': '/regioner/nidingen.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sandhamn_Island_-_typical_street_view_with_a_midsommarst%C3%A5ng_or_Midsummer_Pole..jpg/1280px-Sandhamn_Island_-_typical_street_view_with_a_midsommarst%C3%A5ng_or_Midsummer_Pole..jpg': '/regioner/sandhamn.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Excursion_to_Stora_Karls%C3%B6.jpg/1280px-Excursion_to_Stora_Karls%C3%B6.jpg': '/regioner/stora-karlso.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/0012R%C3%A5g%C3%B6.jpg/1280px-0012R%C3%A5g%C3%B6.jpg': '/regioner/rago.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Br%C3%A4nn%C3%B6_%2C_husIMG_7236_%2B.JPG/1280px-Br%C3%A4nn%C3%B6_%2C_husIMG_7236_%2B.JPG': '/regioner/branno.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/HanoFyr20150724-10.JPG/1280px-HanoFyr20150724-10.JPG': '/regioner/hano.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/09A_Sandvikens_forna_fiskel%C3%A4ge_p%C3%A5_norra_Ulv%C3%B6n.jpg/1280px-09A_Sandvikens_forna_fiskel%C3%A4ge_p%C3%A5_norra_Ulv%C3%B6n.jpg': '/regioner/ulvon.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Kungsh%C3%B6garna_Adels%C3%B6_48_4_September_2013_04.jpg/1280px-Kungsh%C3%B6garna_Adels%C3%B6_48_4_September_2013_04.jpg': '/regioner/adelso.jpg',
+}
+
+function bildPaVarSida(bild: KortBild): KortBild {
+  const url = SPEGLAD_BILD[bild.url]
+  return url ? { ...bild, url } : bild
+}
+
+/**
  * FÖRHANDSVISNING 2026-11-19: översikten bakom menypunkten Regioner.
  * Regionerna är grupperade efter de fyra kusterna, samma indelning som menyn.
  * Fem delar, samma som kartan på startsidan: fyra kuster och de stora sjöarna. Åland under Ostkusten.
@@ -67,7 +91,7 @@ export default function RegionerPage() {
         if (b && forsta) { bild = b; motiv = forsta.name }
       }
       if (bild) anvanda.add(bild.url)
-      return { ...r, antal: oar.length, bild, motiv }
+      return { ...r, antal: oar.length, bild: bild ? bildPaVarSida(bild) : bild, motiv }
     }),
   }))
   return (

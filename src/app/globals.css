@@ -435,7 +435,7 @@ img {
 
 /* ── Settings section pill buttons ── */
 [data-theme="dark"] .settings-pill-active {
-  background: var(--sea) !important;
+  background: var(--sea-knapp) !important;
   color: #fff !important;
 }
 [data-theme="dark"] .settings-pill {

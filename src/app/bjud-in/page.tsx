@@ -260,8 +260,9 @@ export default function InvitePage() {
                       padding: '10px 12px', borderRadius: 10,
                       border: '1px solid rgba(200,30,30,0.25)', background: 'transparent',
                       fontSize: 12, color: 'var(--red)', cursor: 'pointer',
+                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                     }}>
-                    🗑
+                    <Icon name="trash" size={14} stroke={1.8} />
                   </button>
                 </div>
               </div>

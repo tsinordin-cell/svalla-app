@@ -69,7 +69,7 @@ export default function HelgturerPage() {
         </p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link href="/dagsturer" style={{
-            background: 'var(--sea, #1e5c82)',
+            background: 'var(--sea-knapp, #1e5c82)',
             color: '#fff',
             textDecoration: 'none',
             padding: '11px 20px',

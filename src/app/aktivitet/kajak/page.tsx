@@ -249,7 +249,7 @@ export default function KajakPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {STEG.map(s => (
               <div key={s.nr} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: 'var(--white)', borderRadius: 14, padding: '18px 20px', border: '1px solid var(--surface-3)' }}>
-                <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--sea)', color: 'var(--white)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, flexShrink: 0 }}>{s.nr}</div>
+                <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--sea-knapp)', color: 'var(--white)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, flexShrink: 0 }}>{s.nr}</div>
                 <div>
                   <div style={{ fontWeight: 700, color: 'var(--ink)', marginBottom: 4 }}>{s.titel}</div>
                   <p style={{ fontSize: 14, color: 'var(--ink-muted)', margin: 0, lineHeight: 1.65 }}>{s.text}</p>
@@ -283,7 +283,7 @@ export default function KajakPage() {
           </p>
           <Link href="/blogg/kajak-stockholms-skargard-nyborjare" style={{
             display: 'inline-block',
-            background: 'var(--sea)',
+            background: 'var(--sea-knapp)',
             color: 'var(--white)',
             padding: '12px 24px',
             borderRadius: 50,

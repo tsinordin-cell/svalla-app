@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import { redeemInvite } from '@/lib/invites'
+import Icon from '@/components/Icon'
 
 export default function InviteRedeemClient({ code }: { code: string }) {
   const supabase = useRef(createClient()).current
@@ -52,7 +53,9 @@ export default function InviteRedeemClient({ code }: { code: string }) {
         background: 'rgba(34,140,56,0.08)', border: '1px solid rgba(34,140,56,0.20)',
         textAlign: 'center',
       }}>
-        <div style={{ fontSize: 22, marginBottom: 6 }}>✓</div>
+        <div style={{ marginBottom: 6, lineHeight: 0 }} aria-hidden>
+          <Icon name="check" size={22} stroke={2.2} />
+        </div>
         <div style={{ fontSize: 14, fontWeight: 600, color: '#228c38', marginBottom: 4 }}>Länken inlöst!</div>
         {inviterName && (
           <div style={{ fontSize: 13, color: 'var(--txt2)', marginBottom: 12 }}>

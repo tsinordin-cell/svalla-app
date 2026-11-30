@@ -21799,13 +21799,13 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
   // Platshållare för de 25 guiderna utan fullt innehåll
   return `
 <div style="text-align:center;padding:48px 0">
-  <div style="font-size:64px;margin-bottom:16px">📝</div>
+  <div style="margin-bottom:16px;line-height:0" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--sea)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div>
   <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:0 0 12px">Innehåll kommer snart</h2>
   <p style="color:var(--txt2);font-size:15px;max-width:480px;margin:0 auto 24px;line-height:1.7">
     Den här guiden är under produktion. Vi arbetar med att ta fram genomarbetat och verifierat innehåll.
     Kom tillbaka snart, eller utforska våra färdiga guider i mellantiden.
   </p>
-  <a href="/guider" style="display:inline-flex;align-items:center;gap:8px;background:var(--sea);color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:24px">
+  <a href="/guider" style="display:inline-flex;align-items:center;gap:8px;background:var(--sea-knapp);color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:24px">
     ← Se alla guider
   </a>
 </div>

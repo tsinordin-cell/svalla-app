@@ -629,7 +629,7 @@ const GLOBAL_CSS = `
 .svt-pulse-item b { color: var(--txt); font-weight: 700; }
 .svt-pulse-item.click { cursor: pointer; }
 .svt-pulse-item.click:hover { background: var(--white); }
-.svt-pulse-item.click.on { background: var(--sea); color: #fff; }
+.svt-pulse-item.click.on { background: var(--sea-knapp); color: #fff; }
 .svt-pulse-item.click.on b { color: #fff; }
 .svt-pulse-sep { width: 1px; height: 16px; background: var(--svt-border); margin: 0 4px; }
 /* Kolumnrubrikerna följer med vid scroll. Utan sticky försvinner de så fort
@@ -755,7 +755,7 @@ const GLOBAL_CSS = `
   font-size: 12px; font-weight: 600; color: var(--txt2); background: var(--svt-chip-bg);
   border: none; white-space: nowrap; flex-shrink: 0; cursor: pointer;
 }
-.svt-chip.active { background: var(--sea); color: #fff; }
+.svt-chip.active { background: var(--sea-knapp); color: #fff; }
 .svt-link-chip {
   display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px;
   font-size: 10.5px; font-weight: 600; color: var(--sea); background: var(--svt-chip-bg);
@@ -2060,7 +2060,7 @@ function TaskCard({ task, project, teamMembers, onStatusChange, onAssigneeChange
               onClick={e => { stop(e); onStatusChange(task.id, STATUS_ORDER[idx + 1]!) }}
               title={`Flytta till ${STATUS_LABEL[STATUS_ORDER[idx + 1]!]}`}
               className="svt-btn-primary"
-              style={{ width: 26, height: 26, borderRadius: 7, border: 'none', background: 'var(--sea)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+              style={{ width: 26, height: 26, borderRadius: 7, border: 'none', background: 'var(--sea-knapp)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
             >
               <IcoChevron dir="right" color="currentColor" />
             </button>

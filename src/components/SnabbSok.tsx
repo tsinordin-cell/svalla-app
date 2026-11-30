@@ -123,7 +123,7 @@ const SS_CSS = `
 .ss-rad input{flex:1;min-width:0;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;-webkit-appearance:none;appearance:none;font:inherit;font-size:17px;color:var(--txt,#192830);padding:10px 0}
 .ss-rad input::placeholder{color:#7b8a90}
 .ss-rad input::-webkit-search-cancel-button{display:none}
-.ss-knapp{flex-shrink:0;height:46px;padding:0 26px;border:none;border-radius:999px;background:var(--sea,#1e5c82);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.ss-knapp{flex-shrink:0;height:46px;padding:0 26px;border:none;border-radius:999px;background:var(--sea-knapp,#1e5c82);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .ss-knapp:hover{filter:brightness(1.1)}
 .ss-lista{position:absolute;left:0;right:0;top:72px;z-index:30;list-style:none;margin:0;padding:8px;background:var(--white,#fffdf8);border:1px solid rgba(150,110,60,.18);border-radius:18px;box-shadow:0 18px 40px rgba(60,40,15,.16)}
 .ss-post{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:10px 12px;border-radius:12px;cursor:pointer;font:inherit}

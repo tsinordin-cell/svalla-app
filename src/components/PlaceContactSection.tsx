@@ -226,7 +226,7 @@ export default function PlaceContactSection({
             display: 'flex', alignItems: 'center', gap: 10,
             padding: '12px 14px',
             borderRadius: 12,
-            background: 'var(--sea, #1e5c82)',
+            background: 'var(--sea-knapp, #1e5c82)',
             color: '#fff',
             textDecoration: 'none',
             fontWeight: 700,

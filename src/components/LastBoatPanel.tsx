@@ -16,6 +16,7 @@
  */
 import { useEffect, useState } from 'react'
 import { getIslandTransit, getReseplanerare } from '@/lib/transit-stops'
+import Icon from '@/components/Icon'
 
 interface TripLeg {
   category: string
@@ -272,7 +273,8 @@ export default function LastBoatPanel({ islandSlug, islandName }: Props) {
           margin: '12px 0 0', lineHeight: 1.5, fontWeight: 600,
         }}>
           {/* P0 24 (2026-11-17): länken gick till SL även på Västtrafiks öar. */}
-          ⚠️ Sista avgången är inställd: kolla{' '}
+          <Icon name="warning" size={14} stroke={2} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+          Sista avgången är inställd: kolla{' '}
           <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer"
              style={{ color: '#fde68a', textDecoration: 'underline' }}>
             {reseplanerare.namn}
@@ -284,7 +286,8 @@ export default function LastBoatPanel({ islandSlug, islandName }: Props) {
           fontSize: 12, color: 'rgba(255,255,255,0.92)',
           margin: '12px 0 0', lineHeight: 1.5, fontWeight: 600,
         }}>
-          🏃 Rör på dig, sista båten går snart.
+          <Icon name="run" size={16} stroke={2.2} style={{ verticalAlign: '-3px', marginRight: 4 }} />
+          Rör på dig, sista båten går snart.
         </p>
       )}
 

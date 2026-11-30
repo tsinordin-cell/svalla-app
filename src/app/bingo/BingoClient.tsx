@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 import { type BingoItem } from './bingo-data'
 
 const STORAGE_KEY = 'svalla_bingo_2026'
@@ -262,9 +263,9 @@ export default function BingoClient({ items }: Props) {
                 {isChecked && (
                   <span style={{
                     position: 'absolute', top: 8, right: 10,
-                    fontSize: 18, fontWeight: 700, color: '#fff',
-                  }}>
-                    ✓
+                    color: '#fff', lineHeight: 0,
+                  }} aria-hidden>
+                    <Icon name="check" size={18} stroke={2.6} />
                   </span>
                 )}
               </button>

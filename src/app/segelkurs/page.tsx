@@ -215,7 +215,7 @@ export default function SegelkursPage() {
             Dokumentera turerna, spara rutter och läs guider om öarna längs vägen.
           </p>
           <Link href="/kom-igang" style={{
-            display: 'inline-block', background: 'var(--sea)', color: 'var(--white)',
+            display: 'inline-block', background: 'var(--sea-knapp)', color: 'var(--white)',
             padding: '12px 24px', borderRadius: 50, fontWeight: 700, fontSize: 15, textDecoration: 'none',
           }}>
             Kom igång gratis →

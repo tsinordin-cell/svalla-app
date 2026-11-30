@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient, getViewer } from '@/lib/supabase'
 import { listUpcomingEvents, createEvent, type EventRow } from '@/lib/events'
+import Icon from '@/components/Icon'
 
 export default function EventPage() {
  const supabase = useRef(createClient()).current
@@ -118,7 +119,8 @@ export default function EventPage() {
  </div>
  {ev.location_name && (
  <div style={{ fontSize: 12, color: 'var(--txt3)', marginTop: 2 }}>
- 📍 {ev.location_name}
+ <Icon name="pin" size={12} stroke={2} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+ {ev.location_name}
  </div>
  )}
  <div style={{ display: 'flex', gap: 10, marginTop: 6, fontSize: 11, color: 'var(--txt3)', flexWrap: 'wrap' }}>
