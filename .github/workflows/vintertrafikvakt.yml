@@ -1,0 +1,39 @@
+name: Vintertrafikvakten
+
+# Varje morgon 06:15 svensk vintertid: samlar trafikbolagets egna
+# störningsmeddelanden för båt och färja (SL:s öppna störnings-API, ingen
+# nyckel) på ett kort på /team (scripts/vintertrafik-vakt.mjs). Bara nya
+# ärenden läggs till. Ändrar inget på sajten. Samma hemligheter som
+# hälsovakten, ingen ny.
+on:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+    inputs:
+      torr:
+        description: 'Skriv inget kort (bara rapport i loggen)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  vakt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/vintertrafik-vakt.mjs
+            scripts/tidtabellsvakt.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/vintertrafik-vakt.mjs $TORR
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TORR: ${{ github.event_name == 'workflow_dispatch' && inputs.torr && '--torr' || '' }}
