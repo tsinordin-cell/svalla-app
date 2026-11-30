@@ -324,6 +324,8 @@ export default async function IslandPage({ params }: Props) {
    sasong: island.facts.season ?? '',
    perfekt: island.facts.best_for ?? '',
    karaktar: island.facts.character ?? '',
+   // Kort B2: målet i ruttplaneraren, bara där planeraren har en hamn med öns namn.
+   planeraTill: planeraHamnForO(island.name, island.lat ?? ISLAND_COORD_MAP[island.slug]?.lat, island.lng ?? ISLAND_COORD_MAP[island.slug]?.lng)?.id ?? null,
    krogar: island.restaurants.map(r => ({ namn: r.name, typ: r.type, text: r.desc, ...(r.open_season ? { sasong: r.open_season } : {}), ...(platsbild(island.slug, r.name) ? { foto: platsbild(island.slug, r.name)! } : {}) })),
    boenden: island.accommodation.map(a => ({ namn: a.name, typ: a.type, text: a.desc, ...(platsbild(island.slug, a.name) ? { foto: platsbild(island.slug, a.name)! } : {}) })),
    gora: island.activities.map(a => ({ namn: a.name, text: a.desc, ikon: String(emojiToIcon(a.icon) ?? 'tower') })),
@@ -1207,32 +1209,6 @@ export default async function IslandPage({ params }: Props) {
     {/* Flyttat hit från heron 2026-09-19: logga besök, forum, nyhetsbrev. */}
     <div style={{ display: 'flex', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
      <MarkVisitedButton islandSlug={island.slug} islandName={island.name} variant="sektion" />
-     {/* Kort B2 (beslut 2026-10-13): ösidan får en väg in i appens funktioner. */}
-     {(() => {
-      const hamn = planeraHamnForO(
-       island.name,
-       island.lat ?? ISLAND_COORD_MAP[island.slug]?.lat,
-       island.lng ?? ISLAND_COORD_MAP[island.slug]?.lng,
-      )
-      return hamn ? (
-       <Link href={`/planera/ny?till=${encodeURIComponent(hamn.id)}`} style={{
-         display: 'inline-flex', alignItems: 'center', gap: 8,
-         padding: '10px 18px', borderRadius: 999,
-         border: '1px solid var(--surface-3)', background: 'var(--white)',
-         color: 'var(--sea)', fontSize: 13.5, fontWeight: 700, textDecoration: 'none',
-        }}>
-        <Icon name="route" size={15} stroke={2} /> Planera en rutt hit
-       </Link>
-      ) : null
-     })()}
-     <Link href="/logga" style={{
-       display: 'inline-flex', alignItems: 'center', gap: 8,
-       padding: '10px 18px', borderRadius: 999,
-       border: '1px solid var(--surface-3)', background: 'var(--white)',
-       color: 'var(--sea)', fontSize: 13.5, fontWeight: 700, textDecoration: 'none',
-      }}>
-      <Icon name="sailboat" size={15} stroke={2} /> Logga en tur
-     </Link>
      <Link href={`/forum/o/${island.slug}`} style={{
        display: 'inline-flex', alignItems: 'center', gap: 8,
        padding: '10px 18px', borderRadius: 999,
