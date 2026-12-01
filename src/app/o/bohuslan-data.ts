@@ -2494,6 +2494,125 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     // KÄLLA: https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod", "stugor vid havet" (läst 2026-12-01)
     amenities: { restaurant: true, accommodation: true },
   },
+  // ─── OTTERÖN (TANUM) ──────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 7). Bara Länsstyrelsen (webbsidan och reservatsfoldern som Länsstyrelsen har bearbetat), SCB och Lantmäteriet.
+  // Länsstyrelsens webbsida skriver "södra Dyvik", foldern "S. Dövik" och Lantmäteriet "Södra Dövik". Sidan använder Lantmäteriets namn.
+  {
+    slug: 'otteron',
+    name: 'Otterön',
+    region: 'bohuslan',
+    // KÄLLA: https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf — "Otterön ligger i Tanums kommun i Bohusläns norra skärgård strax sydväst om Grebbestad." (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    slag: 'naturreservat',
+    emoji: '🌿',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Speciellt på den östra delen av ön finns flera skyddade naturhamnar", "Många stigar genomkorsar ön", "På ön finns åtskilliga orkidéarter", "Otterön ligger sydväst om Grebbestad" (läst 2026-12-01)
+    tagline: 'Naturreservat sydväst om Grebbestad med skyddade naturhamnar, stigar över hela ön och många orkidéarter.',
+    seoTitle: 'Otterön utanför Grebbestad: naturreservat och naturhamnar',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Otter%C3%B6n — Lantmäteriet Min karta: Otterön | Tanum | Natur- och terrängnamn, E 280773 N 6508016 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.6568,
+    lng: 11.2205,
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Otterön ligger sydväst om Grebbestad och är den största ön i det skärgårdsområdet.", "Bildat: 1967", "Areal: cirka 629 hektar", "Naturvårdsförvaltare: Västkuststiftelsen", "Kommun: Tanum" (läst 2026-12-01)
+      // KÄLLA: https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/ — SCB, "Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö": "Otterön", 2020, "Befolkning, antal folkbokförda" 11 (läst 2026-12-01)
+      'Otterön ligger sydväst om Grebbestad i Tanums kommun och är enligt Länsstyrelsen den största ön i det skärgårdsområdet. Ön blev naturreservat 1967, reservatet är cirka 629 hektar och Västkuststiftelsen förvaltar det. SCB räknade 11 folkbokförda på ön i slutet av 2020.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Otterön har många bra naturhamnar för fritidsbåtar", "Speciellt på den östra delen av ön finns flera skyddade naturhamnar", "Många stigar genomkorsar ön och erbjuder promenader i rofyllda och pastorala miljöer." (läst 2026-12-01); https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf — "med S. Dövik som den främsta naturhamnen" (läst 2026-12-01); https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=D%C3%B6vik — "Södra Dövik | Tanum" (läst 2026-12-01)
+      'Ön har många naturhamnar för fritidsbåtar. På östra sidan ligger flera skyddade naturhamnar, och Södra Dövik är den främsta. Många stigar går över ön, med promenader i rofyllda och pastorala miljöer.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Växtligheten på Otterön är mycket rik, bland annat tack vare de kalkhaltiga jordarna. På ön finns åtskilliga orkidéarter, till exempel Jungfru Marie nycklar, ängsnycklar, brudsporre, honungsblomster och tvåblad. Rika lövskogsområden inramar dalsidornas branter på många håll. I övrigt karaktäriseras Otterön av omfattande hällmarker med ljunghed." (läst 2026-12-01)
+      'Tack vare kalkhaltiga jordar är växtligheten mycket rik. Här finns åtskilliga orkidéarter, till exempel Jungfru Marie nycklar, ängsnycklar, brudsporre, honungsblomster och tvåblad. I övrigt präglas ön av hällmarker med ljunghed, och lövskog växer i dalsidornas branter.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Omkring 400 meter nordost om öns högsta punkt ligger ett stort bronsåldersröse. Nära den nordöstra spetsen av ön finns en kopia av en märklig runsten med den längsta urnordiska runskrift som påträffats." (läst 2026-12-01)
+      'Omkring 400 meter nordost om öns högsta punkt ligger ett stort bronsåldersröse. Nära öns nordöstra spets står en kopia av en runsten med den längsta urnordiska runskrift som har hittats, enligt Länsstyrelsen.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "skyddade naturhamnar", "åtskilliga orkidéarter", "ett stort bronsåldersröse", "en kopia av en märklig runsten" (läst 2026-12-01)
+      known_for: 'Skyddade naturhamnar, orkidéer, bronsåldersröse och en kopia av en runsten',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Till ön kommer man enklast med taxibåt från Grebbestad och sommartid görs regelbundna turer till ön." (läst 2026-12-01)
+      travel_time: 'Taxibåt från Grebbestad, på sommaren även regelbundna turer',
+    },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Ön är lättillgänglig och omtyckt som strövområde. Många stigar genomkorsar ön" (läst 2026-12-01)
+      { icon: '🥾', name: 'Stigar', desc: 'Många stigar går över ön, som är omtyckt som strövområde.' },
+      // KÄLLA: https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf — "badgästerna finner också många andra lämpliga badstränder med sand eller klippor vid t.ex. S. Dövik, innanför Ragnhildskär och vid Flaskevik" (läst 2026-12-01)
+      { icon: '🏊', name: 'Bad', desc: 'Det finns badstränder med sand eller klippor, till exempel vid Södra Dövik, innanför Ragnhildskär och vid Flaskevik.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Till ön kommer man enklast med taxibåt från Grebbestad och sommartid görs regelbundna turer till ön." (läst 2026-12-01); https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf — "Fast färjeförbindelse saknas" (läst 2026-12-01)
+      { method: 'Taxibåt', from: 'Grebbestad', desc: 'Det finns ingen fast färjeförbindelse. Enklast tar du dig hit med taxibåt från Grebbestad, och på sommaren går det regelbundna turer till ön.', icon: '⛵', url: 'https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "plocka blommor och gräva upp växter", "medföra okopplad hund", "campa", "göra upp eld" (läst 2026-12-01)
+      'I reservatet får du inte plocka blommor, gräva upp växter, ha okopplad hund, campa eller göra upp eld.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "störa fågellivet, exempelvis genom att under häckningstid fotografera eller filma fåglar och fågelbon på nära håll." (läst 2026-12-01)
+      'Stör inte fåglarna. Under häckningstiden får du till exempel inte fotografera eller filma fåglar och fågelbon på nära håll.',
+      // KÄLLA: https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf — "Besökare uppmanas visa hänsyn mot de boende på Otterön och respektera tomtgränserna under vandringar över ön." (läst 2026-12-01)
+      'Visa hänsyn mot dem som bor på ön och respektera tomtgränserna när du vandrar.',
+    ],
+    related: ['grebbestad', 'vaderoarna'],
+    tags: ['bohuslän', 'naturreservat', 'naturhamn', 'vandring', 'bad'],
+    // KÄLLA: https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf — "Otterön har fått sitt namn efter öns utterliknande form." (läst 2026-12-01)
+    did_you_know: 'Enligt reservatsfoldern har Otterön fått sitt namn efter öns form, som liknar en utter.',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html — "Du är välkommen till Otteröns naturreservat men tänk på att det är förbjudet att:", "campa" (läst 2026-12-01)
+    amenities: { camping: false },
+  },
+  // ─── ÄLGÖN (KUNGÄLV) ──────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 7). Bara Länsstyrelsen, Västkuststiftelsens reservatsfolder (förvaltaren), SCB och Lantmäteriet.
+  {
+    slug: 'algon',
+    name: 'Älgön',
+    region: 'bohuslan',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "Kommun: Kungälv" (läst 2026-12-01); https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-algon-och-bratton-se.pdf — "Öns lundar hör till de mest artrika i Bohuslän" (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    slag: 'naturreservat',
+    emoji: '🌳',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "På Älgön växer en av länets mest värdefulla lövskogar.", "Älgön, som ligger i södra delen av Hakefjorden", "Reguljär båttrafik utgår från Rörtången." (läst 2026-12-01)
+    tagline: 'Naturreservat i södra Hakefjorden med en av länets mest värdefulla lövskogar, ljunghed och båttrafik från Rörtången.',
+    seoTitle: 'Älgön i Hakefjorden: naturreservat, lövskog och ljunghed',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%84lg%C3%B6n — Lantmäteriet Min karta: Älgön | Kungälv | Natur- och terrängnamn, E 303670 N 6424974 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 57.9232,
+    lng: 11.6848,
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "Älgön, som ligger i södra delen av Hakefjorden, bildar tillsammans med Brattön kraftfulla och välkända siluetter i landskapet. Öns högsta punkt mäter hela 96 meter över havet.", "Bildat: 1974", "Areal: Cirka 1 050 hektar", "Kommun: Kungälv", "Området ingår i EU:s ekologiska nätverk av skyddade områden, Natura 2000." (läst 2026-12-01)
+      // KÄLLA: https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/ — SCB, "Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö": "Älgön", 2020, "Befolkning, antal folkbokförda" 14 (läst 2026-12-01)
+      'Älgön ligger i södra delen av Hakefjorden i Kungälvs kommun och bildar tillsammans med Brattön kraftfulla siluetter i landskapet. Högsta punkten ligger 96 meter över havet. Naturreservatet bildades 1974, är cirka 1 050 hektar och ingår i Natura 2000. SCB räknade 14 folkbokförda på ön i slutet av 2020.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "En av länets värdefullaste lövskogar finns på Älgön. Här växer något så unikt som cirka 70 hektar artrik ädellövskog långt ute i skärgården.", "Öns egenartade och kalkrika berggrund av norit har givit upphov till en rik flora. Över 500 olika kärlväxter har konstaterats. Om våren blommar rikligt med vitsippa, blåsippa, gullviva och svalört. I bergbranter häckar tornfalk och korp." (läst 2026-12-01)
+      'Här finns en av länets värdefullaste lövskogar, cirka 70 hektar artrik ädellövskog långt ute i skärgården. Den kalkrika berggrunden av norit ger en rik flora, och över 500 olika kärlväxter har konstaterats på ön. På våren blommar vitsippa, blåsippa, gullviva och svalört, och i bergbranterna häckar tornfalk och korp.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "En del av ljungheden bränns kontinuerligt. Här hittar du darrgräs, jungfrulin, kattfot och många andra växter som hör till ett ålderdomligt och välskött kulturlandskap.", "På södra delen av ön ligger några gårdar med åkrar och slåtterängar insprängda mellan branta bergsmassiv." (läst 2026-12-01); https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-algon-och-bratton-se.pdf — "I väster består Älgön av en vidsträckt ljunghed" (läst 2026-12-01)
+      'I väster ligger en vidsträckt ljunghed. En del av den bränns kontinuerligt, och där växer darrgräs, jungfrulin och kattfot. På södra delen av ön ligger några gårdar med åkrar och slåtterängar mellan branta berg.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "På öns sydsida finns flera äldre stenåldersboplatser. På höjderna i väster finns tre bronsåldersrösen och en stensättning från brons- eller järnålder.", "Lämningar efter anläggningar byggda under de rika sillfiskeperioderna på 1700- och 1800-talen finns bland annat vid Lammholmssund och på Riddartången.", "Under sillperioden i slutet av 1800-talet, och säkert även tidigare, saltades och kokades sillen till gödningsmedel eller tranolja." (läst 2026-12-01)
+      'På öns sydsida finns flera stenåldersboplatser, och på höjderna i väster tre bronsåldersrösen och en stensättning från bronsåldern eller järnåldern. Vid Lammholmssund och på Riddartången finns lämningar från sillfiskeperioderna på 1700-talet och 1800-talet, då sill saltades och kokades till gödningsmedel eller tranolja.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "cirka 70 hektar artrik ädellövskog", "Över 500 olika kärlväxter har konstaterats.", "Öns högsta punkt mäter hela 96 meter över havet." (läst 2026-12-01)
+      known_for: 'Artrik ädellövskog, över 500 kärlväxter, ljunghed och utsikt från 96 meter över havet',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "Reguljär båttrafik utgår från Rörtången." (läst 2026-12-01)
+      travel_time: 'Reguljär båttrafik från Rörtången',
+    },
+    activities: [
+      // KÄLLA: https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-algon-och-bratton-se.pdf — "Via markerade stigar kan man leta sig fram till ljungheden i väster.", "Vill man få en mer vidsträckt vy över ön får man bereda sig på en något krävande vandring", "Högsta punkten som är 96 meter över havet bjuder på en makalös utsikt över ön och den omgivande skärgården." (läst 2026-12-01)
+      { icon: '🥾', name: 'Vandring', desc: 'Markerade stigar leder bland annat till ljungheden i väster. Vandringen upp mot högsta punkten är något krävande och ger utsikt över ön och skärgården.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "Reguljär båttrafik utgår från Rörtången." (läst 2026-12-01); https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-algon-och-bratton-se.pdf — "Reguljär färjetrafik utgår från bryggan vid Rörtången väster om Kode." (läst 2026-12-01)
+      { method: 'Båt', from: 'Rörtången', desc: 'Reguljär båttrafik går från bryggan vid Rörtången väster om Kode.', icon: '⛴', url: 'https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "plocka blommor och gräva upp växter", "medföra okopplad hund", "tälta eller ställa upp husvagnar", "göra upp eld." (läst 2026-12-01)
+      'I reservatet får du inte plocka blommor, gräva upp växter, ha okopplad hund, tälta, ställa upp husvagn eller göra upp eld.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "Ängar och hed betas av får och nöt. Det betyder att du möta tamboskap i markerna." (läst 2026-12-01)
+      'Ängar och hed betas av får och nöt, så du kan möta djur i markerna.',
+    ],
+    related: ['marstrand'],
+    tags: ['bohuslän', 'naturreservat', 'vandring', 'natur'],
+    // KÄLLA: https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-algon-och-bratton-se.pdf — "Det mest imponerande minnet var Älgö pipa eller ”piba”, en 40 meter hög skorsten som länge utgjorde ett välkänt sjömärke men som revs 1986. Den var allt som återstod av den guanofabrik som byggdes i slutet av 1800-talet då sillen gick till." (läst 2026-12-01)
+    did_you_know: 'Älgö pipa var en 40 meter hög skorsten och länge ett välkänt sjömärke. Den var det sista som fanns kvar av en guanofabrik från slutet av 1800-talet och revs 1986.',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html — "tälta eller ställa upp husvagnar" (läst 2026-12-01)
+    amenities: { camping: false },
+  },
 ]
 
 // Export region-rad till regionsidan

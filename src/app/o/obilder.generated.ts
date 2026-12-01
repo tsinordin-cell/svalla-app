@@ -1432,8 +1432,28 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Uddevalla_%C3%84ng%C3%B6leden_%C3%84ng%C3%B6n_and_ferry_Malin_seen_from_Fruvik_01.jpg"
+  },
+  "otteron": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ottero.JPG/1280px-Ottero.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2011,
+    "fotograf": "Franke 1",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ottero.JPG"
+  },
+  "algon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%C3%84lg%C3%B6n_fr%C3%A5n_%C3%B6st.JPG/1280px-%C3%84lg%C3%B6n_fr%C3%A5n_%C3%B6st.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2008,
+    "fotograf": "ChrisPsi",
+    "licens": "CC0",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kalla": "https://commons.wikimedia.org/wiki/File:%C3%84lg%C3%B6n_fr%C3%A5n_%C3%B6st.JPG"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 141
+export const OAR_MED_BILD = 143

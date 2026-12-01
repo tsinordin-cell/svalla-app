@@ -15343,8 +15343,75 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "last": "2026-12-01",
       "myndighet": false
     }
+  ],
+  "otteron": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Växtligheten på Otterön är mycket rik, bland annat tack vare de kalkhaltiga jordarna. På ön finns åtskilliga orkidéarter, till exempel Jungfru Marie nycklar, ängsnycklar, brudsporre, honungsblomster och tvåblad. Rika lövskogsområden inramar dalsidornas branter på många håll. I övrigt karaktäriseras Otterön av omfattande hällmarker med ljunghed.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Otter%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Otterön | Tanum | Natur- och terrängnamn, E 280773 N 6508016 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=D%C3%B6vik",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Södra Dövik | Tanum",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Otterön\", 2020, \"Befolkning, antal folkbokförda\" 11",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf",
+      "org": "vastkuststiftelsen.se",
+      "vad": "badgästerna finner också många andra lämpliga badstränder med sand eller klippor vid t.ex. S. Dövik, innanför Ragnhildskär och vid Flaskevik",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "algon": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "På öns sydsida finns flera äldre stenåldersboplatser. På höjderna i väster finns tre bronsåldersrösen och en stensättning från brons- eller järnålder., Lämningar efter anläggningar byggda under de rika sillfiskeperioderna på 1700- och 1800-talen finns bland annat vid Lammholmssund och på Riddartången., Under sillperioden i slutet av 1800-talet, och säkert även tidigare, saltades och kokades sillen till gödningsmedel eller tranolja.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%84lg%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Älgön | Kungälv | Natur- och terrängnamn, E 303670 N 6424974 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Älgön\", 2020, \"Befolkning, antal folkbokförda\" 14",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-algon-och-bratton-se.pdf",
+      "org": "vastkuststiftelsen.se",
+      "vad": "Via markerade stigar kan man leta sig fram till ljungheden i väster., Vill man få en mer vidsträckt vy över ön får man bereda sig på en något krävande vandring, Högsta punkten som är 96 meter över havet bjuder på en makalös utsikt över ön och den omgivande skärgården.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
   ]
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 156
+export const OAR_MED_KALLOR = 158
