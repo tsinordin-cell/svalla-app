@@ -143,6 +143,8 @@ export const O_NAMN: Readonly<Record<string, string>> = {
   "hyppeln": "Hyppeln",
   "kalvsund": "Kalvsund",
   "stora-nassa": "Stora Nassa",
+  "vinon": "Vinön",
+  "arno": "Arnö",
   "holmon": "Holmön",
   "marstrand": "Marstrand",
   "smogen": "Smögen",
