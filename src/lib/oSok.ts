@@ -173,4 +173,5 @@ export const O_SOK: readonly SokO[] = [
   {"slug":"malmon","name":"Malmön","regionLabel":"Bohuslän","tagline":"Ö i Sotenäs kommun med avgiftsfri vägfärja från Roparöbacken, kommunal gästhamn och klippor och sandstränder runt hela ön.","tags":["bohuslän","bad","gästhamn"]},
   {"slug":"vaderoarna","name":"Väderöarna","regionLabel":"Bohuslän","tagline":"Naturreservat i Tanums kommun med 365 öar och skär, turbåtar från Fjällbacka och Hamburgsund och värdshus på Storö.","tags":["bohuslän","naturreservat","säl","fågelskådning","dykning","fyr"],"slag":"naturreservat"},
   {"slug":"lyr","name":"Lyr","regionLabel":"Bohuslän","tagline":"Ö i Orust kommun med avgiftsfri vägfärja från Lyresten och Bryggvingens fisk- och skaldjursrestaurang i hamnen.","tags":["bohuslän","skaldjur","bilfärja"]},
+  {"slug":"flaton","name":"Flatön, Malön och Ängön","regionLabel":"Bohuslän","tagline":"Tre öar i västra Orust med vägfärjor från Orust och från Dragsmark, och Handelsman Flinks restaurang och handelsbod på Flatön.","tags":["bohuslän","bilfärja","skaldjur"]},
 ]
