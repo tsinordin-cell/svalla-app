@@ -12001,6 +12001,38 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     }
   ],
+  "hogbonden": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html",
+      "org": "Länsstyrelsen Västernorrland",
+      "vad": "Öarna i reservatet karaktäriseras av kalspolade klippor och gles hällmarkstallskog., Berggrunden består av anortosit som har lätt för att spricka och det finns utsvarvade grottor på alla tre öarna. Störst av dem är Bondstugan i strandlinjen rakt söder om fyren på Högbonden., I små sprickor på de karga klipporna växer Höga Kustens speciella växt, strandtraven.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%B6gbonden",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Högbonden | Kramfors | Natur- och terrängnamn, E 676808 N 6975311 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "seskaro": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Seskar%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Seskarö | Haparanda | Bebyggelse, E 899893 N 7318414 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf",
+      "org": "haparanda.se",
+      "vad": "Bron till Seskarö är 1 km lång och tillsammans med några mindre broar förbinder den Seskarö och ett pärlband av mindre öar med fastlandet., Bron invigdes 1978 och är ett riktigt landmärke för dem som vistas i skärgården.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
   "holmon": [
     {
       "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html",
@@ -15414,4 +15446,4 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 158
+export const OAR_MED_KALLOR = 160

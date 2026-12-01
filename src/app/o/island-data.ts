@@ -13446,6 +13446,106 @@ export const ISLANDS: Island[] = [
     // KÄLLA: https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html — "Utö hus och Grönsöö slott ligger på var sida om Grönsösundet, en av Mälarens tidigare tätt trafikerade farleder." (läst 2026-12-01)
     did_you_know: 'Utö hus och Grönsöö slott ligger på var sida om Grönsösundet, som enligt Länsstyrelsen en gång var en av Mälarens tätt trafikerade farleder.',
   },
+  // ─── HÖGBONDEN (HÖGA KUSTEN) ──────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 8). Bara Länsstyrelsen Västernorrland och Lantmäteriet.
+  {
+    slug: 'hogbonden',
+    name: 'Högbonden',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Ytterst i Höga kustens havsband reser sig den branta ön Högbonden ur Bottenhavet.", "Kommun: Kramfors" (läst 2026-12-01)
+    region: 'ovriga',
+    regionLabel: 'Höga Kusten',
+    slag: 'naturreservat',
+    emoji: '🗼',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Ytterst i Höga kustens havsband reser sig den branta ön Högbonden ur Bottenhavet. Överst på berget står fyren med den gamla fyrvaktarbostaden som idag är vandrarhem." (läst 2026-12-01)
+    tagline: 'Brant ö ytterst i Höga kustens havsband med fyr och vandrarhem i den gamla fyrvaktarbostaden.',
+    seoTitle: 'Högbonden: fyr, vandrarhem och naturreservat i Höga Kusten',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%B6gbonden — Lantmäteriet Min karta: Högbonden | Kramfors | Natur- och terrängnamn, E 676808 N 6975311 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 62.8649,
+    lng: 18.4758,
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Ytterst i Höga kustens havsband reser sig den branta ön Högbonden ur Bottenhavet. Överst på berget står fyren med den gamla fyrvaktarbostaden som idag är vandrarhem.", "Vid blåsig väderlek kan det vara omöjligt att lägga till vid ön.", "Beslutsår: 1987", "Storlek: 347 hektar", "Kommun: Kramfors", "Skyddsområde: Naturreservat, Natura 2000, Världsarv" (läst 2026-12-01)
+      'Högbonden reser sig brant ur Bottenhavet ytterst i Höga kustens havsband, i Kramfors kommun. Överst på berget står fyren, och den gamla fyrvaktarbostaden är i dag vandrarhem. Ön är naturreservat sedan 1987, Natura 2000 och en del av världsarvet. Vid blåsigt väder kan det vara omöjligt att lägga till vid ön.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Välkommen till Sveriges näst högst belägna fyrplats.", "Högbondens fyr är av Riksantikvarieämbetet utpekad som en av 25 fyrar i landet med högt bevarandevärde. 2017 beslutade regeringen att fyren ska vara ett statligt byggnadsminne. Fyrplatsen, som nu är vandrarhem, byggdes under åren 1906-1909." (läst 2026-12-01)
+      'Enligt Länsstyrelsen är det Sveriges näst högst belägna fyrplats. Fyrplatsen byggdes 1906 till 1909, och fyren är en av 25 fyrar i landet som Riksantikvarieämbetet pekat ut med högt bevarandevärde. Sedan 2017 är den statligt byggnadsminne.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "När befolkningen var som störst bodde här 21 personer och en skola inrättades i vindsvåningen. Från 1952 skötte fyrmästaren ensam anläggningen och 1963 automatiserades fyren. Husen stod tomma fram till 1986 när länsstyrelsen tog initiativ till en upprustning och uthyrning av fyrvaktarbostaden." (läst 2026-12-01)
+      'Som mest bodde 21 personer på fyrplatsen, och en skola fanns i vindsvåningen. Fyren automatiserades 1963, och husen stod tomma tills Länsstyrelsen 1986 tog initiativ till att rusta upp och hyra ut fyrvaktarbostaden.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Öarna i reservatet karaktäriseras av kalspolade klippor och gles hällmarkstallskog.", "Berggrunden består av anortosit som har lätt för att spricka och det finns utsvarvade grottor på alla tre öarna. Störst av dem är Bondstugan i strandlinjen rakt söder om fyren på Högbonden.", "I små sprickor på de karga klipporna växer Höga Kustens speciella växt, strandtraven." (läst 2026-12-01)
+      'Reservatet präglas av kalspolade klippor och gles hällmarkstallskog. Berggrunden är anortosit, och den största grottan, Bondstugan, ligger i strandlinjen rakt söder om fyren. I sprickorna i klipporna växer strandtrav.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Välkommen till Sveriges näst högst belägna fyrplats.", "det går att övernatta i fyrvaktarbostaden som numera är vandrarhem" (läst 2026-12-01)
+      known_for: 'Sveriges näst högst belägna fyrplats, vandrarhem i fyrvaktarbostaden, världsarvet Höga Kusten',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Därifrån tar du dig till Högbonden med turbåten M/S Ronja som sommartid går enligt tidtabell" (läst 2026-12-01)
+      travel_time: 'Turbåten M/S Ronja från Bönhamn och Barsta på sommaren',
+    },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Runt ön går vandringsleder i kuperad och stenig terräng." (läst 2026-12-01)
+      { icon: '🥾', name: 'Vandring', desc: 'Runt ön går vandringsleder i kuperad och stenig terräng.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Under sommaren finns ett kafé och det går att övernatta i fyrvaktarbostaden som numera är vandrarhem.", "Högbondens vandrarhem" (läst 2026-12-01)
+      { name: 'Högbondens vandrarhem', type: 'Vandrarhem', desc: 'Vandrarhem i den gamla fyrvaktarbostaden. På sommaren finns också ett kafé. Bokning och öppettider på vandrarhemmets sida.', websiteUrl: 'https://www.hogbonden.se/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Från Nordingrå är det skyltat ut till Bönhamn och Barsta. Därifrån tar du dig till Högbonden med turbåten M/S Ronja som sommartid går enligt tidtabell" (läst 2026-12-01)
+      { method: 'Turbåt', from: 'Bönhamn eller Barsta', desc: 'Från Nordingrå är det skyltat till Bönhamn och Barsta. Därifrån går turbåten M/S Ronja till Högbonden på sommaren enligt tidtabell.', icon: '⛴', url: 'https://www.hkship.se/' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Vid blåsig väderlek kan det vara omöjligt att lägga till vid ön." (läst 2026-12-01)
+      'Vid blåsigt väder kan det vara omöjligt att lägga till vid ön.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Köra motordrivet fordon på land.", "Störa fågellivet.", "Elda direkt på berghällar." (läst 2026-12-01)
+      'I reservatet får du inte köra motorfordon på land, störa fågellivet eller elda direkt på berghällar.',
+    ],
+    related: ['ulvon', 'trysunda'],
+    tags: ['naturreservat', 'fyr', 'vandrarhem', 'vandring'],
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "På insidan av Höglosmen låg en gång ett fiskeläge med ett kapell kallat Grönviken. Det övergavs troligen under 1700-talet." (läst 2026-12-01)
+    did_you_know: 'På grannön Höglosmen låg en gång ett fiskeläge med ett kapell, Grönviken. Enligt Länsstyrelsen övergavs det troligen under 1700-talet.',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Servering", "Toalett", "det går att övernatta i fyrvaktarbostaden som numera är vandrarhem" (läst 2026-12-01)
+    amenities: { restaurant: true, accommodation: true, toilets: true },
+  },
+  // ─── SESKARÖ (HAPARANDA) ──────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 8). Bara Haparanda kommun (kartan över Haparanda skärgård) och Lantmäteriet.
+  {
+    slug: 'seskaro',
+    name: 'Seskarö',
+    // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Haparanda skärgård", "EN DEL AV BOTTENVIKENS SKÄRGÅRD" (läst 2026-12-01)
+    region: 'ovriga',
+    regionLabel: 'Norrbottens skärgård',
+    emoji: '🌉',
+    // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Seskarö är den största och enda ön i Haparanda skärgård med åretruntboende och landförbindelse via en vägbro.", "Ön har en gammal och anrik sågverkshistoria." (läst 2026-12-01)
+    tagline: 'Största ön i Haparanda skärgård, med vägbro från fastlandet, åretruntboende och en gammal sågverkshistoria.',
+    seoTitle: 'Seskarö i Haparanda skärgård: bron, sågverkshistoria och bebyggelse',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Seskar%C3%B6 — Lantmäteriet Min karta: Seskarö | Haparanda | Bebyggelse, E 899893 N 7318414 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 65.7364,
+    lng: 23.7434,
+    description: [
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Seskarö är den största och enda ön i Haparanda skärgård med åretruntboende och landförbindelse via en vägbro." (läst 2026-12-01)
+      'Enligt Haparanda kommun är Seskarö den största ön i Haparanda skärgård och den enda med åretruntboende och landförbindelse via en vägbro.',
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Bron till Seskarö är 1 km lång och tillsammans med några mindre broar förbinder den Seskarö och ett pärlband av mindre öar med fastlandet.", "Bron invigdes 1978 och är ett riktigt landmärke för dem som vistas i skärgården." (läst 2026-12-01)
+      'Bron till Seskarö är 1 km lång och invigdes 1978. Tillsammans med några mindre broar förbinder den ön och ett pärlband av mindre öar med fastlandet.',
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Ön har en gammal och anrik sågverkshistoria.", "Mycket av den äldre bebyggelsen", "bevarad och ger ett pittoreskt intryck", "fem vindkraftverk som ger ön en karakteristisk silhuett sedd från havet" (läst 2026-12-01)
+      'Ön har en gammal sågverkshistoria, och mycket av den äldre bebyggelsen är bevarad. Fem vindkraftverk ger Seskarö en karakteristisk silhuett sedd från havet.',
+    ],
+    facts: {
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Bron till Seskarö är 1 km lång", "Ön har en gammal och anrik sågverkshistoria." (läst 2026-12-01)
+      known_for: 'Kilometerlång bro från 1978, sågverkshistoria, bevarad äldre bebyggelse',
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "landförbindelse via en vägbro" (läst 2026-12-01)
+      travel_time: 'Vägbro från fastlandet',
+    },
+    activities: [],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "landförbindelse via en vägbro", "Bron till Seskarö är 1 km lång och tillsammans med några mindre broar förbinder den Seskarö och ett pärlband av mindre öar med fastlandet." (läst 2026-12-01)
+      { method: 'Bil över bron', desc: 'Seskarö har landförbindelse via en vägbro. Bron är 1 km lång och förbinder, tillsammans med några mindre broar, ön med fastlandet.', icon: '🚗', url: 'https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [],
+    related: ['sandskar'],
+    tags: ['norrbotten', 'historia'],
+  },
   // ─── HOLMÖN ──────────────────────────────────────────────────────────────
   {
     slug: 'holmon',

@@ -1452,8 +1452,28 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC0",
     "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "kalla": "https://commons.wikimedia.org/wiki/File:%C3%84lg%C3%B6n_fr%C3%A5n_%C3%B6st.JPG"
+  },
+  "hogbonden": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/H%C3%B6gbonden.jpg/1280px-H%C3%B6gbonden.jpg",
+    "bredd": 1200,
+    "hojd": 650,
+    "ar": 2006,
+    "fotograf": "Henrik Sendelbach",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%B6gbonden.jpg"
+  },
+  "seskaro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Seskaro_Aludden.jpg/1280px-Seskaro_Aludden.jpg",
+    "bredd": 1200,
+    "hojd": 891,
+    "ar": 2012,
+    "fotograf": "Xauxa Håkan Svensson",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Seskaro_Aludden.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 143
+export const OAR_MED_BILD = 145
