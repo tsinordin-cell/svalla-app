@@ -12993,6 +12993,281 @@ export const ISLANDS: Island[] = [
       },
     },
   },
+  // ─── FOTÖ ────────────────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 2). Bara kommun, Trafikverket och Lantmäteriet. Fotö gästhamn och caféet saknar egen webbplats och står därför inte med.
+  {
+    slug: 'foto',
+    name: 'Fotö',
+    region: 'goteborg',
+    // KÄLLA: https://www.ockero.se/kommun-och-politik/kommunfakta — "Öckerö kommun ligger i Göteborgs skärgård" (läst 2026-12-01)
+    regionLabel: 'Göteborgs norra skärgård',
+    emoji: '🌊',
+    // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Det är linje 1 och 2 som lokalt knyter samman de sammanbyggda öarna; Fotö, Hönö, Öckerö och Hälsö." (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/viviks-badplats — "Viviks badplats ligger på Fotö." (läst 2026-12-01)
+    tagline: 'Ö i Öckerö kommun, sammanbyggd med Hönö, Öckerö och Hälsö, med Viviks badplats och lokalbussarna linje 1 och 2.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Fot%C3%B6 — Lantmäteriet Min karta: Fotö | Öckerö | Bebyggelse, E 300534 N 6396932 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 57.6704,
+    lng: 11.6553,
+    seoTitle: 'Fotö i Öckerö kommun: bad, buss och färja',
+    description: [
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Fotö" 605 (kolumnen 2025) (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Det är linje 1 och 2 som lokalt knyter samman de sammanbyggda öarna; Fotö, Hönö, Öckerö och Hälsö." (läst 2026-12-01)
+      'Fotö ligger i Öckerö kommun i Göteborgs skärgård och hade 605 invånare vid slutet av 2025. Ön hör till de sammanbyggda öarna Fotö, Hönö, Öckerö och Hälsö, och lokalbussarna linje 1 och 2 knyter samman dem.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/viviks-badplats — "Viviks badplats ligger på Fotö. Här hittar du sandstrand, klippor, flytbryggor, hopptorn och toalett." (läst 2026-12-01)
+      'På Fotö ligger Viviks badplats, med sandstrand, klippor, flytbryggor, hopptorn och toalett.',
+    ],
+    facts: {
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Fotö" 605 (läst 2026-12-01)
+      population: '605 (2025)',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/viviks-badplats — "Viviks badplats ligger på Fotö." (läst 2026-12-01)
+      known_for: 'Viviks badplats, sammanbyggd med Hönö, Öckerö och Hälsö',
+    },
+    activities: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/viviks-badplats — "Här hittar du sandstrand, klippor, flytbryggor, hopptorn och toalett. Parkering finns direkt efter Fotöbron. Du får sedan promenera upp för backen och därefter gå på en stig ner till vänster för att ta dig till badplatsen." (läst 2026-12-01)
+      { icon: '🏊', name: 'Viviks badplats', desc: 'Sandstrand, klippor, flytbryggor, hopptorn och toalett. Parkera direkt efter Fotöbron, gå upp för backen och ta stigen ner till vänster.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Hönöleden går mellan Lilla Varholmen och Hönö/Öckerö i Bohusläns yttre skärgård. Färjeledens längd är 2500 meter och överfartstiden är tolv minuter. Resan med vägfärjan är avgiftsfri." / "Det är linje 1 och 2 som lokalt knyter samman de sammanbyggda öarna; Fotö, Hönö, Öckerö och Hälsö." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Lilla Varholmen', desc: 'Vägfärjan Hönöleden går från Lilla Varholmen till Hönö och Öckerö, 2 500 meter och avgiftsfri. Fotö är sammanbyggd med Hönö, Öckerö och Hälsö, så du kör vidare dit.', icon: '⛴', url: 'https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik' },
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Det är linje 1 och 2 som lokalt knyter samman de sammanbyggda öarna; Fotö, Hönö, Öckerö och Hälsö." (läst 2026-12-01)
+      { method: 'Lokalbuss', from: 'Hönö', desc: 'Lokalbussarna linje 1 och 2 knyter samman Fotö, Hönö, Öckerö och Hälsö.', icon: '🚌', url: 'https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser — "Här nedan presenteras de som kommunen ansvarar för." / "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar." (läst 2026-12-01)
+      'Hundförbud gäller på Viviks badplats 1 maj till 30 september, även för kopplade hundar.',
+    ],
+    related: ['hono', 'ockero'],
+    tags: ['göteborg', 'bad', 'dagsutflykt'],
+    // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/viviks-badplats — "sandstrand, klippor, flytbryggor, hopptorn och toalett" (läst 2026-12-01)
+    amenities: { beach: true },
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/viviks-badplats — "Viviks badplats ligger på Fotö. Här hittar du sandstrand, klippor, flytbryggor, hopptorn och toalett. Parkering finns direkt efter Fotöbron." (läst 2026-12-01)
+          { name: 'Viviks badplats', type: 'sandstrand', desc: 'Badplats på Fotö med sandstrand, klippor, flytbryggor, hopptorn och toalett.', directions: 'Parkera direkt efter Fotöbron, gå upp för backen och ta stigen ner till vänster.', insider_tip: 'Hundförbud 1 maj till 30 september.' },
+        ],
+      },
+    },
+  },
+  // ─── KÄLLÖ-KNIPPLA ───────────────────────────────────────────────────────
+  {
+    slug: 'kallo-knippla',
+    name: 'Källö-Knippla',
+    region: 'goteborg',
+    // KÄLLA: https://www.ockero.se/kommun-och-politik/kommunfakta — "Öckerö kommun ligger i Göteborgs skärgård" (läst 2026-12-01)
+    regionLabel: 'Göteborgs norra skärgård',
+    emoji: '⛵',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Nordöleden går mellan Burö, Knippla, Hyppeln och Rörö i Bohusläns skärgård." (läst 2026-12-01); https://www.knippla.se/gasthamn — "Gästplatser: 130st" (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/kallo-knippla-naturomrade-och-motionsspar — "På norra Källö går en stig över öppna hällmarker och utmed klippstränder." (läst 2026-12-01)
+    tagline: 'Ö i Öckerö kommun med vägfärjan Nordöleden från Burö, gästhamn med 130 gästplatser, vandrarhem och stig över norra Källö.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=K%C3%A4ll%C3%B6-Knippla — Lantmäteriet Min karta: Källö-Knippla | Öckerö | Bebyggelse, E 301012 N 6406134 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 57.7531,
+    lng: 11.6557,
+    seoTitle: 'Källö-Knippla: färja, gästhamn och vandrarhem',
+    description: [
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Källö-Knippla" 277 (kolumnen 2025) (läst 2026-12-01)
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Burö–Knippla, längd 1000 meter, restid cirka 10 minuter." (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/kallo-knippla-naturomrade-och-motionsspar — "Du kommer hit med färjan från Burö färjeläge på Hälsö." (läst 2026-12-01)
+      'Källö-Knippla ligger i Öckerö kommun i Göteborgs skärgård och hade 277 invånare vid slutet av 2025. Trafikverkets vägfärja Nordöleden går från Burö färjeläge på Hälsö till Knippla, 1 000 meter och cirka 10 minuter.',
+      // KÄLLA: https://www.knippla.se/gasthamn — "vår hamn som är skyddad i alla väderstreck", "Gästplatser: 130st varav 5st är funktionhindersanpassade.", "Hamnområdet har även ställplatser för husbilar alldeles intill kajkanten." (läst 2026-12-01); https://www.knippla.se/vandrarhem — "Från början var den här byggnaden ett vadbinderi", "Idag används byggnaden som restaurang och vandrarhem." (läst 2026-12-01)
+      'Knippla hamn beskriver sig som skyddad i alla väderstreck och har 130 gästplatser, varav fem anpassade för funktionshindrade, och ställplatser för husbilar intill kajkanten. Det gamla vadbinderiet, där fiskebåtarna förvarade och lagade sina nät, rymmer i dag restaurang och vandrarhem.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/kallo-knippla-naturomrade-och-motionsspar — "På norra Källö går en stig över öppna hällmarker och utmed klippstränder.", "i skrevor finns små fuktängar där det växer Jungfru Marie nycklar, klockljung och blåtåtel", "I söder och i nordväst finns flera dammar där den mindre vattensalamandern håller till under sin lekperiod." (läst 2026-12-01)
+      'På norra Källö går en stig över öppna hällmarker och utmed klippstränder. I skrevorna växer Jungfru Marie nycklar, klockljung och blåtåtel, och i dammarna i söder och nordväst håller den mindre vattensalamandern till under lekperioden.',
+    ],
+    facts: {
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Källö-Knippla" 277 (läst 2026-12-01)
+      population: '277 (2025)',
+      // KÄLLA: https://www.knippla.se/gasthamn — "Gästplatser: 130st" (läst 2026-12-01); https://www.knippla.se/vandrarhem — "Det finns sex stycken fyrabäddsrum." (läst 2026-12-01)
+      known_for: 'Gästhamn med 130 gästplatser, vandrarhem i det gamla vadbinderiet, stig över norra Källö',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Burö–Knippla, längd 1000 meter, restid cirka 10 minuter." (läst 2026-12-01)
+      travel_time: 'Vägfärja cirka 10 minuter från Burö färjeläge på Hälsö',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/kallo-knippla-naturomrade-och-motionsspar — "Den grusade stigen är relativt bred men det förekommer sträckor med berg och mycket lutning", "Följ sedan skyltning idrottsplats. Slingan startar uppe vid Gneisvägen." (läst 2026-12-01)
+      { icon: '🥾', name: 'Stigen över norra Källö', desc: 'Grusad, relativt bred stig över hällmarker och utmed klippstränder, med sträckor av berg och mycket lutning. Följ skyltningen mot idrottsplatsen; slingan startar vid Gneisvägen.' },
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/tranbarsvikens-badplats — "Tranbärsvikens badplats ligger på Källö-Knipplas östsida. Här finns det hopptorn, flytbryggor och toalett." (läst 2026-12-01); https://www.knippla.se/gasthamn — "Det finns även en badbrygga i anslutning till hamnen." (läst 2026-12-01)
+      { icon: '🏊', name: 'Bad', desc: 'Tranbärsvikens badplats på östsidan har hopptorn, flytbryggor och toalett. Vid gästhamnen finns också en badbrygga.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://www.knippla.se/vandrarhem — "Öppet året runt!", "Det finns sex stycken fyrabäddsrum.", "Varje rum har en egen liten balkong med sittgrupp och utsikt mot hamnen och havet.", "Som gäst hos oss har du tillgång till vårt välutrustade kök", "Duschen och toaletterna är gemensamma.", "Vandrarhemmet är djur och rökfritt." (läst 2026-12-01)
+      { name: 'Knippla vandrarhem', type: 'Vandrarhem', desc: 'Sex fyrbäddsrum i det gamla vadbinderiet, alla med egen liten balkong mot hamnen och havet. Gemensamt kök, dusch och toaletter. Öppet året runt, djur- och rökfritt.', websiteUrl: 'https://www.knippla.se/vandrarhem' },
+      // KÄLLA: https://www.knippla.se/gasthamn — "Hamnområdet har även ställplatser för husbilar alldeles intill kajkanten.", "finns ingen platsbokning för båtar eller husbilar/husvagnar" (läst 2026-12-01)
+      { name: 'Knippla hamns ställplatser', type: 'Ställplats', desc: 'Ställplatser för husbilar intill kajkanten i hamnen. Platserna går inte att förboka.', websiteUrl: 'https://www.knippla.se/gasthamn' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Nordöleden går mellan Burö, Knippla, Hyppeln och Rörö i Bohusläns skärgård.", "Burö–Knippla, längd 1000 meter, restid cirka 10 minuter." (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/halso-naturomrade-och-motionsspar — "Kör till Burö färjeläge på Hälsö. Parkeringsplats finns." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Burö färjeläge, Hälsö', time: 'ca 10 min', desc: 'Kör till Burö färjeläge på Hälsö, där det finns parkering. Trafikverkets vägfärja Nordöleden går därifrån till Knippla, 1 000 meter och cirka 10 minuter, och vidare till Hyppeln och Rörö.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.knippla.se/gasthamn — "vår hamn som är skyddad i alla väderstreck", "el, vatten och Wifi på alla gästplatser", "Runt hamnen finns bord och grillar uppställda.", "Gästplatser: 130st varav 5st är funktionhindersanpassade.", "Hamndjup: 3 - 6 meter.", "Förtöjning: Bom, boj samt långsides.", "Sugtömnings- och latrinstation", "Förbokning av plats gäller enbart för segelskutor, skolskepp och yrkessjöfart." (läst 2026-12-01)
+      { name: 'Knippla gästhamn', desc: 'Gästhamn som enligt hamnen är skyddad i alla väderstreck, med el, vatten och wifi på alla gästplatser och bord och grillar runt hamnen. 130 gästplatser, varav fem anpassade för funktionshindrade. Hamndjup 3 till 6 meter, förtöjning med bom, boj och långsides. Sugtömnings- och latrinstation. Bara segelskutor, skolskepp och yrkessjöfart kan förboka plats.', spots: 130, service: ['El', 'Vatten', 'Wifi', 'Sugtömning'] },
+    ],
+    restaurants: [
+      // KÄLLA: https://www.matjespaknippla.se/om-oss — "Krog i Skandinavisk stil, där råvaror från havet självklart står i centrum", "belägen precis vid vattnet", "Hamnbergsvägen 55 475 51 Källö-Knippla" (läst 2026-12-01)
+      { name: 'Matjes på Knippla', type: 'Restaurang', desc: 'Krog i skandinavisk stil vid vattnet, där råvaror från havet står i centrum. Hamnbergsvägen 55. Öppettider och bokning finns på restaurangens sida.', websiteUrl: 'https://www.matjespaknippla.se/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/kallo-knippla-naturomrade-och-motionsspar — "Källö-Knippla motionsspår är inte lättillgängligt för personer som har svårt att ta sig fram i ojämn mark som till exempel rullstolsbundna och barnvagnar." (läst 2026-12-01)
+      'Motionsspåret på norra Källö är inte lättillgängligt med rullstol eller barnvagn.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser — "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar." (läst 2026-12-01)
+      'Hundförbud gäller på Tranbärsvikens badplats 1 maj till 30 september, även för kopplade hundar.',
+    ],
+    related: ['hyppeln', 'roro', 'ockero'],
+    tags: ['göteborg', 'gästhamn', 'vandrarhem', 'natur', 'bad', 'dagsutflykt'],
+    // KÄLLA: https://www.knippla.se/vandrarhem — "Från början var den här byggnaden ett vadbinderi, där Knipplas fiskebåtar kunde förvara och laga sina nät." (läst 2026-12-01)
+    did_you_know: 'Vandrarhemmet i Knippla var från början ett vadbinderi, där fiskebåtarna förvarade och lagade sina nät.',
+    // KÄLLA: https://www.matjespaknippla.se/om-oss — "Krog" (läst 2026-12-01); https://www.knippla.se/vandrarhem — "Öppet året runt!" (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/tranbarsvikens-badplats — "Sandstrand, gräs och klippor" (läst 2026-12-01)
+    amenities: { restaurant: true, accommodation: true, beach: true },
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/tranbarsvikens-badplats — "Tranbärsvikens badplats ligger på Källö-Knipplas östsida. Här finns det hopptorn, flytbryggor och toalett.", "Torrtoalett", "Sandstrand, gräs och klippor" (läst 2026-12-01)
+          { name: 'Tranbärsvikens badplats', type: 'sandstrand', desc: 'Badplats på Källö-Knipplas östsida med sandstrand, gräs och klippor, hopptorn, flytbryggor och torrtoalett.', insider_tip: 'Hundförbud 1 maj till 30 september.' },
+        ],
+      },
+    },
+  },
+  // ─── HYPPELN ─────────────────────────────────────────────────────────────
+  {
+    slug: 'hyppeln',
+    name: 'Hyppeln',
+    region: 'goteborg',
+    // KÄLLA: https://www.ockero.se/kommun-och-politik/kommunfakta — "Öckerö kommun ligger i Göteborgs skärgård" (läst 2026-12-01)
+    regionLabel: 'Göteborgs norra skärgård',
+    emoji: '🐦',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Nordöleden går mellan Burö, Knippla, Hyppeln och Rörö i Bohusläns skärgård." (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/hyppelns-naturomrade — "I nordöst ligger den långgrunda sandstranden ”Sandtången”" (läst 2026-12-01)
+    tagline: 'Ö i Öckerö kommun med vägfärjan Nordöleden från Burö, gästhamn med bastu och den långgrunda sandstranden Sandtången.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hyppeln — Lantmäteriet Min karta: Hyppeln | Öckerö | Bebyggelse, E 298333 N 6406792 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 57.7578,
+    lng: 11.6102,
+    seoTitle: 'Hyppeln: färja, gästhamn, bastu och Sandtången',
+    description: [
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Hyppeln" 143 (kolumnen 2025) (läst 2026-12-01)
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Burö–Hyppeln, längd 2400 meter, restid cirka 12 minuter." (läst 2026-12-01)
+      'Hyppeln ligger i Öckerö kommun i Göteborgs skärgård och hade 143 invånare vid slutet av 2025. Trafikverkets vägfärja Nordöleden går från Burö färjeläge på Hälsö till Hyppeln, 2 400 meter och cirka 12 minuter.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/hyppelns-naturomrade — "Hyppeln bjuder på en varierad kuststräcka med stor artrikedom av växter och fåglar. Här vandrar du över örtrika torrängar, hällmarker, ljunghedar och våtmarker.", "Utmed stigen på Hyppelns västsida finns naturfenomenet den kluvna stenen.", "På väg söderut passerar du ett större klapperstensfält.", "Precis som Rörö är Hyppeln en bra fågellokal med sträckande fåglar under vår och höst." (läst 2026-12-01)
+      'I Hyppelns naturområde vandrar du över örtrika torrängar, hällmarker, ljunghedar och våtmarker. På västsidan finns den kluvna stenen, söderut ett större klapperstensfält, och precis som Rörö är Hyppeln en bra fågellokal med sträckande fåglar vår och höst.',
+      // KÄLLA: https://hyppeln.com/hamnen/ — "Mellan Göteborg och Marstrand ligger Hyppelns trevliga gästhamn.", "Gästhamnen ligger i ostlig riktning och omsluts av två väderskyddande pirar.", "Vid östra piren finns den populära Evas brygga med hopptorn och badstege. Här finns också en bastu." (läst 2026-12-01)
+      'Gästhamnen ligger mellan Göteborg och Marstrand, i ostlig riktning och omsluten av två väderskyddande pirar. Vid östra piren ligger Evas brygga med hopptorn, badstege och bastu.',
+    ],
+    facts: {
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Hyppeln" 143 (läst 2026-12-01)
+      population: '143 (2025)',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/sandtangens-badplats — "Badplatsen har en långgrund sandstrand" (läst 2026-12-01); https://hyppeln.com/hamnen/bastu-i-hamnen/ — "Vid Evas brygga i gästhamnen finns vår fina bastutunna." (läst 2026-12-01)
+      known_for: 'Långgrunda Sandtången, bastutunna i gästhamnen, fågelskådning',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Burö–Hyppeln, längd 2400 meter, restid cirka 12 minuter." (läst 2026-12-01)
+      travel_time: 'Vägfärja cirka 12 minuter från Burö färjeläge på Hälsö',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/hyppelns-naturomrade — "Utmed stigen på Hyppelns västsida finns naturfenomenet den kluvna stenen.", "På väg söderut passerar du ett större klapperstensfält.", "Längs med stigen finns två grillplatser samt flera bänkar", "I dammar och våtmarker lever mindre vattensalamander och snok." (läst 2026-12-01)
+      { icon: '🥾', name: 'Hyppelns naturområde', desc: 'Stig förbi den kluvna stenen på västsidan och ett större klapperstensfält i söder, med två grillplatser och flera bänkar längs vägen. I dammar och våtmarker lever mindre vattensalamander och snok.' },
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/sandtangens-badplats — "Badplatsen har en långgrund sandstrand inramad av klippor där det också finns en toalett och flytbrygga." (läst 2026-12-01)
+      { icon: '🏊', name: 'Sandtången', desc: 'Långgrund sandstrand inramad av klippor i nordöst, med toalett och flytbrygga.' },
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/hyppelns-naturomrade — "Precis som Rörö är Hyppeln en bra fågellokal med sträckande fåglar under vår och höst." (läst 2026-12-01)
+      { icon: '🐦', name: 'Fågelskådning', desc: 'Precis som Rörö är Hyppeln en bra fågellokal med sträckande fåglar vår och höst.' },
+      // KÄLLA: https://hyppeln.com/hamnen/bastu-i-hamnen/ — "Vid Evas brygga i gästhamnen finns vår fina bastutunna.", "Bastun rymmer max 8 personer samtidigt.", "Bastun går att boka året runt. Oktober till mars dock endast helger och lov." (läst 2026-12-01)
+      { icon: '🧖', name: 'Bastutunnan i hamnen', desc: 'Bastutunna vid Evas brygga i gästhamnen för högst åtta personer. Den bokas i förväg, året runt men oktober till mars bara helger och lov.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://hyppeln.com/hamnen/boka-stallplats-i-hamnen/ — "Det finns 14 ställplatser som förbokas.", "Vi erbjuder ställplatser enbart under perioden 16 maj till 30 september." (läst 2026-12-01)
+      { name: 'Hyppelns hamns ställplatser', type: 'Ställplats', desc: '14 ställplatser för husbilar i hamnen som bokas i förväg, 16 maj till 30 september.', websiteUrl: 'https://hyppeln.com/hamnen/boka-stallplats-i-hamnen/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Burö–Hyppeln, längd 2400 meter, restid cirka 12 minuter.", "Kvotering tillämpas på avgångar markerade med "K" i tidtabellen. Plats reserveras upp till halva färjans lastkapacitet för fordon från Hyppeln/Rörö." (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/halso-naturomrade-och-motionsspar — "Kör till Burö färjeläge på Hälsö. Parkeringsplats finns." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Burö färjeläge, Hälsö', time: 'ca 12 min', desc: 'Kör till Burö färjeläge på Hälsö, där det finns parkering. Trafikverkets vägfärja Nordöleden går därifrån till Hyppeln, 2 400 meter och cirka 12 minuter. På avgångar märkta K reserveras upp till halva lastkapaciteten för fordon från Hyppeln och Rörö.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/' },
+    ],
+    harbors: [
+      // KÄLLA: https://hyppeln.com/hamnen/ — "Gästhamnen ligger i ostlig riktning och omsluts av två väderskyddande pirar.", "I hamnområdet finns grillplatser och bord utplacerade både på bryggan och på kajen.", "Hamnavgiften betalas smidigt i automaten som du hittar uppe vid Hamnkontoret.", "Toalett/dusch/tvättmaskin/torktumlare ingår.", "Tömningsstation av latrin för båtgäster och utslagsvask för husbilar ingår." (läst 2026-12-01)
+      { name: 'Hyppelns gästhamn', desc: 'Gästhamn i ostlig riktning, omsluten av två väderskyddande pirar, med grillplatser och bord på bryggan och kajen. Hamnavgiften betalas i automaten vid hamnkontoret och ger tillgång till toalett, dusch, tvättmaskin och torktumlare. Tömningsstation för latrin.', service: ['Toalett', 'Dusch', 'Tvätt', 'Latrintömning', 'Bastu'] },
+    ],
+    restaurants: [
+      // KÄLLA: https://storaoset.se/ — "Restaurang Stora Oset befinner sig mitt i hamnen på ön Hyppeln i Göteborgs skärgård.", "Restaurang Stora Oset, Sandtångsvägen 7, 475 52 Hyppeln" (läst 2026-12-01)
+      { name: 'Restaurang Stora Oset', type: 'Restaurang', desc: 'Säsongsöppen krog mitt i hamnen, Sandtångsvägen 7. Öppettider och bokning finns på restaurangens sida.', websiteUrl: 'https://storaoset.se/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Plats reserveras upp till halva färjans lastkapacitet för fordon från Hyppeln/Rörö. Förutsättningen är att fordonen finns uppställda i färjekön 15 minuter innan avgångstiden i tidtabellen." (läst 2026-12-01)
+      'Ska du åka bil från Hyppeln på en avgång märkt K, ställ dig i färjekön minst 15 minuter innan. Då gäller platsreserveringen för fordon från Hyppeln och Rörö.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser — "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar." (läst 2026-12-01)
+      'Hundförbud gäller på Sandtångens badplats 1 maj till 30 september, även för kopplade hundar.',
+    ],
+    related: ['roro', 'kallo-knippla'],
+    tags: ['göteborg', 'gästhamn', 'bastu', 'fågelskådning', 'bad', 'dagsutflykt'],
+    // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/hyppelns-naturomrade — "Utmed stigen på Hyppelns västsida finns naturfenomenet den kluvna stenen." (läst 2026-12-01)
+    did_you_know: 'Utmed stigen på Hyppelns västsida finns naturfenomenet den kluvna stenen.',
+    // KÄLLA: https://storaoset.se/ — "Restaurang Stora Oset" (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/sandtangens-badplats — "långgrund sandstrand" (läst 2026-12-01)
+    amenities: { restaurant: true, beach: true },
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/sandtangens-badplats — "Sandtångens badplats ligger på Hyppeln.", "Badplatsen har en långgrund sandstrand inramad av klippor där det också finns en toalett och flytbrygga." (läst 2026-12-01)
+          { name: 'Sandtångens badplats', type: 'sandstrand', desc: 'Långgrund sandstrand inramad av klippor, med toalett och flytbrygga.', insider_tip: 'Hundförbud 1 maj till 30 september.' },
+        ],
+      },
+    },
+  },
+  // ─── KALVSUND ────────────────────────────────────────────────────────────
+  {
+    slug: 'kalvsund',
+    name: 'Kalvsund',
+    region: 'goteborg',
+    // KÄLLA: https://www.ockero.se/kommun-och-politik/kommunfakta — "Öckerö kommun ligger i Göteborgs skärgård" (läst 2026-12-01)
+    regionLabel: 'Göteborgs norra skärgård',
+    emoji: '⛴',
+    // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar", "Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö" (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/korrgarns-badplats — "Körrgårns badplats ligger på Kalvsund." (läst 2026-12-01)
+    tagline: 'Bilfri ö i Öckerö kommun med kommunens personfärja linje 296 och Körrgårns badplats.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Kalvsund — Lantmäteriet Min karta: Kalvsund | Öckerö | Bebyggelse, E 302531 N 6400869 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 57.7065,
+    lng: 11.6855,
+    seoTitle: 'Kalvsund i Öckerö kommun: bilfri ö med personfärja',
+    description: [
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Kalvsund" 238 (kolumnen 2025) (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar", "Kommunens färjerederi kör kollektivtrafik för Västtrafik på Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö.", "Västtrafiks biljetter gäller ombord på personfärjan." (läst 2026-12-01)
+      'Kalvsund ligger i Öckerö kommun i Göteborgs skärgård och hade 238 invånare vid slutet av 2025. Ön är bilfri. Kommunens personfärja linje 296 går mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö, och Västtrafiks biljetter gäller ombord.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/korrgarns-badplats — "På badplatsen finns flytbrygga, hopptorn och torrtoalett.", "Sandstrand, gräs och klippor", "Badhytt", "Fotbollsplan" (läst 2026-12-01)
+      'På Kalvsund ligger Körrgårns badplats, med sandstrand, gräs och klippor, flytbrygga, hopptorn, badhytt, fotbollsplan och torrtoalett.',
+    ],
+    facts: {
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Kalvsund" 238 (läst 2026-12-01)
+      population: '238 (2025)',
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar" (läst 2026-12-01)
+      known_for: 'Bilfri ö, personfärjan linje 296, Körrgårns badplats',
+    },
+    activities: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/korrgarns-badplats — "Körrgårns badplats ligger på Kalvsund.", "På badplatsen finns flytbrygga, hopptorn och torrtoalett.", "Sandstrand, gräs och klippor", "Badhytt", "Fotbollsplan" (läst 2026-12-01)
+      { icon: '🏊', name: 'Körrgårns badplats', desc: 'Sandstrand, gräs och klippor, flytbrygga, hopptorn, badhytt, fotbollsplan och torrtoalett.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Kommunens färjerederi kör kollektivtrafik för Västtrafik på Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö.", "Västtrafiks biljetter gäller ombord på personfärjan." (läst 2026-12-01)
+      { method: 'Personfärja linje 296', from: 'Öckerö', desc: 'Kommunens personfärja linje 296 går mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö. Västtrafiks biljetter gäller ombord.', icon: '⛴', url: 'https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik' },
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/korrgarns-badplats — "Ta färja till Björkö, parkera bilen och ta ytterligare en färja från Framnäs till Kalvsund. Eller ta personfärjan från Öckerö hamn." (läst 2026-12-01)
+      { method: 'Bil till Björkö och personfärja', from: 'Framnäs, Björkö', desc: 'Ta vägfärjan till Björkö, parkera bilen och ta personfärjan från Framnäs till Kalvsund.', icon: '🚗', url: 'https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar men på onsdagar har de öppet för transporter och hantverkare, färjans utgångspunkt är Öckerö. På dessa färjor måste man boka plats för att komma med." (läst 2026-12-01)
+      'Ön är bilfri, men på onsdagar går färjan från Öckerö med transporter och hantverkare. Plats på de turerna måste bokas hos kommunen.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser — "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar." (läst 2026-12-01)
+      'Hundförbud gäller på Körrgårns badplats 1 maj till 30 september, även för kopplade hundar.',
+    ],
+    related: ['bjorko-ockero', 'ockero'],
+    tags: ['göteborg', 'bilfri', 'bad', 'dagsutflykt'],
+    // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/korrgarns-badplats — "Sandstrand, gräs och klippor" (läst 2026-12-01)
+    amenities: { beach: true },
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/korrgarns-badplats — "Körrgårns badplats ligger på Kalvsund.", "På badplatsen finns flytbrygga, hopptorn och torrtoalett.", "Sandstrand, gräs och klippor" (läst 2026-12-01)
+          { name: 'Körrgårns badplats', type: 'sandstrand', desc: 'Badplats på Kalvsund med sandstrand, gräs och klippor, flytbrygga, hopptorn, badhytt och torrtoalett.', directions: 'Personfärjan linje 296 från Öckerö eller från Framnäs på Björkö.', insider_tip: 'Hundförbud 1 maj till 30 september.' },
+        ],
+      },
+    },
+  },
   // ─── HOLMÖN ──────────────────────────────────────────────────────────────
   {
     slug: 'holmon',
