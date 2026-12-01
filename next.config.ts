@@ -334,6 +334,10 @@ const nextConfig: NextConfig = {
       // för alla 103 öar och konkurrerade i Google (Search Console 3 mån till 2026-09-23: 42 000 resp.
       // 60 000 visningar, båda runt plats 10). Allt samlas på komma-dit, som har mer och rättare innehåll.
       { source: '/ta-dig-till/:slug', destination: '/o/:slug/komma-dit', permanent: true },
+      // Dubbletter: /goteborg (fyra kategorikort) och /goteborg-skargard (regionsidan i menyn) var båda
+      // indexerade med titeln "Göteborgs skärgård" (UX-genomgången 2026-12-01). Regionsidan behålls och
+      // länkar nu till kategorisidorna. Bara exakt /goteborg: /goteborg/krogar med flera ligger kvar.
+      { source: '/goteborg', destination: '/goteborg-skargard', permanent: true },
       // Kanholmen borttagen 2026-09-28 (Toms beslut): ingen tillåten källa beskriver ön. Närmaste belagda ösida är Djurö.
       { source: '/o/kanholmen', destination: '/o/djuro', permanent: true },
       // Fem öar hade en slug som inte följde namnet (adelsjo, smaadalaro, ormsko,
