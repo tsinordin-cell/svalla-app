@@ -11516,6 +11516,613 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     }
   ],
+  "bjorko-ockero": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Bj%C3%B6rk%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Björkö | Öckerö | Natur- och terrängnamn, E 302600 N 6404564 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade",
+      "org": "ockero.se",
+      "vad": "Stigen på norra Björkö slingrar sig fram genom varierande natur., I söder passerar du näckrosdammarna. Här lever den ovanliga större vattensalamandern., en gammal skjutbana som idag bjuder på omväxlande natur med havsstrandängar, orkidéerna Jungfru Marie nycklar och nattviol, Ryds skog är den största sammanhängande skogen i kommunen.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/kommunfakta",
+      "org": "ockero.se",
+      "vad": "Kommunens högsta punkt ligger på Röseberget på norra Björkö och är ca 50 meter över havet.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/statistik",
+      "org": "ockero.se",
+      "vad": "Folkmängd per 2025-12-31, Björkö 1544 1554 1545 1542 1543 1517 1497 1515 1593 1586, Hönö ... 5550, Öckerö ... 3559",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/klarviks-badplats",
+      "org": "ockero.se",
+      "vad": "Badplatsen ligger på öns västsida, ut mot farleden mellan Hälsö och Björkö. Det finns torrtoaletter, flytbryggor och liten sandstrand. Ingen parkering i närheten av badplatsen. För parkering hänvisas till Björköskolans och Björköskolans idrottshalls parkering., Hundförbud från 1 maj till 30 september",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik",
+      "org": "ockero.se",
+      "vad": "Kommunens färjerederi kör kollektivtrafik för Västtrafik på Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö., Västtrafiks biljetter gäller ombord på personfärjan.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/bjorkoleden/",
+      "org": "Trafikverket",
+      "vad": "Björköleden går mellan Lilla Varholmen och Björkö i Bohusläns yttre skärgård. Färjeledens längd är 900 meter och överfartstiden är cirka sex minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://barlindbeer.se/",
+      "org": "barlindbeer.se",
+      "vad": "Bryggeri och Taproom!, boka bryggerivisning/ölprovning, Besöksadress Strandsjövägen 9 475 37 Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.bjorko-pizzeria.se/",
+      "org": "bjorko-pizzeria.se",
+      "vad": "Välkommen till Björkö Pizzeria, Skarviksvägen 10 | Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkohamn.se/",
+      "org": "bjorkohamn.se",
+      "vad": "Björkö Hamn är en genuin och levande Fiske- och båthamn på Bohus Björkös västsida. Gästhamnen ligger skyddad i den NV delen av ytterhamnen.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkohamn.se/gasthamnen/",
+      "org": "bjorkohamn.se",
+      "vad": "I vår servicebyggnad finns toaletter, duschar och en tvättinrättning, En av toaletterna är anpassad för rullstolsburna besökare., en kran som lyfter båtar som väger max 6,5 ton, en mastkran som lyfter max 400 kg samt ramp för jollar och småbåtar, Vår sugtömningsanläggning, Bokningsbara platser i gästhamnen bokas på Dockspot",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkokajak.se/",
+      "org": "bjorkokajak.se",
+      "vad": "Paddla kajak i Göteborgs underbara skärgård, Vi erbjuder traditionell kajakuthyrning och paketlösningar som är anpassade för både företag samt privatpersoner.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkokajak.se/bjorko/",
+      "org": "bjorkokajak.se",
+      "vad": "man tar sig enkelt ut till oss med en 5 minuters bilfärja",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkosealodge.com/",
+      "org": "bjorkosealodge.com",
+      "vad": "På vår SeaLodge bor du i rum med kök, bara några meter från kajkanten. Vi har totalt 16 bäddplatser fördelade på fyra rum, varav ett rum har ett eget litet mini-SPA med bastu och bubbelbadkar med utsikt över innerhamnen. Det finns även en fin takterrass, Strandsjövägen 5",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.bjorkoskeppshandel.se/",
+      "org": "bjorkoskeppshandel.se",
+      "vad": "Hos oss på Björkö Skeppshandel hittar du det mesta till båt- och fritidsliv., Vi är belägen i Björkö hamn, Här finns gasol, olja, båttillbehör, bilvårdsartiklar men också kläder, presentartiklar, glass och dricka., Vi har också en snabbladdare 180kW där du kan ladda båt eller bil.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.feskeboa.se/",
+      "org": "feskeboa.se",
+      "vad": "Fiskhandel Björkö, Vi har alltid ett brett urval av fisk & skaldjur, oftast från lokala båtar., Visste ni att feskeboa röker sin lax själva?, Fika / Lunch / Takeaway",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.feskeboa.se/kontakt.html",
+      "org": "feskeboa.se",
+      "vad": "Strandsjövägen 9, 475 37, Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://hamnhusetbjorko.se/",
+      "org": "hamnhusetbjorko.se",
+      "vad": "Välkommen till Hamnhuset på Bohus-Björkö, ett modernt semesterboende i hjärtat av hamnen., två moderna och fullt utrustade studios som passar perfekt för upp till 4 personer i varje, I bottenvåningen har vi nu inrett en målarateljé och Galleri., Strandsjövägen 24",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://seasidebjorko.se/",
+      "org": "seasidebjorko.se",
+      "vad": "med unikt läge längst ut i hamnen på Björkö, vår restaurang med uteservering, Skarviksvägen 3 - 475 37 Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014520600000/",
+      "org": "Västtrafik",
+      "vad": "Tidtabell linje X6, Landvetter - Göteborg - Lilla Varholmen, Gäller 2026-12-13 till 2027-12-11",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "foto": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Fot%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Fotö | Öckerö | Bebyggelse, E 300534 N 6396932 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/kommunfakta",
+      "org": "ockero.se",
+      "vad": "Öckerö kommun ligger i Göteborgs skärgård",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik",
+      "org": "ockero.se",
+      "vad": "Hönöleden går mellan Lilla Varholmen och Hönö/Öckerö i Bohusläns yttre skärgård. Färjeledens längd är 2500 meter och överfartstiden är tolv minuter. Resan med vägfärjan är avgiftsfri. / Det är linje 1 och 2 som lokalt knyter samman de sammanbyggda öarna; Fotö, Hönö, Öckerö och Hälsö.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/viviks-badplats",
+      "org": "ockero.se",
+      "vad": "Här hittar du sandstrand, klippor, flytbryggor, hopptorn och toalett. Parkering finns direkt efter Fotöbron. Du får sedan promenera upp för backen och därefter gå på en stig ner till vänster för att ta dig till badplatsen.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/statistik",
+      "org": "ockero.se",
+      "vad": "Folkmängd per 2025-12-31, Fotö 605 (kolumnen 2025)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser",
+      "org": "ockero.se",
+      "vad": "Här nedan presenteras de som kommunen ansvarar för. / Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar.",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "kallo-knippla": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=K%C3%A4ll%C3%B6-Knippla",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Källö-Knippla | Öckerö | Bebyggelse, E 301012 N 6406134 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/kommunfakta",
+      "org": "ockero.se",
+      "vad": "Öckerö kommun ligger i Göteborgs skärgård",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/kallo-knippla-naturomrade-och-motionsspar",
+      "org": "ockero.se",
+      "vad": "På norra Källö går en stig över öppna hällmarker och utmed klippstränder., i skrevor finns små fuktängar där det växer Jungfru Marie nycklar, klockljung och blåtåtel, I söder och i nordväst finns flera dammar där den mindre vattensalamandern håller till under sin lekperiod.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/statistik",
+      "org": "ockero.se",
+      "vad": "Folkmängd per 2025-12-31, Källö-Knippla 277 (kolumnen 2025)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/tranbarsvikens-badplats",
+      "org": "ockero.se",
+      "vad": "Tranbärsvikens badplats ligger på Källö-Knipplas östsida. Här finns det hopptorn, flytbryggor och toalett., Torrtoalett, Sandstrand, gräs och klippor",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/halso-naturomrade-och-motionsspar",
+      "org": "ockero.se",
+      "vad": "Kör till Burö färjeläge på Hälsö. Parkeringsplats finns.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser",
+      "org": "ockero.se",
+      "vad": "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/",
+      "org": "Trafikverket",
+      "vad": "Nordöleden går mellan Burö, Knippla, Hyppeln och Rörö i Bohusläns skärgård., Burö–Knippla, längd 1000 meter, restid cirka 10 minuter.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.knippla.se/gasthamn",
+      "org": "knippla.se",
+      "vad": "vår hamn som är skyddad i alla väderstreck, el, vatten och Wifi på alla gästplatser, Runt hamnen finns bord och grillar uppställda., Gästplatser: 130st varav 5st är funktionhindersanpassade., Hamndjup: 3 - 6 meter., Förtöjning: Bom, boj samt långsides., Sugtömnings- och latrinstation, Förbokning av plats gäller enbart för segelskutor, skolskepp och yrkessjöfart.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.knippla.se/vandrarhem",
+      "org": "knippla.se",
+      "vad": "Öppet året runt!, Det finns sex stycken fyrabäddsrum., Varje rum har en egen liten balkong med sittgrupp och utsikt mot hamnen och havet., Som gäst hos oss har du tillgång till vårt välutrustade kök, Duschen och toaletterna är gemensamma., Vandrarhemmet är djur och rökfritt.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.matjespaknippla.se/om-oss",
+      "org": "matjespaknippla.se",
+      "vad": "Krog i Skandinavisk stil, där råvaror från havet självklart står i centrum, belägen precis vid vattnet, Hamnbergsvägen 55 475 51 Källö-Knippla",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "hyppeln": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hyppeln",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Hyppeln | Öckerö | Bebyggelse, E 298333 N 6406792 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/kommunfakta",
+      "org": "ockero.se",
+      "vad": "Öckerö kommun ligger i Göteborgs skärgård",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/hyppelns-naturomrade",
+      "org": "ockero.se",
+      "vad": "Hyppeln bjuder på en varierad kuststräcka med stor artrikedom av växter och fåglar. Här vandrar du över örtrika torrängar, hällmarker, ljunghedar och våtmarker., Utmed stigen på Hyppelns västsida finns naturfenomenet den kluvna stenen., På väg söderut passerar du ett större klapperstensfält., Precis som Rörö är Hyppeln en bra fågellokal med sträckande fåglar under vår och höst.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/statistik",
+      "org": "ockero.se",
+      "vad": "Folkmängd per 2025-12-31, Hyppeln 143 (kolumnen 2025)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/sandtangens-badplats",
+      "org": "ockero.se",
+      "vad": "Sandtångens badplats ligger på Hyppeln., Badplatsen har en långgrund sandstrand inramad av klippor där det också finns en toalett och flytbrygga.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/halso-naturomrade-och-motionsspar",
+      "org": "ockero.se",
+      "vad": "Kör till Burö färjeläge på Hälsö. Parkeringsplats finns.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser",
+      "org": "ockero.se",
+      "vad": "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/",
+      "org": "Trafikverket",
+      "vad": "Burö–Hyppeln, längd 2400 meter, restid cirka 12 minuter., Kvotering tillämpas på avgångar markerade med K i tidtabellen. Plats reserveras upp till halva färjans lastkapacitet för fordon från Hyppeln/Rörö.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://hyppeln.com/hamnen/",
+      "org": "hyppeln.com",
+      "vad": "Gästhamnen ligger i ostlig riktning och omsluts av två väderskyddande pirar., I hamnområdet finns grillplatser och bord utplacerade både på bryggan och på kajen., Hamnavgiften betalas smidigt i automaten som du hittar uppe vid Hamnkontoret., Toalett/dusch/tvättmaskin/torktumlare ingår., Tömningsstation av latrin för båtgäster och utslagsvask för husbilar ingår.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://hyppeln.com/hamnen/bastu-i-hamnen/",
+      "org": "hyppeln.com",
+      "vad": "Vid Evas brygga i gästhamnen finns vår fina bastutunna., Bastun rymmer max 8 personer samtidigt., Bastun går att boka året runt. Oktober till mars dock endast helger och lov.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://hyppeln.com/hamnen/boka-stallplats-i-hamnen/",
+      "org": "hyppeln.com",
+      "vad": "Det finns 14 ställplatser som förbokas., Vi erbjuder ställplatser enbart under perioden 16 maj till 30 september.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://storaoset.se/",
+      "org": "storaoset.se",
+      "vad": "Restaurang Stora Oset befinner sig mitt i hamnen på ön Hyppeln i Göteborgs skärgård., Restaurang Stora Oset, Sandtångsvägen 7, 475 52 Hyppeln",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "kalvsund": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Kalvsund",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Kalvsund | Öckerö | Bebyggelse, E 302531 N 6400869 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/kommunfakta",
+      "org": "ockero.se",
+      "vad": "Öckerö kommun ligger i Göteborgs skärgård",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik",
+      "org": "ockero.se",
+      "vad": "Grötö och Kalvsund är bilfria öar, Kommunens färjerederi kör kollektivtrafik för Västtrafik på Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö., Västtrafiks biljetter gäller ombord på personfärjan.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/korrgarns-badplats",
+      "org": "ockero.se",
+      "vad": "Körrgårns badplats ligger på Kalvsund., På badplatsen finns flytbrygga, hopptorn och torrtoalett., Sandstrand, gräs och klippor, Badhytt, Fotbollsplan",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/statistik",
+      "org": "ockero.se",
+      "vad": "Folkmängd per 2025-12-31, Kalvsund 238 (kolumnen 2025)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser",
+      "org": "ockero.se",
+      "vad": "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar.",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "stora-nassa": [
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "Den variationsrika naturen har gjort att många fåglar häckar här, bland annat ejder, svärta, tobisgrissla, roskarl och flera måsfågelarter., På de större öarna växer låga, flerstammiga björkar och ljung, vilket har stora likheter med fjällbjörkskog. De mindre kobbarna är ofta täckta av små krypande enbuskar.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stora%20Nassa",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stora Nassa skärgård | Värmdö | Natur- och terrängnamn, E 739362 N 6596963 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "vinon": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Vin%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Vinön | Örebro | Natur- och terrängnamn, E 541424 N 6561676 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/",
+      "org": "Trafikverket",
+      "vad": "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren. Färjeledens längd är 5000 meter lång. Överfartstiden är 30 minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html",
+      "org": "orebro.se",
+      "vad": "Badplats på Vinöns norra sida. Här finns brygga, sandstrand, toaletter och grönområde., Parkera bilen i Hampetorp, cyklar finns att hyra på Vinön.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vinonsvardshus.se/",
+      "org": "vinonsvardshus.se",
+      "vad": "Passa på att njuta av lokalt fiskad Hjälmargös, en sann Vinö-klassiker som hör sommaren till!, Vad vore en sommar utan musik på Vinön?, Vinöns Värdshus Södra Vinön 721",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vinonsvardshus.se/boendet/",
+      "org": "vinonsvardshus.se",
+      "vad": "Vita Huset Bed & Breakfast, Här på sydöstra sidan av ön bor ni i ett eget litet hus med åtta sängplatser.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.xn--nygrds-kua.se/",
+      "org": "xn--nygrds-kua.se",
+      "vad": "Nygårds handelsbod och trädgård, Hans nya sysselsättning under kvällar och helger blev att börja röka egen lax.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "arno": [
+    {
+      "url": "https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html",
+      "org": "Länsstyrelsen Uppsala län",
+      "vad": "Utö hus är ett av Sveriges bäst bevarade medeltida stenhus., Utö hus uppfördes troligen under 1400-talet för släkten Schack., Adress: Södra delen av ön Arnö i Mälaren, Skyddsform: Byggnadsminne enligt kulturmiljölagen (KML)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Arn%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Arnö | Enköping | Natur- och terrängnamn, E 623969 N 6597277 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/",
+      "org": "Trafikverket",
+      "vad": "Färjeledens längd är 800 meter och överfartstiden är sju minuter. Resan med vägfärjan är avgiftsfri., Färjeturer från Arnö måste alltid beställas. Kallelse ska göras senast 5 minuter före avgång. Du kan beställa färjeturen vid färjeläget eller på telefon 0771-65 65 65",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/enkoping/arno-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Kyrkans äldsta delar kommer troligen från 1200-talet. Kyrkan består av ett långhus med ett vapenhus från 1647. Sydost om kyrkan finns en klockstapel från 1726., Arnö kyrka slutade vara församlingskyrka 1943 och överläts till staten 1958, men det hålls ibland kyrkliga förrättningar i den.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "hogbonden": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html",
+      "org": "Länsstyrelsen Västernorrland",
+      "vad": "Öarna i reservatet karaktäriseras av kalspolade klippor och gles hällmarkstallskog., Berggrunden består av anortosit som har lätt för att spricka och det finns utsvarvade grottor på alla tre öarna. Störst av dem är Bondstugan i strandlinjen rakt söder om fyren på Högbonden., I små sprickor på de karga klipporna växer Höga Kustens speciella växt, strandtraven.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%B6gbonden",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Högbonden | Kramfors | Natur- och terrängnamn, E 676808 N 6975311 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "seskaro": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Seskar%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Seskarö | Haparanda | Bebyggelse, E 899893 N 7318414 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf",
+      "org": "haparanda.se",
+      "vad": "Bron till Seskarö är 1 km lång och tillsammans med några mindre broar förbinder den Seskarö och ett pärlband av mindre öar med fastlandet., Bron invigdes 1978 och är ett riktigt landmärke för dem som vistas i skärgården.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "torso": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Naturreservatet har ett mycket rikt fågelliv. Under ljusa sommarnätter kan du höra den mytomspunna nattskärrans spinnande läte genom tallskogen. Fiskgjuse, havsörn och lärkfalk patrullerar regelbundet i området i jakt på föda., Nattskärran, till exempel, som trivs i området kring Torsö, Brommö och Kalvö. Troligen finns det inget annat område i regionen med lika stor förekomst.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/brommo-skargard.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Du tar dig dit via Torsö och en mindre färja till Brommö eller med egen båt. Parkera bilen i Laxhall, färjan tar endast cyklister och gående.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tors%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Torsö | Mariestad | Natur- och terrängnamn, E 432328 N 6515807 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "fango": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=F%C3%A5ng%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Fångö | Valdemarsvik | Natur- och terrängnamn, E 613368 N 6451534 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Fångö\", 2020, \"Befolkning, antal folkbokförda\" 11",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf",
+      "org": "valdemarsvik.se",
+      "vad": "Fångö trafikeras av skärgårdstrafik som bedrivs av Östgötatrafiken, där hållplatsen Bokvistudden är den båtbrygga som ligger inom Fångö 1:16., där angör skärgårdstrafiken (hållplats Bokvistudden) som en av tre hållplatser på ön",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "norrbyskar": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/samhalle/kulturmiljo/byggnadsminnen.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Kägelbanan på Norrbyskär, Norrbyn 4:20",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Norrbysk%C3%A4r",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Norrbyskär | Umeå | Bebyggelse, E 741741 N 7056748 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrbyskar.se/",
+      "org": "norrbyskar.se",
+      "vad": "Bara 39 kilometer söder om Umeå hittar ni skärgårdsidyllen Norrbyskär. En kort färjetur på 15 minuter",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrbyskar.se/erbjudanden/uppleva/museet/",
+      "org": "norrbyskar.se",
+      "vad": "I museet berättar vi om det unika sågverks samhälle som en gångs fanns på ön. Ett komplett samhälle med kyrka, skola, affär och bostäder., en värld som var noga uttänkt av sågverks patronen Frans Kempe, Vår minimodell av Norrbyskär ger dig en visuell upplevelse över hur samhället och öarna en gång såg ut. Modellen är utrustad med pekskärmar",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrbyskar.se/erbjudanden/familj/hyr-kajak/",
+      "org": "norrbyskar.se",
+      "vad": "Paddla bland de gamla vraken och upplev de unika öarna från vattnet. Kajaker finns att hyra på museet och lämnas igen innan vi stänger för dagen. Flytvästar ingår i hyran.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrbyskar.se/erbjudanden/om-oss/farjetider/",
+      "org": "norrbyskar.se",
+      "vad": "Avgångstider Norrbyn, Kontakt Norrbyskärsfärjan",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
   "holmon": [
     {
       "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html",
@@ -14703,8 +15310,230 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "last": "2026-09-27",
       "myndighet": false
     }
+  ],
+  "malmon": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Malm%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Malmön | Sotenäs | Tätort, E 285423 N 6473665 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon",
+      "org": "sotenas.se",
+      "vad": "Kattesand och Pärlane, Sandstrand och klippor med bryggor, badstegar, trampolin och torrtoaletter. Platsen har också en parkering., Badhuset, Bryggor och badstegar. Handikappramp, toaletter och handikapptoalett",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar",
+      "org": "sotenas.se",
+      "vad": "Vi har sju fina gästhamnar i Sotenäs som alla drivs i egen regi, Du hittar våra gästhamnar i Bovallstrand, Hasselösund, Hunnebostrand, Kungshamn, Malmön, Smögen och Väjern.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar/malmons-gasthamn",
+      "org": "sotenas.se",
+      "vad": "Gästhamnen ligger i viken mellan Malmön och Kalven., Antal platser: ca 50, Vattendjup: 2–4 m, Bokning sker via Dockspot.se, Hamnservice: WC, färskvatten, el, wifi, sopor och dusch finns i badhuset som ligger ca 250 m från hamnen.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/",
+      "org": "Trafikverket",
+      "vad": "Bohus-Malmönleden går mellan Malmön och Roparöbacken i sundet vid Bohus-Malmön i Norra Bohuslän. Färjeledens längd är 800 meter och överfartstiden är sex minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://malmonsmarina.se/marinan-2/",
+      "org": "malmonsmarina.se",
+      "vad": "På Bohus-Malmöns Marina finns gott om gästplatser och djuphamn för både motorbåtar och större yachter, Boka via Dockspot, ring hamnkontoret eller lägg till direkt i marinan.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://malmonsmarina.se/",
+      "org": "malmonsmarina.se",
+      "vad": "Våra restauranger, THE BLUE CRAB, Skaldjur och Champagne, DIVERS INN Pizza, Tacos, Drinkar",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://svea1904.se/",
+      "org": "svea1904.se",
+      "vad": "VÄLKOMNA TILL THE BLUE CRAB & THE DIVERS INN PÅ BOHUS-MALMÖN!, Adress: Strandvägen 40, 456 55 Bohus-Malmön",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "vaderoarna": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Väderöarnas naturreservat är, tillsammans med Kosterhavets nationalpark, ett av Sveriges mest värdefulla havsområden., Bildat: 2011, Areal: cirka 18 300 hektar, Kommun: Tanum, Väderöarna består av två grupper med totalt 365 öar och skär. Huvudöarna är Storö i nordväst, Väderöbod längst åt sydväst och Hamnerö i sydost.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=V%C3%A4der%C3%B6arna",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Väderöarna | Tanum | Natur- och terrängnamn, E 270470 N 6497145 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "lyr": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Lyr | Orust | Natur- och terrängnamn, E 294786 N 6442512 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/",
+      "org": "Trafikverket",
+      "vad": "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän. Färjeledens längd är 200 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://bryggvingen.se/",
+      "org": "bryggvingen.se",
+      "vad": "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang samt fiskaffär., I vår fiskaffär säljer vi fisk och skaldjur som vi har fiskat själva med vår fiskebåt, stanna längre i något av våra havsnära boenden, Vi möter dig precis där vägen tar slut, alldeles vid bryggkanten i den mysiga hamnen.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bryggvingen.se/om-oss/",
+      "org": "bryggvingen.se",
+      "vad": "Med fiskebåten LL 97 Zenith bedrivs ett kustnära yrkesfiske med fokus på framför allt havskräfta och bottenlevande fisk. Fångsten tas hem till Lyr",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "flaton": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Flat%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Flatön | Orust | Natur- och terrängnamn, E 295004 N 6459202 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon",
+      "org": "orust.se",
+      "vad": "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun. Öarna nås via färjeförbindelser från Orust och från Dragsmark.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.orust.se/bygga-bo-och-miljo/naturvard-och-biologisk-mangfald/naturomraden-och-naturreservat",
+      "org": "orust.se",
+      "vad": "I Orust kommun finns sex Natura 2000-områden: Stigfjorden, Halsefjorden, Kollungeröds vatten, Härmanö, Strömmarna (utanför Malö och Flatö) samt Måseskär.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Flatön och Malön\", 2020, \"Befolkning, antal folkbokförda\" 204",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/",
+      "org": "Trafikverket",
+      "vad": "Malöleden går mellan Malö och Fröjdendal i Bohuslän. Färjeledens längd är 230 meter och överfartstiden är tre minuter. Linfärjan drivs med eldrift genom kabel. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/",
+      "org": "Trafikverket",
+      "vad": "Ängöleden går mellan Fruvik och Ängön i Bohusläns skärgård. Färjeledens längd är 140 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.flinksrestaurang.se/",
+      "org": "flinksrestaurang.se",
+      "vad": "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän, vid Malö strömmar, Vid handelsboden, som funnits sedan 1912, hittar du också våra stugor vid havet, livemusik genom sommaren och vårt klassiska julbord i december.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "otteron": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/otteron.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Växtligheten på Otterön är mycket rik, bland annat tack vare de kalkhaltiga jordarna. På ön finns åtskilliga orkidéarter, till exempel Jungfru Marie nycklar, ängsnycklar, brudsporre, honungsblomster och tvåblad. Rika lövskogsområden inramar dalsidornas branter på många håll. I övrigt karaktäriseras Otterön av omfattande hällmarker med ljunghed.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Otter%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Otterön | Tanum | Natur- och terrängnamn, E 280773 N 6508016 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=D%C3%B6vik",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Södra Dövik | Tanum",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Otterön\", 2020, \"Befolkning, antal folkbokförda\" 11",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-otteron-se.pdf",
+      "org": "vastkuststiftelsen.se",
+      "vad": "badgästerna finner också många andra lämpliga badstränder med sand eller klippor vid t.ex. S. Dövik, innanför Ragnhildskär och vid Flaskevik",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "algon": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/algon.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "På öns sydsida finns flera äldre stenåldersboplatser. På höjderna i väster finns tre bronsåldersrösen och en stensättning från brons- eller järnålder., Lämningar efter anläggningar byggda under de rika sillfiskeperioderna på 1700- och 1800-talen finns bland annat vid Lammholmssund och på Riddartången., Under sillperioden i slutet av 1800-talet, och säkert även tidigare, saltades och kokades sillen till gödningsmedel eller tranolja.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%84lg%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Älgön | Kungälv | Natur- och terrängnamn, E 303670 N 6424974 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Älgön\", 2020, \"Befolkning, antal folkbokförda\" 14",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-algon-och-bratton-se.pdf",
+      "org": "vastkuststiftelsen.se",
+      "vad": "Via markerade stigar kan man leta sig fram till ljungheden i väster., Vill man få en mer vidsträckt vy över ön får man bereda sig på en något krävande vandring, Högsta punkten som är 96 meter över havet bjuder på en makalös utsikt över ön och den omgivande skärgården.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
   ]
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 144
+export const OAR_MED_KALLOR = 163
