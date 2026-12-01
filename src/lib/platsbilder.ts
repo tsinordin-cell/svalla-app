@@ -1699,6 +1699,10 @@ const F: [string, string, number, number, number][] = [
 ["Uddevalla Ängöleden Ängön and ferry Malin seen from Fruvik 01.jpg","14",8,190,0],
 ["Malö strömmar 3.JPG","87",1,370,1],
 ["Uddevalla Malöleden cable ferry Kornelia from Fröjdendal ferry slip Orust to Malö 01.jpg","b5",8,190,0],
+["Ottero.JPG","c9",2,67,0],
+["Otterö hamn.jpg","2c",9,67,0],
+["Älgön från öst.JPG","f6",9,38,0],
+["Älgön - KMB - 16000300022840.jpg","b0",1,104,2],
 ]
 type Rad = [number | null, (number | null)[], Record<string, number>, (number | null)[], Record<string, number>]
 const D: Record<string, Rad> = {
@@ -1858,6 +1862,8 @@ const D: Record<string, Rad> = {
 "vinon":[1679,[null,null,null,null,null,null,null],{},[1680,1679,1680,1679,1680,1679,1680],{}],
 "arno":[1681,[null,null,null,null,null,null,null],{"Utö hus":1681,"Arnö kyrka":1682},[1682,1681,1682,1681,1682,1681,1682],{}],
 "flaton":[1683,[null,null,null,null,null,null,null],{},[1684,1685,1684,1683,1684,1685,1684],{}],
+"otteron":[1686,[null,null,null,null,null,null,null],{},[270,1687,270,1686,270,1687,270],{}],
+"algon":[1688,[null,null,null,null,null,null,null],{},[1689,1688,1689,1688,1689,1688,1689],{}],
 }
 const VAGAR = ['dag', 'bo', 'bat', 'barn', 'aktiv', 'bor', 'visa']
 const LICENSLANK: Record<string, string> = {

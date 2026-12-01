@@ -168,6 +168,8 @@ export const O_NAMN: Readonly<Record<string, string>> = {
   "vaderoarna": "Väderöarna",
   "lyr": "Lyr",
   "flaton": "Flatön, Malön och Ängön",
+  "otteron": "Otterön",
+  "algon": "Älgön",
 }
 
 /** Önamnet för en slug, eller sluggen själv om ön är okänd. */
