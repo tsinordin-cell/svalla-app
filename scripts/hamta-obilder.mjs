@@ -204,6 +204,11 @@ const HANDPLOCKADE = {
   bjorko: 'Björkö (powi) 3.jpg',
   // 2026-12-01: Björkö i Öckerö kommun (slug bjorko-ockero). Kategorin Bohus-Björkö, hamnen sedd över vattnet.
   'bjorko-ockero': 'Björkö hamn ca 2021.jpg',
+  // 2026-12-01, omgång 2: Fotö, Källö-Knippla, Hyppeln och Kalvsund. Valda ur Commons-kategorin för varje ö.
+  foto: 'Fotö sedd från Hönö Klåva.jpg',
+  'kallo-knippla': 'View, Källö-Knipplan, Sweden - panoramio.jpg',
+  hyppeln: 'Hyppeln med belyst holme (PICT9719k).jpg',
+  kalvsund: 'Björkö-widok na Kalvsund.jpg',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',
