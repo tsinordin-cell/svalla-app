@@ -167,4 +167,6 @@ export const O_SOK: readonly SokO[] = [
   {"slug":"kladesholmen","name":"Klädesholmen","regionLabel":"Bohuslän","tagline":"Sillens och solens ö: 1500-talets sillhandel, Sillebua och bastu i Jungfruviken.","tags":["mat","skaldjur","historia","bastu","romantisk","bohuslän"]},
   {"slug":"astol","name":"Åstol","regionLabel":"Bohuslän","tagline":"Bilfri klippö utanför Rönnäng: vita trähus, smala gränder och havet runt om.","tags":["bohuslän","bilfritt","fiskeläge","fotografi","bad","gästhamn","riksintresse"]},
   {"slug":"dyron","name":"Dyrön","regionLabel":"Bohuslän","tagline":"Bilfri ö utanför Tjörn: mufflonfår, vandringsleder och två gästhamnar.","tags":["bilfritt","klippor","natur","bohuslän","vandring"]},
+  {"slug":"malmon","name":"Malmön","regionLabel":"Bohuslän","tagline":"Ö i Sotenäs kommun med avgiftsfri vägfärja från Roparöbacken, kommunal gästhamn och klippor och sandstränder runt hela ön.","tags":["bohuslän","bad","gästhamn"]},
+  {"slug":"vaderoarna","name":"Väderöarna","regionLabel":"Bohuslän","tagline":"Naturreservat i Tanums kommun med 365 öar och skär, turbåtar från Fjällbacka och Hamburgsund och värdshus på Storö.","tags":["bohuslän","naturreservat","säl","fågelskådning","dykning","fyr"],"slag":"naturreservat"},
 ]
