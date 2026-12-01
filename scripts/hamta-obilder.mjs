@@ -212,6 +212,9 @@ const HANDPLOCKADE = {
   // 2026-12-01, omgång 3: Malmön (Sotenäs) och Väderöarna. Valda ur Commons-kategorin Malmön, Sotenäs och ur Väderöarna-bilderna; motivet står i bildbeskrivningen.
   malmon: 'Malmön Häuser Hafen.JPG',
   vaderoarna: 'Hamnen, Väderöarna, Bohuslän.jpg',
+  // 2026-12-01, omgång 4: Lyr (Orust) och Stora Nassa. Lyr: Bryggvingen vid hamnen på Lyr. Stora Nassa: Commons-kategorin Stora Nassa.
+  lyr: 'Bryggvingen Lyr Äng Orust Sweden 01.jpg',
+  'stora-nassa': 'Sommar på Stora Nassa.jpg',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',
