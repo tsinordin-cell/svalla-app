@@ -1402,8 +1402,28 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Sommar_p%C3%A5_Stora_Nassa.jpg"
+  },
+  "vinon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/MS_Sedna_02.JPG/1280px-MS_Sedna_02.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2015,
+    "fotograf": "Bengt Oberger",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:MS_Sedna_02.JPG"
+  },
+  "arno": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Ut%C3%B6_hus%2C_juli_2018b.jpg/1280px-Ut%C3%B6_hus%2C_juli_2018b.jpg",
+    "bredd": 1200,
+    "hojd": 851,
+    "ar": 2018,
+    "fotograf": "Holger.Ellgaard",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ut%C3%B6_hus,_juli_2018b.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 138
+export const OAR_MED_BILD = 140

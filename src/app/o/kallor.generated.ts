@@ -11927,6 +11927,80 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     }
   ],
+  "vinon": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Vin%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Vinön | Örebro | Natur- och terrängnamn, E 541424 N 6561676 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/",
+      "org": "Trafikverket",
+      "vad": "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren. Färjeledens längd är 5000 meter lång. Överfartstiden är 30 minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html",
+      "org": "orebro.se",
+      "vad": "Badplats på Vinöns norra sida. Här finns brygga, sandstrand, toaletter och grönområde., Parkera bilen i Hampetorp, cyklar finns att hyra på Vinön.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vinonsvardshus.se/",
+      "org": "vinonsvardshus.se",
+      "vad": "Passa på att njuta av lokalt fiskad Hjälmargös, en sann Vinö-klassiker som hör sommaren till!, Vad vore en sommar utan musik på Vinön?, Vinöns Värdshus Södra Vinön 721",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vinonsvardshus.se/boendet/",
+      "org": "vinonsvardshus.se",
+      "vad": "Vita Huset Bed & Breakfast, Här på sydöstra sidan av ön bor ni i ett eget litet hus med åtta sängplatser.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.xn--nygrds-kua.se/",
+      "org": "xn--nygrds-kua.se",
+      "vad": "Nygårds handelsbod och trädgård, Hans nya sysselsättning under kvällar och helger blev att börja röka egen lax.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "arno": [
+    {
+      "url": "https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html",
+      "org": "Länsstyrelsen Uppsala län",
+      "vad": "Utö hus är ett av Sveriges bäst bevarade medeltida stenhus., Utö hus uppfördes troligen under 1400-talet för släkten Schack., Adress: Södra delen av ön Arnö i Mälaren, Skyddsform: Byggnadsminne enligt kulturmiljölagen (KML)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Arn%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Arnö | Enköping | Natur- och terrängnamn, E 623969 N 6597277 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/",
+      "org": "Trafikverket",
+      "vad": "Färjeledens längd är 800 meter och överfartstiden är sju minuter. Resan med vägfärjan är avgiftsfri., Färjeturer från Arnö måste alltid beställas. Kallelse ska göras senast 5 minuter före avgång. Du kan beställa färjeturen vid färjeläget eller på telefon 0771-65 65 65",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/enkoping/arno-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Kyrkans äldsta delar kommer troligen från 1200-talet. Kyrkan består av ett långhus med ett vapenhus från 1647. Sydost om kyrkan finns en klockstapel från 1726., Arnö kyrka slutade vara församlingskyrka 1943 och överläts till staten 1958, men det hålls ibland kyrkliga förrättningar i den.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
   "holmon": [
     {
       "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html",
@@ -15222,4 +15296,4 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 153
+export const OAR_MED_KALLOR = 155

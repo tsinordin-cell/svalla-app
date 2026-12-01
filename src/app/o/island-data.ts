@@ -13326,6 +13326,126 @@ export const ISLANDS: Island[] = [
     // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Du kan tälta på Beckskäret och Stor-Sprängskäret.", "Dass och sopmaja saknas." (läst 2026-12-01)
     amenities: { camping: true, toilets: false },
   },
+  // ─── VINÖN (HJÄLMAREN) ───────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 5). Bara Trafikverket, Örebro kommun, Lantmäteriet och verksamheternas egna sidor.
+  {
+    slug: 'vinon',
+    name: 'Vinön',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren." (läst 2026-12-01)
+    region: 'ovriga',
+    regionLabel: 'Hjälmaren',
+    emoji: '⛴',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren.", "Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "Badplats på Vinöns norra sida." (läst 2026-12-01); https://www.vinonsvardshus.se/ — "Vinöns Värdshus" (läst 2026-12-01)
+    tagline: 'Ö i Hjälmaren med avgiftsfri vägfärja från Hampetorp, kommunal badplats på norra sidan och värdshus.',
+    seoTitle: 'Vinön i Hjälmaren: färja, bad och värdshus',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Vin%C3%B6n — Lantmäteriet Min karta: Vinön | Örebro | Natur- och terrängnamn, E 541424 N 6561676 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 59.1922,
+    lng: 15.7251,
+    description: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren. Färjeledens längd är 5000 meter lång. Överfartstiden är 30 minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Vin%C3%B6n — "Vinön | Örebro" (läst 2026-12-01)
+      'Vinön ligger i Hjälmaren i Örebro kommun. Trafikverkets avgiftsfria vägfärja Vinöleden går mellan Hampetorp och Vinön, 5 000 meter och 30 minuter.',
+      // KÄLLA: https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "Badplats på Vinöns norra sida. Här finns brygga, sandstrand, toaletter och grönområde.", "Parkera bilen i Hampetorp, cyklar finns att hyra på Vinön." (läst 2026-12-01)
+      'På öns norra sida har Örebro kommun en badplats med brygga, sandstrand, toaletter och grönområde. Enligt kommunen finns det cyklar att hyra på Vinön.',
+      // KÄLLA: https://www.vinonsvardshus.se/ — "Passa på att njuta av lokalt fiskad Hjälmargös, en sann Vinö-klassiker som hör sommaren till!", "Vad vore en sommar utan musik på Vinön?", "Vinöns Värdshus Södra Vinön 721" (läst 2026-12-01)
+      'På Södra Vinön ligger Vinöns Värdshus, som bland annat serverar lokalt fiskad Hjälmargös och har musik på sommaren.',
+    ],
+    facts: {
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Överfartstiden är 30 minuter." (läst 2026-12-01)
+      known_for: 'Avgiftsfri vägfärja från Hampetorp, badplats på norra Vinön, Hjälmargös på värdshuset',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Överfartstiden är 30 minuter." (läst 2026-12-01)
+      travel_time: 'Vägfärja 30 minuter från Hampetorp',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [
+      // KÄLLA: https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "Badplats på Vinöns norra sida. Här finns brygga, sandstrand, toaletter och grönområde." (läst 2026-12-01)
+      { icon: '🏊', name: 'Bad på Norra Vinön', desc: 'Kommunal badplats på öns norra sida med brygga, sandstrand, toaletter och grönområde.' },
+      // KÄLLA: https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "cyklar finns att hyra på Vinön" (läst 2026-12-01)
+      { icon: '🚲', name: 'Cykel', desc: 'Enligt Örebro kommun finns det cyklar att hyra på Vinön.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://www.vinonsvardshus.se/boendet/ — "Vita Huset Bed & Breakfast", "Här på sydöstra sidan av ön bor ni i ett eget litet hus med åtta sängplatser." (läst 2026-12-01)
+      { name: 'Vita Huset Bed & Breakfast', type: 'Bed & breakfast', desc: 'Ett eget litet hus med åtta sängplatser på öns sydöstra sida. Bokning och mer information på Vinöns Värdshus sida.', websiteUrl: 'https://www.vinonsvardshus.se/boendet/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren. Färjeledens längd är 5000 meter lång. Överfartstiden är 30 minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Hampetorp', time: 'ca 30 min', desc: 'Trafikverkets avgiftsfria vägfärja Vinöleden går 5 000 meter mellan Hampetorp och Vinön på 30 minuter.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/' },
+    ],
+    harbors: [],
+    restaurants: [
+      // KÄLLA: https://www.vinonsvardshus.se/ — "Passa på att njuta av lokalt fiskad Hjälmargös, en sann Vinö-klassiker som hör sommaren till!", "Vinöns Värdshus Södra Vinön 721" (läst 2026-12-01)
+      { name: 'Vinöns Värdshus', type: 'Värdshus', desc: 'Värdshus på Södra Vinön med bland annat lokalt fiskad Hjälmargös och musik på sommaren. Öppettider finns på värdshusets sida.', websiteUrl: 'https://www.vinonsvardshus.se/' },
+      // KÄLLA: https://www.xn--nygrds-kua.se/ — "Nygårds handelsbod och trädgård", "Hans nya sysselsättning under kvällar och helger blev att börja röka egen lax." (läst 2026-12-01)
+      { name: 'Nygårds handelsbod', type: 'Handelsbod', desc: 'Handelsbod och trädgård på Vinön som röker egen lax.', websiteUrl: 'https://www.xn--nygrds-kua.se/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "Parkera bilen i Hampetorp, cyklar finns att hyra på Vinön." (läst 2026-12-01)
+      'Örebro kommun tipsar om att parkera bilen i Hampetorp och hyra cykel på Vinön.',
+    ],
+    related: [],
+    tags: ['hjälmaren', 'bilfärja', 'bad', 'cykel'],
+    // KÄLLA: https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "brygga, sandstrand, toaletter" (läst 2026-12-01); https://www.vinonsvardshus.se/ — "Vinöns Värdshus" (läst 2026-12-01)
+    amenities: { restaurant: true, beach: true, toilets: true, accommodation: true },
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "Badplats på Vinöns norra sida. Här finns brygga, sandstrand, toaletter och grönområde.", "Örebro kommun ansvarar för skötseln av badet." (läst 2026-12-01)
+          { name: 'Norra Vinön', type: 'sandstrand', desc: 'Kommunal badplats med brygga, sandstrand, toaletter och grönområde.' },
+        ],
+      },
+    },
+  },
+  // ─── ARNÖ (MÄLAREN) ──────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 5). Bara Trafikverket, Länsstyrelsen Uppsala, Svenska kyrkan Enköping och Lantmäteriet.
+  {
+    slug: 'arno',
+    name: 'Arnö',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Arnöleden går mellan Oknö i Södermanlands län och Arnö i Uppsala län i västra Mälaren." (läst 2026-12-01)
+    region: 'ovriga',
+    regionLabel: 'Mälaren',
+    emoji: '🏰',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Arnöleden går mellan Oknö i Södermanlands län och Arnö i Uppsala län i västra Mälaren.", "Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html — "Utö hus är ett av Sveriges bäst bevarade medeltida stenhus.", "Adress: Södra delen av ön Arnö i Mälaren", "Kommun: Enköping" (läst 2026-12-01)
+    tagline: 'Ö i västra Mälaren i Enköpings kommun med avgiftsfri vägfärja från Oknö, det medeltida Utö hus och Arnö kyrka.',
+    seoTitle: 'Arnö i Mälaren: vägfärja, Utö hus och kyrka',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Arn%C3%B6 — Lantmäteriet Min karta: Arnö | Enköping | Natur- och terrängnamn, E 623969 N 6597277 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 59.4956,
+    lng: 17.1896,
+    description: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Arnöleden går mellan Oknö i Södermanlands län och Arnö i Uppsala län i västra Mälaren. Färjeledens längd är 800 meter och överfartstiden är sju minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html — "Kommun: Enköping" (läst 2026-12-01)
+      'Arnö ligger i västra Mälaren i Enköpings kommun. Trafikverkets avgiftsfria vägfärja Arnöleden går 800 meter mellan Oknö i Södermanlands län och Arnö på sju minuter.',
+      // KÄLLA: https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html — "Utö hus är ett av Sveriges bäst bevarade medeltida stenhus.", "Utö hus uppfördes troligen under 1400-talet för släkten Schack.", "Adress: Södra delen av ön Arnö i Mälaren", "Skyddsform: Byggnadsminne enligt kulturmiljölagen (KML)" (läst 2026-12-01)
+      'På södra delen av ön står Utö hus, som enligt Länsstyrelsen är ett av Sveriges bäst bevarade medeltida stenhus. Det uppfördes troligen under 1400-talet för släkten Schack och är byggnadsminne.',
+      // KÄLLA: https://www.svenskakyrkan.se/enkoping/arno-kyrka — "Kyrkans äldsta delar kommer troligen från 1200-talet. Kyrkan består av ett långhus med ett vapenhus från 1647. Sydost om kyrkan finns en klockstapel från 1726.", "Arnö kyrka slutade vara församlingskyrka 1943 och överläts till staten 1958, men det hålls ibland kyrkliga förrättningar i den." (läst 2026-12-01)
+      'Arnö kyrkas äldsta delar är troligen från 1200-talet. Vapenhuset är från 1647 och klockstapeln från 1726. Kyrkan slutade vara församlingskyrka 1943, men det hålls ibland kyrkliga förrättningar i den.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html — "Utö hus är ett av Sveriges bäst bevarade medeltida stenhus." (läst 2026-12-01); https://www.svenskakyrkan.se/enkoping/arno-kyrka — "Kyrkans äldsta delar kommer troligen från 1200-talet." (läst 2026-12-01)
+      known_for: 'Avgiftsfri vägfärja från Oknö, medeltida Utö hus, Arnö kyrka',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "överfartstiden är sju minuter" (läst 2026-12-01)
+      travel_time: 'Vägfärja sju minuter från Oknö',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html — "Byggnaden är en senmedeltida så kallad enkelhusborg, det vill säga en borg där den murade byggnaden i sig utgör hela borganläggningen.", "Utö hus har en rektangulär grundplan, trappgavlar och en högt belägen ingång." (läst 2026-12-01)
+      { icon: '🏰', name: 'Utö hus', desc: 'Senmedeltida enkelhusborg, där det murade huset självt är hela borgen, med rektangulär grundplan, trappgavlar och högt belägen ingång.' },
+      // KÄLLA: https://www.svenskakyrkan.se/enkoping/arno-kyrka — "Kyrkan består av ett långhus med ett vapenhus från 1647. Sydost om kyrkan finns en klockstapel från 1726.", "Idag ägs kyrkan av Enköpings pastorat, men förvaltas sedan 2015 av Statens fastighetsverk." (läst 2026-12-01)
+      { icon: '⛪', name: 'Arnö kyrka', desc: 'Långhus med vapenhus från 1647 och klockstapel från 1726. Kyrkan ägs av Enköpings pastorat och förvaltas av Statens fastighetsverk.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Färjeledens längd är 800 meter och överfartstiden är sju minuter. Resan med vägfärjan är avgiftsfri.", "Färjeturer från Arnö måste alltid beställas. Kallelse ska göras senast 5 minuter före avgång. Du kan beställa färjeturen vid färjeläget eller på telefon 0771-65 65 65" (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Oknö', time: 'ca 7 min', desc: 'Trafikverkets avgiftsfria vägfärja Arnöleden går 800 meter mellan Oknö och Arnö på sju minuter. Från Arnö måste turen alltid beställas, senast 5 minuter före avgång, vid färjeläget eller på telefon 0771-65 65 65.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Observera att du alltid måste kalla på färjan från Arnö!" (läst 2026-12-01)
+      'Glöm inte att kalla på färjan när du ska tillbaka från Arnö.',
+    ],
+    related: [],
+    tags: ['mälaren', 'bilfärja', 'historia', 'kyrka'],
+    // KÄLLA: https://www.lansstyrelsen.se/uppsala/besoksmal/kulturmiljoer/uto-hus.html — "Utö hus och Grönsöö slott ligger på var sida om Grönsösundet, en av Mälarens tidigare tätt trafikerade farleder." (läst 2026-12-01)
+    did_you_know: 'Utö hus och Grönsöö slott ligger på var sida om Grönsösundet, som enligt Länsstyrelsen en gång var en av Mälarens tätt trafikerade farleder.',
+  },
   // ─── HOLMÖN ──────────────────────────────────────────────────────────────
   {
     slug: 'holmon',
