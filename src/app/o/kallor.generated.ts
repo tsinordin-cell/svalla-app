@@ -11911,6 +11911,22 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     }
   ],
+  "stora-nassa": [
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "Den variationsrika naturen har gjort att många fåglar häckar här, bland annat ejder, svärta, tobisgrissla, roskarl och flera måsfågelarter., På de större öarna växer låga, flerstammiga björkar och ljung, vilket har stora likheter med fjällbjörkskog. De mindre kobbarna är ofta täckta av små krypande enbuskar.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stora%20Nassa",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stora Nassa skärgård | Värmdö | Natur- och terrängnamn, E 739362 N 6596963 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
   "holmon": [
     {
       "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html",
@@ -15172,8 +15188,38 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "last": "2026-12-01",
       "myndighet": true
     }
+  ],
+  "lyr": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Lyr | Orust | Natur- och terrängnamn, E 294786 N 6442512 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/",
+      "org": "Trafikverket",
+      "vad": "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän. Färjeledens längd är 200 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://bryggvingen.se/",
+      "org": "bryggvingen.se",
+      "vad": "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang samt fiskaffär., I vår fiskaffär säljer vi fisk och skaldjur som vi har fiskat själva med vår fiskebåt, stanna längre i något av våra havsnära boenden, Vi möter dig precis där vägen tar slut, alldeles vid bryggkanten i den mysiga hamnen.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bryggvingen.se/om-oss/",
+      "org": "bryggvingen.se",
+      "vad": "Med fiskebåten LL 97 Zenith bedrivs ett kustnära yrkesfiske med fokus på framför allt havskräfta och bottenlevande fisk. Fångsten tas hem till Lyr",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
   ]
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 151
+export const OAR_MED_KALLOR = 153

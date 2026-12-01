@@ -1382,8 +1382,28 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Hamnen,_V%C3%A4der%C3%B6arna,_Bohusl%C3%A4n.jpg"
+  },
+  "lyr": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bryggvingen_Lyr_%C3%84ng_Orust_Sweden_01.jpg/1280px-Bryggvingen_Lyr_%C3%84ng_Orust_Sweden_01.jpg",
+    "bredd": 1200,
+    "hojd": 837,
+    "ar": 2021,
+    "fotograf": "Sinikka Halme",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bryggvingen_Lyr_%C3%84ng_Orust_Sweden_01.jpg"
+  },
+  "stora-nassa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Sommar_p%C3%A5_Stora_Nassa.jpg/1280px-Sommar_p%C3%A5_Stora_Nassa.jpg",
+    "bredd": 1200,
+    "hojd": 610,
+    "ar": 2012,
+    "fotograf": "Mikael Karlsmyr",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Sommar_p%C3%A5_Stora_Nassa.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 136
+export const OAR_MED_BILD = 138

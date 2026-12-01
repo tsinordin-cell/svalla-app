@@ -2388,6 +2388,56 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Bad/badplats", "Servering", "Toalett" (läst 2026-12-01)
     amenities: { restaurant: true, toilets: true },
   },
+  // ─── LYR (ORUST) ─────────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 4). Bara Trafikverket, Lantmäteriet och Bryggvingens egen sida.
+  {
+    slug: 'lyr',
+    name: 'Lyr',
+    region: 'bohuslan',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr — Lantmäteriet Min karta: Lyr | Orust | Natur- och terrängnamn (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    emoji: '🦞',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän.", "Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://bryggvingen.se/ — "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang samt fiskaffär." (läst 2026-12-01)
+    tagline: 'Ö i Orust kommun med avgiftsfri vägfärja från Lyresten och Bryggvingens fisk- och skaldjursrestaurang i hamnen.',
+    seoTitle: 'Lyr på Orust: vägfärja och Bryggvingen',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr — Lantmäteriet Min karta: Lyr | Orust | Natur- och terrängnamn, E 294786 N 6442512 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.0764,
+    lng: 11.5199,
+    description: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän. Färjeledens längd är 200 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr — "Lyr | Orust" (läst 2026-12-01)
+      'Lyr ligger i Orust kommun i Bohuslän. Trafikverkets avgiftsfria vägfärja Lyrleden går mellan Lyresten och Lyr i Lyrösund, 200 meter och tre minuter.',
+      // KÄLLA: https://bryggvingen.se/ — "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang samt fiskaffär.", "I vår fiskaffär säljer vi fisk och skaldjur som vi har fiskat själva med vår fiskebåt", "stanna längre i något av våra havsnära boenden", "Vi möter dig precis där vägen tar slut, alldeles vid bryggkanten i den mysiga hamnen." (läst 2026-12-01)
+      'Där vägen tar slut, vid bryggkanten i hamnen, ligger Bryggvingen med fisk- och skaldjursrestaurang och fiskaffär. Fisken och skaldjuren i fiskaffären fiskar de själva med egen fiskebåt, och Bryggvingen har också havsnära boenden.',
+    ],
+    facts: {
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Färjeledens längd är 200 meter och överfartstiden är tre minuter." (läst 2026-12-01)
+      known_for: 'Avgiftsfri vägfärja från Lyresten, fisk och skaldjur på Bryggvingen',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "överfartstiden är tre minuter" (läst 2026-12-01)
+      travel_time: 'Vägfärja tre minuter från Lyresten',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [],
+    accommodation: [
+      // KÄLLA: https://bryggvingen.se/ — "Hos oss kan du njuta av god mat i restaurangen, handla havets delikatesser i fiskaffären eller stanna längre i något av våra havsnära boenden." (läst 2026-12-01)
+      { name: 'Bryggvingens boenden', type: 'Boende', desc: 'Bryggvingen har havsnära boenden vid hamnen. Mer information och bokning via Bryggvingen.', websiteUrl: 'https://bryggvingen.se/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän. Färjeledens längd är 200 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://bryggvingen.se/ — "Följ vägen rakt fram i cirka 2 km genom det vackra bohuslänska kulturlandskapet." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Lyresten', time: 'ca 3 min', desc: 'Trafikverkets avgiftsfria vägfärja Lyrleden går 200 meter mellan Lyresten och Lyr på tre minuter. Till Bryggvingen i hamnen är det sedan cirka 2 km på vägen rakt fram.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/' },
+    ],
+    harbors: [],
+    restaurants: [
+      // KÄLLA: https://bryggvingen.se/ — "FISK & SKALDJURS-RESTAURANG", "Med egenfångad fisk och skaldjur som hjärtat i vår verksamhet", "Hitta till oss Lyr-Äng 830, 474 96 Nösund" (läst 2026-12-01)
+      { name: 'Bryggvingen', type: 'Fisk- och skaldjursrestaurang', desc: 'Restaurang och fiskaffär vid hamnen med egenfångad fisk och skaldjur, Lyr-Äng 830. Öppettider och bordsbokning finns på Bryggvingens sida.', websiteUrl: 'https://bryggvingen.se/' },
+    ],
+    tips: [],
+    related: ['orust'],
+    tags: ['bohuslän', 'skaldjur', 'bilfärja'],
+    // KÄLLA: https://bryggvingen.se/om-oss/ — "Med fiskebåten LL 97 Zenith bedrivs ett kustnära yrkesfiske med fokus på framför allt havskräfta och bottenlevande fisk. Fångsten tas hem till Lyr" (läst 2026-12-01)
+    did_you_know: 'Från Lyr går fiskebåten LL 97 Zenith ut på kustnära yrkesfiske, framför allt efter havskräfta och bottenlevande fisk. Fångsten tas hem till Lyr.',
+    // KÄLLA: https://bryggvingen.se/ — "FISK & SKALDJURS-RESTAURANG", "havsnära boenden" (läst 2026-12-01)
+    amenities: { restaurant: true, accommodation: true },
+  },
 ]
 
 // Export region-rad till regionsidan

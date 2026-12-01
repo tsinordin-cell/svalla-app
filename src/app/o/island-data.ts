@@ -13268,6 +13268,64 @@ export const ISLANDS: Island[] = [
       },
     },
   },
+  // ─── STORA NASSA ─────────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 4). Allt från Länsstyrelsen Stockholm och Lantmäteriet.
+  {
+    slug: 'stora-nassa',
+    name: 'Stora Nassa',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Stora Nassa ligger i Värmdö skärgård cirka åtta distansminuter öster om Möja." (läst 2026-12-01). Möja står som Mellersta skärgården på sin egen ösida.
+    region: 'mellersta',
+    regionLabel: 'Mellersta skärgården',
+    slag: 'naturreservat',
+    emoji: '🪨',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Stora Nassas naturreservat är ett marint naturreservat och består av ett myller av cirka 400 öar och skär.", "Hit går ingen reguljärtrafik." (läst 2026-12-01)
+    tagline: 'Marint naturreservat öster om Möja med cirka 400 öar och skär. Hit går ingen reguljärtrafik.',
+    seoTitle: 'Stora Nassa: naturreservat med 400 öar och skär',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stora%20Nassa — Lantmäteriet Min karta: Stora Nassa skärgård | Värmdö | Natur- och terrängnamn, E 739362 N 6596963 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 59.4428,
+    lng: 19.2224,
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Stora Nassas naturreservat är ett marint naturreservat och består av ett myller av cirka 400 öar och skär.", "Skyddat sedan: 1965", "Storlek: 2 945 hektar, varav land 280 hektar", "Kommun: Värmdö", "Stora Nassa ligger i Värmdö skärgård cirka åtta distansminuter öster om Möja." (läst 2026-12-01)
+      'Stora Nassa är ett marint naturreservat i Värmdö kommun med cirka 400 öar och skär, cirka åtta distansminuter öster om Möja. Reservatet har varit skyddat sedan 1965 och är 2 945 hektar stort, varav 280 hektar land.',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Den variationsrika naturen har gjort att många fåglar häckar här, bland annat ejder, svärta, tobisgrissla, roskarl och flera måsfågelarter.", "På de större öarna växer låga, flerstammiga björkar och ljung, vilket har stora likheter med fjällbjörkskog. De mindre kobbarna är ofta täckta av små krypande enbuskar." (läst 2026-12-01)
+      'Här häckar bland annat ejder, svärta, tobisgrissla, roskarl och flera måsfåglar. På de större öarna växer låga, flerstammiga björkar och ljung som påminner om fjällbjörkskog, och de mindre kobbarna är ofta täckta av krypande enbuskar.',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "På Stora Bonden finns rester av tidigare odlingsmarker med spår av bland annat slåtterängar och hamlade träd.", "Tänk på att husen på Stora Bonden är privatbostäder så visa hänsyn." (läst 2026-12-01)
+      'På Stora Bonden finns spår av gamla odlingsmarker med slåtterängar och hamlade träd. Husen där är privatbostäder.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "cirka 400 öar och skär", "Övrigt: Natura 2000-område Stora Nassa SE0110092" (läst 2026-12-01)
+      known_for: 'Marint naturreservat med cirka 400 öar och skär, häckande sjöfåglar, Natura 2000-område',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Hit går ingen reguljärtrafik. Hit tar du dig med egen båt eller bokad båttaxi/charter." (läst 2026-12-01)
+      travel_time: 'Ingen reguljärtrafik, egen båt eller bokad båttaxi',
+    },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "tälta (tältning i högst två dygn i följd får dock ske på Stor-Sprängskäret och Bäckskäret)" (läst 2026-12-01)
+      { icon: '⛺', name: 'Tältning', desc: 'Du får tälta högst två dygn i följd på Stor-Sprängskäret och Bäckskäret.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Hit går ingen reguljärtrafik. Hit tar du dig med egen båt eller bokad båttaxi/charter." (läst 2026-12-01)
+      { method: 'Egen båt eller båttaxi', desc: 'Hit går ingen reguljärtrafik. Ta dig hit med egen båt eller bokad båttaxi eller charter.', icon: '⛵', url: 'https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Under tiden 1 februari till 31 augusti är det förbjudet att gå iland eller vistas närmare än 100 meter från de öar i Stora Nassa som är fågelskyddsområden." (läst 2026-12-01)
+      'Öarna som är fågelskyddsområden får du inte gå i land på eller komma närmare än 100 meter 1 februari till 31 augusti.',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Maxhastigheten med båt är fem knop och buller och svall ska hållas till ett minimum." (läst 2026-12-01)
+      'Högst fem knop med båt i skärgården, och håll nere buller och svall.',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Kopplad hund eller annat tamdjur får dock medföras på Bäckskäret och Stora Bonden", "Dass och sopmaja saknas." (läst 2026-12-01)
+      'Hund får bara tas i land kopplad, och bara på Bäckskäret och Stora Bonden. Det finns inget dass och ingen sopmaja.',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Grupper över tio personer ska kontakta förvaltaren före besök." (läst 2026-12-01)
+      'Grupper med fler än tio personer ska kontakta förvaltaren före besöket.',
+    ],
+    related: ['moja', 'svenska-hogarna'],
+    tags: ['naturreservat', 'fågelskådning', 'tältning', 'egen båt'],
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "De viktigaste fiskarterna i området har under många decennier varit torsk, strömming, abborre, gädda, sik och skrubbskädda." (läst 2026-12-01)
+    did_you_know: 'Enligt Länsstyrelsen har torsk, strömming, abborre, gädda, sik och skrubbskädda varit de viktigaste fiskarterna i området i många decennier.',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/stora-nassa.html — "Du kan tälta på Beckskäret och Stor-Sprängskäret.", "Dass och sopmaja saknas." (läst 2026-12-01)
+    amenities: { camping: true, toilets: false },
+  },
   // ─── HOLMÖN ──────────────────────────────────────────────────────────────
   {
     slug: 'holmon',
