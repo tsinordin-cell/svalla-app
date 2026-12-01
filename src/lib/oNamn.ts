@@ -142,6 +142,7 @@ export const O_NAMN: Readonly<Record<string, string>> = {
   "kallo-knippla": "Källö-Knippla",
   "hyppeln": "Hyppeln",
   "kalvsund": "Kalvsund",
+  "stora-nassa": "Stora Nassa",
   "holmon": "Holmön",
   "marstrand": "Marstrand",
   "smogen": "Smögen",
@@ -163,6 +164,7 @@ export const O_NAMN: Readonly<Record<string, string>> = {
   "dyron": "Dyrön",
   "malmon": "Malmön",
   "vaderoarna": "Väderöarna",
+  "lyr": "Lyr",
 }
 
 /** Önamnet för en slug, eller sluggen själv om ön är okänd. */
