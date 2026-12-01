@@ -15292,8 +15292,59 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "last": "2026-12-01",
       "myndighet": false
     }
+  ],
+  "flaton": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Flat%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Flatön | Orust | Natur- och terrängnamn, E 295004 N 6459202 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon",
+      "org": "orust.se",
+      "vad": "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun. Öarna nås via färjeförbindelser från Orust och från Dragsmark.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.orust.se/bygga-bo-och-miljo/naturvard-och-biologisk-mangfald/naturomraden-och-naturreservat",
+      "org": "orust.se",
+      "vad": "I Orust kommun finns sex Natura 2000-områden: Stigfjorden, Halsefjorden, Kollungeröds vatten, Härmanö, Strömmarna (utanför Malö och Flatö) samt Måseskär.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Flatön och Malön\", 2020, \"Befolkning, antal folkbokförda\" 204",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/",
+      "org": "Trafikverket",
+      "vad": "Malöleden går mellan Malö och Fröjdendal i Bohuslän. Färjeledens längd är 230 meter och överfartstiden är tre minuter. Linfärjan drivs med eldrift genom kabel. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/",
+      "org": "Trafikverket",
+      "vad": "Ängöleden går mellan Fruvik och Ängön i Bohusläns skärgård. Färjeledens längd är 140 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.flinksrestaurang.se/",
+      "org": "flinksrestaurang.se",
+      "vad": "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän, vid Malö strömmar, Vid handelsboden, som funnits sedan 1912, hittar du också våra stugor vid havet, livemusik genom sommaren och vårt klassiska julbord i december.",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
   ]
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 155
+export const OAR_MED_KALLOR = 156

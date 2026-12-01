@@ -1422,8 +1422,18 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Ut%C3%B6_hus,_juli_2018b.jpg"
+  },
+  "flaton": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Uddevalla_%C3%84ng%C3%B6leden_%C3%84ng%C3%B6n_and_ferry_Malin_seen_from_Fruvik_01.jpg/1280px-Uddevalla_%C3%84ng%C3%B6leden_%C3%84ng%C3%B6n_and_ferry_Malin_seen_from_Fruvik_01.jpg",
+    "bredd": 1200,
+    "hojd": 638,
+    "ar": 2021,
+    "fotograf": "Sinikka Halme",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Uddevalla_%C3%84ng%C3%B6leden_%C3%84ng%C3%B6n_and_ferry_Malin_seen_from_Fruvik_01.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 140
+export const OAR_MED_BILD = 141

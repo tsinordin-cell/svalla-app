@@ -2438,6 +2438,62 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     // KÄLLA: https://bryggvingen.se/ — "FISK & SKALDJURS-RESTAURANG", "havsnära boenden" (läst 2026-12-01)
     amenities: { restaurant: true, accommodation: true },
   },
+  // ─── FLATÖN, MALÖN OCH ÄNGÖN (ORUST) ─────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 6). En sida för tre öar enligt Max beslut: kommunen beskriver dem tillsammans och SCB räknar Flatön och Malön som en ö.
+  // Bara Orust kommun, Trafikverket, SCB, Lantmäteriet och Handelsman Flinks egen sida.
+  {
+    slug: 'flaton',
+    name: 'Flatön, Malön och Ängön',
+    region: 'bohuslan',
+    // KÄLLA: https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon — "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun." (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    emoji: '⛴',
+    // KÄLLA: https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon — "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun. Öarna nås via färjeförbindelser från Orust och från Dragsmark." (läst 2026-12-01); https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän" (läst 2026-12-01)
+    tagline: 'Tre öar i västra Orust med vägfärjor från Orust och från Dragsmark, och Handelsman Flinks restaurang och handelsbod på Flatön.',
+    seoTitle: 'Flatön, Malön och Ängön på Orust: färjor och Flinks',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Flat%C3%B6n — Lantmäteriet Min karta: Flatön | Orust | Natur- och terrängnamn, E 295004 N 6459202 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.2262,
+    lng: 11.5089,
+    description: [
+      // KÄLLA: https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon — "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun. Öarna nås via färjeförbindelser från Orust och från Dragsmark." (läst 2026-12-01)
+      // KÄLLA: https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/ — SCB, "Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö": "Flatön och Malön", 2020, "Befolkning, antal folkbokförda" 204 (läst 2026-12-01)
+      'Flatön, Malön och Ängön ligger i den västra delen av Orust kommun och nås med färjor från Orust och från Dragsmark. SCB räknar Flatön och Malön som en ö, med 204 folkbokförda i slutet av 2020.',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "Malöleden går mellan Malö och Fröjdendal i Bohuslän. Färjeledens längd är 230 meter och överfartstiden är tre minuter. Linfärjan drivs med eldrift genom kabel. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/ — "Ängöleden går mellan Fruvik och Ängön i Bohusläns skärgård. Färjeledens längd är 140 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      'Trafikverkets avgiftsfria linfärja Malöleden går 230 meter mellan Fröjdendal och Malön (Trafikverket skriver Malö) på tre minuter och drivs med el genom kabel. Ängöleden går 140 meter mellan Fruvik och Ängön på tre minuter och är också avgiftsfri.',
+      // KÄLLA: https://www.orust.se/bygga-bo-och-miljo/naturvard-och-biologisk-mangfald/naturomraden-och-naturreservat — "I Orust kommun finns sex Natura 2000-områden: Stigfjorden, Halsefjorden, Kollungeröds vatten, Härmanö, Strömmarna (utanför Malö och Flatö) samt Måseskär." (läst 2026-12-01)
+      'Strömmarna utanför Malö och Flatö är ett av Orust kommuns sex Natura 2000-områden.',
+      // KÄLLA: https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän, vid Malö strömmar", "Vid handelsboden, som funnits sedan 1912, hittar du också våra stugor vid havet, livemusik genom sommaren och vårt klassiska julbord i december." (läst 2026-12-01)
+      'På Flatön, vid Malö strömmar, ligger Handelsman Flinks restaurang och handelsbod. Handelsboden har funnits sedan 1912, och där finns också stugor vid havet och livemusik på sommaren.',
+    ],
+    facts: {
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "Färjeledens längd är 230 meter och överfartstiden är tre minuter." (läst 2026-12-01)
+      known_for: 'Två avgiftsfria vägfärjor, Malö strömmar, Handelsman Flink på Flatön',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "överfartstiden är tre minuter" (läst 2026-12-01)
+      travel_time: 'Vägfärja tre minuter från Fröjdendal',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [],
+    accommodation: [
+      // KÄLLA: https://www.flinksrestaurang.se/ — "Vid handelsboden, som funnits sedan 1912, hittar du också våra stugor vid havet" (läst 2026-12-01)
+      { name: 'Handelsman Flinks stugor', type: 'Stugor', desc: 'Stugor vid havet vid Handelsman Flinks handelsbod på Flatön. Bokning via Handelsman Flink.', websiteUrl: 'https://www.flinksrestaurang.se/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "Malöleden går mellan Malö och Fröjdendal i Bohuslän. Färjeledens längd är 230 meter och överfartstiden är tre minuter. Linfärjan drivs med eldrift genom kabel. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Fröjdendal', time: 'ca 3 min', desc: 'Trafikverkets avgiftsfria linfärja Malöleden går 230 meter mellan Fröjdendal och Malön på tre minuter.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/' },
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/ — "Ängöleden går mellan Fruvik och Ängön i Bohusläns skärgård. Färjeledens längd är 140 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Fruvik', time: 'ca 3 min', desc: 'Trafikverkets avgiftsfria vägfärja Ängöleden går 140 meter mellan Fruvik och Ängön på tre minuter.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/' },
+    ],
+    harbors: [],
+    restaurants: [
+      // KÄLLA: https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän", "från smörrebröd och färska skaldjur till varma rätter med samma omsorg", "Flatön 417 474 91 Ellös, Bohuslän" (läst 2026-12-01)
+      { name: 'Handelsman Flink', type: 'Restaurang och handelsbod', desc: 'Restaurang och handelsbod på Flatön, Flatön 417, med allt från smörrebröd och färska skaldjur till varma rätter. Öppettider och bordsbokning finns på Handelsman Flinks sida.', websiteUrl: 'https://www.flinksrestaurang.se/' },
+    ],
+    tips: [],
+    related: ['orust', 'lyr'],
+    tags: ['bohuslän', 'bilfärja', 'skaldjur'],
+    // KÄLLA: https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod", "stugor vid havet" (läst 2026-12-01)
+    amenities: { restaurant: true, accommodation: true },
+  },
 ]
 
 // Export region-rad till regionsidan
