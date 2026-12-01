@@ -2256,6 +2256,244 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
       },
     },
   },
+  // ─── MALMÖN (SOTENÄS) ────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 3). Bara Trafikverket, Sotenäs kommun, Lantmäteriet och verksamheternas egna sidor.
+  {
+    slug: 'malmon',
+    name: 'Malmön',
+    region: 'bohuslan',
+    // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Malmön är en mycket vacker ö i Sotenäs kommun." (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    emoji: '⛴',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/ — "Bohus-Malmönleden går mellan Malmön och Roparöbacken i sundet vid Bohus-Malmön i Norra Bohuslän." (läst 2026-12-01); https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Varma klippor och sandstränder hittar du runt hela ön." (läst 2026-12-01)
+    tagline: 'Ö i Sotenäs kommun med avgiftsfri vägfärja från Roparöbacken, kommunal gästhamn och klippor och sandstränder runt hela ön.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Malm%C3%B6n — Lantmäteriet Min karta: Malmön | Sotenäs | Tätort, E 285423 N 6473665 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.3512,
+    lng: 11.3327,
+    seoTitle: 'Malmön i Sotenäs: färja, gästhamn och bad',
+    description: [
+      // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Malmön är en mycket vacker ö i Sotenäs kommun. Varma klippor och sandstränder hittar du runt hela ön." (läst 2026-12-01)
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/ — "Bohus-Malmönleden går mellan Malmön och Roparöbacken i sundet vid Bohus-Malmön i Norra Bohuslän. Färjeledens längd är 800 meter och överfartstiden är sex minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      'Malmön ligger i Sotenäs kommun i Bohuslän. Trafikverkets avgiftsfria vägfärja Bohus-Malmönleden går mellan Malmön och Roparöbacken, 800 meter och sex minuter. Enligt kommunen finns klippor och sandstränder runt hela ön.',
+      // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar — "Vi har sju fina gästhamnar i Sotenäs som alla drivs i egen regi", "Du hittar våra gästhamnar i Bovallstrand, Hasselösund, Hunnebostrand, Kungshamn, Malmön, Smögen och Väjern." (läst 2026-12-01)
+      'På Malmön finns en av Sotenäs kommuns sju gästhamnar, som kommunen driver i egen regi.',
+    ],
+    facts: {
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/ — "Färjeledens längd är 800 meter och överfartstiden är sex minuter." (läst 2026-12-01)
+      known_for: 'Vägfärja från Roparöbacken, klippor och sandstränder, kommunal gästhamn',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/ — "överfartstiden är sex minuter" (läst 2026-12-01)
+      travel_time: 'Vägfärja sex minuter från Roparöbacken',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [
+      // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Kattesand och Pärlane", "Sandstrand och klippor med bryggor, badstegar, trampolin och torrtoaletter. Platsen har också en parkering.", "Badhuset", "Bryggor och badstegar. Handikappramp, toaletter och handikapptoalett" (läst 2026-12-01)
+      { icon: '🏊', name: 'Bad', desc: 'Kattesand och Pärlane har sandstrand och klippor med bryggor, badstegar, trampolin, torrtoaletter och parkering. Vid Badhuset finns bryggor, badstegar, ramp och toaletter, även för funktionshindrade.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/ — "Bohus-Malmönleden går mellan Malmön och Roparöbacken i sundet vid Bohus-Malmön i Norra Bohuslän. Färjeledens längd är 800 meter och överfartstiden är sex minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Roparöbacken', time: 'ca 6 min', desc: 'Trafikverkets avgiftsfria vägfärja Bohus-Malmönleden går 800 meter mellan Roparöbacken och Malmön på sex minuter.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar — "Vi har sju fina gästhamnar i Sotenäs som alla drivs i egen regi", "Du hittar våra gästhamnar i Bovallstrand, Hasselösund, Hunnebostrand, Kungshamn, Malmön, Smögen och Väjern." (läst 2026-12-01)
+      // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar/malmons-gasthamn — "Gästhamnen ligger i viken mellan Malmön och Kalven.", "Antal platser: ca 50", "Vattendjup: 2–4 m", "Bokning sker via Dockspot.se", "Hamnservice: WC, färskvatten, el, wifi, sopor och dusch finns i badhuset som ligger ca 250 m från hamnen." (läst 2026-12-01)
+      { name: 'Malmöns gästhamn (Sotenäs kommun)', desc: 'En av Sotenäs kommuns sju gästhamnar, driven av kommunen. Den ligger i viken mellan Malmön och Kalven och har cirka 50 platser och 2 till 4 meters vattendjup. Toalett, färskvatten, el, wifi, sopor och dusch finns i badhuset cirka 250 meter från hamnen. Bokning via Dockspot.' },
+      // KÄLLA: https://malmonsmarina.se/marinan-2/ — "På Bohus-Malmöns Marina finns gott om gästplatser och djuphamn för både motorbåtar och större yachter", "Boka via Dockspot, ring hamnkontoret eller lägg till direkt i marinan." (läst 2026-12-01); https://malmonsmarina.se/ — "Malmöns Marina är en fullservice marina på Bohus-Malmön", "SJÖMACK", "VINTERFÖRVARING" (läst 2026-12-01)
+      { name: 'Bohus-Malmöns Marina', desc: 'Privat marina med gästplatser och djuphamn för både motorbåtar och större yachter, sjömack och vinterförvaring. Boka via Dockspot, ring hamnkontoret eller lägg till direkt.', fuel: true, service: ['Gästplatser', 'Sjömack', 'Vinterförvaring'] },
+    ],
+    restaurants: [
+      // KÄLLA: https://svea1904.se/ — "VÄLKOMNA TILL THE BLUE CRAB & THE DIVERS INN PÅ BOHUS-MALMÖN!", "Adress: Strandvägen 40, 456 55 Bohus-Malmön" (läst 2026-12-01); https://malmonsmarina.se/ — "Våra restauranger", "THE BLUE CRAB", "Skaldjur och Champagne", "DIVERS INN Pizza, Tacos, Drinkar" (läst 2026-12-01)
+      { name: 'The Blue Crab och The Divers Inn', type: 'Restaurang', desc: 'Två restauranger vid Bohus-Malmöns Marina, Strandvägen 40. The Blue Crab serverar skaldjur och champagne, The Divers Inn pizza, tacos och drinkar. Bordsbokning och öppettider finns på restaurangernas sida.', websiteUrl: 'https://svea1904.se/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Platsen har också en parkering." (läst 2026-12-01)
+      'Vid badplatsen Kattesand och Pärlane finns parkering.',
+    ],
+    related: ['smogen', 'kungshamn'],
+    tags: ['bohuslän', 'bad', 'gästhamn'],
+    // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Sandstrand och klippor" (läst 2026-12-01); https://malmonsmarina.se/ — "DIVERS INN" (läst 2026-12-01)
+    amenities: { restaurant: true, beach: true },
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Kattesand och Pärlane", "Sandstrand och klippor med bryggor, badstegar, trampolin och torrtoaletter. Platsen har också en parkering." (läst 2026-12-01)
+          { name: 'Kattesand och Pärlane', type: 'sandstrand', desc: 'Sandstrand och klippor med bryggor, badstegar, trampolin och torrtoaletter.', directions: 'Parkering finns vid badplatsen.' },
+          // KÄLLA: https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon — "Badhuset", "Bryggor och badstegar. Handikappramp, toaletter och handikapptoalett" (läst 2026-12-01)
+          { name: 'Badhuset', type: 'brygga', desc: 'Bryggor och badstegar, ramp och toaletter, även för funktionshindrade.' },
+        ],
+      },
+    },
+  },
+  // ─── VÄDERÖARNA ──────────────────────────────────────────────────────────
+  {
+    slug: 'vaderoarna',
+    name: 'Väderöarna',
+    region: 'bohuslan',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Kommun: Tanum" (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    slag: 'naturreservat',
+    emoji: '🦭',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Väderöarna består av två grupper med totalt 365 öar och skär.", "Det går turbåtar till Väderöarna från bland annat Fjällbacka och Hamburgsund." (läst 2026-12-01)
+    tagline: 'Naturreservat i Tanums kommun med 365 öar och skär, turbåtar från Fjällbacka och Hamburgsund och värdshus på Storö.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=V%C3%A4der%C3%B6arna — Lantmäteriet Min karta: Väderöarna | Tanum | Natur- och terrängnamn, E 270470 N 6497145 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.5541,
+    lng: 11.0543,
+    seoTitle: 'Väderöarna: naturreservat, Storö och turbåtar',
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Väderöarnas naturreservat är, tillsammans med Kosterhavets nationalpark, ett av Sveriges mest värdefulla havsområden.", "Bildat: 2011", "Areal: cirka 18 300 hektar", "Kommun: Tanum", "Väderöarna består av två grupper med totalt 365 öar och skär. Huvudöarna är Storö i nordväst, Väderöbod längst åt sydväst och Hamnerö i sydost." (läst 2026-12-01)
+      'Väderöarna är ett naturreservat i Tanums kommun, bildat 2011 och cirka 18 300 hektar stort. Länsstyrelsen kallar det, tillsammans med Kosterhavets nationalpark, ett av Sveriges mest värdefulla havsområden. Reservatet består av två grupper med sammanlagt 365 öar och skär, med huvudöarna Storö i nordväst, Väderöbod längst åt sydväst och Hamnerö i sydost.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Tack vare den så kallade jutska strömmen, som drar förbi med salt och syrerikt vatten, finns ett fantastiskt rikt liv i havet. Här finns till och med ett levande korallrev.", "mycket viktiga för flera havsfåglar som kustlabb, tobisgrissla, toppskarv och silltrut. Knubbsäl föder också sina ungar på flera av öarna." (läst 2026-12-01)
+      'Den jutska strömmen för med sig salt och syrerikt vatten, och i havet finns ett rikt liv, till och med ett levande korallrev. Öarna är viktiga för havsfåglar som kustlabb, tobisgrissla, toppskarv och silltrut, och knubbsäl föder ungar på flera av öarna.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Storö är välbesökt och har värdshus, kafé och gammal lotsutkik. Det finns en skyltad och spångad vandringsled som låter dig upptäcka lite av öns spännande historia: gamla sjöfararristningar, kompassrosor och den lite mystiska lämningen av ett kapell, ”Kyrkan”. Det finns också ett mindre museum på ön." (läst 2026-12-01)
+      'Storö har värdshus, kafé och en gammal lotsutkik. En skyltad och spångad vandringsled går förbi gamla sjöfararristningar, kompassrosor och lämningen av ett kapell som kallas Kyrkan, och på ön finns också ett mindre museum.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Bildat: 2011", "Areal: cirka 18 300 hektar", "totalt 365 öar och skär" (läst 2026-12-01)
+      known_for: 'Naturreservat med 365 öar och skär, sjöfararristningar och kompassrosor på Storö, säl och havsfåglar',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Det går turbåtar till Väderöarna från bland annat Fjällbacka och Hamburgsund." (läst 2026-12-01)
+      travel_time: 'Turbåt från bland annat Fjällbacka och Hamburgsund',
+    },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Det finns en skyltad och spångad vandringsled som låter dig upptäcka lite av öns spännande historia: gamla sjöfararristningar, kompassrosor och den lite mystiska lämningen av ett kapell, ”Kyrkan”.", "På Storön finns en grotta i närheten av vandringsleden." (läst 2026-12-01)
+      { icon: '🥾', name: 'Vandringsleden på Storö', desc: 'Skyltad och spångad led förbi gamla sjöfararristningar, kompassrosor och lämningen av kapellet Kyrkan. Nära leden finns en grotta.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Väderöbod är en svårtillgänglig så kallad kronoholme. Som ett rött utropstecken står betongfyren 19 meter hög. Den är i drift tack vare en lokal förening som tar hand om den lilla hamnen och tillhörande byggnader." (läst 2026-12-01)
+      { icon: '🗼', name: 'Väderöbod fyr', desc: 'Betongfyren på kronoholmen Väderöbod är 19 meter hög och hålls i drift av en lokal förening. Ön är svårtillgänglig.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Väderöarna betraktas som ett av Sveriges bästa områden för sportdykning." (läst 2026-12-01)
+      { icon: '🤿', name: 'Dykning', desc: 'Enligt Länsstyrelsen räknas Väderöarna som ett av Sveriges bästa områden för sportdykning.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Namnet till trots finns det ingen hamn på Hamnerö, men du kan lägga till med mindre båt på sydsidan. Det går att övernatta i de två små fiskarstugorna vid stranden, men observera att större delen av ön och omgivande öar ingår i fågelskyddet under perioden 1 mars – 31 augusti." (läst 2026-12-01)
+      { name: 'Fiskarstugorna på Hamnerö', type: 'Stugor', desc: 'Två små fiskarstugor vid stranden där det går att övernatta. Lägg till med mindre båt på sydsidan. Större delen av ön ingår i fågelskyddet 1 mars till 31 augusti.' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Det går turbåtar till Väderöarna från bland annat Fjällbacka och Hamburgsund." (läst 2026-12-01)
+      { method: 'Turbåt', from: 'Fjällbacka eller Hamburgsund', desc: 'Turbåtar går till Väderöarna från bland annat Fjällbacka och Hamburgsund.', icon: '⛴', url: 'https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Storön har bra naturhamnar runt om, men se upp! Vid Sollidbukten råder ankringsförbud på grund av ömtålig botten." (läst 2026-12-01)
+      { method: 'Egen båt', from: 'Naturhamnar runt Storö', desc: 'Runt Storö finns naturhamnar. Vid Sollidbukten är det ankringsförbud på grund av ömtålig botten.', icon: '⛵', url: 'https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Under tiden 1 mars – 31 augusti gå iland på öar och skar samt vistas eller passera närmare öar och skär än 100 meter inom fågel- och sälskyddsområden", "Läs ordentligt i sjökortet vad som gäller." (läst 2026-12-01)
+      'I fågel- och sälskyddsområdena får du inte gå i land eller komma närmare än 100 meter 1 mars till 31 augusti. Kontrollera områdena i sjökortet.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Ha hund okopplad under perioden 1 mars–20 augusti", "Elda. Förbudet gäller även engångsgrillar, men inte användning av andra medhavda grillar, gasol- och spritkök eller liknande", "Övernatta mer än två nätter i streck på samma plats." (läst 2026-12-01)
+      'Hundar ska vara kopplade 1 mars till 20 augusti. Det är förbjudet att elda, även med engångsgrill, och att övernatta mer än två nätter i rad på samma plats.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "runt Storö och de närmaste öarna finns hastighetsbegränsning 5 knop under perioden 15 maj–31 augusti" (läst 2026-12-01)
+      'Runt Storö och de närmaste öarna gäller högst 5 knop 15 maj till 31 augusti.',
+    ],
+    related: ['fjallbacka', 'hamburgsund', 'kosterhavet'],
+    tags: ['bohuslän', 'naturreservat', 'säl', 'fågelskådning', 'dykning', 'fyr'],
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Det lär ha varit holländska sjömän som seglat förbi under 1400- och 1500-talen som namngett öarna. Waerder på holländska betyder sjömärke, båk, som då kan ha blivit Waerderöarna. Men riktigt säker kan man inte vara." (läst 2026-12-01)
+    did_you_know: 'Enligt Länsstyrelsen kan namnet komma från holländska sjömän som seglade förbi på 1400- och 1500-talen. Waerder betyder sjömärke på holländska. Men riktigt säker kan man inte vara.',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Bad/badplats", "Servering", "Toalett" (läst 2026-12-01)
+    amenities: { restaurant: true, toilets: true },
+  },
+  // ─── LYR (ORUST) ─────────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 4). Bara Trafikverket, Lantmäteriet och Bryggvingens egen sida.
+  {
+    slug: 'lyr',
+    name: 'Lyr',
+    region: 'bohuslan',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr — Lantmäteriet Min karta: Lyr | Orust | Natur- och terrängnamn (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    emoji: '🦞',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän.", "Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://bryggvingen.se/ — "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang samt fiskaffär." (läst 2026-12-01)
+    tagline: 'Ö i Orust kommun med avgiftsfri vägfärja från Lyresten och Bryggvingens fisk- och skaldjursrestaurang i hamnen.',
+    seoTitle: 'Lyr på Orust: vägfärja och Bryggvingen',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr — Lantmäteriet Min karta: Lyr | Orust | Natur- och terrängnamn, E 294786 N 6442512 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.0764,
+    lng: 11.5199,
+    description: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän. Färjeledens längd är 200 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lyr — "Lyr | Orust" (läst 2026-12-01)
+      'Lyr ligger i Orust kommun i Bohuslän. Trafikverkets avgiftsfria vägfärja Lyrleden går mellan Lyresten och Lyr i Lyrösund, 200 meter och tre minuter.',
+      // KÄLLA: https://bryggvingen.se/ — "Varmt välkommen till ön Lyr på sydvästra Orust, där vi har vår fisk- & skaldjursrestaurang samt fiskaffär.", "I vår fiskaffär säljer vi fisk och skaldjur som vi har fiskat själva med vår fiskebåt", "stanna längre i något av våra havsnära boenden", "Vi möter dig precis där vägen tar slut, alldeles vid bryggkanten i den mysiga hamnen." (läst 2026-12-01)
+      'Där vägen tar slut, vid bryggkanten i hamnen, ligger Bryggvingen med fisk- och skaldjursrestaurang och fiskaffär. Fisken och skaldjuren i fiskaffären fiskar de själva med egen fiskebåt, och Bryggvingen har också havsnära boenden.',
+    ],
+    facts: {
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Färjeledens längd är 200 meter och överfartstiden är tre minuter." (läst 2026-12-01)
+      known_for: 'Avgiftsfri vägfärja från Lyresten, fisk och skaldjur på Bryggvingen',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "överfartstiden är tre minuter" (läst 2026-12-01)
+      travel_time: 'Vägfärja tre minuter från Lyresten',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [],
+    accommodation: [
+      // KÄLLA: https://bryggvingen.se/ — "Hos oss kan du njuta av god mat i restaurangen, handla havets delikatesser i fiskaffären eller stanna längre i något av våra havsnära boenden." (läst 2026-12-01)
+      { name: 'Bryggvingens boenden', type: 'Boende', desc: 'Bryggvingen har havsnära boenden vid hamnen. Mer information och bokning via Bryggvingen.', websiteUrl: 'https://bryggvingen.se/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/ — "Lyrleden går mellan Lyresten och Lyr i Lyrösund i Bohuslän. Färjeledens längd är 200 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://bryggvingen.se/ — "Följ vägen rakt fram i cirka 2 km genom det vackra bohuslänska kulturlandskapet." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Lyresten', time: 'ca 3 min', desc: 'Trafikverkets avgiftsfria vägfärja Lyrleden går 200 meter mellan Lyresten och Lyr på tre minuter. Till Bryggvingen i hamnen är det sedan cirka 2 km på vägen rakt fram.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/lyrleden/' },
+    ],
+    harbors: [],
+    restaurants: [
+      // KÄLLA: https://bryggvingen.se/ — "FISK & SKALDJURS-RESTAURANG", "Med egenfångad fisk och skaldjur som hjärtat i vår verksamhet", "Hitta till oss Lyr-Äng 830, 474 96 Nösund" (läst 2026-12-01)
+      { name: 'Bryggvingen', type: 'Fisk- och skaldjursrestaurang', desc: 'Restaurang och fiskaffär vid hamnen med egenfångad fisk och skaldjur, Lyr-Äng 830. Öppettider och bordsbokning finns på Bryggvingens sida.', websiteUrl: 'https://bryggvingen.se/' },
+    ],
+    tips: [],
+    related: ['orust'],
+    tags: ['bohuslän', 'skaldjur', 'bilfärja'],
+    // KÄLLA: https://bryggvingen.se/om-oss/ — "Med fiskebåten LL 97 Zenith bedrivs ett kustnära yrkesfiske med fokus på framför allt havskräfta och bottenlevande fisk. Fångsten tas hem till Lyr" (läst 2026-12-01)
+    did_you_know: 'Från Lyr går fiskebåten LL 97 Zenith ut på kustnära yrkesfiske, framför allt efter havskräfta och bottenlevande fisk. Fångsten tas hem till Lyr.',
+    // KÄLLA: https://bryggvingen.se/ — "FISK & SKALDJURS-RESTAURANG", "havsnära boenden" (läst 2026-12-01)
+    amenities: { restaurant: true, accommodation: true },
+  },
+  // ─── FLATÖN, MALÖN OCH ÄNGÖN (ORUST) ─────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 6). En sida för tre öar enligt Max beslut: kommunen beskriver dem tillsammans och SCB räknar Flatön och Malön som en ö.
+  // Bara Orust kommun, Trafikverket, SCB, Lantmäteriet och Handelsman Flinks egen sida.
+  {
+    slug: 'flaton',
+    name: 'Flatön, Malön och Ängön',
+    region: 'bohuslan',
+    // KÄLLA: https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon — "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun." (läst 2026-12-01)
+    regionLabel: 'Bohuslän',
+    emoji: '⛴',
+    // KÄLLA: https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon — "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun. Öarna nås via färjeförbindelser från Orust och från Dragsmark." (läst 2026-12-01); https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän" (läst 2026-12-01)
+    tagline: 'Tre öar i västra Orust med vägfärjor från Orust och från Dragsmark, och Handelsman Flinks restaurang och handelsbod på Flatön.',
+    seoTitle: 'Flatön, Malön och Ängön på Orust: färjor och Flinks',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Flat%C3%B6n — Lantmäteriet Min karta: Flatön | Orust | Natur- och terrängnamn, E 295004 N 6459202 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.2262,
+    lng: 11.5089,
+    description: [
+      // KÄLLA: https://www.orust.se/nyheter/pagaende-detaljplaner/2026-06-04-omradesbestammelser-flaton-angon-och-malon — "Öarna Flatön, Ängön och Malön ligger i den västra delen av Orust kommun. Öarna nås via färjeförbindelser från Orust och från Dragsmark." (läst 2026-12-01)
+      // KÄLLA: https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/ — SCB, "Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö": "Flatön och Malön", 2020, "Befolkning, antal folkbokförda" 204 (läst 2026-12-01)
+      'Flatön, Malön och Ängön ligger i den västra delen av Orust kommun och nås med färjor från Orust och från Dragsmark. SCB räknar Flatön och Malön som en ö, med 204 folkbokförda i slutet av 2020.',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "Malöleden går mellan Malö och Fröjdendal i Bohuslän. Färjeledens längd är 230 meter och överfartstiden är tre minuter. Linfärjan drivs med eldrift genom kabel. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01); https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/ — "Ängöleden går mellan Fruvik och Ängön i Bohusläns skärgård. Färjeledens längd är 140 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      'Trafikverkets avgiftsfria linfärja Malöleden går 230 meter mellan Fröjdendal och Malön (Trafikverket skriver Malö) på tre minuter och drivs med el genom kabel. Ängöleden går 140 meter mellan Fruvik och Ängön på tre minuter och är också avgiftsfri.',
+      // KÄLLA: https://www.orust.se/bygga-bo-och-miljo/naturvard-och-biologisk-mangfald/naturomraden-och-naturreservat — "I Orust kommun finns sex Natura 2000-områden: Stigfjorden, Halsefjorden, Kollungeröds vatten, Härmanö, Strömmarna (utanför Malö och Flatö) samt Måseskär." (läst 2026-12-01)
+      'Strömmarna utanför Malö och Flatö är ett av Orust kommuns sex Natura 2000-områden.',
+      // KÄLLA: https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän, vid Malö strömmar", "Vid handelsboden, som funnits sedan 1912, hittar du också våra stugor vid havet, livemusik genom sommaren och vårt klassiska julbord i december." (läst 2026-12-01)
+      'På Flatön, vid Malö strömmar, ligger Handelsman Flinks restaurang och handelsbod. Handelsboden har funnits sedan 1912, och där finns också stugor vid havet och livemusik på sommaren.',
+    ],
+    facts: {
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "Färjeledens längd är 230 meter och överfartstiden är tre minuter." (läst 2026-12-01)
+      known_for: 'Två avgiftsfria vägfärjor, Malö strömmar, Handelsman Flink på Flatön',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "överfartstiden är tre minuter" (läst 2026-12-01)
+      travel_time: 'Vägfärja tre minuter från Fröjdendal',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [],
+    accommodation: [
+      // KÄLLA: https://www.flinksrestaurang.se/ — "Vid handelsboden, som funnits sedan 1912, hittar du också våra stugor vid havet" (läst 2026-12-01)
+      { name: 'Handelsman Flinks stugor', type: 'Stugor', desc: 'Stugor vid havet vid Handelsman Flinks handelsbod på Flatön. Bokning via Handelsman Flink.', websiteUrl: 'https://www.flinksrestaurang.se/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/ — "Malöleden går mellan Malö och Fröjdendal i Bohuslän. Färjeledens längd är 230 meter och överfartstiden är tre minuter. Linfärjan drivs med eldrift genom kabel. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Fröjdendal', time: 'ca 3 min', desc: 'Trafikverkets avgiftsfria linfärja Malöleden går 230 meter mellan Fröjdendal och Malön på tre minuter.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/maloleden/' },
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/ — "Ängöleden går mellan Fruvik och Ängön i Bohusläns skärgård. Färjeledens längd är 140 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Fruvik', time: 'ca 3 min', desc: 'Trafikverkets avgiftsfria vägfärja Ängöleden går 140 meter mellan Fruvik och Ängön på tre minuter.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/angoleden/' },
+    ],
+    harbors: [],
+    restaurants: [
+      // KÄLLA: https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod på Flatön i Bohuslän", "från smörrebröd och färska skaldjur till varma rätter med samma omsorg", "Flatön 417 474 91 Ellös, Bohuslän" (läst 2026-12-01)
+      { name: 'Handelsman Flink', type: 'Restaurang och handelsbod', desc: 'Restaurang och handelsbod på Flatön, Flatön 417, med allt från smörrebröd och färska skaldjur till varma rätter. Öppettider och bordsbokning finns på Handelsman Flinks sida.', websiteUrl: 'https://www.flinksrestaurang.se/' },
+    ],
+    tips: [],
+    related: ['orust', 'lyr'],
+    tags: ['bohuslän', 'bilfärja', 'skaldjur'],
+    // KÄLLA: https://www.flinksrestaurang.se/ — "Handelsman Flinks restaurang och handelsbod", "stugor vid havet" (läst 2026-12-01)
+    amenities: { restaurant: true, accommodation: true },
+  },
 ]
 
 // Export region-rad till regionsidan

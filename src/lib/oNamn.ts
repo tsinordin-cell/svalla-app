@@ -137,6 +137,14 @@ export const O_NAMN: Readonly<Record<string, string>> = {
   "tjaro": "Tjärö",
   "ockero": "Öckerö",
   "roro": "Rörö",
+  "bjorko-ockero": "Björkö",
+  "foto": "Fotö",
+  "kallo-knippla": "Källö-Knippla",
+  "hyppeln": "Hyppeln",
+  "kalvsund": "Kalvsund",
+  "stora-nassa": "Stora Nassa",
+  "vinon": "Vinön",
+  "arno": "Arnö",
   "holmon": "Holmön",
   "marstrand": "Marstrand",
   "smogen": "Smögen",
@@ -156,6 +164,10 @@ export const O_NAMN: Readonly<Record<string, string>> = {
   "kladesholmen": "Klädesholmen",
   "astol": "Åstol",
   "dyron": "Dyrön",
+  "malmon": "Malmön",
+  "vaderoarna": "Väderöarna",
+  "lyr": "Lyr",
+  "flaton": "Flatön, Malön och Ängön",
 }
 
 /** Önamnet för en slug, eller sluggen själv om ön är okänd. */
