@@ -215,6 +215,9 @@ const HANDPLOCKADE = {
   // 2026-12-01, omgång 4: Lyr (Orust) och Stora Nassa. Lyr: Bryggvingen vid hamnen på Lyr. Stora Nassa: Commons-kategorin Stora Nassa.
   lyr: 'Bryggvingen Lyr Äng Orust Sweden 01.jpg',
   'stora-nassa': 'Sommar på Stora Nassa.jpg',
+  // 2026-12-01, omgång 5: Vinön och Arnö. Vinön: färjan M/S Sedna mellan Hampetorp och Vinön (inga andra fria bilder av ön på Commons). Arnö: Utö hus på södra Arnö.
+  vinon: 'MS Sedna 02.JPG',
+  arno: 'Utö hus, juli 2018b.jpg',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',
