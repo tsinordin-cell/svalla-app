@@ -209,6 +209,9 @@ const HANDPLOCKADE = {
   'kallo-knippla': 'View, Källö-Knipplan, Sweden - panoramio.jpg',
   hyppeln: 'Hyppeln med belyst holme (PICT9719k).jpg',
   kalvsund: 'Björkö-widok na Kalvsund.jpg',
+  // 2026-12-01, omgång 3: Malmön (Sotenäs) och Väderöarna. Valda ur Commons-kategorin Malmön, Sotenäs och ur Väderöarna-bilderna; motivet står i bildbeskrivningen.
+  malmon: 'Malmön Häuser Hafen.JPG',
+  vaderoarna: 'Hamnen, Väderöarna, Bohuslän.jpg',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',
