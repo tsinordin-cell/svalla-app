@@ -65,6 +65,9 @@ export function ofaltMotOn(ofalt: string | null | undefined, island: { slug: str
   return namn.includes(f) ? 'samma' : 'annan'
 }
 
+/** Längre än så från nålen kan en plats inte ligga på samma ö; Gotland, den största, är cirka 18 mil lång. */
+export const SAMMA_NAMN_MAX_KM = 150
+
 /** Platslistans radie: platsRadieKm om ön har en, annars GPS-radien, annars 3 km. */
 export function platsRadie(coord?: { radiusKm?: number; platsRadieKm?: number }): number {
   return coord?.platsRadieKm ?? coord?.radiusKm ?? 3
@@ -161,7 +164,10 @@ export function platserForO(
     const km = lat != null && lng != null && p.latitude != null && p.longitude != null
       ? haversineKm(lat, lng, p.latitude, p.longitude)
       : null
-    const onIsland = arPaOn(ofaltMotOn(p.island, island), km, radius)
+    // Samma önamn kan finnas på två håll (Björkö vid Birka i Mälaren och Björkö i Öckerö, cirka 390 km isär, 2026-12-01).
+    // Ett ö-fält med rätt namn räknas därför inte när platsen ligger längre bort än någon svensk ö är stor.
+    const ofalt = ofaltMotOn(p.island, island)
+    const onIsland = arPaOn(ofalt === 'samma' && km != null && km > SAMMA_NAMN_MAX_KM ? 'annan' : ofalt, km, radius)
     if (!onIsland && !(km != null && km <= reach)) continue
     if (urval && !urval({ name: p.name, type: p.type })) continue
     places.push({ slug: p.slug, name: p.name, type: p.type, description: p.description ?? null, km, onIsland })
