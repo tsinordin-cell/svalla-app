@@ -1,4 +1,5 @@
 import { serializeForScript } from '@/lib/serializeForScript'
+import { aktuelltAr, medAktuelltAr } from '@/lib/aktuelltAr'
 import type { Metadata } from 'next'
 import SidHuvud from '@/components/SidHuvud'
 import { regionForIsland } from '@/lib/region-lank'
@@ -86,7 +87,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  const beskrAmnen = [...amnen, ...(harBadData ? ['badplatser'] : []), 'hur du tar dig dit']
  return {
  // Faktagranskningen 2026-11-02 (mall-0002): "restauranger" stämde inte för Husarö (kafé i lanthandeln).
- title: island.seoTitle ? `${island.seoTitle}` : `${island.name} 2026: ${amnen.length > 1 ? `${amnen.slice(0, -1).join(', ')} & ${amnen[amnen.length - 1]}` : amnen[0]}`,
+ // Året följer kalendern (Max 2026-12-01): titeln anger säsongen, inte ett datum. Se src/lib/aktuelltAr.ts.
+ title: island.seoTitle ? medAktuelltAr(island.seoTitle) : `${island.name} ${aktuelltAr()}: ${amnen.length > 1 ? `${amnen.slice(0, -1).join(', ')} & ${amnen[amnen.length - 1]}` : amnen[0]}`,
  description: metaBeskrivning(island.seoDescription ?? `Guide till ${island.name}: ${beskrAmnen.slice(0, -1).join(', ')} och ${beskrAmnen[beskrAmnen.length - 1]}. ${island.tagline}`),
  keywords: [
   `${island.name.toLowerCase()} guide`,
