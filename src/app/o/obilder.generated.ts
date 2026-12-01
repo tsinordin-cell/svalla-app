@@ -1322,8 +1322,48 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rk%C3%B6_hamn_ca_2021.jpg"
+  },
+  "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Fot%C3%B6_sedd_fr%C3%A5n_H%C3%B6n%C3%B6_Kl%C3%A5va.jpg/1280px-Fot%C3%B6_sedd_fr%C3%A5n_H%C3%B6n%C3%B6_Kl%C3%A5va.jpg",
+    "bredd": 1200,
+    "hojd": 801,
+    "ar": 2017,
+    "fotograf": "Mattias Blomgren",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Fot%C3%B6_sedd_fr%C3%A5n_H%C3%B6n%C3%B6_Kl%C3%A5va.jpg"
+  },
+  "kallo-knippla": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/View%2C_K%C3%A4ll%C3%B6-Knipplan%2C_Sweden_-_panoramio.jpg/1280px-View%2C_K%C3%A4ll%C3%B6-Knipplan%2C_Sweden_-_panoramio.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2007,
+    "fotograf": "Helle Krog",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:View,_K%C3%A4ll%C3%B6-Knipplan,_Sweden_-_panoramio.jpg"
+  },
+  "hyppeln": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hyppeln_med_belyst_holme_%28PICT9719k%29.jpg/1280px-Hyppeln_med_belyst_holme_%28PICT9719k%29.jpg",
+    "bredd": 1200,
+    "hojd": 858,
+    "ar": 2017,
+    "fotograf": "Per A.J. Andersson",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Hyppeln_med_belyst_holme_(PICT9719k).jpg"
+  },
+  "kalvsund": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bj%C3%B6rk%C3%B6-widok_na_Kalvsund.jpg/1280px-Bj%C3%B6rk%C3%B6-widok_na_Kalvsund.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2006,
+    "fotograf": "Marrian Mariusz Daraż",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rk%C3%B6-widok_na_Kalvsund.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 130
+export const OAR_MED_BILD = 134
