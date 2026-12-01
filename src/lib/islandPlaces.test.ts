@@ -38,6 +38,8 @@ describe('ofaltMotOn', () => {
     expect(ofaltMotOn('Södermöja', { slug: 'moja', name: 'Möja' })).toBe('samma')
     expect(ofaltMotOn('Björkö', { slug: 'birka', name: 'Birka' })).toBe('samma')
     expect(ofaltMotOn('Nämndö', { slug: 'namdo', name: 'Nämdö' })).toBe('samma')
+    expect(ofaltMotOn('Storö, Väderöarna', { slug: 'vaderoarna', name: 'Väderöarna' })).toBe('samma')
+    expect(ofaltMotOn('Storö', { slug: 'vaderoarna', name: 'Väderöarna' })).toBe('annan')
     // Inget närmande mellan olika öar: Blidö är inte Lidö.
     expect(ofaltMotOn('Blidö', { slug: 'lido', name: 'Lidö' })).toBe('annan')
   })

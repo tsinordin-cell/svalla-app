@@ -48,6 +48,9 @@ const OFALT_SOM_GALLER_ON: Record<string, string[]> = {
   // Stavfel i platsdatabasen (två platser 0,3 km från Nämdös nål). Lantmäteriet har ingen ö "Nämndö", bara Nämndögatan i Helsingborg.
   // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=N%C3%A4mnd%C3%B6 — "Nämndögatan 3", "Helsingborg | Rydebäck" (läst 2026-11-10). Raden tas bort när ö-fältet är rättat i databasen.
   namdo: ['Nämndö'],
+  // Platsdatabasen skriver ö-fältet "Storö, Väderöarna" för värdshuset och gästhamnen. Storö är en av Väderöarnas huvudöar.
+  // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Huvudöarna är Storö i nordväst, Väderöbod längst åt sydväst och Hamnerö i sydost." (läst 2026-12-01)
+  vaderoarna: ['Storö, Väderöarna'],
 }
 
 function utanDiakrit(s: string): string {
