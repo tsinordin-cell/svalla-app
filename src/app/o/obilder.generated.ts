@@ -1312,8 +1312,18 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Sturk%C3%B6_kyrka_Exteri%C3%B6r_005.jpg"
+  },
+  "bjorko-ockero": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Bj%C3%B6rk%C3%B6_hamn_ca_2021.jpg/1280px-Bj%C3%B6rk%C3%B6_hamn_ca_2021.jpg",
+    "bredd": 1200,
+    "hojd": 431,
+    "ar": 2021,
+    "fotograf": "Andersreilund",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rk%C3%B6_hamn_ca_2021.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 129
+export const OAR_MED_BILD = 130

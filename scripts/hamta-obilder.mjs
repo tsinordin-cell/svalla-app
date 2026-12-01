@@ -202,6 +202,8 @@ const HANDPLOCKADE = {
   'aspo-blekinge': 'Gäraviken, Aspö, Karlskrona.jpg',
   asperon: 'Asperö July 2025 01.jpg',
   bjorko: 'Björkö (powi) 3.jpg',
+  // 2026-12-01: Björkö i Öckerö kommun (slug bjorko-ockero). Kategorin Bohus-Björkö, hamnen sedd över vattnet.
+  'bjorko-ockero': 'Björkö hamn ca 2021.jpg',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',

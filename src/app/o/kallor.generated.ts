@@ -11516,6 +11516,148 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     }
   ],
+  "bjorko-ockero": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Bj%C3%B6rk%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Björkö | Öckerö | Natur- och terrängnamn, E 302600 N 6404564 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade",
+      "org": "ockero.se",
+      "vad": "Stigen på norra Björkö slingrar sig fram genom varierande natur., I söder passerar du näckrosdammarna. Här lever den ovanliga större vattensalamandern., en gammal skjutbana som idag bjuder på omväxlande natur med havsstrandängar, orkidéerna Jungfru Marie nycklar och nattviol, Ryds skog är den största sammanhängande skogen i kommunen.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/kommunfakta",
+      "org": "ockero.se",
+      "vad": "Kommunens högsta punkt ligger på Röseberget på norra Björkö och är ca 50 meter över havet.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/kommun-och-politik/statistik",
+      "org": "ockero.se",
+      "vad": "Folkmängd per 2025-12-31, Björkö 1544 1554 1545 1542 1543 1517 1497 1515 1593 1586, Hönö ... 5550, Öckerö ... 3559",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/klarviks-badplats",
+      "org": "ockero.se",
+      "vad": "Badplatsen ligger på öns västsida, ut mot farleden mellan Hälsö och Björkö. Det finns torrtoaletter, flytbryggor och liten sandstrand. Ingen parkering i närheten av badplatsen. För parkering hänvisas till Björköskolans och Björköskolans idrottshalls parkering., Hundförbud från 1 maj till 30 september",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik",
+      "org": "ockero.se",
+      "vad": "Kommunens färjerederi kör kollektivtrafik för Västtrafik på Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö., Västtrafiks biljetter gäller ombord på personfärjan.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/bjorkoleden/",
+      "org": "Trafikverket",
+      "vad": "Björköleden går mellan Lilla Varholmen och Björkö i Bohusläns yttre skärgård. Färjeledens längd är 900 meter och överfartstiden är cirka sex minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://barlindbeer.se/",
+      "org": "barlindbeer.se",
+      "vad": "Bryggeri och Taproom!, boka bryggerivisning/ölprovning, Besöksadress Strandsjövägen 9 475 37 Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.bjorko-pizzeria.se/",
+      "org": "bjorko-pizzeria.se",
+      "vad": "Välkommen till Björkö Pizzeria, Skarviksvägen 10 | Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkohamn.se/",
+      "org": "bjorkohamn.se",
+      "vad": "Björkö Hamn är en genuin och levande Fiske- och båthamn på Bohus Björkös västsida. Gästhamnen ligger skyddad i den NV delen av ytterhamnen.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkohamn.se/gasthamnen/",
+      "org": "bjorkohamn.se",
+      "vad": "I vår servicebyggnad finns toaletter, duschar och en tvättinrättning, En av toaletterna är anpassad för rullstolsburna besökare., en kran som lyfter båtar som väger max 6,5 ton, en mastkran som lyfter max 400 kg samt ramp för jollar och småbåtar, Vår sugtömningsanläggning, Bokningsbara platser i gästhamnen bokas på Dockspot",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkokajak.se/",
+      "org": "bjorkokajak.se",
+      "vad": "Paddla kajak i Göteborgs underbara skärgård, Vi erbjuder traditionell kajakuthyrning och paketlösningar som är anpassade för både företag samt privatpersoner.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkokajak.se/bjorko/",
+      "org": "bjorkokajak.se",
+      "vad": "man tar sig enkelt ut till oss med en 5 minuters bilfärja",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://bjorkosealodge.com/",
+      "org": "bjorkosealodge.com",
+      "vad": "På vår SeaLodge bor du i rum med kök, bara några meter från kajkanten. Vi har totalt 16 bäddplatser fördelade på fyra rum, varav ett rum har ett eget litet mini-SPA med bastu och bubbelbadkar med utsikt över innerhamnen. Det finns även en fin takterrass, Strandsjövägen 5",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.bjorkoskeppshandel.se/",
+      "org": "bjorkoskeppshandel.se",
+      "vad": "Hos oss på Björkö Skeppshandel hittar du det mesta till båt- och fritidsliv., Vi är belägen i Björkö hamn, Här finns gasol, olja, båttillbehör, bilvårdsartiklar men också kläder, presentartiklar, glass och dricka., Vi har också en snabbladdare 180kW där du kan ladda båt eller bil.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.feskeboa.se/",
+      "org": "feskeboa.se",
+      "vad": "Fiskhandel Björkö, Vi har alltid ett brett urval av fisk & skaldjur, oftast från lokala båtar., Visste ni att feskeboa röker sin lax själva?, Fika / Lunch / Takeaway",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.feskeboa.se/kontakt.html",
+      "org": "feskeboa.se",
+      "vad": "Strandsjövägen 9, 475 37, Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://hamnhusetbjorko.se/",
+      "org": "hamnhusetbjorko.se",
+      "vad": "Välkommen till Hamnhuset på Bohus-Björkö, ett modernt semesterboende i hjärtat av hamnen., två moderna och fullt utrustade studios som passar perfekt för upp till 4 personer i varje, I bottenvåningen har vi nu inrett en målarateljé och Galleri., Strandsjövägen 24",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://seasidebjorko.se/",
+      "org": "seasidebjorko.se",
+      "vad": "med unikt läge längst ut i hamnen på Björkö, vår restaurang med uteservering, Skarviksvägen 3 - 475 37 Bohus-Björkö",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014520600000/",
+      "org": "Västtrafik",
+      "vad": "Tidtabell linje X6, Landvetter - Göteborg - Lilla Varholmen, Gäller 2026-12-13 till 2027-12-11",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
   "holmon": [
     {
       "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html",
@@ -14707,4 +14849,4 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 144
+export const OAR_MED_KALLOR = 145

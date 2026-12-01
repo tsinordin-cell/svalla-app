@@ -12887,6 +12887,112 @@ export const ISLANDS: Island[] = [
       { name: 'Gula skärens badplats', desc: 'Badplats på Rörös östsida med flytbrygga och torrtoalett. Hundförbud 1 maj till 30 september.', type: 'brygga' },
     ] } },
   },
+  // ─── BJÖRKÖ (ÖCKERÖ) ─────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01. Slugen bjorko leder till Birka (GAMLA_SLUGS), därför bjorko-ockero.
+  // Påståendelista med alla citat: Drive, 04_Rapporter/Nya sidor/Björkö. Bara myndighet, kommun, operatör och verksamheternas egna sidor.
+  {
+    slug: 'bjorko-ockero',
+    name: 'Björkö',
+    region: 'goteborg',
+    // KÄLLA: https://seasidebjorko.se/ — "Björkö, eller Bohus-Björkö, ligger i Göteborgs norra skärgård" (läst 2026-12-01)
+    regionLabel: 'Göteborgs norra skärgård',
+    emoji: '⚓',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bjorkoleden/ — "Björköleden går mellan Lilla Varholmen och Björkö", "Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+    // KÄLLA: https://bjorkohamn.se/ — "Björkö Hamn är en genuin och levande Fiske- och båthamn på Bohus Björkös västsida." (läst 2026-12-01)
+    // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade — "Stigen på norra Björkö slingrar sig fram genom varierande natur." (läst 2026-12-01)
+    tagline: 'Ö i Öckerö kommun med avgiftsfri vägfärja från Lilla Varholmen, fiskehamn och båthamn på västsidan och naturområde på norra ön.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Bj%C3%B6rk%C3%B6 — Lantmäteriet Min karta: Björkö | Öckerö | Natur- och terrängnamn, E 302600 N 6404564 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 57.7397,
+    lng: 11.6836,
+    seoTitle: 'Björkö i Öckerö kommun: färja, hamn och naturområde',
+    description: [
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/kommunfakta — "Öckerö kommun ligger i Göteborgs skärgård" (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Björkö 1544 1554 1545 1542 1543 1517 1497 1515 1593 1586", "Hönö ... 5550", "Öckerö ... 3559" (läst 2026-12-01)
+      // KÄLLA: https://seasidebjorko.se/ — "Björkö, eller Bohus-Björkö, ligger i Göteborgs norra skärgård" (läst 2026-12-01)
+      'Björkö ligger i Öckerö kommun i Göteborgs skärgård och kallas också Bohus-Björkö. Ön hade 1 586 invånare vid slutet av 2025, och bara Hönö och Öckerö har fler invånare i kommunen.',
+      // KÄLLA: https://bjorkohamn.se/ — "Björkö Hamn är en genuin och levande Fiske- och båthamn på Bohus Björkös västsida. Gästhamnen ligger skyddad i den NV delen av ytterhamnen." (läst 2026-12-01)
+      'Björkö hamn är en fiskehamn och båthamn på öns västsida, med gästhamnen skyddad i den nordvästra delen av ytterhamnen.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade — "Stigen på norra Björkö slingrar sig fram genom varierande natur.", "I söder passerar du näckrosdammarna. Här lever den ovanliga större vattensalamandern.", "en gammal skjutbana som idag bjuder på omväxlande natur med havsstrandängar", "orkidéerna Jungfru Marie nycklar och nattviol", "Ryds skog är den största sammanhängande skogen i kommunen." (läst 2026-12-01)
+      'På norra Björkö finns Björkö naturområde. Stigen går förbi näckrosdammar där den ovanliga större vattensalamandern lever och vidare till en gammal skjutbana med havsstrandängar och orkidéerna Jungfru Marie nycklar och nattviol. I området finns också Svarte mosse och Ryds skog, kommunens största sammanhängande skog.',
+    ],
+    facts: {
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/statistik — "Folkmängd per 2025-12-31", "Björkö 1544 1554 1545 1542 1543 1517 1497 1515 1593 1586" (läst 2026-12-01)
+      population: '1 586 (2025)',
+      // KÄLLA: https://bjorkohamn.se/ — "Fiske- och båthamn på Bohus Björkös västsida" (läst 2026-12-01); https://www.trafikverket.se/resa-och-trafik/farjetrafik/bjorkoleden/ — "Björköleden går mellan Lilla Varholmen och Björkö" (läst 2026-12-01)
+      known_for: 'Fiskehamn och båthamn, naturområdet på norra ön, vägfärja från Lilla Varholmen',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bjorkoleden/ — "Färjeledens längd är 900 meter och överfartstiden är cirka sex minuter." (läst 2026-12-01)
+      travel_time: 'Vägfärja cirka 6 minuter från Lilla Varholmen',
+    },
+    facts_provenance: { travel_time: 'matt' },
+    activities: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade — "Björkö motionsspår är grusbelagt och terrängen är kuperad.", "För den som vill utforska området ytterligare finns också en mängd mindre stigar.", "Det finns två infarter till spåret, dels via Kaveldunsvägen och dels via Västergårdsvägen." (läst 2026-12-01)
+      { icon: '🥾', name: 'Björkö naturområde', desc: 'Stig och grusat, kuperat motionsspår på norra ön, och många mindre stigar för den som vill utforska mer. Spåret har två infarter, från Kaveldunsvägen och från Västergårdsvägen.' },
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade — "Utsiktspunkten Rösebergen, kommunens högsta punkt ca 50 meter över havet" (läst 2026-12-01); https://www.ockero.se/kommun-och-politik/kommunfakta — "Kommunens högsta punkt ligger på Röseberget på norra Björkö och är ca 50 meter över havet." (läst 2026-12-01)
+      { icon: '⛰️', name: 'Utsikt från Rösebergen', desc: 'Utsiktspunkten Rösebergen är Öckerö kommuns högsta punkt, cirka 50 meter över havet, med utsikt över skärgården.' },
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/klarviks-badplats — "Badplatsen ligger på öns västsida, ut mot farleden mellan Hälsö och Björkö. Det finns torrtoaletter, flytbryggor och liten sandstrand." (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade — "Norr om skjutbanan finns en strandäng där du kan bada." (läst 2026-12-01)
+      { icon: '🏊', name: 'Bad', desc: 'Klarviks badplats på västsidan, mot farleden mellan Hälsö och Björkö, har liten sandstrand, flytbryggor och torrtoaletter. Norr om den gamla skjutbanan i naturområdet finns också en strandäng där du kan bada.' },
+      // KÄLLA: https://bjorkokajak.se/ — "Paddla kajak i Göteborgs underbara skärgård", "Vi erbjuder traditionell kajakuthyrning och paketlösningar som är anpassade för både företag samt privatpersoner." (läst 2026-12-01); https://bjorkokajak.se/bjorko/ — "man tar sig enkelt ut till oss med en 5 minuters bilfärja" (läst 2026-12-01)
+      { icon: '🛶', name: 'Kajak', desc: 'Björkö Kajak & Äventyr hyr ut kajaker och har paket för både privatpersoner och företag.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://bjorkosealodge.com/ — "På vår SeaLodge bor du i rum med kök, bara några meter från kajkanten. Vi har totalt 16 bäddplatser fördelade på fyra rum, varav ett rum har ett eget litet mini-SPA med bastu och bubbelbadkar med utsikt över innerhamnen. Det finns även en fin takterrass", "Strandsjövägen 5" (läst 2026-12-01)
+      { name: 'Björkö SeaLodge', type: 'Rum', desc: 'Fyra rum med kök, sammanlagt 16 bäddar, några meter från kajkanten. Ett rum har bastu och bubbelbadkar med utsikt över innerhamnen, och huset har takterrass. Strandsjövägen 5.', websiteUrl: 'https://bjorkosealodge.com/' },
+      // KÄLLA: https://hamnhusetbjorko.se/ — "Välkommen till Hamnhuset på Bohus-Björkö, ett modernt semesterboende i hjärtat av hamnen.", "två moderna och fullt utrustade studios som passar perfekt för upp till 4 personer i varje", "I bottenvåningen har vi nu inrett en målarateljé och Galleri.", "Strandsjövägen 24" (läst 2026-12-01)
+      { name: 'Hamnhuset Björkö', type: 'Lägenhet', desc: 'Två fullt utrustade studios i hamnen för upp till fyra personer vardera. I bottenvåningen finns en målarateljé och ett galleri. Strandsjövägen 24.', websiteUrl: 'https://hamnhusetbjorko.se/' },
+      // KÄLLA: https://bjorkohamn.se/ — "Ställplatser för husbilar", "Som gäst i båt och husbil betalar ni som vanligt i biljettautomaten." (läst 2026-12-01)
+      { name: 'Björkö hamns ställplatser', type: 'Ställplats', desc: 'Björkö hamn har ställplatser för husbilar. Betalning sker i hamnens biljettautomat.', websiteUrl: 'https://bjorkohamn.se/stallplatser-husbilar/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/bjorkoleden/ — "Björköleden går mellan Lilla Varholmen och Björkö i Bohusläns yttre skärgård. Färjeledens längd är 900 meter och överfartstiden är cirka sex minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Hönöleden går mellan Lilla Varholmen och Hönö/Öckerö", "Parkeringsplatser finns även vid färjelägena Burö på Hälsö samt Grönevik på Björkö." (läst 2026-12-01)
+      { method: 'Bil och vägfärja', from: 'Lilla Varholmen', time: 'ca 6 min', desc: 'Trafikverkets avgiftsfria vägfärja Björköleden går 900 meter från Lilla Varholmen till Björkö. Ta Björköleden, inte Hönöleden, som också går från Lilla Varholmen. Färjeläget på Björkö heter Grönevik och där finns parkering.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/bjorkoleden/' },
+      // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014520600000/ — "Tidtabell linje X6", "Landvetter - Göteborg - Lilla Varholmen", "Gäller 2026-12-13 till 2027-12-11" (läst 2026-12-01)
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "På Björkö blir det linje 3 som kör." (läst 2026-12-01)
+      { method: 'Buss och vägfärja', from: 'Göteborg', desc: 'Västtrafiks buss X6 går Landvetter, Göteborg, Lilla Varholmen enligt tidtabellen som gäller 13 december 2026 till 11 december 2027. Därifrån tar du Björköleden över, och på Björkö kör lokalbussen linje 3.', icon: '🚌', url: 'https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014520600000/' },
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Kommunens färjerederi kör kollektivtrafik för Västtrafik på Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö.", "Västtrafiks biljetter gäller ombord på personfärjan." (läst 2026-12-01)
+      { method: 'Personfärja linje 296', from: 'Öckerö', desc: 'Kommunens personfärja linje 296 går mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö. Västtrafiks biljetter gäller ombord.', icon: '⛴', url: 'https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik' },
+    ],
+    harbors: [
+      // KÄLLA: https://bjorkohamn.se/gasthamnen/ — "I vår servicebyggnad finns toaletter, duschar och en tvättinrättning", "En av toaletterna är anpassad för rullstolsburna besökare.", "en kran som lyfter båtar som väger max 6,5 ton, en mastkran som lyfter max 400 kg samt ramp för jollar och småbåtar", "Vår sugtömningsanläggning", "Bokningsbara platser i gästhamnen bokas på Dockspot" (läst 2026-12-01)
+      // KÄLLA: https://www.bjorkoskeppshandel.se/ — "Vi är belägen i Björkö hamn", "Vi har bensin (95 och 98 okt) och diesel (utan RME) i pumpar som är lika lättillgängliga från vattnet som från land." (läst 2026-12-01)
+      { name: 'Björkö gästhamn', desc: 'Gästhamn i nordvästra delen av ytterhamnen. Servicebyggnad med toaletter, duschar och tvättstuga; en toalett är anpassad för rullstol. Båtkran, mastkran, ramp för jollar och småbåtar och sugtömning. Bokningsbara platser bokas via Dockspot. Björkö Skeppshandel i hamnen har bensin och diesel i pumpar som nås från vattnet.', fuel: true, service: ['Toaletter', 'Dusch', 'Tvätt', 'Båtkran', 'Sugtömning', 'Drivmedel'] },
+    ],
+    restaurants: [
+      // KÄLLA: https://seasidebjorko.se/ — "med unikt läge längst ut i hamnen på Björkö", "vår restaurang med uteservering", "Skarviksvägen 3 - 475 37 Bohus-Björkö" (läst 2026-12-01)
+      { name: 'Restaurang Seaside', type: 'Restaurang', desc: 'Restaurang med uteservering längst ut i hamnen, Skarviksvägen 3. Öppettider finns på restaurangens sida.', websiteUrl: 'https://seasidebjorko.se/' },
+      // KÄLLA: https://www.feskeboa.se/ — "Fiskhandel Björkö", "Vi har alltid ett brett urval av fisk & skaldjur, oftast från lokala båtar.", "Visste ni att feskeboa röker sin lax själva?", "Fika / Lunch / Takeaway" (läst 2026-12-01); https://www.feskeboa.se/kontakt.html — "Strandsjövägen 9, 475 37, Bohus-Björkö" (läst 2026-12-01)
+      { name: 'Feskeboa på Björkö', type: 'Fiskaffär och café', desc: 'Fiskaffär med fisk och skaldjur, oftast från lokala båtar, och lax som de röker själva. Här finns också fika, lunch och mat att ta med. Strandsjövägen 9.', websiteUrl: 'https://www.feskeboa.se/' },
+      // KÄLLA: https://www.bjorko-pizzeria.se/ — "Välkommen till Björkö Pizzeria", "Skarviksvägen 10 | Bohus-Björkö" (läst 2026-12-01)
+      { name: 'Björkö Pizzeria', type: 'Pizzeria', desc: 'Pizzeria på Skarviksvägen 10. Öppettider och meny finns på pizzerians sida.', websiteUrl: 'https://www.bjorko-pizzeria.se/' },
+      // KÄLLA: https://barlindbeer.se/ — "Bryggeri och Taproom!", "boka bryggerivisning/ölprovning", "Besöksadress Strandsjövägen 9 475 37 Bohus-Björkö" (läst 2026-12-01)
+      { name: 'BarlindBeer', type: 'Bryggeri', desc: 'Bryggeri med taproom på Strandsjövägen 9. Bryggerivisning och ölprovning går att boka. Taproomets öppetdagar står på bryggeriets sida.', websiteUrl: 'https://barlindbeer.se/' },
+      // KÄLLA: https://www.bjorkoskeppshandel.se/ — "Hos oss på Björkö Skeppshandel hittar du det mesta till båt- och fritidsliv.", "Vi är belägen i Björkö hamn", "Här finns gasol, olja, båttillbehör, bilvårdsartiklar men också kläder, presentartiklar, glass och dricka.", "Vi har också en snabbladdare 180kW där du kan ladda båt eller bil." (läst 2026-12-01)
+      { name: 'Björkö Skeppshandel', type: 'Handel', desc: 'Butik i Björkö hamn med båttillbehör, gasol, kläder, glass och dricka. Bensin och diesel i pumpar som nås både från vattnet och från land, och en snabbladdare där du kan ladda båt eller bil.', websiteUrl: 'https://www.bjorkoskeppshandel.se/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/klarviks-badplats — "Ingen parkering i närheten av badplatsen. För parkering hänvisas till Björköskolans och Björköskolans idrottshalls parkering.", "Hundförbud från 1 maj till 30 september" (läst 2026-12-01)
+      'Klarviks badplats har ingen parkering i närheten. Parkera vid Björköskolan eller Björköskolans idrottshall. Hundförbud gäller på badplatsen 1 maj till 30 september.',
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Hönöleden går mellan Lilla Varholmen och Hönö/Öckerö", "Björköleden går mellan Lilla Varholmen och Björkö" (läst 2026-12-01)
+      'Från Lilla Varholmen går två vägfärjor. Björköleden går till Björkö och Hönöleden till Hönö och Öckerö.',
+      // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade — "Björkö motionsspår är inte lättillgängligt för personer som har svårt att ta sig fram i ojämn mark som till exempel rullstolsburna och barnvagnar." (läst 2026-12-01)
+      'Motionsspåret i naturområdet är inte lättillgängligt med rullstol eller barnvagn.',
+    ],
+    related: ['hono', 'ockero'],
+    tags: ['göteborg', 'fiskehamn', 'natur', 'vandring', 'bad', 'dagsutflykt'],
+    // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/bjorko-naturomrade — "I söder passerar du näckrosdammarna. Här lever den ovanliga större vattensalamandern." (läst 2026-12-01)
+    did_you_know: 'I näckrosdammarna på norra Björkö lever den större vattensalamandern, som kommunen kallar ovanlig.',
+    // KÄLLA: https://seasidebjorko.se/ — "vår restaurang med uteservering" (läst 2026-12-01); https://www.bjorkoskeppshandel.se/ — "Björkö Skeppshandel" (läst 2026-12-01); https://bjorkosealodge.com/ — "16 bäddplatser" (läst 2026-12-01); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/klarviks-badplats — "liten sandstrand" (läst 2026-12-01)
+    amenities: { restaurant: true, shop: true, accommodation: true, beach: true },
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/klarviks-badplats — "Badplatsen ligger på öns västsida, ut mot farleden mellan Hälsö och Björkö. Det finns torrtoaletter, flytbryggor och liten sandstrand. Ingen parkering i närheten av badplatsen. För parkering hänvisas till Björköskolans och Björköskolans idrottshalls parkering.", "Hundförbud från 1 maj till 30 september" (läst 2026-12-01)
+          { name: 'Klarviks badplats', type: 'sandstrand', desc: 'Badplats på Björkös västsida, mot farleden mellan Hälsö och Björkö, med liten sandstrand, flytbryggor och torrtoaletter.', directions: 'Ingen parkering i närheten. Parkera vid Björköskolan eller Björköskolans idrottshall.', insider_tip: 'Hundförbud 1 maj till 30 september.' },
+        ],
+      },
+    },
+  },
   // ─── HOLMÖN ──────────────────────────────────────────────────────────────
   {
     slug: 'holmon',
