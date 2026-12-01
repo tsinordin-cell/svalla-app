@@ -218,6 +218,8 @@ const HANDPLOCKADE = {
   // 2026-12-01, omgång 5: Vinön och Arnö. Vinön: färjan M/S Sedna mellan Hampetorp och Vinön (inga andra fria bilder av ön på Commons). Arnö: Utö hus på södra Arnö.
   vinon: 'MS Sedna 02.JPG',
   arno: 'Utö hus, juli 2018b.jpg',
+  // 2026-12-01, omgång 6: Flatön, Malön och Ängön (en sida). Ängön och färjeläget sett från Fruvik.
+  flaton: 'Uddevalla Ängöleden Ängön and ferry Malin seen from Fruvik 01.jpg',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',
