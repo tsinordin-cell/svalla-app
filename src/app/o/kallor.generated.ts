@@ -15098,8 +15098,82 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "last": "2026-09-27",
       "myndighet": false
     }
+  ],
+  "malmon": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Malm%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Malmön | Sotenäs | Tätort, E 285423 N 6473665 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser-hundbad/malmon",
+      "org": "sotenas.se",
+      "vad": "Kattesand och Pärlane, Sandstrand och klippor med bryggor, badstegar, trampolin och torrtoaletter. Platsen har också en parkering., Badhuset, Bryggor och badstegar. Handikappramp, toaletter och handikapptoalett",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar",
+      "org": "sotenas.se",
+      "vad": "Vi har sju fina gästhamnar i Sotenäs som alla drivs i egen regi, Du hittar våra gästhamnar i Bovallstrand, Hasselösund, Hunnebostrand, Kungshamn, Malmön, Smögen och Väjern.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sotenas.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/batar-och-hamnar/gasthamnar/malmons-gasthamn",
+      "org": "sotenas.se",
+      "vad": "Gästhamnen ligger i viken mellan Malmön och Kalven., Antal platser: ca 50, Vattendjup: 2–4 m, Bokning sker via Dockspot.se, Hamnservice: WC, färskvatten, el, wifi, sopor och dusch finns i badhuset som ligger ca 250 m från hamnen.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/bohus-malmonleden/",
+      "org": "Trafikverket",
+      "vad": "Bohus-Malmönleden går mellan Malmön och Roparöbacken i sundet vid Bohus-Malmön i Norra Bohuslän. Färjeledens längd är 800 meter och överfartstiden är sex minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://malmonsmarina.se/marinan-2/",
+      "org": "malmonsmarina.se",
+      "vad": "På Bohus-Malmöns Marina finns gott om gästplatser och djuphamn för både motorbåtar och större yachter, Boka via Dockspot, ring hamnkontoret eller lägg till direkt i marinan.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://malmonsmarina.se/",
+      "org": "malmonsmarina.se",
+      "vad": "Våra restauranger, THE BLUE CRAB, Skaldjur och Champagne, DIVERS INN Pizza, Tacos, Drinkar",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://svea1904.se/",
+      "org": "svea1904.se",
+      "vad": "VÄLKOMNA TILL THE BLUE CRAB & THE DIVERS INN PÅ BOHUS-MALMÖN!, Adress: Strandvägen 40, 456 55 Bohus-Malmön",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "vaderoarna": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Väderöarnas naturreservat är, tillsammans med Kosterhavets nationalpark, ett av Sveriges mest värdefulla havsområden., Bildat: 2011, Areal: cirka 18 300 hektar, Kommun: Tanum, Väderöarna består av två grupper med totalt 365 öar och skär. Huvudöarna är Storö i nordväst, Väderöbod längst åt sydväst och Hamnerö i sydost.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=V%C3%A4der%C3%B6arna",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Väderöarna | Tanum | Natur- och terrängnamn, E 270470 N 6497145 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
   ]
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 149
+export const OAR_MED_KALLOR = 151

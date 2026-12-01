@@ -1362,8 +1362,28 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 3.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rk%C3%B6-widok_na_Kalvsund.jpg"
+  },
+  "malmon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Malm%C3%B6n_H%C3%A4user_Hafen.JPG/1280px-Malm%C3%B6n_H%C3%A4user_Hafen.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2016,
+    "fotograf": "Benreis",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Malm%C3%B6n_H%C3%A4user_Hafen.JPG"
+  },
+  "vaderoarna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hamnen%2C_V%C3%A4der%C3%B6arna%2C_Bohusl%C3%A4n.jpg/1280px-Hamnen%2C_V%C3%A4der%C3%B6arna%2C_Bohusl%C3%A4n.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2015,
+    "fotograf": "Peterkz",
+    "licens": "CC BY 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Hamnen,_V%C3%A4der%C3%B6arna,_Bohusl%C3%A4n.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 134
+export const OAR_MED_BILD = 136
