@@ -68,6 +68,25 @@ export function ofaltMotOn(ofalt: string | null | undefined, island: { slug: str
   return namn.includes(f) ? 'samma' : 'annan'
 }
 
+/**
+ * Ö-fält som gäller en sida med flera öar, men bara nära nålen, eftersom samma önamn finns på flera håll.
+ * Flatön, Malön och Ängön är en sida (Max beslut 2026-12-01). Lantmäteriets punkter för Malön (E 292989 N 6456475)
+ * och Ängön (E 297101 N 6459988) ligger 3,4 och 2,2 km från nålen på Flatön. Namnbröderna Ängön i Lysekil
+ * (E 297994 N 6476987) och Malö i Uddevalla (E 319227 N 6473152) ligger 18 och 28 km bort, så 5 km tar med
+ * öarna men inte dem.
+ * KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%84ng%C3%B6n — "Ängön | Orust | Natur- och terrängnamn", "Ängön | Lysekil | Bebyggelse" (läst 2026-12-01)
+ */
+const OFALT_NARA: Record<string, { namn: string[]; maxKm: number }> = {
+  flaton: { namn: ['Flatön', 'Malön', 'Malö', 'Ängön'], maxKm: 5 },
+}
+
+/** Gör 'annan' till 'samma' när ö-fältet är en av sidans öar enligt OFALT_NARA och platsen ligger nära nålen. */
+export function ofaltNara(ofalt: 'samma' | 'annan' | 'tomt', ofaltText: string | null | undefined, slug: string, km: number | null): 'samma' | 'annan' | 'tomt' {
+  const nara = OFALT_NARA[slug]
+  if (ofalt !== 'annan' || !nara || km == null || km > nara.maxKm) return ofalt
+  return nara.namn.map(utanDiakrit).includes(utanDiakrit(ofaltText ?? '')) ? 'samma' : ofalt
+}
+
 /** Längre än så från nålen kan en plats inte ligga på samma ö; Gotland, den största, är cirka 18 mil lång. */
 export const SAMMA_NAMN_MAX_KM = 150
 
@@ -169,7 +188,7 @@ export function platserForO(
       : null
     // Samma önamn kan finnas på två håll (Björkö vid Birka i Mälaren och Björkö i Öckerö, cirka 390 km isär, 2026-12-01).
     // Ett ö-fält med rätt namn räknas därför inte när platsen ligger längre bort än någon svensk ö är stor.
-    const ofalt = ofaltMotOn(p.island, island)
+    const ofalt = ofaltNara(ofaltMotOn(p.island, island), p.island, island.slug, km)
     const onIsland = arPaOn(ofalt === 'samma' && km != null && km > SAMMA_NAMN_MAX_KM ? 'annan' : ofalt, km, radius)
     if (!onIsland && !(km != null && km <= reach)) continue
     if (urval && !urval({ name: p.name, type: p.type })) continue
