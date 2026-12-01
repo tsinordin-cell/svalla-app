@@ -226,6 +226,10 @@ const HANDPLOCKADE = {
   // 2026-12-01, omgång 8: Högbonden sedd från väster och Aludden på Seskarö (båda i öns kategori på Commons).
   hogbonden: 'Högbonden.jpg',
   seskaro: 'Seskaro Aludden.jpg',
+  // 2026-12-01, omgång 9: Torsö (bron till Torsö, kategori Torsö), Fångö (flygbild från Riksantikvarieämbetet, motiv Fångö) och Norrbyskär (kägelbanan).
+  torso: 'Torsöbron.JPG',
+  fango: 'Fångö - KMB - 16000300022257.jpg',
+  norrbyskar: 'Kägelbanan Norrbyskär 01.JPG',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',
