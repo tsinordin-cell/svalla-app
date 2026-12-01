@@ -13,12 +13,15 @@ import Icon from '@/components/Icon'
 // koder: alla archipelago_region-koder som hör till regionen. Tidigare matchades
 // bara en exakt kod, så t.ex. 'bohuslan_nord' föll bort från /bohuslan/* (mätt
 // 2026-09-23). Samma kodgruppering som Upptäck-flikarna (src/lib/upptackRegion.ts).
-type RegionInfo = { label: string; description: string; koder: string[]; sokvag?: string }
+// hubb: regionsidan som brödsmulan pekar på, när den inte ligger på /<sokvag> (Göteborg 2026-12-01).
+type RegionInfo = { label: string; description: string; koder: string[]; sokvag?: string; hubb?: string }
 export const REGIONS = {
   goteborg: {
     label: 'Göteborgs skärgård',
     description: 'Göteborgs södra och norra skärgård: Brännö, Donsö, Vrångö, Styrsö, Hönö, Öckerö och Källö-Knippla.',
     koder: ['goteborg'],
+    // /goteborg skickas vidare till regionsidan /goteborg-skargard (2026-12-01).
+    hubb: 'goteborg-skargard',
   },
   bohuslan: {
     label: 'Bohuslän',
@@ -185,7 +188,7 @@ export default async function RegionCategoryPage({
       <nav aria-label="Brödsmulor" style={{ fontSize: 14, color: 'var(--txt-muted, #666)', marginBottom: 16 }}>
         <Link href="/" style={{ color: 'inherit' }}>Hem</Link>
         <span style={{ margin: '0 8px' }}>/</span>
-        <Link href={`/${regionSokvag}`} style={{ color: 'inherit' }}>{region.label}</Link>
+        <Link href={`/${region.hubb ?? regionSokvag}`} style={{ color: 'inherit' }}>{region.label}</Link>
         <span style={{ margin: '0 8px' }}>/</span>
         <span style={{ color: 'var(--txt, #111)' }}>{cat.label}</span>
       </nav>

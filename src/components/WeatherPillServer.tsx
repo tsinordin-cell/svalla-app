@@ -32,7 +32,9 @@ export default async function WeatherPillServer({
 
   return (
     <div style={{
-      display: 'inline-flex', alignItems: 'center', gap: 10,
+      // Bryts på två rader när den inte får plats: på /planera var den bredare än en
+      // mobilskärm på 375 px (UX-genomgången 2026-12-01). Varje del bryts inte inuti.
+      display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', rowGap: 2, maxWidth: '100%',
       padding: '7px 16px', borderRadius: 20,
       background: mörk ? 'rgba(255,255,255,0.14)' : 'var(--white)',
       border: mörk ? '1px solid rgba(255,255,255,0.16)' : '1px solid var(--border)',

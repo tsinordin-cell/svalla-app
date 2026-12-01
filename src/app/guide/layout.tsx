@@ -16,5 +16,7 @@ export const metadata: Metadata = {
 }
 
 export default function GuideLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>
+  // Sidan saknade h1 (UX-genomgången 2026-12-01). Dold rubrik för skärmläsare och sökmotorer,
+  // som på /rutter, /topplista och /forum.
+  return <><h1 className="sr-only">Prata med Thorkel, skärgårdsplaneraren</h1>{children}</>
 }
