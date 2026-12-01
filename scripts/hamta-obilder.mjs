@@ -220,6 +220,9 @@ const HANDPLOCKADE = {
   arno: 'Utö hus, juli 2018b.jpg',
   // 2026-12-01, omgång 6: Flatön, Malön och Ängön (en sida). Ängön och färjeläget sett från Fruvik.
   flaton: 'Uddevalla Ängöleden Ängön and ferry Malin seen from Fruvik 01.jpg',
+  // 2026-12-01, omgång 7: Otterön (ön sedd från vattnet, kategori Otterön) och Älgön (kategori Älgöns naturreservat).
+  otteron: 'Ottero.JPG',
+  algon: 'Älgön från öst.JPG',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',
