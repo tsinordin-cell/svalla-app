@@ -1472,8 +1472,38 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 3.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Seskaro_Aludden.jpg"
+  },
+  "torso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tors%C3%B6bron.JPG/1280px-Tors%C3%B6bron.JPG",
+    "bredd": 1200,
+    "hojd": 264,
+    "ar": 2012,
+    "fotograf": "ChrisPsi",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tors%C3%B6bron.JPG"
+  },
+  "fango": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/F%C3%A5ng%C3%B6_-_KMB_-_16000300022257.jpg",
+    "bredd": 720,
+    "hojd": 484,
+    "ar": 1991,
+    "fotograf": "Jan Norrman",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:F%C3%A5ng%C3%B6_-_KMB_-_16000300022257.jpg"
+  },
+  "norrbyskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/K%C3%A4gelbanan_Norrbysk%C3%A4r_01.JPG/1280px-K%C3%A4gelbanan_Norrbysk%C3%A4r_01.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2015,
+    "fotograf": "Hans Lindqvist",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:K%C3%A4gelbanan_Norrbysk%C3%A4r_01.JPG"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 145
+export const OAR_MED_BILD = 148

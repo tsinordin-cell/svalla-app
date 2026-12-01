@@ -13546,6 +13546,147 @@ export const ISLANDS: Island[] = [
     related: ['sandskar'],
     tags: ['norrbotten', 'historia'],
   },
+  // ─── TORSÖ (VÄNERN) ───────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 9). Bara Länsstyrelsen Västra Götaland (Hulan och Brommö skärgård) och Lantmäteriet.
+  {
+    slug: 'torso',
+    name: 'Torsö',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Längst ut på Torsös nordöstra spets vid Vänern, norr om Mariestad, ligger naturreservatet Hulan." (läst 2026-12-01)
+    region: 'ovriga',
+    regionLabel: 'Vänern',
+    emoji: '🦅',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Längst ut på Torsös nordöstra spets vid Vänern, norr om Mariestad, ligger naturreservatet Hulan." (läst 2026-12-01); https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/brommo-skargard.html — "Du tar dig dit via Torsö och en mindre färja till Brommö eller med egen båt." (läst 2026-12-01)
+    tagline: 'Ö i Vänern norr om Mariestad, med naturreservatet Hulan och färja vidare till Brommö.',
+    seoTitle: 'Torsö i Vänern: naturreservatet Hulan och färjan till Brommö',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tors%C3%B6 — Lantmäteriet Min karta: Torsö | Mariestad | Natur- och terrängnamn, E 432328 N 6515807 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.777,
+    lng: 13.8296,
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Naturreservatet Hulan ligger längst ut på Torsös nordöstra spets, cirka 15 kilometer norr om Mariestad.", "Bildat: 2024.", "Areal: 90 hektar, varav 51 hektar är vatten.", "Kommun: Mariestads kommun." (läst 2026-12-01)
+      'Torsö ligger i Vänern i Mariestads kommun. Längst ut på öns nordöstra spets, cirka 15 kilometer norr om Mariestad, ligger naturreservatet Hulan. Det bildades 2024 och är 90 hektar, varav 51 hektar vatten.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Torpet, som sägs vara en av Mariestads äldsta jordbruksenheter, ägs av Torsö hembygdsförening. Här finns ett boningshus från runt 1695 och två ekonomibyggnader som troligen är från 1700-talet.", "Till torpet Hulan går en cirka 300 meter lång stig från vägen söder om reservatet." (läst 2026-12-01)
+      'Det välbevarade fiskartorpet Hulan sägs vara en av Mariestads äldsta jordbruksenheter och ägs av Torsö hembygdsförening. Boningshuset är från runt 1695, och de två ekonomibyggnaderna är troligen från 1700-talet. Till torpet går en cirka 300 meter lång stig från vägen söder om reservatet.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Naturreservatet har ett mycket rikt fågelliv. Under ljusa sommarnätter kan du höra den mytomspunna nattskärrans spinnande läte genom tallskogen. Fiskgjuse, havsörn och lärkfalk patrullerar regelbundet i området i jakt på föda.", "Nattskärran, till exempel, som trivs i området kring Torsö, Brommö och Kalvö. Troligen finns det inget annat område i regionen med lika stor förekomst." (läst 2026-12-01)
+      'Hulan har ett mycket rikt fågelliv. Under ljusa sommarnätter hörs nattskärran i tallskogen, och fiskgjuse, havsörn och lärkfalk jagar i området. Enligt Länsstyrelsen finns troligen inget annat område i regionen med lika mycket nattskärra som kring Torsö, Brommö och Kalvö.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Det gamla fiskartorpet Hulan är ett populärt besöksmål i området.", "Här finns ett boningshus från runt 1695" (läst 2026-12-01)
+      known_for: 'Naturreservatet Hulan, fiskartorpet med boningshus från runt 1695, nattskärra',
+    },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Det välbevarade fiskartorpet Hulan är ett populärt besöksmål i den allra sydligaste delen av reservatet.", "Till torpet Hulan går en cirka 300 meter lång stig från vägen söder om reservatet." (läst 2026-12-01)
+      { icon: '🏡', name: 'Fiskartorpet Hulan', desc: 'Välbevarat fiskartorp i södra delen av reservatet. Dit går en cirka 300 meter lång stig från vägen söder om reservatet.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/brommo-skargard.html — "Du tar dig dit via Torsö och en mindre färja till Brommö eller med egen båt. Parkera bilen i Laxhall, färjan tar endast cyklister och gående." (läst 2026-12-01)
+      { icon: '⛴', name: 'Färja till Brommö', desc: 'Från Torsö går en mindre färja till Brommö. Den tar bara cyklister och gående, så parkera bilen i Laxhall.' },
+    ],
+    accommodation: [],
+    getting_there: [],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "I nuläget finns inga stigar att följa i naturreservatet och det är bitvis lite kuperat." (läst 2026-12-01)
+      'I Hulans naturreservat finns ännu inga stigar, och terrängen är bitvis lite kuperad.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "förtöja båt eller annan farkost mer än två nätter i sträck på samma plats", "elda annat än i medhavd grill, gasol- och spritkök eller liknande." (läst 2026-12-01)
+      'I reservatet får du bara elda i medhavd grill, gasolkök, spritkök eller liknande, och du får inte förtöja båt mer än två nätter i sträck på samma plats.',
+    ],
+    related: ['brommo'],
+    tags: ['vänern', 'mariestad', 'naturreservat', 'fåglar'],
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html — "Framöver planerar Länsstyrelsen att anlägga en vandringsled från torpet Hulan ut på reservatets nordligaste udde." (läst 2026-12-01)
+    did_you_know: 'Länsstyrelsen planerar en vandringsled från fiskartorpet Hulan ut till reservatets nordligaste udde.',
+  },
+  // ─── FÅNGÖ (GRYTS SKÄRGÅRD) ───────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 9). Bara Valdemarsviks kommun (planbeskrivning för Fångö 1:16, 2019), SCB och Lantmäteriet.
+  {
+    slug: 'fango',
+    name: 'Fångö',
+    // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "Östergötlands kust samt skärgårdsområden berörs av flera riksintressen och flertalet av dessa berör Fångö." (läst 2026-12-01)
+    region: 'ovriga',
+    regionLabel: 'Östergötlands skärgård',
+    emoji: '⛏',
+    // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "en ö cirka sex kilometer öster om Fyrudden i Gryts skärgård", "Bondekrok, Gräsmarö, Kråkmarö och Fångö är skärgårdsbyar med välbevarad 1800-talsbebyggelse.", "Inga bilvägar eller bilar finns på ön" (läst 2026-12-01)
+    tagline: 'Bilfri ö i Gryts skärgård, sex kilometer öster om Fyrudden, med skärgårdsby och ett gammalt gruvområde.',
+    seoTitle: 'Fångö i Gryts skärgård: bilfri ö med 1800-talsby',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=F%C3%A5ng%C3%B6 — Lantmäteriet Min karta: Fångö | Valdemarsvik | Natur- och terrängnamn, E 613368 N 6451534 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 58.1904,
+    lng: 16.9284,
+    description: [
+      // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "en ö cirka sex kilometer öster om Fyrudden i Gryts skärgård", "Fångö är en relativt stor skärgårdsö med flera åretruntboende familjer." (läst 2026-12-01)
+      // KÄLLA: https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/ — SCB, "Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö": "Fångö", 2020, "Befolkning, antal folkbokförda" 11 (läst 2026-12-01)
+      'Fångö ligger i Gryts skärgård i Valdemarsviks kommun, cirka sex kilometer öster om Fyrudden. Enligt kommunen är det en relativt stor skärgårdsö med flera åretruntboende familjer. SCB räknade 11 folkbokförda på ön i slutet av 2020.',
+      // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "Bondekrok, Gräsmarö, Kråkmarö och Fångö är skärgårdsbyar med välbevarad 1800-talsbebyggelse.", "På ön finns ett gruvområde skyddat som fast fornlämning, gruvverksamhet har bedrivits på ön som upphörde år 1876." (läst 2026-12-01)
+      'Fångö är en av skärgårdsbyarna i Gryts skärgård med välbevarad bebyggelse från 1800-talet. På ön finns också ett gruvområde som är skyddat som fornlämning. Gruvdriften upphörde 1876.',
+      // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "Inga bilvägar eller bilar finns på ön, den enda motordrivna persontransporten är fyrhjuliga motorcyklar." (läst 2026-12-01)
+      'Det finns inga bilvägar eller bilar på ön. Den enda motordrivna persontransporten är fyrhjuliga motorcyklar.',
+    ],
+    facts: {
+      // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "Inga bilvägar eller bilar finns på ön", "skärgårdsbyar med välbevarad 1800-talsbebyggelse", "gruvverksamhet har bedrivits på ön som upphörde år 1876" (läst 2026-12-01)
+      known_for: 'Bilfri ö, skärgårdsby med 1800-talsbebyggelse, gruvområde skyddat som fornlämning',
+      // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "Fångö trafikeras av skärgårdstrafik som bedrivs av Östgötatrafiken" (läst 2026-12-01)
+      travel_time: 'Östgötatrafikens skärgårdsbåt',
+    },
+    activities: [],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "Fångö trafikeras av skärgårdstrafik som bedrivs av Östgötatrafiken, där hållplatsen Bokvistudden är den båtbrygga som ligger inom Fångö 1:16.", "där angör skärgårdstrafiken (hållplats Bokvistudden) som en av tre hållplatser på ön" (läst 2026-12-01)
+      { method: 'Skärgårdsbåt', desc: 'Enligt kommunens planbeskrivning från 2019 trafikeras Fångö av Östgötatrafikens skärgårdstrafik, som har tre hållplatser på ön, bland annat Bokvistudden.', icon: '⛴', url: 'https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf — "Ingen sophämtning finns på ön utan fastighetsägarna tar med sig soporna till fastlandet." (läst 2026-12-01)
+      'Det finns ingen sophämtning på ön. Fastighetsägarna tar med sig soporna till fastlandet.',
+    ],
+    related: ['harstena'],
+    tags: ['östergötland', 'gryt', 'valdemarsvik', 'bilfritt', 'historia'],
+  },
+  // ─── NORRBYSKÄR (UMEÅ) ────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-01 (omgång 9). Länsstyrelsen Västerbotten (byggnadsminnen), Lantmäteriet och Norrbyskärs museums egen sida för museets verksamhet och färjan.
+  {
+    slug: 'norrbyskar',
+    name: 'Norrbyskär',
+    // KÄLLA: https://www.lansstyrelsen.se/vasterbotten/samhalle/kulturmiljo/byggnadsminnen.html — "Kägelbanan på Norrbyskär, Norrbyn 4:20" (läst 2026-12-01)
+    region: 'ovriga',
+    regionLabel: 'Västerbotten',
+    emoji: '🎳',
+    // KÄLLA: https://www.norrbyskar.se/ — "Bara 39 kilometer söder om Umeå hittar ni skärgårdsidyllen Norrbyskär." (läst 2026-12-01); https://www.lansstyrelsen.se/vasterbotten/samhalle/kulturmiljo/byggnadsminnen.html — "Kägelbanan på Norrbyskär, Norrbyn 4:20" (läst 2026-12-01)
+    tagline: 'Skärgårdsidyll söder om Umeå med museum om det gamla sågverkssamhället, kägelbana som är byggnadsminne och färja från Norrbyn.',
+    seoTitle: 'Norrbyskär: museum, kägelbanan och färjan från Norrbyn',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Norrbysk%C3%A4r — Lantmäteriet Min karta: Norrbyskär | Umeå | Bebyggelse, E 741741 N 7056748 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-01)
+    lat: 63.556,
+    lng: 19.8688,
+    description: [
+      // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Norrbysk%C3%A4r — "Norrbyskär | Umeå | Bebyggelse" (läst 2026-12-01); https://www.norrbyskar.se/ — "Bara 39 kilometer söder om Umeå hittar ni skärgårdsidyllen Norrbyskär. En kort färjetur på 15 minuter" (läst 2026-12-01)
+      'Norrbyskär ligger i Umeå kommun. Enligt Norrbyskärs museum ligger ön 39 kilometer söder om Umeå, en färjetur på 15 minuter bort.',
+      // KÄLLA: https://www.norrbyskar.se/erbjudanden/uppleva/museet/ — "I museet berättar vi om det unika sågverks samhälle som en gångs fanns på ön. Ett komplett samhälle med kyrka, skola, affär och bostäder.", "en värld som var noga uttänkt av sågverks patronen Frans Kempe", "Vår minimodell av Norrbyskär ger dig en visuell upplevelse över hur samhället och öarna en gång såg ut. Modellen är utrustad med pekskärmar" (läst 2026-12-01)
+      'Norrbyskärs museum berättar om sågverkssamhället som en gång fanns på ön, ett komplett samhälle med kyrka, skola, affär och bostäder som sågverkspatronen Frans Kempe tänkte ut. I museet finns en minimodell av Norrbyskär med pekskärmar.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasterbotten/samhalle/kulturmiljo/byggnadsminnen.html — "Kägelbanan på Norrbyskär, Norrbyn 4:20" (läst 2026-12-01)
+      'Kägelbanan på Norrbyskär är byggnadsminne enligt Länsstyrelsen Västerbotten.',
+    ],
+    facts: {
+      // KÄLLA: https://www.norrbyskar.se/erbjudanden/uppleva/museet/ — "I museet berättar vi om det unika sågverks samhälle som en gångs fanns på ön." (läst 2026-12-01); https://www.lansstyrelsen.se/vasterbotten/samhalle/kulturmiljo/byggnadsminnen.html — "Kägelbanan på Norrbyskär, Norrbyn 4:20" (läst 2026-12-01)
+      known_for: 'Museum om sågverkssamhället, kägelbanan som är byggnadsminne',
+      // KÄLLA: https://www.norrbyskar.se/ — "En kort färjetur på 15 minuter" (läst 2026-12-01)
+      travel_time: 'Färja 15 minuter från Norrbyn',
+    },
+    activities: [
+      // KÄLLA: https://www.norrbyskar.se/erbjudanden/uppleva/museet/ — "För er som vill se mer av ön finns Norrbyskärståget som tuffar runt och berättar om Norrbyskärs historia." (läst 2026-12-01)
+      { icon: '🚂', name: 'Norrbyskärståget', desc: 'Ett tåg som tuffar runt på ön och berättar om Norrbyskärs historia.' },
+      // KÄLLA: https://www.norrbyskar.se/ — "en äventyrsö med gamla vrak, klätterlek och en historisk lekpark för barn i alla åldrar" (läst 2026-12-01)
+      { icon: '🧒', name: 'Lilla Norrbyskär', desc: 'Äventyrsö för barn med gamla vrak, klätterlek och en historisk lekpark.' },
+      // KÄLLA: https://www.norrbyskar.se/erbjudanden/familj/hyr-kajak/ — "Paddla bland de gamla vraken och upplev de unika öarna från vattnet. Kajaker finns att hyra på museet och lämnas igen innan vi stänger för dagen. Flytvästar ingår i hyran." (läst 2026-12-01)
+      { icon: '🛶', name: 'Hyr kajak', desc: 'Kajaker finns att hyra på museet, med flytväst, för att paddla bland de gamla vraken och se öarna från vattnet.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.norrbyskar.se/erbjudanden/om-oss/farjetider/ — "Avgångstider Norrbyn", "Kontakt Norrbyskärsfärjan" (läst 2026-12-01); https://www.norrbyskar.se/ — "En kort färjetur på 15 minuter" (läst 2026-12-01)
+      { method: 'Färja', from: 'Norrbyn', desc: 'Norrbyskärsfärjan går från Norrbyn, och enligt museet tar turen 15 minuter. Tidtabellen finns på museets sida.', icon: '⛴', url: 'https://www.norrbyskar.se/erbjudanden/om-oss/farjetider/' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [],
+    related: ['holmon'],
+    tags: ['västerbotten', 'historia', 'kulturmiljö', 'familjer'],
+  },
   // ─── HOLMÖN ──────────────────────────────────────────────────────────────
   {
     slug: 'holmon',

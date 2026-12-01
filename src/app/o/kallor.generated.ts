@@ -12033,6 +12033,96 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     }
   ],
+  "torso": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/hulan-mariestad.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Naturreservatet har ett mycket rikt fågelliv. Under ljusa sommarnätter kan du höra den mytomspunna nattskärrans spinnande läte genom tallskogen. Fiskgjuse, havsörn och lärkfalk patrullerar regelbundet i området i jakt på föda., Nattskärran, till exempel, som trivs i området kring Torsö, Brommö och Kalvö. Troligen finns det inget annat område i regionen med lika stor förekomst.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/brommo-skargard.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Du tar dig dit via Torsö och en mindre färja till Brommö eller med egen båt. Parkera bilen i Laxhall, färjan tar endast cyklister och gående.",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tors%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Torsö | Mariestad | Natur- och terrängnamn, E 432328 N 6515807 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    }
+  ],
+  "fango": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=F%C3%A5ng%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Fångö | Valdemarsvik | Natur- och terrängnamn, E 613368 N 6451534 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/",
+      "org": "statistikdatabasen.scb.se",
+      "vad": "SCB, \"Befolkning och bebyggelse på öar utan fastlandsförbindelse med bro, per ö\": \"Fångö\", 2020, \"Befolkning, antal folkbokförda\" 11",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://valdemarsvik.se/wp-content/uploads/2019/05/fango-planbeskrivning-1.pdf",
+      "org": "valdemarsvik.se",
+      "vad": "Fångö trafikeras av skärgårdstrafik som bedrivs av Östgötatrafiken, där hållplatsen Bokvistudden är den båtbrygga som ligger inom Fångö 1:16., där angör skärgårdstrafiken (hållplats Bokvistudden) som en av tre hållplatser på ön",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
+  "norrbyskar": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/samhalle/kulturmiljo/byggnadsminnen.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Kägelbanan på Norrbyskär, Norrbyn 4:20",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Norrbysk%C3%A4r",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Norrbyskär | Umeå | Bebyggelse, E 741741 N 7056748 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrbyskar.se/",
+      "org": "norrbyskar.se",
+      "vad": "Bara 39 kilometer söder om Umeå hittar ni skärgårdsidyllen Norrbyskär. En kort färjetur på 15 minuter",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrbyskar.se/erbjudanden/uppleva/museet/",
+      "org": "norrbyskar.se",
+      "vad": "I museet berättar vi om det unika sågverks samhälle som en gångs fanns på ön. Ett komplett samhälle med kyrka, skola, affär och bostäder., en värld som var noga uttänkt av sågverks patronen Frans Kempe, Vår minimodell av Norrbyskär ger dig en visuell upplevelse över hur samhället och öarna en gång såg ut. Modellen är utrustad med pekskärmar",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrbyskar.se/erbjudanden/familj/hyr-kajak/",
+      "org": "norrbyskar.se",
+      "vad": "Paddla bland de gamla vraken och upplev de unika öarna från vattnet. Kajaker finns att hyra på museet och lämnas igen innan vi stänger för dagen. Flytvästar ingår i hyran.",
+      "last": "2026-12-01",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrbyskar.se/erbjudanden/om-oss/farjetider/",
+      "org": "norrbyskar.se",
+      "vad": "Avgångstider Norrbyn, Kontakt Norrbyskärsfärjan",
+      "last": "2026-12-01",
+      "myndighet": false
+    }
+  ],
   "holmon": [
     {
       "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html",
@@ -15446,4 +15536,4 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 160
+export const OAR_MED_KALLOR = 163
