@@ -6192,8 +6192,8 @@ export const ISLANDS: Island[] = [
     harbors: [],
     restaurants: [],
     tips: [
-      // KÄLLA: https://www.visitsoderhamn.se/sv/storjungfrun — "Medtag mat och dryck – affär finns inte"; "Medtag dricksvatten! Vatten till matlagning, disk och städ finns att hämta vid gårdspump/brunn" (läst 2026-11-17)
-      'Det finns ingen affär på ön, så ta med mat och dryck. Ta också med dricksvatten, eftersom vattnet vid gårdspumpen är till för matlagning, disk och städning.',
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-soderhamn-storjungfrun-skargardsstugor/ — "Mobiltäckningen är begränsad där stugorna är belägna (på östra sidan av ön)."; "Vägbeskrivning från E4 till taxibåten vid Stenö brygga i Sandarne" (läst 2026-12-02). Ersätter visitsoderhamn.se (destinationssajt, ej tillåten källa).
+      'Till ön åker du med taxibåt från Stenö brygga i Sandarne. Mobiltäckningen är begränsad där stugorna ligger, på öns östra sida.',
     ],
     related: ['limon', 'agon'],
     tags: ['gävleborg', 'söderhamn', 'naturreservat', 'fyr'],
