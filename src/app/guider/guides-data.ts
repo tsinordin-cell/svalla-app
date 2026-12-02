@@ -5340,6 +5340,27 @@ export const GUIDES: GuideMeta[] = [
       { q: 'Hur många öar har Öckerö kommun?', a: 'Cirka 1 000 öar och skär, varav tio är bebodda. Där bor nästan 13 000 personer.' },
     ],
   },
+  {
+    slug: "bilfria-oar",
+    title: "Bilfria öar i Sverige: Arholma, Gällnö, Nämdö, Göteborgs skärgård och Bohuslän",
+    excerpt: "Öar som kommunen, Länsstyrelsen, trafikbolaget eller någon på ön själv beskriver som bilfria eller nästan bilfria. Hur du tar dig dit, och var det ändå rör sig fordon.",
+    category: "Praktisk",
+    emoji: "🚲",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://stockholmslansmuseum.se/besoksmal/arholma/ — "På Arholma finns inga bilar." (läst 2026-12-02); https://www.svenskaturistforeningen.se/boende/stf-gallno-vandrarhem/ — "Här finns ingen biltrafik." (läst 2026-12-02); https://waxholmsbolaget.se/reseplanering/resmal/namdo — "den är både bilfri och till viss del ett naturreservat" (läst i webbläsare 2026-12-02)
+      { q: 'Vilka öar i Stockholms skärgård är bilfria?', a: 'Till exempel Arholma, där det inte finns några bilar, Gällnö, där det inte finns någon biltrafik, och Nämdö, som Waxholmsbolaget beskriver som bilfri.' },
+      // KÄLLA: https://www.vasttrafik.se/om-vasttrafik/blogg/upptack-zon-a/ — "Upptäck charmen på de bilfria öarna"; "Från Brännö i norr"; "till Vrångö i söder" (läst 2026-12-02); https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar men på onsdagar har de öppet för transporter och hantverkare" (läst i webbläsare 2026-12-02)
+      { q: 'Vilka öar i Göteborgs skärgård är bilfria?', a: 'Västtrafik beskriver öarna i södra skärgården som bilfria, från Brännö i norr till Vrångö i söder. I Öckerö kommun är Kalvsund och Grötö bilfria, men de har öppet för transporter och hantverkare på onsdagar.' },
+      // KÄLLA: https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "Vid Saltholmen finns endast parkeringsplatser för besökande med handikapptillstånd."; "Övriga besökande hänvisas till besöksparkeringar vid Långedrags spårvagnshållplats, samt sommartid Hinsholmen." (läst 2026-12-02)
+      { q: 'Var parkerar man inför södra skärgården?', a: 'Vid Saltholmen finns bara parkering för besökare med handikapptillstånd. Andra hänvisas till besöksparkeringarna vid Långedrags spårvagnshållplats och sommartid Hinsholmen.' },
+      // KÄLLA: https://www.marstrandsfarja.se/fordonstrafik/vad-ar-nyttotrafik — "Till Marstrandsön får endast överföras fordon i nyttotrafik." (läst 2026-12-02); https://www.marstrandsfarja.se/fordonstrafik/fordonstrafik-privatpersoner — "Fordonstrafik för folkbokförda och säsongsboende på Marstrandsön"; "fordonsföraren har ett fordonskort som berättigar till överfart" (läst i webbläsare 2026-12-02)
+      { q: 'Kan man ta bilen till Marstrandsön?', a: 'Inte som vanlig besökare. Bara fordon i nyttotrafik får föras över med färjan från Koön, och folkbokförda och säsongsboende på ön har egna fordonskort.' },
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "den bilfria ön" (läst 2026-12-02); https://www.orust.se/trafik-och-gator/bil-buss-bat-och-tag — "Gullholmen och Käringön är bilfria öar" (läst 2026-12-02); https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/kosteroarna.html — "Öarna är nästan helt bilfria" (läst 2026-12-02)
+      { q: 'Vilka öar i Bohuslän är bilfria?', a: 'Till exempel Åstol utanför Tjörn och Käringön och Gullholmen utanför Orust. Kosteröarna beskriver Länsstyrelsen som nästan helt bilfria.' },
+    ],
+  },
 ]
 
 /** GUIDES utan platshållarna — det som ska listas och indexeras. */
