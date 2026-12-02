@@ -6192,7 +6192,8 @@ export const ISLANDS: Island[] = [
     harbors: [],
     restaurants: [],
     tips: [
-      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-soderhamn-storjungfrun-skargardsstugor/ — "Mobiltäckningen är begränsad där stugorna är belägna (på östra sidan av ön)."; "Vägbeskrivning från E4 till taxibåten vid Stenö brygga i Sandarne" (läst 2026-12-02). Ersätter visitsoderhamn.se (destinationssajt, ej tillåten källa).
+      // Ersätter visitsoderhamn.se (destinationssajt, ej tillåten källa), 2026-12-02.
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-soderhamn-storjungfrun-skargardsstugor/ — "Mobiltäckningen är begränsad där stugorna är belägna (på östra sidan av ön)."; "Vägbeskrivning från E4 till taxibåten vid Stenö brygga i Sandarne" (läst 2026-12-02)
       'Till ön åker du med taxibåt från Stenö brygga i Sandarne. Mobiltäckningen är begränsad där stugorna ligger, på öns östra sida.',
     ],
     related: ['limon', 'agon'],

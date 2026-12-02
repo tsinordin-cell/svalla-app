@@ -5435,10 +5435,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
-      "url": "https://www.visitsoderhamn.se/sv/storjungfrun",
-      "org": "visitsoderhamn.se",
-      "vad": "Medtag mat och dryck – affär finns inte; Medtag dricksvatten! Vatten till matlagning, disk och städ finns att hämta vid gårdspump/brunn",
-      "last": "2026-11-17",
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-storjungfrun-skargardsstugor/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Mobiltäckningen är begränsad där stugorna är belägna (på östra sidan av ön).; Vägbeskrivning från E4 till taxibåten vid Stenö brygga i Sandarne",
+      "last": "2026-12-02",
       "myndighet": false
     }
   ],
