@@ -5322,6 +5322,25 @@ export const GUIDES: GuideMeta[] = [
     ],
   },
   {
+    slug: "norrbottens-skargard",
+    title: "Norrbottens skärgård: Luleå, Kalix och Haparanda",
+    excerpt: "Luleå skärgård har 1 312 öar, kobbar och skär enligt Luleå kommun. Guide till turbåten ut till Junkön, Kluntarna och Småskär, till fyrön Rödkallen, till Haparanda skärgårds nationalpark med Sandskär, till Malören i Kalix kommun och till Seskarö.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "6 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.lulea.se/uppleva--gora/lulea-skargard.html — "Bland 1 312 öar, kobbar och skär" (läst 2026-12-02)
+      { q: 'Hur många öar finns i Luleå skärgård?', a: 'Enligt Luleå kommun 1 312 öar, kobbar och skär.' },
+      // KÄLLA: https://www.lulea.se/uppleva--gora/lulea-skargard/turbatstrafik-i-lulea-skargard.html — "Under sommaren och hösten trafikeras skärgården av turbåtar"; "Turbåtarna avgår från Södra hamnplan och angör Klubbviken havsbad på Sandön, Hindersön, Brändöskär, Småskär, Kluntarna och Junkön."; "Vi rekommenderar alla resenärer att förboka en plats" (läst 2026-12-02)
+      { q: 'Hur kommer man ut i Luleå skärgård?', a: 'Med turbåtarna från Södra hamnplan i Luleå, som under sommaren och hösten går till Klubbviken på Sandön, Hindersön, Brändöskär, Småskär, Kluntarna och Junkön. Kommunen rekommenderar att du förbokar biljetten hos rederiet.' },
+      // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken — "De flesta som besöker Haparanda skärgårds nationalpark kommer med egen båt. Under sommaren (juli–augusti) går det en turbåt några dagar i veckan till den största ön, Sandskär. Övrig tid kan du boka båtcharter." (läst 2026-12-02); https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit — "Från Haparanda hamn i Nikkala går turbåtar till Sandskär." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Haparanda Sandskär?', a: 'De flesta kommer med egen båt. Under juli och augusti går en turbåt några dagar i veckan från Haparanda hamn i Nikkala, och övrig tid kan du boka båtcharter.' },
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Seskarö är den största och enda ön i Haparanda skärgård med åretruntboende och landförbindelse via en vägbro."; "Bron till Seskarö är 1 km lång"; "Bron invigdes 1978" (Haparanda kommuns skärgårdskarta, läst 2026-12-02)
+      { q: 'Vilken ö i Haparanda skärgård har vägbro och åretruntboende?', a: 'Seskarö. Enligt Haparanda kommuns skärgårdskarta är den den största och enda ön i Haparanda skärgård med åretruntboende och landförbindelse via en vägbro. Bron är en kilometer lång och invigdes 1978.' },
+    ],
+  },
+  {
     slug: "ockeroarna",
     title: "Öckeröarna: Hönö, Öckerö, Björkö och Nordöarna",
     excerpt: "Öckerö kommun i Göteborgs skärgård har cirka 1 000 öar och skär och tio bebodda öar. Vägfärjorna, de bilfria öarna och naturen på Hönö, Björkö, Rörö, Hyppeln, Källö och Knippla.",
