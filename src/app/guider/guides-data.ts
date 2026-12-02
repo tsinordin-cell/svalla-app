@@ -333,6 +333,7 @@ const GUIDE_REGION_MAP: Record<string, GuideRegion> = {
   'barnfamilj-stockholms-skargard':     'stockholm',
   'romantisk-skargard':                 'sverige',
   'var-stockholms-skargard':       'stockholm',
+  'ockeroarna':                     'goteborg',
 }
 
 export function getGuideRegion(slug: string): GuideRegion {
@@ -5318,6 +5319,25 @@ export const GUIDES: GuideMeta[] = [
       { q: 'Är Birka ett världsarv?', a: 'Ja. Birka på Björkö och Hovgården på Adelsö fördes in på Unescos världsarvslista 1993.' },
       // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Färjeledens längd är 800 meter och överfartstiden är sju minuter. Resan med vägfärjan är avgiftsfri."; "Färjeturer från Arnö måste alltid beställas." (läst 2026-12-02)
       { q: 'Hur kommer man till Arnö?', a: 'Med Trafikverkets avgiftsfria vägfärja Arnöleden från Oknö, som tar sju minuter. Från Arnö måste färjeturen alltid beställas.' },
+    ],
+  },
+  {
+    slug: "ockeroarna",
+    title: "Öckeröarna: Hönö, Öckerö, Björkö och Nordöarna",
+    excerpt: "Öckerö kommun i Göteborgs skärgård har cirka 1 000 öar och skär och tio bebodda öar. Vägfärjorna, de bilfria öarna och naturen på Hönö, Björkö, Rörö, Hyppeln, Källö och Knippla.",
+    category: "Region",
+    emoji: "⛴",
+    readTime: "6 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ — "Hönöleden går mellan Lilla Varholmen och Hönö/Öckerö"; "överfartstiden är 13 minuter"; "Resan med vägfärjan är avgiftsfri." (läst 2026-12-02); https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014520600000/ — "Landvetter - Göteborg - Lilla Varholmen" (läst 2026-12-02); https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Det är linje 1 och 2 som lokalt knyter samman de sammanbyggda öarna; Fotö, Hönö, Öckerö och Hälsö." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Hönö och Öckerö?', a: 'Med Trafikverkets avgiftsfria vägfärja Hönöleden från Lilla Varholmen, cirka 13 minuter. Till Lilla Varholmen går bland annat Västtrafiks buss X6 från Göteborg. Hönö och Öckerö är sammanbyggda med Fotö och Hälsö, och lokalbussarna linje 1 och 2 knyter samman dem.' },
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar"; "men på onsdagar har de öppet för transporter och hantverkare"; "Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö" (läst 2026-12-02)
+      { q: 'Finns det bilfria öar i Öckerö kommun?', a: 'Ja, Kalvsund och Grötö är bilfria öar, men på onsdagar har de öppet för transporter och hantverkare. Dit går kommunens personfärja linje 296 från Öckerö och Framnäs på Björkö.' },
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Burö–Rörö, längd 3500 meter, restid cirka 18 minuter." (läst 2026-12-02); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/halso-naturomrade-och-motionsspar — "Kör till Burö färjeläge på Hälsö. Parkeringsplats finns." (läst 2026-12-02)
+      { q: 'Hur kommer man till Rörö?', a: 'Med Trafikverkets vägfärja Nordöleden från Burö färjeläge på Hälsö, där det finns parkering. Överfarten är 3 500 meter och tar cirka 18 minuter.' },
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/kommunfakta — "består av cirka 1000 öar och skär. På våra tio bebodda öar bor det nästan 13 000 personer" (läst 2026-12-02)
+      { q: 'Hur många öar har Öckerö kommun?', a: 'Cirka 1 000 öar och skär, varav tio är bebodda. Där bor nästan 13 000 personer.' },
     ],
   },
 ]
