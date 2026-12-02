@@ -1199,18 +1199,21 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "hoga-kusten-guide",
-    title: "Höga Kusten: guide till UNESCO-världsarvet",
-    excerpt: "Världens högsta kust, Skuleskogen och djupa fjärdar. Komplett guide till sommarsemester längs Höga Kusten.",
+    title: "Höga Kusten: guide till Unescovärldsarvet",
+    excerpt: "Höga Kusten är Unescovärldsarv sedan 2000 tack vare landhöjningen. Skuleskogens nationalpark, regler, vägen dit och fyrön Högbonden.",
     category: "Region",
     emoji: "🏔",
-    readTime: "9 min",
+    readTime: "4 min",
     fullContent: true,
     faqs: [
-      { q: 'Varför är Höga Kusten ett Unescovärldsarv?', a: 'Höga Kusten har världens högsta landhöjning efter istiden, upp till 286 meter. Den dramatiska topografin med höga klippor, djupa fjärdar och isostatisk landhöjning är unik i världen.' },
-      { q: 'Hur tar man sig till Höga Kusten?', a: 'Med tåg (SJ) till Kramfors eller Härnösand, sedan buss längs kusten. Med bil via E4 och sedan länsvägar. Från Stockholm är det ca 4 till 5 timmar med bil.' },
-      // KÄLLA: sverigesnationalparker.se, Skuleskogens nationalpark (läst 2026-08-15): Slåttdalsskrevan 200 m lång, 30 m djup, 7 m bred
-      { q: 'Vad ska man göra på Höga Kusten?', a: 'Vandra i Skuleskogen (Nationalpark), besök Slåttdalskrevan (30 m djup klippspricka), kör Höga Kustenleden, bada i fjärdarna och se solnedgången från Skuleberget (295 m).' },
-      { q: 'Är Höga Kusten bra för familjer?', a: 'Ja, om barnen gillar natur och vandring. Skuleskogen har lättare stigar och Ångermanälvens mynning erbjuder fantastiska badplatser. Området är mindre turistifierat än kusterna längre söderut.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000. Grunden till detta är den geologiskt sett snabba och stora landhöjningen efter den senaste inlandsisen."; "Höga Kusten blev isfritt för ungefär 10 500 år sedan. Då började havet bearbeta landskapet, och sedan dess har landet höjts 286 meter i förhållande till havsytan." (läst 2026-12-02)
+      { q: 'Varför är Höga Kusten ett världsarv?', a: 'Höga Kusten blev världsarv år 2000 på grund av den snabba och stora landhöjningen efter den senaste inlandsisen. Sedan området blev isfritt för ungefär 10 500 år sedan har landet höjts 286 meter i förhållande till havsytan.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/skuleskogens-nationalpark.html — "Kör E4 mellan Örnsköldsvik och Härnösand. Cirka fem kilometer norr om Skuleberget och naturum Höga Kusten är det skyltat mot Skuleskogens nationalpark, Entré Väst."; "På vardagar går det att åka buss med linje 50 och kliva av vid hållplatsen Skuleskogen entré V E4." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Skuleskogens nationalpark?', a: 'Kör E4 mellan Örnsköldsvik och Härnösand och följ skyltarna mot Entré Väst, cirka fem kilometer norr om Skuleberget och naturum Höga Kusten. På vardagar går buss linje 50 till hållplatsen Skuleskogen entré V E4.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/skuleskogens-nationalpark.html — "flera övernattningsstugor står öppna året runt"; "Stugorna går inte att boka."; "Tälta annat än på särskilt anvisade platser och maximalt tre nätter på samma plats under tiden 1 maj-30 september." (läst 2026-12-02)
+      { q: 'Kan man sova i Skuleskogen?', a: 'Ja. Flera övernattningsstugor står öppna året runt, och de går inte att boka. Från 1 maj till 30 september får du tälta på anvisade platser, högst tre nätter på samma plats.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Ytterst i Höga kustens havsband reser sig den branta ön Högbonden ur Bottenhavet. Överst på berget står fyren med den gamla fyrvaktarbostaden som idag är vandrarhem."; "Vid blåsig väderlek kan det vara omöjligt att lägga till vid ön." (läst 2026-12-01)
+      { q: 'Vad är Högbonden?', a: 'En brant ö ytterst i Höga kustens havsband. Överst på berget står fyren, och den gamla fyrvaktarbostaden är i dag vandrarhem. Vid blåsigt väder kan det vara omöjligt att lägga till vid ön.' },
     ],
   },
   {
