@@ -5301,6 +5301,25 @@ export const GUIDES: GuideMeta[] = [
       { q: 'Hur kommer man till Lurö?', a: 'Sommartid med Luröbåten från Ekenäs gästhamn. Den lägger till vid Stenstaka på Husön och går vidare till Basteviken, Lurös huvudbrygga. Turen tar cirka en timme, och resan bokas i förväg.' },
     ],
   },
+  {
+    slug: "malarens-oar",
+    title: "Mälarens öar: Björkö med Birka, Adelsö och Arnö",
+    excerpt: "Mälaren är Sveriges tredje största sjö till ytan, med över 8 000 öar, holmar och skär enligt SMHI. Guide till världsarvet Birka och Hovgården, Adelsö och Arnö.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.smhi.se/kunskapsbanken/hydrologi/de-stora-sjoarna/fakta-om-malaren — "Mälaren är Sveriges tredje största sjö till ytan. Den är en typisk slättlandssjö med över 8000 öar, holmar och skär." (läst 2026-12-02)
+      { q: 'Hur många öar finns i Mälaren?', a: 'Enligt SMHI har Mälaren över 8 000 öar, holmar och skär. Sjön är Sveriges tredje största till ytan.' },
+      // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/birka-vikingastaden/ — "Restid: ca 2 timmar enkel väg (från Stockholm, Klara Mälarstrand)"; https://www.birkavikingastaden.se/resa-hit/ — "Under lågsäsong (november–april) är museet och restaurangen stängda och det finns ingen ordinarie båttrafik till ön."; "t.ex. Västerås, Sundbyholm, Strängnäs, Sigtuna, Kungsängen och Kallhäll"; "Här finns 40 båtplatser" (läst 2026-12-02)
+      { q: 'Hur tar man sig till Birka?', a: 'Med Strömmas båt från Klara Mälarstrand, som tar cirka två timmar enkel väg och går under sommarhalvåret. Från november till april finns ingen ordinarie båttrafik. Andra rederier kör från bland annat Västerås, Strängnäs och Sigtuna, och med egen båt kan du lägga till i Birkas gästhamn.' },
+      // KÄLLA: https://www.birkavikingastaden.se/om-birka/ — "Fornlämningsområdet Birka på Björkö och Hovgården på Adelsö utgör tillsammans ett av Sveriges 15 världsarv. Området blev upptaget på Unescos världsarvslista år 1993." (läst 2026-12-02)
+      { q: 'Är Birka ett världsarv?', a: 'Ja. Birka på Björkö och Hovgården på Adelsö fördes in på Unescos världsarvslista 1993.' },
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Färjeledens längd är 800 meter och överfartstiden är sju minuter. Resan med vägfärjan är avgiftsfri."; "Färjeturer från Arnö måste alltid beställas." (läst 2026-12-02)
+      { q: 'Hur kommer man till Arnö?', a: 'Med Trafikverkets avgiftsfria vägfärja Arnöleden från Oknö, som tar sju minuter. Från Arnö måste färjeturen alltid beställas.' },
+    ],
+  },
 ]
 
 /** GUIDES utan platshållarna — det som ska listas och indexeras. */
