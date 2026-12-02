@@ -5341,6 +5341,59 @@ export const GUIDES: GuideMeta[] = [
     ],
   },
   {
+    slug: "hjalmaren",
+    title: "Hjälmaren: Vinön och öarna i Sveriges fjärde största sjö",
+    excerpt: "Hjälmaren är Sveriges fjärde största sjö till ytan och grund för sin storlek. Guide till Vinön med avgiftsfri färja, naturreservatet Björkön och reservaten Fåran och Grundholmarna med sina långa sandstränder.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren. Färjeledens längd är 5000 meter lång. Överfartstiden är 30 minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Vinön?', a: 'Med Trafikverkets avgiftsfria vägfärja Vinöleden från Hampetorp. Överfarten tar 30 minuter.' },
+      // KÄLLA: https://www.lansstyrelsen.se/orebro/besoksmal/naturreservat/faran.html — "Fårans stränder är helt fria från bladvass"; https://www.lansstyrelsen.se/orebro/besoksmal/naturreservat/grundholmarna.html — "fyra mindre öar med långa, grunda sandstränder"; https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "Badplats på Vinöns norra sida. Här finns brygga, sandstrand" (läst 2026-12-02)
+      { q: 'Vilka öar i Hjälmaren har sandstrand?', a: 'Fåran och Grundholmarna har långa sandstränder enligt Länsstyrelsen, och på Vinöns norra sida finns en kommunal badplats med sandstrand.' },
+      // KÄLLA: Länsstyrelsen Örebro: Fåran "får tältning endast ske på Yttre Fåran i reservatets södra del, och då högst två dygn"; Grundholmarna "tälta annat än på anvisad plats och under längre tid än två dygn"; Örebro kommun Björkön: "Att tälta på ej angivna platser" (läst 2026-12-02)
+      { q: 'Får man tälta på öarna i Hjälmaren?', a: 'Ja, på anvisad plats. På Yttre Fårans södra del och på Grundholmarna i högst två dygn, och på Björkön på de anvisade tältplatserna.' },
+      // KÄLLA: https://www.smhi.se/kunskapsbanken/hydrologi/de-stora-sjoarna/fakta-om-hjalmaren — "För att skapa jordbruksmark till en alltmer växande befolkning sänktes Hjälmarens vattenyta åren 1878-1888"; "18 000 hektar ny åkermark blev odlingsbar" (läst 2026-12-02)
+      { q: 'Varför sänktes Hjälmaren?', a: 'För att skapa jordbruksmark. Sänkningen pågick 1878 till 1888 och gav 18 000 hektar ny åkermark.' },
+    ],
+  },
+  {
+    slug: "bo-pa-fyr",
+    title: "Bo på fyr: sex fyrplatser där du kan sova över",
+    excerpt: "På flera fyrplatser längs kusten går det att sova över, ofta i de gamla fyrvaktarbostäderna. Guide till Högbonden, Holmön, Stora Fjäderägg, Örskär, Pater Noster och Storjungfrun, och hur du tar dig dit.",
+    category: "Praktisk",
+    emoji: "🗼",
+    readTime: "6 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-skutskepparn-hogbonden/boende/ — "den tidigare fyrvaktarbostaden"; https://www.svenskaturistforeningen.se/boende/stf-berguddens-fyrvaktarbostader/; https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/boende/ — "bor du i öns gamla fyrvaktarbostäder"; https://orskarsfyr.se/l-genheter-stugor/boende-2-4-b-ddar.html — "Fyrvaktarbostaden består utav två separata boenden"; https://www.paternoster.se/ — "den historiska fyrbostaden från 1868 blivit ett hotell"; https://www.svenskaturistforeningen.se/boende/stf-soderhamn-storjungfrun-skargardsstugor/ — "Vid fyrhamnen intill den gamla fyren finns fyra stugor" (läst 2026-12-02)
+      { q: 'Kan man bo i en fyr i Sverige?', a: 'Ja. På Högbonden, Holmön, Stora Fjäderägg, Örskär och Pater Noster kan du bo i gamla fyrvaktarbostäder eller fyrbostäder, och på Storjungfrun i stugor intill fyren.' },
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-skutskepparn-hogbonden/ — "Till Högbondens fyr åker du båt M/S Ronja – boka biljett på www.hkship.se"; https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/ — "bokas som ett tillval i samband med att du bokar ditt boende"; https://orskarsfyr.se/hitta-hit.html — "Båtbiljett ingår ej i stughyran."; https://www.paternoster.se/ — "inkluderar hela upplevelsen, båtresa, boende och måltider" (läst 2026-12-02)
+      { q: 'Behöver man boka båten själv?', a: 'Det varierar. Till Högbonden bokar du båtbiljetten själv, till Stora Fjäderägg bokas båten som tillval till boendet, till Örskär ingår båtbiljetten inte i hyran, och på Pater Noster ingår båtresan i vistelsen.' },
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-skutskepparn-hogbonden/boende/ — "här är du välkommen att ta med dig din hund"; https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/boende/ — "I den ena lägenheten är du välkommen att bo med hund."; https://orskarsfyr.se/l-genheter-stugor/boende-2-4-b-ddar.html — "Husdjur är ej tillåtet." (Engelska grundet), "Husdjur tillåtna." (Argos); https://www.paternoster.se/fragor-svar — "Hundar är välkomna i våra \"Fyrbiträdesrum Innergård\"." (läst 2026-12-02)
+      { q: 'Får man ta med hund?', a: 'På flera av ställena finns rum där hund är välkommen, men inte i alla rum. I Örskärs Engelska grundet är husdjur inte tillåtna. Fråga när du bokar.' },
+    ],
+  },
+  {
+    slug: "salsafari",
+    title: "Sälsafari: här ser du sälar i skärgården",
+    excerpt: "Knubbsälar i Kosterhavet och på Väderöarna, gråsälar på Utklippan i Blekinge. Var du kan se sälar, hur du tar dig dit och vilka regler som gäller för att inte störa dem.",
+    category: "Aktivitet",
+    emoji: "🦭",
+    readTime: "4 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://selincharter.com/salsafari-stromstad-koster-ursholmen/ — "spana efter knubbsälar"; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Knubbsäl föder också sina ungar på flera av öarna."; https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/utklippan.html — "Gråsäl ses ofta vila på Degerhuvudet och klipporna där omkring" (läst 2026-12-02)
+      { q: 'Var kan man se sälar i Sverige?', a: 'Till exempel i Kosterhavet, där Selin Charter kör sälsafari bland knubbsälar, på Väderöarna, där knubbsälen föder ungar, och på Utklippan i Blekinge, där gråsäl ofta vilar på klipporna.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "uppehålla sig eller färdas närmare än 100 meter inom sälskyddsområden under tiden 15 maj–15 juli."; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Under tiden 1 mars – 31 augusti gå iland på öar och skar samt vistas eller passera närmare öar och skär än 100 meter inom fågel- och sälskyddsområden"; https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/utklippan.html — "otillbörligt störa djurlivet" (läst 2026-12-02)
+      { q: 'Vilka regler gäller vid sälarnas skyddsområden?', a: 'I Kosterhavets nationalpark får du mellan 15 maj och 15 juli inte uppehålla dig eller färdas närmare än 100 meter inom sälskyddsområdena. På Väderöarna får du mellan 1 mars och 31 augusti inte gå i land på öar och skär inom fågelskyddsområdena och sälskyddsområdena eller komma närmare dem än 100 meter. På Utklippan är det förbjudet att otillbörligt störa djurlivet.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "starta och landa med luftfartyg, gäller även drönare."; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Starta eller landa med luftfarkost. Gäller även drönare" (läst 2026-12-02)
+      { q: 'Får man använda drönare för att fotografera sälarna?', a: 'Det är förbjudet att starta och landa drönare både i Kosterhavets nationalpark och i Väderöarnas naturreservat.' },
+    ],
+  },
+  {
     slug: "ockeroarna",
     title: "Öckeröarna: Hönö, Öckerö, Björkö och Nordöarna",
     excerpt: "Öckerö kommun i Göteborgs skärgård har cirka 1 000 öar och skär och tio bebodda öar. Vägfärjorna, de bilfria öarna och naturen på Hönö, Björkö, Rörö, Hyppeln, Källö och Knippla.",
