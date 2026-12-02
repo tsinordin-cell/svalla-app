@@ -1199,18 +1199,21 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "hoga-kusten-guide",
-    title: "Höga Kusten: guide till UNESCO-världsarvet",
-    excerpt: "Världens högsta kust, Skuleskogen och djupa fjärdar. Komplett guide till sommarsemester längs Höga Kusten.",
+    title: "Höga Kusten: guide till Unescovärldsarvet",
+    excerpt: "Höga Kusten är Unescovärldsarv sedan 2000 tack vare landhöjningen. Skuleskogens nationalpark, regler, vägen dit och fyrön Högbonden.",
     category: "Region",
     emoji: "🏔",
-    readTime: "9 min",
+    readTime: "4 min",
     fullContent: true,
     faqs: [
-      { q: 'Varför är Höga Kusten ett Unescovärldsarv?', a: 'Höga Kusten har världens högsta landhöjning efter istiden, upp till 286 meter. Den dramatiska topografin med höga klippor, djupa fjärdar och isostatisk landhöjning är unik i världen.' },
-      { q: 'Hur tar man sig till Höga Kusten?', a: 'Med tåg (SJ) till Kramfors eller Härnösand, sedan buss längs kusten. Med bil via E4 och sedan länsvägar. Från Stockholm är det ca 4 till 5 timmar med bil.' },
-      // KÄLLA: sverigesnationalparker.se, Skuleskogens nationalpark (läst 2026-08-15): Slåttdalsskrevan 200 m lång, 30 m djup, 7 m bred
-      { q: 'Vad ska man göra på Höga Kusten?', a: 'Vandra i Skuleskogen (Nationalpark), besök Slåttdalskrevan (30 m djup klippspricka), kör Höga Kustenleden, bada i fjärdarna och se solnedgången från Skuleberget (295 m).' },
-      { q: 'Är Höga Kusten bra för familjer?', a: 'Ja, om barnen gillar natur och vandring. Skuleskogen har lättare stigar och Ångermanälvens mynning erbjuder fantastiska badplatser. Området är mindre turistifierat än kusterna längre söderut.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000. Grunden till detta är den geologiskt sett snabba och stora landhöjningen efter den senaste inlandsisen."; "Höga Kusten blev isfritt för ungefär 10 500 år sedan. Då började havet bearbeta landskapet, och sedan dess har landet höjts 286 meter i förhållande till havsytan." (läst 2026-12-02)
+      { q: 'Varför är Höga Kusten ett världsarv?', a: 'Höga Kusten blev världsarv år 2000 på grund av den snabba och stora landhöjningen efter den senaste inlandsisen. Sedan området blev isfritt för ungefär 10 500 år sedan har landet höjts 286 meter i förhållande till havsytan.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/skuleskogens-nationalpark.html — "Kör E4 mellan Örnsköldsvik och Härnösand. Cirka fem kilometer norr om Skuleberget och naturum Höga Kusten är det skyltat mot Skuleskogens nationalpark, Entré Väst."; "På vardagar går det att åka buss med linje 50 och kliva av vid hållplatsen Skuleskogen entré V E4." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Skuleskogens nationalpark?', a: 'Kör E4 mellan Örnsköldsvik och Härnösand och följ skyltarna mot Entré Väst, cirka fem kilometer norr om Skuleberget och naturum Höga Kusten. På vardagar går buss linje 50 till hållplatsen Skuleskogen entré V E4.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/skuleskogens-nationalpark.html — "flera övernattningsstugor står öppna året runt"; "Stugorna går inte att boka."; "Tälta annat än på särskilt anvisade platser och maximalt tre nätter på samma plats under tiden 1 maj-30 september." (läst 2026-12-02)
+      { q: 'Kan man sova i Skuleskogen?', a: 'Ja. Flera övernattningsstugor står öppna året runt, och de går inte att boka. Från 1 maj till 30 september får du tälta på anvisade platser, högst tre nätter på samma plats.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Ytterst i Höga kustens havsband reser sig den branta ön Högbonden ur Bottenhavet. Överst på berget står fyren med den gamla fyrvaktarbostaden som idag är vandrarhem."; "Vid blåsig väderlek kan det vara omöjligt att lägga till vid ön." (läst 2026-12-01)
+      { q: 'Vad är Högbonden?', a: 'En brant ö ytterst i Höga kustens havsband. Överst på berget står fyren, och den gamla fyrvaktarbostaden är i dag vandrarhem. Vid blåsigt väder kan det vara omöjligt att lägga till vid ön.' },
     ],
   },
   {
@@ -5277,6 +5280,25 @@ export const GUIDES: GuideMeta[] = [
       { q: "Kan man bada i skärgården på våren?", a: "Vattnet är kallt, eftersom havet värms från ytan först när solen står högre på våren. Sjöräddningssällskapet varnar för köldchock i kallt vatten, då man inte kan kontrollera andningen." },
       // KÄLLA: https://skargardsstiftelsen.se/omraden/arholma/ — "För den som vill vandra passerar Stockholm Archipelago Trail över Arholma."; https://skargardsstiftelsen.se/omraden/namdo/ — "För den som vill vandra finns här en etapp av Stockholm Archipelago Trail."; https://www.waxholmsbolaget.se/reseplanering/resmal/uto — "lämpar sig väl för en dagstur året om"; https://www.lansstyrelsen.se/stockholm/besoksmal/nationalparker/namdoskargardens-nationalpark.html — "Du ser ofta havsörn"
       { q: "Vad kan man göra i skärgården på våren?", a: "Vandra, till exempel på Stockholm Archipelago Trail som passerar Arholma och Nämdö, göra dagstur till Utö eller titta på fåglar. I Nämdöskärgårdens nationalpark ser man ofta havsörn." },
+    ],
+  },
+  {
+    slug: "vanerns-skargard",
+    title: "Vänerns skärgård: Djurö nationalpark, Brommö, Kållandsö och Lurö",
+    excerpt: "Vänern har Europas största sötvattenskärgård enligt Länsstyrelsen i Värmland. Guide till Djurö nationalpark, Torsö, Brommö, Onsö, Kållandsö och Lurö.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.smhi.se/kunskapsbanken/hydrologi/de-stora-sjoarna/fakta-om-vanern — "Vänern är Sveriges största sjö och Europas tredje största sjö."; "Medelarea (km2) 5450"; "Största djup (m) 106" (läst 2026-12-02)
+      { q: 'Hur stor är Vänern?', a: 'Vänern är Sveriges största sjö och Europas tredje största, med en medelarea på 5 450 kvadratkilometer enligt SMHI. Största djupet är 106 meter.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/djuro-nationalpark.html — "Djurö kan bara besökas med egen båt eller med taxibåt. I nuläget finns ingen reguljär båttrafik som kör ut folk." (läst 2026-12-02); https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/djuro-nationalpark/besok-parken/hitta-hit — "Från Lidköping"; "Från Mariestad"; "Från Gullspång"; "Från Säffle"; "Malbergs hamn är nationalparkens huvudentré" (läst 2026-11-17)
+      { q: 'Hur tar man sig till Djurö nationalpark?', a: 'Med egen båt eller taxibåt. Det finns ingen reguljär båttrafik. Taxibåt finns från Lidköping, Mariestad, Gullspång och Säffle, och Malbergs hamn är nationalparkens huvudentré.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/brommo-skargard.html — "Du tar dig dit via Torsö och en mindre färja till Brommö eller med egen båt. Parkera bilen i Laxhall, färjan tar endast cyklister och gående." (läst 2026-12-02)
+      { q: 'Kan man ta bilen till Brommö?', a: 'Nej. Färjan till Brommö tar bara cyklister och gående, så bilen parkeras i Laxhall. Du kan också komma med egen båt.' },
+      // KÄLLA: https://saffle.se/uppleva-och-gora/visit-saffle/inspiration/destinationsguide/ekenas-luro.html — "Resan till Lurö startar vid Ekenäs gästhamn"; "Luröbåten lägger till på västra sidan av Husön vid gården Stenstaka"; "Därefter går båten vidare till Basteviken, Lurös huvudbrygga."; "Luröbåten tar cirka 1 timme."; "Tänk på att boka din resa i förväg!" (läst 2026-11-17); https://www.lansstyrelsen.se/varmland/besoksmal/naturreservat/luro-skargard.html — "Området nås sommartid endast med båt." (läst 2026-11-17)
+      { q: 'Hur kommer man till Lurö?', a: 'Sommartid med Luröbåten från Ekenäs gästhamn. Den lägger till vid Stenstaka på Husön och går vidare till Basteviken, Lurös huvudbrygga. Turen tar cirka en timme, och resan bokas i förväg.' },
     ],
   },
 ]
