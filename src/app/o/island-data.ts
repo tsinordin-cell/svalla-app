@@ -13822,6 +13822,182 @@ export const ISLANDS: Island[] = [
       bad: { beaches: ['Byviken (sandstrand)', 'Lillhällan', 'Trappudden', 'Trappsand', 'Ängesöbron'] },
     },
   },
+  // ─── TRANHOLMEN (DANDERYD) ────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-02 (omgång 10). Danderyds kommun (sidan om Tranholmsbron, uppdaterad 2026-04-15, sidan om kollektivtrafik och planbeskrivningen för Tranholmen 1:92 från 2022), Tranholmens samfällighetsförenings egen sida (öns regler) och Lantmäteriet.
+  {
+    slug: 'tranholmen',
+    name: 'Tranholmen',
+    // KÄLLA: https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/tranholmsbron/ — "Tranholmen är en ö i Lilla Värtan i Danderyds kommun." (läst 2026-12-02)
+    region: 'mellersta',
+    regionLabel: 'Lilla Värtan',
+    emoji: '🌉',
+    // KÄLLA: https://www.tranholmen.se/var-samfallighet/stigar-transporter — "Tranholmen är en bilfri ö, och ingen typ av motorfordonstrafik är tillåten." (läst 2026-12-02); https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/tranholmsbron/ — "Under vinterhalvåret förbinder en pontonbro Tranholmen med fastlandet." (läst 2026-12-02)
+    tagline: 'Bilfri ö i Lilla Värtan i Danderyds kommun, med en pontonbro till fastlandet på vinterhalvåret.',
+    seoTitle: 'Tranholmen i Danderyd: den bilfria ön med vinterbro',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tranholmen — Lantmäteriet Min karta: Tranholmen | Danderyd | Bebyggelse, E 675511 N 6586087 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-02)
+    lat: 59.3768,
+    lng: 18.0894,
+    description: [
+      // KÄLLA: https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/tranholmsbron/ — "Tranholmen är en ö i Lilla Värtan i Danderyds kommun. Det finns cirka 200 fastigheter och många fastboende på ön." (läst 2026-12-02); https://www.danderyd.se/contentassets/771dc820f8334a9092c1a5e94819b0f9/planbeskrivning-tranholmen1.92-antagande.pdf — "ön Tranholmen i Stocksund, Danderyds kommun"; "Redan på 1600-talet hade Tranholmen fastboende då torpare med koppling till Djursholms gods befolkade ön. På 1930-talet styckades majoriteten av öns tomter av, då som fritidstomter."; "fritidshusbebyggelsen i stora delar har omvandlats till permanentbostäder" (läst 2026-12-02)
+      'Tranholmen är en ö i Lilla Värtan, i Stocksund i Danderyds kommun. Här finns cirka 200 fastigheter och många fastboende. Redan på sextonhundratalet hade ön fastboende, torpare med koppling till Djursholms gods. På trettiotalet styckades de flesta tomterna av som fritidstomter, och sedan dess har fritidshusen i stora delar blivit permanentbostäder.',
+      // KÄLLA: https://www.tranholmen.se/var-samfallighet/stigar-transporter — "Tranholmen är en bilfri ö, och ingen typ av motorfordonstrafik är tillåten."; "De enda undantagen gäller för kommunens sophämtningsfordon och de fordon som genom avtal med föreningarnas entreprenör används för transporter på ön."; "Stigarna på ön håller inte för tung trafik" (läst 2026-12-02); https://www.danderyd.se/contentassets/771dc820f8334a9092c1a5e94819b0f9/planbeskrivning-tranholmen1.92-antagande.pdf — "Vägarna på ön utgörs av grusade stigar med bitvis kraftiga lutningar."; "Transport av varor och dylikt sker primärt till fots och med hjälp av t.ex. dragkärror."; "Tranholmen är mycket kuperat" (läst 2026-12-02)
+      'Ön är mycket kuperad, och vägarna är grusade stigar med bitvis kraftiga lutningar. Tranholmen är bilfri. Enligt samfällighetsföreningen gäller de enda undantagen kommunens sophämtningsfordon och de fordon som genom avtal med föreningarnas entreprenör används för transporter på ön. Enligt kommunens planbeskrivning fraktas varor främst till fots och med dragkärror.',
+      // KÄLLA: https://www.danderyd.se/contentassets/771dc820f8334a9092c1a5e94819b0f9/planbeskrivning-tranholmen1.92-antagande.pdf — "Gällande detaljplan reglerar byggrätterna på ön med syftet att bevara den småskaliga karaktären samtidigt som permanentboende möjliggörs, och för att säkra att ön även i fortsättningen präglas av småskalighet, skog och natur." (läst 2026-12-02)
+      'Enligt kommunens planbeskrivning från 2022 reglerar detaljplanen byggrätterna på ön i syfte att bevara den småskaliga karaktären, så att Tranholmen även i fortsättningen präglas av småskalighet, skog och natur.',
+    ],
+    facts: {
+      // KÄLLA: https://www.tranholmen.se/var-samfallighet/stigar-transporter — "Tranholmen är en bilfri ö" (läst 2026-12-02); https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/tranholmsbron/ — "Under vinterhalvåret förbinder en pontonbro Tranholmen med fastlandet." (läst 2026-12-02); https://www.danderyd.se/contentassets/771dc820f8334a9092c1a5e94819b0f9/planbeskrivning-tranholmen1.92-antagande.pdf — "Redan på 1600-talet hade Tranholmen fastboende" (läst 2026-12-02)
+      known_for: 'Bilfri ö, pontonbro på vinterhalvåret, fastboende redan på sextonhundratalet',
+    },
+    activities: [],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/tranholmsbron/ — "Under vinterhalvåret förbinder en pontonbro Tranholmen med fastlandet. Övrig tid sker trafiken till och från ön med båt."; "Varje vinter lägger kommunen ut en temporär broförbindelse till Tranholmen" (läst 2026-12-02); https://www.danderyd.se/bygga-bo-och-miljo/parker-och-naturomraden/parker-i-danderyd/stocksund/svanholmsparken/ — "I parken finns också brofästet till Tranholmsbron" (läst 2026-12-02)
+      { method: 'Pontonbro på vintern', from: 'Svanholmsparken, Stocksund', desc: 'Varje vinter lägger kommunen ut en pontonbro mellan fastlandet och ön. Brofästet ligger i Svanholmsparken i Stocksund. Övrig tid tar du dig till ön med båt.', icon: '🌉', url: 'https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/tranholmsbron/' },
+      // KÄLLA: https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/ — "En pendelbåt angör också Tranholmen och Ekudden. Mer information om det finns hos SL, Storstockholms lokaltrafik" (läst 2026-12-02)
+      { method: 'Pendelbåt', desc: 'Enligt kommunen angör en pendelbåt Tranholmen. Mer information finns hos SL.', icon: '⛴', url: 'https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.danderyd.se/contentassets/771dc820f8334a9092c1a5e94819b0f9/planbeskrivning-tranholmen1.92-antagande.pdf — "På Tranholmen finns ingen privat eller offentlig service, undantaget den förskoleverksamhet som idag finns på ön och som bedrivs i privat regi." (läst 2026-12-02)
+      'Enligt kommunens planbeskrivning från 2022 fanns då ingen privat eller offentlig service på ön, förutom förskoleverksamhet. Ta med det du behöver.',
+    ],
+    related: ['fjaderholmarna'],
+    tags: ['danderyd', 'stocksund', 'bilfritt', 'historia'],
+  },
+  // ─── SELAÖN (MÄLAREN) ─────────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-02 (omgång 10). Länsstyrelsen Södermanland (Åsa gravfält), Strängnäs kommun, Lantmäteriet och Mälsåkers slotts egen sida (föreningen Mälsåkers Framtid) för slottet och bryggan.
+  {
+    slug: 'selaon',
+    name: 'Selaön',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Sela%C3%B6n — Lantmäteriet Min karta: Selaön | Strängnäs | Natur- och terrängnamn (läst 2026-12-02); https://malsaker.nu/ — "Mälsåkers slott är ett av Sveriges vackraste barockslott beläget på Selaön" (läst 2026-12-02)
+    region: 'mellersta',
+    regionLabel: 'Mälaren',
+    emoji: '🏰',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Sela%C3%B6n — Lantmäteriet Min karta: Selaön | Strängnäs | Natur- och terrängnamn (läst 2026-12-02); https://www.lansstyrelsen.se/sodermanland/besoksmal/naturreservat/nybble-holme.html — "norr om Selaön i Mälaren" (läst 2026-12-02); https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "Tvärs över Selaön går en rullstensås som är känd både för sin fina flora och för de många fornlämningarna."; "Hit vallfärdar varje vår många besökare för att njuta av backsippan som blommar i tusental." (läst 2026-12-02); https://malsaker.nu/ — "Mälsåkers slott är ett av Sveriges vackraste barockslott beläget på Selaön" (läst 2026-12-02)
+    tagline: 'Ö i Mälaren i Strängnäs kommun, med Åsa gravfält där backsippan blommar i tusental och barockslottet Mälsåker.',
+    seoTitle: 'Selaön i Mälaren: Åsa gravfält och Mälsåkers slott',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Sela%C3%B6n — Lantmäteriet Min karta: Selaön | Strängnäs | Natur- och terrängnamn, E 623234 N 6586820 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-02)
+    lat: 59.4019,
+    lng: 17.1706,
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "Tvärs över Selaön går en rullstensås som är känd både för sin fina flora och för de många fornlämningarna. Längs med åsen ligger fornlämningarna som på ett pärlband. På en sträcka på en kilometer finns nära tusen förhistoriska gravanläggningar. Den mest kända platsen på åsen är Åsa gravfält som ligger på krönet av åsen." (läst 2026-12-02); https://www.lansstyrelsen.se/sodermanland/besoksmal/naturreservat/nybble-holme.html — "Naturreservatet är beläget några hundra meter norr om Selaön i Mälaren"; "Kommun: Strängnäs" (läst 2026-12-02)
+      'Selaön ligger i Mälaren i Strängnäs kommun. Tvärs över ön går en rullstensås som är känd både för sin flora och för sina fornlämningar. På en sträcka av en kilometer finns nära tusen förhistoriska gravanläggningar, och mest känd är Åsa gravfält på åsens krön.',
+      // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "Den mest uppmärksammade graven är den 33 meter långa skeppsformade graven vid Åsa. Den består av 45 resta stenar. Med tanke på de många gravarna i området kan man dra slutsatsen att delar av Selaön måste varit mycket tätt befolkat under vårt första årtusende."; "Avståndet till Birka är vattenvägen bara 2 mil." (läst 2026-12-02)
+      'Den mest uppmärksammade graven är den 33 meter långa skeppsformade graven vid Åsa, med 45 resta stenar. Enligt Länsstyrelsen tyder de många gravarna på att delar av Selaön var mycket tätt befolkade under vårt första årtusende. Vattenvägen till Birka är bara två mil.',
+      // KÄLLA: https://malsaker.nu/ — "Mälsåkers slott är ett av Sveriges vackraste barockslott beläget på Selaön"; "Det ligger 2 mil från både Mariefred och Strängnäs och 6 km från orten Stallarholmen. Slottet har en omväxlande historia från Sveriges stormaktstid på 1600-talet till norskt hemlighetsmakeri under andra världskriget."; "Verksamheten drivs av den ideella föreningen Mälsåkers Framtid." (läst 2026-12-02)
+      'På ön ligger barockslottet Mälsåker, sex kilometer från Stallarholmen. Slottet har en historia som sträcker sig från stormaktstiden på sextonhundratalet till norskt hemlighetsmakeri under andra världskriget. Verksamheten i slottet drivs av den ideella föreningen Mälsåkers Framtid.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "Den mest kända platsen på åsen är Åsa gravfält"; "backsippan som blommar i tusental" (läst 2026-12-02); https://malsaker.nu/ — "Mälsåkers slott är ett av Sveriges vackraste barockslott beläget på Selaön" (läst 2026-12-02)
+      known_for: 'Mälsåkers slott, Åsa gravfält, backsippor på våren',
+    },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "I april månad börjar backsippan vanligtvis blomma, och framförallt är det i den östra betesfållan på Åsa gravfält som backsipporna breder ut sig. Detta är också den mest strövvänliga hagen tillsammans med Fröberga."; "Här går kor, hästar och får på bete." (läst 2026-12-02)
+      { icon: '🌸', name: 'Backsippor på Åsa gravfält', desc: 'Backsippan börjar vanligtvis blomma i april, framför allt i den östra betesfållan på gravfältet. Den hagen är, tillsammans med Fröberga, den mest strövvänliga. I hagarna går kor, hästar och får på bete.' },
+      // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "Vid Åsa gravfält och Fröberga har du vidsträckta vyer ner mot slätten. Bland fågelskådare är det populärt att stanna till här och titta efter sträckande fågel. Särskilt från slutet av augusti till mitten av oktober kan det under bra dagar passera en hel del rovfågel." (läst 2026-12-02)
+      { icon: '🦅', name: 'Fågelskådning vid Åsa och Fröberga', desc: 'Vid Åsa gravfält och Fröberga har du vidsträckta vyer ner mot slätten. Särskilt från slutet av augusti till mitten av oktober kan det under bra dagar passera en hel del rovfågel.' },
+      // KÄLLA: https://malsaker.nu/ — "Vid slottet finns en brygga som är tillgänglig för alla. Det går att lägga till för ett dagbesök eller för en övernattning i båten."; "Djupet vid bryggnocken är ca 1,8 m. Det finns även en badstege."; "Slottsparken är tillgänglig året runt." (läst 2026-12-02)
+      // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/naturreservat/nybble-holme.html — "Naturreservatet är beläget några hundra meter norr om Selaön i Mälaren, hit kommer du endast med egen båt."; "Välkommen till en ö med gammal skog, höga hällmarker och vackra vyer över Mälaren!"; "Det finns dock inga markerade stigar, byggnader eller andra besöksanordningar."; "göra upp eld" (förbjudet) (läst 2026-12-02)
+      { icon: '🌲', name: 'Nybble holme', desc: 'Naturreservat på en ö några hundra meter norr om Selaön, med gammal skog, höga hällmarker och utsikt över Mälaren. Hit kommer du bara med egen båt. Det finns inga markerade stigar, och det är förbjudet att göra upp eld.' },
+      { icon: '⚓', name: 'Bryggan vid Mälsåkers slott', desc: 'Bryggan vid slottet är öppen för alla, för ett dagbesök eller en natt i båten. Djupet vid bryggnocken är cirka 1,8 meter, och det finns en badstege. Slottsparken är tillgänglig året runt.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "Kör över bron i Stallarholmen och håll därefter till vänster mot Överselö. Ta skyltad avtagsväg åt höger (Åsagravfältet 1). Fortsätt drygt 1 km och parkera vid kulturminnesskylten." (läst 2026-12-02); https://malsaker.nu/ — "Med bil följer man skyltar mot Stallarholmen, kör över bron till Selaön, tar höger mot Ytterselö och följer sedan skyltar mot Mälsåkers slott." (läst 2026-12-02)
+      { method: 'Bil', from: 'Stallarholmen', desc: 'Kör över bron i Stallarholmen. Till Åsa gravfält håller du vänster mot Överselö och tar den skyltade avtagsvägen åt höger. Till Mälsåkers slott tar du höger mot Ytterselö och följer skyltarna.', icon: '🚗', url: 'https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://malsaker.nu/ — "Slottet är stängt för besökare 2026 och öppnar igen juni 2027. Slottsparken är tillgänglig året runt."; "Caféet är stängt för besökare 2026 och öppnar igen juni 2027."; "Under hela året är slottet tillgängligt för gruppvisningar och bokade evenemang." (läst 2026-12-02)
+      'Enligt föreningen bakom Mälsåkers slott är slottet och slottscaféet stängda för besökare och öppnar igen i juni 2027. Slottet går att boka för gruppvisningar och evenemang året runt, och slottsparken är tillgänglig året runt.',
+    ],
+    related: ['adelso', 'birka'],
+    tags: ['mälaren', 'strängnäs', 'slott', 'fornlämningar', 'fåglar'],
+    // KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html — "Området kring Åsa gravfält räknas som en av de viktigaste lokalerna i Södermanland för de ovanliga insekterna trumgräshoppa och svartfläckig blåvinge." (läst 2026-12-02)
+    did_you_know: 'Området kring Åsa gravfält räknas som en av de viktigaste platserna i Södermanland för de ovanliga insekterna trumgräshoppa och svartfläckig blåvinge.',
+  },
+  // ─── OAXEN (SÖDERTÄLJE) ───────────────────────────────────────────────────
+  // Ny ö-profil 2026-12-02 (omgång 10). Bara Länsstyrelsen Stockholm (bevarandeplan för Natura 2000 Oaxen SE0110127, reviderad 2016-12-20) och Lantmäteriet. Ingen "ta dig dit": ingen tillåten källa hittad för färja eller båt.
+  {
+    slug: 'oaxen',
+    name: 'Oaxen',
+    // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416 — "Kommun Södertälje"; "Natura 2000-området Oaxen består av den höga branta kalkklippa som utgör ön Oaxens norra udde." (läst 2026-12-02)
+    region: 'södra',
+    regionLabel: 'Södra skärgården',
+    emoji: '🪨',
+    // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416 — "Kommun Södertälje"; "Natura 2000-området Oaxen består av den höga branta kalkklippa som utgör ön Oaxens norra udde. På resten av ön finns bebyggelse, kalkbrott och industrilämningar." (läst 2026-12-02)
+    tagline: 'Ö i Södertälje kommun med en hög och brant kalkklippa på norra udden, och bebyggelse och kalkbrott på resten av ön.',
+    seoTitle: 'Oaxen i Södertälje: kalkklippan på norra udden',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Oaxen — Lantmäteriet Min karta: Oaxen | Södertälje | Natur- och terrängnamn, E 656001 N 6540267 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-02)
+    lat: 58.9735,
+    lng: 17.7137,
+    description: [
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416 — "Kommun Södertälje"; "Natura 2000-området Oaxen består av den höga branta kalkklippa som utgör ön Oaxens norra udde. På resten av ön finns bebyggelse, kalkbrott och industrilämningar. Även inom Natura 2000-området finns en del äldre kalkbrott."; "Berget är mellan 20 och 30 meter högt, men branterna är högst ca 20 meter." (läst 2026-12-02)
+      'Oaxen ligger i Södertälje kommun. Enligt Länsstyrelsens bevarandeplan från 2016 är öns norra udde en hög och brant kalkklippa, skyddad enligt Natura 2000. Berget är mellan 20 och 30 meter högt, och branterna är högst cirka 20 meter. På resten av ön finns bebyggelse, kalkbrott och industrilämningar.',
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416 — "Kring Södertörns kuster finns spridda förekomster av urbergskalk, varav flera av dem i Södertäljeviken har varit föremål för omfattande kalkbrytning."; "genom kalkbrotten har några av de större bergen förlorat betydande delar av sin areal. Det gäller bland annat Oaxen (utanför Natura 2000-området)." (läst 2026-12-02)
+      'Kring Södertörns kuster finns spridda förekomster av urbergskalk, och flera av dem i Södertäljeviken har brutits i stor skala. Enligt Länsstyrelsen har kalkbrotten tagit betydande delar av Oaxens berg, utanför det område som är skyddat enligt Natura 2000.',
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416 — "Områdets prioriterade bevarandevärden är kalkhällarna, alltså alvar och kalkbranter, samt styv kalkmossa."; "vid senare inventering har det visat sig att Oaxen tillhör länets rikare lokaler för styv kalkmossa."; "Smalgrynsnäcka och en även i övrigt rik molluskfauna har hittats så väl på flata hällar som i förnaansamlingar i klippskrevor i branterna." (läst 2026-12-02)
+      'Det som skyddas är framför allt kalkhällarna och styv kalkmossa. Enligt bevarandeplanen hör Oaxen till länets rikare platser för mossan. På hällarna och i klippskrevorna har man också hittat smalgrynsnäcka och en rik fauna av snäckor.',
+    ],
+    facts: {
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416 — "Natura 2000-området Oaxen består av den höga branta kalkklippa som utgör ön Oaxens norra udde. På resten av ön finns bebyggelse, kalkbrott och industrilämningar."; "Oaxen tillhör länets rikare lokaler för styv kalkmossa" (läst 2026-12-02)
+      known_for: 'Kalkklippan på norra udden, kalkbrott, styv kalkmossa',
+    },
+    activities: [],
+    accommodation: [],
+    getting_there: [],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416 — "Markslitage från friluftsliv, betesdjur eller vilt." (hot mot alvar och mot styv kalkmossa); "Skorplavar, bladlavar och mosskuddar ska dominera hällarna. För mycket störning glesar ut mosskuddarna." (läst 2026-12-02)
+      'Gå varsamt på kalkhällarna. Enligt Länsstyrelsen är markslitage från friluftsliv ett hot mot hällarna och mosskuddarna där.',
+    ],
+    related: ['morko', 'toro'],
+    tags: ['södertälje', 'kalk', 'natura 2000', 'geologi'],
+  },
+  // ─── KÖPSTADSÖ (GÖTEBORGS SÖDRA SKÄRGÅRD) ────────────────────────────────
+  // Ny ö-profil 2026-12-02 (omgång 10). Göteborgs stad (Förstudie: Södra skärgården, stadsbyggnadskontoret 2022-12-20), Styrsöbolaget (operatören) och Lantmäteriet. Inga tider.
+  {
+    slug: 'kopstadso',
+    name: 'Köpstadsö',
+    // KÄLLA: https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/43772820603D9E81C125899800483B8E/%24File/11%20B%20Forstudie_Sodra_skargarden.pdf — "Södra skärgården består av ett 30-tal öar, med flest åretruntboende på Styrsö, Donsö, Brännö, Asperö, Köpstadsö och Vrångö." (läst 2026-12-02)
+    region: 'goteborg',
+    regionLabel: 'Göteborgs södra skärgård',
+    emoji: '🛒',
+    // KÄLLA: https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/43772820603D9E81C125899800483B8E/%24File/11%20B%20Forstudie_Sodra_skargarden.pdf — "med flest åretruntboende på Styrsö, Donsö, Brännö, Asperö, Köpstadsö och Vrångö" (läst 2026-12-02); https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "Linje 282: Stenpiren/Saltholmen mot Köpstadsö, Styrsö, Källö, Vargö och Brännö Husvik." (läst 2026-12-02)
+    tagline: 'Ö med åretruntboende i Göteborgs södra skärgård, med båt från Saltholmen.',
+    seoTitle: 'Köpstadsö i Göteborgs södra skärgård: båten från Saltholmen',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=K%C3%B6pstads%C3%B6 — Lantmäteriet Min karta: Köpstadsö | Göteborg | Natur- och terrängnamn, E 309072 N 6392099 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-02)
+    lat: 57.6307,
+    lng: 11.8021,
+    description: [
+      // KÄLLA: https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/43772820603D9E81C125899800483B8E/%24File/11%20B%20Forstudie_Sodra_skargarden.pdf — "Södra skärgården består av ett 30-tal öar. De öar som har flest åretruntboende är Styrsö, Donsö, Brännö, Asperö, Köpstadsö och Vrångö." (läst 2026-12-02)
+      'Köpstadsö ligger i Göteborgs södra skärgård, som består av ett trettiotal öar. Enligt Göteborgs stads förstudie från 2022 är den en av de sex öar där flest bor året runt, tillsammans med Styrsö, Donsö, Brännö, Asperö och Vrångö.',
+    ],
+    facts: {
+      // KÄLLA: https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "Linje 282: Stenpiren/Saltholmen mot Köpstadsö, Styrsö, Källö, Vargö och Brännö Husvik." (läst 2026-12-02)
+      travel_time: 'Linje 282 från Saltholmen, vissa turer från Stenpiren',
+      // KÄLLA: https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/43772820603D9E81C125899800483B8E/%24File/11%20B%20Forstudie_Sodra_skargarden.pdf — "De öar som har flest åretruntboende är Styrsö, Donsö, Brännö, Asperö, Köpstadsö och Vrångö." (läst 2026-12-02)
+      known_for: 'Åretruntboende ö i Göteborgs södra skärgård',
+    },
+    activities: [],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "Linje 282: Stenpiren/Saltholmen mot Köpstadsö, Styrsö, Källö, Vargö och Brännö Husvik."; "Reser du med kollektivtrafiken till Södra skärgården utgår våra linjer i huvudsak från Saltholmen, samt vissa turer från Stenpiren i centrum."; "Spårvagnslinje 11 kör hela året till Saltholmen." (läst 2026-12-02)
+      { method: 'Båt', from: 'Saltholmen', desc: 'Båtlinje 282 går på uppdrag av Västtrafik från Saltholmen till Köpstadsö och vidare mot Styrsö och Brännö. Vissa turer går från Stenpiren i centrum. Till Saltholmen går spårvagnslinje 11 hela året.', icon: '⛴', url: 'https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/' },
+    ],
+    harbors: [],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "Vid Saltholmen finns endast parkeringsplatser för besökande med handikapptillstånd. Övriga besökande hänvisas till besöksparkeringar vid Långedrags spårvagnshållplats, samt sommartid Hinsholmen."; "När det är fint badväder blir parkeringarna snabbt fulla vid Långedrag. Om det är möjligt att resa kollektivt är det bättre att ta spårvagnen hela vägen från stan till Saltholmen, eller att ta båten direkt från Stenpiren i city." (läst 2026-12-02)
+      'Vid Saltholmen finns bara parkering för den som har handikapptillstånd. Övriga hänvisas till besöksparkeringarna vid Långedrags spårvagnshållplats, och på sommaren även Hinsholmen. Enligt rederiet blir parkeringarna vid Långedrag snabbt fulla när det är fint badväder. Kan du resa kollektivt är det bättre att ta spårvagnen hela vägen till Saltholmen, eller båten direkt från Stenpiren.',
+    ],
+    related: ['styrso', 'branno', 'donso', 'vrango'],
+    tags: ['göteborg', 'södra skärgården', 'kollektivtrafik'],
+  },
 ]
 
 // ── Bohuslän-utvidgning (västkustens öar, sedan 2026-04) ─────────────────

@@ -12328,6 +12328,119 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     }
   ],
+  "tranholmen": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tranholmen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Tranholmen | Danderyd | Bebyggelse, E 675511 N 6586087 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-02",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/tranholmsbron/",
+      "org": "danderyd.se",
+      "vad": "Under vinterhalvåret förbinder en pontonbro Tranholmen med fastlandet. Övrig tid sker trafiken till och från ön med båt.; Varje vinter lägger kommunen ut en temporär broförbindelse till Tranholmen",
+      "last": "2026-12-02",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.danderyd.se/contentassets/771dc820f8334a9092c1a5e94819b0f9/planbeskrivning-tranholmen1.92-antagande.pdf",
+      "org": "danderyd.se",
+      "vad": "ön Tranholmen i Stocksund, Danderyds kommun; Redan på 1600-talet hade Tranholmen fastboende då torpare med koppling till Djursholms gods befolkade ön. På 1930-talet styckades majoriteten av öns tomter av, då som fritidstomter.; fritidshusbebyggelsen i stora delar har omvandlats till permanentbostäder",
+      "last": "2026-12-02",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.danderyd.se/bygga-bo-och-miljo/parker-och-naturomraden/parker-i-danderyd/stocksund/svanholmsparken/",
+      "org": "danderyd.se",
+      "vad": "I parken finns också brofästet till Tranholmsbron",
+      "last": "2026-12-02",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.danderyd.se/trafik-och-resor/kollektivtrafik-och-infrastruktur/",
+      "org": "danderyd.se",
+      "vad": "En pendelbåt angör också Tranholmen och Ekudden. Mer information om det finns hos SL, Storstockholms lokaltrafik",
+      "last": "2026-12-02",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tranholmen.se/var-samfallighet/stigar-transporter",
+      "org": "tranholmen.se",
+      "vad": "Tranholmen är en bilfri ö, och ingen typ av motorfordonstrafik är tillåten.; De enda undantagen gäller för kommunens sophämtningsfordon och de fordon som genom avtal med föreningarnas entreprenör används för transporter på ön.; Stigarna på ön håller inte för tung trafik",
+      "last": "2026-12-02",
+      "myndighet": false
+    }
+  ],
+  "selaon": [
+    {
+      "url": "https://www.lansstyrelsen.se/sodermanland/besoksmal/naturreservat/nybble-holme.html",
+      "org": "Länsstyrelsen Södermanland",
+      "vad": "Naturreservatet är beläget några hundra meter norr om Selaön i Mälaren, hit kommer du endast med egen båt.; Välkommen till en ö med gammal skog, höga hällmarker och vackra vyer över Mälaren!; Det finns dock inga markerade stigar, byggnader eller andra besöksanordningar.; göra upp eld (förbjudet)",
+      "last": "2026-12-02",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/sodermanland/besoksmal/natura-2000-omraden/asa-gravfalt.html",
+      "org": "Länsstyrelsen Södermanland",
+      "vad": "Tvärs över Selaön går en rullstensås som är känd både för sin fina flora och för de många fornlämningarna. Längs med åsen ligger fornlämningarna som på ett pärlband. På en sträcka på en kilometer finns nära tusen förhistoriska gravanläggningar. Den mest kända platsen på åsen är Åsa gravfält som ligger på krönet av åsen.",
+      "last": "2026-12-02",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Sela%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Selaön | Strängnäs | Natur- och terrängnamn, E 623234 N 6586820 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-02",
+      "myndighet": true
+    },
+    {
+      "url": "https://malsaker.nu/",
+      "org": "malsaker.nu",
+      "vad": "Mälsåkers slott är ett av Sveriges vackraste barockslott beläget på Selaön; Det ligger 2 mil från både Mariefred och Strängnäs och 6 km från orten Stallarholmen. Slottet har en omväxlande historia från Sveriges stormaktstid på 1600-talet till norskt hemlighetsmakeri under andra världskriget.; Verksamheten drivs av den ideella föreningen Mälsåkers Framtid.",
+      "last": "2026-12-02",
+      "myndighet": false
+    }
+  ],
+  "oaxen": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/253416",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Områdets prioriterade bevarandevärden är kalkhällarna, alltså alvar och kalkbranter, samt styv kalkmossa.; vid senare inventering har det visat sig att Oaxen tillhör länets rikare lokaler för styv kalkmossa.; Smalgrynsnäcka och en även i övrigt rik molluskfauna har hittats så väl på flata hällar som i förnaansamlingar i klippskrevor i branterna.",
+      "last": "2026-12-02",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Oaxen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Oaxen | Södertälje | Natur- och terrängnamn, E 656001 N 6540267 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-02",
+      "myndighet": true
+    }
+  ],
+  "kopstadso": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=K%C3%B6pstads%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Köpstadsö | Göteborg | Natur- och terrängnamn, E 309072 N 6392099 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-02",
+      "myndighet": true
+    },
+    {
+      "url": "https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/",
+      "org": "styrsobolaget.se",
+      "vad": "Vid Saltholmen finns endast parkeringsplatser för besökande med handikapptillstånd. Övriga besökande hänvisas till besöksparkeringar vid Långedrags spårvagnshållplats, samt sommartid Hinsholmen.; När det är fint badväder blir parkeringarna snabbt fulla vid Långedrag. Om det är möjligt att resa kollektivt är det bättre att ta spårvagnen hela vägen från stan till Saltholmen, eller att ta båten direkt från Stenpiren i city.",
+      "last": "2026-12-02",
+      "myndighet": false
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/43772820603D9E81C125899800483B8E/%24File/11%20B%20Forstudie_Sodra_skargarden.pdf",
+      "org": "www4.goteborg.se",
+      "vad": "Södra skärgården består av ett 30-tal öar. De öar som har flest åretruntboende är Styrsö, Donsö, Brännö, Asperö, Köpstadsö och Vrångö.",
+      "last": "2026-12-02",
+      "myndighet": false
+    }
+  ],
   "marstrand": [
     {
       "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-kungalvs-kommun/marstrand-strandverket.html",
@@ -15536,4 +15649,4 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 163
+export const OAR_MED_KALLOR = 167
