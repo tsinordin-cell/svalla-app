@@ -159,6 +159,7 @@ export const GUIDE_ISLAND_MAP: Record<string, string[]> = {
   'hoga-kusten-guide':              ['hogbonden'],
   'vanerns-skargard':               ['djuro-nationalpark', 'torso', 'brommo', 'onso', 'kallandso', 'luro'],
   'malarens-oar':                   ['birka', 'adelso', 'arno'],
+  'ockeroarna':                     ['hono', 'ockero', 'foto', 'bjorko-ockero', 'kalvsund', 'kallo-knippla', 'hyppeln', 'roro'],
 }
 
 /**
