@@ -234,6 +234,11 @@ const nextConfig: NextConfig = {
         destination: '/oar',
         permanent: true,
       },
+      // Platser som är dolda (stängda eller finns inte, se supabase/datafix) men som Google fortfarande
+      // visar i sökresultaten. Besökaren hamnar på närmaste relevanta sida i stället för en 404 (Max 2026-12-03).
+      { source: '/upptack/pizzeria-ljustero', destination: '/o/ljustero/restauranger', permanent: true },
+      { source: '/upptack/getfoten-sjokrog', destination: '/krogar-och-mat', permanent: true },
+      { source: '/upptack/marstrands-kallbadhus', destination: '/o/marstrand/bad', permanent: true },
       // /evenemang → /skargardsdatum (revision 2026-10-02). Gick tidigare till
       // /event, som är gömd och svarar 404 (PR #409) — gamla länkar och
       // sökträffar hamnade då på en 404. Skärgårdens datum är samma ersättning
