@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Icon from '@/components/Icon'
 import { Kort, KALENDER_CSS } from '@/app/erbjudanden/Kalender'
-import { TYPER, laggTill, veckodag, dagNr, manad, type KalenderPost, type Typ } from '@/lib/kalender'
+import { TYPER, laggTill, veckodag, veckodagNr, dagNr, manad, type KalenderPost, type Typ } from '@/lib/kalender'
 
 /**
  * Demoläget på /samarbete/erbjudanden (Claes i ett möte): skriv verksamhetens namn och ö
@@ -19,10 +19,10 @@ type Props = { idag: string; oar: O[] }
 const MAN = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
 const DAGAR = ['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag', 'söndag']
 const TYPORD: [Exclude<Typ, 'datum'>, RegExp][] = [
-  ['hamn', /hamn|brygg|båtplats|gästplats|förtöj|septik|bränsle/i],
-  ['boende', /rum\b|rummen|natt|nätter|boende|övernatt|utcheckning|incheckning|stuga|vandrarhem|frukost ingår/i],
-  ['evenemang', /quiz|konsert|musik|marknad|fest|spelar|uppträd|dans|bingo|trubadur/i],
+  ['hamn', /gästhamn|båtplats|gästplats|vinterplats|förtöj|septik|bränsle|tanka/i],
   ['upplevelse', /bastu|kajak|paddl|tur\b|turen|guide|vandring|fiske|dyk|cykel|uthyrning/i],
+  ['evenemang', /quiz|konsert|musik|marknad|fest|spelar|uppträd|dans|bingo|trubadur/i],
+  ['boende', /rum\b|rummen|natt|nätter|boende|övernatt|utcheckning|incheckning|stuga|vandrarhem|frukost ingår/i],
   ['mat', /meny|lunch|middag|soppa|fika|kaffe|mat|krog|restaurang|bord|räk|fisk|julbord|brunch|glögg/i],
 ]
 
@@ -89,6 +89,15 @@ export default function Demo({ idag, oar }: Props) {
     if (u.typ) setTyp(u.typ)
     setUpprepas(u.upprepas)
     if (u.fran) { setFran(u.fran); setTill(u.till ?? u.fran) }
+    else if (u.upprepas) {
+      // "Varje fredag" utan datum: nästa fredag från i dag, så att kortet hamnar på rätt veckodag.
+      const nr = DAGAR.indexOf(u.upprepas.slice(6))
+      if (nr >= 0) {
+        let d = idag
+        while (veckodagNr(d) !== (nr + 1) % 7) d = laggTill(d, 1)
+        setFran(d); setTill(d)
+      }
+    }
     const fylld = ['rubrik', u.text && 'text', u.typ && 'typ', u.upprepas && 'upprepning', u.fran && 'datum'].filter(Boolean).join(', ')
     setInfo({ ok: `Utkastet fyllde i ${fylld} ur er egen text. Kontrollera och ändra fritt.`, varningar: u.varningar })
   }
