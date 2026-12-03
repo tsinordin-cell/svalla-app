@@ -146,7 +146,7 @@ const CSS = `
 .eb-typ{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b5591a}
 .eb h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:6px 0 8px}
 .eb-vem{margin:0;font-size:15px;font-weight:600;color:#0d2440;line-height:1.45}
-.eb-vem svg{vertical-align:-2px;margin-right:2px}
+.eb-vem svg{display:inline-block;vertical-align:-2px;margin-right:4px}
 .eb-vem a{color:#b5591a}
 .eb-fakta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
 .eb-fakta div{background:#f3ece0;border-radius:14px;padding:12px 14px}
