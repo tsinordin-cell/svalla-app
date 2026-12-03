@@ -317,7 +317,7 @@ export const KALENDER_CSS = `
 .ek-flikar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#e8dfcf;border-radius:16px;padding:4px;gap:4px}
 .ek-flikar button{border:0;background:transparent;border-radius:12px;height:44px;font-size:14.5px;font-weight:700;color:#3d5664}
 .ek-flikar button.pa{background:#0d2440;color:#fff;box-shadow:0 4px 14px rgba(13,36,64,.25)}
-.ek-remsa{display:grid;grid-auto-flow:column;grid-auto-columns:62px;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.ek-remsa{display:grid;grid-auto-flow:column;grid-auto-columns:62px;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none}
 .ek-remsa::-webkit-scrollbar{display:none}
 .ek-lucka{scroll-snap-align:start;position:relative;border:1.5px solid rgba(150,110,60,.22);background:#fffdf8;border-radius:14px;height:88px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;color:#0d2440;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px rgba(150,110,60,.14);transition:transform .15s ease,box-shadow .15s ease}
 .ek-lucka small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7f88}
@@ -388,8 +388,8 @@ export const KALENDER_CSS = `
 .ek-plats:hover{text-decoration:underline}
 .ek-kort-text>p.ek-villkor{font-size:13px;color:#6b7f88;border-left:3px solid #e8dfcf;padding-left:10px}
 .ek-kort-text>p.ek-fran{font-size:11.5px;color:#8a9aa1;margin-top:-2px}
-.ek-knapprad{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
-.ek-las{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:999px;background:#0d2440;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.ek-knapprad{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.ek-las{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;white-space:nowrap;flex-shrink:0;border-radius:999px;background:#0d2440;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
 .ek-kort.datum .ek-las{background:#fff;color:#0d2440!important;border:1.5px solid rgba(13,36,64,.2)}
 .ek-verktyg{display:flex;gap:6px}
 .ek-verktyg a,.ek-verktyg button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(13,36,64,.14);background:#fff;color:#0d2440;display:inline-flex;align-items:center;justify-content:center;padding:0}
