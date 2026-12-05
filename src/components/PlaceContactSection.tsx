@@ -9,6 +9,7 @@
  */
 import { decimal } from '@/lib/gps'
 import Link from 'next/link'
+import { vanligaBokstaver } from '@/lib/adressText'
 
 interface Props {
   phone?: string | null
@@ -47,6 +48,9 @@ export default function PlaceContactSection({
 }: Props) {
   const hasContact = !!(phone || email || website || menuUrl || bookingUrl || instagram || facebook)
   const hasRating = typeof googleRating === 'number' && googleRating > 0
+  // Adressdelar i versaler från källan ("NÄMDÖ BULLERÖN 115") skrivs med vanliga
+  // bokstäver (2026-12-05): versalerna såg ut som ett register, inte en profil.
+  formattedAddress = formattedAddress ? vanligaBokstaver(formattedAddress) : formattedAddress
   const hasAddress = !!(formattedAddress || (latitude && longitude))
   // 2026-09-21: MÄTT — 203 platser har öppettider i fri text, ingen av dem är
   // kontrollerad (verified_at är null på alla). De såg ut som fakta ("Juni–Augusti:

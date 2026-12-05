@@ -2,7 +2,6 @@
 import { decimal } from '@/lib/gps'
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import Icon from '@/components/Icon'
 
 type Review = {
  id: string
@@ -231,12 +230,13 @@ export default function ReviewSection({ restaurantId }: { restaurantId: string }
  {/* ── Reviews list ── */}
  {reviews.length === 0 ? (
  <div style={{
- background: 'var(--white)', borderRadius: 16, padding: '24px',
- textAlign: 'center', color: 'var(--txt3)', fontSize: 13,
+ background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
+ textAlign: 'left', color: 'var(--txt2)', fontSize: 14,
  boxShadow: '0 1px 6px rgba(0,45,60,0.05)',
  }}>
- <div style={{marginBottom: 8}} aria-hidden><Icon name="edit" size={32} /></div>
- Inga omdömen ännu. Var den första!
+ {/* Lugnare tomläge (2026-12-05, Toms beslut D): ingen stor ikon och inget
+     "Var den första!", som såg tomt ut för verksamheter vi mejlar. */}
+ Varit här? Berätta för andra hur det var.
  </div>
  ) : (
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
