@@ -1,4 +1,4 @@
-import { openMeteoUrl } from '@/lib/openMeteo'
+import { hamtaAktuelltVader, smhiSymbol, type VaderIkon } from '@/lib/smhi'
 /**
  * weatherServer.ts — väderhämtning på servern.
  *
@@ -15,14 +15,16 @@ import { openMeteoUrl } from '@/lib/openMeteo'
  * skicka ner färdiga värden. Då finns vädret redan när sidan målas, eller så
  * ritas ingen pill alls.
  *
- * Cachas 15 minuter av Next. Open-Meteo uppdaterar var halvtimme, så tätare
- * hämtning ger inget nytt.
+ * Cachas 15 minuter av Next.
+ *
+ * 2026-12-05: hämtas från SMHI i stället för Open-Meteo (se src/lib/smhi.ts).
  */
 
 export interface CurrentWeather {
   tempC: number
   windMs: number
   windDir: number
+  /** SMHI:s vädersymbol 1–27 (2026-12-05; förut Open-Meteos WMO-kod). */
   weatherCode: number
   isDay: boolean
 }
@@ -30,73 +32,25 @@ export interface CurrentWeather {
 export async function fetchCurrentWeather(
   lat: number, lng: number,
 ): Promise<CurrentWeather | null> {
-  const url = openMeteoUrl('forecast',
-    `latitude=${lat}&longitude=${lng}`
-    + '&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code,is_day'
-    + '&wind_speed_unit=ms&timezone=Europe/Stockholm')
-  // 2026-08-05, andra försöket. Första versionen skickade med
-  // signal: AbortSignal.timeout(6000) tillsammans med next.revalidate.
-  // Resultatet i produktion blev att pillen försvann helt: "Laddar väder…"
-  // var borta, men ingen temperatur kom fram heller — alltså returnerade
-  // hämtningen null. Ett eget signal-objekt tar Next-fetchen ur sin cache och
-  // beter sig inte som en vanlig fetch; de två går inte ihop.
-  //
-  // Nu används bara next.revalidate. Serverless-funktionen har sin egen
-  // tidsgräns, så vi behöver ingen egen.
-  //
-  // Loggar orsaken när det misslyckas. Ett tyst null gav mig ingen ledtråd
-  // förra gången och kostade en hel deploy-cykel att felsöka.
-  try {
-    // 2026-11-22: open-meteo svarade inte alls ibland (ETIMEDOUT i loggarna på
-    // /platser, /tur, /feed och /planera), och då väntade hela sidan. En kapplöpning
-    // mot en timer rör inte fetchens cache (inget signal-objekt, se ovan): efter
-    // 4 sekunder renderas sidan utan väderpill, och hämtningen får fortsätta.
-    const res = await Promise.race([
-      fetch(url, { next: { revalidate: 900 } }),
-      new Promise<null>(resolve => setTimeout(() => resolve(null), 4000)),
-    ])
-    if (!res) {
-      console.warn('[weather] open-meteo svarade inte inom 4 s för', lat, lng)
-      return null
-    }
-    if (!res.ok) {
-      console.warn('[weather] open-meteo svarade', res.status, 'för', lat, lng)
-      return null
-    }
-    const data = await res.json() as { current?: Record<string, number> }
-    const c = data.current
-    if (!c || typeof c.temperature_2m !== 'number') {
-      console.warn('[weather] oväntat svarsformat från open-meteo')
-      return null
-    }
-    return {
-      tempC: Math.round(c.temperature_2m),
-      windMs: Math.round((c.wind_speed_10m ?? 0) * 10) / 10,
-      windDir: c.wind_direction_10m ?? 0,
-      weatherCode: c.weather_code ?? 3,
-      isDay: c.is_day === 1,
-    }
-  } catch (e) {
-    // Nätverksfel: ingen pill alls. Bättre än en som ljuger.
-    console.warn('[weather] hämtning kastade:', String(e).slice(0, 120))
-    return null
+  // 2026-12-05: prognosen kommer från SMHI (src/lib/smhi.ts). Samma 4-sekunders
+  // kapplöpning som förut (2026-11-22): svarar SMHI inte i tid renderas sidan
+  // utan väderpill, och hämtningen får fortsätta i bakgrunden.
+  const v = await hamtaAktuelltVader(lat, lng, 900)
+  if (!v) return null
+  return {
+    tempC: Math.round(v.tempC),
+    windMs: Math.round(v.windMs * 10) / 10,
+    windDir: v.windDir,
+    weatherCode: v.symbol,
+    isDay: v.isDay,
   }
 }
 
-/** WMO-kod → ikonnamn + svensk text. Samma tabell som klientwidgeten. */
-export type WeatherIcon = 'sun' | 'moon' | 'cloud' | 'fog' | 'rain' | 'snow'
+/** SMHI:s vädersymbol → ikonnamn + svensk text (se src/lib/smhi.ts). */
+export type WeatherIcon = VaderIkon
 
 export function weatherDesc(code: number, isDay: boolean): { icon: WeatherIcon; text: string } {
-  if (code === 0) return { icon: isDay ? 'sun' : 'moon', text: isDay ? 'Klart' : 'Klar natt' }
-  if (code <= 2) return { icon: 'sun', text: 'Delvis molnigt' }
-  if (code === 3) return { icon: 'cloud', text: 'Molnigt' }
-  if (code <= 49) return { icon: 'fog', text: 'Dimma' }
-  if (code <= 59) return { icon: 'rain', text: 'Duggregn' }
-  if (code <= 69) return { icon: 'rain', text: 'Regn' }
-  if (code <= 79) return { icon: 'snow', text: 'Snö' }
-  if (code <= 84) return { icon: 'rain', text: 'Regnskurar' }
-  if (code <= 99) return { icon: 'cloud', text: 'Åska' }
-  return { icon: 'cloud', text: 'Varierat' }
+  return smhiSymbol(code, isDay)
 }
 
 const KOMPASS = ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSV','SV','VSV','V','VNV','NV','NNV']

@@ -20,6 +20,7 @@ import {
 } from '@/lib/weatherGrid'
 import { emojiToIcon } from '@/lib/iconMap'
 import Icon from '@/components/Icon'
+import { SMHI_KALLA } from '@/lib/smhiSymbol'
 
 // ── Shared pill-container ────────────────────────────────────────────────────
 function PillShell({
@@ -164,6 +165,8 @@ export function WeatherPill({ lat, lng }: { lat: number; lng: number }) {
               {decimal(data.windSpeed)} m/s {windDirLabel(data.windDir)}
             </span>
           </span>
+          {/* Källa: SMHI:s villkor kräver att SMHI anges (src/lib/smhi.ts). */}
+          <span title="Källa: SMHI" style={{ fontSize: 9.5, fontWeight: 600, color: 'var(--txt2, #5a7a8a)' }}>{SMHI_KALLA}</span>
         </span>
 
         {/* Område — rad 2 (visas bara när place finns) */}

@@ -11,6 +11,7 @@ import Icon from './Icon'
 import {
   fetchCurrentWeather, weatherDesc, windDirLabel, beaufort,
 } from '@/lib/weatherServer'
+import { SMHI_KALLA } from '@/lib/smhiSymbol'
 
 export default async function WeatherPillServer({
   lat, lng, plats, tone = 'onDark',
@@ -58,6 +59,8 @@ export default async function WeatherPillServer({
       <span style={{ color: dämpad }}>
         {beaufort(v.windMs)} · {text}
       </span>
+      {/* Källa: SMHI:s villkor kräver att SMHI anges (src/lib/smhi.ts). */}
+      <span title="Källa: SMHI" style={{ color: dämpad, fontSize: 11 }}>{SMHI_KALLA}</span>
     </div>
   )
 }

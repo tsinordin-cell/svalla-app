@@ -1,0 +1,69 @@
+import { describe, it, expect } from 'vitest'
+import { smhiPunktUrl, varde, narmasteSteg, solhojd, arDag, dygnsPrognos, type SmhiSteg } from './smhi'
+import { smhiSymbol } from './smhiSymbol'
+
+describe('smhiPunktUrl', () => {
+  it('bygger SNOW1gv1-adressen med lon före lat och avrundar till 0,01°', () => {
+    expect(smhiPunktUrl(59.2812, 18.9234, ['air_temperature', 'wind_speed'], 3)).toBe(
+      'https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/18.92/lat/59.28/data.json?parameters=air_temperature,wind_speed&timeseries=3',
+    )
+  })
+})
+
+describe('varde', () => {
+  it('tolkar 9999 som saknat värde', () => {
+    expect(varde(9999)).toBeNull()
+    expect(varde(undefined)).toBeNull()
+    expect(varde(0)).toBe(0)
+    expect(varde(-2.4)).toBe(-2.4)
+  })
+})
+
+describe('narmasteSteg', () => {
+  const serie: SmhiSteg[] = [
+    { time: '2026-12-05T15:00:00Z', data: { air_temperature: 4.5 } },
+    { time: '2026-12-05T16:00:00Z', data: { air_temperature: 4.3 } },
+    { time: '2026-12-05T17:00:00Z', data: { air_temperature: 4.0 } },
+  ]
+  it('väljer steget närmast måltiden', () => {
+    expect(narmasteSteg(serie, Date.parse('2026-12-05T15:40:00Z'))?.data.air_temperature).toBe(4.3)
+    expect(narmasteSteg(serie, Date.parse('2026-12-05T10:00:00Z'))?.data.air_temperature).toBe(4.5)
+  })
+})
+
+describe('solhojd', () => {
+  it('ger dag mitt på dagen och natt mitt i natten i Stockholm', () => {
+    expect(arDag(59.33, 18.07, new Date('2026-06-21T10:00:00Z'))).toBe(true)
+    expect(arDag(59.33, 18.07, new Date('2026-12-05T22:00:00Z'))).toBe(false)
+    // Vintersolståndet: solen står lågt, runt 7 grader vid lunch.
+    const h = solhojd(59.33, 18.07, new Date('2026-12-21T10:50:00Z'))
+    expect(h).toBeGreaterThan(5)
+    expect(h).toBeLessThan(9)
+  })
+})
+
+describe('smhiSymbol', () => {
+  it('täcker alla 27 koder och visar måne bara vid klar natt', () => {
+    for (let k = 1; k <= 27; k++) expect(smhiSymbol(k, true).text).not.toBe('Okänt väder')
+    expect(smhiSymbol(1, false)).toEqual({ icon: 'moon', text: 'Klar natt' })
+    expect(smhiSymbol(6, true)).toEqual({ icon: 'cloud', text: 'Mulet' })
+    expect(smhiSymbol(26, true).icon).toBe('snow')
+    expect(smhiSymbol(0, true).text).toBe('Okänt väder')
+  })
+})
+
+describe('dygnsPrognos', () => {
+  it('räknar dygnets högsta värden i svensk tid', () => {
+    const serie: SmhiSteg[] = [
+      // 22:30 UTC den 5:e är 23:30 svensk tid, alltså fortfarande den 5:e.
+      { time: '2026-12-05T22:30:00Z', data: { air_temperature: 3, wind_speed: 4, probability_of_precipitation: 10 } },
+      // 23:30 UTC är 00:30 den 6:e svensk tid.
+      { time: '2026-12-05T23:30:00Z', data: { air_temperature: 1, wind_speed: 6, probability_of_precipitation: 9999 } },
+      { time: '2026-12-06T12:00:00Z', data: { air_temperature: 2, wind_speed: 5, probability_of_precipitation: 30 } },
+    ]
+    expect(dygnsPrognos(serie)).toEqual([
+      { datum: '2026-12-05', tempMax: 3, nederbordsrisk: 10, vindMax: 4 },
+      { datum: '2026-12-06', tempMax: 2, nederbordsrisk: 30, vindMax: 6 },
+    ])
+  })
+})

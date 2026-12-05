@@ -21,7 +21,7 @@ import { sendEmail } from '@/lib/email'
 import { korAvstangdaFloden } from './floden'
 import { hamtaEngagemang } from './engagemang'
 import { stadaTurbilder, type Stadresultat } from '@/lib/turbildStadning'
-import { openMeteoUrl } from '@/lib/openMeteo'
+import { hamtaSmhi, dygnsPrognos } from '@/lib/smhi'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -368,23 +368,19 @@ async function handle(req: Request) {
     let bestDay = 'helgen'
 
     try {
-      // Centralpunkt i Stockholms skärgård (Värmdö/Sandhamn-hållet)
-      const forecastUrl =
-        openMeteoUrl('forecast', 'latitude=59.35&longitude=18.9' +
-        '&daily=temperature_2m_max,precipitation_probability_max,wind_speed_10m_max' +
-        '&wind_speed_unit=ms&timezone=Europe%2FStockholm&forecast_days=7')
-
-      const res = await fetch(forecastUrl, { signal: AbortSignal.timeout(10_000) })
-      if (res.ok) {
-        const data = await res.json() as {
-          daily: {
-            time: string[]
-            temperature_2m_max: number[]
-            precipitation_probability_max: number[]
-            wind_speed_10m_max: number[]
-          }
-        }
-        const { time, temperature_2m_max, precipitation_probability_max, wind_speed_10m_max } = data.daily
+      // Centralpunkt i Stockholms skärgård (Värmdö/Sandhamn-hållet).
+      // 2026-12-05: från SMHI (src/lib/smhi.ts), förut Open-Meteo. Dygnsvärdena
+      // räknas fram ur SMHI:s steg: högsta temperatur, högsta nederbördsrisk och
+      // starkaste medelvind under dygnet, svensk tid.
+      const serie = await hamtaSmhi(59.35, 18.9,
+        ['air_temperature', 'wind_speed', 'probability_of_precipitation'],
+        { revalidate: 3600, maxMs: 10_000 })
+      if (serie) {
+        const dygn = dygnsPrognos(serie)
+        const time = dygn.map(d => d.datum)
+        const temperature_2m_max = dygn.map(d => d.tempMax)
+        const precipitation_probability_max = dygn.map(d => d.nederbordsrisk)
+        const wind_speed_10m_max = dygn.map(d => d.vindMax)
 
         // Hitta lördag (day=6) och söndag (day=0) robustly via datum
         const satIdx = time.findIndex(d => new Date(d).getDay() === 6)
@@ -415,7 +411,7 @@ async function handle(req: Request) {
         }
       }
     } catch {
-      // Tyst degradering — Open-Meteo nere = ingen utsändning
+      // Tyst degradering — SMHI nere = ingen utsändning
     }
 
     if (weatherOk) {

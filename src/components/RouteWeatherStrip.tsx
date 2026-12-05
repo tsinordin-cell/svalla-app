@@ -139,7 +139,7 @@ export default function RouteWeatherStrip({ forecast }: { forecast: RouteForecas
         borderTop: '1px solid rgba(10,123,140,0.08)',
         fontSize: 10, color: 'var(--txt3)',
       }}>
-        Open-Meteo · prognos ~6 h fram · uppdateras varje halvtimme
+        Källa: SMHI · prognos ~6 h fram · uppdateras varje halvtimme
       </div>
     </section>
   )

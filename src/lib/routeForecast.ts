@@ -1,13 +1,12 @@
-import { openMeteoUrl } from '@/lib/openMeteo'
+import { hamtaSmhi, narmasteSteg, varde } from '@/lib/smhi'
 /**
  * routeForecast.ts — vindprognos för en planerad rutt.
  *
- * Hämtar Open-Meteo Forecast API (gratis, ingen API-nyckel) för 3 strategiska
- * waypoints (start, mid, end) och returnerar aggregerad data om vad seglaren
- * möter under rutten.
+ * Hämtar SMHI:s punktprognos (sedan 2026-12-05, förut Open-Meteo; se
+ * src/lib/smhi.ts) för 3 strategiska waypoints (start, mid, end) och
+ * returnerar aggregerad data om vad seglaren möter under rutten.
  *
- * Open-Meteo täcker hela världen och är gratis för måttlig kommersiell
- * användning. Vi cacha:r 30 min via Next.js fetch revalidation.
+ * Cachas 30 min via Next.js fetch revalidation.
  */
 
 export type WindForecast = {
@@ -67,53 +66,29 @@ function classifyBand(ms: number): 'calm' | 'moderate' | 'fresh' | 'strong' {
   return 'strong'
 }
 
-type OpenMeteoResponse = {
-  hourly?: {
-    time: string[]
-    wind_speed_10m: number[]
-    wind_direction_10m: number[]
-    wind_gusts_10m: number[]
-  }
-}
-
 /**
  * Hämta vindprognos för en koordinat. Returnerar prognosen ~6 timmar fram
  * (ungefär halvvägs in i en typisk dagstur), eller den första tillgängliga.
  */
 async function fetchPointForecast(lat: number, lng: number): Promise<WindForecast | null> {
-  try {
-    const url = openMeteoUrl('forecast', `latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=ms&forecast_days=2`)
-    const res = await fetch(url, { next: { revalidate: 1800 } })  // cache 30 min
-    if (!res.ok) return null
-    const data = await res.json() as OpenMeteoResponse
-    if (!data.hourly?.time?.length) return null
+  // De första stegen i SMHI:s prognos är timvisa; tolv steg räcker till ~6 h fram.
+  const serie = await hamtaSmhi(lat, lng, ['wind_speed', 'wind_from_direction', 'wind_speed_of_gust'], { revalidate: 1800, tidssteg: 12 })
+  if (!serie) return null
+  const steg = narmasteSteg(serie, Date.now() + 6 * 3600 * 1000)
+  if (!steg) return null
 
-    // Hitta den prognos som ligger ~6 h fram
-    const now = Date.now()
-    const targetMs = now + 6 * 3600 * 1000
-    let bestIdx = 0
-    let bestDiff = Infinity
-    for (let i = 0; i < data.hourly.time.length; i++) {
-      const t = new Date(data.hourly.time[i]!).getTime()
-      const diff = Math.abs(t - targetMs)
-      if (diff < bestDiff) { bestDiff = diff; bestIdx = i }
-    }
+  const speedMs = varde(steg.data.wind_speed) ?? 0
+  const directionDeg = varde(steg.data.wind_from_direction) ?? 0
+  const gustMs = varde(steg.data.wind_speed_of_gust)
 
-    const speedMs = data.hourly.wind_speed_10m[bestIdx] ?? 0
-    const directionDeg = data.hourly.wind_direction_10m[bestIdx] ?? 0
-    const gustMs = data.hourly.wind_gusts_10m[bestIdx] ?? null
-
-    return {
-      timeIso: data.hourly.time[bestIdx]!,
-      speedMs: Math.round(speedMs * 10) / 10,
-      speedKnots: Math.round(speedMs * 1.94384 * 10) / 10,
-      directionDeg: Math.round(directionDeg),
-      directionCompass: degToCompass(directionDeg),
-      gustMs: gustMs !== null ? Math.round(gustMs * 10) / 10 : null,
-      gustKnots: gustMs !== null ? Math.round(gustMs * 1.94384 * 10) / 10 : null,
-    }
-  } catch {
-    return null
+  return {
+    timeIso: steg.time,
+    speedMs: Math.round(speedMs * 10) / 10,
+    speedKnots: Math.round(speedMs * 1.94384 * 10) / 10,
+    directionDeg: Math.round(directionDeg),
+    directionCompass: degToCompass(directionDeg),
+    gustMs: gustMs !== null ? Math.round(gustMs * 10) / 10 : null,
+    gustKnots: gustMs !== null ? Math.round(gustMs * 1.94384 * 10) / 10 : null,
   }
 }
 
