@@ -19,7 +19,7 @@ export const GUIDE_ISLAND_MAP: Record<string, string[]> = {
   'romantisk-weekend-skargarden':     ['sandhamn', 'grinda', 'uto'],
   'foretagsevent-skargarden':         ['grinda'],
   'pingst-skargarden':                ['sandhamn', 'fjaderholmarna', 'vaxholm'],
-  'naturhamnar-guide':                ['finnhamn', 'moja'],
+  'naturhamnar-guide':                ['finnhamn', 'moja', 'stora-nassa'],
   'solnedgang-skargarden':            ['sandhamn', 'grinda'],
   'stockholm-archipelago-trail':      ['arholma', 'ingmarso', 'landsort', 'moja', 'orno'],
   'norrtelje-guide':                  ['arholma'],
@@ -148,6 +148,23 @@ export const GUIDE_ISLAND_MAP: Record<string, string[]> = {
   'var-stockholms-skargard':        ['fjaderholmarna'],
   'waxholmsbolaget-guide':          ['vaxholm'],
   'weekendresa-host-havet':         ['branno', 'styrso'],
+  // ── Tillagda 2026-12-02: guider som nämner öarna från omgång 1 till 9 (bara öar som guiden nämner) ──
+  'orust-guide':                    ['orust', 'lyr', 'flaton'],
+  'grebbestad-guide':               ['grebbestad', 'otteron', 'vaderoarna'],
+  'fjallbacka-guide':               ['fjallbacka', 'vaderoarna'],
+  'smogen-guide':                   ['smogen', 'kungshamn', 'malmon'],
+  'marstrand-guide':                ['marstrand', 'algon'],
+  'holmon-guide':                   ['holmon', 'norrbyskar'],
+  'ostgota-skargard':               ['fango'],
+  'hoga-kusten-guide':              ['hogbonden'],
+  'vanerns-skargard':               ['djuro-nationalpark', 'torso', 'brommo', 'onso', 'kallandso', 'luro'],
+  'malarens-oar':                   ['birka', 'adelso', 'arno'],
+  'norrbottens-skargard':           ['junkon', 'kluntarna', 'smaskar', 'rodkallen', 'sandskar', 'maloren', 'seskaro'],
+  'hjalmaren':                      ['vinon'],
+  'bo-pa-fyr':                      ['hogbonden', 'holmon', 'orskar', 'pater-noster', 'storjungfrun'],
+  'salsafari':                      ['kosterhavet', 'vaderoarna', 'utklippan'],
+  'ockeroarna':                     ['hono', 'ockero', 'foto', 'bjorko-ockero', 'kalvsund', 'kallo-knippla', 'hyppeln', 'roro'],
+  'bilfria-oar':                    ['arholma', 'gallno', 'namdo', 'fango', 'branno', 'asperon', 'styrso', 'donso', 'vrango', 'kalvsund', 'astol', 'karingon', 'gullholmen', 'kosterhavet', 'marstrand'],
 }
 
 /**

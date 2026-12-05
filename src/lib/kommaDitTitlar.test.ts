@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { aktuelltAr } from '@/lib/aktuelltAr'
 import { ALL_ISLANDS } from '../app/o/island-data'
 import { KOMMA_DIT_TITLAR, kommaDitTitel, franOrten } from './kommaDitTitlar'
 
@@ -25,13 +26,13 @@ describe('egna titlar för komma-dit-sidorna', () => {
 
     it(`${slug}: behåller "hur tar man sig dit" och året`, () => {
       expect(titel.toLowerCase()).toContain('hur tar man sig dit')
-      expect(titel).toContain('2026')
+      expect(titel).toContain(String(aktuelltAr()))
     })
   }
 
   it('öar utan egen titel får den gemensamma, med båt bara där båt finns', () => {
-    expect(kommaDitTitel('sandhamn', 'Sandhamn', ['Waxholmsbåt från Stavsnäs'])).toBe('Hur tar man sig till Sandhamn? Båt och resväg 2026')
-    expect(kommaDitTitel('oland', 'Öland', ['Bil', 'Tåg + buss', 'Direktbuss'])).toBe('Hur tar man sig till Öland? Bil och buss 2026')
+    expect(kommaDitTitel('sandhamn', 'Sandhamn', ['Waxholmsbåt från Stavsnäs'])).toBe(`Hur tar man sig till Sandhamn? Båt och resväg ${aktuelltAr()}`)
+    expect(kommaDitTitel('oland', 'Öland', ['Bil', 'Tåg + buss', 'Direktbuss'])).toBe(`Hur tar man sig till Öland? Bil och buss ${aktuelltAr()}`)
   })
 
   // Runda 10 (sm07-k009): bara en båt som går från orten själv faller bort ur titeln, inte alla båtar på en ort.

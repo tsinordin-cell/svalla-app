@@ -1312,8 +1312,198 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Sturk%C3%B6_kyrka_Exteri%C3%B6r_005.jpg"
+  },
+  "bjorko-ockero": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Bj%C3%B6rk%C3%B6_hamn_ca_2021.jpg/1280px-Bj%C3%B6rk%C3%B6_hamn_ca_2021.jpg",
+    "bredd": 1200,
+    "hojd": 431,
+    "ar": 2021,
+    "fotograf": "Andersreilund",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rk%C3%B6_hamn_ca_2021.jpg"
+  },
+  "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Fot%C3%B6_sedd_fr%C3%A5n_H%C3%B6n%C3%B6_Kl%C3%A5va.jpg/1280px-Fot%C3%B6_sedd_fr%C3%A5n_H%C3%B6n%C3%B6_Kl%C3%A5va.jpg",
+    "bredd": 1200,
+    "hojd": 801,
+    "ar": 2017,
+    "fotograf": "Mattias Blomgren",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Fot%C3%B6_sedd_fr%C3%A5n_H%C3%B6n%C3%B6_Kl%C3%A5va.jpg"
+  },
+  "kallo-knippla": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/View%2C_K%C3%A4ll%C3%B6-Knipplan%2C_Sweden_-_panoramio.jpg/1280px-View%2C_K%C3%A4ll%C3%B6-Knipplan%2C_Sweden_-_panoramio.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2007,
+    "fotograf": "Helle Krog",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:View,_K%C3%A4ll%C3%B6-Knipplan,_Sweden_-_panoramio.jpg"
+  },
+  "hyppeln": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hyppeln_med_belyst_holme_%28PICT9719k%29.jpg/1280px-Hyppeln_med_belyst_holme_%28PICT9719k%29.jpg",
+    "bredd": 1200,
+    "hojd": 858,
+    "ar": 2017,
+    "fotograf": "Per A.J. Andersson",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Hyppeln_med_belyst_holme_(PICT9719k).jpg"
+  },
+  "kalvsund": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bj%C3%B6rk%C3%B6-widok_na_Kalvsund.jpg/1280px-Bj%C3%B6rk%C3%B6-widok_na_Kalvsund.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2006,
+    "fotograf": "Marrian Mariusz Daraż",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rk%C3%B6-widok_na_Kalvsund.jpg"
+  },
+  "malmon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Malm%C3%B6n_H%C3%A4user_Hafen.JPG/1280px-Malm%C3%B6n_H%C3%A4user_Hafen.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2016,
+    "fotograf": "Benreis",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Malm%C3%B6n_H%C3%A4user_Hafen.JPG"
+  },
+  "vaderoarna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hamnen%2C_V%C3%A4der%C3%B6arna%2C_Bohusl%C3%A4n.jpg/1280px-Hamnen%2C_V%C3%A4der%C3%B6arna%2C_Bohusl%C3%A4n.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2015,
+    "fotograf": "Peterkz",
+    "licens": "CC BY 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Hamnen,_V%C3%A4der%C3%B6arna,_Bohusl%C3%A4n.jpg"
+  },
+  "lyr": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bryggvingen_Lyr_%C3%84ng_Orust_Sweden_01.jpg/1280px-Bryggvingen_Lyr_%C3%84ng_Orust_Sweden_01.jpg",
+    "bredd": 1200,
+    "hojd": 837,
+    "ar": 2021,
+    "fotograf": "Sinikka Halme",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bryggvingen_Lyr_%C3%84ng_Orust_Sweden_01.jpg"
+  },
+  "stora-nassa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Sommar_p%C3%A5_Stora_Nassa.jpg/1280px-Sommar_p%C3%A5_Stora_Nassa.jpg",
+    "bredd": 1200,
+    "hojd": 610,
+    "ar": 2012,
+    "fotograf": "Mikael Karlsmyr",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Sommar_p%C3%A5_Stora_Nassa.jpg"
+  },
+  "vinon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/MS_Sedna_02.JPG/1280px-MS_Sedna_02.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2015,
+    "fotograf": "Bengt Oberger",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:MS_Sedna_02.JPG"
+  },
+  "arno": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Ut%C3%B6_hus%2C_juli_2018b.jpg/1280px-Ut%C3%B6_hus%2C_juli_2018b.jpg",
+    "bredd": 1200,
+    "hojd": 851,
+    "ar": 2018,
+    "fotograf": "Holger.Ellgaard",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ut%C3%B6_hus,_juli_2018b.jpg"
+  },
+  "flaton": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Uddevalla_%C3%84ng%C3%B6leden_%C3%84ng%C3%B6n_and_ferry_Malin_seen_from_Fruvik_01.jpg/1280px-Uddevalla_%C3%84ng%C3%B6leden_%C3%84ng%C3%B6n_and_ferry_Malin_seen_from_Fruvik_01.jpg",
+    "bredd": 1200,
+    "hojd": 638,
+    "ar": 2021,
+    "fotograf": "Sinikka Halme",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Uddevalla_%C3%84ng%C3%B6leden_%C3%84ng%C3%B6n_and_ferry_Malin_seen_from_Fruvik_01.jpg"
+  },
+  "otteron": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ottero.JPG/1280px-Ottero.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2011,
+    "fotograf": "Franke 1",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ottero.JPG"
+  },
+  "algon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%C3%84lg%C3%B6n_fr%C3%A5n_%C3%B6st.JPG/1280px-%C3%84lg%C3%B6n_fr%C3%A5n_%C3%B6st.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2008,
+    "fotograf": "ChrisPsi",
+    "licens": "CC0",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kalla": "https://commons.wikimedia.org/wiki/File:%C3%84lg%C3%B6n_fr%C3%A5n_%C3%B6st.JPG"
+  },
+  "hogbonden": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/H%C3%B6gbonden.jpg/1280px-H%C3%B6gbonden.jpg",
+    "bredd": 1200,
+    "hojd": 650,
+    "ar": 2006,
+    "fotograf": "Henrik Sendelbach",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%B6gbonden.jpg"
+  },
+  "seskaro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Seskaro_Aludden.jpg/1280px-Seskaro_Aludden.jpg",
+    "bredd": 1200,
+    "hojd": 891,
+    "ar": 2012,
+    "fotograf": "Xauxa Håkan Svensson",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Seskaro_Aludden.jpg"
+  },
+  "torso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tors%C3%B6bron.JPG/1280px-Tors%C3%B6bron.JPG",
+    "bredd": 1200,
+    "hojd": 264,
+    "ar": 2012,
+    "fotograf": "ChrisPsi",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tors%C3%B6bron.JPG"
+  },
+  "fango": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/F%C3%A5ng%C3%B6_-_KMB_-_16000300022257.jpg",
+    "bredd": 720,
+    "hojd": 484,
+    "ar": 1991,
+    "fotograf": "Jan Norrman",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:F%C3%A5ng%C3%B6_-_KMB_-_16000300022257.jpg"
+  },
+  "norrbyskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/K%C3%A4gelbanan_Norrbysk%C3%A4r_01.JPG/1280px-K%C3%A4gelbanan_Norrbysk%C3%A4r_01.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2015,
+    "fotograf": "Hans Lindqvist",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:K%C3%A4gelbanan_Norrbysk%C3%A4r_01.JPG"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 129
+export const OAR_MED_BILD = 148

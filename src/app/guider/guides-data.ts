@@ -333,6 +333,7 @@ const GUIDE_REGION_MAP: Record<string, GuideRegion> = {
   'barnfamilj-stockholms-skargard':     'stockholm',
   'romantisk-skargard':                 'sverige',
   'var-stockholms-skargard':       'stockholm',
+  'ockeroarna':                     'goteborg',
 }
 
 export function getGuideRegion(slug: string): GuideRegion {
@@ -1199,18 +1200,21 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "hoga-kusten-guide",
-    title: "Höga Kusten: guide till UNESCO-världsarvet",
-    excerpt: "Världens högsta kust, Skuleskogen och djupa fjärdar. Komplett guide till sommarsemester längs Höga Kusten.",
+    title: "Höga Kusten: guide till Unescovärldsarvet",
+    excerpt: "Höga Kusten är Unescovärldsarv sedan 2000 tack vare landhöjningen. Skuleskogens nationalpark, regler, vägen dit och fyrön Högbonden.",
     category: "Region",
     emoji: "🏔",
-    readTime: "9 min",
+    readTime: "4 min",
     fullContent: true,
     faqs: [
-      { q: 'Varför är Höga Kusten ett Unescovärldsarv?', a: 'Höga Kusten har världens högsta landhöjning efter istiden, upp till 286 meter. Den dramatiska topografin med höga klippor, djupa fjärdar och isostatisk landhöjning är unik i världen.' },
-      { q: 'Hur tar man sig till Höga Kusten?', a: 'Med tåg (SJ) till Kramfors eller Härnösand, sedan buss längs kusten. Med bil via E4 och sedan länsvägar. Från Stockholm är det ca 4 till 5 timmar med bil.' },
-      // KÄLLA: sverigesnationalparker.se, Skuleskogens nationalpark (läst 2026-08-15): Slåttdalsskrevan 200 m lång, 30 m djup, 7 m bred
-      { q: 'Vad ska man göra på Höga Kusten?', a: 'Vandra i Skuleskogen (Nationalpark), besök Slåttdalskrevan (30 m djup klippspricka), kör Höga Kustenleden, bada i fjärdarna och se solnedgången från Skuleberget (295 m).' },
-      { q: 'Är Höga Kusten bra för familjer?', a: 'Ja, om barnen gillar natur och vandring. Skuleskogen har lättare stigar och Ångermanälvens mynning erbjuder fantastiska badplatser. Området är mindre turistifierat än kusterna längre söderut.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000. Grunden till detta är den geologiskt sett snabba och stora landhöjningen efter den senaste inlandsisen."; "Höga Kusten blev isfritt för ungefär 10 500 år sedan. Då började havet bearbeta landskapet, och sedan dess har landet höjts 286 meter i förhållande till havsytan." (läst 2026-12-02)
+      { q: 'Varför är Höga Kusten ett världsarv?', a: 'Höga Kusten blev världsarv år 2000 på grund av den snabba och stora landhöjningen efter den senaste inlandsisen. Sedan området blev isfritt för ungefär 10 500 år sedan har landet höjts 286 meter i förhållande till havsytan.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/skuleskogens-nationalpark.html — "Kör E4 mellan Örnsköldsvik och Härnösand. Cirka fem kilometer norr om Skuleberget och naturum Höga Kusten är det skyltat mot Skuleskogens nationalpark, Entré Väst."; "På vardagar går det att åka buss med linje 50 och kliva av vid hållplatsen Skuleskogen entré V E4." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Skuleskogens nationalpark?', a: 'Kör E4 mellan Örnsköldsvik och Härnösand och följ skyltarna mot Entré Väst, cirka fem kilometer norr om Skuleberget och naturum Höga Kusten. På vardagar går buss linje 50 till hållplatsen Skuleskogen entré V E4.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/skuleskogens-nationalpark.html — "flera övernattningsstugor står öppna året runt"; "Stugorna går inte att boka."; "Tälta annat än på särskilt anvisade platser och maximalt tre nätter på samma plats under tiden 1 maj-30 september." (läst 2026-12-02)
+      { q: 'Kan man sova i Skuleskogen?', a: 'Ja. Flera övernattningsstugor står öppna året runt, och de går inte att boka. Från 1 maj till 30 september får du tälta på anvisade platser, högst tre nätter på samma plats.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/hogbonden.html — "Ytterst i Höga kustens havsband reser sig den branta ön Högbonden ur Bottenhavet. Överst på berget står fyren med den gamla fyrvaktarbostaden som idag är vandrarhem."; "Vid blåsig väderlek kan det vara omöjligt att lägga till vid ön." (läst 2026-12-01)
+      { q: 'Vad är Högbonden?', a: 'En brant ö ytterst i Höga kustens havsband. Överst på berget står fyren, och den gamla fyrvaktarbostaden är i dag vandrarhem. Vid blåsigt väder kan det vara omöjligt att lägga till vid ön.' },
     ],
   },
   {
@@ -5277,6 +5281,156 @@ export const GUIDES: GuideMeta[] = [
       { q: "Kan man bada i skärgården på våren?", a: "Vattnet är kallt, eftersom havet värms från ytan först när solen står högre på våren. Sjöräddningssällskapet varnar för köldchock i kallt vatten, då man inte kan kontrollera andningen." },
       // KÄLLA: https://skargardsstiftelsen.se/omraden/arholma/ — "För den som vill vandra passerar Stockholm Archipelago Trail över Arholma."; https://skargardsstiftelsen.se/omraden/namdo/ — "För den som vill vandra finns här en etapp av Stockholm Archipelago Trail."; https://www.waxholmsbolaget.se/reseplanering/resmal/uto — "lämpar sig väl för en dagstur året om"; https://www.lansstyrelsen.se/stockholm/besoksmal/nationalparker/namdoskargardens-nationalpark.html — "Du ser ofta havsörn"
       { q: "Vad kan man göra i skärgården på våren?", a: "Vandra, till exempel på Stockholm Archipelago Trail som passerar Arholma och Nämdö, göra dagstur till Utö eller titta på fåglar. I Nämdöskärgårdens nationalpark ser man ofta havsörn." },
+    ],
+  },
+  {
+    slug: "vanerns-skargard",
+    title: "Vänerns skärgård: Djurö nationalpark, Brommö, Kållandsö och Lurö",
+    excerpt: "Vänern har Europas största sötvattenskärgård enligt Länsstyrelsen i Värmland. Guide till Djurö nationalpark, Torsö, Brommö, Onsö, Kållandsö och Lurö.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.smhi.se/kunskapsbanken/hydrologi/de-stora-sjoarna/fakta-om-vanern — "Vänern är Sveriges största sjö och Europas tredje största sjö."; "Medelarea (km2) 5450"; "Största djup (m) 106" (läst 2026-12-02)
+      { q: 'Hur stor är Vänern?', a: 'Vänern är Sveriges största sjö och Europas tredje största, med en medelarea på 5 450 kvadratkilometer enligt SMHI. Största djupet är 106 meter.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/djuro-nationalpark.html — "Djurö kan bara besökas med egen båt eller med taxibåt. I nuläget finns ingen reguljär båttrafik som kör ut folk." (läst 2026-12-02); https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/djuro-nationalpark/besok-parken/hitta-hit — "Från Lidköping"; "Från Mariestad"; "Från Gullspång"; "Från Säffle"; "Malbergs hamn är nationalparkens huvudentré" (läst 2026-11-17)
+      { q: 'Hur tar man sig till Djurö nationalpark?', a: 'Med egen båt eller taxibåt. Det finns ingen reguljär båttrafik. Taxibåt finns från Lidköping, Mariestad, Gullspång och Säffle, och Malbergs hamn är nationalparkens huvudentré.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/brommo-skargard.html — "Du tar dig dit via Torsö och en mindre färja till Brommö eller med egen båt. Parkera bilen i Laxhall, färjan tar endast cyklister och gående." (läst 2026-12-02)
+      { q: 'Kan man ta bilen till Brommö?', a: 'Nej. Färjan till Brommö tar bara cyklister och gående, så bilen parkeras i Laxhall. Du kan också komma med egen båt.' },
+      // KÄLLA: https://saffle.se/uppleva-och-gora/visit-saffle/inspiration/destinationsguide/ekenas-luro.html — "Resan till Lurö startar vid Ekenäs gästhamn"; "Luröbåten lägger till på västra sidan av Husön vid gården Stenstaka"; "Därefter går båten vidare till Basteviken, Lurös huvudbrygga."; "Luröbåten tar cirka 1 timme."; "Tänk på att boka din resa i förväg!" (läst 2026-11-17); https://www.lansstyrelsen.se/varmland/besoksmal/naturreservat/luro-skargard.html — "Området nås sommartid endast med båt." (läst 2026-11-17)
+      { q: 'Hur kommer man till Lurö?', a: 'Sommartid med Luröbåten från Ekenäs gästhamn. Den lägger till vid Stenstaka på Husön och går vidare till Basteviken, Lurös huvudbrygga. Turen tar cirka en timme, och resan bokas i förväg.' },
+    ],
+  },
+  {
+    slug: "malarens-oar",
+    title: "Mälarens öar: Björkö med Birka, Adelsö och Arnö",
+    excerpt: "Mälaren är Sveriges tredje största sjö till ytan, med över 8 000 öar, holmar och skär enligt SMHI. Guide till världsarvet Birka och Hovgården, Adelsö och Arnö.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.smhi.se/kunskapsbanken/hydrologi/de-stora-sjoarna/fakta-om-malaren — "Mälaren är Sveriges tredje största sjö till ytan. Den är en typisk slättlandssjö med över 8000 öar, holmar och skär." (läst 2026-12-02)
+      { q: 'Hur många öar finns i Mälaren?', a: 'Enligt SMHI har Mälaren över 8 000 öar, holmar och skär. Sjön är Sveriges tredje största till ytan.' },
+      // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/birka-vikingastaden/ — "Restid: ca 2 timmar enkel väg (från Stockholm, Klara Mälarstrand)"; https://www.birkavikingastaden.se/resa-hit/ — "Under lågsäsong (november–april) är museet och restaurangen stängda och det finns ingen ordinarie båttrafik till ön."; "t.ex. Västerås, Sundbyholm, Strängnäs, Sigtuna, Kungsängen och Kallhäll"; "Här finns 40 båtplatser" (läst 2026-12-02)
+      { q: 'Hur tar man sig till Birka?', a: 'Med Strömmas båt från Klara Mälarstrand, som tar cirka två timmar enkel väg och går under sommarhalvåret. Från november till april finns ingen ordinarie båttrafik. Andra rederier kör från bland annat Västerås, Strängnäs och Sigtuna, och med egen båt kan du lägga till i Birkas gästhamn.' },
+      // KÄLLA: https://www.birkavikingastaden.se/om-birka/ — "Fornlämningsområdet Birka på Björkö och Hovgården på Adelsö utgör tillsammans ett av Sveriges 15 världsarv. Området blev upptaget på Unescos världsarvslista år 1993." (läst 2026-12-02)
+      { q: 'Är Birka ett världsarv?', a: 'Ja. Birka på Björkö och Hovgården på Adelsö fördes in på Unescos världsarvslista 1993.' },
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/arnoleden/ — "Färjeledens längd är 800 meter och överfartstiden är sju minuter. Resan med vägfärjan är avgiftsfri."; "Färjeturer från Arnö måste alltid beställas." (läst 2026-12-02)
+      { q: 'Hur kommer man till Arnö?', a: 'Med Trafikverkets avgiftsfria vägfärja Arnöleden från Oknö, som tar sju minuter. Från Arnö måste färjeturen alltid beställas.' },
+    ],
+  },
+  {
+    slug: "norrbottens-skargard",
+    title: "Norrbottens skärgård: Luleå, Kalix och Haparanda",
+    excerpt: "Luleå skärgård har 1 312 öar, kobbar och skär enligt Luleå kommun. Guide till turbåten ut till Junkön, Kluntarna och Småskär, till fyrön Rödkallen, till Haparanda skärgårds nationalpark med Sandskär, till Malören i Kalix kommun och till Seskarö.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "6 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.lulea.se/uppleva--gora/lulea-skargard.html — "Bland 1 312 öar, kobbar och skär" (läst 2026-12-02)
+      { q: 'Hur många öar finns i Luleå skärgård?', a: 'Enligt Luleå kommun 1 312 öar, kobbar och skär.' },
+      // KÄLLA: https://www.lulea.se/uppleva--gora/lulea-skargard/turbatstrafik-i-lulea-skargard.html — "Under sommaren och hösten trafikeras skärgården av turbåtar"; "Turbåtarna avgår från Södra hamnplan och angör Klubbviken havsbad på Sandön, Hindersön, Brändöskär, Småskär, Kluntarna och Junkön."; "Vi rekommenderar alla resenärer att förboka en plats" (läst 2026-12-02)
+      { q: 'Hur kommer man ut i Luleå skärgård?', a: 'Med turbåtarna från Södra hamnplan i Luleå, som under sommaren och hösten går till Klubbviken på Sandön, Hindersön, Brändöskär, Småskär, Kluntarna och Junkön. Kommunen rekommenderar att du förbokar biljetten hos rederiet.' },
+      // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken — "De flesta som besöker Haparanda skärgårds nationalpark kommer med egen båt. Under sommaren (juli–augusti) går det en turbåt några dagar i veckan till den största ön, Sandskär. Övrig tid kan du boka båtcharter." (läst 2026-12-02); https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/haparanda-skargards-nationalpark/besok-parken/hitta-hit — "Från Haparanda hamn i Nikkala går turbåtar till Sandskär." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Haparanda Sandskär?', a: 'De flesta kommer med egen båt. Under juli och augusti går en turbåt några dagar i veckan från Haparanda hamn i Nikkala, och övrig tid kan du boka båtcharter.' },
+      // KÄLLA: https://haparanda.se/download/18.5f17fb541901008a8bd4f3dc/1718616247802/Karta_dubbelsidig_297x42034-tillganglig.pdf — "Seskarö är den största och enda ön i Haparanda skärgård med åretruntboende och landförbindelse via en vägbro."; "Bron till Seskarö är 1 km lång"; "Bron invigdes 1978" (Haparanda kommuns skärgårdskarta, läst 2026-12-02)
+      { q: 'Vilken ö i Haparanda skärgård har vägbro och åretruntboende?', a: 'Seskarö. Enligt Haparanda kommuns skärgårdskarta är den den största och enda ön i Haparanda skärgård med åretruntboende och landförbindelse via en vägbro. Bron är en kilometer lång och invigdes 1978.' },
+    ],
+  },
+  {
+    slug: "hjalmaren",
+    title: "Hjälmaren: Vinön och öarna i Sveriges fjärde största sjö",
+    excerpt: "Hjälmaren är Sveriges fjärde största sjö till ytan och grund för sin storlek. Guide till Vinön med avgiftsfri färja, naturreservatet Björkön och reservaten Fåran och Grundholmarna med sina långa sandstränder.",
+    category: "Region",
+    emoji: "🏝",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vinoleden/ — "Vinöleden går mellan Hampetorp och Vinön i Hjälmaren. Färjeledens längd är 5000 meter lång. Överfartstiden är 30 minuter. Resan med vägfärjan är avgiftsfri." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Vinön?', a: 'Med Trafikverkets avgiftsfria vägfärja Vinöleden från Hampetorp. Överfarten tar 30 minuter.' },
+      // KÄLLA: https://www.lansstyrelsen.se/orebro/besoksmal/naturreservat/faran.html — "Fårans stränder är helt fria från bladvass"; https://www.lansstyrelsen.se/orebro/besoksmal/naturreservat/grundholmarna.html — "fyra mindre öar med långa, grunda sandstränder"; https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badplatser/norra-vinon.html — "Badplats på Vinöns norra sida. Här finns brygga, sandstrand" (läst 2026-12-02)
+      { q: 'Vilka öar i Hjälmaren har sandstrand?', a: 'Fåran och Grundholmarna har långa sandstränder enligt Länsstyrelsen, och på Vinöns norra sida finns en kommunal badplats med sandstrand.' },
+      // KÄLLA: Länsstyrelsen Örebro: Fåran "får tältning endast ske på Yttre Fåran i reservatets södra del, och då högst två dygn"; Grundholmarna "tälta annat än på anvisad plats och under längre tid än två dygn"; Örebro kommun Björkön: "Att tälta på ej angivna platser" (läst 2026-12-02)
+      { q: 'Får man tälta på öarna i Hjälmaren?', a: 'Ja, på anvisad plats. På Yttre Fårans södra del och på Grundholmarna i högst två dygn, och på Björkön på de anvisade tältplatserna.' },
+      // KÄLLA: https://www.smhi.se/kunskapsbanken/hydrologi/de-stora-sjoarna/fakta-om-hjalmaren — "För att skapa jordbruksmark till en alltmer växande befolkning sänktes Hjälmarens vattenyta åren 1878-1888"; "18 000 hektar ny åkermark blev odlingsbar" (läst 2026-12-02)
+      { q: 'Varför sänktes Hjälmaren?', a: 'För att skapa jordbruksmark. Sänkningen pågick 1878 till 1888 och gav 18 000 hektar ny åkermark.' },
+    ],
+  },
+  {
+    slug: "bo-pa-fyr",
+    title: "Bo på fyr: sex fyrplatser där du kan sova över",
+    excerpt: "På flera fyrplatser längs kusten går det att sova över, ofta i de gamla fyrvaktarbostäderna. Guide till Högbonden, Holmön, Stora Fjäderägg, Örskär, Pater Noster och Storjungfrun, och hur du tar dig dit.",
+    category: "Praktisk",
+    emoji: "🗼",
+    readTime: "6 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-skutskepparn-hogbonden/boende/ — "den tidigare fyrvaktarbostaden"; https://www.svenskaturistforeningen.se/boende/stf-berguddens-fyrvaktarbostader/; https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/boende/ — "bor du i öns gamla fyrvaktarbostäder"; https://orskarsfyr.se/l-genheter-stugor/boende-2-4-b-ddar.html — "Fyrvaktarbostaden består utav två separata boenden"; https://www.paternoster.se/ — "den historiska fyrbostaden från 1868 blivit ett hotell"; https://www.svenskaturistforeningen.se/boende/stf-soderhamn-storjungfrun-skargardsstugor/ — "Vid fyrhamnen intill den gamla fyren finns fyra stugor" (läst 2026-12-02)
+      { q: 'Kan man bo i en fyr i Sverige?', a: 'Ja. På Högbonden, Holmön, Stora Fjäderägg, Örskär och Pater Noster kan du bo i gamla fyrvaktarbostäder eller fyrbostäder, och på Storjungfrun i stugor intill fyren.' },
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-skutskepparn-hogbonden/ — "Till Högbondens fyr åker du båt M/S Ronja – boka biljett på www.hkship.se"; https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/ — "bokas som ett tillval i samband med att du bokar ditt boende"; https://orskarsfyr.se/hitta-hit.html — "Båtbiljett ingår ej i stughyran."; https://www.paternoster.se/ — "inkluderar hela upplevelsen, båtresa, boende och måltider" (läst 2026-12-02)
+      { q: 'Behöver man boka båten själv?', a: 'Det varierar. Till Högbonden bokar du båtbiljetten själv, till Stora Fjäderägg bokas båten som tillval till boendet, till Örskär ingår båtbiljetten inte i hyran, och på Pater Noster ingår båtresan i vistelsen.' },
+      // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-skutskepparn-hogbonden/boende/ — "här är du välkommen att ta med dig din hund"; https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/boende/ — "I den ena lägenheten är du välkommen att bo med hund."; https://orskarsfyr.se/l-genheter-stugor/boende-2-4-b-ddar.html — "Husdjur är ej tillåtet." (Engelska grundet), "Husdjur tillåtna." (Argos); https://www.paternoster.se/fragor-svar — "Hundar är välkomna i våra \"Fyrbiträdesrum Innergård\"." (läst 2026-12-02)
+      { q: 'Får man ta med hund?', a: 'På flera av ställena finns rum där hund är välkommen, men inte i alla rum. I Örskärs Engelska grundet är husdjur inte tillåtna. Fråga när du bokar.' },
+    ],
+  },
+  {
+    slug: "salsafari",
+    title: "Sälsafari: här ser du sälar i skärgården",
+    excerpt: "Knubbsälar i Kosterhavet och på Väderöarna, gråsälar på Utklippan i Blekinge. Var du kan se sälar, hur du tar dig dit och vilka regler som gäller för att inte störa dem.",
+    category: "Aktivitet",
+    emoji: "🦭",
+    readTime: "4 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://selincharter.com/salsafari-stromstad-koster-ursholmen/ — "spana efter knubbsälar"; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Knubbsäl föder också sina ungar på flera av öarna."; https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/utklippan.html — "Gråsäl ses ofta vila på Degerhuvudet och klipporna där omkring" (läst 2026-12-02)
+      { q: 'Var kan man se sälar i Sverige?', a: 'Till exempel i Kosterhavet, där Selin Charter kör sälsafari bland knubbsälar, på Väderöarna, där knubbsälen föder ungar, och på Utklippan i Blekinge, där gråsäl ofta vilar på klipporna.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "uppehålla sig eller färdas närmare än 100 meter inom sälskyddsområden under tiden 15 maj–15 juli."; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Under tiden 1 mars – 31 augusti gå iland på öar och skar samt vistas eller passera närmare öar och skär än 100 meter inom fågel- och sälskyddsområden"; https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/utklippan.html — "otillbörligt störa djurlivet" (läst 2026-12-02)
+      { q: 'Vilka regler gäller vid sälarnas skyddsområden?', a: 'I Kosterhavets nationalpark får du mellan 15 maj och 15 juli inte uppehålla dig eller färdas närmare än 100 meter inom sälskyddsområdena. På Väderöarna får du mellan 1 mars och 31 augusti inte gå i land på öar och skär inom fågelskyddsområdena och sälskyddsområdena eller komma närmare dem än 100 meter. På Utklippan är det förbjudet att otillbörligt störa djurlivet.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "starta och landa med luftfartyg, gäller även drönare."; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html — "Starta eller landa med luftfarkost. Gäller även drönare" (läst 2026-12-02)
+      { q: 'Får man använda drönare för att fotografera sälarna?', a: 'Det är förbjudet att starta och landa drönare både i Kosterhavets nationalpark och i Väderöarnas naturreservat.' },
+    ],
+  },
+  {
+    slug: "ockeroarna",
+    title: "Öckeröarna: Hönö, Öckerö, Björkö och Nordöarna",
+    excerpt: "Öckerö kommun i Göteborgs skärgård har cirka 1 000 öar och skär och tio bebodda öar. Vägfärjorna, de bilfria öarna och naturen på Hönö, Björkö, Rörö, Hyppeln, Källö och Knippla.",
+    category: "Region",
+    emoji: "⛴",
+    readTime: "6 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ — "Hönöleden går mellan Lilla Varholmen och Hönö/Öckerö"; "överfartstiden är 13 minuter"; "Resan med vägfärjan är avgiftsfri." (läst 2026-12-02); https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014520600000/ — "Landvetter - Göteborg - Lilla Varholmen" (läst 2026-12-02); https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Det är linje 1 och 2 som lokalt knyter samman de sammanbyggda öarna; Fotö, Hönö, Öckerö och Hälsö." (läst 2026-12-02)
+      { q: 'Hur tar man sig till Hönö och Öckerö?', a: 'Med Trafikverkets avgiftsfria vägfärja Hönöleden från Lilla Varholmen, cirka 13 minuter. Till Lilla Varholmen går bland annat Västtrafiks buss X6 från Göteborg. Hönö och Öckerö är sammanbyggda med Fotö och Hälsö, och lokalbussarna linje 1 och 2 knyter samman dem.' },
+      // KÄLLA: https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar"; "men på onsdagar har de öppet för transporter och hantverkare"; "Linje 296 mellan Öckerö, Framnäs på Björkö, Kalvsund och Grötö" (läst 2026-12-02)
+      { q: 'Finns det bilfria öar i Öckerö kommun?', a: 'Ja, Kalvsund och Grötö är bilfria öar, men på onsdagar har de öppet för transporter och hantverkare. Dit går kommunens personfärja linje 296 från Öckerö och Framnäs på Björkö.' },
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ — "Burö–Rörö, längd 3500 meter, restid cirka 18 minuter." (läst 2026-12-02); https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/naturomraden-och-naturreservat/halso-naturomrade-och-motionsspar — "Kör till Burö färjeläge på Hälsö. Parkeringsplats finns." (läst 2026-12-02)
+      { q: 'Hur kommer man till Rörö?', a: 'Med Trafikverkets vägfärja Nordöleden från Burö färjeläge på Hälsö, där det finns parkering. Överfarten är 3 500 meter och tar cirka 18 minuter.' },
+      // KÄLLA: https://www.ockero.se/kommun-och-politik/kommunfakta — "består av cirka 1000 öar och skär. På våra tio bebodda öar bor det nästan 13 000 personer" (läst 2026-12-02)
+      { q: 'Hur många öar har Öckerö kommun?', a: 'Cirka 1 000 öar och skär, varav tio är bebodda. Där bor nästan 13 000 personer.' },
+    ],
+  },
+  {
+    slug: "bilfria-oar",
+    title: "Bilfria öar i Sverige: Arholma, Gällnö, Nämdö, Göteborgs skärgård och Bohuslän",
+    excerpt: "Öar som kommunen, Länsstyrelsen, trafikbolaget eller någon på ön själv beskriver som bilfria eller nästan bilfria. Hur du tar dig dit, och var det ändå rör sig fordon.",
+    category: "Praktisk",
+    emoji: "🚲",
+    readTime: "5 min",
+    fullContent: true,
+    faqs: [
+      // KÄLLA: https://stockholmslansmuseum.se/besoksmal/arholma/ — "På Arholma finns inga bilar." (läst 2026-12-02); https://www.svenskaturistforeningen.se/boende/stf-gallno-vandrarhem/ — "Här finns ingen biltrafik." (läst 2026-12-02); https://waxholmsbolaget.se/reseplanering/resmal/namdo — "den är både bilfri och till viss del ett naturreservat" (läst i webbläsare 2026-12-02)
+      { q: 'Vilka öar i Stockholms skärgård är bilfria?', a: 'Till exempel Arholma, där det inte finns några bilar, Gällnö, där det inte finns någon biltrafik, och Nämdö, som Waxholmsbolaget beskriver som bilfri.' },
+      // KÄLLA: https://www.vasttrafik.se/om-vasttrafik/blogg/upptack-zon-a/ — "Upptäck charmen på de bilfria öarna"; "Från Brännö i norr"; "till Vrångö i söder" (läst 2026-12-02); https://www.ockero.se/bo-trafik-och-miljo/trafik-gator-och-resor/kollektivtrafik — "Grötö och Kalvsund är bilfria öar men på onsdagar har de öppet för transporter och hantverkare" (läst i webbläsare 2026-12-02)
+      { q: 'Vilka öar i Göteborgs skärgård är bilfria?', a: 'Västtrafik beskriver öarna i södra skärgården som bilfria, från Brännö i norr till Vrångö i söder. I Öckerö kommun är Kalvsund och Grötö bilfria, men de har öppet för transporter och hantverkare på onsdagar.' },
+      // KÄLLA: https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "Vid Saltholmen finns endast parkeringsplatser för besökande med handikapptillstånd."; "Övriga besökande hänvisas till besöksparkeringar vid Långedrags spårvagnshållplats, samt sommartid Hinsholmen." (läst 2026-12-02)
+      { q: 'Var parkerar man inför södra skärgården?', a: 'Vid Saltholmen finns bara parkering för besökare med handikapptillstånd. Andra hänvisas till besöksparkeringarna vid Långedrags spårvagnshållplats och sommartid Hinsholmen.' },
+      // KÄLLA: https://www.marstrandsfarja.se/fordonstrafik/vad-ar-nyttotrafik — "Till Marstrandsön får endast överföras fordon i nyttotrafik." (läst 2026-12-02); https://www.marstrandsfarja.se/fordonstrafik/fordonstrafik-privatpersoner — "Fordonstrafik för folkbokförda och säsongsboende på Marstrandsön"; "fordonsföraren har ett fordonskort som berättigar till överfart" (läst i webbläsare 2026-12-02)
+      { q: 'Kan man ta bilen till Marstrandsön?', a: 'Inte som vanlig besökare. Bara fordon i nyttotrafik får föras över med färjan från Koön, och folkbokförda och säsongsboende på ön har egna fordonskort.' },
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "den bilfria ön" (läst 2026-12-02); https://www.orust.se/trafik-och-gator/bil-buss-bat-och-tag — "Gullholmen och Käringön är bilfria öar" (läst 2026-12-02); https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/kosteroarna.html — "Öarna är nästan helt bilfria" (läst 2026-12-02)
+      { q: 'Vilka öar i Bohuslän är bilfria?', a: 'Till exempel Åstol utanför Tjörn och Käringön och Gullholmen utanför Orust. Kosteröarna beskriver Länsstyrelsen som nästan helt bilfria.' },
     ],
   },
 ]

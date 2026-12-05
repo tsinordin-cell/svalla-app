@@ -234,6 +234,11 @@ const nextConfig: NextConfig = {
         destination: '/oar',
         permanent: true,
       },
+      // Platser som är dolda (stängda eller finns inte, se supabase/datafix) men som Google fortfarande
+      // visar i sökresultaten. Besökaren hamnar på närmaste relevanta sida i stället för en 404 (Max 2026-12-03).
+      { source: '/upptack/pizzeria-ljustero', destination: '/o/ljustero/restauranger', permanent: true },
+      { source: '/upptack/getfoten-sjokrog', destination: '/krogar-och-mat', permanent: true },
+      { source: '/upptack/marstrands-kallbadhus', destination: '/o/marstrand/bad', permanent: true },
       // /evenemang → /skargardsdatum (revision 2026-10-02). Gick tidigare till
       // /event, som är gömd och svarar 404 (PR #409) — gamla länkar och
       // sökträffar hamnade då på en 404. Skärgårdens datum är samma ersättning
@@ -334,6 +339,10 @@ const nextConfig: NextConfig = {
       // för alla 103 öar och konkurrerade i Google (Search Console 3 mån till 2026-09-23: 42 000 resp.
       // 60 000 visningar, båda runt plats 10). Allt samlas på komma-dit, som har mer och rättare innehåll.
       { source: '/ta-dig-till/:slug', destination: '/o/:slug/komma-dit', permanent: true },
+      // Dubbletter: /goteborg (fyra kategorikort) och /goteborg-skargard (regionsidan i menyn) var båda
+      // indexerade med titeln "Göteborgs skärgård" (UX-genomgången 2026-12-01). Regionsidan behålls och
+      // länkar nu till kategorisidorna. Bara exakt /goteborg: /goteborg/krogar med flera ligger kvar.
+      { source: '/goteborg', destination: '/goteborg-skargard', permanent: true },
       // Kanholmen borttagen 2026-09-28 (Toms beslut): ingen tillåten källa beskriver ön. Närmaste belagda ösida är Djurö.
       { source: '/o/kanholmen', destination: '/o/djuro', permanent: true },
       // Fem öar hade en slug som inte följde namnet (adelsjo, smaadalaro, ormsko,

@@ -28,11 +28,18 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://svalla.se/topplista' },
 }
 
+// Placeringen utan emojier (UX-genomgången 2026-12-01): de tre första får en rund bricka i guld,
+// silver och brons med siffran, övriga bara siffran.
+const METALL: Record<number, string> = { 1: '#B8912A', 2: '#8A939B', 3: '#A0643A' }
 function medal(rank: number) {
-  if (rank === 1) return '🥇'
-  if (rank === 2) return '🥈'
-  if (rank === 3) return '🥉'
-  return `${rank}`
+  const farg = METALL[rank]
+  if (!farg) return `${rank}`
+  return (
+    <span aria-label={`Plats ${rank}`} style={{
+      width: 24, height: 24, borderRadius: '50%', background: farg, color: '#fff',
+      fontSize: 12, fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    }}>{rank}</span>
+  )
 }
 
 export default async function ToplistaPage() {
@@ -322,7 +329,7 @@ function LeaderboardSection({
                 <div style={{
                   width: 28, height: 28, flexShrink: 0,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: i < 3 ? 20 : 12, fontWeight: 600,
+                  fontSize: 12, fontWeight: 600,
                   color: i < 3 ? undefined : 'var(--txt3)',
                 }}>
                   {medal(i + 1)}

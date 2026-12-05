@@ -1,4 +1,5 @@
 import { serializeForScript } from '@/lib/serializeForScript'
+import { aktuelltAr, medAktuelltAr } from '@/lib/aktuelltAr'
 import type { Metadata } from 'next'
 import SidHuvud from '@/components/SidHuvud'
 import { regionForIsland } from '@/lib/region-lank'
@@ -43,7 +44,7 @@ import { krogarIDatabasen } from '@/lib/islandPlaces'
 // Ösidan Navet (förslag E), godkänd av Max 2026-11-28. Förslagsväxlaren finns bara på grenen forslag/osidor.
 import OsidaForslag from '@/components/OsidaForslag'
 import { commonsTumme } from '@/lib/commonsTumme'
-import { platsbild } from '@/lib/platsbilder'
+import { platsbild, delningsbild } from '@/lib/platsbilder'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -87,7 +88,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  const beskrAmnen = [...amnen, ...(harBadData ? ['badplatser'] : []), 'hur du tar dig dit']
  return {
  // Faktagranskningen 2026-11-02 (mall-0002): "restauranger" stämde inte för Husarö (kafé i lanthandeln).
- title: island.seoTitle ? `${island.seoTitle}` : `${island.name} 2026: ${amnen.length > 1 ? `${amnen.slice(0, -1).join(', ')} & ${amnen[amnen.length - 1]}` : amnen[0]}`,
+ // Året följer kalendern (Max 2026-12-01): titeln anger säsongen, inte ett datum. Se src/lib/aktuelltAr.ts.
+ title: island.seoTitle ? medAktuelltAr(island.seoTitle) : `${island.name} ${aktuelltAr()}: ${amnen.length > 1 ? `${amnen.slice(0, -1).join(', ')} & ${amnen[amnen.length - 1]}` : amnen[0]}`,
  description: metaBeskrivning(island.seoDescription ?? `Guide till ${island.name}: ${beskrAmnen.slice(0, -1).join(', ')} och ${beskrAmnen[beskrAmnen.length - 1]}. ${island.tagline}`),
  keywords: [
   `${island.name.toLowerCase()} guide`,
@@ -221,6 +223,7 @@ export default async function IslandPage({ params }: Props) {
    const coordLng = island.lng ?? ISLAND_COORD_MAP[slug]?.lng
    const hasCoords = !!(coordLat && coordLng)
    const foto = OBILDER[island.slug]
+   const topp = delningsbild(island.slug)
    const scb = SCB_OAR[island.slug]
    const mapsUrl = hasCoords
      ? `https://www.google.com/maps?q=${coordLat},${coordLng}`
@@ -239,7 +242,16 @@ export default async function IslandPage({ params }: Props) {
            url: `https://svalla.se/o/${island.slug}`,
            // Delningskortet (färgtoning med namn och restid) är ingen bild av ön. Fotot som
            // visas på sidan, med fotograf och licens; saknas foto står ingen bild (2026-11-02, mall-0011 omarbete).
-           ...(foto ? {
+           // Samma foto som överst på sidan (platsbilder.ts) i första hand, annars det äldre fotot (2026-11-30).
+           ...(topp && topp.url.startsWith('https://') ? {
+             image: {
+               '@type': 'ImageObject',
+               contentUrl: topp.url,
+               creditText: topp.fotograf,
+               ...(topp.licensUrl ? { license: topp.licensUrl } : {}),
+               ...(topp.kalla ? { acquireLicensePage: topp.kalla } : {}),
+             },
+           } : foto ? {
              image: {
                '@type': 'ImageObject',
                contentUrl: foto.url,
