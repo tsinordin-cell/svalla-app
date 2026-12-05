@@ -34,6 +34,8 @@ export type OsidaData = {
   sasong: string
   perfekt: string
   karaktar: string
+  /** Hamn-id i ruttplaneraren (kort B2), null där planeraren saknar ön. */
+  planeraTill?: string | null
   krogar: Kort[]
   boenden: Kort[]
   gora: Gora[]
