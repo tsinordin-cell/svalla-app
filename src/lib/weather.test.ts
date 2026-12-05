@@ -82,6 +82,59 @@ describe('getTripWeather', () => {
     expect(v.source).toBe('smhi')
   })
 
+  it('tar byvinden från Open-Meteo när stationen inte mäter byvind', async () => {
+    const start = new Date(Date.now() - 3 * DAG)
+    start.setUTCMinutes(10, 0, 0)
+    const h0 = start.getTime() - 10 * 60 * 1000
+    const slut = new Date(h0 + 40 * 60 * 1000).toISOString()
+    const serie = (v: string) => JSON.stringify({ value: [{ date: h0, value: v, quality: 'G' }] })
+    const t = new Date(h0).toISOString().slice(0, 13) + ':00'
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.endsWith('/parameter/4.json')) {
+        return new Response(JSON.stringify({ station: [
+          { id: 97200, name: 'Stockholm-Bromma Flygplats', latitude: 59.3537, longitude: 17.9513, active: true },
+        ] }))
+      }
+      if (url.includes('/parameter/4/station/97200/')) return new Response(serie('1.0'))
+      if (url.includes('/parameter/3/station/97200/')) return new Response(serie('360'))
+      if (url.includes('/parameter/21/station/97200/')) return new Response('', { status: 404 })
+      if (url.includes('/v1/forecast')) {
+        return new Response(JSON.stringify({ hourly: { time: [t], wind_speed_10m: [2.1], wind_direction_10m: [44], wind_gusts_10m: [3.6] } }))
+      }
+      return new Response(JSON.stringify({ hourly: { time: [], wave_height: [] } }))
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const v = await getTripWeather(59.329, 18.0775, start.toISOString(), slut)
+    expect(v.wind?.speedMs).toBe(1)
+    expect(v.wind?.directionDeg).toBeCloseTo(0, 5)
+    expect(v.wind?.gustMaxMs).toBe(3.6)
+    expect(v.windKalla).toMatchObject({ typ: 'smhi', station: 'Stockholm-Bromma Flygplats' })
+    expect(v.byvindKalla).toBe('open-meteo')
+  })
+
+  it('tar timmen närmast turens mitt när turen inte rymmer en hel timme', async () => {
+    const dag = new Date(Date.now() - 4 * DAG).toISOString().slice(0, 10)
+    const tider = Array.from({ length: 24 }, (_, i) => `${dag}T${String(i).padStart(2, '0')}:00`)
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('smhi.se')) return new Response('', { status: 503 })
+      if (url.includes('/v1/forecast')) {
+        return new Response(JSON.stringify({ hourly: {
+          time: tider,
+          wind_speed_10m: tider.map((_, i) => i),
+          wind_direction_10m: tider.map(() => 90),
+          wind_gusts_10m: tider.map(() => null),
+        } }))
+      }
+      return new Response(JSON.stringify({ hourly: { time: tider, wave_height: tider.map((_, i) => i / 10) } }))
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const v = await getTripWeather(59.3, 18.1, `${dag}T14:06:00Z`, `${dag}T14:42:00Z`)
+    // Mitten är 14:24, så kl 14 ska väljas, inte kl 12 som förut.
+    expect(v.wind?.speedMs).toBe(14)
+    expect(v.wave?.heightM).toBeCloseTo(1.4, 5)
+    expect(v.byvindKalla).toBeNull()
+  })
+
   it('frågar inte Open-Meteo alls för en tur äldre än 92 dagar', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)

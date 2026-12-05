@@ -56,6 +56,8 @@ export type TripWeather = {
   source: 'smhi' | 'smhi+marine' | 'forecast' | 'forecast+marine' | 'marine' | 'empty'
   /** Var vinden kommer ifrån, för källraden under rutan. */
   windKalla: { typ: 'smhi'; station: string; km: number } | { typ: 'open-meteo' } | null
+  /** Var byvinden kommer ifrån. Alla stationer mäter inte byvind (Bromma gör det inte). */
+  byvindKalla: 'smhi' | 'open-meteo' | null
 }
 
 // Shape av Open-Meteos hourly-block i prognos-svaret. Intern, exporteras inte.
@@ -117,6 +119,22 @@ function filterByRange(times: string[], startIso: string, endIso: string): numbe
   return indices
 }
 
+/**
+ * Index för timmen närmast turens mitt. Används när turen inte rymmer någon
+ * hel timme. Tidigare togs mitten av hela dygnets serie (kl 12 UTC), vilket
+ * gav fel timme för turer som gick på morgonen eller kvällen.
+ */
+function narmasteTimme(times: string[], startIso: string, endIso: string): number {
+  const mitt = (new Date(startIso).getTime() + new Date(endIso).getTime()) / 2
+  let best = 0
+  let bestDelta = Infinity
+  for (let i = 0; i < times.length; i++) {
+    const d = Math.abs(new Date(times[i] + 'Z').getTime() - mitt)
+    if (d < bestDelta) { best = i; bestDelta = d }
+  }
+  return best
+}
+
 type Vind = { wind: TripWeather['wind']; hourly: HourlyWind[] }
 
 /** Medelvind, cirkulär medelriktning och maxby ur en serie. */
@@ -164,8 +182,8 @@ async function openMeteoVind(lat: number, lng: number, startAt: string, effectiv
     const h = data.hourly
     if (!h?.time || h.time.length === 0) return null
     const idx = filterByRange(h.time, startAt, effectiveEnd)
-    // Om endAt saknas (point-in-time) → bara närmaste timme
-    const use = idx.length > 0 ? idx : [Math.floor(h.time.length / 2)]
+    // Ingen hel timme under turen (kort tur, eller endAt saknas) → timmen närmast turens mitt
+    const use = idx.length > 0 ? idx : [narmasteTimme(h.time, startAt, effectiveEnd)]
     const gustsArr = h.wind_gusts_10m
     const wind = sammanfatta(
       use.map(i => h.wind_speed_10m[i] ?? null),
@@ -205,7 +223,7 @@ async function openMeteoVag(lat: number, lng: number, startAt: string, effective
     const h = data.hourly
     if (!h?.time || h.time.length === 0) return null
     const idx = filterByRange(h.time, startAt, effectiveEnd)
-    const use = idx.length > 0 ? idx : [Math.floor(h.time.length / 2)]
+    const use = idx.length > 0 ? idx : [narmasteTimme(h.time, startAt, effectiveEnd)]
     const heightM = avg(use.map(i => h.wave_height[i]))
     return heightM != null ? { heightM } : null
   } catch {
@@ -219,7 +237,7 @@ export async function getTripWeather(
   startAt: string,
   endAt?: string | null,
 ): Promise<TripWeather> {
-  const tom: TripWeather = { wind: null, wave: null, hourly: [], source: 'empty', windKalla: null }
+  const tom: TripWeather = { wind: null, wave: null, hourly: [], source: 'empty', windKalla: null, byvindKalla: null }
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return tom
 
   // Äldre turer: varken SMHI:s fyramånadersfil eller Open-Meteo räcker så långt bakåt.
@@ -231,8 +249,17 @@ export async function getTripWeather(
     smhiVind(lat, lng, startAt, effectiveEnd),
     openMeteoVag(lat, lng, startAt, effectiveEnd),
   ])
-  const om = smhi ? null : await openMeteoVind(lat, lng, startAt, effectiveEnd)
-  const vind = smhi ?? om
+  // Open-Meteo hämtas när ingen station har mätt vinden, eller när stationen
+  // saknar byvind, så att rutan inte tappar byvinden (sidan får inte bli tunnare).
+  const behoverOm = !smhi || smhi.wind?.gustMaxMs == null
+  const om = behoverOm ? await openMeteoVind(lat, lng, startAt, effectiveEnd) : null
+  let vind: Vind | null = smhi ?? om
+  let byvindKalla: TripWeather['byvindKalla'] = vind?.wind?.gustMaxMs != null ? (smhi ? 'smhi' : 'open-meteo') : null
+  if (smhi?.wind && smhi.wind.gustMaxMs == null && om?.wind?.gustMaxMs != null) {
+    const g = om.wind.gustMaxMs
+    vind = { ...smhi, wind: { ...smhi.wind, gustMaxMs: g, gustMaxKnots: g * 1.94384 } }
+    byvindKalla = 'open-meteo'
+  }
 
   const windKalla: TripWeather['windKalla'] =
     smhi ? { typ: 'smhi', station: smhi.station, km: smhi.km }
@@ -245,7 +272,7 @@ export async function getTripWeather(
     : wave ? 'marine'
     : 'empty'
 
-  return { wind: vind?.wind ?? null, wave, hourly: vind?.hourly ?? [], source, windKalla }
+  return { wind: vind?.wind ?? null, wave, hourly: vind?.hourly ?? [], source, windKalla, byvindKalla }
 }
 
 /**

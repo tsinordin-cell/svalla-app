@@ -601,6 +601,7 @@ export default async function TurPage({ params }: { params: Promise<{ id: string
  {weather.windKalla?.typ === 'smhi'
  ? `Vind uppmätt av SMHI vid stationen ${weather.windKalla.station}, ${weather.windKalla.km < 1 ? 'under 1' : Math.round(weather.windKalla.km)} km bort.`
  : 'Vind: Open-Meteo.'}
+ {weather.windKalla?.typ === 'smhi' && weather.byvindKalla === 'open-meteo' && weather.wind?.gustMaxMs != null && weather.wind.gustMaxMs > weather.wind.speedMs + 0.5 ? ' Byvind: Open-Meteo.' : ''}
  {weather.wave && weather.wave.heightM > 0.05 ? ' Våghöjd: Open-Meteo.' : ''}
  </p>
  </div>
