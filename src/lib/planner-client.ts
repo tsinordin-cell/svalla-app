@@ -221,3 +221,24 @@ export const DEPARTURES: Departure[] = [
   { id: 'grisslehamn',    name: 'Grisslehamn',       lat: 60.0961, lng: 18.8058, region: 'Norra', emoji: '' },
   { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.7527, lng: 19.1274, region: 'Norra', emoji: '' },
 ]
+
+const normNamn = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '')
+
+/**
+ * Hamnen i planeraren som hör till en ö, för länken "Planera en rutt hit" på
+ * ösidan. Bara exakt namnträff, och bara om hamnen ligger inom 5 km från öns
+ * mittpunkt när den är känd. Närmaste-hamn-gissning gav fel ö (Torö blev
+ * Ankarudden, Vindö blev Sollenkroka), så hellre ingen länk än fel mål.
+ */
+export function planeraHamnForO(namn: string, lat?: number | null, lng?: number | null): Departure | null {
+  const n = normNamn(namn)
+  const d = DEPARTURES.find(x => normNamn(x.name) === n)
+  if (!d) return null
+  if (lat != null && lng != null && haversineKm(lat, lng, d.lat, d.lng) > 5) return null
+  return d
+}
+
+export function hamnMedId(id: string): Departure | null {
+  return DEPARTURES.find(d => d.id === id) ?? null
+}

@@ -430,6 +430,7 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
               <div className="e-bra">
                 <a href={'/o/' + slug + '/komma-dit'} className="e-bra-rad"><Ikon namn="ship" klass="e-bra-ikon" /><span><b>Ta dig hit och hem</b><span>{data.restid || 'Båtar, tider och bryggor'}</span></span><i>→</i></a>
                 <a href={'/o/' + slug + '/hamnar'} className="e-bra-rad"><Ikon namn="anchor" klass="e-bra-ikon" /><span><b>Hamnar och bryggor</b><span>För dig som kommer med egen båt</span></span><i>→</i></a>
+                {data.planeraTill && <a href={'/planera/ny?till=' + encodeURIComponent(data.planeraTill)} className="e-bra-rad"><Ikon namn="navigation" klass="e-bra-ikon" /><span><b>Planera en rutt hit</b><span>Med egen båt, från din hamn och med stopp på vägen</span></span><i>→</i></a>}
                 <a href={'/o/' + slug + '/hantverkare'} className="e-bra-rad"><Ikon namn="map" klass="e-bra-ikon" /><span><b>Hantverkare och service</b><span>För dig som bor eller har stuga här</span></span><i>→</i></a>
               </div>
             </div>
@@ -480,7 +481,12 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
       {aktiv && hosts.slut && createPortal(
         <div className="e-slut">
           <div className="e-liten">Gå vidare</div>
-          <div className="e-slutlankar">{aktiv.lankar(slug).map(l => <a key={l.href} href={l.href}>{l.text} →</a>)}</div>
+          <div className="e-slutlankar">{[
+            ...aktiv.lankar(slug),
+            // Kort B2: från båtvägen in i appen, planera rutten och logga turen.
+            ...(aktiv.id === 'bat' && data.planeraTill ? [{ text: 'Planera en rutt hit', href: '/planera/ny?till=' + encodeURIComponent(data.planeraTill) }] : []),
+            ...(aktiv.id === 'bat' ? [{ text: 'Logga turen i appen', href: '/logga' }] : []),
+          ].map(l => <a key={l.href} href={l.href}>{l.text} →</a>)}</div>
           <div className="e-liten" style={{ marginTop: 22 }}>Eller välj en annan väg</div>
           <div className="e-andra">
             {[...VAGAR, FORSTA].filter(v => v.id !== aktiv.id).map(v => <button key={v.id} type="button" onClick={() => valj(v.id)}>{v.namn}</button>)}
