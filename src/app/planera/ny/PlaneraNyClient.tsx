@@ -1,7 +1,7 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { DEPARTURES, sortRegions, requiresLock, isLandlocked, haversineKm, type Departure, type Interest } from '@/lib/planner-client'
+import { DEPARTURES, hamnMedId, sortRegions, requiresLock, isLandlocked, haversineKm, type Departure, type Interest } from '@/lib/planner-client'
 import Icon, { type IconName } from '@/components/Icon'
 import { track } from '@/lib/analytics-events'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
@@ -24,6 +24,13 @@ export default function PlaneraNyClient() {
  const [endDep, setEndDep] = useState<Departure | null>(null)
  const [interests, setInterests] = useState<Interest[]>([])
  const [error, setError] = useState<string | null>(null)
+
+ // Från ösidans "Planera en rutt hit": ?till=<hamn-id> fyller i målet.
+ useEffect(() => {
+ const till = new URLSearchParams(window.location.search).get('till')
+ const d = till ? hamnMedId(till) : null
+ if (d) setEndDep(d)
+ }, [])
 
  const steps: Step[] = ['start', 'end', 'interests']
  const stepIdx = steps.indexOf(step === 'saving' ? 'interests' : step)
@@ -270,9 +277,11 @@ export default function PlaneraNyClient() {
  {step === 'start' && (
  <div>
  <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Var börjar turen?</h1>
- <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>Välj din avgångshamn eller startpunkt.</p>
+ <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>
+ {endDep ? <>Välj var du startar. Målet är <strong>{endDep.name}</strong>.</> : 'Välj din avgångshamn eller startpunkt.'}
+ </p>
  <DepartureGrid
- onSelect={(d) => { setStartDep(d); setStep('end') }}
+ onSelect={(d) => { setStartDep(d); setStep(endDep && endDep.id !== d.id ? 'interests' : 'end') }}
  selected={startDep}
  />
 
