@@ -3,8 +3,9 @@
 //
 // 2026-12-05 (Tom): Open-Meteos betalplan ryms inte i budgeten, och gratisplanen
 // gäller bara icke-kommersiellt bruk. Prognosen hämtas därför från SMHI.
-// Historik och våghöjd på loggade turer ligger kvar på Open-Meteo
-// (src/lib/weather.ts), eftersom SMHI:s prognos-API inte har dem.
+// Vinden på loggade turer kommer från SMHI:s stationer (src/lib/smhiObs.ts).
+// Våghöjden ligger kvar på Open-Meteo (src/lib/weather.ts), eftersom SMHI:s
+// öppna vågdata bara kommer från bojar långt ute till havs.
 //
 // KÄLLA: https://opendata.smhi.se/metfcst/snow1gv1/introduction (läst 2026-12-05):
 // punktprognosen ligger på
