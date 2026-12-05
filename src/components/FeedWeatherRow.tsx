@@ -7,6 +7,7 @@ import {
 } from '@/lib/weatherGrid'
 import { emojiToIcon } from '@/lib/iconMap'
 import Icon from '@/components/Icon'
+import { SMHI_KALLA } from '@/lib/smhiSymbol'
 
 // Utan GPS: samma punkt som Utforska-kartans startvy, så att siffrorna stämmer
 // överens mellan Flöde och Utforska (fixlistan nr 6, 2026-11-23).
@@ -72,6 +73,9 @@ export default function FeedWeatherRow() {
           }}>{place}</span>
         </>
       )}
+      {/* Källa: SMHI:s villkor kräver att SMHI anges (src/lib/smhi.ts). */}
+      <span style={{ opacity: 0.4, flexShrink: 0 }}>·</span>
+      <span title="Källa: SMHI" style={{ flexShrink: 0, fontSize: 11 }}>{SMHI_KALLA}</span>
     </div>
   )
 }

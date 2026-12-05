@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function DagPage() {
   // Koordinater för Stockholms inre skärgård (Fjäderholmarna-hållet)
-  // Open-Meteo ger ett representativt väder för hela innerskärgården
+  // En punkt ger ett representativt väder för hela innerskärgården (SMHI:s prognos)
   const STOCKHOLM_LAT = 59.32
   const STOCKHOLM_LNG = 18.20
 
@@ -52,7 +52,7 @@ export default function DagPage() {
             seglare, par och nybörjare.
           </p>
 
-          {/* Väderwidget — hämtar live från Open-Meteo, ingen API-nyckel */}
+          {/* Väderwidget — aktuellt väder från SMHI via /api/vader */}
           <IslandWeather lat={STOCKHOLM_LAT} lng={STOCKHOLM_LNG} />
         </div>
       </div>
