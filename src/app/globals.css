@@ -2028,3 +2028,44 @@ html:not([data-theme="dark"]) [style*="color:#3f9d5a"]{color:#2b7a43!important}
 h2[style^="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:16px"],h2[style^="font-size:16px;font-weight:700;margin-bottom:8px"]{font-size:24px!important;line-height:1.2!important}
 h2[style^="font-size:15px;font-weight:700;color:var(--txt);margin:0 0 6px"]{font-size:18px!important}
 html:not([data-theme="dark"]) :is(a,button)[style*="background:#1a4a6b;color:#fff"]{background:var(--acc-knapp,#b5591a)!important}
+
+/* ── Platssidan (2026-12-05, Toms beslut D) ─────────────────────────────
+   Telefon: en spalt i samma ordning som förut. Dator: rubrik och innehåll
+   till vänster, kontakt, karta och knappar i en klistrad spalt till höger,
+   så att sidan inte blir en smal remsa mitt på en bred skärm. */
+.plats-yta { max-width: 600px; margin: 0 auto; padding: 0 16px 16px; }
+@media (min-width: 1024px) {
+  .plats-yta {
+    max-width: 1120px; padding: 0 32px 40px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 32px;
+    grid-template-areas: "huvud sida" "resten sida"; align-items: start;
+  }
+  .plats-huvud { grid-area: huvud; min-width: 0; }
+  .plats-resten { grid-area: resten; min-width: 0; }
+  .plats-sida { grid-area: sida; position: sticky; top: 24px; margin-top: 24px; min-width: 0; }
+  .plats-sida > section:first-child { margin-top: 0 !important; }
+}
+
+/* Ägarrutan: bara när sidan öppnas från vårt mejl (PlaceAgarRuta). */
+.agar-ruta {
+  background: var(--white); border: 1px solid rgba(10,123,140,0.14); border-radius: 18px;
+  padding: 18px; margin: 0 0 14px; box-shadow: 0 10px 30px rgba(0,45,60,0.10);
+}
+.agar-ruta-topp { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.agar-ruta-etikett { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-text); }
+.agar-ruta-not { font-size: 12px; color: var(--txt3); }
+.agar-ruta-rubrik { margin: 10px 0 6px; font-size: 22px; line-height: 1.2; color: var(--txt); }
+.agar-ruta-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--txt2); }
+.agar-ruta-matare { margin: 14px 0 6px; height: 6px; border-radius: 3px; background: rgba(10,123,140,0.10); overflow: hidden; }
+.agar-ruta-matare > span { display: block; height: 100%; background: var(--ok); border-radius: 3px; }
+.agar-ruta-antal { font-size: 12px; color: var(--txt3); }
+.agar-ruta-lista { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--txt); }
+.agar-ruta-lista li { display: flex; gap: 10px; align-items: center; }
+.agar-bock { width: 22px; height: 22px; flex-shrink: 0; border-radius: 11px; border: 2px solid rgba(10,123,140,0.28); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.agar-bock.klar { background: var(--ok); border-color: var(--ok); color: #fff; }
+.agar-ruta-knapp {
+  margin-top: 16px; display: flex; align-items: center; justify-content: center; min-height: 50px;
+  border-radius: 14px; background: var(--acc-knapp); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700;
+}
+.agar-ruta-knapp:hover { filter: brightness(0.95); }
+.agar-ruta-fot { margin: 10px 0 0; font-size: 12px; color: var(--txt3); text-align: center; }

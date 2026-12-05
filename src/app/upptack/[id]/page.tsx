@@ -15,6 +15,7 @@ import PlaceFactsSection from '@/components/PlaceFactsSection'
 import PlaceFAQSection from '@/components/PlaceFAQSection'
 import PlaceHeroGallery from '@/components/PlaceHeroGallery'
 import PlaceMiniMap from '@/components/PlaceMiniMap'
+import PlaceAgarRuta from '@/components/PlaceAgarRuta'
 import { platsKategori } from '@/lib/platskategori'
 import TrackPlaceView from '@/components/TrackPlaceView'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
@@ -512,6 +513,16 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  const utanDrift = UTAN_DRIFT.has(r.type ?? '') || /naturreservat/i.test(r.name)
  const kartaSomToppbild = placePhotos.length === 0 && !!r.latitude && !!r.longitude
 
+ // Det den som driver stället ser i ägarrutan (2026-12-05). Bara det vi faktiskt
+ // visar räknas som klart: obekräftade öppettider visas inte, så de räknas inte.
+ const agarPunkter = [
+   { text: 'Läge på sjökortet', klar: !!r.latitude && !!r.longitude },
+   { text: 'Bilder', klar: placePhotos.length > 0 },
+   { text: 'Några rader om stället', klar: !!r.description || !!r.core_experience },
+   { text: 'Säsong och öppettider', klar: !!(r as Restaurant & { verified_at?: string | null }).verified_at && !!(r as Restaurant & { opening_hours?: string | null }).opening_hours },
+   { text: 'Telefon eller hemsida', klar: !!((r as Restaurant & { phone?: string | null }).phone ?? r.contact_phone) || !!r.website },
+ ]
+
  return (
  <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 16px)' }}>
  <TrackPlaceView placeId={r.id} />
@@ -594,7 +605,11 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    </div>
  </div>
 
- <div style={{ maxWidth: 600, margin: '0 auto', padding: '0 16px 16px' }}>
+ {/* Platssidan i två spalter på dator (2026-12-05, Toms beslut D): rubrik och text
+     till vänster, kontakt, karta och knappar i en klistrad spalt till höger.
+     I telefon samma ordning som förut. Klasserna står i globals.css. */}
+ <div className="plats-yta">
+ <div className="plats-huvud">
 
  {/* ── Premium-header: namn, one-liner, betyg, prisklass, action-pills ── */}
  <PlacePremiumHeader
@@ -633,6 +648,17 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  </div>
  )}
 
+ {/* Rutan för den som driver stället, bara när sidan öppnas från vårt mejl
+     (?fran=mejl). Visar vad som finns och vad som saknas på profilen. */}
+ {!utanDrift && (
+   <PlaceAgarRuta
+     namn={r.name}
+     punkter={agarPunkter}
+   />
+ )}
+ </div>
+
+ <aside className="plats-sida" aria-label={`Kontakt och karta för ${r.name}`}>
  {/* ── Premium-info: kontakt, adress, öppettider, Google Maps ── */}
  <PlaceContactSection
    phone={(r as Restaurant & { phone?: string | null }).phone ?? r.contact_phone}
@@ -684,14 +710,6 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    />
  )}
 
- {/* ── Egenskaper: typ, kategorier, faciliteter, best for, säsong ── */}
- <PlaceFactsSection
-   type={r.type ?? null}
-   categories={(r as Restaurant & { categories?: string[] | null }).categories}
-   bestFor={(r as Restaurant & { best_for?: string[] | null }).best_for}
-   facilities={(r as Restaurant & { facilities?: string[] | null }).facilities}
-   seasonality={(r as Restaurant & { seasonality?: string | null }).seasonality}
- />
 
  {/* ── CTA: Logga ett besök ── */}
  <Link
@@ -736,6 +754,19 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
  </svg>
  </Link>
+
+ </aside>
+
+ <div className="plats-resten">
+
+ {/* ── Egenskaper: typ, kategorier, faciliteter, best for, säsong ── */}
+ <PlaceFactsSection
+   type={r.type ?? null}
+   categories={(r as Restaurant & { categories?: string[] | null }).categories}
+   bestFor={(r as Restaurant & { best_for?: string[] | null }).best_for}
+   facilities={(r as Restaurant & { facilities?: string[] | null }).facilities}
+   seasonality={(r as Restaurant & { seasonality?: string | null }).seasonality}
+ />
 
  {/* PlaceSocialSection borttagen 2026-10-01: den byggde på check_ins och
      place_reviews, tabeller som aldrig skapats (samma fynd som #409). Den gav
@@ -904,6 +935,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      Information uppdaterad {new Date((r as Restaurant & { google_rating_updated?: string | null }).google_rating_updated!).toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' })}
    </div>
  )}
+ </div>
  </div>
  </div>
  )
