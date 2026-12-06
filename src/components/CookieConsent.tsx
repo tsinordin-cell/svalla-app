@@ -28,9 +28,19 @@ export function hasAnalyticsConsent(): boolean {
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false)
   const pathname = usePathname()
+  // Kommer besökaren från vårt mejl till en verksamhet (?fran=mejl) ligger
+  // ägarrutan högt upp på platssidan, och remsan i nederkant täckte den på
+  // telefon (mätt 5 dec). Läses i webbläsaren så att sidan kan ligga i cachen.
+  const [franMejl, setFranMejl] = useState(false)
   // På registrering och inloggning låg remsan ovanpå "Fortsätt med Google" på
   // telefon (mätt 19 nov). Där ligger den i överkant i stället.
-  const overst = pathname === '/kom-igang' || pathname === '/logga-in'
+  const overst = pathname === '/kom-igang' || pathname === '/logga-in' || franMejl
+
+  useEffect(() => {
+    try {
+      setFranMejl(new URLSearchParams(window.location.search).get('fran') === 'mejl')
+    } catch { /* nederkant som vanligt */ }
+  }, [pathname])
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY)
