@@ -44,6 +44,8 @@ interface Props {
 
   /** Klubb- eller föreningshamn: platserna är för medlemmar (restaurants.endast_medlemmar). */
   endastMedlemmar?: boolean
+  /** Förvaltarens egen text i medlemsrutan (src/lib/platsRattelser.ts). Annars den allmänna texten. */
+  medlemsText?: string
 }
 
 const PRICE_LABEL: Record<NonNullable<PriceLevel>, { label: string; symbol: string }> = {
@@ -57,7 +59,7 @@ export default function PlacePremiumHeader({
   name, oneLiner, typeLabel, island, region,
   googleRating, googleRatingsTotal, svallaRating, svallaRatingCount,
   priceLevel,
-  websiteUrl, menuUrl, bookingUrl, instagram, placeId, endastMedlemmar,
+  websiteUrl, menuUrl, bookingUrl, instagram, placeId, endastMedlemmar, medlemsText,
 }: Props) {
   const hasGoogle = typeof googleRating === 'number' && googleRating > 0
   const hasSvalla = typeof svallaRating === 'number' && svallaRating > 0
@@ -129,7 +131,7 @@ export default function PlacePremiumHeader({
             color: '#9a4f14', background: 'rgba(201,110,42,0.14)', borderRadius: 999, padding: '3px 9px',
           }}>Endast medlemmar</span>
           <span style={{ fontSize: 13, color: 'var(--txt2)', lineHeight: 1.5 }}>
-            Klubb- eller föreningshamn. Platserna är för medlemmar, kontakta föreningen innan du lägger till.
+            {medlemsText ?? 'Klubb- eller föreningshamn. Platserna är för medlemmar, kontakta föreningen innan du lägger till.'}
           </span>
         </div>
       )}
