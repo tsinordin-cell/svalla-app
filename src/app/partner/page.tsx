@@ -175,7 +175,7 @@ export default async function PartnerPage() {
             }}>
               <div style={{
                 width: 36, height: 36, borderRadius: '50%',
-                background: 'var(--sea-knapp)', color: '#fff',
+                background: 'var(--sea-fylld)', color: '#fff',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 16, fontWeight: 800, flexShrink: 0,
               }}>

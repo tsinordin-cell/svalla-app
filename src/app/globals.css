@@ -21,6 +21,8 @@
   /* Knappar med vit text på sjöfärgen: i mörkt tema är --sea ljus (#4ab8d4, 2,3:1 mot vitt),
      så knappar använder --sea-knapp i stället (ljust 7,2:1, mörkt 4,6:1). */
   --sea-knapp: #1e5c82;
+  /* Blå fyllning med vit text som ska förbli blå i ljust tema (D1 gör --sea-knapp orange där). Ljust = --sea. */
+  --sea-fylld: #1e5c82;
   /* Statusfärger för små etiketter (säsong, svårighet). Varje par: text + svag bakgrund.
      Valda så att texten håller 4,5:1 även på sin egen tonade bakgrund, i båda temana. */
   --ok:              #1b6e3e;
@@ -224,6 +226,7 @@ img {
   --acc-knapp:  #b5591a;
   --acc-text:   #e8924a;  /* orange TEXT på mörk yta: 6,3:1 mot #22262c */
   --sea-knapp:  #1c7f98;
+  --sea-fylld:  #1c7f98;  /* mörkt: som --sea-knapp, men utan D1-regelns orange i ljust tema */
   --ok:              #4fb874;
   --ok-bg:           rgba(79,184,116,0.14);
   --varning:         #d49a2e;

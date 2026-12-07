@@ -110,7 +110,7 @@ export default async function VeckansOPage() {
                 <form action={godkann}>
                   <input type="hidden" name="datum" value={dagStr} />
                   <input type="hidden" name="slug" value={o.slug} />
-                  <button type="submit" style={{ ...knapp, background: 'var(--sea-knapp)', color: '#fff' }}>Faktagranskat, godkänn</button>
+                  <button type="submit" style={{ ...knapp, background: 'var(--sea-fylld)', color: '#fff' }}>Faktagranskat, godkänn</button>
                 </form>
               ))}
             </div>
