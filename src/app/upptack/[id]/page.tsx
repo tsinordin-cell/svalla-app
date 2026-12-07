@@ -24,6 +24,7 @@ import { fixMojibake, fixMojibakeLista } from '@/lib/mojibake'
 import { regionEtikett } from '@/lib/regionEtikett'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import { platsRattelse } from '@/lib/platsRattelser'
 
 // PRESTANDA (2026-08-02): stod tidigare på 60 s "för att uppdatera recensioner
 // ofta". Med 699 platssidor hann cachen nästan alltid gå ut mellan två besök på
@@ -226,6 +227,12 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  }
  for (const nyckel of ['tags', 'best_for', 'categories', 'facilities'] as const) {
    if (Array.isArray(raden[nyckel])) raden[nyckel] = fixMojibakeLista(raden[nyckel] as string[])
+ }
+ // Förvaltarens egna rättelser (src/lib/platsRattelser.ts) läggs efter beskrivningen.
+ const rattelse = platsRattelse(raden.slug as string | null | undefined)
+ if (rattelse?.beskrivningTillagg) {
+   const fore = typeof raden.description === 'string' ? raden.description.trim() : ''
+   raden.description = fore ? `${fore} ${rattelse.beskrivningTillagg}` : rattelse.beskrivningTillagg
  }
  const r = data as unknown as Restaurant & { slug?: string; postal_code?: string | null; city?: string | null }
  // Verklig UUID — används för reviews/place-relations som har FK till restaurants.id
@@ -625,6 +632,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    priceLevel={null}
    websiteUrl={r.website}
    endastMedlemmar={(r as Restaurant & { endast_medlemmar?: boolean }).endast_medlemmar === true}
+   medlemsText={rattelse?.medlemsText}
    menuUrl={(r as Restaurant & { menu_url?: string | null }).menu_url ?? null}
    bookingUrl={r.booking_url}
    instagram={(r as Restaurant & { instagram?: string | null }).instagram ?? null}
