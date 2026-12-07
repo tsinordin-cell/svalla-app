@@ -124,7 +124,7 @@ export default function NewsletterOptInBanner() {
               disabled={lage === 'skickar'}
               style={{
                 padding: '9px 18px', borderRadius: 999, border: 'none',
-                background: 'var(--sea)', color: '#fff', fontWeight: 700, fontSize: 13,
+                background: 'var(--sea-knapp)', color: '#fff', fontWeight: 700, fontSize: 13,
                 cursor: lage === 'skickar' ? 'wait' : 'pointer', opacity: lage === 'skickar' ? 0.7 : 1,
               }}
             >
