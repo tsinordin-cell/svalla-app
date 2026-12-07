@@ -269,7 +269,7 @@ Fler platser och regler: [Naturhamnar i Stockholms skärgård](/blogg/naturhamna
 Tio saker du kan göra i Stockholms skärgård på sommaren, var och en med var det finns och vad som gäller. Sist står reglerna för tält, eld och hund.
 
 ## 1. Bada på en sandstrand
-- [Trouville](/upptack/stora-trouvillestranden) på Sandhamn är en lång strand med vit sand, cirka 20 minuters promenad från hamnen.
+- [Trouville](/o/sandhamn) på Sandhamn är en lång strand med vit sand, cirka 20 minuters promenad från hamnen.
 <!-- KÄLLA: https://skargardsstiftelsen.se/omraden/uto/ (Skärgårdsstiftelsen), läst 2026-11-08 — "Ålö Storsand, som nås med båt eller via vandringsled" -->
 <!-- KÄLLA: https://stockholmarchipelagotrail.com/section/uto-alo-connector-2/ (Stockholm Archipelago Trail), läst 2026-11-08 — "A gravel road takes you through an active military firing range that connects the trail sections on Utö and Ålö." -->
 <!-- KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/uto.html (Länsstyrelsen Stockholm), läst 2026-11-08 — "Den största delen av södra Utö har varit militärt skjutfält sedan 1940-talet."; "Tillträdesförbud på Utö skjutfält vissa tider. Info på försvarsmaktens hemsida eller på 010 - 823 30 00" -->
@@ -539,8 +539,8 @@ Stockholms skärgård har både sandstränder och klippbad, och enligt allemansr
 
 ## Sandstränder i skärgården
 
-### [Trouville, Sandhamn](/upptack/stora-trouvillestranden)
-Den långa stranden med vit sand ligger på Sandhamns södra sida, omkring 20 minuters promenad från hamnen. Sommartid finns toaletter. Badet ägs och sköts av Eknö hemman, och Värmdö kommun tar inga badvattenprover här. Stranden delas i [Stora](/upptack/stora-trouvillestranden) och [Lilla Trouville](/upptack/lilla-trouville-stranden). Så tar du dig till ön: [Båt till Sandhamn](/o/sandhamn/komma-dit).
+### [Trouville, Sandhamn](/o/sandhamn)
+Den långa stranden med vit sand ligger på Sandhamns södra sida, omkring 20 minuters promenad från hamnen. Sommartid finns toaletter. Badet ägs och sköts av Eknö hemman, och Värmdö kommun tar inga badvattenprover här. Stranden delas i Stora och Lilla Trouville. Så tar du dig till ön: [Båt till Sandhamn](/o/sandhamn/komma-dit).
 
 <!-- KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/bjorno.html (Länsstyrelsen Stockholm), läst 2026-09-29 — "Skyddat sedan: 1983"; "Skyddsform: naturreservat"; "Björnö naturreservat ligger längst ut på Ingarö i Värmdö kommun"; "den fina sandstranden vid Torpesand med utblick mot Nämdöfjärden". KÄLLA: https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-varmdo-kommun/torpesand.html (Havs- och vattenmyndigheten), läst 2026-09-30, "Sandstranden är ca 120 meter lång. Botten är sandbotten och är långgrund. Klippbadet har en handikappanpassad badbrygga." -->
 ### [Torpesand, Björnö naturreservat](/upptack/torpesand)
@@ -1762,7 +1762,7 @@ Mer: [Vandring på Ornö och Utö](/blogg/vandring-orno-uto).
 Alla avgångar och restider: [Båt till Sandhamn](/o/sandhamn/komma-dit).
 
 ## Bada och gå
-[Trouville](/upptack/stora-trouvillestranden) är en lång strand med vit sand på öns södra sida, omkring 20 minuters promenad från hamnen, med toaletter sommartid. Kommunen tar inga badvattenprover här.
+[Trouville](/o/sandhamn) är en lång strand med vit sand på öns södra sida, omkring 20 minuters promenad från hamnen, med toaletter sommartid. Kommunen tar inga badvattenprover här.
 
 Sandhamnsstigen är cirka 8 kilometer och går runt hela Sandön, förbi Trouville och genom tallskogen. Det finns kortare slingor på 2,5, 3,5 och 5,5 kilometer, alla med start i byn. Sandön består till stor del av trädklädda sanddyner, i den här delen av landet finns motsvarigheten bara på Gotska Sandön och Fårö.
 
