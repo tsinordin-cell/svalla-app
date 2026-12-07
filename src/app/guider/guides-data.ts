@@ -187,6 +187,7 @@ const GUIDE_REGION_MAP: Record<string, GuideRegion> = {
   'surstrommning-guide':                  'hogakusten',
   'hoga-kusten-guide':                    'hogakusten',
   'ulvon-guide':                          'hogakusten',
+  'hoga-kusten-vinter':                   'hogakusten',
   // ── Sydkusten & Halland ─────────────────────────────────────────
   'karlskrona-guide':                     'sydkusten',
   'varberg-guide':                        'sydkusten',
@@ -4647,6 +4648,24 @@ export const GUIDES: GuideMeta[] = [
       { q: "Vilka julmarknader finns vid havet 2026?", a: "Arrangörerna har publicerat datum för Marstrands julmarknad (28 till 29 november), julmarknaden på Sandhamn (28 november), Vaxholms julmarknad (5 till 6 december) och Medeltida jul i S:t Nicolai ruin i Visby (4 till 6 december)." },
       // KÄLLA: https://www.sandhamn.com/sv/kalender/julmarknad — "Lördagen den 28 november välkomnar vi dig till julmarknad på Sandhamn."; https://www.sandhamn.com/sv/kalender/julmarknad — "Julmarknad och aktiviteter kl. 11.00–15.00" (läst 2026-11-07)
       { q: "Finns det julmarknad på Sandhamn 2026?", a: "Ja. Sandhamn Seglarhotell har julmarknad lördag 28 november 2026 kl. 11 till 15." },
+    ],
+  },
+  {
+    slug: "hoga-kusten-vinter",
+    title: "Höga Kusten på vintern: snöskor, skridskor på isen och Vinterparken vid Skuleberget",
+    excerpt: "Höga Kusten på vintern: Vinterparken vid Skuleberget, snöskor i Skuleskogen, plogade skridskobanor på isen, slalom nära kusten och båten till Ulvön året runt.",
+    category: "Säsong", emoji: "❄️", readTime: "6 min", fullContent: true,
+    faqs: [
+      // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/skuleskogens-nationalpark/besok-parken — "Du kan besöka Skuleskogen året runt"; "Det är minst besökare under vinterhalvåret"; "Oftast är det mer snö på de högre belägna platserna jämfört med kusten. Du kan behöva skidor eller snöskor för att ta dig fram. Tänk på att alla leder är sommarleder" (läst 2026-12-07)
+      { q: "Kan man besöka Skuleskogen på vintern?", a: "Ja. Naturvårdsverket skriver att du kan besöka Skuleskogen året runt, och på vintern är det minst besökare. Det ligger oftast mer snö högre upp än vid kusten, så du kan behöva skidor eller snöskor. Alla leder är sommarleder, och markeringarna kan vara svåra att följa när de är översnöade." },
+      // KÄLLA: https://www.hogakusten.com/en/vinterparken-skuleberget — "Vinterparken opens in February and March when the spring winter is at its best." (läst 2026-12-07)
+      { q: "När är Vinterparken vid Skuleberget öppen?", a: "Enligt Höga Kusten Turism håller Vinterparken öppet i februari och mars. Där kan du promenera, gå med snöskor på Skuleberget, åka skridskor eller skidor, nära FriluftsByn i Docksta." },
+      // KÄLLA: https://www.hogakusten.com/en/experiences/nature-outdoor/winter/nordic-skating — "A three-kilometre long trail is ploughed every winter on the ice on Bäckfjärden in Örnsköldsvik"; "In Härnösand an eight shaped trail is ploughed on Godstjärn lake"; "A trail is normally ploughed on Kyrkviken in central Kramfors." (läst 2026-12-07)
+      { q: "Var kan man åka långfärdsskridskor på Höga Kusten?", a: "På Bäckfjärden i Örnsköldsvik plogas en tre kilometer lång bana varje vinter, med start vid Nyängets havsbad eller Sommarhemmet. I Härnösand plogas en bana på Godstjärn, och i centrala Kramfors brukar en bana plogas på Kyrkviken." },
+      // KÄLLA: https://www.hogakusten.com/en/mf-ulvon — "The ferry M/F Ulvön depart from Köpmanholmen all year round with higher frequencies in the summer" (läst 2026-12-07)
+      { q: "Går båten till Ulvön på vintern?", a: "Ja. M/F Ulvön går från Köpmanholmen året runt, med fler turer på sommaren. Tidtabellen finns på mfulvon.se." },
+      // KÄLLA: https://www.hogakusten.com/en/experiences/nature-outdoor/winter/snowshoeing — "Snowshoes can be rented from the following places in the High Coast: Utekompaniet in Själevad; Friluftsfrämjandet in Härnösand; Hotell Höga Kusten; Gårdsbutiken in Nordingrå; FriluftsByn; Skutskepparn i Barsta; Pelle Åbergsgården, Nordingrå; Friluftsfrämjandet in Örnsköldsvik" (läst 2026-12-07)
+      { q: "Var kan man hyra snöskor på Höga Kusten?", a: "Hos Utekompaniet i Själevad, Friluftsfrämjandet i Härnösand och i Örnsköldsvik, Hotell Höga Kusten, Gårdsbutiken och Pelle Åbergsgården i Nordingrå, FriluftsByn och Skutskepparn i Barsta." },
     ],
   },
   {
