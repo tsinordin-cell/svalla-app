@@ -14705,7 +14705,8 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
 <li><strong>1 november:</strong> sista dagen för linjerna från Stockholm till Rödlöga, Arholma och Blidösundet. Linjen mot Arholma går i höst bara till Gräskö, och till Arholma går passbåten från Simpnäs till 12 december.</li>
 <li><strong>12 december:</strong> sista dagen för övriga hösttidtabeller.</li>
-<li><strong>Därefter:</strong> vintertidtabellen. Förra vintern gällde den 14 december 2025 till 1 april 2026. Årets datum var inte publicerade i slutet av september.</li>
+<!-- KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "30 Simpnäs / Östersjö - Arholma Gäller: 2026-12-13 till 2027-04-11"; https://kund.printhuset-sthlm.se/wa/w30.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "30A SIMPNÄS – ARHOLMA GÄLLER ISFRI PERIOD", "30C ÖSTERSJÖ – GRANÖ (ARHOLMA) GÄLLER ISPERIOD" (läst 2026-12-08) -->
+<li><strong>13 december 2026 till 11 april 2027:</strong> vintertidtabellen. Linje 30 till Arholma går hela vintern, från Simpnäs när det är isfritt och från Östersjö till Granö på Arholma när det ligger is.</li>
 </ul>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Waxholmsbolaget påpekar också att tidtabellen visar hur trafiken är planerad och att fartygen kan ändras med kort varsel.</p>
 
@@ -14714,14 +14715,20 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "10E ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ GÄLLER ISPERIOD (VID KRAFTIG IS)"; "Avgången utförs av svävare. Beställ hos Svisch Air på telefon 08-77 123 77 senast kl. 19.00 dag före resdag." (läst 2026-09-29) -->
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w12.pdf — "12C ÅSÄTTRA – ÖRSÖ GÄLLER ISPERIOD 7 JANUARI – 1 APRIL" (läst 2026-09-29) -->
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "Vid kraftig isläggning kan trafiken till och från bryggorna Rödlöga" (läst 2026-09-29) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">I vintertabellerna finns det linjer och delar av linjer som bara gäller vid isfritt vatten, och andra som bara gäller när det ligger is. Så här såg det ut förra vintern:</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">I vintertabellerna finns det linjer och delar av linjer som bara gäller vid isfritt vatten, och andra som bara gäller när det ligger is. Så här ser det ut i vinter, 13 december 2026 till 11 april 2027:</p>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w14.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "14A STOCKHOLM – VAXHOLM – SOLLENKROKA – MÖJA" med hållplatserna Vaxholm, Boda brygga, Sollenkroka; "14C SOLLENKROKA – MÖJA GÄLLER ISFRI PERIOD" (läst 2026-12-08) -->
+<!-- KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "30 Simpnäs / Östersjö - Arholma Gäller: 2026-12-13 till 2027-04-11"; https://kund.printhuset-sthlm.se/wa/w30.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "30A SIMPNÄS – ARHOLMA GÄLLER ISFRI PERIOD", "30C ÖSTERSJÖ – GRANÖ (ARHOLMA) GÄLLER ISPERIOD" (läst 2026-12-08) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong><a href="/o/moja">Möja</a>:</strong> vintertabellen går Stockholm, Vaxholm, Sollenkroka, Möja. Den korta pendeln mellan Sollenkroka och Möja gällde bara under isfri period.</li>
+<li><strong><a href="/o/moja">Möja</a>:</strong> vintertabellen går Stockholm, Vaxholm, Boda brygga, Sollenkroka, Möja. Pendeln mellan Sollenkroka och Möja går bara under isfri period.</li>
+<li><strong><a href="/o/arholma">Arholma</a>:</strong> linje 30 går från Simpnäs under isfri period och från Östersjö till Granö på Arholma under isperiod.</li>
+</ul>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Förra vintern såg det ut så här för några andra öar:</p>
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
 <li><strong><a href="/o/husaro">Husarö</a> och Norra <a href="/o/ingmarso">Ingmarsö</a>:</strong> vid kraftig is fanns en särskild istabell från Åsättra, där avgångarna gjordes av svävare. Svävaren beställdes hos Svisch Air på 08-77 123 77 senast klockan 19.00 dagen före.</li>
 <li><strong>Örsö:</strong> hade en istabell från Åsättra som gällde 7 januari till 1 april.</li>
 <li><strong><a href="/o/rodloga">Rödlöga</a>:</strong> vid kraftig isläggning kan trafiken till bryggan ställas in.</li>
 </ul>
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Om samma upplägg gäller vintern 2026/27 ser du när Waxholmsbolaget publicerar vintertabellerna.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Om samma upplägg gäller för de öarna i vinter står i Waxholmsbolagets vintertabeller.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Vinterhamnar: varifrån båten går när sommarlinjerna har slutat</h3>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Under vintern och början av våren behöver du åka från Köpmanholm på Yxlan för att ta dig till Norröra eller Söderöra." (läst 2026-09-29) -->
