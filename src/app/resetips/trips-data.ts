@@ -151,6 +151,7 @@ export const TRIPS: Trip[] = [
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "Men från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året.", "Till Årsta brygga kommer du med pendeltåg och sedan buss." (läst 2026-11-09)
     // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/uto.html — "Bil: Nynäsvägen (väg 73) söderut. Skyltad avfart mot Årsta brygga.", "Kollektivtrafik: Pendeltåg till Västerhaninge. Buss till Årsta brygga. Waxholmsbåt året om till Gruvbryggan." (läst 2026-11-09)
     // KÄLLA: https://kund.printhuset-sthlm.se/sl/h846.pdf — "Västerhaninge station–Årsta (–Årsta slott)", "Årsta brygga", "Giltig 18 mars–18 juni samt 17 augusti–12 december 2026" (läst 2026-11-09)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v846.pdf — "846 Västerhaninge station–Årsta (–Årsta slott)", "Årsta brygga", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-08)
     startPoint: 'Årsta brygga i Haninge (bil, eller pendeltåg till Västerhaninge + buss 846)',
     transport: 'Bil eller tåg och buss + båt + cykel',
     transportTags: ['tåg', 'båt', 'cykel'] as TransportTag[],
@@ -166,10 +167,12 @@ export const TRIPS: Trip[] = [
         type: 'transport',
         // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "Men från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året.", "Under sommaren går även Nord/Sydlinjen via Utö." (läst 2026-11-09)
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/h21.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "21A ÅRSTA – UTÖ"; uppmätt i tabellen: Årsta brygga–Gruvbryggan (Utö) 35–75 min (läst 2026-11-09)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w21.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "21A ÅRSTA – UTÖ", "Årsta brygga"; uppmätt i tabell 21A: Årsta brygga–Gruvbryggan 50–75 min på 15 turer, 55 min på 9 av dem; tur 2107 (måndag–torsdag 18.00) angör inte Gruvbryggan, bara Näsudden och Spränga (läst 2026-12-08)
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/s40.pdf — "GÄLLER 22 JUNI 2026 – 16 AUGUSTI 2026", "40B NORDSYDLINJEN: NYNÄSHAMN – SANDHAMN – ARHOLMA / NORRTÄLJE", "Gruvbryggan (Utö)"; uppmätt i tabellen: Nynäshamn–Gruvbryggan (Utö) 80 min (läst 2026-11-09)
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/h22.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ"; uppmätt i tabellen: ingen brygga på Utö (läst 2026-11-09)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ", "Rånö", "Ålö"; uppmätt i tabellen: ingen brygga på Utö (läst 2026-12-08)
         // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/alo-rano.html — "Ålö har broförbindelse med Utö medan Rånö nås med reguljär Waxholmsbåt." (läst 2026-11-09)
-        desc: 'Waxholmsbolagets båt går året om från Årsta brygga i Haninge till Gruvbryggan, 35 till 75 minuter enligt höst- och vårtidtabellen (tabell 21). Sommartid går också Nord/Sydlinjen från Nynäshamn till Gruvbryggan, 1 timme och 20 minuter (2026: 22 juni till 16 augusti). Vår och höst går båten från Nynäshamn i stället till grannön Ålö, som har bro till Utö.',
+        desc: 'Waxholmsbolagets båt går året om från Årsta brygga i Haninge till Gruvbryggan, 35 till 75 minuter enligt höst- och vårtidtabellen (tabell 21) och 50 till 75 minuter enligt vintertabellen 13 december 2026 till 11 april 2027. Sommartid går också Nord/Sydlinjen från Nynäshamn till Gruvbryggan, 1 timme och 20 minuter (2026: 22 juni till 16 augusti). Vår och höst, och enligt vintertabellen 13 december 2026 till 11 april 2027 även på vintern, går båten från Nynäshamn i stället till grannön Ålö, som har bro till Utö.',
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/h846.pdf — "Västerhaninge station–Årsta (–Årsta slott)", "Årsta brygga" (läst 2026-11-09)
         // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/uto.html — "Bil: Nynäsvägen (väg 73) söderut. Skyltad avfart mot Årsta brygga.", "Den största delen av södra Utö har varit militärt skjutfält sedan 1940-talet.", "Tillträdesförbud på Utö skjutfält vissa tider. Info på försvarsmaktens hemsida eller på 010 - 823 30 00" (läst 2026-11-09)
         // KÄLLA: https://stockholmarchipelagotrail.com/section/uto-alo-connector-2/ — "The gravel road can take you all the way south to the ferry quay on Ålö and Båtshaket, or all the way north to Gruvbryggan on Utö and all the services available there.", "It passes through an active military firing range, which is located on both sides of the road." (läst 2026-11-09)
@@ -1258,8 +1261,8 @@ export const TRIPS: Trip[] = [
     // Rättad 2026-11-09 (P0 21): båten till Landsort går från Ankaruddens brygga, inte från Nynäshamn.
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/landsort — "Båtarna till Landsort går från Ankaruddens brygga. Den ligger strax söder om Nynäshamn, och det går SL-trafik mellan Nynäshamn och Ankarudden." (läst 2026-11-09)
     // KÄLLA: https://nynashamn.se/uppleva/skargard--batliv/turbatar — "I södra Nynäshamn finns Ankarudden, där du kan ta båten till Landsort, den sydligaste utposten av vår skärgård. Ankarudden är enkelt att nå med buss eller egen bil." (läst 2026-11-09)
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 17 augusti–12 december 2026" (läst 2026-11-09)
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h4343x.pdf — "Bålsta–Nynäshamn", "Giltig från och med 17 augusti till och med 12 december 2026." (läst 2026-11-09)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-08)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v4343x.pdf — "Bålsta–Nynäshamn", "Giltig från och med 13 december 2026 till och med 20 juni 2027." (läst 2026-12-08)
     startPoint: 'Ankaruddens brygga (bil, eller pendeltåg till Nynäshamn + buss 852)',
     transport: 'Tåg/bil + båt',
     transportTags: ['tåg', 'bil', 'båt'] as TransportTag[],
@@ -1273,9 +1276,12 @@ export const TRIPS: Trip[] = [
         name: 'Tåg och buss till Ankarudden + båt till Landsort',
         type: 'transport',
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/h4343x.pdf — "Bålsta–Nynäshamn", "Giltig från och med 17 augusti till och med 12 december 2026."; uppmätt i tabellen: avg Stockholm City–Nynäshamn 59–65 min (läst 2026-11-09)
+        // KÄLLA: https://kund.printhuset-sthlm.se/sl/v4343x.pdf — "Bålsta–Nynäshamn", "Giltig från och med 13 december 2026 till och med 20 juni 2027."; uppmätt i tabellen: avg Stockholm City–Nynäshamn 59–65 min (måndag–fredag 59 eller 65 min, lördag, söndag och helgdag 65 min) (läst 2026-12-08)
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/h852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 17 augusti–12 december 2026"; uppmätt i tabellen: Nynäshamns station–Ankarudden 35–43 min (läst 2026-11-09)
+        // KÄLLA: https://kund.printhuset-sthlm.se/sl/v852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027"; uppmätt i tabellen: Nynäshamns station–Ankarudden 35–43 min (måndag–fredag 37–43, lördag, söndag och helgdag 35–40) (läst 2026-12-08)
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/h29.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "29A ANKARUDDEN – LANDSORT"; uppmätt i tabellen: Ankarudden–Landsort 30 min på alla turer (läst 2026-11-09)
-        desc: 'Pendeltåg från Stockholm City till Nynäshamn (59 till 65 min), buss 852 till Ankarudden (35 till 43 min) och Waxholmsbolagets båt till Landsort på ön Öja (30 min enligt tabell 29).',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w29.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "29A ANKARUDDEN – LANDSORT"; uppmätt i tabellen: Ankarudden–Landsort 40 min på alla turer (läst 2026-12-08)
+        desc: 'Pendeltåg från Stockholm City till Nynäshamn (59 till 65 min), buss 852 till Ankarudden (35 till 43 min) och Waxholmsbolagets båt till Landsort på ön Öja (30 min enligt hösttabellen för linje 29 och 40 min enligt vintertabellen 13 december 2026 till 11 april 2027).',
         tip: 'Mycket begränsat med avgångar. Planera och verifiera tidtabellen noga. Tur-och-retur samma dag kräver tidigt start.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
@@ -1470,7 +1476,7 @@ export const TRIPS: Trip[] = [
         name: 'Båt från Dalarö',
         type: 'transport',
         // KÄLLA: https://www.dalarosjotransporter.se/kontakt/ — "Under sommaren 2026 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 14 juni-16 augusti i samband med att vandrarhemmet byter gäster.", "Avg från Dalarö Hotellbrygga" (läst 2026-11-09)
-        // KÄLLA: https://kund.printhuset-sthlm.se/sl/h839.pdf — "Rudsjöterrassen–Dalarö (–Smådalarö)", "Giltig 17 augusti–12 december 2026" (läst 2026-11-09)
+        // KÄLLA: https://kund.printhuset-sthlm.se/sl/v839.pdf — "Handens station–Dalarö (–Smådalarö)", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-08)
         // KÄLLA: https://skargardsstiftelsen.se/omraden/huvudskar/ — "Hit tar du dig med egen båt eller taxibåt. Under sommaren finns även vissa säsongsanpassade båtturer från Dalarö." (läst 2026-11-09)
         desc: 'Sommaren 2026 körde Dalarö Sjötransporter båt från Dalarö Hotellbrygga till Huvudskär på torsdagar och söndagar mellan 14 juni och 16 augusti. Till Dalarö går SL:s buss 839. Utanför båtens säsong tar du dig hit med egen båt eller taxibåt.',
         // KÄLLA: https://www.dalarosjotransporter.se/kontakt/ — "Under sommaren 2026 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 14 juni-16 augusti i samband med att vandrarhemmet byter gäster.", "Bokningen är ej giltig förrän betalning erlagts.", "Om rederiet ställer in turen pga av hårda vindar/haveri" (läst 2026-11-09)

@@ -106,7 +106,7 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
     tips: [
       // Rättad 2026-11-09 (P0 21): båten till Landsort går från Ankaruddens brygga, inte från Nynäshamn.
       // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/landsort — "Båtarna till Landsort går från Ankaruddens brygga. Den ligger strax söder om Nynäshamn, och det går SL-trafik mellan Nynäshamn och Ankarudden." (läst 2026-11-09)
-      // KÄLLA: https://kund.printhuset-sthlm.se/sl/h852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 17 augusti–12 december 2026" (läst 2026-11-09)
+      // KÄLLA: https://kund.printhuset-sthlm.se/sl/v852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-08)
       'Båten går från Ankaruddens brygga strax söder om Nynäshamn, dit buss 852 går från Nynäshamns station. Kontrollera tidtabell.',
       'Fyren kan besökas. Kolla öppettider.',
       'Bra badplatser längs södra klippkusten.',
