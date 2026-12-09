@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { createServerSupabaseClient as createClient } from '@/lib/supabase-server'
-import type { ScoredStop } from '@/lib/planner'
+import { haversineKm, type ScoredStop } from '@/lib/planner'
 import MyRoutesList from './MyRoutesList'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import Icon from '@/components/Icon'
@@ -40,6 +40,41 @@ type PlannedRoute = {
   suggested_stops: ScoredStop[]
   status: string
   created_at: string
+  /** Sjövägen i km, samma tal som ruttsidan visar. null när den inte är känd. */
+  langdKm: number | null
+}
+
+type RuttRad = Omit<PlannedRoute, 'langdKm'> & {
+  start_lat: number; start_lng: number; end_lat: number; end_lng: number
+  cached_path: [number, number][] | null
+  cached_quality: string | null
+}
+
+/** Samma uträkning som ruttsidan (PlaneraRouteSection.tsx): summan av vägens delsträckor. */
+function vagKm(path: [number, number][]): number {
+  let d = 0
+  for (let i = 1; i < path.length; i++) {
+    d += haversineKm(path[i - 1]![0], path[i - 1]![1], path[i]![0], path[i]![1])
+  }
+  return d
+}
+
+/**
+ * 2026-12-09 (Tom, "Kör 1–3"): längd på ruttkortet. Bara från vägen som redan
+ * är beräknad och sparad (cached_path), ingen ny uträkning eller gissning.
+ * Ingen längd när vägen saknas, när ingen vattenväg finns, eller när vägen är
+ * mer än 2,5 gånger fågelvägen: då varnar ruttsidan för orimlig omväg, och
+ * kortet ska inte visa en siffra utan den varningen (OMVAG_TROSKEL där).
+ */
+function sjovagKm(r: RuttRad): number | null {
+  const path = Array.isArray(r.cached_path) ? r.cached_path : null
+  if (!path || path.length < 2) return null
+  if (!r.cached_quality || r.cached_quality === 'unavailable') return null
+  const km = Math.round(vagKm(path))
+  if (km <= 0) return null
+  const fagel = Math.round(haversineKm(r.start_lat, r.start_lng, r.end_lat, r.end_lng))
+  if (fagel > 0.5 && km / fagel > 2.5 && (r.cached_quality === 'precomputed' || r.cached_quality === 'grid')) return null
+  return km
 }
 
 export default async function PlaneraPage() {
@@ -50,11 +85,17 @@ export default async function PlaneraPage() {
   if (session) {
     const { data } = await supabase
       .from('planned_routes')
-      .select('id, start_name, end_name, interests, suggested_stops, status, created_at')
+      .select('id, start_name, end_name, interests, suggested_stops, status, created_at, start_lat, start_lng, end_lat, end_lng, cached_path, cached_quality')
       .eq('user_id', session.user.id)
       .order('created_at', { ascending: false })
       .limit(20)
-    myRoutes = data ?? []
+    // Vägen räknas om till km här på servern, så den inte skickas till webbläsaren.
+    myRoutes = ((data ?? []) as RuttRad[]).map(r => ({
+      id: r.id, start_name: r.start_name, end_name: r.end_name,
+      interests: r.interests, suggested_stops: r.suggested_stops,
+      status: r.status, created_at: r.created_at,
+      langdKm: sjovagKm(r),
+    }))
   }
 
   return (
@@ -78,7 +119,10 @@ function PlaneraVy({
   return (
     <div style={{
       minHeight: '100dvh', background: 'var(--bg)',
-      paddingBottom: 'calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 24px)',
+      // 2026-12-09 (Tom): den flytande Tipsa oss-knappen låg över "Se alla" på
+      // sista kortet. --fb-top är avståndet upp till knappens överkant
+      // (globals.css), så sidans slut hamnar ovanför knappen.
+      paddingBottom: 'calc(var(--fb-top) + 16px)',
     }}>
       {/* 2026-11-23 (menyförslaget): samma topprad som övriga huvudsidor. Planera
           saknade sök-, meddelande- och notisknapp. */}
@@ -116,15 +160,11 @@ function PlaneraVy({
         padding: '16px 16px 28px',
       }}>
         <div className="planera-innehall">
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: 6 }}>
-            Ruttplanerare
-          </div>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#fff', margin: '0 0 8px', lineHeight: 1.15 }}>
+          {/* 2026-12-09 (Tom, "Kör 1–3"): etiketten Ruttplanerare och underrubriken
+              borttagna, så Mina rutter syns utan att skrolla. */}
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#fff', margin: '0 0 16px', lineHeight: 1.15 }}>
             Planera din skärgårdsrutt
           </h1>
-          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.72)', margin: '0 0 20px', lineHeight: 1.55 }}>
-            Välj start, mål och intressen. Vi hittar krogar, bastur och bryggor längs vägen.
-          </p>
           <Link href="/planera/ny" className="planera-ny-rutt" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '13px 24px', borderRadius: 50,

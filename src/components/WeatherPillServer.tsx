@@ -35,23 +35,19 @@ export default async function WeatherPillServer({
     <div style={{
       // Bryts på två rader när den inte får plats: på /planera var den bredare än en
       // mobilskärm på 375 px (UX-genomgången 2026-12-01). Varje del bryts inte inuti.
-      display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', rowGap: 2, maxWidth: '100%',
-      padding: '7px 16px', borderRadius: 20,
+      // 2026-12-09 (Tom, "Kör 1–3"): 12 px, tätare luft och utan lodstreck, så raden
+      // får plats på en rad på en 390 px bred telefon. Delarna skiljs åt av ikonerna.
+      display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', rowGap: 2, maxWidth: '100%',
+      padding: '7px 12px', borderRadius: 20,
       background: mörk ? 'rgba(255,255,255,0.14)' : 'var(--white)',
       border: mörk ? '1px solid rgba(255,255,255,0.16)' : '1px solid var(--border)',
-      fontSize: 13, color: färg, whiteSpace: 'nowrap',
+      fontSize: 12, color: färg, whiteSpace: 'nowrap',
     }}>
-      {plats && (
-        <>
-          <span style={{ fontWeight: 700 }}>{plats}</span>
-          <span aria-hidden style={{ color: dämpad }}>|</span>
-        </>
-      )}
+      {plats && <span style={{ fontWeight: 700 }}>{plats}</span>}
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
         <Icon name={icon} size={15} aria-hidden />
         {v.tempC}°
       </span>
-      <span aria-hidden style={{ color: dämpad }}>|</span>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
         <Icon name="wind" size={14} aria-hidden />
         {v.windMs.toLocaleString('sv-SE')} m/s {windDirLabel(v.windDir)}
