@@ -280,10 +280,14 @@ function PlaneraVy({
           </div>
         )}
 
-        {/* Länk till Thorkel */}
+        {/* Vinterrad (2026-12-09, Tom: punkt 6) */}
+        <VinterRad />
+
+        {/* Länk till Thorkel. Vitt kort som ruttkortet (2026-12-09, Tom: punkt 4);
+            förut grått rgba(10,123,140,0.05) och såg avstängt ut. */}
         <div className="planera-yta" style={{
-          background: 'rgba(10,123,140,0.05)', borderRadius: 16, padding: '16px',
-          border: '1px solid rgba(10,123,140,0.1)', marginTop: 8,
+          background: 'var(--white)', borderRadius: 16, padding: '16px',
+          border: '1px solid rgba(10,123,140,0.08)', marginTop: 8,
           display: 'flex', alignItems: 'center', gap: 14,
         }}>
           <ThorkelAvatar size={56} />
@@ -300,10 +304,10 @@ function PlaneraVy({
           </Link>
         </div>
 
-        {/* Länk till kurerade turer */}
+        {/* Länk till kurerade turer. Vitt kort som ovan (punkt 4). */}
         <div className="planera-yta" style={{
-          background: 'rgba(10,123,140,0.05)', borderRadius: 16, padding: '14px 16px',
-          border: '1px solid rgba(10,123,140,0.1)', marginTop: 8,
+          background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
+          border: '1px solid rgba(10,123,140,0.08)', marginTop: 8,
           display: 'flex', alignItems: 'center', gap: 12,
         }}>
           <span className="planera-ikon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: 10, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)' }}>
@@ -324,6 +328,47 @@ function PlaneraVy({
         </div>
       </div>
       </div>
+    </div>
+  )
+}
+
+/**
+ * Vinterrad (2026-12-09, Tom valde punkt 6): de flesta båtar går efter
+ * vintertabell, och den som planerar en tur ska kolla tiderna först.
+ * Visas 1 december 2026 till 11 april 2027 (svensk tid), annars inget.
+ *
+ * KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027" (läst 2026-12-09)
+ *   Samma period i 28 av 30 av Waxholmsbolagets vintertabeller (mätt 2026-11-28, se /vintertidtabeller).
+ * Nästa säsong: byt datumen mot de nya tabellerna, annars visas raden inte.
+ */
+const VINTER_VISA_FRAN = '2026-12-01'
+const VINTER_VISA_TILL = '2027-04-11'
+
+function VinterRad() {
+  const idag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' })
+  if (idag < VINTER_VISA_FRAN || idag > VINTER_VISA_TILL) return null
+  return (
+    <div className="planera-yta" style={{
+      background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
+      border: '1px solid rgba(10,123,140,0.08)', marginTop: 8,
+      display: 'flex', alignItems: 'center', gap: 12,
+    }}>
+      <span className="planera-ikon" aria-hidden style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: 10, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)', flexShrink: 0 }}>
+        <Icon name="ship" size={18} stroke={1.9} />
+      </span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt)', marginBottom: 2 }}>Vintertid på båtarna</div>
+        <div className="planera-sekundar" style={{ fontSize: 12, color: 'var(--txt3)', lineHeight: 1.45 }}>
+          Waxholmsbolaget kör vintertabell 13 december till 11 april. Kolla tiderna innan du åker.
+        </div>
+      </div>
+      <Link href="/rutter?vy=farjor" className="planera-chip" style={{
+        fontSize: 12, fontWeight: 700, color: 'var(--sea)', textDecoration: 'none',
+        padding: '6px 12px', borderRadius: 20, background: 'rgba(10,123,140,0.1)',
+        flexShrink: 0,
+      }}>
+        Färjor →
+      </Link>
     </div>
   )
 }
