@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { kalenderPagar, oppnaLuckor } from '@/lib/julkalender'
 import { track } from '@/lib/analytics-events'
-import Icon from './Icon'
 
 /**
  * Julkalendern i flödet för inloggade, 1–24 december (2026-11-12).
@@ -12,7 +11,8 @@ import Icon from './Icon'
  * 2026-12-09 (Tom: "lägg den under samma banner som I vinter, den tar för
  * mycket plats däruppe"): inget eget stort kort längre, utan första kortet
  * i raden "I vinter" (VinterIFlodet, propen `forst`), i samma stil som de
- * andra korten där. Samma länk och samma mätning som förut.
+ * andra korten där, men med samma paketikon som förut. Samma länk och
+ * samma mätning som förut.
  */
 export default function JulkalenderFlodeKort() {
   const [dag, setDag] = useState<number | null>(null)
@@ -47,12 +47,16 @@ export default function JulkalenderFlodeKort() {
         textDecoration: 'none', color: 'inherit',
       }}
     >
-      <div style={{
-        width: 30, height: 30, flexShrink: 0, borderRadius: 9,
-        background: 'var(--teal-10)', color: 'var(--sea)',
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-      }} aria-hidden>
-        <Icon name="calendar" size={16} stroke={1.9} malad />
+      {/* Samma paketikon som förut (Tom 2026-12-09: "behålla samma ikon"),
+          i samma höjd som ikonrutorna i raden (30 px). */}
+      <div style={{ width: 30, height: 30, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} aria-hidden>
+        <svg width="23" height="30" viewBox="0 0 44 58" aria-hidden="true">
+          <rect x="6" y="22" width="32" height="30" rx="3" fill="#c0392b" />
+          <rect x="4" y="16" width="36" height="9" rx="2" fill="#d94a3a" />
+          <rect x="19" y="16" width="6" height="36" fill="#f2c230" />
+          <path d="M22 16 C14 6 8 12 16 16 M22 16 C30 6 36 12 28 16" stroke="#f2c230" strokeWidth="3" fill="none" />
+          <text x="22" y="45" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="Georgia">{dag}</text>
+        </svg>
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt)', lineHeight: 1.25 }}>Svallas julkalender</div>
