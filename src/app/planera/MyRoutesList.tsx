@@ -1,10 +1,11 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import type { ScoredStop } from '@/lib/planner'
 import Icon, { type IconName } from '@/components/Icon'
 import EmptyState from '@/components/EmptyState'
+import { estimateTravelTime } from '@/lib/routeTime'
 
 type PlannedRoute = {
   id: string
@@ -14,6 +15,8 @@ type PlannedRoute = {
   suggested_stops: ScoredStop[]
   status: string
   created_at: string
+  /** Sjövägen i km, räknad på servern ur den sparade vägen. null = okänd. */
+  langdKm: number | null
 }
 
 const INTEREST_ICON: Record<string, IconName> = {
@@ -32,10 +35,30 @@ const INTEREST_COLOR: Record<string, { bg: string; text: string }> = {
 export default function MyRoutesList({ initialRoutes }: { initialRoutes: PlannedRoute[] }) {
   const [routes, setRoutes] = useState(initialRoutes)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  // 2026-12-09 (Tom, "Kör 1–3"): radera ligger i en meny bakom tre prickar,
+  // inte som papperskorg direkt bredvid kortet där den var lätt att råka trycka på.
+  const [menyId, setMenyId] = useState<string | null>(null)
+  const menyRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!menyId) return
+    const stang = (e: Event) => {
+      if (menyRef.current && e.target instanceof Node && menyRef.current.contains(e.target)) return
+      setMenyId(null)
+    }
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenyId(null) }
+    document.addEventListener('pointerdown', stang)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', stang)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [menyId])
 
   async function handleDelete(e: React.MouseEvent, routeId: string, label: string) {
     e.preventDefault()
     e.stopPropagation()
+    setMenyId(null)
     if (deletingId) return
     if (!confirm(`Radera rutten "${label}"?`)) return
     setDeletingId(routeId)
@@ -108,6 +131,21 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                   <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {label}
                   </div>
+                  {/* Längd och restid: samma tal som ruttsidan visar (sjövägen och
+                      routeTime.ts med 5,5 och 18 knop). Visas bara när vägen är känd. */}
+                  {route.langdKm !== null && (
+                    <div
+                      title="Uppskattad restid: segelbåt 5,5 knop, motorbåt 18 knop"
+                      style={{
+                        display: 'flex', flexWrap: 'wrap', columnGap: 10, rowGap: 2,
+                        fontSize: 12, color: 'var(--txt3)', marginBottom: 7,
+                      }}
+                    >
+                      <span style={{ whiteSpace: 'nowrap', fontWeight: 700, color: 'var(--txt2)' }}>{route.langdKm} km</span>
+                      <span style={{ whiteSpace: 'nowrap' }}>Segelbåt ca {estimateTravelTime(route.langdKm, 'segel').label}</span>
+                      <span style={{ whiteSpace: 'nowrap' }}>Motorbåt ca {estimateTravelTime(route.langdKm, 'motor').label}</span>
+                    </div>
+                  )}
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
                     {(route.interests ?? []).map(i => {
                       const col = INTEREST_COLOR[i] ?? { bg: 'rgba(10,123,140,0.08)', text: 'var(--sea)' }
@@ -134,33 +172,67 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                     )}
                   </div>
                 </div>
-                {/* Radera-knapp */}
-                <button
-                  onClick={(e) => handleDelete(e, route.id, label)}
-                  aria-label={`Radera ${label}`}
-                  disabled={isDeleting}
-                  style={{
-                    width: 32, height: 32, borderRadius: 10, flexShrink: 0,
-                    background: 'transparent',
-                    border: 'none',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    cursor: isDeleting ? 'default' : 'pointer',
-                    color: 'var(--txt3)',
-                    transition: 'background 0.15s, color 0.15s',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'rgba(220,38,38,0.08)'
-                    e.currentTarget.style.color = '#dc2626'
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'transparent'
-                    e.currentTarget.style.color = 'var(--txt3)'
-                  }}
+                {/* Meny med Radera */}
+                <div
+                  ref={menyId === route.id ? menyRef : undefined}
+                  style={{ position: 'relative', flexShrink: 0 }}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" style={{ width: 16, height: 16 }}>
-                    <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/>
-                  </svg>
-                </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      setMenyId(id => id === route.id ? null : route.id)
+                    }}
+                    aria-label={`Fler val för ${label}`}
+                    aria-haspopup="menu"
+                    aria-expanded={menyId === route.id}
+                    disabled={isDeleting}
+                    style={{
+                      width: 36, height: 36, borderRadius: 10,
+                      background: menyId === route.id ? 'rgba(10,123,140,0.08)' : 'transparent',
+                      border: 'none',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      cursor: isDeleting ? 'default' : 'pointer',
+                      color: 'var(--txt3)',
+                    }}
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden style={{ width: 18, height: 18 }}>
+                      <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+                    </svg>
+                  </button>
+                  {menyId === route.id && (
+                    <div
+                      role="menu"
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation() }}
+                      style={{
+                        position: 'absolute', top: 'calc(100% + 4px)', right: 0, zIndex: 20,
+                        minWidth: 160, padding: 6, borderRadius: 12,
+                        background: 'var(--white)',
+                        border: '1px solid rgba(10,123,140,0.12)',
+                        boxShadow: '0 8px 24px rgba(0,45,60,0.16)',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={(e) => handleDelete(e, route.id, label)}
+                        style={{
+                          width: '100%', display: 'flex', alignItems: 'center', gap: 10,
+                          padding: '10px 12px', borderRadius: 8, border: 'none',
+                          background: 'transparent', cursor: 'pointer',
+                          color: '#dc2626', fontSize: 14, fontWeight: 600, fontFamily: 'inherit',
+                          textAlign: 'left',
+                        }}
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ width: 16, height: 16 }}>
+                          <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/>
+                        </svg>
+                        Radera rutt
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             </Link>
           )
