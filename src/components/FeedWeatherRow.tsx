@@ -14,7 +14,17 @@ import { SMHI_KALLA } from '@/lib/smhiSymbol'
 const FALLBACK_LAT = STANDARD_VADERPUNKT.lat
 const FALLBACK_LNG = STANDARD_VADERPUNKT.lng
 
-export default function FeedWeatherRow() {
+// SMHI:s punktprognos (/api/vader) täcker bara Norden, lat 54–72 och lng 4–32.
+// En position utanför (t.ex. någon i USA med GPS på) fick 400 och raden
+// försvann helt. Då används standardpunkten i stället, som utan GPS.
+function inomSmhi(lat: number, lng: number): boolean {
+  return lat >= 54 && lat <= 72 && lng >= 4 && lng <= 32
+}
+
+export default function FeedWeatherRow({ position }: {
+  /** Bara för förhandsvisning: tvinga en position i stället för GPS. */
+  position?: { lat: number; lng: number }
+} = {}) {
   const [data,  setData]  = useState<WeatherPoint | null>(null)
   const [place, setPlace] = useState<string | null>(null)
 
@@ -22,6 +32,7 @@ export default function FeedWeatherRow() {
     const ctrl = new AbortController()
 
     function load(lat: number, lng: number) {
+      if (!inomSmhi(lat, lng)) { lat = FALLBACK_LAT; lng = FALLBACK_LNG }
       fetchWeatherAt(lat, lng, ctrl.signal)
         .then(w => { if (!ctrl.signal.aborted && w) setData(w) })
         .catch(() => {})
@@ -30,7 +41,9 @@ export default function FeedWeatherRow() {
         .catch(() => {})
     }
 
-    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+    if (position) {
+      load(position.lat, position.lng)
+    } else if (typeof navigator !== 'undefined' && navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         pos => load(pos.coords.latitude, pos.coords.longitude),
         ()  => load(FALLBACK_LAT, FALLBACK_LNG),
@@ -41,7 +54,7 @@ export default function FeedWeatherRow() {
     }
 
     return () => ctrl.abort()
-  }, [])
+  }, [position?.lat, position?.lng]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!data) return null
 
