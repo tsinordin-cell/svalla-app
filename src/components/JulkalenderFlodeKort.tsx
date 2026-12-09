@@ -3,10 +3,16 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { kalenderPagar, oppnaLuckor } from '@/lib/julkalender'
 import { track } from '@/lib/analytics-events'
+import Icon from './Icon'
 
 /**
- * Kort överst i flödet för inloggade, 1–24 december (2026-11-12).
+ * Julkalendern i flödet för inloggade, 1–24 december (2026-11-12).
  * Där de inloggade faktiskt är varje dag. ?julkalender=1 visar det i förväg.
+ *
+ * 2026-12-09 (Tom: "lägg den under samma banner som I vinter, den tar för
+ * mycket plats däruppe"): inget eget stort kort längre, utan första kortet
+ * i raden "I vinter" (VinterIFlodet, propen `forst`), i samma stil som de
+ * andra korten där. Samma länk och samma mätning som förut.
  */
 export default function JulkalenderFlodeKort() {
   const [dag, setDag] = useState<number | null>(null)
@@ -22,26 +28,28 @@ export default function JulkalenderFlodeKort() {
   return (
     <Link
       href="/julkalender"
+      className="vinter-kort"
       onClick={() => track('julkalender_klick', { plats: 'flode', dag })}
       style={{
-        display: 'flex', alignItems: 'center', gap: 14, margin: '0 0 14px', padding: '14px 16px',
-        borderRadius: 16, textDecoration: 'none', color: '#0f2f40',
-        background: 'linear-gradient(135deg,#eef3f8 0%,#f7ebe6 100%)', border: '1px solid rgba(192,57,43,0.25)',
+        alignItems: 'center', gap: 10,
+        padding: '9px 11px', borderRadius: 12,
+        background: 'var(--surface)',
+        border: '1px solid var(--teal-12)',
+        textDecoration: 'none', color: 'inherit',
       }}
     >
-      <svg width="34" height="44" viewBox="0 0 44 58" aria-hidden="true" style={{ flexShrink: 0 }}>
-        <rect x="6" y="22" width="32" height="30" rx="3" fill="#c0392b" />
-        <rect x="4" y="16" width="36" height="9" rx="2" fill="#d94a3a" />
-        <rect x="19" y="16" width="6" height="36" fill="#f2c230" />
-        <path d="M22 16 C14 6 8 12 16 16 M22 16 C30 6 36 12 28 16" stroke="#f2c230" strokeWidth="3" fill="none" />
-        <text x="22" y="45" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="Georgia">{dag}</text>
-      </svg>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.12em', color: '#b5591a' }}>SVALLAS JULKALENDER</div>
-        <div style={{ fontSize: 16, fontWeight: 700, marginTop: 2 }}>Lucka {dag} är öppen</div>
-        <div style={{ fontSize: 13, color: '#4a626e', marginTop: 2 }}>Dagens skärgårdstips väntar på dig</div>
+      <div style={{
+        width: 30, height: 30, flexShrink: 0, borderRadius: 9,
+        background: 'var(--teal-10)', color: 'var(--sea)',
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      }} aria-hidden>
+        <Icon name="calendar" size={16} stroke={1.9} malad />
       </div>
-      <span style={{ fontSize: 20, color: '#b5591a', fontWeight: 700 }} aria-hidden="true">→</span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt)', lineHeight: 1.25 }}>Svallas julkalender</div>
+        <div style={{ fontSize: 11.5, color: 'var(--txt2)', lineHeight: 1.35, marginTop: 1 }}>Lucka {dag} är öppen. Dagens skärgårdstips väntar på dig.</div>
+      </div>
+      <span style={{ color: 'var(--txt3)', fontSize: 14, flexShrink: 0 }} aria-hidden>›</span>
     </Link>
   )
 }
