@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { kalenderPagar, oppnaLuckor } from '@/lib/julkalender'
 import { track } from '@/lib/analytics-events'
@@ -23,10 +23,19 @@ export default function JulkalenderFlodeKort() {
     else if (forhand) setDag(1)
   }, [])
 
+  // Kortet dyker upp först efter laddning. Då håller webbläsarens snäpp i
+  // raden kvar det kort som syntes nyss (Vintertrafiken) och julkalendern
+  // hamnar utanför till vänster. Därför rullas raden tillbaka till början.
+  const ref = useRef<HTMLAnchorElement>(null)
+  useLayoutEffect(() => {
+    if (dag !== null) ref.current?.parentElement?.scrollTo({ left: 0 })
+  }, [dag])
+
   if (dag === null) return null
 
   return (
     <Link
+      ref={ref}
       href="/julkalender"
       className="vinter-kort"
       onClick={() => track('julkalender_klick', { plats: 'flode', dag })}
