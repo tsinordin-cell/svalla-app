@@ -10,6 +10,7 @@ import AppTopBar from '@/components/AppTopBar'
 import WeatherPillServer from '@/components/WeatherPillServer'
 import { ogSida } from '@/lib/og-standard'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
+import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
 
 export const metadata: Metadata = {
   title: 'Planera din skärgårdsrutt',
@@ -42,6 +43,8 @@ type PlannedRoute = {
   created_at: string
   /** Sjövägen i km, samma tal som ruttsidan visar. null när den inte är känd. */
   langdKm: number | null
+  /** Sjövägens form för minikartan på kortet, i en ruta på KARTRUTA px. null när längden är okänd. */
+  karta: { d: string; start: [number, number]; slut: [number, number] } | null
 }
 
 type RuttRad = Omit<PlannedRoute, 'langdKm'> & {
@@ -77,6 +80,25 @@ function sjovagKm(r: RuttRad): number | null {
   return km
 }
 
+/**
+ * 2026-12-10 (Tom, "Gör förhandsvisning"): liten karta av sjövägen på ruttkortet.
+ * Ritas bara när kortet också visar längd (samma villkor som sjovagKm), så en
+ * väg som ruttsidan varnar för aldrig ritas. Samma projektion som delningskorten
+ * (dela-klistermarken.ts). Bara formen skickas till webbläsaren, inte vägen.
+ */
+const KARTRUTA = 60
+function minikarta(r: RuttRad, km: number | null): PlannedRoute['karta'] {
+  if (km === null || !Array.isArray(r.cached_path)) return null
+  const pts = r.cached_path
+    .filter((p): p is [number, number] => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))
+    .map(([lat, lng]) => ({ lat, lng }))
+  if (pts.length < 2) return null
+  const d = ruttPath(pts, KARTRUTA, KARTRUTA, 0.18, 60)
+  const ss = ruttStartSlut(pts, KARTRUTA, KARTRUTA, 0.18)
+  if (!d || !ss) return null
+  return { d, start: ss.start, slut: ss.slut }
+}
+
 export default async function PlaneraPage() {
   const supabase = await createClient()
   const { data: { session } } = await supabase.auth.getSession()
@@ -90,12 +112,16 @@ export default async function PlaneraPage() {
       .order('created_at', { ascending: false })
       .limit(20)
     // Vägen räknas om till km här på servern, så den inte skickas till webbläsaren.
-    myRoutes = ((data ?? []) as RuttRad[]).map(r => ({
-      id: r.id, start_name: r.start_name, end_name: r.end_name,
-      interests: r.interests, suggested_stops: r.suggested_stops,
-      status: r.status, created_at: r.created_at,
-      langdKm: sjovagKm(r),
-    }))
+    myRoutes = ((data ?? []) as RuttRad[]).map(r => {
+      const km = sjovagKm(r)
+      return {
+        id: r.id, start_name: r.start_name, end_name: r.end_name,
+        interests: r.interests, suggested_stops: r.suggested_stops,
+        status: r.status, created_at: r.created_at,
+        langdKm: km,
+        karta: minikarta(r, km),
+      }
+    })
   }
 
   return (

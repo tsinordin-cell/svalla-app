@@ -17,6 +17,8 @@ type PlannedRoute = {
   created_at: string
   /** Sjövägen i km, räknad på servern ur den sparade vägen. null = okänd. */
   langdKm: number | null
+  /** Sjövägens form i en ruta på 60 px, ritad på servern. null = ingen karta. */
+  karta: { d: string; start: [number, number]; slut: [number, number] } | null
 }
 
 const INTEREST_ICON: Record<string, IconName> = {
@@ -114,7 +116,25 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                 boxShadow: '0 2px 8px rgba(0,45,60,0.06)',
                 display: 'flex', alignItems: 'center', gap: 12,
               }}>
-                {/* Rutt-ikon */}
+                {/* 2026-12-10: minikarta av sjövägen när den är känd, annars ruttikonen. */}
+                {route.karta ? (
+                  <div
+                    aria-hidden
+                    style={{
+                      width: 60, height: 60, borderRadius: 14, flexShrink: 0,
+                      background: 'rgba(10,123,140,0.08)',
+                      border: '1px solid rgba(10,123,140,0.10)',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <svg viewBox="0 0 60 60" width={60} height={60} style={{ display: 'block' }}>
+                      <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeOpacity={0.18} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+                      <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+                      <circle cx={route.karta.start[0]} cy={route.karta.start[1]} r={3.2} fill="var(--white)" stroke="var(--sea)" strokeWidth={1.8} />
+                      <circle cx={route.karta.slut[0]} cy={route.karta.slut[1]} r={3.8} fill="#e8924a" stroke="var(--white)" strokeWidth={1.5} />
+                    </svg>
+                  </div>
+                ) : (
                 <div style={{
                   width: 40, height: 40, borderRadius: 12, flexShrink: 0,
                   background: 'rgba(10,123,140,0.08)',
@@ -126,6 +146,7 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                     <path d="M5 8c0 5 6 3 9 8"/>
                   </svg>
                 </div>
+                )}
                 {/* Innehåll */}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
