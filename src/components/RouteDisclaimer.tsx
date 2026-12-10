@@ -17,21 +17,21 @@ export default function RouteDisclaimer() {
       role="note"
       aria-label="Säkerhetsinformation om rutten"
       style={{
-        background: 'rgba(217,119,6,0.06)',
-        border: '1px solid rgba(217,119,6,0.22)',
-        borderLeft: '4px solid rgba(217,119,6,0.7)',
-        borderRadius: 12,
-        padding: '12px 14px',
-        marginBottom: 16,
+        // Lugnare ruttsida (2026-12-10): samma text som förut, men som en
+        // lugn notering längst ner i stället för en orange ruta mitt bland
+        // öarna och stoppen. Texten är oförändrad.
+        borderTop: '1px solid rgba(10,123,140,0.12)',
+        padding: '16px 2px 0',
+        marginTop: 24,
         display: 'flex', alignItems: 'flex-start', gap: 10,
-        fontSize: 12, lineHeight: 1.55, color: 'var(--txt)',
+        fontSize: 12, lineHeight: 1.55, color: 'var(--txt2)',
       }}
     >
-      <span style={{ flexShrink: 0, color: '#c05010', marginTop: 1 }}>
-        <Icon name="compass" size={18} stroke={2} />
+      <span style={{ flexShrink: 0, color: 'var(--txt3)', marginTop: 1 }}>
+        <Icon name="compass" size={16} stroke={2} />
       </span>
       <div style={{ flex: 1 }}>
-        <div style={{ fontWeight: 700, marginBottom: 3, color: '#c05010' }}>
+        <div style={{ fontWeight: 700, marginBottom: 3, color: 'var(--txt)' }}>
           Rutten är ett förslag: inte en navigationsanvisning
         </div>
         <p style={{ margin: '0 0 4px' }}>

@@ -37,7 +37,7 @@ export default function PlaneraShare({ routeId, startName, endName }: Props) {
 
  return (
  <div style={{
- marginTop: 20, background: 'var(--white)', borderRadius: 16, padding: '16px',
+ marginTop: 28, background: 'var(--white)', borderRadius: 16, padding: '16px',
  border: '1px solid rgba(10,123,140,0.08)',
  }}>
  {/* Rubriken "Dela rutten" stod ovanför en knapp med samma text och hade brev-ikon
@@ -71,8 +71,8 @@ export default function PlaneraShare({ routeId, startName, endName }: Props) {
  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
  <div style={{
  flex: 1, fontSize: 12, color: 'var(--txt3)', background: 'var(--bg)',
- padding: '10px 12px', borderRadius: 10, fontFamily: 'monospace',
- wordBreak: 'break-all', minWidth: 0,
+ padding: '10px 12px', borderRadius: 10,
+ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0,
  }}>
  svalla.se/planera/{routeId}
  </div>
@@ -86,7 +86,7 @@ export default function PlaneraShare({ routeId, startName, endName }: Props) {
  transition: 'all 0.2s',
  }}
  >
- {copied ? '✓ Kopierad' : 'Kopiera'}
+ {copied ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="check" size={12} stroke={2.6} />Kopierad</span> : 'Kopiera'}
  </button>
  </div>
  )}

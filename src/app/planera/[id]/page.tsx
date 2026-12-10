@@ -19,6 +19,7 @@ import RouteFeedbackButton from '@/components/RouteFeedbackButton'
 import RouteWeatherStrip from '@/components/RouteWeatherStrip'
 import SaveRouteCTA from '@/components/SaveRouteCTA'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import { RUBRIK, DEL_AVSTAND } from './rubrik'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -66,15 +67,6 @@ const REASON_COLOR: Record<string, string> = {
  'Brygga att lägga till vid': '#1a4a5e',
  'Naturupplevelse längs rutten': '#2a9d5c',
  'Bränslestopp längs rutten': '#c96e2a',
-}
-
-const REASON_BG: Record<string, string> = {
- 'Krog längs rutten': 'rgba(232,146,74,0.12)',
- 'Bastu längs rutten': 'rgba(217,119,6,0.12)',
- 'Badplats längs rutten': 'rgba(45,122,170,0.12)',
- 'Brygga att lägga till vid': 'rgba(26,74,94,0.10)',
- 'Naturupplevelse längs rutten': 'rgba(42,157,92,0.12)',
- 'Bränslestopp längs rutten': 'rgba(201,110,42,0.12)',
 }
 
 // ── Metadata ───────────────────────────────────────────────────────────────
@@ -261,13 +253,19 @@ export default async function PlaneraIdPage({ params }: Props) {
  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
  {interests.map(i => (
  <span key={i} style={{
- fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 20,
- background: 'rgba(255,255,255,0.15)', color: '#fff',
+ display: 'inline-flex', alignItems: 'center', gap: 6,
+ fontSize: 11, fontWeight: 700, padding: '3px 10px 3px 3px', borderRadius: 20,
+ background: 'rgba(255,255,255,0.15)', color: '#fff', textTransform: 'capitalize',
  }}>
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, verticalAlign: 'middle' }}>
- <Icon name={INTEREST_ICON[i] ?? 'pin'} size={11} stroke={2.2} />
- {i}
+ {/* Den målade ikonen är mörkblå och syntes inte mot det blå sidhuvudet.
+     Samma ikon, nu på en liten vit rund platta. */}
+ <span aria-hidden style={{
+ width: 20, height: 20, borderRadius: '50%', background: '#fff', flexShrink: 0,
+ display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+ }}>
+ <Icon name={INTEREST_ICON[i] ?? 'pin'} size={14} stroke={2.2} />
  </span>
+ {i}
  </span>
  ))}
  </div>
@@ -289,12 +287,19 @@ export default async function PlaneraIdPage({ params }: Props) {
  routeId={route.id}
  />
 
- {/* Vindprognos längs rutten. Direkt under kartan och restiderna (2026-12-10,
-     Tom valde punkt 5): vinden avgör om man åker, så den ska inte ligga under öarna. */}
+ {/* Lugnare ruttsida (2026-12-10, Tom: "rörigt", ska se premium ut inför App
+     Store). Ordningen följer beslutet: karta och restid, vind, sedan vad man gör
+     (starta, logga, markera), och sist det man kan stanna vid längs vägen.
+     Säkerhetsnoteringen ligger kvar med samma text, längst ner. */}
  {forecast && <RouteWeatherStrip forecast={forecast} />}
 
- {/* Öar längs rutten — Svallas ösidor, med spara-knapp */}
- <PlaneraIslands islands={islands} />
+ {/* Huvudhandlingen: starta eller logga turen. Låg förut sist, under stoppen. */}
+ {/* Avslut utan GPS (markera öarna som besökta) står bredvid "Jag har
+     redan gjort turen", så att det blir en huvudknapp och en rad med två
+     likadana mindre knappar i stället för tre staplade. */}
+ <PlaneraCTA routeId={route.id} doneTripId={doneTripId}>
+ <PlaneraMarkVisited routeId={route.id} slugs={islands.map(i => i.slug)} names={islands.map(i => i.name)} />
+ </PlaneraCTA>
 
  {/* Spara/claim CTA — främst för utloggade */}
  <Suspense fallback={null}>
@@ -306,24 +311,22 @@ export default async function PlaneraIdPage({ params }: Props) {
  />
  </Suspense>
 
- {/* Säkerhets-disclaimer + datakälla */}
- <RouteDisclaimer />
+ <div style={{ height: DEL_AVSTAND + 8 }} />
+
+ {/* Öar längs rutten — Svallas ösidor, med spara-knapp */}
+ <PlaneraIslands islands={islands} />
 
  {/* Stop list */}
  {sortedStops.length > 0 ? (
  <>
- <div style={{
- fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
- color: 'var(--sea)', marginBottom: 14,
- }}>
- {sortedStops.length} stopp längs rutten
- </div>
+ <h2 style={RUBRIK}>
+ {sortedStops.length === 1 ? '1 stopp längs rutten' : `${sortedStops.length} stopp längs rutten`}
+ </h2>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  {sortedStops.map((stop, idx) => {
  const iconName = REASON_ICON[stop.reason] ?? 'pin'
  const short = REASON_SHORT[stop.reason] ?? stop.reason
  const color = REASON_COLOR[stop.reason] ?? '#1e5c82'
- const bg = REASON_BG[stop.reason] ?? 'rgba(10,123,140,0.08)'
  const isFar = stop.distance_from_line_km > 5
  const distLabel = stop.distance_from_line_km < 1
  ? '<1 km'
@@ -331,15 +334,17 @@ export default async function PlaneraIdPage({ params }: Props) {
  return (
  <Link key={stop.id} href={`/upptack/${stop.id}`} style={{ textDecoration: 'none' }}>
  <div style={{
- background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
+ background: 'var(--white)', borderRadius: 16, padding: '12px 12px 12px 16px',
  border: `1px solid ${isFar ? 'rgba(232,146,74,0.2)' : 'rgba(10,123,140,0.08)'}`,
  boxShadow: '0 2px 8px rgba(0,45,60,0.06)',
- display: 'flex', alignItems: 'center', gap: 14,
+ display: 'flex', alignItems: 'center', gap: 12,
  }}>
- {/* Step number + icon */}
+ {/* Ikon och nummer. Samma ljusblå rundel som öarna ovanför, så att
+     de två listorna ser ut som en familj; färgen på siffran visar
+     fortfarande typen och matchar markören på kartan. */}
  <div style={{
  width: 40, height: 40, borderRadius: '50%', flexShrink: 0,
- background: bg, color: color,
+ background: 'rgba(30,92,130,0.10)', color: color,
  display: 'flex', alignItems: 'center', justifyContent: 'center',
  position: 'relative',
  }}>
@@ -418,24 +423,27 @@ export default async function PlaneraIdPage({ params }: Props) {
  </div>
  )}
 
- {/* CTA */}
- <PlaneraCTA routeId={route.id} doneTripId={doneTripId} />
- {/* Avslut utan GPS: markera öarna längs rutten som besökta */}
- <PlaneraMarkVisited routeId={route.id} slugs={islands.map(i => i.slug)} names={islands.map(i => i.name)} />
-
  {/* Share */}
  <PlaneraShare routeId={route.id} startName={route.start_name} endName={route.end_name} />
 
- {/* Plan new route */}
- <Link href="/planera/ny" style={{
- display: 'block', marginTop: 16, textAlign: 'center',
- fontSize: 13, color: 'var(--sea)', fontWeight: 700, textDecoration: 'none',
- }}>
- + Planera en ny rutt
- </Link>
+ {/* Säkerhetsnotering, samma text som förut, nu som lugn text längst ner */}
+ <RouteDisclaimer />
 
+ {/* Sidfot: ny rutt och felrapport på en rad */}
+ <div style={{
+ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap',
+ gap: 12, marginTop: 20,
+ }}>
+ <Link href="/planera/ny" style={{
+ display: 'inline-flex', alignItems: 'center', gap: 6,
+ padding: '7px 12px', borderRadius: 18,
+ border: '1px solid rgba(10,123,140,0.25)',
+ fontSize: 12, color: 'var(--sea)', fontWeight: 700, textDecoration: 'none',
+ }}>
+ <Icon name="plus" size={13} stroke={2.4} />
+ Planera en ny rutt
+ </Link>
  {/* Felrapport-knapp — crowdsourcad förbättring av farledsdata */}
- <div style={{ display: 'flex', justifyContent: 'center', marginTop: 14 }}>
  <RouteFeedbackButton
  routeId={route.id}
  startName={route.start_name}

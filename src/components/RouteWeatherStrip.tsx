@@ -1,3 +1,4 @@
+import { RUBRIK } from '@/app/planera/[id]/rubrik'
 import { decimal } from '@/lib/gps'
 import Icon from '@/components/Icon'
 import type { RouteForecast } from '@/lib/routeForecast'
@@ -46,20 +47,25 @@ export default function RouteWeatherStrip({ forecast }: { forecast: RouteForecas
   const band = BAND_COLORS[forecast.summary.band]
 
   return (
-    <section
-      aria-label="Vindprognos längs rutten"
+    <section aria-labelledby="vind-rubrik" style={{ marginBottom: 28 }}>
+    {/* Lugnare ruttsida (2026-12-10): rubrik ovanför kortet som för restid,
+        öar och stopp, och vitt kort. Vindstyrkans färg sitter kvar i ikonen,
+        ordet och pilarna, men inte som färgad bakgrund. */}
+    <h2 id="vind-rubrik" style={RUBRIK}>
+      Vind längs rutten
+    </h2>
+    <div
       style={{
-        marginBottom: 16,
         background: 'var(--white)',
         borderRadius: 16,
         border: '1px solid rgba(10,123,140,0.1)',
+        boxShadow: '0 2px 8px rgba(0,45,60,0.05)',
         overflow: 'hidden',
       }}
     >
       {/* Header — sammanfattning */}
       <div style={{
-        background: band.bg,
-        borderBottom: `1px solid ${band.border}`,
+        borderBottom: '1px solid rgba(10,123,140,0.08)',
         padding: '12px 14px',
         display: 'flex', alignItems: 'center', gap: 12,
       }}>
@@ -71,7 +77,7 @@ export default function RouteWeatherStrip({ forecast }: { forecast: RouteForecas
             fontSize: 11, fontWeight: 700, color: band.txt,
             textTransform: 'uppercase', letterSpacing: '0.06em',
           }}>
-            Vindprognos · {band.label}
+            {band.label}
           </div>
           {forecast.summary.band === 'unknown' ? (
             <div style={{ fontSize: 13, color: 'var(--txt2)', marginTop: 2 }}>
@@ -141,6 +147,7 @@ export default function RouteWeatherStrip({ forecast }: { forecast: RouteForecas
       }}>
         Källa: SMHI · prognos ~6 h fram · uppdateras varje halvtimme
       </div>
+    </div>
     </section>
   )
 }
