@@ -14,6 +14,7 @@ import { useState, useEffect } from 'react'
 import PlaneraMap from './PlaneraMapDynamic'
 import { estimateAllProfiles } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
+import PlaneraDagsljus from './PlaneraDagsljus'
 
 // ── Inline haversine ────────────────────────────────────────────────────────
 // Importera ALDRIG calculatePathDistanceKm från seaPathfinder här —
@@ -94,27 +95,9 @@ export default function PlaneraRouteSection({
     skyltad?: boolean
     oppningsbarBro?: { namn: string; oppettider: string; kontakt: string } | null
   }>>([])
-  const [reportOpen, setReportOpen] = useState(false)
-  const [reportReason, setReportReason] = useState('')
-  const [reportState, setReportState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
-
-  async function submitReport() {
-    if (reportReason.trim().length < 3) return
-    setReportState('sending')
-    try {
-      const r = await fetch('/api/planera/report', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ routeId, reason: reportReason.trim() }),
-      })
-      if (!r.ok) throw new Error()
-      setReportState('sent')
-      setReportReason('')
-      setTimeout(() => { setReportOpen(false); setReportState('idle') }, 1800)
-    } catch {
-      setReportState('error')
-    }
-  }
+  // Den gröna rutan visar bara rubriken tills man trycker "Läs mer" (2026-12-10,
+  // Tom valde punkt 6). Varningar och felbesked visas alltid i sin helhet.
+  const [visaKvalitetText, setVisaKvalitetText] = useState(false)
 
   const timeEstimates = estimateAllProfiles(routeKm)
 
@@ -271,6 +254,8 @@ export default function PlaneraRouteSection({
     }
   })()
 
+  const kompaktKvalitet = qualityBanner?.tone === 'success' && !visaKvalitetText
+
   return (
     <>
       {/* Leaflet-karta. OBS: den visar INGET skelett medan rutten beräknas —
@@ -394,54 +379,30 @@ export default function PlaneraRouteSection({
             )}
           </svg>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, marginBottom: 2 }}>{qualityBanner.label}</div>
-            <div style={{ opacity: 0.85, lineHeight: 1.45 }}>{qualityBanner.desc}</div>
-            <button
-              type="button"
-              onClick={() => setReportOpen(o => !o)}
-              style={{
-                marginTop: 8, background: 'none', border: 'none', padding: 0,
-                color: 'inherit', fontSize: 12, fontWeight: 600,
-                textDecoration: 'underline', cursor: 'pointer', fontFamily: 'inherit',
-              }}>
-              {reportOpen ? 'Avbryt' : 'Rapportera fel rutt'}
-            </button>
-            {reportOpen && (
-              <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <textarea
-                  value={reportReason}
-                  onChange={e => setReportReason(e.target.value)}
-                  placeholder="Vad är fel? T.ex. 'rutten går genom land vid Värmdö' eller 'fel sund'"
-                  rows={3}
-                  maxLength={500}
-                  style={{
-                    width: '100%', boxSizing: 'border-box',
-                    padding: '8px 10px', borderRadius: 8,
-                    border: '1px solid rgba(0,0,0,0.15)',
-                    background: 'rgba(255,255,255,0.85)',
-                    fontSize: 13, fontFamily: 'inherit', color: 'var(--txt)',
-                    resize: 'vertical',
-                  }}/>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <div style={{ fontWeight: 700, marginBottom: kompaktKvalitet ? 0 : 2 }}>
+              {qualityBanner.label}
+              {kompaktKvalitet && (
+                <>
+                  <span style={{ fontWeight: 500, opacity: 0.85 }}> · följ sjökort · </span>
                   <button
                     type="button"
-                    onClick={submitReport}
-                    disabled={reportState === 'sending' || reportReason.trim().length < 3 || reportState === 'sent'}
+                    onClick={() => setVisaKvalitetText(true)}
                     style={{
-                      padding: '7px 14px', borderRadius: 8, border: 'none',
-                      background: reportState === 'sent' ? '#157a3e' : 'var(--sea, #1e5c82)',
-                      color: '#fff', fontSize: 12.5, fontWeight: 700,
-                      cursor: reportReason.trim().length < 3 ? 'not-allowed' : 'pointer',
-                      opacity: reportReason.trim().length < 3 ? 0.5 : 1,
-                      fontFamily: 'inherit',
+                      background: 'none', border: 'none', padding: 0,
+                      color: 'inherit', fontSize: 12, fontWeight: 600,
+                      textDecoration: 'underline', cursor: 'pointer', fontFamily: 'inherit',
                     }}>
-                    {reportState === 'sending' ? 'Skickar…' : reportState === 'sent' ? 'Tack: sparat' : 'Skicka rapport'}
+                    Läs mer
                   </button>
-                  {reportState === 'error' && (
-                    <span style={{ fontSize: 12, color: '#c0392b' }}>Kunde inte skicka. Försök igen.</span>
-                  )}
-                </div>
-              </div>
+                </>
+              )}
+            </div>
+            {/* Rapportformuläret som låg här är borttaget (2026-12-10, Tom valde
+                punkt 3). Det skrev till route_reports, som aldrig fått en rad, medan
+                knappen längst ner på sidan skriver till route_feedback som
+                /admin/feedback läser. Nu finns ett formulär, och det hamnar hos oss. */}
+            {!kompaktKvalitet && (
+              <div style={{ opacity: 0.85, lineHeight: 1.45 }}>{qualityBanner.desc}</div>
             )}
           </div>
         </div>
@@ -511,6 +472,11 @@ export default function PlaneraRouteSection({
             </div>
           ))}
         </div>
+      )}
+      {/* Dagsljus vid målet och senaste avgång per båttyp (punkt 9, 2026-12-10).
+          Samma villkor som restiderna: ingen tid utan en säker vattenrutt. */}
+      {status === 'ready' && quality !== 'unavailable' && (
+        <PlaneraDagsljus routeKm={routeKm} endLat={endLat} endLng={endLng} endName={endName} />
       )}
       {/* Laddar: visa preliminärt tidsestimat baserat på haversine */}
       {status === 'loading' && (

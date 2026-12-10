@@ -40,14 +40,18 @@ export default function PlaneraShare({ routeId, startName, endName }: Props) {
  marginTop: 20, background: 'var(--white)', borderRadius: 16, padding: '16px',
  border: '1px solid rgba(10,123,140,0.08)',
  }}>
+ {/* Rubriken "Dela rutten" stod ovanför en knapp med samma text och hade brev-ikon
+     (2026-12-10, Tom valde punkt 4). Nu visas rubriken bara där knappen saknas,
+     alltså på datorn där man kopierar länken, och med länk-ikon. */}
+ {!hasNativeShare && (
  <div style={{
  fontSize: 13, fontWeight: 700, color: 'var(--txt)', marginBottom: 10,
  display: 'flex', alignItems: 'center', gap: 7,
  }}>
- <Icon name="mail" size={14} stroke={2} />
+ <Icon name="link" size={14} stroke={2} />
  Dela rutten
  </div>
-
+ )}
  {hasNativeShare ? (
  <button
  onClick={handleShare}
