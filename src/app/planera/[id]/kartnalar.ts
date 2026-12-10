@@ -141,6 +141,17 @@ function skyltC(namn: string, antal: Antal, mal: boolean, skjut: number) {
   </div>`
 }
 
+// D: enkelt och diskret (Tom 06:03Z: "vill bara ha något enkelt, diskret. Men
+// tydligt"). Start är en vit ring i linjens färg, mål en fylld prick med vit
+// kant. Inga namn eller brickor; namnet visas vid tryck.
+const LINJE = '#1e5c82'
+function startD() {
+  return `<div style="width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#fff;border:4px solid ${LINJE};box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(0,30,50,0.35)"></div>`
+}
+function malD() {
+  return `<div style="width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:${NAVY};border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,30,50,0.4)"><div style="width:4px;height:4px;border-radius:50%;background:#fff"></div></div>`
+}
+
 // Olika slags platser på samma ställe: en vit bricka med en liten nål per slag
 // (Tom 2026-12-10: en siffra säger inte vad som finns där).
 function gruppHtml(antal: Antal) {
@@ -172,10 +183,12 @@ export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
       } else grupper.push({ medl: [pt], x: pt.p.x, y: pt.p.y })
     }
 
+    const sm = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('sm') : null
     const paStart: KartnalKategori[] = [], paMal: KartnalKategori[] = []
     for (const g of grupper) {
-      if (Math.hypot(g.x - pM.x, g.y - pM.y) < AVSTAND) { paMal.push(...g.medl.map(m => m.s.kat)); continue }
-      if (Math.hypot(g.x - pS.x, g.y - pS.y) < AVSTAND) { paStart.push(...g.medl.map(m => m.s.kat)); continue }
+      if (sm === 'd') { /* platser vid start och mål ritas som vanliga nålar */ }
+      else if (Math.hypot(g.x - pM.x, g.y - pM.y) < AVSTAND) { paMal.push(...g.medl.map(m => m.s.kat)); continue }
+      else if (Math.hypot(g.x - pS.x, g.y - pS.y) < AVSTAND) { paStart.push(...g.medl.map(m => m.s.kat)); continue }
       const grans = L.latLngBounds(g.medl.map(m => [m.s.lat, m.s.lng]))
       const zooma = () => map.fitBounds(grans.pad(0.6), { maxZoom: map.getZoom() + 3 })
       const namn = g.medl.map(m => m.s.name).join(', ')
@@ -199,9 +212,13 @@ export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
       }
     }
 
-    const sm = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('sm') : null
     const bredd = map.getSize().x
     const sida = (x: number): Sida => (x > bredd * 0.58 ? 'v' : 'h')
+    if (sm === 'd') {
+      L.marker([d.startLat, d.startLng], { zIndexOffset: 900, icon: L.divIcon({ html: startD(), iconSize: [16, 16], iconAnchor: [8, 8], className: '' }) }).addTo(lager).bindTooltip(`Start · ${d.startName}`, { direction: 'top', offset: [0, -10] })
+      L.marker([d.endLat, d.endLng], { zIndexOffset: 1000, icon: L.divIcon({ html: malD(), iconSize: [18, 18], iconAnchor: [9, 9], className: '' }) }).addTo(lager).bindTooltip(`Mål · ${d.endName}`, { direction: 'top', offset: [0, -11] })
+      return
+    }
     if (sm === 'a') {
       L.marker([d.startLat, d.startLng], { zIndexOffset: 900, icon: L.divIcon({ html: startA(d.startName, sida(pS.x), rakna(paStart)), iconSize: [22, 22], iconAnchor: [11, 11], className: '' }) }).addTo(lager)
       L.marker([d.endLat, d.endLng], { zIndexOffset: 1000, icon: L.divIcon({ html: malA(d.endName, sida(pM.x), rakna(paMal)), iconSize: [36, 48], iconAnchor: [18, 47], className: '' }) }).addTo(lager)
