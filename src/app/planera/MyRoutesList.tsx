@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
-import type { ScoredStop } from '@/lib/planner'
+import type { Interest } from '@/lib/planner'
 import Icon, { type IconName } from '@/components/Icon'
 import EmptyState from '@/components/EmptyState'
 import { estimateTravelTime } from '@/lib/routeTime'
@@ -12,13 +12,16 @@ type PlannedRoute = {
   start_name: string
   end_name: string
   interests: string[]
-  suggested_stops: ScoredStop[]
   status: string
   created_at: string
   /** Sjövägen i km, räknad på servern ur den sparade vägen. null = okänd. */
   langdKm: number | null
   /** Sjövägens form i en ruta på 60 px, ritad på servern. null = ingen karta. */
   karta: { d: string; start: [number, number]; slut: [number, number] } | null
+  /** Samma antal som rubriken Längs vägen på ruttsidan (öar plus stopp). */
+  langsVagen: number
+  /** De slags stopp som faktiskt finns längs rutten, inte bara de valda intressena. */
+  hittat: Interest[]
 }
 
 const INTEREST_ICON: Record<string, IconName> = {
@@ -101,7 +104,6 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {routes.map(route => {
-          const stops: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
           const label = `${route.start_name} → ${route.end_name}`
           const isDeleting = deletingId === route.id
           return (
@@ -168,7 +170,8 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                     </div>
                   )}
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
-                    {(route.interests ?? []).map(i => {
+                    {/* 2026-12-10 (Tom, "Gör 1–3"): bara det som faktiskt finns längs rutten. */}
+                    {(route.hittat ?? []).map(i => {
                       const col = INTEREST_COLOR[i] ?? { bg: 'rgba(10,123,140,0.08)', text: 'var(--sea)' }
                       const iconName = INTEREST_ICON[i]
                       return (
@@ -183,12 +186,12 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                         </span>
                       )
                     })}
-                    {stops.length > 0 && (
+                    {route.langsVagen > 0 && (
                       <span style={{
                         fontSize: 10, padding: '2px 7px', borderRadius: 20,
                         background: 'rgba(10,123,140,0.06)', color: 'var(--txt3)', fontWeight: 600,
                       }}>
-                        {stops.length} stopp
+                        {route.langsVagen} längs vägen
                       </span>
                     )}
                   </div>

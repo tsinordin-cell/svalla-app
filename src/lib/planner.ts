@@ -159,7 +159,7 @@ export function matchesInterest(place: PlaceInput, interests: Interest[]): Inter
  return null
 }
 
-const INTEREST_LABELS: Record<Interest, string> = {
+export const INTEREST_LABELS: Record<Interest, string> = {
  krog: 'Krog längs rutten',
  bastu: 'Bastu längs rutten',
  bad: 'Badplats längs rutten',
