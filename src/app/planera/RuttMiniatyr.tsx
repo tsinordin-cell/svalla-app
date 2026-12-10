@@ -161,7 +161,7 @@ async function korKo(): Promise<void> {
     const jobb = ko.shift()!
     const t0 = performance.now()
     let url: string | null = null
-    try { url = await rita(jobb) } catch { url = null }
+    try { url = await rita(jobb) } catch (e) { url = null; matt(`ruttbild fel ${jobb.id.slice(0, 8)}: ${e instanceof Error ? e.message : String(e)}`) }
     matt(`ruttbild ${jobb.id.slice(0, 8)} ${Math.round(performance.now() - t0)} ms ${url ? 'ritad' : 'misslyckad'}`)
     jobb.klar(url)
   }
@@ -181,17 +181,20 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
   const ref = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
+    matt(`ruttbild effekt ${id.slice(0, 8)} punkter=${punkter.length}`)
     if (punkter.length < 2) return
     const stil = aktuellKartstil()
     const k = nyckel(id, stil, punkter.length)
     const sparad = lasSparad(k)
     if (sparad) { setUrl(sparad); matt(`ruttbild ${id.slice(0, 8)} 0 ms sparad`); return }
+    matt(`ruttbild start ${id.slice(0, 8)} punkter=${punkter.length} webgl=${webgl()}`)
     if (!webgl() || !ref.current) return
 
     let avbruten = false
     const io = new IntersectionObserver((poster) => {
       if (!poster.some(p => p.isIntersecting)) return
       io.disconnect()
+      matt(`ruttbild i kö ${id.slice(0, 8)}`)
       ko.push({
         id, punkter, stil,
         klar: (u) => {
