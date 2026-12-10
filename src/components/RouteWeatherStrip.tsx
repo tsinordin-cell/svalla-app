@@ -80,7 +80,7 @@ export default function RouteWeatherStrip({ forecast }: { forecast: RouteForecas
           ) : (
             <div style={{ fontSize: 13, color: 'var(--txt)', marginTop: 2 }}>
               <strong>{decimal(forecast.summary.avgSpeedMs)} m/s</strong>
-              <span style={{ color: 'var(--txt3)' }}> ({forecast.summary.avgSpeedKnots} knop)</span>
+              <span style={{ color: 'var(--txt3)' }}> ({decimal(forecast.summary.avgSpeedKnots)} knop)</span>
               {forecast.summary.maxGustMs !== null && (
                 <span style={{ marginLeft: 8 }}>
                   · byar till <strong>{decimal(forecast.summary.maxGustMs)} m/s</strong>

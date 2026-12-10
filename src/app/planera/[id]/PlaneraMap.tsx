@@ -230,6 +230,9 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // linjen är på väg. Vi ritar medvetet INGEN fågelvägslinje i väntan — en rak
   // linje går tvärs över öarna och vore missvisande på en sjökortstjänst.
   const beraknarRutt = !seaPath
+  // Förklaringen under kartan ska rita linjen som kartan gör: heldragen när
+  // rutten är beräknad, streckad annars. Den var alltid streckad (2026-12-10).
+  const heldragenLinje = quality === 'precomputed' || quality === 'grid'
 
   return (
     <div style={{ marginBottom: 20 }}>
@@ -285,7 +288,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
           {startName}
         </span>
         <svg viewBox="0 0 20 4" style={{ width: 20, height: 4, flexShrink: 0 }} aria-hidden="true">
-          <line x1="0" y1="2" x2="20" y2="2" stroke="var(--teal,#1e5c82)" strokeWidth="2" strokeDasharray="5,4" />
+          <line x1="0" y1="2" x2="20" y2="2" stroke="var(--teal,#1e5c82)" strokeWidth="2" strokeDasharray={heldragenLinje ? undefined : '5,4'} />
         </svg>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           {/* Mini end-pin matchar markören på kartan */}

@@ -289,11 +289,12 @@ export default async function PlaneraIdPage({ params }: Props) {
  routeId={route.id}
  />
 
+ {/* Vindprognos längs rutten. Direkt under kartan och restiderna (2026-12-10,
+     Tom valde punkt 5): vinden avgör om man åker, så den ska inte ligga under öarna. */}
+ {forecast && <RouteWeatherStrip forecast={forecast} />}
+
  {/* Öar längs rutten — Svallas ösidor, med spara-knapp */}
  <PlaneraIslands islands={islands} />
-
- {/* Vindprognos längs rutten */}
- {forecast && <RouteWeatherStrip forecast={forecast} />}
 
  {/* Spara/claim CTA — främst för utloggade */}
  <Suspense fallback={null}>
