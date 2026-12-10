@@ -57,8 +57,9 @@ function Restid({ km, batt }: { km: number; batt: BoatProfile }) {
       style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8, rowGap: 2, marginBottom: 7 }}
     >
       <span style={{ fontSize: 19, fontWeight: 800, color: 'var(--txt)', letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
-        {t.hours > 0 && <>{t.hours}<span style={enhet}>h</span>{t.minutes > 0 && ' '}</>}
-        {(t.hours === 0 || t.minutes > 0) && <>{t.minutes}<span style={enhet}>min</span></>}
+        {/* Samma form som ruttsidan: "2 h 09 min", "39 min". */}
+        {t.hours > 0 && <>{t.hours}<span style={enhet}>h</span>{' '}</>}
+        {t.hours > 0 ? String(t.minutes).padStart(2, '0') : t.minutes}<span style={enhet}>min</span>
       </span>
       <span style={{ fontSize: 12, color: 'var(--txt3)', whiteSpace: 'nowrap' }}>
         {km} km · {BATT_NAMN[batt]}
