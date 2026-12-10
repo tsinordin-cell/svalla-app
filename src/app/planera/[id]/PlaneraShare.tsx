@@ -86,7 +86,7 @@ export default function PlaneraShare({ routeId, startName, endName }: Props) {
  transition: 'all 0.2s',
  }}
  >
- {copied ? '✓ Kopierad' : 'Kopiera'}
+ {copied ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="check" size={12} stroke={2.6} />Kopierad</span> : 'Kopiera'}
  </button>
  </div>
  )}
