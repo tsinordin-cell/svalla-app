@@ -189,52 +189,48 @@ export default function PlaneraVy({
         {/* Vinterrad (2026-12-09, Tom: punkt 6) */}
         <VinterRad />
 
-        {/* Länk till Thorkel. Vitt kort som ruttkortet (2026-12-09, Tom: punkt 4);
-            förut grått rgba(10,123,140,0.05) och såg avstängt ut. */}
+        {/* Thorkel och utvalda turer på en rad (2026-12-10, Tom: punkt 5).
+            Ett vitt kort i två halvor; hela halvan är länken. Förut två
+            kort med beskrivning och knapp. */}
         <div className="planera-yta" style={{
-          background: 'var(--white)', borderRadius: 16, padding: '16px',
-          border: '1px solid rgba(10,123,140,0.08)', marginTop: 8,
-          display: 'flex', alignItems: 'center', gap: 14,
+          background: 'var(--white)', borderRadius: 16, marginTop: 8,
+          border: '1px solid rgba(10,123,140,0.08)',
+          display: 'grid', gridTemplateColumns: '1fr 1px 1fr', alignItems: 'stretch',
+          overflow: 'hidden',
         }}>
-          <ThorkelAvatar size={56} />
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginBottom: 3 }}>Fråga Thorkel</div>
-            <div className="planera-sekundar" style={{ fontSize: 12, color: 'var(--txt3)', lineHeight: 1.45 }}>Berätta vad du letar efter, vår skärgårdsguide svarar på sekunder.</div>
-          </div>
-          <Link href="/guide" className="planera-chip" style={{
-            fontSize: 12, fontWeight: 700, color: 'var(--sea)', textDecoration: 'none',
-            padding: '7px 14px', borderRadius: 20, background: 'rgba(10,123,140,0.1)',
-            flexShrink: 0,
-          }}>
-            Testa →
-          </Link>
-        </div>
-
-        {/* Länk till kurerade turer. Vitt kort som ovan (punkt 4). */}
-        <div className="planera-yta" style={{
-          background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
-          border: '1px solid rgba(10,123,140,0.08)', marginTop: 8,
-          display: 'flex', alignItems: 'center', gap: 12,
-        }}>
-          <span className="planera-ikon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: 10, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)' }}>
-            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M2 20h20M12 4v12M12 4L5 16h14L12 4Z" />
-            </svg>
-          </span>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt)', marginBottom: 2 }}>Utforska utvalda turer</div>
-            <div className="planera-sekundar" style={{ fontSize: 12, color: 'var(--txt3)' }}>Redaktionella rutter med vägpunkter, svårighetsgrad och tips.</div>
-          </div>
-          <Link href="/rutter" className="planera-chip" style={{
-            fontSize: 12, fontWeight: 700, color: 'var(--sea)', textDecoration: 'none',
-            padding: '6px 12px', borderRadius: 20, background: 'rgba(10,123,140,0.1)',
-          }}>
-            Se alla →
-          </Link>
+          <TipsHalva href="/guide" titel="Fråga Thorkel" under="Vår skärgårdsguide"
+            bild={<ThorkelAvatar size={40} />} />
+          <span aria-hidden="true" style={{ background: 'rgba(10,123,140,0.10)', margin: '12px 0' }} />
+          <TipsHalva href="/rutter" titel="Utvalda turer" under="Rutter vi valt ut"
+            bild={
+              <span className="planera-ikon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 40, height: 40, borderRadius: 12, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)' }}>
+                <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2 20h20M12 4v12M12 4L5 16h14L12 4Z" />
+                </svg>
+              </span>
+            } />
         </div>
       </div>
       </div>
     </div>
+  )
+}
+
+function TipsHalva({ href, titel, under, bild }: { href: string; titel: string; under: string; bild: ReactNode }) {
+  return (
+    <Link href={href} style={{
+      display: 'flex', alignItems: 'center', gap: 10, padding: '12px 12px 12px 14px',
+      textDecoration: 'none', minWidth: 0,
+    }}>
+      <span style={{ flexShrink: 0, display: 'flex' }}>{bild}</span>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: 'var(--txt)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{titel}</span>
+        <span className="planera-sekundar" style={{ display: 'block', fontSize: 11.5, color: 'var(--txt3)', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{under}</span>
+      </span>
+      <svg aria-hidden="true" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </Link>
   )
 }
 

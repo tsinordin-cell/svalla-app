@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import type { Interest } from '@/lib/planner'
-import Icon, { type IconName } from '@/components/Icon'
+import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import EmptyState from '@/components/EmptyState'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import RuttMiniatyr from './RuttMiniatyr'
@@ -27,17 +27,32 @@ type PlannedRoute = {
   hittat: Interest[]
 }
 
-const INTEREST_ICON: Record<string, IconName> = {
-  krog: 'utensils', bastu: 'sun', bad: 'waves', brygga: 'anchor', natur: 'leaf', bensin: 'fuel',
+/**
+ * 2026-12-10 (Tom, punkt 4): en enda stil på taggarna. Varje tagg får en liten
+ * rund bricka i nålens färg med nålens vita ikon (kartnal.ts), så att den ser
+ * ut som nålarna i Utforska. Natur har ingen egen nål; den lånar naturhamnens.
+ */
+const INTEREST_NAL: Record<string, KartnalKategori> = {
+  krog: 'krog', bastu: 'bastu', bad: 'bad', brygga: 'brygga', natur: 'naturhamn', bensin: 'bensin',
 }
 
-const INTEREST_COLOR: Record<string, { bg: string; text: string }> = {
-  krog:   { bg: 'rgba(220,38,38,0.09)',  text: '#c02020' },
-  bastu:  { bg: 'rgba(234,88,12,0.09)',  text: '#c05010' },
-  bad:    { bg: 'rgba(6,182,212,0.09)',   text: '#0077aa' },
-  brygga: { bg: 'rgba(37,99,235,0.09)',   text: '#1d4ed8' },
-  natur:  { bg: 'rgba(22,163,74,0.09)',   text: '#15803d' },
-  bensin: { bg: 'rgba(161,98,7,0.09)',    text: '#92600a' },
+function NalBricka({ kategori }: { kategori: KartnalKategori }) {
+  const { color, icon } = PIN_META[kategori]
+  return (
+    <span aria-hidden="true" style={{
+      width: 18, height: 18, borderRadius: '50%', background: color, flexShrink: 0,
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    }}>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.5}
+        strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: icon }} />
+    </span>
+  )
+}
+
+const TAGG_STIL: React.CSSProperties = {
+  fontSize: 11, lineHeight: '18px', padding: '2px 9px 2px 2px', borderRadius: 20,
+  background: 'var(--surface-2)', color: 'var(--txt2)', fontWeight: 600,
+  display: 'inline-flex', alignItems: 'center', gap: 5,
 }
 
 const BATT_NAMN: Record<BoatProfile, string> = { segel: 'segelbåt', motor: 'motorbåt', kajak: 'kajak' }
@@ -199,25 +214,16 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
                     {/* 2026-12-10 (Tom, "Gör 1–3"): bara det som faktiskt finns längs rutten. */}
                     {(route.hittat ?? []).map(i => {
-                      const col = INTEREST_COLOR[i] ?? { bg: 'rgba(10,123,140,0.08)', text: 'var(--sea)' }
-                      const iconName = INTEREST_ICON[i]
+                      const nal = INTEREST_NAL[i]
                       return (
-                        <span key={i} style={{
-                          fontSize: 10, padding: '3px 8px', borderRadius: 20,
-                          background: col.bg, color: col.text, fontWeight: 700,
-                          letterSpacing: '0.02em',
-                          display: 'inline-flex', alignItems: 'center', gap: 4,
-                        }}>
-                          {iconName ? <Icon name={iconName} size={11} stroke={2} /> : <span>•</span>}
-                          {i}
+                        <span key={i} style={nal ? TAGG_STIL : { ...TAGG_STIL, padding: '2px 9px' }}>
+                          {nal && <NalBricka kategori={nal} />}
+                          {i.charAt(0).toUpperCase() + i.slice(1)}
                         </span>
                       )
                     })}
                     {route.langsVagen > 0 && (
-                      <span style={{
-                        fontSize: 10, padding: '2px 7px', borderRadius: 20,
-                        background: 'rgba(10,123,140,0.06)', color: 'var(--txt3)', fontWeight: 600,
-                      }}>
+                      <span style={{ ...TAGG_STIL, padding: '2px 9px', color: 'var(--txt3)' }}>
                         {route.langsVagen} längs vägen
                       </span>
                     )}
