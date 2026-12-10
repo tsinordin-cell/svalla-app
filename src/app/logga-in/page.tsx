@@ -10,6 +10,7 @@ import { startaGoogleInloggning, startaOAuthInloggning, appleInloggningPa } from
 import AppleInloggningKnapp from '@/components/AppleInloggningKnapp'
 import { VILLKOR_VERSION, VILLKOR_SOKVAG } from '@/lib/villkor'
 import { track } from '@/lib/analytics-events'
+import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { startlage, harHaftKonto, kaknamnIWebblasaren, skapaKontoRad, franSokvag, sattHarKontoKaka } from '@/lib/kontoLage'
 
 const inputStyle: React.CSSProperties = {
@@ -132,7 +133,7 @@ function LoginContent() {
             emailRedirectTo: mal,
           },
         })
-        if (error) { setErr(mapAuthError(error.message)); return }
+        if (error) { setErr(arLacktLosenord(error) ? LACKT_LOSENORD_TEXT : mapAuthError(error.message)); return }
         if (data.user) {
           // Webbläsaren har nu ett konto: nästa besök på /logga-in visar inloggning.
           sattHarKontoKaka()

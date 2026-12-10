@@ -22,6 +22,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import { sessionKommerFranLank } from '@/lib/aterstallningsSession'
+import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 
 type Lage = 'kontrollerar' | 'formular' | 'ogiltig' | 'klar'
 
@@ -115,7 +116,7 @@ export default function NyttLosenordPage() {
     setSparar(true)
     const { error } = await supabase.auth.updateUser({ password: losen })
     setSparar(false)
-    if (error) { setFel(felText(error.message)); return }
+    if (error) { setFel(arLacktLosenord(error) ? LACKT_LOSENORD_TEXT : felText(error.message)); return }
     setLage('klar')
   }
 
