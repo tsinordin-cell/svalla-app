@@ -490,7 +490,7 @@ function ForslagB({ rutt, langs, mapStops, vind, passageT }: P) {
                   all: 'unset', cursor: 'pointer', padding: '0 0 10px', fontSize: 14, fontWeight: 650,
                   color: b.p === batt ? 'var(--txt)' : 'var(--txt3)',
                   borderBottom: `2px solid ${b.p === batt ? 'var(--acc)' : 'transparent'}`, marginBottom: -1,
-                }}>{b.label}båt</button>
+                }}>{b.p === 'kajak' ? 'Kajak' : `${b.label}båt`}</button>
               ))}
               {vind && (
                 <span style={{ marginLeft: 'auto', paddingBottom: 10, fontSize: 13, color: 'var(--txt2)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -594,7 +594,6 @@ function ForslagC({ rutt, langs, mapStops, vind }: P) {
   }
   const etikett: CSSProperties = { fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }
   const enhet: CSSProperties = { fontSize: 14, fontWeight: 600, color: 'rgba(255,255,255,0.5)', letterSpacing: 0 }
-  const minDjup = passager.map(p => p.maxDjupM).filter((x): x is number => x != null)
 
   return (
     <div style={{ background: BG, minHeight: '100dvh', fontFamily: SANS, color: '#fff' }}>
@@ -623,7 +622,7 @@ function ForslagC({ rutt, langs, mapStops, vind }: P) {
           </span>
         </div>
         <div className="dfc-in" style={{ position: 'absolute', left: 0, right: 0, bottom: 4, zIndex: 4, paddingBottom: 0 }}>
-          <div style={{ ...etikett, color: '#f5b34a' }}>Planerad rutt · {km ? `${km} km` : '…'}</div>
+          <div style={{ ...etikett, color: '#f5b34a' }}>Planerad rutt</div>
           <h1 className="dfc-titel" style={{ fontFamily: SERIF, fontSize: 36, lineHeight: 1.02, fontWeight: 700, margin: '8px 0 0', letterSpacing: '-0.02em', color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>
             {rutt.start} → {rutt.mal}
           </h1>
@@ -652,11 +651,11 @@ function ForslagC({ rutt, langs, mapStops, vind }: P) {
               {vind ? `${BAND[vind.band]}${vind.byarMs != null ? ` · byar ${komma(vind.byarMs)}` : ''}` : ''}
             </div>
           </div>
-          <div style={{ ...glas, border: passager.length ? '1px solid rgba(245,179,74,0.3)' : glas.border }}>
-            <div style={{ ...etikett, color: passager.length ? '#f5b34a' : etikett.color }}>Passager</div>
-            <div style={{ ...SIFFROR, fontSize: 32, fontWeight: 700, marginTop: 10 }}>{passager.length}</div>
-            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 6 }}>
-              {minDjup.length ? `max ${komma(Math.min(...minDjup))} m djupgående` : 'inga kända'}
+          <div style={glas}>
+            <div style={etikett}>Sjöväg</div>
+            <div style={{ ...SIFFROR, fontSize: 32, fontWeight: 700, marginTop: 10 }}>{km || '–'}<span style={enhet}> km</span></div>
+            <div style={{ fontSize: 12, color: '#6fd39b', marginTop: 6, fontWeight: 600 }}>
+              {quality === 'precomputed' || quality === 'grid' ? 'Beräknad sjöled' : ''}
             </div>
           </div>
         </div>
