@@ -196,7 +196,7 @@ export default function RuttHandlingar({ routeId, doneTripId, startName, endName
       <div style={{ display: 'flex', marginTop: 18, gap: 4 }}>
         {doneTripId
           ? <Ruta ikon="check" label="Turen" href={`/tur/${doneTripId}`} />
-          : <Ruta ikon="check" label={laddar === 'manuell' ? 'Öppnar…' : 'Logga'} upptagen={laddar !== null} onClick={() => ga('manuell')} />}
+          : <Ruta ikon="edit" label={laddar === 'manuell' ? 'Öppnar…' : 'Logga'} upptagen={laddar !== null} onClick={() => ga('manuell')} />}
         {besokt.synlig && (
           <Ruta
             ikon="flag"
