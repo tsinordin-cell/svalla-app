@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import { platsKategori } from '@/lib/platskategori'
-import type { KartnalKategori } from '@/lib/kartnal'
 import { Suspense } from 'react'
 import Icon from '@/components/Icon'
 import { notFound } from 'next/navigation'
@@ -10,8 +8,6 @@ import type { ScoredStop } from '@/lib/planner'
 import { haversineKm, crossTrack } from '@/lib/planner'
 import { buildRouteForecast } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
-import { battFranProfil } from '../ruttkort'
-import type { BoatProfile } from '@/lib/routeTime'
 import RuttHandlingar from './RuttHandlingar'
 import VindRad, { type VindData } from './VindRad'
 import LangsVagen, { type LangsPost } from './LangsVagen'
@@ -19,7 +15,6 @@ import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
 import RouteDisclaimer from '@/components/RouteDisclaimer'
 import RouteFeedbackButton from '@/components/RouteFeedbackButton'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
-import { getViewerId } from '@/lib/authClaims'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -34,13 +29,15 @@ const REASON_ICON: Record<string, 'utensils' | 'sun' | 'waves' | 'anchor' | 'lea
  'Bränslestopp längs rutten': 'fuel',
 }
 
-// Utforskas nålkategori när platsens egen typ inte säger något.
-const REASON_KAT: Record<string, KartnalKategori> = {
- 'Krog längs rutten': 'krog',
- 'Bastu längs rutten': 'bastu',
- 'Badplats längs rutten': 'bad',
- 'Brygga att lägga till vid': 'brygga',
- 'Bränslestopp längs rutten': 'bensin',
+// Inline SVG-paths för Leaflet-markörer (kan inte rendera React-komponenter i divIcon).
+const MARKER_SVG: Record<string, string> = {
+ utensils: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><line x1="5" y1="11" x2="5" y2="22"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>',
+ sun:      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+ waves:    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/><path d="M2 12c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/><path d="M2 18c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/></svg>',
+ anchor:   '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13"/><path d="M5 15a7 7 0 0 0 14 0"/><line x1="8" y1="11" x2="16" y2="11"/></svg>',
+ leaf:     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.96c1.4 9.3-3.8 15.04-8.2 17.04Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>',
+ fuel:     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>',
+ pin:      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
 }
 
 const REASON_SHORT: Record<string, string> = {
@@ -133,35 +130,26 @@ export default async function PlaneraIdPage({ params }: Props) {
 
  if (!route || route.status === 'draft') notFound()
 
- // getViewerId verifierar token (getClaims); session.user ur cookien är overifierad
- const viewerId = await getViewerId(supabase)
- const isLoggedIn = !!viewerId
+ const { data: { session } } = await supabase.auth.getSession()
+ const isLoggedIn = !!session
  const hasOwner = route.har_agare
- const ownsRoute = !!viewerId && route.ar_min
+ const ownsRoute = !!session && route.ar_min
 
  // Har den som tittar gjort turen? trips.planned_route_id sätts av både GPS-
  // och manuell loggning (2026-11-16); planned_routes.trip_id bara när rutten
  // är ens egen (RLS). Utloggad: visa rutt-ägarens tur om den finns.
  let doneTripId: string | null = route.trip_id ?? null
- // Restiden räknas på båttypen i den egna profilen, samma som i listan på
- // /planera (2026-12-10, Tom: "Rätta ruttsidan först"). Segelbåt annars.
- let startBatt: BoatProfile = 'segel'
- if (viewerId) {
- const [{ data: egenTur }, { data: profil }] = await Promise.all([
- supabase
+ if (session) {
+ const { data: egenTur } = await supabase
  .from('trips')
  .select('id')
  .eq('planned_route_id', route.id)
- .eq('user_id', viewerId)
+ .eq('user_id', session.user.id)
  .is('deleted_at', null)
  .order('created_at', { ascending: false })
  .limit(1)
- .maybeSingle(),
- // Egen profil via min_profil(): båttypen går inte att läsa direkt ur users.
- supabase.rpc('min_profil').maybeSingle<{ vessel_type: string | null }>(),
- ])
+ .maybeSingle()
  if (egenTur?.id) doneTripId = egenTur.id
- startBatt = battFranProfil(profil?.vessel_type) ?? 'segel'
  }
 
  const stops: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
@@ -200,23 +188,15 @@ export default async function PlaneraIdPage({ params }: Props) {
  return ta - tb
  })
 
- // Kartans nålar (2026-12-10, Tom): samma nålar som på Utforska, så att man
- // ser om platsen är en krog, en bensinmack eller en badplats. Platsens egen
- // typ avgör, precis som på Utforska; skälet till stoppet tar över bara när
- // typen inte säger något.
- // Öarna i Längs vägen får öns nål, så att kartan visar samma platser som listan.
- const mapStops = [
-   ...islands.map(o => ({ lat: o.lat, lng: o.lng, name: o.name, kat: 'o' as KartnalKategori })),
-   ...sortedStops.map(s => {
-     const kat = platsKategori({ name: s.name, type: s.type, categories: s.categories })
-     return {
-       lat: s.lat,
-       lng: s.lng,
-       name: s.name,
-       kat: (kat === 'annat' ? (REASON_KAT[s.reason] ?? 'annat') : kat) as KartnalKategori,
-     }
-   }),
- ]
+ // Map stop data (only what PlaneraMap needs)
+ const mapStops = sortedStops.map(s => ({
+ lat: s.lat,
+ lng: s.lng,
+ name: s.name,
+ reason: s.reason,
+ color: REASON_COLOR[s.reason] ?? '#1e5c82',
+ emoji: (MARKER_SVG[REASON_ICON[s.reason] ?? 'pin'] ?? MARKER_SVG.pin ?? '') as string,
+ }))
 
 
  // Längs vägen: öar och stopp i en lista, i ordning från start till mål.
@@ -272,7 +252,6 @@ export default async function PlaneraIdPage({ params }: Props) {
      stops={mapStops}
      haversineDistKm={haversineDistKm}
      routeId={route.id}
-     startBatt={startBatt}
      vind={vind ? <VindRad vind={vind} /> : undefined}
      handlingar={
        <Suspense fallback={null}>

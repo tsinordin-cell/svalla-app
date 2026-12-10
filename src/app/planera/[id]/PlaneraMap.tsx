@@ -4,7 +4,15 @@ import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
-import { ritaRuttNalar, type RuttNal } from './kartnalar'
+
+type Stop = {
+  lat: number
+  lng: number
+  name: string
+  reason: string
+  color: string
+  emoji: string
+}
 
 /**
  * Routing-safety layer (2026-05-29):
@@ -25,8 +33,7 @@ type Props = {
   endLat: number
   endLng: number
   endName: string
-  /** Platserna längs vägen, med Utforskas kategori för nålen. */
-  stops: RuttNal[]
+  stops: Stop[]
   /** null = skeleton (route not yet computed); non-null = draw path and refit */
   seaPath: [number, number][] | null
   /** Routing-safety: avgör linjestil (solid vs streckad) */
@@ -51,7 +58,6 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   const initializedRef = useRef(false)
   // Refs to current route polylines so they can be replaced when seaPath updates
   const routeLinesRef = useRef<Array<{ remove: () => void }>>([])
-  const nalarRef = useRef<ReturnType<typeof ritaRuttNalar> | null>(null)
   // Kartan initieras asynkront (dynamisk import av Leaflet). Rit-effekten nedan
   // måste veta NÄR den blivit klar — annars uppstår en kapplöpning där en snabb
   // rutt anländer före kartan, effekten avbryter på mapRef.current === null och
@@ -70,15 +76,10 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
     async function init() {
       const L = (await import('leaflet')).default
 
-      // Initial bounds: start, mål och platserna längs vägen (samma som
-      // omzoomningen när sjöleden kommit), så kartan inte behöver zooma ut
-      // efteråt. En utzoomning med animation visar kanten på bakgrundskartan
-      // som en tunn ram en kort stund.
-      const lat0 = [startLat, endLat, ...stops.map(s => s.lat)]
-      const lng0 = [startLng, endLng, ...stops.map(s => s.lng)]
+      // Initial bounds: straight line start → end. Will be refitted when seaPath arrives.
       const bounds = L.latLngBounds(
-        [Math.min(...lat0) - 0.02, Math.min(...lng0) - 0.02],
-        [Math.max(...lat0) + 0.02, Math.max(...lng0) + 0.02],
+        [Math.min(startLat, endLat) - 0.05, Math.min(startLng, endLng) - 0.05],
+        [Math.max(startLat, endLat) + 0.05, Math.max(startLng, endLng) + 0.05],
       )
 
       const map = L.map(containerRef.current!, {
@@ -91,27 +92,80 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
 
       laggTillBaskarta(L, map)
 
-      // 2026-12-10: sjömärkena syns först när man zoomar in (annars skräpar de
-      // ner översikten), och kartdatans källor står längst ner (OpenStreetMap
-      // och OpenFreeMap kräver det).
-      L.tileLayer(SEAMARK_TILE, { maxZoom: 18, minZoom: 13, opacity: 0.85, crossOrigin: '' }).addTo(map)
-      {
-        const Kalla = L.Control.extend({
-          onAdd() {
-            const el = L.DomUtil.create('div')
-            el.textContent = '© OpenStreetMap · OpenFreeMap · OpenSeaMap'
-            el.style.cssText = `margin:0 0 ${6 + luftBotten}px 8px;font:500 9.5px/1 -apple-system,system-ui,sans-serif;color:rgba(20,48,63,0.62);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;pointer-events:none`
-            return el
-          },
-        })
-        new Kalla({ position: 'bottomleft' }).addTo(map)
+      L.tileLayer(SEAMARK_TILE, {
+        maxZoom: 18, opacity: 0.85, crossOrigin: '',
+      }).addTo(map)
+
+      // ── Start marker — premium pin med teal-gradient ─────────────────────
+      // Pin-form (28×36), inre play-symbol, vit ring + djup drop-shadow.
+      // Visuellt distinkt från stops så ögat hittar startpunkten direkt.
+      const startPinHtml = `<div style="position:relative;width:28px;height:36px;filter:drop-shadow(0 3px 6px rgba(0,45,60,0.35));">
+        <svg viewBox="0 0 28 36" width="28" height="36" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="svalla-pin-start" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2bb673"/>
+              <stop offset="100%" stop-color="#0e8a52"/>
+            </linearGradient>
+          </defs>
+          <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 22 14 22s14-12.5 14-22C28 6.27 21.73 0 14 0z"
+            fill="url(#svalla-pin-start)" stroke="#fff" stroke-width="2.2"/>
+          <circle cx="14" cy="14" r="4.6" fill="#fff"/>
+          <polygon points="12.5,11 17,14 12.5,17" fill="#0e8a52"/>
+        </svg>
+      </div>`
+      L.marker([startLat, startLng], {
+        icon: L.divIcon({
+          html: startPinHtml,
+          iconSize: [28, 36], iconAnchor: [14, 36], className: '',
+        }),
+      }).addTo(map).bindTooltip(`Start · ${startName}`, { direction: 'top', offset: [0, -32] })
+
+      // ── End marker — premium pin med accent-gradient + flag ─────────────
+      // Samma pin-grund som start, men accent-orange + checkered flag-symbol.
+      const endPinHtml = `<div style="position:relative;width:28px;height:36px;filter:drop-shadow(0 3px 6px rgba(0,45,60,0.35));">
+        <svg viewBox="0 0 28 36" width="28" height="36" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="svalla-pin-end" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d9602a"/>
+              <stop offset="100%" stop-color="#a14515"/>
+            </linearGradient>
+          </defs>
+          <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 22 14 22s14-12.5 14-22C28 6.27 21.73 0 14 0z"
+            fill="url(#svalla-pin-end)" stroke="#fff" stroke-width="2.2"/>
+          <circle cx="14" cy="14" r="4.6" fill="#fff"/>
+          <rect x="12" y="11" width="2" height="6" fill="#a14515"/>
+          <rect x="14" y="11" width="2" height="2" fill="#a14515"/>
+          <rect x="16" y="13" width="2" height="2" fill="#a14515"/>
+          <rect x="14" y="15" width="2" height="2" fill="#a14515"/>
+        </svg>
+      </div>`
+      L.marker([endLat, endLng], {
+        icon: L.divIcon({
+          html: endPinHtml,
+          iconSize: [28, 36], iconAnchor: [14, 36], className: '',
+        }),
+      }).addTo(map).bindTooltip(`Mål · ${endName}`, { direction: 'top', offset: [0, -32] })
+
+      // ── Stop markers — kategorifärgad cirkel med outer ring för "lifted" feel ──
+      for (const stop of stops) {
+        L.marker([stop.lat, stop.lng], {
+          icon: L.divIcon({
+            html: `<div style="
+              width:34px;height:34px;border-radius:50%;
+              background:${stop.color};
+              border:2.5px solid #fff;
+              display:flex;align-items:center;justify-content:center;
+              box-shadow: 0 0 0 1px rgba(0,45,60,0.06), 0 3px 10px rgba(0,45,60,0.22);
+              transition: transform 140ms ease;
+            ">${stop.emoji}</div>`,
+            iconSize: [34, 34], iconAnchor: [17, 17], className: '',
+          }),
+        }).addTo(map)
+          .bindTooltip(stop.name, { direction: 'top', offset: [0, -16] })
       }
 
-      // Start, mål och platserna längs vägen. Platserna har Utforskas nålar.
-      nalarRef.current = ritaRuttNalar(L, map, { startLat, startLng, startName, endLat, endLng, endName, stops })
-
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
-      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13 })
+      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
       // ritar en rutt som redan hunnit anlända.
@@ -148,28 +202,32 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       // förrän prod-masken bytts ut" är därmed uppfyllt.
       const isValidated = quality === 'precomputed' || quality === 'grid'
 
-      // 2026-12-10: linjen får en vit kant och en mjuk skugga, som i Apple
-      // Kartor, så den syns över allt. Streckad om rutten inte är validerad.
-      const skugga = L.polyline(seaPath, { color: 'rgba(10,40,60,0.18)', weight: 13, lineJoin: 'round', lineCap: 'round' }).addTo(map)
-      const kant = L.polyline(seaPath, { color: '#ffffff', weight: 8.5, lineJoin: 'round', lineCap: 'round' }).addTo(map)
-      const linje = L.polyline(seaPath, {
-        color: '#1e5c82', weight: 4.5, lineJoin: 'round', lineCap: 'round',
-        dashArray: isValidated ? undefined : '8, 7',
+      // Shadow line — bredare, mörkare backdrop
+      const shadow = L.polyline(seaPath, {
+        color: isValidated ? 'rgba(30,92,130,0.30)' : 'rgba(30,92,130,0.20)',
+        weight: isValidated ? 9 : 8,
+        lineJoin: 'round',
       }).addTo(map)
-      routeLinesRef.current = [skugga, kant, linje]
-      if (seaPath.length > 1) nalarRef.current?.flyttaPrickar(seaPath[0]!, seaPath[seaPath.length - 1]!)
+
+      // Route line — solid om validerad, streckad om preliminär
+      const line = L.polyline(seaPath, {
+        color: 'var(--teal, #1e5c82)',
+        weight: isValidated ? 4 : 3,
+        opacity: isValidated ? 0.95 : 0.7,
+        dashArray: isValidated ? undefined : '8, 6',
+        lineJoin: 'round',
+      }).addTo(map)
+
+      routeLinesRef.current = [shadow, line]
 
       // Refit to the actual route geometry (may deviate significantly from straight line)
-      // Platserna i Längs vägen ska synas på kartan, även de som ligger en bit
-      // från linjen (listan och kartan visar samma platser).
-      const lats = [...seaPath.map(p => p[0]!), ...stops.map(s => s.lat)]
-      const lngs = [...seaPath.map(p => p[1]!), ...stops.map(s => s.lng)]
+      const lats = seaPath.map(p => p[0]!)
+      const lngs = seaPath.map(p => p[1]!)
       const bounds = L.latLngBounds(
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
       )
-      // Utan animation: en animerad utzoomning visar kanten på bakgrundskartan.
-      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13, animate: false })
+      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
     }
 
     update().catch(console.error)
@@ -237,16 +295,22 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         fontSize: 11, color: 'var(--txt3)',
       }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          {/* Vit prick, som start på kartan */}
-          <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: '50%', background: '#fff', boxShadow: '0 0 0 1px rgba(20,48,63,0.35)' }} />
+          {/* Mini start-pin matchar markören på kartan */}
+          <svg viewBox="0 0 14 18" width={11} height={14} aria-hidden="true">
+            <path d="M7 0C3.13 0 0 3.13 0 7c0 4.75 7 11 7 11s7-6.25 7-11C14 3.13 10.87 0 7 0z" fill="#0e8a52" />
+            <circle cx="7" cy="7" r="2.2" fill="#fff" />
+          </svg>
           {startName}
         </span>
         <svg viewBox="0 0 20 4" style={{ width: 20, height: 4, flexShrink: 0 }} aria-hidden="true">
           <line x1="0" y1="2" x2="20" y2="2" stroke="var(--teal,#1e5c82)" strokeWidth="2" strokeDasharray={heldragenLinje ? undefined : '5,4'} />
         </svg>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          {/* Orange prick, som mål på kartan */}
-          <span aria-hidden="true" style={{ width: 10, height: 10, boxSizing: 'border-box', borderRadius: '50%', background: '#b5591a', border: '2px solid #fff', boxShadow: '0 0 0 1px rgba(20,48,63,0.2)' }} />
+          {/* Mini end-pin matchar markören på kartan */}
+          <svg viewBox="0 0 14 18" width={11} height={14} aria-hidden="true">
+            <path d="M7 0C3.13 0 0 3.13 0 7c0 4.75 7 11 7 11s7-6.25 7-11C14 3.13 10.87 0 7 0z" fill="#a14515" />
+            <circle cx="7" cy="7" r="2.2" fill="#fff" />
+          </svg>
           {endName}
         </span>
       </div>
