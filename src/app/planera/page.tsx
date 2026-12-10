@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { createServerSupabaseClient as createClient } from '@/lib/supabase-server'
-import { haversineKm, type ScoredStop } from '@/lib/planner'
+import { haversineKm, INTEREST_LABELS, type Interest, type ScoredStop } from '@/lib/planner'
+import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
 import MyRoutesList from './MyRoutesList'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import Icon from '@/components/Icon'
@@ -38,16 +39,20 @@ type PlannedRoute = {
   start_name: string
   end_name: string
   interests: string[]
-  suggested_stops: ScoredStop[]
   status: string
   created_at: string
   /** Sjövägen i km, samma tal som ruttsidan visar. null när den inte är känd. */
   langdKm: number | null
   /** Sjövägens form för minikartan på kortet, i en ruta på KARTRUTA px. null när längden är okänd. */
   karta: { d: string; start: [number, number]; slut: [number, number] } | null
+  /** Samma antal som rubriken Längs vägen på ruttsidan: öar längs linjen plus stoppen. */
+  langsVagen: number
+  /** De slags stopp som faktiskt hittades längs rutten, i den ordning man valde intressena. */
+  hittat: Interest[]
 }
 
-type RuttRad = Omit<PlannedRoute, 'langdKm'> & {
+type RuttRad = Omit<PlannedRoute, 'langdKm' | 'karta' | 'langsVagen' | 'hittat'> & {
+  suggested_stops: ScoredStop[] | null
   start_lat: number; start_lng: number; end_lat: number; end_lng: number
   cached_path: [number, number][] | null
   cached_quality: string | null
@@ -87,6 +92,33 @@ function sjovagKm(r: RuttRad): number | null {
  * (dela-klistermarken.ts). Bara formen skickas till webbläsaren, inte vägen.
  */
 const KARTRUTA = 60
+/**
+ * 2026-12-10 (Tom, "Gör 1–3"): kortet visade de intressen man valde som om de
+ * fanns längs rutten, och "N stopp" räknade bara stoppen medan ruttsidan
+ * räknar öar plus stopp. Nu räknas båda på samma sätt som ruttsidan
+ * ([id]/page.tsx): islandsAlongRoute + suggested_stops, och taggarna är bara
+ * de slags stopp som faktiskt finns bland stoppen.
+ */
+const INTRESSE_FOR_SKAL = Object.fromEntries(
+  (Object.entries(INTEREST_LABELS) as [Interest, string][]).map(([k, v]) => [v, k]),
+) as Record<string, Interest>
+
+function langsVagenFor(r: RuttRad): { langsVagen: number; hittat: Interest[] } {
+  const stopp = Array.isArray(r.suggested_stops) ? r.suggested_stops : []
+  const oar = islandsAlongRoute(r.start_lat, r.start_lng, r.end_lat, r.end_lng)
+  const funna = new Set<Interest>()
+  for (const s of stopp) {
+    const k = INTRESSE_FOR_SKAL[s.reason]
+    if (k) funna.add(k)
+  }
+  const valda = Array.isArray(r.interests) ? r.interests : []
+  const hittat = [
+    ...valda.filter((k): k is Interest => funna.has(k as Interest)),
+    ...[...funna].filter(k => !valda.includes(k)),
+  ]
+  return { langsVagen: oar.length + stopp.length, hittat: [...new Set(hittat)] }
+}
+
 function minikarta(r: RuttRad, km: number | null): PlannedRoute['karta'] {
   if (km === null || !Array.isArray(r.cached_path)) return null
   const pts = r.cached_path
@@ -116,10 +148,11 @@ export default async function PlaneraPage() {
       const km = sjovagKm(r)
       return {
         id: r.id, start_name: r.start_name, end_name: r.end_name,
-        interests: r.interests, suggested_stops: r.suggested_stops,
+        interests: r.interests,
         status: r.status, created_at: r.created_at,
         langdKm: km,
         karta: minikarta(r, km),
+        ...langsVagenFor(r),
       }
     })
   }

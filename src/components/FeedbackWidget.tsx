@@ -31,6 +31,10 @@ const TYPE_PLACEHOLDERS: Record<FeedbackType, string> = {
 // /glomt-losenord och /nytt-losenord: knappen låg över hörnet på sidans enda knapp (20 nov 2026).
 // 2026-11-26: /meddelanden har skrivfältet längst ner, där knappen annars hamnade ovanpå skicka-knappen.
 // 2026-11-28: /onboarding, knappen låg över Nästa och Kasta loss på 320 och 360 px breda telefoner (mätt).
+// 2026-12-10 (Tom, "Gör 1–3"): bara listsidan /planera, inte /planera/… .
+// Knappen låg i vila över "Färjor →" på vinterkortet (iPhone-bild från Tom),
+// och högerkanten där är full av knappar (rutternas tre prickar, Färjor, Thorkel).
+const UTAN_FLYTANDE_KNAPP_EXAKT = ['/planera']
 const UTAN_FLYTANDE_KNAPP = ['/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
 
 export default function FeedbackWidget() {
@@ -139,7 +143,7 @@ export default function FeedbackWidget() {
   return (
     <>
       {/* ── Flytande knapp ── (inte på sidor med egen fast knapprad nertill, se UTAN_FLYTANDE_KNAPP) */}
-      {!UTAN_FLYTANDE_KNAPP.some(p => pathname === p || pathname?.startsWith(p + '/')) && <button
+      {!UTAN_FLYTANDE_KNAPP_EXAKT.includes(pathname ?? '') && !UTAN_FLYTANDE_KNAPP.some(p => pathname === p || pathname?.startsWith(p + '/')) && <button
         onClick={() => setOpen(true)}
         aria-label="Skicka feedback eller tips till Svalla"
         className={dold ? 'fb-flytande fb-flytande--dold' : 'fb-flytande'}
