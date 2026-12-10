@@ -38,9 +38,21 @@ type Props = {
   seaPath: [number, number][] | null
   /** Routing-safety: avgör linjestil (solid vs streckad) */
   quality?: RouteQuality | null
+  /**
+   * Ruttsidan med kartan först (2026-12-10): extra luft i pixlar ovanför och
+   * under rutten när kartan zoomas in, så att linjen inte hamnar under
+   * knapparna överst eller under arket som täcker kartans nederkant.
+   */
+  luftTopp?: number
+  luftBotten?: number
+  /**
+   * I mobilen flyttar ett finger sidan i stället för kartan, så att man kan
+   * bläddra förbi en stor karta. Två fingrar zoomar som vanligt.
+   */
+  ettFingerBladdrar?: boolean
 }
 
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality }: Props) {
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, ettFingerBladdrar = false }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
@@ -74,7 +86,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         zoomControl: false,
         attributionControl: false,
         scrollWheelZoom: false,
-        dragging: true,
+        dragging: !(ettFingerBladdrar && L.Browser.mobile),
       })
       mapRef.current = map
 
@@ -153,7 +165,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       }
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
-      map.fitBounds(bounds, { padding: [48, 40], maxZoom: 13 })
+      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
       // ritar en rutt som redan hunnit anlända.
@@ -215,7 +227,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
       )
-      map.fitBounds(bounds, { padding: [48, 40], maxZoom: 13 })
+      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
     }
 
     update().catch(console.error)
@@ -235,13 +247,16 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   const heldragenLinje = quality === 'precomputed' || quality === 'grid'
 
   return (
-    <div style={{ marginBottom: 20 }}>
+    // Höjd, hörn, kant och förklaringsraden går att styra med CSS-variabler
+    // från sidan runt kartan (--karta-h, --karta-r, --karta-kant,
+    // --karta-mb, --karta-forklaring). Utan dem ser kartan ut som förut.
+    <div style={{ marginBottom: 'var(--karta-mb, 20px)' }}>
       <div style={{ position: 'relative' }}>
         <div
           ref={containerRef}
           style={{
-            width: '100%', height: 300, borderRadius: 18, overflow: 'hidden',
-            border: '1px solid rgba(10,123,140,0.15)',
+            width: '100%', height: 'var(--karta-h, 300px)', borderRadius: 'var(--karta-r, 18px)', overflow: 'hidden',
+            border: 'var(--karta-kant, 1px solid rgba(10,123,140,0.15))',
             background: 'var(--sea-xl, #e8f2fa)',
           }}
         />
@@ -250,7 +265,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
             role="status"
             aria-live="polite"
             style={{
-              position: 'absolute', left: '50%', bottom: 14,
+              position: 'absolute', left: '50%', bottom: 'calc(14px + var(--karta-pill-lyft, 0px))',
               transform: 'translateX(-50%)',
               display: 'inline-flex', alignItems: 'center', gap: 8,
               padding: '7px 14px', borderRadius: 999,
@@ -276,7 +291,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         )}
       </div>
       <div style={{
-        display: 'flex', alignItems: 'center', gap: 14, marginTop: 10, flexWrap: 'wrap',
+        display: 'var(--karta-forklaring, flex)', alignItems: 'center', gap: 14, marginTop: 10, flexWrap: 'wrap',
         fontSize: 11, color: 'var(--txt3)',
       }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
