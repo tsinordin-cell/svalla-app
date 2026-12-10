@@ -43,12 +43,13 @@ export default async function PlaneraPage() {
       .eq('user_id', viewerId)
       .order('created_at', { ascending: false })
       .limit(20),
-      supabase.from('users').select('vessel_type').eq('id', viewerId).maybeSingle(),
+      // Egen profil via min_profil(): båttypen går inte att läsa direkt ur users.
+      supabase.rpc('min_profil').maybeSingle<{ vessel_type: string | null }>(),
     ])
     // Vägen räknas om här på servern; webbläsaren får bara längden, formen och
     // en förenklad väg för kartbilden.
     myRoutes = ((data ?? []) as RuttRad[]).map(tillRuttKort)
-    batt = battFranProfil((profil as { vessel_type?: string | null } | null)?.vessel_type)
+    batt = battFranProfil(profil?.vessel_type)
   }
 
   return (
