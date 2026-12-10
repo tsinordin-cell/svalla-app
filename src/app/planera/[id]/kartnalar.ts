@@ -114,4 +114,15 @@ export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
 
   map.whenReady(rita)
   map.on('zoomend', rita)
+
+  // Prickarna flyttas till sjöledens ändar när den kommit, så att linjen
+  // börjar i den vita pricken och slutar i den orange (platsens punkt ligger
+  // ofta en bit upp på land).
+  return {
+    flyttaPrickar(start: [number, number], mal: [number, number]) {
+      d.startLat = start[0]; d.startLng = start[1]
+      d.endLat = mal[0]; d.endLng = mal[1]
+      rita()
+    },
+  }
 }

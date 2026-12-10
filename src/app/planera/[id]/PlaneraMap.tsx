@@ -51,6 +51,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   const initializedRef = useRef(false)
   // Refs to current route polylines so they can be replaced when seaPath updates
   const routeLinesRef = useRef<Array<{ remove: () => void }>>([])
+  const nalarRef = useRef<ReturnType<typeof ritaRuttNalar> | null>(null)
   // Kartan initieras asynkront (dynamisk import av Leaflet). Rit-effekten nedan
   // måste veta NÄR den blivit klar — annars uppstår en kapplöpning där en snabb
   // rutt anländer före kartan, effekten avbryter på mapRef.current === null och
@@ -102,10 +103,10 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       }
 
       // Start, mål och platserna längs vägen. Platserna har Utforskas nålar.
-      ritaRuttNalar(L, map, { startLat, startLng, startName, endLat, endLng, endName, stops })
+      nalarRef.current = ritaRuttNalar(L, map, { startLat, startLng, startName, endLat, endLng, endName, stops })
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
-      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13 })
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
       // ritar en rutt som redan hunnit anlända.
@@ -151,6 +152,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         dashArray: isValidated ? undefined : '8, 7',
       }).addTo(map)
       routeLinesRef.current = [skugga, kant, linje]
+      if (seaPath.length > 1) nalarRef.current?.flyttaPrickar(seaPath[0]!, seaPath[seaPath.length - 1]!)
 
       // Refit to the actual route geometry (may deviate significantly from straight line)
       // Platserna i Längs vägen ska synas på kartan, även de som ligger en bit
@@ -161,7 +163,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
       )
-      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13 })
     }
 
     update().catch(console.error)
