@@ -80,9 +80,6 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         zoomControl: false,
         attributionControl: false,
         scrollWheelZoom: false,
-        // Kvartssteg i zoom: rutten fyller kartan i stället för att hamna på
-        // närmaste hela zoomnivå (som kunde lämna halva kartan tom).
-        zoomSnap: 0.25,
         dragging: !(ettFingerBladdrar && L.Browser.mobile),
       })
       mapRef.current = map
