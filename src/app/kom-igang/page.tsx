@@ -12,6 +12,7 @@ import { startaGoogleInloggning, startaOAuthInloggning, appleInloggningPa } from
 import AppleInloggningKnapp from '@/components/AppleInloggningKnapp'
 import { VILLKOR_VERSION, VILLKOR_SOKVAG } from '@/lib/villkor'
 import { track } from '@/lib/analytics-events'
+import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { sattHarKontoKaka } from '@/lib/kontoLage'
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -223,7 +224,7 @@ function KomIgangInner() {
  options: { data: { username: derivedUsername, full_name: name.trim(), villkor_version: VILLKOR_VERSION, villkor_godkanda: new Date().toISOString() }, emailRedirectTo: bekraftelseMal(efterBekraftelse) },
  })
 
- if (error) { setErr(swErr(error.message)); setLoading(false); return }
+ if (error) { setErr(arLacktLosenord(error) ? LACKT_LOSENORD_TEXT : swErr(error.message)); setLoading(false); return }
 
  if (data.user) {
  // Webbläsaren har nu ett konto (lib/kontoLage.ts). identities tom = adressen
