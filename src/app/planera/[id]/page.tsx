@@ -17,6 +17,7 @@ import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
 import RouteDisclaimer from '@/components/RouteDisclaimer'
 import RouteFeedbackButton from '@/components/RouteFeedbackButton'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import { getViewerId } from '@/lib/authClaims'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -130,21 +131,22 @@ export default async function PlaneraIdPage({ params }: Props) {
 
  if (!route || route.status === 'draft') notFound()
 
- const { data: { session } } = await supabase.auth.getSession()
- const isLoggedIn = !!session
+ // getViewerId verifierar token (getClaims); session.user ur cookien är overifierad
+ const viewerId = await getViewerId(supabase)
+ const isLoggedIn = !!viewerId
  const hasOwner = route.har_agare
- const ownsRoute = !!session && route.ar_min
+ const ownsRoute = !!viewerId && route.ar_min
 
  // Har den som tittar gjort turen? trips.planned_route_id sätts av både GPS-
  // och manuell loggning (2026-11-16); planned_routes.trip_id bara när rutten
  // är ens egen (RLS). Utloggad: visa rutt-ägarens tur om den finns.
  let doneTripId: string | null = route.trip_id ?? null
- if (session) {
+ if (viewerId) {
  const { data: egenTur } = await supabase
  .from('trips')
  .select('id')
  .eq('planned_route_id', route.id)
- .eq('user_id', session.user.id)
+ .eq('user_id', viewerId)
  .is('deleted_at', null)
  .order('created_at', { ascending: false })
  .limit(1)

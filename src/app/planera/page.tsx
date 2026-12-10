@@ -12,6 +12,7 @@ import WeatherPillServer from '@/components/WeatherPillServer'
 import { ogSida } from '@/lib/og-standard'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
 import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
+import { getViewerId } from '@/lib/authClaims'
 
 export const metadata: Metadata = {
   title: 'Planera din skärgårdsrutt',
@@ -133,14 +134,15 @@ function minikarta(r: RuttRad, km: number | null): PlannedRoute['karta'] {
 
 export default async function PlaneraPage() {
   const supabase = await createClient()
-  const { data: { session } } = await supabase.auth.getSession()
+  // getViewerId verifierar token (getClaims); session.user ur cookien är overifierad
+  const viewerId = await getViewerId(supabase)
 
   let myRoutes: PlannedRoute[] = []
-  if (session) {
+  if (viewerId) {
     const { data } = await supabase
       .from('planned_routes')
       .select('id, start_name, end_name, interests, suggested_stops, status, created_at, start_lat, start_lng, end_lat, end_lng, cached_path, cached_quality')
-      .eq('user_id', session.user.id)
+      .eq('user_id', viewerId)
       .order('created_at', { ascending: false })
       .limit(20)
     // Vägen räknas om till km här på servern, så den inte skickas till webbläsaren.
@@ -159,7 +161,7 @@ export default async function PlaneraPage() {
 
   return (
     <PlaneraVy
-      inloggad={!!session}
+      inloggad={!!viewerId}
       myRoutes={myRoutes}
       vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} />}
     />

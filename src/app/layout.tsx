@@ -120,6 +120,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "try{var t=localStorage.getItem('svalla-theme')||'auto';var d=t==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){}",
           }}
         />
+        {/* TILLFÄLLIG DIAGNOS (tas bort innan något går live): med ?konsol=1 i
+            adressen samlas webbläsarens varningar och fel och visas i en ruta
+            längst ner på sidan, eftersom granskningens webbläsare inte visar konsolen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(location.search.indexOf('konsol=1')>-1){var L=window.__konsol=[];var f=function(k,a){try{L.push(k+': '+Array.prototype.map.call(a,function(x){try{return x instanceof Error?(x.name+': '+x.message):typeof x==='object'?JSON.stringify(x).slice(0,300):String(x)}catch(e){return String(x)}}).join(' ').slice(0,500))}catch(e){}};['warn','error'].forEach(function(k){var o=console[k];console[k]=function(){f(k,arguments);return o.apply(console,arguments)}});window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){L.push('resurs: '+(t.src||t.href))}else{L.push('fel: '+(e.message||'')+' @ '+(e.filename||'')+':'+(e.lineno||''))}},true);window.addEventListener('unhandledrejection',function(e){var r=e.reason;L.push('rejection: '+(r&&r.message?r.message:String(r)).slice(0,500))});document.addEventListener('securitypolicyviolation',function(e){L.push('csp: '+e.violatedDirective+' '+e.blockedURI)});setTimeout(function(){setInterval(function(){if(!document.body)return;var d=document.getElementById('konsol-diag');if(!d){d=document.createElement('pre');d.id='konsol-diag';d.setAttribute('role','log');d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;z-index:99999;background:#111;color:#0f0;font:11px monospace;white-space:pre-wrap;margin:0;padding:6px';document.body.appendChild(d)}d.textContent='KONSOL ('+L.length+')\\n'+L.join('\\n')},1500)},6000)}}catch(e){}",
+          }}
+        />
         {/* Preconnect to Supabase — reduces connection latency for API + image CDN */}
         <link rel="preconnect" href="https://oiklttwylndesewauytj.supabase.co" />
         <link rel="dns-prefetch" href="https://oiklttwylndesewauytj.supabase.co" />
