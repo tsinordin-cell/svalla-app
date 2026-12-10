@@ -123,15 +123,8 @@ type PlaneradRutt = {
  har_agare: boolean
 }
 
-export default async function PlaneraIdPage({ params, searchParams }: Props & {
- searchParams?: Promise<{ batt?: string }>
-}) {
+export default async function PlaneraIdPage({ params }: Props) {
  const { id } = await params
- // TILLFÄLLIGT, bara i förhandsvisning: ?batt=motor visar ruttsidan som för en
- // motorbåtsägare, så att listan och ruttsidan kan jämföras utan inloggning.
- // Tas bort innan det går live.
- const forhandsBatt = process.env.VERCEL_ENV !== 'production'
- ? battFranProfil((await searchParams)?.batt) : null
  const supabase = await createClient()
 
  // planerad_rutt lämnar inte ut ägarens id, bara ar_min och har_agare.
@@ -170,7 +163,6 @@ export default async function PlaneraIdPage({ params, searchParams }: Props & {
  if (egenTur?.id) doneTripId = egenTur.id
  startBatt = battFranProfil(profil?.vessel_type) ?? 'segel'
  }
- if (forhandsBatt) startBatt = forhandsBatt
 
  const stops: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
  const interests: string[] = Array.isArray(route.interests) ? route.interests : []
