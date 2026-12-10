@@ -19,6 +19,7 @@ import RouteFeedbackButton from '@/components/RouteFeedbackButton'
 import RouteWeatherStrip from '@/components/RouteWeatherStrip'
 import SaveRouteCTA from '@/components/SaveRouteCTA'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import { RUBRIK, DEL_AVSTAND } from './rubrik'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -262,7 +263,7 @@ export default async function PlaneraIdPage({ params }: Props) {
  {interests.map(i => (
  <span key={i} style={{
  fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 20,
- background: 'rgba(255,255,255,0.15)', color: '#fff',
+ background: 'rgba(255,255,255,0.15)', color: '#fff', textTransform: 'capitalize',
  }}>
  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, verticalAlign: 'middle' }}>
  <Icon name={INTEREST_ICON[i] ?? 'pin'} size={11} stroke={2.2} />
@@ -289,12 +290,16 @@ export default async function PlaneraIdPage({ params }: Props) {
  routeId={route.id}
  />
 
- {/* Vindprognos längs rutten. Direkt under kartan och restiderna (2026-12-10,
-     Tom valde punkt 5): vinden avgör om man åker, så den ska inte ligga under öarna. */}
+ {/* Lugnare ruttsida (2026-12-10, Tom: "rörigt", ska se premium ut inför App
+     Store). Ordningen följer beslutet: karta och restid, vind, sedan vad man gör
+     (starta, logga, markera), och sist det man kan stanna vid längs vägen.
+     Säkerhetsnoteringen ligger kvar med samma text, längst ner. */}
  {forecast && <RouteWeatherStrip forecast={forecast} />}
 
- {/* Öar längs rutten — Svallas ösidor, med spara-knapp */}
- <PlaneraIslands islands={islands} />
+ {/* Huvudhandlingen: starta eller logga turen. Låg förut sist, under stoppen. */}
+ <PlaneraCTA routeId={route.id} doneTripId={doneTripId} />
+ {/* Avslut utan GPS: markera öarna längs rutten som besökta */}
+ <PlaneraMarkVisited routeId={route.id} slugs={islands.map(i => i.slug)} names={islands.map(i => i.name)} />
 
  {/* Spara/claim CTA — främst för utloggade */}
  <Suspense fallback={null}>
@@ -306,18 +311,17 @@ export default async function PlaneraIdPage({ params }: Props) {
  />
  </Suspense>
 
- {/* Säkerhets-disclaimer + datakälla */}
- <RouteDisclaimer />
+ <div style={{ height: DEL_AVSTAND + 8 }} />
+
+ {/* Öar längs rutten — Svallas ösidor, med spara-knapp */}
+ <PlaneraIslands islands={islands} />
 
  {/* Stop list */}
  {sortedStops.length > 0 ? (
  <>
- <div style={{
- fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
- color: 'var(--sea)', marginBottom: 14,
- }}>
- {sortedStops.length} stopp längs rutten
- </div>
+ <h2 style={RUBRIK}>
+ {sortedStops.length === 1 ? '1 stopp längs rutten' : `${sortedStops.length} stopp längs rutten`}
+ </h2>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  {sortedStops.map((stop, idx) => {
  const iconName = REASON_ICON[stop.reason] ?? 'pin'
@@ -418,24 +422,27 @@ export default async function PlaneraIdPage({ params }: Props) {
  </div>
  )}
 
- {/* CTA */}
- <PlaneraCTA routeId={route.id} doneTripId={doneTripId} />
- {/* Avslut utan GPS: markera öarna längs rutten som besökta */}
- <PlaneraMarkVisited routeId={route.id} slugs={islands.map(i => i.slug)} names={islands.map(i => i.name)} />
-
  {/* Share */}
  <PlaneraShare routeId={route.id} startName={route.start_name} endName={route.end_name} />
 
- {/* Plan new route */}
- <Link href="/planera/ny" style={{
- display: 'block', marginTop: 16, textAlign: 'center',
- fontSize: 13, color: 'var(--sea)', fontWeight: 700, textDecoration: 'none',
- }}>
- + Planera en ny rutt
- </Link>
+ {/* Säkerhetsnotering, samma text som förut, nu som lugn text längst ner */}
+ <RouteDisclaimer />
 
+ {/* Sidfot: ny rutt och felrapport på en rad */}
+ <div style={{
+ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap',
+ gap: 12, marginTop: 20,
+ }}>
+ <Link href="/planera/ny" style={{
+ display: 'inline-flex', alignItems: 'center', gap: 6,
+ padding: '7px 12px', borderRadius: 18,
+ border: '1px solid rgba(10,123,140,0.25)',
+ fontSize: 12, color: 'var(--sea)', fontWeight: 700, textDecoration: 'none',
+ }}>
+ <Icon name="plus" size={13} stroke={2.4} />
+ Planera en ny rutt
+ </Link>
  {/* Felrapport-knapp — crowdsourcad förbättring av farledsdata */}
- <div style={{ display: 'flex', justifyContent: 'center', marginTop: 14 }}>
  <RouteFeedbackButton
  routeId={route.id}
  startName={route.start_name}

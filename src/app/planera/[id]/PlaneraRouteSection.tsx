@@ -14,7 +14,9 @@ import { useState, useEffect } from 'react'
 import PlaneraMap from './PlaneraMapDynamic'
 import { estimateAllProfiles } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
-import PlaneraDagsljus from './PlaneraDagsljus'
+import { useDagsljus } from './PlaneraDagsljus'
+import { RUBRIK, DEL_AVSTAND } from './rubrik'
+import type { BoatProfile } from '@/lib/routeTime'
 
 // ── Inline haversine ────────────────────────────────────────────────────────
 // Importera ALDRIG calculatePathDistanceKm från seaPathfinder här —
@@ -255,13 +257,46 @@ export default function PlaneraRouteSection({
   })()
 
   const kompaktKvalitet = qualityBanner?.tone === 'success' && !visaKvalitetText
+  const dagsljus = useDagsljus(routeKm, endLat, endLng)
+  const visaTider = (status === 'ready' && quality !== 'unavailable') || status === 'loading'
+
+  const toneFarg = (tone: 'success' | 'warning' | 'danger' | 'info') =>
+    tone === 'success' ? '#157a3e' : tone === 'danger' ? '#b3352f' : tone === 'info' ? '#1e5c82' : '#a4561e'
+
+  const ToneIkon = ({ tone }: { tone: 'success' | 'warning' | 'danger' | 'info' }) => (
+    <svg viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }} aria-hidden>
+      {tone === 'success' ? (
+        <>
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </>
+      ) : tone === 'info' ? (
+        <>
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="11" x2="12" y2="16"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </>
+      ) : (
+        <>
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </>
+      )}
+    </svg>
+  )
+
+  const BATAR: Array<{ profil: BoatProfile; label: string; value: string; sub: string }> = [
+    // UPPSKATTNING: typiska marschfarter — segelbåt 5,5 kn, planande motorbåt 18 kn, kajak 3,5 kn (2026-08)
+    { profil: 'segel', label: 'Segelbåt', value: timeEstimates.segelbat, sub: '~5,5 knop' },
+    { profil: 'motor', label: 'Motorbåt', value: timeEstimates.motorbat, sub: '~18 knop' },
+    { profil: 'kajak', label: 'Kajak',    value: timeEstimates.kajak,   sub: '~3,5 knop' },
+  ]
 
   return (
     <>
       {/* Leaflet-karta. OBS: den visar INGET skelett medan rutten beräknas —
-          kartan renderas fullt ut med markörer, bara utan ruttlinje. Det såg
-          ut som en trasig sida (rapporterat 2026-08-13). Spinnern nedan ligger
-          UNDER kartan och syns inte i samma blickfång.
+          kartan renderas fullt ut med markörer, bara utan ruttlinje.
           Routing-safety: quality skickas så solid-vs-streckad linjestil kan
           differentieras (precomputed/grid=solid, waypoint=streckad). */}
       <PlaneraMap
@@ -271,6 +306,92 @@ export default function PlaneraRouteSection({
         seaPath={seaPath}
         quality={quality}
       />
+
+      {/* Ruttens kvalitet. Lugnare ruttsida (2026-12-10): när rutten är
+          verifierad eller beräknad är det en rad text under kartan, ingen ruta.
+          Varningar och felbesked är fortfarande rutor och visas hela. */}
+      {qualityBanner && qualityBanner.tone === 'success' && (
+        <div style={{
+          display: 'flex', alignItems: 'flex-start', gap: 8,
+          margin: '-8px 0 18px', fontSize: 12.5, lineHeight: 1.45,
+          color: 'var(--txt2)',
+        }}>
+          <span style={{ color: toneFarg('success'), display: 'inline-flex' }}><ToneIkon tone="success" /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ fontWeight: 700, color: toneFarg('success') }}>{qualityBanner.label}</span>
+            {kompaktKvalitet ? (
+              <>
+                <span> · följ sjökort · </span>
+                <button
+                  type="button"
+                  onClick={() => setVisaKvalitetText(true)}
+                  style={{
+                    background: 'none', border: 'none', padding: 0,
+                    color: 'var(--sea)', fontSize: 12.5, fontWeight: 600,
+                    textDecoration: 'underline', cursor: 'pointer', fontFamily: 'inherit',
+                  }}>
+                  Läs mer
+                </button>
+              </>
+            ) : (
+              <span>. {qualityBanner.desc}</span>
+            )}
+          </div>
+        </div>
+      )}
+      {qualityBanner && qualityBanner.tone !== 'success' && (
+        <div style={{
+          display: 'flex', alignItems: 'flex-start', gap: 10,
+          background: qualityBanner.tone === 'danger'
+            ? 'rgba(198,64,64,0.08)'
+            : qualityBanner.tone === 'info'
+              ? 'rgba(30,92,130,0.08)'
+              : 'rgba(232,146,74,0.10)',
+          border: `1px solid ${
+            qualityBanner.tone === 'danger'
+              ? 'rgba(198,64,64,0.26)'
+              : qualityBanner.tone === 'info'
+                ? 'rgba(30,92,130,0.24)'
+                : 'rgba(232,146,74,0.32)'
+          }`,
+          borderRadius: 12, padding: '10px 14px',
+          marginBottom: 14, marginTop: -8,
+          fontSize: 12.5,
+          color: toneFarg(qualityBanner.tone),
+        }}>
+          <ToneIkon tone={qualityBanner.tone} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontWeight: 700, marginBottom: 2 }}>{qualityBanner.label}</div>
+            {/* Rapportformuläret som låg här är borttaget (2026-12-10, Tom valde
+                punkt 3). Det skrev till route_reports, som aldrig fått en rad, medan
+                knappen längst ner på sidan skriver till route_feedback som
+                /admin/feedback läser. */}
+            <div style={{ opacity: 0.85, lineHeight: 1.45 }}>{qualityBanner.desc}</div>
+          </div>
+        </div>
+      )}
+
+      {/* Progress-rad medan grid-A* räknar */}
+      {status === 'loading' && (
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 8,
+          margin: '-8px 0 18px',
+          fontSize: 12.5, color: 'var(--sea)',
+        }}>
+          <svg
+            viewBox="0 0 24 24"
+            style={{
+              width: 14, height: 14, flexShrink: 0,
+              animation: 'planera-spin 0.9s linear infinite',
+            }}
+            fill="none" stroke="currentColor" strokeWidth={2.5}
+          >
+            <path strokeLinecap="round" d="M12 2a10 10 0 0 1 10 10" />
+          </svg>
+          <style>{`@keyframes planera-spin{to{transform:rotate(360deg)}}`}</style>
+          Beräknar sjöled baserat på 80 000 punkter…
+        </div>
+      )}
 
       {/* Passagevarning.
           Rasteriseringen kan bara säga vatten eller land — aldrig "farbar men
@@ -282,7 +403,7 @@ export default function PlaneraRouteSection({
         <div style={{
           background: 'rgba(196,120,32,0.08)',
           border: '1px solid rgba(196,120,32,0.28)',
-          borderRadius: 12, padding: '12px 14px', marginBottom: 14,
+          borderRadius: 12, padding: '12px 14px', marginBottom: 24,
           display: 'flex', gap: 10, alignItems: 'flex-start',
         }}>
           <span aria-hidden style={{ display: 'inline-flex', flexShrink: 0, marginTop: 1 }}>
@@ -326,195 +447,79 @@ export default function PlaneraRouteSection({
         </div>
       )}
 
-      {/* Kvalitetsbanner — visar användaren om rutten är pålitlig eller ej.
-          'danger'-ton används när ingen vattenrutt kunde beräknas (safety layer). */}
-      {qualityBanner && (
-        <div style={{
-          display: 'flex', alignItems: 'flex-start', gap: 10,
-          background: qualityBanner.tone === 'success'
-            ? 'rgba(42,157,92,0.08)'
-            : qualityBanner.tone === 'danger'
-              ? 'rgba(198,64,64,0.08)'
-              : qualityBanner.tone === 'info'
-                ? 'rgba(30,92,130,0.08)'
-                : 'rgba(232,146,74,0.10)',
-          border: `1px solid ${
-            qualityBanner.tone === 'success'
-              ? 'rgba(42,157,92,0.22)'
-              : qualityBanner.tone === 'danger'
-                ? 'rgba(198,64,64,0.26)'
-                : qualityBanner.tone === 'info'
-                  ? 'rgba(30,92,130,0.24)'
-                  : 'rgba(232,146,74,0.32)'
-          }`,
-          borderRadius: 12, padding: '10px 14px',
-          marginBottom: 12, marginTop: -8,
-          fontSize: 12.5,
-          color: qualityBanner.tone === 'success'
-            ? '#157a3e'
-            : qualityBanner.tone === 'danger'
-              ? '#b3352f'
-              : qualityBanner.tone === 'info'
-                ? '#1e5c82'
-                : '#a4561e',
-        }}>
-          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }}>
-            {qualityBanner.tone === 'success' ? (
-              <>
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="9 12 11 14 15 10"/>
-              </>
-            ) : qualityBanner.tone === 'info' ? (
-              <>
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="11" x2="12" y2="16"/>
-                <line x1="12" y1="8" x2="12.01" y2="8"/>
-              </>
-            ) : (
-              <>
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-              </>
-            )}
-          </svg>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, marginBottom: kompaktKvalitet ? 0 : 2 }}>
-              {qualityBanner.label}
-              {kompaktKvalitet && (
-                <>
-                  <span style={{ fontWeight: 500, opacity: 0.85 }}> · följ sjökort · </span>
-                  <button
-                    type="button"
-                    onClick={() => setVisaKvalitetText(true)}
-                    style={{
-                      background: 'none', border: 'none', padding: 0,
-                      color: 'inherit', fontSize: 12, fontWeight: 600,
-                      textDecoration: 'underline', cursor: 'pointer', fontFamily: 'inherit',
+      {/* Restid och dagsljus i ett kort (lugnare ruttsida 2026-12-10). Förut
+          två rutor med samma tre båttyper. Döljs när ingen säker vattenrutt
+          finns: missledande att visa exakt tid på en väg vi inte har.
+          Under laddning visas fågelvägens uppskattning, nedtonad. */}
+      {visaTider && (
+        <section aria-labelledby="restid-rubrik" style={{ marginBottom: DEL_AVSTAND }}>
+          <h2 id="restid-rubrik" style={RUBRIK}>Restid</h2>
+          <div style={{
+            background: 'var(--white)', borderRadius: 16,
+            border: '1px solid rgba(10,123,140,0.1)',
+            boxShadow: '0 2px 8px rgba(0,45,60,0.05)',
+            overflow: 'hidden',
+            opacity: status === 'loading' ? 0.6 : 1,
+          }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)' }}>
+              {BATAR.map((b, i) => {
+                const senast = status === 'ready' ? dagsljus?.senast[b.profil] : undefined
+                return (
+                  <div key={b.profil} style={{
+                    padding: '14px 8px 14px', textAlign: 'center',
+                    borderRight: i < 2 ? '1px solid rgba(10,123,140,0.08)' : 'none',
+                  }}>
+                    <div style={{
+                      fontSize: 10.5, fontWeight: 700, color: 'var(--txt3)',
+                      textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6,
                     }}>
-                    Läs mer
-                  </button>
-                </>
-              )}
+                      {b.label}
+                    </div>
+                    <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--txt)', lineHeight: 1.2 }}>
+                      {b.value}
+                    </div>
+                    <div style={{ fontSize: 11, color: 'var(--txt3)', marginTop: 3 }}>
+                      {b.sub}
+                    </div>
+                    {senast && (
+                      <div style={{
+                        marginTop: 10, paddingTop: 10,
+                        borderTop: '1px solid rgba(10,123,140,0.08)',
+                      }}>
+                        <div style={{ fontSize: 10.5, color: 'var(--txt3)', marginBottom: 2 }}>
+                          Avgå senast
+                        </div>
+                        <div style={{
+                          fontSize: senast.ok ? 15 : 12, fontWeight: senast.ok ? 800 : 600,
+                          color: senast.ok ? 'var(--txt)' : '#a4561e',
+                        }}>
+                          {senast.text}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
             </div>
-            {/* Rapportformuläret som låg här är borttaget (2026-12-10, Tom valde
-                punkt 3). Det skrev till route_reports, som aldrig fått en rad, medan
-                knappen längst ner på sidan skriver till route_feedback som
-                /admin/feedback läser. Nu finns ett formulär, och det hamnar hos oss. */}
-            {!kompaktKvalitet && (
-              <div style={{ opacity: 0.85, lineHeight: 1.45 }}>{qualityBanner.desc}</div>
+            {status === 'ready' && dagsljus && (
+              <div style={{
+                display: 'flex', alignItems: 'center', gap: 8,
+                padding: '10px 14px',
+                borderTop: '1px solid rgba(10,123,140,0.08)',
+                background: 'rgba(10,123,140,0.03)',
+                fontSize: 12, color: 'var(--txt2)',
+              }}>
+                <span style={{ color: '#d97706', display: 'inline-flex', flexShrink: 0 }}>
+                  <Icon name="sun" size={15} stroke={2} />
+                </span>
+                <span>
+                  Solen går ner <strong style={{ color: 'var(--txt)' }}>{dagsljus.ner}</strong>{dagsljus.imorgon ? ' i morgon' : ''} i {endName}.
+                  {' '}Avgå senast för att vara framme i dagsljus.
+                </span>
+              </div>
             )}
           </div>
-        </div>
-      )}
-
-      {/* Progress-banner medan grid-A* räknar */}
-      {status === 'loading' && (
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: 8,
-          background: 'rgba(10,123,140,0.06)',
-          border: '1px solid rgba(10,123,140,0.12)',
-          borderRadius: 10, padding: '8px 12px',
-          marginBottom: 12, marginTop: -8,
-          fontSize: 12, color: 'var(--sea)',
-        }}>
-          {/* Spinning arc */}
-          <svg
-            viewBox="0 0 24 24"
-            style={{
-              width: 14, height: 14, flexShrink: 0,
-              animation: 'planera-spin 0.9s linear infinite',
-            }}
-            fill="none" stroke="currentColor" strokeWidth={2.5}
-          >
-            <path strokeLinecap="round" d="M12 2a10 10 0 0 1 10 10" />
-          </svg>
-          <style>{`@keyframes planera-spin{to{transform:rotate(360deg)}}`}</style>
-          Beräknar optimal sjöled baserat på 80 000 punkter…
-        </div>
-      )}
-
-      {/* Tidsestimat per båttyp — döljs när ingen säker vattenrutt finns
-          (missledande att visa exakt tid på en path vi inte har).
-          Måste guarda på status === 'ready' annars dubbel-renderas under loading. */}
-      {status === 'ready' && quality !== 'unavailable' && (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 8,
-          marginBottom: 16,
-        }}>
-          {[
-            // UPPSKATTNING: typiska marschfarter — segelbåt 5,5 kn, planande motorbåt 18 kn, kajak 3,5 kn (2026-08)
-            { label: 'Segelbåt', value: timeEstimates.segelbat, sub: '~5,5 knop' },
-            { label: 'Motorbåt', value: timeEstimates.motorbat, sub: '~18 knop' },
-            { label: 'Kajak',    value: timeEstimates.kajak,   sub: '~3,5 knop' },
-          ].map(card => (
-            <div key={card.label} style={{
-              background: 'var(--white)',
-              borderRadius: 12,
-              padding: '12px 10px',
-              border: '1px solid rgba(10,123,140,0.1)',
-              textAlign: 'center',
-            }}>
-              <div style={{
-                fontSize: 10, fontWeight: 700, color: 'var(--sea)',
-                textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4,
-              }}>
-                {card.label}
-              </div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--txt)', marginBottom: 2 }}>
-                {card.value}
-              </div>
-              <div style={{ fontSize: 10, color: 'var(--txt3)' }}>
-                {card.sub}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-      {/* Dagsljus vid målet och senaste avgång per båttyp (punkt 9, 2026-12-10).
-          Samma villkor som restiderna: ingen tid utan en säker vattenrutt. */}
-      {status === 'ready' && quality !== 'unavailable' && (
-        <PlaneraDagsljus routeKm={routeKm} endLat={endLat} endLng={endLng} endName={endName} />
-      )}
-      {/* Laddar: visa preliminärt tidsestimat baserat på haversine */}
-      {status === 'loading' && (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 8,
-          marginBottom: 16,
-        }}>
-          {[
-            // UPPSKATTNING: typiska marschfarter — segelbåt 5,5 kn, planande motorbåt 18 kn, kajak 3,5 kn (2026-08)
-            { label: 'Segelbåt', value: timeEstimates.segelbat, sub: '~5,5 knop' },
-            { label: 'Motorbåt', value: timeEstimates.motorbat, sub: '~18 knop' },
-            { label: 'Kajak',    value: timeEstimates.kajak,   sub: '~3,5 knop' },
-          ].map(card => (
-            <div key={card.label} style={{
-              background: 'var(--white)',
-              borderRadius: 12,
-              padding: '12px 10px',
-              border: '1px solid rgba(10,123,140,0.1)',
-              textAlign: 'center',
-              opacity: 0.6,
-            }}>
-              <div style={{
-                fontSize: 10, fontWeight: 700, color: 'var(--sea)',
-                textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4,
-              }}>
-                {card.label}
-              </div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--txt)', marginBottom: 2 }}>
-                {card.value}
-              </div>
-              <div style={{ fontSize: 10, color: 'var(--txt3)' }}>
-                {card.sub}
-              </div>
-            </div>
-          ))}
-        </div>
+        </section>
       )}
     </>
   )

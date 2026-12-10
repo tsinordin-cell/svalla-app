@@ -29,7 +29,7 @@ function distLabel(km: number): string {
 export default function PlaneraIslands({ islands }: { islands: IslandAlongRoute[] }) {
   if (islands.length === 0) return null
   return (
-    <section aria-labelledby="oar-langs-rutten" style={{ marginBottom: 24 }}>
+    <section aria-labelledby="oar-langs-rutten" style={{ marginBottom: 28 }}>
       <h2 id="oar-langs-rutten" style={{
         fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
         color: 'var(--sea)', margin: '0 0 6px',

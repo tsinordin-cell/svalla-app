@@ -1,28 +1,31 @@
 'use client'
 
 /**
- * PlaneraDagsljus — när solen går ner vid målet och senaste avgång per båttyp
- * för att vara framme i dagsljus. Lagt till 2026-12-10 (Tom valde punkt 9):
- * i december är det mörkt vid tre, och det avgör en tur mer än vinden ibland.
+ * Dagsljus vid målet: när solen går ner och senaste avgång per båttyp för att
+ * vara framme i dagsljus. Lagt till 2026-12-10 (Tom valde punkt 9).
  *
- * Restiden är samma uppskattning som korten ovanför (routeTime.ts, med 15 %
+ * Sedan 2026-12-10 (lugnare ruttsida) är det ingen egen ruta längre. Siffrorna
+ * räknas här och visas i samma kort som restiderna, så de tre båttyperna står
+ * en gång på sidan i stället för två.
+ *
+ * Restiden är samma uppskattning som restidskortet (routeTime.ts, med 15 %
  * marginal). Soltiderna är uträknade (solTider.ts), inte hämtade.
  */
 
 import { useEffect, useState } from 'react'
-import Icon from '@/components/Icon'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import { solTider, svensktDatum, klockslag } from '@/lib/solTider'
 
-const BATAR: Array<{ profil: BoatProfile; namn: string }> = [
-  { profil: 'segel', namn: 'Segelbåt' },
-  { profil: 'motor', namn: 'Motorbåt' },
-  { profil: 'kajak', namn: 'Kajak' },
-]
+export type Dagsljus = {
+  /** Solnedgång vid målet, "HH:MM" i svensk tid */
+  ner: string
+  /** true när dagens sol redan gått ner och tiderna gäller i morgon */
+  imorgon: boolean
+  /** Senaste avgång per båttyp, "HH:MM" eller en kort text när det inte går */
+  senast: Record<BoatProfile, { text: string; ok: boolean }>
+}
 
-export default function PlaneraDagsljus({ routeKm, endLat, endLng, endName }: {
-  routeKm: number; endLat: number; endLng: number; endName: string
-}) {
+export function useDagsljus(routeKm: number, endLat: number, endLng: number): Dagsljus | null {
   // Klockan sätts först i webbläsaren, så server och klient aldrig visar olika tider.
   const [nu, setNu] = useState<Date | null>(null)
   useEffect(() => { setNu(new Date()) }, [])
@@ -39,55 +42,18 @@ export default function PlaneraDagsljus({ routeKm, endLat, endLng, endName }: {
   if (!sol) return null
   const { upp, ner } = sol
 
-  const rader = BATAR.map(({ profil, namn }) => {
+  const profiler: BoatProfile[] = ['segel', 'motor', 'kajak']
+  const senast = {} as Dagsljus['senast']
+  for (const profil of profiler) {
     const t = estimateTravelTime(routeKm, profil)
-    const senast = new Date(ner.getTime() - (t.hours * 60 + t.minutes) * 60000)
-    const varde = senast < upp
+    const tid = new Date(ner.getTime() - (t.hours * 60 + t.minutes) * 60000)
+    const text = tid < upp
       ? 'inte i dagsljus'
-      : !imorgon && senast < nu
+      : !imorgon && tid < nu
         ? 'hinns inte idag'
-        : klockslag(senast)
-    return { namn, varde, ok: varde.includes(':') }
-  })
+        : klockslag(tid)
+    senast[profil] = { text, ok: text.includes(':') }
+  }
 
-  return (
-    <section
-      aria-label="Dagsljus vid målet"
-      style={{
-        background: 'var(--white)', borderRadius: 12,
-        border: '1px solid rgba(10,123,140,0.1)',
-        padding: '12px 14px', marginTop: -6, marginBottom: 16,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--txt)' }}>
-        <span style={{ color: '#d97706', display: 'inline-flex', flexShrink: 0 }}>
-          <Icon name="sun" size={16} stroke={2} />
-        </span>
-        <span>
-          Solen går ner <strong>{klockslag(ner)}</strong> {imorgon ? 'i morgon ' : ''}i {endName}.
-        </span>
-      </div>
-      <div style={{ fontSize: 11, color: 'var(--txt3)', margin: '8px 0 6px' }}>
-        Avgå senast för att vara framme i dagsljus{imorgon ? ' i morgon' : ''}:
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-        {rader.map(r => (
-          <div key={r.namn} style={{ textAlign: 'center' }}>
-            <div style={{
-              fontSize: 10, fontWeight: 700, color: 'var(--sea)',
-              textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 2,
-            }}>
-              {r.namn}
-            </div>
-            <div style={{
-              fontSize: r.ok ? 15 : 12, fontWeight: r.ok ? 800 : 600,
-              color: r.ok ? 'var(--txt)' : '#a4561e',
-            }}>
-              {r.varde}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
+  return { ner: klockslag(ner), imorgon, senast }
 }

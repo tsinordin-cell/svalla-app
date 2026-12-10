@@ -25,7 +25,7 @@ export default function PlaneraCTA({ routeId, doneTripId }: { routeId: string; d
   if (doneTripId) {
     return (
       <div style={{
-        marginTop: 20, background: 'rgba(42,157,92,0.1)', borderRadius: 16,
+        marginTop: 0, background: 'rgba(42,157,92,0.1)', borderRadius: 16,
         padding: '14px 16px', border: '1px solid rgba(42,157,92,0.2)',
         display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
       }}>
@@ -50,7 +50,7 @@ export default function PlaneraCTA({ routeId, doneTripId }: { routeId: string; d
   }
 
   return (
-    <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div style={{ marginTop: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
       <button
         onClick={() => ga('gps')}
         disabled={loading !== null}

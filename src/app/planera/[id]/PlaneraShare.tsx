@@ -37,7 +37,7 @@ export default function PlaneraShare({ routeId, startName, endName }: Props) {
 
  return (
  <div style={{
- marginTop: 20, background: 'var(--white)', borderRadius: 16, padding: '16px',
+ marginTop: 28, background: 'var(--white)', borderRadius: 16, padding: '16px',
  border: '1px solid rgba(10,123,140,0.08)',
  }}>
  {/* Rubriken "Dela rutten" stod ovanför en knapp med samma text och hade brev-ikon

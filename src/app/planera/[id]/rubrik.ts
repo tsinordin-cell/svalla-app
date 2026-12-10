@@ -1,0 +1,14 @@
+import type { CSSProperties } from 'react'
+
+/**
+ * En rubrikstil för alla delar av ruttsidan (lugnare ruttsida 2026-12-10).
+ * Samma stil som "Öar längs rutten" hade sedan tidigare, nu även för restid,
+ * vind och stopp, så sidan läses som en helhet.
+ */
+export const RUBRIK: CSSProperties = {
+  fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+  color: 'var(--sea)', margin: '0 0 10px',
+}
+
+/** Avstånd mellan sidans delar */
+export const DEL_AVSTAND = 28
