@@ -289,10 +289,10 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
           )
         })}
       </div>
-      {/* OpenFreeMap och OpenStreetMap ska anges där deras karta visas. */}
+      {/* OpenStreetMap ska anges där deras kartdata visas (kartbilderna byggs av OSM-rutor). */}
       {routes.some(r => r.karta) && (
         <div style={{ fontSize: 10, color: 'var(--txt3)', marginTop: 8, textAlign: 'right' }}>
-          Kartbilder © OpenStreetMap · OpenFreeMap
+          Kartbilder © OpenStreetMap
         </div>
       )}
     </section>

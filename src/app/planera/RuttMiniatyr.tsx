@@ -1,40 +1,44 @@
 'use client'
 
 /**
- * Riktig kartbild av rutten på ruttkortet (2026-12-10, Tom: "Bygg förhandsvisning", punkt 1).
+ * Kartbild av rutten på ruttkortet (2026-12-10, Tom: "Bygg förhandsvisning", punkt 1).
  *
- * Samma kartstil som ruttsidan (OpenFreeMap med Svallas stil, ljus eller mörk
- * efter temat) och samma färger på linjen och prickarna. En enda dold
- * MapLibre-karta ritar korten ett i taget, och bilden sparas i webbläsaren,
- * så att nästa besök visar den direkt utan att hämta kartan igen.
+ * Ren bild: bara vatten och land, i samma färger som Svallas kartstil
+ * (public/kartstil/svalla.json: vatten #aad3df, land #f4efe6; mörk variant i
+ * svalla-mork.json). Inga vägar, ingen text. Rutten och prickarna är samma som
+ * på ruttsidan: blå linje med vit kant, vit start och orange mål.
  *
- * Utan WebGL ritas OpenStreetMaps rutor i stället, som ruttsidans egen reserv.
- * Tills bilden är klar, och om kartan inte går att hämta, syns den ritade
- * formen (reserv) som förut.
+ * Bakgrunden byggs av OpenStreetMaps rutor (samma som ruttsidans reserv, redan
+ * tillåtna i CSP): varje pixel blir antingen vatten eller land, och kanterna
+ * mjukas till. Det kräver ingen WebGL, så alla ser samma bild. Bilden sparas i
+ * webbläsaren och visas direkt nästa gång. Tills den är klar, och om rutorna
+ * inte går att hämta, syns den ritade formen (reserv) som förut.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Map as MLMap } from 'maplibre-gl'
-import { webglFinns } from '@/lib/kartskydd'
-import { hamtaMaplibre, aktuellKartstil } from '@/app/upptack/maplibre'
 import { CARTO_TILE_LIGHT } from '@/lib/map-tiles'
 
 const STORLEK = 60
-const VERSION = 'v1'
+const VERSION = 'v2'
 const MAX_VANTAN_MS = 9000
+const RUTA = 256
+const MAX_ZOOM = 13
 
 type Punkt = [number, number] // [lat, lng]
-type Jobb = { id: string; punkter: Punkt[]; stil: string; raster: boolean; klar: (url: string | null) => void }
+type Tema = 'ljus' | 'mork'
+type Jobb = { punkter: Punkt[]; tema: Tema; klar: (url: string | null) => void }
+
+/** Samma färger som kartstilen (vatten, land). */
+const FARGER: Record<Tema, { vatten: [number, number, number]; land: [number, number, number] }> = {
+  ljus: { vatten: [0xaa, 0xd3, 0xdf], land: [0xf4, 0xef, 0xe6] },
+  mork: { vatten: [0x0c, 0x1f, 0x2c], land: [0x2a, 0x33, 0x3b] },
+}
 
 const ko: Jobb[] = []
 let arbetar = false
-let karta: MLMap | null = null
-let kartansStil = ''
-let stangTimer: ReturnType<typeof setTimeout> | null = null
-let harWebgl: boolean | null = null
 
-function webgl(): boolean {
-  if (harWebgl === null) harWebgl = webglFinns()
-  return harWebgl
+function aktuelltTema(): Tema {
+  if (typeof document === 'undefined') return 'ljus'
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'mork' : 'ljus'
 }
 
 function forhoje(): number {
@@ -42,8 +46,8 @@ function forhoje(): number {
   return Math.min(Math.max(window.devicePixelRatio || 1, 2), 3)
 }
 
-function nyckel(id: string, stil: string, n: number): string {
-  return `svalla:ruttbild:${VERSION}:${stil === 'osm' ? 'osm' : stil.includes('mork') ? 'mork' : 'ljus'}:${id}:${n}`
+function nyckel(id: string, tema: Tema, n: number): string {
+  return `svalla:ruttbild:${VERSION}:${tema}:${id}:${n}`
 }
 
 function lasSparad(k: string): string | null {
@@ -52,43 +56,6 @@ function lasSparad(k: string): string | null {
 
 function spara(k: string, url: string): void {
   try { window.localStorage.setItem(k, url) } catch { /* fullt eller avstängt: bilden ritas igen nästa gång */ }
-}
-
-function vantaPaIdle(m: MLMap): Promise<boolean> {
-  return new Promise(res => {
-    let klar = false
-    const t = setTimeout(() => { if (!klar) { klar = true; res(false) } }, MAX_VANTAN_MS)
-    m.once('idle', () => { if (!klar) { klar = true; clearTimeout(t); res(true) } })
-    m.triggerRepaint()
-  })
-}
-
-async function hamtaKarta(stil: string): Promise<MLMap> {
-  if (karta && kartansStil === stil) return karta
-  if (karta) { try { karta.remove() } catch { /* redan borta */ } karta = null }
-  const maplibregl = await hamtaMaplibre()
-  const el = document.createElement('div')
-  el.setAttribute('aria-hidden', 'true')
-  el.style.cssText = `position:fixed;left:-10000px;top:0;width:${STORLEK}px;height:${STORLEK}px;pointer-events:none;overflow:hidden`
-  document.body.appendChild(el)
-  const m = new maplibregl.Map({
-    container: el,
-    style: stil,
-    interactive: false,
-    attributionControl: false,
-    pixelRatio: forhoje(),
-    fadeDuration: 0,
-    canvasContextAttributes: { preserveDrawingBuffer: true },
-  })
-  m.once('remove', () => el.remove())
-  await new Promise<void>((res, rej) => {
-    const t = setTimeout(() => rej(new Error('kartstilen laddades inte')), MAX_VANTAN_MS)
-    m.once('load', () => { clearTimeout(t); res() })
-    m.once('error', (e) => { clearTimeout(t); rej(e?.error ?? new Error('kartfel')) })
-  })
-  karta = m
-  kartansStil = stil
-  return m
 }
 
 /** Linjen och prickarna, samma lager som ruttsidan (PlaneraMap.tsx). */
@@ -123,43 +90,10 @@ function ritaRutt(ctx: CanvasRenderingContext2D, xy: ReadonlyArray<readonly [num
   prick(ex, ey, 3.6, '#b5591a', '#ffffff', 1.4)
 }
 
-/** Kartbilden med rutten ovanpå, som JPEG. null om något gick fel. */
-async function rita(jobb: Jobb): Promise<string | null> {
-  const m = await hamtaKarta(jobb.stil)
-  const lats = jobb.punkter.map(p => p[0])
-  const lngs = jobb.punkter.map(p => p[1])
-  m.fitBounds(
-    [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
-    { padding: 9, animate: false, maxZoom: 12 },
-  )
-  const fardig = await vantaPaIdle(m)
-  if (!fardig) return null
-
-  const r = forhoje()
-  const duk = document.createElement('canvas')
-  duk.width = STORLEK * r
-  duk.height = STORLEK * r
-  const ctx = duk.getContext('2d')
-  if (!ctx) return null
-  ctx.drawImage(m.getCanvas(), 0, 0, duk.width, duk.height)
-
-  const xy = jobb.punkter.map(([lat, lng]) => {
-    const p = m.project([lng, lat])
-    return [p.x * r, p.y * r] as const
-  })
-  ritaRutt(ctx, xy, r)
-  try { return duk.toDataURL('image/jpeg', 0.86) } catch { return null }
-}
-
-/**
- * Utan WebGL: samma reserv som ruttsidan (lib/baskarta.ts), OpenStreetMaps
- * rutor, ritade på en vanlig duk med rutten ovanpå.
- */
-const RUTA = 256
-function tillVarld(lat: number, lng: number, z: number): [number, number] {
-  const n = RUTA * 2 ** z
+/** Webbmercator i pixlar vid zoom 0 (256 px världen). */
+function tillVarld(lat: number, lng: number): [number, number] {
   const s = Math.sin((lat * Math.PI) / 180)
-  return [((lng + 180) / 360) * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]
+  return [((lng + 180) / 360) * RUTA, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * RUTA]
 }
 
 function laddaRuta(url: string): Promise<HTMLImageElement | null> {
@@ -173,63 +107,113 @@ function laddaRuta(url: string): Promise<HTMLImageElement | null> {
   })
 }
 
-async function ritaRaster(jobb: Jobb): Promise<string | null> {
-  const r = forhoje()
-  const sida = STORLEK * r
-  const luft = 9 * r
-  // Största hela zoomnivå där rutten ryms innanför luften, högst 13 (som maxZoom 12 i MapLibre).
-  let z = 13
-  for (; z > 2; z--) {
-    const p = jobb.punkter.map(([lat, lng]) => tillVarld(lat, lng, z))
-    const b = Math.max(...p.map(q => q[0])) - Math.min(...p.map(q => q[0]))
-    const h = Math.max(...p.map(q => q[1])) - Math.min(...p.map(q => q[1]))
-    if (b <= sida - 2 * luft && h <= sida - 2 * luft) break
+/**
+ * Gör om kartrutornas pixlar till bara vatten och land. OpenStreetMaps vatten
+ * (och dess blå text och färjelinjer) är tydligt blått; allt annat (land, vägar,
+ * text, skog) blir land. Andelen vatten jämnas ut över 3×3 pixlar, så att kusten
+ * blir mjuk och lösa prickar av text försvinner.
+ */
+function tvaFarger(ctx: CanvasRenderingContext2D, sida: number, tema: Tema): void {
+  const bild = ctx.getImageData(0, 0, sida, sida)
+  const d = bild.data
+  const n = sida * sida
+  const vatten = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const r = d[i * 4]!, g = d[i * 4 + 1]!, b = d[i * 4 + 2]!
+    // Vatten: blått mer än rött och inte grönare än blått (då är det en
+    // idrottsplan), och ljust nog. Mjuk övergång vid kanten.
+    const bla = (b - r - 18) / 24
+    const ejGron = (b - g + 8) / 10
+    const v = Math.min(bla, ejGron)
+    vatten[i] = b < 120 ? 0 : v <= 0 ? 0 : v >= 1 ? 1 : v
   }
-  const v = jobb.punkter.map(([lat, lng]) => tillVarld(lat, lng, z))
-  const mx = (Math.max(...v.map(q => q[0])) + Math.min(...v.map(q => q[0]))) / 2
-  const my = (Math.max(...v.map(q => q[1])) + Math.min(...v.map(q => q[1]))) / 2
-  const x0 = mx - sida / 2
-  const y0 = my - sida / 2
+  const { vatten: V, land: L } = FARGER[tema]
+  for (let y = 0; y < sida; y++) {
+    for (let x = 0; x < sida; x++) {
+      let sum = 0, antal = 0
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy
+        if (yy < 0 || yy >= sida) continue
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx
+          if (xx < 0 || xx >= sida) continue
+          sum += vatten[yy * sida + xx]!
+          antal++
+        }
+      }
+      const a = sum / antal
+      const i = (y * sida + x) * 4
+      d[i] = L[0] + (V[0] - L[0]) * a
+      d[i + 1] = L[1] + (V[1] - L[1]) * a
+      d[i + 2] = L[2] + (V[2] - L[2]) * a
+      d[i + 3] = 255
+    }
+  }
+  ctx.putImageData(bild, 0, 0)
+}
+
+/** Kartbilden med rutten ovanpå, som JPEG. null om något gick fel. */
+async function rita(jobb: Jobb): Promise<string | null> {
+  const r = forhoje()
+  const sida = Math.round(STORLEK * r)
+  const luft = 9 * r
+
+  // Rutten ska fylla bilden: räkna fram exakt zoom, hämta rutor på närmaste
+  // högre hela nivå och skala ner dem.
+  const v0 = jobb.punkter.map(([lat, lng]) => tillVarld(lat, lng))
+  const minX = Math.min(...v0.map(q => q[0])), maxX = Math.max(...v0.map(q => q[0]))
+  const minY = Math.min(...v0.map(q => q[1])), maxY = Math.max(...v0.map(q => q[1]))
+  const plats = sida - 2 * luft
+  const skala0 = Math.min(plats / Math.max(maxX - minX, 1e-9), plats / Math.max(maxY - minY, 1e-9))
+  const zf = Math.min(Math.log2(skala0), MAX_ZOOM)
+  const z = Math.min(Math.max(Math.ceil(zf), 2), MAX_ZOOM)
+  const k = 2 ** (zf - z) // ≤ 1: hur mycket rutorna skalas ner
+  const skalaZ = 2 ** z
+
+  const mx = ((minX + maxX) / 2) * skalaZ
+  const my = ((minY + maxY) / 2) * skalaZ
+  const fonster = sida / k // synligt område i rutpixlar på nivå z
+  const x0 = mx - fonster / 2
+  const y0 = my - fonster / 2
 
   const duk = document.createElement('canvas')
   duk.width = sida
   duk.height = sida
-  const ctx = duk.getContext('2d')
+  const ctx = duk.getContext('2d', { willReadFrequently: true })
   if (!ctx) return null
-  ctx.fillStyle = '#aad3df'
-  ctx.fillRect(0, 0, sida, sida)
+  ctx.imageSmoothingQuality = 'high'
 
   const rutor: Promise<boolean>[] = []
   const max = 2 ** z
-  for (let tx = Math.floor(x0 / RUTA); tx <= Math.floor((x0 + sida) / RUTA); tx++) {
-    for (let ty = Math.floor(y0 / RUTA); ty <= Math.floor((y0 + sida) / RUTA); ty++) {
+  for (let tx = Math.floor(x0 / RUTA); tx <= Math.floor((x0 + fonster) / RUTA); tx++) {
+    for (let ty = Math.floor(y0 / RUTA); ty <= Math.floor((y0 + fonster) / RUTA); ty++) {
       if (ty < 0 || ty >= max) continue
       const url = CARTO_TILE_LIGHT.replace('{z}', String(z)).replace('{x}', String(((tx % max) + max) % max)).replace('{y}', String(ty))
-      rutor.push(laddaRuta(url).then(img => { if (img) ctx.drawImage(img, tx * RUTA - x0, ty * RUTA - y0); return !!img }))
+      rutor.push(laddaRuta(url).then(img => {
+        if (img) ctx.drawImage(img, (tx * RUTA - x0) * k, (ty * RUTA - y0) * k, RUTA * k + 0.5, RUTA * k + 0.5)
+        return !!img
+      }))
     }
   }
-  // Kom ingen ruta fram blir det ingen bild; den ritade formen står kvar.
-  if (!(await Promise.all(rutor)).some(Boolean)) return null
+  // Alla rutor behövs, annars blir bilden fläckig; den ritade formen står kvar.
+  if (!(await Promise.all(rutor)).every(Boolean)) return null
 
-  ritaRutt(ctx, v.map(([x, y]) => [x - x0, y - y0] as const), r)
-  try { return duk.toDataURL('image/jpeg', 0.86) } catch { return null }
+  try { tvaFarger(ctx, sida, jobb.tema) } catch { return null }
+
+  ritaRutt(ctx, v0.map(([x, y]) => [(x * skalaZ - x0) * k, (y * skalaZ - y0) * k] as const), r)
+  try { return duk.toDataURL('image/jpeg', 0.88) } catch { return null }
 }
 
 async function korKo(): Promise<void> {
   if (arbetar) return
   arbetar = true
-  if (stangTimer) { clearTimeout(stangTimer); stangTimer = null }
   while (ko.length > 0) {
     const jobb = ko.shift()!
     let url: string | null = null
-    try { url = await (jobb.raster ? ritaRaster(jobb) : rita(jobb)) } catch { url = null }
+    try { url = await rita(jobb) } catch { url = null }
     jobb.klar(url)
   }
   arbetar = false
-  // Kartan behövs inte när alla kort är ritade. Släpp WebGL efter en stund.
-  stangTimer = setTimeout(() => {
-    if (ko.length === 0 && karta) { try { karta.remove() } catch { /* borta */ } karta = null; kartansStil = '' }
-  }, 4000)
 }
 
 export default function RuttMiniatyr({ id, punkter, reserv }: {
@@ -242,9 +226,8 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
 
   useEffect(() => {
     if (punkter.length < 2) return
-    const raster = !webgl()
-    const stil = raster ? 'osm' : aktuellKartstil()
-    const k = nyckel(id, stil, punkter.length)
+    const tema = aktuelltTema()
+    const k = nyckel(id, tema, punkter.length)
     const sparad = lasSparad(k)
     if (sparad) { setUrl(sparad); return }
     if (!ref.current) return
@@ -254,7 +237,7 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
       if (!poster.some(p => p.isIntersecting)) return
       io.disconnect()
       ko.push({
-        id, punkter, stil, raster,
+        punkter, tema,
         klar: (u) => {
           if (!u) return
           spara(k, u)
