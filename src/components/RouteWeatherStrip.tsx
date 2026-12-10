@@ -1,3 +1,4 @@
+import { RUBRIK } from '@/app/planera/[id]/rubrik'
 import { decimal } from '@/lib/gps'
 import Icon from '@/components/Icon'
 import type { RouteForecast } from '@/lib/routeForecast'
@@ -50,10 +51,7 @@ export default function RouteWeatherStrip({ forecast }: { forecast: RouteForecas
     {/* Lugnare ruttsida (2026-12-10): rubrik ovanför kortet som för restid,
         öar och stopp, och vitt kort. Vindstyrkans färg sitter kvar i ikonen,
         ordet och pilarna, men inte som färgad bakgrund. */}
-    <h2 id="vind-rubrik" style={{
-      fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
-      color: 'var(--sea)', margin: '0 0 10px',
-    }}>
+    <h2 id="vind-rubrik" style={RUBRIK}>
       Vind längs rutten
     </h2>
     <div

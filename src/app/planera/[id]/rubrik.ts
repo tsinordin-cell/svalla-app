@@ -6,6 +6,10 @@ import type { CSSProperties } from 'react'
  * vind och stopp, så sidan läses som en helhet.
  */
 export const RUBRIK: CSSProperties = {
+  // Samma rakt skurna typsnitt som "Planerad rutt" i sidhuvudet. Rubrikerna
+  // får annars Playfair globalt, som blir svårläst i 12 px versaler.
+  fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, Helvetica, Arial, sans-serif",
+  fontVariantNumeric: 'lining-nums',
   fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
   color: 'var(--sea)', margin: '0 0 10px',
 }

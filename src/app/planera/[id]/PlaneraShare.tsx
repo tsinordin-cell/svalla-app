@@ -71,8 +71,8 @@ export default function PlaneraShare({ routeId, startName, endName }: Props) {
  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
  <div style={{
  flex: 1, fontSize: 12, color: 'var(--txt3)', background: 'var(--bg)',
- padding: '10px 12px', borderRadius: 10, fontFamily: 'monospace',
- wordBreak: 'break-all', minWidth: 0,
+ padding: '10px 12px', borderRadius: 10,
+ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0,
  }}>
  svalla.se/planera/{routeId}
  </div>

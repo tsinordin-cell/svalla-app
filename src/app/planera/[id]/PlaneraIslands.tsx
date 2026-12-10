@@ -1,3 +1,4 @@
+import { RUBRIK } from './rubrik'
 import Link from 'next/link'
 import Icon, { type IconName } from '@/components/Icon'
 import SaveIslandButton from '@/components/SaveIslandButton'
@@ -30,10 +31,7 @@ export default function PlaneraIslands({ islands }: { islands: IslandAlongRoute[
   if (islands.length === 0) return null
   return (
     <section aria-labelledby="oar-langs-rutten" style={{ marginBottom: 28 }}>
-      <h2 id="oar-langs-rutten" style={{
-        fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
-        color: 'var(--sea)', margin: '0 0 6px',
-      }}>
+      <h2 id="oar-langs-rutten" style={{ ...RUBRIK, margin: '0 0 6px' }}>
         {islands.length === 1 ? '1 ö längs rutten' : `${islands.length} öar längs rutten`}
       </h2>
       <p style={{ fontSize: 13, color: 'var(--txt3)', margin: '0 0 14px', lineHeight: 1.5 }}>
