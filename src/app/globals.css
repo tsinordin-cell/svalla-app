@@ -1188,19 +1188,10 @@ img {
     height: 21px;
     pointer-events: none;
   }
-  /* En signal för aktiv flik (vågen) i stället för tre (streck, platta, fet text). */
+  /* Aktiv flik visas med färg och fet text. Vågen (.nav-vag) satt ovanför menyns kant
+     och syntes som en lös blå båge över innehållet, så den är dold (regeln ovan). */
   .nav-tab-ikon { background: transparent !important; }
   .nav-active-bar { display: none !important; }
-  .nav-vag {
-    display: block;
-    position: absolute;
-    top: -7px;
-    left: 50%;
-    margin-left: -15px;
-    width: 30px;
-    height: 11px;
-    pointer-events: none;
-  }
   .nav-etikett-mobil { display: inline; }
   .nav-etikett-dator { display: none; }
   /* Pricken sa bara att man är inloggad hos sig själv. */
@@ -1220,12 +1211,6 @@ img {
     box-sizing: content-box;
     pointer-events: none;
   }
-}
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .nav-vag { animation: navVag 0.18s ease-out; }
-}
-@keyframes navVag {
-  from { opacity: 0; transform: scaleX(0.4); }
 }
 @media (min-width: 1024px) {
   /* Sidomenyn har sin egen Logga tur-knapp; platsen för cirkeln ska inte ta höjd där. */
