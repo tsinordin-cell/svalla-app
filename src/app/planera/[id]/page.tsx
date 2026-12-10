@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { PinStil } from './PlaneraMap'
 import { Suspense } from 'react'
 import Icon from '@/components/Icon'
 import { notFound } from 'next/navigation'
@@ -16,7 +17,7 @@ import RouteDisclaimer from '@/components/RouteDisclaimer'
 import RouteFeedbackButton from '@/components/RouteFeedbackButton'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
-type Props = { params: Promise<{ id: string }> }
+type Props = { params: Promise<{ id: string }>; searchParams?: Promise<{ nalar?: string }> }
 
 // ── Display helpers ────────────────────────────────────────────────────────
 
@@ -120,8 +121,12 @@ type PlaneradRutt = {
  har_agare: boolean
 }
 
-export default async function PlaneraIdPage({ params }: Props) {
+export default async function PlaneraIdPage({ params, searchParams }: Props) {
  const { id } = await params
+ // Förhandsvisning av nya kartnålar (2026-12-10): ?nalar=a|b|c, bara utanför
+ // produktion. På svalla.se gäller alltid dagens nålar.
+ const nalarParam = (await searchParams)?.nalar
+ const pinStil: PinStil = process.env.VERCEL_ENV !== 'production' && (nalarParam === 'a' || nalarParam === 'b' || nalarParam === 'c') ? nalarParam : 'nu'
  const supabase = await createClient()
 
  // planerad_rutt lämnar inte ut ägarens id, bara ar_min och har_agare.
@@ -250,6 +255,7 @@ export default async function PlaneraIdPage({ params }: Props) {
      endLng={route.end_lng}
      endName={route.end_name}
      stops={mapStops}
+     pinStil={pinStil}
      haversineDistKm={haversineDistKm}
      routeId={route.id}
      vind={vind ? <VindRad vind={vind} /> : undefined}

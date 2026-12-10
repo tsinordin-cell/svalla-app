@@ -21,6 +21,7 @@
 import { useState, useEffect, type CSSProperties, type ReactNode } from 'react'
 import Link from 'next/link'
 import PlaneraMap from './PlaneraMapDynamic'
+import type { PinStil } from './PlaneraMap'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
@@ -65,6 +66,8 @@ type Props = {
   endLng: number
   endName: string
   stops: Stop[]
+  /** Kartnålarnas utseende, se PlaneraMap. 'nu' = dagens. */
+  pinStil?: PinStil
   /** Haversine (rät linje) distans — används som initial uppskattning */
   haversineDistKm: number
   /** Rutt-id för felrapportering */
@@ -98,6 +101,7 @@ export default function PlaneraRouteSection({
   startLat, startLng, startName,
   endLat, endLng, endName,
   stops,
+  pinStil = 'nu',
   haversineDistKm,
   routeId,
   vind,
@@ -334,6 +338,7 @@ export default function PlaneraRouteSection({
               luftTopp={44}
               luftBotten={28}
               ettFingerBladdrar
+              pinStil={pinStil}
             />
           </div>
           {/* Tillbaka-knappen ligger som en glasknapp ovanpå kartan. */}
@@ -582,7 +587,7 @@ const RV_CSS = `
 @keyframes planera-spin{to{transform:rotate(360deg)}}
 .rv{background:var(--bg);min-height:100dvh;font-family:${SANS}}
 .rv-grid{display:block}
-.rv-karta{position:relative;--karta-h:min(62vh,560px);--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:30px}
+.rv-karta{position:sticky;top:0;z-index:0;--karta-h:min(62vh,560px);--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:30px}
 @supports (height:100svh){.rv-karta{--karta-h:clamp(220px,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 454px),560px)}}
 .rv-kartyta{position:relative;z-index:0}
 .rv-karta .leaflet-control-zoom{display:none}
