@@ -58,6 +58,7 @@ export default function PlaneraIslands({ islands }: { islands: IslandAlongRoute[
                   background: 'var(--sea-knapp)', color: '#fff',
                   fontSize: 9, fontWeight: 800,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  border: '1.5px solid var(--white)',
                 }}>{idx + 1}</span>
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>

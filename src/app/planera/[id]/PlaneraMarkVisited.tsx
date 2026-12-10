@@ -6,6 +6,7 @@ import { analytics } from '@/lib/analytics'
 import { setPendingAction, takePendingAction } from '@/lib/pendingAction'
 import Icon from '@/components/Icon'
 import { GAMLA_SLUGS, slugVarianter } from '@/lib/gamlaSlugs'
+import { SEKUNDAR } from './PlaneraCTA'
 
 /**
  * "Markera öarna som besökta" (2026-09-28, ruttplanerarens nästa steg).
@@ -73,7 +74,7 @@ export default function PlaneraMarkVisited({ routeId, slugs, names }: { routeId:
   if (state === 'done') {
     return (
       <div style={{
-        marginTop: 10, borderRadius: 14, padding: '12px 14px',
+        width: '100%', borderRadius: 14, padding: '12px 14px',
         background: 'rgba(42,157,92,0.10)', border: '1px solid rgba(42,157,92,0.2)',
         display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, fontWeight: 600, color: '#2a9d5c',
       }}>
@@ -88,15 +89,9 @@ export default function PlaneraMarkVisited({ routeId, slugs, names }: { routeId:
       type="button"
       onClick={handleClick}
       disabled={state === 'saving'}
-      style={{
-        width: '100%', marginTop: 10, padding: '13px 15px', borderRadius: 14,
-        background: 'var(--white)', color: 'var(--sea)',
-        border: '1.5px solid rgba(30,92,130,0.35)', fontSize: 14, fontWeight: 700,
-        cursor: state === 'saving' ? 'wait' : 'pointer', fontFamily: 'inherit',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-      }}
+      style={{ ...SEKUNDAR, cursor: state === 'saving' ? 'wait' : 'pointer' }}
     >
-      <Icon name="flag" size={16} stroke={2.2} />
+      <Icon name="flag" size={15} stroke={2.2} />
       {state === 'saving' ? 'Markerar…'
         : state === 'error' ? 'Kunde inte spara, försök igen'
         : slugs.length === 1 ? `Markera ${names[0]} som besökt`

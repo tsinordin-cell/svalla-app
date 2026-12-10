@@ -410,10 +410,13 @@ export default function PlaneraRouteSection({
             <Icon name="warning" size={16} />
           </span>
           <div style={{ fontSize: 13, lineHeight: 1.5 }}>
-            <strong style={{ display: 'block', marginBottom: 3, color: 'var(--txt)' }}>
+            <strong style={{ display: 'block', color: 'var(--txt)' }}>
               Rutten går genom {passager.length === 1 ? 'en trång passage' : 'trånga passager'}
             </strong>
-            <span style={{ color: 'var(--txt2)' }}>
+            {/* En rad per passage (2026-12-10). Samma uppgifter som förut,
+                men namnet först och gränsen bredvid, så att man ser vilka
+                sund det gäller utan att läsa ett helt stycke. */}
+            <ul style={{ listStyle: 'none', margin: '6px 0 8px', padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
               {passager.map(p => {
                 const bitar: string[] = []
                 // "skyltat" när siffran är den anslagna gränsen på plats.
@@ -435,11 +438,24 @@ export default function PlaneraRouteSection({
                     ? `segelfri höjd ${h} m vid stängd bro`
                     : `segelfri höjd ${h} m`)
                 }
-                const bro = p.oppningsbarBro
-                  ? ` ${p.oppningsbarBro.namn} öppnas ${p.oppningsbarBro.oppettider} (${p.oppningsbarBro.kontakt}).`
-                  : ''
-                return `${p.namn}, ${bitar.join(', ')}.${bro}`
-              }).join(' ')} Kontrollera att din båt tar sig igenom innan du
+                return (
+                  <li key={p.namn} style={{
+                    background: 'rgba(255,255,255,0.6)', borderRadius: 8, padding: '6px 10px',
+                    color: 'var(--txt2)',
+                  }}>
+                    <span style={{ fontWeight: 700, color: 'var(--txt)' }}>{p.namn}</span>
+                    {bitar.length > 0 && <>: {bitar.join(', ')}.</>}
+                    {p.oppningsbarBro && (
+                      <span style={{ display: 'block', fontSize: 12, marginTop: 2 }}>
+                        {p.oppningsbarBro.namn} öppnas {p.oppningsbarBro.oppettider} ({p.oppningsbarBro.kontakt}).
+                      </span>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+            <span style={{ color: 'var(--txt2)' }}>
+              Kontrollera att din båt tar sig igenom innan du
               planerar efter rutten, och läs av aktuellt sjökort: djupet
               varierar med vattenstånd.
             </span>

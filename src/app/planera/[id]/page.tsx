@@ -69,15 +69,6 @@ const REASON_COLOR: Record<string, string> = {
  'Bränslestopp längs rutten': '#c96e2a',
 }
 
-const REASON_BG: Record<string, string> = {
- 'Krog längs rutten': 'rgba(232,146,74,0.12)',
- 'Bastu längs rutten': 'rgba(217,119,6,0.12)',
- 'Badplats längs rutten': 'rgba(45,122,170,0.12)',
- 'Brygga att lägga till vid': 'rgba(26,74,94,0.10)',
- 'Naturupplevelse längs rutten': 'rgba(42,157,92,0.12)',
- 'Bränslestopp längs rutten': 'rgba(201,110,42,0.12)',
-}
-
 // ── Metadata ───────────────────────────────────────────────────────────────
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -262,13 +253,19 @@ export default async function PlaneraIdPage({ params }: Props) {
  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
  {interests.map(i => (
  <span key={i} style={{
- fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 20,
+ display: 'inline-flex', alignItems: 'center', gap: 6,
+ fontSize: 11, fontWeight: 700, padding: '3px 10px 3px 3px', borderRadius: 20,
  background: 'rgba(255,255,255,0.15)', color: '#fff', textTransform: 'capitalize',
  }}>
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, verticalAlign: 'middle' }}>
- <Icon name={INTEREST_ICON[i] ?? 'pin'} size={11} stroke={2.2} />
- {i}
+ {/* Den målade ikonen är mörkblå och syntes inte mot det blå sidhuvudet.
+     Samma ikon, nu på en liten vit rund platta. */}
+ <span aria-hidden style={{
+ width: 20, height: 20, borderRadius: '50%', background: '#fff', flexShrink: 0,
+ display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+ }}>
+ <Icon name={INTEREST_ICON[i] ?? 'pin'} size={14} stroke={2.2} />
  </span>
+ {i}
  </span>
  ))}
  </div>
@@ -297,9 +294,12 @@ export default async function PlaneraIdPage({ params }: Props) {
  {forecast && <RouteWeatherStrip forecast={forecast} />}
 
  {/* Huvudhandlingen: starta eller logga turen. Låg förut sist, under stoppen. */}
- <PlaneraCTA routeId={route.id} doneTripId={doneTripId} />
- {/* Avslut utan GPS: markera öarna längs rutten som besökta */}
+ {/* Avslut utan GPS (markera öarna som besökta) står bredvid "Jag har
+     redan gjort turen", så att det blir en huvudknapp och en rad med två
+     likadana mindre knappar i stället för tre staplade. */}
+ <PlaneraCTA routeId={route.id} doneTripId={doneTripId}>
  <PlaneraMarkVisited routeId={route.id} slugs={islands.map(i => i.slug)} names={islands.map(i => i.name)} />
+ </PlaneraCTA>
 
  {/* Spara/claim CTA — främst för utloggade */}
  <Suspense fallback={null}>
@@ -327,7 +327,6 @@ export default async function PlaneraIdPage({ params }: Props) {
  const iconName = REASON_ICON[stop.reason] ?? 'pin'
  const short = REASON_SHORT[stop.reason] ?? stop.reason
  const color = REASON_COLOR[stop.reason] ?? '#1e5c82'
- const bg = REASON_BG[stop.reason] ?? 'rgba(10,123,140,0.08)'
  const isFar = stop.distance_from_line_km > 5
  const distLabel = stop.distance_from_line_km < 1
  ? '<1 km'
@@ -335,15 +334,17 @@ export default async function PlaneraIdPage({ params }: Props) {
  return (
  <Link key={stop.id} href={`/upptack/${stop.id}`} style={{ textDecoration: 'none' }}>
  <div style={{
- background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
+ background: 'var(--white)', borderRadius: 16, padding: '12px 12px 12px 16px',
  border: `1px solid ${isFar ? 'rgba(232,146,74,0.2)' : 'rgba(10,123,140,0.08)'}`,
  boxShadow: '0 2px 8px rgba(0,45,60,0.06)',
- display: 'flex', alignItems: 'center', gap: 14,
+ display: 'flex', alignItems: 'center', gap: 12,
  }}>
- {/* Step number + icon */}
+ {/* Ikon och nummer. Samma ljusblå rundel som öarna ovanför, så att
+     de två listorna ser ut som en familj; färgen på siffran visar
+     fortfarande typen och matchar markören på kartan. */}
  <div style={{
  width: 40, height: 40, borderRadius: '50%', flexShrink: 0,
- background: bg, color: color,
+ background: 'rgba(30,92,130,0.10)', color: color,
  display: 'flex', alignItems: 'center', justifyContent: 'center',
  position: 'relative',
  }}>
