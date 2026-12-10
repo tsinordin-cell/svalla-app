@@ -19,7 +19,7 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 // kör räknas mot Fluid-minnesposten på fakturan ($41 av $94 i juli–aug).
 // 150 täcker det uppmätta med marginal men halverar taket för skenande anrop.
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, after } from 'next/server'
 import { DEPARTURES, requiresLock, isLandlocked } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
 import { validatePathLand, inMaskCoverage, hasNavigableWaterNear } from '@/lib/landMask'
@@ -221,6 +221,34 @@ export async function POST(req: NextRequest) {
     const cached = _routeCache.get(key)
     if (cached) {
       logger.info('route-calculate', `mem-cache-hit: ${key}`)
+      // 2026-12-10: en varm lambda svarade ur minnet utan att spara vägen på
+      // rutten. Spara den nu om rutten saknar sparad väg och anropets
+      // koordinater är ruttens egna (samma villkor som steg 2 och 3).
+      if (routeId && typeof routeId === 'string' && UUID_RE.test(routeId)) {
+        const sparaId = routeId
+        after(async () => {
+          try {
+            const admin = getAdminClient()
+            const { data: rad } = await admin.from('planned_routes')
+              .select('start_lat, start_lng, end_lat, end_lng, cached_at')
+              .eq('id', sparaId)
+              .maybeSingle()
+            if (!rad || rad.cached_at || !dbCacheGaller(key, rad)) return
+            const { error } = await admin.from('planned_routes')
+              .update({
+                cached_path: cached.path,
+                cached_quality: cached.quality,
+                cached_validated: cached.validated,
+                cached_at: new Date().toISOString(),
+              })
+              .eq('id', sparaId)
+              .is('cached_at', null)
+            if (error) logger.error('route-calculate', 'db-cache write failed', { routeId: sparaId, error: error.message })
+          } catch (e) {
+            logger.error('route-calculate', 'db-cache write threw', { error: String(e) })
+          }
+        })
+      }
       return NextResponse.json({
         path: cached.path,
         quality: cached.quality,
@@ -355,23 +383,30 @@ export async function POST(req: NextRequest) {
     // Cacha i DB om routeId angetts (persistent över cold-starts) och
     // koordinaterna är ruttens egna (dbCacheTillaten, se steg 2).
     // Best-effort, icke-blockerande — failar fetch ändå returneras svaret.
+    //
+    // 2026-12-10: skrivningen kördes som ett löst löfte efter svaret och
+    // hann aldrig köras på Vercel. Uppmätt: ingen rutt fick sparad väg efter
+    // 2026-11-19, och Frihamnen → Saltsjöbaden räknades (grid, 33 punkter)
+    // utan att raden ändrades och utan fellogg. Därför syntes varken längd
+    // eller karta på ruttkorten. after() håller funktionen vid liv tills
+    // skrivningen är klar, utan att svaret väntar.
     if (dbCacheTillaten && routeId && typeof routeId === 'string') {
-      try {
-        const admin = getAdminClient()
-        admin.from('planned_routes')
-          .update({
-            cached_path: finalPath,
-            cached_quality: finalQuality,
-            cached_validated: validated,
-            cached_at: new Date().toISOString(),
-          })
-          .eq('id', routeId)
-          .then(({ error }) => {
-            if (error) logger.error('route-calculate', 'db-cache write failed', { routeId, error: error.message })
-          })
-      } catch (e) {
-        logger.error('route-calculate', 'db-cache write threw', { error: String(e) })
-      }
+      const sparaId = routeId
+      after(async () => {
+        try {
+          const { error } = await getAdminClient().from('planned_routes')
+            .update({
+              cached_path: finalPath,
+              cached_quality: finalQuality,
+              cached_validated: validated,
+              cached_at: new Date().toISOString(),
+            })
+            .eq('id', sparaId)
+          if (error) logger.error('route-calculate', 'db-cache write failed', { routeId: sparaId, error: error.message })
+        } catch (e) {
+          logger.error('route-calculate', 'db-cache write threw', { error: String(e) })
+        }
+      })
     }
 
     // Logga metric (best-effort, icke-blockerande)
