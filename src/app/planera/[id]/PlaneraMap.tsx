@@ -85,9 +85,23 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
 
       laggTillBaskarta(L, map)
 
+      // FÖRSLAG 2026-12-10 (endast förhandsvisning, ?karta=ny): sjömärkena syns
+      // först när man zoomar in, och kartdatans källor står längst ner.
+      const kartaNy = new URLSearchParams(window.location.search).get('karta') === 'ny'
       L.tileLayer(SEAMARK_TILE, {
-        maxZoom: 18, opacity: 0.85, crossOrigin: '',
+        maxZoom: 18, opacity: 0.85, crossOrigin: '', ...(kartaNy ? { minZoom: 13 } : {}),
       }).addTo(map)
+      if (kartaNy) {
+        const Kalla = L.Control.extend({
+          onAdd() {
+            const el = L.DomUtil.create('div')
+            el.textContent = '© OpenStreetMap · OpenFreeMap · OpenSeaMap'
+            el.style.cssText = `margin:0 0 ${6 + luftBotten}px 8px;font:500 9.5px/1 -apple-system,system-ui,sans-serif;color:rgba(20,48,63,0.62);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;pointer-events:none`
+            return el
+          },
+        })
+        new Kalla({ position: 'bottomleft' }).addTo(map)
+      }
 
       // Start, mål och platserna längs vägen. Platserna har Utforskas nålar.
       ritaRuttNalar(L, map, { startLat, startLng, startName, endLat, endLng, endName, stops })
@@ -130,6 +144,17 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       // förrän prod-masken bytts ut" är därmed uppfyllt.
       const isValidated = quality === 'precomputed' || quality === 'grid'
 
+      // FÖRSLAG 2026-12-10 (endast förhandsvisning, ?karta=ny): linjen får en
+      // vit kant och en mjuk skugga, som i Apple Kartor, så den syns över allt.
+      if (new URLSearchParams(window.location.search).get('karta') === 'ny') {
+        const skugga = L.polyline(seaPath, { color: 'rgba(10,40,60,0.18)', weight: 13, lineJoin: 'round', lineCap: 'round' }).addTo(map)
+        const kant = L.polyline(seaPath, { color: '#ffffff', weight: 8.5, lineJoin: 'round', lineCap: 'round' }).addTo(map)
+        const linje = L.polyline(seaPath, {
+          color: '#1e5c82', weight: 4.5, lineJoin: 'round', lineCap: 'round',
+          dashArray: isValidated ? undefined : '8, 7',
+        }).addTo(map)
+        routeLinesRef.current = [skugga, kant, linje]
+      } else {
       // Shadow line — bredare, mörkare backdrop
       const shadow = L.polyline(seaPath, {
         color: isValidated ? 'rgba(30,92,130,0.30)' : 'rgba(30,92,130,0.20)',
@@ -147,6 +172,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       }).addTo(map)
 
       routeLinesRef.current = [shadow, line]
+      }
 
       // Refit to the actual route geometry (may deviate significantly from straight line)
       const lats = seaPath.map(p => p[0]!)
