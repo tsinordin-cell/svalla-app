@@ -583,6 +583,7 @@ const RV_CSS = `
 .rv{background:var(--bg);min-height:100dvh;font-family:${SANS}}
 .rv-grid{display:block}
 .rv-karta{position:relative;--karta-h:min(62vh,560px);--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:30px}
+@supports (height:100svh){.rv-karta{--karta-h:clamp(220px,calc(100svh - 460px),560px)}}
 .rv-kartyta{position:relative;z-index:0}
 .rv-karta .leaflet-control-zoom{display:none}
 .rv-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 40px;background:linear-gradient(180deg,rgba(10,30,45,0.30),transparent)}
