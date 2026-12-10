@@ -10,15 +10,19 @@ import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import Icon from '@/components/Icon'
 import AppTopBar from '@/components/AppTopBar'
 import type { PlannedRoute } from './ruttkort'
+import type { BoatProfile } from '@/lib/routeTime'
 
 export default function PlaneraVy({
   inloggad,
   myRoutes,
   vader,
+  batt,
 }: {
   inloggad: boolean
   myRoutes: PlannedRoute[]
   vader: ReactNode
+  /** Båttypen ur profilen, för restiden på korten. Saknas den räknas segelbåt. */
+  batt?: BoatProfile | null
 }) {
   return (
     <div style={{
@@ -58,20 +62,20 @@ export default function PlaneraVy({
         ))}
       </nav>
 
-      {/* Hero */}
+      {/* Hero. 2026-12-10 (Tom, punkt 3): mindre blått fält så att första
+          rutten syns tidigare. Samma ordning som förut (rubrik, knapp, väder),
+          men vädret är en rad utan ruta och luften runt om är mindre. */}
       <div style={{
         background: 'var(--grad-sea)',
-        padding: '16px 16px 28px',
+        padding: '14px 16px 18px',
       }}>
         <div className="planera-innehall">
-          {/* 2026-12-09 (Tom, "Kör 1–3"): etiketten Ruttplanerare och underrubriken
-              borttagna, så Mina rutter syns utan att skrolla. */}
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#fff', margin: '0 0 16px', lineHeight: 1.15 }}>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#fff', margin: '0 0 12px', lineHeight: 1.15 }}>
             Planera din skärgårdsrutt
           </h1>
           <Link href="/planera/ny" className="planera-ny-rutt" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
-            padding: '13px 24px', borderRadius: 50,
+            padding: '12px 22px', borderRadius: 50,
             background: '#fff', color: 'var(--sea)',
             fontSize: 14, fontWeight: 800, textDecoration: 'none',
             boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
@@ -79,10 +83,8 @@ export default function PlaneraVy({
             <Icon name="map" size={16} stroke={2} />
             Planera ny rutt
           </Link>
-          {/* Väder för innerskärgården — hjälper användaren bedöma om det är värt
-              att ge sig ut. Serverrenderad sedan 2026-08-05: klientwidgeten satt
-              fast i "Laddar väder…" eftersom hero-delträdet aldrig hydrerades. */}
-          <div style={{ marginTop: 16 }}>
+          {/* Väder för innerskärgården, serverrenderat (se WeatherPillServer). */}
+          <div style={{ marginTop: 12 }}>
             {vader}
           </div>
         </div>
@@ -93,7 +95,7 @@ export default function PlaneraVy({
 
         {/* Mina rutter */}
         {inloggad && myRoutes.length > 0 && (
-          <MyRoutesList initialRoutes={myRoutes} />
+          <MyRoutesList initialRoutes={myRoutes} batt={batt ?? 'segel'} />
         )}
 
         {/* Inte inloggad — Visa exempel-rutt */}

@@ -5,7 +5,8 @@ import { createClient } from '@/lib/supabase'
 import type { Interest } from '@/lib/planner'
 import Icon, { type IconName } from '@/components/Icon'
 import EmptyState from '@/components/EmptyState'
-import { estimateTravelTime } from '@/lib/routeTime'
+import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
+import RuttMiniatyr from './RuttMiniatyr'
 
 type PlannedRoute = {
   id: string
@@ -18,6 +19,8 @@ type PlannedRoute = {
   langdKm: number | null
   /** Sjövägens form i en ruta på 60 px, ritad på servern. null = ingen karta. */
   karta: { d: string; start: [number, number]; slut: [number, number] } | null
+  /** Vägen förenklad, för kartbilden (RuttMiniatyr). null = ingen kartbild. */
+  punkter: [number, number][] | null
   /** Samma antal som rubriken Längs vägen på ruttsidan (öar plus stopp). */
   langsVagen: number
   /** De slags stopp som faktiskt finns längs rutten, inte bara de valda intressena. */
@@ -37,7 +40,38 @@ const INTEREST_COLOR: Record<string, { bg: string; text: string }> = {
   bensin: { bg: 'rgba(161,98,7,0.09)',    text: '#92600a' },
 }
 
-export default function MyRoutesList({ initialRoutes }: { initialRoutes: PlannedRoute[] }) {
+const BATT_NAMN: Record<BoatProfile, string> = { segel: 'segelbåt', motor: 'motorbåt', kajak: 'kajak' }
+const BATT_FART: Record<BoatProfile, string> = { segel: '5,5', motor: '18', kajak: '3,5' }
+
+/**
+ * 2026-12-10 (Tom, punkt 2): en stor restid i stället för två rader. Båttypen
+ * kommer från profilen (users.vessel_type); utan den segelbåt, som ruttsidan
+ * börjar med. Siffrorna stora och enheterna små, som på ruttsidan.
+ */
+function Restid({ km, batt }: { km: number; batt: BoatProfile }) {
+  const t = estimateTravelTime(km, batt)
+  const enhet = { fontSize: 12, fontWeight: 600, color: 'var(--txt3)', marginLeft: 2 } as const
+  return (
+    <div
+      title={`Uppskattad restid för ${BATT_NAMN[batt]}, ${BATT_FART[batt]} knop`}
+      style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8, rowGap: 2, marginBottom: 7 }}
+    >
+      <span style={{ fontSize: 19, fontWeight: 800, color: 'var(--txt)', letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
+        {t.hours > 0 && <>{t.hours}<span style={enhet}>h</span>{t.minutes > 0 && ' '}</>}
+        {(t.hours === 0 || t.minutes > 0) && <>{t.minutes}<span style={enhet}>min</span></>}
+      </span>
+      <span style={{ fontSize: 12, color: 'var(--txt3)', whiteSpace: 'nowrap' }}>
+        {km} km · {BATT_NAMN[batt]}
+      </span>
+    </div>
+  )
+}
+
+export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
+  initialRoutes: PlannedRoute[]
+  /** Båttypen ur profilen; segelbåt när den saknas. */
+  batt?: BoatProfile
+}) {
   const [routes, setRoutes] = useState(initialRoutes)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   // 2026-12-09 (Tom, "Kör 1–3"): radera ligger i en meny bakom tre prickar,
@@ -118,24 +152,28 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                 boxShadow: '0 2px 8px rgba(0,45,60,0.06)',
                 display: 'flex', alignItems: 'center', gap: 12,
               }}>
-                {/* 2026-12-10: minikarta av sjövägen när den är känd, annars ruttikonen. */}
+                {/* 2026-12-10: kartbild av rutten (RuttMiniatyr); tills den är klar,
+                    och om den inte går att rita, den ritade formen som förut. */}
                 {route.karta ? (
-                  <div
-                    aria-hidden
-                    style={{
-                      width: 60, height: 60, borderRadius: 14, flexShrink: 0,
-                      background: 'rgba(10,123,140,0.08)',
-                      border: '1px solid rgba(10,123,140,0.10)',
-                      overflow: 'hidden',
-                    }}
-                  >
-                    <svg viewBox="0 0 60 60" width={60} height={60} style={{ display: 'block' }}>
-                      <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeOpacity={0.18} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-                      <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
-                      <circle cx={route.karta.start[0]} cy={route.karta.start[1]} r={3.2} fill="var(--white)" stroke="var(--sea)" strokeWidth={1.8} />
-                      <circle cx={route.karta.slut[0]} cy={route.karta.slut[1]} r={3.8} fill="#e8924a" stroke="var(--white)" strokeWidth={1.5} />
-                    </svg>
-                  </div>
+                  <RuttMiniatyr
+                    id={route.id}
+                    punkter={route.punkter ?? []}
+                    reserv={
+                      <div style={{
+                        width: 60, height: 60, borderRadius: 14,
+                        background: 'rgba(10,123,140,0.08)',
+                        border: '1px solid rgba(10,123,140,0.10)',
+                        overflow: 'hidden', boxSizing: 'border-box',
+                      }}>
+                        <svg viewBox="0 0 60 60" width={60} height={60} style={{ display: 'block' }}>
+                          <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeOpacity={0.18} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+                          <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+                          <circle cx={route.karta.start[0]} cy={route.karta.start[1]} r={3.2} fill="var(--white)" stroke="var(--sea)" strokeWidth={1.8} />
+                          <circle cx={route.karta.slut[0]} cy={route.karta.slut[1]} r={3.8} fill="#e8924a" stroke="var(--white)" strokeWidth={1.5} />
+                        </svg>
+                      </div>
+                    }
+                  />
                 ) : (
                 <div style={{
                   width: 40, height: 40, borderRadius: 12, flexShrink: 0,
@@ -154,21 +192,9 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
                   <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {label}
                   </div>
-                  {/* Längd och restid: samma tal som ruttsidan visar (sjövägen och
-                      routeTime.ts med 5,5 och 18 knop). Visas bara när vägen är känd. */}
-                  {route.langdKm !== null && (
-                    <div
-                      title="Uppskattad restid: segelbåt 5,5 knop, motorbåt 18 knop"
-                      style={{
-                        display: 'flex', flexWrap: 'wrap', columnGap: 10, rowGap: 2,
-                        fontSize: 12, color: 'var(--txt3)', marginBottom: 7,
-                      }}
-                    >
-                      <span style={{ whiteSpace: 'nowrap', fontWeight: 700, color: 'var(--txt2)' }}>{route.langdKm} km</span>
-                      <span style={{ whiteSpace: 'nowrap' }}>Segelbåt ca {estimateTravelTime(route.langdKm, 'segel').label}</span>
-                      <span style={{ whiteSpace: 'nowrap' }}>Motorbåt ca {estimateTravelTime(route.langdKm, 'motor').label}</span>
-                    </div>
-                  )}
+                  {/* Restid för användarens båttyp och längd: samma tal som ruttsidan
+                      (sjövägen och routeTime.ts). Visas bara när vägen är känd. */}
+                  {route.langdKm !== null && <Restid km={route.langdKm} batt={batt} />}
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
                     {/* 2026-12-10 (Tom, "Gör 1–3"): bara det som faktiskt finns längs rutten. */}
                     {(route.hittat ?? []).map(i => {
@@ -262,6 +288,12 @@ export default function MyRoutesList({ initialRoutes }: { initialRoutes: Planned
           )
         })}
       </div>
+      {/* OpenFreeMap och OpenStreetMap ska anges där deras karta visas. */}
+      {routes.some(r => r.karta) && (
+        <div style={{ fontSize: 10, color: 'var(--txt3)', marginTop: 8, textAlign: 'right' }}>
+          Kartbilder © OpenStreetMap · OpenFreeMap
+        </div>
+      )}
     </section>
   )
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { createServerSupabaseClient as createClient } from '@/lib/supabase-server'
 import PlaneraVy from './PlaneraVy'
-import { tillRuttKort, type PlannedRoute, type RuttRad } from './ruttkort'
+import { battFranProfil, tillRuttKort, type PlannedRoute, type RuttRad } from './ruttkort'
+import type { BoatProfile } from '@/lib/routeTime'
 import WeatherPillServer from '@/components/WeatherPillServer'
 import { ogSida } from '@/lib/og-standard'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
@@ -34,22 +35,28 @@ export default async function PlaneraPage() {
   const viewerId = await getViewerId(supabase)
 
   let myRoutes: PlannedRoute[] = []
+  let batt: BoatProfile | null = null
   if (viewerId) {
-    const { data } = await supabase
+    const [{ data }, { data: profil }] = await Promise.all([supabase
       .from('planned_routes')
       .select('id, start_name, end_name, interests, suggested_stops, status, created_at, start_lat, start_lng, end_lat, end_lng, cached_path, cached_quality')
       .eq('user_id', viewerId)
       .order('created_at', { ascending: false })
-      .limit(20)
-    // Vägen räknas om till km här på servern, så den inte skickas till webbläsaren.
+      .limit(20),
+      supabase.from('users').select('vessel_type').eq('id', viewerId).maybeSingle(),
+    ])
+    // Vägen räknas om här på servern; webbläsaren får bara längden, formen och
+    // en förenklad väg för kartbilden.
     myRoutes = ((data ?? []) as RuttRad[]).map(tillRuttKort)
+    batt = battFranProfil((profil as { vessel_type?: string | null } | null)?.vessel_type)
   }
 
   return (
     <PlaneraVy
       inloggad={!!viewerId}
       myRoutes={myRoutes}
-      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} />}
+      batt={batt}
+      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
   )
 }

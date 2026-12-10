@@ -8,6 +8,7 @@
 import { haversineKm, INTEREST_LABELS, type Interest, type ScoredStop } from '@/lib/planner'
 import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
 import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
+import type { BoatProfile } from '@/lib/routeTime'
 
 export type PlannedRoute = {
   id: string
@@ -20,13 +21,18 @@ export type PlannedRoute = {
   langdKm: number | null
   /** Sjövägens form för minikartan på kortet, i en ruta på KARTRUTA px. null när längden är okänd. */
   karta: { d: string; start: [number, number]; slut: [number, number] } | null
+  /**
+   * Vägen förenklad till högst 80 punkter [lat, lng], för kartbilden på kortet
+   * (RuttMiniatyr). null när kortet inte visar längd, samma villkor som karta.
+   */
+  punkter: [number, number][] | null
   /** Samma antal som rubriken Längs vägen på ruttsidan: öar längs linjen plus stoppen. */
   langsVagen: number
   /** De slags stopp som faktiskt hittades längs rutten, i den ordning man valde intressena. */
   hittat: Interest[]
 }
 
-export type RuttRad = Omit<PlannedRoute, 'langdKm' | 'karta' | 'langsVagen' | 'hittat'> & {
+export type RuttRad = Omit<PlannedRoute, 'langdKm' | 'karta' | 'punkter' | 'langsVagen' | 'hittat'> & {
   suggested_stops: ScoredStop[] | null
   start_lat: number; start_lng: number; end_lat: number; end_lng: number
   cached_path: [number, number][] | null
@@ -106,6 +112,20 @@ function minikarta(r: RuttRad, km: number | null): PlannedRoute['karta'] {
   return { d, start: ss.start, slut: ss.slut }
 }
 
+const MAX_KARTPUNKTER = 80
+
+function kartpunkter(r: RuttRad, km: number | null): [number, number][] | null {
+  if (km === null || !Array.isArray(r.cached_path)) return null
+  const pts = r.cached_path.filter((p): p is [number, number] =>
+    Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))
+  if (pts.length < 2) return null
+  const steg = Math.max(1, Math.ceil(pts.length / MAX_KARTPUNKTER))
+  const ut = pts.filter((_, i) => i % steg === 0)
+  if (ut[ut.length - 1] !== pts[pts.length - 1]) ut.push(pts[pts.length - 1]!)
+  const avrunda = (x: number) => Math.round(x * 1e5) / 1e5
+  return ut.map(([lat, lng]) => [avrunda(lat), avrunda(lng)])
+}
+
 /** En sparad rutt som ett kort i listan. */
 export function tillRuttKort(r: RuttRad): PlannedRoute {
   const km = sjovagKm(r)
@@ -115,6 +135,20 @@ export function tillRuttKort(r: RuttRad): PlannedRoute {
     status: r.status, created_at: r.created_at,
     langdKm: km,
     karta: minikarta(r, km),
+    punkter: kartpunkter(r, km),
     ...langsVagenFor(r),
   }
+}
+
+/**
+ * Båttypen i profilen (users.vessel_type, t.ex. "Segelbåt") som restidens
+ * profil. null när den saknas eller inte går att tolka (t.ex. "Hyrbåt"):
+ * då räknas segelbåt, som ruttsidan börjar med.
+ */
+export function battFranProfil(v: string | null | undefined): BoatProfile | null {
+  const t = (v ?? '').toLowerCase()
+  if (t.includes('segel')) return 'segel'
+  if (t.includes('motor')) return 'motor'
+  if (t.includes('kajak') || t.includes('paddel') || t.includes('sup')) return 'kajak'
+  return null
 }
