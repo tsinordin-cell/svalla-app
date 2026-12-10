@@ -10,6 +10,8 @@ import type { ScoredStop } from '@/lib/planner'
 import { haversineKm, crossTrack } from '@/lib/planner'
 import { buildRouteForecast } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
+import { battFranProfil } from '../ruttkort'
+import type { BoatProfile } from '@/lib/routeTime'
 import RuttHandlingar from './RuttHandlingar'
 import VindRad, { type VindData } from './VindRad'
 import LangsVagen, { type LangsPost } from './LangsVagen'
@@ -121,8 +123,15 @@ type PlaneradRutt = {
  har_agare: boolean
 }
 
-export default async function PlaneraIdPage({ params }: Props) {
+export default async function PlaneraIdPage({ params, searchParams }: Props & {
+ searchParams?: Promise<{ batt?: string }>
+}) {
  const { id } = await params
+ // TILLFÄLLIGT, bara i förhandsvisning: ?batt=motor visar ruttsidan som för en
+ // motorbåtsägare, så att listan och ruttsidan kan jämföras utan inloggning.
+ // Tas bort innan det går live.
+ const forhandsBatt = process.env.VERCEL_ENV !== 'production'
+ ? battFranProfil((await searchParams)?.batt) : null
  const supabase = await createClient()
 
  // planerad_rutt lämnar inte ut ägarens id, bara ar_min och har_agare.
@@ -141,8 +150,12 @@ export default async function PlaneraIdPage({ params }: Props) {
  // och manuell loggning (2026-11-16); planned_routes.trip_id bara när rutten
  // är ens egen (RLS). Utloggad: visa rutt-ägarens tur om den finns.
  let doneTripId: string | null = route.trip_id ?? null
+ // Restiden räknas på båttypen i den egna profilen, samma som i listan på
+ // /planera (2026-12-10, Tom: "Rätta ruttsidan först"). Segelbåt annars.
+ let startBatt: BoatProfile = 'segel'
  if (viewerId) {
- const { data: egenTur } = await supabase
+ const [{ data: egenTur }, { data: profil }] = await Promise.all([
+ supabase
  .from('trips')
  .select('id')
  .eq('planned_route_id', route.id)
@@ -150,9 +163,14 @@ export default async function PlaneraIdPage({ params }: Props) {
  .is('deleted_at', null)
  .order('created_at', { ascending: false })
  .limit(1)
- .maybeSingle()
+ .maybeSingle(),
+ // Egen profil via min_profil(): båttypen går inte att läsa direkt ur users.
+ supabase.rpc('min_profil').maybeSingle<{ vessel_type: string | null }>(),
+ ])
  if (egenTur?.id) doneTripId = egenTur.id
+ startBatt = battFranProfil(profil?.vessel_type) ?? 'segel'
  }
+ if (forhandsBatt) startBatt = forhandsBatt
 
  const stops: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
  const interests: string[] = Array.isArray(route.interests) ? route.interests : []
@@ -262,6 +280,7 @@ export default async function PlaneraIdPage({ params }: Props) {
      stops={mapStops}
      haversineDistKm={haversineDistKm}
      routeId={route.id}
+     startBatt={startBatt}
      vind={vind ? <VindRad vind={vind} /> : undefined}
      handlingar={
        <Suspense fallback={null}>

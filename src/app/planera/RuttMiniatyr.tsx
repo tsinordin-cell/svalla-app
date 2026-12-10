@@ -54,14 +54,6 @@ function spara(k: string, url: string): void {
   try { window.localStorage.setItem(k, url) } catch { /* fullt eller avstängt: bilden ritas igen nästa gång */ }
 }
 
-/** Mätning till den tillfälliga diagnosen (?konsol=1). Gör ingenting annars. */
-function matt(text: string): void {
-  try {
-    const l = (window as unknown as { __konsol?: string[] }).__konsol
-    if (Array.isArray(l)) l.push('matt: ' + text)
-  } catch { /* ingen diagnos */ }
-}
-
 function vantaPaIdle(m: MLMap): Promise<boolean> {
   return new Promise(res => {
     let klar = false
@@ -229,10 +221,8 @@ async function korKo(): Promise<void> {
   if (stangTimer) { clearTimeout(stangTimer); stangTimer = null }
   while (ko.length > 0) {
     const jobb = ko.shift()!
-    const t0 = performance.now()
     let url: string | null = null
-    try { url = await (jobb.raster ? ritaRaster(jobb) : rita(jobb)) } catch (e) { url = null; matt(`ruttbild fel ${jobb.id.slice(0, 8)}: ${e instanceof Error ? e.message : String(e)}`) }
-    matt(`ruttbild ${jobb.id.slice(0, 8)} ${Math.round(performance.now() - t0)} ms ${url ? 'ritad' : 'misslyckad'}${jobb.raster ? ' (osm)' : ''}`)
+    try { url = await (jobb.raster ? ritaRaster(jobb) : rita(jobb)) } catch { url = null }
     jobb.klar(url)
   }
   arbetar = false
@@ -251,21 +241,18 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
   const ref = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    matt(`ruttbild effekt ${id.slice(0, 8)} punkter=${punkter.length}`)
     if (punkter.length < 2) return
     const raster = !webgl()
     const stil = raster ? 'osm' : aktuellKartstil()
     const k = nyckel(id, stil, punkter.length)
     const sparad = lasSparad(k)
-    if (sparad) { setUrl(sparad); matt(`ruttbild ${id.slice(0, 8)} 0 ms sparad`); return }
-    matt(`ruttbild start ${id.slice(0, 8)} punkter=${punkter.length} webgl=${webgl()}`)
+    if (sparad) { setUrl(sparad); return }
     if (!ref.current) return
 
     let avbruten = false
     const io = new IntersectionObserver((poster) => {
       if (!poster.some(p => p.isIntersecting)) return
       io.disconnect()
-      matt(`ruttbild i kö ${id.slice(0, 8)}`)
       ko.push({
         id, punkter, stil, raster,
         klar: (u) => {
