@@ -85,13 +85,11 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
 
       laggTillBaskarta(L, map)
 
-      // FÖRSLAG 2026-12-10 (endast förhandsvisning, ?karta=ny): sjömärkena syns
-      // först när man zoomar in, och kartdatans källor står längst ner.
-      const kartaNy = new URLSearchParams(window.location.search).get('karta') === 'ny'
-      L.tileLayer(SEAMARK_TILE, {
-        maxZoom: 18, opacity: 0.85, crossOrigin: '', ...(kartaNy ? { minZoom: 13 } : {}),
-      }).addTo(map)
-      if (kartaNy) {
+      // 2026-12-10: sjömärkena syns först när man zoomar in (annars skräpar de
+      // ner översikten), och kartdatans källor står längst ner (OpenStreetMap
+      // och OpenFreeMap kräver det).
+      L.tileLayer(SEAMARK_TILE, { maxZoom: 18, minZoom: 13, opacity: 0.85, crossOrigin: '' }).addTo(map)
+      {
         const Kalla = L.Control.extend({
           onAdd() {
             const el = L.DomUtil.create('div')
@@ -144,35 +142,15 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       // förrän prod-masken bytts ut" är därmed uppfyllt.
       const isValidated = quality === 'precomputed' || quality === 'grid'
 
-      // FÖRSLAG 2026-12-10 (endast förhandsvisning, ?karta=ny): linjen får en
-      // vit kant och en mjuk skugga, som i Apple Kartor, så den syns över allt.
-      if (new URLSearchParams(window.location.search).get('karta') === 'ny') {
-        const skugga = L.polyline(seaPath, { color: 'rgba(10,40,60,0.18)', weight: 13, lineJoin: 'round', lineCap: 'round' }).addTo(map)
-        const kant = L.polyline(seaPath, { color: '#ffffff', weight: 8.5, lineJoin: 'round', lineCap: 'round' }).addTo(map)
-        const linje = L.polyline(seaPath, {
-          color: '#1e5c82', weight: 4.5, lineJoin: 'round', lineCap: 'round',
-          dashArray: isValidated ? undefined : '8, 7',
-        }).addTo(map)
-        routeLinesRef.current = [skugga, kant, linje]
-      } else {
-      // Shadow line — bredare, mörkare backdrop
-      const shadow = L.polyline(seaPath, {
-        color: isValidated ? 'rgba(30,92,130,0.30)' : 'rgba(30,92,130,0.20)',
-        weight: isValidated ? 9 : 8,
-        lineJoin: 'round',
+      // 2026-12-10: linjen får en vit kant och en mjuk skugga, som i Apple
+      // Kartor, så den syns över allt. Streckad om rutten inte är validerad.
+      const skugga = L.polyline(seaPath, { color: 'rgba(10,40,60,0.18)', weight: 13, lineJoin: 'round', lineCap: 'round' }).addTo(map)
+      const kant = L.polyline(seaPath, { color: '#ffffff', weight: 8.5, lineJoin: 'round', lineCap: 'round' }).addTo(map)
+      const linje = L.polyline(seaPath, {
+        color: '#1e5c82', weight: 4.5, lineJoin: 'round', lineCap: 'round',
+        dashArray: isValidated ? undefined : '8, 7',
       }).addTo(map)
-
-      // Route line — solid om validerad, streckad om preliminär
-      const line = L.polyline(seaPath, {
-        color: 'var(--teal, #1e5c82)',
-        weight: isValidated ? 4 : 3,
-        opacity: isValidated ? 0.95 : 0.7,
-        dashArray: isValidated ? undefined : '8, 6',
-        lineJoin: 'round',
-      }).addTo(map)
-
-      routeLinesRef.current = [shadow, line]
-      }
+      routeLinesRef.current = [skugga, kant, linje]
 
       // Refit to the actual route geometry (may deviate significantly from straight line)
       // Platserna i Längs vägen ska synas på kartan, även de som ligger en bit
@@ -251,22 +229,16 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         fontSize: 11, color: 'var(--txt3)',
       }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          {/* Mini start-pin matchar markören på kartan */}
-          <svg viewBox="0 0 14 18" width={11} height={14} aria-hidden="true">
-            <path d="M7 0C3.13 0 0 3.13 0 7c0 4.75 7 11 7 11s7-6.25 7-11C14 3.13 10.87 0 7 0z" fill="#0e8a52" />
-            <circle cx="7" cy="7" r="2.2" fill="#fff" />
-          </svg>
+          {/* Vit prick, som start på kartan */}
+          <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: '50%', background: '#fff', boxShadow: '0 0 0 1px rgba(20,48,63,0.35)' }} />
           {startName}
         </span>
         <svg viewBox="0 0 20 4" style={{ width: 20, height: 4, flexShrink: 0 }} aria-hidden="true">
           <line x1="0" y1="2" x2="20" y2="2" stroke="var(--teal,#1e5c82)" strokeWidth="2" strokeDasharray={heldragenLinje ? undefined : '5,4'} />
         </svg>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          {/* Mini end-pin matchar markören på kartan */}
-          <svg viewBox="0 0 14 18" width={11} height={14} aria-hidden="true">
-            <path d="M7 0C3.13 0 0 3.13 0 7c0 4.75 7 11 7 11s7-6.25 7-11C14 3.13 10.87 0 7 0z" fill="#a14515" />
-            <circle cx="7" cy="7" r="2.2" fill="#fff" />
-          </svg>
+          {/* Orange prick, som mål på kartan */}
+          <span aria-hidden="true" style={{ width: 10, height: 10, boxSizing: 'border-box', borderRadius: '50%', background: '#b5591a', border: '2px solid #fff', boxShadow: '0 0 0 1px rgba(20,48,63,0.2)' }} />
           {endName}
         </span>
       </div>
