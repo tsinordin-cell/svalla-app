@@ -22,8 +22,9 @@ type Indata = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type LeafletNS = any
 
-/** Nålarnas avstånd i pixlar innan de slås ihop (nålen är 32 px bred). */
-const AVSTAND = 30
+/** Nålar slås ihop när de skulle överlappa: nålen är 32 px bred och 40 px hög. */
+const KROCK_X = 34
+const KROCK_Y = 42
 
 type Antal = Array<{ kat: KartnalKategori; n: number }>
 
@@ -70,7 +71,7 @@ export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
     // Girig sammanslagning: varje nål går med i första gruppen som ligger nära.
     const grupper: Array<{ medl: typeof punkter; x: number; y: number }> = []
     for (const pt of punkter) {
-      const g = grupper.find(g => Math.hypot(g.x - pt.p.x, g.y - pt.p.y) < AVSTAND)
+      const g = grupper.find(g => Math.abs(g.x - pt.p.x) < KROCK_X && Math.abs(g.y - pt.p.y) < KROCK_Y)
       if (g) {
         g.medl.push(pt)
         g.x = g.medl.reduce((a, m) => a + m.p.x, 0) / g.medl.length
