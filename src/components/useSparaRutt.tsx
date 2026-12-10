@@ -16,7 +16,7 @@ type Props = {
 }
 
 /**
- * SaveRouteCTA — handterar tre fall:
+ * Spara rutten — handterar tre fall:
  *
  * 1. Inloggad + äger rutten → visar "Sparad i dina rutter" (passivt)
  * 2. Inloggad + rutten är anonym (user_id = null) → claim-knapp
@@ -29,8 +29,12 @@ type Props = {
  * Fall 2 och 3 visas bara i webbläsaren som skapade rutten: där finns
  * anspråksnyckeln (lib/ruttAnsprakKlient.ts, granskning 2026-11-22). Andra
  * som har länken kan inte göra rutten till sin.
+ *
+ * Sedan 2026-12-10 (ruttsidan med kartan först) är det en krok som rutan
+ * "Spara" bland ruttens handlingar använder, och rutan för konto ligger
+ * bakom ett tryck på den. Logiken och texterna är oförändrade.
  */
-export default function SaveRouteCTA({ routeId, hasOwner, isLoggedIn, ownsRoute }: Props) {
+export function useSparaRutt({ routeId, hasOwner, isLoggedIn, ownsRoute }: Props) {
   const searchParams = useSearchParams()
   const router = useRouter()
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
@@ -109,10 +113,13 @@ export default function SaveRouteCTA({ routeId, hasOwner, isLoggedIn, ownsRoute 
   }
 
   // Fall 4: rutten ägs av någon annan
-  if (hasOwner && !ownsRoute) return null
-
   // Rutt utan ägare som den här webbläsaren inte skapade: inget att spara.
-  if (!hasOwner && !nyckel && status !== 'saved') return null
+  const fall: 'agd' | 'claim' | 'konto' | null =
+    hasOwner && !ownsRoute ? null
+      : !hasOwner && !nyckel && status !== 'saved' ? null
+        : ownsRoute ? 'agd'
+          : isLoggedIn && !hasOwner ? 'claim'
+            : 'konto'
 
   // Toast — visas både för auto-claim och manuell
   const toast = showToast ? (
@@ -135,110 +142,65 @@ export default function SaveRouteCTA({ routeId, hasOwner, isLoggedIn, ownsRoute 
     </div>
   ) : null
 
-  // Fall 1: inloggad + äger rutten
-  if (ownsRoute) {
-    return (
-      <>
-        <div style={{
-          marginTop: 16, padding: '10px 14px',
-          background: 'rgba(34,197,94,0.08)',
-          border: '1px solid rgba(34,197,94,0.25)',
-          borderRadius: 12,
-          display: 'flex', alignItems: 'center', gap: 10,
-          fontSize: 13, color: '#15803d',
-        }}>
-          <Icon name="check" size={16} stroke={2.5} />
-          <span style={{ fontWeight: 600 }}>Sparad i dina rutter</span>
-        </div>
-        {toast}
-      </>
-    )
-  }
+  return { fall, status, handleClaim, toast, nyckel }
+}
 
-  // Fall 2: inloggad + rutten är anonym → claim-knapp
-  if (isLoggedIn && !hasOwner) {
-    return (
-      <>
-        <button
-          type="button"
-          onClick={handleClaim}
-          disabled={status === 'saving'}
-          style={{
-            marginTop: 16, width: '100%',
-            padding: '14px', borderRadius: 12,
-            border: 'none', background: 'var(--sea-knapp)',
-            color: '#fff', fontSize: 14, fontWeight: 700,
-            cursor: status === 'saving' ? 'default' : 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-            opacity: status === 'saving' ? 0.7 : 1,
-          }}
-        >
-          <Icon name="bookmark" size={16} stroke={2} />
-          {status === 'saving' ? 'Sparar…' : status === 'error' ? 'Försök igen' : 'Spara i mina rutter'}
-        </button>
-        {toast}
-      </>
-    )
-  }
-
-  // Fall 3: utloggad → "Skapa konto"-CTA
+/** Fall 3: utloggad, rutten skapades i den här webbläsaren. Samma text som förut. */
+export function SparaKontoRuta({ routeId, nyckel }: { routeId: string; nyckel: string | null | undefined }) {
   return (
-    <>
+    <div style={{
+      background: 'var(--white)',
+      borderRadius: 14,
+      padding: '16px',
+      border: '1.5px solid rgba(10,123,140,0.15)',
+      boxShadow: '0 2px 8px rgba(10,20,35,0.04)',
+    }}>
       <div style={{
-        marginTop: 16,
-        background: 'var(--white)',
-        borderRadius: 14,
-        padding: '16px',
-        border: '1.5px solid rgba(10,123,140,0.15)',
-        boxShadow: '0 2px 8px rgba(10,20,35,0.04)',
+        display: 'flex', alignItems: 'flex-start', gap: 12,
       }}>
-        <div style={{
-          display: 'flex', alignItems: 'flex-start', gap: 12,
+        <span style={{
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+          width: 38, height: 38, borderRadius: 10,
+          background: 'rgba(10,123,140,0.10)', color: 'var(--sea)',
+          flexShrink: 0,
         }}>
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            width: 38, height: 38, borderRadius: 10,
-            background: 'rgba(10,123,140,0.10)', color: 'var(--sea)',
-            flexShrink: 0,
-          }}>
-            <Icon name="bookmark" size={18} stroke={2} />
-          </span>
-          <div style={{ flex: 1 }}>
-            <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', margin: '0 0 3px' }}>
-              Spara den här rutten
-            </p>
-            <p style={{ fontSize: 12, color: 'var(--txt3)', margin: '0 0 12px', lineHeight: 1.5 }}>
-              Skapa ett konto för att hitta tillbaka till rutten, dela den med vänner, eller logga turen när du gjort den.
-            </p>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <Link
-                href={`/logga-in?returnTo=${encodeURIComponent(ansprakRetur(routeId, nyckel))}`}
-                style={{
-                  flex: 1.4, padding: '10px 14px', borderRadius: 10,
-                  background: 'var(--sea-knapp)', color: '#fff',
-                  fontSize: 13, fontWeight: 700, textDecoration: 'none',
-                  textAlign: 'center',
-                }}
-              >
-                Skapa konto + spara
-              </Link>
-              <Link
-                href={`/logga-in?returnTo=${encodeURIComponent(ansprakRetur(routeId, nyckel))}&existing=1`}
-                style={{
-                  flex: 1, padding: '10px 14px', borderRadius: 10,
-                  background: 'transparent',
-                  border: '1px solid rgba(10,123,140,0.2)',
-                  color: 'var(--sea)',
-                  fontSize: 13, fontWeight: 700, textDecoration: 'none',
-                  textAlign: 'center',
-                }}
-              >
-                Logga in
-              </Link>
-            </div>
+          <Icon name="bookmark" size={18} stroke={2} />
+        </span>
+        <div style={{ flex: 1 }}>
+          <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', margin: '0 0 3px' }}>
+            Spara den här rutten
+          </p>
+          <p style={{ fontSize: 12, color: 'var(--txt3)', margin: '0 0 12px', lineHeight: 1.5 }}>
+            Skapa ett konto för att hitta tillbaka till rutten, dela den med vänner, eller logga turen när du gjort den.
+          </p>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Link
+              href={`/logga-in?returnTo=${encodeURIComponent(ansprakRetur(routeId, nyckel))}`}
+              style={{
+                flex: 1.4, padding: '10px 14px', borderRadius: 10,
+                background: 'var(--sea-knapp)', color: '#fff',
+                fontSize: 13, fontWeight: 700, textDecoration: 'none',
+                textAlign: 'center',
+              }}
+            >
+              Skapa konto + spara
+            </Link>
+            <Link
+              href={`/logga-in?returnTo=${encodeURIComponent(ansprakRetur(routeId, nyckel))}&existing=1`}
+              style={{
+                flex: 1, padding: '10px 14px', borderRadius: 10,
+                background: 'transparent',
+                border: '1px solid rgba(10,123,140,0.2)',
+                color: 'var(--sea)',
+                fontSize: 13, fontWeight: 700, textDecoration: 'none',
+                textAlign: 'center',
+              }}
+            >
+              Logga in
+            </Link>
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }
