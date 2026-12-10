@@ -22,10 +22,11 @@ type Indata = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type LeafletNS = any
 
-/** Nålar slås ihop när de skulle överlappa: nålen är 32 px bred och 40 px hög. */
-const KROCK_X = 34
-const KROCK_Y = 42
+/** Luft i px mellan två nålar, och runt start- och målpricken. */
+const LUFT = 3
+const PRICK_RADIE = 8
 
+type Ruta = { l: number; r: number; t: number; b: number }
 type Antal = Array<{ kat: KartnalKategori; n: number }>
 
 function rakna(kat: KartnalKategori[]): Antal {
@@ -67,16 +68,63 @@ export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
     lager = L.layerGroup().addTo(map) as LayerGroup
 
     const punkter = d.stops.map(s => ({ s, p: map.latLngToContainerPoint([s.lat, s.lng]) }))
+    const prickar = [
+      map.latLngToContainerPoint([d.startLat, d.startLng]),
+      map.latLngToContainerPoint([d.endLat, d.endLng]),
+    ]
 
-    // Girig sammanslagning: varje nål går med i första gruppen som ligger nära.
-    const grupper: Array<{ medl: typeof punkter; x: number; y: number }> = []
-    for (const pt of punkter) {
-      const g = grupper.find(g => Math.abs(g.x - pt.p.x) < KROCK_X && Math.abs(g.y - pt.p.y) < KROCK_Y)
-      if (g) {
-        g.medl.push(pt)
-        g.x = g.medl.reduce((a, m) => a + m.p.x, 0) / g.medl.length
-        g.y = g.medl.reduce((a, m) => a + m.p.y, 0) / g.medl.length
-      } else grupper.push({ medl: [pt], x: pt.p.x, y: pt.p.y })
+    // Varje grupp får sin verkliga ruta: nålen är 32×40 med spetsen i punkten,
+    // brickan är 30 hög och så bred som sina små nålar. Grupper vars rutor
+    // skulle gå in i varandra slås ihop tills ingen överlappar. En grupp som
+    // skulle täcka start- eller målpricken lyfts upp ovanför pricken, så att
+    // prickarna alltid syns (2026-12-10, granskning: målpricken låg mitt på en
+    // bricka vid Sandhamn).
+    type Grupp = { medl: typeof punkter; x: number; y: number; dy: number }
+    const arBricka = (g: Grupp) => g.medl.length > 1 && !g.medl.every(m => m.s.kat === g.medl[0]!.s.kat)
+    const form = (g: Grupp): Ruta => {
+      if (!arBricka(g)) {
+        // Siffran på en nål sticker ut 8 px åt höger och 6 px uppåt.
+        const siffra = g.medl.length > 1
+        return { l: -PIN_ANCHOR[0], r: PIN_SIZE[0] - PIN_ANCHOR[0] + (siffra ? 8 : 0), t: -PIN_ANCHOR[1] - (siffra ? 6 : 0), b: PIN_SIZE[1] - PIN_ANCHOR[1] }
+      }
+      const antal = rakna(g.medl.map(m => m.s.kat))
+      const w = 14 + antal.reduce((a, x) => a + 16 + (x.n > 1 ? 8 : 0), 0) + 4 * (antal.length - 1)
+      return { l: -w / 2, r: w / 2, t: -15, b: 15 }
+    }
+    const placera = (g: Grupp) => {
+      g.x = g.medl.reduce((a, m) => a + m.p.x, 0) / g.medl.length
+      g.y = g.medl.reduce((a, m) => a + m.p.y, 0) / g.medl.length
+      g.dy = 0
+      const f = form(g)
+      for (let varv = 0; varv < 2; varv++) {
+        for (const p of prickar) {
+          const k = PRICK_RADIE + LUFT
+          const y = g.y + g.dy
+          if (g.x + f.r > p.x - k && g.x + f.l < p.x + k && y + f.b > p.y - k && y + f.t < p.y + k) {
+            g.dy = p.y - k - f.b - g.y
+          }
+        }
+      }
+    }
+    const ruta = (g: Grupp): Ruta => {
+      const f = form(g)
+      return { l: g.x + f.l, r: g.x + f.r, t: g.y + g.dy + f.t, b: g.y + g.dy + f.b }
+    }
+    const krockar = (a: Ruta, b: Ruta) => a.l < b.r + LUFT && b.l < a.r + LUFT && a.t < b.b + LUFT && b.t < a.b + LUFT
+
+    const grupper: Grupp[] = punkter.map(pt => { const g = { medl: [pt], x: 0, y: 0, dy: 0 }; placera(g); return g })
+    for (let slagit = true; slagit;) {
+      slagit = false
+      for (let i = 0; i < grupper.length && !slagit; i++) {
+        for (let j = i + 1; j < grupper.length && !slagit; j++) {
+          if (krockar(ruta(grupper[i]!), ruta(grupper[j]!))) {
+            grupper[i]!.medl.push(...grupper[j]!.medl)
+            grupper.splice(j, 1)
+            placera(grupper[i]!)
+            slagit = true
+          }
+        }
+      }
     }
 
     for (const g of grupper) {
@@ -84,18 +132,17 @@ export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
       const zooma = () => map.fitBounds(grans.pad(0.6), { maxZoom: map.getZoom() + 3 })
       const namn = g.medl.map(m => m.s.name).join(', ')
       const ettSlag = g.medl.every(m => m.s.kat === g.medl[0]!.s.kat)
+      const ll = map.containerPointToLatLng([g.x, g.y + g.dy])
       if (g.medl.length > 1 && ettSlag) {
-        const ll = map.containerPointToLatLng([g.x, g.y])
         L.marker(ll, {
           icon: L.divIcon({ html: `<div style="position:relative">${pinHtml(g.medl[0]!.s.kat)}${antalPaNal(g.medl.length)}</div>`, iconSize: PIN_SIZE, iconAnchor: PIN_ANCHOR, className: '' }),
         }).addTo(lager).bindTooltip(namn, { direction: 'top', offset: [0, -38] }).on('click', zooma)
       } else if (g.medl.length === 1) {
         const m = g.medl[0]!
-        L.marker([m.s.lat, m.s.lng], {
+        L.marker(g.dy ? ll : [m.s.lat, m.s.lng], {
           icon: L.divIcon({ html: pinHtml(m.s.kat), iconSize: PIN_SIZE, iconAnchor: PIN_ANCHOR, className: '' }),
         }).addTo(lager).bindTooltip(m.s.name, { direction: 'top', offset: [0, -38] })
       } else {
-        const ll = map.containerPointToLatLng([g.x, g.y])
         L.marker(ll, { icon: L.divIcon({ html: gruppHtml(rakna(g.medl.map(m => m.s.kat))), iconSize: [0, 0], iconAnchor: [0, 0], className: '' }) })
           .addTo(lager)
           .bindTooltip(namn, { direction: 'top', offset: [0, -18] })
