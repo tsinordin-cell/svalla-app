@@ -52,6 +52,11 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // Refs to current route polylines so they can be replaced when seaPath updates
   const routeLinesRef = useRef<Array<{ remove: () => void }>>([])
   const nalarRef = useRef<ReturnType<typeof ritaRuttNalar> | null>(null)
+  // Senaste utsnittet och om användaren själv har flyttat eller zoomat kartan.
+  // Ändras kartans storlek (mobilens adressfält, vridning, sidan som laddas
+  // klart) passas rutten in igen, men aldrig efter att någon rört kartan.
+  const utsnittRef = useRef<import('leaflet').LatLngBounds | null>(null)
+  const rordRef = useRef(false)
   // Kartan initieras asynkront (dynamisk import av Leaflet). Rit-effekten nedan
   // måste veta NÄR den blivit klar — annars uppstår en kapplöpning där en snabb
   // rutt anländer före kartan, effekten avbryter på mapRef.current === null och
@@ -60,6 +65,24 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // Uppmätt 2026-08-13 på Hammarby Sjöstad → Sandhamn (precomputed, <1 ms
   // serversvar) — just de snabbaste rutterna förlorar kapplöpningen oftast.
   const [mapReady, setMapReady] = useState(false)
+
+  // Passar in utsnittet så att hela rutten syns stort. 2026-12-10: marginalerna
+  // var 56 px åt sidorna och 100 + 76 px upptill och nedtill. På mobilens
+  // 220–280 px höga karta blev det 44–106 px kvar åt rutten, så rutten blev en
+  // liten streckbit, och var kartan lägre än marginalerna (t.ex. medan sidan
+  // laddade) räknade Leaflet fram en ogiltig zoom och hoppade till maxZoom 13
+  // mitt i rutten. Nu: lagom marginaler som aldrig tar mer än knappt hälften av
+  // höjden, kvartszoom så utsnittet blir tätt, och ingen inpassning alls
+  // förrän kartan har en riktig storlek.
+  function passaIn(map: LeafletMap, bounds: import('leaflet').LatLngBounds, animate: boolean): boolean {
+    const size = map.getSize()
+    if (size.x < 80 || size.y < 80) return false
+    const sida = Math.min(32, Math.round(size.x * 0.08))
+    const topp = Math.min(12 + luftTopp, Math.round(size.y * 0.26))
+    const botten = Math.min(14 + luftBotten, Math.round(size.y * 0.18))
+    map.fitBounds(bounds, { paddingTopLeft: [sida, topp], paddingBottomRight: [sida, botten], maxZoom: 13, animate })
+    return true
+  }
 
   // ── Init map (once) ─────────────────────────────────────────────────────────
   // Fits to start/end bounding box — route lines are added by the seaPath effect.
@@ -86,6 +109,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         attributionControl: false,
         scrollWheelZoom: false,
         dragging: !(ettFingerBladdrar && L.Browser.mobile),
+        zoomSnap: 0.25,
       })
       mapRef.current = map
 
@@ -111,7 +135,32 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       nalarRef.current = ritaRuttNalar(L, map, { startLat, startLng, startName, endLat, endLng, endName, stops })
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
-      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13 })
+      utsnittRef.current = bounds
+      // Utan riktig storlek än: en tillfällig vy, inpassningen görs när kartan
+      // fått sin höjd (ResizeObserver nedan).
+      if (!passaIn(map, bounds, false)) map.setView(bounds.getCenter(), 10)
+
+      // Rör användaren kartan passas den inte in igen.
+      const rord = () => { rordRef.current = true }
+      containerRef.current!.addEventListener('pointerdown', rord, { passive: true })
+      containerRef.current!.addEventListener('touchstart', rord, { passive: true })
+      containerRef.current!.addEventListener('wheel', rord, { passive: true })
+
+      // Ny storlek på kartan: passa in rutten igen (så länge ingen rört den).
+      if (typeof ResizeObserver !== 'undefined') {
+        let forra = `${containerRef.current!.clientWidth}x${containerRef.current!.clientHeight}`
+        const ro = new ResizeObserver(() => {
+          const el = containerRef.current
+          if (!el || !mapRef.current) return
+          const nu = `${el.clientWidth}x${el.clientHeight}`
+          if (nu === forra) return
+          forra = nu
+          mapRef.current.invalidateSize({ animate: false })
+          if (!rordRef.current && utsnittRef.current) passaIn(mapRef.current, utsnittRef.current, false)
+        })
+        ro.observe(containerRef.current!)
+        map.once('unload', () => ro.disconnect())
+      }
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
       // ritar en rutt som redan hunnit anlända.
@@ -169,7 +218,8 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         [Math.max(...lats), Math.max(...lngs)],
       )
       // Utan animation: en animerad utzoomning visar kanten på bakgrundskartan.
-      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13, animate: false })
+      utsnittRef.current = bounds
+      if (!rordRef.current) passaIn(map, bounds, false)
     }
 
     update().catch(console.error)
