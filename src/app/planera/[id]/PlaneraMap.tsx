@@ -175,8 +175,10 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       }
 
       // Refit to the actual route geometry (may deviate significantly from straight line)
-      const lats = seaPath.map(p => p[0]!)
-      const lngs = seaPath.map(p => p[1]!)
+      // Platserna i Längs vägen ska synas på kartan, även de som ligger en bit
+      // från linjen (listan och kartan visar samma platser).
+      const lats = [...seaPath.map(p => p[0]!), ...stops.map(s => s.lat)]
+      const lngs = [...seaPath.map(p => p[1]!), ...stops.map(s => s.lng)]
       const bounds = L.latLngBounds(
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
