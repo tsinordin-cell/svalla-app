@@ -9,8 +9,8 @@ import { pinHtml, pinMiniSvg, PIN_SIZE, PIN_ANCHOR, type KartnalKategori } from 
  * målnålen är oförändrade.
  *
  * Nålar som hamnar på varandra slås ihop. Är de av samma slag visas den nålen
- * med antalet på (två badplatser = badnålen med en 2:a), annars Utforskas blå
- * klusterbubbla. Tryck zoomar in. Nålar som ligger på start eller mål visas
+ * med antalet på (två badplatser = badnålen med en 2:a), annars en vit bricka
+ * med en liten nål per slag. Tryck zoomar in. Nålar som ligger på start eller mål visas
  * som små nålar i en bricka på den nålen, så att man ser vad som finns där.
  * Ritas om vid varje zoom.
  */
@@ -141,9 +141,13 @@ function skyltC(namn: string, antal: Antal, mal: boolean, skjut: number) {
   </div>`
 }
 
-// Samma klusterbubbla som Utforska.
-function klungaHtml(n: number) {
-  return `<span style="background:#1e5c82;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:'Inter',system-ui,sans-serif;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)">${n}</span>`
+// Olika slags platser på samma ställe: en vit bricka med en liten nål per slag
+// (Tom 2026-12-10: en siffra säger inte vad som finns där).
+function gruppHtml(antal: Antal) {
+  const delar = antal.map(a =>
+    `<span style="display:inline-flex;align-items:center;gap:1px">${pinMiniSvg(a.kat, 20)}${a.n > 1 ? `<span style="font:800 11px/1 system-ui,-apple-system,sans-serif;color:#14303f">${a.n}</span>` : ''}</span>`,
+  ).join('')
+  return `<div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;height:30px;padding:0 7px;box-sizing:border-box;border-radius:15px;background:#fff;white-space:nowrap;box-shadow:0 1px 2px rgba(0,30,50,0.18),0 4px 12px rgba(0,30,50,0.25);cursor:pointer">${delar}</div>`
 }
 
 export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
@@ -188,9 +192,9 @@ export function ritaRuttNalar(L: LeafletNS, map: LeafletMap, d: Indata) {
         }).addTo(lager).bindTooltip(m.s.name, { direction: 'top', offset: [0, -38] })
       } else {
         const ll = map.containerPointToLatLng([g.x, g.y])
-        L.marker(ll, { icon: L.divIcon({ html: klungaHtml(g.medl.length), iconSize: [34, 34], iconAnchor: [17, 17], className: '' }) })
+        L.marker(ll, { icon: L.divIcon({ html: gruppHtml(rakna(g.medl.map(m => m.s.kat))), iconSize: [0, 0], iconAnchor: [0, 0], className: '' }) })
           .addTo(lager)
-          .bindTooltip(namn, { direction: 'top', offset: [0, -16] })
+          .bindTooltip(namn, { direction: 'top', offset: [0, -18] })
           .on('click', zooma)
       }
     }

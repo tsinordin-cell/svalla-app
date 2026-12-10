@@ -192,15 +192,19 @@ export default async function PlaneraIdPage({ params }: Props) {
  // ser om platsen är en krog, en bensinmack eller en badplats. Platsens egen
  // typ avgör, precis som på Utforska; skälet till stoppet tar över bara när
  // typen inte säger något.
- const mapStops = sortedStops.map(s => {
-   const kat = platsKategori({ name: s.name, type: s.type, categories: s.categories })
-   return {
-     lat: s.lat,
-     lng: s.lng,
-     name: s.name,
-     kat: (kat === 'annat' ? (REASON_KAT[s.reason] ?? 'annat') : kat) as KartnalKategori,
-   }
- })
+ // Öarna i Längs vägen får öns nål, så att kartan visar samma platser som listan.
+ const mapStops = [
+   ...islands.map(o => ({ lat: o.lat, lng: o.lng, name: o.name, kat: 'o' as KartnalKategori })),
+   ...sortedStops.map(s => {
+     const kat = platsKategori({ name: s.name, type: s.type, categories: s.categories })
+     return {
+       lat: s.lat,
+       lng: s.lng,
+       name: s.name,
+       kat: (kat === 'annat' ? (REASON_KAT[s.reason] ?? 'annat') : kat) as KartnalKategori,
+     }
+   }),
+ ]
 
 
  // Längs vägen: öar och stopp i en lista, i ordning från start till mål.
