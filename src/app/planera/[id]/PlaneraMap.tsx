@@ -70,10 +70,15 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
     async function init() {
       const L = (await import('leaflet')).default
 
-      // Initial bounds: straight line start → end. Will be refitted when seaPath arrives.
+      // Initial bounds: start, mål och platserna längs vägen (samma som
+      // omzoomningen när sjöleden kommit), så kartan inte behöver zooma ut
+      // efteråt. En utzoomning med animation visar kanten på bakgrundskartan
+      // som en tunn ram en kort stund.
+      const lat0 = [startLat, endLat, ...stops.map(s => s.lat)]
+      const lng0 = [startLng, endLng, ...stops.map(s => s.lng)]
       const bounds = L.latLngBounds(
-        [Math.min(startLat, endLat) - 0.05, Math.min(startLng, endLng) - 0.05],
-        [Math.max(startLat, endLat) + 0.05, Math.max(startLng, endLng) + 0.05],
+        [Math.min(...lat0) - 0.02, Math.min(...lng0) - 0.02],
+        [Math.max(...lat0) + 0.02, Math.max(...lng0) + 0.02],
       )
 
       const map = L.map(containerRef.current!, {
@@ -163,7 +168,8 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
       )
-      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13 })
+      // Utan animation: en animerad utzoomning visar kanten på bakgrundskartan.
+      map.fitBounds(bounds, { paddingTopLeft: [56, 56 + luftTopp], paddingBottomRight: [56, 48 + luftBotten], maxZoom: 13, animate: false })
     }
 
     update().catch(console.error)
