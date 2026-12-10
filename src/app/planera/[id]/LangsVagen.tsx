@@ -75,7 +75,8 @@ export default function LangsVagen({ poster, intressen }: { poster: LangsPost[];
                     background: `${p.farg}14`, color: p.farg,
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   }}>
-                    <Icon name={p.ikon} size={19} stroke={2} />
+                    {/* 2026-12-10 (Tom): ikonen var liten i cirkeln, 19 → 26 px. De målade ikonerna har luft runt sig. */}
+                    <Icon name={p.ikon} size={26} stroke={2} />
                   </span>
                   <span style={{
                     display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
