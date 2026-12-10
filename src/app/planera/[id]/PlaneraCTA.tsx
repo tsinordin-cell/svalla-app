@@ -10,7 +10,7 @@ export const SEKUNDAR: CSSProperties = {
   width: '100%', minHeight: 46, padding: '11px 12px', borderRadius: 14,
   background: 'var(--white)', color: 'var(--sea)',
   border: '1.5px solid rgba(30,92,130,0.25)', fontSize: 13.5, fontWeight: 700,
-  cursor: 'pointer', fontFamily: 'inherit', lineHeight: 1.25,
+  cursor: 'pointer', fontFamily: 'inherit', lineHeight: 1.25, textAlign: 'center',
   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
 }
 
@@ -76,18 +76,18 @@ export default function PlaneraCTA({ routeId, doneTripId, children }: { routeId:
         Starta turen nu
       </button>
       {/* Två likadana mindre knappar på en rad under huvudknappen
-          (2026-12-10, Tom: lugnare och mer premium). På smal skärm
-          bryts de till var sin rad. */}
+          (2026-12-10, Tom: lugnare och mer premium). De står i rad även på
+          en vanlig telefon; texten bryts då till två rader i båda. */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <button
           onClick={() => ga('manuell')}
           disabled={loading !== null}
-          style={{ ...SEKUNDAR, flex: '1 1 190px', opacity: loading === 'manuell' ? 0.7 : 1 }}
+          style={{ ...SEKUNDAR, flex: '1 1 150px', opacity: loading === 'manuell' ? 0.7 : 1 }}
         >
           <Icon name="check" size={15} stroke={2.4} />
           Jag har redan gjort turen
         </button>
-        {children && <div style={{ flex: '1 1 190px', display: 'flex' }}>{children}</div>}
+        {children && <div style={{ flex: '1 1 150px', display: 'flex' }}>{children}</div>}
       </div>
       <p style={{ fontSize: 12, color: 'var(--txt3)', margin: '2px 4px 0', lineHeight: 1.4 }}>
         Turen loggas i din loggbok med rutten kopplad. Start och mål fylls i åt dig.
