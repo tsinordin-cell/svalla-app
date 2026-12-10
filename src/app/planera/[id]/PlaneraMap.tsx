@@ -4,16 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
-import { ritaNyaNalar } from './kartnalar'
-
-type Stop = {
-  lat: number
-  lng: number
-  name: string
-  reason: string
-  color: string
-  emoji: string
-}
+import { ritaRuttNalar, type RuttNal } from './kartnalar'
 
 /**
  * Routing-safety layer (2026-05-29):
@@ -34,7 +25,8 @@ type Props = {
   endLat: number
   endLng: number
   endName: string
-  stops: Stop[]
+  /** Platserna längs vägen, med Utforskas kategori för nålen. */
+  stops: RuttNal[]
   /** null = skeleton (route not yet computed); non-null = draw path and refit */
   seaPath: [number, number][] | null
   /** Routing-safety: avgör linjestil (solid vs streckad) */
@@ -51,17 +43,9 @@ type Props = {
    * bläddra förbi en stor karta. Två fingrar zoomar som vanligt.
    */
   ettFingerBladdrar?: boolean
-  /**
-   * Förhandsvisning av nya kartnålar (2026-12-10, Tom: "pinnarna känns inte
-   * premium"). 'nu' = dagens utseende. a = små numrerade, b = lika nålar,
-   * c = små prickar med namn. Bara i förhandsversioner, se page.tsx.
-   */
-  pinStil?: PinStil
 }
 
-export type PinStil = 'nu' | 'a' | 'b' | 'c'
-
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, ettFingerBladdrar = false, pinStil = 'nu' }: Props) {
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, ettFingerBladdrar = false }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
@@ -105,77 +89,8 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         maxZoom: 18, opacity: 0.85, crossOrigin: '',
       }).addTo(map)
 
-      if (pinStil === 'nu') {
-        // ── Start marker — premium pin med teal-gradient ─────────────────────
-        // Pin-form (28×36), inre play-symbol, vit ring + djup drop-shadow.
-        // Visuellt distinkt från stops så ögat hittar startpunkten direkt.
-        const startPinHtml = `<div style="position:relative;width:28px;height:36px;filter:drop-shadow(0 3px 6px rgba(0,45,60,0.35));">
-          <svg viewBox="0 0 28 36" width="28" height="36" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="svalla-pin-start" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2bb673"/>
-                <stop offset="100%" stop-color="#0e8a52"/>
-              </linearGradient>
-            </defs>
-            <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 22 14 22s14-12.5 14-22C28 6.27 21.73 0 14 0z"
-              fill="url(#svalla-pin-start)" stroke="#fff" stroke-width="2.2"/>
-            <circle cx="14" cy="14" r="4.6" fill="#fff"/>
-            <polygon points="12.5,11 17,14 12.5,17" fill="#0e8a52"/>
-          </svg>
-        </div>`
-        L.marker([startLat, startLng], {
-          icon: L.divIcon({
-            html: startPinHtml,
-            iconSize: [28, 36], iconAnchor: [14, 36], className: '',
-          }),
-        }).addTo(map).bindTooltip(`Start · ${startName}`, { direction: 'top', offset: [0, -32] })
-
-        // ── End marker — premium pin med accent-gradient + flag ─────────────
-        // Samma pin-grund som start, men accent-orange + checkered flag-symbol.
-        const endPinHtml = `<div style="position:relative;width:28px;height:36px;filter:drop-shadow(0 3px 6px rgba(0,45,60,0.35));">
-          <svg viewBox="0 0 28 36" width="28" height="36" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="svalla-pin-end" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#d9602a"/>
-                <stop offset="100%" stop-color="#a14515"/>
-              </linearGradient>
-            </defs>
-            <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 22 14 22s14-12.5 14-22C28 6.27 21.73 0 14 0z"
-              fill="url(#svalla-pin-end)" stroke="#fff" stroke-width="2.2"/>
-            <circle cx="14" cy="14" r="4.6" fill="#fff"/>
-            <rect x="12" y="11" width="2" height="6" fill="#a14515"/>
-            <rect x="14" y="11" width="2" height="2" fill="#a14515"/>
-            <rect x="16" y="13" width="2" height="2" fill="#a14515"/>
-            <rect x="14" y="15" width="2" height="2" fill="#a14515"/>
-          </svg>
-        </div>`
-        L.marker([endLat, endLng], {
-          icon: L.divIcon({
-            html: endPinHtml,
-            iconSize: [28, 36], iconAnchor: [14, 36], className: '',
-          }),
-        }).addTo(map).bindTooltip(`Mål · ${endName}`, { direction: 'top', offset: [0, -32] })
-
-        // ── Stop markers — kategorifärgad cirkel med outer ring för "lifted" feel ──
-        for (const stop of stops) {
-          L.marker([stop.lat, stop.lng], {
-            icon: L.divIcon({
-              html: `<div style="
-                width:34px;height:34px;border-radius:50%;
-                background:${stop.color};
-                border:2.5px solid #fff;
-                display:flex;align-items:center;justify-content:center;
-                box-shadow: 0 0 0 1px rgba(0,45,60,0.06), 0 3px 10px rgba(0,45,60,0.22);
-                transition: transform 140ms ease;
-              ">${stop.emoji}</div>`,
-              iconSize: [34, 34], iconAnchor: [17, 17], className: '',
-            }),
-          }).addTo(map)
-            .bindTooltip(stop.name, { direction: 'top', offset: [0, -16] })
-        }
-      } else {
-        ritaNyaNalar(L, map, pinStil, { startLat, startLng, startName, endLat, endLng, endName, stops })
-      }
+      // Start, mål och platserna längs vägen. Platserna har Utforskas nålar.
+      ritaRuttNalar(L, map, { startLat, startLng, startName, endLat, endLng, endName, stops })
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
       map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })

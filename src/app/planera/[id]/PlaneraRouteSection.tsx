@@ -21,7 +21,7 @@
 import { useState, useEffect, type CSSProperties, type ReactNode } from 'react'
 import Link from 'next/link'
 import PlaneraMap from './PlaneraMapDynamic'
-import type { PinStil } from './PlaneraMap'
+import type { RuttNal } from './kartnalar'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
@@ -49,15 +49,6 @@ function pathKm(path: [number, number][]): number {
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
-type Stop = {
-  lat: number
-  lng: number
-  name: string
-  reason: string
-  color: string
-  emoji: string
-}
-
 type Props = {
   startLat: number
   startLng: number
@@ -65,9 +56,8 @@ type Props = {
   endLat: number
   endLng: number
   endName: string
-  stops: Stop[]
-  /** Kartnålarnas utseende, se PlaneraMap. 'nu' = dagens. */
-  pinStil?: PinStil
+  /** Platserna längs vägen, med Utforskas nålkategori. */
+  stops: RuttNal[]
   /** Haversine (rät linje) distans — används som initial uppskattning */
   haversineDistKm: number
   /** Rutt-id för felrapportering */
@@ -101,7 +91,6 @@ export default function PlaneraRouteSection({
   startLat, startLng, startName,
   endLat, endLng, endName,
   stops,
-  pinStil = 'nu',
   haversineDistKm,
   routeId,
   vind,
@@ -338,7 +327,6 @@ export default function PlaneraRouteSection({
               luftTopp={44}
               luftBotten={28}
               ettFingerBladdrar
-              pinStil={pinStil}
             />
           </div>
           {/* Tillbaka-knappen ligger som en glasknapp ovanpå kartan. */}

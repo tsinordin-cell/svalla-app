@@ -10,6 +10,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import PlaneraMap from '../../planera/[id]/PlaneraMapDynamic'
 import Icon from '@/components/Icon'
+import type { KartnalKategori } from '@/lib/kartnal'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import { useDagsljus } from '../../planera/[id]/PlaneraDagsljus'
 
@@ -24,6 +25,11 @@ type Rutt = {
   intressen: string[]
 }
 type MapStop = { lat: number; lng: number; name: string; reason: string; color: string; emoji: string }
+// Ruttsidans karta ritar Utforskas nålar sedan 2026-12-10 och vill ha kategorin.
+const FORSLAG_KAT: Record<string, KartnalKategori> = {
+  'Krog längs rutten': 'krog', 'Bastu längs rutten': 'bastu', 'Badplats längs rutten': 'bad',
+  'Brygga att lägga till vid': 'brygga', 'Bränslestopp längs rutten': 'bensin',
+}
 type Vind = {
   band: string; medelMs: number; byarMs: number | null
   punkter: Array<{ namn: string; ms: number | null; grad: number | null; kompass: string | null }>
@@ -107,7 +113,7 @@ function Karta({ r, stops, path, quality, hojd, radie = 0, className }: {
       <PlaneraMap
         startLat={r.startLat} startLng={r.startLng} startName={r.start}
         endLat={r.endLat} endLng={r.endLng} endName={r.mal}
-        stops={stops} seaPath={path} quality={quality}
+        stops={stops.map(s => ({ lat: s.lat, lng: s.lng, name: s.name, kat: FORSLAG_KAT[s.reason] ?? 'annat' }))} seaPath={path} quality={quality}
       />
     </div>
   )
