@@ -62,6 +62,8 @@ type Props = {
   haversineDistKm: number
   /** Rutt-id för felrapportering */
   routeId: string
+  /** Båttypen restiden visas för först: profilens, annars segelbåt. */
+  startBatt?: BoatProfile
   /** Vinden på en rad (VindRad), renderad av sidan. */
   vind?: ReactNode
   /** Starta turen och de fyra rutorna (RuttHandlingar). */
@@ -93,6 +95,7 @@ export default function PlaneraRouteSection({
   stops,
   haversineDistKm,
   routeId,
+  startBatt = 'segel',
   vind,
   handlingar,
   langs,
@@ -113,7 +116,7 @@ export default function PlaneraRouteSection({
   // Tom valde punkt 6). Varningar och felbesked visas alltid i sin helhet.
   const [visaKvalitetText, setVisaKvalitetText] = useState(false)
   const [visaPassager, setVisaPassager] = useState(false)
-  const [batt, setBatt] = useState<BoatProfile>('segel')
+  const [batt, setBatt] = useState<BoatProfile>(startBatt)
 
   // ── Fetch route ─────────────────────────────────────────────────────────
   useEffect(() => {

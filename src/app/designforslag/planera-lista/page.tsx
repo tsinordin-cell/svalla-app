@@ -1,0 +1,51 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { createServerSupabaseClient as createClient } from '@/lib/supabase-server'
+import WeatherPillServer from '@/components/WeatherPillServer'
+import { ISLAND_COORDS } from '@/lib/islandCoords'
+import PlaneraVy from '@/app/planera/PlaneraVy'
+import { tillRuttKort, type PlannedRoute, type RuttRad } from '@/app/planera/ruttkort'
+
+/**
+ * Förhandsvisning av /planera med två riktiga sparade rutter (2026-12-10,
+ * Tom: "Bygg förhandsvisning"). Samma vy och samma uträkningar som sidan,
+ * men korten visas utan inloggning, så att de kan granskas och fotas.
+ * Rutterna är de två i Toms skärmdump. Båda har sjövägen sparad med
+ * kvaliteten grid (läst i databasen 2026-12-10), och den sätts här eftersom
+ * planerad_rutt inte lämnar ut kvaliteten.
+ * Finns bara i förhandsversioner, aldrig på svalla.se.
+ */
+export const metadata: Metadata = {
+  title: 'Förhandsvisning: Planera',
+  robots: { index: false, follow: false },
+}
+
+export const dynamic = 'force-dynamic'
+
+const RUTTER = [
+  '0306a769-acdf-4f3a-b9e5-b1a6758a60fd', // Frihamnen → Saltsjöbaden
+  '1dc7a27b-eb90-47b2-869e-ac559b1ce34f', // Strömkajen → Rindö
+]
+
+const VADERORT = ISLAND_COORDS.find(o => o.slug === 'vaxholm') ?? { name: 'Vaxholm', lat: 59.4022, lng: 18.3520 }
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ batt?: string }> }) {
+  if (process.env.VERCEL_ENV === 'production') notFound()
+  // ?batt=motor eller ?batt=kajak visar restiden för den båttypen; utan, segelbåt.
+  const { batt: b } = await searchParams
+  const batt = b === 'motor' ? 'motor' : b === 'kajak' ? 'kajak' : 'segel'
+  const supabase = await createClient()
+  const kort: PlannedRoute[] = []
+  for (const id of RUTTER) {
+    const { data } = await supabase.rpc('planerad_rutt', { p_id: id }).maybeSingle()
+    if (data) kort.push(tillRuttKort({ ...(data as RuttRad), cached_quality: 'grid' }))
+  }
+  return (
+    <PlaneraVy
+      inloggad
+      myRoutes={kort}
+      batt={batt}
+      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
+    />
+  )
+}
