@@ -45,14 +45,9 @@ type Props = {
    */
   luftTopp?: number
   luftBotten?: number
-  /**
-   * I mobilen flyttar ett finger sidan i stället för kartan, så att man kan
-   * bläddra förbi en stor karta. Två fingrar zoomar som vanligt.
-   */
-  ettFingerBladdrar?: boolean
 }
 
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, ettFingerBladdrar = false }: Props) {
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
@@ -86,7 +81,9 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         zoomControl: false,
         attributionControl: false,
         scrollWheelZoom: false,
-        dragging: !(ettFingerBladdrar && L.Browser.mobile),
+        // Ett finger flyttar kartan, två fingrar zoomar (Max, 2026-12-11).
+        // Sidan bläddras från arket under kartan, som alltid syns i mobilen.
+        dragging: true,
       })
       mapRef.current = map
 
