@@ -81,7 +81,7 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;color:#eef3
     </table>
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin-top:12px">
       <tr><td align="center">
-        <p style="font-size:11px;color:#8aa4b0;margin:0">Svalla AB · Stockholm · svalla.se</p>
+        <p style="font-size:11px;color:#8aa4b0;margin:0">Svalla · Stockholm · svalla.se</p>
       </td></tr>
     </table>
   </td></tr>
