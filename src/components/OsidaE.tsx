@@ -616,8 +616,16 @@ a.e-bra-rad:hover{border-color:#1e5c82}
   .e-pilar{display:flex;gap:8px;position:absolute;top:-58px;right:0}
   .e-pilar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(13,36,64,.18);background:#fffdf8;color:#0d2440;font-size:16px;cursor:pointer}
 }
+/* Mobil: brödsmulorna högt upp i bilden, rubrik och ingress i mitten, pillren längst ned.
+   Toppen får växa om ingressen är lång, så att inget hamnar utanför bilden. */
+@media (max-width:767px){
+  .e-topp{height:auto;min-height:clamp(380px,58vh,620px)}
+  .e-topp>.e-topp-inre{align-self:stretch;display:flex;flex-direction:column;padding-top:22px}
+  .e-topp>.e-topp-inre>.e-h1{margin-top:auto}
+  .e-topp>.e-topp-inre>.e-chips:not(:empty){margin-top:auto}
+}
 @media (max-width:700px){
-  .e-topp{height:clamp(340px,50svh,460px)}
+  .e-topp{height:auto;min-height:clamp(340px,50svh,460px)}
   .e-vagtopp{height:210px}
   .e-topp-inre{padding:0 16px 52px}
   .e-inre{padding:0 16px}
