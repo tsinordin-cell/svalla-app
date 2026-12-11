@@ -333,7 +333,6 @@ export default function PlaneraRouteSection({
               quality={quality}
               luftTopp={44}
               luftBotten={28}
-              ettFingerBladdrar
             />
           </div>
           {/* Tillbaka-knappen ligger som en glasknapp ovanpå kartan. */}
