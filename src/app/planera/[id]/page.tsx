@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { createServerSupabaseClient as createClient } from '@/lib/supabase-server'
 import type { ScoredStop } from '@/lib/planner'
 import { haversineKm, crossTrack } from '@/lib/planner'
-import { buildRouteForecast } from '@/lib/routeForecast'
+import { buildRouteForecast, classifyBand } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
 import RuttHandlingar from './RuttHandlingar'
 import VindRad, { type VindData } from './VindRad'
@@ -237,6 +237,16 @@ export default async function PlaneraIdPage({ params }: Props) {
      grad: w.forecast?.directionDeg ?? null,
      kompass: w.forecast?.directionCompass ?? null,
    })),
+   // Vinden över dagen: varannan timme, sex värden (~10 h). Klockslag i svensk tid.
+   timmar: forecast.overDagen
+     .filter((_, i) => i % 2 === 0)
+     .slice(0, 6)
+     .map(h => ({
+       klocka: new Intl.DateTimeFormat('sv-SE', { hour: '2-digit', timeZone: 'Europe/Stockholm' }).format(new Date(h.timeIso)),
+       ms: h.speedMs,
+       grad: h.directionDeg,
+       band: classifyBand(h.speedMs),
+     })),
  } : null
 
  // Kartan först (2026-12-10, Tom valde A). Sidhuvudet, sträck-brickan och

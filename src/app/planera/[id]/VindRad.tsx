@@ -6,6 +6,9 @@
  * Raden visar vindstyrkan och tre små pilar (start, mitten, mål). Ett tryck
  * fäller ut samma uppgifter som förut stod i rutan "Vind längs rutten": namn,
  * riktning och m/s per punkt, medelvind i knop och källan (SMHI).
+ *
+ * Under raden (2026-12-10): vinden över dagen mitt på rutten, varannan timme,
+ * alltid synlig, så man ser om det blåser upp under turen. Källa SMHI.
  */
 
 import { useState } from 'react'
@@ -17,6 +20,8 @@ export type VindData = {
   medelKnop: number
   byarMs: number | null
   punkter: Array<{ namn: string; ms: number | null; grad: number | null; kompass: string | null }>
+  /** Vinden över dagen mitt på rutten, varannan timme (SMHI). Tom lista = ingen remsa. */
+  timmar?: Array<{ klocka: string; ms: number; grad: number; band: 'calm' | 'moderate' | 'fresh' | 'strong' }>
 }
 
 const BAND = {
@@ -80,6 +85,25 @@ export default function VindRad({ vind }: { vind: VindData }) {
           <Icon name="chevronRight" size={16} />
         </span>
       </button>
+
+      {!okand && vind.timmar && vind.timmar.length >= 3 && (
+        <div style={{ paddingBottom: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${vind.timmar.length}, 1fr)` }}>
+            {vind.timmar.map(t => (
+              <div key={t.klocka} style={{ textAlign: 'center' }}>
+                <div style={{ fontSize: 11, color: 'var(--txt3)', fontWeight: 600 }}>{t.klocka}</div>
+                <div style={{ margin: '3px 0 1px', display: 'flex', justifyContent: 'center' }}>
+                  <Pil grad={t.grad} farg={BAND[t.band].txt} storlek={16} />
+                </div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: BAND[t.band].txt, fontVariantNumeric: 'tabular-nums' }}>{Math.round(t.ms)}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ fontSize: 11, color: 'var(--txt3)', marginTop: 6, textAlign: 'center' }}>
+            Vind mitt på rutten i m/s, varannan timme · Källa: SMHI
+          </div>
+        </div>
+      )}
 
       {oppen && (
         <div style={{ paddingBottom: 12 }}>
