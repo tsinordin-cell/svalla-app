@@ -140,8 +140,8 @@ export function byggPlatslista(rader: PlatsRad[]): Platslista {
 
 /** Instruktionen som står direkt under listan i systemprompten. */
 export const PLATSLISTA_REGLER =
-  'När du nämner en plats ur listan, länka till platssidan på Svalla. Om bokningslänk finns, visa den tydligt: ' +
-  '[Boka bord →](länken ur listan). Du kan inte boka själv; skicka länken. ' +
+  'När du nämner en plats ur listan, länka till platssidan på Svalla. Bokningslänken visas på platsens kort ' +
+  'under svaret, så du behöver inte skriva den. Du kan inte boka själv. ' +
   'Öppettiderna i listan är säsongstider ur Svallas platsdata, inte dagens. Ange dem ordagrant som "enligt Svalla", ' +
   'jämför med dagens datum och be användaren ringa innan. Står det "Öppettider: saknas" har du inga tider: säg det och ' +
   'hitta inte på några. Listan är grupperad per region; föreslå bara platser i den region frågan gäller. ' +
