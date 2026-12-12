@@ -1,18 +1,24 @@
+'use client'
+
 import Link from 'next/link'
+import Image from 'next/image'
 import Icon, { type IconName } from '@/components/Icon'
 import SaveIslandButton from '@/components/SaveIslandButton'
 import type { IslandChip } from '@/lib/islandsAlongRoute'
 
 /**
- * "Längs vägen" (2026-12-10, ruttsidan med kartan först, Tom valde A).
+ * "Längs vägen" — öarna och stoppen längs rutten, i den ordning man passerar
+ * dem.
  *
- * Öarna och stoppen längs rutten i en enda rad med kort, i den ordning man
- * passerar dem. Förut två listor under varandra. Varje kort leder dit det
- * gjorde förut: ön till sin ösida (/o/…), stoppet till sin platssida
- * (/upptack/…). Hjärtat på öarna sparar ön i Min skärgård som förut, och
- * öns egenskaper (gästhamn, krog, bad …) står som små ikoner.
+ * 2026-12-12 (Max punkt 3, Tom valde "Direkt, lägg till med plus"): en lista
+ * under kartan i stället för en rad kort i sidled. Varje rad har platsens
+ * bild där vi har en (annars kategoriikonen), och stoppen har en knapp:
+ * plus lägger till stoppet i rutten, minus tar bort det. Rutten börjar alltid
+ * direkt från start till mål; sjöleden, tiden och sträckan räknas om i
+ * PlaneraRouteSection när man trycker.
  *
- * I mobilen bläddrar man i sidled, på datorn står korten två och två.
+ * Öarna har spara-hjärtat som förut och leder till sin ösida. Stoppen leder
+ * till sin platssida när man trycker på namnet.
  */
 
 export type LangsPost = {
@@ -26,6 +32,12 @@ export type LangsPost = {
   href: string
   /** Bara för öar: spara-hjärtat och öns egenskaper. */
   o?: { slug: string; chips: IslandChip[] }
+  /** Bara för stopp: läget, för att lägga till stoppet i rutten. */
+  stopp?: { lat: number; lng: number }
+  /** Bild vi redan har (ösidans foto, platsens egen bild eller lagrat foto). */
+  bild?: string
+  /** Fotograf och licens för Commons-bilder. Ska visas. */
+  kredit?: { text: string; href: string | null }
 }
 
 const CHIP: Record<IslandChip, { label: string; icon: IconName }> = {
@@ -40,18 +52,40 @@ const CHIP: Record<IslandChip, { label: string; icon: IconName }> = {
 
 const kmText = (d: number) => (d < 1 ? '<1 km' : `${String(Math.round(d * 10) / 10).replace('.', ',')} km`)
 
-export default function LangsVagen({ poster, intressen }: { poster: LangsPost[]; intressen: string[] }) {
+type Props = {
+  poster: LangsPost[]
+  intressen: string[]
+  /** Nycklarna för stoppen som ligger i rutten. */
+  valda: string[]
+  onVaxla: (key: string) => void
+  /** Stoppet vars plus/minus just räknas om. */
+  laddar: string | null
+  /** Stopp som inte gick att nå, med beskedet. */
+  fel: { key: string; text: string } | null
+  /** Falskt när det inte finns någon sjöväg att lägga stopp på. */
+  kanLaggaTill: boolean
+}
+
+export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, fel, kanLaggaTill }: Props) {
+  const harStopp = poster.some(p => p.stopp)
+  const krediter = poster.filter(p => p.bild && p.kredit)
+
   return (
     <section aria-labelledby="langs-vagen">
       <h2 id="langs-vagen" style={{
         fontFamily: 'inherit', fontSize: 19, fontWeight: 700, color: 'var(--txt)',
-        margin: '0 0 12px', letterSpacing: '-0.01em',
+        margin: 0, letterSpacing: '-0.01em',
       }}>
         Längs vägen {poster.length > 0 && <span style={{ color: 'var(--txt3)', fontWeight: 500 }}>{poster.length}</span>}
       </h2>
+      {harStopp && kanLaggaTill && (
+        <p style={{ fontSize: 13, color: 'var(--txt3)', margin: '4px 0 0' }}>
+          Tryck <span style={{ fontWeight: 700, color: 'var(--sea)' }}>+</span> för att lägga till ett stopp i rutten.
+        </p>
+      )}
 
       {poster.length === 0 ? (
-        <div style={{ borderRadius: 18, padding: '18px 16px', background: 'rgba(30,92,130,0.05)' }}>
+        <div style={{ borderRadius: 18, padding: '18px 16px', background: 'rgba(30,92,130,0.05)', marginTop: 12 }}>
           <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', margin: '0 0 6px' }}>Inga registrerade stopp längs rutten</p>
           <p style={{ fontSize: 13, color: 'var(--txt3)', margin: '0 0 12px', lineHeight: 1.5 }}>
             Vi hittade inga platser som matchar dina intressen ({intressen.length > 0 ? intressen.join(', ') : 'alla'}) längs den här sträckan. Det kan bero på att rutten går utanför skärgårdsområden vi täcker, eller att platser ännu inte lagts till.
@@ -61,55 +95,102 @@ export default function LangsVagen({ poster, intressen }: { poster: LangsPost[];
           </Link>
         </div>
       ) : (
-        <div className="rv-langs">
+        <ul className="rv-lista">
           {poster.map(p => {
+            const vald = valda.includes(p.key)
             const omvag = !p.o && p.distKm > 5
+            const radFel = fel?.key === p.key ? fel.text : null
+            const upptagen = laddar === p.key
             return (
-              <div key={p.key} className="rv-tryck rv-kort" style={{
-                position: 'relative', borderRadius: 18, background: 'var(--white)',
-                boxShadow: '0 1px 2px rgba(0,30,50,0.06), 0 6px 18px rgba(0,30,50,0.06)',
-              }}>
-                <Link href={p.href} style={{ display: 'block', padding: 14, textDecoration: 'none', height: '100%', boxSizing: 'border-box' }}>
-                  <span style={{
-                    width: 38, height: 38, borderRadius: '50%',
-                    background: `${p.farg}14`, color: p.farg,
-                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                  }}>
-                    <Icon name={p.ikon} size={19} stroke={2} />
+              <li key={p.key} className={vald ? 'rv-rad rv-rad-vald' : 'rv-rad'}>
+                <Link href={p.href} className="rv-rad-lank">
+                  <span className="rv-tumme" style={p.bild ? undefined : { background: `${p.farg}14`, color: p.farg }}>
+                    {p.bild ? (
+                      <Image src={p.bild} alt="" fill sizes="64px" style={{ objectFit: 'cover' }} />
+                    ) : (
+                      <Icon name={p.ikon} size={22} stroke={2} />
+                    )}
                   </span>
-                  <span style={{
-                    display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
-                    fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginTop: 12, lineHeight: 1.25, minHeight: 35,
-                  }}>
-                    {p.namn}
-                  </span>
-                  <span style={{ display: 'block', fontSize: 12, color: 'var(--txt3)', marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {p.typ} · <span style={omvag ? { color: '#c05010', fontWeight: 700 } : undefined}>{kmText(p.distKm)}{omvag ? ' omväg' : ''}</span>
-                  </span>
-                  {p.under && (
-                    <span style={{ display: 'block', fontSize: 11.5, color: 'var(--txt3)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {p.under}
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <span style={{
+                      display: 'block', fontSize: 15, fontWeight: 700, color: 'var(--txt)', lineHeight: 1.25,
+                      whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                    }}>
+                      {p.namn}
                     </span>
-                  )}
-                  {p.o && p.o.chips.length > 0 && (
-                    <span style={{ display: 'flex', gap: 6, marginTop: 8, color: 'var(--txt3)' }}>
-                      {p.o.chips.map(c => (
-                        <span key={c} title={CHIP[c].label} aria-label={CHIP[c].label} style={{ display: 'inline-flex' }}>
-                          <Icon name={CHIP[c].icon} size={13} stroke={2.2} />
-                        </span>
-                      ))}
+                    <span style={{ display: 'block', fontSize: 12.5, color: 'var(--txt3)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {vald ? (
+                        <span style={{ color: 'var(--sea)', fontWeight: 700 }}>I rutten</span>
+                      ) : (
+                        <>{p.typ} · <span style={omvag ? { color: '#c05010', fontWeight: 700 } : undefined}>{kmText(p.distKm)}{omvag ? ' omväg' : ''}</span></>
+                      )}
+                      {p.under ? ` · ${p.under}` : ''}
                     </span>
-                  )}
+                    {p.o && p.o.chips.length > 0 && (
+                      <span style={{ display: 'flex', gap: 7, marginTop: 5, color: 'var(--txt3)' }}>
+                        {p.o.chips.map(c => (
+                          <span key={c} title={CHIP[c].label} aria-label={CHIP[c].label} style={{ display: 'inline-flex' }}>
+                            <Icon name={CHIP[c].icon} size={13} stroke={2.2} />
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                    {radFel && (
+                      <span role="alert" style={{ display: 'block', fontSize: 12.5, color: '#b3352f', fontWeight: 600, marginTop: 3 }}>
+                        {radFel}
+                      </span>
+                    )}
+                  </span>
                 </Link>
                 {p.o && (
-                  <span style={{ position: 'absolute', top: 10, right: 10 }}>
+                  <span className="rv-rad-knapp">
                     <SaveIslandButton islandSlug={p.o.slug} islandName={p.namn} variant="icon" />
                   </span>
                 )}
-              </div>
+                {p.stopp && kanLaggaTill && (
+                  <span className="rv-rad-knapp">
+                    <button
+                      type="button"
+                      className={vald ? 'rv-plus rv-plus-vald' : 'rv-plus'}
+                      onClick={() => onVaxla(p.key)}
+                      disabled={laddar !== null}
+                      aria-pressed={vald}
+                      aria-label={vald ? `Ta bort ${p.namn} ur rutten` : `Lägg till ${p.namn} i rutten`}
+                    >
+                      {upptagen ? (
+                        <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden style={{ animation: 'planera-spin 0.9s linear infinite' }}>
+                          <path strokeLinecap="round" d="M12 3a9 9 0 0 1 9 9" />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" aria-hidden>
+                          <path d="M5 12h14" />
+                          {!vald && <path d="M12 5v14" />}
+                        </svg>
+                      )}
+                    </button>
+                  </span>
+                )}
+              </li>
             )
           })}
-        </div>
+        </ul>
+      )}
+
+      {krediter.length > 0 && (
+        <details style={{ fontSize: 12, color: 'var(--txt3)', lineHeight: 1.7, margin: '10px 0 0' }}>
+          <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Bildkällor (Wikimedia Commons)</summary>
+          <p style={{ margin: '8px 0 0' }}>
+            {krediter.map((p, i) => (
+              <span key={p.key}>
+                {i > 0 && ' · '}
+                {p.namn}:{' '}
+                {p.kredit!.href
+                  ? <a href={p.kredit!.href} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>{p.kredit!.text}</a>
+                  : p.kredit!.text}
+              </span>
+            ))}
+          </p>
+        </details>
       )}
     </section>
   )
