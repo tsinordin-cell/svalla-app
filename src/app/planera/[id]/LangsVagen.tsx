@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import Icon, { type IconName } from '@/components/Icon'
@@ -104,13 +105,7 @@ export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, 
             return (
               <li key={p.key} className={vald ? 'rv-rad rv-rad-vald' : 'rv-rad'}>
                 <Link href={p.href} className="rv-rad-lank">
-                  <span className="rv-tumme" style={p.bild ? undefined : { background: `${p.farg}14`, color: p.farg }}>
-                    {p.bild ? (
-                      <Image src={p.bild} alt="" fill sizes="64px" style={{ objectFit: 'cover' }} />
-                    ) : (
-                      <Icon name={p.ikon} size={22} stroke={2} />
-                    )}
-                  </span>
+                  <Tumme bild={p.bild} ikon={p.ikon} farg={p.farg} />
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{
                       display: 'block', fontSize: 15, fontWeight: 700, color: 'var(--txt)', lineHeight: 1.25,
@@ -193,5 +188,20 @@ export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, 
         </details>
       )}
     </section>
+  )
+}
+
+/** Bild i raden. Om bilden inte går att hämta visas kategorins ikon i stället för en trasig bild. */
+function Tumme({ bild, ikon, farg }: { bild?: string; ikon: IconName; farg: string }) {
+  const [trasig, setTrasig] = useState(false)
+  const visaBild = !!bild && !trasig
+  return (
+    <span className="rv-tumme" style={visaBild ? undefined : { background: `${farg}14`, color: farg }}>
+      {visaBild ? (
+        <Image src={bild} alt="" fill sizes="64px" style={{ objectFit: 'cover' }} onError={() => setTrasig(true)} />
+      ) : (
+        <Icon name={ikon} size={22} stroke={2} />
+      )}
+    </span>
   )
 }

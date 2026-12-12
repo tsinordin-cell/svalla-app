@@ -230,7 +230,7 @@ export default async function PlaneraIdPage({ params }: Props) {
    const wiki = f.source === 'wikimedia'
    if (wiki && !f.credit) continue
    fotoPerStopp.set(id, {
-     url: wiki ? commonsTumme(f.url, 320) : f.url,
+     url: wiki ? commonsTumme(f.url, 330) : f.url,
      ...(wiki ? { kredit: { text: f.credit!.replace(/^Foto:\s*/, '').replace(/,\s*Wikimedia Commons$/, ''), href: f.source_ref } } : {}),
    })
  }
@@ -250,7 +250,7 @@ export default async function PlaneraIdPage({ params }: Props) {
      href: `/o/${o.slug}`,
      o: { slug: o.slug, chips: o.chips },
      ...(b ? {
-       bild: commonsTumme(b.url, 320),
+       bild: commonsTumme(b.url, 330),
        kredit: { text: `${b.fotograf}, ${b.licens}`, href: b.kalla },
      } : {}),
      t: o.t,
