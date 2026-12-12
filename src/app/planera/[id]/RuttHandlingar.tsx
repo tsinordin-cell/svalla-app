@@ -24,6 +24,7 @@ import { createClient } from '@/lib/supabase'
 import Icon, { type IconName } from '@/components/Icon'
 import { useSparaRutt, SparaKontoRuta } from '@/components/useSparaRutt'
 import { useMarkeraBesokt } from './useMarkeraBesokt'
+import { useViaSok } from './viaKontext'
 
 const ORANGE = '#b5591a'
 const GRON = '#157a3e'
@@ -70,9 +71,8 @@ function Ruta({ ikon, label, onClick, href, klar, upptagen, aktiv }: {
   )
 }
 
-function DelaPanel({ routeId, text }: { routeId: string; text: string }) {
+function DelaPanel({ url, text }: { url: string; text: string }) {
   const [kopierad, setKopierad] = useState(false)
-  const url = `https://svalla.se/planera/${routeId}`
   const waUrl = `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`
   const smsUrl = `sms:?body=${encodeURIComponent(`${text} ${url}`)}`
   const knapp = {
@@ -87,7 +87,7 @@ function DelaPanel({ routeId, text }: { routeId: string; text: string }) {
           padding: '10px 12px', borderRadius: 10,
           whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0,
         }}>
-          svalla.se/planera/{routeId}
+          {url.replace(/^https:\/\//, '')}
         </div>
         <button
           type="button"
@@ -132,6 +132,9 @@ export default function RuttHandlingar({ routeId, doneTripId, startName, endName
   const [nyssBesokt, setNyssBesokt] = useState(false)
   const besokt = useMarkeraBesokt(routeId, oar.slugs, oar.names)
   const sparad = useSparaRutt({ routeId, ...spara })
+  // Valda stopp (?via=) följer med när man delar eller måste logga in först.
+  const via = useViaSok()
+  const delaUrl = `https://svalla.se/planera/${routeId}${via}`
 
   useEffect(() => { setHarDelameny(typeof navigator !== 'undefined' && !!navigator.share) }, [])
 
@@ -142,7 +145,7 @@ export default function RuttHandlingar({ routeId, doneTripId, startName, endName
     const supabase = createClient()
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) {
-      router.push(`/logga-in?returnTo=/planera/${routeId}`)
+      router.push(`/logga-in?returnTo=${encodeURIComponent(`/planera/${routeId}${via}`)}`)
       return
     }
     router.push(till === 'gps' ? `/spara?planned_route_id=${routeId}` : `/logga/manuell?planned_route_id=${routeId}`)
@@ -150,14 +153,14 @@ export default function RuttHandlingar({ routeId, doneTripId, startName, endName
 
   async function dela() {
     if (harDelameny) {
-      try { await navigator.share({ title: 'Rutt på Svalla', text: delaText, url: `https://svalla.se/planera/${routeId}` }) } catch { /* avbröt */ }
+      try { await navigator.share({ title: 'Rutt på Svalla', text: delaText, url: delaUrl }) } catch { /* avbröt */ }
       return
     }
     setPanel(p => p === 'dela' ? null : 'dela')
   }
 
   let panelInnehall: ReactNode = null
-  if (panel === 'dela') panelInnehall = <DelaPanel routeId={routeId} text={delaText} />
+  if (panel === 'dela') panelInnehall = <DelaPanel url={delaUrl} text={delaText} />
   if (panel === 'spara' && sparad.fall === 'konto') panelInnehall = <SparaKontoRuta routeId={routeId} nyckel={sparad.nyckel} />
 
   const sparaKlar = sparad.fall === 'agd' || sparad.status === 'saved'

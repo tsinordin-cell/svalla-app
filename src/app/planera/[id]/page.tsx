@@ -10,7 +10,9 @@ import { buildRouteForecast, classifyBand } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
 import RuttHandlingar from './RuttHandlingar'
 import VindRad, { type VindData } from './VindRad'
-import LangsVagen, { type LangsPost } from './LangsVagen'
+import type { LangsPost } from './LangsVagen'
+import { OBILDER } from '@/app/o/obilder.generated'
+import { commonsTumme } from '@/lib/commonsTumme'
 import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
 import RouteDisclaimer from '@/components/RouteDisclaimer'
 import RouteFeedbackButton from '@/components/RouteFeedbackButton'
@@ -190,6 +192,7 @@ export default async function PlaneraIdPage({ params }: Props) {
 
  // Map stop data (only what PlaneraMap needs)
  const mapStops = sortedStops.map(s => ({
+ key: `s-${s.id}`,
  lat: s.lat,
  lng: s.lng,
  name: s.name,
@@ -199,9 +202,45 @@ export default async function PlaneraIdPage({ params }: Props) {
  }))
 
 
+ // Bilder till listan Längs vägen (2026-12-12, Max punkt 3). Bara bilder vi
+ // redan har: platsens egen bild (image_url) först, som i Utforska, annars
+ // första lagrade fotot (place_photos). Inga stockbilder och inga anrop till
+ // Google (svarar 403 sedan augusti). Saknas bild visas kategoriikonen.
+ const stoppIds = sortedStops.map(s => String(s.id))
+ const [{ data: egnaBilder }, { data: lagradeFoton }] = stoppIds.length > 0
+   ? await Promise.all([
+       supabase.from('restaurants').select('id, image_url').in('id', stoppIds),
+       supabase.from('place_photos')
+         .select('place_id, url, credit, source, source_ref, is_hero, sort_order')
+         .in('place_id', stoppIds)
+         .order('is_hero', { ascending: false })
+         .order('sort_order', { ascending: true }),
+     ])
+   : [{ data: null }, { data: null }]
+ type Foto = { url: string; kredit?: { text: string; href: string | null } }
+ const fotoPerStopp = new Map<string, Foto>()
+ for (const r of (egnaBilder ?? []) as Array<{ id: string; image_url: string | null }>) {
+   if (r.image_url && /^https:\/\//.test(r.image_url) && !r.image_url.includes('images.unsplash.com')) {
+     fotoPerStopp.set(String(r.id), { url: r.image_url })
+   }
+ }
+ for (const f of (lagradeFoton ?? []) as Array<{ place_id: string; url: string; credit: string | null; source: string | null; source_ref: string | null }>) {
+   const id = String(f.place_id)
+   if (fotoPerStopp.has(id) || !/^https:\/\//.test(f.url) || f.url.includes('images.unsplash.com')) continue
+   // Commons-bilder kräver fotograf och licens; de står under listan.
+   const wiki = f.source === 'wikimedia'
+   if (wiki && !f.credit) continue
+   fotoPerStopp.set(id, {
+     url: wiki ? commonsTumme(f.url, 330) : f.url,
+     ...(wiki ? { kredit: { text: f.credit!.replace(/^Foto:\s*/, '').replace(/,\s*Wikimedia Commons$/, ''), href: f.source_ref } } : {}),
+   })
+ }
+
  // Längs vägen: öar och stopp i en lista, i ordning från start till mål.
  const poster: Array<LangsPost & { t: number }> = [
-   ...islands.map(o => ({
+   ...islands.map(o => {
+     const b = OBILDER[o.slug]
+     return {
      key: `o-${o.slug}`,
      namn: o.name,
      typ: 'Ö',
@@ -211,8 +250,13 @@ export default async function PlaneraIdPage({ params }: Props) {
      distKm: o.distKm,
      href: `/o/${o.slug}`,
      o: { slug: o.slug, chips: o.chips },
+     ...(b ? {
+       bild: commonsTumme(b.url, 330),
+       kredit: { text: `${b.fotograf}, ${b.licens}`, href: b.kalla },
+     } : {}),
      t: o.t,
-   })),
+   }
+   }),
    ...sortedStops.map(s => ({
      key: `s-${s.id}`,
      namn: s.name,
@@ -222,6 +266,8 @@ export default async function PlaneraIdPage({ params }: Props) {
      farg: REASON_COLOR[s.reason] ?? '#1e5c82',
      distKm: s.distance_from_line_km,
      href: `/upptack/${s.id}`,
+     stopp: { lat: s.lat, lng: s.lng },
+     ...((f => f ? { bild: f.url, ...(f.kredit ? { kredit: f.kredit } : {}) } : {})(fotoPerStopp.get(String(s.id)))),
      t: crossTrack(s.lat, s.lng, route.start_lat, route.start_lng, route.end_lat, route.end_lng).t,
    })),
  ].sort((a, b) => a.t - b.t)
@@ -275,7 +321,8 @@ export default async function PlaneraIdPage({ params }: Props) {
          />
        </Suspense>
      }
-     langs={<LangsVagen poster={poster.map(({ t: _t, ...p }) => p)} intressen={interests} />}
+     poster={poster.map(({ t: _t, ...p }) => p)}
+     intressen={interests}
      fot={
        <>
          <RouteDisclaimer />
