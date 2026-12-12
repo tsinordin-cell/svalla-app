@@ -1,5 +1,6 @@
 import { serializeForScript } from '@/lib/serializeForScript'
 import { kastaVidDatabasfel } from '@/lib/databasfel'
+import { hamtaMedOmforsok, PLATSFRAGA_TIMEOUT_MS } from '@/lib/hamtaMedOmforsok'
 import { forbyggUrval } from '@/lib/forbygge'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import type { Restaurant } from '@/lib/supabase'
@@ -84,7 +85,19 @@ async function fetchRestaurant(rawIdOrSlug: string, columns: string) {
   const supabase = createPublicSupabaseClient()
   const isUuid = UUID_RE.test(idOrSlug)
   const col = isUuid ? 'id' : 'slug'
-  const { data, error } = await supabase.from('restaurants').select(columns).eq(col, idOrSlug).maybeSingle()
+  // Avbryt efter 10 s och försök en gång till vid tillfälligt fel (2026-12-12).
+  // Signalen är AbortSignal.timeout(10_000), samma gräns som i articles.ts.
+  // En hängande fråga ska inte vänta i två minuter. Saknad rad och ogiltigt
+  // värde försöks inte om. Två fel kastas nedan, så den cachade sidan står kvar.
+  const { data, error } = await hamtaMedOmforsok((signal) =>
+    supabase
+      .from('restaurants')
+      .select(columns)
+      .eq(col, idOrSlug)
+      .abortSignal(signal)
+      .maybeSingle(),
+    PLATSFRAGA_TIMEOUT_MS,
+  )
   // Databasfel kastas, så att den cachade platssidan står kvar vid ett avbrott i stället
   // för att bli 404 (avbrottet 30 okt–3 nov; src/lib/databasfel.ts).
   kastaVidDatabasfel(error, 'upptack/[id]')
