@@ -5,10 +5,11 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { createClient, getViewer } from '@/lib/supabase'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import ThorkelRouteCard from '@/components/thorkel/ThorkelRouteCard'
+import ThorkelPlatser from '@/components/thorkel/ThorkelPlatser'
 import { THORKEL } from '@/lib/thorkel/persona'
 import { THORKEL_COPY } from '@/lib/thorkel/copy'
 import { track } from '@/lib/analytics-events'
-import type { PlanData, TransitData } from '@/app/api/guide/route'
+import type { PlanData, TransitData, Platskort } from '@/app/api/guide/route'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
 
 type Message = {
@@ -17,6 +18,7 @@ type Message = {
   followUps?: string[]
   planData?: PlanData | null
   transitData?: TransitData | null
+  platskort?: Platskort[]
 }
 
 function renderMarkdown(text: string): React.ReactNode[] {
@@ -264,7 +266,7 @@ function GuideContent() {
           for (const line of lines) {
             if (!line.startsWith('data: ')) continue
             try {
-              const event = JSON.parse(line.slice(6)) as { t?: string; done?: boolean; followUps?: string[]; planData?: PlanData | null; transitData?: TransitData | null }
+              const event = JSON.parse(line.slice(6)) as { t?: string; done?: boolean; followUps?: string[]; planData?: PlanData | null; transitData?: TransitData | null; platskort?: Platskort[] }
               if (event.t !== undefined) {
                 accText += event.t
                 setMessages(prev => {
@@ -281,6 +283,7 @@ function GuideContent() {
                     followUps: event.followUps ?? [],
                     planData: event.planData ?? null,
                     transitData: event.transitData ?? null,
+                    platskort: Array.isArray(event.platskort) ? event.platskort : [],
                   }
                   return u
                 })
@@ -439,8 +442,10 @@ function GuideContent() {
                 <ThorkelAvatar size={40} talking={loading && i === messages.length - 1} />
               </div>
             )}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: '82%' }}>
+            {/* Med platskort (svarsstil B) får svaret hela bredden, så att kartan och korten får plats. */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, ...(m.platskort?.length ? { width: 'calc(100% - 48px)', minWidth: 0 } : { maxWidth: '82%' }) }}>
               <div style={{
+                alignSelf: 'flex-start',
                 padding: '12px 15px',
                 borderRadius: m.role === 'user' ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
                 background: m.role === 'user' ? 'var(--thor)' : 'var(--thor-l)',
@@ -458,6 +463,11 @@ function GuideContent() {
                   : m.content
                 }
               </div>
+
+              {/* Karta och platskort ur Svallas data (svarsstil B) */}
+              {m.role === 'assistant' && m.platskort && m.platskort.length > 0 && (
+                <ThorkelPlatser kort={m.platskort} />
+              )}
 
               {/* Follow-up suggestion chips */}
               {m.role === 'assistant' && m.followUps && m.followUps.length > 0 && (

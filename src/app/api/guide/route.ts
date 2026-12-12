@@ -5,13 +5,14 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { logger } from '@/lib/logger'
 import { svaraThorkel, ThorkelApiFel, type PlanData, type TransitData, type ThorkelMeddelande } from '@/lib/thorkel/motor'
+import type { Platskort } from '@/lib/thorkel/platskort'
 
 /**
  * Thorkels API. Systemprompten, verktygen och samtalet med Anthropic ligger i
  * src/lib/thorkel/motor.ts sedan 2026-12-12, så att testbatteriet kör exakt samma kod.
  * Här: inloggning, hastighetsgräns, användarens turer och strömningen till klienten.
  */
-export type { PlanData, TransitData }
+export type { PlanData, TransitData, Platskort }
 
 /**
  * Splittar text till "ord-tokens" — varje token är ett ord plus all efterföljande
@@ -30,7 +31,7 @@ function tokenizeForStreaming(text: string): string[] {
   return tokens
 }
 
-function makeStream(text: string, followUps: string[], planData: PlanData | null, transitData: TransitData | null = null): Response {
+function makeStream(text: string, followUps: string[], planData: PlanData | null, transitData: TransitData | null = null, platskort: Platskort[] = []): Response {
   const encoder = new TextEncoder()
   const stream = new ReadableStream({
     async start(controller) {
@@ -50,7 +51,7 @@ function makeStream(text: string, followUps: string[], planData: PlanData | null
         const delay = isSentenceEnd ? 160 : isClausePause ? 80 : 50
         await new Promise(r => setTimeout(r, delay))
       }
-      controller.enqueue(encoder.encode(`data: ${JSON.stringify({ done: true, followUps, planData, transitData })}\n\n`))
+      controller.enqueue(encoder.encode(`data: ${JSON.stringify({ done: true, followUps, planData, transitData, platskort })}\n\n`))
       controller.close()
     },
   })
@@ -133,7 +134,7 @@ export async function POST(req: NextRequest) {
     if (svar.struket.length > 0) {
       logger.warn('guide', 'öppettider strukna ur svaret', { antal: svar.struket.length })
     }
-    return makeStream(svar.text, svar.followUps, svar.planData, svar.transitData)
+    return makeStream(svar.text, svar.followUps, svar.planData, svar.transitData, svar.platskort)
   } catch (error) {
     if (error instanceof ThorkelApiFel) {
       logger.error('guide', 'Anthropic API error', { status: error.status, steg: error.steg, body: error.body.substring(0, 200) })

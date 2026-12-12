@@ -21,6 +21,7 @@ import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
 import { byggPlatslista, rensaLankar, PLATSLISTA_REGLER, THORKEL_PLATSTYPER, type PlatsRad } from '@/lib/thorkel-platser'
 import { datumRad, FAKTAREGLER, kontrolleraOppettider, type PlatsMedTider } from '@/lib/thorkel/fakta'
 import { HAMTA_O_VERKTYG, hittaO, byggOFakta, type OPlatsRad } from '@/lib/thorkel/hamtaO'
+import { lankadePlatsIdn, byggPlatskort, type Platskort, type PlatskortRad } from '@/lib/thorkel/platskort'
 
 /**
  * Turlista för kontext — sträckor med EGEN BÅT eller charter, mätta i distansminuter (NM).
@@ -394,7 +395,7 @@ PLATSLÄNKAR: VIKTIGT:
 - Matcha texten i hakparentesen mot namnet i listan. Stava inte om
   (ex: skriv "Sandhamn Seglarhotell" om listan säger så, inte
   "Sandhamns Seglarhotell").
-- Om platsen har bokningslänk, visa den: [Boka bord →](bokningslänk-från-listan)
+- Bokningslänken visas på platsens kort under svaret; skriv den inte i texten.
 
 TON:
 - Som en lokal skeppare, inte en guidebok
@@ -800,6 +801,16 @@ const MAX_VERKTYGSRUNDOR = 4
 
 const FOLJDFRAGOR_PROTOKOLL = `FÖLJDFRÅGOR-PROTOKOLL: Avsluta varje svar med tre korta förslag på vad användaren kan svara eller fråga härnäst. Skriv dem på en ny rad SIST i svaret, exakt på detta format:\nFÖLJDFRÅGOR: Kort alternativ ett | Kort alternativ två | Kort alternativ tre\nMax 8 ord per alternativ. VIKTIGT: Om du ställer en fråga till användaren ska alternativen vara möjliga SVAR på din fråga (t.ex. "Vi är 2 vuxna och 2 barn" eller "Barnen har aldrig seglat"), inte nya frågor. Om du ger information ska alternativen vara naturliga följdfrågor användaren kan vilja ställa.`
 
+/**
+ * Svarsstil B (Toms val 2026-12-12): platserna Thorkel länkar visas som kort med foto, betyg,
+ * öppettider och bokning under svaret, och på en karta när de är två eller fler.
+ */
+const SVARSFORMAT = `=== SVARSFORMAT ===
+Varje plats du länkar visas som ett kort under ditt svar, med foto, betyg, öppettider och bokningsknapp ur Svallas data, och på en karta när du länkar två eller fler. Därför:
+- Länka varje plats du föreslår, en gång, med länken ur platslistan eller ur hamta_o. Bara länkade platser får kort.
+- Skriv kort: två till fyra meningar om vad du rekommenderar och varför. Upprepa inte betyg, öppettider eller bokningslänkar i texten; korten visar dem.
+- Föreslå högst fyra platser. Hellre två rätt än sex ungefär.`
+
 type PlatsRadFull = PlatsRad & { slug: string | null }
 
 /** Restauranger på ösidorna med egna tider; räknas med när svarets öppettider kontrolleras. */
@@ -830,6 +841,8 @@ export type ThorkelSvar = {
   verktyg: Array<{ namn: string; indata: Record<string, unknown>; resultat: unknown }>
   /** Meningar som kontrollen av öppettider strök. */
   struket: string[]
+  /** Platskorten under svaret, i den ordning svaret länkar platserna. Fylls ur databasen, inte av modellen. */
+  platskort: Platskort[]
   modell: string
   anvandning: { input_tokens: number; output_tokens: number; cache_read_input_tokens: number; cache_creation_input_tokens: number }
 }
@@ -854,6 +867,19 @@ async function hamtaPlatser(supabase: SupabaseClient): Promise<PlatsRadFull[]> {
   return (data ?? []) as PlatsRadFull[]
 }
 
+/** Korten under svaret. Ett fel här får aldrig fälla svaret: då visas texten utan kort. */
+async function hamtaPlatskort(supabase: SupabaseClient, text: string): Promise<Platskort[]> {
+  const idn = lankadePlatsIdn(text)
+  if (idn.length === 0) return []
+  const { data, error } = await supabase
+    .from('restaurants')
+    .select('id, slug, name, type, categories, island, image_url, google_rating, google_ratings_total, booking_url, opening_hours, latitude, longitude')
+    .is('hidden_at', null)
+    .in('id', idn)
+  if (error) return []
+  return byggPlatskort(idn, (data ?? []) as PlatskortRad[])
+}
+
 async function hamtaPlatserMedBeskrivning(supabase: SupabaseClient): Promise<OPlatsRad[]> {
   const { data, error } = await hamtaAllaSidor((fran, till) => supabase
     .from('restaurants')
@@ -876,6 +902,7 @@ export function byggSystem(platser: PlatsRad[], nu: Date, tripCtx: string) {
     platslista.text ? `=== PLATSER I SVALLA, PER REGION (använd dessa länkar) ===\n${platslista.text}\n\n${PLATSLISTA_REGLER}` : '',
     ISLAND_INDEX.trim(),
     FOLJDFRAGOR_PROTOKOLL,
+    SVARSFORMAT,
     FAKTAREGLER,
   ].filter(Boolean).join('\n\n')
   const rorligt = [datumRad(nu), tripCtx.trim()].filter(Boolean).join('\n\n')
@@ -976,8 +1003,9 @@ export async function svaraThorkel(opts: {
   const lankad = rensaLankar(raatext, { platsIdn: allaIdn, bokningslankar, oSlugs: VALID_ISLAND_SLUGS })
   const { text: kontrollerad, struket } = kontrolleraOppettider(lankad, tiderAttKontrollera)
   const { text, followUps } = extractFollowUps(kontrollerad)
+  const platskort = await hamtaPlatskort(opts.supabase, text)
   return {
     text: text || 'Kunde inte tolka Thorkels svar. Försök igen.',
-    followUps, planData, transitData, verktyg, struket, modell, anvandning,
+    followUps, planData, transitData, verktyg, struket, platskort, modell, anvandning,
   }
 }
