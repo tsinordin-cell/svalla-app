@@ -266,10 +266,7 @@ export default async function PlaneraIdPage({ params }: Props) {
      distKm: s.distance_from_line_km,
      href: `/upptack/${s.id}`,
      stopp: { lat: s.lat, lng: s.lng },
-     ...(fotoPerStopp.get(String(s.id)) ? {
-       bild: fotoPerStopp.get(String(s.id))!.url,
-       kredit: fotoPerStopp.get(String(s.id))!.kredit,
-     } : {}),
+     ...((f => f ? { bild: f.url, ...(f.kredit ? { kredit: f.kredit } : {}) } : {})(fotoPerStopp.get(String(s.id)))),
      t: crossTrack(s.lat, s.lng, route.start_lat, route.start_lng, route.end_lat, route.end_lng).t,
    })),
  ].sort((a, b) => a.t - b.t)
