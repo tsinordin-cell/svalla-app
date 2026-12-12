@@ -192,6 +192,7 @@ export default async function PlaneraIdPage({ params }: Props) {
 
  // Map stop data (only what PlaneraMap needs)
  const mapStops = sortedStops.map(s => ({
+ key: `s-${s.id}`,
  lat: s.lat,
  lng: s.lng,
  name: s.name,

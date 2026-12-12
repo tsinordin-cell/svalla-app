@@ -64,7 +64,10 @@ export function useMarkeraBesokt(routeId: string, slugs: string[], names: string
     if (state === 'saving' || state === 'done') return
     if (!userId) {
       setPendingAction('mark_route_visited', routeId)
-      router.push(`/logga-in?returnTo=${encodeURIComponent(`/planera/${routeId}`)}&mode=ny`)
+      // Valda stopp (?via=) följer med tillbaka efter inloggningen.
+      const via = new URLSearchParams(window.location.search).get('via')
+      const tillbaka = `/planera/${routeId}${via ? `?via=${via}` : ''}`
+      router.push(`/logga-in?returnTo=${encodeURIComponent(tillbaka)}&mode=ny`)
       return
     }
     void markAll(userId)

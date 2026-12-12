@@ -25,6 +25,7 @@ import LangsVagen, { type LangsPost } from './LangsVagen'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
+import { ViaKontext, viaSok } from './viaKontext'
 
 // ── Inline haversine ────────────────────────────────────────────────────────
 // Importera ALDRIG calculatePathDistanceKm från seaPathfinder här —
@@ -50,6 +51,7 @@ function pathKm(path: [number, number][]): number {
 // ── Types ───────────────────────────────────────────────────────────────────
 
 type Stop = {
+  key?: string
   lat: number
   lng: number
   name: string
@@ -141,7 +143,8 @@ export default function PlaneraRouteSection({
   const skrivAdress = (keys: string[]) => {
     try {
       const url = new URL(window.location.href)
-      if (keys.length > 0) url.searchParams.set('via', keys.map(k => k.replace(/^s-/, '')).join(','))
+      const via = new URLSearchParams(viaSok(keys)).get('via')
+      if (via) url.searchParams.set('via', via)
       else url.searchParams.delete('via')
       window.history.replaceState(window.history.state, '', url)
     } catch { /* adressen är bara en bekvämlighet */ }
@@ -436,6 +439,7 @@ export default function PlaneraRouteSection({
               stops={stops}
               seaPath={visadPath}
               quality={visadQuality}
+              valda={viaAktiv ? valda : []}
               luftTopp={44}
               luftBotten={28}
             />
@@ -622,7 +626,9 @@ export default function PlaneraRouteSection({
             </div>
           )}
 
-          <div style={{ marginTop: 20 }}>{handlingar}</div>
+          <div style={{ marginTop: 20 }}>
+            <ViaKontext.Provider value={viaAktiv ? viaSok(valda) : ''}>{handlingar}</ViaKontext.Provider>
+          </div>
           <div style={{ marginTop: 30 }}>
             <LangsVagen
               poster={poster}
