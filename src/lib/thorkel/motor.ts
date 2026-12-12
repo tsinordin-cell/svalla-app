@@ -873,7 +873,7 @@ async function hamtaPlatskort(supabase: SupabaseClient, text: string): Promise<P
   if (idn.length === 0) return []
   const { data, error } = await supabase
     .from('restaurants')
-    .select('id, slug, name, type, categories, island, image_url, google_rating, google_ratings_total, booking_url, opening_hours, latitude, longitude')
+    .select('id, slug, name, type, categories, island, image_url, google_rating, google_ratings_total, booking_url, opening_hours, phone, contact_phone, latitude, longitude')
     .is('hidden_at', null)
     .in('id', idn)
   if (error) return []

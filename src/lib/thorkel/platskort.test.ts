@@ -21,15 +21,15 @@ describe('lankadePlatsIdn', () => {
 
 describe('byggPlatskort', () => {
   const rader = [
-    rad({ id: A, slug: 'johans-krog', name: 'Johans Krog', island: 'Marstrand', image_url: 'https://x.supabase.co/a.jpg', google_rating: '4.4', google_ratings_total: 199, latitude: 57.88, longitude: 11.58 }),
+    rad({ id: A, slug: 'johans-krog', phone: '+46 303 612 12', name: 'Johans Krog', island: 'Marstrand', image_url: 'https://x.supabase.co/a.jpg', google_rating: '4.4', google_ratings_total: 199, latitude: 57.88, longitude: 11.58 }),
     rad({ id: B, name: 'Solhem Björkö', type: 'hostel', booking_url: 'https://solhembjorko.se/bokningssystem/', opening_hours: 'Maj till september' }),
   ]
 
   it('fyller korten ur databasen och hoppar över platser som inte finns', () => {
     const kort = byggPlatskort([A, C, B], rader)
     expect(kort.map(k => k.namn)).toEqual(['Johans Krog', 'Solhem Björkö'])
-    expect(kort[0]).toMatchObject({ lank: '/upptack/johans-krog', betyg: '4,4', antalOmdomen: 199, kategori: 'krog', oppettider: null, bild: 'https://x.supabase.co/a.jpg' })
-    expect(kort[1]).toMatchObject({ lank: `/upptack/${B}`, kategori: 'boende', bokasSomBoende: true, bild: null, oppettider: 'Maj till september' })
+    expect(kort[0]).toMatchObject({ telefon: '+4630361212', lank: '/upptack/johans-krog', betyg: '4,4', antalOmdomen: 199, kategori: 'krog', oppettider: null, bild: 'https://x.supabase.co/a.jpg' })
+    expect(kort[1]).toMatchObject({ telefon: null, lank: `/upptack/${B}`, kategori: 'boende', bokasSomBoende: true, bild: null, oppettider: 'Maj till september' })
   })
 
   it('visar kartan först vid två kort med koordinater', () => {

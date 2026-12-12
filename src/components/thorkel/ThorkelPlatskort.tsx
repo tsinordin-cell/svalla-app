@@ -8,7 +8,7 @@
  * Utforska (src/lib/kartnal.ts), i stället för en tom ruta.
  */
 import Link from 'next/link'
-import { forwardRef } from 'react'
+import { forwardRef, type CSSProperties } from 'react'
 import { PIN_META } from '@/lib/kartnal'
 import type { Platskort } from '@/lib/thorkel/platskort'
 
@@ -16,6 +16,13 @@ const KATEGORINAMN: Record<string, string> = {
   krog: 'Krog', butik: 'Butik', hamn: 'Gästhamn', naturhamn: 'Naturhamn', brygga: 'Brygga', bastu: 'Bastu',
   bensin: 'Bränsle', boende: 'Boende', bad: 'Bad', sevardhet: 'Sevärdhet', annat: 'Plats',
 }
+
+const KNAPP: CSSProperties = {
+  display: 'inline-flex', alignItems: 'center', minHeight: 36, padding: '0 14px', borderRadius: 999,
+  fontSize: 13, fontWeight: 700, textDecoration: 'none', boxSizing: 'border-box',
+}
+const KNAPP_FYLLD: CSSProperties = { ...KNAPP, background: 'var(--sea-knapp)', color: '#fff' }
+const KNAPP_KONTUR: CSSProperties = { ...KNAPP, background: 'transparent', color: 'var(--sea)', border: '1.5px solid rgba(30,92,130,0.35)' }
 
 function KategoriRuta({ kort }: { kort: Platskort }) {
   const { color, icon } = PIN_META[kort.kategori]
@@ -43,16 +50,16 @@ const Kort = forwardRef<HTMLDivElement, { kort: Platskort; aktiv: boolean }>(fun
         </div>
         <div style={{ padding: '10px 12px 4px', display: 'flex', flexDirection: 'column', gap: 3 }}>
           <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.25, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{kort.namn}</span>
-          <span style={{ fontSize: 12.5, color: 'var(--txt2)', display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+          <span style={{ fontSize: 12.5, color: 'var(--txt2)', display: 'flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap', overflow: 'hidden' }}>
             {kort.betyg && (
               <>
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="#c96e2a" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" /></svg>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="#c96e2a" aria-hidden="true" style={{ flexShrink: 0 }}><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" /></svg>
                 <span style={{ fontWeight: 600, color: 'var(--txt)' }}>{kort.betyg}</span>
                 {kort.antalOmdomen && <span>({kort.antalOmdomen})</span>}
                 <span aria-hidden="true">·</span>
               </>
             )}
-            <span>{KATEGORINAMN[kort.kategori]}{kort.ort ? `, ${kort.ort}` : ''}</span>
+            <span>{KATEGORINAMN[kort.kategori]}</span>
           </span>
           <span style={{ fontSize: 12, color: 'var(--txt3)', lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {kort.oppettider ?? 'Öppettider saknas, ring innan'}
@@ -60,13 +67,14 @@ const Kort = forwardRef<HTMLDivElement, { kort: Platskort; aktiv: boolean }>(fun
         </div>
       </Link>
       <div style={{ padding: '6px 12px 12px', marginTop: 'auto' }}>
-        {kort.bokning && (
-          <a href={kort.bokning} target="_blank" rel="noopener noreferrer" style={{
-            display: 'inline-flex', alignItems: 'center', minHeight: 36, padding: '0 14px', borderRadius: 999,
-            background: 'var(--sea-knapp)', color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none',
-          }}>
+        {kort.bokning ? (
+          <a href={kort.bokning} target="_blank" rel="noopener noreferrer" style={KNAPP_FYLLD}>
             {kort.bokasSomBoende ? 'Boka' : 'Boka bord'}
           </a>
+        ) : kort.telefon ? (
+          <a href={`tel:${kort.telefon}`} style={KNAPP_KONTUR} aria-label={`Ring ${kort.namn}`}>Ring</a>
+        ) : (
+          <Link href={kort.lank} prefetch={false} style={KNAPP_KONTUR} aria-label={`Visa ${kort.namn}`}>Visa stället</Link>
         )}
       </div>
     </div>

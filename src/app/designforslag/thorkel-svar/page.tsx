@@ -31,7 +31,7 @@ export default async function Page() {
   const supabase = createPublicSupabaseClient()
   const { data } = await supabase
     .from('restaurants')
-    .select('id, slug, name, type, categories, island, image_url, google_rating, google_ratings_total, booking_url, opening_hours, latitude, longitude')
+    .select('id, slug, name, type, categories, island, image_url, google_rating, google_ratings_total, booking_url, opening_hours, phone, contact_phone, latitude, longitude')
     .in('id', [...MARSTRAND, ...BJORKO])
   const rader = (data ?? []) as PlatskortRad[]
   return <Exempel marstrand={byggPlatskort(MARSTRAND, rader)} bjorko={byggPlatskort(BJORKO, rader)} />

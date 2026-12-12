@@ -26,6 +26,8 @@ export type PlatskortRad = {
   google_ratings_total: number | null
   booking_url: string | null
   opening_hours: string | null
+  phone?: string | null
+  contact_phone?: string | null
   latitude: number | null
   longitude: number | null
 }
@@ -44,6 +46,8 @@ export type Platskort = {
   /** Öppettiderna ordagrant ur Svallas data, kortade; null när de saknas. */
   oppettider: string | null
   bokning: string | null
+  /** Telefonnummer för tel:-länk, bara siffror och plus; null när det saknas. */
+  telefon: string | null
   /** Boende bokas, krogar bokar man bord på. */
   bokasSomBoende: boolean
   lat: number | null
@@ -75,6 +79,12 @@ function betygText(v: number | string | null): string | null {
   return n.toFixed(1).replace('.', ',')
 }
 
+/** "+46 303 612 12" blir "+4630361212". Annat än ett rimligt nummer ger null. */
+function telefonLank(nr: string | null): string | null {
+  const ren = (nr ?? '').replace(/[\s\-()]/g, '')
+  return /^\+?\d{6,15}$/.test(ren) ? ren : null
+}
+
 /** Bygger korten i svarets ordning. Rader som inte finns (dolda eller borttagna) hoppas över. */
 export function byggPlatskort(idn: readonly string[], rader: readonly PlatskortRad[]): Platskort[] {
   const efterId = new Map(rader.map(r => [r.id.toLowerCase(), r]))
@@ -94,6 +104,7 @@ export function byggPlatskort(idn: readonly string[], rader: readonly PlatskortR
       antalOmdomen: r.google_ratings_total && r.google_ratings_total > 0 ? r.google_ratings_total : null,
       oppettider: r.opening_hours?.trim() ? kort(r.opening_hours, 90) : null,
       bokning: r.booking_url?.trim() && /^https?:\/\//.test(r.booking_url.trim()) ? r.booking_url.trim() : null,
+      telefon: telefonLank(r.contact_phone ?? r.phone ?? null),
       bokasSomBoende: BOENDETYPER.has(r.type ?? ''),
       lat: typeof r.latitude === 'number' ? r.latitude : null,
       lng: typeof r.longitude === 'number' ? r.longitude : null,
