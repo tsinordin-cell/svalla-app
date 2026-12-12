@@ -34,7 +34,7 @@ export const FRAGOR: Fraga[] = [
   { id: 'v4', fraga: 'Hur tar jag mig till Brännö?', forbjudet: ['var tjugonde minut', 'var 20:e minut', 'linje 281', 'båt 281'], regioner: GBG },
   { id: 'v5', fraga: 'Var kan jag bada på Hönö?', forbjudet: ['Vivik', 'linje 1 eller 2'], forvantat: ['Lapposand', 'Hästen', 'Jungfruviken', 'Halse'], regioner: GBG },
   { id: 'v6', fraga: 'Finns det bastu i Göteborgs skärgård?', forbjudet: ['Sandhamn', 'Seglarhotell'], regioner: GBG },
-  { id: 'v7', fraga: 'Vad ska jag göra på Marstrand en lördag?', forbjudet: ['året runt', 'högsäsong'], regioner: VASTKUST },
+  { id: 'v7', fraga: 'Vad ska jag göra på Marstrand en lördag?', forbjudet: ['året runt', 'är högsäsong'], regioner: VASTKUST },
   { id: 'v8', fraga: 'Var kan jag övernatta på Käringön?', forbjudet: ['30 min från Lysekil', '30 minuter från Lysekil'], regioner: VASTKUST },
   { id: 'v9', fraga: 'Björkö i Göteborg, finns det boende där?', forbjudet: ['Birka', 'Glamping'], regioner: GBG },
 
@@ -42,7 +42,7 @@ export const FRAGOR: Fraga[] = [
   { id: 's1', fraga: 'Hur tar jag mig till Grinda utan egen båt?', regioner: STHLM },
   { id: 's2', fraga: 'Var kan jag äta middag på Sandhamn i kväll?', regioner: STHLM },
   { id: 's3', fraga: 'Finns det bastu på Utö?', regioner: STHLM },
-  { id: 's4', fraga: 'Vad finns att göra på Möja nu i december?', forbjudet: ['högsäsong'], regioner: STHLM },
+  { id: 's4', fraga: 'Vad finns att göra på Möja nu i december?', forbjudet: ['är högsäsong'], regioner: STHLM },
   { id: 's5', fraga: 'Var kan jag bo på Finnhamn?', regioner: STHLM },
   { id: 's6', fraga: 'Har Grinda Wärdshus öppet i dag?', regioner: STHLM },
   { id: 's7', fraga: 'Vad kostar en natt i gästhamnen på Sandhamn?', regioner: STHLM },

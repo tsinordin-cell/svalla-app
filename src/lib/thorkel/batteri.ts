@@ -3,7 +3,7 @@
  * scripts/thorkel-test/kor.ts och av /api/guide/batteri (bara förhandsvisningar).
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { svaraThorkel, type ThorkelSvar } from '@/lib/thorkel/motor'
+import { svaraThorkel, ThorkelApiFel, type ThorkelSvar } from '@/lib/thorkel/motor'
 import { platsRegion } from '@/lib/thorkel-platser'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
@@ -26,7 +26,20 @@ export function kostnadUsd(modell: string, a: ThorkelSvar['anvandning']): number
   return (a.input_tokens * pin + a.cache_read_input_tokens * pin * 0.1 + a.cache_creation_input_tokens * pin * 1.25 + a.output_tokens * put) / 1e6
 }
 
-export type BatteriPlats = { id: string; latitude: number | null; longitude: number | null; archipelago_region: string | null }
+export type BatteriPlats = { id: string; name: string | null; latitude: number | null; longitude: number | null; archipelago_region: string | null }
+
+function utanDiakrit(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim()
+}
+
+/** Länktexten och platsens namn: lika, det ena i det andra, eller ett gemensamt ord på minst fem tecken. */
+function sammaNamn(etikett: string, namn: string): boolean {
+  const a = utanDiakrit(etikett), b = utanDiakrit(namn)
+  if (!a || !b) return false
+  if (a.includes(b) || b.includes(a)) return true
+  const ordB = new Set(b.split(/\s+/).filter(o => o.length >= 5))
+  return a.split(/\s+/).some(o => ordB.has(o))
+}
 
 export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, BatteriPlats>, oSlugs: Set<string>) {
   const fel: string[] = []
@@ -44,6 +57,7 @@ export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, Ba
     if (plats) {
       const p = platser.get(plats[1]!.toLowerCase())
       if (!p) { fel.push(`länk till plats som inte finns eller är dold: ${url}`); continue }
+      if (!sammaNamn(m[1]!, p.name ?? '')) fel.push(`länken "${m[1]}" går till en annan plats (${p.name})`)
       const region = platsRegion(p)
       if (f.regioner && !f.regioner.includes(region)) fel.push(`fel region: ${m[1]} ligger i ${region}`)
     }
@@ -68,7 +82,7 @@ export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, Ba
 export async function hamtaBatteriPlatser(supabase: SupabaseClient): Promise<Map<string, BatteriPlats>> {
   const { data, error } = await hamtaAllaSidor((fran, till) => supabase
     .from('restaurants')
-    .select('id, latitude, longitude, archipelago_region')
+    .select('id, name, latitude, longitude, archipelago_region')
     .is('hidden_at', null)
     .order('id', { ascending: true })
     .range(fran, till))
@@ -96,7 +110,8 @@ export async function korFraga(f: Fraga, opts: {
       anvandning: svar.anvandning, usd: kostnadUsd(opts.modell, svar.anvandning), sekunder: (Date.now() - start) / 1000, ...k,
     }
   } catch (e) {
-    return { ...f, svar: null, godkand: false, fel: [`anropet misslyckades: ${String(e)}`], varningar: [] as string[], usd: 0, sekunder: (Date.now() - start) / 1000 }
+    const detalj = e instanceof ThorkelApiFel ? `${e.message}: ${e.body.slice(0, 300)}` : String(e)
+    return { ...f, svar: null, godkand: false, fel: [`anropet misslyckades: ${detalj}`], varningar: [] as string[], usd: 0, sekunder: (Date.now() - start) / 1000 }
   }
 }
 
