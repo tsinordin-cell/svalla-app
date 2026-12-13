@@ -77,8 +77,8 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
   sandhamn: {
     destStopId: '740020694', destStopName: 'Sandhamn brygga',
     originStopId: STROMKAJEN_ID, originStopName: 'Stockholm Strömkajen',
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h433.pdf — "433 Slussen–Djurö", "Stavsnäs vinterhamn" (läst 2026-10-29)
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h434.pdf — "Stavsnäs vinterhamn 2)", "2) Endast vissa turer." (läst 2026-10-29)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v434.pdf — "Slussen–Överby", "Stavsnäs vinterhamn 2)", "2) Endast vissa turer.", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/sandhamn — "Du kan åka till Sandhamn med båt från Stavsnäs", "Under sommaren så kan du också åka till Sandhamn från Strömkajen." (läst 2026-10-29)
     // P0 2026-10-29: noten pekade på buss 434, som bara vissa turer går till Stavsnäs vinterhamn.
     note: 'Båten från Stavsnäs vinterhamn går året runt. Dit tar du SL-buss 433 från Slussen (även vissa turer med 434). Från Strömkajen går båten bara sommartid.',
@@ -130,7 +130,7 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     destStopId: '740098250', destStopName: 'Vaxholm',
     originStopId: STROMKAJEN_ID, originStopName: 'Stockholm Strömkajen',
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h2.pdf — "2A STOCKHOLM – HÖGANÄS – VAXHOLM", "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-10-31)
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h670670x.pdf — "Tekniska högskolan", "Västerhamnsplan", "Giltig 17 augusti–12 december 2026" (läst 2026-10-31)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v670_670x.pdf — "Stockholm–Vaxholm", "Tekniska högskolan", "Västerhamnsplan", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-13)
     note: 'Båt direkt från Strömkajen, eller buss 670 från Tekniska högskolan.',
     // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-R201): genomgång av beställningsreglerna vid öns bryggor i tabellerna till 12 december 2026 och från 13 december 2026 (MÄTT med runda2a/skript/genomgang.py, kolumnerna lästa med pdftotext -bbox).
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h4.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "Vaxholm ank.", "Vaxholm avg.", "minst 2 timmar innan", "dock senast kl." (läst 2026-11-28)
@@ -816,7 +816,7 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // Faktagranskning fas 3, runda 4 (2026-11-28, f300a-0180, a-r3-k026): "Rindö centrum" är ingen brygga, och namnet och att hållplatsen trafikeras står inte i någon källa (Trafiklab kräver nyckel). Rutan visar öns namn tills Redaktören mätt destStopId. "går ofta" (värdeord, f300a-0182) ersatt med Trafikverkets överfartstid.
     destStopId: '740045830', destStopName: 'Rindö',
     originStopId: CENTRALEN_ID, originStopName: 'Stockholm Centralstation',
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h670670x.pdf — "670 Stockholm–Vaxholm", "Giltig 17 augusti–12 december 2026" (läst 2026-11-28)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v670_670x.pdf — "Stockholm–Vaxholm", "Tekniska högskolan", "Västerhamnsplan", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-13)
     // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/vaxholmsleden/ — "Vaxholmsleden går mellan Vaxholm och Rindö i Stockholms skärgård.", "överfartstiden är sex minuter", "Resan med vägfärjan är avgiftsfri." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h3.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "3A STOCKHOLM – VAXHOLM – NORRA LAGNÖ – ÅLSTÄKET", "Grenadjärbryggan (Rindö)" (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h4.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "4A STOCKHOLM – VAXHOLM – RAMSÖSUND – ÅLSTÄKET", "Grenadjärbryggan (Rindö)", "Rindö västra", "Rindöbaden (Rindö)", "Vegabryggan (Rindö)", "utan fast avgångstid.", "minst 1 timme innan avgång" (läst 2026-11-28)
@@ -827,9 +827,9 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // 82 min, 1 byten, uppmätt 2026-08-05
     destStopId: '740066446', destStopName: 'Fjällsvik',
     originStopId: CENTRALEN_ID, originStopName: 'Stockholm Centralstation',
-    // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-0185): "ända fram" och "Vindö nås över broar via Värmdö" hade ingen källa och är strukna. Ingen tabell 434 för tiden efter 12 december 2026 (MÄTT).
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h434.pdf — "Slussen–Överby", "Fjällsvik", "Giltig 17 augusti–12 december 2026" (läst 2026-11-28)
-    note: 'Buss 434 från Slussen stannar vid Fjällsvik enligt SL:s tabell till 12 december 2026.',
+    // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-0185): "ända fram" och "Vindö nås över broar via Värmdö" hade ingen källa och är strukna. Vintertabellen för 434 (13 december 2026 till 20 juni 2027) läst 2026-12-13.
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v434.pdf — "Slussen–Överby", "Fjällsvik", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
+    note: 'Buss 434 från Slussen stannar vid Fjällsvik enligt SL:s tabell 13 december 2026 till 20 juni 2027.',
   },
   smadalaro: {
     // 88 min, 1 byten, uppmätt 2026-08-05
@@ -861,7 +861,7 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     destStopId: '740034482', destStopName: 'Eknö brygga',
     originStopId: CENTRALEN_ID, originStopName: 'Stockholm Centralstation',
     // Faktagranskning fas 3 (2026-11-28, f300a-0205): båten angör Eknö före Sandhamn i 16A, inte via Sandhamn.
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h433.pdf — "433 Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 17 augusti–12 december 2026" (läst 2026-11-28)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h16.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "16A STAVSNÄS – SANDHAMN – HAGEDE", "Eknö" (läst 2026-11-28)
     note: 'Buss 433 från Slussen till Stavsnäs vinterhamn och Waxholmsbolagets båt, tabell 16. Lång resa. Planera dagen efter båten.',
     // P0 24 (2026-11-17, Redaktörens beslut): samma fel som på Sandhamn. Tabellen har
@@ -933,17 +933,16 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     destStopId: '740024950', destStopName: 'Asperö norra',
     originStopId: SALTHOLMEN_ID, originStopName: 'Göteborg Saltholmen',
     // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-0231): "Styrsöbåt" stod inte i källan; restiden är uppmätt i tabellen (Saltholmen 05:20, Asperö Norra 05:34; Saltholmen 09:24, Asperö Norra 09:43).
-    // Runda 3 (2026-11-28, f300a-0231): 51 turer Saltholmen–Asperö Norra, 40 direkt på 14 minuter och 11 via Asperö Östra på 18 till 20 minuter (MÄTT i tabellen).
-    // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/5283__0__LINE__20260824__20261212__247f5756-c8cb-4894-9e61-df69039cf68b__0,0__.pdf — "Saltholmen–Asperö–Brännö Rödsten och omvänt", "Asperö Östra", "Asperö Norra", "Gäller 24 aug – 12 dec 2026" (läst 2026-11-28)
-    // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014528300000/ — "Gäller 2026-12-13 till 2027-06-06"; https://transdev.se/wp-content/uploads/sites/5/2026/11/L-283-vintertidtabell.pdf — "L 283, Södra Skärgården 13/12 2026 - 06/06 2027" (läst 2026-11-29)
-    note: 'Västtrafiks linje 283 går från Saltholmen till Asperö Norra på 14 minuter direkt eller 18 till 20 minuter via Asperö Östra, enligt tidtabellen 24 augusti till 12 december 2026. Från 13 december 2026 till 6 juni 2027 gäller en ny tabell för linje 283, där Asperö Norra och Asperö Östra finns med.',
+    // Vinter 13 (2026-12-13): Västtrafiks tabell 13 december 2026 till 6 juni 2027 läst; Saltholmen–Asperö Norra 14 min direkt och 18 till 19 min via Asperö Östra (MÄTT i tabellen).
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5283__0__LINE__20261213__20270606__52be0cc8-e681-4a3d-9414-619e48ec9ad0__1,0__2871405.html — "Brännö Rödsten–Saltholmen och omvänt", "Gäller 13 dec 2026 – 6 jun 2027", "Asperö Östra", "Asperö Norra" (läst 2026-12-13)
+    note: 'Västtrafiks linje 283 går från Saltholmen till Asperö Norra på 14 minuter direkt eller 18 till 19 minuter via Asperö Östra, enligt Västtrafiks tabell 13 december 2026 till 6 juni 2027.',
   },
   tynningo: {
     // 128 min, 2 byten, uppmätt 2026-08-05
     destStopId: '740034529', destStopName: 'Orrlunda (Tynningö) brygga',
     originStopId: CENTRALEN_ID, originStopName: 'Stockholm Centralstation',
     // P0 2026-11-07 (Kontrollanten, sb2-k004): vägfärjan går från Lagnö på Värmdö, inte från Bogesund.
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h670670x.pdf — "670  Stockholm–Vaxholm" (läst 2026-11-07)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v670_670x.pdf — "Stockholm–Vaxholm", "Tekniska högskolan", "Västerhamnsplan", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-13)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h4.pdf — "4A STOCKHOLM – VAXHOLM – RAMSÖSUND – ÅLSTÄKET", "Vaxholm avg.", "Norra Tynningö" (läst 2026-11-07)
     // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/tynningoleden/ — "Tynningöleden går mellan Lagnö på Värmdö och Tynningö i Stockholms skärgård." (läst 2026-11-07)
     // Faktagranskning fas 3, vintertabellerna (2026-11-28, f300a-0291): vintertabellen 4 angör bara Norra Tynningö, inte Orrlunda (bryggan i rutan) eller Norehill.
@@ -971,10 +970,10 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // 80 min, 1 byten, uppmätt 2026-08-05
     destStopId: '740066438', destStopName: 'Djurö skola',
     originStopId: CENTRALEN_ID, originStopName: 'Stockholm Centralstation',
-    // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-0197, f300a-0198): "Djurö nås över broar via Värmdö" hade ingen källa och är struket. SL har ingen tabell 433 eller 434 för tiden efter 12 december 2026 (v433.pdf och v434.pdf gäller till 12 december 2026, MÄTT).
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h433.pdf — "Slussen–Djurö", "Djurö skola", "Giltig 17 augusti–12 december 2026" (läst 2026-11-28)
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h434.pdf — "Slussen–Överby", "Djurö skola", "Giltig 17 augusti–12 december 2026" (läst 2026-11-28)
-    note: 'Buss 433 och 434 från Slussen stannar vid Djurö skola enligt SL:s tabeller till 12 december 2026.',
+    // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-0197, f300a-0198): "Djurö nås över broar via Värmdö" hade ingen källa och är struket. Vintertabellerna för 433 och 434 (13 december 2026 till 20 juni 2027) lästa 2026-12-13.
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Djurö skola", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v434.pdf — "Slussen–Överby", "Djurö skola", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
+    note: 'Buss 433 och 434 från Slussen stannar vid Djurö skola enligt SL:s tabeller 13 december 2026 till 20 juni 2027.',
   },
   grasko: {
     // Uppmätt 2026-09-28 med /api/transit/stop-lookup: Gräskö brygga ligger 564 m från

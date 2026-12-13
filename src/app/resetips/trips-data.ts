@@ -618,18 +618,20 @@ export const TRIPS: Trip[] = [
     title: 'Ljusterö: cykel, bad och värdshus',
     tagline: 'Buss och färja norr om stan, en lugn ö med cykelleder och ett av skärgårdens äldsta värdshus.',
     duration: 'Heldag (8 till 9 timmar)',
-    startPoint: 'Tekniska högskolan, Stockholm',
+    startPoint: 'Danderyds sjukhus',
     transport: 'Buss + färja + cykel',
     transportTags: ['buss', 'båt', 'cykel'] as TransportTag[],
     season: 'Maj till September',
     difficulty: 'lätt',
     featured: true,
-    description: 'Ljusterö når du enkelt med buss 670 från Stockholm utan att behöva bil. Ön är stor och kuperad, perfekt för cykling, med Ljusterö Värdshus som naturliga middag.',
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v626.pdf — "Danderyds sjukhus–Ljusterö", "Östanå färjeläge", "Ljusterö färjeläge", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-13) Räknat ur tabellen: Danderyds sjukhus–Ljusterö färjeläge 72–84 min måndag–fredag (8 turer) och 66–72 min lördag, söndag och helgdag (7 turer); bussen kör via Östanå färjeläge till Ljusterö färjeläge.
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v670_670x.pdf — "Stockholm–Vaxholm", "Västerhamnsplan", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-13) 670 går till Vaxholm, inte till Ljusterö.
+    description: 'Ljusterö når du utan bil med SL-buss 626 från Danderyds sjukhus, som kör via Östanå färjeläge ända till Ljusterö färjeläge. Ön är stor och kuperad, perfekt för cykling, med Ljusterö Värdshus som naturliga middag.',
     stops: [
       {
-        name: 'Buss 670 från Tekniska högskolan',
+        name: 'Buss 626 från Danderyds sjukhus',
         type: 'transport',
-        desc: 'Ca 1,5 timme till Ljusterö färjeläge. Bussen avgår regelbundet.',
+        desc: 'Buss 626 tar 1 timme 6 minuter till 1 timme 24 minuter till Ljusterö färjeläge enligt SL:s tabell 13 december 2026 till 20 juni 2027, med åtta turer måndag till fredag och sju på lördagar, söndagar och helgdagar.',
         tip: 'SL-kort gäller hela vägen. Kolla aktuell tidtabell via SL.',
         bookingUrl: 'https://sl.se',
       },
@@ -660,7 +662,7 @@ export const TRIPS: Trip[] = [
       },
     ],
     resources: [
-      { label: 'SL: buss 670 tidtabell', url: 'https://sl.se' },
+      { label: 'SL: buss 626 tidtabell', url: 'https://sl.se' },
       { label: 'Ljusterö Värdshus', url: 'https://www.ljusteroviardshus.se' },
     ],
     islandSlugs: ['ljustero'],
@@ -676,12 +678,14 @@ export const TRIPS: Trip[] = [
     transportTags: ['buss'] as TransportTag[],
     season: 'Hela året',
     difficulty: 'lätt',
-    description: 'Gustavsberg är knappt en timme från Stockholm med buss. Porslinsmuseet berättar om ett av Sveriges mest kända varumärken, och Hemmesta sjöäng är ett fantastiskt naturområde med bad och vandring.',
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v474.pdf — "Slussen–Hemmesta", "Gustavsbergs centrum ank", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: Slussen–Gustavsbergs centrum 25–31 min måndag–fredag och 25–28 min lördag, söndag och helgdag, dagtid flera turer i timmen alla dagar.
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v428.pdf — "Gustavsbergs centrum–Björkvik", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
+    description: 'Gustavsberg ligger en halvtimme från Slussen med buss 474. Porslinsmuseet berättar om ett av Sveriges mest kända varumärken, och Hemmesta sjöäng är ett fantastiskt naturområde med bad och vandring.',
     stops: [
       {
-        name: 'Buss 428 från Slussen',
+        name: 'Buss 474 från Slussen',
         type: 'transport',
-        desc: 'Ca 50 minuter till Gustavsberg centrum. Avgår regelbundet.',
+        desc: 'Buss 474 mot Hemmesta tar 25 till 31 minuter från Slussen till Gustavsbergs centrum enligt SL:s tabell 13 december 2026 till 20 juni 2027, och dagtid går den flera gånger i timmen alla dagar.',
         tip: 'SL-kort gäller hela vägen.',
         bookingUrl: 'https://sl.se',
       },
@@ -706,7 +710,7 @@ export const TRIPS: Trip[] = [
       },
     ],
     resources: [
-      { label: 'SL: buss 428 tidtabell', url: 'https://sl.se' },
+      { label: 'SL: buss 474 tidtabell', url: 'https://sl.se' },
       { label: 'Gustavsbergs Porslinsmuseum', url: 'https://www.porslinsmuseet.se' },
     ],
     islandSlugs: [],
