@@ -1785,7 +1785,8 @@ export const GUIDES: GuideMeta[] = [
     readTime: "6 min",
     fullContent: true,
     faqs: [
-      // KÄLLA: https://kund.printhuset-sthlm.se/sl/h433.pdf — "Slussen–Djurö"; https://stockholmslansmuseum.se/besoksmal/sandhamn/ — "Waxholmsbolaget trafikerar Sandhamn hela året"; https://battaxi.se/sandhamnslinjen-2/ — "mellan Stavsnäs och Sandhamn på endast 30 minuter"
+      // KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13)
+      // KÄLLA: https://stockholmslansmuseum.se/besoksmal/sandhamn/ — "Waxholmsbolaget trafikerar Sandhamn hela året"; https://battaxi.se/sandhamnslinjen-2/ — "mellan Stavsnäs och Sandhamn på endast 30 minuter"
       { q: "Hur tar man sig till Sandhamn?", a: "Åk SL-buss 433 från Slussen till Stavsnäs vinterhamn och ta båten därifrån. Waxholmsbolaget trafikerar Sandhamn hela året, och Stavsnäs Båttaxis direktbåt Sandhamnslinjen tar 30 minuter. Sommartid går också Strömmas Cinderella II från Strandvägen." },
       // KÄLLA: https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/badplatserivarmdo/trouvillesandhamn.4.18c983316e0536cb189a2d4.html — "Den långsträckta stranden i Trouville, med sin vita sand, ligger på Sandhamns södra sida."; "Trouville ligger omkring 20 minuters promenad från hamnen."; "Toaletter sommartid"; "Badet ägs och sköts av Eknö hemman."; "Ingen provtagning av badvatten utförs av Värmdö kommun."
       { q: "Finns det en strand på Sandhamn?", a: "Ja. Trouville är en lång strand med vit sand på Sandöns södra sida, omkring 20 minuters promenad från hamnen. Där finns toaletter sommartid. Stranden ägs och sköts av Eknö hemman, och Värmdö kommun tar inga badvattenprover där." },

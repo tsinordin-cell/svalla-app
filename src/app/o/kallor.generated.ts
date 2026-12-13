@@ -299,10 +299,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h433.pdf",
+      "url": "https://kund.printhuset-sthlm.se/sl/v433.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Giltig 17 augusti–12 december 2026, 433 Slussen–Djurö, Stavsnäs vinterhamn; uppmätt i tabellen: Slussen–Stavsnäs vinterhamn 46–56 min",
-      "last": "2026-11-09",
+      "vad": "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027, Slussen–Djurö, Stavsnäs vinterhamn  Räknat ur tabellen: Slussen–Stavsnäs vinterhamn 47–56 min (47 min på söndagens första tur).",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -891,17 +891,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h670670x.pdf",
-      "org": "SL (tryckt tidtabell)",
-      "vad": "Giltig 17 augusti–12 december 2026, Stockholm–Vaxholm, Tekniska högskolan, Västerhamnsplan  Tekniska högskolan → Västerhamnsplan uppmätt tur för tur i dag: 45 till 58 min (117 turer). Runda 11 (sr03-k019): tabellen h670670x.pdf gäller 17 augusti till 12 december 2026; h670.pdf (2022) är inte källan.",
-      "last": "2026-11-25",
-      "myndighet": false
-    },
-    {
       "url": "https://kund.printhuset-sthlm.se/sl/v670_670x.pdf",
       "org": "SL (tryckt tidtabell)",
       "vad": "670 Stockholm–Vaxholm, Giltig 13 december 2026–20 juni 2027, Tekniska högskolan, Västerhamnsplan Tekniska högskolan → Västerhamnsplan räknat tur för tur: 45–60 min måndag–fredag (… tar 60 min, … tar 45 min), 45–53 min lördag, söndag och helgdag; måndag–fredag dagtid avgång ungefär var 15:e minut. Uppgiften 45 till 60 minuter täcker både hösttabellen (45–58) och denna tabell.",
-      "last": "2026-12-08",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -985,14 +978,21 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/wa/w2.pdf",
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 2A STOCKHOLM – HÖGANÄS – VAXHOLM, Nacka strand, Hasseludden, Gåshaga brygga . Restid Strömkajen → Vaxholm ank. uppmätt tur för tur i tabell 2A (mån–tor, fredag, lördag och söndag, isfri period och isperiod): 63–95 min; kortast tur 0407 …, längst tur 0409 …. Turerna 0290 och 0241, som angör Strömkajen i omvänd ordning (…), tar 83 min. Någon tur 0389 finns inte i vintertabellen.",
-      "last": "2026-12-08",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w11.pdf",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 11A STOCKHOLM – VAXHOLM – BODA – SOLLENKROKA, Vaxholm ank.  Räknat ur tabell 11A: Strömkajen → Vaxholm 63–93 min; turerna från Strömkajen har tider vid Nacka strand, Hasseludden och Gåshaga brygga.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
       "url": "https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/alla-sl-biljetter-galler-mellan-44-bryggor",
       "org": "Waxholmsbolaget",
-      "vad": "Du kan resa med SL-biljett i skärgårdstrafiken mellan Strömkajen i innerstan och Vaxholm med omnejd. Det här gäller året runt, Mellan dessa bryggor kan du året runt resa med Waxholmsbolaget på alla sorters SL-biljetter:",
-      "last": "2026-11-09",
+      "vad": "Du kan resa med SL-biljett i skärgårdstrafiken mellan Strömkajen i innerstan och Vaxholm med omnejd., Nacka strand, Hasseludden, Gåshaga brygga",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -1000,13 +1000,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, 11A STOCKHOLM – VAXHOLM – GRINDA – BODA – SOLLENKROKA  Strömkajen → Vaxholm ank. uppmätt tur för tur i tabell 11A: 55–82 min (siffrorna ligger i ett kodat typsnitt i PDF:en och är avkodade).",
       "last": "2026-11-16",
-      "myndighet": false
-    },
-    {
-      "url": "https://kund.printhuset-sthlm.se/wa/w11.pdf",
-      "org": "Waxholmsbolaget",
-      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 11A STOCKHOLM – VAXHOLM – BODA – SOLLENKROKA . Strömkajen → Vaxholm ank. uppmätt tur för tur i tabell 11A: 63–93 min (mån 1301 …, mån–tor 0407 …, fre 1421 … och 1323 …, lör 1351 …, sön 1371 …).",
-      "last": "2026-12-08",
       "myndighet": false
     },
     {
@@ -6839,6 +6832,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "vad": "naturhamnar \"Bullerön, Bodkobbshålet\", \"Bullerön, Rävängsviken\", \"Bullerön, Storbåtsviken\"",
       "last": "2026-09-27",
       "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v434.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "Slussen–Överby, Stavsnäs vinterhamn 2), 2) Endast vissa turer., Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v433.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "Slussen–Djurö, Stavsnäs vinterhamn, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-13",
+      "myndighet": false
     }
   ],
   "vindo": [
@@ -6853,7 +6860,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.varmdo.se/varmdohamnar/sollenkrokabrygga.4.1524f1c618a8d1d9fee45d62.html",
       "org": "varmdo.se",
       "vad": "Från Sollenkroka Brygga går båttrafik till bland annat Norra och Södra Stavsudda samt Möja.; en sommaröppen sjömack med café och servicebutik; Trafikverket har en allmän brygga för tillfällig lastning och lossning av fartyg.; I Sollenkroka (till vänster om Trafikverkets brygga) finns en ramp för sjösättning och upptagning av fritidsbåtar.",
-      "last": "2026-11-17",
+      "last": "2026-12-13",
       "myndighet": true
     },
     {
@@ -6899,23 +6906,23 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h434.pdf",
-      "org": "SL (tryckt tidtabell)",
-      "vad": "Slussen–Överby; Byns gård; Pålsudden; Prästmaren; Kallviken; Djurö gamla prästgård; Prästgårdsmossen; Skarpösund; Lövtorpsträsket; Fjällsvik; Djurögaraget; Vindö skola; Skaft 2); Sollenkroka by 2); Grundmaren 2); Sollenkroka brygga 2); Argboda; Vämlingen; Löknäsvägen; Jessens backe; Eksjövägen; Långsjövägen; Tammtorpsvägen; Abborrkroksvägen; Överby gård; ÖVERBY BRYGGA; 2) Endast vissa turer.; Giltig 17 augusti–12 december 2026  Räknat ur tabellen: Slussen till Sollenkroka brygga 64 till 78 min och till Överby brygga 71 till 87 min, alla dagtyper. Ersätter KÄLLA-raden från 2026-09-27, vars citat hade klockslag.",
-      "last": "2026-11-17",
-      "myndighet": false
-    },
-    {
       "url": "https://kund.printhuset-sthlm.se/sl/v434.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Giltig 14 december 2025–18 juni 2026",
-      "last": "2026-09-27",
+      "vad": "Slussen–Överby; Byns gård; Pålsudden; Prästmaren; Kallviken; Djurö gamla prästgård; Prästgårdsmossen; Skarpösund; Lövtorpsträsket; Fjällsvik; Djurögaraget; Vindö skola; Skaft 2); Sollenkroka by 2); Grundmaren 2); Sollenkroka brygga 2); Argboda; Vämlingen; Löknäsvägen; Jessens backe; Eksjövägen; Långsjövägen; Tammtorpsvägen; Abborrkroksvägen; Överby gård; ÖVERBY BRYGGA; 2) Endast vissa turer.; Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027  Räknat ur tabellen: Slussen till Sollenkroka brygga 64 till 78 min och till Överby brygga 71 till 89 min (89 min på en morgontur måndag–fredag), alla dagtyper.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/sl/s434.pdf",
       "org": "SL (tryckt tidtabell)",
       "vad": "Giltig 19 juni–16 augusti 2026",
+      "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/h434.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "Giltig 17 augusti–12 december 2026",
       "last": "2026-09-27",
       "myndighet": false
     }
@@ -7353,14 +7360,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/bjorno.html",
       "org": "Länsstyrelsen Stockholm",
       "vad": "Skyddat sedan: 1983, Storlek: 948 hektar, varav land 316 hektar, den fina sandstranden vid Torpesand med utblick mot Nämdöfjärden, Halvön genomkorsas av ett nätverk av stigar och grusvägar, Vackra och värdefulla betesmarker finns på Näset, där Adam och Eva blommar på försommaren",
-      "last": "2026-09-27",
+      "last": "2026-12-13",
       "myndighet": true
     },
     {
       "url": "https://www.lansstyrelsen.se/stockholm/besok-och-upptack/naturreservat/langvikstrask.html",
       "org": "Länsstyrelsen Stockholm",
       "vad": "Myren ingår i den nationella myrskyddsplanen liksom i nätverket Natura 2000, hör till de största och mest orörda i regionen, I slutet av sommaren lyser hjortronen som gula juveler i myrkanten",
-      "last": "2026-09-27",
+      "last": "2026-12-13",
       "myndighet": true
     },
     {
@@ -7497,24 +7504,31 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h429x.pdf",
+      "url": "https://kund.printhuset-sthlm.se/sl/v428x.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Slussen–Idalen; Återvall; Björnö gård; Stora Sand; IDALENS VÄNDPLAN; Giltig 17 augusti–12 december 2026  Räknat ur tabellen: Slussen till Idalens vändplan 46 till 52 min måndag till fredag och 42 min lördag, söndag och helgdag.",
-      "last": "2026-11-17",
+      "vad": "Slussen–Björkvik, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027  Räknat ur tabellen: Slussen–Brunn 26–30 min.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h430x.pdf",
+      "url": "https://kund.printhuset-sthlm.se/sl/v429x.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Slussen–Eknäs brygga; Fågelviks gård; Återvall; Säbyviken; EKNÄS BRYGGA; Giltig 17 augusti–12 december 2026  Räknat ur tabellen: Slussen till Eknäs brygga 48 till 52 min måndag till fredag och 49 min lördag, söndag och helgdag.",
-      "last": "2026-11-17",
+      "vad": "Slussen–Idalen, Återvall, Björnö gård, Stora Sand, IDALENS VÄNDPLAN, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027  Räknat ur tabellen: Slussen till Idalens vändplan 46 till 52 min måndag till fredag och 47 min lördag, söndag och helgdag.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v430x.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "Slussen–Eknäs brygga, Fågelviks gård, Återvall, Säbyviken, EKNÄS BRYGGA, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027  Räknat ur tabellen: Slussen till Eknäs brygga 48 till 58 min måndag till fredag och 50 min lördag, söndag och helgdag.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/sl/s428x.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Giltig 19 juni–16 augusti 2026  — 428X: Slussen–Björkviks brygga 52–61 min; 10 turer mån–fre och 5 lör–sön på 428X, 10/6 på 429X, 11/6 på 430X.",
-      "last": "2026-11-25",
+      "vad": "428X Slussen–Björkvik; Giltig 19 juni–16 augusti 2026  Runda 11 (sr03-k024): sommartabellerna finns; sommaren 2026 står i dåtid.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -7532,17 +7546,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/v428x.pdf",
+      "url": "https://kund.printhuset-sthlm.se/sl/v428.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "428X, Slussen–Björkvik, BJÖRKVIKS BRYGGA, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "vad": "Gustavsbergs centrum–Björkvik, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027  — 428 utan X har 3 turer mån–fre och 4 lör–sön från Gustavsbergs centrum i tabellen för 13 december 2026 till 20 juni 2027.",
       "last": "2026-12-13",
-      "myndighet": false
-    },
-    {
-      "url": "https://kund.printhuset-sthlm.se/sl/h428.pdf",
-      "org": "SL (tryckt tidtabell)",
-      "vad": "Gustavsbergs centrum–Björkvik  — 428 utan X har 3 turer mån–fre och 4 lör–sön i tabellen för 17 augusti–12 december 2026.",
-      "last": "2026-09-27",
       "myndighet": false
     }
   ],
@@ -8824,6 +8831,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/5283__0__LINE__20261213__20270606__52be0cc8-e681-4a3d-9414-619e48ec9ad0__1,0__2871405.html",
+      "org": "Västtrafik",
+      "vad": "Brännö Rödsten–Saltholmen och omvänt, Gäller 13 dec 2026 – 6 jun 2027  Räknat ur tabellen måndag–fredag: avgångar från Saltholmen ungefär en gång i timmen morgon och eftermiddag, mitt på dagen upp till två timmar mellan dem; Saltholmen–Brännö Rödsten 18–23 min.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://www.vasttrafik.se/om-vasttrafik/blogg/upptack-zon-a/",
       "org": "Västtrafik",
       "vad": "tar du dig dit med en biljett för zon A; Upptäck charmen på de bilfria öarna och ta dig dit med våra båtlinjer från Saltholmen. Från Brännö i norr",
@@ -9053,7 +9067,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://styrsobolaget.se/tidtabeller/",
       "org": "styrsobolaget.se",
       "vad": "För södra skärgårdstrafiken är sommarturlistan förlängd och startar därför tidigare och slutar senare än övrig kollektivtrafik.",
-      "last": "2026-11-29",
+      "last": "2026-11-09",
       "myndighet": false
     },
     {
@@ -9085,10 +9099,45 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/5281__0__LINE__20260824__20261212__1c833ee0-201d-4ad4-b4c7-07f379ae2238__0%2C0__.pdf",
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/12/Vinter-vartidtabell-Vipan-ers-snabb_281-282-20261213-20270606-allmanheten-Vardagar.pdf",
+      "org": "transdev.se",
+      "vad": "281-284 Tidtabell för perioden 20261213-20270606 om Vipan ersätter snabbåt  Styrsöbolagets anpassade tabell när Vipan ersätter snabbåten, måndag–fredag: Bratten 14–30 min, Skäret 13–35 min, Tången 25–41 min.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/12/Vinter-vartidtabell-Vipan-ers-snabb_281-282-20261213-20270606-allmanheten-Lordagar.pdf",
+      "org": "transdev.se",
+      "vad": "281-284 Vinter- och vårtidtabell 20261213-20270606  Lördag (anpassade tabellen, där Vipan står bland båtarna): Bratten 13–25 min, Skäret 13–32 min, Tången 28–37 min.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/12/Vinter-vartidtabell-Vipan-ers-snabb_281-284_20261213-20270606-allmanheten-Sondagar.pdf",
+      "org": "transdev.se",
+      "vad": "281-284 Vinter- och vårtidtabell 20261213-20270606  Söndag (anpassade tabellen): Bratten 14–25 min, Skäret 13–32 min, Tången 32–37 min.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/11/L-281-282-20261213-20270606-Vardag.pdf",
+      "org": "transdev.se",
+      "vad": "281-282 Vinter- och vårtidtabell 20261213-20270606, 282 Stenpiren-Saltholmen-Köpstadsö-Styrsö Bratten-Styrsö Tången-Brännö Husvik och omvänt  Ur tabellen måndag–fredag: linje 282 från Stenpiren på eftermiddagen till Bratten och Tången utan byte, en morgontur på 282 tillbaka till Stenpiren utan byte, och en eftermiddagstur på 281 från Bratten till Stenpiren.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html",
       "org": "Västtrafik",
-      "vad": "281 Stenpiren–Saltholmen–Köpstadsö–Styrsö Bratten–Donsö–Vrångö; 282 Stenpiren–Saltholmen–Köpstadsö–Styrsö Bratten–Styrsö Tången–Brännö Husvik; Gäller 24 aug – 12 dec 2026; ( ) Anlöps i omvänd riktning. . Restiden är uppmätt i tabellen som skillnaden mellan avgång Saltholmen och ankomst vid bryggan för samtliga turer måndag–söndag; spridningen beror på om turen går via Asperö Östra och Köpstadsö. Längsta resan till Skäret, 36 min, är en tidig lördagstur på linje 281 som går till Vrångö först och angör Skäret i omvänd riktning.",
-      "last": "2026-11-17",
+      "vad": "Vrångö–Saltholmen och omvänt, Gäller 13 dec 2026 – 6 jun 2027, Styrsö Bratten, Styrsö Skäret  Räknat ur tabellen, alla dagtyper: Saltholmen–Bratten 14–24 min, Saltholmen–Skäret 13–35 min; 281 angör inte Tången.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/5282__0__LINE__20261213__20270606__88571092-4dde-497a-beb0-0953dbb1b7ee__1,0__2871378.html",
+      "org": "Västtrafik",
+      "vad": "Brännö Husvik–Saltholmen och omvänt, Styrsö Bratten, Styrsö Tången, Gäller 13 dec 2026 – 6 jun 2027  Räknat ur tabellen, alla dagtyper: Saltholmen–Bratten 14–30 min, Saltholmen–Tången 24–41 min; 282 angör inte Skäret.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -9127,6 +9176,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/5283__0__LINE__20261213__20270606__52be0cc8-e681-4a3d-9414-619e48ec9ad0__1,0__2871405.html",
+      "org": "Västtrafik",
+      "vad": "Brännö Rödsten–Saltholmen och omvänt, Gäller 13 dec 2026 – 6 jun 2027, Stenpiren, Lindholmspiren  Morgonturen från Stenpiren går till Saltholmen, och 283 angår inte Styrsö.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/5283__0__LINE__20260824__20261212__247f5756-c8cb-4894-9e61-df69039cf68b__0%2C0__.pdf",
       "org": "Västtrafik",
       "vad": "Saltholmen–Asperö–Brännö Rödsten och omvänt",
@@ -9134,10 +9190,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014528100000/",
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/5281__0__LINE__20260824__20261212__1c833ee0-201d-4ad4-b4c7-07f379ae2238__0%2C0__.pdf",
       "org": "Västtrafik",
-      "vad": "Gäller 2026-12-13 till 2027-06-06",
-      "last": "2026-11-29",
+      "vad": "Saltholmen–Södra Skärgården, Gäller 24 aug – 12 dec 2026, 282 Stenpiren–Saltholmen–Köpstadsö–Styrsö Bratten–Styrsö Tången–Brännö Husvik",
+      "last": "2026-11-16",
       "myndighet": false
     }
   ],
@@ -9213,13 +9269,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://styrsobolaget.se/tidtabeller/",
-      "org": "styrsobolaget.se",
-      "vad": "L 281-282 20261213-20270606 Vardag",
-      "last": "2026-11-29",
-      "myndighet": false
-    },
-    {
       "url": "https://www.svenskagasthamnar.se/goteborgs-skargard/vrango/",
       "org": "svenskagasthamnar.se",
       "vad": "Hamnen håller öppet mellan 17 april och 15 oktober, variationer kan förekomma",
@@ -9234,17 +9283,24 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/5281__0__LINE__20260824__20261212__1c833ee0-201d-4ad4-b4c7-07f379ae2238__0%2C0__.pdf",
-      "org": "Västtrafik",
-      "vad": "281 Stenpiren–Saltholmen–Köpstadsö–Styrsö Bratten–Donsö–Vrångö; Gäller 24 aug – 12 dec 2026; Linje 283 från Stenpiren och Lindholmspiren. Båtbyte på Saltholmen. . Restid räknad ur tabellen måndag–fredag: Saltholmen … → Vrångö … (18 min), … (38 min), … (62 min). Från Stenpiren … med byte på Saltholmen, framme … (1 h 19 min); … med byte till …, framme … (1 h 10 min). Stod 'ca 1 h 35 min direkt från Stenpiren' – i höst- och vintertidtabellen byter man båt på Saltholmen.",
-      "last": "2026-09-27",
+      "url": "https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Vrångö–Saltholmen och omvänt, Gäller 13 dec 2026 – 6 jun 2027  Räknat ur tabellen: Saltholmen–Vrångö 18–62 min måndag–fredag (62 min på förmiddagsturen som angör Asperö Östra och Sjumansholmen), 18–60 lördag, 27–57 söndag.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
-      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014528100000/",
-      "org": "Västtrafik",
-      "vad": "Gäller 2026-12-13 till 2027-06-06",
-      "last": "2026-11-29",
+      "url": "https://tidtabeller.vasttrafik.se/5283__0__LINE__20261213__20270606__52be0cc8-e681-4a3d-9414-619e48ec9ad0__1,0__2871405.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Brännö Rödsten–Saltholmen och omvänt, Gäller 13 dec 2026 – 6 jun 2027, Stenpiren, Lindholmspiren  Morgonturen måndag–fredag från Stenpiren slutar för 281-resenärer på Saltholmen; byte till 281 och framme vid Vrångö 1 h 19 min efter avgången.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/11/L-281-282-20261213-20270606-Vardag.pdf",
+      "org": "transdev.se",
+      "vad": "281-282 Vinter- och vårtidtabell 20261213-20270606, Stenpiren, Lindholmspiren  Måndag–fredag två turer från Stenpiren till Saltholmen; med byte till 281 tar resan till Vrångö 1 h 19 min på morgonen och 1 h 10 min på eftermiddagen.",
+      "last": "2026-12-13",
       "myndighet": false
     }
   ],
@@ -9334,10 +9390,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://transdev.se/wp-content/uploads/sites/5/2026/07/Hosttidtabell-281-282-Liggande-A3.pdf",
-      "org": "transdev.se",
-      "vad": "23/08 2026 - 12/12 2026; 281 Stenpiren-Saltholmen-Köpstadsö-Styrsö Bratten-Donsö-Vrångö och omvänt . Vardagar enligt tabellen (avläst ur den renderade PDF:en, textlagret är sammanblandat): Saltholmen …→Donsö … – 17–40 min, cirka 20 avgångar per vardag.",
-      "last": "2026-09-27",
+      "url": "https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Vrångö–Saltholmen och omvänt, Gäller 13 dec 2026 – 6 jun 2027, Donsö  Räknat ur tabellen: Saltholmen–Donsö 17–40 min och 20 turer måndag–fredag, 18–37 min lördag och söndag.",
+      "last": "2026-12-13",
       "myndighet": false
     }
   ],
@@ -9399,9 +9455,16 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/5283__0__LINE__20261213__20270606__52be0cc8-e681-4a3d-9414-619e48ec9ad0__1,0__2871405.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Brännö Rödsten–Saltholmen och omvänt, Gäller 13 dec 2026 – 6 jun 2027, Asperö Östra, Asperö Norra  Räknat ur tabellen: Saltholmen–Asperö Östra 9–10 min, Saltholmen–Asperö Norra 14 min direkt (15 min på en kvällstur som angör Östra bara efter föranmälan) och 18–19 min på turer som först angör Östra.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://transdev.se/wp-content/uploads/sites/5/2026/07/Hosttidtabell-283-Liggande-A4.pdf",
       "org": "transdev.se",
-      "vad": "283 Hösttidtabell 20260824 - 20261212; 283 Stenpiren- Saltholmen-Asperö-Brännö Rödsten och omvänt — Asperö Norra på alla turer, Asperö Östra på vissa; Asperö Norra … → Brännö Rödsten … (4 min)",
+      "vad": "283 Hösttidtabell 20260824 - 20261212 — Saltholmen … → Asperö Östra …; Saltholmen … → Asperö Norra …",
       "last": "2026-11-29",
       "myndighet": false
     },
@@ -9706,17 +9769,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h433.pdf",
+      "url": "https://kund.printhuset-sthlm.se/sl/v433.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Slussen–Djurö; Stavsnäs vinterhamn; Djurönäset; Djurö södra; Djurö kyrka; Djurö skola; Björkås; BYNS GÅRD; 1) Endast påstigning.; n Endast natt mot lördag, söndag och helgdag.; Giltig 17 augusti–12 december 2026  Ur tabellen: lördag och söndag dagtid slutar 433 vid Stavsnäs vinterhamn; nattbussen går till Byns gård.",
-      "last": "2026-11-17",
+      "vad": "Slussen–Djurö, Stavsnäs vinterhamn, Djurönäset, Djurö södra, Djurö kyrka, Djurö skola, Björkås, BYNS GÅRD, 1) Endast påstigning., n Endast natt mot lördag, söndag och helgdag., Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027  Ur tabellen: lördag, söndag och helgdag dagtid slutar 433 vid Stavsnäs vinterhamn; nattbussen går till Byns gård.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h434.pdf",
+      "url": "https://kund.printhuset-sthlm.se/sl/v434.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Stavsnäs vinterhamn 2); 2) Endast vissa turer.; Djuröbron 2); Giltig 17 augusti–12 december 2026  Räknat ur tabellen: måndag till fredag går en del turer från Djuröbron direkt in på Djurö utan att stanna vid Stavsnäs vinterhamn (runda 11, sr02-k009, sr02-k027, sb05-k002).",
-      "last": "2026-11-25",
+      "vad": "Slussen–Överby, Byns gård, Pålsudden, Prästmaren, Kallviken, Djurö gamla prästgård, Djurö skola vändslingan 2), c Går via Djurö skola vändslingan., Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027  Ur tabellen: lördag, söndag och helgdag en tur i timmen.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {

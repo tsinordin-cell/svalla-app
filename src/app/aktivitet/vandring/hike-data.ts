@@ -351,6 +351,9 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
+    // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014501100000/ — "Spårvagn 11: Saltholmen - Majvallen - Centrum - Bergsjön" (läst 2026-12-13)
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "Vrångö–Saltholmen och omvänt", "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-13)
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5282__0__LINE__20261213__20270606__88571092-4dde-497a-beb0-0953dbb1b7ee__1,0__2871378.html — "Brännö Husvik–Saltholmen och omvänt", "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-13)
     transport: 'Spårvagn linje 11 → Saltholmen, sedan båt linje 281/282',
     carRequired: false,
     ferryRequired: true,

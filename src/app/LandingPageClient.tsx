@@ -895,9 +895,11 @@ __MOB_NAV__ </nav>
     <button class="faq-q">Vilken ö passar barnfamiljer bäst?<span class="faq-icon">+</span></button>
     <div class="faq-a"><div class="faq-a-inner">Grinda och Vaxholm är toppalternativen: sandstränder, lugnt vatten och bra restauranger. Fjäderholmarna är perfekt för de allra minsta, bara 25 minuter med båt från Strandvägen. Utö i söder har en lång sandstrand och cykelleder som passar hela familjen.</div></div>
    </div>
+   <!-- KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: Slussen–Stavsnäs vinterhamn 47–56 min. -->
+   <!-- KÄLLA: https://kund.printhuset-sthlm.se/sl/v434.pdf — "Slussen–Överby", "Stavsnäs vinterhamn 2)", "2) Endast vissa turer.", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: Slussen–Stavsnäs vinterhamn 46–53 min på de turer som stannar där. -->
    <div class="faq-item">
     <button class="faq-q">Hur lång tid tar båten till Sandhamn?<span class="faq-icon">+</span></button>
-    <div class="faq-a"><div class="faq-a-inner">Cinderellabåten går från Strandvägen kajplats 14, inte Strömkajen, som är Waxholmsbolagets kaj, och tar 2 timmar 30 minuter till Sandhamn under säsongen 30 april till 27 september. Snabbast året runt: buss 433 eller 434 från Slussen till Stavsnäs vinterhamn (48 till 59 minuter) och sedan Sandhamnslinjen på 30 minuter. Totalt drygt 1 timme 20 minuter med bra anslutning.</div></div>
+    <div class="faq-a"><div class="faq-a-inner">Cinderellabåten går från Strandvägen kajplats 14, inte Strömkajen, som är Waxholmsbolagets kaj, och tar 2 timmar 30 minuter till Sandhamn under säsongen 30 april till 27 september. Snabbast året runt: buss 433 eller 434 från Slussen till Stavsnäs vinterhamn (46 till 56 minuter) och sedan Sandhamnslinjen på 30 minuter. Totalt drygt 1 timme 20 minuter med bra anslutning.</div></div>
    </div>
    <div class="faq-item">
     <button class="faq-q">Kan man tälta i skärgården?<span class="faq-icon">+</span></button>
@@ -960,7 +962,7 @@ __MOB_NAV__ </nav>
   "@type": "FAQPage",
   "mainEntity": [
     {"@type":"Question","name":"Vilken ö passar barnfamiljer bäst?","acceptedAnswer":{"@type":"Answer","text":"Grinda och Vaxholm är toppalternativen: sandstränder, lugnt vatten och bra restauranger. Fjäderholmarna är perfekt för de allra minsta, bara 25 minuter med båt från Strandvägen."}},
-    {"@type":"Question","name":"Hur lång tid tar båten till Sandhamn?","acceptedAnswer":{"@type":"Answer","text":"Cinderellabåten går från Strandvägen kajplats 14, inte Strömkajen, och tar 2 timmar 30 minuter till Sandhamn under säsongen 30 april-27 september. Snabbast året runt: buss 433 eller 434 från Slussen till Stavsnäs vinterhamn, 48 till 59 min beroende på tid på dygnetuter, och sedan Sandhamnslinjen på 30 minuter."}},
+    {"@type":"Question","name":"Hur lång tid tar båten till Sandhamn?","acceptedAnswer":{"@type":"Answer","text":"Cinderellabåten går från Strandvägen kajplats 14, inte Strömkajen, och tar 2 timmar 30 minuter till Sandhamn under säsongen 30 april-27 september. Snabbast året runt: buss 433 eller 434 från Slussen till Stavsnäs vinterhamn, 46 till 56 min beroende på tid på dygnet, och sedan Sandhamnslinjen på 30 minuter."}},
     {"@type":"Question","name":"Kan man tälta i skärgården?","acceptedAnswer":{"@type":"Answer","text":"Ja, allemansrätten ger rätt att tälta i naturen i upp till 1 till 2 nätter. Håll minst 150 meter avstånd från närmaste bostad."}},
     {"@type":"Question","name":"Vad är det bästa alternativet till Sandhamn?","acceptedAnswer":{"@type":"Answer","text":"Grinda är det populäraste alternativet: kortare båttid, lika vacker och utan turisttrycket. Utö i söder är perfekt för mer natur och cykling."}},
     {"@type":"Question","name":"Vilken månad är bäst att besöka skärgården?","acceptedAnswer":{"@type":"Answer","text":"Juli är peak-säsong med varmast vatten men mest folk. September till oktober är bäst för vandrare, höstfärger och inga köer."}},
