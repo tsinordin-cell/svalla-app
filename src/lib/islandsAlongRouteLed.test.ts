@@ -4,12 +4,12 @@ import { findSeaPath } from './seaPathfinder'
 
 // Öar mätta mot sjöleden med 2 km-gränsen (2026-12-13).
 describe('islandsAlongRoute med sjöled', () => {
-  it('Strömkajen → Möja: Vindö och Tynningö borta, målet Möja kvar', () => {
+  it('Strömkajen → Möja: Vindö borta, Tynningö kvar (leden går längs dess strand), målet Möja kvar', () => {
     const path = findSeaPath(59.3238, 18.0776, 59.404027, 18.874767)
     const namn = islandsAlongRoute(59.3238, 18.0776, 59.404027, 18.874767, { path }).map(o => o.name)
     expect(namn).toContain('Möja')
     expect(namn).not.toContain('Vindö')
-    expect(namn).not.toContain('Tynningö')
+    expect(namn).toContain('Tynningö')
   })
 
   it('ingen ö ligger mer än 2 km från leden', () => {

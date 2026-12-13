@@ -111,7 +111,10 @@ export const DEPARTURES: Departure[] = [
   { id: 'lambaro',        name: 'Lambarö',           lat: 59.3645, lng: 17.8056, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'lovo',           name: 'Lovö',              lat: 59.3308, lng: 17.8500, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'tappstrom',      name: 'Tappström',         lat: 59.2925, lng: 17.8115, region: 'Mälaren', emoji: '', water: 'malaren' },
-  { id: 'ekero',          name: 'Ekerö',             lat: 59.2798, lng: 17.7902, region: 'Mälaren', emoji: '', water: 'malaren' },
+  // Gästbryggan vid Ekerö centrum i Tappströmskanalen (2026-12-13). Förut 59.2798, 17.7902, på land.
+  // KÄLLA: https://www.upplevekero.se/se--gora/natur--friluftsliv/batar--gasthamnar/tappstrom-ekero — "Här lägger du till vid Ekerö centrum. Glasskiosk och café finns vid gästbryggan." och "Läge: 5917N 1749E" (Ekerö kommun, läst 2026-12-13).
+  // Läget avläst i Lantmäteriets Min karta (hamnsymbolen vid Ekerö centrum i Tappström): SWEREF 99 TM N 6575966, E 660282 (läst 2026-12-13), omräknat till WGS84. Stämmer med kommunens 59°17′ N, 17°49′ E.
+  { id: 'ekero',          name: 'Ekerö',             lat: 59.292121, lng: 17.814238, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'slagsta',        name: 'Slagsta',           lat: 59.2597, lng: 17.848, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'maelaren-skarven', name: 'Färentuna (Skarven)', lat: 59.3933, lng: 17.6624, region: 'Mälaren', emoji: '', water: 'malaren' },
   // Tillagda 2026-08-14. Koordinaterna kommer från OSM (id i kommentaren),
@@ -158,7 +161,10 @@ export const DEPARTURES: Departure[] = [
   { id: 'frihamnen',      name: 'Frihamnen',         lat: 59.3434, lng: 18.119, region: 'Stockholm', emoji: '' },
   { id: 'vartahamnen',    name: 'Värtahamnen',       lat: 59.3520, lng: 18.1180, region: 'Stockholm', emoji: '' },
   { id: 'nacka-strand',   name: 'Nacka Strand',      lat: 59.3183, lng: 18.1601, region: 'Stockholm', emoji: '' },
-  { id: 'gustavsberg',    name: 'Gustavsberg',       lat: 59.3144, lng: 18.3985, region: 'Stockholm', emoji: '' },
+  // Gästhamnen på Kattholmen i Gustavsbergs hamn, Farstaviken (2026-12-13). Förut 59.3144, 18.3985, på land.
+  // KÄLLA: https://www.varmdo.se/download/18.7708130c179efba047b65f67/1623831608617/M%C3%A5lbild%20f%C3%B6r%20Gustavsbergs%20hamn%202030.pdf — "Gästhamnen på Kattholmen är unik i regionen" (Värmdö kommun, s. 18, läst 2026-12-13).
+  // Läget avläst i Lantmäteriets Min karta vid ortnamnet Kattholmen (Värmdö, natur- och terrängnamn): SWEREF 99 TM N 6581070, E 692115 (läst 2026-12-13), omräknat till WGS84.
+  { id: 'gustavsberg',    name: 'Gustavsberg',       lat: 59.324615, lng: 18.376669, region: 'Stockholm', emoji: '' },
 
   // ── Lidingö ───────────────────────────────────────────────────────────────
   { id: 'boson',          name: 'Bosön',             lat: 59.3808, lng: 18.177, region: 'Lidingö', emoji: '' },

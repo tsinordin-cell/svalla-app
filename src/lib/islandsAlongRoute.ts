@@ -3,6 +3,7 @@ import { ISLAND_COORD_MAP } from './islandCoords'
 import { crossTrack, haversineKm } from './planner'
 import { crossTrackDistanceToPath, findSeaPath } from './seaPathfinder'
 import { MAX_STOPP_KM } from './stoppNara'
+import oarnasStrand from './data/oarnas-strand.json'
 import { chipsFor, type IslandChip } from './islandChips'
 
 /**
@@ -32,8 +33,8 @@ export type IslandAlongRoute = {
   lng: number
   /**
    * Avstånd i km, en decimal. Med sjöled: från leden till öns strand
-   * (avståndet till ö-nålen minus öns uppmätta radie). Utan sjöled: till
-   * ö-nålen från den räta linjen start→mål.
+   * (oarnas-strand.json), eller till nålen för öar utan strandlinje. Utan
+   * sjöled: till ö-nålen från den räta linjen start→mål.
    */
   distKm: number
   /** Läge längs rutten 0–1 (0 = start, 1 = mål). */
@@ -56,19 +57,41 @@ function coordFor(island: Island): { lat: number; lng: number } | null {
   return c ? { lat: c.lat, lng: c.lng } : null
 }
 
+type Strand = { punkter: Array<[number, number]>; maxKm: number }
+
 /**
- * Öns radie i km (uppmätt mot strandlinjen i islandCoords: platsRadieKm i
- * första hand, annars radiusKm). Öar utan uppmätt radie får 0, så de mäts
- * från nålen och kommer bara med om nålen själv ligger nära leden.
+ * Öarnas strandlinje (2026-12-13), byggd av scripts/bygg-oarnas-strand.ts ur
+ * samma 25 m-raster som sjöleden räknas mot: strandpunkter med högst 100 m
+ * mellanrum. maxKm är längsta avståndet från nålen till en strandpunkt och
+ * används bara för att snabbt hoppa över öar långt från leden.
  */
-function radieFor(slug: string): number {
-  const c = ISLAND_COORD_MAP[slug]
-  return c?.platsRadieKm ?? c?.radiusKm ?? 0
+const STRAND: Record<string, Strand> = (() => {
+  const ut: Record<string, Strand> = {}
+  const data = (oarnasStrand as unknown as { strand: Record<string, Array<[number, number]>> }).strand
+  for (const [slug, punkter] of Object.entries(data)) {
+    const island = ALL_ISLANDS.find(i => i.slug === slug)
+    const c = island ? coordFor(island) : null
+    let maxKm = 0
+    if (c) for (const [lat, lng] of punkter) maxKm = Math.max(maxKm, haversineKm(lat, lng, c.lat, c.lng))
+    ut[slug] = { punkter, maxKm }
+  }
+  return ut
+})()
+
+/** Avstånd från leden till öns strand, och var längs leden det närmaste stället ligger. */
+function tillStrand(strand: Strand, led: Array<[number, number]>): { distKm: number; t: number } {
+  let distKm = Infinity
+  let t = 0
+  for (const [lat, lng] of strand.punkter) {
+    const m = crossTrackDistanceToPath(lat, lng, led)
+    if (m.distKm < distKm) { distKm = m.distKm; t = m.tAlongPath }
+  }
+  return { distKm, t }
 }
 
-/** Ligger punkten på ön? Inom öns radie, eller 1,5 km från nålen om radie saknas. */
-function punktPaOn(lat: number, lng: number, c: { lat: number; lng: number }, radie: number): boolean {
-  return haversineKm(lat, lng, c.lat, c.lng) <= (radie > 0 ? radie : 1.5)
+/** Ligger punkten vid öns strand (högst 300 m från en strandpunkt)? */
+function vidStrand(lat: number, lng: number, strand: Strand): boolean {
+  return strand.punkter.some(([a, b]) => haversineKm(lat, lng, a, b) <= 0.3)
 }
 
 /**
@@ -78,6 +101,9 @@ function punktPaOn(lat: number, lng: number, c: { lat: number; lng: number }, ra
  * högst 2 km från leden, samma gräns som stoppen (stoppNara.ts). Tom såg Rindö
  * på 4,6 km och Vindö på 4,4 km på Strömkajen → Möja; mätt mot den räta linjen
  * och till ö-nålen med upp till 5 km kom öar med som leden inte passerar.
+ * Stranden är öns verkliga strandlinje (oarnas-strand.json). Öar utanför
+ * rastret saknar strandlinje och mäts från nålen, så de kommer hellre med för
+ * sällan än för ofta.
  *
  * Utan `path` gäller det gamla sättet: ö-nålen högst `maxKm` (5 km) från den
  * räta linjen start→mål.
@@ -100,12 +126,21 @@ export function islandsAlongRoute(
     let distKm: number
     let t: number
     if (led) {
-      const radie = radieFor(island.slug)
-      const m = crossTrackDistanceToPath(c.lat, c.lng, led)
-      distKm = Math.max(0, m.distKm - radie)
-      t = m.tAlongPath
-      if (punktPaOn(startLat, startLng, c, radie)) { distKm = 0; t = 0 }
-      else if (punktPaOn(endLat, endLng, c, radie)) { distKm = 0; t = 1 }
+      const strand = STRAND[island.slug]
+      if (strand) {
+        // Snabbt bortval: nålen ligger så långt från leden att ingen strand kan nå 2 km.
+        const grov = crossTrackDistanceToPath(c.lat, c.lng, led)
+        if (grov.distKm - strand.maxKm > maxKm) continue
+        ;({ distKm, t } = tillStrand(strand, led))
+        const [sLat, sLng] = led[0]!
+        const [eLat, eLng] = led[led.length - 1]!
+        if (vidStrand(sLat, sLng, strand) || vidStrand(startLat, startLng, strand)) { distKm = 0; t = 0 }
+        else if (vidStrand(eLat, eLng, strand) || vidStrand(endLat, endLng, strand)) { distKm = 0; t = 1 }
+      } else {
+        const m = crossTrackDistanceToPath(c.lat, c.lng, led)
+        distKm = m.distKm
+        t = m.tAlongPath
+      }
     } else {
       ;({ distKm, t } = crossTrack(c.lat, c.lng, startLat, startLng, endLat, endLng))
     }
