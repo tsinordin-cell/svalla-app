@@ -454,11 +454,11 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
         position: 'relative', flexShrink: 0, overflow: 'hidden', color: '#fff',
         background: HAV,
         paddingTop: 'env(safe-area-inset-top, 0px)',
-        paddingBottom: smal ? 40 : 44,
+        paddingBottom: smal ? 46 : 44,
       }}>
         {!smal ? <Kvallshav /> : <>
           <Vagor />
-          <svg viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, bottom: 14, width: '100%', height: 30 }}>
+          <svg viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, bottom: 22, width: '100%', height: 26 }}>
             <path d="M0 30 C 30 16, 70 12, 104 24 C 124 18, 142 19, 160 30 Z" fill="#13202f" fillOpacity=".55" />
             <path d="M214 30 C 250 8, 296 6, 332 20 C 352 14, 374 16, 390 22 L390 30 Z" fill="#13202f" fillOpacity=".5" />
           </svg>
@@ -668,7 +668,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
             Logga in för att prata med Thorkel →
           </Link>
         ) : (
-        <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end', background: 'var(--falt)', borderRadius: 24, padding: 5 }}>
+        <div className="thorkel-falt" style={{ display: 'flex', gap: 8, alignItems: 'flex-end', background: 'var(--falt)', borderRadius: 24, padding: 5 }}>
           <textarea
             ref={inputRef}
             value={input}
@@ -715,6 +715,9 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
           --val-bg: rgba(74,184,212,0.14); --val-txt: #8fd3e6;
         }
         .thorkel-sida textarea::placeholder { color: var(--txt3); }
+        /* Fokusringen ritas runt hela det runda fältet i stället för som en fyrkant inuti det. */
+        .thorkel-falt textarea:focus, .thorkel-falt textarea:focus-visible { outline: none !important; box-shadow: none !important; }
+        .thorkel-falt:focus-within { box-shadow: 0 0 0 2.5px rgba(30,92,130,0.35); }
         .thorkel-rad { transition: transform 120ms ease; }
         .thorkel-rad:active { transform: scale(0.98); }
       `}</style>

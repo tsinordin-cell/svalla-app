@@ -1,9 +1,17 @@
 'use client'
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import GuideChatt, { type Message } from '@/app/guide/GuideChatt'
 import type { Platskort } from '@/lib/thorkel/platskort'
 
-export default function Visning({ v, marstrand, bjorko }: { v: string; marstrand: Platskort[]; bjorko: Platskort[] }) {
+export default function Visning({ v, mork, marstrand, bjorko }: { v: string; mork: boolean; marstrand: Platskort[]; bjorko: Platskort[] }) {
+  // ?tema=mork: visa mörkt läge utan att ändra något sparat val (återställs när sidan lämnas).
+  useEffect(() => {
+    if (!mork) return
+    const html = document.documentElement
+    const fore = html.getAttribute('data-theme')
+    html.setAttribute('data-theme', 'dark')
+    return () => { if (fore) html.setAttribute('data-theme', fore); else html.removeAttribute('data-theme') }
+  }, [mork])
   const chatt: Message[] = [
     { role: 'user', content: 'Var kan man ta en varm fika vintertid?' },
     { role: 'assistant', content: 'Gärna. Var är du någonstans? Då vet jag vilka ställen som ligger nära dig.', followUps: ['I Stockholm inne', 'I skärgården', 'Någon annan plats'] },

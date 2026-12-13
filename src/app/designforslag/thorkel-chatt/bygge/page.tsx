@@ -7,7 +7,7 @@ import Visning from './Visning'
 /**
  * Riktning B "Havet" byggd i den riktiga chatten (src/app/guide/GuideChatt.tsx), med
  * exempelmeddelanden eftersom chatten kräver inloggning. Platskorten och kartan är riktiga
- * (ur databasen), texten i bubblorna är exempeltext. ?v=tom | tangentbord | chatt.
+ * (ur databasen), texten i bubblorna är exempeltext. ?v=tom | tangentbord | chatt, och &tema=mork för mörkt läge.
  * Finns bara i förhandsversioner, aldrig på svalla.se.
  */
 export const metadata: Metadata = {
@@ -24,14 +24,14 @@ const BJORKO = ['fa39898b-b521-475e-a8a1-fd329c56f404'] // Solhem Björkö
 
 export const dynamic = 'force-dynamic'
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ v?: string; tema?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
-  const { v } = await searchParams
+  const { v, tema } = await searchParams
   const supabase = createPublicSupabaseClient()
   const { data } = await supabase
     .from('restaurants')
     .select('id, slug, name, type, categories, island, image_url, google_rating, google_ratings_total, booking_url, opening_hours, phone, contact_phone, latitude, longitude')
     .in('id', [...MARSTRAND, ...BJORKO])
   const rader = (data ?? []) as PlatskortRad[]
-  return <Visning v={v ?? 'chatt'} marstrand={byggPlatskort(MARSTRAND, rader)} bjorko={byggPlatskort(BJORKO, rader)} />
+  return <Visning v={v ?? 'chatt'} mork={tema === 'mork'} marstrand={byggPlatskort(MARSTRAND, rader)} bjorko={byggPlatskort(BJORKO, rader)} />
 }
