@@ -513,6 +513,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {topp.map(q => {
                 const f = TOPPFORSLAG[q]
+                if (!f) return null
                 return (
                   <button key={q} onClick={() => send(q)} aria-label={q} className="thorkel-rad" style={{
                     display: 'flex', alignItems: 'center', gap: 12, width: '100%', minHeight: 54, padding: '0 14px',
