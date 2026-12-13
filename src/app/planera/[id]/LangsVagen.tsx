@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Icon, { type IconName } from '@/components/Icon'
 import SaveIslandButton from '@/components/SaveIslandButton'
+import { minnsRutten } from '@/lib/franRutt'
 import type { IslandChip } from '@/lib/islandsAlongRoute'
 
 /**
@@ -104,7 +105,8 @@ export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, 
             const upptagen = laddar === p.key
             return (
               <li key={p.key} className={vald ? 'rv-rad rv-rad-vald' : 'rv-rad'}>
-                <Link href={p.href} className="rv-rad-lank">
+                {/* Minns rutten, så att ö- och platssidan kan visa vägen tillbaka hit. */}
+                <Link href={p.href} className="rv-rad-lank" onClick={() => minnsRutten(p.href)}>
                   <Tumme bild={p.bild} ikon={p.ikon} farg={p.farg} />
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{
