@@ -11,6 +11,7 @@ import type { Platskort } from '@/lib/thorkel/platskort'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { raknaKostnad, varnaKreditSlut, arKreditFel } from '@/lib/thorkel/kostnadsvakt'
 import { strommaSvar } from '@/lib/thorkel/strom'
+import { KREDITER_SLUT } from '@/lib/thorkel/felText'
 
 /**
  * Thorkels API. Systemprompten, verktygen och samtalet med Anthropic ligger i
@@ -83,6 +84,11 @@ export async function POST(req: NextRequest) {
       '\nOm relevant: referera till deras tidigare turer när du ger råd.'
   }
 
+  // Bara förhandsvisningar: ?simulera=krediter visar raden för slut krediter utan att fråga Anthropic (2026-12-13).
+  if (process.env.VERCEL_ENV === 'preview' && req.nextUrl.searchParams.get('simulera') === KREDITER_SLUT) {
+    return strommaSvar(async () => { throw new Error(KREDITER_SLUT) })
+  }
+
   const start = Date.now()
   return strommaSvar(async () => {
     try {
@@ -96,7 +102,10 @@ export async function POST(req: NextRequest) {
     } catch (error) {
       if (error instanceof ThorkelApiFel) {
         logger.error('guide', 'Anthropic API error', { status: error.status, steg: error.steg, body: error.body.substring(0, 200), ms: Date.now() - start })
-        if (arKreditFel(error.body)) await varnaKreditSlut(getAdminClient(), logger)
+        if (arKreditFel(error.body)) {
+          await varnaKreditSlut(getAdminClient(), logger)
+          throw new Error(KREDITER_SLUT)
+        }
         throw new Error('anthropic')
       }
       logger.error('guide', 'unhandled exception', { error: String(error), ms: Date.now() - start })

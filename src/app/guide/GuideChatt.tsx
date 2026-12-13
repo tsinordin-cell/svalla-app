@@ -10,6 +10,7 @@ import { THORKEL } from '@/lib/thorkel/persona'
 import { THORKEL_COPY } from '@/lib/thorkel/copy'
 import { track } from '@/lib/analytics-events'
 import type { PlanData, TransitData, Platskort } from '@/app/api/guide/route'
+import { felText } from '@/lib/thorkel/felText'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
 import { PIN_META } from '@/lib/kartnal'
 
@@ -344,7 +345,9 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
     track('thorkel_fraga', { tecken: msg.length, sida: 'guide' })
 
     try {
-      const res = await fetch('/api/guide', {
+      // ?simulera=krediter på sidan förs vidare; servern bryr sig bara om den på förhandsvisningar.
+      const simulera = new URLSearchParams(window.location.search).get('simulera')
+      const res = await fetch(simulera ? `/api/guide?simulera=${encodeURIComponent(simulera)}` : '/api/guide', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
@@ -391,7 +394,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
                 fick = true
                 setMessages(prev => {
                   const u = [...prev]
-                  u[assistantIdx] = { role: 'assistant', content: 'Något gick fel hos mig. Försök igen om en stund.' }
+                  u[assistantIdx] = { role: 'assistant', content: felText(event.fel) }
                   return u
                 })
               } else if (event.t !== undefined) {
