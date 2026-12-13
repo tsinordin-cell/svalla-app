@@ -14535,6 +14535,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/6351__0__LINE__20261213__20270613__a4bb5e7e-ac17-462a-a793-bace85bbf8b5__4,0__2916877.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 351: Skärhamn - Kållekärr - Kungälv - Göteborg, Gäller 13 dec 2026 – 13 jun 2027, Skärhamn torg, Kungälv resecentrum, Nils Ericson Terminalen",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6350__0__LINE__20261213__20270613__c6ca4dad-c446-46e0-903c-f3d4109d3ef2__1,0__2885649.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 350: Rönnäng - Skärhamn - Kållekärr - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Skärhamn torg, Stenungsunds station",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://www.vastsverige.com/en/tjorn/products/skarhamn-guest-marina/",
       "org": "vastsverige.com",
       "vad": "located in the middle of Skärhamn on western Tjörn, proximity to shops, restaurants, food stores, During the first weekend of June each year, Skärhamn harbour is home to the wooden boat festival Träbåtsfestivalen",
@@ -14594,13 +14608,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vastsverige.com/tjorn/produkter/bistro-port-sud/",
       "org": "vastsverige.com",
       "vad": "Menyn är inspirerad av Västkusten med fräscha råvaror från såväl land som hav och av södra Frankrike med sina Provencalska smaker",
-      "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6208__0__LINE__20251214__20261212__943570e0-dc73-40ba-8902-068c3d54c30d__0%2C0__2597259.pdf",
-      "org": "Västtrafik (tidtabell)",
-      "vad": "Tjörn–Stenungsund/Göteborg, Skärhamn torg, Stenungsunds station, Nils Ericson Terminalen, Gäller 14 dec 2025 - 12 dec 2026",
       "last": "2026-09-27",
       "myndighet": false
     }
@@ -15273,6 +15280,27 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/6355__0__LINE__20261213__20270613__e485603d-39a0-4a9d-95f1-9ece3ebfde46__3,0__2840371.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 355: Skärhamn - Rönnäng - Fagerfjäll - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Klädesholmen östra, Stenungsunds station, Linjen trafikeras av Bivab.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6350__0__LINE__20261213__20270613__c6ca4dad-c446-46e0-903c-f3d4109d3ef2__1,0__2885649.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 350: Rönnäng - Skärhamn - Kållekärr - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Klädesholmen östra, Stenungsunds station",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6351__0__LINE__20261213__20270613__a4bb5e7e-ac17-462a-a793-bace85bbf8b5__4,0__2916877.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 351: Skärhamn - Kållekärr - Kungälv - Göteborg, Gäller 13 dec 2026 – 13 jun 2027, Nils Ericson Terminalen, Kungälv resecentrum, Myggenäs korsväg",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://www.vastsverige.com/en/tjorn/products/kladesholmens-sauna/",
       "org": "vastsverige.com",
       "vad": "In the beautiful Jungfruviken on Klädesholmen, there's a clever solution where you can pump seawater into the hot tub, In addition to piers and ladders, there is a spacious relaxation area, a kitchen, changing rooms, showers, and toilets., It can accommodate groups of up to 12 people., The facility is accessible for all., The sauna is operated by the Klädesholmen Sauna Association.",
@@ -15298,20 +15326,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "vastsverige.com",
       "vad": "Platser: 35, Gästhamnen har formen av en gryta vilket gör att vinden inte stör., Båtkran, dusch, el, livsmedel, mastkran, restaurang, toalett och båtramp. Sugtömning av latrin. Miljöstation. Nära till mataffär.",
       "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6208__0__LINE__20251214__20261212__943570e0-dc73-40ba-8902-068c3d54c30d__0%2C0__2597259.pdf",
-      "org": "Västtrafik",
-      "vad": "Tjörn–Stenungsund/Göteborg, Gäller 14 dec 2025 - 12 dec 2026, Klädesholmen östra …, Stenungsunds station …, Klädesholmen östra …, Nils Ericson Terminalen … — lör/sön Klädesholmen östra … → Stenungsunds station … (55 min); vardagar Klädesholmen östra … → Nils Ericson Terminalen … (92 min)",
-      "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014620800000/",
-      "org": "Västtrafik",
-      "vad": "Gäller 2025-12-14 till 2026-12-12 (enda perioden på linjesidan för TEXP, Tjörn - Stenungsund/Göteborg)",
-      "last": "2026-11-29",
       "myndighet": false
     }
   ],
@@ -15422,10 +15436,24 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6208__0__LINE__20251214__20261212__943570e0-dc73-40ba-8902-068c3d54c30d__0%2C0__2597259.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html",
       "org": "Västtrafik",
-      "vad": "Tjörn–Stenungsund/Göteborg, Nils Ericson Terminalen, J Efter Aröd fortsätter bussen som ny tur mot Bäckevik, Rönnäng och, Gäller 14 dec 2025 - 12 dec 2026",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng, Gäller 13 dec 2026 – 13 jun 2027, Rönnängs brygga, Åstol",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6355__0__LINE__20261213__20270613__e485603d-39a0-4a9d-95f1-9ece3ebfde46__3,0__2840371.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 355: Skärhamn - Rönnäng - Fagerfjäll - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Stenungsunds station, Rönnängs brygga, Myggenäs korsväg",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6350__0__LINE__20261213__20270613__c6ca4dad-c446-46e0-903c-f3d4109d3ef2__1,0__2885649.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 350: Rönnäng - Skärhamn - Kållekärr - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Skärhamn torg, Rönnängs brygga, Stenungsunds station",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -15440,6 +15468,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "Gäller 2026-12-13 till 2027-06-13 (linjesidan, som länkar HTML-tabellen) | \"Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng\" / \"Gäller 13 dec 2026 – 13 jun 2027\" / \"Linjen trafikeras av Tjörns Hamnar AB.\" / \"Avgång …. Ankommer till Åstol …. Ankommer till Dyrön norra ….\" / \"Avgång …. Ankommer till Tjörnekalv …. Ankommer till Dyrön norra ….\" \"Ankommer till Åstol …. Ankommer till Rönnängs brygga ….\"",
       "last": "2026-11-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6351__0__LINE__20261213__20270613__a4bb5e7e-ac17-462a-a793-bace85bbf8b5__4,0__2916877.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 351: Skärhamn - Kållekärr - Kungälv - Göteborg, Gäller 13 dec 2026 – 13 jun 2027, Nils Ericson Terminalen, Kungälv resecentrum, Skärhamn torg, Myggenäs korsväg",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -15634,6 +15669,34 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/6351__0__LINE__20261213__20270613__a4bb5e7e-ac17-462a-a793-bace85bbf8b5__4,0__2916877.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 351: Skärhamn - Kållekärr - Kungälv - Göteborg, Gäller 13 dec 2026 – 13 jun 2027, Nils Ericson Terminalen, Kungälv resecentrum, Skärhamn torg, Myggenäs korsväg",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6355__0__LINE__20261213__20270613__e485603d-39a0-4a9d-95f1-9ece3ebfde46__3,0__2840371.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 355: Skärhamn - Rönnäng - Fagerfjäll - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Stenungsunds station, Rönnängs brygga, Myggenäs korsväg",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng, Gäller 13 dec 2026 – 13 jun 2027, Rönnängs brygga, Dyrön norra",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6326__0__LINE__20261213__20270331__182bf520-69ad-496b-82ce-c22c06fcac5c__0,0__2827272.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för färja linje 326: Dyrön – Rökan – Rörtången, Gäller 13 dec 2026 – 31 mar 2027, Rökan Bryggan, Dyrön södra",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6361__1__LINE__20251214__20261212__7486a72d-1af2-4dec-a855-76147a8b68fb__0%2C0__2631548.pdf",
       "org": "Västtrafik",
       "vad": "Rönnäng–Tjörnekalv–Dyrön–Åstol–Rönnäng, Gäller 14 dec 2025 - 12 dec 2026 utom 15 juni - 16 aug, C Turen måste förbeställas på tel: 0304-601242",
@@ -15641,10 +15704,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6208__0__LINE__20251214__20261212__943570e0-dc73-40ba-8902-068c3d54c30d__0%2C0__2597259.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/6350__0__LINE__20261213__20270613__c6ca4dad-c446-46e0-903c-f3d4109d3ef2__1,0__2885649.html",
       "org": "Västtrafik",
-      "vad": "Nils Ericson Terminalen, J Efter Aröd fortsätter bussen som ny tur mot Bäckevik, Rönnäng och, Gäller 14 dec 2025 - 12 dec 2026",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för buss linje 350: Rönnäng - Skärhamn - Kållekärr - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Skärhamn torg, Rönnängs brygga, Stenungsunds station",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
