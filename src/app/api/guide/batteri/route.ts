@@ -4,13 +4,14 @@ export const maxDuration = 300
 import { NextRequest, NextResponse } from 'next/server'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { STANDARDMODELL } from '@/lib/thorkel/motor'
-import { FRAGOR, PRISER, korFraga, hamtaBatteriPlatser } from '@/lib/thorkel/batteri'
+import { FRAGOR, PRISER, korFraga, hamtaBatteriPlatser, testnyckel } from '@/lib/thorkel/batteri'
 
 /**
  * Kör Thorkels testbatteri på en förhandsvisning (2026-12-12).
  *
- * Varför här: testerna behöver Svallas Anthropic-nyckel, och den finns bara hos Vercel.
- * Körs batteriet på förhandsvisningen lämnar nyckeln aldrig Vercel.
+ * Varför här: testerna behöver en Anthropic-nyckel, och den finns bara hos Vercel.
+ * Körs batteriet på förhandsvisningen lämnar nyckeln aldrig Vercel. Sedan 2026-12-13 bara
+ * testnyckeln THORKEL_TEST_API_KEY (egen budget), aldrig sajtens nyckel: se testnyckel().
  *
  * Bara förhandsvisningar: i produktion (svalla.se) svarar routen 404, eftersom varje anrop
  * kostar pengar. Förhandsvisningarna kräver inloggning hos Vercel (ssoProtection), så
@@ -24,8 +25,9 @@ export async function GET(req: NextRequest) {
   if (process.env.VERCEL_ENV !== 'preview') {
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
-  const apiKey = process.env.ANTHROPIC_API_KEY
-  if (!apiKey) return NextResponse.json({ error: 'ANTHROPIC_API_KEY saknas i förhandsvisningen' }, { status: 500 })
+  const nyckel = testnyckel(process.env)
+  if ('fel' in nyckel) return NextResponse.json({ error: nyckel.fel }, { status: 503 })
+  const apiKey = nyckel.nyckel
 
   const p = req.nextUrl.searchParams
   const modell = p.get('modell') ?? STANDARDMODELL
