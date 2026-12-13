@@ -182,11 +182,11 @@ export const DEPARTURES: Departure[] = [
   // ── Mellanskärgård (Möja, Sandhamn-bältet) ────────────────────────────────
   { id: 'ingaro',         name: 'Ingarö',            lat: 59.2552, lng: 18.4777, region: 'Mellanskärgård', emoji: '' },
   { id: 'stavsnäs',       name: 'Stavsnäs',          lat: 59.2912, lng: 18.6905, region: 'Mellanskärgård', emoji: '' },
-  // Bryggan, inte öns mitt (2026-12-13, Tom: "Flytta till brygga"). KÄLLA: Samtrafikens hållplatsregister (ResRobot) via https://svalla.se/api/transit/stop-lookup?q=Långvik — "Långvik (Runmarö) brygga", 740023240 (läst 2026-12-13)
+  // Bryggan, inte öns mitt (2026-12-13, Tom: "Flytta till brygga"). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.name "Långvik" 2026-12-13: "Långvik (Runmarö) brygga", 740023240
   { id: 'runmaro',        name: 'Runmarö',           lat: 59.296238, lng: 18.771796, region: 'Mellanskärgård', emoji: '' },
   { id: 'namdo',          name: 'Nämdö',             lat: 59.1833, lng: 18.6833, region: 'Mellanskärgård', emoji: '' },
   { id: 'husaro',         name: 'Husarö',            lat: 59.5067, lng: 18.8472, region: 'Mellanskärgård', emoji: '' },
-  // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Möjas avgångsruta (transit-stops.ts). KÄLLA: Samtrafikens hållplatsregister (ResRobot) via https://svalla.se/api/transit/stop-lookup?lat=59.4266&lng=18.8861 — "Möjaström brygga", 740024936 (läst 2026-12-13)
+  // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Möjas avgångsruta (transit-stops.ts). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Möjaström brygga", 740024936
   { id: 'möja',           name: 'Möja',              lat: 59.404027, lng: 18.874767, region: 'Mellanskärgård', emoji: '' },
   { id: 'ramsmora',       name: 'Ramsmora (Möja)',   lat: 59.4269, lng: 18.9094, region: 'Mellanskärgård', emoji: '' },
   { id: 'sandhamn',       name: 'Sandhamn',          lat: 59.2879, lng: 18.9108, region: 'Mellanskärgård', emoji: '' },
@@ -195,9 +195,9 @@ export const DEPARTURES: Departure[] = [
   { id: 'smadalaroe',     name: 'Smådalarö',         lat: 59.1619, lng: 18.4446, region: 'Södra', emoji: '' },
   { id: 'dalaroe',        name: 'Dalarö',            lat: 59.1353, lng: 18.4106, region: 'Södra', emoji: '' },
   { id: 'galo',           name: 'Gålö',              lat: 59.0914, lng: 18.2814, region: 'Södra', emoji: '' },
-  // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Ornös avgångsruta (transit-stops.ts). KÄLLA: Samtrafikens hållplatsregister (ResRobot) via https://svalla.se/api/transit/stop-lookup?lat=59.0582&lng=18.4006 — "Ornö kyrka brygga", 740034475 (läst 2026-12-13)
+  // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Ornös avgångsruta (transit-stops.ts). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Ornö kyrka brygga", 740034475
   { id: 'orno',           name: 'Ornö',              lat: 59.052099, lng: 18.4331, region: 'Södra', emoji: '' },
-  // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Utös avgångsruta (transit-stops.ts). KÄLLA: Samtrafikens hållplatsregister (ResRobot) via https://svalla.se/api/transit/stop-lookup?q=Gruvbryggan — "Utö Gruvbryggan brygga", 740020695 (läst 2026-12-13)
+  // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Utös avgångsruta (transit-stops.ts). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.name "Gruvbryggan" 2026-12-13: "Utö Gruvbryggan brygga", 740020695
   { id: 'uto',            name: 'Utö',               lat: 58.970415, lng: 18.325113, region: 'Södra', emoji: '' },
   { id: 'fjardlang',      name: 'Fjärdlång',         lat: 59.0371, lng: 18.5233, region: 'Södra', emoji: '' },
   { id: 'nynashamn',      name: 'Nynäshamn',         lat: 58.9038, lng: 17.9475, region: 'Södra', emoji: '' },
@@ -206,7 +206,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'ankarudden',     name: 'Ankarudden (Torö)', lat: 58.8019, lng: 17.8356, region: 'Södra', emoji: '' },
   { id: 'landsort',       name: 'Landsort',          lat: 58.7440, lng: 17.8640, region: 'Södra', emoji: '' },
   { id: 'morko',          name: 'Mörkö',             lat: 59.0050, lng: 17.6400, region: 'Södra', emoji: '' },
-  // Hamnen, inte en gata i stan (2026-12-13). KÄLLA: Samtrafikens hållplatsregister (ResRobot) via https://svalla.se/api/transit/stop-lookup?lat=58.9027&lng=17.5495 — "Trosa hamn", 740025406 (läst 2026-12-13)
+  // Hamnen, inte en gata i stan (2026-12-13). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Trosa hamn", 740025406
   { id: 'trosa',          name: 'Trosa',             lat: 58.891714, lng: 17.553038, region: 'Södra', emoji: '' },
 
   // ── Norra (Roslagen) ──────────────────────────────────────────────────────
