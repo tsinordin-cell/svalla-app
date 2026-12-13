@@ -13089,10 +13089,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4860__0__LINE__20251214__20261212__9f3324f3-f11e-41b4-82f9-35990c574266__1%2C0__2611184.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/4860__0__LINE__20261213__20270613__600d82fa-f771-4873-98d4-6513d0fb44a2__1,0__2827407.html",
       "org": "Västtrafik",
-      "vad": "Smögen–Kungshamn–Uddevalla–Trollhättan, Linjen trafikeras av Vy Buss., Gäller 14 dec 2025 - 12 dec 2026, Smögen busstation … — t.ex. lör/sön Uddevalla central … → Smögen busstation … (88 min); Torp Terminalen … → Smögen … (72 min)",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för buss linje 860: Smögen - Kungshamn - Uddevalla - Trollhättan, Gäller 13 dec 2026 – 13 jun 2027, Torp Terminalen, Kungshamns busstation, Linjen trafikeras av Vy Buss.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -13301,17 +13301,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4841__0__LINE__20260817__20261212__dab04179-6e0d-43b0-a0e6-a6dfd3d216d6__0%2C0__2824773.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/4841__0__LINE__20261213__20270613__e6aef6fe-509e-4cd0-b9d5-a9a0e9001b0a__1,0__2835987.html",
       "org": "Västtrafik",
-      "vad": "841 Lysekil–Torp–Göteborg och omvänt; Gäller 20 aug - 12 dec 2026; Linjen trafikeras av Vy Buss. . Måndag–fredag går bussen från Nils Ericson Terminalen ungefär en gång i timmen (…), lördag och söndag varannan timme; … → Lysekil södra hamnen ….",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för buss linje 841: Lysekil - Torp - Göteborg, Gäller 13 dec 2026 – 13 jun 2027, Linjen trafikeras av Vy Buss., Kungälv resecentrum, Ljungskile station, Torp Terminalen, Lysekil Havets hus",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4847__1__LINE__20260101__20261211__e8375385-c9fa-43eb-880d-cff01ed9acbf__1%2C0__2697062.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/4847__0__LINE__20261213__20271211__44e04bac-4d0d-4adb-9cfa-d94edeb2c650__1,0__2827813.html",
       "org": "Västtrafik",
-      "vad": "847 Lysekil–Skaftö; Ångbåtsbryggan; Fiskebäckskil brygga; Turen måste förbeställas; Gäller 1 jan - 12 dec 2026 utom 15 juni - 16 aug . Restid ur tabellen: Ångbåtsbryggan … → Fiskebäckskil brygga ….",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för färja linje 847: Lysekil - Skaftö, Gäller 13 dec 2026 – 11 dec 2027 utom 14 jun – 15 aug, Fiskebäckskil brygga, Turen måste förbeställas",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -13478,10 +13478,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4899__1__LINE__20260927__20261212__d2244526-47e2-4e6f-9db3-0febd05bdb81__2%2C0__2719851.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/4899__0__LINE__20261213__20270515__469013e1-096e-4d5f-b42f-2844747584ee__0,0__2831489.html",
       "org": "Västtrafik",
-      "vad": "899 Strömstad–Kosteröarna–Strömstad, Gäller 27 sept - 12 dec 2026",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för färja linje 899: Strömstad - Kosteröarna - Strömstad, Gäller 13 dec 2026 – 15 maj 2027, Strömstad norra hamnen, Linjen trafikeras av Kosterlinjen., Anmärkning C. Går endast Fredag., Anmärkning E. Går endast Lördag.",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -13669,17 +13669,24 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4877__0__LINE__20260817__20261212__9d26ba47-e7c4-4a38-b1c9-09f2b69a0feb__2%2C0__2767448.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/4877__0__LINE__20261213__20270613__d2106de1-64be-4509-b91c-451b2cc235f1__4,0__2845366.html",
       "org": "Västtrafik",
-      "vad": "Havstenssund–Tanumshede och omvänt, Gäller 17 aug - 12 dec 2026, Tanumshede centrum …, Grebbestad busstation … = 10 min, … = 14 min",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för buss linje 877: Havstenssund - Tanumshede, Gäller 13 dec 2026 – 13 jun 2027, Tanumshede centrum, Grebbestad busstation",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4878__0__LINE__20260817__20261212__77a1bfb5-4966-45e6-89b6-e487842a0851__1%2C0__2767487.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/4878__0__LINE__20261213__20270613__2030f455-11b5-40bd-9140-465de5f81674__0,0__2845403.html",
       "org": "Västtrafik",
-      "vad": "Tanumshede–Grebbestad–Sportshopen och omvänt — Tanumshede centrum … → Grebbestad busstation … = 18 min",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för buss linje 878: Tanumshede - Grebbestad - Sportshopen, Gäller 13 dec 2026 – 13 jun 2027, Tanumshede centrum, Grebbestad busstation",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4875__0__LINE__20261213__20270613__1debc177-9a15-477d-a045-17cb08425e64__1,0__2845277.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 875: Tanumshede - Fjällbacka - Dingle - Håby, Gäller 13 dec 2026 – 13 jun 2027, Grebbestad busstation",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -13783,6 +13790,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/4875__0__LINE__20261213__20270613__1debc177-9a15-477d-a045-17cb08425e64__1,0__2845277.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 875: Tanumshede - Fjällbacka - Dingle - Håby, Gäller 13 dec 2026 – 13 jun 2027, Tanumshede centrum, Fjällbacka, Tanum station",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://www.vastsverige.com/tanum/fjallbacka/",
       "org": "vastsverige.com",
       "vad": "Hitta platserna från Camilla Läckbergs böcker i verkligheten. Ladda ned vår karta och gå din Läckberg-vandring när det passar dig.",
@@ -13835,13 +13849,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.vastsverige.com/en/tanum/produkter/stora-hotellet-fjallbacka/",
       "org": "vastsverige.com",
       "vad": "Stora Hotellet in Fjällbacka has attracted guests from near and far since 1834; Restaurant Mamsell serves well-crafted à la carte dining",
-      "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4875__0__LINE__20260817__20261212__83be1ed8-a883-462d-b8ea-6f64e9b6df0c__4%2C0__2768580.pdf",
-      "org": "Västtrafik (tidtabell)",
-      "vad": "875 Tanumshede–Fjällbacka–Dingle–Håby; Gäller 19 aug - 12 dec 2026 . Restid ur tabellen: Tanumshede centrum … → Fjällbacka … (29 min), … (26 min), lördag … (28 min).",
       "last": "2026-09-27",
       "myndighet": false
     }
@@ -13960,16 +13967,30 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/4847__0__LINE__20261213__20271211__44e04bac-4d0d-4adb-9cfa-d94edeb2c650__1,0__2827813.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för färja linje 847: Lysekil - Skaftö, Gäller 13 dec 2026 – 11 dec 2027 utom 14 jun – 15 aug, Östersidans färjeläge",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4845__0__LINE__20261213__20270613__7d5e0f32-03b9-49de-918c-9d4d2f04d933__1,0__2827300.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 845: Grundsund - Fiskebäckskil - Bokenäs - Uddevalla, Gäller 13 dec 2026 – 13 jun 2027, Torp Terminalen, Bokenäs skola, Fiskebäckskil, Grundsund",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4847__1__LINE__20260101__20261211__e8375385-c9fa-43eb-880d-cff01ed9acbf__1%2C0__2697062.pdf",
-      "org": "Västtrafik (tidtabell)",
-      "vad": "847 Lysekil–Skaftö, Gäller 1 jan - 12 dec 2026 utom 15 juni - 16 aug",
+      "org": "Västtrafik",
+      "vad": "847 Lysekil–Skaftö, Ångbåtsbryggan, Östersidans färjeläge",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4845__0__LINE__20260817__20261212__1fb56a4f-7e7e-4e3c-8b26-b834a4887c8a__1%2C0__2789942.pdf",
-      "org": "Västtrafik (tidtabell)",
-      "vad": "Grundsund–Fiskebäckskil–Bokenäs–Uddevalla, Torp Terminalen, Gäller 17 aug - 12 dec 2026",
+      "org": "Västtrafik",
+      "vad": "Grundsund–Fiskebäckskil–Bokenäs–Uddevalla, Östersidans färjeläge",
       "last": "2026-09-27",
       "myndighet": false
     }
@@ -14060,9 +14081,16 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/4875__0__LINE__20261213__20270613__1debc177-9a15-477d-a045-17cb08425e64__1,0__2845277.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 875: Tanumshede - Fjällbacka - Dingle - Håby, Gäller 13 dec 2026 – 13 jun 2027, Tanumshede centrum, Hamburgsund centrum, Dingle station",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4875__0__LINE__20260817__20261212__83be1ed8-a883-462d-b8ea-6f64e9b6df0c__4%2C0__2768580.pdf",
-      "org": "Västtrafik (tidtabell)",
-      "vad": "Tanumshede–Fjällbacka–Dingle–Håby, Tanumshede centrum, Hamburgsund centrum, Dingle station, Gäller 19 aug - 12 dec 2026",
+      "org": "Västtrafik",
+      "vad": "Greby gård",
       "last": "2026-09-27",
       "myndighet": false
     }
@@ -14733,9 +14761,16 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://tidtabeller.vasttrafik.se/4860__0__LINE__20261213__20270613__600d82fa-f771-4873-98d4-6513d0fb44a2__1,0__2827407.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för buss linje 860: Smögen - Kungshamn - Uddevalla - Trollhättan, Gäller 13 dec 2026 – 13 jun 2027, Kungshamns busstation, Torp Terminalen, Uddevalla central, Linjen trafikeras av Vy Buss.",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/4860__0__LINE__20251214__20261212__9f3324f3-f11e-41b4-82f9-35990c574266__1%2C0__2611184.pdf",
-      "org": "Västtrafik (tidtabell)",
-      "vad": "Smögen–Kungshamn–Uddevalla–Trollhättan, Kungshamns busstation, Uddevalla central, Gäller 14 dec 2025 - 12 dec 2026, Linjen trafikeras av Vy Buss",
+      "org": "Västtrafik",
+      "vad": "Nordens ark",
       "last": "2026-09-27",
       "myndighet": false
     }
@@ -15429,16 +15464,9 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6361__1__LINE__20251214__20261212__7486a72d-1af2-4dec-a855-76147a8b68fb__0%2C0__2631548.pdf",
-      "org": "Västtrafik",
-      "vad": "Rönnäng–Tjörnekalv–Dyrön–Åstol–Rönnäng, Gäller 14 dec 2025 - 12 dec 2026 utom 15 juni - 16 aug",
-      "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
       "url": "https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html",
       "org": "Västtrafik",
-      "vad": "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng, Gäller 13 dec 2026 – 13 jun 2027, Rönnängs brygga, Åstol",
+      "vad": "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng, Gäller 13 dec 2026 – 13 jun 2027, Rönnängs brygga, Åstol, Dyrön norra, Tjörnekalv",
       "last": "2026-12-13",
       "myndighet": false
     },
@@ -15454,6 +15482,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "Tidtabell för buss linje 350: Rönnäng - Skärhamn - Kållekärr - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Skärhamn torg, Rönnängs brygga, Stenungsunds station",
       "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
+      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6361__1__LINE__20251214__20261212__7486a72d-1af2-4dec-a855-76147a8b68fb__0%2C0__2631548.pdf",
+      "org": "Västtrafik",
+      "vad": "C Turen måste förbeställas på tel: 0304-601242",
+      "last": "2026-09-27",
       "myndighet": false
     },
     {
@@ -15685,7 +15720,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html",
       "org": "Västtrafik",
-      "vad": "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng, Gäller 13 dec 2026 – 13 jun 2027, Rönnängs brygga, Dyrön norra",
+      "vad": "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng, Gäller 13 dec 2026 – 13 jun 2027, Rönnängs brygga, Dyrön norra, Turen måste förbeställas på tel: 0304-601242",
       "last": "2026-12-13",
       "myndighet": false
     },
@@ -15694,13 +15729,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "Tidtabell för färja linje 326: Dyrön – Rökan – Rörtången, Gäller 13 dec 2026 – 31 mar 2027, Rökan Bryggan, Dyrön södra",
       "last": "2026-12-13",
-      "myndighet": false
-    },
-    {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6361__1__LINE__20251214__20261212__7486a72d-1af2-4dec-a855-76147a8b68fb__0%2C0__2631548.pdf",
-      "org": "Västtrafik",
-      "vad": "Rönnäng–Tjörnekalv–Dyrön–Åstol–Rönnäng, Gäller 14 dec 2025 - 12 dec 2026 utom 15 juni - 16 aug, C Turen måste förbeställas på tel: 0304-601242",
-      "last": "2026-09-27",
       "myndighet": false
     },
     {
