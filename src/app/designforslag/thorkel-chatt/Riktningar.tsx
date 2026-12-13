@@ -191,8 +191,6 @@ function Scen() {
         </linearGradient>
       </defs>
       <rect width="390" height="330" fill="url(#himmel)" />
-      <circle cx="322" cy="78" r="15" fill="#efe4cc" opacity=".92" />
-      <circle cx="322" cy="78" r="34" fill="#efe4cc" opacity=".06" />
       <path d="M0 292 C 40 274, 84 270, 124 286 C 150 279, 172 280, 196 292 Z" fill="#1a2b3d" />
       <path d="M226 292 C 262 266, 306 262, 342 280 C 362 274, 380 277, 390 283 L390 292 Z" fill="#16263a" />
       <rect y="292" width="390" height="38" fill="url(#vatten)" />
