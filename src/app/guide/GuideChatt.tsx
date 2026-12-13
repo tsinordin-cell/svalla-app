@@ -717,6 +717,8 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
         .thorkel-sida textarea::placeholder { color: var(--txt3); }
         /* Fokusringen ritas runt hela det runda fältet i stället för som en fyrkant inuti det. */
         .thorkel-falt textarea:focus, .thorkel-falt textarea:focus-visible { outline: none !important; box-shadow: none !important; }
+        /* Mörkt läge ger alla fält en egen bakgrund och kant; här ska fältet smälta in i den runda rutan. */
+        [data-theme="dark"] .thorkel-falt textarea { background: transparent !important; border: none !important; }
         .thorkel-falt:focus-within { box-shadow: 0 0 0 2.5px rgba(30,92,130,0.35); }
         .thorkel-rad { transition: transform 120ms ease; }
         .thorkel-rad:active { transform: scale(0.98); }
