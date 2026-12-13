@@ -14,7 +14,7 @@ import VindRad, { type VindData } from './VindRad'
 import type { LangsPost } from './LangsVagen'
 import { OBILDER } from '@/app/o/obilder.generated'
 import { commonsTumme } from '@/lib/commonsTumme'
-import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
+import { islandsAlongRoute, sjoledFor } from '@/lib/islandsAlongRoute'
 import RouteDisclaimer from '@/components/RouteDisclaimer'
 import RouteFeedbackButton from '@/components/RouteFeedbackButton'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
@@ -184,8 +184,11 @@ export default async function PlaneraIdPage({ params }: Props) {
  ).catch(() => null)
 
  const [resolvedStops, forecast] = await Promise.all([fetchStops, fetchForecast])
- // Öar längs rutten (2026-09-28): ösidor inom 5 km från linjen start→mål, i ruttordning.
- const islands = islandsAlongRoute(route.start_lat, route.start_lng, route.end_lat, route.end_lng)
+ // Öar längs rutten: öns strand högst 2 km från sjöleden (2026-12-13), i
+ // ruttordning. Leden är den sparade (cached_path) eller räknas fram här.
+ const islands = islandsAlongRoute(route.start_lat, route.start_lng, route.end_lat, route.end_lng, {
+   path: sjoledFor(route),
+ })
 
  // Sort stops geographically along the route (start → end)
  const sortedStops = [...resolvedStops].sort((a, b) => {
