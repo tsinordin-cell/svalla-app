@@ -4,9 +4,10 @@
  *
  * VARFÖR: Tom skickade Värtahamnen → Ingarö. Målpunkten låg mitt på ön, så rutten
  * slutade vid närmaste vatten 2 km från nålen. Samma sak för Utö, Möja, Ornö,
- * Runmarö och Trosa. Tom valde "Flytta till brygga" (2026-12-13). Ingarö,
- * Gustavsberg, Lovö, Ekerö, Färentuna och Singö står kvar: registret har ingen
- * brygga där (Gustavsbergs hamn är en busshållplats som snappar till fel vatten).
+ * Runmarö och Trosa. Tom valde "Flytta till brygga" (2026-12-13). Samma kväll
+ * Gustavsberg (Kattholmen) och Ekerö (Tappström) med lägen ur Lantmäteriets Min
+ * karta. Ingarö, Lovö, Färentuna och Singö står kvar: ingen myndighet eller
+ * operatör anger ett säkert läge för en brygga där.
  * Bryggornas lägen kommer från Samtrafikens hållplatsregister (ResRobot), via
  * /api/transit/stop-lookup, se planner-client.ts.
  *
@@ -29,6 +30,9 @@ export const FLYTTAR: Array<{ namn: string; fran: [number, number]; till: [numbe
   { namn: 'Ornö', fran: [59.0582, 18.4006], till: [59.052099, 18.4331] },
   { namn: 'Runmarö', fran: [59.2769, 18.7743], till: [59.296238, 18.771796] },
   { namn: 'Trosa', fran: [58.9027, 17.5495], till: [58.891714, 17.553038] },
+  // 2026-12-13 kväll: lägen från Lantmäteriets Min karta, se planner-client.ts.
+  { namn: 'Gustavsberg', fran: [59.3144, 18.3985], till: [59.324615, 18.376669] },
+  { namn: 'Ekerö', fran: [59.2798, 17.7902], till: [59.292121, 17.814238] },
 ]
 
 const FIL = 'src/lib/data/precomputed-routes.json'
