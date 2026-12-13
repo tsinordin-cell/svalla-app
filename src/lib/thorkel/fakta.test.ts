@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { datumRad, arstid, kontrolleraOppettider } from './fakta'
+import { datumRad, arstid, kontrolleraOppettider, oppetManader, resmanad, manaderIText } from './fakta'
 
 describe('datumRad', () => {
   it('ger svenskt datum och årstid, även när UTC-dygnet inte har bytt', () => {
@@ -52,5 +52,29 @@ describe('kontrolleraOppettider', () => {
     const t = 'Lotsen har öppet 12–20.\n\nFÖLJDFRÅGOR: Ett | Två | Tre'
     const { text } = kontrolleraOppettider(t, platser)
     expect(text.endsWith('\n\nFÖLJDFRÅGOR: Ett | Två | Tre')).toBe(true)
+  })
+})
+
+describe('månader i öppettider', () => {
+  it('Jun–aug täcker juni till augusti', () => {
+    expect([...oppetManader('Jun–aug: 12–24')!].sort((a, b) => a - b)).toEqual([6, 7, 8])
+  })
+  it('året runt och övrig tid begränsar inte', () => {
+    expect(oppetManader('Restaurangen: dagligen från mitten av juni till mitten av september, övrig tid främst helger.')).toBeNull()
+    expect(oppetManader('Öppet året runt')).toBeNull()
+    expect(oppetManader(null)).toBeNull()
+    expect(oppetManader('Mån–fre 11–14')).toBeNull()
+  })
+  it('intervall över årsskiftet', () => {
+    expect([...oppetManader('nov–feb')!].sort((a, b) => a - b)).toEqual([1, 2, 11, 12])
+  })
+  it('mitten av juni till mitten av september', () => {
+    expect([...oppetManader('Från mitten av juni till mitten av september')!].sort((a, b) => a - b)).toEqual([6, 7, 8, 9])
+  })
+  it('resmånad ur frågan, annars dagens', () => {
+    const nu = new Date('2026-12-13T12:00:00Z')
+    expect(resmanad('Helg på Utö i januari?', nu)).toBe(1)
+    expect(resmanad('Vad ska jag göra på Marstrand en lördag?', nu)).toBe(12)
+    expect(manaderIText('Marstrand i maj')).toEqual([5])
   })
 })

@@ -42,20 +42,21 @@ export function datumRad(nu: Date): string {
     ? ''
     : ' Många krogar, kaféer och boenden i skärgården har bara öppet på sommaren, och båttrafiken går ofta glesare utanför sommaren.'
   return `DAGENS DATUM: ${VECKODAGAR[d.veckodag]} ${d.dag} ${MANADER[d.manad - 1]} ${d.ar}. Det är ${tid}.${tillagg} ` +
-    'Jämför varje säsongsuppgift med dagens datum innan du säger att något är öppet.'
+    'Jämför varje säsongsuppgift med dagens datum, eller med månaden gästen tänker resa om den nämns, innan du säger att något är öppet.'
 }
 
 /** Reglerna som står sist i systemprompten. */
 export const FAKTAREGLER = `=== FAKTAREGLER (GÄLLER FÖRE ALLT OVAN) ===
 1. Öppettider, säsong, priser och telefonnummer skriver du bara om de står på platsens egen rad i platslistan eller i ett verktygssvar, och då ordagrant. Står de inte där säger du att du inte har uppgiften och länkar platssidan. Skriv aldrig "enligt Svalla" om något som inte står i datan.
-2. Jämför säsongen med dagens datum. Har en plats bara öppet en del av året och dagens datum ligger utanför: säg att den troligen har stängt för säsongen. Säg aldrig "året runt" om datan inte säger det. Saknar platsen öppettider: säg bara att du inte har dem. Gissa inte att den har säsongsöppet eller är stängd.
+2. Jämför säsongen med tiden frågan gäller: månaden gästen tänker resa om den nämns, annars dagens datum. Har en plats öppettider som bara nämner andra månader (till exempel "Jun–aug" när resan är i januari): föreslå den inte för den resan, varken för mat eller för att sova, och länka den inte. Vill du ändå nämna den, säg bara att Svalla har tider för de månaderna och inga andra. Säg aldrig "året runt" om varken platsens rad eller ett verktygssvar säger det. Saknar platsen öppettider: säg bara att du inte har dem. Gissa inte att den har säsongsöppet eller är stängd.
 3. Båt, buss och färja: tider, linjenummer, turtäthet, restid och avgångshamn tar du bara ur get_transit_to_island eller ur fältet ta_sig_dit i hamta_o. Har du inte det: säg att du inte har tidtabellen och länka öns sida om att komma dit (https://svalla.se/o/<slug>/komma-dit). Säg aldrig "samma båt", "var tjugonde minut" eller "30 minuter" ur minnet.
 4. Vad en plats har (bastu, servering, uteservering, sandstrand, barnvänligt) säger du bara om platsens beskrivning eller öns data säger det.
 5. Platslistan är grupperad per region. Svara med platser i den region frågan gäller. En plats i Stockholms skärgård är aldrig svaret på en fråga om västkusten, och tvärtom. Samma önamn finns på flera håll: Björkö i Mälaren (Birka) är inte Björkö i Öckerö.
 6. Frågar någon om en ö som står i öllistan: anropa hamta_o med öns slug innan du svarar, och svara ur det. Frågar någon om flera öar: anropa hamta_o för var och en.
 7. Exemplen och rekommendationerna i bakgrundstexten ovan (Sandhamn, Grinda, Möja och de andra) är din personlighet, inte fakta om dagens läge. Säger datan något annat gäller datan.
 8. Vet du inte: säg det kort och peka på var svaret finns. "Det vet jag inte" är alltid bättre än en gissning som låter säker.
-9. Nämn bara platser (krogar, hotell, bastur, butiker) som står i platslistan eller i ett verktygssvar. En plats du bara känner till ur minnet nämner du inte alls, inte ens som "kan ha öppet".`
+9. Nämn bara platser (krogar, hotell, bastur, butiker) som står i platslistan eller i ett verktygssvar. En plats du bara känner till ur minnet nämner du inte alls, inte ens som "kan ha öppet".
+10. Datum, stängningar, renoveringar och andra händelser nämner du bara om de står på platsens rad eller i ett verktygssvar, och då med källan som där står (till exempel "enligt värdshusets engelska sida").`
 
 export type PlatsMedTider = { name: string; opening_hours: string | null }
 
@@ -117,4 +118,64 @@ export function kontrolleraOppettider(text: string, platser: readonly PlatsMedTi
     return `${ledande}Öppettiderna för ${plats.name.trim()} har jag inga säkra uppgifter om. Titta på platssidan och ring innan du åker.`
   })
   return { text: delar.join(''), struket }
+}
+
+// ─── Månader i öppettider (2026-12-13) ─────────────────────────────────
+// Thorkel föreslog Seglarhotellet (tider "Jun–aug") för en resa i januari.
+// Hjälparna nedan låter testbatteriet fånga det: vilka månader en tidsuppgift
+// täcker, och vilken månad en fråga gäller.
+
+const MANADSSTAM = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+/** Hela namn och vanliga förkortningar; slutar på ordgräns så att "Marstrand" inte blir mars. */
+const MANADSALT = '(januari|jan|februari|feb|mars|mar|april|apr|maj|juni|jun|juli|jul|augusti|aug|september|sept|sep|oktober|okt|november|nov|december|dec)\\.?(?![a-zåäö])'
+const MANADSORD = new RegExp(`(?<![a-zåäö])${MANADSALT}`, 'gi')
+const INTERVALL_MANAD = new RegExp(
+  `(?<![a-zåäö])${MANADSALT}\\s*(?:[-–—]|till)\\s*(?:(?:mitten|slutet|början)\\s+av\\s+)?${MANADSALT}`,
+  'gi',
+)
+
+function manadsnummer(ord: string): number {
+  return MANADSSTAM.indexOf(ord.toLowerCase().slice(0, 3)) + 1
+}
+
+/** Månaderna (1–12) som nämns i en text, i ordning, utan dubbletter. */
+export function manaderIText(text: string): number[] {
+  const ut: number[] = []
+  for (const m of text.matchAll(MANADSORD)) {
+    const n = manadsnummer(m[1]!)
+    if (n > 0 && !ut.includes(n)) ut.push(n)
+  }
+  return ut
+}
+
+/**
+ * Månaderna en öppettidsuppgift täcker, eller null när den inte begränsar året
+ * (inga månader nämns, "året runt" eller "övrig tid"). "Jun–aug" ger 6, 7, 8.
+ */
+export function oppetManader(oppettider: string | null | undefined): Set<number> | null {
+  const s = (oppettider ?? '').toLowerCase()
+  if (!s.trim() || /året runt|året om|övrig tid|övriga året|resten av året/.test(s)) return null
+  const ut = new Set<number>()
+  let rest = s
+  for (const m of s.matchAll(INTERVALL_MANAD)) {
+    let a = manadsnummer(m[1]!)
+    const b = manadsnummer(m[2]!)
+    for (let i = 0; i < 12; i++) {
+      ut.add(a)
+      if (a === b) break
+      a = a % 12 + 1
+    }
+    rest = rest.replace(m[0], ' ')
+  }
+  for (const n of manaderIText(rest)) ut.add(n)
+  return ut.size ? ut : null
+}
+
+/** Månaden en fråga gäller: den första som nämns, annars dagens månad i Stockholm. */
+export function resmanad(fraga: string, nu: Date): number {
+  return manaderIText(fraga)[0] ?? datumIStockholm(nu).manad
+}
+
+export function manadsnamn(n: number): string {
+  return MANADER[n - 1] ?? ''
 }
