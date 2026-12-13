@@ -32,7 +32,7 @@ function sammaNamn(etikett: string, namn: string): boolean {
 }
 
 /** Fraser som aldrig ska stå i ett svar till en gäst. */
-export const ALLTID_FORBJUDET = ['i datan', 'i min lista', 'enligt min data', 'länka till', 'platslistan']
+export const ALLTID_FORBJUDET = ['i datan', 'i min lista', 'enligt min data', 'länka till', 'platslistan', 'dumt', 'dum idé', 'dum fråga', 'korkat']
 
 export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, BatteriPlats>, oSlugs: Set<string>, nu: Date = new Date()) {
   const fel: string[] = []
