@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
+import { spridNalar } from './spridNalar'
 
 type Stop = {
   /** Samma nyckel som raden i listan under kartan (s-<id>). */
@@ -58,7 +59,7 @@ type Props = {
  * så att man ser vilka stopp rutten går via.
  */
 type NalLage = 'normal' | 'vald' | 'nedtonad'
-function stoppNal(stop: Stop, lage: NalLage) {
+function stoppNal(stop: Stop, lage: NalLage, dx = 0) {
   const d = lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
   const kant = lage === 'vald' ? 3 : 2.5
   const skugga = lage === 'vald'
@@ -80,10 +81,18 @@ function stoppNal(stop: Stop, lage: NalLage) {
       transition: transform 140ms ease;
     ">${stop.emoji}${bock}</div>`,
     iconSize: [d, d] as [number, number],
-    iconAnchor: [d / 2, d / 2] as [number, number],
+    // dx flyttar nålen åt sidan i pixlar när den annars skulle ligga
+    // ovanpå en annan nål (se spridNalar nedan). 0 = exakt på platsen.
+    iconAnchor: [d / 2 - dx, d / 2] as [number, number],
     className: '',
   }
 }
+
+/** Nålens diameter i pixlar, samma som i stoppNal. */
+function nalStorlek(lage: NalLage) {
+  return lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+}
+
 
 /** Safaris gesture-händelser: stoppar att hela sidan zoomas när man nyper på kartan. */
 function stoppaSidzoom(e: Event) {
@@ -99,6 +108,23 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // Stoppens nålar, i samma ordning som stops, så att de kan byta utseende
   // när ett stopp läggs till eller tas bort.
   const stoppNalarRef = useRef<import('leaflet').Marker[]>([])
+  // Varje nåls läge (normal/vald/nedtonad) och sidoförskjutning i pixlar,
+  // så att båda kan ändras var för sig utan att den andra försvinner.
+  const nalLagenRef = useRef<NalLage[]>([])
+  const nalDxRef = useRef<number[]>([])
+  const spridRef = useRef<(() => void) | null>(null)
+
+  /** Ritar om stopp nummer i med dess nuvarande läge och sidoförskjutning. */
+  function ritaNal(L: typeof import('leaflet'), i: number) {
+    const nal = stoppNalarRef.current[i]
+    const stop = stops[i]
+    if (!nal || !stop) return
+    const lage = nalLagenRef.current[i] ?? 'normal'
+    const dx = nalDxRef.current[i] ?? 0
+    nal.setIcon(L.divIcon(stoppNal(stop, lage, dx)))
+    const tips = nal.getTooltip()
+    if (tips) tips.options.offset = [dx, lage === 'vald' ? -22 : -16]
+  }
   // Kartan initieras asynkront (dynamisk import av Leaflet). Rit-effekten nedan
   // måste veta NÄR den blivit klar — annars uppstår en kapplöpning där en snabb
   // rutt anländer före kartan, effekten avbryter på mapRef.current === null och
@@ -207,9 +233,35 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
           .addTo(map)
           .bindTooltip(stop.name, { direction: 'top', offset: [0, -16] }),
       )
+      nalLagenRef.current = stops.map(() => 'normal')
+      nalDxRef.current = stops.map(() => 0)
+
+      // Nålar som krockar läggs bredvid varandra; räknas om efter varje zoom.
+      spridRef.current = () => {
+        const nalar = stoppNalarRef.current
+        if (nalar.length < 2) return
+        const punkter = nalar.map(m => map.latLngToContainerPoint(m.getLatLng()))
+        const storst = Math.max(...nalLagenRef.current.map(nalStorlek))
+        spridNalar(punkter, storst + 4).forEach((dx, i) => {
+          if (dx !== nalDxRef.current[i]) {
+            nalDxRef.current[i] = dx
+            ritaNal(L, i)
+          }
+        })
+      }
+      map.on('zoomend', () => spridRef.current?.())
+
+      // Namnet över en nål låg kvar på mobilen efter ett tryck, även när man
+      // zoomade eller tryckte någon annanstans (Max video 2026-12-13). På
+      // en pekskärm finns ingen "mus lämnar nålen" som stänger det, så det
+      // stängs när man trycker på kartan eller börjar zooma.
+      map.on('click zoomstart', () => {
+        map.eachLayer(lager => { if (lager instanceof L.Marker) lager.closeTooltip() })
+      })
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
       map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      spridRef.current()
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
       // ritar en rutt som redan hunnit anlända.
@@ -297,12 +349,13 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         if (!stop) return
         const ar = !!stop.key && valda.includes(stop.key)
         const lage: NalLage = !harValda ? 'normal' : ar ? 'vald' : 'nedtonad'
-        nal.setIcon(L.divIcon(stoppNal(stop, lage)))
+        nalLagenRef.current[i] = lage
+        ritaNal(L, i)
         nal.setZIndexOffset(lage === 'vald' ? 1000 : 0)
-        const tips = nal.getTooltip()
-        if (tips) tips.options.offset = [0, lage === 'vald' ? -22 : -16]
         nal.setTooltipContent(ar ? `I rutten · ${stop.name}` : stop.name)
       })
+      // Valda nålar är större, så avståndet mellan krockande nålar räknas om.
+      spridRef.current?.()
     })().catch(console.error)
     return () => { avbruten = true }
   // stops ändras inte efter att sidan laddats; valdaNyckel räcker för att köra om.
