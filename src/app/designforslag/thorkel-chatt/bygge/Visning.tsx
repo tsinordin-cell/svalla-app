@@ -2,6 +2,7 @@
 import { Suspense, useEffect } from 'react'
 import GuideChatt, { type Message } from '@/app/guide/GuideChatt'
 import type { Platskort } from '@/lib/thorkel/platskort'
+import { ALLMANT_FEL, UTE_PA_SJON } from '@/lib/thorkel/felText'
 
 export default function Visning({ v, mork, marstrand, bjorko }: { v: string; mork: boolean; marstrand: Platskort[]; bjorko: Platskort[] }) {
   // ?tema=mork: visa mörkt läge utan att ändra något sparat val (återställs när sidan lämnas).
@@ -22,11 +23,18 @@ export default function Visning({ v, mork, marstrand, bjorko }: { v: string; mor
     { role: 'user', content: 'Finns det boende på Björkö i Öckerö?' },
     { role: 'assistant', content: 'Solhem Björkö har vandrarhem och camping. Öppettiderna har jag inte, så hör med dem innan.', platskort: bjorko },
   ]
+  // ?v=krediter-fore och ?v=krediter: vad gästen ser när krediterna hos Anthropic är slut, före och efter (2026-12-13).
+  const fraga: Message = { role: 'user', content: 'Går båten till Grinda i dag?' }
+  const krediter: Record<string, Message[]> = {
+    'krediter-fore': [fraga, { role: 'assistant', content: ALLMANT_FEL }],
+    krediter: [fraga, { role: 'assistant', content: UTE_PA_SJON }],
+  }
+  const start = v === 'chatt' ? chatt : krediter[v] ?? []
   return (
     <Suspense>
       {/* Tipsa-knappen visas inte på /guide, så den döljs här också. */}
       <style>{`button[aria-label="Skicka feedback eller tips till Svalla"]{display:none!important}`}</style>
-      <GuideChatt forhandsvisning startMeddelanden={v === 'chatt' ? chatt : []} tvingaSmal={v === 'tangentbord'} />
+      <GuideChatt forhandsvisning startMeddelanden={start} tvingaSmal={v === 'tangentbord'} />
     </Suspense>
   )
 }
