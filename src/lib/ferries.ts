@@ -120,10 +120,11 @@ export const SEED_FERRY_ROUTES: FerryRoute[] = [
     // RÄTTAD 2026-11-28 (fas 3, f300b-0014, f300b-0015): vintertabellen för linje 11 är publicerad och angör Grinda.
     // Sippsö står inte mellan Vaxholm och Lillsved i vintertabellen, så stoppen är de som finns i båda tabellerna.
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "11A STOCKHOLM – VAXHOLM – BODA – SOLLENKROKA", "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Lillsved ank.", "Södra Grinda", "Norra Grinda" (läst 2026-11-28)
-    // KÄLLA: https://kund.printhuset-sthlm.se/wa/h11.pdf — "11A STOCKHOLM – VAXHOLM – GRINDA – BODA – SOLLENKROKA", "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-11-28)
+    // Fas 3, övergången 13 december 2026 (v13a): hösthalvan av säsongen är struken; stoppen finns i vintertabellen.
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "11A STOCKHOLM – VAXHOLM – BODA – SOLLENKROKA", "Lillsved ank.", "Södra Grinda", "Norra Grinda" (läst 2026-12-13)
     stops: ['Strömkajen', 'Vaxholm', 'Lillsved', 'Grinda'],
     operator: 'Waxholmsbolaget',
-    season: 'Tabell 11: hösten till 12 dec 2026, vintern 13 dec 2026 till 11 apr 2027',
+    season: 'Tabell 11: vintern 13 dec 2026 till 11 apr 2027',
     infoUrl: 'https://waxholmsbolaget.se/reseplanering/tidtabeller',
   },
   {
