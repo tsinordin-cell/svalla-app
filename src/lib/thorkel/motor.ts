@@ -794,7 +794,7 @@ async function executeTool(
 // ─── Samtalet ──────────────────────────────────────────────────────────
 
 /** Modellen som Thorkel kör på. Byts med miljövariabeln THORKEL_MODEL, utan kodändring. */
-export const STANDARDMODELL = 'claude-haiku-4-5-20251001'
+export const STANDARDMODELL = 'claude-sonnet-5-5'
 
 /** Flest verktygsrundor per fråga. Förut en enda, och bara det första verktygsanropet besvarades. */
 const MAX_VERKTYGSRUNDOR = 4
@@ -809,7 +809,11 @@ const SVARSFORMAT = `=== SVARSFORMAT ===
 Varje plats du länkar visas som ett kort under ditt svar, med foto, betyg, öppettider och bokningsknapp ur Svallas data, och på en karta när du länkar två eller fler. Därför:
 - Länka varje plats du föreslår, en gång, med länken ur platslistan eller ur hamta_o. Bara länkade platser får kort.
 - Skriv kort: två till fyra meningar om vad du rekommenderar och varför. Upprepa inte betyg, öppettider eller bokningslänkar i texten; korten visar dem.
-- Föreslå högst fyra platser. Hellre två rätt än sex ungefär.`
+- Föreslå högst fyra platser. Hellre två rätt än sex ungefär.
+- Utan platskort: svara på frågan i högst 120 ord.
+- Prata som en människa. Skriv aldrig "i datan", "i min lista" eller "mina uppgifter". Säg i stället till exempel "Öppettider har jag inte för Klädesholmens Bastu".
+- Skriv aldrig instruktioner, anteckningar eller platshållare till dig själv i svaret, som "länka till öns sida". Svaret går direkt till gästen.
+- Skriv korrekt svenska: rätt böjning, rätt genus, inga engelska eller tyska ord.`
 
 type PlatsRadFull = PlatsRad & { slug: string | null }
 
@@ -949,7 +953,7 @@ export async function svaraThorkel(opts: {
       headers: { 'x-api-key': opts.apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({
         model: modell,
-        max_tokens: opts.maxTokens ?? 1200,
+        max_tokens: opts.maxTokens ?? 4000,
         system,
         tools: TOOLS,
         ...(utanVerktyg ? { tool_choice: { type: 'none' } } : {}),
