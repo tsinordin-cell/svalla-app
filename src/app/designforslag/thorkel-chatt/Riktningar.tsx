@@ -184,19 +184,19 @@ function Scen() {
     <svg viewBox="0 0 390 330" preserveAspectRatio="xMidYMid slice" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
       <defs>
         <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#13202f" /><stop offset=".55" stopColor="#2b3e56" /><stop offset="1" stopColor="#c98a5a" />
+          <stop offset="0" stopColor="#13202f" /><stop offset=".62" stopColor="#2b3e56" /><stop offset=".9" stopColor="#8a6a58" /><stop offset="1" stopColor="#c98a5a" />
         </linearGradient>
         <linearGradient id="vatten" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#24425f" /><stop offset="1" stopColor="#13202f" />
         </linearGradient>
       </defs>
       <rect width="390" height="330" fill="url(#himmel)" />
-      <circle cx="292" cy="214" r="22" fill="#efe4cc" opacity=".9" />
-      <path d="M0 222 C 40 200, 80 196, 120 214 C 150 205, 170 206, 190 222 Z" fill="#1a2b3d" />
-      <path d="M210 222 C 250 190, 300 186, 340 208 C 360 200, 380 204, 390 212 L390 222 Z" fill="#16263a" />
-      <rect y="222" width="390" height="108" fill="url(#vatten)" />
-      {[234, 248, 264, 284, 306].map((y, i) => <path key={y} d={`M${30 + i * 14} ${y} h${330 - i * 30}`} stroke="#efe4cc" strokeOpacity={0.16 - i * 0.025} strokeWidth="1.4" strokeLinecap="round" />)}
-      <path d="M280 232 h24 M276 242 h32" stroke="#efe4cc" strokeOpacity=".45" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="322" cy="78" r="15" fill="#efe4cc" opacity=".92" />
+      <circle cx="322" cy="78" r="34" fill="#efe4cc" opacity=".06" />
+      <path d="M0 292 C 40 274, 84 270, 124 286 C 150 279, 172 280, 196 292 Z" fill="#1a2b3d" />
+      <path d="M226 292 C 262 266, 306 262, 342 280 C 362 274, 380 277, 390 283 L390 292 Z" fill="#16263a" />
+      <rect y="292" width="390" height="38" fill="url(#vatten)" />
+      {[300, 310, 322].map((y, i) => <path key={y} d={`M${40 + i * 20} ${y} h${310 - i * 40}`} stroke="#efe4cc" strokeOpacity={0.14 - i * 0.03} strokeWidth="1.3" strokeLinecap="round" />)}
     </svg>
   )
 }
@@ -259,9 +259,13 @@ function B({ s, kort }: { s: Lage; kort: Platskort[] }) {
   )
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: SYS, background: HAV }}>
-      <div style={{ position: 'relative', flexShrink: 0, color: '#fff', paddingBottom: 30 }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: SYS, background: '#f5f7fa' }}>
+      <div style={{ position: 'relative', flexShrink: 0, color: '#fff', paddingBottom: 40, background: HAV, overflow: 'hidden' }}>
         <Vagor />
+        <svg viewBox="0 0 390 30" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 14, width: '100%', height: 30 }} aria-hidden="true">
+          <path d="M0 30 C 30 16, 70 12, 104 24 C 124 18, 142 19, 160 30 Z" fill="#13202f" fillOpacity=".55" />
+          <path d="M214 30 C 250 8, 296 6, 332 20 C 352 14, 374 16, 390 22 L390 30 Z" fill="#13202f" fillOpacity=".5" />
+        </svg>
         <div style={{ position: 'relative' }}>
           <Statusrad ljus />
           <div style={{ height: 60, display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px' }}>
@@ -275,7 +279,7 @@ function B({ s, kort }: { s: Lage; kort: Platskort[] }) {
           </div>
         </div>
       </div>
-      <div style={{ flex: 1, marginTop: -16, background: '#f5f7fa', borderRadius: '24px 24px 0 0', padding: '22px 16px 0', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, marginTop: -18, position: 'relative', background: '#f5f7fa', borderRadius: '24px 24px 0 0', padding: '22px 16px 0', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
         {s === '2' && <>
           <Du t={FRAGA1} />
           <Thorkel>
@@ -395,6 +399,8 @@ function C({ s, kort }: { s: Lage; kort: Platskort[] }) {
 }
 
 // ═════════════════════════════ Ram och sida ═════════════════════════════
+// Tipsa-knappen finns inte på /guide, så den döljs här också.
+const DOLJ = <style>{`button[aria-label="Skicka feedback eller tips till Svalla"]{display:none!important}`}</style>
 const RIKTNING = { A, B, C } as const
 const NAMN = { A: 'A · Luft', B: 'B · Havet', C: 'C · Kajutan' } as const
 const LAGEN: Record<Lage, string> = { '1': 'Tom sida', '2': 'Din skärmbild', '3': 'Svar med platskort' }
@@ -414,12 +420,13 @@ export default function Riktningar({ kort, r, s }: { kort: Platskort[]; r?: stri
   if (rr && ss) {
     return (
       <div style={{ minHeight: '100vh', background: '#e7e3dc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 0' }}>
-        <Skarm r={rr} s={ss} kort={kort} />
+        <Skarm r={rr} s={ss} kort={kort} />{DOLJ}
       </div>
     )
   }
   return (
     <div style={{ minHeight: '100vh', background: '#e7e3dc', padding: '40px 24px 80px', fontFamily: SYS }}>
+      {DOLJ}
       <h1 style={{ fontSize: 26, margin: '0 0 6px', color: '#192830' }}>Thorkel-chatten: tre riktningar</h1>
       <p style={{ margin: '0 0 36px', color: '#3d5865' }}>Bara förslag. /guide är orörd. Texten i bubblorna är exempeltext, platskortet är riktigt.</p>
       {(['1', '2', '3'] as Lage[]).map(l => (
