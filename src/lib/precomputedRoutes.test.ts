@@ -43,7 +43,8 @@ describe('precomputed-routes', () => {
     // Öppet vatten, orörda — sidorna citerar dem som källa (KÄLLA-kommentarer).
     expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.3)
     expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.9)
-    expect(by['stromkajen_to_moja']!.distanceKm).toBe(58.7)
+    // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
+    expect(by['stromkajen_to_moja']!.distanceKm).toBe(55.5)
   })
 
   it('kända omvägar > 2,5× fågelvägen: listan ska bara krympa', () => {

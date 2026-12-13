@@ -6,6 +6,8 @@ import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
 
 type Stop = {
+  /** Samma nyckel som raden i listan under kartan (s-<id>). */
+  key?: string
   lat: number
   lng: number
   name: string
@@ -45,14 +47,53 @@ type Props = {
    */
   luftTopp?: number
   luftBotten?: number
+  /** Nycklarna för stoppen som ligger i rutten (plus i listan under kartan). */
+  valda?: string[]
 }
 
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0 }: Props) {
+/**
+ * Stoppets nål på kartan (2026-12-12, Tom valde "Bygg klart först"). Alla
+ * föreslagna stopp syns som förut, med kategorins ikon. När man har lagt till
+ * stopp i rutten blir de valda större med en vit bock, och de andra tonas ned,
+ * så att man ser vilka stopp rutten går via.
+ */
+type NalLage = 'normal' | 'vald' | 'nedtonad'
+function stoppNal(stop: Stop, lage: NalLage) {
+  const d = lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+  const kant = lage === 'vald' ? 3 : 2.5
+  const skugga = lage === 'vald'
+    ? '0 0 0 3px rgba(255,255,255,0.55), 0 4px 14px rgba(0,45,60,0.35)'
+    : '0 0 0 1px rgba(0,45,60,0.06), 0 3px 10px rgba(0,45,60,0.22)'
+  const bock = lage === 'vald'
+    ? `<span style="position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,45,60,0.3);">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#157a3e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>
+      </span>`
+    : ''
+  return {
+    html: `<div style="
+      position:relative;width:${d}px;height:${d}px;border-radius:50%;
+      background:${stop.color};
+      border:${kant}px solid #fff;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:${skugga};
+      opacity:${lage === 'nedtonad' ? 0.6 : 1};
+      transition: transform 140ms ease;
+    ">${stop.emoji}${bock}</div>`,
+    iconSize: [d, d] as [number, number],
+    iconAnchor: [d / 2, d / 2] as [number, number],
+    className: '',
+  }
+}
+
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, valda = [] }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
   // Refs to current route polylines so they can be replaced when seaPath updates
   const routeLinesRef = useRef<Array<{ remove: () => void }>>([])
+  // Stoppens nålar, i samma ordning som stops, så att de kan byta utseende
+  // när ett stopp läggs till eller tas bort.
+  const stoppNalarRef = useRef<import('leaflet').Marker[]>([])
   // Kartan initieras asynkront (dynamisk import av Leaflet). Rit-effekten nedan
   // måste veta NÄR den blivit klar — annars uppstår en kapplöpning där en snabb
   // rutt anländer före kartan, effekten avbryter på mapRef.current === null och
@@ -143,23 +184,12 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         }),
       }).addTo(map).bindTooltip(`Mål · ${endName}`, { direction: 'top', offset: [0, -32] })
 
-      // ── Stop markers — kategorifärgad cirkel med outer ring för "lifted" feel ──
-      for (const stop of stops) {
-        L.marker([stop.lat, stop.lng], {
-          icon: L.divIcon({
-            html: `<div style="
-              width:34px;height:34px;border-radius:50%;
-              background:${stop.color};
-              border:2.5px solid #fff;
-              display:flex;align-items:center;justify-content:center;
-              box-shadow: 0 0 0 1px rgba(0,45,60,0.06), 0 3px 10px rgba(0,45,60,0.22);
-              transition: transform 140ms ease;
-            ">${stop.emoji}</div>`,
-            iconSize: [34, 34], iconAnchor: [17, 17], className: '',
-          }),
-        }).addTo(map)
-          .bindTooltip(stop.name, { direction: 'top', offset: [0, -16] })
-      }
+      // ── Stop markers — kategorifärgad cirkel med kategorins ikon ──
+      stoppNalarRef.current = stops.map(stop =>
+        L.marker([stop.lat, stop.lng], { icon: L.divIcon(stoppNal(stop, 'normal')) })
+          .addTo(map)
+          .bindTooltip(stop.name, { direction: 'top', offset: [0, -16] }),
+      )
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
       map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
@@ -231,6 +261,32 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // quality påverkar linjestil — kör om effekten när den ändras.
   // mapReady MÅSTE vara med: utan den ritas aldrig en rutt som anlände före kartan.
   }, [seaPath, quality, mapReady])
+
+  // ── Valda stopp: större nål med bock, övriga nedtonade ─────────────────────
+  const valdaNyckel = valda.join(',')
+  useEffect(() => {
+    if (!mapReady) return
+    let avbruten = false
+    ;(async () => {
+      const L = (await import('leaflet')).default
+      if (avbruten) return
+      const harValda = valda.length > 0
+      stoppNalarRef.current.forEach((nal, i) => {
+        const stop = stops[i]
+        if (!stop) return
+        const ar = !!stop.key && valda.includes(stop.key)
+        const lage: NalLage = !harValda ? 'normal' : ar ? 'vald' : 'nedtonad'
+        nal.setIcon(L.divIcon(stoppNal(stop, lage)))
+        nal.setZIndexOffset(lage === 'vald' ? 1000 : 0)
+        const tips = nal.getTooltip()
+        if (tips) tips.options.offset = [0, lage === 'vald' ? -22 : -16]
+        nal.setTooltipContent(ar ? `I rutten · ${stop.name}` : stop.name)
+      })
+    })().catch(console.error)
+    return () => { avbruten = true }
+  // stops ändras inte efter att sidan laddats; valdaNyckel räcker för att köra om.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [valdaNyckel, mapReady])
 
   // Kartan ritas ut direkt med start, mål och platser. Sjöleden kan dröja —
   // grid-sökningen går igenom 80 000 punkter för par som inte är förberäknade.
