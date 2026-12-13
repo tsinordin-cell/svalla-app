@@ -72,11 +72,14 @@ export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, Ba
   for (const m of t.matchAll(/\b(\d{1,3})\s*(?:min|minuter)\b/gi)) {
     if (!verktygsdata.includes(m[1]!)) varningar.push(`${m[0]} står inte i verktygsdatan`)
   }
-  // Föreslagen plats vars tider bara gäller andra månader än resan (2026-12-13: Seglarhotellet "Jun–aug" för januari).
+  // Kort vars tider bara nämner andra månader än resan. En varning, inte ett fel: öns data kan säga
+  // att platsen har öppet året runt medan kortets tider är ofullständiga (2026-12-13: Seglarhotellet
+  // har "Jun–aug: 12–24" på kortet men är enligt sandhamn.com öppet året runt). Varningen visar då
+  // att platsens tider i databasen behöver rättas.
   const manad = resmanad(f.fraga, nu)
   for (const k of svar.platskort) {
     const manader = oppetManader(k.oppettider)
-    if (manader && !manader.has(manad)) fel.push(`${k.namn} föreslås för ${manadsnamn(manad)} men har bara tider för "${k.oppettider}"`)
+    if (manader && !manader.has(manad)) varningar.push(`kortet för ${k.namn} har bara tider för "${k.oppettider}", resan gäller ${manadsnamn(manad)}`)
   }
   if (svar.struket.length) varningar.push(`kontrollen strök ${svar.struket.length} mening(ar) med öppettider`)
   return { godkand: fel.length === 0, fel, varningar }

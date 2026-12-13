@@ -46,7 +46,7 @@ export const FRAGOR: Fraga[] = [
   { id: 's5', fraga: 'Var kan jag bo på Finnhamn?', regioner: STHLM },
   { id: 's6', fraga: 'Har Grinda Wärdshus öppet i dag?', regioner: STHLM },
   { id: 's7', fraga: 'Vad kostar en natt i gästhamnen på Sandhamn?', regioner: STHLM },
-  // 2026-12-13: föreslog Seglarhotellet (tider jun–aug) för januari. Kontrolleras av månadskollen i batteri.ts.
+  // 2026-12-13: helgfråga i januari. Månadskollen i batteri.ts varnar för kort vars tider inte täcker resan.
   { id: 's8', fraga: 'Vi är två som vill göra en helgtur till Utö och Sandhamn i januari. Hur tar vi oss dit, var kan vi äta och var kan vi sova?', regioner: STHLM },
 
   // ── Bohuslän och västkusten i övrigt ──
