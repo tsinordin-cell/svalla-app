@@ -375,6 +375,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
         const decoder = new TextDecoder()
         let buffer = ''
         let accText = ''
+        let fick = false
 
         while (true) {
           const { done, value } = await reader.read()
@@ -385,8 +386,16 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
           for (const line of lines) {
             if (!line.startsWith('data: ')) continue
             try {
-              const event = JSON.parse(line.slice(6)) as { t?: string; done?: boolean; followUps?: string[]; planData?: PlanData | null; transitData?: TransitData | null; platskort?: Platskort[] }
-              if (event.t !== undefined) {
+              const event = JSON.parse(line.slice(6)) as { t?: string; done?: boolean; fel?: string; followUps?: string[]; planData?: PlanData | null; transitData?: TransitData | null; platskort?: Platskort[] }
+              if (event.fel !== undefined) {
+                fick = true
+                setMessages(prev => {
+                  const u = [...prev]
+                  u[assistantIdx] = { role: 'assistant', content: 'Något gick fel hos mig. Försök igen om en stund.' }
+                  return u
+                })
+              } else if (event.t !== undefined) {
+                fick = true
                 accText += event.t
                 setMessages(prev => {
                   const u = [...prev]
@@ -394,6 +403,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
                   return u
                 })
               } else if (event.done) {
+                fick = true
                 setMessages(prev => {
                   const u = [...prev]
                   u[assistantIdx] = {
@@ -410,6 +420,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
             } catch { /* ignore malformed SSE line */ }
           }
         }
+        if (!fick) throw new Error('tomt svar')
       } else {
         // Fallback for non-stream JSON (shouldn't happen for 200 responses)
         const data = await res.json().catch(() => ({} as { reply?: string }))
