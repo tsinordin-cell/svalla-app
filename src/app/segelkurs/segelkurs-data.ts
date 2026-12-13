@@ -123,7 +123,7 @@ export const SEGELKURS_SUBS: SegelkursSub[] = [
         // Faktagranskning fas 3, P0 31 (2026-11-28): linje 839 börjar vid Rudsjöterrassen till 12 december 2026 och vid Handens station från 13 december 2026. Restiden är densamma i båda tabellerna (MÄTT).
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/h839.pdf — "Rudsjöterrassen–Dalarö (–Smådalarö)", "Hotellbryggan", "Tidtabellen är anpassad till pendeltåg från Stockholm vid", "Handens station.", "Måndag–fredag", "Lördag, söndag helgdag", "Giltig 17 augusti–12 december 2026" (läst 2026-11-28); Rudsjöterrassen → Hotellbryggan 33 till 39 min (MÄTT i tabellen: måndag till fredag 34 till 39, lördag, söndag och helgdag 33 till 37)
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/v839.pdf — "Handens station–Dalarö (–Smådalarö)", "Hotellbryggan", "Tidtabellen är anpassad till pendeltåg från Stockholm vid", "Handens station.", "Måndag–fredag", "Lördag, söndag helgdag", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-11-28); Handens station → Hotellbryggan 33 till 39 min (MÄTT i tabellen: måndag till fredag 34 till 39, lördag, söndag och helgdag 33 till 37)
-        a: 'Med pendeltåg till Handen och sedan buss 839, som tar 33 till 39 minuter till Hotellbryggan i Dalarö. Till 12 december 2026 går bussen från Rudsjöterrassen och från 13 december 2026 från Handens station, och tiderna är anpassade till pendeltågen vid Handens station. Se Dalarösidan på Svalla för nästa avgångar.',
+        a: 'Med pendeltåg till Handen och sedan buss 839, som tar 33 till 39 minuter till Hotellbryggan i Dalarö. Bussen går från Handens station, och tiderna är anpassade till pendeltågen vid Handens station. Se Dalarösidan på Svalla för nästa avgångar.',
       },
     ],
   },

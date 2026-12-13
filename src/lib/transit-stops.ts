@@ -315,7 +315,7 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // Faktagranskning fas 3, runda 2 (2026-11-28, f300a-0057): linje 839 börjar vid Handens station i SL:s tabell från 13 december 2026, inte vid Rudsjöterrassen (MÄTT).
     // KÄLLA: https://kund.printhuset-sthlm.se/sl/h839.pdf — "Rudsjöterrassen–Dalarö (–Smådalarö)", "Giltig 17 augusti–12 december 2026", "Handens station." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/sl/v839.pdf — "Handens station–Dalarö (–Smådalarö)", "Giltig 13 december 2026–20 juni 2027" (läst 2026-11-28)
-    note: 'Pendeltåg till Handen och buss 839 till Dalarö. Till 12 december 2026 går bussen från Rudsjöterrassen och från 13 december 2026 från Handens station.',
+    note: 'Pendeltåg till Handen och buss 839 till Dalarö. Bussen går från Handens station.',
     // P0 24 (2026-11-17, Redaktörens beslut): samma fel som på Sandhamn. Tabellen har
     // beställningsturer vid bryggan (MÄTT med p0-24/skript/tabell.py): turer 2006, 2022, 2014, 2094 (B) i 20B, 1904, 1926, 1936 (B) i 19B; C på några turer. Tabellerna kallar bryggan Dalarö.
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h19.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "19A STOCKHOLM – DALARÖ – ORNÖ (ÖSTRA SIDAN) – UTÖ", "Dalarö", "Beställ resan i SL-appen, på", "minst 2 timmar innan", "resdag." (vid Dalarö: B (turen går bara efter beställning), C (turen, beställ dagen före)) (läst 2026-11-17)

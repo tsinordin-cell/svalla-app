@@ -7532,6 +7532,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://kund.printhuset-sthlm.se/sl/v428x.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "428X, Slussen–Björkvik, BJÖRKVIKS BRYGGA, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-13",
+      "myndighet": false
+    },
+    {
       "url": "https://kund.printhuset-sthlm.se/sl/h428.pdf",
       "org": "SL (tryckt tidtabell)",
       "vad": "Gustavsbergs centrum–Björkvik  — 428 utan X har 3 turer mån–fre och 4 lör–sön i tabellen för 17 augusti–12 december 2026.",
