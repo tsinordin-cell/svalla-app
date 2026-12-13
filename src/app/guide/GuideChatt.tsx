@@ -223,7 +223,7 @@ function Vagor() {
 /** Kvällshimmel, öar och vatten bakom Thorkel på den tomma sidan. Ingen riktig plats, bara stämning. */
 function Kvallshav() {
   return (
-    <svg viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+    <svg viewBox="0 0 390 330" preserveAspectRatio="none" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
       <defs>
         <linearGradient id="thorkel-himmel" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#13202f" /><stop offset=".62" stopColor="#2b3e56" /><stop offset=".9" stopColor="#8a6a58" /><stop offset="1" stopColor="#c98a5a" />
@@ -236,7 +236,7 @@ function Kvallshav() {
       <path d="M0 292 C 40 274, 84 270, 124 286 C 150 279, 172 280, 196 292 Z" fill="#1a2b3d" />
       <path d="M226 292 C 262 266, 306 262, 342 280 C 362 274, 380 277, 390 283 L390 292 Z" fill="#16263a" />
       <rect y="292" width="390" height="38" fill="url(#thorkel-vatten)" />
-      {[300, 310, 322].map((y, i) => <path key={y} d={`M${40 + i * 20} ${y} h${310 - i * 40}`} stroke="#efe4cc" strokeOpacity={0.14 - i * 0.03} strokeWidth="1.3" strokeLinecap="round" />)}
+      {[300, 310, 322].map((y, i) => <path key={y} d={`M${40 + i * 20} ${y} h${310 - i * 40}`} stroke="#efe4cc" strokeOpacity={0.14 - i * 0.03} strokeWidth="1.3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />)}
     </svg>
   )
 }
