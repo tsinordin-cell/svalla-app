@@ -10,10 +10,10 @@ function lagring() {
   }
 }
 
-let historik: { length: number; back: ReturnType<typeof vi.fn> }
+let historik: { length: number; state: unknown; back: ReturnType<typeof vi.fn>; replaceState: (s: unknown) => void }
 
 beforeEach(() => {
-  historik = { length: 3, back: vi.fn() }
+  historik = { length: 3, state: { __NA: true }, back: vi.fn(), replaceState(s: unknown) { historik.state = s } }
   vi.stubGlobal('sessionStorage', lagring())
   vi.stubGlobal('window', {
     location: { pathname: '/planera/abc', search: '?via=1,2' },
@@ -30,9 +30,10 @@ describe('tillbaka till rutten', () => {
     expect(lasFranRutt('/o/vaxholm')).toBeNull()
   })
 
-  it('går bakåt när rutten ligger direkt bakom i historiken', () => {
+  it('går bakåt när man står på posten man landade på från rutten', () => {
     minnsRutten('/o/fjaderholmarna')
-    historik.length = 4
+    lasFranRutt('/o/fjaderholmarna') // sidan visas: posten märks
+    expect((historik.state as Record<string, unknown>).__NA).toBe(true)
     const push = vi.fn()
     gaTillbakaTillRutten(lasFranRutt('/o/fjaderholmarna')!, push)
     expect(historik.back).toHaveBeenCalledOnce()
@@ -42,7 +43,8 @@ describe('tillbaka till rutten', () => {
 
   it('öppnar ruttens adress när man har gått vidare på sidan', () => {
     minnsRutten('/o/fjaderholmarna')
-    historik.length = 6
+    lasFranRutt('/o/fjaderholmarna')
+    historik.state = { eNav: true } // en ny post på samma sida
     const push = vi.fn()
     gaTillbakaTillRutten(lasFranRutt('/o/fjaderholmarna')!, push)
     expect(push).toHaveBeenCalledWith('/planera/abc?via=1,2')

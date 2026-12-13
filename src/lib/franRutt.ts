@@ -23,10 +23,18 @@ export type FranRutt = {
   mal: string
   /** Hur långt ner på ruttsidan man var */
   y: number
-  /** Historikens längd precis innan man lämnade rutten */
-  h: number
+  /** Historikens längd precis innan man lämnade rutten (används inte längre) */
+  h?: number
   t: number
+  /**
+   * Märke på historikposten man landade på från rutten. Sätts första gången
+   * sidan visas. Står man kvar på den posten ligger rutten direkt bakom den,
+   * och då räcker ett steg bakåt: sidan visas direkt, utan att laddas om.
+   */
+  post?: string
 }
+
+type Historik = { state: unknown; length: number; back: () => void; replaceState: (s: unknown, t: string) => void }
 
 /** Anropas när man trycker på en rad i Längs vägen. */
 export function minnsRutten(mal: string) {
@@ -35,7 +43,6 @@ export function minnsRutten(mal: string) {
       tillbaka: window.location.pathname + window.location.search,
       mal,
       y: Math.round(window.scrollY),
-      h: window.history.length,
       t: Date.now(),
     }
     sessionStorage.setItem(NYCKEL, JSON.stringify(varde))
@@ -49,6 +56,14 @@ export function lasFranRutt(pathname: string): FranRutt | null {
     if (!varde || typeof varde.tillbaka !== 'string' || !varde.tillbaka.startsWith('/planera/')) return null
     if (decodeURI(varde.mal) !== decodeURI(pathname)) return null
     if (Date.now() - varde.t > MAX_ALDER_MS) return null
+    // Första visningen efter trycket: märk den här historikposten.
+    if (!varde.post) {
+      const h = window.history as unknown as Historik
+      varde.post = Math.random().toString(36).slice(2)
+      const nu = (h.state && typeof h.state === 'object') ? h.state as Record<string, unknown> : {}
+      h.replaceState({ ...nu, svallaFranRutt: varde.post }, '')
+      sessionStorage.setItem(NYCKEL, JSON.stringify(varde))
+    }
     return varde
   } catch {
     return null
@@ -56,16 +71,18 @@ export function lasFranRutt(pathname: string): FranRutt | null {
 }
 
 /**
- * Går tillbaka till rutten. Har exakt ett steg lagts till i historiken sedan
- * man lämnade rutten ligger rutten direkt bakom: då går vi bakåt, så att allt
- * står som man lämnade det. Annars öppnas ruttens adress.
+ * Går tillbaka till rutten. Står man på historikposten man landade på från
+ * rutten ligger rutten direkt bakom: då går vi ett steg bakåt, så att den
+ * visas direkt och står som man lämnade den. Annars öppnas ruttens adress.
  */
 export function gaTillbakaTillRutten(fran: FranRutt, push: (url: string) => void) {
   try {
     sessionStorage.setItem(SKROLL, JSON.stringify({ path: fran.tillbaka.split('?')[0], y: fran.y, t: Date.now() }))
     sessionStorage.removeItem(NYCKEL)
   } catch { /* ignoreras */ }
-  if (window.history.length === fran.h + 1) window.history.back()
+  const h = window.history as unknown as Historik
+  const markt = (h.state as { svallaFranRutt?: string } | null)?.svallaFranRutt
+  if (fran.post && markt === fran.post) h.back()
   else push(fran.tillbaka)
 }
 
