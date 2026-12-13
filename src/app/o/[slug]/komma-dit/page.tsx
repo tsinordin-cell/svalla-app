@@ -334,7 +334,7 @@ export default async function IslandKommaDitPage({ params }: Props) {
             {usesWaxholmsbolaget && (<>
               <li>Barn under 7 år åker gratis med Waxholmsbolaget i sällskap med en annan betalande resenär, och 7 till 19 år betalar rabatterat pris.</li>
               <li>Alla SL-biljetter gäller på Waxholmsbolaget mellan Strömkajen och Vaxholm med omnejd. Längre ut krävs Waxholmsbolagets biljett 30 april till 13 september; 14 september till 29 april gäller SL-periodbiljetter på 30 dagar eller mer i hela trafiken.</li>
-              {/* KÄLLA: https://kund.printhuset-sthlm.se/wa/h10.pdf — "ANMÄRKNING TUR", "ANMÄRKNING BRYGGA", "Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00" (tabell 10, gäller 2 april–18 juni och 17 augusti–12 december 2026; tabell 24 gällde till 1 november) (läst 2026-10-29) */}
+              {/* KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Beställ resan i SL-appen, på", "ANMÄRKNING TUR", "ANMÄRKNING BRYGGA" (läst 2026-12-13) */}
               {/* KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Beställ resan i SL-appen, på", "08-600 10 00 minst 2 timmar innan" (läst 2026-11-28; f300b-0127) */}
               <li>Vissa bryggor och turer är beställningstrafik. Beställ resan i SL-appen, på Waxholmsbolagets webb eller på 08-600 10 00. Vilka turer och bryggor det gäller, och hur långt i förväg, står i anmärkningarna i linjens tidtabell.</li>
             </>)}

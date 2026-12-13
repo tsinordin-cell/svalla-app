@@ -9,6 +9,9 @@
  * sorterade per ö, med bokningslänk och öppettider där de finns.
  */
 
+import { upptackRegion } from '@/lib/upptackRegion'
+import { regionEtikett } from '@/lib/regionEtikett'
+
 export type PlatsRad = {
   id: string
   name: string | null
@@ -17,6 +20,9 @@ export type PlatsRad = {
   booking_url: string | null
   opening_hours: string | null
   endast_medlemmar: boolean | null
+  latitude?: number | null
+  longitude?: number | null
+  archipelago_region?: string | null
 }
 
 /**
@@ -48,12 +54,41 @@ function kort(text: string, max: number): string {
   return ren.length > max ? `${ren.slice(0, max - 1).trimEnd()}…` : ren
 }
 
+/**
+ * Regionen som en plats står under i listan. Koordinaten avgör först (samma rutor som /upptack), sedan en ruta för
+ * Mälaren, sist regionkoden. Varför (2026-12-12): på en fråga om bastu på västkusten föreslog Thorkel Sandhamn
+ * Seglarhotell, och på en fråga om Björkö i Öckerö föreslog han Glamping på Birka i Mälaren. Listan sa inte var
+ * platserna låg.
+ */
+const REGIONNAMN: Record<string, string> = {
+  stockholm: 'Stockholms skärgård', goteborg: 'Göteborgs skärgård', bohuslan: 'Bohuslän', halland: 'Hallandskusten',
+  aland: 'Åland', oland: 'Öland', gotland: 'Gotland', malaren: 'Mälaren',
+}
+const REGIONORDNING = ['stockholm', 'malaren', 'goteborg', 'bohuslan', 'halland', 'gotland', 'oland', 'aland']
+
+export function platsRegion(r: Pick<PlatsRad, 'latitude' | 'longitude' | 'archipelago_region'>): string {
+  const ruta = upptackRegion({ latitude: r.latitude ?? null, longitude: r.longitude ?? null, archipelago_region: null })
+  if (ruta) return REGIONNAMN[ruta]!
+  const lat = r.latitude, lng = r.longitude
+  if (typeof lat === 'number' && typeof lng === 'number' && lat >= 59.15 && lat <= 59.75 && lng >= 15.9 && lng < 17.6) {
+    return REGIONNAMN.malaren!
+  }
+  const kod = upptackRegion({ archipelago_region: r.archipelago_region ?? null })
+  if (kod) return REGIONNAMN[kod]!
+  return regionEtikett(r.archipelago_region) ?? 'Övriga platser'
+}
+
+function regionsordning(namn: string): number {
+  const i = REGIONORDNING.findIndex(k => REGIONNAMN[k] === namn)
+  return i === -1 ? REGIONORDNING.length : i
+}
+
 export function platsUrl(id: string): string {
   return `https://svalla.se/upptack/${id}`
 }
 
 export type Platslista = {
-  /** Raderna till systemprompten, en plats per rad, sorterade per ö och namn. */
+  /** Raderna till systemprompten: en rubrik per region, sedan en plats per rad, sorterade per ö och namn. */
   text: string
   /** Id:n som Thorkel får länka till. */
   idn: Set<string>
@@ -70,13 +105,22 @@ export type Platslista = {
 export function byggPlatslista(rader: PlatsRad[]): Platslista {
   const med = rader
     .filter(r => r.id && r.name?.trim() && r.island?.trim())
+    .map(r => ({ r, region: platsRegion(r) }))
     .sort((a, b) =>
-      a.island!.trim().localeCompare(b.island!.trim(), 'sv') ||
-      a.name!.trim().localeCompare(b.name!.trim(), 'sv'))
+      regionsordning(a.region) - regionsordning(b.region) ||
+      a.region.localeCompare(b.region, 'sv') ||
+      a.r.island!.trim().localeCompare(b.r.island!.trim(), 'sv') ||
+      a.r.name!.trim().localeCompare(b.r.name!.trim(), 'sv'))
 
   const idn = new Set<string>()
   const bokningslankar = new Set<string>()
-  const textrader = med.map(r => {
+  const textrader: string[] = []
+  let aktuellRegion: string | null = null
+  for (const { r, region } of med) {
+    if (region !== aktuellRegion) {
+      textrader.push(`--- ${region} ---`)
+      aktuellRegion = region
+    }
     idn.add(r.id)
     const typ = TYPNAMN[r.type ?? ''] ?? 'plats'
     const delar = [`${r.name!.trim()} (${r.island!.trim()}, ${typ}): ${platsUrl(r.id)}`]
@@ -86,20 +130,22 @@ export function byggPlatslista(rader: PlatsRad[]): Platslista {
       delar.push(`${BOKAS_SOM_BOENDE.has(r.type ?? '') ? 'Boka' : 'Boka bord'}: ${bokning}`)
     }
     const oppet = r.opening_hours?.trim()
-    if (oppet) delar.push(`Öppettider enligt Svalla: ${kort(oppet, MAX_OPPETTIDER)}`)
+    delar.push(oppet ? `Öppettider: ${kort(oppet, MAX_OPPETTIDER)}` : 'Öppettider: saknas')
     if (r.endast_medlemmar) delar.push('Endast för medlemmar')
-    return delar.join(' · ')
-  })
+    textrader.push(delar.join(' · '))
+  }
 
-  return { text: textrader.join('\n'), idn, bokningslankar, antal: textrader.length }
+  return { text: textrader.join('\n'), idn, bokningslankar, antal: med.length }
 }
 
 /** Instruktionen som står direkt under listan i systemprompten. */
 export const PLATSLISTA_REGLER =
-  'När du nämner en plats ur listan, länka till platssidan på Svalla. Om bokningslänk finns, visa den tydligt: ' +
-  '[Boka bord →](länken ur listan). Du kan inte boka själv; skicka länken. ' +
-  'Öppettiderna i listan är säsongstider ur Svallas platsdata, inte dagens. Skriv dem som "enligt Svalla" ' +
-  'och be användaren ringa innan. En plats märkt "Endast för medlemmar" föreslår du bara om användaren är medlem.'
+  'När du nämner en plats ur listan, länka till platssidan på Svalla. Bokningslänken visas på platsens kort ' +
+  'under svaret, så du behöver inte skriva den. Du kan inte boka själv. ' +
+  'Öppettiderna i listan är säsongstider ur Svallas platsdata, inte dagens. Ange dem ordagrant som "enligt Svalla", ' +
+  'jämför med dagens datum och be användaren ringa innan. Står det "Öppettider: saknas" har du inga tider: säg det och ' +
+  'hitta inte på några. Listan är grupperad per region; föreslå bara platser i den region frågan gäller. ' +
+  'En plats märkt "Endast för medlemmar" föreslår du bara om användaren är medlem.'
 
 /** Svallas egna sidor som Thorkel alltid får länka till. */
 const EGNA_SIDOR = '(planera|karta|resmal|populara-turer|segelrutter|kom-igang|logga-in)'
