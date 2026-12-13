@@ -11,20 +11,9 @@ import { FRAGOR, type Fraga } from '@/lib/thorkel/batteriFragor'
 
 export { FRAGOR }
 
-/** USD per miljon token: [in, ut]. Cacheläsning kostar 0,1 av in, cacheskrivning 1,25. Ur Anthropics prislista (claude-api, 2026-12). */
-export const PRISER: Record<string, [number, number]> = {
-  'claude-haiku-4-5-20251001': [1, 5],
-  'claude-haiku-5-5': [0.1, 0.5],
-  'claude-sonnet-5-5': [2, 10],
-  'claude-opus-5-5': [4, 20],
-}
-/** Växelkurs som Tom använder för Svallas kostnader (minnet, 2026-11-28). */
-export const KR_PER_USD = 10.23
-
-export function kostnadUsd(modell: string, a: ThorkelSvar['anvandning']): number {
-  const [pin, put] = PRISER[modell] ?? [NaN, NaN]
-  return (a.input_tokens * pin + a.cache_read_input_tokens * pin * 0.1 + a.cache_creation_input_tokens * pin * 1.25 + a.output_tokens * put) / 1e6
-}
+// Priser och kostnadsräkning delas med kostnadsvakten i drift.
+import { PRISER, KR_PER_USD, kostnadUsd } from '@/lib/thorkel/kostnadsvakt'
+export { PRISER, KR_PER_USD, kostnadUsd }
 
 export type BatteriPlats = { id: string; name: string | null; latitude: number | null; longitude: number | null; archipelago_region: string | null }
 

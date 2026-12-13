@@ -6,6 +6,8 @@ import { cookies } from 'next/headers'
 import { logger } from '@/lib/logger'
 import { svaraThorkel, ThorkelApiFel, type PlanData, type TransitData, type ThorkelMeddelande } from '@/lib/thorkel/motor'
 import type { Platskort } from '@/lib/thorkel/platskort'
+import { getAdminClient } from '@/lib/supabase-admin'
+import { raknaKostnad, varnaKreditSlut, arKreditFel } from '@/lib/thorkel/kostnadsvakt'
 
 /**
  * Thorkels API. Systemprompten, verktygen och samtalet med Anthropic ligger i
@@ -131,6 +133,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const svar = await svaraThorkel({ messages: cleanMessages, supabase, apiKey, tripCtx })
+    await raknaKostnad(getAdminClient(), svar.modell, svar.anvandning, logger)
     if (svar.struket.length > 0) {
       logger.warn('guide', 'öppettider strukna ur svaret', { antal: svar.struket.length })
     }
@@ -138,6 +141,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     if (error instanceof ThorkelApiFel) {
       logger.error('guide', 'Anthropic API error', { status: error.status, steg: error.steg, body: error.body.substring(0, 200) })
+      if (arKreditFel(error.body)) await varnaKreditSlut(getAdminClient(), logger)
       return NextResponse.json({ error: 'Anthropic API fel' }, { status: 500 })
     }
     logger.error('guide', 'unhandled exception', { error: String(error) })
