@@ -1,4 +1,6 @@
 export const dynamic = 'force-dynamic'
+// Sonnet med verktyg och cacheskrivning kan ta 30 s; ordströmmen lägger till några sekunder.
+export const maxDuration = 120
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
@@ -8,6 +10,7 @@ import { svaraThorkel, ThorkelApiFel, type PlanData, type TransitData, type Thor
 import type { Platskort } from '@/lib/thorkel/platskort'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { raknaKostnad, varnaKreditSlut, arKreditFel } from '@/lib/thorkel/kostnadsvakt'
+import { strommaSvar } from '@/lib/thorkel/strom'
 
 /**
  * Thorkels API. Systemprompten, verktygen och samtalet med Anthropic ligger i
@@ -15,57 +18,6 @@ import { raknaKostnad, varnaKreditSlut, arKreditFel } from '@/lib/thorkel/kostna
  * Här: inloggning, hastighetsgräns, användarens turer och strömningen till klienten.
  */
 export type { PlanData, TransitData, Platskort }
-
-/**
- * Splittar text till "ord-tokens" — varje token är ett ord plus all efterföljande
- * whitespace fram till nästa ord. Detta bevarar exakt formatering (mellanslag,
- * radbryt, etc) när tokens skarvas ihop på klienten.
- *
- * Exempel: "Hej Tom!\n\nNu kör vi." →
- *   ["Hej ", "Tom!\n\n", "Nu ", "kör ", "vi."]
- */
-function tokenizeForStreaming(text: string): string[] {
-  const tokens: string[] = []
-  // Match: optional non-whitespace + trailing whitespace (eller bara whitespace om det är ledande)
-  const re = /\S+\s*|\s+/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(text)) !== null) tokens.push(m[0])
-  return tokens
-}
-
-function makeStream(text: string, followUps: string[], planData: PlanData | null, transitData: TransitData | null = null, platskort: Platskort[] = []): Response {
-  const encoder = new TextEncoder()
-  const stream = new ReadableStream({
-    async start(controller) {
-      // Thorkel "tänker" innan första ordet — 380 ms startpaus (han röker på pipan).
-      await new Promise(r => setTimeout(r, 380))
-
-      // Ord-för-ord-stream: ger känslan av att Thorkel pratar, inte slänger ut text.
-      // 50 ms mellan ord ger en lugn berättartakt — som en gammal skeppare som
-      // tar god tid på sig. Längre pauser efter mening-slut och komma för
-      // naturlig andning.
-      const tokens = tokenizeForStreaming(text)
-      for (const token of tokens) {
-        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ t: token })}\n\n`))
-        // Pauser baserat på interpunktion — han hämtar andan.
-        const isSentenceEnd = /[.!?][\s]*$/.test(token)        // 160 ms — andning
-        const isClausePause  = /[,;:][\s]*$/.test(token)       // 80 ms — komma-paus
-        const delay = isSentenceEnd ? 160 : isClausePause ? 80 : 50
-        await new Promise(r => setTimeout(r, delay))
-      }
-      controller.enqueue(encoder.encode(`data: ${JSON.stringify({ done: true, followUps, planData, transitData, platskort })}\n\n`))
-      controller.close()
-    },
-  })
-  return new Response(stream, {
-    headers: {
-      'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache',
-      'X-Accel-Buffering': 'no',
-    },
-  })
-}
-
 
 export async function POST(req: NextRequest) {
   const cookieStore = await cookies()
@@ -131,20 +83,24 @@ export async function POST(req: NextRequest) {
       '\nOm relevant: referera till deras tidigare turer när du ger råd.'
   }
 
-  try {
-    const svar = await svaraThorkel({ messages: cleanMessages, supabase, apiKey, tripCtx })
-    await raknaKostnad(getAdminClient(), svar.modell, svar.anvandning, logger)
-    if (svar.struket.length > 0) {
-      logger.warn('guide', 'öppettider strukna ur svaret', { antal: svar.struket.length })
+  const start = Date.now()
+  return strommaSvar(async () => {
+    try {
+      const svar = await svaraThorkel({ messages: cleanMessages, supabase, apiKey, tripCtx })
+      logger.info('guide', 'svar klart', { ms: Date.now() - start, modell: svar.modell, platskort: svar.platskort.length })
+      await raknaKostnad(getAdminClient(), svar.modell, svar.anvandning, logger)
+      if (svar.struket.length > 0) {
+        logger.warn('guide', 'öppettider strukna ur svaret', { antal: svar.struket.length })
+      }
+      return svar
+    } catch (error) {
+      if (error instanceof ThorkelApiFel) {
+        logger.error('guide', 'Anthropic API error', { status: error.status, steg: error.steg, body: error.body.substring(0, 200), ms: Date.now() - start })
+        if (arKreditFel(error.body)) await varnaKreditSlut(getAdminClient(), logger)
+        throw new Error('anthropic')
+      }
+      logger.error('guide', 'unhandled exception', { error: String(error), ms: Date.now() - start })
+      throw new Error('okänt')
     }
-    return makeStream(svar.text, svar.followUps, svar.planData, svar.transitData, svar.platskort)
-  } catch (error) {
-    if (error instanceof ThorkelApiFel) {
-      logger.error('guide', 'Anthropic API error', { status: error.status, steg: error.steg, body: error.body.substring(0, 200) })
-      if (arKreditFel(error.body)) await varnaKreditSlut(getAdminClient(), logger)
-      return NextResponse.json({ error: 'Anthropic API fel' }, { status: 500 })
-    }
-    logger.error('guide', 'unhandled exception', { error: String(error) })
-    return NextResponse.json({ error: 'Nätverksfel: kunde inte nå Anthropic API' }, { status: 500 })
-  }
+  })
 }
