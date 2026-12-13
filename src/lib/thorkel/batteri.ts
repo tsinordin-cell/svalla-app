@@ -123,3 +123,15 @@ export async function korFraga(f: Fraga, opts: {
 }
 
 export type BatteriResultat = Awaited<ReturnType<typeof korFraga>>
+
+/**
+ * Testbatteriets nyckel (2026-12-13). Batteriet tömde sajtens krediter hos Anthropic den 13 december,
+ * så det får bara köra på en egen nyckel med egen budget: THORKEL_TEST_API_KEY. Den lånar aldrig
+ * sajtens ANTHROPIC_API_KEY, och vägrar om båda är samma nyckel.
+ */
+export function testnyckel(env: Record<string, string | undefined>): { nyckel: string } | { fel: string } {
+  const nyckel = env.THORKEL_TEST_API_KEY?.trim()
+  if (!nyckel) return { fel: 'THORKEL_TEST_API_KEY saknas i förhandsvisningen. Testbatteriet kör bara på en egen testnyckel, aldrig på sajtens.' }
+  if (nyckel === env.ANTHROPIC_API_KEY?.trim()) return { fel: 'THORKEL_TEST_API_KEY är samma nyckel som sajtens. Skapa en egen testnyckel med egen budget.' }
+  return { nyckel }
+}
