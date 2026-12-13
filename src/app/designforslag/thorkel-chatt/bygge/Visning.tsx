@@ -9,8 +9,10 @@ export default function Visning({ v, mork, marstrand, bjorko }: { v: string; mor
     if (!mork) return
     const html = document.documentElement
     const fore = html.getAttribute('data-theme')
+    // Sajtens temaväljare sätter sitt eget tema efter den här effekten, så sätt mörkt igen strax efter.
     html.setAttribute('data-theme', 'dark')
-    return () => { if (fore) html.setAttribute('data-theme', fore); else html.removeAttribute('data-theme') }
+    const t = setTimeout(() => html.setAttribute('data-theme', 'dark'), 300)
+    return () => { clearTimeout(t); if (fore) html.setAttribute('data-theme', fore); else html.removeAttribute('data-theme') }
   }, [mork])
   const chatt: Message[] = [
     { role: 'user', content: 'Var kan man ta en varm fika vintertid?' },
