@@ -9,6 +9,7 @@ import { haversineKm, crossTrack } from '@/lib/planner'
 import { buildRouteForecast, classifyBand } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
 import RuttHandlingar from './RuttHandlingar'
+import { naraLeden } from '@/lib/stoppNara'
 import VindRad, { type VindData } from './VindRad'
 import type { LangsPost } from './LangsVagen'
 import { OBILDER } from '@/app/o/obilder.generated'
@@ -154,7 +155,9 @@ export default async function PlaneraIdPage({ params }: Props) {
  if (egenTur?.id) doneTripId = egenTur.id
  }
 
- const stops: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
+ // Bara stopp inom 2 km från leden, även på rutter som sparades med den gamla
+ // korridoren på upp till 8 km (2026-12-13).
+ const sparadeStopp: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
  const interests: string[] = Array.isArray(route.interests) ? route.interests : []
 
  // Haversine-distans (rät linje) — visas direkt i headern.
@@ -162,7 +165,7 @@ export default async function PlaneraIdPage({ params }: Props) {
  const haversineDistKm = Math.round(haversineKm(route.start_lat, route.start_lng, route.end_lat, route.end_lng))
 
  // Hämta stops + väderprognos parallellt för kortast möjlig väntetid
- const fetchStops = stops.length === 0
+ const fetchStops = (sparadeStopp.length === 0
    ? fetch(`${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://svalla.se'}/api/planera`, {
        method: 'POST',
        headers: { 'content-type': 'application/json' },
@@ -172,7 +175,8 @@ export default async function PlaneraIdPage({ params }: Props) {
        .then(r => r.ok ? r.json() as Promise<{ stops?: ScoredStop[] }> : Promise.resolve({ stops: [] }))
        .then(j => j.stops ?? [])
        .catch((): ScoredStop[] => [])
-   : Promise.resolve(stops)
+   : Promise.resolve(sparadeStopp)
+ ).then(naraLeden)
 
  const fetchForecast = buildRouteForecast(
    route.start_name, route.start_lat, route.start_lng,
