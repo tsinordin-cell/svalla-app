@@ -85,6 +85,11 @@ function stoppNal(stop: Stop, lage: NalLage) {
   }
 }
 
+/** Safaris gesture-händelser: stoppar att hela sidan zoomas när man nyper på kartan. */
+function stoppaSidzoom(e: Event) {
+  e.preventDefault()
+}
+
 export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, valda = [] }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
@@ -127,6 +132,18 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         dragging: true,
       })
       mapRef.current = map
+
+      // iPhone (Max video 2026-12-13): två fingrar på kartan zoomade HELA
+      // sidan i Safari samtidigt som kartan. Sidan blev 2–3 gånger förstorad,
+      // arket och menyn försvann ur bild och kartan verkade hoppa. Safari
+      // bryr sig inte om touch-action för nypzoom, så sidans zoom stoppas med
+      // Safaris egna gesture-händelser, men bara när nypet sker på kartan.
+      // Kartans egen zoom går via pekarhändelser och påverkas inte. Nypzoom
+      // på resten av sidan fungerar som förut (WCAG 1.4.4).
+      const behall = containerRef.current!
+      for (const typ of ['gesturestart', 'gesturechange', 'gestureend']) {
+        behall.addEventListener(typ, stoppaSidzoom, { passive: false })
+      }
 
       laggTillBaskarta(L, map)
 
@@ -201,7 +218,11 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
 
     init().catch(console.error)
 
+    const behall = containerRef.current
     return () => {
+      for (const typ of ['gesturestart', 'gesturechange', 'gestureend']) {
+        behall.removeEventListener(typ, stoppaSidzoom)
+      }
       if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; initializedRef.current = false }
       setMapReady(false)
     }
