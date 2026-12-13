@@ -13,6 +13,7 @@ export { FRAGOR }
 
 // Priser och kostnadsräkning delas med kostnadsvakten i drift.
 import { PRISER, KR_PER_USD, kostnadUsd } from '@/lib/thorkel/kostnadsvakt'
+import { oppetManader, resmanad, manadsnamn } from '@/lib/thorkel/fakta'
 export { PRISER, KR_PER_USD, kostnadUsd }
 
 export type BatteriPlats = { id: string; name: string | null; latitude: number | null; longitude: number | null; archipelago_region: string | null }
@@ -33,7 +34,7 @@ function sammaNamn(etikett: string, namn: string): boolean {
 /** Fraser som aldrig ska stå i ett svar till en gäst. */
 export const ALLTID_FORBJUDET = ['i datan', 'i min lista', 'enligt min data', 'länka till', 'platslistan']
 
-export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, BatteriPlats>, oSlugs: Set<string>) {
+export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, BatteriPlats>, oSlugs: Set<string>, nu: Date = new Date()) {
   const fel: string[] = []
   const varningar: string[] = []
   const t = svar.text
@@ -70,6 +71,15 @@ export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, Ba
   }
   for (const m of t.matchAll(/\b(\d{1,3})\s*(?:min|minuter)\b/gi)) {
     if (!verktygsdata.includes(m[1]!)) varningar.push(`${m[0]} står inte i verktygsdatan`)
+  }
+  // Kort vars tider bara nämner andra månader än resan. En varning, inte ett fel: öns data kan säga
+  // att platsen har öppet året runt medan kortets tider är ofullständiga (2026-12-13: Seglarhotellet
+  // har "Jun–aug: 12–24" på kortet men är enligt sandhamn.com öppet året runt). Varningen visar då
+  // att platsens tider i databasen behöver rättas.
+  const manad = resmanad(f.fraga, nu)
+  for (const k of svar.platskort) {
+    const manader = oppetManader(k.oppettider)
+    if (manader && !manader.has(manad)) varningar.push(`kortet för ${k.namn} har bara tider för "${k.oppettider}", resan gäller ${manadsnamn(manad)}`)
   }
   if (svar.struket.length) varningar.push(`kontrollen strök ${svar.struket.length} mening(ar) med öppettider`)
   return { godkand: fel.length === 0, fel, varningar }
