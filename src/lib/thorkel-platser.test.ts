@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { byggPlatslista, rensaLankar, platsUrl, platsRegion, type PlatsRad } from './thorkel-platser'
+import { byggPlatslista, rensaLankar, platsUrl, platsRegion, sammaPlatsnamn, type PlatsRad } from './thorkel-platser'
 
 const GRINDA_ID = '11111111-2222-3333-4444-555555555555'
 const FINNHAMN_ID = '66666666-7777-8888-9999-000000000000'
@@ -100,5 +100,37 @@ describe('rensaLankar', () => {
     const t = '[Grinda](/o/grinda) [Krogar](https://svalla.se/o/grinda/restauranger) [Planera](/planera) [Karta](https://svalla.se/karta?o=grinda)'
     expect(rensaLankar(t, tillatet)).toBe(t)
     expect(rensaLankar('[Okänd ö](/o/okand)', tillatet)).toBe('Okänd ö')
+  })
+})
+
+describe('rensaLankar rättar ett felskrivet plats-id (batteriet 2026-12-13)', () => {
+  const MUSEET = '5a5f3bb0-0fa1-4e70-8125-e7655247ca00'
+  const KROGEN = '5a4a58b7-fcaf-47bc-981c-7f1be7a872cf'
+  const HALLEN = 'f5dbe21b-add6-46c4-bb37-7973ab1157b8'
+  const tillatet = {
+    platsIdn: new Set([MUSEET, KROGEN, HALLEN]),
+    bokningslankar: new Set<string>(),
+    oSlugs: new Set<string>(),
+    platsNamn: new Map([[MUSEET, 'Roland Svensson Museet'], [KROGEN, 'Grebbestadsgrannen Bistro & Bar'], [HALLEN, 'Möjahallen']]),
+  }
+
+  it('pekar om länken till platsen som bär etikettens namn', () => {
+    expect(rensaLankar(`[Roland Svensson Museet](${platsUrl(KROGEN)})`, tillatet))
+      .toBe(`[Roland Svensson Museet](${platsUrl(MUSEET)})`)
+  })
+
+  it('rör inte en länk vars etikett stämmer med platsen', () => {
+    const t = `[bastun i Möjahallen](${platsUrl(HALLEN)})`
+    expect(rensaLankar(t, tillatet)).toBe(t)
+  })
+
+  it('lämnar en allmän etikett som inte är något platsnamn', () => {
+    const t = `[platssidan](${platsUrl(KROGEN)})`
+    expect(rensaLankar(t, tillatet)).toBe(t)
+  })
+
+  it('sammaPlatsnamn tål diakriter och delnamn', () => {
+    expect(sammaPlatsnamn('Möjahallen', 'Möjahallen bastu')).toBe(true)
+    expect(sammaPlatsnamn('Roland Svensson Museet', 'Grebbestadsgrannen Bistro & Bar')).toBe(false)
   })
 })

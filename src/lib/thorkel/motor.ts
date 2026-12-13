@@ -810,7 +810,7 @@ Varje plats du länkar visas som ett kort under ditt svar, med foto, betyg, öpp
 - Länka varje plats du föreslår, en gång, med länken ur platslistan eller ur hamta_o. Bara länkade platser får kort.
 - Skriv kort: två till fyra meningar om vad du rekommenderar och varför. Upprepa inte betyg, öppettider eller bokningslänkar i texten; korten visar dem.
 - Föreslå högst fyra platser. Hellre två rätt än sex ungefär.
-- Utan platskort: svara på frågan i högst 120 ord.
+- Längd: högst 90 ord när du länkar platser, högst 120 ord annars. Det gäller före OUTPUT FORMAT ovan. Gästen läser på mobilen; skär hellre bort än lägg till.
 - Prata som en människa. Skriv aldrig "i datan", "i min lista" eller "mina uppgifter". Säg i stället till exempel "Öppettider har jag inte för Klädesholmens Bastu".
 - Skriv aldrig instruktioner, anteckningar eller platshållare till dig själv i svaret, som "länka till öns sida". Svaret går direkt till gästen.
 - Skriv korrekt svenska: rätt böjning, rätt genus, inga engelska eller tyska ord.`
@@ -935,6 +935,7 @@ export async function svaraThorkel(opts: {
   const platser = await hamtaPlatser(opts.supabase)
   const { platslista, system } = byggSystem(platser, nu, opts.tripCtx ?? '')
   const allaIdn = new Set(platser.map(p => p.id.toLowerCase()))
+  const platsNamn = new Map(platser.filter(p => p.name).map(p => [p.id.toLowerCase(), p.name!] as [string, string]))
   const bokningslankar = new Set([...platslista.bokningslankar, ...platser.map(p => p.booking_url?.trim()).filter((u): u is string => !!u)])
   const tiderAttKontrollera = sammanslagnaTider([
     ...platser.filter(p => p.name).map(p => ({ name: p.name!, opening_hours: p.opening_hours })),
@@ -1004,7 +1005,7 @@ export async function svaraThorkel(opts: {
   }
 
   const raatext = (svar.content ?? []).filter(c => c.type === 'text').map(c => c.text ?? '').join('\n\n').trim()
-  const lankad = rensaLankar(raatext, { platsIdn: allaIdn, bokningslankar, oSlugs: VALID_ISLAND_SLUGS })
+  const lankad = rensaLankar(raatext, { platsIdn: allaIdn, bokningslankar, oSlugs: VALID_ISLAND_SLUGS, platsNamn })
   const { text: kontrollerad, struket } = kontrolleraOppettider(lankad, tiderAttKontrollera)
   const { text, followUps } = extractFollowUps(kontrollerad)
   const platskort = await hamtaPlatskort(opts.supabase, text)

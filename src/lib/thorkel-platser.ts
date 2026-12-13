@@ -159,13 +159,45 @@ const O_UNDERSIDOR = '(bad|boende|hamnar|komma-dit|restauranger|aktiviteter|med-
  * Behåller bara länkar som pekar på något som finns: platssidor ur listan, bokningslänkar ur listan,
  * Svallas egna sidor och ösidor vars slug finns. Andra länkar blir vanlig text (etiketten står kvar).
  */
+function utanDiakritNamn(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+/** Om en länketikett och ett platsnamn avser samma ställe ("Möjahallen" och "Möjahallen bastu"). */
+export function sammaPlatsnamn(etikett: string, namn: string): boolean {
+  const a = utanDiakritNamn(etikett), b = utanDiakritNamn(namn)
+  if (!a || !b) return false
+  if (a.includes(b) || b.includes(a)) return true
+  const ordB = new Set(b.split(' ').filter(o => o.length >= 5))
+  return a.split(' ').some(o => ordB.has(o))
+}
+
+/**
+ * Modellen skriver ibland av ett id fel, så att länken "Roland Svensson Museet" går till en krog
+ * i Grebbestad (batteriet 2026-12-13). Stämmer etiketten inte med platsens namn men med exakt en
+ * annan plats, pekas länken om dit. Stämmer den inte med någon plats alls (t.ex. "platssidan")
+ * lämnas länken som den är.
+ */
+function rattatPlatsId(id: string, etikett: string, platsNamn: Map<string, string>): string {
+  const namn = platsNamn.get(id)
+  if (!namn || sammaPlatsnamn(etikett, namn)) return id
+  const e = utanDiakritNamn(etikett)
+  let traffar = [...platsNamn].filter(([, n]) => utanDiakritNamn(n) === e)
+  if (traffar.length === 0) traffar = [...platsNamn].filter(([, n]) => sammaPlatsnamn(etikett, n))
+  return traffar.length === 1 ? traffar[0]![0] : id
+}
+
 export function rensaLankar(
   text: string,
-  tillatet: { platsIdn: Set<string>; bokningslankar: Set<string>; oSlugs: Set<string> },
+  tillatet: { platsIdn: Set<string>; bokningslankar: Set<string>; oSlugs: Set<string>; platsNamn?: Map<string, string> },
 ): string {
   return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (hel, etikett: string, url: string) => {
     const plats = /^(?:https?:\/\/svalla\.se)?\/(?:platser|upptack)\/([0-9a-f-]+)\/?$/i.exec(url)
-    if (plats && tillatet.platsIdn.has(plats[1]!.toLowerCase())) return hel
+    if (plats && tillatet.platsIdn.has(plats[1]!.toLowerCase())) {
+      const id = plats[1]!.toLowerCase()
+      const ratt = tillatet.platsNamn ? rattatPlatsId(id, etikett, tillatet.platsNamn) : id
+      return ratt === id ? hel : `[${etikett}](${platsUrl(ratt)})`
+    }
     if (tillatet.bokningslankar.has(url)) return hel
     if (new RegExp(`^https?://svalla\\.se/${EGNA_SIDOR}(/|$|\\?)`, 'i').test(url)) return hel
     if (new RegExp(`^/${EGNA_SIDOR}(/|$|\\?)`, 'i').test(url)) return hel

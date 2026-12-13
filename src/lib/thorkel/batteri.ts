@@ -55,8 +55,8 @@ export function kontrollera(f: Fraga, svar: ThorkelSvar, platser: Map<string, Ba
   // Gäller alla svar: Thorkel ska låta som en människa och aldrig visa anteckningar till sig själv (2026-12-13).
   for (const ord of ALLTID_FORBJUDET) if (lag.includes(ord)) fel.push(`förbjudet i alla svar: "${ord}"`)
   const antalOrd = svar.text.split(/\s+/).filter(Boolean).length
-  if (svar.platskort.length === 0 && antalOrd > 150) varningar.push(`långt svar utan platskort: ${antalOrd} ord`)
-  if (svar.platskort.length > 0 && antalOrd > 120) varningar.push(`långt svar med platskort: ${antalOrd} ord`)
+  if (svar.platskort.length === 0 && antalOrd > 140) varningar.push(`långt svar utan platskort: ${antalOrd} ord`)
+  if (svar.platskort.length > 0 && antalOrd > 110) varningar.push(`långt svar med platskort: ${antalOrd} ord`)
   if (f.forvantat && !f.forvantat.some(o => lag.includes(o.toLowerCase()))) fel.push(`saknar någon av: ${f.forvantat.join(', ')}`)
 
   for (const m of t.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
