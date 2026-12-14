@@ -12,7 +12,7 @@ import { FLODE_TONING } from '@/lib/flodeToning'
  * Förhandsvisning (2026-12-14, Tom: "Vilka grafiska förbättringar kan vi göra i detta område?"):
  * toppen av Flödet med de riktiga komponenterna. Flödet kräver inloggning, så toppen visas här
  * med en påhittad hälsning och utan inlägg. Vädret hämtas för Värmdö som i Toms bild.
- * Finns bara i förhandsversioner, aldrig på svalla.se.
+ * Finns bara i förhandsversioner, aldrig på svalla.se. Före = Toms egen skärmbild från svalla.se.
  */
 export const metadata: Metadata = {
   title: 'Förhandsvisning: toppen av Flödet',
