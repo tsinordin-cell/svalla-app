@@ -6493,9 +6493,23 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://kund.printhuset-sthlm.se/sl/h688.pdf",
-      "org": "SL buss 688",
-      "vad": "Vaxholm–Rindö, Giltig 17 augusti–12 december 2026, Västerhamnsplan, Rindö smedja, Oskar-Fredriksborg . Räknat: Rindö smedja → Oskar-Fredriksborg 10–12 min, 29 turer må–fr och 23 lör–sön; några turer startar vid Västerhamnsplan i Vaxholm.",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "Vaxholm–Rindö, Västerhamnsplan, Rindö smedja, Oskar-Fredriksborg",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v686_688.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "686 SL Boka Resa Rindö, 688 Vaxholm–Rindö, Giltig 13 december 2026–20 juni 2027, Västerhamnsplan, Rindö smedja, Oskar-Fredriksborg, Resan måste bokas - boka i appen SL Boka Resa eller ring, Lördag, söndag och helgdag SL Boka Resa; MÄTT: måndag–fredag 12 turer Rindö smedja → Oskar-Fredriksborg på 10–14 min, två av dem från Västerhamnsplan; lördag, söndag och helgdag bara SL Boka Resa",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://sl.linjetidtabeller.se/",
+      "org": "sl.linjetidtabeller.se",
+      "vad": "område Norrtälje: \"688\", \"Vaxholm - Rindö\", \"686\", \"SL Boka Resa Rindö\", \"Gäller:2026-12-13till2027-06-20\"",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
