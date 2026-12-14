@@ -15279,28 +15279,28 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://www.vastsverige.com/en/orust/things-to-do/boating/car-less-islands/",
-      "org": "vastsverige.com",
-      "vad": "bekräftar att Gullholmen är bilfri och har butik, kyrka, bibliotek och biograf",
-      "last": "2026-09-16",
+      "org": "Västsverige",
+      "vad": "You can bring a bicycle . Restiden fem minuter: Västtrafiks tidtabell och  (5 minuter till Härmanö/Gullholmen).",
+      "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://www.vastsverige.com/sodrabohuslan/produkter/gullholmen-och-harmano/?site=5",
-      "org": "vastsverige.com",
+      "org": "Västsverige",
       "vad": "Gullholmen är ett av Bohusläns äldsta fiskelägen, Mycket av öns gamla karaktär finns bevarad än idag med sjöbodar, bryggor och en välbesökt gästhamn.",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://www.vastsverige.com/en/orust/trails/harmano-hiking-trails/",
-      "org": "vastsverige.com",
+      "org": "Västsverige",
       "vad": "bekräftar leder från färjeläget hela vägen till Härmanö huvud, ca 8 km uppdelat i etapper",
       "last": "2026-09-16",
       "myndighet": false
     },
     {
       "url": "https://www.vastsverige.com/orust/produkter/farja-tuvesvik-gullholmen-karingon/",
-      "org": "vastsverige.com",
+      "org": "Västsverige",
       "vad": "Gullholmen – Käringön — parkering vid Tuvesvik betalas med kort eller SMS, kontanter tas inte emot",
       "last": "2026-09-16",
       "myndighet": false
