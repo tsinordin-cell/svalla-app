@@ -6,13 +6,16 @@
  * B Förhandsbild: havsbalk med profilen, temat väljs på små bilder av appen.
  * C Ren: inga kort, raka rader med värde och pil; valen öppnas i ett ark.
  * Bara bilder att välja mellan. Namn och e-post är exempel, inte riktiga uppgifter.
- * ?r=A&t=ljus|mork visar en skärm (C har också &ark=1).
+ * ?r=A&t=ljus|mork visar en skärm (&data=1 visar Konto och data, C har också &ark=1).
  */
 import type { CSSProperties, ReactNode } from 'react'
 
 const SYS = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif"
 const DISPLAY = 'var(--font-display), Georgia, serif'
 const NAMN = 'Anna Seglare'
+// Radera konto ligger ett steg ner (Tom 2026-12-14: inte så tillgängligt). Apples regel 5.1.1(v)
+// kräver att kontoradering går att hitta i appen, så den göms inte helt.
+const DATA_TEXT = 'Nästa steg visar vad som raderas, och du skriver RADERA för att bekräfta.'
 const EPOST = 'anna@exempel.se'
 
 type P = { bg: string; kort: string; txt: string; txt2: string; txt3: string; linje: string; sea: string; fara: string; spar: string; mork: boolean }
@@ -30,6 +33,7 @@ const IK = {
   ladda: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   ut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   soptunna: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+  data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
   penna: '<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/>',
 }
 function Ikon({ d, size = 20, color = 'currentColor', w = 2 }: { d: string; size?: number; color?: string; w?: number }) {
@@ -63,7 +67,7 @@ function Avatar({ size, p }: { size: number; p: P }) {
 }
 
 // ═════════════ A · LISTA (Apples inställningar) ═════════════
-function A({ p }: { p: P }) {
+function A({ p, data }: { p: P; data?: boolean }) {
   const Grupp = ({ rubrik, children }: { rubrik?: string; children: ReactNode }) => (
     <div style={{ marginBottom: 22 }}>
       {rubrik && <div style={{ fontSize: 13, color: p.txt2, padding: '0 16px 7px', fontWeight: 500 }}>{rubrik}</div>}
@@ -89,13 +93,32 @@ function A({ p }: { p: P }) {
       ))}
     </div>
   )
+  const topp = (bak: string, titel: string) => (
+    <div style={{ height: 44, display: 'flex', alignItems: 'center', position: 'relative', padding: '0 8px' }}>
+      <span style={{ display: 'flex', alignItems: 'center', color: p.sea, fontSize: 17 }}><Ikon d={IK.bak} size={26} w={2.3} />{bak}</span>
+      <span style={{ position: 'absolute', left: 0, right: 0, textAlign: 'center', fontSize: 17, fontWeight: 650, color: p.txt, pointerEvents: 'none' }}>{titel}</span>
+    </div>
+  )
+  if (data) return (
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: p.bg, fontFamily: SYS }}>
+      <Statusrad ljus={p.mork} />
+      {topp('Inställningar', 'Konto och data')}
+      <div style={{ flex: 1, overflow: 'hidden', padding: '22px 16px 0' }}>
+        <Grupp rubrik="Dina uppgifter">
+          <Rad ik={IK.ladda} f="#1e5c82" t="Ladda ner mina uppgifter" sista />
+        </Grupp>
+        <Grupp>
+          <div style={{ minHeight: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16.5, color: p.fara, fontWeight: 500 }}>Radera mitt konto</div>
+        </Grupp>
+        <p style={{ margin: '-12px 16px 0', fontSize: 13, lineHeight: 1.45, color: p.txt2 }}>{DATA_TEXT}</p>
+      </div>
+      <Meny p={p} />
+    </div>
+  )
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: p.bg, fontFamily: SYS }}>
       <Statusrad ljus={p.mork} />
-      <div style={{ height: 44, display: 'flex', alignItems: 'center', position: 'relative', padding: '0 8px' }}>
-        <span style={{ display: 'flex', alignItems: 'center', color: p.sea, fontSize: 17 }}><Ikon d={IK.bak} size={26} w={2.3} />Profil</span>
-        <span style={{ position: 'absolute', left: 0, right: 0, textAlign: 'center', fontSize: 17, fontWeight: 650, color: p.txt, pointerEvents: 'none' }}>Inställningar</span>
-      </div>
+      {topp('Profil', 'Inställningar')}
       <div style={{ flex: 1, overflow: 'hidden', padding: '14px 16px 0' }}>
         <Grupp>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 14px' }}>
@@ -114,11 +137,8 @@ function A({ p }: { p: P }) {
           <div style={{ padding: 12 }}><Segment aktiv={0} val={[{ t: '🇸🇪  Svenska' }, { t: '🇬🇧  English' }]} /></div>
         </Grupp>
         <Grupp rubrik="Konto">
-          <Rad ik={IK.ladda} f="#1e5c82" t="Ladda ner mina uppgifter" />
+          <Rad ik={IK.data} f="#64748b" t="Konto och data" />
           <Rad ik={IK.ut} f="#64748b" t="Logga ut" sista pil={false} />
-        </Grupp>
-        <Grupp>
-          <div style={{ minHeight: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16.5, color: p.fara, fontWeight: 500 }}>Radera mitt konto</div>
         </Grupp>
       </div>
       <Meny p={p} />
@@ -145,7 +165,7 @@ function MiniSkarm({ typ }: { typ: 'ljus' | 'mork' | 'auto' }) {
     </svg>
   )
 }
-function B({ p }: { p: P }) {
+function B({ p, data }: { p: P; data?: boolean }) {
   const Rubrik = ({ t }: { t: string }) => <div style={{ fontSize: 13, fontWeight: 650, color: p.txt2, margin: '0 4px 9px' }}>{t}</div>
   const Rad = ({ ik, t, sista, farg, under }: { ik: string; t: string; sista?: boolean; farg?: string; under?: string }) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 13, padding: '0 14px', minHeight: 54, borderBottom: sista ? 'none' : `1px solid ${p.linje}` }}>
@@ -155,6 +175,27 @@ function B({ p }: { p: P }) {
         {under && <div style={{ fontSize: 12.5, color: p.txt3, marginTop: 1 }}>{under}</div>}
       </div>
       <Ikon d={IK.hoger} size={17} color={p.txt3} />
+    </div>
+  )
+  if (data) return (
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: p.bg, fontFamily: SYS }}>
+      <div style={{ background: HAV, color: '#fff', paddingBottom: 40, position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
+        <Statusrad ljus />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 12px 0' }}>
+          <span style={{ width: 38, height: 38, borderRadius: '50%', background: 'rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Ikon d={IK.bak} size={22} color="#fff" w={2.4} /></span>
+          <span style={{ fontFamily: DISPLAY, fontSize: 21, fontWeight: 700 }}>Konto och data</span>
+        </div>
+      </div>
+      <div style={{ flex: 1, marginTop: -24, position: 'relative', background: p.bg, borderRadius: '24px 24px 0 0', padding: '22px 16px 0', overflow: 'hidden' }}>
+        <div style={{ background: p.kort, borderRadius: 16, overflow: 'hidden', marginBottom: 12 }}>
+          <Rad ik={IK.ladda} t="Ladda ner mina uppgifter" under="Allt Svalla har om dig, som en fil" sista />
+        </div>
+        <div style={{ background: p.kort, borderRadius: 16, overflow: 'hidden' }}>
+          <Rad ik={IK.soptunna} t="Radera mitt konto" farg={p.fara} sista />
+        </div>
+        <p style={{ margin: '10px 6px 0', fontSize: 13, lineHeight: 1.45, color: p.txt2 }}>{DATA_TEXT}</p>
+      </div>
+      <Meny p={p} />
     </div>
   )
   return (
@@ -203,13 +244,9 @@ function B({ p }: { p: P }) {
             </div>
           ))}
         </div>
-        <Rubrik t="Konto" />
-        <div style={{ background: p.kort, borderRadius: 16, overflow: 'hidden', marginBottom: 12 }}>
-          <Rad ik={IK.ladda} t="Ladda ner mina uppgifter" under="Allt Svalla har om dig, som en fil" />
-          <Rad ik={IK.ut} t="Logga ut" sista />
-        </div>
         <div style={{ background: p.kort, borderRadius: 16, overflow: 'hidden' }}>
-          <Rad ik={IK.soptunna} t="Radera mitt konto" farg={p.fara} sista />
+          <Rad ik={IK.ut} t="Logga ut" />
+          <Rad ik={IK.data} t="Konto och data" farg={p.txt2} sista />
         </div>
       </div>
       <Meny p={p} />
@@ -218,7 +255,7 @@ function B({ p }: { p: P }) {
 }
 
 // ═════════════ C · REN (rader utan kort, valen i ett ark) ═════════════
-function C({ p, ark }: { p: P; ark?: boolean }) {
+function C({ p, ark, data }: { p: P; ark?: boolean; data?: boolean }) {
   const Sektion = ({ t }: { t: string }) => <div style={{ fontSize: 13, fontWeight: 650, color: p.txt3, letterSpacing: '0.02em', padding: '22px 20px 6px' }}>{t}</div>
   const Rad = ({ ik, t, varde, farg, pil = true }: { ik: string; t: string; varde?: string; farg?: string; pil?: boolean }) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '0 20px', minHeight: 56, borderBottom: `1px solid ${p.linje}` }}>
@@ -226,6 +263,19 @@ function C({ p, ark }: { p: P; ark?: boolean }) {
       <span style={{ flex: 1, fontSize: 17, color: farg ?? p.txt }}>{t}</span>
       {varde && <span style={{ fontSize: 16, color: p.txt2 }}>{varde}</span>}
       {pil && <Ikon d={IK.hoger} size={18} color={p.txt3} />}
+    </div>
+  )
+  if (data) return (
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: p.kort, fontFamily: SYS }}>
+      <Statusrad ljus={p.mork} />
+      <div style={{ padding: '4px 8px 0' }}><span style={{ display: 'inline-flex', color: p.txt }}><Ikon d={IK.bak} size={28} w={2.2} /></span></div>
+      <div style={{ flex: 1, overflow: 'hidden' }}>
+        <h2 style={{ fontFamily: DISPLAY, fontSize: 34, fontWeight: 700, color: p.txt, margin: '6px 20px 10px', letterSpacing: '-0.01em' }}>Konto och data</h2>
+        <Rad ik={IK.ladda} t="Ladda ner mina uppgifter" />
+        <Rad ik={IK.soptunna} t="Radera mitt konto" farg={p.fara} />
+        <p style={{ margin: '12px 20px 0', fontSize: 13.5, lineHeight: 1.45, color: p.txt2 }}>{DATA_TEXT}</p>
+      </div>
+      <Meny p={p} />
     </div>
   )
   return (
@@ -246,9 +296,8 @@ function C({ p, ark }: { p: P; ark?: boolean }) {
         <Rad ik={IK.auto} t="Utseende" varde="Auto" />
         <Rad ik={IK.sprak} t="Språk" varde="Svenska" />
         <Sektion t="Konto" />
-        <Rad ik={IK.ladda} t="Ladda ner mina uppgifter" />
         <Rad ik={IK.ut} t="Logga ut" pil={false} />
-        <Rad ik={IK.soptunna} t="Radera mitt konto" farg={p.fara} />
+        <Rad ik={IK.data} t="Konto och data" />
       </div>
       <Meny p={p} />
       {ark && <>
@@ -256,7 +305,7 @@ function C({ p, ark }: { p: P; ark?: boolean }) {
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: p.kort, borderRadius: '24px 24px 0 0', padding: '10px 20px 34px', boxShadow: '0 -10px 40px rgba(0,0,0,0.2)' }}>
           <span style={{ display: 'block', width: 38, height: 5, borderRadius: 3, background: p.spar, margin: '0 auto 18px' }} />
           <div style={{ fontSize: 20, fontWeight: 700, color: p.txt, marginBottom: 12 }}>Utseende</div>
-          {[[IK.auto, 'Auto', 'Följer telefonens inställning'], [IK.sol, 'Ljust', ''], [IK.mane, 'Mörkt', '']].map(([d, t, u], i) => (
+          {([[IK.auto, 'Auto', 'Följer telefonens inställning'], [IK.sol, 'Ljust', ''], [IK.mane, 'Mörkt', '']] as const).map(([d, t, u], i) => (
             <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 14, minHeight: 58, borderBottom: i < 2 ? `1px solid ${p.linje}` : 'none' }}>
               <Ikon d={d} size={22} color={p.txt2} w={1.8} />
               <div style={{ flex: 1 }}>
@@ -273,21 +322,21 @@ function C({ p, ark }: { p: P; ark?: boolean }) {
 }
 
 const NAMN_R = { A: 'A · Lista', B: 'B · Förhandsbild', C: 'C · Ren' } as const
-function Skarm({ r, p, ark, style }: { r: 'A' | 'B' | 'C'; p: P; ark?: boolean; style?: CSSProperties }) {
+function Skarm({ r, p, ark, data, style }: { r: 'A' | 'B' | 'C'; p: P; ark?: boolean; data?: boolean; style?: CSSProperties }) {
   return (
     <div style={{ width: 390, height: 844, borderRadius: 46, overflow: 'hidden', flexShrink: 0, boxShadow: '0 0 0 1px rgba(0,0,0,.08), 0 24px 60px rgba(20,30,45,.22)', background: p.bg, ...style }}>
-      {r === 'A' ? <A p={p} /> : r === 'B' ? <B p={p} /> : <C p={p} ark={ark} />}
+      {r === 'A' ? <A p={p} data={data} /> : r === 'B' ? <B p={p} data={data} /> : <C p={p} ark={ark} data={data} />}
     </div>
   )
 }
 const DOLJ = <style>{`button[aria-label="Skicka feedback eller tips till Svalla"]{display:none!important}`}</style>
 
-export default function Riktningar({ r, t, ark }: { r?: string; t?: string; ark?: string }) {
+export default function Riktningar({ r, t, ark, data }: { r?: string; t?: string; ark?: string; data?: string }) {
   const p = t === 'mork' ? MORK : LJUS
   if (r === 'A' || r === 'B' || r === 'C') {
     return (
       <div style={{ minHeight: '100vh', background: '#e7e3dc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 0' }}>
-        <Skarm r={r} p={p} ark={ark === '1'} />{DOLJ}
+        <Skarm r={r} p={p} ark={ark === '1'} data={data === '1'} />{DOLJ}
       </div>
     )
   }
@@ -296,12 +345,12 @@ export default function Riktningar({ r, t, ark }: { r?: string; t?: string; ark?
       {DOLJ}
       <h1 style={{ fontSize: 26, margin: '0 0 6px', color: '#192830' }}>Inställningar: tre riktningar</h1>
       <p style={{ margin: '0 0 36px', color: '#3d5865' }}>Bara förslag. Sidan på svalla.se är orörd. Namn och e-post är exempel.</p>
-      {[LJUS, MORK].map((pp, i) => (
+      {([[LJUS, false, 'Ljust läge'], [MORK, false, 'Mörkt läge'], [LJUS, true, 'Konto och data, ett steg ner']] as const).map(([pp, dd, rubrik], i) => (
         <section key={i} style={{ marginBottom: 56 }}>
-          <h2 style={{ fontSize: 18, color: '#192830', margin: '0 0 18px' }}>{i ? 'Mörkt läge' : 'Ljust läge'}</h2>
+          <h2 style={{ fontSize: 18, color: '#192830', margin: '0 0 18px' }}>{rubrik}</h2>
           <div style={{ display: 'flex', gap: 32, overflowX: 'auto', paddingBottom: 20 }}>
             {(['A', 'B', 'C'] as const).map(k => (
-              <div key={k}><div style={{ fontWeight: 700, marginBottom: 12, color: '#192830' }}>{NAMN_R[k]}</div><Skarm r={k} p={pp} /></div>
+              <div key={k}><div style={{ fontWeight: 700, marginBottom: 12, color: '#192830' }}>{NAMN_R[k]}</div><Skarm r={k} p={pp} data={dd} /></div>
             ))}
           </div>
         </section>

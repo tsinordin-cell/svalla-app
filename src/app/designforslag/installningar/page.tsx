@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ r?: string; t?: string; ark?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ r?: string; t?: string; ark?: string; data?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const sp = await searchParams
-  return <Riktningar r={sp.r} t={sp.t} ark={sp.ark} />
+  return <Riktningar r={sp.r} t={sp.t} ark={sp.ark} data={sp.data} />
 }
