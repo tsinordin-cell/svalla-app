@@ -9,7 +9,7 @@ import { haversineKm, crossTrack } from '@/lib/planner'
 import { buildRouteForecast, classifyBand } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
 import RuttHandlingar from './RuttHandlingar'
-import { naraLeden } from '@/lib/stoppNara'
+import { bortDolda, naraLeden } from '@/lib/stoppNara'
 import VindRad, { type VindData } from './VindRad'
 import type { LangsPost } from './LangsVagen'
 import { OBILDER } from '@/app/o/obilder.generated'
@@ -176,7 +176,12 @@ export default async function PlaneraIdPage({ params }: Props) {
        .then(j => j.stops ?? [])
        .catch((): ScoredStop[] => [])
    : Promise.resolve(sparadeStopp)
- ).then(naraLeden)
+ ).then(naraLeden).then(async stopp => {
+   // Platser som dolts efter att rutten sparades visas inte (2026-12-14).
+   if (stopp.length === 0) return stopp
+   const { data, error } = await supabase.from('restaurants').select('id').in('id', stopp.map(s => s.id))
+   return bortDolda(stopp, error || !data ? null : data.map(r => r.id as string))
+ })
 
  const fetchForecast = buildRouteForecast(
    route.start_name, route.start_lat, route.start_lng,

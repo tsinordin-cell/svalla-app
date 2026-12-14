@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { naraLeden, MAX_STOPP_KM } from './stoppNara'
+import { naraLeden, MAX_STOPP_KM, bortDolda } from './stoppNara'
 
 describe('naraLeden', () => {
   it('släpper bara stopp inom 2 km från leden (Värtahamnen → Ingarö 2026-12-13)', () => {
@@ -15,5 +15,15 @@ describe('naraLeden', () => {
   })
   it('behåller stopp utan avstånd', () => {
     expect(naraLeden([{ name: 'x' }])).toHaveLength(1)
+  })
+})
+
+describe('bortDolda', () => {
+  it('tar bort stopp som dolts sedan rutten sparades', () => {
+    const stopp = [{ id: 'a' }, { id: 'farnabben' }, { id: 'c' }]
+    expect(bortDolda(stopp, ['a', 'c']).map(s => s.id)).toEqual(['a', 'c'])
+  })
+  it('behåller allt när frågan misslyckades', () => {
+    expect(bortDolda([{ id: 'a' }], null)).toHaveLength(1)
   })
 })
