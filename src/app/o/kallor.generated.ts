@@ -1257,6 +1257,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://kund.printhuset-sthlm.se/sl/v437.pdf",
+      "org": "SL",
+      "vad": "Slussen–Lillsved, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v438.pdf",
+      "org": "SL",
+      "vad": "Slussen–Boda, Boda brygga ank, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
       "url": "https://www.stockholmarchipelagotrail.com/section/section-grinda/",
       "org": "stockholmarchipelagotrail.com",
       "vad": "Section Grinda; Moderate; 9.8 km",
@@ -1309,7 +1323,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/wa/w11.pdf",
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; 11A STOCKHOLM – VAXHOLM – BODA – SOLLENKROKA; Södra Grinda; Norra Grinda — Strömkajen–Södra Grinda uppmätt tur för tur: mån 1301 … (2 h 20 min), fre 1421 … (2 h 30 min), lör 1351 … (2 h 30 min), sön 1371 … (2 h 40 min); ingen tur från Strömkajen i 11A angör Norra Grinda",
-      "last": "2026-12-08",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {

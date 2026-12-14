@@ -1339,12 +1339,19 @@ export const ISLANDS: Island[] = [
     // KÄLLA: https://kund.printhuset-sthlm.se/sl/h437.pdf — "437 Slussen–Lillsved" (läst 2026-10-29)
     // KÄLLA: https://kund.printhuset-sthlm.se/sl/h438.pdf — "438 Slussen–Boda" (läst 2026-10-29)
     transport_meta: {
-      from_city_min: 90,
+      // Rättad 2026-12-14 (resvag tm): 90 saknade källa. SL-buss 437 Slussen till Lillsved eller 438 till Boda och linje 11 till Grinda, minst 5 min byte, bästa förbindelse per båttur. MÄTT: 70–133 min, median 80.
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "11A STOCKHOLM – VAXHOLM – BODA – SOLLENKROKA", "Lillsved avg.", "Södra Grinda", "Norra Grinda", "Boda brygga avg." (läst 2026-12-14)
+      // KÄLLA: https://kund.printhuset-sthlm.se/sl/v437.pdf — "Slussen–Lillsved", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-14)
+      // KÄLLA: https://kund.printhuset-sthlm.se/sl/v438.pdf — "Slussen–Boda", "Boda brygga ank", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-14)
+      from_city_min: 80,
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Lillsved avg.", "Södra Grinda", "Norra Grinda"; MÄTT: Lillsved till Grinda 5–15 min, Boda till Grinda 15 min (läst 2026-12-14)
       from_nearest_hub_min: 10,
       nearest_hub: 'Lillsved/Boda (Värmdö)',
       operator: 'Waxholmsbolaget',
       line: '11',
-      frequency: 'Flera turer dagligen sommartid, trafik året om',
+      // Rättad 2026-12-14 (resvag tm): "Flera turer dagligen sommartid" saknade källa och sa inget om att turer från Grinda måste beställas.
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "11B SOLLENKROKA – BODA – VAXHOLM – STOCKHOLM", "Södra Grinda", "Beställ resan i SL-appen, på Waxholmsbolagets webb eller via"; MÄTT: Grinda har turer alla veckodagar, flera turer från Södra Grinda är märkta b (beställ) (läst 2026-12-14)
+      frequency: 'Linje 11 alla dagar året runt; i vintertabellen 13 december 2026 till 11 april 2027 går några turer om dagen och flera turer från Grinda måste beställas i förväg',
       booking_url: 'https://waxholmsbolaget.se',
       car_parking: 'Ingen bilväg till Grinda. Till bryggorna Lillsved och Boda på Värmdö kan du ta bil eller anslutningsbuss från Slussen.',
     },
