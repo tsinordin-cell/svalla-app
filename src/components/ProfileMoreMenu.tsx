@@ -114,11 +114,11 @@ const ARK_CSS = `
   background:linear-gradient(140deg,#1e5c82,#2d7d8a);color:#fff;font-weight:700;font-size:23px;box-shadow:0 4px 14px rgba(0,20,35,.15)}
 .pm-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .pm-namn{margin:0;font-size:20px;font-weight:700;color:var(--pm-txt);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.pm-kort>*{border-top:1px solid var(--pm-linje)}
+.pm-kort>.pm-rad{border-top:1px solid var(--pm-linje)}
 .pm-rad,.pm-avbryt{appearance:none;border:none;margin:0;width:100%;height:56px;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:10px;
   background:none;font:inherit;font-size:16.5px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
 .pm-rad{color:var(--pm-fara);font-weight:550}
-.pm-avbryt{color:var(--pm-txt2);font-weight:650;border-top:1px solid var(--pm-linje)}
+.pm-ark>.pm-avbryt{color:var(--pm-txt2);font-weight:650;border-top:1px solid var(--pm-linje)}
 .pm-rad:active,.pm-avbryt:active{background:var(--pm-tryck)}
 .pm-rad:disabled{opacity:.6;cursor:wait}
 .pm-rad:focus-visible,.pm-avbryt:focus-visible{outline:2px solid #4ab8d4;outline-offset:-3px}
