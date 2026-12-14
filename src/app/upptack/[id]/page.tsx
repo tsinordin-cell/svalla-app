@@ -16,6 +16,7 @@ import PlacePremiumHeader from '@/components/PlacePremiumHeader'
 import PlaceFactsSection from '@/components/PlaceFactsSection'
 import PlaceFAQSection from '@/components/PlaceFAQSection'
 import PlaceHeroGallery from '@/components/PlaceHeroGallery'
+import { FÖRHANDSBILDER } from './forhandsbilder'
 import PlaceMiniMap from '@/components/PlaceMiniMap'
 import PlaceAgarRuta from '@/components/PlaceAgarRuta'
 import { platsKategori } from '@/lib/platskategori'
@@ -312,7 +313,12 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      : Promise.resolve({ data: null }),
  ])
 
- const placePhotoRows = (placePhotoRowsRaw ?? []) as Array<{ url: string; credit: string | null; source: string | null; source_ref: string | null; sort_order: number | null; is_hero: boolean | null }>
+ const placePhotoRowsDb = (placePhotoRowsRaw ?? []) as Array<{ url: string; credit: string | null; source: string | null; source_ref: string | null; sort_order: number | null; is_hero: boolean | null }>
+ // ENDAST FÖRHANDSVISNING, se forhandsbilder.ts. Aldrig i produktion.
+ const förhandsbild = process.env.VERCEL_ENV !== 'production' && placePhotoRowsDb.length === 0 ? FÖRHANDSBILDER[id] : undefined
+ const placePhotoRows = förhandsbild
+   ? [{ url: förhandsbild.url, credit: förhandsbild.credit, source: 'wikimedia', source_ref: förhandsbild.source_ref, sort_order: 0, is_hero: true }]
+   : placePhotoRowsDb
  // Fotograf och licens för bilder som kräver det (Wikimedia Commons, 2026-11-28).
  const fotoKrediter: Record<string, { text: string; href: string | null }> = Object.fromEntries(
    placePhotoRows.filter(p => p.credit && p.source === 'wikimedia').map(p => [p.url, { text: p.credit!, href: p.source_ref }]),
