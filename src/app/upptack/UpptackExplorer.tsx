@@ -274,6 +274,10 @@ export default function UpptackExplorer() {
   const kortradRef = useRef<HTMLDivElement>(null)
   const kortSvepRef = useRef<number | null>(null)
   const oppnaKortRef = useRef<(id: string | null) => void>(() => {})
+  // Markeringen för kortet som visas (2026-12-14, Toms skärminspelning): utzoomat
+  // låg platsen i en grupp och syntes inte. Den här nålen ritas alltid ovanpå,
+  // med en ring runt, oavsett grupper.
+  const valdMarkorRef = useRef<MLMarker | null>(null)
   // Startvyn följer regionen i adressen (?region=gotland). Tidigare startade
   // kartan alltid i Stockholm medan listan filtrerades på regionen, så en delad
   // eller omladdad regionlänk visade "0 platser i denna vy" (kontrollerat live
@@ -793,6 +797,29 @@ export default function UpptackExplorer() {
       visaPaKartan(p, false)
     }, 120)
   }
+  useEffect(() => {
+    const p = aktivKortId ? kortLista.find(q => q.id === aktivKortId) : undefined
+    const map = mapRef.current
+    if (!p || !kartanSitterKvar(map) || !giltigtCentrum(p.longitude, p.latitude)) {
+      valdMarkorRef.current?.remove()
+      valdMarkorRef.current = null
+      return
+    }
+    let avbruten = false
+    void hamtaMaplibre().then((maplibregl) => {
+      if (avbruten || !kartanSitterKvar(map)) return
+      valdMarkorRef.current?.remove()
+      const el = document.createElement('div')
+      el.className = 'svalla-vald'
+      el.setAttribute('aria-hidden', 'true')
+      el.innerHTML = `<span class="svalla-vald-ring"></span>${pinHtml(categorize(p), true)}`
+      valdMarkorRef.current = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 1] })
+        .setLngLat([p.longitude, p.latitude])
+        .addTo(map)
+    })
+    return () => { avbruten = true }
+  }, [aktivKortId, kortLista])
+  useEffect(() => () => { valdMarkorRef.current?.remove() }, [])
   // "Tipsa oss" låg över kortets knapp (förhandsvisning 2026-12-14); den göms medan kortet visas.
   useEffect(() => {
     document.body.classList.toggle('upx-kort-oppet', kortLista.length > 0)
@@ -2059,6 +2086,10 @@ export default function UpptackExplorer() {
           .upx-split.har-kort .upx-locate { display: none !important; }
         }
         body.upx-kort-oppet .fb-flytande { display: none !important; }
+        .svalla-vald { pointer-events: none; z-index: 20; }
+        .svalla-vald-ring { position: absolute; left: 50%; bottom: -10px; width: 34px; height: 14px; margin-left: -17px; border-radius: 50%; background: rgba(30,92,130,0.35); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); animation: svalla-vald-puls 1.6s ease-out infinite; }
+        @keyframes svalla-vald-puls { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .svalla-vald-ring { animation: none; opacity: 0.8; } }
         .upx-kortyta { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 600; }
         .upx-kortrad { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .upx-kortrad::-webkit-scrollbar { display: none; }
