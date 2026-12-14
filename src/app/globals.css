@@ -1022,6 +1022,17 @@ img {
 @media (min-width: 1024px) {
   .app-topbar-vag--dold-desktop { display: none; }
 }
+/* B2 som på bilden (Tom 2026-12-14): överst på sidan sitter raden 7 px lägre och loggan är
+   1,5 gånger större, inne i det högre bandet. Raden är fortfarande 44 + 1 px i sidan, så inget
+   under den flyttar sig när den blir smal. top i stället för transform, eftersom notispanelen
+   är position: fixed och skulle hamna fel inuti ett transformerat element. */
+.app-topbar--stor > div { transition: top 0.22s ease; }
+.app-topbar--stor.app-topbar--overst > div { top: 7px; }
+.app-topbar--stor .app-topbar-logga { transition: transform 0.22s ease; transform-origin: 50% 50%; }
+.app-topbar--stor.app-topbar--overst .app-topbar-logga { transform: scale(1.5); }
+@media (prefers-reduced-motion: reduce) {
+  .app-topbar--stor > div, .app-topbar--stor .app-topbar-logga { transition: none; }
+}
 
 
 /* ── Focus visible (keyboard nav) ── */

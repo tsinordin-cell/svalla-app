@@ -69,6 +69,9 @@ export default function AppTopBar({
       <Icon name="search" size={25} stroke={1.5} />
     </Link>
   )
+  // B2 som på bilden (Tom 2026-12-14: "följ bilden", "viktigast är att det ser proportionerligt ut"):
+  // överst på sidan är loggan stor och raden sitter lägre i ett högre band. Skrollat blir raden den smala.
+  const stor = !titel && !overMorkYta
   const kugghjul = (
     <Link href="/profil/installningar" aria-label="Inställningar" className="press-feedback toppknapp" style={{ ...TOPPKNAPP_STIL, textDecoration: 'none' }}>
       <Icon name="settings" size={24} stroke={1.5} />
@@ -77,7 +80,7 @@ export default function AppTopBar({
   return (
     <>
       <header
-        className={`app-topbar app-topbar--hav mork-yta${doljPaDesktop ? ' app-topbar--dold-desktop' : ''}${overMorkYta ? ' app-topbar--genomskinlig' : ''}`}
+        className={`app-topbar app-topbar--hav mork-yta${doljPaDesktop ? ' app-topbar--dold-desktop' : ''}${overMorkYta ? ' app-topbar--genomskinlig' : ''}${stor ? ' app-topbar--stor app-topbar--overst' : ''}`}
         style={{
           display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 6,
           minHeight: 44,
@@ -123,7 +126,7 @@ export default function AppTopBar({
       {/* Havsbandets fortsättning med vågen. Ligger i sidan, inte i den fasta raden, så den
           skrollar bort med innehållet och raden som kommer tillbaka är smal (B2, Tom 2026-12-14).
           Inte på Profil, där sidans egen mörka yta redan ligger under raden. */}
-      {!overMorkYta && <HavVag doljPaDesktop={doljPaDesktop} />}
+      {!overMorkYta && <HavVag doljPaDesktop={doljPaDesktop} hog={stor} />}
     </>
   )
 }
@@ -139,11 +142,14 @@ function HavLjus() {
   )
 }
 
-/** Bandets nedre del: samma blå toning som raden, och en våg mot sidan under. */
-function HavVag({ doljPaDesktop }: { doljPaDesktop: boolean }) {
+/** Bandets nedre del: samma blå toning som raden, och en våg mot sidan under.
+ *  hog: 14 px högre band under den stora loggan, som på bilden av B2. */
+function HavVag({ doljPaDesktop, hog }: { doljPaDesktop: boolean; hog: boolean }) {
+  const h = hog ? 44 : 30
+  const y = (n: number) => n + (hog ? 14 : 0)
   return (
     <div className={`app-topbar-vag${doljPaDesktop ? ' app-topbar-vag--dold-desktop' : ''}`} aria-hidden="true">
-      <svg viewBox="0 0 390 30" preserveAspectRatio="none" focusable="false" style={{ display: 'block', width: '100%', height: 30 }}>
+      <svg viewBox={`0 0 390 ${h}`} preserveAspectRatio="none" focusable="false" style={{ display: 'block', width: '100%', height: h }}>
         <defs>
           <linearGradient id="app-topbar-hav" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" className="app-topbar-vag-1" />
@@ -151,12 +157,13 @@ function HavVag({ doljPaDesktop }: { doljPaDesktop: boolean }) {
             <stop offset="1" className="app-topbar-vag-3" />
           </linearGradient>
         </defs>
-        {/* Vågen håller sig under y 18, där raden under börjar (marginalen -12 px i globals.css),
-            så att inget av sidans bakgrund syns mellan vågen och flikraden. */}
-        <path d="M0 0 H390 V24 C 340 29, 270 28, 205 25 C 130 21, 60 22, 0 26 Z" fill="url(#app-topbar-hav)" fillOpacity=".45" />
-        <path d="M0 0 H390 V20 C 340 26, 270 26, 195 21 C 120 16, 60 18, 0 23 Z" fill="url(#app-topbar-hav)" />
-        <circle cx="58" cy="7" r=".9" fill="#ffffff" fillOpacity=".35" />
-        <circle cx="244" cy="5" r=".8" fill="#ffffff" fillOpacity=".25" />
+        {/* Vågen håller sig under höjden minus 12 px, där raden under börjar (marginalen -12 px
+            i globals.css), så att inget av sidans bakgrund syns mellan vågen och flikraden. */}
+        <path d={`M0 0 H390 V${y(24)} C 340 ${y(29)}, 270 ${y(28)}, 205 ${y(25)} C 130 ${y(21)}, 60 ${y(22)}, 0 ${y(26)} Z`} fill="url(#app-topbar-hav)" fillOpacity=".45" />
+        <path d={`M0 0 H390 V${y(20)} C 340 ${y(26)}, 270 ${y(26)}, 195 ${y(21)} C 120 ${y(16)}, 60 ${y(18)}, 0 ${y(23)} Z`} fill="url(#app-topbar-hav)" />
+        <circle cx="58" cy={y(7) - (hog ? 4 : 0)} r=".9" fill="#ffffff" fillOpacity=".35" />
+        <circle cx="244" cy={y(5) - (hog ? 2 : 0)} r=".8" fill="#ffffff" fillOpacity=".25" />
+        {hog && <circle cx="338" cy="19" r=".8" fill="#ffffff" fillOpacity=".3" />}
       </svg>
     </div>
   )
