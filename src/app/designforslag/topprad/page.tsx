@@ -9,7 +9,7 @@ import Riktningar from './Riktningar'
  * Finns bara i förhandsversioner, aldrig på svalla.se.
  */
 export const metadata: Metadata = {
-  title: 'Förhandsvisning: toppraden, tre riktningar',
+  title: 'Förhandsvisning: toppraden',
   robots: { index: false, follow: false },
 }
 

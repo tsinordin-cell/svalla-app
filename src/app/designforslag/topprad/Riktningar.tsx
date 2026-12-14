@@ -219,7 +219,8 @@ function Inlagg({ p }: { p: P }) {
 /** Samma form som SvallaLogo (segel + SVALLA), ritad i en annan storlek. */
 function Ordmarke({ color, bredd }: { color: string; bredd: number }) {
   return (
-    <svg viewBox="0 0 90 28" width={bredd} height={bredd * 28 / 90} aria-label="Svalla" style={{ display: 'block' }}>
+    // aria-label skiljer sig från loggans: globals.css låser svg[aria-label="Svalla"] till 90 x 28 px.
+    <svg viewBox="0 0 90 28" width={bredd} height={bredd * 28 / 90} aria-label="Svalla ordmärke" style={{ display: 'block', flexShrink: 0 }}>
       <g transform="translate(0,2)">
         <line x1="9" y1="20" x2="9" y2="3" stroke={color} strokeWidth="1.4" strokeLinecap="round" />
         <path d="M9,4 L18,18 L9,18 Z" fill={color} opacity="0.9" />
@@ -284,7 +285,12 @@ function ToppB2({ p, skroll }: { p: P; skroll: boolean }) {
     )
   }
   return (
-    <div style={{ background: hav }}>
+    <div style={{ background: hav, position: 'relative' }}>
+      {/* svaga ljuspunkter, samma bildspråk som havsbilden på inloggningssidan */}
+      <svg viewBox="0 0 390 130" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+        {[[34, 62, .5], [78, 30, .35], [118, 96, .3], [150, 18, .45], [206, 40, .25], [248, 104, .3], [272, 22, .4], [318, 70, .35], [356, 32, .5], [372, 98, .25], [96, 118, .2], [300, 120, .2]].map(([x, y, o], i) =>
+          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 1.1 : 0.8} fill="#ffffff" fillOpacity={o} />)}
+      </svg>
       <Statusrad p={{ ...p, txt: '#ffffff' }} bakgrund="transparent" />
       <div style={{ paddingBottom: 16 }}><MittRad farg="#ffffff" logga="#ffffff" kant="#1a3a55" skroll={false} /></div>
       <Vag fyll={p.white} />
