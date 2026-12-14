@@ -15103,8 +15103,9 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Ven: båten går hela hösten</h2>
 <!-- KÄLLA: https://ventrafiken.se/tidtabell/ — "Gäller fr.o.m. 2022-01-01 t.o.m. 2026-12-31"; "Överfarten tar cirka 30 minuter"; extraturer bara "Gäller fr.o.m. 2026-06-27 t.o.m. 2026-08-16" (läst 2026-10-18) -->
+<!-- KÄLLA: https://ventrafiken.se/tidtabell/ — "Gäller fr.o.m. 2022-01-01 t.o.m. 2027-12-31"; "Överfarten tar cirka 30 minuter"; extraturer "Gäller fr.o.m. 2027-06-26 t.o.m. 2027-08-15" (läst 2026-12-14) -->
 <!-- KÄLLA: https://www.hven.com/ — julbord "26 november till och med 12 december 2026" (läst 2026-09-30) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till <a href="/o/ven">Ven</a> går Ventrafiken från Landskrona enligt en tidtabell som gäller till 31 december 2026. Överfarten tar cirka 30 minuter. Sommarens extraturer slutade 16 augusti, så det är grundtabellen som gäller nu. Spirit of Hven Backafallsbyn på ön serverade julbord 26 november till 12 december 2026.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till <a href="/o/ven">Ven</a> går Ventrafiken från Landskrona enligt en tidtabell som gäller till 31 december 2027. Överfarten tar cirka 30 minuter. Sommarens extraturer slutade 16 augusti, så det är grundtabellen som gäller nu. Spirit of Hven Backafallsbyn på ön serverade julbord 26 november till 12 december 2026.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Så reser du utan bil</h2>
 <!-- Sammanställning av källorna ovan: Trafikverket (linje 100 och 300), Länsstyrelsen Skåne (buss till Mölle, 5 km till naturum), Sveriges nationalparker (Skåneexpressen 3, Mellby skola), Skånetrafiken (Pågatåg 6 till 12 december 2026), Ventrafiken (tidtabell till 31 december 2026). -->
@@ -15112,7 +15113,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <li><strong>Falsterbo och Måkläppen:</strong> buss 100 eller 300 från Malmö ut på Falsterbonäset.</li>
 <li><strong>Kullaberg:</strong> buss till Mölle, sedan cirka 5 kilometer till fots till naturum. Bussen ända ut till fyren går bara sommartid.</li>
 <li><strong>Stenshuvud:</strong> Pågatåg linje 6 till Simrishamn, Skåneexpressen 3 mot Kristianstad till Mellby skola, sedan ungefär tre kilometer till fots.</li>
-<li><strong>Ven:</strong> Ventrafiken från Landskrona, cirka 30 minuter, tidtabell till 31 december 2026.</li>
+<li><strong>Ven:</strong> Ventrafiken från Landskrona, cirka 30 minuter, tidtabell till 31 december 2027.</li>
 </ul>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Innan du åker</h2>
@@ -21087,12 +21088,13 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Vilka öar i Stockholms skärgård kan man åka till på hösten?</h2>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/sandhamn — "Ut till Sandhamn går det turer året runt."; "Du kan åka till Sandhamn med båt från Stavsnäs och då tar resan drygt en timme. Under sommaren så kan du också åka till Sandhamn från Strömkajen." (läst 2026-09-26) -->
 <!-- KÄLLA: https://battaxi.se/sandhamnslinjen-2/ — "Höst 2 2026 (21/9-20/12)"; "Sandhamnslinjen är en direkt reguljär tur som tar dig mellan Stavsnäs och Sandhamn på endast 30 minuter!" (läst 2026-09-26) -->
+<!-- KÄLLA: https://battaxi.se/sandhamnslinjen-2/ — "Höst 2 2026 (21/9-20/12)"; "Jul 2026 v.52"; "Nyår 2026/2027 v.53"; "Trettonhelgen 2027 v1" (läst 2026-12-14) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/grinda — "Du kan åka till Grinda från Strömkajen, via Vaxholm. Resan från Strömkajen tar ungefär en och en halv timme."; "Grinda har trafik året om" (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året. Till Årsta brygga kommer du med pendeltåg och sedan buss." (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/moja — "Båtar går året runt från Boda brygga på Värmdö till flera bryggor på Möja. Till Boda kan du resa med båt från Strömkajen eller med buss från Slussen." (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme och under sommaren går det turer många gånger om dagen, och övrig tid på året går det flera per dag." (läst 2026-09-26) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong><a href="/o/sandhamn">Sandhamn</a>:</strong> Waxholmsbolaget går dit året runt från Stavsnäs, och resan tar drygt en timme. Turerna från Strömkajen går bara på sommaren. Stavsnäs Båttaxis Sandhamnslinje tar 30 minuter och har hösttidtabell 21 september till 20 december 2026.</li>
+<li><strong><a href="/o/sandhamn">Sandhamn</a>:</strong> Waxholmsbolaget går dit året runt från Stavsnäs, och resan tar drygt en timme. Turerna från Strömkajen går bara på sommaren. Stavsnäs Båttaxis Sandhamnslinje tar 30 minuter och har hösttidtabell 21 september till 20 december 2026 och egna turlistor för jul (vecka 52), nyår (vecka 53) och trettonhelgen 2027 (vecka 1).</li>
 <li><strong><a href="/o/grinda">Grinda</a>:</strong> har trafik året om. Båten från Strömkajen går via Vaxholm och tar ungefär en och en halv timme.</li>
 <li><strong><a href="/o/uto">Utö</a>:</strong> båtarna går från Årsta brygga i Haninge, dit du tar dig med pendeltåg och buss. Utanför sommaren går de mer sällan än sju till åtta gånger om dagen.</li>
 <li><strong><a href="/o/moja">Möja</a>:</strong> båtarna går året runt från Boda brygga på Värmdö. Till Boda kommer du med båt från Strömkajen eller buss från Slussen.</li>
