@@ -7,6 +7,7 @@ import Riktningar from './Riktningar'
  * Tom: "Jag gillar Instagrams top bar ... Tycker vår ser lite tråkig ut, inte så premium."
  * Bara bilder att välja mellan; den riktiga toppraden är orörd.
  * Finns bara i förhandsversioner, aldrig på svalla.se.
+ * ?r=flikar: tre förslag för flikraden Flöde, Forum, Topplista (Tom 2026-12-14 19:56Z).
  */
 export const metadata: Metadata = {
   title: 'Förhandsvisning: toppraden',
