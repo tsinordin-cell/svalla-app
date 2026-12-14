@@ -8,14 +8,15 @@
  * A Ren:    loggan till vänster som i dag. Raden har samma färg som flikraden under,
  *           ingen linje, tunna mörka ikoner. Loggan blir det enda färgade.
  * B Mitten: loggan i mitten, sök till vänster, meddelanden och notiser till höger.
- * C Glas:   överst syns ingen rad alls, bara loggan och ikonerna på sidans egen ton.
- *           När man skrollat ligger raden som frostat glas över innehållet.
+ * C Glas:   ingen rad alls. Loggan står direkt på sidan och de tre knapparna ligger i en
+ *           liten kapsel av frostat glas. När man skrollat flyter loggan i en egen glaskapsel.
  *
  * Loggan är SvallaLogo i sin fasta storlek (90 x 28, Max 2026-11-25), färg som i dag.
  * Flikraden Flöde · Forum · Topplista är den riktiga komponenten, oförändrad.
  * Inlägget under är en platshållare (grå streck, Svallas egen bild), ingen riktig användare.
  *
  * ?r=idag|A|B|C  &t=ljus|mork  &l=topp|skroll   (utan r visas alla)
+ * &bild=1 visar bara en telefon i 1,6 gånger storlek, för skärmbilder.
  */
 import type { CSSProperties, ReactNode } from 'react'
 import SvallaLogo from '@/components/SvallaLogo'
@@ -154,14 +155,29 @@ function RadB({ p }: { p: P }) {
   )
 }
 
-/** C Glas: genomskinlig överst, frostat glas när man skrollat. */
-function RadC({ p, skroll }: { p: P; skroll: boolean }) {
-  const kant = skroll ? p.white : p.gradTopp
+/** C Glas: ingen rad. Loggan på sidan, knapparna i en glaskapsel. Skrollat: loggan i egen kapsel. */
+function Kapsel({ p, children, pad }: { p: P; children: ReactNode; pad: string }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', minHeight: 44, padding: '2px 10px 2px 18px' }}>
-      <div style={{ flex: 1 }}><SvallaLogo color="var(--sea)" /></div>
-      <NyKnapp d={NY.sok} p={p} kant={kant} />
-      <Hoger p={p} kant={kant} />
+    <span style={{
+      display: 'flex', alignItems: 'center', height: 44, padding: pad, borderRadius: 22,
+      background: p.glas, backdropFilter: 'saturate(1.8) blur(20px)', WebkitBackdropFilter: 'saturate(1.8) blur(20px)',
+      boxShadow: p.mork
+        ? `0 0 0 0.5px ${p.glasKant}, 0 6px 20px rgba(0,0,0,0.35)`
+        : `0 0 0 0.5px ${p.glasKant}, 0 6px 20px rgba(20,40,60,0.10)`,
+    }}>{children}</span>
+  )
+}
+function RadC({ p, skroll }: { p: P; skroll: boolean }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 52, padding: '4px 12px 4px 18px' }}>
+      {skroll
+        ? <span style={{ marginLeft: -8 }}><Kapsel p={p} pad="0 14px"><SvallaLogo color="var(--sea)" /></Kapsel></span>
+        : <SvallaLogo color="var(--sea)" />}
+      <Kapsel p={p} pad="0 4px">
+        <NyKnapp d={NY.sok} p={p} kant={p.white} />
+        <NyKnapp d={NY.prat} p={p} n={2} kant={p.white} />
+        <NyKnapp d={NY.klocka} p={p} n={3} kant={p.white} />
+      </Kapsel>
     </div>
   )
 }
@@ -189,12 +205,8 @@ function Inlagg({ p }: { p: P }) {
 
 type R = 'idag' | 'A' | 'B' | 'C'
 
-/** En telefon, de översta 600 px av Flödet. */
+/** En telefon, de översta 580 px av Flödet. */
 function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
-  const glasStil: CSSProperties = skroll
-    ? { background: p.glas, backdropFilter: 'saturate(1.8) blur(20px)', WebkitBackdropFilter: 'saturate(1.8) blur(20px)', boxShadow: `0 0.5px 0 ${p.glasKant}` }
-    : { background: 'transparent' }
-
   // Raden (och statusraden ovanför den) för varje riktning.
   let topp: ReactNode
   if (r === 'idag') {
@@ -205,19 +217,20 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
   } else if (r === 'B') {
     topp = <div style={{ background: p.white }}><Statusrad p={p} bakgrund="transparent" /><RadB p={p} /></div>
   } else {
-    topp = <div style={glasStil}><Statusrad p={p} bakgrund="transparent" /><RadC p={p} skroll={skroll} /></div>
+    topp = <div><Statusrad p={p} bakgrund="transparent" /><RadC p={p} skroll={skroll} /></div>
   }
 
   return (
     <div data-telefon={`${r}-${p.mork ? 'mork' : 'ljus'}-${skroll ? 'skroll' : 'topp'}`} style={{
-      ...vars(p), width: 390, height: 600, borderRadius: 44, overflow: 'hidden', position: 'relative', flexShrink: 0,
+      ...vars(p), width: 390, height: 580, borderRadius: 44, overflow: 'hidden', position: 'relative', flexShrink: 0,
       background: p.bg, fontFamily: SYS, color: p.txt,
       boxShadow: p.mork ? '0 0 0 1px rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.5)' : '0 0 0 1px rgba(0,0,0,.08), 0 24px 60px rgba(20,30,45,.18)',
     }}>
       {skroll ? (
         <>
-          {/* Skrollat: flikraden har skrollat bort, raden har kommit tillbaka och ligger över ett inlägg. */}
-          <div style={{ position: 'absolute', inset: 0, background: p.bg, paddingTop: 30 }}>
+          {/* Skrollat: flikraden har skrollat bort, raden har kommit tillbaka och bilden i ett inlägg
+              passerar under den. */}
+          <div style={{ position: 'absolute', left: 0, right: 0, top: -24, bottom: 0, background: p.bg }}>
             <Inlagg p={p} />
             <Inlagg p={p} />
           </div>
@@ -242,10 +255,20 @@ const TEXT: Record<R, string> = {
   idag: 'Halvgenomskinlig vit rad med linje under, blå ikoner med tjocka streck.',
   A: 'Loggan till vänster som i dag. Raden har samma färg som flikraden, ingen linje, tunna mörka ikoner. Loggan blir det enda färgade.',
   B: 'Loggan i mitten. Sök till vänster, meddelanden och notiser till höger. Samma rena yta som A.',
-  C: 'Överst ingen rad alls, bara loggan och ikonerna på sidans egen ton. När man skrollat ligger raden som frostat glas över innehållet.',
+  C: 'Ingen rad alls. Loggan står direkt på sidan och knapparna ligger i en liten kapsel av frostat glas. När man skrollat flyter loggan i en egen glaskapsel.',
 }
 
-export default function Riktningar({ r, t, l }: { r?: string; t?: string; l?: string }) {
+export default function Riktningar({ r, t, l, bild }: { r?: string; t?: string; l?: string; bild?: string }) {
+  if (bild === '1') {
+    const rr: R = r === 'A' || r === 'B' || r === 'C' ? r : 'idag'
+    return (
+      <main style={{ background: '#d9dde2', minHeight: '100vh', padding: 0 }}>
+        <div style={{ zoom: 1.6, width: 390, padding: 0 } as CSSProperties}>
+          <Telefon r={rr} p={t === 'mork' ? MORK : LJUS} skroll={l === 'skroll'} />
+        </div>
+      </main>
+    )
+  }
   const valda: R[] = r === 'idag' || r === 'A' || r === 'B' || r === 'C' ? [r] : ['idag', 'A', 'B', 'C']
   const teman: P[] = t === 'mork' ? [MORK] : t === 'ljus' ? [LJUS] : [LJUS, MORK]
   const lagen: boolean[] = l === 'skroll' ? [true] : l === 'topp' ? [false] : [false, true]
