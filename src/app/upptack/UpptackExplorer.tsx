@@ -264,6 +264,15 @@ export default function UpptackExplorer() {
   // Map state — listan följer kartans bounds automatiskt vid varje pan/zoom
   const [bounds, setBounds] = useState<Bounds | null>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  // Platskortet i nederkanten på mobil (2026-12-14). Ett tryck på en nål visar
+  // platsen som kort längst ned, i stället för en ruta ovanpå kartan. Korten går
+  // att svepa mellan, närmaste platser först. Ordningen låses när kortet öppnas,
+  // så att korten inte byter plats medan kartan följer med.
+  const [kortLista, setKortLista] = useState<Poi[]>([])
+  const [aktivKortId, setAktivKortId] = useState<string | null>(null)
+  const kortradRef = useRef<HTMLDivElement>(null)
+  const kortSvepRef = useRef<number | null>(null)
+  const oppnaKortRef = useRef<(id: string | null) => void>(() => {})
   // Startvyn följer regionen i adressen (?region=gotland). Tidigare startade
   // kartan alltid i Stockholm medan listan filtrerades på regionen, så en delad
   // eller omladdad regionlänk visade "0 platser i denna vy" (kontrollerat live
@@ -602,6 +611,12 @@ export default function UpptackExplorer() {
       map.on('moveend', () => { autoFlyttRef.current = false })
       updateBounds()
 
+      // Tryck på tom karta stänger platskortet i nederkanten.
+      map.on('click', (e) => {
+        const mal = e.originalEvent?.target as HTMLElement | null
+        if (mal?.closest?.('.svalla-pin, .svalla-cluster')) return
+        oppnaKortRef.current(null)
+      })
       mapRef.current = map
       setKartaKlar(true)
 
@@ -702,11 +717,14 @@ export default function UpptackExplorer() {
             if (r && r.top < m.top + 64) map.panBy([0, r.top - m.top - 64], { duration: 300 })
           } catch { /* kartan borta */ }
         })
+        // Mobil: kortet i nederkanten i stället för rutan över kartan.
+        const kortINederkant = window.matchMedia('(max-width: 900px)').matches
         const marker = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 1] })
           .setLngLat([p.longitude, p.latitude])
-          .setPopup(popup)
-          .addTo(map)
-        const klick = () => {
+        if (!kortINederkant) marker.setPopup(popup)
+        marker.addTo(map)
+        const klick = (e?: Event) => {
+          if (kortINederkant) { e?.stopPropagation(); oppnaKortRef.current(p.id) }
           setHoveredId(p.id)
           const kort = document.getElementById(`upptack-card-${p.id}`)
           const lista = listScrollRef.current
@@ -729,6 +747,62 @@ export default function UpptackExplorer() {
     }
   }, [])
   ritaRef.current = () => { void ritaNalar() }
+
+  // Höjden kortet tar längst ned; kartan förskjuts så att nålen syns ovanför.
+  const KORT_HOJD = 132
+  const visaPaKartan = useCallback((p: Poi, bara_om_dold: boolean) => {
+    const map = mapRef.current
+    if (!kartanSitterKvar(map) || !giltigtCentrum(p.longitude, p.latitude)) return
+    if (bara_om_dold) {
+      const pt = map.project([p.longitude, p.latitude])
+      const h = map.getContainer().clientHeight
+      if (pt.y < h - KORT_HOJD - 48 && pt.y > 56) return
+    }
+    map.easeTo({ center: [p.longitude, p.latitude], offset: [0, -KORT_HOJD / 2], duration: 450 })
+  }, [])
+  oppnaKortRef.current = (id) => {
+    if (!id) { setKortLista([]); setAktivKortId(null); return }
+    const a = pois.find(q => q.id === id)
+    if (!a) return
+    const k = Math.cos((a.latitude * Math.PI) / 180)
+    const avst = (q: Poi) => { const dy = q.latitude - a.latitude; const dx = (q.longitude - a.longitude) * k; return dy * dy + dx * dx }
+    const ovriga = filteredPois.filter(q => q.id !== a.id).sort((x, y) => avst(x) - avst(y)).slice(0, 19)
+    setKortLista([a, ...ovriga])
+    setAktivKortId(a.id)
+    setHoveredId(a.id)
+    requestAnimationFrame(() => kortradRef.current?.scrollTo({ left: 0 }))
+    visaPaKartan(a, true)
+  }
+  const kortSvept = () => {
+    if (kortSvepRef.current) window.clearTimeout(kortSvepRef.current)
+    kortSvepRef.current = window.setTimeout(() => {
+      const rad = kortradRef.current
+      if (!rad) return
+      const mitt = rad.scrollLeft + rad.clientWidth / 2
+      let bast: { id: string; d: number } | null = null
+      for (const el of Array.from(rad.children) as HTMLElement[]) {
+        const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mitt)
+        if (!bast || d < bast.d) bast = { id: el.dataset.id ?? '', d }
+      }
+      if (!bast || bast.id === aktivKortId) return
+      const p = kortLista.find(q => q.id === bast!.id)
+      if (!p) return
+      setAktivKortId(p.id)
+      setHoveredId(p.id)
+      visaPaKartan(p, false)
+    }, 120)
+  }
+  // "Tipsa oss" låg över kortets knapp (förhandsvisning 2026-12-14); den göms medan kortet visas.
+  useEffect(() => {
+    document.body.classList.toggle('upx-kort-oppet', kortLista.length > 0)
+    return () => document.body.classList.remove('upx-kort-oppet')
+  }, [kortLista.length])
+  useEffect(() => {
+    if (!kortLista.length) return
+    const tangent = (e: KeyboardEvent) => { if (e.key === 'Escape') oppnaKortRef.current(null) }
+    window.addEventListener('keydown', tangent)
+    return () => window.removeEventListener('keydown', tangent)
+  }, [kortLista.length])
 
   // ── Uppdatera markörer när data eller filter ändras ────────────────────
   useEffect(() => {
@@ -1072,7 +1146,7 @@ export default function UpptackExplorer() {
       </div>
 
       {/* Split-layout */}
-      <div className={`upx-split ${listCollapsed ? 'list-collapsed' : ''} sheet-${sheetState}`}>
+      <div className={`upx-split ${listCollapsed ? 'list-collapsed' : ''} sheet-${sheetState}${kortLista.length ? ' har-kort' : ''}`}>
         {/* Lista */}
         <aside
           className={`upx-list ${mobileTab === 'list' ? 'mob-show' : 'mob-hide'}`}
@@ -1191,6 +1265,49 @@ export default function UpptackExplorer() {
         {/* Karta */}
         <div className={`upx-map-wrap ${mobileTab === 'map' ? 'mob-show' : 'mob-hide'}`}>
           <div ref={mapDivRef} className="upx-map" />
+          {kortLista.length > 0 && (
+            <div className="upx-kortyta" role="region" aria-label="Platser på kartan">
+              <div className="upx-kortrad" ref={kortradRef} onScroll={kortSvept}>
+                {kortLista.map(p => {
+                  const cat = categorize(p)
+                  const meta = CATEGORY_META[cat]
+                  return (
+                    <article key={p.id} data-id={p.id} className={`upx-pk ${aktivKortId === p.id ? 'aktiv' : ''}`}>
+                      <div className="upx-pk-bild">
+                        {p.image_url && !trasigaBilder.has(p.id) ? (
+                          <Image
+                            onError={() => setTrasigaBilder(prev => new Set(prev).add(p.id))}
+                            src={p.image_url}
+                            alt=""
+                            fill
+                            sizes="104px"
+                            style={{ objectFit: 'cover' }}
+                            unoptimized={p.image_url.startsWith('/api/places/photo/')}
+                          />
+                        ) : (
+                          <div
+                            className="upx-pk-ikon"
+                            style={{ background: meta.color }}
+                            dangerouslySetInnerHTML={{
+                              __html: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CATEGORY_ICONS[cat]}</svg>`,
+                            }}
+                          />
+                        )}
+                      </div>
+                      <div className="upx-pk-text">
+                        <div className="upx-pk-kat"><span className="upx-pk-prick" style={{ background: meta.color }} />{meta.label}{p.island ? ` · ${p.island}` : ''}</div>
+                        <div className="upx-pk-namn">{p.name}</div>
+                        {p.slug && <Link href={`/upptack/${p.slug}`} className="upx-pk-knapp">Visa platsen</Link>}
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+              <button type="button" className="upx-pk-stang" onClick={() => oppnaKortRef.current(null)} aria-label="Stäng platskortet">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+          )}
           {utanWebgl && (
             <div className="upx-map-reserv">
               <KartaUtanWebGL />
@@ -1931,7 +2048,32 @@ export default function UpptackExplorer() {
           /* Kartans + och − hamnade ovanpå listans första kort i helskärm
              (Toms iPhone 2026-11-25). Kartan syns inte då, så knapparna gör inget. */
           .upx-split.sheet-full .maplibregl-ctrl-group { display: none; }
+          /* Platskortet i nederkanten (2026-12-14): listan och pillren göms medan kortet visas. */
+          .upx-split.har-kort .upx-list,
+          .upx-split.har-kort .upx-weather-wrap,
+          .upx-split.har-kort .upx-locate { display: none !important; }
         }
+        body.upx-kort-oppet .fb-flytande { display: none !important; }
+        .upx-kortyta { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 600; }
+        .upx-kortrad { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .upx-kortrad::-webkit-scrollbar { display: none; }
+        .upx-pk { flex: 0 0 calc(100% - 40px); scroll-snap-align: center; display: flex; gap: 12px; padding: 12px; min-height: 128px; box-sizing: border-box; background: var(--white, #fff); border-radius: 18px; box-shadow: 0 10px 30px rgba(10,40,60,0.20), 0 2px 6px rgba(10,40,60,0.10); transition: transform 200ms ease, opacity 200ms ease; opacity: 0.92; transform: scale(0.97); }
+        .upx-pk.aktiv { opacity: 1; transform: none; }
+        .upx-pk-bild { position: relative; flex: 0 0 104px; height: 104px; border-radius: 12px; overflow: hidden; background: #dfeaef; }
+        .upx-pk-ikon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .upx-pk-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .upx-pk-kat { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b7884; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 26px; }
+        .upx-pk-prick { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+        .upx-pk-namn { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.25; color: #162d3a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .upx-pk-knapp { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 999px; background: #1e5c82; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+        .upx-pk-knapp:focus { outline: none; }
+        .upx-pk-knapp:focus-visible { outline: 2px solid #1e5c82; outline-offset: 2px; }
+        .upx-pk-stang { position: absolute; top: 12px; right: 28px; width: 28px; height: 28px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; background: rgba(22,45,58,0.08); color: #162d3a; cursor: pointer; }
+        [data-theme=dark] .upx-pk { background: #16232c; }
+        [data-theme=dark] .upx-pk-namn { color: #eef4f7; }
+        [data-theme=dark] .upx-pk-kat { color: #9db4bf; }
+        [data-theme=dark] .upx-pk-knapp { background: #2f7fb0; }
+        [data-theme=dark] .upx-pk-stang { background: rgba(255,255,255,0.10); color: #eef4f7; }
       ` }} />
     </div>
   )
