@@ -7202,7 +7202,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.haninge.se/siteassets/uppleva-och-gora/sevardheter-och-besoksmal/musko-kulturmiljoer-rapport.pdf",
       "org": "haninge.se",
       "vad": "in i Djupskåraberget på sydvästra delen av ön, arbetet med att spränga ut anläggningen hade dock inletts redan 1950, invigdes 1969, efter att 1,5 miljoner kubikmeter berg sprängts ut, täcker en yta stor som Monte Carlo, med ett vägsystem på cirka två mil",
-      "last": "2026-09-27",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -7220,10 +7220,38 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.lansstyrelsen.se/download/18.1b1d393819324610c3748ef1/1732516698324/Bilaga%201.pdf",
+      "org": "Länsstyrelsen",
+      "vad": "fastlandet och går delvis under havet.",
+      "last": "2026-12-14",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.76f16c3d1665eba4c3e62c9/1539763760468/01FS%202007%20190%20L%C3%A4nsstyrelsens%20i%20Stockholms%20l%C3%A4n%20lokala%20trafikf%C3%B6reskrifter%20om%20f%C3%B6rbud%20mot%20g%C3%A5ng-%20och%20cykeltrafik%20p%C3%A5%20v%C3%A4g%20539%20(Musk%C3%B6tunneln",
+      "org": "Länsstyrelsen",
+      "vad": "1 § På väg 539 i Muskötunneln är gång- och cykeltrafik förbjuden.",
+      "last": "2026-12-14",
+      "myndighet": true
+    },
+    {
       "url": "https://www.trafikverket.se/om-oss/nyheter/lansnyheter/stockholm/2025/2025-09/arbeten-i-muskotunneln-nattetid/",
       "org": "Trafikverket",
-      "vad": "Muskötunneln är 2 910 meter lång och ligger cirka 65 meter under vattenytan. Den fria höjden är 3,9 meter i den dubbelriktade tunneln., I mars 1964 öppnades tunneln för allmän trafik., Tunneln stängs cirka sex nätter per år för planerat underhållsarbete",
+      "vad": "I mars 1964 öppnades tunneln för allmän trafik., ligger cirka 65 meter under vattenytan",
       "last": "2026-09-27",
+      "myndighet": true
+    },
+    {
+      "url": "https://bransch.trafikverket.se/for-dig-i-branschen/vag/underhall-vag/amnesomraden-underhall-vag/komplexa-vaganlaggningar/komplexa-vaganlaggningar-i-stockholm/",
+      "org": "Trafikverket",
+      "vad": "Muskötunneln har en frihöjd på 3,9 meter, men en ansökan om dispens för transport av högre fordon kan under vissa förutsättningar beviljas av Trafikverket.",
+      "last": "2026-12-14",
+      "myndighet": true
+    },
+    {
+      "url": "https://bransch.trafikverket.se/contentassets/02d72a606fa844198963315a20af1446/2026/kalendarium-planerade-avstangningar-q1-q4-2026.pdf",
+      "org": "Trafikverket",
+      "vad": "Muskötunneln (Lotsning), Kalendarium för avstängningar Q1-Q4, 2026",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -11116,8 +11144,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w28.pdf",
       "org": "Waxholmsbolaget (tryckt tidtabell)",
-      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA, 28B RÖDLÖGA – SÖDERÖRA – ÖSTERNÄS – FURUSUND, Furusund, Svartlöga, Vid kraftig isläggning kan trafiken till och från bryggan komma att ställas in.; uppmätt: lördag tur 2851 Furusund … – Svartlöga 13.10bh och tur 2852 Svartlöga 14.05ch – Furusund …, söndag tur 2871 Furusund … – Svartlöga 11.20ch och tur 2872 Svartlöga 12.15bh – Furusund …",
-      "last": "2026-12-08",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA, 28B RÖDLÖGA – SÖDERÖRA – ÖSTERNÄS – FURUSUND, Svartlöga, Går under isfri period., Går under isperiod., minst 2 timmar innan avgång från aktuell brygga, 08-600 10 00 senast … dag före resdag., senast ….; MÄTT: lördag tur 2851 och 2852, söndag tur 2871 och 2872 med b eller c och h vid Svartlöga; fredag ut tur 2825 (H, B) och 2843 (I), tillbaka tur 2828 (H, B) och 2846 (I, b vid Svartlöga); Furusund till Svartlöga utan byte 105 till 110 min",
+      "last": "2026-12-13",
       "myndighet": false
     },
     {
@@ -15727,8 +15755,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://tidtabeller.vasttrafik.se/6326__0__LINE__20261213__20270331__182bf520-69ad-496b-82ce-c22c06fcac5c__0,0__2827272.html",
       "org": "Västtrafik",
-      "vad": "Tidtabell för färja linje 326: Dyrön – Rökan – Rörtången, Gäller 13 dec 2026 – 31 mar 2027, Rökan Bryggan, Dyrön södra",
-      "last": "2026-12-13",
+      "vad": "Tidtabell för färja linje 326: Dyrön – Rökan – Rörtången, Gäller 13 dec 2026 – 31 mar 2027, Linjen trafikeras av Gunnars Båtturer., Anmärkning C. Turen måste förbeställas senast tre timmar före avgång på tel 0706-775855, helst via sms., Anmärkning D. Turen måste förbeställas senast …, dagen före avresa, på tel 0706-775855, helst via sms.; MÄTT: Rökan till Dyrön södra 25 min, fyra turer i varje riktning måndag till fredag, två lördag och tre söndag; alla turer har C eller D, D bara på vardagarnas första tur i varje riktning",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -15736,34 +15764,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Västtrafik",
       "vad": "Tidtabell för buss linje 350: Rönnäng - Skärhamn - Kållekärr - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Skärhamn torg, Rönnängs brygga, Stenungsunds station",
       "last": "2026-12-13",
-      "myndighet": false
-    },
-    {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6326__0__LINE__20260817__20260930__3f059e68-c41c-44bf-bb36-b0b087de0549__1%2C0__2778882.pdf",
-      "org": "Västtrafik",
-      "vad": "Dyrön – Rökan – Rörtången, Gäller 17 aug - 30 sept 2026",
-      "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6326__0__LINE__20261001__20261031__5c843cab-c0f3-4630-88cc-c2a33e730dbc__1%2C0__2778908.pdf",
-      "org": "Västtrafik",
-      "vad": "Gäller 1 okt - 31 okt 2026, Resan måste förbeställas senast tre timmar före avgång",
-      "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014632600000/",
-      "org": "Västtrafik",
-      "vad": "",
-      "last": "2026-11-29",
-      "myndighet": false
-    },
-    {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6326__0__LINE__20261213__20270331__182bf520-69ad-496b-82ce-c22c06fcac5c__0,0__2827272.html",
-      "org": "Västtrafik",
-      "vad": "Gäller 2026-11-01 till 2026-12-12 / \"Gäller 2026-12-13 till 2027-03-31\" (linjesidan) | \"Tidtabell för färja linje 326: Dyrön – Rökan – Rörtången\" / \"Gäller 13 dec 2026 – 31 mar 2027\" / \"Linjen trafikeras av Gunnars Båtturer.\" / \"Anmärkning C. Turen måste förbeställas senast tre timmar före avgång på tel 0706-775855, helst via sms.\" / \"Anmärkning D. Turen måste förbeställas senast …, dagen före avresa, på tel 0706-775855, helst via sms.\"",
-      "last": "2026-11-29",
       "myndighet": false
     },
     {
