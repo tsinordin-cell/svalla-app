@@ -2254,12 +2254,17 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     // from_city_min: 90 min, se restiden ovan (MÄTT i vintertabellerna med skript/csa.py, snabbaste resa en vardag med minst 3 min byte, 2026-12-13).
     // frequency: 21 avgångar från Rönnängs brygga måndag–fredag i tabellen, varav några förbeställs (MÄTT 2026-12-13).
     transport_meta: {
-      from_city_min: 90,
+      // Rättad 2026-12-14 (resvag tm): 90 och 20 saknade källa. Buss 351 Nils Ericson Terminalen till Myggenäs korsväg, 355 till Rönnängs brygga och färja 361 till Dyrön norra. MÄTT: förmiddagsturer en vardag 97–105 min, alla vardagskombinationer 97–133, median 100–105.
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6351__0__LINE__20261213__20270613__a4bb5e7e-ac17-462a-a793-bace85bbf8b5__4,0__2916877.html — "Tidtabell för buss linje 351: Skärhamn - Kållekärr - Kungälv - Göteborg", "Gäller 13 dec 2026 – 13 jun 2027", "Nils Ericson Terminalen", "Myggenäs korsväg" (läst 2026-12-14)
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6355__0__LINE__20261213__20270613__e485603d-39a0-4a9d-95f1-9ece3ebfde46__3,0__2840371.html — "Tidtabell för buss linje 355: Skärhamn - Rönnäng - Fagerfjäll - Stenungsund", "Gäller 13 dec 2026 – 13 jun 2027", "Myggenäs korsväg", "Rönnängs brygga" (läst 2026-12-14)
+      from_city_min: 100,
       nearest_hub: 'Rönnängs brygga (Tjörn)',
-      from_nearest_hub_min: 20,
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng", "Gäller 13 dec 2026 – 13 jun 2027", "Rönnängs brygga", "Dyrön norra"; MÄTT: Rönnängs brygga till Dyrön norra 10–23 min, median 15 måndag till fredag och 13 lördag och söndag (läst 2026-12-14)
+      from_nearest_hub_min: 15,
       operator: 'Västtrafik',
       line: '361',
-      frequency: 'Ungefär en tur i timmen alla dagar; ca 20 avgångar per vardag',
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — "Gäller 13 dec 2026 – 13 jun 2027", "Vissa turer måste förbeställas enligt anmärkning.", "Turen måste förbeställas på tel: 0304-601242", "Dyrön norra"; MÄTT: från Rönnängs brygga via Dyrön norra 21 avgångar måndag till fredag, varav 4 nattliga förbeställs (anmärkning C och D), och 19 lördag och söndag, varav 3 förbeställs (läst 2026-12-14)
+      frequency: 'Ungefär en tur i timmen alla dagar; ca 20 avgångar per vardag; nattturerna måste förbeställas per telefon',
       car_parking: 'Sommartid vid Tjörns ishall, ca 15 min promenad till Rönnängs brygga',
     },
     harbors: [
