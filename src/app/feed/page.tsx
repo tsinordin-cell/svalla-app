@@ -222,8 +222,8 @@ export default async function FeedPage(
 
  {/* ── Greeting ── */}
  {feedUsername && (
- {/* 2026-12-14: 16 px i sidled, samma vänsterkant som "I vinter" och korten under (var 20). */}
  <div style={{ maxWidth: 640, margin: '0 auto', padding: '8px 16px 2px' }}>
+ {/* 2026-12-14: 16 px i sidled, samma vänsterkant som "I vinter" och korten under (var 20). */}
  {/* 2026-11-27 (Tom): tätare topp. NATT 12 px högre upp (luft ovan 20 → 8), luften
      under hälsningen 8 → 2 och radhöjd 1.15 → 1.1 så väderraden kommer närmare. */}
  <div className="feed-time-label" style={{ fontSize: 10.5, fontWeight: 600, color: 'rgba(22,45,58,0.45)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 5 }}>
