@@ -1046,12 +1046,12 @@ img {
 /* F2 (Tom 2026-12-14 "Kör på f2"): Flöde · Forum · Topplista som segmentknapp i bandet, under
    loggan. Bandet fortsätter bakom knappen med samma toning som raden. Den vita flikraden
    (FlodeFlikar) visas då bara på dator. Toppraden + bandet blir inte högre än förut
-   (Tom: "inte tar mer plats"): 45 + 15 + 38 + vågen 18 = 116 px, mot 45 + 26 + 45,5 = 116,5 px. */
+   (Tom: "inte tar mer plats"): 45 + 14 + 38 + vågen 18 = 115 px, mot 45 + 26 + 45,5 = 116,5 px. */
 .app-topbar-segment {
   pointer-events: auto;
   position: relative;
   display: flex;
-  padding: 15px 20px 0;
+  padding: 14px 20px 0;
   background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
 }
 [data-theme="dark"] .app-topbar-segment {
@@ -1063,7 +1063,7 @@ img {
   position: absolute;
   left: 20px;
   right: 20px;
-  top: 15px;
+  top: 14px;
   bottom: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.10);
