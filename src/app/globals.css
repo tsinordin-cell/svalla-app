@@ -1043,6 +1043,71 @@ img {
 @media (min-width: 1024px) {
   .app-topbar-vag--dold-desktop { display: none; }
 }
+/* F2 (Tom 2026-12-14 "Kör på f2"): Flöde · Forum · Topplista som segmentknapp i bandet, under
+   loggan. Bandet fortsätter bakom knappen med samma toning som raden. Den vita flikraden
+   (FlodeFlikar) visas då bara på dator. Toppraden + bandet blir inte högre än förut
+   (Tom: "inte tar mer plats"): 45 + 12 + 38 + vågen 18 = 113 px, mot 45 + 26 + 45,5 = 116,5 px. */
+.app-topbar-segment {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  padding: 12px 20px 0;
+  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+}
+[data-theme="dark"] .app-topbar-segment {
+  background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
+}
+/* Glasrännan runt de tre flikarna */
+.app-topbar-segment::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 12px;
+  bottom: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.app-topbar-segment-flik {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin: 3px 0;
+  padding: 7px 0;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-topbar-segment-flik:first-child { margin-left: 3px; }
+.app-topbar-segment-flik:last-child { margin-right: 3px; }
+.app-topbar-segment-flik--vald {
+  background: #ffffff;
+  color: #13202f;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+[data-theme="dark"] .app-topbar-segment-flik--vald {
+  background: rgba(232, 242, 247, 0.94);
+  color: #0e2233;
+}
+.app-topbar-segment-flik:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+@media (max-width: 1023px) {
+  .flode-flikar--dold-mobil { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .app-topbar-segment { display: none; }
+}
+
 /* B2 som på bilden (Tom 2026-12-14): överst på sidan sitter raden 11 px lägre och loggan är
    1,5 gånger större, inne i det högre bandet. Raden är fortfarande 44 + 1 px i sidan, så inget
    under den flyttar sig när den blir smal. top i stället för transform, eftersom notispanelen
