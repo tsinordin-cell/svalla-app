@@ -4185,8 +4185,9 @@ export const ISLANDS: Island[] = [
     ],
 
     facts: {
-      // KÄLLA: Waxholmsbolaget linje 16, https://kund.printhuset-sthlm.se/wa/h16.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026"; Stavsnäs 07.00 → Styrsvik (Runmarö) 07.05, 09.45 → 09.50, 14.45 → 14.50, alltså ca 5 minuter (läst 2026-09-27). Tidigare länk (v16.pdf) finns inte längre.
-      travel_time: 'ca 5 min från Stavsnäs med Waxholmsbåt (linje 16/17)',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w23.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "23A STAVSNÄS – RUNMARÖ", "Styrsvik (Runmarö)", "Långvik (Runmarö)"; uppmätt tur för tur: Stavsnäs → Styrsvik 5–10 min, Stavsnäs → Långvik 15–20 min (MÄTT; turer märkta z, omvänd ordning, ej räknade) (läst 2026-12-14)
+      // P0 2026-12-14 (resvägar, rva-F003): huvudlinjen 23 saknades; bara linje 16 och 17 stod.
+      travel_time: '5 till 10 min från Stavsnäs till Styrsvik med Waxholmsbolagets linje 23 (även linje 16 och 17)',
       // KÄLLA: https://stockholmarchipelagotrail.com/sv/section/etapp-runmaro/ — "Upplev en levande skärgårdsö"; "Du åker till Runmarö flera gånger om dagen från Stavsnäs eller Sandhamn, året om." (läst 2026-09-27)
       // KÄLLA: https://xn--runmarhembygdsfrening-mecj.se/kulturstigar/ — "Kartans röda stigar är märkta med hänvisningsskyltar av trä på plats" (läst 2026-09-27)
       character: 'Levande skärgårdsö året om: kalkflora, lotsbyar och skyltade kulturstigar',
@@ -4213,6 +4214,9 @@ export const ISLANDS: Island[] = [
     ],
     // KÄLLA: Waxholmsbolagets tidtabeller linje 16 och 17 (https://kund.printhuset-sthlm.se/wa/h16.pdf, https://kund.printhuset-sthlm.se/wa/h17.pdf, gäller 2 apr–18 jun och 17 aug–12 dec 2026): Stavsnäs–Styrsvik ca 5 min. Gatan är märkt X, "Bryggorna trafikeras utan fast avgångstid" (beställs enligt anmärkning C), medan Långvik har fasta klockslag i varje kolumn. Genomgående turer Strömkajen 10.00 → Styrsvik 13.55 och Strömkajen 16.25 → Styrsvik 20.20, alltså ca 3 tim 55 min (läst 2026-09-14). Stod 11–20 min, "nås ej från Strömkajen", Långvik som beställningsbrygga och 2–2,5 h — allt fel.
     getting_there: [
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w23.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "23A STAVSNÄS – RUNMARÖ", "23B RUNMARÖ – STAVSNÄS", "Styrsvik (Runmarö)", "Långvik (Runmarö)", "Gatan (Runmarö)", "utan fast avgångstid."; uppmätt Stavsnäs → Styrsvik 5–10 min, Stavsnäs → Långvik 15–20 min (MÄTT) (läst 2026-12-14)
+      // P0 2026-12-14 (resvägar, rva-F003): linje 23 är huvudlinjen till Runmarö i vintertabellen och saknades.
+      { method: 'Waxholmsbåt linje 23', from: 'Stavsnäs', time: '5 till 10 min', desc: 'Waxholmsbolagets linje 23 Stavsnäs–Runmarö är huvudlinjen till ön, med många turer varje dag enligt vintertabellen 13 december 2026 till 11 april 2027. Styrsvik nås på 5 till 10 minuter och Långvik på 15 till 20 minuter; Gatan angörs utan fast avgångstid.', icon: '⛴' },
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "16A STAVSNÄS – SANDHAMN – HAGEDE", "Gatan (Runmarö)", "Xb", "X   Bryggorna trafikeras utan fast avgångstid."; Gatan är Xb bara på turerna 1601 och 1621, och tur 1610 (torsdag) har anmärkning B (MÄTT) (läst 2026-12-14)
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/w17.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "17A STAVSNÄS – NÄMDÖ – MÖRTÖ"; Strömkajen finns inte i tabellen (MÄTT) (läst 2026-12-14)
       { method: 'Waxholmsbåt', from: 'Stavsnäs', time: 'ca 5 min', desc: 'Waxholmsbolagets linje 16 och 17 från Stavsnäs; Styrsvik är huvudbryggan. Gatan angörs utan fast avgångstid, och bara på morgonturen från Stavsnäs måndag till fredag och på torsdagens sista tur mot Stavsnäs måste resan dit beställas. Långvik har fasta klockslag. Linje 17 går vidare till Nämdö och Mörtö.', icon: '⛴' },

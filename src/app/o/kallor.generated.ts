@@ -4077,22 +4077,29 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://kund.printhuset-sthlm.se/wa/w23.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 23A STAVSNÄS – RUNMARÖ, 23B RUNMARÖ – STAVSNÄS, Styrsvik (Runmarö), Långvik (Runmarö), Gatan (Runmarö), utan fast avgångstid.; uppmätt Stavsnäs → Styrsvik 5–10 min, Stavsnäs → Långvik 15–20 min (MÄTT)",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
       "url": "https://kund.printhuset-sthlm.se/wa/h16.pdf",
-      "org": "Waxholmsbolaget",
-      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026; Stavsnäs … → Styrsvik (Runmarö) …, alltså ca 5 minuter . Tidigare länk (v16.pdf) finns inte längre.",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "Stavsnäs … → Styrsvik (Runmarö) …; Långvik (Runmarö) …",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w16.pdf",
-      "org": "Waxholmsbolaget",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 16A STAVSNÄS – SANDHAMN – HAGEDE, Gatan (Runmarö), Xb, X   Bryggorna trafikeras utan fast avgångstid.; Gatan är Xb bara på turerna 1601 och 1621, och tur 1610 (torsdag) har anmärkning B (MÄTT)",
       "last": "2026-12-14",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w17.pdf",
-      "org": "Waxholmsbolaget",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 17A STAVSNÄS – NÄMDÖ – MÖRTÖ; Strömkajen finns inte i tabellen (MÄTT)",
       "last": "2026-12-14",
       "myndighet": false
