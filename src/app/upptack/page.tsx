@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { preconnect, preload } from 'react-dom'
 import UpptackLoader from './UpptackLoader'
 import { PLATSDATA_URL } from './platsdata'
-import { MAPLIBRE_FIL } from '@/lib/maplibreFil'
 import { ogSida } from '@/lib/og-standard'
 
 export const metadata: Metadata = {
@@ -27,18 +26,14 @@ export default function UpptackPage() {
   // återanvända det förladdade. Preconnect sparar uppkopplingen till
   // kartrutornas servrar; den största rutan är sidans LCP-element.
   preload(PLATSDATA_URL, { as: 'fetch', crossOrigin: 'anonymous' })
-  // 2026-12-14: crossOrigin, annars återanvänds inte uppkopplingen av MapLibres
-  // fetch-anrop (CORS). MÄTT: första anropet till OpenFreeMap tog 400 ms.
+  // 2026-12-14: crossOrigin, så att MapLibres fetch-anrop (CORS) kan använda uppkopplingen.
   preconnect('https://tiles.openfreemap.org', { crossOrigin: 'anonymous' })
-  // MapLibre som egen fil, hämtad parallellt med sidan (maplibre.ts, hamtaMaplibre).
-  preload(MAPLIBRE_FIL, { as: 'script' })
   preconnect('https://tiles.openseamap.org')
   return (
     <div className="upptack-shell">
       {/* revision 2026-10-02: sidan saknade h1 (skärmläsare och sökmotorer).
           Designen har ingen synlig rubrik över kartan, så den är visuellt dold. */}
       <h1 className="sr-only">Utforska skärgården</h1>
-      <script src={MAPLIBRE_FIL} async data-maplibre="" />
       <UpptackLoader />
     </div>
   )

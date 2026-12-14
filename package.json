@@ -3,9 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/kopiera-maplibre.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/kopiera-maplibre.mjs && node scripts/build-email-templates.mjs && node scripts/guard-cache-regler.mjs && node scripts/schemakontroll.mjs && node scripts/verify-claims.mjs && node scripts/generera-kallor.mjs --kontroll && node scripts/generera-uppskattningar.mjs --kontroll && vitest run src/lib src/app && node scripts/hamta-obilder.mjs --stada --kontroll",
+    "prebuild": "node scripts/build-email-templates.mjs && node scripts/guard-cache-regler.mjs && node scripts/schemakontroll.mjs && node scripts/verify-claims.mjs && node scripts/generera-kallor.mjs --kontroll && node scripts/generera-uppskattningar.mjs --kontroll && vitest run src/lib src/app && node scripts/hamta-obilder.mjs --stada --kontroll",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
