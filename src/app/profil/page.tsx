@@ -408,7 +408,8 @@ export default function ProfilPage() {
 
         {/* ── Name + bio + chips ── */}
         <div style={{ marginBottom: 16 }}>
-          <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px', letterSpacing: '-0.3px' }}>{user?.username}</h1>
+          {/* 2026-12-14 (Tom: "Byt alla sex"): användarnamn i vanlig font, inte rubrikfonten. */}
+          <h1 style={{ fontFamily: 'inherit', fontVariantNumeric: 'lining-nums', fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px', letterSpacing: '-0.4px' }}>{user?.username}</h1>
           {u?.bio && <p style={{ fontSize: 14, color: 'var(--txt2)', lineHeight: 1.55, margin: '0 0 10px' }}>{u.bio}</p>}
           {u?.website && (
             <a href={u.website} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, color: 'var(--sea)', fontWeight: 600, textDecoration: 'none', marginBottom: 8 }}>
