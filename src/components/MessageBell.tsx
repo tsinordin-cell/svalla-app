@@ -4,14 +4,15 @@ import Link from 'next/link'
 import { createClient, getViewer } from '@/lib/supabase'
 import { countUnreadMessages, MEDDELANDEN_LASTA_HANDELSE } from '@/lib/dm'
 import Icon from '@/components/Icon'
-import { RAKNARE_STIL, TOPPKNAPP_STIL } from '@/components/toppradStil'
+import { RAKNARE_HAV_STIL, RAKNARE_STIL, TOPPKNAPP_STIL } from '@/components/toppradStil'
 
 /**
  * DM-ikon för header. Visar kuvert + badge med oläst-räknare.
  * Länkar direkt till /meddelanden (ingen dropdown — enklare än NotificationBell).
  * Realtime: lyssnar på INSERT i messages för att bump:a räknaren.
  */
-export default function MessageBell() {
+/** hav: toppraden B2 Havet, tunnare och rundare ikon och mindre räknare (Tom 2026-12-14). */
+export default function MessageBell({ hav = false }: { hav?: boolean } = {}) {
   const supabase = useRef(createClient()).current
   const [userId, setUserId] = useState<string | null>(null)
   const [unread, setUnread] = useState(0)
@@ -81,9 +82,9 @@ export default function MessageBell() {
     >
       {/* 2026-11-23 (menyförslaget): ikonen från Icon.tsx (Lucide) i stället för en egen
           inritad bubbla, och 44 px tryckyta. Räknaren har 11 px text, var 9 px. */}
-      <Icon name="messageCircle" size={22} stroke={2} />
+      {hav ? <Icon name="pratbubbla" size={25} stroke={1.5} /> : <Icon name="messageCircle" size={22} stroke={2} />}
       {unread > 0 && (
-        <span style={RAKNARE_STIL}>
+        <span style={hav ? RAKNARE_HAV_STIL : RAKNARE_STIL}>
           {unread > 9 ? '9+' : unread}
         </span>
       )}

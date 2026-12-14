@@ -15,10 +15,17 @@ export default function FlodeToppHojd() {
     const block = ref.current?.closest<HTMLElement>('.flode-topp')
     const sida = block?.parentElement
     if (!block || !sida) return
-    const topprad = block.previousElementSibling as HTMLElement | null
+    // 2026-12-14 (B2 Havet): mellan toppraden och flikraden ligger havsbandets våg
+    // (.app-topbar-vag, negativ marginal nedåt). Räkna båda, med vågens marginal.
+    const fore = block.previousElementSibling as HTMLElement | null
+    const vag = fore?.classList.contains('app-topbar-vag') ? fore : null
+    const topprad = (vag ? vag.previousElementSibling : fore) as HTMLElement | null
 
     const mat = () => {
-      const h = block.offsetHeight + (topprad?.offsetHeight ?? 0)
+      const vagH = vag && vag.offsetHeight > 0
+        ? vag.offsetHeight + (parseFloat(getComputedStyle(vag).marginBottom) || 0)
+        : 0
+      const h = block.offsetHeight + (topprad?.offsetHeight ?? 0) + vagH
       sida.style.setProperty('--flode-topp-h', `${h}px`)
     }
     mat()
@@ -27,6 +34,7 @@ export default function FlodeToppHojd() {
       ro = new ResizeObserver(mat)
       ro.observe(block)
       if (topprad) ro.observe(topprad)
+      if (vag) ro.observe(vag)
     }
     return () => ro?.disconnect()
   }, [])

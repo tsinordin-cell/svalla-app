@@ -29,3 +29,13 @@ export const RAKNARE_STIL: CSSProperties = {
   fontSize: 11, fontWeight: 700, color: '#fff', lineHeight: 1,
   boxSizing: 'content-box',
 }
+
+/** Räknaren i toppraden B2 Havet (Tom 2026-12-14): mindre och rund, med en mörkblå ring mot bandet. */
+export const RAKNARE_HAV_STIL: CSSProperties = {
+  position: 'absolute', top: 3, right: 1,
+  minWidth: 16, height: 16, padding: '0 4px', borderRadius: 8,
+  background: 'var(--acc-knapp)', boxShadow: '0 0 0 2px #1b2f44',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  fontSize: 10.5, fontWeight: 700, color: '#fff', lineHeight: 1,
+  boxSizing: 'border-box', letterSpacing: '-0.01em',
+}
