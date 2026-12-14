@@ -14370,13 +14370,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://www.vastsverige.com/en/orust/things-to-do/boating/car-less-islands/",
-      "org": "vastsverige.com",
-      "vad": "line 381, operate every day all year round, there is a bicycle ban on Käringön",
-      "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
       "url": "https://www.vastsverige.com/orust/produkter/farja-tuvesvik-gullholmen-karingon/",
       "org": "vastsverige.com",
       "vad": "Du betalar parkeringen med kort eller sms. Det finns ingen kontantbetalning., Kom i god tid då parkering för besökare ligger längre bort från färjan.",
@@ -14391,9 +14384,23 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.vastsverige.com/en/orust/things-to-do/boating/car-less-islands/",
+      "org": "vastsverige.com",
+      "vad": "there is a bicycle ban on Käringön",
+      "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
       "url": "https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html",
       "org": "Västtrafik",
       "vad": "Tidtabell för färja linje 381: Käringön - Gullholmen - Tuvesvik; Gäller 13 dec 2026 – 11 dec 2027 utom 01 apr – 31 okt  MÄTT: Tuvesvik till Käringön 35 till 45 min, Käringön till Tuvesvik 40 min.",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014638100000/",
+      "org": "Västtrafik",
+      "vad": "linje 381, \"Gäller 2026-12-13 till 2027-12-11\", tabell 6381 \"utom 01 apr – 31 okt\"; MÄTT: turer alla veckodagar, ingen tabell för april–oktober publicerad",
       "last": "2026-12-14",
       "myndighet": false
     },
@@ -15272,28 +15279,28 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://www.vastsverige.com/en/orust/things-to-do/boating/car-less-islands/",
-      "org": "Västsverige",
-      "vad": "line 381, operate every day all year round, You can bring a bicycle . OBS: samma sida anger tio minuter, men Västtrafiks tidtabell och  (5 minuter till Härmanö/Gullholmen) säger fem.",
-      "last": "2026-09-27",
+      "org": "vastsverige.com",
+      "vad": "bekräftar att Gullholmen är bilfri och har butik, kyrka, bibliotek och biograf",
+      "last": "2026-09-16",
       "myndighet": false
     },
     {
       "url": "https://www.vastsverige.com/sodrabohuslan/produkter/gullholmen-och-harmano/?site=5",
-      "org": "Västsverige",
+      "org": "vastsverige.com",
       "vad": "Gullholmen är ett av Bohusläns äldsta fiskelägen, Mycket av öns gamla karaktär finns bevarad än idag med sjöbodar, bryggor och en välbesökt gästhamn.",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://www.vastsverige.com/en/orust/trails/harmano-hiking-trails/",
-      "org": "Västsverige",
+      "org": "vastsverige.com",
       "vad": "bekräftar leder från färjeläget hela vägen till Härmanö huvud, ca 8 km uppdelat i etapper",
       "last": "2026-09-16",
       "myndighet": false
     },
     {
       "url": "https://www.vastsverige.com/orust/produkter/farja-tuvesvik-gullholmen-karingon/",
-      "org": "Västsverige",
+      "org": "vastsverige.com",
       "vad": "Gullholmen – Käringön — parkering vid Tuvesvik betalas med kort eller SMS, kontanter tas inte emot",
       "last": "2026-09-16",
       "myndighet": false
