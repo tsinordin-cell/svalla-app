@@ -985,6 +985,45 @@ img {
   }
 }
 
+/* ── Toppraden B2 Havet (Tom 2026-12-14: "Gå live med B2") ──
+   Djupblått havsband med vit logga, samma toning som Inställningarnas havsbalk.
+   Bakgrunden ligger här och inte inline: [data-theme="dark"] header skriver annars över den.
+   :not(.app-topbar--genomskinlig) så att Profilens genomskinliga rad över hero fungerar som förut. */
+.app-topbar--hav:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, rgba(19,32,47,0.97) 0%, rgba(34,56,79,0.97) 45%, rgba(30,92,130,0.97) 100%);
+  backdrop-filter: saturate(1.4) blur(16px);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+}
+[data-theme="dark"] .app-topbar--hav:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, rgba(6,13,22,0.97) 0%, rgba(14,34,51,0.97) 45%, rgba(22,74,106,0.97) 100%) !important;
+  border-bottom-color: transparent !important;
+}
+.app-topbar--genomskinlig .app-topbar-ljus { display: none; }
+/* Loggan, ikonerna och räknarnas ring: vita mot bandet. Bara på knapparna och loggan,
+   inte på notispanelen som ligger i samma header. */
+.app-topbar--hav .toppknapp,
+.app-topbar--hav .app-topbar-logga {
+  --sea: #ffffff;
+}
+/* Vågen under raden: ligger i sidan och skrollar bort med den. Den går 12 px in över
+   raden under (flikarna), så att ingen bakgrund syns mellan vågen och flikraden. */
+.app-topbar-vag {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -12px;
+  pointer-events: none;
+}
+.app-topbar-vag-1 { stop-color: #13202f; }
+.app-topbar-vag-2 { stop-color: #22384f; }
+.app-topbar-vag-3 { stop-color: #1e5c82; }
+[data-theme="dark"] .app-topbar-vag-1 { stop-color: #060d16; }
+[data-theme="dark"] .app-topbar-vag-2 { stop-color: #0e2233; }
+[data-theme="dark"] .app-topbar-vag-3 { stop-color: #164a6a; }
+@media (min-width: 1024px) {
+  .app-topbar-vag--dold-desktop { display: none; }
+}
+
+
 /* ── Focus visible (keyboard nav) ── */
 :focus-visible {
   outline: 2.5px solid var(--sea);
