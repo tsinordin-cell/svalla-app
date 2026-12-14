@@ -6,8 +6,6 @@ import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import type { Restaurant } from '@/lib/supabase'
 import Image from 'next/image'
 import Link from 'next/link'
-import PlatsTillbakaPil from '@/components/PlatsTillbakaPil'
-import TillbakaTillRutt from '@/components/TillbakaTillRutt'
 import { notFound } from 'next/navigation'
 import ReviewSection from '@/components/ReviewForm'
 import BookmarkButton from '@/components/BookmarkButton'
@@ -595,16 +593,20 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
        (mörk pill med text, blå pill "Dela", vit rundel, vita pilar). Nu en
        stil för alla: lika stora runda, halvgenomskinligt mörka knappar med
        vit ikon (.bild-knapp i globals.css). */}
-   {/* Samma pil som förut; går tillbaka till rutten när man kom från en
-       rutt (Tom 2026-12-13), annars till Utforska. */}
-   <PlatsTillbakaPil
+   <Link
+     href="/upptack"
+     aria-label="Tillbaka till Utforska"
+     title="Tillbaka till Utforska"
      className="bild-knapp"
      style={{
        position: 'absolute', top: 'calc(14px + env(safe-area-inset-top, 0px))', left: 14,
        zIndex: 4,
      }}
-   />
-   <TillbakaTillRutt />
+   >
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden>
+       <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+     </svg>
+   </Link>
 
    <div style={{
      position: 'absolute', top: 'calc(14px + env(safe-area-inset-top, 0px))', right: 14,

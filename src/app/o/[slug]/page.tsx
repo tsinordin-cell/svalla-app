@@ -2,7 +2,6 @@ import { serializeForScript } from '@/lib/serializeForScript'
 import { aktuelltAr, medAktuelltAr } from '@/lib/aktuelltAr'
 import type { Metadata } from 'next'
 import SidHuvud from '@/components/SidHuvud'
-import TillbakaTillRutt from '@/components/TillbakaTillRutt'
 import { regionForIsland } from '@/lib/region-lank'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -323,8 +322,6 @@ export default async function IslandPage({ params }: Props) {
  {/* ── NAV ─────────────────────────────────────────────────── */}
  {/* revision 2026-10-02: mork-yta = vit fokusring (globals.css), --sea syntes inte här. */}
  <SidHuvud />
- {/* Tillbaka till rutten när man kom hit från ruttsidan (Tom 2026-12-13). */}
- <TillbakaTillRutt />
 
  {/* Ösidan Navet: toppbild, vägval med foton och Allt om ön (Max 2026-11-28). */}
  <OsidaForslag data={{
