@@ -35,7 +35,8 @@ export const INST_CSS = `
   background:rgba(255,255,255,.14);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none}
 .inst-ark{position:relative;margin-top:-24px;background:var(--i-bg);border-radius:24px 24px 0 0}
 .inst-ark-inre{max-width:520px;margin:0 auto;padding:22px 16px 0}
-.inst-rubrik{font-size:13px;font-weight:650;color:var(--i-txt2);margin:0 4px 9px}
+/* h2 får annars Playfair från den globala rubrikregeln; skissen B har sidans vanliga typsnitt här. */
+.inst-rubrik{font-family:inherit;letter-spacing:normal;font-size:13px;font-weight:650;color:var(--i-txt2);margin:0 4px 9px}
 .inst-rutor3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
 .inst-rutor2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
 .inst-ruta{appearance:none;border:none;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
