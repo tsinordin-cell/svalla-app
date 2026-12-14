@@ -11,6 +11,9 @@ type Reserv = { href: string; text: string; namn: string }
  * 2026-12-14: "Rätta alla först"). Kom man hit på annat sätt, t.ex. med en
  * direktlänk, går pilen till `reserv` (öns region i listan Öar).
  */
+/** Långa sidnamn kortas med … så att pilen inte breder ut sig över bilden. */
+const PIL_TEXT = { display: 'inline-block', maxWidth: '9.5em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const
+
 export default function TillbakaTillRutt({ className, radKlass, reserv }: { className?: string; radKlass?: string; reserv?: Reserv }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -34,7 +37,7 @@ export default function TillbakaTillRutt({ className, radKlass, reserv }: { clas
       <div className={radKlass}>
         <button type="button" className={className} aria-label={namn} onClick={() => gaTillbakaTillRutten(fran, url => router.push(url))}>
           {pil}
-          <span>{text}</span>
+          <span style={PIL_TEXT}>{text}</span>
         </button>
       </div>
     )
@@ -46,7 +49,7 @@ export default function TillbakaTillRutt({ className, radKlass, reserv }: { clas
     <div className={radKlass}>
       <a href={reserv.href} className={className} aria-label={reserv.namn}>
         {pil}
-        <span>{reserv.text}</span>
+        <span style={PIL_TEXT}>{reserv.text}</span>
       </a>
     </div>
   )

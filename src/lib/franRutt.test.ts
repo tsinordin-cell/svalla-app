@@ -223,3 +223,12 @@ describe('trycket på länkar', () => {
     expect(etikettFor('/rutter', '?vy=oar')).toBe('Öar')
   })
 })
+
+describe('öns undersidor', () => {
+  it('heter som flikarna', () => {
+    rubrik = 'Restauranger på Ornö'
+    tryck('/upptack/orno-brodbod-deli', '/o/orno/restauranger', '')
+    expect(lasFranRutt('/upptack/orno-brodbod-deli')?.etikett).toBe('Restauranger')
+    expect(etikettFor('/o/orno/komma-dit')).toBe('Komma dit')
+  })
+})

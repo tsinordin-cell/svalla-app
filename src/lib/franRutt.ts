@@ -74,9 +74,24 @@ export function etikettFor(path: string, search = '', rubrik?: string | null): s
   if (path === '/feed') return 'Flödet'
   if (path === '/guide') return 'Thorkel'
   if (path === '/') return 'Start'
+  // Öns undersidor heter som sina flikar på ösidan ("Restauranger", "Boende" ...).
+  const del = /^\/o\/[^/]+\/([^/]+)\/?$/.exec(path)?.[1]
+  if (del && SEKTION[del]) return SEKTION[del]!
   const r = (rubrik ?? '').replace(/\s+/g, ' ').trim()
   if (r && r.length <= MAX_TEXT) return r
   return 'Tillbaka'
+}
+
+/** Öns undersidor, med samma namn som flikarna på sidorna. */
+const SEKTION: Record<string, string> = {
+  restauranger: 'Restauranger',
+  boende: 'Boende',
+  aktiviteter: 'Aktiviteter',
+  hamnar: 'Hamnar',
+  'komma-dit': 'Komma dit',
+  bad: 'Bad',
+  'med-barn': 'Med barn',
+  hantverkare: 'Hantverk',
 }
 
 const NAMN: Record<string, string> = {
