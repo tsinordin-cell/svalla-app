@@ -694,6 +694,14 @@ export default function UpptackExplorer() {
             ${p.slug ? `<a class="sk-knapp" href="/upptack/${p.slug}">Visa platsen</a>` : ''}
           </div>
         `)
+        // Kortet är högre med bild. Hamnar det under filterraden flyttas kartan ned så hela kortet syns.
+        popup.on('open', () => {
+          try {
+            const r = popup.getElement()?.getBoundingClientRect()
+            const m = map.getContainer().getBoundingClientRect()
+            if (r && r.top < m.top + 64) map.panBy([0, r.top - m.top - 64], { duration: 300 })
+          } catch { /* kartan borta */ }
+        })
         const marker = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 1] })
           .setLngLat([p.longitude, p.latitude])
           .setPopup(popup)
