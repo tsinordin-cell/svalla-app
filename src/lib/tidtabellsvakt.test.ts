@@ -38,3 +38,28 @@ describe('tidtabellsvakten', () => {
     expect(tabellTitel('2026-12-12')).toBe('TIDTABELL: Tabeller som går ut 12 december 2026')
   })
 })
+
+describe('egna giltigTill-datum (beställningsrutan och resvägsfakta)', () => {
+  it('läser giltigTill ur bestallning.ts och resvagFakta.ts med ö och rad', async () => {
+    const { lasGiltigTill } = await import('../../scripts/tidtabellsvakt.mjs')
+    const poster = lasGiltigTill()
+    const filer = new Set(poster.map((p: { fil: string }) => p.fil))
+    expect(filer.has('src/lib/bestallning.ts')).toBe(true)
+    expect(filer.has('src/lib/resvagFakta.ts')).toBe(true)
+    for (const p of poster) {
+      expect(p.slut).toMatch(/^20\d\d-\d\d-\d\d$/)
+      expect(p.url).toMatch(/^svalla:src\/lib\/[A-Za-z]+\.ts#[a-z0-9-]+:\d+$/)
+    }
+  })
+
+  it('varnar 21 dagar innan ett eget giltigTill går ut, och korttexten säger vad som händer', async () => {
+    const m = await import('../../scripts/tidtabellsvakt.mjs')
+    const egen = [{ fil: 'src/lib/resvagFakta.ts', rad: 10, url: 'svalla:src/lib/resvagFakta.ts#sandhamn:10', vardnamn: 'svalla (giltigTill)', start: '2027-04-11', slut: '2027-04-11' }]
+    expect(m.utgaende(egen, '2027-03-15')).toHaveLength(0)
+    const ut = m.utgaende(egen, '2027-03-25')
+    expect(ut).toHaveLength(1)
+    const text = m.tabellText('2027-04-11', ut, 'nu')
+    expect(text).toContain('(sandhamn): giltigTill 2027-04-11')
+    expect(text).toContain('döljs pris, biljett och vanliga frågor')
+  })
+})
