@@ -143,10 +143,10 @@ function HavLjus() {
 }
 
 /** Bandets nedre del: samma blå toning som raden, och en våg mot sidan under.
- *  hog: 14 px högre band under den stora loggan, som på bilden av B2. */
+ *  hog: 8 px högre band under den stora loggan, som på bilden av B2. */
 function HavVag({ doljPaDesktop, hog }: { doljPaDesktop: boolean; hog: boolean }) {
-  const h = hog ? 44 : 30
-  const y = (n: number) => n + (hog ? 14 : 0)
+  const h = hog ? 38 : 30
+  const y = (n: number) => n + (hog ? 8 : 0)
   return (
     <div className={`app-topbar-vag${doljPaDesktop ? ' app-topbar-vag--dold-desktop' : ''}`} aria-hidden="true">
       <svg viewBox={`0 0 390 ${h}`} preserveAspectRatio="none" focusable="false" style={{ display: 'block', width: '100%', height: h }}>
@@ -163,7 +163,7 @@ function HavVag({ doljPaDesktop, hog }: { doljPaDesktop: boolean; hog: boolean }
         <path d={`M0 0 H390 V${y(20)} C 340 ${y(26)}, 270 ${y(26)}, 195 ${y(21)} C 120 ${y(16)}, 60 ${y(18)}, 0 ${y(23)} Z`} fill="url(#app-topbar-hav)" />
         <circle cx="58" cy={y(7) - (hog ? 4 : 0)} r=".9" fill="#ffffff" fillOpacity=".35" />
         <circle cx="244" cy={y(5) - (hog ? 2 : 0)} r=".8" fill="#ffffff" fillOpacity=".25" />
-        {hog && <circle cx="338" cy="19" r=".8" fill="#ffffff" fillOpacity=".3" />}
+        {hog && <circle cx="338" cy="15" r=".8" fill="#ffffff" fillOpacity=".3" />}
       </svg>
     </div>
   )

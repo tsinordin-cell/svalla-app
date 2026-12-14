@@ -999,6 +999,27 @@ img {
   border-bottom-color: transparent !important;
 }
 .app-topbar--genomskinlig .app-topbar-ljus { display: none; }
+/* Överst på sidan är raden helt täckande, så att den och vågen under blir ett band utan skarv
+   (0,97 släppte igenom sidans beige och gav en ljusare rand). Skrollat är den lätt genomskinlig. */
+.app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+}
+[data-theme="dark"] .app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%) !important;
+}
+/* I appen och på hemskärmen ligger telefonens statusrad ovanför raden (html har padding för
+   notchen). Bandet fortsätter upp bakom klockan, som på bilden av B2. I en vanlig webbläsare
+   är höjden 0. */
+.app-topbar--hav:not(.app-topbar--genomskinlig)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: env(safe-area-inset-top, 0px);
+  background: inherit;
+  pointer-events: none;
+}
 /* Loggan, ikonerna och räknarnas ring: vita mot bandet. Bara på knapparna och loggan,
    inte på notispanelen som ligger i samma header. */
 .app-topbar--hav .toppknapp,
@@ -1022,12 +1043,12 @@ img {
 @media (min-width: 1024px) {
   .app-topbar-vag--dold-desktop { display: none; }
 }
-/* B2 som på bilden (Tom 2026-12-14): överst på sidan sitter raden 7 px lägre och loggan är
+/* B2 som på bilden (Tom 2026-12-14): överst på sidan sitter raden 11 px lägre och loggan är
    1,5 gånger större, inne i det högre bandet. Raden är fortfarande 44 + 1 px i sidan, så inget
    under den flyttar sig när den blir smal. top i stället för transform, eftersom notispanelen
    är position: fixed och skulle hamna fel inuti ett transformerat element. */
 .app-topbar--stor > div { transition: top 0.22s ease; }
-.app-topbar--stor.app-topbar--overst > div { top: 7px; }
+.app-topbar--stor.app-topbar--overst > div { top: 11px; }
 .app-topbar--stor .app-topbar-logga { transition: transform 0.22s ease; transform-origin: 50% 50%; }
 .app-topbar--stor.app-topbar--overst .app-topbar-logga { transform: scale(1.5); }
 @media (prefers-reduced-motion: reduce) {
