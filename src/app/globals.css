@@ -1043,6 +1043,13 @@ img {
 @media (min-width: 1024px) {
   .app-topbar-vag--dold-desktop { display: none; }
 }
+/* Flikraden Flöde · Forum · Topplista under bandet (Tom 2026-12-14: "smälter inte in bra"):
+   på mobil utan vit bakgrund, så att texten och det blå strecket står direkt på sidan under
+   vågen. På dator, där toppraden är dold, är raden som förut. */
+@media (max-width: 1023px) {
+  .flode-flikar { background: transparent !important; }
+}
+
 /* B2 som på bilden (Tom 2026-12-14): överst på sidan sitter raden 11 px lägre och loggan är
    1,5 gånger större, inne i det högre bandet. Raden är fortfarande 44 + 1 px i sidan, så inget
    under den flyttar sig när den blir smal. top i stället för transform, eftersom notispanelen
