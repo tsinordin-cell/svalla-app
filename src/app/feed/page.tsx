@@ -8,6 +8,7 @@ import StoriesStrip from '@/components/StoriesStrip'
 import LoppisFeedBanner from '@/components/LoppisFeedBanner'
 import NewsletterOptInBanner from '@/components/NewsletterOptInBanner'
 import AppTopBar from '@/components/AppTopBar'
+import { FLODE_TONING } from '@/lib/flodeToning'
 import FlodeToppHojd from '@/components/FlodeToppHojd'
 import AchievementFeedCard from '@/components/AchievementFeedCard'
 import RealtimeFeedBanner from '@/components/RealtimeFeedBanner'
@@ -215,13 +216,14 @@ export default async function FeedPage(
  </div>
 
  <div className="feed-ambient-top" style={{
- background: 'linear-gradient(180deg, #e9d9c4 0%, #e4dfd1 25%, #dbe6e7 55%, var(--bg) 100%)',
+ background: FLODE_TONING,
  backgroundAttachment: 'local',
  }}>
 
  {/* ── Greeting ── */}
  {feedUsername && (
- <div style={{ maxWidth: 640, margin: '0 auto', padding: '8px 20px 2px' }}>
+ <div style={{ maxWidth: 640, margin: '0 auto', padding: '8px 16px 2px' }}>
+ {/* 2026-12-14: 16 px i sidled, samma vänsterkant som "I vinter" och korten under (var 20). */}
  {/* 2026-11-27 (Tom): tätare topp. NATT 12 px högre upp (luft ovan 20 → 8), luften
      under hälsningen 8 → 2 och radhöjd 1.15 → 1.1 så väderraden kommer närmare. */}
  <div className="feed-time-label" style={{ fontSize: 10.5, fontWeight: 600, color: 'rgba(22,45,58,0.45)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 5 }}>
