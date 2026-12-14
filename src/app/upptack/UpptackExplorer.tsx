@@ -366,7 +366,7 @@ export default function UpptackExplorer() {
     if (!d || !lista || e.pointerId !== d.id) return
     const dy = e.clientY - d.y
     if (!d.flyttat && Math.abs(dy) < 6) return
-    if (!d.flyttat) { d.flyttat = true; try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch { /* ok */ } }
+    if (!d.flyttat) { d.flyttat = true; lista.parentElement?.classList.add('upx-drar'); try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch { /* ok */ } }
     const l = gardinLagen()
     const h = Math.max(l.min, Math.min(l.full, d.h - dy))
     lista.style.transition = 'none'
@@ -378,6 +378,7 @@ export default function UpptackExplorer() {
     const lista = listScrollRef.current
     draRef.current = null
     if (!d || !lista || !d.flyttat) return
+    lista.parentElement?.classList.remove('upx-drar')
     ignoreraKlickRef.current = true
     window.setTimeout(() => { ignoreraKlickRef.current = false }, 350)
     const l = gardinLagen()
@@ -2073,12 +2074,14 @@ export default function UpptackExplorer() {
           .upx-split.sheet-full .upx-list { height: calc(100% - 24px); }
 
           /* När minimerat: göm scrollande innehåll så bara handle + count syns */
-          .upx-split.sheet-min .upx-list > *:not(.upx-sheet-handle):not(.upx-list-meta) {
+          .upx-split.sheet-min:not(.upx-drar) .upx-list > *:not(.upx-sheet-handle):not(.upx-list-meta) {
             display: none !important;
           }
           .upx-split.sheet-min .upx-list-meta { padding-top: 0; }
           /* Gardinen dras med fingret i handtaget och rubriken (2026-12-14). */
           .upx-split .upx-sheet-handle, .upx-split .upx-list-meta { touch-action: none; user-select: none; -webkit-user-select: none; }
+          /* Under draget syns listans innehåll, och vädret och positionsknappen göms så att de inte hamnar på gardinen. */
+          .upx-split.upx-drar .upx-weather-wrap, .upx-split.upx-drar .upx-locate { opacity: 0; pointer-events: none; }
           .upx-split.sheet-min .upx-sheet-handle { height: 20px; margin: 4px 0 0; }
 
           /* Drag-handle */
