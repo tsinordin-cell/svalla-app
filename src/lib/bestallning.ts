@@ -1369,7 +1369,7 @@ export type BestallningsLage =
 
 /** Svensk datumtext, t.ex. "13 december 2026". */
 export function datumText(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number)
+  const [y = 0, m = 1, d = 1] = iso.split('-').map(Number)
   const man = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
   return `${d} ${man[m - 1]} ${y}`
 }
