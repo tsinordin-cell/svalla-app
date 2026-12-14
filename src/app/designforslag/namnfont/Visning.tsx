@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { useTheme } from '@/components/ThemeProvider'
 
 const NAMN = 'fredde123567'
@@ -90,6 +90,10 @@ export default function Visning({ vy, t, ram }: { vy?: string; t?: string; ram?:
   const { setTheme } = useTheme()
   useEffect(() => { setTheme(t === 'mork' ? 'dark' : 'light') }, [t]) // eslint-disable-line react-hooks/exhaustive-deps
   const ny = vy !== 'fore'
+  // Blockera- och Notiser-rutan skapas i webbläsaren först när man trycker, precis som på
+  // sajten. Det spelar roll: en gammal regel i globals.css matchar bara serverns stilsträng.
+  const [klar, setKlar] = useState(false)
+  useEffect(() => { setKlar(true) }, [])
   // ?ram=390 visar sidan i en ram som är exakt 390 px bred (iPhone), eftersom
   // webbläsaren som tar bilderna inte kan bli smalare än 500 px.
   if (ram) {
@@ -108,8 +112,8 @@ export default function Visning({ vy, t, ram }: { vy?: string; t?: string; ram?:
       <Rubrik>2. Någon annans profil</Rubrik><Profil ny={ny} annan />
       <Rubrik>3. Min skärgård</Rubrik><MinSkargard ny={ny} />
       <Rubrik>4. Säsongsrecap</Rubrik><Wrapped ny={ny} />
-      <Rubrik>5. Blockera-rutan</Rubrik><Blockera ny={ny} />
-      <Rubrik>6. Notiser-rutan</Rubrik><Notiser ny={ny} />
+      <Rubrik>5. Blockera-rutan</Rubrik>{klar && <Blockera ny={ny} />}
+      <Rubrik>6. Notiser-rutan</Rubrik>{klar && <Notiser ny={ny} />}
     </div>
   )
 }
