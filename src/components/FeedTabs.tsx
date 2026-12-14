@@ -130,10 +130,10 @@ export default function FeedTabs({ allTrips, followingTrips, isLoggedIn }: { all
               key={s.value}
               active={sortKey === s.value}
               onClick={() => setSortKey(s.value)}
+              style={s.value === 'magic' && sortKey !== s.value ? { color: 'var(--amber, #c96e2a)' } : undefined}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                {/* 2026-12-14: bara stjärnan i Magiska är orange, texten som de andra knapparna. */}
-                {s.icon && <span style={{ display: 'inline-flex', color: s.value === 'magic' && sortKey !== s.value ? 'var(--amber, #c96e2a)' : undefined }}>{s.icon}</span>}
+                {s.icon}
                 {s.label}
               </span>
             </Pill>

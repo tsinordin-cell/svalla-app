@@ -1050,13 +1050,6 @@ img {
   .flode-flikar { background: transparent !important; }
 }
 
-/* Flödets filterknappar (ui/Pill): vald knapp i marinblått i ljust tema, som bandet och
-   flikstrecket (Tom 2026-12-14). Mörkt tema behåller sin färg. */
-html:not([data-theme="dark"]) {
-  --pill-vald: #1e5c82;
-  --pill-vald-skugga: rgba(30, 92, 130, 0.25);
-}
-
 /* B2 som på bilden (Tom 2026-12-14): överst på sidan sitter raden 11 px lägre och loggan är
    1,5 gånger större, inne i det högre bandet. Raden är fortfarande 44 + 1 px i sidan, så inget
    under den flyttar sig när den blir smal. top i stället för transform, eftersom notispanelen

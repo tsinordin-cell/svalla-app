@@ -30,12 +30,10 @@ const Pill: React.FC<PillProps> = ({ active = false, children, style, className,
     fontFamily: 'inherit',
   }
 
-  // 2026-12-14 (Tom: grafiska förbättringar i Flödet): vald knapp i samma marinblå som
-  // toppradens band och flikstrecket i ljust tema (--pill-vald i globals.css). Var grönblå.
   const activeStyle: React.CSSProperties = {
-    background: 'var(--pill-vald, var(--teal, #0a7b8c))',
+    background: 'var(--teal, #0a7b8c)',
     color: '#fff',
-    boxShadow: '0 2px 8px var(--pill-vald-skugga, rgba(10,123,140,0.22))',
+    boxShadow: '0 2px 8px rgba(10,123,140,0.22)',
   }
 
   const defaultStyle: React.CSSProperties = {
