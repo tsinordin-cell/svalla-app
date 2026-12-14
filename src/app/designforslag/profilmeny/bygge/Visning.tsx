@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTheme } from '@/components/ThemeProvider'
 import { Ban, Flag } from '@/components/icons/LucideIcons'
 import BlockButton from '@/components/BlockButton'
@@ -45,9 +45,20 @@ function Fore() {
   )
 }
 
-export default function Visning({ vy, t }: { vy?: string; t?: string }) {
+export default function Visning({ vy, t, ram }: { vy?: string; t?: string; ram?: string }) {
   const { setTheme } = useTheme()
+  const [anmalOppen, setAnmalOppen] = useState(false)
   useEffect(() => { setTheme(t === 'mork' ? 'dark' : 'light') }, [t]) // eslint-disable-line react-hooks/exhaustive-deps
+  // ?ram=390 visar samma vy i en ram som är exakt 390 px bred (iPhone), eftersom
+  // webbläsaren som tar bilderna inte kan bli smalare än 500 px.
+  if (ram) {
+    const q = new URLSearchParams({ ...(vy ? { vy } : {}), ...(t ? { t } : {}) }).toString()
+    return (
+      <div style={{ minHeight: '100vh', background: '#e8e4dc', display: 'flex', justifyContent: 'center', padding: '20px 0' }}>
+        <iframe title="390 px" src={`/designforslag/profilmeny/bygge?${q}`} style={{ width: Number(ram) || 390, height: 844, border: 'none', borderRadius: 40, background: '#fff', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }} />
+      </div>
+    )
+  }
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: '[aria-label="Skicka feedback eller tips till Svalla"]{display:none!important}' }} />
@@ -58,9 +69,11 @@ export default function Visning({ vy, t }: { vy?: string; t?: string }) {
           avatar={null}
           onClose={() => {}}
           blockera={<BlockButton targetUserId={EXEMPEL_ID} targetUsername={NAMN} initialBlocked={false} rad />}
-          onAnmal={() => {}}
+          onAnmal={() => setAnmalOppen(true)}
         />
       )}
+      {/* Samma anmälningsdialog som på profilen, styrd på samma sätt. Ingen anmälan skickas i förhandsvisningen. */}
+      <ReportButton targetType="user" targetId={EXEMPEL_ID} open={anmalOppen} onOpenChange={setAnmalOppen} />
     </>
   )
 }
