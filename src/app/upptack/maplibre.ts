@@ -8,10 +8,38 @@ import type * as MapLibre from 'maplibre-gl'
 
 let pagaende: Promise<typeof MapLibre> | null = null
 
+type MedGlobal = { maplibregl?: typeof MapLibre }
+
+/**
+ * Utforska förladdar MapLibre som egen fil från HTML:en (page.tsx, 2026-12-14).
+ * Finns skriptet används det. Annars, eller om skriptet inte blir klart inom
+ * 10 sekunder eller fallerar, hämtas samma kod som vanligt via import().
+ */
+function franSkript(): Promise<typeof MapLibre> | null {
+  if (typeof window === 'undefined') return null
+  const w = window as unknown as MedGlobal
+  if (w.maplibregl) return Promise.resolve(w.maplibregl)
+  const skript = document.querySelector<HTMLScriptElement>('script[data-maplibre]')
+  if (!skript) return null
+  return new Promise((klar, fel) => {
+    const tid = window.setTimeout(() => fel(new Error('maplibre-skriptet tog för lång tid')), 10_000)
+    skript.addEventListener('load', () => {
+      window.clearTimeout(tid)
+      if (w.maplibregl) klar(w.maplibregl)
+      else fel(new Error('maplibregl saknas efter skriptet'))
+    }, { once: true })
+    skript.addEventListener('error', () => { window.clearTimeout(tid); fel(new Error('maplibre-skriptet laddades inte')) }, { once: true })
+  })
+}
+
+function viaImport(): Promise<typeof MapLibre> {
+  return import('maplibre-gl').then((m) => (m.default ?? m) as typeof MapLibre)
+}
+
 export function hamtaMaplibre(): Promise<typeof MapLibre> {
   if (!pagaende) {
-    pagaende = import('maplibre-gl')
-      .then((m) => (m.default ?? m) as typeof MapLibre)
+    const skript = franSkript()
+    pagaende = (skript ? skript.catch(() => viaImport()) : viaImport())
       .catch((e) => { pagaende = null; throw e })
   }
   return pagaende
