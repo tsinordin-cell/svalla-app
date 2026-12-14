@@ -1,4 +1,5 @@
 'use client'
+import TillbakaTillRutt from '@/components/TillbakaTillRutt'
 /**
  * Förslag E, Navet (Max 2026-11-27): ösidan som ett kort nav i stället för ett långt dokument.
  *
@@ -369,6 +370,8 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
       {!aktiv ? (
         <>
           <header className="e-topp" style={hubfoto ? { backgroundImage: "url('" + hubfoto.url + "')" } : undefined}>
+            {/* Bara när man kom hit direkt från en rutt (Tom 2026-12-14). */}
+            <TillbakaTillRutt radKlass="e-rutt-rad" className="e-chip e-chip-lank e-rutt" />
             <div className="e-topp-inre">
               <nav className="e-smulor" aria-label="Brödsmulor"><a href="/">Hem</a> › <a href={data.regionHref}>{data.region}</a> › <span>{data.namn}</span></nav>
               <h1 className="e-h1">{data.namn}</h1>
@@ -522,6 +525,8 @@ const CSS = `
 .e-chip-lank{color:#fff;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .e-chip-lank:hover{background:rgba(255,253,248,.28)}
 .e-chip i{font-style:normal;opacity:.9}
+.e-rutt-rad{position:absolute;top:16px;left:0;right:0;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px;pointer-events:none}
+.e-rutt{pointer-events:auto;gap:4px;padding:7px 14px 7px 9px;text-shadow:none}
 .e-passar{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3d5865}
 .e-passar b{color:#0d2440;margin-right:4px}
 .e-kredit{position:absolute;right:12px;bottom:40px;font-size:10px;color:rgba(255,255,255,.7)}

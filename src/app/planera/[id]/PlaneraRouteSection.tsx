@@ -26,6 +26,7 @@ import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
+import { glomRutten, tasSkrollForRutt } from '@/lib/franRutt'
 
 // ── Inline haversine ────────────────────────────────────────────────────────
 // Importera ALDRIG calculatePathDistanceKm från seaPathfinder här —
@@ -202,6 +203,21 @@ export default function PlaneraRouteSection({
     const nya = valda.includes(key) ? valda.filter(k => k !== key) : [...valda, key]
     raknaVia(nya, key)
   }
+
+  // Tillbaka från en ö- eller platssida (Tom 2026-12-13): hamna på samma
+  // ställe i listan som när man lämnade rutten. Två bildrutor väntar in
+  // listan och kartan innan sidan skrollas.
+  useEffect(() => {
+    glomRutten()
+    const lage = tasSkrollForRutt(window.location.pathname)
+    if (lage === null) return
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (lage.y) window.scrollTo({ top: lage.y, behavior: 'instant' as ScrollBehavior })
+      // På dator skrollar panelen till höger, inte sidan.
+      const ark = document.querySelector('.rv-ark')
+      if (lage.ark && ark) ark.scrollTop = lage.ark
+    }))
+  }, [])
 
   // Stopp i adressen (?via=id,id) läggs till när sidan öppnas.
   useEffect(() => {

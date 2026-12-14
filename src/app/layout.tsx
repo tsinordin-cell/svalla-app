@@ -17,6 +17,7 @@ import Nav from '@/components/Nav'
 import Sidtopp from '@/components/Sidtopp'
 import InstallPrompt from '@/components/InstallPrompt'
 import PushPrompt from '@/components/PushPrompt'
+import SidSparare from '@/components/SidSparare'
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister'
 import ToastContainer from '@/components/Toast'
 import ThemeProvider from '@/components/ThemeProvider'
@@ -193,6 +194,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Suspense fallback={null}><Nav /></Suspense>
             <Suspense fallback={null}><InstallPrompt /></Suspense>
             <Suspense fallback={null}><PushPrompt /></Suspense>
+            <Suspense fallback={null}><SidSparare /></Suspense>
             <ServiceWorkerRegister />
             <ToastContainer />
             <OfflineToast />
