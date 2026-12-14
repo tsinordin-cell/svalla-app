@@ -411,7 +411,8 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     ],
     kallor: ["https://tidtabeller.vasttrafik.se/5283__0__LINE__20261213__20270606__52be0cc8-e681-4a3d-9414-619e48ec9ad0__1,0__2871405.html", "https://tidtabeller.vasttrafik.se/5282__0__LINE__20261213__20270606__88571092-4dde-497a-beb0-0953dbb1b7ee__1,0__2871378.html", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/", "https://styrsobolaget.se/biljetter/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: https://tidtabeller.vasttrafik.se/5283__0__LINE__20261213__20270606__52be0cc8-e681-4a3d-9414-619e48ec9ad0__1,0__2871405.html "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-14)
+    giltigTill: "2027-06-06",
   },
   "vrango": {
     // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ · https://styrsobolaget.se/biljetter/ (kontrollerad 2026-12-14)
@@ -430,25 +431,27 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     ],
     kallor: ["https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/", "https://styrsobolaget.se/biljetter/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-14)
+    giltigTill: "2027-06-06",
   },
   "ockero": {
-    // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html · https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ (kontrollerad 2026-12-14)
+    // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html · https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ · https://tidtabeller.vasttrafik.se/6281__0__LINE__20261213__20271211__22814e0a-f1b6-4f42-93bf-04b9a8f32a64__0,0__2856835.html (kontrollerad 2026-12-14)
     beskrivning: "Buss 290 tar 57 till 60 minuter från Nils Ericson Terminalen till Öckerö på vardagar, och vägfärjan är gratis. Västtrafik zon A, vuxen 38 kr.",
     pris: "Vuxen 38 kr (Västtrafik, zon A); vägfärjan är avgiftsfri",
     biljett: "Västtrafiks biljett gäller",
     faq: [
-      // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html · https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ (kontrollerad 2026-12-14)
+      // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html · https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ · https://tidtabeller.vasttrafik.se/6281__0__LINE__20261213__20271211__22814e0a-f1b6-4f42-93bf-04b9a8f32a64__0,0__2856835.html (kontrollerad 2026-12-14)
       { fraga: "Hur tar man sig till Öckerö?", svar: "Buss 290 går vardagar från Nils Ericson Terminalen och följer med vägfärjan Hönöleden. Alla dagar kan du ta X6 till Lilla Varholmen, vägfärjan till Hönö och buss 1 vidare till Öckerö." },
       { fraga: "Hur lång tid tar resan till Öckerö?", svar: "Buss 290 tar 57 till 60 minuter från Nils Ericson Terminalen till Öckerö färjeläge. Vägfärjan över Hönöleden tar 13 minuter." },
       { fraga: "Vad kostar resan till Öckerö?", svar: "Öckerö ligger i Västtrafiks zon A, så en enkelbiljett för vuxen kostar 38 kr. Resan med vägfärjan är avgiftsfri." },
-      // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html · https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ (kontrollerad 2026-12-14)
+      // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html · https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/ · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ · https://tidtabeller.vasttrafik.se/6281__0__LINE__20261213__20271211__22814e0a-f1b6-4f42-93bf-04b9a8f32a64__0,0__2856835.html (kontrollerad 2026-12-14)
       { fraga: "Gäller Västtrafiks biljett till Öckerö?", svar: "Ja, Västtrafiks biljett för zon A gäller på bussarna." },
       { fraga: "Går det att åka till Öckerö på vintern?", svar: "Ja, buss 290 och X6 går enligt tabellerna från 13 december 2026." },
     ],
-    kallor: ["https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html", "https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html", "https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/"],
+    kallor: ["https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html", "https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html", "https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/", "https://tidtabeller.vasttrafik.se/6281__0__LINE__20261213__20271211__22814e0a-f1b6-4f42-93bf-04b9a8f32a64__0,0__2856835.html"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: inget slutdatum i https://www.vasttrafik.se/biljetter/enkelbiljetter/ "Pris för enkelbiljett", därför kontrolldatum + 180 dagar; tabellerna gäller längre (X6 till 2027-06-13, 290 till 2027-12-11) (läst 2026-12-14)
+    giltigTill: "2027-06-12",
   },
   "roro": {
     // KÄLLA: https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html · https://tidtabeller.vasttrafik.se/6281__0__LINE__20261213__20271211__22814e0a-f1b6-4f42-93bf-04b9a8f32a64__0,0__2856835.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/ · https://www.trafikverket.se/contentassets/5ff05e77bb514ea8af1ecaf496895324/ordinarie-tidtabell---vardag-och-helg-2026-05-25.pdf · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ (kontrollerad 2026-12-14)
@@ -466,7 +469,8 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     ],
     kallor: ["https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6290__0__LINE__20261213__20271211__88e62652-5fae-4c30-8d7a-84307110cf99__0,0__2857079.html", "https://tidtabeller.vasttrafik.se/6281__0__LINE__20261213__20271211__22814e0a-f1b6-4f42-93bf-04b9a8f32a64__0,0__2856835.html", "https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/", "https://www.trafikverket.se/contentassets/5ff05e77bb514ea8af1ecaf496895324/ordinarie-tidtabell---vardag-och-helg-2026-05-25.pdf", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: inget slutdatum i https://www.vasttrafik.se/biljetter/enkelbiljetter/ "Pris för enkelbiljett", därför kontrolldatum + 180 dagar; buss 290 och 1 gäller till 2027-12-11, Nordöleden saknar slutdatum (läst 2026-12-14)
+    giltigTill: "2027-06-12",
   },
   "dyron": {
     // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html · https://tidtabeller.vasttrafik.se/6326__0__LINE__20261213__20270331__182bf520-69ad-496b-82ce-c22c06fcac5c__0,0__2827272.html · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ (kontrollerad 2026-12-14)
@@ -485,7 +489,8 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     ],
     kallor: ["https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html", "https://tidtabeller.vasttrafik.se/6326__0__LINE__20261213__20270331__182bf520-69ad-496b-82ce-c22c06fcac5c__0,0__2827272.html", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: https://tidtabeller.vasttrafik.se/6326__0__LINE__20261213__20270331__182bf520-69ad-496b-82ce-c22c06fcac5c__0,0__2827272.html "Gäller 13 dec 2026 – 31 mar 2027" (läst 2026-12-14)
+    giltigTill: "2027-03-31",
   },
   "karingon": {
     // KÄLLA: https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ · https://www.andersbat.se/battaxi/ (kontrollerad 2026-12-14)
@@ -494,7 +499,7 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     biljett: "Västtrafiks biljett gäller",
     faq: [
       // KÄLLA: https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ · https://www.andersbat.se/battaxi/ (kontrollerad 2026-12-14)
-      { fraga: "Vilka båtar går till Käringön?", svar: "Västtrafiks personfärja linje 381 går alla dagar året runt. Anders Båt kör också fasta båttaxiturer från bland annat Hälleviksstrand." },
+      { fraga: "Vilka båtar går till Käringön?", svar: "Västtrafiks personfärja linje 381 går alla dagar, enligt tabellen från 13 december 2026. Anders Båt kör också fasta båttaxiturer från bland annat Hälleviksstrand." },
       { fraga: "Varifrån går båten till Käringön?", svar: "Linje 381 går från Tuvesvik på västra Orust." },
       { fraga: "Hur lång tid tar båten till Käringön?", svar: "Båten tar 35 till 45 minuter från Tuvesvik, enligt tabellen från 13 december 2026." },
       // KÄLLA: https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ · https://www.andersbat.se/battaxi/ (kontrollerad 2026-12-14)
@@ -504,7 +509,8 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     ],
     kallor: ["https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/", "https://www.andersbat.se/battaxi/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html "Gäller 13 dec 2026 – 11 dec 2027 utom 01 apr – 31 okt" (läst 2026-12-14)
+    giltigTill: "2027-03-31",
   },
   "lysekil": {
     // KÄLLA: https://tidtabeller.vasttrafik.se/4841__0__LINE__20261213__20270613__e6aef6fe-509e-4cd0-b9d5-a9a0e9001b0a__1,0__2835987.html · https://tidtabeller.vasttrafik.se/4847__0__LINE__20261213__20271211__44e04bac-4d0d-4adb-9cfa-d94edeb2c650__1,0__2827813.html · https://www.trafikverket.se/resa-och-trafik/farjetrafik/gullmarsleden/ · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ (kontrollerad 2026-12-14)
@@ -522,7 +528,8 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     ],
     kallor: ["https://tidtabeller.vasttrafik.se/4841__0__LINE__20261213__20270613__e6aef6fe-509e-4cd0-b9d5-a9a0e9001b0a__1,0__2835987.html", "https://tidtabeller.vasttrafik.se/4847__0__LINE__20261213__20271211__44e04bac-4d0d-4adb-9cfa-d94edeb2c650__1,0__2827813.html", "https://www.trafikverket.se/resa-och-trafik/farjetrafik/gullmarsleden/", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: inget slutdatum i https://www.vasttrafik.se/biljetter/enkelbiljetter/ "Pris för enkelbiljett", därför kontrolldatum + 180 dagar; tabellerna 841 och 847 gäller till 2027-06-13 (läst 2026-12-14)
+    giltigTill: "2027-06-12",
   },
   "smogen": {
     // KÄLLA: https://tidtabeller.vasttrafik.se/4860__0__LINE__20261213__20270613__600d82fa-f771-4873-98d4-6513d0fb44a2__1,0__2827407.html · https://www.vasttrafik.se/biljetter/enkelbiljetter/ · https://www.vasttrafik.se/reseplanering/abc/ (kontrollerad 2026-12-14)
@@ -539,24 +546,26 @@ export const RESVAG_FAKTA: Record<string, ResvagFakta> = {
     ],
     kallor: ["https://tidtabeller.vasttrafik.se/4860__0__LINE__20261213__20270613__600d82fa-f771-4873-98d4-6513d0fb44a2__1,0__2827407.html", "https://www.vasttrafik.se/biljetter/enkelbiljetter/", "https://www.vasttrafik.se/reseplanering/abc/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: inget slutdatum i https://www.vasttrafik.se/biljetter/enkelbiljetter/ "Pris för enkelbiljett", därför kontrolldatum + 180 dagar; tabellen 860 gäller till 2027-06-13 (läst 2026-12-14)
+    giltigTill: "2027-06-12",
   },
   "vinga": {
-    // KÄLLA: https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/ · https://tourist-fishing.se/batturer/vinga-tur-retur/ · https://boattrips.se/battur-till-vinga/ · https://styrsobolaget.se/linjer-och-tidtabeller-for-styrsobolagets-batresor/ · https://styrsobolaget.se/biljetter/ · https://vinga.nu/turbatar/ (kontrollerad 2026-12-14)
+    // KÄLLA: https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/ · https://tourist-fishing.se/batturer/vinga-tur-retur/ · https://boattrips.se/battur-till-vinga/ · https://styrsobolaget.se/biljetter/ · https://vinga.nu/turbatar/ (kontrollerad 2026-12-14)
     beskrivning: "Hönö Båtturer kör till Vinga från Fotö eller Hönö Klåva på 30 minuter, mars till september. Strömma går sommartid från Lilla Bommen, från 370 kr.",
     pris: "Tur och retur från 370 kr (Strömma), 400–425 kr från Hönö",
     faq: [
-      // KÄLLA: https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/ · https://tourist-fishing.se/batturer/vinga-tur-retur/ · https://boattrips.se/battur-till-vinga/ · https://styrsobolaget.se/linjer-och-tidtabeller-for-styrsobolagets-batresor/ · https://styrsobolaget.se/biljetter/ · https://vinga.nu/turbatar/ (kontrollerad 2026-12-14)
+      // KÄLLA: https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/ · https://tourist-fishing.se/batturer/vinga-tur-retur/ · https://boattrips.se/battur-till-vinga/ · https://styrsobolaget.se/biljetter/ · https://vinga.nu/turbatar/ (kontrollerad 2026-12-14)
       { fraga: "Vilka båtar går till Vinga?", svar: "Strömma kör guidade båtutflykter från Lilla Bommen. Hönö Båtturer kör från Fotö och Hönö Klåva, Kastor Boat Trips från Hönö Klåva, och Styrsöbolagets M/S Kungsö från Stenpiren. Enligt föreningen Winga Vänner går också Silvana från Hönö Klåva och Emma från Fotö." },
       { fraga: "Hur lång tid tar båten till Vinga?", svar: "Från Lilla Bommen tar Strömmas båt ungefär 1 timme och 15 minuter enkel väg. Från Fotö eller Hönö Klåva tar Hönö Båtturers båt 30 minuter." },
       { fraga: "Vad kostar båten till Vinga?", svar: "Strömmas båtutflykt kostar från 370 kr. Hönö Båtturer tar 425 kr för vuxen tur och retur mitt i sommaren 2027, och Kastor Boat Trips 400 kr för vuxen." },
-      // KÄLLA: https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/ · https://tourist-fishing.se/batturer/vinga-tur-retur/ · https://boattrips.se/battur-till-vinga/ · https://styrsobolaget.se/linjer-och-tidtabeller-for-styrsobolagets-batresor/ · https://styrsobolaget.se/biljetter/ · https://vinga.nu/turbatar/ (kontrollerad 2026-12-14)
-      { fraga: "Gäller Västtrafiks biljett till Vinga?", svar: "Styrsöbolaget skriver att Västtrafiks biljetter inte gäller på M/S Kungsös sommarturer." },
+      // KÄLLA: https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/ · https://tourist-fishing.se/batturer/vinga-tur-retur/ · https://boattrips.se/battur-till-vinga/ · https://styrsobolaget.se/biljetter/ · https://vinga.nu/turbatar/ (kontrollerad 2026-12-14)
+      { fraga: "Gäller Västtrafiks biljett till Vinga?", svar: "Nej, inte på M/S Kungsö. Styrsöbolaget skriver att Västtrafiks priser för zon A gäller i södra skärgården och över Göta älv, men att sommarturerna med M/S Kungsö har egna priser och att biljetterna köps via Billetto." },
       { fraga: "Går det båt till Vinga på vintern?", svar: "Nej. Hönö Båtturer börjar säsongen 2027 den 28 mars, Kastor kör april till september och Strömma går åter i juni 2027." },
     ],
-    kallor: ["https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/", "https://tourist-fishing.se/batturer/vinga-tur-retur/", "https://boattrips.se/battur-till-vinga/", "https://styrsobolaget.se/linjer-och-tidtabeller-for-styrsobolagets-batresor/", "https://styrsobolaget.se/biljetter/", "https://vinga.nu/turbatar/"],
+    kallor: ["https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/", "https://tourist-fishing.se/batturer/vinga-tur-retur/", "https://boattrips.se/battur-till-vinga/", "https://styrsobolaget.se/biljetter/", "https://vinga.nu/turbatar/"],
     kontrollerad: "2026-12-14",
-    giltigTill: "2027-03-14",
+    // giltigTill: tidigaste slutdatum bland källorna: inget slutdatum i https://boattrips.se/battur-till-vinga/ "PRIS SEK 400 Vuxna", därför kontrolldatum + 180 dagar; Hönö Båtturers pris gäller till 2027-08-14 (läst 2026-12-14)
+    giltigTill: "2027-06-12",
   },
 }
 
