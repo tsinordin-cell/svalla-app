@@ -5,6 +5,8 @@ import Link from 'next/link'
  * Före: Flöde och Forum hade var sin egen flikrad med bara två flikar, och
  * Topplista gick bara att nå från profilen. Nu är alla tre flikar i Flöde, och
  * menyns Flöde-flik är markerad på alla tre sidorna.
+ * 2026-12-14 (Tom: flikarna smälter inte in under det blåa bandet): på mobil är raden
+ * genomskinlig, så att bara texten och det blå strecket står på sidan (globals.css .flode-flikar).
  */
 const FLIKAR = [
   { id: 'flode', href: '/feed', label: 'Flöde' },
@@ -18,7 +20,7 @@ export default function FlodeFlikar({ aktiv, bakgrund, marginBottom = 0 }: {
   marginBottom?: number
 }) {
   return (
-    <nav aria-label="Flöde, Forum och Topplista" style={{ display: 'flex', borderBottom: '1.5px solid rgba(10,123,140,0.08)', background: bakgrund, marginBottom }}>
+    <nav aria-label="Flöde, Forum och Topplista" className="flode-flikar" style={{ display: 'flex', borderBottom: '1.5px solid rgba(10,123,140,0.08)', background: bakgrund, marginBottom }}>
       {FLIKAR.map(f => {
         const ar = f.id === aktiv
         return (
