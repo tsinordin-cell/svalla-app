@@ -223,7 +223,8 @@ export default async function IslandKommaDitPage({ params }: Props) {
         <BestallningsRuta slug={island.slug} />
 
         {/* Snabb restid-info */}
-        {island.transport_meta && (
+        {/* Rutan visas också för öar utan transport_meta, så att kontrollerat pris och biljett alltid syns. */}
+        {(island.transport_meta || fakta?.pris || fakta?.biljett) && (
           <div style={{
             background: 'var(--white)', borderRadius: 16, padding: '20px 22px',
             boxShadow: '0 2px 16px rgba(0,0,0,0.06)',
@@ -231,6 +232,7 @@ export default async function IslandKommaDitPage({ params }: Props) {
             marginBottom: 24,
             display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16,
           }}>
+            {island.transport_meta && (<>
             <div>
               {/* "Från Stockholm" stod även på Bohusläns och Göteborgs öar. */}
               <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--txt3)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 }}>{stockholm ? 'Från Stockholm' : `Från ${island.transport_meta.nearest_hub}`}</div>
@@ -251,6 +253,7 @@ export default async function IslandKommaDitPage({ params }: Props) {
                 </a>
               )}
             </div>
+            </>)}
             {/* Pris och biljett ur kontrollerade resvägsfakta (src/lib/resvagFakta.ts). */}
             {fakta?.pris && (
             <div>
