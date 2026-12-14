@@ -43,6 +43,10 @@ import { stryksKlockslag } from '@/lib/klockslagStrykning'
 import { krogarIDatabasen } from '@/lib/islandPlaces'
 // Ösidan Navet (förslag E), godkänd av Max 2026-11-28. Förslagsväxlaren finns bara på grenen forslag/osidor.
 import OsidaForslag from '@/components/OsidaForslag'
+import { gruppFor } from '@/app/oar/oar-categories'
+
+/** Grupperna i listan Öar (/oar), för ösidans pil vid direktlänk. */
+const OAR_GRUPPER = { norra: 1, mellersta: 1, södra: 1, malaren: 1, sormland: 1, bohuslan: 1, goteborg: 1, ovriga: 1 }
 import { commonsTumme } from '@/lib/commonsTumme'
 import { platsbild, delningsbild } from '@/lib/platsbilder'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
@@ -330,6 +334,7 @@ export default async function IslandPage({ params }: Props) {
    tagline: island.tagline,
    region: regionForIsland(island.regionLabel).namn,
    regionHref: regionForIsland(island.regionLabel).href,
+   oarHref: `/oar#region-${gruppFor(island, OAR_GRUPPER)}`,
    ingress: island.description?.[0] ?? island.tagline,
    foto: OBILDER[island.slug] ? { url: commonsTumme(OBILDER[island.slug]!.url, 1280), fotograf: OBILDER[island.slug]!.fotograf, licens: OBILDER[island.slug]!.licens } : null,
    restid: klockslagsregler(stryksKlockslag(slug, 'ösidan')).utanKlockslag(island.facts.travel_time ?? ''),
