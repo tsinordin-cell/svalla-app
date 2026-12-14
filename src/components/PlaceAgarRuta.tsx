@@ -133,8 +133,10 @@ export default function PlaceAgarRuta({ placeId, namn, delar }: {
       const klara: string[] = []
       for (let i = 0; i < bilder.length; i++) {
         setStatus(`Laddar upp bild ${i + 1} av ${bilder.length}…`)
-        const u = s.uppladdningar[i] as { path: string; token: string }
-        const jpeg = await tillJpeg(bilder[i].fil).catch(() => null)
+        const u = s.uppladdningar?.[i] as { path: string; token: string } | undefined
+        const bild = bilder[i]
+        if (!u || !bild) throw new Error('Något gick fel. Prova igen.')
+        const jpeg = await tillJpeg(bild.fil).catch(() => null)
         if (!jpeg) throw new Error(`Bild ${i + 1} gick inte att läsa. Prova en annan bild.`)
         const { error } = await supabase.storage.from(AGAR_BUCKET).uploadToSignedUrl(u.path, u.token, jpeg, { contentType: 'image/jpeg' })
         if (error) throw new Error(`Bild ${i + 1} kunde inte laddas upp. Prova igen.`)
