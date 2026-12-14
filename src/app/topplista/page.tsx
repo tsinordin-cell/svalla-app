@@ -154,9 +154,9 @@ export default async function ToplistaPage() {
           och sidan gick inte att nå från menyn. */}
       {/* 2026-11-24 (Tom): loggan i stället för rubriken, samma topprad som Flöde och Forum.
           h1 kvar för skärmläsare och sökmotorer. */}
-      <AppTopBar doljPaDesktop flikar="topplista" />
+      <AppTopBar doljPaDesktop />
       <h1 className="sr-only">Topplista</h1>
-      <FlodeFlikar aktiv="topplista" bakgrund="var(--white)" doljPaMobil />
+      <FlodeFlikar aktiv="topplista" bakgrund="var(--white)" />
 
       <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 14px' }}>
 

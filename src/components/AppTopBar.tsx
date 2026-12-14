@@ -8,7 +8,6 @@ import { TOPPKNAPP_STIL } from '@/components/toppradStil'
 import ToppradLogga from '@/components/ToppradLogga'
 import ToppradGom from '@/components/ToppradGom'
 import ToppradGenomskinlig from '@/components/ToppradGenomskinlig'
-import { FLIKAR, type FlikId } from '@/components/FlodeFlikar'
 
 /**
  * Appens topprad, samma på huvudsidorna (menyförslaget, Toms ja 2026-11-23).
@@ -39,7 +38,6 @@ export default function AppTopBar({
   huvudrubrik = false,
   onSok,
   overMorkYta = false,
-  flikar,
 }: {
   /** Sidans namn. Utan titel visas loggan som länk till Flöde. */
   titel?: ReactNode
@@ -60,9 +58,6 @@ export default function AppTopBar({
   /** Raden ligger genomskinlig med vita ikoner över sidans mörka yta (data-topprad-mork-yta)
    *  och blir den vanliga raden när man skrollat förbi den (Profil, Tom 2026-11-25). */
   overMorkYta?: boolean
-  /** Flöde, Forum och Topplista: flikarna som segmentknapp i bandet under loggan (F2, Tom 2026-12-14).
-   *  Bara under 1024 px; på dator är toppraden dold och sidans FlodeFlikar visas. */
-  flikar?: FlikId
 }) {
   const Rubrik = huvudrubrik ? 'h1' : 'p'
   const sok = onSok ? (
@@ -131,7 +126,7 @@ export default function AppTopBar({
       {/* Havsbandets fortsättning med vågen. Ligger i sidan, inte i den fasta raden, så den
           skrollar bort med innehållet och raden som kommer tillbaka är smal (B2, Tom 2026-12-14).
           Inte på Profil, där sidans egen mörka yta redan ligger under raden. */}
-      {!overMorkYta && <HavVag doljPaDesktop={doljPaDesktop} hog={stor && !flikar} flikar={flikar} />}
+      {!overMorkYta && <HavVag doljPaDesktop={doljPaDesktop} hog={stor} />}
     </>
   )
 }
@@ -148,25 +143,13 @@ function HavLjus() {
 }
 
 /** Bandets nedre del: samma blå toning som raden, och en våg mot sidan under.
- *  hog: 8 px högre band under den stora loggan, som på bilden av B2.
- *  flikar: segmentknappen Flöde · Forum · Topplista i bandet (F2). Den ersätter den vita
- *  flikraden, så bandet blir inte högre än toppraden + flikraden var tidigare. */
-function HavVag({ doljPaDesktop, hog, flikar }: { doljPaDesktop: boolean; hog: boolean; flikar?: FlikId }) {
+ *  hog: 8 px högre band under den stora loggan, som på bilden av B2. */
+function HavVag({ doljPaDesktop, hog }: { doljPaDesktop: boolean; hog: boolean }) {
   const h = hog ? 38 : 30
   const y = (n: number) => n + (hog ? 8 : 0)
   return (
-    <div className={`app-topbar-vag${doljPaDesktop ? ' app-topbar-vag--dold-desktop' : ''}${flikar ? ' app-topbar-vag--flikar' : ''}`}>
-      {flikar && (
-        <nav aria-label="Flöde, Forum och Topplista" className="app-topbar-segment">
-          {FLIKAR.map(f => (
-            <Link key={f.id} href={f.href} prefetch={false} aria-current={f.id === flikar ? 'page' : undefined}
-              className={`app-topbar-segment-flik${f.id === flikar ? ' app-topbar-segment-flik--vald' : ''}`}>
-              {f.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-      <svg viewBox={`0 0 390 ${h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false" style={{ display: 'block', width: '100%', height: h }}>
+    <div className={`app-topbar-vag${doljPaDesktop ? ' app-topbar-vag--dold-desktop' : ''}`} aria-hidden="true">
+      <svg viewBox={`0 0 390 ${h}`} preserveAspectRatio="none" focusable="false" style={{ display: 'block', width: '100%', height: h }}>
         <defs>
           <linearGradient id="app-topbar-hav" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" className="app-topbar-vag-1" />
@@ -178,8 +161,8 @@ function HavVag({ doljPaDesktop, hog, flikar }: { doljPaDesktop: boolean; hog: b
             i globals.css), så att inget av sidans bakgrund syns mellan vågen och flikraden. */}
         <path d={`M0 0 H390 V${y(24)} C 340 ${y(29)}, 270 ${y(28)}, 205 ${y(25)} C 130 ${y(21)}, 60 ${y(22)}, 0 ${y(26)} Z`} fill="url(#app-topbar-hav)" fillOpacity=".45" />
         <path d={`M0 0 H390 V${y(20)} C 340 ${y(26)}, 270 ${y(26)}, 195 ${y(21)} C 120 ${y(16)}, 60 ${y(18)}, 0 ${y(23)} Z`} fill="url(#app-topbar-hav)" />
-        {!flikar && <circle cx="58" cy={y(7) - (hog ? 4 : 0)} r=".9" fill="#ffffff" fillOpacity=".35" />}
-        {!flikar && <circle cx="244" cy={y(5) - (hog ? 2 : 0)} r=".8" fill="#ffffff" fillOpacity=".25" />}
+        <circle cx="58" cy={y(7) - (hog ? 4 : 0)} r=".9" fill="#ffffff" fillOpacity=".35" />
+        <circle cx="244" cy={y(5) - (hog ? 2 : 0)} r=".8" fill="#ffffff" fillOpacity=".25" />
         {hog && <circle cx="338" cy="15" r=".8" fill="#ffffff" fillOpacity=".3" />}
       </svg>
     </div>

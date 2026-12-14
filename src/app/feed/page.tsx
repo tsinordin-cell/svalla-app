@@ -205,12 +205,12 @@ export default async function FeedPage(
      (FlodeToppHojd mäter dem, klassen flode-topp i globals.css). */}
  {/* ── Header ── 2026-11-23 (menyförslaget): gemensam topprad. Huset till startsidan
      är borta; loggan går till flödet. Från 1024 px döljs raden, sidomenyn har allt. */}
- <AppTopBar bakgrund="rgba(255,255,255,0.55)" doljPaDesktop flikar="flode" />
+ <AppTopBar bakgrund="rgba(255,255,255,0.55)" doljPaDesktop />
  <div className="flode-topp">
  {/* 2026-11-24 (Tom): flikarna Flöde · Forum · Topplista direkt under toppraden, som på
      Forum och Topplista. Förut låg de under hälsningen och vinterkorten (i FeedTabs), så
      de bytte plats i höjdled när man gick mellan de tre sidorna. */}
- <FlodeFlikar aktiv="flode" bakgrund="var(--white)" doljPaMobil />
+ <FlodeFlikar aktiv="flode" bakgrund="var(--white)" />
  <FlodeToppHojd />
  </div>
 

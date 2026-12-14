@@ -56,13 +56,13 @@ export default async function ForumPage() {
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(jsonLd) }} />
  {/* 2026-11-23 (menyförslaget): samma topprad som Flöde. Forum hade ingen
      sök-, meddelande- eller notisknapp alls. */}
- <AppTopBar doljPaDesktop flikar="forum" />
+ <AppTopBar doljPaDesktop />
  {/* 2026-11-24 (Tom): rubrikrutan borttagen, flikarna säger redan var man är.
      h1 kvar för skärmläsare och sökmotorer. */}
  <h1 className="sr-only">Forum</h1>
 
  {/* Flöde / Forum / Topplista (menyförslaget 2026-11-23) */}
- <FlodeFlikar aktiv="forum" bakgrund="var(--white)" doljPaMobil />
+ <FlodeFlikar aktiv="forum" bakgrund="var(--white)" />
 
  {/* CTA — ny tråd + sök */}
  <div style={{ padding: '16px 16px 0', display: 'flex', gap: 10 }}>
