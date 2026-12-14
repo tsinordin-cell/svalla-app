@@ -78,6 +78,11 @@ export const metadata: Metadata = {
     statusBarStyle: 'black-translucent',
     title: 'Svalla',
   },
+  // Next 15 skriver bara mobile-web-app-capable för appleWebApp.capable. Äldre iOS läser den
+  // gamla apple-taggen för att öppna hemskärmsikonen som app, så den skrivs ut här också.
+  other: {
+    'apple-mobile-web-app-capable': 'yes',
+  },
   icons: {
     icon: [
       { url: '/favicon.svg',  type: 'image/svg+xml' },   // primär — skalas perfekt i alla storlekar
