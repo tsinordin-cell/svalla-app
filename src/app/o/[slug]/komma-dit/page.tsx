@@ -26,6 +26,9 @@ type Props = { params: Promise<{ slug: string }> }
 // i routern, före skalet. Gäller INTE db-backade rutter (upptack, tur,
 // u) — nya rader där måste kunna renderas utan ny deploy.
 export const dynamicParams = false
+// Beställningsrutan byter till "Kontrollera" när tabellen slutar gälla, så sidan byggs om varje timme som öns sida
+// (annars stod gamla regler kvar till nästa publicering).
+export const revalidate = 3600
 
 export async function generateStaticParams() {
   return ALL_ISLANDS.map(island => ({ slug: island.slug }))
