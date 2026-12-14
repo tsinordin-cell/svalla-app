@@ -217,7 +217,9 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
   } else if (r === 'B') {
     topp = <div style={{ background: p.white }}><Statusrad p={p} bakgrund="transparent" /><RadB p={p} /></div>
   } else {
-    topp = <div><Statusrad p={p} bakgrund="transparent" /><RadC p={p} skroll={skroll} /></div>
+    // Skrollat: en mjuk toning bakom telefonens statusrad, så att klockan går att läsa över innehållet.
+    const toning = skroll ? `linear-gradient(180deg, ${p.white} 0%, ${p.white}E6 55%, ${p.white}00 100%)` : 'transparent'
+    topp = <div><Statusrad p={p} bakgrund={toning} /><RadC p={p} skroll={skroll} /></div>
   }
 
   return (
@@ -230,7 +232,7 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
         <>
           {/* Skrollat: flikraden har skrollat bort, raden har kommit tillbaka och bilden i ett inlägg
               passerar under den. */}
-          <div style={{ position: 'absolute', left: 0, right: 0, top: -24, bottom: 0, background: p.bg }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: -80, bottom: 0, background: p.bg }}>
             <Inlagg p={p} />
             <Inlagg p={p} />
           </div>
