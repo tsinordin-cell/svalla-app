@@ -2725,6 +2725,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "vad": "19A STOCKHOLM – DALARÖ – ORNÖ (ÖSTRA SIDAN) – UTÖ; bryggorna Ornöboda (Ornö), Söderviken (Ornö) och Ornö Kyrka",
       "last": "2026-09-27",
       "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w19.pdf",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 19A DALARÖ – ORNÖ (ÖSTRA SIDAN) – MEFJÄRD, Ornöboda (Ornö), Söderviken (Ornö); MÄTT: tabellen har ingen rad för Ornö Kyrka",
+      "last": "2026-12-14",
+      "myndighet": false
     }
   ],
   "landsort": [
