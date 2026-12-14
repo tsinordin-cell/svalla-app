@@ -1302,6 +1302,8 @@ img {
 .bild-knapp:hover { background: rgba(0, 30, 45, 0.72); }
 .bild-knapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .bild-knapp svg { width: 18px; height: 18px; }
+/* Pilen med text "Rutten" när man kom från en rutt (Tom 2026-12-14). */
+.bild-knapp.bild-knapp-text { width: auto; padding: 0 15px 0 10px; gap: 4px; border-radius: 20px; font: 600 14px/1 Inter, system-ui, sans-serif; }
 
 /* Logga tur (2026-11-24): tipset om att spåra med telefonen visas bara på dator. */
 .logga-mobiltips { display: none; }
