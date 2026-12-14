@@ -60,6 +60,42 @@ export default function AppTopBar({
   overMorkYta?: boolean
 }) {
   const Rubrik = huvudrubrik ? 'h1' : 'p'
+  // Profilen (Tom 2026-12-14 23:29Z: "Jag bad dig aldrig ändra denna. Ändra tillbaka"):
+  // samma topprad som före havsbandet. Loggan till vänster, meddelanden, notiser och
+  // kugghjulet till höger, genomskinlig över profilens mörka yta.
+  if (overMorkYta) {
+    return (
+      <header
+        className={`app-topbar${doljPaDesktop ? ' app-topbar--dold-desktop' : ''} app-topbar--genomskinlig mork-yta`}
+        style={{
+          display: 'flex', alignItems: 'center', gap: 10,
+          minHeight: 44,
+          padding: '2px 8px 2px 16px',
+          background: 'var(--header-bg)',
+          backdropFilter: 'saturate(1.4) blur(16px)', WebkitBackdropFilter: 'saturate(1.4) blur(16px)',
+          borderBottom: '1px solid rgba(10,123,140,0.10)',
+          position: sticky ? 'sticky' : 'relative', top: 0, zIndex: 50,
+        }}
+      >
+        <div style={{ minWidth: 0, flex: 1 }}>
+          {titel ? (
+            <Rubrik className="app-topbar-titel" style={{
+              fontSize: 20, fontWeight: 700, color: 'var(--sea)', margin: 0,
+              overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            }}>
+              {titel}
+            </Rubrik>
+          ) : (
+            <ToppradLogga />
+          )}
+        </div>
+        <TopBarAtgarder variant={variant} onSok={onSok} />
+        {hoger}
+        {sticky && <ToppradGom />}
+        <ToppradGenomskinlig />
+      </header>
+    )
+  }
   const sok = onSok ? (
     <button type="button" onClick={onSok} aria-label="Sök på kartan" className="press-feedback toppknapp" style={{ ...TOPPKNAPP_STIL, border: 'none', padding: 0, cursor: 'pointer' }}>
       <Icon name="search" size={25} stroke={1.5} />
