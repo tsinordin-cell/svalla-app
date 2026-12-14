@@ -23,6 +23,12 @@ export type FranRutt = {
   mal: string
   /** Hur långt ner på ruttsidan man var */
   y: number
+  /**
+   * Vad knappen heter: "Rutten" (standard) eller "Öar" när man kom från
+   * Öar-listan (Tom 2026-12-14: "När jag klickar på en ö här, så finns det
+   * inget sätt att komma tillbaka").
+   */
+  etikett?: 'Rutten' | 'Öar'
   /** På dator skrollar rutans panel (.rv-ark) i stället för sidan */
   ark?: number
   /** Historikens längd precis innan man lämnade rutten (används inte längre) */
@@ -46,14 +52,15 @@ function arkY(): number {
   } catch { return 0 }
 }
 
-/** Anropas när man trycker på en rad i Längs vägen. */
-export function minnsRutten(mal: string) {
+/** Anropas när man trycker på en rad i Längs vägen, eller på en ö i Öar-listan. */
+export function minnsRutten(mal: string, etikett: 'Rutten' | 'Öar' = 'Rutten') {
   try {
     const varde: FranRutt = {
       tillbaka: window.location.pathname + window.location.search,
       mal,
       y: Math.round(window.scrollY),
       ark: arkY(),
+      etikett,
       t: Date.now(),
     }
     sessionStorage.setItem(NYCKEL, JSON.stringify(varde))
@@ -83,9 +90,21 @@ function foregaendeSida(pathname: string): string | null {
   return decodeURI(nu.path) === decodeURI(pathname) ? nu.prev : nu.path
 }
 
+/** Sidor man kan få en tillbaka-knapp till: en rutt, Öar-fliken i Planera och sidan Öar. */
+export function giltigtUrsprung(tillbaka: string): boolean {
+  return tillbaka.startsWith('/planera/') || tillbaka === '/rutter?vy=oar' || tillbaka === '/oar'
+}
+
+/** Knappens text och skärmläsarnamn. */
+export function knappText(fran: FranRutt): { text: string; namn: string } {
+  return fran.etikett === 'Öar'
+    ? { text: 'Öar', namn: 'Tillbaka till öarna' }
+    : { text: 'Rutten', namn: 'Tillbaka till rutten' }
+}
+
 function lasGiltig(pathname: string): FranRutt | null {
   const varde = JSON.parse(sessionStorage.getItem(NYCKEL) ?? 'null') as FranRutt | null
-  if (!varde || typeof varde.tillbaka !== 'string' || !varde.tillbaka.startsWith('/planera/')) return null
+  if (!varde || typeof varde.tillbaka !== 'string' || !giltigtUrsprung(varde.tillbaka)) return null
   if (decodeURI(varde.mal) !== decodeURI(pathname)) return null
   if (Date.now() - varde.t > MAX_ALDER_MS) return null
   // Bara när sidan innan var just den rutten. Kom man hit på annat sätt,

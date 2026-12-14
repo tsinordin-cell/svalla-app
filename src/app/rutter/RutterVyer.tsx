@@ -22,6 +22,7 @@ import Link from 'next/link'
 import type { Tour } from '@/lib/supabase'
 import AppTopBar from '@/components/AppTopBar'
 import EmptyState from '@/components/EmptyState'
+import MinnsOKlick from '@/components/MinnsOKlick'
 import { categoryColor as categoryColorTokens } from '@/lib/tokens'
 import type { TurBild } from './page'
 
@@ -278,7 +279,7 @@ export default function RutterVyer({
       </nav>
 
       {vy === 'oar' ? (
-        oar
+        <MinnsOKlick>{oar}</MinnsOKlick>
       ) : vy === 'farjor' ? (
         farjor
       ) : (

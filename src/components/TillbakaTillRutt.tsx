@@ -1,12 +1,12 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import { gaTillbakaTillRutten, lasFranRutt, type FranRutt } from '@/lib/franRutt'
+import { gaTillbakaTillRutten, knappText, lasFranRutt, type FranRutt } from '@/lib/franRutt'
 
 /**
- * "‹ Rutten" uppe till vänster i öns toppbild. Syns bara när sidan innan i
- * fliken var ruttsidan man tryckte på ön från (Tom 2026-12-14). Annars ritas
- * ingenting och sidan ser ut som förut.
+ * "‹ Rutten" (eller "‹ Öar") uppe till vänster i öns toppbild. Syns bara när
+ * sidan innan i fliken var ruttsidan eller Öar-listan man tryckte på ön från
+ * (Tom 2026-12-14). Annars ritas ingenting och sidan ser ut som förut.
  */
 export default function TillbakaTillRutt({ className, radKlass }: { className?: string; radKlass?: string }) {
   const pathname = usePathname()
@@ -18,19 +18,20 @@ export default function TillbakaTillRutt({ className, radKlass }: { className?: 
   }, [pathname])
 
   if (!fran) return null
+  const { text, namn } = knappText(fran)
 
   return (
     <div className={radKlass}>
     <button
       type="button"
       className={className}
-      aria-label="Tillbaka till rutten"
+      aria-label={namn}
       onClick={() => gaTillbakaTillRutten(fran, url => router.push(url))}
     >
       <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden>
         <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
       </svg>
-      <span>Rutten</span>
+      <span>{text}</span>
     </button>
     </div>
   )

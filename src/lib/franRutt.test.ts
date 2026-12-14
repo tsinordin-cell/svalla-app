@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { gaTillbakaTillRutten, harRuttKnapp, lasFranRutt, minnsRutten, noteraSida, tasSkrollForRutt } from './franRutt'
+import { gaTillbakaTillRutten, harRuttKnapp, knappText, lasFranRutt, minnsRutten, noteraSida, tasSkrollForRutt } from './franRutt'
 
 function lagring() {
   const m = new Map<string, string>()
@@ -102,5 +102,48 @@ describe('tillbaka till rutten', () => {
     noteraSida('/planera/abc')
     minnsRutten('/o/ingaro')
     expect(harRuttKnapp('/o/ingaro')).toBe(true)
+  })
+})
+
+describe('tillbaka till Öar-listan', () => {
+  function franOarTill(mal: string, lista = '/rutter', search = '?vy=oar') {
+    window.location.pathname = lista
+    window.location.search = search
+    noteraSida(lista)
+    minnsRutten(mal, 'Öar')
+    noteraSida(mal)
+  }
+
+  it('visar "Öar" på ön man tryckte på från Öar-fliken och går tillbaka dit', () => {
+    franOarTill('/o/resaro')
+    const fran = lasFranRutt('/o/resaro')
+    expect(fran?.tillbaka).toBe('/rutter?vy=oar')
+    expect(knappText(fran!)).toEqual({ text: 'Öar', namn: 'Tillbaka till öarna' })
+    const push = vi.fn()
+    gaTillbakaTillRutten(fran!, push)
+    expect(historik.back).toHaveBeenCalledOnce()
+    expect(tasSkrollForRutt('/rutter')).toEqual({ y: 640, ark: 0 })
+  })
+
+  it('fungerar också från sidan Öar', () => {
+    franOarTill('/o/sandhamn', '/oar', '')
+    expect(lasFranRutt('/o/sandhamn')?.tillbaka).toBe('/oar')
+  })
+
+  it('ingen knapp om man kom till ön på annat sätt', () => {
+    franOarTill('/o/resaro')
+    noteraSida('/upptack')
+    noteraSida('/o/resaro')
+    expect(lasFranRutt('/o/resaro')).toBeNull()
+  })
+
+  it('ingen knapp från Rutter-fliken eller andra listor', () => {
+    franOarTill('/o/resaro', '/rutter', '?vy=farjor')
+    expect(lasFranRutt('/o/resaro')).toBeNull()
+  })
+
+  it('rutten heter fortfarande Rutten', () => {
+    franRuttTill('/o/fjaderholmarna')
+    expect(knappText(lasFranRutt('/o/fjaderholmarna')!).text).toBe('Rutten')
   })
 })
