@@ -26,7 +26,8 @@ export default function UpptackPage() {
   // återanvända det förladdade. Preconnect sparar uppkopplingen till
   // kartrutornas servrar; den största rutan är sidans LCP-element.
   preload(PLATSDATA_URL, { as: 'fetch', crossOrigin: 'anonymous' })
-  preconnect('https://tiles.openfreemap.org')
+  // 2026-12-14: crossOrigin, så att MapLibres fetch-anrop (CORS) kan använda uppkopplingen.
+  preconnect('https://tiles.openfreemap.org', { crossOrigin: 'anonymous' })
   preconnect('https://tiles.openseamap.org')
   return (
     <div className="upptack-shell">
