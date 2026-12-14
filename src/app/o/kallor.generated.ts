@@ -147,7 +147,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://battaxi.se/ws/media-library/064f8aced20361f244b2b24e67733021/sandhamn-host-2--26.pdf",
       "org": "battaxi.se",
-      "vad": "Buss 433 / 434 från Stockholm, Höst 2, 2026, 21/9- 20/12; uppmätt i tabellen: Slussen–Sandhamn med anslutande buss och Sandhamnslinjen 82–90 min på de flesta turer",
+      "vad": "Höst 2, 2026, 21/9- 20/12, Måndag - Torsdag; uppmätt i tabellen: från Stavsnäs två turer måndag–torsdag, fyra fredag, tre lördag och fyra söndag",
       "last": "2026-11-09",
       "myndighet": false
     },
@@ -239,7 +239,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sandhamn.com/en/hitta-hit",
       "org": "sandhamn.com",
       "vad": "Departures run several times daily . Sandhamnslinjen Stavsnäs–Sandhamn drivs av Stavsnäs Båttaxi, inte Waxholmsbolaget.",
-      "last": "2026-10-29",
+      "last": "2026-09-27",
       "myndighet": false
     },
     {
@@ -302,7 +302,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/sl/v433.pdf",
       "org": "SL (tryckt tidtabell)",
       "vad": "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027, Slussen–Djurö, Stavsnäs vinterhamn  Räknat ur tabellen: Slussen–Stavsnäs vinterhamn 47–56 min (47 min på söndagens första tur).",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v434.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "Slussen–Överby, Stavsnäs vinterhamn, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -334,9 +341,16 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/cinderella/2027/cinderella_stockholm_sandhamn_2027.pdf",
+      "org": "stromma.com",
+      "vad": "STOCKHOLM - VAXHOLM - GRINDA - SANDHAMN, 30/4 - 6/6, 30/8 - 26/9, Strandvägen - kajplats 14; uppmätt Strandvägen → Sandhamn 2 h 30 min till 2 h 45 min (MÄTT)",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
       "url": "https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/cinderella/2026/cinderella_stockholm_sandhamn_2026.pdf",
       "org": "stromma.com",
-      "vad": "STOCKHOLM - VAXHOLM - GRINDA - SANDHAMN, 30/4 - 4/6 a, 7/9 - 27/9, Strandvägen - kajplats 14; uppmätt i tabellen: Strandvägen–Sandhamn 2 h 30 min",
+      "vad": "M/S CINDERELLA II, 30/4 - 4/6 a, 7/9 - 27/9; perioderna i tabellen följer på varandra från 30/4 till 27/9",
       "last": "2026-11-16",
       "myndighet": false
     },
@@ -357,8 +371,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w16.pdf",
       "org": "Waxholmsbolaget",
-      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 16A STAVSNÄS – SANDHAMN – HAGEDE, 16B HAGEDE – SANDHAMN – STAVSNÄS, Sandhamn; uppmätt i tabellerna: 15 turer Stavsnäs–Sandhamn 54–70 min (median 60 min), 16 turer Sandhamn–Stavsnäs 59–70 min",
-      "last": "2026-12-13",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 16A STAVSNÄS – SANDHAMN – HAGEDE, Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 minst 1 timme innan avgång; MÄTT: tre till fem turer Stavsnäs till Sandhamn per dag, 15 i veckan, varav 6 märkta b (beställ) vid ankomst till Sandhamn",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -369,10 +383,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/wa/h16.pdf",
-      "org": "Waxholmsbolaget",
-      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, 16A STAVSNÄS – SANDHAMN – HAGEDE; uppmätt i tabellen: 25 turer Stavsnäs–Sandhamn tar 38–87 min, median 60 min, och fyra av dem tar 38–45 min",
-      "last": "2026-11-09",
+      "url": "https://waxholmsbolaget.linjetidtabeller.se/",
+      "org": "waxholmsbolaget.linjetidtabeller.se",
+      "vad": "16, Stavsnäs - Sandhamn - Hagede, 2026-12-13, 2027-04-11; listan har ingen tabell för linje 15",
+      "last": "2026-12-14",
       "myndighet": false
     }
   ],
@@ -978,14 +992,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/wa/w2.pdf",
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 2A STOCKHOLM – HÖGANÄS – VAXHOLM, Nacka strand, Hasseludden, Gåshaga brygga . Restid Strömkajen → Vaxholm ank. uppmätt tur för tur i tabell 2A (mån–tor, fredag, lördag och söndag, isfri period och isperiod): 63–95 min; kortast tur 0407 …, längst tur 0409 …. Turerna 0290 och 0241, som angör Strömkajen i omvänd ordning (…), tar 83 min. Någon tur 0389 finns inte i vintertabellen.",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w11.pdf",
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 11A STOCKHOLM – VAXHOLM – BODA – SOLLENKROKA, Vaxholm ank.  Räknat ur tabell 11A: Strömkajen → Vaxholm 63–93 min; turerna från Strömkajen har tider vid Nacka strand, Hasseludden och Gåshaga brygga.",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -1285,9 +1299,16 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/cinderella/2027/cinderella_stockholm_sandhamn_2027.pdf",
+      "org": "stromma.com",
+      "vad": "STOCKHOLM - VAXHOLM - GRINDA - SANDHAMN; Södra Grinda; perioderna 30/4 - 6/6 till 30/8 - 26/9; uppmätt Strandvägen → Södra Grinda 1 h 30 min till 1 h 40 min (MÄTT)",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
       "url": "https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/cinderella/2026/cinderella_stockholm_sandhamn_2026.pdf",
       "org": "stromma.com",
-      "vad": "STOCKHOLM - VAXHOLM - GRINDA - SANDHAMN; Södra Grinda; perioderna 30/4 - 4/6 till 7/9 - 27/9",
+      "vad": "STOCKHOLM - VAXHOLM - GRINDA - SANDHAMN; 30/4 - 4/6 a; 5/6 - 17/6; 7/9 - 27/9",
       "last": "2026-11-08",
       "myndighet": false
     },
@@ -1338,6 +1359,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget",
       "vad": "Om du till exempel ska resa från Strömkajen till Grinda kan du resa på SL-biljett mellan Strömkajen och Vaxholm och sedan resa på en Waxhomsbolaget-biljett för sträckan mellan Vaxholm och Grinda.; Lågsäsong: Vissa SL-biljetter gäller i hela trafiken 14 september–29 april",
       "last": "2026-10-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://waxholmsbolaget.se/?outboundDate=2026-12-15&destPlaceId=9091001000000147&origPlaceId=9091001000004570&destName=S%C3%B6dra+Grinda+%28Grinda%29+%28V%C3%A4rmd%C3%B6%29&origName=Lillsved+%28V%C3%A4rmd%C3%B6%29&journeyFocusTarget=OUTBOUND",
+      "org": "Waxholmsbolaget",
+      "vad": "Restid 10 min. (Waxholmsbolagets reseplanerare, Lillsved → Södra Grinda, resa 2026-12-15)",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://waxholmsbolaget.se/?outboundDate=2026-12-15&destPlaceId=9091001000000147&origPlaceId=9091001000004565&destName=S%C3%B6dra+Grinda+%28Grinda%29+%28V%C3%A4rmd%C3%B6%29&origName=Boda+brygga+%28V%C3%A4rmd%C3%B6%29&journeyFocusTarget=OUTBOUND",
+      "org": "Waxholmsbolaget",
+      "vad": "Restid 15 min. (Waxholmsbolagets reseplanerare, Boda brygga → Södra Grinda, resa 2026-12-15)",
+      "last": "2026-12-14",
       "myndighet": false
     }
   ],
@@ -1648,15 +1683,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/sl/v434.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Slussen–Överby, Sollenkroka brygga 2), 2) Endast vissa turer., Giltig 14 december 2025–18 juni 2026 samt 17 augusti–12 december 2026 ; uppmätt 2026-10-29: Slussen → Sollenkroka brygga 71–78 min",
-      "last": "2026-11-03",
+      "vad": "Slussen–Överby, Sollenkroka brygga 2), 2) Endast vissa turer., Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027 ; länkad från sl.linjetidtabeller.se (linje 434, Gäller 2026-12-13 till 2027-06-20); uppmätt tur för tur: Slussen → Sollenkroka brygga 64–78 min, 27 turer (MÄTT)",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/sl/v438.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Slussen–Boda, Giltig 14 december 2025–18 juni 2026 samt 17 augusti–12 december 2026, Boda brygga ank , uppmätt Slussen → Boda brygga 49–57 min",
-      "last": "2026-10-29",
+      "vad": "Slussen–Boda, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027, Boda brygga ank ; länkad från sl.linjetidtabeller.se (linje 438, Gäller 2026-12-13 till 2027-06-20); uppmätt tur för tur Slussen → Boda brygga 51–63 min, 13 turer (MÄTT)",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -1767,7 +1802,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/h14.pdf",
       "org": "Waxholmsbolaget",
-      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, 14A STOCKHOLM – VAXHOLM – SOLLENKROKA – MÖJA, Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00, M Går under perioderna 8 maj - 18 juni och 17 augusti - 13 september. . Uppmätt i tabell 14A: 2–7 avgångar per dag från Sollenkroka mot Möja (flest på onsdagar; lördagar 2 april–7 maj och 14 september–12 december bara 2, eftersom tur 1461 har anmärkning M).",
+      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, Berg (Möja), Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst . Uppmätt 2026-11-09 kolumn för kolumn (pdfplumber): Berg har en tid på 51 av 54 turer som angör Möja, och 9 av dem är märkta b (resan måste beställas); fredagsturen 1325 och lördagsturerna 1461 och 1462 angör inte Berg.",
       "last": "2026-11-09",
       "myndighet": false
     },
@@ -1910,7 +1945,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "http://www.fjaderholmslinjen.se/valkommen/index.asp",
       "org": "fjaderholmslinjen.se",
       "vad": "Fjäderholmslinjen går under perioden 1 maj till 13 september 2026.; Resan tar ca 25 minuter.; Det går inte att reservera platser.; Vi accepterar Visa/Mastercard, ej kontanter.; Snälla hundar i koppel är välkomna.",
-      "last": "2026-11-08",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -2008,7 +2043,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/wa/w2.pdf",
       "org": "Waxholmsbolaget",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 2A STOCKHOLM – HÖGANÄS – VAXHOLM, Fjäderholmarna, utan fast avgångstid., Sök hela din resa på sl.se; Fjäderholmarna är märkt X 25 gånger, 14 i 2A och 11 i 2B (MÄTT med pdftotext -layout)",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://waxholmsbolaget.se/?outboundDate=2026-12-15&destPlaceId=9091001000000952&origPlaceId=9091001000000301&destName=Fj%C3%A4derholmarna+%28Liding%C3%B6%29&origName=Str%C3%B6mkajen+%28b%C3%A5t%29+%28Stockholm%29&journeyFocusTarget=OUTBOUND",
+      "org": "Waxholmsbolaget",
+      "vad": "Waxholmsbolaget 4 Kajplats 6, Restid 24 min. (Waxholmsbolagets reseplanerare, Strömkajen → Fjäderholmarna, resa 2026-12-15)",
+      "last": "2026-12-14",
       "myndighet": false
     }
   ],
@@ -2052,7 +2094,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/ljusteroleden/",
       "org": "Trafikverket",
       "vad": "Färjeledens längd är 1100 meter och överfartstiden är sju minuter, Med vår app Trafikinfo Färjerederiet får du tillgång till tidtabeller och trafikinformation. Du kan även kalla på färjan direkt i appen.",
-      "last": "2026-09-27",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -2121,15 +2163,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/sl/h626.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "Giltig 17 augusti–12 december 2026, Danderyds sjukhus–Ljusterö, Linanäs brygga: Danderyds sjukhus … → Östanå färjeläge … → Ljusterö färjeläge … → Linanäs brygga …; lördag … → Ljusterö färjeläge … . Färjan avgiftsfri enligt",
+      "vad": "Giltig 17 augusti–12 december 2026, Danderyds sjukhus–Ljusterö: Danderyds sjukhus … → Östanå färjeläge … → Ljusterö färjeläge … (72 min); lördag … (66 min) . — Resan med vägfärjan är avgiftsfri",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/sl/v626.pdf",
       "org": "SL (tryckt tidtabell)",
-      "vad": "626 Danderyds sjukhus–Ljusterö, Giltig 13 december 2026–20 juni 2027: måndag–fredag Danderyds sjukhus … → Östanå färjeläge … → Ljusterö färjeläge … (72 min); lördag … → Östanå färjeläge … → Ljusterö färjeläge … (66 min)",
-      "last": "2026-12-08",
+      "vad": "626 Danderyds sjukhus–Ljusterö, Giltig 13 december 2026–20 juni 2027, Östanå färjeläge, Ljusterö färjeläge, Åsättra brygga, Linanäs brygga; MÄTT ur tabellen: Danderyds sjukhus → Ljusterö färjeläge 72–84 min måndag–fredag (8 turer), 66–71 min lördag, 66–72 min söndag och helgdag; → Östanå färjeläge 60–72 min måndag–fredag, 54–60 min lördag, söndag och helgdag",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -2141,23 +2183,30 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/h9.pdf",
-      "org": "Waxholmsbolaget (tryckt tidtabell)",
-      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, STOCKHOLM – VAXHOLM – LJUSTERÖ: söndag Strömkajen … → Linanäs … (14 september–1 november), söndag …, lördag …, tisdag …",
-      "last": "2026-09-27",
+      "org": "Waxholmsbolaget",
+      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026, 9A STOCKHOLM – VAXHOLM – LJUSTERÖ, Linanäs (Ljusterö), Laggarsvik (Ljusterö), Skuggan (Ljusterö), Väsbystrand (Ljusterö)",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/h10.pdf",
-      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "org": "Waxholmsbolaget",
       "vad": "Åsättra brygga",
       "last": "2026-09-27",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w9.pdf",
-      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "org": "Waxholmsbolaget",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 9A STOCKHOLM – VAXHOLM – LJUSTERÖ, 9B LJUSTERÖ – VAXHOLM – STOCKHOLM, Öran (Ljusterö), Linanäs (Ljusterö), Bryggan trafikeras inte vid kraftig isläggning. . Uppmätt: Laggarsvik, Skuggan och Väsbystrand finns inte i vintertabellen; Öran och Linanäs angörs bara på fredags-, lördags- och söndagsturer (9A 0921, 0923, 0951, 0953, 0971, 0973; 9B 0922, 0926, 0952, 0954, 0972, 0974), alla märkta h.",
-      "last": "2026-12-08",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://waxholmsbolaget.se/",
+      "org": "Waxholmsbolaget",
+      "vad": "2 tim 37 min, 3 tim 5 min, 3 tim 35 min, 2 tim 47 min",
+      "last": "2026-12-14",
       "myndighet": false
     }
   ],
@@ -3725,6 +3774,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Waxholmsbolaget (tryckt tidtabell)",
       "vad": "10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA . Åsättra–Norra Ingmarsö 30 min (t.ex. …). Sommartidtabellen finns inte publicerad nu, så den tidigare uppgiften 2,5 h sommartid kunde inte kontrolleras.",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w10.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA, GÄLLER ISFRI PERIOD, GÄLLER ISPERIOD (VID LÄTTARE IS), GÄLLER ISPERIOD (VID KRAFTIG IS), Norra Ingmarsö, Beställ resan i SL-appen, på; uppmätt Åsättra → Norra Ingmarsö 25–55 min i 10A (15 av 19 turer 30 min), 45–85 min i 10C och 10E (MÄTT)",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w12.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "12A STOCKHOLM – LILLSVED – NORRA INGMARSÖ, GÄLLER 13/12 – 6/1 OCH 25/3 – 11/4 SAMT ISFRI PERIOD 7/1 – 24/3, Lillsved avg., Norra Ingmarsö; uppmätt Lillsved avg. → Norra Ingmarsö 1 h 30 min, 3 turer (MÄTT)",
+      "last": "2026-12-14",
       "myndighet": false
     }
   ],
@@ -6602,7 +6665,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/sl/v632.pdf",
       "org": "SL (tryckt tidtabell)",
       "vad": "Norrtälje–Yxlan, Giltig 13 december 2026–20 juni 2027, b Fortsätter efter Köpmanholms skola endast om resenärer, Yxlö brygga, Yxlövik, Alsvik, Vagnsunda; MÄTT: Norrtälje busstation till Vagnsunda 75 till 86 min, fem turer måndag till fredag, tre lördag och tre söndag och helgdag, b bara på den sista turen måndag till fredag",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v676_676x.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "Stockholm–Norrtälje, Tekniska högskolan, Norrtälje busstation, Giltig 13 december 2026–20 juni 2027",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -6636,15 +6706,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w28.pdf",
       "org": "Waxholmsbolaget (tryckt tidtabell)",
-      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA, Köpmanholm (Yxlan), Gräskö; MÄTT: Köpmanholm har tider i 28A måndag till torsdag, fredag, lördag och söndag",
-      "last": "2026-12-13",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA, 28B RÖDLÖGA – SÖDERÖRA – ÖSTERNÄS – FURUSUND, Köpmanholm (Yxlan), Endast avstigning.; MÄTT: Köpmanholm har tider i 28A alla veckodagar och är märkt a (endast avstigning) i 28B",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
       "url": "https://waxholmsbolaget.linjetidtabeller.se/",
       "org": "waxholmsbolaget.linjetidtabeller.se",
       "vad": "Furusund - Östernäs - Söderöra - Rödlöga, Dalarö - Ornö (östra sidan) - Mefjärd, 2026-12-13, 2027-04-11; listan har ingen tabell för linje 24, 26 eller 27 och ingen linje från Stockholm till Dalarö",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
       "myndighet": false
     }
   ],
@@ -8109,6 +8179,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.hkship.se/pdf/turlista.pdf",
+      "org": "hkship.se",
+      "vad": "ULVÖN; Dagliga turer med m/s Kusttrafik; 15 juni – 16 augusti  MÄTT: Mjällomslandet till Ulvöhamn 45 min, Ullånger till Ulvöhamn 2 h.",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
       "url": "https://hkship.se/pdf/turlista.pdf",
       "org": "hkship.se",
       "vad": "Fri parkering i Ullånger, Docksta och Barsta; ULVÖN 2026; Dagliga turer med m/s Kusttrafik; 15 juni – 16 augusti; … Ullånger; … Mjällomslandet; … Ulvöhamn",
@@ -8120,13 +8197,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "hkship.se",
       "vad": "Under sommarmånaderna juni-augusti kör vi reguljära dagliga turer till de populära öarna Ulvön och Högbonden; m/s KUSTTRAFIK (byggd 1908)",
       "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://www.hkship.se/pdf/turlista.pdf",
-      "org": "hkship.se",
-      "vad": "ULVÖN; 2026; Dagliga turer med m/s Kusttrafik; 15 juni – 16 augusti; Avgång; Pris",
-      "last": "2026-11-07",
       "myndighet": false
     },
     {
@@ -8183,6 +8253,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "hogakusten.com",
       "vad": "Ulvöleden är inte en ny etapp på Höga Kustenleden, utan en fristående led som passar bra att lägga in mellan etapp 6 och 7",
       "last": "2026-09-27",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.mfulvon.se/download/18.4c79dab71a0f7d3d19e19fb/1790929130231/%C3%96vik_HAMN_Tidtabell_Ulvon_202609_1nov-23dec.pdf",
+      "org": "mfulvon.se",
+      "vad": "Turlista 1 november–23 december 2026; M/F Ulvön avgår från Köpmanholmen  MÄTT: Köpmanholmen till Ulvöhamn 1 h 30 min på alla turer i tabellen.",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -8668,10 +8745,31 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://boattrips.se/battur-till-vinga/",
+      "org": "boattrips.se",
+      "vad": "Följ med oss på en båttur från Hönö till Vinga fyrplats; April till September",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
       "url": "https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/",
       "org": "Strömma",
       "vad": "Fyrön Vinga ligger i den yttre skärgården i Kattegatt och är Göteborgs västligaste punkt.",
-      "last": "2026-10-19",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://styrsobolaget.se/biljetter/",
+      "org": "styrsobolaget.se",
+      "vad": "Priset för biljetter med våra sommarturer med M/S Kungsö beror på vilken tur du vill åka.; Vi tar dig från Stenpiren till Hönö Klåva, Vinga eller Brännö brygga.",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
+      "url": "https://tourist-fishing.se/batturer/vinga-tur-retur/",
+      "org": "tourist-fishing.se",
+      "vad": "Säsong 2027; 28 mars – 25 sept; Korsviksvägen Fotö gästhamn; 28 mars -9 juli, 15 aug-25 sept; Västra vägen 11 Hönö Klåva; 10 juli – 14 augusti; Båtresan 30 min / väg",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -8691,8 +8789,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://vinga.nu/turbatar/",
       "org": "Winga Vänner",
-      "vad": "Kastor Boat trips, Hönö Klåva; Skärgårdsturer (3,5 tim) från Hönö Klåva med sälstopp och makrillfiske och stopp på Vinga 2 tim.",
-      "last": "2026-10-20",
+      "vad": "Silvana, Hönö Klåva; emma, Fotö  Silvanas och Emmas egna sidor gick inte att läsa 2026-12-14 (vingabaten.se HTTP 500, vingabattaxi.se leder till en annan sajt), därför tillskrivet föreningen.",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -9685,7 +9783,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/h2.pdf",
       "org": "Waxholmsbolaget (tryckt tidtabell)",
-      "vad": "2A STOCKHOLM – HÖGANÄS – VAXHOLM; GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026 — Strömkajen … → Höganäs (Tynningö) … (55 min), … (60 min)",
+      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026",
       "last": "2026-09-27",
       "myndighet": false
     },
@@ -9693,14 +9791,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://kund.printhuset-sthlm.se/wa/w2.pdf",
       "org": "Waxholmsbolaget (tryckt tidtabell)",
       "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 2A STOCKHOLM – HÖGANÄS – VAXHOLM, Höganäs (Tynningö), Går under isfri period., Går under isperiod.; MÄTT: Strömkajen till Höganäs 56 till 82 min, de snabbaste turerna 56 till 58 min, turer alla veckodagar",
-      "last": "2026-12-13",
-      "myndighet": false
-    },
-    {
-      "url": "https://kund.printhuset-sthlm.se/wa/h4.pdf",
-      "org": "Waxholmsbolaget (tryckt tidtabell)",
-      "vad": "4A STOCKHOLM – VAXHOLM – RAMSÖSUND – ÅLSTÄKET — Strömkajen … → Norra Tynningö … (1 h 14 min), … (1 h 23 min)",
-      "last": "2026-09-27",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -9907,7 +9998,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/2027/v44_birka_tidtabell_stockholm_a3s.pdf",
       "org": "stromma.com",
       "vad": "TIDTABELL M/S MÄLAR VICTORIA; 5 MAJ; 24 OKTOBER, 2027; 14 - 23 juni; 28 juni - 8 aug; 20 sep - 24 okt; Dagligen; Lördag - söndag . Räknat ur tabellen: turer varje dag 14 till 23 juni och 28 juni till 8 augusti, bara lördag och söndag 20 september till 24 oktober; 24 till 27 juni och 30 augusti till 19 september har tabellen inga turer. Strömmas sida och tabellen säger olika om veckodagarna 9 till 29 augusti, så de skrivs inte ut.",
-      "last": "2026-11-29",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -10023,7 +10114,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/gotska-sandon/besok-parken/tips-och-guider/turbat-och-boende-pa-gotska-sandon",
       "org": "Sveriges Nationalparker",
       "vad": "Du kan göra dagsturer till Gotska Sandön från Nynäshamn under perioden mellan den 29 maj–21 juni och den 29 juli–30 augusti, Bokning av dagsbesök från Nynäshamn kan göras tidigast sju dagar innan avgångsdagen, 50 platser per avgång är möjliga att boka för dagsturer, Du behöver köpa biljett till turbåten i förväg",
-      "last": "2026-11-29",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -10066,6 +10157,20 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "Sveriges Nationalparker",
       "vad": "Under sommaren går turbåtar från Nynäshamn och Fårösund till Gotska Sandön, tre dagar i veckan, \"mellan den 28 maj–29 augusti 2027.\" / \"Båten går onsdagar, fredagar och söndagar.\" / \"Onsdagar vecka 22 och 23 går båten inte från Fårösund.\"",
       "last": "2026-11-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/gotska-sandon/dokument/tidtabell-nynashamn-gotska-sandon-2027.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "Turlista Nynäshamn-Gotska Sandön 2027, Överfarten tar ca 3,5 timmar.; MÄTT: avgångar tisdag 22 juni, torsdag 24 juni och söndag 27 juni, ingen onsdag 23 juni",
+      "last": "2026-12-14",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/gotska-sandon/dokument/tidtabell-farosund-gotska-sandon-2027.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "Tidtabell Fårösund- Gotska Sandön 2027, Överfarten tar ca 2 timmar 15 minuter.; MÄTT: avgångar tisdag 22 juni och torsdag 24 juni, ingen onsdag 23 juni",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -10635,7 +10740,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/farosundsleden/",
       "org": "Trafikverket",
       "vad": "Fårösundsleden går mellan Fårösund på norra Gotland och Broa på Fårö. Färjeledens längd är 1300 meter och överfartstiden är sex minuter. Resan med vägfärjan är avgiftsfri., Utöver dessa kategorier gäller rätt till förtur mellan 1 juni och 15 augusti för fast bosatta på Fårö",
-      "last": "2026-09-27",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -11584,6 +11689,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/gula-skarens-badplats",
+      "org": "ockero.se",
+      "vad": "Du kör sedan rakt fram efter Hälsöbron, tills vägen tar slut vid Burö.",
+      "last": "2026-12-14",
+      "myndighet": true
+    },
+    {
       "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser",
       "org": "ockero.se",
       "vad": "Från den 1 maj till den 30 september råder det hundförbud på alla kommunala badplatser i Öckerö kommun. Det gäller även kopplade hundar.",
@@ -11593,15 +11705,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/honoleden/",
       "org": "Trafikverket",
-      "vad": "Färjeledens längd är 2500 meter och överfartstiden är 13 minuter. Resan med vägfärjan är avgiftsfri.",
-      "last": "2026-09-27",
-      "myndighet": true
-    },
-    {
-      "url": "https://www.trafikverket.se/contentassets/518286d389b6448a90fce83f86008db2/honoleden_turlista-20241021.pdf",
-      "org": "Trafikverket",
-      "vad": "Röda dagar körs som söndag (tabellen: vardagar … avgång var 10:e minut, nattetid var 30:e minut)",
-      "last": "2026-09-27",
+      "vad": "Tidtabell (sidans tidtabell via  2026-12-19 och 2027-02-16); MÄTT: avgång från Lilla Varholmen alla timmar på dygnet, var 10:e minut dagtid vardagar",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -11671,7 +11776,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://tidtabeller.vasttrafik.se/5206__0__LINE__20261213__20271211__bde7ec44-b62a-4427-b5e0-e068b3c596e5__0,0__2841692.html",
       "org": "Västtrafik",
       "vad": "Tidtabell för buss linje X6: Landvetter - Göteborg - Lilla Varholmen, Gäller 13 dec 2026 – 11 dec 2027 utom 14 jun – 15 aug; MÄTT: Drottningtorget till Lilla Varholmen 36 till 41 min med fyra turer i timmen vardagar …, upp till 54 min i rusningstid, turer även lördag och söndag",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -11715,14 +11820,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/gula-skarens-badplats",
       "org": "ockero.se",
       "vad": "För att komma dit tar du dig först till Hälsö. Du kör sedan rakt fram efter Hälsöbron, tills vägen tar slut vid Burö. Ta färjan mot Nordöarna.",
-      "last": "2026-09-27",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
       "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/nordoleden/",
       "org": "Trafikverket",
-      "vad": "längd 3500 meter, restid cirka 18 minuter — restid: buss 290 Nils Ericson Terminalen–Burö färjeläge 67–68 min (t.ex. …), färja … enligt Trafikverkets tidtabell, totalt ca 1 h 40 min.",
-      "last": "2026-09-27",
+      "vad": "restid cirka 18 minuter, Kallelsetur. Beställning av kallelseturer sker till telefonsvararen på telefonnummer 010-476 11 84, Går om passagerare finns (sidans tidtabell via  2026-12-19, 2026-12-20 och 2027-02-16); MÄTT: 26 ordinarie turer Burö till Rörö tisdag 15 december och tisdag 16 februari, 19 lördag 19 december och söndag 20 december, utöver kallelseturer (X) och turer som går om passagerare finns (Z)",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -12012,6 +12117,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/gula-skarens-badplats",
+      "org": "ockero.se",
+      "vad": "Du kör sedan rakt fram efter Hälsöbron, tills vägen tar slut vid Burö.",
+      "last": "2026-12-14",
+      "myndighet": true
+    },
+    {
       "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/tranbarsvikens-badplats",
       "org": "ockero.se",
       "vad": "Tranbärsvikens badplats ligger på Källö-Knipplas östsida. Här finns det hopptorn, flytbryggor och toalett., Torrtoalett, Sandstrand, gräs och klippor",
@@ -12088,6 +12200,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "ockero.se",
       "vad": "Folkmängd per 2025-12-31, Hyppeln 143 (kolumnen 2025)",
       "last": "2026-12-01",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/badplatser/gula-skarens-badplats",
+      "org": "ockero.se",
+      "vad": "Du kör sedan rakt fram efter Hälsöbron, tills vägen tar slut vid Burö.",
+      "last": "2026-12-14",
       "myndighet": true
     },
     {
@@ -14139,6 +14258,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.andersbat.se/battaxi/",
+      "org": "andersbat.se",
+      "vad": "Våra fasta båttaxi turer; Hälleviksstrand / Edshultshall; Tuvesvik / Gullholmen / Stocken / Mollösund; Vi hämtar & lämnar upp till 12 personer; Vill du vara säker på att vi är lediga förbeställer du.; Året runt",
+      "last": "2026-12-14",
+      "myndighet": false
+    },
+    {
       "url": "https://www.destinationkaringon.online/upplev",
       "org": "destinationkaringon.online",
       "vad": "Käringöns gästhamn ligger mitt i samhället",
@@ -14155,7 +14281,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.destinationkaringon.online/planera-ditt-bes%C3%B6k",
       "org": "destinationkaringon.online",
-      "vad": "Under sommaren erbjuds även fasta avgångar mellan Hälleviksstrand och Käringön. Överfarten tar cirka 10–15 minuter, För dig som vill komma fram snabbare eller boka din resa i förväg finns möjlighet att resa med båttaxi från fastlandet",
+      "vad": "Många av öns restauranger, hotell och butiker ligger på Skeppersholme, dit en brant backe leder, Stora delar av samhället är möjliga att nå med rullstol",
       "last": "2026-09-27",
       "myndighet": false
     },
@@ -14265,10 +14391,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6381__0__LINE__20260915__20261031__de9ca77a-74b2-4c80-a07f-0e9d5aafbcd8__0%2C0__2790296.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html",
       "org": "Västtrafik",
-      "vad": "Tuvesvik–Gullholmen–Käringön, Gäller 15 sept - 31 okt 2026",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för färja linje 381: Käringön - Gullholmen - Tuvesvik; Gäller 13 dec 2026 – 11 dec 2027 utom 01 apr – 31 okt  MÄTT: Tuvesvik till Käringön 35 till 45 min, Käringön till Tuvesvik 40 min.",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -15173,10 +15299,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://vtstorage002.blob.core.windows.net/vtstoragecontainer01/6381__0__LINE__20260915__20261031__de9ca77a-74b2-4c80-a07f-0e9d5aafbcd8__0%2C0__2790296.pdf",
+      "url": "https://tidtabeller.vasttrafik.se/6381__0__LINE__20261213__20271211__b32072d0-379d-4fcf-abdd-bcede2e13b38__0,0__2848433.html",
       "org": "Västtrafik",
-      "vad": "Tuvesvik–Gullholmen–Käringön, Gäller 15 sept - 31 okt 2026 . Från Tuvesvik mån–fre 9 avgångar varav 8 angör Gullholmen (… går direkt till Käringön), lördag 7 och söndag 7 avgångar som alla angör Gullholmen; restid 5 min.",
-      "last": "2026-09-27",
+      "vad": "Tidtabell för färja linje 381: Käringön - Gullholmen - Tuvesvik; Gäller 13 dec 2026 – 11 dec 2027 utom 01 apr – 31 okt; Gullholmen hamnen; Gullholmen piren  MÄTT: från Tuvesvik måndag–fredag 9 avgångar varav 8 angör Gullholmen (den första går bara till Gullholmen piren, en går direkt till Käringön), lördag 7 och söndag 6 avgångar som alla angör Gullholmen; restid 5 min.",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
@@ -15728,21 +15854,21 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://tidtabeller.vasttrafik.se/6351__0__LINE__20261213__20270613__a4bb5e7e-ac17-462a-a793-bace85bbf8b5__4,0__2916877.html",
       "org": "Västtrafik",
       "vad": "Tidtabell för buss linje 351: Skärhamn - Kållekärr - Kungälv - Göteborg, Gäller 13 dec 2026 – 13 jun 2027, Nils Ericson Terminalen, Kungälv resecentrum, Skärhamn torg, Myggenäs korsväg",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
       "url": "https://tidtabeller.vasttrafik.se/6355__0__LINE__20261213__20270613__e485603d-39a0-4a9d-95f1-9ece3ebfde46__3,0__2840371.html",
       "org": "Västtrafik",
       "vad": "Tidtabell för buss linje 355: Skärhamn - Rönnäng - Fagerfjäll - Stenungsund, Gäller 13 dec 2026 – 13 jun 2027, Stenungsunds station, Rönnängs brygga, Myggenäs korsväg",
-      "last": "2026-12-13",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
       "url": "https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html",
       "org": "Västtrafik",
-      "vad": "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng, Gäller 13 dec 2026 – 13 jun 2027, Rönnängs brygga, Dyrön norra, Turen måste förbeställas på tel: 0304-601242",
-      "last": "2026-12-13",
+      "vad": "Gäller 13 dec 2026 – 13 jun 2027, Vissa turer måste förbeställas enligt anmärkning., Turen måste förbeställas på tel: 0304-601242, Dyrön norra; MÄTT: från Rönnängs brygga via Dyrön norra 21 avgångar måndag till fredag, varav 4 nattliga förbeställs (anmärkning C och D), och 19 lördag och söndag, varav 3 förbeställs",
+      "last": "2026-12-14",
       "myndighet": false
     },
     {
