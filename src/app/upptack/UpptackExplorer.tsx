@@ -681,11 +681,17 @@ export default function UpptackExplorer() {
         el.setAttribute('role', 'button')
         el.setAttribute('tabindex', '0')
         el.setAttribute('aria-label', `${p.name}, ${CATEGORY_META[cat].label}`)
-        const popup: MLPopup = new maplibregl.Popup({ offset: POPUP_FORSKJUTNING, closeButton: true, maxWidth: '240px' }).setHTML(`
-          <div style="min-width:180px;font-family:'Inter',sans-serif">
-            <div style="font-weight:700;font-size:13px;color:#162d3a;margin-bottom:2px">${escapeHtml(p.name)}</div>
-            <div style="font-size:11px;color:#6a8a96;margin-bottom:6px">${CATEGORY_META[cat].label}${p.island ? ' &middot; ' + escapeHtml(p.island) : ''}</div>
-            ${p.slug ? `<a href="/upptack/${p.slug}" style="color:#1e5c82;font-size:12px;font-weight:600;text-decoration:none">Se mer &rarr;</a>` : ''}
+        // Platskortet på kartan (2026-12-14, Tom: "ser inte alls premium ut").
+        // Bild överst när platsen har en, kategori i nålens färg, hela knappen
+        // som tryckyta. focusAfterOpen: false tar bort fokusramen som MapLibre
+        // annars lägger på länken vid tryck; tangentbord får ramen via :focus-visible.
+        const bild = p.image_url || null
+        const popup: MLPopup = new maplibregl.Popup({ offset: POPUP_FORSKJUTNING, closeButton: true, maxWidth: '264px', focusAfterOpen: false, className: 'svalla-kort' }).setHTML(`
+          ${bild ? `<div class="sk-bild"><img src="${escapeHtml(bild)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>` : ''}
+          <div class="sk-text">
+            <div class="sk-kat"><span class="sk-prick" style="background:${CATEGORY_META[cat].color}"></span>${CATEGORY_META[cat].label}${p.island ? ' &middot; ' + escapeHtml(p.island) : ''}</div>
+            <div class="sk-namn">${escapeHtml(p.name)}</div>
+            ${p.slug ? `<a class="sk-knapp" href="/upptack/${p.slug}">Visa platsen</a>` : ''}
           </div>
         `)
         const marker = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 1] })
@@ -1641,6 +1647,26 @@ export default function UpptackExplorer() {
         .svalla-pin.svalla-pin-active .nal-vanlig { display: none; }
         .svalla-pin.svalla-pin-active .nal-aktiv { display: block; }
         .svalla-pin { cursor: pointer; }
+        .svalla-kort .maplibregl-popup-content { padding: 0; border-radius: 16px; overflow: hidden; font-family: inherit; box-shadow: 0 10px 30px rgba(10,40,60,0.22), 0 2px 6px rgba(10,40,60,0.12); min-width: 220px; }
+        .svalla-kort .sk-bild { aspect-ratio: 16 / 9; background: #dfeaef; }
+        .svalla-kort .sk-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .svalla-kort .sk-text { padding: 12px 14px 14px; }
+        .svalla-kort .sk-kat { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b7884; }
+        .svalla-kort .sk-prick { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+        .svalla-kort .sk-namn { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.25; color: #162d3a; }
+        .svalla-kort .sk-knapp { display: flex; align-items: center; justify-content: center; margin-top: 12px; min-height: 40px; border-radius: 999px; background: #1e5c82; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+        .svalla-kort .sk-knapp:focus { outline: none; }
+        .svalla-kort .sk-knapp:focus-visible { outline: 2px solid #1e5c82; outline-offset: 2px; }
+        .svalla-kort .maplibregl-popup-close-button { top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.92); color: #162d3a; font-size: 18px; line-height: 26px; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+        .svalla-kort .maplibregl-popup-close-button:focus { outline: none; }
+        .svalla-kort .maplibregl-popup-close-button:focus-visible { outline: 2px solid #1e5c82; }
+        [data-theme=dark] .svalla-kort .maplibregl-popup-content { background: #16232c; }
+        [data-theme=dark] .svalla-kort .sk-namn { color: #eef4f7; }
+        [data-theme=dark] .svalla-kort .sk-kat { color: #9db4bf; }
+        [data-theme=dark] .svalla-kort .sk-knapp { background: #2f7fb0; }
+        [data-theme=dark] .svalla-kort .maplibregl-popup-close-button { background: rgba(22,35,44,0.92); color: #eef4f7; }
+        [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-bottom .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: #16232c; }
+        [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-top .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-top-left .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: #16232c; }
         .upx-attr {
           position: absolute;
           z-index: 500;
