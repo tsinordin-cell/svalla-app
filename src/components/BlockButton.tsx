@@ -13,7 +13,7 @@ interface Props {
   /** Hel rad i turmenyn: neutral text, samma bekräftelse som annars. */
   menu?: boolean
   /**
-   * Hel rad i profilens ⋯-ark (2026-12-14, Tom: "stilrent och enkelt"): ikon och
+   * Hel rad i profilens ⋯-ruta (2026-12-14, Tom: "stilrent och enkelt"): ikon och
    * text i en röd nyans, hela raden trycks. Samma bekräftelse och samma anrop.
    */
   rad?: boolean
@@ -68,7 +68,7 @@ export default function BlockButton({
           className="pm-rad"
           aria-label={blocked ? `Avblockera ${targetUsername || 'användaren'}` : `Blockera ${targetUsername || 'användaren'}`}
         >
-          <Ban size={20} />
+          <Ban size={19} />
           <span>{busy ? 'Vänta…' : blocked ? 'Avblockera' : 'Blockera'}</span>
         </button>
       ) : menu ? (
