@@ -315,7 +315,10 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  const placePhotoRows = (placePhotoRowsRaw ?? []) as Array<{ url: string; credit: string | null; source: string | null; source_ref: string | null; sort_order: number | null; is_hero: boolean | null }>
  // Fotograf och licens för bilder som kräver det (Wikimedia Commons, 2026-11-28).
  const fotoKrediter: Record<string, { text: string; href: string | null }> = Object.fromEntries(
-   placePhotoRows.filter(p => p.credit && p.source === 'wikimedia').map(p => [p.url, { text: p.credit!, href: p.source_ref }]),
+   placePhotoRows
+     .filter(p => p.credit && (p.source === 'wikimedia' || p.source === 'agare'))
+     // Ägarnas bilder (2026-12-14): fotografen de angav, ingen länk.
+     .map(p => [p.url, p.source === 'agare' ? { text: `Foto: ${p.credit}`, href: null } : { text: p.credit!, href: p.source_ref }]),
  )
 
  // Turer på platssidan (2026-11-28): förut visades de sex senaste turerna i
@@ -536,12 +539,14 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
 
  // Det den som driver stället ser i ägarrutan (2026-12-05). Bara det vi faktiskt
  // visar räknas som klart: obekräftade öppettider visas inte, så de räknas inte.
- const agarPunkter = [
-   { text: 'Läge på sjökortet', klar: !!r.latitude && !!r.longitude },
-   { text: 'Bilder', klar: placePhotos.length > 0 },
-   { text: 'Några rader om stället', klar: !!r.description || !!r.core_experience },
-   { text: 'Säsong och öppettider', klar: !!(r as Restaurant & { verified_at?: string | null }).verified_at && !!(r as Restaurant & { opening_hours?: string | null }).opening_hours },
-   { text: 'Telefon eller hemsida', klar: !!((r as Restaurant & { phone?: string | null }).phone ?? r.contact_phone) || !!r.website },
+ // Toms beslut 2026-12-08: rutan visar vad ägaren kan lägga till, inte en
+ // poängsättning av vad som "saknas".
+ const agarDelar = [
+   { text: 'Era egna bilder', finns: placePhotos.length > 0 },
+   { text: 'Några rader om stället', finns: !!r.description || !!r.core_experience },
+   { text: 'Säsong och öppettider', finns: !!(r as Restaurant & { verified_at?: string | null }).verified_at && !!(r as Restaurant & { opening_hours?: string | null }).opening_hours },
+   { text: 'Telefon eller hemsida', finns: !!((r as Restaurant & { phone?: string | null }).phone ?? r.contact_phone) || !!r.website },
+   { text: 'Läget på sjökortet', finns: !!r.latitude && !!r.longitude },
  ]
 
  return (
@@ -669,8 +674,9 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      (?fran=mejl). Visar vad som finns och vad som saknas på profilen. */}
  {!utanDrift && (
    <PlaceAgarRuta
+     placeId={r.id}
      namn={r.name}
-     punkter={agarPunkter}
+     delar={agarDelar}
    />
  )}
  </div>
