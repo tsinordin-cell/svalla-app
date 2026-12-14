@@ -1,50 +1,103 @@
 /**
- * Tillbaka till rutten (Tom 2026-12-13: "När man trycker på någon ö sida
- * eller på en plats, så kan man inte trycka sig tillbaka till rutten som man
- * skapat. Det ska gå och göra smidigt.").
+ * Tillbaka dit man kom ifrån, på ö- och platssidor.
  *
- * När man trycker på en ö eller plats i ruttsidans "Längs vägen" minns vi
- * rutten i sessionStorage (bara den här fliken, inget sparas på servern):
- * vilken adress rutten hade (med valda stopp i ?via=), hur långt ner man
- * hade skrollat och vilken sida man gick till. Ö- och platssidan visar då en
- * knapp tillbaka till just den rutten. Sidorna förblir statiska; allt sker i
- * webbläsaren.
+ * 2026-12-13 (Tom): "När man trycker på någon ö sida eller på en plats, så
+ * kan man inte trycka sig tillbaka till rutten som man skapat."
+ * 2026-12-14 (Tom): "När jag klickar på en ö här, så finns det inget sätt att
+ * komma tillbaka" (Öar-fliken), och sedan "Rätta alla först": varje väg in
+ * till en ö- eller platssida ska ha en pil tillbaka som säger var man kom
+ * ifrån ("‹ Öar", "‹ Rutten", "‹ Sök", "‹ Utforska" ...) och tar en tillbaka
+ * till samma ställe.
+ *
+ * Hur det fungerar: när man trycker på en länk till en ö (/o/slug) eller en
+ * plats (/upptack/id) minns vi sidan man stod på i sessionStorage (bara den
+ * här fliken, inget sparas på servern): adressen, hur långt ner man var och
+ * vad sidan heter. Ö- och platssidan visar då pilen. Sidorna förblir
+ * statiska; allt sker i webbläsaren.
+ *
+ * Pilen syns bara när man verkligen kom från den sidan: antingen var sidan
+ * innan i fliken just den (första visningen), eller så står man på samma
+ * historikpost som när man kom dit (t.ex. tillbaka från en plats på ön).
+ * Kom man hit på annat sätt (direktlänk, utifrån) visar sidan sin vanliga
+ * reservpil i stället.
  */
 
-const NYCKEL = 'svalla:fran-rutt'
+const LISTA = 'svalla:bakat'
 const SKROLL = 'svalla:rutt-skroll'
-/** Efter två timmar räknas det inte längre som att man kom från rutten. */
-const MAX_ALDER_MS = 2 * 60 * 60 * 1000
+const SIDOR = 'svalla:sidor'
+/** Ett tryck räknas bara medan sidan man tryckte till laddar. */
+const FARSK_MS = 10 * 60 * 1000
+/** Hur länge vi minns var man kom ifrån (för tillbaka-steg i historiken). */
+const MAX_ALDER_MS = 12 * 60 * 60 * 1000
+const MAX_ANTAL = 40
+/** Längre sidnamn än så blir "Tillbaka", så att pilen inte tar över bilden. */
+const MAX_TEXT = 20
 
 export type FranRutt = {
-  /** Ruttens adress när man lämnade den, t.ex. /planera/abc?via=1,2 */
+  /** Adressen man kom ifrån, t.ex. /planera/abc?via=1,2 eller /rutter?vy=oar */
   tillbaka: string
-  /** Sidan man gick till från rutten, t.ex. /o/fjaderholmarna */
+  /** Sidan man gick till, t.ex. /o/fjaderholmarna */
   mal: string
-  /** Hur långt ner på ruttsidan man var */
+  /** Hur långt ner på sidan man var */
   y: number
-  /**
-   * Vad knappen heter: "Rutten" (standard) eller "Öar" när man kom från
-   * Öar-listan (Tom 2026-12-14: "När jag klickar på en ö här, så finns det
-   * inget sätt att komma tillbaka").
-   */
-  etikett?: 'Rutten' | 'Öar'
-  /** På dator skrollar rutans panel (.rv-ark) i stället för sidan */
+  /** Vad pilen säger, t.ex. "Rutten", "Öar", "Sök", "Ornö" */
+  etikett: string
+  /** På dator skrollar ruttsidans panel (.rv-ark) i stället för sidan */
   ark?: number
-  /** Historikens längd precis innan man lämnade rutten (används inte längre) */
-  h?: number
   t: number
   /**
-   * Märke på historikposten man landade på från rutten. Sätts första gången
-   * sidan visas. Står man kvar på den posten ligger rutten direkt bakom den,
-   * och då räcker ett steg bakåt: sidan visas direkt, utan att laddas om.
+   * Märke på historikposten man landade på. Sätts första gången sidan visas.
+   * Står man på den posten ligger sidan man kom ifrån direkt bakom, och då
+   * räcker ett steg bakåt: den visas direkt, utan att laddas om.
    */
   post?: string
 }
 
 type Historik = { state: unknown; length: number; back: () => void; replaceState: (s: unknown, t: string) => void }
 
-/** Hur långt ner ruttens panel är skrollad (dator). 0 på telefon. */
+/** Ö- och platssidor: här visas pilen tillbaka. */
+export function arMal(path: string): boolean {
+  return /^\/o\/[^/]+\/?$/.test(path) || /^\/upptack\/[^/]+\/?$/.test(path)
+}
+
+/** Vad pilen ska säga när man kom från den här sidan. */
+export function etikettFor(path: string, search = '', rubrik?: string | null): string {
+  const vy = new URLSearchParams(search).get('vy')
+  if (path === '/planera/ny' || path.startsWith('/planera/ny/')) return 'Planera'
+  if (/^\/planera\/[^/]+/.test(path)) return 'Rutten'
+  if (path === '/planera') return 'Planera'
+  if (path === '/rutter') return vy === 'oar' ? 'Öar' : vy === 'farjor' ? 'Färjor' : 'Rutter'
+  if (path === '/oar' || path.startsWith('/oar/')) return 'Öar'
+  if (path === '/sok') return 'Sök'
+  if (path === '/upptack') return 'Utforska'
+  if (path === '/karta') return 'Kartan'
+  if (path === '/feed') return 'Flödet'
+  if (path === '/guide') return 'Thorkel'
+  if (path === '/') return 'Start'
+  const r = (rubrik ?? '').replace(/\s+/g, ' ').trim()
+  if (r && r.length <= MAX_TEXT) return r
+  return 'Tillbaka'
+}
+
+const NAMN: Record<string, string> = {
+  Rutten: 'Tillbaka till rutten',
+  Öar: 'Tillbaka till öarna',
+  Sök: 'Tillbaka till sökningen',
+  Utforska: 'Tillbaka till Utforska',
+  Kartan: 'Tillbaka till kartan',
+  Flödet: 'Tillbaka till flödet',
+  Thorkel: 'Tillbaka till Thorkel',
+  Start: 'Tillbaka till startsidan',
+  Tillbaka: 'Tillbaka till sidan innan',
+}
+
+/** Pilens text och skärmläsarnamn. */
+export function knappText(fran: Pick<FranRutt, 'etikett'>): { text: string; namn: string } {
+  const text = fran.etikett || 'Rutten'
+  return { text, namn: NAMN[text] ?? `Tillbaka till ${text}` }
+}
+
+/** Hur långt ner ruttens panel är skrollad (dator). 0 på andra sidor. */
 function arkY(): number {
   try {
     const el = (globalThis as { document?: { querySelector: (s: string) => { scrollTop: number } | null } }).document?.querySelector('.rv-ark')
@@ -52,28 +105,49 @@ function arkY(): number {
   } catch { return 0 }
 }
 
-/** Anropas när man trycker på en rad i Längs vägen, eller på en ö i Öar-listan. */
-export function minnsRutten(mal: string, etikett: 'Rutten' | 'Öar' = 'Rutten') {
+function sidRubrik(): string | null {
   try {
+    const d = (globalThis as { document?: { querySelector: (s: string) => { textContent: string | null } | null } }).document
+    return d?.querySelector('h1')?.textContent ?? null
+  } catch { return null }
+}
+
+function lasLista(): FranRutt[] {
+  const l = JSON.parse(sessionStorage.getItem(LISTA) ?? '[]') as unknown
+  return Array.isArray(l) ? (l as FranRutt[]).filter(e => e && typeof e.tillbaka === 'string' && typeof e.mal === 'string') : []
+}
+
+function sparaLista(l: FranRutt[]) {
+  sessionStorage.setItem(LISTA, JSON.stringify(l.slice(-MAX_ANTAL)))
+}
+
+/**
+ * Anropas när man trycker på en länk till en ö eller plats (alla sidor, via
+ * SidSparare, och Utforskas karta). `etikett` räknas annars ut från sidan.
+ */
+export function minnsRutten(mal: string, etikett?: string) {
+  try {
+    const path = window.location.pathname
+    const search = window.location.search
+    const nu = Date.now()
     const varde: FranRutt = {
-      tillbaka: window.location.pathname + window.location.search,
+      tillbaka: path + search,
       mal,
       y: Math.round(window.scrollY),
       ark: arkY(),
-      etikett,
-      t: Date.now(),
+      etikett: etikett ?? etikettFor(path, search, sidRubrik()),
+      t: nu,
     }
-    sessionStorage.setItem(NYCKEL, JSON.stringify(varde))
-  } catch { /* privat läge m.m.: då visas helt enkelt ingen knapp */ }
+    const l = lasLista().filter(e => nu - e.t < MAX_ALDER_MS && !(e.mal === mal && !e.post))
+    l.push(varde)
+    sparaLista(l)
+  } catch { /* privat läge m.m.: då visas reservpilen */ }
 }
-
-const SIDOR = 'svalla:sidor'
 
 /**
  * Anropas vid varje sidbyte (SidSparare i layouten). Minns sidan innan den
- * som visas nu, så att knappen bara syns när föregående sida i fliken
- * verkligen var rutten (Tom 2026-12-14: den syntes på Ingarö fast han kom dit
- * på annat sätt).
+ * som visas nu, så att pilen bara syns när föregående sida i fliken
+ * verkligen var den man tryckte från (Tom 2026-12-14).
  */
 export function noteraSida(pathname: string) {
   try {
@@ -90,68 +164,58 @@ function foregaendeSida(pathname: string): string | null {
   return decodeURI(nu.path) === decodeURI(pathname) ? nu.prev : nu.path
 }
 
-/** Sidor man kan få en tillbaka-knapp till: en rutt, Öar-fliken i Planera och sidan Öar. */
-export function giltigtUrsprung(tillbaka: string): boolean {
-  return tillbaka.startsWith('/planera/') || tillbaka === '/rutter?vy=oar' || tillbaka === '/oar'
+function sammaSida(a: string, b: string): boolean {
+  try { return decodeURI(a) === decodeURI(b) } catch { return a === b }
 }
 
-/** Knappens text och skärmläsarnamn. */
-export function knappText(fran: FranRutt): { text: string; namn: string } {
-  return fran.etikett === 'Öar'
-    ? { text: 'Öar', namn: 'Tillbaka till öarna' }
-    : { text: 'Rutten', namn: 'Tillbaka till rutten' }
-}
-
-function lasGiltig(pathname: string): FranRutt | null {
-  const varde = JSON.parse(sessionStorage.getItem(NYCKEL) ?? 'null') as FranRutt | null
-  if (!varde || typeof varde.tillbaka !== 'string' || !giltigtUrsprung(varde.tillbaka)) return null
-  if (decodeURI(varde.mal) !== decodeURI(pathname)) return null
-  if (Date.now() - varde.t > MAX_ALDER_MS) return null
-  // Bara när sidan innan var just den rutten. Kom man hit på annat sätt,
-  // eller har gått vidare och tillbaka, syns ingen knapp.
+/** Var man kom ifrån, om man står på sidan man gick till. `markera` märker historikposten. */
+function hitta(pathname: string, markera: boolean): FranRutt | null {
+  const l = lasLista()
+  const nu = Date.now()
+  const h = window.history as unknown as Historik
+  const markt = (h.state as { svallaFranRutt?: string } | null)?.svallaFranRutt
+  // Samma historikpost som när man kom hit (t.ex. tillbaka från en plats på ön).
+  if (markt) {
+    const e = l.find(x => x.post === markt && sammaSida(x.mal, pathname) && nu - x.t < MAX_ALDER_MS)
+    if (e) return e
+  }
+  // Första visningen efter trycket: sidan innan i fliken ska vara den man tryckte från.
   const fore = foregaendeSida(pathname)
-  if (!fore || decodeURI(fore) !== decodeURI(varde.tillbaka.split('?')[0]!)) return null
-  return varde
+  if (!fore) return null
+  for (let i = l.length - 1; i >= 0; i--) {
+    const e = l[i]!
+    if (e.post || !sammaSida(e.mal, pathname) || nu - e.t > FARSK_MS) continue
+    if (!sammaSida(fore, e.tillbaka.split('?')[0]!)) continue
+    if (markera) {
+      e.post = Math.random().toString(36).slice(2)
+      const state = (h.state && typeof h.state === 'object') ? h.state as Record<string, unknown> : {}
+      h.replaceState({ ...state, svallaFranRutt: e.post }, '')
+      sparaLista(l)
+    }
+    return e
+  }
+  return null
 }
 
-/**
- * Sant när knappen "Tillbaka till rutten" syns på sidan. Ändrar ingenting.
- * Rutorna i underkanten (notiser, hemskärm) väntar då till nästa sida, så att
- * de inte lägger sig över knappen (Tom 2026-12-14).
- */
+/** Sant när pilen tillbaka syns på sidan. Ändrar ingenting. */
 export function harRuttKnapp(pathname: string | null | undefined): boolean {
   if (!pathname) return false
-  try { return lasGiltig(pathname) !== null } catch { return false }
+  try { return hitta(pathname, false) !== null } catch { return false }
 }
 
-/** Rutten man kom ifrån, om man står på sidan man gick till från den. */
+/** Sidan man kom ifrån, om man står på sidan man gick till från den. */
 export function lasFranRutt(pathname: string): FranRutt | null {
-  try {
-    const varde = lasGiltig(pathname)
-    if (!varde) return null
-    // Första visningen efter trycket: märk den här historikposten.
-    if (!varde.post) {
-      const h = window.history as unknown as Historik
-      varde.post = Math.random().toString(36).slice(2)
-      const nu = (h.state && typeof h.state === 'object') ? h.state as Record<string, unknown> : {}
-      h.replaceState({ ...nu, svallaFranRutt: varde.post }, '')
-      sessionStorage.setItem(NYCKEL, JSON.stringify(varde))
-    }
-    return varde
-  } catch {
-    return null
-  }
+  try { return hitta(pathname, true) } catch { return null }
 }
 
 /**
- * Går tillbaka till rutten. Står man på historikposten man landade på från
- * rutten ligger rutten direkt bakom: då går vi ett steg bakåt, så att den
- * visas direkt och står som man lämnade den. Annars öppnas ruttens adress.
+ * Går tillbaka. Står man på historikposten man landade på ligger sidan man
+ * kom ifrån direkt bakom: då går vi ett steg bakåt, så att den visas direkt
+ * och står som man lämnade den. Annars öppnas dess adress.
  */
 export function gaTillbakaTillRutten(fran: FranRutt, push: (url: string) => void) {
   try {
     sessionStorage.setItem(SKROLL, JSON.stringify({ path: fran.tillbaka.split('?')[0], y: fran.y, ark: fran.ark ?? 0, t: Date.now() }))
-    sessionStorage.removeItem(NYCKEL)
   } catch { /* ignoreras */ }
   const h = window.history as unknown as Historik
   const markt = (h.state as { svallaFranRutt?: string } | null)?.svallaFranRutt
@@ -159,12 +223,12 @@ export function gaTillbakaTillRutten(fran: FranRutt, push: (url: string) => void
   else push(fran.tillbaka)
 }
 
-/** Ruttsidan visas: glöm ett gammalt tryck, så att det inte ger en knapp senare. */
+/** Ruttsidan visas: glöm tryck som aldrig ledde någonstans. */
 export function glomRutten() {
-  try { sessionStorage.removeItem(NYCKEL) } catch { /* ignoreras */ }
+  try { sparaLista(lasLista().filter(e => e.post)) } catch { /* ignoreras */ }
 }
 
-/** Ruttsidan: hur långt ner sidan (y) och panelen (ark, dator) ska stå när man kommer tillbaka. */
+/** Hur långt ner sidan (y) och ruttens panel (ark, dator) ska stå när man kommer tillbaka. Läses en gång. */
 export function tasSkrollForRutt(pathname: string): { y: number; ark: number } | null {
   try {
     const varde = JSON.parse(sessionStorage.getItem(SKROLL) ?? 'null') as { path: string; y: number; ark?: number; t: number } | null
@@ -176,4 +240,25 @@ export function tasSkrollForRutt(pathname: string): { y: number; ark: number } |
   } catch {
     return null
   }
+}
+
+/**
+ * Trycket på en länk (hela sajten, från SidSparare): går den till en ö eller
+ * plats, minns sidan man står på. Returnerar målet, eller null.
+ */
+export function noteraKlick(e: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean; defaultPrevented?: boolean; target: unknown }): string | null {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null
+  const el = e.target as { closest?: (s: string) => unknown } | null
+  const a = el?.closest?.('a[href]') as { getAttribute: (n: string) => string | null; target?: string; hasAttribute?: (n: string) => boolean } | null
+  if (!a) return null
+  if (a.target && a.target !== '_self') return null
+  if (a.hasAttribute?.('download')) return null
+  const href = a.getAttribute('href')
+  if (!href) return null
+  let url: URL
+  try { url = new URL(href, window.location.href) } catch { return null }
+  if (url.origin !== new URL(window.location.href).origin) return null
+  if (!arMal(url.pathname) || sammaSida(url.pathname, window.location.pathname)) return null
+  minnsRutten(url.pathname)
+  return url.pathname
 }

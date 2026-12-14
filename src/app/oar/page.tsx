@@ -13,7 +13,6 @@ import { OBILDER } from '@/app/o/obilder.generated'
 import { commonsThumb } from '@/lib/commonsBild'
 import Bildkallor from '@/components/Bildkallor'
 import OarSnabbfilter from './OarSnabbfilter'
-import MinnsOKlick from '@/components/MinnsOKlick'
 import { sokNyckel } from './oar-sok'
 import { ogSida } from '@/lib/og-standard'
 
@@ -186,9 +185,7 @@ export default function OarIndexPage() {
         </div>
       </header>
 
-      {/* revision 2026-10-02: div i stället för main – root-layouten har redan <main>.
-          2026-12-14: MinnsOKlick ger ösidan "‹ Öar" tillbaka hit. */}
-      <MinnsOKlick>
+      {/* revision 2026-10-02: div i stället för main – root-layouten har redan <main>. */}
       <div style={{ maxWidth: 1080, margin: '-48px auto 0', padding: '0 16px 60px' }}>
         {/* Konvertering — varför skapa konto */}
         <section style={{
@@ -446,7 +443,6 @@ export default function OarIndexPage() {
           </Link>
         </section>
       </div>
-      </MinnsOKlick>
 
       <PublicFooter />
     </div>

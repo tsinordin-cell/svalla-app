@@ -370,8 +370,9 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
       {!aktiv ? (
         <>
           <header className="e-topp" style={hubfoto ? { backgroundImage: "url('" + hubfoto.url + "')" } : undefined}>
-            {/* Bara när man kom hit direkt från en rutt (Tom 2026-12-14). */}
-            <TillbakaTillRutt radKlass="e-rutt-rad" className="e-chip e-chip-lank e-rutt" />
+            {/* Säger var man kom ifrån och tar en tillbaka dit; med en direktlänk
+                går den till öns region i listan Öar (Tom 2026-12-14). */}
+            <TillbakaTillRutt radKlass="e-rutt-rad" className="e-chip e-chip-lank e-rutt" reserv={{ href: data.oarHref ?? '/oar', text: 'Öar', namn: 'Till listan med öar' }} />
             <div className="e-topp-inre">
               <nav className="e-smulor" aria-label="Brödsmulor"><a href="/">Hem</a> › <a href={data.regionHref}>{data.region}</a> › <span>{data.namn}</span></nav>
               <h1 className="e-h1">{data.namn}</h1>

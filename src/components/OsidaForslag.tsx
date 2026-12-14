@@ -28,6 +28,8 @@ export type OsidaData = {
   tagline: string
   region: string
   regionHref: string
+  /** Pilen på ösidan när man kom dit med en direktlänk: öns region i listan Öar. */
+  oarHref?: string
   ingress: string
   foto: Foto | null
   restid: string

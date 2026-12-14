@@ -36,6 +36,7 @@ import { samladVaderpunkt } from '@/lib/samladVaderpunkt'
 import { track } from '@/lib/analytics-events'
 import { platsKategori, platsKategorier, type PlatsKategori } from '@/lib/platskategori'
 import { pinHtml } from '@/lib/kartnal'
+import { minnsRutten } from '@/lib/franRutt'
 
 // ── Types ────────────────────────────────────────────────────────────────
 interface Poi {
@@ -910,7 +911,11 @@ export default function UpptackExplorer() {
     const map = mapRef.current
     // Ingen karta att flyga till: kortet öppnar platsen.
     if (utanWebgl) {
-      if (poi.slug) router.push(`/upptack/${poi.slug}`)
+      if (poi.slug) {
+        // Pilen "‹ Utforska" på platssidan tar en tillbaka hit (Tom 2026-12-14).
+        minnsRutten(`/upptack/${poi.slug}`)
+        router.push(`/upptack/${poi.slug}`)
+      }
       return
     }
     if (!kartanSitterKvar(map) || !giltigtCentrum(poi.longitude, poi.latitude)) return
