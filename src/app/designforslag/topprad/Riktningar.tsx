@@ -298,6 +298,89 @@ function ToppB2({ p, skroll }: { p: P; skroll: boolean }) {
   )
 }
 
+/**
+ * Flikraden, tre förslag (Tom 2026-12-14 19:56Z: "Jag skulle vilja hitta en annan plats eller
+ * lösning Flöde - Forum - Topplista. Den smälter inte in bra just nu").
+ * F1 I bandet: flikarna står i det blåa bandet under loggan, vit text och ett kort vitt streck.
+ * F2 Segmentknapp: en rundad knapprad av glas i bandet, den valda fliken är vit.
+ * F3 Kapslar under vågen: ingen vit list. Tre små kapslar direkt på sidan under vågen.
+ */
+type F = 'F1' | 'F2' | 'F3'
+const FLIKNAMN = ['Flöde', 'Forum', 'Topplista']
+
+function BandFlikar({ p }: { p: P }) {
+  return (
+    <nav aria-label="Flöde, Forum och Topplista" style={{ display: 'flex', padding: '0 12px' }}>
+      {FLIKNAMN.map((n, i) => {
+        const ar = i === 0
+        return (
+          <span key={n} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '8px 0 4px' }}>
+            <span style={{ fontSize: 14.5, fontWeight: ar ? 700 : 600, letterSpacing: '.01em', color: ar ? '#ffffff' : (p.mork ? 'rgba(216,234,244,0.62)' : 'rgba(255,255,255,0.66)') }}>{n}</span>
+            <span style={{ width: 22, height: 3, borderRadius: 2, background: ar ? '#ffffff' : 'transparent' }} />
+          </span>
+        )
+      })}
+    </nav>
+  )
+}
+
+function SegmentFlikar({ p }: { p: P }) {
+  return (
+    <nav aria-label="Flöde, Forum och Topplista" style={{
+      display: 'flex', margin: '2px 20px 0', padding: 3, borderRadius: 999,
+      background: 'rgba(255,255,255,0.10)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.14)',
+    }}>
+      {FLIKNAMN.map((n, i) => {
+        const ar = i === 0
+        return (
+          <span key={n} style={{
+            flex: 1, textAlign: 'center', padding: '8px 0', borderRadius: 999,
+            fontSize: 14, fontWeight: ar ? 700 : 600,
+            color: ar ? (p.mork ? '#0e2233' : '#13202f') : 'rgba(255,255,255,0.80)',
+            background: ar ? (p.mork ? 'rgba(232,242,247,0.94)' : '#ffffff') : 'transparent',
+            boxShadow: ar ? '0 2px 8px rgba(0,0,0,0.22)' : 'none',
+          }}>{n}</span>
+        )
+      })}
+    </nav>
+  )
+}
+
+function KapselFlikar({ p }: { p: P }) {
+  return (
+    <nav aria-label="Flöde, Forum och Topplista" style={{ display: 'flex', justifyContent: 'center', gap: 8, padding: '4px 16px 2px', position: 'relative' }}>
+      {FLIKNAMN.map((n, i) => {
+        const ar = i === 0
+        return (
+          <span key={n} style={{
+            padding: '8px 18px', borderRadius: 999, fontSize: 14, fontWeight: ar ? 700 : 600,
+            color: ar ? (p.mork ? '#06141e' : '#ffffff') : p.txt3,
+            background: ar ? (p.mork ? '#4ab8d4' : '#1e5c82') : (p.mork ? 'rgba(216,234,244,0.07)' : 'rgba(25,40,48,0.06)'),
+          }}>{n}</span>
+        )
+      })}
+    </nav>
+  )
+}
+
+/** B2 som den är live, med flikarna i ett av de tre förslagen. */
+function ToppFlik({ p, f }: { p: P; f: F }) {
+  const hav = p.mork ? HAV_MORK : HAV_LJUS
+  return (
+    <div style={{ background: hav, position: 'relative' }}>
+      <svg viewBox="0 0 390 130" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+        {[[34, 62, .5], [78, 30, .35], [118, 96, .3], [150, 18, .45], [206, 40, .25], [248, 104, .3], [272, 22, .4], [318, 70, .35], [356, 32, .5], [372, 98, .25]].map(([x, y, o], i) =>
+          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 1.1 : 0.8} fill="#ffffff" fillOpacity={o} />)}
+      </svg>
+      <Statusrad p={{ ...p, txt: '#ffffff' }} bakgrund="transparent" />
+      <div style={{ paddingBottom: f === 'F3' ? 16 : 4 }}><MittRad farg="#ffffff" logga="#ffffff" kant="#1a3a55" skroll={false} /></div>
+      {f === 'F1' && <div style={{ paddingBottom: 14, position: 'relative' }}><BandFlikar p={p} /></div>}
+      {f === 'F2' && <div style={{ paddingBottom: 22, position: 'relative' }}><SegmentFlikar p={p} /></div>}
+      <Vag fyll={p.gradTopp} />
+    </div>
+  )
+}
+
 function ToppB3({ p, skroll }: { p: P; skroll: boolean }) {
   const farg = p.mork ? '#4ab8d4' : '#1e5c82'
   if (skroll) {
@@ -341,7 +424,7 @@ function ToppB1({ p, skroll }: { p: P; skroll: boolean }) {
   )
 }
 
-type R = 'idag' | 'A' | 'B' | 'C' | 'B1' | 'B2' | 'B3'
+type R = 'idag' | 'A' | 'B' | 'C' | 'B1' | 'B2' | 'B3' | F
 
 /** En telefon, de översta 580 px av Flödet. */
 function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
@@ -356,6 +439,8 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
     topp = <ToppB1 p={p} skroll={skroll} />
   } else if (r === 'B2') {
     topp = <ToppB2 p={p} skroll={skroll} />
+  } else if (r === 'F1' || r === 'F2' || r === 'F3') {
+    topp = <ToppFlik p={p} f={r} />
   } else if (r === 'B3') {
     topp = <ToppB3 p={p} skroll={skroll} />
   } else if (r === 'B') {
@@ -385,7 +470,7 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
       ) : (
         <div style={{ background: p.grad, height: '100%' }}>
           {topp}
-          <FlodeFlikar aktiv="flode" bakgrund="var(--white)" />
+          {r === 'F3' ? <KapselFlikar p={p} /> : r === 'F1' || r === 'F2' ? null : <FlodeFlikar aktiv="flode" bakgrund="var(--white)" />}
           <div style={{ padding: '16px 18px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             <Streck w={150} h={14} p={p} /><Streck w={220} p={p} o={0.7} />
           </div>
@@ -396,8 +481,11 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
   )
 }
 
-const NAMN: Record<R, string> = { idag: 'I dag', A: 'A Ren', B: 'B Mitten', C: 'C Glas', B1: 'B1 Ordmärket', B2: 'B2 Havet', B3: 'B3 Havsljus' }
+const NAMN: Record<R, string> = { idag: 'I dag', A: 'A Ren', B: 'B Mitten', C: 'C Glas', B1: 'B1 Ordmärket', B2: 'B2 Havet', B3: 'B3 Havsljus', F1: 'F1 I bandet', F2: 'F2 Segmentknapp', F3: 'F3 Kapslar under vågen' }
 const TEXT: Record<R, string> = {
+  F1: 'Flikarna står i det blåa bandet under loggan. Vit text, den valda fliken med ett kort vitt streck under. Vågen kommer efter flikarna.',
+  F2: 'En rundad knapprad av glas i bandet under loggan. Den valda fliken är en vit kapsel, som en segmentknapp i iOS.',
+  F3: 'Bandet som i dag. Den vita listen försvinner, i stället tre små kapslar direkt på sidan under vågen. Den valda är blå.',
   B1: 'Stort ordmärke i mitten på varmvitt, tunna mörka ikoner och en skeppsklocka för notiser. När man skrollar krymper raden till dagens loggstorlek och blir frostat glas.',
   B2: 'Djupblått havsband med vit logga och vita ikoner. En våg går över i flikraden. När man skrollar blir bandet en smal mörk glasrad.',
   B3: 'Ljust havsband som tonar ut i flikraden, med två tunna vågstreck. Loggan och ikonerna i havsblått.',
@@ -409,7 +497,7 @@ const TEXT: Record<R, string> = {
 
 export default function Riktningar({ r, t, l, bild }: { r?: string; t?: string; l?: string; bild?: string }) {
   if (bild === '1') {
-    const rr: R = (['A', 'B', 'C', 'B1', 'B2', 'B3'] as string[]).includes(r ?? '') ? r as R : 'idag'
+    const rr: R = (['A', 'B', 'C', 'B1', 'B2', 'B3', 'F1', 'F2', 'F3'] as string[]).includes(r ?? '') ? r as R : 'idag'
     return (
       <main style={{ background: '#d9dde2', minHeight: '100vh', padding: 0 }}>
         <div style={{ zoom: 1.6, width: 390, padding: 0 } as CSSProperties}>
@@ -418,14 +506,14 @@ export default function Riktningar({ r, t, l, bild }: { r?: string; t?: string; 
       </main>
     )
   }
-  const alla: R[] = ['idag', 'A', 'B', 'C', 'B1', 'B2', 'B3']
-  const valda: R[] = alla.includes(r as R) ? [r as R] : r === 'runda1' ? ['idag', 'A', 'B', 'C'] : ['idag', 'B1', 'B2', 'B3']
+  const alla: R[] = ['idag', 'A', 'B', 'C', 'B1', 'B2', 'B3', 'F1', 'F2', 'F3']
+  const valda: R[] = alla.includes(r as R) ? [r as R] : r === 'runda1' ? ['idag', 'A', 'B', 'C'] : r === 'flikar' ? ['B2', 'F1', 'F2', 'F3'] : ['idag', 'B1', 'B2', 'B3']
   const teman: P[] = t === 'mork' ? [MORK] : t === 'ljus' ? [LJUS] : [LJUS, MORK]
-  const lagen: boolean[] = l === 'skroll' ? [true] : l === 'topp' ? [false] : [false, true]
+  const lagen: boolean[] = r === 'flikar' || ['F1', 'F2', 'F3'].includes(r ?? '') ? [false] : l === 'skroll' ? [true] : l === 'topp' ? [false] : [false, true]
   return (
     <main style={{ minHeight: '100vh', background: '#d9dde2', padding: '28px 0 60px', fontFamily: SYS }}>
       <div style={{ maxWidth: 1760, margin: '0 auto', padding: '0 20px' }}>
-        <h1 style={{ fontSize: 22, margin: '0 0 4px', color: '#192830' }}>Toppraden: tre varianter av B</h1>
+        <h1 style={{ fontSize: 22, margin: '0 0 4px', color: '#192830' }}>{r === 'flikar' ? 'Flikarna Flöde, Forum, Topplista: tre förslag' : 'Toppraden: tre varianter av B'}</h1>
         <p style={{ fontSize: 14, margin: '0 0 24px', color: '#3d5865' }}>Förhandsvisning. Bara bilder, den riktiga toppraden är orörd. Siffrorna 2 och 3 visar var olästa hamnar.</p>
         {valda.map(rr => (
           <section key={rr} style={{ marginBottom: 40 }}>
