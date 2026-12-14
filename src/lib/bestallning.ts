@@ -1360,6 +1360,7 @@ export const BESTALLNING_UNDANTAG: Record<string, string> = {
   "agon": "Ingen linje med tidtabell: Länsstyrelsen anger att man tar sig hit med egen båt eller beställer en båt från fastlandet, så det finns inga turer med beställningsregel att visa.",
   "djuro-nationalpark": "Taxibåt: det finns ingen reguljär båttrafik till nationalparken, bara aktörer som kör taxibåt.",
   "fjardlang": "Waxholmsbolaget angör inte Fjärdlång 13 december 2026 till 11 april 2027; stangd i transit-stops.ts",
+  "karingon": "Ordet gäller Anders Båts båttaxi (andersbat.se/battaxi), där förbeställning bara behövs för att vara säker på en ledig båt. Ingen tidtabellstur till Käringön hade beställningskrav i genomgången 13–14 december 2026.",
   "hallands-vadero": "Enligt Länsstyrelsen går Väderötrafikens turbåtar på sommaren från Torekov och Båstad till Sandhamn på ön, och övrig tid på året måste du beställa båttur. Det finns ingen tabell med turer och beställningsregel att visa i rutan."
 }
 
