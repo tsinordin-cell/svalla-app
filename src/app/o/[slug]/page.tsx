@@ -50,6 +50,7 @@ const OAR_GRUPPER = { norra: 1, mellersta: 1, södra: 1, malaren: 1, sormland: 1
 import { commonsTumme } from '@/lib/commonsTumme'
 import { platsbild, delningsbild } from '@/lib/platsbilder'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import BestallningsRuta from '@/components/BestallningsRuta'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -945,6 +946,8 @@ export default async function IslandPage({ params }: Props) {
  {island.getting_there.length > 0 && (
  <section data-vidareklick="resa" style={{ marginBottom: 52 }}>
  <SectionHeader icon="ship" title="Ta sig dit" />
+ {/* Beställningsrutan (Toms ja 2026-12-14), före färdsätten. */}
+ <BestallningsRuta slug={slug} niva={3} />
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  {/* Korten utan klockslag (tid och text), som på komma-dit; enligt Toms beslut 10 (src/lib/klockslagStrykning.ts;
      mallarnas runda 7, 2026-11-17). "från" bara när from är en ort (arOrt). */}

@@ -12,6 +12,7 @@ import { fardsattFran, klockslagsregler, arOrt } from '@/lib/mallRegler'
 import { stryksKlockslag } from '@/lib/klockslagStrykning'
 import { LOKALA_BATREGLER, batrutaGranskad, batregelInledning } from '@/lib/batregler'
 import { ogO } from '@/lib/og-standard'
+import BestallningsRuta from '@/components/BestallningsRuta'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -208,6 +209,9 @@ export default async function IslandKommaDitPage({ params }: Props) {
       />
 
       <div style={{ maxWidth: 900, margin: '24px auto 0', padding: '0 16px 60px' }}>
+
+        {/* Beställningsrutan (Toms ja 2026-12-14): först, så att beställningskravet syns innan restid och färdsätt. */}
+        <BestallningsRuta slug={island.slug} />
 
         {/* Snabb restid-info */}
         {island.transport_meta && (
