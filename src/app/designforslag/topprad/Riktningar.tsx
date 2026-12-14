@@ -16,6 +16,15 @@
  * Inlägget under är en platshållare (grå streck, Svallas egen bild), ingen riktig användare.
  *
  * ?r=idag|A|B|C  &t=ljus|mork  &l=topp|skroll   (utan r visas alla)
+ *
+ * Runda 2 (Tom 18:57Z: "Såhär långt tycker jag B ser bäst ut. Men känns verkligen inte som att du
+ * ansträngt dig"). Tre varianter av B, loggan i mitten i alla:
+ * B1 Ordmärket: stort ordmärke i mitten på varmvitt, skeppsklocka för notiser. Raden krymper till
+ *    dagens loggstorlek och blir frostat glas när man skrollar.
+ * B2 Havet: djupblått havsband med vit logga och en våg som går över i flikraden.
+ * B3 Havsljus: ljust havsband som tonar ut i flikraden, allt i havsblått.
+ * Ordmärket är samma form som SvallaLogo, bara större (132 px brett i stället för 90). Storleken
+ * är Max beslut (2026-11-25), så B1–B3 kräver hans ja innan något byggs.
  * &bild=1 visar bara en telefon i 1,6 gånger storlek, för skärmbilder.
  */
 import type { CSSProperties, ReactNode } from 'react'
@@ -23,6 +32,7 @@ import SvallaLogo from '@/components/SvallaLogo'
 import Icon from '@/components/Icon'
 import FlodeFlikar from '@/components/FlodeFlikar'
 import { RAKNARE_STIL, TOPPKNAPP_STIL } from '@/components/toppradStil'
+import { ORDBILD_LITEN } from '@/components/svallaOrdbild'
 
 const SYS = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif"
 
@@ -203,7 +213,129 @@ function Inlagg({ p }: { p: P }) {
   )
 }
 
-type R = 'idag' | 'A' | 'B' | 'C'
+
+/* ── Runda 2: B1–B3 ─────────────────────────────────────────────────────── */
+
+/** Samma form som SvallaLogo (segel + SVALLA), ritad i en annan storlek. */
+function Ordmarke({ color, bredd }: { color: string; bredd: number }) {
+  return (
+    <svg viewBox="0 0 90 28" width={bredd} height={bredd * 28 / 90} aria-label="Svalla" style={{ display: 'block' }}>
+      <g transform="translate(0,2)">
+        <line x1="9" y1="20" x2="9" y2="3" stroke={color} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M9,4 L18,18 L9,18 Z" fill={color} opacity="0.9" />
+        <path d="M9,8 L1,17 L9,17 Z" fill={color} opacity="0.5" />
+        <path d="M2,20 Q6,17.5 9,20 Q12,17.5 17,20" stroke={color} strokeWidth="1.2" fill="none" strokeLinecap="round" opacity="0.7" />
+      </g>
+      <path transform="translate(23 20) scale(0.0155) translate(-55 0)" fill={color} d={ORDBILD_LITEN} />
+    </svg>
+  )
+}
+
+/** Skeppsklocka: klocka med krona och rep, i stället för en vanlig ringklocka. */
+const SKEPPSKLOCKA = '<path d="M12 2.2v2.3"/><path d="M9.6 4.5h4.8"/><path d="M6.8 15.6c.2-5.6 2.1-9.1 5.2-9.1s5 3.5 5.2 9.1"/><path d="M5 16.2h14"/><path d="M12 16.6v2.2"/><circle cx="12" cy="19.9" r="1.15"/>'
+
+function Knapp2({ d, farg, n, kant, w = 1.5 }: { d: string; farg: string; n?: number; kant: string; w?: number }) {
+  return (
+    <span style={{ width: 42, height: 42, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', color: farg }}>
+      <Ikon d={d} size={25} w={w} />
+      {n ? <Raknare n={n} kant={kant} /> : null}
+    </span>
+  )
+}
+
+/** Raden med loggan i mitten. Stor överst, liten när man skrollat. */
+function MittRad({ farg, logga, kant, skroll, w }: { farg: string; logga: string; kant: string; skroll: boolean; w?: number }) {
+  return (
+    <div style={{
+      display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center',
+      minHeight: skroll ? 44 : 62, padding: skroll ? '0 10px' : '0 10px 6px',
+    }}>
+      <div style={{ display: 'flex' }}><Knapp2 d={NY.sok} farg={farg} kant={kant} w={w} /></div>
+      <Ordmarke color={logga} bredd={skroll ? 90 : 132} />
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
+        <Knapp2 d={NY.prat} farg={farg} n={2} kant={kant} w={w} />
+        <Knapp2 d={SKEPPSKLOCKA} farg={farg} n={3} kant={kant} w={w} />
+      </div>
+    </div>
+  )
+}
+
+const HAV_LJUS = 'linear-gradient(165deg, #13202f 0%, #22384f 45%, #1e5c82 100%)'
+const HAV_MORK = 'linear-gradient(165deg, #060d16 0%, #0e2233 50%, #164a6a 100%)'
+
+/** Vågkant längst ner i ett band: två vågor, den bakre halvgenomskinlig. */
+function Vag({ fyll }: { fyll: string }) {
+  return (
+    <svg viewBox="0 0 390 24" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', width: '100%', height: 24, marginTop: -23, position: 'relative' }}>
+      <path d="M0 13 C 70 2, 140 4, 215 13 S 340 21, 390 10 L390 24 L0 24 Z" fill={fyll} fillOpacity=".35" />
+      <path d="M0 16 C 55 6, 125 6, 190 15 S 320 24, 390 13 L390 24 L0 24 Z" fill={fyll} />
+    </svg>
+  )
+}
+
+function ToppB2({ p, skroll }: { p: P; skroll: boolean }) {
+  const hav = p.mork ? HAV_MORK : HAV_LJUS
+  if (skroll) {
+    return (
+      <div style={{ background: p.mork ? 'rgba(6,13,22,0.82)' : 'rgba(19,32,47,0.84)', backdropFilter: 'saturate(1.6) blur(20px)', WebkitBackdropFilter: 'saturate(1.6) blur(20px)' }}>
+        <Statusrad p={{ ...p, txt: '#ffffff' }} bakgrund="transparent" />
+        <MittRad farg="#ffffff" logga="#ffffff" kant="#1a2d40" skroll />
+      </div>
+    )
+  }
+  return (
+    <div style={{ background: hav }}>
+      <Statusrad p={{ ...p, txt: '#ffffff' }} bakgrund="transparent" />
+      <div style={{ paddingBottom: 16 }}><MittRad farg="#ffffff" logga="#ffffff" kant="#1a3a55" skroll={false} /></div>
+      <Vag fyll={p.white} />
+    </div>
+  )
+}
+
+function ToppB3({ p, skroll }: { p: P; skroll: boolean }) {
+  const farg = p.mork ? '#4ab8d4' : '#1e5c82'
+  if (skroll) {
+    return (
+      <div style={{ background: p.glas, backdropFilter: 'saturate(1.8) blur(20px)', WebkitBackdropFilter: 'saturate(1.8) blur(20px)', boxShadow: `0 0.5px 0 ${p.glasKant}` }}>
+        <Statusrad p={p} bakgrund="transparent" />
+        <MittRad farg={farg} logga={farg} kant={p.white} skroll w={1.6} />
+      </div>
+    )
+  }
+  const band = p.mork
+    ? 'linear-gradient(180deg, #0d2b40 0%, #0f2536 55%, #0f1e2c 100%)'
+    : 'linear-gradient(180deg, #cfe3ec 0%, #e3eef0 50%, #fffdf8 100%)'
+  return (
+    <div style={{ background: band, position: 'relative' }}>
+      <Statusrad p={p} bakgrund="transparent" />
+      <MittRad farg={farg} logga={farg} kant={p.mork ? '#0f2536' : '#e9f1f1'} skroll={false} w={1.6} />
+      {/* två tunna vågstreck, som vattenlinjen i loggan */}
+      <svg viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', width: '100%', height: 14 }}>
+        <path d="M0 6 C 60 1, 120 1, 195 6 S 330 11, 390 5" fill="none" stroke={farg} strokeOpacity=".22" strokeWidth="1.2" />
+        <path d="M0 10 C 70 5, 140 6, 210 10 S 340 13, 390 9" fill="none" stroke={farg} strokeOpacity=".12" strokeWidth="1.2" />
+      </svg>
+    </div>
+  )
+}
+
+function ToppB1({ p, skroll }: { p: P; skroll: boolean }) {
+  if (skroll) {
+    return (
+      <div style={{ background: p.glas, backdropFilter: 'saturate(1.8) blur(20px)', WebkitBackdropFilter: 'saturate(1.8) blur(20px)', boxShadow: `0 0.5px 0 ${p.glasKant}` }}>
+        <Statusrad p={p} bakgrund="transparent" />
+        <MittRad farg={p.txt} logga={p.sea} kant={p.white} skroll />
+      </div>
+    )
+  }
+  return (
+    <div style={{ background: p.white }}>
+      <Statusrad p={p} bakgrund="transparent" />
+      <MittRad farg={p.txt} logga={p.sea} kant={p.white} skroll={false} />
+    </div>
+  )
+}
+
+type R = 'idag' | 'A' | 'B' | 'C' | 'B1' | 'B2' | 'B3'
 
 /** En telefon, de översta 580 px av Flödet. */
 function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
@@ -214,6 +346,12 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
     topp = <><Statusrad p={p} bakgrund={p.bg} /><RadIdag p={p} /></>
   } else if (r === 'A') {
     topp = <div style={{ background: p.white }}><Statusrad p={p} bakgrund="transparent" /><RadA p={p} /></div>
+  } else if (r === 'B1') {
+    topp = <ToppB1 p={p} skroll={skroll} />
+  } else if (r === 'B2') {
+    topp = <ToppB2 p={p} skroll={skroll} />
+  } else if (r === 'B3') {
+    topp = <ToppB3 p={p} skroll={skroll} />
   } else if (r === 'B') {
     topp = <div style={{ background: p.white }}><Statusrad p={p} bakgrund="transparent" /><RadB p={p} /></div>
   } else {
@@ -252,8 +390,11 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
   )
 }
 
-const NAMN: Record<R, string> = { idag: 'I dag', A: 'A Ren', B: 'B Mitten', C: 'C Glas' }
+const NAMN: Record<R, string> = { idag: 'I dag', A: 'A Ren', B: 'B Mitten', C: 'C Glas', B1: 'B1 Ordmärket', B2: 'B2 Havet', B3: 'B3 Havsljus' }
 const TEXT: Record<R, string> = {
+  B1: 'Stort ordmärke i mitten på varmvitt, tunna mörka ikoner och en skeppsklocka för notiser. När man skrollar krymper raden till dagens loggstorlek och blir frostat glas.',
+  B2: 'Djupblått havsband med vit logga och vita ikoner. En våg går över i flikraden. När man skrollar blir bandet en smal mörk glasrad.',
+  B3: 'Ljust havsband som tonar ut i flikraden, med två tunna vågstreck. Loggan och ikonerna i havsblått.',
   idag: 'Halvgenomskinlig vit rad med linje under, blå ikoner med tjocka streck.',
   A: 'Loggan till vänster som i dag. Raden har samma färg som flikraden, ingen linje, tunna mörka ikoner. Loggan blir det enda färgade.',
   B: 'Loggan i mitten. Sök till vänster, meddelanden och notiser till höger. Samma rena yta som A.',
@@ -262,7 +403,7 @@ const TEXT: Record<R, string> = {
 
 export default function Riktningar({ r, t, l, bild }: { r?: string; t?: string; l?: string; bild?: string }) {
   if (bild === '1') {
-    const rr: R = r === 'A' || r === 'B' || r === 'C' ? r : 'idag'
+    const rr: R = (['A', 'B', 'C', 'B1', 'B2', 'B3'] as string[]).includes(r ?? '') ? r as R : 'idag'
     return (
       <main style={{ background: '#d9dde2', minHeight: '100vh', padding: 0 }}>
         <div style={{ zoom: 1.6, width: 390, padding: 0 } as CSSProperties}>
@@ -271,13 +412,14 @@ export default function Riktningar({ r, t, l, bild }: { r?: string; t?: string; 
       </main>
     )
   }
-  const valda: R[] = r === 'idag' || r === 'A' || r === 'B' || r === 'C' ? [r] : ['idag', 'A', 'B', 'C']
+  const alla: R[] = ['idag', 'A', 'B', 'C', 'B1', 'B2', 'B3']
+  const valda: R[] = alla.includes(r as R) ? [r as R] : r === 'runda1' ? ['idag', 'A', 'B', 'C'] : ['idag', 'B1', 'B2', 'B3']
   const teman: P[] = t === 'mork' ? [MORK] : t === 'ljus' ? [LJUS] : [LJUS, MORK]
   const lagen: boolean[] = l === 'skroll' ? [true] : l === 'topp' ? [false] : [false, true]
   return (
     <main style={{ minHeight: '100vh', background: '#d9dde2', padding: '28px 0 60px', fontFamily: SYS }}>
       <div style={{ maxWidth: 1760, margin: '0 auto', padding: '0 20px' }}>
-        <h1 style={{ fontSize: 22, margin: '0 0 4px', color: '#192830' }}>Toppraden: tre riktningar</h1>
+        <h1 style={{ fontSize: 22, margin: '0 0 4px', color: '#192830' }}>Toppraden: tre varianter av B</h1>
         <p style={{ fontSize: 14, margin: '0 0 24px', color: '#3d5865' }}>Förhandsvisning. Bara bilder, den riktiga toppraden är orörd. Siffrorna 2 och 3 visar var olästa hamnar.</p>
         {valda.map(rr => (
           <section key={rr} style={{ marginBottom: 40 }}>
