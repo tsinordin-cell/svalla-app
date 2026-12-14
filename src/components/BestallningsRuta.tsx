@@ -86,7 +86,7 @@ function Ruta({ lage, niva }: { lage: BestallningsLage; niva: 2 | 3 }) {
             </span>
           ))}
         </dd>
-        <dt style={etikett}>Beställ</dt>
+        <dt style={etikett}>{p.utanTabell ? 'Kontakt' : 'Beställ'}</dt>
         <dd style={{ margin: 0 }}>
           {tel ? <TelText via={p.via} telefon={tel} /> : p.via}
         </dd>
