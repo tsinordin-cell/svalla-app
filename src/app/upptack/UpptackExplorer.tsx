@@ -274,6 +274,10 @@ export default function UpptackExplorer() {
   const kortradRef = useRef<HTMLDivElement>(null)
   const kortSvepRef = useRef<number | null>(null)
   const oppnaKortRef = useRef<(id: string | null) => void>(() => {})
+  // Markeringen för kortet som visas (2026-12-14, Toms skärminspelning): utzoomat
+  // låg platsen i en grupp och syntes inte. Den här nålen ritas alltid ovanpå,
+  // med en ring runt, oavsett grupper.
+  const valdMarkorRef = useRef<MLMarker | null>(null)
   // Startvyn följer regionen i adressen (?region=gotland). Tidigare startade
   // kartan alltid i Stockholm medan listan filtrerades på regionen, så en delad
   // eller omladdad regionlänk visade "0 platser i denna vy" (kontrollerat live
@@ -338,6 +342,62 @@ export default function UpptackExplorer() {
       return next
     })
   }
+  // Gardinen följer fingret (2026-12-14). Förut gick den bara att öppna med ett
+  // tryck på handtaget. Dra i handtaget eller rubriken; vid släpp hamnar den i
+  // närmaste läge, eller i nästa läge åt det håll man svepte snabbt. Ett tryck
+  // utan rörelse byter läge som förut. Listan inne i gardinen skrollar som vanligt.
+  const draRef = useRef<{ y: number; h: number; t: number; senY: number; senT: number; flyttat: boolean; id: number } | null>(null)
+  const ignoreraKlickRef = useRef(false)
+  function gardinLagen() {
+    const lista = listScrollRef.current
+    const split = lista?.parentElement
+    const hel = (split?.clientHeight ?? window.innerHeight) - 24
+    const halv = (window.visualViewport?.height ?? window.innerHeight) * 0.5
+    return { min: 64, half: Math.min(halv, hel), full: hel }
+  }
+  function draStart(e: React.PointerEvent<HTMLElement>) {
+    const lista = listScrollRef.current
+    if (!lista || !window.matchMedia('(max-width: 900px)').matches) return
+    draRef.current = { y: e.clientY, h: lista.getBoundingClientRect().height, t: e.timeStamp, senY: e.clientY, senT: e.timeStamp, flyttat: false, id: e.pointerId }
+  }
+  function draFlytt(e: React.PointerEvent<HTMLElement>) {
+    const d = draRef.current
+    const lista = listScrollRef.current
+    if (!d || !lista || e.pointerId !== d.id) return
+    const dy = e.clientY - d.y
+    if (!d.flyttat && Math.abs(dy) < 6) return
+    if (!d.flyttat) { d.flyttat = true; lista.parentElement?.classList.add('upx-drar'); try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch { /* ok */ } }
+    const l = gardinLagen()
+    const h = Math.max(l.min, Math.min(l.full, d.h - dy))
+    lista.style.transition = 'none'
+    lista.style.height = `${h}px`
+    d.senY = e.clientY; d.senT = e.timeStamp
+  }
+  function draSlut(e: React.PointerEvent<HTMLElement>) {
+    const d = draRef.current
+    const lista = listScrollRef.current
+    draRef.current = null
+    if (!d || !lista || !d.flyttat) return
+    lista.parentElement?.classList.remove('upx-drar')
+    ignoreraKlickRef.current = true
+    window.setTimeout(() => { ignoreraKlickRef.current = false }, 350)
+    const l = gardinLagen()
+    const h = lista.getBoundingClientRect().height
+    const fart = (e.clientY - d.senY) / Math.max(1, e.timeStamp - d.senT) // px/ms, positiv = nedåt
+    const ordning: SheetState[] = ['min', 'half', 'full']
+    let mal: SheetState = ordning.reduce((b, x) => Math.abs(l[x] - h) < Math.abs(l[b] - h) ? x : b, 'min' as SheetState)
+    if (Math.abs(fart) > 0.5) {
+      const under = ordning.filter(x => l[x] < h).pop() ?? 'min'
+      const over = ordning.find(x => l[x] > h) ?? 'full'
+      mal = fart > 0 ? under : over
+    }
+    lista.style.transition = ''
+    // Lämna höjden kvar ett ögonblick så att CSS-övergången börjar från fingrets läge.
+    requestAnimationFrame(() => { lista.style.height = '' })
+    setSheetState(mal)
+    window.localStorage.setItem('upx-sheet2', mal)
+  }
+  const gardinDra = { onPointerDown: draStart, onPointerMove: draFlytt, onPointerUp: draSlut, onPointerCancel: draSlut }
   // Kartans höjd följer listans läge (halvöppen lista = lägre karta), även när
   // läget läses in från förra besöket. Kartan behöver då veta den nya storleken.
   useEffect(() => {
@@ -793,6 +853,29 @@ export default function UpptackExplorer() {
       visaPaKartan(p, false)
     }, 120)
   }
+  useEffect(() => {
+    const p = aktivKortId ? kortLista.find(q => q.id === aktivKortId) : undefined
+    const map = mapRef.current
+    if (!p || !kartanSitterKvar(map) || !giltigtCentrum(p.longitude, p.latitude)) {
+      valdMarkorRef.current?.remove()
+      valdMarkorRef.current = null
+      return
+    }
+    let avbruten = false
+    void hamtaMaplibre().then((maplibregl) => {
+      if (avbruten || !kartanSitterKvar(map)) return
+      valdMarkorRef.current?.remove()
+      const el = document.createElement('div')
+      el.className = 'svalla-vald'
+      el.setAttribute('aria-hidden', 'true')
+      el.innerHTML = `<span class="svalla-vald-ring"></span>${pinHtml(categorize(p), true)}`
+      valdMarkorRef.current = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 1] })
+        .setLngLat([p.longitude, p.latitude])
+        .addTo(map)
+    })
+    return () => { avbruten = true }
+  }, [aktivKortId, kortLista])
+  useEffect(() => () => { valdMarkorRef.current?.remove() }, [])
   // "Tipsa oss" låg över kortets knapp (förhandsvisning 2026-12-14); den göms medan kortet visas.
   useEffect(() => {
     document.body.classList.toggle('upx-kort-oppet', kortLista.length > 0)
@@ -1161,13 +1244,14 @@ export default function UpptackExplorer() {
           <button
             type="button"
             className="upx-sheet-handle"
-            onClick={cycleSheet}
+            onClick={() => { if (!ignoreraKlickRef.current) cycleSheet() }}
+            {...gardinDra}
             aria-label={`Lista (${sheetState === 'min' ? 'minimerad: visa mer' : sheetState === 'half' ? 'halvskärm: visa mer' : 'helskärm: minimera'})`}
           >
             <span className="upx-sheet-grip" aria-hidden />
           </button>
 
-          <div className="upx-list-meta">
+          <div className="upx-list-meta" {...gardinDra}>
             <span className="upx-list-count">
               {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : utanWebgl ? `${filteredPois.length} platser` : `${filteredPois.length} platser i denna vy`}
             </span>
@@ -1990,10 +2074,14 @@ export default function UpptackExplorer() {
           .upx-split.sheet-full .upx-list { height: calc(100% - 24px); }
 
           /* När minimerat: göm scrollande innehåll så bara handle + count syns */
-          .upx-split.sheet-min .upx-list > *:not(.upx-sheet-handle):not(.upx-list-meta) {
+          .upx-split.sheet-min:not(.upx-drar) .upx-list > *:not(.upx-sheet-handle):not(.upx-list-meta) {
             display: none !important;
           }
           .upx-split.sheet-min .upx-list-meta { padding-top: 0; }
+          /* Gardinen dras med fingret i handtaget och rubriken (2026-12-14). */
+          .upx-split .upx-sheet-handle, .upx-split .upx-list-meta { touch-action: none; user-select: none; -webkit-user-select: none; }
+          /* Under draget syns listans innehåll, och vädret och positionsknappen göms så att de inte hamnar på gardinen. */
+          .upx-split.upx-drar .upx-weather-wrap, .upx-split.upx-drar .upx-locate { opacity: 0; pointer-events: none; }
           .upx-split.sheet-min .upx-sheet-handle { height: 20px; margin: 4px 0 0; }
 
           /* Drag-handle */
@@ -2059,6 +2147,10 @@ export default function UpptackExplorer() {
           .upx-split.har-kort .upx-locate { display: none !important; }
         }
         body.upx-kort-oppet .fb-flytande { display: none !important; }
+        .svalla-vald { pointer-events: none; z-index: 20; }
+        .svalla-vald-ring { position: absolute; left: 50%; bottom: -10px; width: 34px; height: 14px; margin-left: -17px; border-radius: 50%; background: rgba(30,92,130,0.35); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); animation: svalla-vald-puls 1.6s ease-out infinite; }
+        @keyframes svalla-vald-puls { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .svalla-vald-ring { animation: none; opacity: 0.8; } }
         .upx-kortyta { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 600; }
         .upx-kortrad { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .upx-kortrad::-webkit-scrollbar { display: none; }
