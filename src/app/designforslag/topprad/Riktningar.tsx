@@ -473,7 +473,8 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
           // Flikförslagen: Flödets toning börjar under bandet, så att vågen möter samma färg.
           <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
             {topp}
-            <div style={{ background: p.grad, flex: 1 }}>
+            {/* 2 px över bandets underkant, så att ingen kantlinje syns vid 1,6 gångers zoom */}
+            <div style={{ background: p.grad, flex: 1, position: 'relative', marginTop: -2, paddingTop: 2 }}>
               {r === 'F3' && <KapselFlikar p={p} />}
               <div style={{ padding: '16px 18px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <Streck w={150} h={14} p={p} /><Streck w={220} p={p} o={0.7} />
