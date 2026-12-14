@@ -294,7 +294,7 @@ export default async function PublicProfilePage({
  <FollowPrefsButton followingId={userRow.id} followingUsername={userRow.username} iHero />
  <DmButton targetUserId={userRow.id} targetUsername={userRow.username} iHero />
  <FollowButton targetUserId={userRow.id} hideCount darkBg />
- <ProfileMoreMenu targetUserId={userRow.id} targetUsername={userRow.username} iHero />
+ <ProfileMoreMenu targetUserId={userRow.id} targetUsername={userRow.username} targetAvatar={userRow.avatar} iHero />
  </div>
  {/* Decorative wave/pattern */}
  <div style={{
