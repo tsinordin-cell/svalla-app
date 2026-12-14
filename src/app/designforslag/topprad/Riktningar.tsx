@@ -304,6 +304,7 @@ function ToppB2({ p, skroll }: { p: P; skroll: boolean }) {
  * F1 I bandet: flikarna står i det blåa bandet under loggan, vit text och ett kort vitt streck.
  * F2 Segmentknapp: en rundad knapprad av glas i bandet, den valda fliken är vit.
  * F3 Kapslar under vågen: ingen vit list. Tre små kapslar direkt på sidan under vågen.
+ * Tom 20:08Z: "inte tar mer plats än vad befintlig lösning gör". Alla tre är lika höga som i dag eller lägre.
  */
 type F = 'F1' | 'F2' | 'F3'
 const FLIKNAMN = ['Flöde', 'Forum', 'Topplista']
@@ -327,14 +328,14 @@ function BandFlikar({ p }: { p: P }) {
 function SegmentFlikar({ p }: { p: P }) {
   return (
     <nav aria-label="Flöde, Forum och Topplista" style={{
-      display: 'flex', margin: '2px 20px 0', padding: 3, borderRadius: 999,
+      display: 'flex', margin: '0 20px', padding: 3, borderRadius: 999,
       background: 'rgba(255,255,255,0.10)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.14)',
     }}>
       {FLIKNAMN.map((n, i) => {
         const ar = i === 0
         return (
           <span key={n} style={{
-            flex: 1, textAlign: 'center', padding: '8px 0', borderRadius: 999,
+            flex: 1, textAlign: 'center', padding: '6px 0', borderRadius: 999,
             fontSize: 14, fontWeight: ar ? 700 : 600,
             color: ar ? (p.mork ? '#0e2233' : '#13202f') : 'rgba(255,255,255,0.80)',
             background: ar ? (p.mork ? 'rgba(232,242,247,0.94)' : '#ffffff') : 'transparent',
@@ -374,8 +375,8 @@ function ToppFlik({ p, f }: { p: P; f: F }) {
       </svg>
       <Statusrad p={{ ...p, txt: '#ffffff' }} bakgrund="transparent" />
       <div style={{ paddingBottom: f === 'F3' ? 16 : 4 }}><MittRad farg="#ffffff" logga="#ffffff" kant="#1a3a55" skroll={false} /></div>
-      {f === 'F1' && <div style={{ paddingBottom: 14, position: 'relative' }}><BandFlikar p={p} /></div>}
-      {f === 'F2' && <div style={{ paddingBottom: 22, position: 'relative' }}><SegmentFlikar p={p} /></div>}
+      {f === 'F1' && <div style={{ paddingBottom: 10, position: 'relative' }}><BandFlikar p={p} /></div>}
+      {f === 'F2' && <div style={{ paddingBottom: 12, position: 'relative' }}><SegmentFlikar p={p} /></div>}
       <Vag fyll={p.gradTopp} />
     </div>
   )
