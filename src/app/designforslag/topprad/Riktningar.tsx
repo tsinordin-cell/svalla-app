@@ -468,14 +468,28 @@ function Telefon({ r, p, skroll }: { r: R; p: P; skroll: boolean }) {
           <div style={{ position: 'absolute', left: 0, right: 0, top: 0, zIndex: 2 }}>{topp}</div>
         </>
       ) : (
+        r === 'F1' || r === 'F2' || r === 'F3' ? (
+          // Flikförslagen: Flödets toning börjar under bandet, så att vågen möter samma färg.
+          <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+            {topp}
+            <div style={{ background: p.grad, flex: 1 }}>
+              {r === 'F3' && <KapselFlikar p={p} />}
+              <div style={{ padding: '16px 18px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <Streck w={150} h={14} p={p} /><Streck w={220} p={p} o={0.7} />
+              </div>
+              <Inlagg p={p} />
+            </div>
+          </div>
+        ) : (
         <div style={{ background: p.grad, height: '100%' }}>
           {topp}
-          {r === 'F3' ? <KapselFlikar p={p} /> : r === 'F1' || r === 'F2' ? null : <FlodeFlikar aktiv="flode" bakgrund="var(--white)" />}
+          <FlodeFlikar aktiv="flode" bakgrund="var(--white)" />
           <div style={{ padding: '16px 18px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             <Streck w={150} h={14} p={p} /><Streck w={220} p={p} o={0.7} />
           </div>
           <Inlagg p={p} />
         </div>
+        )
       )}
     </div>
   )
