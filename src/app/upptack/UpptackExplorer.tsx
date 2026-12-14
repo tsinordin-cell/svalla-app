@@ -792,6 +792,11 @@ export default function UpptackExplorer() {
       visaPaKartan(p, false)
     }, 120)
   }
+  // "Tipsa oss" låg över kortets knapp (förhandsvisning 2026-12-14); den göms medan kortet visas.
+  useEffect(() => {
+    document.body.classList.toggle('upx-kort-oppet', kortLista.length > 0)
+    return () => document.body.classList.remove('upx-kort-oppet')
+  }, [kortLista.length])
   useEffect(() => {
     if (!kortLista.length) return
     const tangent = (e: KeyboardEvent) => { if (e.key === 'Escape') oppnaKortRef.current(null) }
@@ -2048,6 +2053,7 @@ export default function UpptackExplorer() {
           .upx-split.har-kort .upx-weather-wrap,
           .upx-split.har-kort .upx-locate { display: none !important; }
         }
+        body.upx-kort-oppet .fb-flytande { display: none !important; }
         .upx-kortyta { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 600; }
         .upx-kortrad { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .upx-kortrad::-webkit-scrollbar { display: none; }
