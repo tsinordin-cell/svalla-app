@@ -113,7 +113,8 @@ const ARK_CSS = `
 .pm-avatar{width:60px;height:60px;border-radius:50%;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(140deg,#1e5c82,#2d7d8a);color:#fff;font-weight:700;font-size:23px;box-shadow:0 4px 14px rgba(0,20,35,.15)}
 .pm-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.pm-namn{margin:0;font-size:20px;font-weight:700;color:var(--pm-txt);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+/* @namn i appens vanliga textfont, inte rubrikfonten (Tom 2026-12-14: "Varför kör du användarnamnen med skrivstil?"). */
+.pm-namn{margin:0;font-family:inherit;letter-spacing:normal;font-variant-numeric:lining-nums;font-size:19px;font-weight:600;color:var(--pm-txt);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .pm-kort>.pm-rad{border-top:1px solid var(--pm-linje)}
 .pm-rad,.pm-avbryt{appearance:none;border:none;margin:0;width:100%;height:56px;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:10px;
   background:none;font:inherit;font-size:16.5px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
