@@ -30,12 +30,14 @@ const RUTTER = [
 
 const VADERORT = ISLAND_COORDS.find(o => o.slug === 'vaxholm') ?? { name: 'Vaxholm', lat: 59.4022, lng: 18.3520 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ batt?: string; fore?: string; vy?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ batt?: string; fore?: string; vy?: string; tema?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   // ?batt=motor eller ?batt=kajak visar restiden för den båttypen; utan, segelbåt.
   // ?fore=1 visar sidan som den var före 2026-12-15, med toppraden (för före-bilder).
   // ?vy=tom visar en inloggad utan rutter, ?vy=ute en utloggad besökare (2026-12-15).
-  const { batt: b, fore, vy } = await searchParams
+  // ?tema=mork eller ?tema=ljus byter tema i den här webbläsaren (bara förhandsversioner),
+  // så att mörkt läge kan granskas utan inloggning.
+  const { batt: b, fore, vy, tema } = await searchParams
   const batt = b === 'motor' ? 'motor' : b === 'kajak' ? 'kajak' : 'segel'
   const supabase = await createClient()
   const kort: PlannedRoute[] = []
@@ -45,7 +47,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ b
   }
   const visaKort = vy === 'tom' || vy === 'ute' ? [] : kort
   const turer = visaKort.length === 0 ? await hamtaFardigaTurer() : []
+  const temaSkript = tema === 'mork' || tema === 'ljus'
+    ? `try{localStorage.setItem('svalla-theme','${tema === 'mork' ? 'dark' : 'light'}');document.documentElement.setAttribute('data-theme','${tema === 'mork' ? 'dark' : 'light'}')}catch(e){}`
+    : null
   return (
+    <>
+    {temaSkript && <script dangerouslySetInnerHTML={{ __html: temaSkript }} />}
     <PlaneraVy
       inloggad={vy !== 'ute'}
       medTopprad={fore === '1'}
@@ -54,5 +61,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ b
       batt={batt}
       vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
+    </>
   )
 }

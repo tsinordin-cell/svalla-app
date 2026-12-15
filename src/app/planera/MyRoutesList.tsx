@@ -148,7 +148,7 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
   }
 
   return (
-    <section style={{ marginBottom: 32 }}>
+    <section style={{ marginBottom: 4 }}>
       {/* 2026-12-15 (Tom, förslag A): rubriken i Playfair med antalet bredvid. */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, margin: '0 2px 12px' }}>
         <h2 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, margin: 0, color: 'var(--txt)' }}>Mina rutter</h2>

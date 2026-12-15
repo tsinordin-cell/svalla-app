@@ -82,11 +82,8 @@ export default function PlaneraVy({
           Rubrik, en rad om vad sidan gör, vädret och Från/Till direkt på sidan.
           Knappen tar en till guiden med start och mål ifyllda (steg 3 av 3).
           Förut: rubrik, knappen Planera ny rutt och vädret på det turkosa fältet. */}
-      <div style={{ position: 'relative', background: HAV, padding: '22px 20px 46px', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', background: HAV, padding: '18px 20px 46px', overflow: 'hidden' }}>
         <div className="planera-innehall">
-          <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginBottom: 6 }}>
-            Ruttplaneraren
-          </div>
           <h1 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 30, fontWeight: 700, lineHeight: 1.12, color: '#fff', margin: '0 0 8px', letterSpacing: '-0.01em' }}>
             Planera din skärgårdsrutt
           </h1>

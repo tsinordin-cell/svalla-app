@@ -8,16 +8,33 @@
  * Väljaren är telefonens egen (select under raden), så på iPhone får man
  * hjulet man är van vid.
  */
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { DEPARTURES, hamnMedId, isLandlocked, requiresLock, sortRegions } from '@/lib/planner-client'
 
 const BLA = '#1e5c82'
 
+const KNAPP: React.CSSProperties = {
+  marginTop: 8, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+  padding: '15px 18px', borderRadius: 16, textDecoration: 'none', border: 'none', cursor: 'pointer',
+  background: BLA, color: '#fff', fontSize: 15.5, fontWeight: 800, fontFamily: 'inherit',
+  boxShadow: '0 6px 16px rgba(30,92,130,0.28)', boxSizing: 'border-box',
+}
+
 export default function FranTill() {
   const [fran, setFran] = useState('')
   const [till, setTill] = useState('')
+  const franRef = useRef<HTMLSelectElement>(null)
+  const tillRef = useRef<HTMLSelectElement>(null)
+
+  // Knappen är blå från början (2026-12-15, Tom 👍 på punkt 1): saknas start eller
+  // mål öppnar den väljaren som fattas, i stället för att se avstängd ut.
+  function oppna(el: HTMLSelectElement | null) {
+    if (!el) return
+    el.focus()
+    try { el.showPicker?.() } catch { /* äldre webbläsare: fokus räcker, telefonen öppnar väljaren */ }
+  }
 
   const grupper = useMemo(() => {
     const valbara = DEPARTURES.filter(d => !isLandlocked(d))
@@ -31,8 +48,7 @@ export default function FranTill() {
   const b = till ? hamnMedId(till) : null
   const klar = !!a && !!b && a.id !== b.id
   const sluss = klar && requiresLock(a!, b!)
-  const href = klar ? `/planera/ny?fran=${encodeURIComponent(a!.id)}&till=${encodeURIComponent(b!.id)}`
-    : a ? `/planera/ny?fran=${encodeURIComponent(a.id)}` : '/planera/ny'
+  const href = klar ? `/planera/ny?fran=${encodeURIComponent(a!.id)}&till=${encodeURIComponent(b!.id)}` : '/planera/ny'
 
   return (
     <div className="planera-yta" style={{
@@ -41,10 +57,10 @@ export default function FranTill() {
     }}>
       <div style={{ position: 'relative' }}>
         <Rad etikett="Från" tom="Välj starthamn" varde={a?.name ?? null} punkt="tom"
-          value={fran} onChange={setFran} grupper={grupper} spärrad={till} />
+          value={fran} onChange={setFran} grupper={grupper} spärrad={till} valjare={franRef} />
         <div style={{ height: 1, background: 'rgba(10,30,50,0.08)', margin: '0 52px 0 44px' }} />
         <Rad etikett="Till" tom="Välj mål" varde={b?.name ?? null} punkt="fylld"
-          value={till} onChange={setTill} grupper={grupper} spärrad={fran} />
+          value={till} onChange={setTill} grupper={grupper} spärrad={fran} valjare={tillRef} />
         {/* Linjen mellan punkterna, som i en kartapp. */}
         <span aria-hidden style={{ position: 'absolute', left: 20, top: 40, height: 42, borderLeft: '2px dotted rgba(30,92,130,0.35)' }} />
         <button
@@ -65,21 +81,17 @@ export default function FranTill() {
         </button>
       </div>
 
-      <Link
-        href={href}
-        aria-disabled={!a}
-        onClick={e => { if (!a) e.preventDefault() }}
-        style={{
-          marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-          padding: '15px 18px', borderRadius: 16, textDecoration: 'none',
-          background: a ? BLA : 'rgba(30,92,130,0.12)', color: a ? '#fff' : 'rgba(30,92,130,0.55)',
-          fontSize: 15.5, fontWeight: 800, cursor: a ? 'pointer' : 'default',
-          transition: 'background 160ms ease, color 160ms ease',
-        }}
-      >
-        <Icon name="route" size={18} stroke={2.1} />
-        {klar ? 'Visa stopp längs vägen' : a ? 'Välj mål' : 'Välj start och mål'}
-      </Link>
+      {klar ? (
+        <Link href={href} style={KNAPP}>
+          <Icon name="route" size={18} stroke={2.1} />
+          Visa stopp längs vägen
+        </Link>
+      ) : (
+        <button type="button" onClick={() => oppna(a ? tillRef.current : franRef.current)} style={KNAPP}>
+          <Icon name="route" size={18} stroke={2.1} />
+          {a ? 'Välj mål' : 'Välj start och mål'}
+        </button>
+      )}
       {sluss && (
         <p style={{ margin: '8px 6px 2px', fontSize: 12.5, color: 'var(--txt3)', display: 'flex', alignItems: 'center', gap: 6 }}>
           <Icon name="info" size={14} /> Slussning krävs mellan de här hamnarna.
@@ -89,7 +101,7 @@ export default function FranTill() {
   )
 }
 
-function Rad({ etikett, tom, varde, punkt, value, onChange, grupper, spärrad }: {
+function Rad({ etikett, tom, varde, punkt, value, onChange, grupper, spärrad, valjare }: {
   etikett: string
   tom: string
   varde: string | null
@@ -98,6 +110,7 @@ function Rad({ etikett, tom, varde, punkt, value, onChange, grupper, spärrad }:
   onChange: (v: string) => void
   grupper: { region: string; hamnar: { id: string; name: string }[] }[]
   spärrad: string
+  valjare: React.RefObject<HTMLSelectElement | null>
 }) {
   return (
     <label style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 14, padding: '12px 56px 12px 14px', cursor: 'pointer' }}>
@@ -114,6 +127,7 @@ function Rad({ etikett, tom, varde, punkt, value, onChange, grupper, spärrad }:
         }}>{varde ?? tom}</span>
       </span>
       <select
+        ref={valjare}
         aria-label={etikett}
         value={value}
         onChange={e => onChange(e.target.value)}

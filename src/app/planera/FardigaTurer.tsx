@@ -21,6 +21,7 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
       <style>{`@media (min-width: 900px) {
         .fardiga-rad { display: grid !important; grid-template-columns: repeat(3, 1fr); margin: 0 !important; padding: 2px 0 14px !important; overflow: visible !important; }
         .fardiga-rad > a { max-width: none !important; }
+        .fardiga-planera .fardiga-ord { display: none; }
       }`}</style>
       <div className="fardiga-rad" style={{
         display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingInline: 16,
@@ -39,7 +40,7 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
             )}
             <span aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,20,32,0) 40%, rgba(10,20,32,0.82) 100%)' }} />
             {t.bild && (
-              <span style={{ position: 'absolute', top: 10, right: 10, maxWidth: '70%', padding: '3px 8px', borderRadius: 8, background: 'rgba(0,0,0,0.38)', color: 'rgba(255,255,255,0.85)', fontSize: 10, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ position: 'absolute', top: 10, right: 12, maxWidth: '70%', color: 'rgba(255,255,255,0.62)', fontSize: 9.5, letterSpacing: '0.01em', textShadow: '0 1px 2px rgba(0,0,0,0.45)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 Foto: {t.bild.fotograf}, {t.bild.licens}
               </span>
             )}
@@ -53,9 +54,9 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
                 {t.tillNamn}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>
-                Från {t.franNamn}
-                <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800, color: '#fff' }}>
-                  Planera <Icon name="arrowRight" size={14} stroke={2.4} />
+                <span style={{ minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Från {t.franNamn}</span>
+                <span className="fardiga-planera" style={{ marginLeft: 'auto', flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800, color: '#fff' }}>
+                  <span className="fardiga-ord">Planera</span> <Icon name="arrowRight" size={14} stroke={2.4} />
                 </span>
               </span>
             </span>
