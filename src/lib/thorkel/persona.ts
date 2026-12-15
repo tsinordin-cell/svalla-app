@@ -12,7 +12,7 @@ export const THORKEL = {
    * den som chattar ska få veta att det är en AI, senast vid första kontakten.
    * KÄLLA: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50 (läst 2026-12-15)
    */
-  aiRad: 'AI-guide · pratar som en skeppare från Möja',
+  aiRad: 'AI-guide · skeppare från Möja',
   avatar: '/thorkel-avatar.svg',
   colors: {
     primary:     'var(--thor)',
