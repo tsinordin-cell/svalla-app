@@ -1,0 +1,263 @@
+'use client'
+import { useEffect, useState, useRef } from 'react'
+import { komprimeraBild, AVATAR_MAX_PX } from '@/lib/komprimeraBild'
+import { createClient } from '@/lib/supabase'
+import type { User } from '@/lib/supabase'
+import { toast } from '@/components/Toast'
+import { validateUsername } from '@/lib/username'
+import { Camera, Globe, Lock } from '@/components/icons/LucideIcons'
+import { IconAnchor, IconCompass } from '@/components/icons/SvallaIcons'
+
+// ── Edit sheet ────────────────────────────────────────────────────────────────
+const VESSEL_TYPES = ['Segelbåt', 'Motorbåt', 'RIB', 'Katamaran', 'Segeljolle', 'Kajak', 'SUP', 'Annat']
+const COUNTRIES = [
+  { flag: '🇸🇪', name: 'Sverige' }, { flag: '🇳🇴', name: 'Norge' },
+  { flag: '🇩🇰', name: 'Danmark' }, { flag: '🇫🇮', name: 'Finland' },
+  { flag: '🇩🇪', name: 'Tyskland' }, { flag: '🇬🇧', name: 'Storbritannien' },
+  { flag: '🇳🇱', name: 'Nederländerna' }, { flag: '🇫🇷', name: 'Frankrike' },
+  { flag: '🇪🇸', name: 'Spanien' }, { flag: '🇮🇹', name: 'Italien' },
+  { flag: '🇵🇱', name: 'Polen' }, { flag: '🇺🇸', name: 'USA' },
+  { flag: '🇦🇺', name: 'Australien' }, { flag: '🇨🇦', name: 'Kanada' },
+  { flag: '🇭🇷', name: 'Kroatien' }, { flag: '🇮🇸', name: 'Island' },
+]
+const PRIVACY_FIELDS = [
+  { key: 'bio', label: 'Kort om mig' },
+  { key: 'website', label: 'Hemsida' },
+  { key: 'nationality', label: 'Land' },
+  { key: 'experience_years', label: 'År till havs' },
+  { key: 'vessel_name', label: 'Båtnamn' },
+  { key: 'vessel_type', label: 'Båttyp' },
+  { key: 'vessel_model', label: 'Båtmodell' },
+  { key: 'home_port', label: 'Hemmahamn' },
+  { key: 'sailing_region', label: 'Hemmafarvatten' },
+]
+const inputStyle: React.CSSProperties = {
+  width: '100%', padding: '11px 13px', borderRadius: 13,
+  border: '1.5px solid rgba(10,123,140,0.18)',
+  fontSize: 14, color: 'var(--txt)', background: 'var(--bg)',
+  outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit',
+}
+
+// provlage: kontrollsidan i förhandsversioner (/designforslag/redigera-profil) visar
+// samma ark men sparar aldrig något.
+export default function EditSheet({ user, onClose, onSaved, provlage = false }: { user: User; onClose: () => void; onSaved: (u: User) => void; provlage?: boolean }) {
+  const supabase  = createClient()
+  const fileRef   = useRef<HTMLInputElement>(null)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const u = user as any
+
+  const [username,     setUsername]     = useState(user.username)
+  const [avatarPreview,setAvatarPreview]= useState<string | null>(user.avatar)
+  const [avatarFile,   setAvatarFile]   = useState<File | null>(null)
+  const [bio,          setBio]          = useState<string>(u.bio ?? '')
+  const [nationality,  setNationality]  = useState<string>(u.nationality ?? '')
+  const [expYears,     setExpYears]     = useState<string>(u.experience_years?.toString() ?? '')
+  const [vesselType,   setVesselType]   = useState<string>(u.vessel_type ?? '')
+  const [vesselModel,  setVesselModel]  = useState<string>(u.vessel_model ?? '')
+  const [vesselName,   setVesselName]   = useState<string>(u.vessel_name ?? '')
+  const [homePort,     setHomePort]     = useState<string>(u.home_port ?? '')
+  const [sailingRegion,setSailingRegion]= useState<string>(u.sailing_region ?? '')
+  const [website,      setWebsite]      = useState<string>(u.website ?? '')
+  const [publicFields, setPublicFields] = useState<string[]>(u.public_fields ?? ['vessel_name', 'nationality', 'home_port', 'sailing_region'])
+  const [saving, setSaving] = useState(false)
+  const [error,  setError]  = useState<string | null>(null)
+
+  // Q4: Escape closes sheet
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  // Spara-raden hamnade under mobilens tangentbord: dialogen tog `92dvh` av
+  // FÖNSTRETS höjd, men iOS Safari räknar inte om `dvh` tillförlitligt när
+  // tangentbordet skjuter upp — den synliga ytan (visualViewport) krymper,
+  // dialogens maxHeight gör det inte, så sticky-footern hamnar utanför synligt
+  // område så fort man klickar i ett textfält. Håll dialogen istället bunden
+  // till `visualViewport.height`, som iOS faktiskt uppdaterar live.
+  const [viewportH, setViewportH] = useState<number | null>(null)
+  useEffect(() => {
+    const vv = typeof window !== 'undefined' ? window.visualViewport : null
+    if (!vv) return
+    const update = () => setViewportH(vv.height)
+    update()
+    vv.addEventListener('resize', update)
+    vv.addEventListener('scroll', update)
+    return () => {
+      vv.removeEventListener('resize', update)
+      vv.removeEventListener('scroll', update)
+    }
+  }, [])
+  const dialogMaxHeight = viewportH ? `${Math.round(viewportH * 0.92)}px` : '92dvh'
+
+  function togglePublic(key: string) {
+    setPublicFields(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key])
+  }
+
+  async function handleSave() {
+    const trimmed = username.trim().toLowerCase()
+    // Samma regler som vid registrering — en enda källa i src/lib/username.ts.
+    // Reglerna fanns bara här förut, vilket är exakt varför signup kunde
+    // släppa igenom en hel e-postadress.
+    const usernameErr = validateUsername(trimmed)
+    if (usernameErr) { setError(usernameErr); return }
+    if (provlage) { toast('Provläge: inget sparades'); onClose(); return }
+    setSaving(true); setError(null)
+
+    let avatarUrl = user.avatar
+    if (avatarFile) {
+      // Komprimera först. En avatar visas aldrig större än ~200 px, men
+      // laddades tidigare upp i telefonens fulla upplösning (upp till
+      // 3024x4032 / 2,7 MB uppmätt i produktionen).
+      const avatarKomprimerad = await komprimeraBild(avatarFile, AVATAR_MAX_PX)
+      const ext  = avatarKomprimerad.name.split('.').pop() ?? 'jpg'
+      const path = `avatars/${user.id}.${ext}`
+      const { error: upErr } = await supabase.storage.from('images').upload(path, avatarKomprimerad, { upsert: true })
+      if (upErr) { setError(`Kunde inte ladda upp bild: ${upErr.message}`); setSaving(false); return }
+      avatarUrl = supabase.storage.from('images').getPublicUrl(path).data.publicUrl
+    }
+    if (trimmed !== user.username) {
+      // Revision 2026-10-09: jämför utan skiftläge. /u/elin och /u/Elin leder till
+      // samma profil (lib/anvandarnamn.ts), så Elin och elin får inte båda finnas.
+      // \ % _ är specialtecken i ILIKE och escapas; * kan inte escapas i PostgREST
+      // och stoppas redan av validateUsername.
+      const monster = trimmed.replace(/[\\%_]/g, '\\$&')
+      const { data: existing } = await supabase.from('users').select('id').ilike('username', monster).neq('id', user.id).limit(1)
+      if (existing && existing.length > 0) { setError('Användarnamnet är redan taget.'); setSaving(false); return }
+    }
+    const { error: upErr } = await supabase.from('users').update({
+      username: trimmed, avatar: avatarUrl,
+      bio: bio.trim() || null, nationality: nationality.trim() || null,
+      experience_years: expYears ? parseInt(expYears) : null,
+      vessel_type: vesselType || null, vessel_model: vesselModel.trim() || null,
+      vessel_name: vesselName.trim() || null, home_port: homePort.trim() || null,
+      sailing_region: sailingRegion.trim() || null,
+      website: website.trim() || null,
+      public_fields: publicFields,
+    })
+      .eq('id', user.id)
+    // Den sparade raden läses tillbaka via min_profil(): UPDATE ... RETURNING
+    // kräver läsrätt på kolumnerna, och den har bara den egna funktionen (2026-11-20).
+    const { data: updated } = upErr ? { data: null } : await supabase.rpc('min_profil').maybeSingle()
+    if (upErr || !updated) { setError('Kunde inte spara. Försök igen.'); setSaving(false); return }
+    toast('Profil sparad ✓')
+    onSaved({ ...updated, email: user.email } as User)
+  }
+
+  return (
+    <>
+      <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,20,35,0.45)', zIndex: 800, backdropFilter: 'blur(2px)' }} />
+      <div role="dialog" aria-modal="true" aria-label="Redigera profil" style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 900, background: 'var(--white)', borderRadius: '24px 24px 0 0', maxWidth: 520, margin: '0 auto', boxShadow: '0 -4px 40px rgba(0,45,60,0.18)', maxHeight: dialogMaxHeight, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div style={{ padding: '12px 20px 0', flexShrink: 0 }}>
+          <div style={{ width: 36, height: 4, background: 'rgba(10,123,140,0.18)', borderRadius: 2, margin: '0 auto 16px' }} />
+          <h2 style={{ fontSize: 17, fontWeight: 600, color: 'var(--txt)', margin: '0 0 4px' }}>Redigera profil</h2>
+        </div>
+        <div style={{ overflowY: 'auto', flex: 1, padding: '0 20px' }}>
+          {/* Avatar */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, margin: '12px 0' }}>
+            <button onClick={() => fileRef.current?.click()} aria-label="Byt profilbild" style={{ width: 72, height: 72, borderRadius: '50%', cursor: 'pointer', background: 'var(--grad-sea)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 600, color: '#fff', overflow: 'hidden', border: '2.5px dashed rgba(10,123,140,0.3)', position: 'relative', padding: 0, flexShrink: 0 }}>
+              {avatarPreview
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <img loading="lazy" decoding="async" src={avatarPreview} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                : null /* ingen initial här: kameraikonen ligger mitt i ringen och hamnade ovanpå bokstaven */}
+              <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%' }}>
+                <Camera size={18} color="#fff" />
+              </div>
+            </button>
+            <button onClick={() => fileRef.current?.click()} style={{ padding: '8px 16px', borderRadius: 12, border: '1.5px solid rgba(10,123,140,0.2)', background: 'var(--white)', fontSize: 13, fontWeight: 700, color: 'var(--sea)', cursor: 'pointer' }}>
+              Byt profilbild
+            </button>
+            <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }}
+              onChange={e => { const f = e.target.files?.[0]; if (f) { setAvatarFile(f); setAvatarPreview(URL.createObjectURL(f)) } }} />
+          </div>
+
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-username" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>ALIAS</label>
+            {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
+            <input id="pf-username" type="text" value={username} onChange={e => setUsername(e.target.value)} maxLength={32} autoFocus style={inputStyle} />
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-bio" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>KORT OM MIG</label>
+            <textarea id="pf-bio" value={bio} onChange={e => setBio(e.target.value)} maxLength={160} rows={3} placeholder="T.ex. Seglare sedan 1998…" style={{ ...inputStyle, resize: 'none' }} />
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-nationality" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>LAND</label>
+            <select id="pf-nationality" value={nationality} onChange={e => setNationality(e.target.value)} style={{ ...inputStyle, appearance: 'none' }}>
+              <option value="">Välj land…</option>
+              {COUNTRIES.map(c => <option key={c.name} value={`${c.flag} ${c.name}`}>{c.flag} {c.name}</option>)}
+            </select>
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-exp-years" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>ÅR TILL HAVS</label>
+            <input id="pf-exp-years" type="number" value={expYears} onChange={e => setExpYears(e.target.value)} min={0} max={80} placeholder="15" style={inputStyle} />
+          </div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', margin: '16px 0 10px', display: 'flex', alignItems: 'center', gap: 5 }}><IconAnchor size={11} /> Min båt</div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-vessel-name" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>BÅTNAMN</label>
+            <input id="pf-vessel-name" type="text" value={vesselName} onChange={e => setVesselName(e.target.value)} maxLength={60} style={inputStyle} />
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-vessel-type" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>BÅTTYP</label>
+            <select id="pf-vessel-type" value={vesselType} onChange={e => setVesselType(e.target.value)} style={{ ...inputStyle, appearance: 'none' }}>
+              <option value="">Välj typ…</option>
+              {VESSEL_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-vessel-model" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>MODELL</label>
+            <input id="pf-vessel-model" type="text" value={vesselModel} onChange={e => setVesselModel(e.target.value)} maxLength={80} style={inputStyle} />
+          </div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', margin: '16px 0 10px', display: 'flex', alignItems: 'center', gap: 5 }}><IconCompass size={11} /> Hemmafarvatten</div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-home-port" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>HEMMAHAMN</label>
+            <input id="pf-home-port" type="text" value={homePort} onChange={e => setHomePort(e.target.value)} maxLength={80} style={inputStyle} />
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-region" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>REGION</label>
+            <input id="pf-region" type="text" value={sailingRegion} onChange={e => setSailingRegion(e.target.value)} maxLength={80} style={inputStyle} />
+          </div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', margin: '16px 0 10px', display: 'flex', alignItems: 'center', gap: 5 }}><Globe size={11} /> Hemsida</div>
+          <div style={{ marginBottom: 12 }}>
+            <label htmlFor="pf-website" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>URL</label>
+            <input id="pf-website" type="url" value={website} onChange={e => setWebsite(e.target.value)} maxLength={200} placeholder="https://…" style={inputStyle} />
+          </div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', margin: '16px 0 10px', display: 'flex', alignItems: 'center', gap: 5 }}><Lock size={11} /> Sekretess</div>
+          <div style={{ background: 'rgba(10,123,140,0.04)', borderRadius: 16, padding: '4px 12px', marginBottom: 20 }}>
+            {PRIVACY_FIELDS.map(({ key, label }) => (
+              <button
+                key={key}
+                role="switch"
+                aria-checked={publicFields.includes(key)}
+                onClick={() => togglePublic(key)}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '11px 0', borderBottom: '1px solid rgba(10,123,140,0.07)', cursor: 'pointer', width: '100%', background: 'none', border: 'none', WebkitTapHighlightColor: 'transparent' }}
+              >
+                <span style={{ fontSize: 13, color: 'var(--txt)' }}>{label}</span>
+                <div style={{ width: 40, height: 22, borderRadius: 11, background: publicFields.includes(key) ? 'var(--sea)' : 'rgba(10,123,140,0.15)', position: 'relative', transition: 'background .2s', flexShrink: 0 }}>
+                  <div style={{ position: 'absolute', top: 3, left: publicFields.includes(key) ? 21 : 3, width: 16, height: 16, borderRadius: '50%', background: 'var(--white)', boxShadow: '0 1px 4px rgba(0,0,0,0.2)', transition: 'left .2s' }} />
+                </div>
+              </button>
+            ))}
+          </div>
+          {error && <div style={{ padding: '10px 14px', background: 'rgba(220,38,38,0.07)', borderRadius: 12, fontSize: 13, color: 'var(--red)', marginBottom: 12 }}>{error}</div>}
+
+          {/* Spara-knappar: sticky inuti scroll-containern så att de alltid syns
+              oavsett Safari-toolbar, tangentbord eller skärmstorlek. */}
+          <div style={{
+            position: 'sticky', bottom: 0,
+            background: 'var(--white)',
+            borderTop: '1px solid rgba(10,123,140,0.08)',
+            marginLeft: -20, marginRight: -20,
+            padding: '12px 20px',
+            paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))',
+            display: 'flex', gap: 10,
+          }}>
+            <button onClick={onClose} className="press-feedback" style={{ flex: 1, padding: '14px', borderRadius: 16, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Avbryt</button>
+            <button onClick={handleSave} disabled={saving} className="press-feedback" style={{ flex: 2, padding: '14px', borderRadius: 16, border: 'none', background: saving ? 'var(--txt3)' : 'var(--grad-sea)', fontSize: 14, fontWeight: 600, color: '#fff', cursor: saving ? 'not-allowed' : 'pointer', boxShadow: saving ? 'none' : '0 3px 12px rgba(30,92,130,0.35)' }}>
+              {saving ? 'Sparar…' : 'Spara'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
