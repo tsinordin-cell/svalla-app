@@ -6,12 +6,12 @@
  * Sverige: proportioner 5:2:9 på bredden och 4:2:4 på höjden (lagen om Sveriges
  * flagga). Lagen anger färgerna i NCS; #006AA7 och #FECC02 är vanliga skärmvärden för dem.
  * Storbritannien: Union Jack i formatet 3:5, färger #012169, #C8102E och vitt.
- * Båda ritas 15 px höga, så de står på samma linje som texten bredvid.
+ * Båda ritas 18 px höga, ungefär lika stora som emojin de ersätter.
  */
 
 export function FlaggaSverige() {
   return (
-    <svg width="24" height="15" viewBox="0 0 16 10" aria-hidden="true" focusable="false">
+    <svg width="28.8" height="18" viewBox="0 0 16 10" aria-hidden="true" focusable="false">
       <rect width="16" height="10" fill="#006AA7" />
       <rect x="5" width="2" height="10" fill="#FECC02" />
       <rect y="4" width="16" height="2" fill="#FECC02" />
@@ -21,7 +21,7 @@ export function FlaggaSverige() {
 
 export function FlaggaStorbritannien() {
   return (
-    <svg width="25" height="15" viewBox="0 0 50 30" aria-hidden="true" focusable="false">
+    <svg width="30" height="18" viewBox="0 0 50 30" aria-hidden="true" focusable="false">
       <clipPath id="svalla-uk-ram"><rect width="50" height="30" /></clipPath>
       <clipPath id="svalla-uk-trianglar"><path d="M25,15 h25 v15 z v15 h-25 z h-25 v-15 z v-15 h25 z" /></clipPath>
       <g clipPath="url(#svalla-uk-ram)">
