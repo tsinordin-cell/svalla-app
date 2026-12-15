@@ -488,7 +488,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
               </span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 20, fontWeight: 700, lineHeight: 1.1 }}>{THORKEL.name}</div>
-                <div style={{ fontSize: 12.5, color: 'rgba(239,228,204,0.85)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{THORKEL.title} · {THORKEL.bio}</div>
+                <div style={{ fontSize: 12.5, color: 'rgba(239,228,204,0.85)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{THORKEL.aiRad}</div>
               </div>
               {!tom && (
                 <button
@@ -507,7 +507,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
                 <ThorkelAvatar size={86} priority />
               </span>
               <div style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 30, fontWeight: 700, marginTop: 14, letterSpacing: '-0.01em' }}>{THORKEL.name}</div>
-              <div style={{ fontSize: 14, color: 'rgba(239,228,204,0.85)', marginTop: 4 }}>{THORKEL.title} · {THORKEL.bio}</div>
+              <div style={{ fontSize: 14, color: 'rgba(239,228,204,0.85)', marginTop: 4 }}>{THORKEL.aiRad}</div>
             </div>
           )}
         </div>

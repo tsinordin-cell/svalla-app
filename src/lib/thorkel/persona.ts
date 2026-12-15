@@ -7,6 +7,12 @@ export const THORKEL = {
   name: 'Thorkel',
   title: 'Skeppare, Möja',
   bio: '30 år på vattnet',
+  /**
+   * Raden under namnet i chatten (2026-12-15). EU:s AI-förordning art. 50.1:
+   * den som chattar ska få veta att det är en AI, senast vid första kontakten.
+   * KÄLLA: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50 (läst 2026-12-15)
+   */
+  aiRad: 'AI-guide · pratar som en skeppare från Möja',
   avatar: '/thorkel-avatar.svg',
   colors: {
     primary:     'var(--thor)',
