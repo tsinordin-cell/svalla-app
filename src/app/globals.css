@@ -1020,7 +1020,7 @@ img {
   background: inherit;
   pointer-events: none;
 }
-/* Planera utan topprad (Tom 2026-12-15): flikraden ligger överst. I appen och på hemskärmen
+/* Planera, Rutter, Öar och Färjor utan topprad (Tom 2026-12-15): flikraden ligger överst. I appen och på hemskärmen
    är telefonens klocka vit (statusBarStyle black-translucent, StatusBar Dark), så ytan bakom
    klockan får samma djupblå band som toppraden har på övriga sidor. I en vanlig webbläsare
    är höjden 0. */
