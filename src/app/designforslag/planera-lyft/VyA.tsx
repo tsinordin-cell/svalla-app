@@ -8,12 +8,13 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import type { PlannedRoute } from '@/app/planera/ruttkort'
-import type { Vader } from './data'
+import type { FardigTur, Vader } from './data'
+import FranTill from './FranTill'
 import { Flikar, Karta, Pil, Restid, Sida, Taggar, UtvaldaIkon, VaderRad, vinterNu, VINTER_RUBRIK, VINTER_TEXT } from './delar'
 
 const HAV = 'linear-gradient(160deg, #13202f 0%, #1b3550 50%, #1e5c82 100%)'
 
-export default function VyA({ rutter, vader }: { rutter: PlannedRoute[]; vader: Vader | null }) {
+export default function VyA({ rutter, vader, turer }: { rutter: PlannedRoute[]; vader: Vader | null; turer: FardigTur[] }) {
   return (
     <Sida>
       <Flikar />
@@ -28,23 +29,16 @@ export default function VyA({ rutter, vader }: { rutter: PlannedRoute[]; vader: 
           <p style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.78)', margin: '0 0 18px', maxWidth: 340 }}>
             Välj start och mål, så hittar Svalla krogar, bad och bryggor längs vägen.
           </p>
-          <Link href="/planera/ny" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 10, padding: '14px 22px', borderRadius: 50,
-            background: '#fff', color: '#13324a', fontSize: 15, fontWeight: 800, textDecoration: 'none',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.25)',
-          }}>
-            <Icon name="map" size={18} stroke={2} />
-            Planera ny rutt
-          </Link>
           {vader && (
             <div style={{
-              marginTop: 16, display: 'inline-flex', maxWidth: '100%', padding: '8px 12px', borderRadius: 14,
+              marginBottom: 14, display: 'inline-flex', maxWidth: '100%', padding: '8px 12px', borderRadius: 14,
               background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.14)',
               backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
             }}>
               <VaderRad vader={vader} ljus />
             </div>
           )}
+          <FranTill />
         </div>
         {/* Vågen i underkanten, samma form som i toppraden. */}
         <svg aria-hidden viewBox="0 0 390 28" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: '100%', height: 28, display: 'block' }}>
@@ -54,6 +48,8 @@ export default function VyA({ rutter, vader }: { rutter: PlannedRoute[]; vader: 
 
       <div style={{ padding: '8px 16px 0' }}>
         <div className="planera-innehall">
+          {rutter.length > 0 ? (
+            <>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, margin: '0 2px 12px' }}>
             <h2 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, margin: 0, color: 'var(--txt)' }}>Mina rutter</h2>
             <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt3)' }}>{rutter.length}</span>
@@ -78,6 +74,11 @@ export default function VyA({ rutter, vader }: { rutter: PlannedRoute[]; vader: 
               </Link>
             ))}
           </div>
+
+            </>
+          ) : (
+            <FardigaTurer turer={turer} />
+          )}
 
           {vinterNu() && (
             <Link href="/rutter?vy=farjor" className="planera-yta" style={{
@@ -121,5 +122,64 @@ function Ruta({ href, bild, titel, under }: { href: string; bild: React.ReactNod
         <span className="planera-sekundar" style={{ display: 'block', fontSize: 12.5, color: 'var(--txt3)', marginTop: 1 }}>{under}</span>
       </span>
     </Link>
+  )
+}
+
+/**
+ * Den tomma sidan (2026-12-15, Tom: punkt 1). Vid lansering har alla noll
+ * rutter, så det här är det första en ny användare ser. Tre färdiga turer från
+ * Utvalda turer; ett tryck öppnar guiden med start och mål ifyllda.
+ */
+function FardigaTurer({ turer }: { turer: FardigTur[] }) {
+  if (turer.length === 0) return null
+  return (
+    <section aria-labelledby="fardiga-rubrik">
+      <h2 id="fardiga-rubrik" style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, margin: '0 2px 4px', color: 'var(--txt)' }}>
+        Börja med en färdig tur
+      </h2>
+      <p className="planera-sekundar" style={{ fontSize: 13.5, color: 'var(--txt3)', margin: '0 2px 14px', lineHeight: 1.45 }}>
+        Tryck på en tur, så visar Svalla stoppen längs vägen.
+      </p>
+      <div style={{
+        display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory',
+        margin: '0 -16px', padding: '2px 16px 14px', scrollbarWidth: 'none',
+      }}>
+        {turer.map(t => (
+          <Link key={t.slug} href={`/planera/ny?fran=${encodeURIComponent(t.fran)}&till=${encodeURIComponent(t.till)}`} style={{
+            position: 'relative', flex: '0 0 78%', maxWidth: 300, aspectRatio: '4 / 5', borderRadius: 22, overflow: 'hidden',
+            scrollSnapAlign: 'start', textDecoration: 'none', background: '#1b3550',
+            boxShadow: '0 1px 2px rgba(10,30,50,0.08), 0 10px 28px rgba(10,30,50,0.14)',
+          }}>
+            {t.bild && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={t.bild.url} srcSet={`${t.bild.url} 1x, ${t.bild.url2x} 2x`} alt="" loading="lazy"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+            )}
+            <span aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,20,32,0) 40%, rgba(10,20,32,0.82) 100%)' }} />
+            {t.bild && (
+              <span style={{ position: 'absolute', top: 10, right: 10, maxWidth: '70%', padding: '3px 8px', borderRadius: 8, background: 'rgba(0,0,0,0.38)', color: 'rgba(255,255,255,0.85)', fontSize: 10, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                Foto: {t.bild.fotograf}, {t.bild.licens}
+              </span>
+            )}
+            <span style={{ position: 'absolute', left: 16, right: 16, bottom: 16 }}>
+              {t.tid && (
+                <span style={{ display: 'inline-block', padding: '4px 10px', borderRadius: 20, background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', color: '#fff', fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
+                  {t.tid}
+                </span>
+              )}
+              <span style={{ display: 'block', fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>
+                {t.tillNamn}
+              </span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>
+                Från {t.franNamn}
+                <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800, color: '#fff' }}>
+                  Planera <Icon name="arrowRight" size={14} stroke={2.4} />
+                </span>
+              </span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
   )
 }
