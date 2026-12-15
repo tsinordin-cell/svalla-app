@@ -36,7 +36,7 @@ export default function LagetVy({ rutter, vader }: { rutter: Rutt[]; vader: Vade
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.7 }}>Läget på sjön i dag</div>
           {forst && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 8 }}>
-              <span style={{ fontSize: 64, fontWeight: 300, lineHeight: 1, letterSpacing: '-0.03em', fontVariantNumeric: 'tabular-nums' }}>{forst.tempC}°</span>
+              <span style={{ fontSize: 64, fontWeight: 300, lineHeight: 1, letterSpacing: '-0.03em' }}>{grader(forst.tempC)}</span>
               <span>
                 <span style={{ display: 'block', fontSize: 20, fontWeight: 700 }}>{forst.ort}</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, opacity: 0.9, marginTop: 2 }}>
@@ -54,7 +54,7 @@ export default function LagetVy({ rutter, vader }: { rutter: Rutt[]; vader: Vade
                   <div style={{ fontSize: 12.5, fontWeight: 700 }}>{v.ort}</div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 4 }}>
                     <Icon name={v.icon as IconName} size={15} />
-                    <span style={{ fontSize: 17, fontWeight: 700 }}>{v.tempC}°</span>
+                    <span style={{ fontSize: 17, fontWeight: 700 }}>{grader(v.tempC)}</span>
                   </div>
                   <div style={{ fontSize: 11.5, opacity: 0.8, marginTop: 2, whiteSpace: 'nowrap' }}>{v.windMs.toLocaleString('sv-SE')} m/s {v.vind}</div>
                 </div>
@@ -82,7 +82,7 @@ export default function LagetVy({ rutter, vader }: { rutter: Rutt[]; vader: Vade
       <div className="planera-innehall" style={{ padding: '22px 16px 0' }}>
         {rutter.length > 0 && (
           <>
-            <h1 style={{ fontSize: 21, margin: '0 0 10px', color: 'var(--txt)' }}>Mina rutter i dag</h1>
+            <h1 style={{ fontSize: 21, fontWeight: 700, margin: '0 0 10px', color: 'var(--txt)' }}>Mina rutter i dag</h1>
             <div style={{ display: 'grid', gap: 10 }}>
               {rutter.map(r => <RuttIdag key={r.id} r={r} />)}
             </div>
@@ -158,4 +158,9 @@ function Ruta({ href, bild, titel, under }: { href: string; bild: React.ReactNod
       </span>
     </Link>
   )
+}
+
+/** Riktigt minustecken (U+2212), inte bindestreck, som i Apple Väder. */
+function grader(t: number) {
+  return `${t < 0 ? '\u2212' : ''}${Math.abs(t)}°`
 }

@@ -30,7 +30,7 @@ export default async function Page() {
     <div style={{ minHeight: '100dvh', background: 'var(--bg)', paddingBottom: 'calc(var(--fb-top) + 16px)' }}>
       <Flikar />
       <div className="planera-innehall" style={{ padding: '22px 16px 0' }}>
-        <h1 style={{ fontSize: 30, lineHeight: 1.1, margin: '0 0 6px', color: 'var(--txt)' }}>Vart ska du ut?</h1>
+        <h1 style={{ fontSize: 30, fontWeight: 900, lineHeight: 1.1, margin: '0 0 6px', color: 'var(--txt)' }}>Vart ska du ut?</h1>
         <p style={{ margin: '0 0 16px', fontSize: 14, color: 'var(--txt3)' }}>Välj mål själv eller utgå från en tur vi valt ut.</p>
 
         {/* Start och mål som ett kort, som en resesökning. Hela kortet leder till planeraren. */}
@@ -130,7 +130,7 @@ function Falt({ ikon, rubrik, text }: { ikon: React.ReactNode; rubrik: string; t
 function Rubrik({ titel, lank }: { titel: string; lank?: { href: string; text: string } }) {
   return (
     <div className="planera-innehall" style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '0 16px', marginBottom: 10 }}>
-      <h2 style={{ fontSize: 21, margin: 0, color: 'var(--txt)' }}>{titel}</h2>
+      <h2 style={{ fontSize: 21, fontWeight: 700, margin: 0, color: 'var(--txt)' }}>{titel}</h2>
       {lank && <Link href={lank.href} style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--sea)', textDecoration: 'none' }}>{lank.text}</Link>}
     </div>
   )
