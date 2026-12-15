@@ -16,10 +16,10 @@ import { DEPARTURES, hamnMedId, isLandlocked, requiresLock, sortRegions } from '
 const BLA = '#1e5c82'
 
 const KNAPP: React.CSSProperties = {
-  marginTop: 8, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-  padding: '15px 18px', borderRadius: 16, textDecoration: 'none', border: 'none', cursor: 'pointer',
-  color: '#fff', fontSize: 15.5, fontWeight: 800, fontFamily: 'inherit',
-  boxShadow: '0 6px 16px rgba(30,92,130,0.28)', boxSizing: 'border-box',
+  marginTop: 6, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+  padding: '11px 16px', borderRadius: 14, textDecoration: 'none', border: 'none', cursor: 'pointer',
+  color: '#fff', fontSize: 15, fontWeight: 800, fontFamily: 'inherit',
+  boxShadow: '0 4px 12px rgba(30,92,130,0.24)', boxSizing: 'border-box',
   // Bakgrunden sist och inte bredvid color: regeln D1 i globals.css gör annars knappen
   // orange i ljust läge (den matchar "background:#1e5c82;color:#fff"). Tom valde blå här.
   background: BLA,
@@ -55,7 +55,7 @@ export default function FranTill() {
 
   return (
     <div className="planera-yta" style={{
-      background: 'var(--white)', borderRadius: 22, padding: 8,
+      background: 'var(--white)', borderRadius: 20, padding: 6,
       boxShadow: '0 12px 32px rgba(0,0,0,0.28)',
     }}>
       <div style={{ position: 'relative' }}>
@@ -65,7 +65,7 @@ export default function FranTill() {
         <Rad etikett="Till" tom="Välj mål" varde={b?.name ?? null} punkt="fylld"
           value={till} onChange={setTill} grupper={grupper} spärrad={fran} valjare={tillRef} />
         {/* Linjen mellan punkterna, som i en kartapp. */}
-        <span aria-hidden style={{ position: 'absolute', left: 20, top: 40, height: 42, borderLeft: '2px dotted rgba(30,92,130,0.35)' }} />
+        <span aria-hidden style={{ position: 'absolute', left: 20, top: 33, height: 32, borderLeft: '2px dotted rgba(30,92,130,0.35)' }} />
         <button
           type="button"
           aria-label="Byt plats på start och mål"
@@ -74,7 +74,7 @@ export default function FranTill() {
           disabled={!fran && !till}
           style={{
             position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)',
-            width: 36, height: 36, borderRadius: 18, border: '1px solid rgba(10,30,50,0.10)',
+            width: 32, height: 32, borderRadius: 16, border: '1px solid rgba(10,30,50,0.10)',
             background: 'var(--white)', color: BLA, display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: 'pointer', zIndex: 2,
           }}
@@ -117,16 +117,16 @@ function Rad({ etikett, tom, varde, punkt, value, onChange, grupper, spärrad, v
   valjare: React.RefObject<HTMLSelectElement | null>
 }) {
   return (
-    <label style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 14, padding: '12px 56px 12px 14px', cursor: 'pointer' }}>
+    <label style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 14, padding: '8px 56px 8px 14px', cursor: 'pointer' }}>
       <span aria-hidden style={{
-        width: 14, height: 14, borderRadius: 7, flexShrink: 0,
+        width: 13, height: 13, borderRadius: 7, flexShrink: 0,
         border: `2.5px solid ${punkt === 'tom' ? BLA : 'var(--acc)'}`,
         background: punkt === 'tom' ? 'var(--white)' : 'var(--acc)',
       }} />
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: 'block', fontSize: 11.5, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--txt3)' }}>{etikett}</span>
+        <span style={{ display: 'block', fontSize: 10.5, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--txt3)' }}>{etikett}</span>
         <span style={{
-          display: 'block', fontSize: 16, fontWeight: varde ? 700 : 500, marginTop: 1,
+          display: 'block', fontSize: 15, fontWeight: varde ? 700 : 500, marginTop: 0,
           color: varde ? 'var(--txt)' : 'var(--txt3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
         }}>{varde ?? tom}</span>
       </span>
