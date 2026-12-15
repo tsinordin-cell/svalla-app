@@ -40,7 +40,7 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
             )}
             <span aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,20,32,0) 40%, rgba(10,20,32,0.82) 100%)' }} />
             {t.bild && (
-              <span style={{ position: 'absolute', top: 10, right: 12, maxWidth: '70%', color: 'rgba(255,255,255,0.62)', fontSize: 9.5, letterSpacing: '0.01em', textShadow: '0 1px 2px rgba(0,0,0,0.45)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ position: 'absolute', top: 10, right: 12, maxWidth: '70%', color: 'rgba(255,255,255,0.82)', fontSize: 9.5, letterSpacing: '0.01em', textShadow: '0 1px 3px rgba(0,0,0,0.7)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 Foto: {t.bild.fotograf}, {t.bild.licens}
               </span>
             )}
