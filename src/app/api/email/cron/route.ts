@@ -2,7 +2,7 @@
  * Daglig cron — skickar:
  *   - Dag-3-mail (day3_newsletter) till email_subscribers som prenumererade för 2–4 dagar sen — Thorkel-introduktion
  *   - Dag-7-mail till users som signades upp för 6–8 dagar sen
- *                 + email_subscribers bekräftade för 6–8 dagar sen
+ *                 + email_subscribers bekräftade för 6–8 dagar sen, bara med samtycke
  *   - Säsongsmail (1 april) till bekräftade prenumeranter (samtycke)
  *   - Säsongsslut-mail (1 oktober) till users med trips i år OCH samtycke
  *   - Vädermail (torsdagar maj–sept) till bekräftade prenumeranter (samtycke)
@@ -240,7 +240,11 @@ async function handle(req: Request) {
       .limit(500),
   ])
 
-  const day7Candidates = mergeEmailLists(userCandidates ?? [], subCandidates ?? [])
+  // Bara samtycke (Tom 2026-12-15: "Kör båda"). Går listan inte att läsa skickas inget.
+  const samtycke7 = await samtyckesAdresser()
+  const day7Candidates = samtycke7
+    ? mergeEmailLists(userCandidates ?? [], subCandidates ?? []).filter(c => samtycke7.has(c.email))
+    : []
 
   let day7Sent = 0
   let day7Errors = 0
