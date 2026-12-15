@@ -54,10 +54,10 @@ function Bock({ farg, storlek = 22 }: { farg: string; storlek?: number }) {
 }
 
 /** Havsbandets topp: tillbaka, steg 3 av 3 med tre streck, rubrik och rutten. */
-function Band({ children, extraBotten = 34 }: { children?: React.ReactNode; extraBotten?: number }) {
+function Band({ children, extraBotten = 34, helsida = false }: { children?: React.ReactNode; extraBotten?: number; helsida?: boolean }) {
   return (
-    <div style={{ position: 'relative', background: HAV, padding: `12px 20px ${extraBotten}px`, overflow: 'hidden' }}>
-      <div style={{ maxWidth: 520, margin: '0 auto' }}>
+    <div style={{ position: 'relative', padding: `12px 20px ${extraBotten}px`, overflow: helsida ? 'visible' : 'hidden', ...(helsida ? { flex: 1, display: 'flex', flexDirection: 'column' } : {}), background: HAV }}>
+      <div style={{ maxWidth: 520, width: '100%', margin: '0 auto', ...(helsida ? { flex: 1, display: 'flex', flexDirection: 'column' } : {}) }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
           <span aria-label="Föregående steg" style={{ width: 34, height: 34, borderRadius: 17, background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M15 19l-7-7 7-7" /></svg>
@@ -69,9 +69,9 @@ function Band({ children, extraBotten = 34 }: { children?: React.ReactNode; extr
         </div>
         {children}
       </div>
-      <svg aria-hidden viewBox="0 0 390 28" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: '100%', height: 28, display: 'block' }}>
+      {!helsida && <svg aria-hidden viewBox="0 0 390 28" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: '100%', height: 28, display: 'block' }}>
         <path d="M0 18 C 65 4, 130 4, 195 14 S 325 26, 390 10 L 390 28 L 0 28 Z" fill="var(--bg)" />
-      </svg>
+      </svg>}
     </div>
   )
 }
@@ -214,8 +214,8 @@ export default function Forslag({ v, start }: { v: 'a' | 'b' | 'c'; start: Val[]
 
   // c: allt på havsbandet
   return (
-    <div style={{ minHeight: '100dvh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
-      <Band extraBotten={46}>
+    <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', background: HAV }}>
+      <Band extraBotten={20} helsida>
         <Rubrik />
         <Rutt ljus />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '18px 0 20px' }}>
@@ -235,7 +235,10 @@ export default function Forslag({ v, start }: { v: 'a' | 'b' | 'c'; start: Val[]
             )
           })}
         </div>
-        <Knapp antal={valda.length} vit />
+        <div style={{ flex: 1 }} />
+        <div style={{ position: 'sticky', bottom: 0, paddingBottom: 'max(4px, env(safe-area-inset-bottom))' }}>
+          <Knapp antal={valda.length} vit />
+        </div>
       </Band>
     </div>
   )
