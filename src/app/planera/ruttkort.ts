@@ -10,6 +10,11 @@ import { naraLeden } from '@/lib/stoppNara'
 import { islandsAlongRoute, sjoledFor } from '@/lib/islandsAlongRoute'
 import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
 import type { BoatProfile } from '@/lib/routeTime'
+import { platsKategori } from '@/lib/platskategori'
+import type { KartnalKategori } from '@/lib/kartnal'
+
+/** Ett stopp längs rutten som nål på kartan överst på /planera (2026-12-15). */
+export type KartStopp = { id: string; namn: string; lat: number; lng: number; kat: KartnalKategori }
 
 export type PlannedRoute = {
   id: string
@@ -31,9 +36,18 @@ export type PlannedRoute = {
   langsVagen: number
   /** De slags stopp som faktiskt hittades längs rutten, i den ordning man valde intressena. */
   hittat: Interest[]
+  /** Start och mål [lat, lng], för kartan överst på sidan. */
+  start: [number, number]
+  slut: [number, number]
+  /**
+   * Stoppen längs leden (samma urval som ruttsidan: högst 2 km från leden), som
+   * nålar med kategorins ikon. page.tsx tar bort platser som dolts sedan rutten
+   * sparades, som ruttsidan gör.
+   */
+  stopp: KartStopp[]
 }
 
-export type RuttRad = Omit<PlannedRoute, 'langdKm' | 'karta' | 'punkter' | 'langsVagen' | 'hittat'> & {
+export type RuttRad = Omit<PlannedRoute, 'langdKm' | 'karta' | 'punkter' | 'langsVagen' | 'hittat' | 'start' | 'slut' | 'stopp'> & {
   suggested_stops: ScoredStop[] | null
   start_lat: number; start_lng: number; end_lat: number; end_lng: number
   cached_path: [number, number][] | null
@@ -138,7 +152,21 @@ export function tillRuttKort(r: RuttRad): PlannedRoute {
     karta: minikarta(r, km),
     punkter: kartpunkter(r, km),
     ...langsVagenFor(r),
+    start: [r.start_lat, r.start_lng],
+    slut: [r.end_lat, r.end_lng],
+    stopp: kartStopp(r),
   }
+}
+
+function kartStopp(r: RuttRad): KartStopp[] {
+  const stopp = Array.isArray(r.suggested_stops) ? naraLeden(r.suggested_stops) : []
+  return stopp
+    .filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lng))
+    .map(s => ({
+      id: String(s.id), namn: s.name,
+      lat: Math.round(s.lat * 1e5) / 1e5, lng: Math.round(s.lng * 1e5) / 1e5,
+      kat: platsKategori({ name: s.name, type: s.type, categories: s.categories }),
+    }))
 }
 
 /**
