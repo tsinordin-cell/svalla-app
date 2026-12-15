@@ -26,10 +26,23 @@ export default function PlaneraNyClient() {
  const [error, setError] = useState<string | null>(null)
 
  // Från ösidans "Planera en rutt hit": ?till=<hamn-id> fyller i målet.
+ // Från Planera (Från/Till på sidan och färdiga turer, 2026-12-15): ?fran=<hamn-id>
+ // fyller i starten. Finns båda hoppar guiden direkt till intressena, finns bara
+ // starten börjar den på målet. Hamnar utan sjöförbindelse tas inte emot, samma
+ // regel som i listan.
  useEffect(() => {
- const till = new URLSearchParams(window.location.search).get('till')
- const d = till ? hamnMedId(till) : null
- if (d) setEndDep(d)
+ const p = new URLSearchParams(window.location.search)
+ const franId = p.get('fran')
+ const tillId = p.get('till')
+ const fran = franId ? hamnMedId(franId) : null
+ const till = tillId ? hamnMedId(tillId) : null
+ const giltigFran = fran && !isLandlocked(fran) ? fran : null
+ const giltigTill = till && !isLandlocked(till) && till.id !== giltigFran?.id ? till : null
+ if (giltigTill) setEndDep(giltigTill)
+ if (giltigFran) {
+ setStartDep(giltigFran)
+ setStep(giltigTill ? 'interests' : 'end')
+ }
  }, [])
 
  const steps: Step[] = ['start', 'end', 'interests']

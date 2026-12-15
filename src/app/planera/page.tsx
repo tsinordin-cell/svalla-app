@@ -7,6 +7,7 @@ import WeatherPillServer from '@/components/WeatherPillServer'
 import { ogSida } from '@/lib/og-standard'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
 import { getViewerId } from '@/lib/authClaims'
+import { hamtaFardigaTurer, type FardigTur } from './fardigaTurer'
 
 export const metadata: Metadata = {
   title: 'Planera din skärgårdsrutt',
@@ -52,11 +53,15 @@ export default async function PlaneraPage() {
     batt = battFranProfil(profil?.vessel_type)
   }
 
+  // Färdiga turer visas bara när man inte har några egna rutter (förslag A, 2026-12-15).
+  const turer: FardigTur[] = myRoutes.length === 0 ? await hamtaFardigaTurer() : []
+
   return (
     <PlaneraVy
       inloggad={!!viewerId}
       myRoutes={myRoutes}
       batt={batt}
+      turer={turer}
       vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
   )

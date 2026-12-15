@@ -1,0 +1,68 @@
+import Link from 'next/link'
+import Icon from '@/components/Icon'
+import type { FardigTur } from './fardigaTurer'
+
+/**
+ * Den tomma sidan (2026-12-15, Tom: punkt 1). Vid lansering har alla noll
+ * rutter, så det här är det första en ny användare ser. Tre färdiga turer från
+ * Utvalda turer; ett tryck öppnar guiden med start och mål ifyllda.
+ */
+export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
+  if (turer.length === 0) return null
+  return (
+    <section aria-labelledby="fardiga-rubrik">
+      <h2 id="fardiga-rubrik" style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, margin: '0 2px 4px', color: 'var(--txt)' }}>
+        Börja med en färdig tur
+      </h2>
+      <p className="planera-sekundar" style={{ fontSize: 13.5, color: 'var(--txt3)', margin: '0 2px 14px', lineHeight: 1.45 }}>
+        Tryck på en tur, så visar Svalla stoppen längs vägen.
+      </p>
+      {/* Telefon: korten bläddras i sidled. Dator: tre i bredd, inget som klipps. */}
+      <style>{`@media (min-width: 900px) {
+        .fardiga-rad { display: grid !important; grid-template-columns: repeat(3, 1fr); margin: 0 !important; padding: 2px 0 14px !important; overflow: visible !important; }
+        .fardiga-rad > a { max-width: none !important; }
+        .fardiga-planera .fardiga-ord { display: none; }
+      }`}</style>
+      <div className="fardiga-rad" style={{
+        display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingInline: 16,
+        margin: '0 -16px', padding: '2px 16px 14px', scrollbarWidth: 'none',
+      }}>
+        {turer.map(t => (
+          <Link key={t.slug} href={`/planera/ny?fran=${encodeURIComponent(t.fran)}&till=${encodeURIComponent(t.till)}`} style={{
+            position: 'relative', flex: '0 0 78%', maxWidth: 300, aspectRatio: '4 / 5', borderRadius: 22, overflow: 'hidden',
+            scrollSnapAlign: 'start', textDecoration: 'none', background: '#1b3550',
+            boxShadow: '0 1px 2px rgba(10,30,50,0.08), 0 10px 28px rgba(10,30,50,0.14)',
+          }}>
+            {t.bild && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={t.bild.url} srcSet={`${t.bild.url} 1x, ${t.bild.url2x} 2x`} alt="" loading="lazy"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+            )}
+            <span aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,20,32,0) 40%, rgba(10,20,32,0.82) 100%)' }} />
+            {t.bild && (
+              <span style={{ position: 'absolute', top: 10, right: 12, left: 12, textAlign: 'right', lineHeight: 1.3, color: 'rgba(255,255,255,0.82)', fontSize: 9.5, letterSpacing: '0.01em', textShadow: '0 1px 3px rgba(0,0,0,0.7)' }}>
+                Foto: {t.bild.fotograf}, <span style={{ whiteSpace: 'nowrap' }}>{t.bild.licens}</span>
+              </span>
+            )}
+            <span style={{ position: 'absolute', left: 16, right: 16, bottom: 16 }}>
+              {t.tid && (
+                <span style={{ display: 'inline-block', padding: '4px 10px', borderRadius: 20, background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', color: '#fff', fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
+                  {t.tid}
+                </span>
+              )}
+              <span style={{ display: 'block', fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>
+                {t.tillNamn}
+              </span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>
+                <span style={{ minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Från {t.franNamn}</span>
+                <span className="fardiga-planera" style={{ marginLeft: 'auto', flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800, color: '#fff' }}>
+                  <span className="fardiga-ord">Planera</span> <Icon name="arrowRight" size={14} stroke={2.4} />
+                </span>
+              </span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
