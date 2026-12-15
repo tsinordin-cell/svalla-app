@@ -16,9 +16,11 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic'
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ b?: string; app?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ b?: string; app?: string; sida?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
-  const { b, app } = await searchParams
+  const { b, app, sida } = await searchParams
   const bredd = Math.min(Math.max(Number(b) || 390, 320), 500)
-  return <Jamforelse bredd={bredd} app={app === '1'} />
+  // ?sida=/rutter visar bara efter-läget för en annan sida (Rutter, Öar, Färjor).
+  const egen = sida && /^\/rutter(\?vy=(oar|farjor))?$/.test(sida) ? sida : null
+  return <Jamforelse bredd={bredd} app={app === '1'} sida={egen} />
 }
