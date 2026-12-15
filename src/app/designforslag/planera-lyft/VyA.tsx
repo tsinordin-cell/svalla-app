@@ -80,10 +80,10 @@ export default function VyA({ rutter, vader }: { rutter: PlannedRoute[]; vader: 
           </div>
 
           {vinterNu() && (
-            <Link href="/rutter?vy=farjor" style={{
+            <Link href="/rutter?vy=farjor" className="planera-yta" style={{
               display: 'flex', alignItems: 'center', gap: 12, marginTop: 20, padding: '14px 16px', borderRadius: 18,
-              background: 'linear-gradient(135deg, rgba(30,92,130,0.10), rgba(30,92,130,0.04))',
-              border: '1px solid rgba(30,92,130,0.14)', textDecoration: 'none',
+              background: 'var(--white)', borderLeft: '4px solid #1e5c82',
+              boxShadow: '0 1px 2px rgba(19,32,47,0.05), 0 6px 18px rgba(19,32,47,0.06)', textDecoration: 'none',
             }}>
               <span className="planera-ikon" style={{ width: 40, height: 40, borderRadius: 12, background: '#1e5c82', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Icon name="ship" size={20} stroke={1.9} />
