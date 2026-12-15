@@ -1020,6 +1020,24 @@ img {
   background: inherit;
   pointer-events: none;
 }
+/* Planera utan topprad (Tom 2026-12-15): flikraden ligger överst. I appen och på hemskärmen
+   är telefonens klocka vit (statusBarStyle black-translucent, StatusBar Dark), så ytan bakom
+   klockan får samma djupblå band som toppraden har på övriga sidor. I en vanlig webbläsare
+   är höjden 0. */
+.planera-flikar { position: relative; }
+.planera-flikar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: env(safe-area-inset-top, 0px);
+  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+  pointer-events: none;
+}
+[data-theme="dark"] .planera-flikar::before {
+  background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
+}
 /* Loggan, ikonerna och räknarnas ring: vita mot bandet. Bara på knapparna och loggan,
    inte på notispanelen som ligger i samma header. */
 .app-topbar--hav .toppknapp,
