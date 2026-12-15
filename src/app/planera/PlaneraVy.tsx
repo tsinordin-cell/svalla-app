@@ -17,12 +17,15 @@ export default function PlaneraVy({
   myRoutes,
   vader,
   batt,
+  medTopprad = false,
 }: {
   inloggad: boolean
   myRoutes: PlannedRoute[]
   vader: ReactNode
   /** Båttypen ur profilen, för restiden på korten. Saknas den räknas segelbåt. */
   batt?: BoatProfile | null
+  /** Bara för förhandsvisningens före-bild (/designforslag/planera-lista?fore=1). */
+  medTopprad?: boolean
 }) {
   return (
     <div style={{
@@ -35,11 +38,15 @@ export default function PlaneraVy({
       {/* 2026-11-23 (menyförslaget): samma topprad som övriga huvudsidor. Planera
           saknade sök-, meddelande- och notisknapp. */}
       {/* 2026-11-24 (Tom): loggan i stället för sidnamnet, som Flöde, Forum och Topplista. */}
-      <AppTopBar doljPaDesktop />
+      {/* 2026-12-15 (Tom: "Funderar på att skippa top baren helt på denna sida", som Instagram
+          som bara har topprad i flödet): ingen topprad på Planera. Flikraden ligger överst och
+          heron direkt under, som förut. Statusraden i appen täcks redan av html:s padding
+          (safe area). På dator var raden redan dold (doljPaDesktop), så där ändras inget. */}
+      {medTopprad && <AppTopBar doljPaDesktop />}
 
       {/* Delade flikar: Planera / Rutter / Öar / Färjor. Länkar till egna sidor,
           så en navigering med aria-current, som på /rutter (granskningen 2026-11-22). */}
-      <nav aria-label="Vy" style={{
+      <nav aria-label="Vy" className={medTopprad ? undefined : 'planera-flikar'} style={{
         display: 'flex', gap: 0, padding: '0 16px',
         background: 'var(--glass-96)',
         borderBottom: '1px solid rgba(10,123,140,0.10)',
