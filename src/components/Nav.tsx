@@ -80,6 +80,9 @@ export default function Nav() {
   // ingen meny på mobil eller dator. De hör till Utforska och får samma meny som /upptack.
   const APP_PATHS = ['/platser', '/plats/', '/rutter', '/feed', '/profil', '/spara', '/sparade', '/sok', '/tur/', '/u/', '/topplista', '/notiser', '/tagg/', '/upptack', '/planera', '/guide/', '/forum', '/loppis', '/insikter', '/min-skargard']
   const EXACT_PATHS = ['/logga', '/meddelanden']
+  // Kontrollsidan för arket Redigera profil (bara förhandsversioner) behöver
+  // bottenmenyn, eftersom det är den arket ska samspela med.
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production') EXACT_PATHS.push('/designforslag/redigera-profil')
 
   /**
    * Matchningen går på segmentgräns, inte på ren teckenprefix.
