@@ -11,10 +11,10 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
   if (turer.length === 0) return null
   return (
     <section aria-labelledby="fardiga-rubrik">
-      <h2 id="fardiga-rubrik" style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, margin: '0 2px 4px', color: 'var(--txt)' }}>
+      <h2 id="fardiga-rubrik" style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 20, fontWeight: 700, margin: '0 2px 2px', color: 'var(--txt)' }}>
         Börja med en färdig tur
       </h2>
-      <p className="planera-sekundar" style={{ fontSize: 13.5, color: 'var(--txt3)', margin: '0 2px 14px', lineHeight: 1.45 }}>
+      <p className="planera-sekundar" style={{ fontSize: 13, color: 'var(--txt3)', margin: '0 2px 10px', lineHeight: 1.45 }}>
         Tryck på en tur, så visar Svalla stoppen längs vägen.
       </p>
       {/* Telefon: korten bläddras i sidled. Dator: tre i bredd, inget som klipps. */}
@@ -29,7 +29,7 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
       }}>
         {turer.map(t => (
           <Link key={t.slug} href={`/planera/ny?fran=${encodeURIComponent(t.fran)}&till=${encodeURIComponent(t.till)}`} style={{
-            position: 'relative', flex: '0 0 78%', maxWidth: 300, aspectRatio: '4 / 5', borderRadius: 22, overflow: 'hidden',
+            position: 'relative', flex: '0 0 62%', maxWidth: 240, aspectRatio: '1 / 1', borderRadius: 20, overflow: 'hidden',
             scrollSnapAlign: 'start', textDecoration: 'none', background: '#1b3550',
             boxShadow: '0 1px 2px rgba(10,30,50,0.08), 0 10px 28px rgba(10,30,50,0.14)',
           }}>
@@ -44,16 +44,16 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
                 Foto: {t.bild.fotograf}, <span style={{ whiteSpace: 'nowrap' }}>{t.bild.licens}</span>
               </span>
             )}
-            <span style={{ position: 'absolute', left: 16, right: 16, bottom: 16 }}>
+            <span style={{ position: 'absolute', left: 14, right: 14, bottom: 13 }}>
               {t.tid && (
-                <span style={{ display: 'inline-block', padding: '4px 10px', borderRadius: 20, background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', color: '#fff', fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
+                <span style={{ display: 'inline-block', padding: '4px 10px', borderRadius: 20, background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', color: '#fff', fontSize: 11, fontWeight: 700, marginBottom: 6 }}>
                   {t.tid}
                 </span>
               )}
-              <span style={{ display: 'block', fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>
+              <span style={{ display: 'block', fontFamily: 'var(--font-display), Georgia, serif', fontSize: 19, fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>
                 {t.tillNamn}
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3, fontSize: 12.5, color: 'rgba(255,255,255,0.85)' }}>
                 <span style={{ minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Från {t.franNamn}</span>
                 <span className="fardiga-planera" style={{ marginLeft: 'auto', flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800, color: '#fff' }}>
                   <span className="fardiga-ord">Planera</span> <Icon name="arrowRight" size={14} stroke={2.4} />

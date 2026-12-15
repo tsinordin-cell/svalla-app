@@ -82,17 +82,17 @@ export default function PlaneraVy({
           Rubrik, en rad om vad sidan gör, vädret och Från/Till direkt på sidan.
           Knappen tar en till guiden med start och mål ifyllda (steg 3 av 3).
           Förut: rubrik, knappen Planera ny rutt och vädret på det turkosa fältet. */}
-      <div style={{ position: 'relative', background: HAV, padding: '18px 20px 46px', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', background: HAV, padding: '14px 20px 38px', overflow: 'hidden' }}>
         <div className="planera-innehall">
-          <h1 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 30, fontWeight: 700, lineHeight: 1.12, color: '#fff', margin: '0 0 8px', letterSpacing: '-0.01em' }}>
+          <h1 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 26, fontWeight: 700, lineHeight: 1.12, color: '#fff', margin: '0 0 6px', letterSpacing: '-0.01em' }}>
             Planera din skärgårdsrutt
           </h1>
-          <p style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.78)', margin: '0 0 16px', maxWidth: 340 }}>
+          <p style={{ fontSize: 13.5, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: '0 0 12px', maxWidth: 340 }}>
             Välj start och mål, så hittar Svalla krogar, bad och bryggor längs vägen.
           </p>
           {/* Väder för innerskärgården, serverrenderat (se WeatherPillServer), i en glasruta. */}
           <div style={{
-            marginBottom: 14, display: 'inline-flex', maxWidth: '100%', padding: '8px 12px', borderRadius: 14,
+            marginBottom: 12, display: 'inline-flex', maxWidth: '100%', padding: '6px 12px', borderRadius: 14,
             background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.14)',
             backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
           }}>
