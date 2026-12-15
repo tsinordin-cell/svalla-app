@@ -1803,6 +1803,13 @@ img {
   max-width: 560px;
   margin-inline: auto;
 }
+/* Planera, kartan först (2026-12-15): på bredare skärmar ligger ruttkorten i två
+   kolumner i stället för en rad att svepa i, som är krånglig med mus. */
+@media (min-width: 700px) {
+  .planera-kortrad { flex-wrap: wrap !important; overflow-x: visible !important; }
+  .planera-kortrad > .planera-ruttkort { flex: 1 1 calc(50% - 5px) !important; max-width: calc(50% - 5px) !important; }
+  .planera-kortrad > .planera-ruttkort:only-child { max-width: none !important; }
+}
 [data-theme="dark"] .planera-ny-rutt {
   background: linear-gradient(135deg, #0fa0b4, #0a7b8c) !important;
   color: #fff !important;

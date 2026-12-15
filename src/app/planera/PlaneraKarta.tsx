@@ -295,7 +295,7 @@ export default function PlaneraKarta({ inloggad, initialRoutes, batt, vader, utl
                 </div>
               </div>
             ) : (
-              <div ref={kortRad} className="filter-scroll" style={{
+              <div ref={kortRad} className="filter-scroll planera-kortrad" style={{
                 display: 'flex', gap: 10, overflowX: ensam ? 'visible' : 'auto',
                 padding: '2px 16px 14px', scrollSnapType: 'x mandatory', scrollPaddingInline: 16,
               }}>
@@ -337,7 +337,7 @@ function RuttKort({ rutt, batt, ensam, aktiv, raderas, menyOppen, menyRef, onVal
 }) {
   const label = `${rutt.start_name} → ${rutt.end_name}`
   return (
-    <div data-rutt={rutt.id} className="planera-yta" style={{
+    <div data-rutt={rutt.id} className="planera-yta planera-ruttkort" style={{
       flex: ensam ? '1 1 100%' : '0 0 82%', maxWidth: ensam ? undefined : 320, scrollSnapAlign: 'start',
       background: 'var(--white)', borderRadius: 18,
       border: aktiv ? '2px solid var(--sea)' : '2px solid transparent',
