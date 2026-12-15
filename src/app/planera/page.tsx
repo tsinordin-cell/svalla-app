@@ -7,7 +7,6 @@ import WeatherPillServer from '@/components/WeatherPillServer'
 import { ogSida } from '@/lib/og-standard'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
 import { getViewerId } from '@/lib/authClaims'
-import { bortDolda } from '@/lib/stoppNara'
 
 export const metadata: Metadata = {
   title: 'Planera din skärgårdsrutt',
@@ -50,14 +49,6 @@ export default async function PlaneraPage() {
     // Vägen räknas om här på servern; webbläsaren får bara längden, formen och
     // en förenklad väg för kartbilden.
     myRoutes = ((data ?? []) as RuttRad[]).map(tillRuttKort)
-    // Kartans nålar: platser som dolts sedan rutten sparades visas inte, som på
-    // ruttsidan (2026-12-14). En fråga för alla rutter.
-    const ids = [...new Set(myRoutes.flatMap(r => r.stopp.map(s => s.id)))]
-    if (ids.length > 0) {
-      const { data: synliga, error } = await supabase.from('restaurants').select('id').in('id', ids)
-      const synligaIds = error || !synliga ? null : synliga.map(r => r.id as string)
-      myRoutes = myRoutes.map(r => ({ ...r, stopp: bortDolda(r.stopp, synligaIds) }))
-    }
     batt = battFranProfil(profil?.vessel_type)
   }
 
@@ -66,7 +57,7 @@ export default async function PlaneraPage() {
       inloggad={!!viewerId}
       myRoutes={myRoutes}
       batt={batt}
-      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} tone="onLight" />}
+      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
   )
 }

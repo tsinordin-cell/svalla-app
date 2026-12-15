@@ -47,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ b
       medTopprad={fore === '1'}
       myRoutes={kort}
       batt={batt}
-      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} tone="onLight" />}
+      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
   )
 }

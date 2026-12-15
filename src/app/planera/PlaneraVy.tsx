@@ -3,9 +3,9 @@
  * rutterna och vädret; förhandsvisningen /designforslag/planera-lista ritar
  * samma vy med två riktiga rutter, så att korten kan visas utan inloggning.
  */
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import Link from 'next/link'
-import PlaneraKarta from './PlaneraKarta'
+import MyRoutesList from './MyRoutesList'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import Icon from '@/components/Icon'
 import AppTopBar from '@/components/AppTopBar'
@@ -69,15 +69,45 @@ export default function PlaneraVy({
         ))}
       </nav>
 
-      {/* 2026-12-15 (Tom valde förslag 1 "Kartan först": "Kör 1: vill prova använda det"):
-          kartan med dina rutter överst och ett ark med ruttkorten, i stället för det
-          blå fältet och listan. Se PlaneraKarta.tsx. */}
-      <PlaneraKarta
-        inloggad={inloggad}
-        initialRoutes={myRoutes}
-        batt={batt ?? 'segel'}
-        vader={vader}
-        utloggad={<>
+      {/* Hero. 2026-12-10 (Tom, punkt 3): mindre blått fält så att första
+          rutten syns tidigare. Samma ordning som förut (rubrik, knapp, väder),
+          men vädret är en rad utan ruta och luften runt om är mindre. */}
+      <div style={{
+        background: 'var(--grad-sea)',
+        padding: '14px 16px 18px',
+      }}>
+        <div className="planera-innehall">
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#fff', margin: '0 0 12px', lineHeight: 1.15 }}>
+            Planera din skärgårdsrutt
+          </h1>
+          <Link href="/planera/ny" className="planera-ny-rutt" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            padding: '12px 22px', borderRadius: 50,
+            background: '#fff', color: 'var(--sea)',
+            fontSize: 14, fontWeight: 800, textDecoration: 'none',
+            boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+          }}>
+            <Icon name="map" size={16} stroke={2} />
+            Planera ny rutt
+          </Link>
+          {/* Väder för innerskärgården, serverrenderat (se WeatherPillServer). */}
+          <div style={{ marginTop: 12 }}>
+            {vader}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ padding: '20px 16px' }}>
+      <div className="planera-innehall">
+
+        {/* Mina rutter */}
+        {inloggad && myRoutes.length > 0 && (
+          <MyRoutesList initialRoutes={myRoutes} batt={batt ?? 'segel'} />
+        )}
+
+        {/* Inte inloggad — Visa exempel-rutt */}
+        {!inloggad && (
+          <>
             <div className="planera-yta" style={{
               background: 'var(--white)', borderRadius: 16, padding: '24px',
               border: '1px solid rgba(10,123,140,0.08)', marginBottom: 24,
@@ -137,28 +167,55 @@ export default function PlaneraVy({
                 Logga in
               </Link>
             </div>
-          </>}
-      />
+          </>
+        )}
 
-      <div style={{ padding: '8px 16px 20px' }}>
-      <div className="planera-innehall">
+        {/* Tom state */}
+        {inloggad && myRoutes.length === 0 && (
+          <div className="planera-yta" style={{
+            background: 'var(--white)', borderRadius: 16, padding: '32px 20px',
+            border: '1px solid rgba(10,123,140,0.08)', textAlign: 'center',
+          }}>
+            <div className="planera-ikon" style={{
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              width: 60, height: 60, borderRadius: 16,
+              background: 'rgba(10,123,140,0.08)', color: 'var(--sea)',
+              marginBottom: 14,
+            }}>
+              <Icon name="map" size={32} stroke={1.6} />
+            </div>
+            <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', margin: '0 0 6px' }}>Inga rutter ännu</p>
+            {/* Knappen "Planera din första rutt" togs bort: heron har redan
+                "Planera ny rutt" till samma sida (beslut 9, 2026-11-22). */}
+            <p className="planera-sekundar" style={{ fontSize: 13, color: 'var(--txt3)', margin: 0 }}>
+              Tryck på Planera ny rutt ovan för att se vilka stopp som passar din första skärgårdsrutt.
+            </p>
+          </div>
+        )}
 
-        {/* Genvägarna i en grupperad lista, som inställningar i iOS (förslag 1, 2026-12-15).
-            Samma tre som förut: Utvalda turer, Fråga Thorkel och vinterraden. */}
+        {/* Vinterrad (2026-12-09, Tom: punkt 6) */}
+        <VinterRad />
+
+        {/* Thorkel och utvalda turer på en rad (2026-12-10, Tom: punkt 5).
+            Ett vitt kort i två halvor; hela halvan är länken. Förut två
+            kort med beskrivning och knapp. */}
         <div className="planera-yta" style={{
-          background: 'var(--white)', borderRadius: 18, overflow: 'hidden',
-          boxShadow: '0 2px 12px rgba(10,30,50,0.05)',
+          background: 'var(--white)', borderRadius: 16, marginTop: 8,
+          border: '1px solid rgba(10,123,140,0.08)',
+          display: 'grid', gridTemplateColumns: '1fr 1px 1fr', alignItems: 'stretch',
+          overflow: 'hidden',
         }}>
-          <ListRad href="/rutter" titel="Utvalda turer" under="Rutter vi valt ut" ikon={
-            <span className="planera-ikon" style={RUND_IKON}>
-              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 20h20M12 4v12M12 4L5 16h14L12 4Z" />
-              </svg>
-            </span>
-          } />
-          <ListLinje />
-          <ListRad href="/guide" titel="Fråga Thorkel" under="Vår skärgårdsguide" ikon={<ThorkelAvatar size={34} />} />
-          <VinterRad />
+          <TipsHalva href="/guide" titel="Fråga Thorkel" under="Vår skärgårdsguide"
+            bild={<ThorkelAvatar size={40} />} />
+          <span aria-hidden="true" style={{ background: 'rgba(10,123,140,0.10)', margin: '12px 0' }} />
+          <TipsHalva href="/rutter" titel="Utvalda turer" under="Rutter vi valt ut"
+            bild={
+              <span className="planera-ikon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 40, height: 40, borderRadius: 12, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)' }}>
+                <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2 20h20M12 4v12M12 4L5 16h14L12 4Z" />
+                </svg>
+              </span>
+            } />
         </div>
       </div>
       </div>
@@ -166,24 +223,20 @@ export default function PlaneraVy({
   )
 }
 
-const RUND_IKON: CSSProperties = {
-  width: 34, height: 34, borderRadius: 10, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)',
-  display: 'flex', alignItems: 'center', justifyContent: 'center',
-}
-
-function ListLinje() {
-  return <div aria-hidden style={{ height: 1, background: 'rgba(10,123,140,0.10)', marginLeft: 62 }} />
-}
-
-function ListRad({ href, ikon, titel, under }: { href: string; ikon: ReactNode; titel: string; under: string }) {
+function TipsHalva({ href, titel, under, bild }: { href: string; titel: string; under: string; bild: ReactNode }) {
   return (
-    <Link href={href} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 14px', textDecoration: 'none', color: 'var(--txt)' }}>
-      <span style={{ flexShrink: 0, display: 'flex' }}>{ikon}</span>
+    <Link href={href} style={{
+      display: 'flex', alignItems: 'center', gap: 10, padding: '12px 12px 12px 14px',
+      textDecoration: 'none', minWidth: 0,
+    }}>
+      <span style={{ flexShrink: 0, display: 'flex' }}>{bild}</span>
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: 'block', fontSize: 14.5, fontWeight: 700 }}>{titel}</span>
-        <span className="planera-sekundar" style={{ display: 'block', fontSize: 12.5, color: 'var(--txt3)', marginTop: 1, lineHeight: 1.4 }}>{under}</span>
+        <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: 'var(--txt)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{titel}</span>
+        <span className="planera-sekundar" style={{ display: 'block', fontSize: 11.5, color: 'var(--txt3)', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{under}</span>
       </span>
-      <span style={{ color: 'var(--txt3)', display: 'flex', flexShrink: 0 }}><Icon name="chevronRight" size={16} stroke={2.2} /></span>
+      <svg aria-hidden="true" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+        <path d="m9 6 6 6-6 6" />
+      </svg>
     </Link>
   )
 }
@@ -204,11 +257,27 @@ function VinterRad() {
   const idag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' })
   if (idag < VINTER_VISA_FRAN || idag > VINTER_VISA_TILL) return null
   return (
-    <>
-      <ListLinje />
-      <ListRad href="/rutter?vy=farjor" titel="Vintertid på båtarna"
-        under="Waxholmsbolaget kör vintertabell 13 december till 11 april. Kolla tiderna innan du åker."
-        ikon={<span className="planera-ikon" style={RUND_IKON}><Icon name="ship" size={18} stroke={1.9} /></span>} />
-    </>
+    <div className="planera-yta" style={{
+      background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
+      border: '1px solid rgba(10,123,140,0.08)', marginTop: 8,
+      display: 'flex', alignItems: 'center', gap: 12,
+    }}>
+      <span className="planera-ikon" aria-hidden style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: 10, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)', flexShrink: 0 }}>
+        <Icon name="ship" size={18} stroke={1.9} />
+      </span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt)', marginBottom: 2 }}>Vintertid på båtarna</div>
+        <div className="planera-sekundar" style={{ fontSize: 12, color: 'var(--txt3)', lineHeight: 1.45 }}>
+          Waxholmsbolaget kör vintertabell 13 december till 11 april. Kolla tiderna innan du åker.
+        </div>
+      </div>
+      <Link href="/rutter?vy=farjor" className="planera-chip" style={{
+        fontSize: 12, fontWeight: 700, color: 'var(--sea)', textDecoration: 'none',
+        padding: '6px 12px', borderRadius: 20, background: 'rgba(10,123,140,0.1)',
+        flexShrink: 0,
+      }}>
+        Färjor →
+      </Link>
+    </div>
   )
 }
