@@ -29,10 +29,11 @@ const RUTTER = [
 
 const VADERORT = ISLAND_COORDS.find(o => o.slug === 'vaxholm') ?? { name: 'Vaxholm', lat: 59.4022, lng: 18.3520 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ batt?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ batt?: string; fore?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   // ?batt=motor eller ?batt=kajak visar restiden för den båttypen; utan, segelbåt.
-  const { batt: b } = await searchParams
+  // ?fore=1 visar sidan som den var före 2026-12-15, med toppraden (för före-bilder).
+  const { batt: b, fore } = await searchParams
   const batt = b === 'motor' ? 'motor' : b === 'kajak' ? 'kajak' : 'segel'
   const supabase = await createClient()
   const kort: PlannedRoute[] = []
@@ -43,6 +44,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ b
   return (
     <PlaneraVy
       inloggad
+      medTopprad={fore === '1'}
       myRoutes={kort}
       batt={batt}
       vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
