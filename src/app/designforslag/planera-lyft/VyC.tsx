@@ -23,7 +23,10 @@ export default function VyC({ rutter, vader }: { rutter: PlannedRoute[]; vader: 
               Planera din<br />skärgårdsrutt
             </h1>
           </div>
-          {vader && <div style={{ marginTop: 10, display: 'flex' }}><VaderRad vader={vader} ljus /></div>}
+          <p style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.78)', margin: '8px 0 0', maxWidth: 340 }}>
+            Välj start och mål, så hittar Svalla krogar, bad och bryggor längs vägen.
+          </p>
+          {vader && <div style={{ marginTop: 12, display: 'flex' }}><VaderRad vader={vader} ljus /></div>}
           <Link href="/planera/ny" style={{
             marginTop: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '15px 20px', borderRadius: 16,
             background: '#fff', color: '#13324a', fontSize: 15.5, fontWeight: 800, textDecoration: 'none',
