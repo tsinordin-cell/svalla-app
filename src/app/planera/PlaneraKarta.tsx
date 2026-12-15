@@ -157,7 +157,9 @@ export default function PlaneraKarta({ inloggad, initialRoutes, batt, vader, utl
     spridRef.current = () => {
       if (nalLista.length < 2) return
       const punkter = nalLista.map(n => m.latLngToContainerPoint(n.marker.getLatLng()))
-      spridNalar(punkter, PIN_SIZE[0] + 4).forEach((dx, i) => {
+      // Nålens höjd (40) i stället för bredden: två nålar snett ovanför varandra
+      // vid Rindö överlappade med bredden som gräns (Tom 2026-12-15, förhandsvisningen).
+      spridNalar(punkter, PIN_SIZE[1] + 4).forEach((dx, i) => {
         const n = nalLista[i]!
         if (dx === n.dx) return
         n.dx = dx
