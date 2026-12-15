@@ -75,11 +75,27 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
   // dialogens maxHeight gör det inte, så sticky-footern hamnar utanför synligt
   // område så fort man klickar i ett textfält. Håll dialogen istället bunden
   // till `visualViewport.height`, som iOS faktiskt uppdaterar live.
-  const [viewportH, setViewportH] = useState<number | null>(null)
+  //
+  // 2026-12-15 (Toms bilder): arket följer nu den synliga ytan helt. Det står på
+  // den synliga ytans botten (lyfts över tangentbordet där iOS lägger det ovanpå
+  // sidan), vet när tangentbordet är uppe och håller fältet man skriver i
+  // ovanför Spara-raden.
+  const [vy, setVy] = useState<{ h: number; botten: number; tangentbord: boolean } | null>(null)
   useEffect(() => {
     const vv = typeof window !== 'undefined' ? window.visualViewport : null
     if (!vv) return
-    const update = () => setViewportH(vv.height)
+    let storsta = 0, bredd = window.innerWidth
+    const update = () => {
+      // Ny bredd = telefonen vreds: börja om jämförelsen.
+      if (window.innerWidth !== bredd) { bredd = window.innerWidth; storsta = 0 }
+      storsta = Math.max(storsta, vv.height)
+      setVy({
+        h: vv.height,
+        botten: Math.max(0, Math.round(window.innerHeight - (vv.offsetTop + vv.height))),
+        // Tangentbordet tar alltid över 120 px; adressfältet som fälls ihop gör det inte.
+        tangentbord: storsta - vv.height > 120,
+      })
+    }
     update()
     vv.addEventListener('resize', update)
     vv.addEventListener('scroll', update)
@@ -88,7 +104,34 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
       vv.removeEventListener('scroll', update)
     }
   }, [])
-  const dialogMaxHeight = viewportH ? `${Math.round(viewportH * 0.92)}px` : '92dvh'
+  const dialogMaxHeight = vy ? `${Math.round(vy.h * 0.92)}px` : '92dvh'
+
+  // Bottenmenyn låg ovanpå arket och skar Avbryt och Spara (Toms bild 1), och med
+  // tangentbordet uppe lade den sig mitt i formuläret (bild 2). Den döljs på
+  // telefon så länge arket är öppet (globals.css, body.redigerar-profil).
+  useEffect(() => {
+    document.body.classList.add('redigerar-profil')
+    return () => document.body.classList.remove('redigerar-profil')
+  }, [])
+
+  // Fältet man skriver i ska synas ovanför Spara-raden, även när tangentbordet
+  // nyss krympt ytan.
+  const skrollRef = useRef<HTMLDivElement>(null)
+  const fotRef = useRef<HTMLDivElement>(null)
+  const visaFalt = (el: Element | null) => {
+    const sc = skrollRef.current
+    if (!sc || !el || !sc.contains(el) || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return
+    const scR = sc.getBoundingClientRect(), r = el.getBoundingClientRect()
+    const overst = scR.top + 12
+    const nederst = scR.bottom - (fotRef.current?.offsetHeight ?? 0) - 12
+    if (r.bottom > nederst) sc.scrollTop += Math.min(r.bottom - nederst, r.top - overst)
+    else if (r.top < overst) sc.scrollTop -= overst - r.top
+  }
+  useEffect(() => {
+    if (!vy) return
+    const id = requestAnimationFrame(() => visaFalt(document.activeElement))
+    return () => cancelAnimationFrame(id)
+  }, [vy])
 
   function togglePublic(key: string) {
     setPublicFields(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key])
@@ -147,12 +190,12 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
   return (
     <>
       <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,20,35,0.45)', zIndex: 800, backdropFilter: 'blur(2px)' }} />
-      <div role="dialog" aria-modal="true" aria-label="Redigera profil" style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 900, background: 'var(--white)', borderRadius: '24px 24px 0 0', maxWidth: 520, margin: '0 auto', boxShadow: '0 -4px 40px rgba(0,45,60,0.18)', maxHeight: dialogMaxHeight, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div role="dialog" aria-modal="true" aria-label="Redigera profil" style={{ position: 'fixed', bottom: vy?.botten ?? 0, left: 0, right: 0, zIndex: 900, background: 'var(--white)', borderRadius: '24px 24px 0 0', maxWidth: 520, margin: '0 auto', boxShadow: '0 -4px 40px rgba(0,45,60,0.18)', maxHeight: dialogMaxHeight, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         <div style={{ padding: '12px 20px 0', flexShrink: 0 }}>
           <div style={{ width: 36, height: 4, background: 'rgba(10,123,140,0.18)', borderRadius: 2, margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: 17, fontWeight: 600, color: 'var(--txt)', margin: '0 0 4px' }}>Redigera profil</h2>
         </div>
-        <div style={{ overflowY: 'auto', flex: 1, padding: '0 20px' }}>
+        <div ref={skrollRef} onFocus={e => { const el = e.target; setTimeout(() => visaFalt(el), 60) }} style={{ overflowY: 'auto', flex: 1, padding: '0 20px', overscrollBehavior: 'contain' }}>
           {/* Avatar */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, margin: '12px 0' }}>
             <button onClick={() => fileRef.current?.click()} aria-label="Byt profilbild" style={{ width: 72, height: 72, borderRadius: '50%', cursor: 'pointer', background: 'var(--grad-sea)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 600, color: '#fff', overflow: 'hidden', border: '2.5px dashed rgba(10,123,140,0.3)', position: 'relative', padding: 0, flexShrink: 0 }}>
@@ -242,13 +285,15 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
 
           {/* Spara-knappar: sticky inuti scroll-containern så att de alltid syns
               oavsett Safari-toolbar, tangentbord eller skärmstorlek. */}
-          <div style={{
+          <div ref={fotRef} style={{
             position: 'sticky', bottom: 0,
             background: 'var(--white)',
             borderTop: '1px solid rgba(10,123,140,0.08)',
             marginLeft: -20, marginRight: -20,
             padding: '12px 20px',
-            paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))',
+            // Med tangentbordet uppe ligger hemindikatorn under tangentbordet, så
+            // ingen extra luft under knapparna.
+            paddingBottom: vy?.tangentbord ? 12 : 'max(16px, env(safe-area-inset-bottom, 16px))',
             display: 'flex', gap: 10,
           }}>
             <button onClick={onClose} className="press-feedback" style={{ flex: 1, padding: '14px', borderRadius: 16, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Avbryt</button>

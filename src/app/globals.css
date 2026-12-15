@@ -1419,6 +1419,13 @@ img {
   nav.svalla-nav.svalla-nav--doljmobil { display: none !important; }
 }
 
+/* Arket Redigera profil på telefon: bottenmenyn döljs medan arket är öppet, så
+   att den inte skär Avbryt och Spara eller lägger sig över formuläret när
+   tangentbordet är uppe (2026-12-15, Toms bilder). */
+@media (max-width: 1023px) {
+  body.redigerar-profil nav.svalla-nav { display: none !important; }
+}
+
 /* ── Desktop nav — left sidebar ≥1024px ── */
 @media (min-width: 1024px) {
   /* Ingen bottom-nav på desktop → nollställ nav-h */
