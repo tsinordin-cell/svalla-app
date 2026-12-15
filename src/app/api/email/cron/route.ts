@@ -2,10 +2,10 @@
  * Daglig cron — skickar:
  *   - Dag-3-mail (day3_newsletter) till email_subscribers som prenumererade för 2–4 dagar sen — Thorkel-introduktion
  *   - Dag-7-mail till users som signades upp för 6–8 dagar sen
- *                 + email_subscribers bekräftade för 6–8 dagar sen
- *   - Säsongsmail (1 april) till alla bekräftade prenumeranter + members
- *   - Säsongsslut-mail (1 oktober) till users med trips i år
- *   - Vädermail (torsdagar maj–sept) till alla bekräftade prenumeranter + members
+ *                 + email_subscribers bekräftade för 6–8 dagar sen, bara med samtycke
+ *   - Säsongsmail (1 april) till bekräftade prenumeranter (samtycke)
+ *   - Säsongsslut-mail (1 oktober) till users med trips i år OCH samtycke
+ *   - Vädermail (torsdagar maj–sept) till bekräftade prenumeranter (samtycke)
  *
  * Måndagar körs också städningen av övergivna turbilder (src/lib/turbildStadning.ts).
  *
@@ -61,6 +61,23 @@ async function handle(req: Request) {
       if (u.email) map.set(u.email.toLowerCase(), u.username || 'där')
     }
     return Array.from(map.entries()).map(([email, firstName]) => ({ email, firstName }))
+  }
+
+  // ── Samtycke (2026-12-15) ───────────────────────────────────────────────
+  // Säsongs- och vädermejlen är marknadsföring och går bara till den som
+  // kryssat i nyhetsbrevet: en bekräftad, inte avregistrerad rad i
+  // email_subscribers. Ett konto ensamt är inget samtycke (samma regel som
+  // registreringen, src/app/logga-in/page.tsx). Tidigare gick de till alla
+  // konton med e-post. Tom 2026-12-15: stoppa till alla utan samtycke.
+  async function samtyckesAdresser(): Promise<Set<string> | null> {
+    const { data, error } = await service
+      .from('email_subscribers')
+      .select('email')
+      .eq('confirmed', true)
+      .eq('unsubscribed', false)
+      .limit(10_000)
+    if (error) return null
+    return new Set((data ?? []).map(r => String(r.email ?? '').toLowerCase()).filter(Boolean))
   }
 
   // ── 1. Dag-3-mail (nyhetsbrevsprenumeranter) — Thorkel-introduktion ─────
@@ -223,7 +240,11 @@ async function handle(req: Request) {
       .limit(500),
   ])
 
-  const day7Candidates = mergeEmailLists(userCandidates ?? [], subCandidates ?? [])
+  // Bara samtycke (Tom 2026-12-15: "Kör båda"). Går listan inte att läsa skickas inget.
+  const samtycke7 = await samtyckesAdresser()
+  const day7Candidates = samtycke7
+    ? mergeEmailLists(userCandidates ?? [], subCandidates ?? []).filter(c => samtycke7.has(c.email))
+    : []
 
   let day7Sent = 0
   let day7Errors = 0
@@ -258,7 +279,7 @@ async function handle(req: Request) {
   results.day7 = { sent: day7Sent, errors: day7Errors }
 
   // ── 2. Säsongs-öppning (1 april) ────────────────────────────────────────
-  // Alla bekräftade email_subscribers + alla users med e-post (deduplicerat)
+  // Bara samtycke (se samtyckesAdresser). users läses för förnamnet.
   if (month === 4 && day === 1) {
     const [{ data: allSubs }, { data: allUsers }] = await Promise.all([
       service
@@ -274,7 +295,11 @@ async function handle(req: Request) {
         .limit(10000),
     ])
 
-    const recipients = mergeEmailLists(allUsers ?? [], allSubs ?? [])
+    const samtycke = await samtyckesAdresser()
+    // Går listan inte att läsa skickas inget.
+    const recipients = samtycke
+      ? mergeEmailLists(allUsers ?? [], allSubs ?? []).filter(r => samtycke.has(r.email))
+      : []
 
     let sent = 0, errors = 0
     const CHUNK = 50
@@ -296,7 +321,7 @@ async function handle(req: Request) {
   }
 
   // ── 3. Säsongs-stängning (1 oktober) ────────────────────────────────────
-  // Bara users med turer i år — personaliserat med trip_count + visited_count
+  // Bara users med turer i år och samtycke — personaliserat med trip_count + visited_count
   if (month === 10 && day === 1) {
     const yearStart = new Date(today.getFullYear(), 0, 1).toISOString()
     const { data: activeUsers } = await service
@@ -305,7 +330,8 @@ async function handle(req: Request) {
       .limit(2000)
 
     let sent = 0, errors = 0
-    if (activeUsers) {
+    const samtycke = await samtyckesAdresser()
+    if (activeUsers && samtycke) {
       const userIds = activeUsers.map(u => u.id)
 
       const [{ data: tripRows }, { data: visitRows }, { data: savedRows }] = await Promise.all([
@@ -333,6 +359,7 @@ async function handle(req: Request) {
 
       for (const u of activeUsers) {
         if (!u.email) continue
+        if (!samtycke.has(u.email.toLowerCase())) continue
         const tripCount = tripCountByUser.get(u.id) ?? 0
         if (tripCount === 0) continue
         const visitCount = visitCountByUser.get(u.id) ?? 0
@@ -357,7 +384,7 @@ async function handle(req: Request) {
   }
 
   // ── 4. Vädertriggad helgmail (torsdagar, maj–september) ─────────────────
-  // Alla bekräftade email_subscribers + alla users med e-post (deduplicerat)
+  // Bara samtycke (se samtyckesAdresser). users läses för förnamnet.
   const isThursday = today.getDay() === 4
   const isWeatherSeason = month >= 5 && month <= 9
 
@@ -430,7 +457,11 @@ async function handle(req: Request) {
           .limit(10_000),
       ])
 
-      const allRecipients = mergeEmailLists(weatherUsers ?? [], weatherSubs ?? [])
+      const samtycke = await samtyckesAdresser()
+      // Går listan inte att läsa skickas inget.
+      const allRecipients = samtycke
+        ? mergeEmailLists(weatherUsers ?? [], weatherSubs ?? []).filter(r => samtycke.has(r.email))
+        : []
 
       let weatherSent = 0
       let weatherErrors = 0
