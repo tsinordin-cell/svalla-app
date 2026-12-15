@@ -46,7 +46,7 @@ export default function PlaneraVy({
 
       {/* Delade flikar: Planera / Rutter / Öar / Färjor. Länkar till egna sidor,
           så en navigering med aria-current, som på /rutter (granskningen 2026-11-22). */}
-      <nav aria-label="Vy" style={{
+      <nav aria-label="Vy" className={medTopprad ? undefined : 'planera-flikar'} style={{
         display: 'flex', gap: 0, padding: '0 16px',
         background: 'var(--glass-96)',
         borderBottom: '1px solid rgba(10,123,140,0.10)',

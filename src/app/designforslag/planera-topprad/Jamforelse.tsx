@@ -11,7 +11,13 @@ export default function Jamforelse({ bredd, app }: { bredd: number; app: boolean
     const f = e.currentTarget
     try {
       const d = f.contentDocument
-      if (d && app) d.documentElement.style.setProperty('padding-top', '47px', 'important')
+      if (d && app) {
+        // Telefonens statusrad, ritad: html:s safe area-padding och banden bakom klockan.
+        d.documentElement.style.setProperty('padding-top', '47px', 'important')
+        const st = d.createElement('style')
+        st.textContent = '.planera-flikar::before,.app-topbar--hav:not(.app-topbar--genomskinlig)::before{height:47px!important}'
+        d.head.appendChild(st)
+      }
       if (skroll) setTimeout(() => f.contentWindow?.scrollTo(0, skroll), 300)
     } catch { /* samma ursprung, ska inte hända */ }
   }
