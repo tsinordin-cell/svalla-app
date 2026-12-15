@@ -167,6 +167,13 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     onPointerCancel: () => { dragStart.current = null; setDrag(null) },
   }
 
+  // Felrutan ligger längst ned i arket. Utan skroll såg det ut som att Spara
+  // inte gjorde något när ett fel stoppade sparandet.
+  useEffect(() => {
+    const sc = skrollRef.current
+    if (error && sc) sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' })
+  }, [error])
+
   function togglePublic(key: string) {
     setPublicFields(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key])
   }
