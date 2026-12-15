@@ -1,7 +1,7 @@
 'use client'
 
 /** Två telefoner bredvid varandra per rad: före (med toppraden) och efter (utan). */
-export default function Jamforelse({ bredd, app }: { bredd: number; app: boolean }) {
+export default function Jamforelse({ bredd, app, sida = null }: { bredd: number; app: boolean; sida?: string | null }) {
   const hojd = 844
   const rader: { rubrik: string; skroll: number }[] = [
     { rubrik: 'Överst', skroll: 0 },
@@ -29,12 +29,12 @@ export default function Jamforelse({ bredd, app }: { bredd: number; app: boolean
         <div key={r.rubrik} data-rad={r.skroll} style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 15, margin: '0 0 8px' }}>{r.rubrik}</h2>
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-            {[{ t: 'Före', q: '?fore=1' }, { t: 'Efter', q: '' }].map(v => (
+            {(sida ? [{ t: `Efter: ${sida}`, q: '' }] : [{ t: 'Före', q: '?fore=1' }, { t: 'Efter', q: '' }]).map(v => (
               <figure key={v.t} style={{ margin: 0 }}>
                 <figcaption style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>{v.t}</figcaption>
                 <iframe
                   title={`${v.t} ${r.rubrik}`}
-                  src={`/designforslag/planera-lista${v.q}`}
+                  src={sida ?? `/designforslag/planera-lista${v.q}`}
                   onLoad={e => laddad(e, r.skroll)}
                   style={{ width: bredd, height: hojd, border: '1px solid rgba(0,0,0,0.15)', borderRadius: 18, background: '#fff', display: 'block' }}
                 />

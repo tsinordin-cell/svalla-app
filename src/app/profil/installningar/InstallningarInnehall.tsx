@@ -1,11 +1,12 @@
 'use client'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import { useTheme, type Theme, type Lang } from '@/components/ThemeProvider'
 import LogoutConfirm from '@/components/LogoutConfirm'
 import { INST_CSS, Havsbalk, Ikon, MiniSkarm, RadInnehall } from './InstallningarDelar'
+import { FlaggaSverige, FlaggaStorbritannien } from './Flaggor'
 
 /**
  * Inställningar, riktning B "Förhandsbild" (2026-12-14). Tom: "Denna sida behöver
@@ -40,9 +41,9 @@ export default function InstallningarInnehall({ namn, epost, avatar }: {
     { val: 'light', label: 'Ljust', bild: 'ljus' },
     { val: 'dark', label: 'Mörkt', bild: 'mork' },
   ]
-  const sprak: { val: Lang; label: string; flagga: string }[] = [
-    { val: 'sv', label: 'Svenska', flagga: '🇸🇪' },
-    { val: 'en', label: 'English', flagga: '🇬🇧' },
+  const sprak: { val: Lang; label: string; flagga: ReactNode }[] = [
+    { val: 'sv', label: 'Svenska', flagga: <FlaggaSverige /> },
+    { val: 'en', label: 'English', flagga: <FlaggaStorbritannien /> },
   ]
   const initial = (namn.trim()[0] ?? '?').toUpperCase()
 
