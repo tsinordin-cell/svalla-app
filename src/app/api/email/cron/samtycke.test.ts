@@ -1,5 +1,5 @@
 /**
- * Säsongs- och vädermejlen går bara till adresser med samtycke (2026-12-15).
+ * Säsongs-, väder- och dag 7-mejlen går bara till adresser med samtycke (2026-12-15).
  *
  * Samtycke = bekräftad, inte avregistrerad rad i email_subscribers. Ett konto
  * med e-post räcker inte. Testet kör hela cron-hanteraren med en falsk databas
@@ -80,6 +80,11 @@ describe('säsongs- och vädermejl kräver samtycke', () => {
 
   it('vädermejlet går inte till konton utan samtycke', async () => {
     const ut = (await kor('2027-06-03T09:00:00Z')).filter(s => s.template === 'weather_tip').map(s => s.to).sort()
+    expect(ut).toEqual(['med@exempel.se', 'pren@exempel.se'])
+  })
+
+  it('dag 7-mejlet går inte till konton utan samtycke', async () => {
+    const ut = (await kor('2027-03-10T09:00:00Z')).filter(s => s.template === 'day7').map(s => s.to).sort()
     expect(ut).toEqual(['med@exempel.se', 'pren@exempel.se'])
   })
 
