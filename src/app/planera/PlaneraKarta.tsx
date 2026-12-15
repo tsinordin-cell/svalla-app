@@ -22,7 +22,8 @@ import { laggTillBaskarta } from '@/lib/baskarta'
 import { pinHtml, PIN_META, PIN_SIZE, PIN_ANCHOR, type KartnalKategori } from '@/lib/kartnal'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
-import type { PlannedRoute } from './ruttkort'
+import type { PlannedRoute, KartStopp } from './ruttkort'
+import { spridNalar } from './[id]/spridNalar'
 
 const LINJE = '#1e5c82'
 /** Utan vald rutt visas alla rutters stopp bara om de är högst så här många; annars blir kartan full. */
@@ -63,6 +64,8 @@ export default function PlaneraKarta({ inloggad, initialRoutes, batt, vader, utl
   const linjer = useRef(new Map<string, { kant: Polyline; linje: Polyline }>())
   const menyRef = useRef<HTMLDivElement | null>(null)
   const kortRad = useRef<HTMLDivElement | null>(null)
+  /** Lägger nålar som krockar bredvid varandra, som på ruttsidan. Räknas om efter varje zoomning. */
+  const spridRef = useRef<(() => void) | null>(null)
 
   // Kartan skapas en gång.
   useEffect(() => {
@@ -87,6 +90,7 @@ export default function PlaneraKarta({ inloggad, initialRoutes, batt, vader, utl
       m.on('click zoomstart', () => {
         m.eachLayer(lager => { if (lager instanceof L.Marker) lager.closeTooltip() })
       })
+      m.on('zoomend', () => spridRef.current?.())
       m.fitBounds(SKARGARDEN)
       setKlar(true)
     })()
@@ -138,13 +142,29 @@ export default function PlaneraKarta({ inloggad, initialRoutes, batt, vader, utl
     const nalar = vald || allaStopp.length <= MAX_NALAR_OVERSIKT ? allaStopp : []
     grupp.clearLayers()
     const sedda = new Set<string>()
+    const nalLista: { marker: import('leaflet').Marker; st: KartStopp; dx: number }[] = []
+    const ikon = (st: KartStopp, dx: number) => L.divIcon({
+      className: '', iconSize: PIN_SIZE, iconAnchor: PIN_ANCHOR,
+      html: dx ? `<div style="transform:translateX(${dx}px)">${pinHtml(st.kat)}</div>` : pinHtml(st.kat),
+    })
     for (const st of nalar) {
       if (sedda.has(st.id)) continue
       sedda.add(st.id)
-      L.marker([st.lat, st.lng], {
-        keyboard: false,
-        icon: L.divIcon({ className: '', iconSize: PIN_SIZE, iconAnchor: PIN_ANCHOR, html: pinHtml(st.kat) }),
-      }).addTo(grupp).bindTooltip(st.namn, { direction: 'top', offset: [0, -36] })
+      const marker = L.marker([st.lat, st.lng], { keyboard: false, icon: ikon(st, 0) })
+        .addTo(grupp).bindTooltip(st.namn, { direction: 'top', offset: [0, -36] })
+      nalLista.push({ marker, st, dx: 0 })
+    }
+    spridRef.current = () => {
+      if (nalLista.length < 2) return
+      const punkter = nalLista.map(n => m.latLngToContainerPoint(n.marker.getLatLng()))
+      spridNalar(punkter, PIN_SIZE[0] + 4).forEach((dx, i) => {
+        const n = nalLista[i]!
+        if (dx === n.dx) return
+        n.dx = dx
+        n.marker.setIcon(ikon(n.st, dx))
+        const tips = n.marker.getTooltip()
+        if (tips) tips.options.offset = [dx, -36]
+      })
     }
     const pts = visade.flatMap(r => [...(r.punkter ?? []), r.start, r.slut, ...r.stopp.map(st => [st.lat, st.lng] as [number, number])])
     if (pts.length >= 2) {
@@ -152,6 +172,7 @@ export default function PlaneraKarta({ inloggad, initialRoutes, batt, vader, utl
     } else {
       m.fitBounds(SKARGARDEN)
     }
+    spridRef.current()
   }, [klar, vald, routes])
 
   // Valt kort rullas fram i arket när rutten väljs på kartan.
@@ -274,7 +295,7 @@ export default function PlaneraKarta({ inloggad, initialRoutes, batt, vader, utl
                 </div>
               </div>
             ) : (
-              <div ref={kortRad} style={{
+              <div ref={kortRad} className="filter-scroll" style={{
                 display: 'flex', gap: 10, overflowX: ensam ? 'visible' : 'auto',
                 padding: '2px 16px 14px', scrollSnapType: 'x mandatory', scrollPaddingInline: 16,
               }}>
