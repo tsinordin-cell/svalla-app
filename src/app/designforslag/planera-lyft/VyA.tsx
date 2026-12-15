@@ -9,7 +9,8 @@ import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import type { PlannedRoute } from '@/app/planera/ruttkort'
 import type { FardigTur, Vader } from './data'
-import FranTill from './FranTill'
+import FranTill from '@/app/planera/FranTill'
+import FardigaTurer from '@/app/planera/FardigaTurer'
 import { Flikar, Karta, Pil, Restid, Sida, Taggar, UtvaldaIkon, VaderRad, vinterNu, VINTER_RUBRIK, VINTER_TEXT } from './delar'
 
 const HAV = 'linear-gradient(160deg, #13202f 0%, #1b3550 50%, #1e5c82 100%)'
@@ -125,66 +126,3 @@ function Ruta({ href, bild, titel, under }: { href: string; bild: React.ReactNod
   )
 }
 
-/**
- * Den tomma sidan (2026-12-15, Tom: punkt 1). Vid lansering har alla noll
- * rutter, så det här är det första en ny användare ser. Tre färdiga turer från
- * Utvalda turer; ett tryck öppnar guiden med start och mål ifyllda.
- */
-function FardigaTurer({ turer }: { turer: FardigTur[] }) {
-  if (turer.length === 0) return null
-  return (
-    <section aria-labelledby="fardiga-rubrik">
-      <h2 id="fardiga-rubrik" style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, margin: '0 2px 4px', color: 'var(--txt)' }}>
-        Börja med en färdig tur
-      </h2>
-      <p className="planera-sekundar" style={{ fontSize: 13.5, color: 'var(--txt3)', margin: '0 2px 14px', lineHeight: 1.45 }}>
-        Tryck på en tur, så visar Svalla stoppen längs vägen.
-      </p>
-      {/* Telefon: korten bläddras i sidled. Dator: tre i bredd, inget som klipps. */}
-      <style>{`@media (min-width: 900px) {
-        .fardiga-rad { display: grid !important; grid-template-columns: repeat(3, 1fr); margin: 0 !important; padding: 2px 0 14px !important; overflow: visible !important; }
-        .fardiga-rad > a { max-width: none !important; }
-      }`}</style>
-      <div className="fardiga-rad" style={{
-        display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingInline: 16,
-        margin: '0 -16px', padding: '2px 16px 14px', scrollbarWidth: 'none',
-      }}>
-        {turer.map(t => (
-          <Link key={t.slug} href={`/planera/ny?fran=${encodeURIComponent(t.fran)}&till=${encodeURIComponent(t.till)}`} style={{
-            position: 'relative', flex: '0 0 78%', maxWidth: 300, aspectRatio: '4 / 5', borderRadius: 22, overflow: 'hidden',
-            scrollSnapAlign: 'start', textDecoration: 'none', background: '#1b3550',
-            boxShadow: '0 1px 2px rgba(10,30,50,0.08), 0 10px 28px rgba(10,30,50,0.14)',
-          }}>
-            {t.bild && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={t.bild.url} srcSet={`${t.bild.url} 1x, ${t.bild.url2x} 2x`} alt="" loading="lazy"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-            )}
-            <span aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,20,32,0) 40%, rgba(10,20,32,0.82) 100%)' }} />
-            {t.bild && (
-              <span style={{ position: 'absolute', top: 10, right: 10, maxWidth: '70%', padding: '3px 8px', borderRadius: 8, background: 'rgba(0,0,0,0.38)', color: 'rgba(255,255,255,0.85)', fontSize: 10, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                Foto: {t.bild.fotograf}, {t.bild.licens}
-              </span>
-            )}
-            <span style={{ position: 'absolute', left: 16, right: 16, bottom: 16 }}>
-              {t.tid && (
-                <span style={{ display: 'inline-block', padding: '4px 10px', borderRadius: 20, background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', color: '#fff', fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
-                  {t.tid}
-                </span>
-              )}
-              <span style={{ display: 'block', fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>
-                {t.tillNamn}
-              </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>
-                Från {t.franNamn}
-                <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800, color: '#fff' }}>
-                  Planera <Icon name="arrowRight" size={14} stroke={2.4} />
-                </span>
-              </span>
-            </span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  )
-}
