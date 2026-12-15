@@ -49,7 +49,7 @@ export const INST_CSS = `
 .inst-radio{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--i-txt3);box-sizing:border-box}
 .inst-ruta[aria-pressed="true"] .inst-radio{border:none;background:var(--i-sea)}
 .inst-sprak{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;text-align:left}
-.inst-flagga{font-size:22px;line-height:1}
+.inst-flagga{flex:none;display:inline-flex;border-radius:3px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.14)}
 .inst-sprak-namn{flex:1;font-size:15.5px;font-weight:600;color:var(--i-txt)}
 .inst-kort{background:var(--i-kort);border-radius:16px;overflow:hidden;box-shadow:var(--i-skugga)}
 .inst-kort+.inst-kort{margin-top:12px}
