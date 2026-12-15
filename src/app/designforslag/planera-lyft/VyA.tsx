@@ -140,8 +140,13 @@ function FardigaTurer({ turer }: { turer: FardigTur[] }) {
       <p className="planera-sekundar" style={{ fontSize: 13.5, color: 'var(--txt3)', margin: '0 2px 14px', lineHeight: 1.45 }}>
         Tryck på en tur, så visar Svalla stoppen längs vägen.
       </p>
-      <div style={{
-        display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory',
+      {/* Telefon: korten bläddras i sidled. Dator: tre i bredd, inget som klipps. */}
+      <style>{`@media (min-width: 900px) {
+        .fardiga-rad { display: grid !important; grid-template-columns: repeat(3, 1fr); margin: 0 !important; padding: 2px 0 14px !important; overflow: visible !important; }
+        .fardiga-rad > a { max-width: none !important; }
+      }`}</style>
+      <div className="fardiga-rad" style={{
+        display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingInline: 16,
         margin: '0 -16px', padding: '2px 16px 14px', scrollbarWidth: 'none',
       }}>
         {turer.map(t => (
