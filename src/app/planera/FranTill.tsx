@@ -69,6 +69,7 @@ export default function FranTill() {
         <button
           type="button"
           aria-label="Byt plats på start och mål"
+          className="planera-yta"
           onClick={() => { setFran(till); setTill(fran) }}
           disabled={!fran && !till}
           style={{
