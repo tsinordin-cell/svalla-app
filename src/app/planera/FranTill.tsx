@@ -18,8 +18,11 @@ const BLA = '#1e5c82'
 const KNAPP: React.CSSProperties = {
   marginTop: 8, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
   padding: '15px 18px', borderRadius: 16, textDecoration: 'none', border: 'none', cursor: 'pointer',
-  background: BLA, color: '#fff', fontSize: 15.5, fontWeight: 800, fontFamily: 'inherit',
+  color: '#fff', fontSize: 15.5, fontWeight: 800, fontFamily: 'inherit',
   boxShadow: '0 6px 16px rgba(30,92,130,0.28)', boxSizing: 'border-box',
+  // Bakgrunden sist och inte bredvid color: regeln D1 i globals.css gör annars knappen
+  // orange i ljust läge (den matchar "background:#1e5c82;color:#fff"). Tom valde blå här.
+  background: BLA,
 }
 
 export default function FranTill() {
