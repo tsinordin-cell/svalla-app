@@ -64,10 +64,10 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
 
   // Q4: Escape closes sheet
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') forsokStangRef.current() }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [])
 
   // Spara-raden hamnade under mobilens tangentbord: dialogen tog `92dvh` av
   // FÖNSTRETS höjd, men iOS Safari räknar inte om `dvh` tillförlitligt när
@@ -133,6 +133,40 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     return () => cancelAnimationFrame(id)
   }, [vy])
 
+  // 2026-12-15 (Toms "kör"): ändringar försvann tyst om man råkade trycka
+  // utanför arket. Med osparade ändringar frågar arket först.
+  const vardenNu = JSON.stringify([username, bio, nationality, expYears, vesselType, vesselModel, vesselName, homePort, sailingRegion, website, [...publicFields].sort()])
+  const [vardenFran] = useState(vardenNu)
+  const andrat = avatarFile !== null || vardenNu !== vardenFran
+  const [fragaSlang, setFragaSlang] = useState(false)
+  const forsokStang = () => { if (andrat && !saving) setFragaSlang(true); else onClose() }
+  const forsokStangRef = useRef(forsokStang)
+  forsokStangRef.current = forsokStang
+
+  // Dra ned i handtaget eller rubriken för att stänga, som i iPhones egna ark.
+  const [drag, setDrag] = useState<number | null>(null)
+  const dragStart = useRef<{ y: number; t: number } | null>(null)
+  const dragHandtag = {
+    // Pekhändelser täcker både finger och mus, så samma kod går att prova på dator.
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      dragStart.current = { y: e.clientY, t: Date.now() }
+      e.currentTarget.setPointerCapture?.(e.pointerId)
+      setDrag(0)
+    },
+    onPointerMove: (e: React.PointerEvent) => { if (dragStart.current) setDrag(Math.max(0, e.clientY - dragStart.current.y)) },
+    onPointerUp: (e: React.PointerEvent) => {
+      const start = dragStart.current
+      dragStart.current = null
+      setDrag(null)
+      if (!start) return
+      const dy = Math.max(0, e.clientY - start.y)
+      const fart = dy / Math.max(1, Date.now() - start.t)   // px per ms
+      if (dy > 110 || (dy > 40 && fart > 0.6)) forsokStang()
+    },
+    onPointerCancel: () => { dragStart.current = null; setDrag(null) },
+  }
+
   function togglePublic(key: string) {
     setPublicFields(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key])
   }
@@ -144,6 +178,11 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     // släppa igenom en hel e-postadress.
     const usernameErr = validateUsername(trimmed)
     if (usernameErr) { setError(usernameErr); return }
+    // Hemsida utan https:// blev en trasig länk på profilen (relativ adress).
+    // Saknas protokoll läggs https:// till; andra protokoll än http(s) stoppas.
+    let hemsida = website.trim()
+    if (hemsida && !/^[a-z][a-z0-9+.-]*:/i.test(hemsida)) hemsida = 'https://' + hemsida
+    if (hemsida && !/^https?:\/\/[^\s/]+\.[^\s]+$/i.test(hemsida)) { setError('Hemsidan ser inte ut som en webbadress, t.ex. https://minbat.se'); return }
     if (provlage) { toast('Provläge: inget sparades'); onClose(); return }
     setSaving(true); setError(null)
 
@@ -175,7 +214,7 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
       vessel_type: vesselType || null, vessel_model: vesselModel.trim() || null,
       vessel_name: vesselName.trim() || null, home_port: homePort.trim() || null,
       sailing_region: sailingRegion.trim() || null,
-      website: website.trim() || null,
+      website: hemsida || null,
       public_fields: publicFields,
     })
       .eq('id', user.id)
@@ -189,9 +228,9 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
 
   return (
     <>
-      <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,20,35,0.45)', zIndex: 800, backdropFilter: 'blur(2px)' }} />
-      <div role="dialog" aria-modal="true" aria-label="Redigera profil" style={{ position: 'fixed', bottom: vy?.botten ?? 0, left: 0, right: 0, zIndex: 900, background: 'var(--white)', borderRadius: '24px 24px 0 0', maxWidth: 520, margin: '0 auto', boxShadow: '0 -4px 40px rgba(0,45,60,0.18)', maxHeight: dialogMaxHeight, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        <div style={{ padding: '12px 20px 0', flexShrink: 0 }}>
+      <div onClick={forsokStang} style={{ position: 'fixed', inset: 0, background: 'rgba(0,20,35,0.45)', zIndex: 800, backdropFilter: 'blur(2px)' }} />
+      <div role="dialog" aria-modal="true" aria-label="Redigera profil" style={{ position: 'fixed', bottom: vy?.botten ?? 0, left: 0, right: 0, zIndex: 900, background: 'var(--white)', borderRadius: '24px 24px 0 0', maxWidth: 520, margin: '0 auto', boxShadow: '0 -4px 40px rgba(0,45,60,0.18)', maxHeight: dialogMaxHeight, display: 'flex', flexDirection: 'column', overflow: 'hidden', transform: drag ? `translateY(${drag}px)` : undefined, transition: drag === null ? 'transform .25s ease' : 'none' }}>
+        <div {...dragHandtag} style={{ padding: '12px 20px 0', flexShrink: 0, touchAction: 'none' }}>
           <div style={{ width: 36, height: 4, background: 'rgba(10,123,140,0.18)', borderRadius: 2, margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: 17, fontWeight: 600, color: 'var(--txt)', margin: '0 0 4px' }}>Redigera profil</h2>
         </div>
@@ -216,12 +255,13 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
 
           <div style={{ marginBottom: 12 }}>
             <label htmlFor="pf-username" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>ALIAS</label>
-            {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
-            <input id="pf-username" type="text" value={username} onChange={e => setUsername(e.target.value)} maxLength={32} autoFocus style={inputStyle} />
+            {/* Ingen autoFocus (2026-12-15): tangentbordet sköt upp direkt när arket öppnades. */}
+            <input id="pf-username" type="text" value={username} onChange={e => setUsername(e.target.value)} maxLength={32} style={inputStyle} />
           </div>
           <div style={{ marginBottom: 12 }}>
             <label htmlFor="pf-bio" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>KORT OM MIG</label>
-            <textarea id="pf-bio" value={bio} onChange={e => setBio(e.target.value)} maxLength={160} rows={3} placeholder="T.ex. Seglare sedan 1998…" style={{ ...inputStyle, resize: 'none' }} />
+            <textarea id="pf-bio" value={bio} onChange={e => setBio(e.target.value)} maxLength={160} rows={3} placeholder="T.ex. Seglare sedan 1998…" aria-describedby="pf-bio-antal" style={{ ...inputStyle, resize: 'none', display: 'block' }} />
+            <div id="pf-bio-antal" style={{ fontSize: 11, color: bio.length >= 150 ? 'var(--txt2)' : 'var(--txt3)', textAlign: 'right', marginTop: 4 }}>{bio.length}/160</div>
           </div>
           <div style={{ marginBottom: 12 }}>
             <label htmlFor="pf-nationality" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>LAND</label>
@@ -296,12 +336,25 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
             paddingBottom: vy?.tangentbord ? 12 : 'max(16px, env(safe-area-inset-bottom, 16px))',
             display: 'flex', gap: 10,
           }}>
-            <button onClick={onClose} className="press-feedback" style={{ flex: 1, padding: '14px', borderRadius: 16, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Avbryt</button>
+            <button onClick={forsokStang} className="press-feedback" style={{ flex: 1, padding: '14px', borderRadius: 16, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Avbryt</button>
             <button onClick={handleSave} disabled={saving} className="press-feedback" style={{ flex: 2, padding: '14px', borderRadius: 16, border: 'none', background: saving ? 'var(--txt3)' : 'var(--grad-sea)', fontSize: 14, fontWeight: 600, color: '#fff', cursor: saving ? 'not-allowed' : 'pointer', boxShadow: saving ? 'none' : '0 3px 12px rgba(30,92,130,0.35)' }}>
               {saving ? 'Sparar…' : 'Spara'}
             </button>
           </div>
         </div>
+        {fragaSlang && (
+          <div onClick={() => setFragaSlang(false)} style={{ position: 'absolute', inset: 0, background: 'rgba(0,20,35,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 2 }}>
+            <div role="alertdialog" aria-modal="true" aria-labelledby="pf-slang-rubrik" onClick={e => e.stopPropagation()} style={{ background: 'var(--white)', borderRadius: 20, padding: '20px 18px 16px', width: '100%', maxWidth: 320, boxShadow: '0 12px 40px rgba(0,30,50,0.25)' }}>
+              <div id="pf-slang-rubrik" style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', marginBottom: 6 }}>Släng ändringar?</div>
+              <div style={{ fontSize: 13, color: 'var(--txt2)', marginBottom: 16 }}>Det du har ändrat sparas inte.</div>
+              <div style={{ display: 'flex', gap: 10 }}>
+                {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
+                <button autoFocus onClick={() => setFragaSlang(false)} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Fortsätt</button>
+                <button onClick={onClose} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: 'none', background: 'rgba(220,38,38,0.09)', fontSize: 14, fontWeight: 700, color: 'var(--red)', cursor: 'pointer' }}>Släng</button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </>
   )
