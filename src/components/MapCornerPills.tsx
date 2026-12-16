@@ -87,7 +87,9 @@ function PillShell({
 }
 
 // ── Weather pill ─────────────────────────────────────────────────────────────
-export function WeatherPill({ lat, lng }: { lat: number; lng: number }) {
+/** visaPlats={false}: Utforska visar ortnamnet som rubrik i listan (Glas, 2026-12-16),
+ *  så pillret visar bara vädret och hämtar inget namn. */
+export function WeatherPill({ lat, lng, visaPlats = true }: { lat: number; lng: number; visaPlats?: boolean }) {
   const [data,  setData]  = useState<WeatherPoint | null>(null)
   // Vädret gick inte att hämta (t.ex. 429 från Open-Meteo). Då göms rutan i
   // stället för att visa "Laddar väder…" för alltid (2026-11-28).
@@ -111,6 +113,7 @@ export function WeatherPill({ lat, lng }: { lat: number; lng: number }) {
 
   useEffect(() => {
     placeAbortRef.current?.abort()
+    if (!visaPlats) { setPlace(null); return }
     const ctrl = new AbortController()
     placeAbortRef.current = ctrl
 
@@ -119,7 +122,7 @@ export function WeatherPill({ lat, lng }: { lat: number; lng: number }) {
       .catch(() => { /* aborted — ignore */ })
 
     return () => ctrl.abort()
-  }, [lat, lng])
+  }, [lat, lng, visaPlats])
 
   if (!data && fel) return null
   if (!data) {

@@ -25,13 +25,12 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { SEAMARK_TILE } from '@/lib/map-tiles'
 import { kartytaFor } from '@/lib/kartvy'
 import { tagPlatssvar } from './platsdata'
-import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema } from './maplibre'
+import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema, provkartaBegard, startaProvkarta } from './maplibre'
 import { bevakaKartfel, giltigtCentrum, kartanSitterKvar, webglFinns } from '@/lib/kartskydd'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import type { Map as MLMap, Marker as MLMarker, Popup as MLPopup } from 'maplibre-gl'
-import Icon from '@/components/Icon'
 import { WeatherPill } from '@/components/MapCornerPills'
-import { STANDARD_VADERPUNKT } from '@/lib/weatherGrid'
+import { STANDARD_VADERPUNKT, fetchPlaceName } from '@/lib/weatherGrid'
 import { samladVaderpunkt } from '@/lib/samladVaderpunkt'
 import { track } from '@/lib/analytics-events'
 import { platsKategori, platsKategorier, type PlatsKategori } from '@/lib/platskategori'
@@ -202,6 +201,66 @@ function escapeHtml(t: string): string {
   return t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
 }
 
+/** Nominatim skriver ibland ortnamn i versaler (VÄRMDÖ). Som rubrik: Värmdö. */
+function snyggtOrtnamn(n: string): string {
+  const t = n.trim()
+  if (t !== t.toUpperCase() || t === t.toLowerCase()) return t
+  return t.toLowerCase().split(/([\s-]+)/).map(d => d.charAt(0).toUpperCase() + d.slice(1)).join('')
+}
+
+/** Grupper på kartan visar vilka sorters platser de innehåller (Glas, 2026-12-16).
+ *  Toms regel 2026-12-10: nålar och grupper visar VAD platsen är, aldrig siffror. */
+function klusterHtml(kategorier: Category[], antal: number): string {
+  const d = antal < 8 ? 24 : antal < 25 ? 28 : 32
+  const ikon = Math.round(d * 0.56)
+  const mynt = kategorier.slice(0, 3).map((k, i) =>
+    `<span class="upx-mynt" style="width:${d}px;height:${d}px;background:${CATEGORY_META[k].color};margin-left:${i ? Math.round(-d * 0.38) : 0}px;z-index:${3 - i}"><svg viewBox="0 0 24 24" width="${ikon}" height="${ikon}" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${CATEGORY_ICONS[k]}</svg></span>`,
+  ).join('')
+  return `<span class="upx-kluster-kapsel">${mynt}</span>`
+}
+
+/**
+ * Lugnare kartfärger, bara på Utforska (Glas, 2026-12-16). Kartstilen
+ * public/kartstil/svalla.json delas med sajtens andra kartor och ändras inte;
+ * här byts färgerna efter att stilen laddats. Ljust tema bara: mörka stilen
+ * står som den är. Ortnamn med gemener och rak stil i stället för VERSALER
+ * i kursiv. Lager som saknas hoppas över.
+ */
+const LUGNA_FARGER: Array<[string, string, unknown]> = [
+  ['background', 'background-color', '#f6f3ed'],
+  ['park', 'fill-color', '#e3ecd8'],
+  ['water', 'fill-color', '#bcdde8'],
+  ['waterway', 'line-color', '#bcdde8'],
+  ['kustlinje', 'line-color', '#94bfd0'],
+  ['kustlinje', 'line-width', ['interpolate', ['linear'], ['zoom'], 7, 0.3, 12, 0.7, 16, 1.1]],
+  ['landcover_wood', 'fill-color', '#dbe8cf'],
+  ['landuse_residential', 'fill-color', 'rgba(238,233,224,0.7)'],
+  ['batleder', 'line-color', 'rgba(74,127,168,0.55)'],
+  ['reservat_kant', 'line-color', 'rgba(95,143,76,0.45)'],
+  ['water_name_point_label', 'text-color', '#4a7d93'],
+  ['water_name_line_label', 'text-color', '#4a7d93'],
+  ['waterway_line_label', 'text-color', '#4a7d93'],
+  ['label_other', 'text-color', '#3a4f5c'],
+  ['label_village', 'text-color', '#3a4f5c'],
+  ['label_town', 'text-color', '#3a4f5c'],
+]
+const HALO_LAGER = ['water_name_point_label', 'water_name_line_label', 'waterway_line_label', 'label_other', 'label_village', 'label_town', 'label_city', 'highway-name-path', 'highway-name-minor', 'highway-name-major']
+function lugnaKartfarger(map: MLMap): void {
+  if (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark') return
+  for (const [lager, egenskap, varde] of LUGNA_FARGER) {
+    try { if (map.getLayer(lager)) map.setPaintProperty(lager, egenskap, varde) } catch { /* lagret saknas */ }
+  }
+  for (const lager of HALO_LAGER) {
+    try { if (map.getLayer(lager)) map.setPaintProperty(lager, 'text-halo-color', 'rgba(246,243,237,0.95)') } catch { /* lagret saknas */ }
+  }
+  try {
+    if (map.getLayer('label_other')) {
+      map.setLayoutProperty('label_other', 'text-transform', 'none')
+      map.setLayoutProperty('label_other', 'text-font', ['Noto Sans Regular'])
+    }
+  } catch { /* lagret saknas */ }
+}
+
 // ── Komponent ────────────────────────────────────────────────────────────
 export default function UpptackExplorer() {
   const router = useRouter()
@@ -246,14 +305,18 @@ export default function UpptackExplorer() {
   }
   const isAllMode = activeCats.size === 0
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '')
-  // Mobil: förstoringsglaset i toppraden öppnar sökfältet här, som filtrerar
-  // kartan och listan på namn (i stället för att gå till sajtens stora sök).
-  const [sokOppen, setSokOppen] = useState(false)
-  const sokInputRef = useRef<HTMLInputElement>(null)
-  const oppnaSok = useCallback(() => {
-    setSokOppen(true)
-    requestAnimationFrame(() => sokInputRef.current?.focus())
-  }, [])
+  // Glas (2026-12-16, Toms val A): sökfältet står alltid framme i en glaskapsel
+  // överst på kartan och filtrerar kartan och listan på namn.
+  const [regionOppen, setRegionOppen] = useState(false)
+  const regionRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!regionOppen) return
+    const utanfor = (e: MouseEvent) => { if (regionRef.current && !regionRef.current.contains(e.target as Node)) setRegionOppen(false) }
+    const tangent = (e: KeyboardEvent) => { if (e.key === 'Escape') setRegionOppen(false) }
+    document.addEventListener('mousedown', utanfor)
+    document.addEventListener('keydown', tangent)
+    return () => { document.removeEventListener('mousedown', utanfor); document.removeEventListener('keydown', tangent) }
+  }, [regionOppen])
 
   // Region-filter state — sparas i URL som ?region=stockholm
   const [selectedRegion, setSelectedRegion] = useState<RegionKey | 'all'>(() => {
@@ -351,9 +414,11 @@ export default function UpptackExplorer() {
   function gardinLagen() {
     const lista = listScrollRef.current
     const split = lista?.parentElement
-    const hel = (split?.clientHeight ?? window.innerHeight) - 24
+    // Helskärm slutar under sök och kategorierna, som i CSS:en (Glas, 2026-12-16).
+    const topp = toppRef.current?.getBoundingClientRect().height ?? 112
+    const hel = (split?.clientHeight ?? window.innerHeight) - topp - 8
     const halv = (window.visualViewport?.height ?? window.innerHeight) * 0.5
-    return { min: 64, half: Math.min(halv, hel), full: hel }
+    return { min: 112, half: Math.min(halv, hel), full: hel }
   }
   function draStart(e: React.PointerEvent<HTMLElement>) {
     const lista = listScrollRef.current
@@ -412,7 +477,7 @@ export default function UpptackExplorer() {
   const mapRef = useRef<MLMap | null>(null)
   const [utanWebgl, setUtanWebgl] = useState(false)
   // Klustringen räknas med supercluster i Leaflet-skala (samma radier som förut).
-  const klusterRef = useRef<Supercluster<{ id: string }> | null>(null)
+  const klusterRef = useRef<Supercluster<{ id: string; kat: Category }, Record<string, number>> | null>(null)
   // Synliga platser efter filter, i den ordning de lades in i klustret.
   const synligaRef = useRef<Map<string, Poi>>(new Map())
   // Nålar och kluster som ligger på kartan just nu, nyckel = plats-id eller "k<klusterid>".
@@ -424,6 +489,8 @@ export default function UpptackExplorer() {
   // så inga nålar ritades förrän ett filter ändrades. kartaKlar kör om den.
   const [kartaKlar, setKartaKlar] = useState(false)
   const listScrollRef = useRef<HTMLDivElement>(null)
+  // Raderna skrollar i en egen ruta, så att gardinens handtag och rubrik står kvar överst (Glas).
+  const radRef = useRef<HTMLDivElement>(null)
   // Google Places-fotona svarar 403 så länge nyckeln nekas (kort 08208bd8).
   // Ett trasigt foto visar i stället kategorins platshållare.
   const [trasigaBilder, setTrasigaBilder] = useState<Set<string>>(() => new Set())
@@ -520,6 +587,35 @@ export default function UpptackExplorer() {
     return [...filteredPois].sort((a, b) => avst(a) - avst(b))
   }, [filteredPois, mapCenter])
 
+  // Rubriken i listan: "Runt Värmdö" (Glas, 2026-12-16). Ortnamnet för kartans
+  // mitt från Nominatim, samma källa som vädret använde. Svarar den inte, eller
+  // ger inget namn, tas den vanligaste ön bland de tolv närmaste platserna.
+  const [ortnamn, setOrtnamn] = useState<string | null>(null)
+  const ortPunkt = vaderLas ?? mapCenter
+  useEffect(() => {
+    if (utanWebgl) return
+    const ctrl = new AbortController()
+    const id = setTimeout(() => {
+      fetchPlaceName(ortPunkt.lat, ortPunkt.lng, ctrl.signal)
+        .then(n => { if (!ctrl.signal.aborted) setOrtnamn(n ? snyggtOrtnamn(n) : null) })
+        .catch(() => { if (!ctrl.signal.aborted) setOrtnamn(null) })
+    }, 700)
+    return () => { clearTimeout(id); ctrl.abort() }
+  }, [ortPunkt.lat, ortPunkt.lng, utanWebgl])
+  const narmasteO = useMemo(() => {
+    const antal = new Map<string, number>()
+    for (const p of listaPois.slice(0, 12)) if (p.island) antal.set(p.island, (antal.get(p.island) ?? 0) + 1)
+    let bast: string | null = null
+    for (const [o, n] of antal) if (!bast || n > (antal.get(bast) ?? 0)) bast = o
+    return bast
+  }, [listaPois])
+  const omrade = ortnamn ?? narmasteO
+  // Tre foton bredvid rubriken, från de närmaste platserna som har ett.
+  const bildstack = useMemo(
+    () => listaPois.filter(p => p.image_url && !trasigaBilder.has(p.id)).slice(0, 3),
+    [listaPois, trasigaBilder],
+  )
+
   // Antal POIs per kategori (för chip-labels) — räknas på pois som matchar
   // region + sök + bounds, oavsett vald kategori
   const categoryCounts = useMemo(() => {
@@ -594,13 +690,16 @@ export default function UpptackExplorer() {
       if (yta) setBounds(prev => prev ?? yta)
     }
     // Ingen WebGL: rita ingen karta. new Map kastar annars ett ohanterat fel.
-    if (!webglFinns()) {
+    // Undantag: testläget för förhandsvisningarnas skärmbilder (provkarta.ts).
+    const provkarta = provkartaBegard()
+    if (!webglFinns() && !provkarta) {
       setUtanWebgl(true)
       return
     }
     ;(async () => {
       let skapad: MLMap | null = null
       try {
+      if (provkarta) await startaProvkarta('glas')
       const maplibregl = await hamtaMaplibre()
       if (cancelled || !mapDivRef.current) return
 
@@ -643,6 +742,7 @@ export default function UpptackExplorer() {
       foljTema(map)
       // 'style.load' körs också efter temabyte (ny kartstil), då läggs lagren om.
       map.on('style.load', () => {
+        lugnaKartfarger(map)
         if (!kartanSitterKvar(map) || map.getSource('sjomarken')) return
         // Sjömärken från mellannivå: på översikten tog de fokus från nålarna.
         map.addSource('sjomarken', { type: 'raster', tiles: [SEAMARK_TILE], tileSize: 256, maxzoom: 18 })
@@ -728,11 +828,18 @@ export default function UpptackExplorer() {
         kvar.add(nyckel)
         if (markersRef.current.has(nyckel)) continue
         const n = props.point_count ?? 0
+        const rakning = d.properties as unknown as Record<string, number>
+        const kategorier = (Object.keys(rakning).filter(k => k.startsWith('k_')) as string[])
+          .sort((x, y) => (rakning[y] ?? 0) - (rakning[x] ?? 0))
+          .map(k => k.slice(2) as Category)
+          .filter(k => k in CATEGORY_META)
         const el = document.createElement('button')
         el.type = 'button'
         el.className = 'svalla-cluster'
-        el.setAttribute('aria-label', `${n} platser, zooma in`)
-        el.innerHTML = `<span style="background:#1e5c82;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:'Inter',sans-serif;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)">${n}</span>`
+        const namn = kategorier.slice(0, 3).map(k => CATEGORY_META[k].label.toLowerCase())
+        const lista = namn.length > 1 ? `${namn.slice(0, -1).join(', ')} och ${namn[namn.length - 1]}` : (namn[0] ?? 'platser')
+        el.setAttribute('aria-label', `Grupp med ${lista}, ${n} platser. Zooma in`)
+        el.innerHTML = klusterHtml(kategorier.length ? kategorier : ['annat'], n)
         const klusterId = props.cluster_id
         el.addEventListener('click', (e) => {
           e.stopPropagation()
@@ -788,7 +895,7 @@ export default function UpptackExplorer() {
           if (kortINederkant) { e?.stopPropagation(); oppnaKortRef.current(p.id) }
           setHoveredId(p.id)
           const kort = document.getElementById(`upptack-card-${p.id}`)
-          const lista = listScrollRef.current
+          const lista = radRef.current
           if (kort && lista) {
             // Skrolla bara listan, inte sidan runt om.
             const top = kort.getBoundingClientRect().top - lista.getBoundingClientRect().top + lista.scrollTop
@@ -898,16 +1005,20 @@ export default function UpptackExplorer() {
       if (sokTraffar && !sokTraffar.has(p)) return false
       return true
     })
-    const index = new Supercluster<{ id: string }>({
+    const index = new Supercluster<{ id: string; kat: Category }, Record<string, number>>({
       // Leaflet-klustrets radier var 55/35/25/18 px beroende på zoom, räknat på
       // 256 px rutor. extent 256 gör att radien räknas i samma pixlar.
       radius: 42,
       extent: 256,
       maxZoom: 12,
+      // Varje grupp räknar sina kategorier (platta nycklar, så att kopiorna
+      // supercluster gör inte delar objekt). Gruppen ritas med de vanligaste.
+      map: (pr) => ({ [`k_${pr.kat}`]: 1 }),
+      reduce: (acc, pr) => { for (const k in pr) acc[k] = (acc[k] ?? 0) + (pr[k] ?? 0) },
     })
     index.load(visiblePois.filter(p => giltigtCentrum(p.longitude, p.latitude)).map(p => ({
       type: 'Feature' as const,
-      properties: { id: p.id },
+      properties: { id: p.id, kat: categorize(p) },
       geometry: { type: 'Point' as const, coordinates: [p.longitude, p.latitude] },
     })))
     klusterRef.current = index
@@ -1114,103 +1225,121 @@ export default function UpptackExplorer() {
     return () => ro.disconnect()
   }, [])
 
-  // 2026-11-27 (Tom): regionraden ska glida in under kategoriknappen, utan
-  // glapp och utan toning. Raden sträcker sig därför in bakom knappen, och
-  // knappens bredd mäts så att "Alla" orullad står där den alltid stått.
-  const filterRowRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const rad = filterRowRef.current
-    const knapp = rad?.querySelector<HTMLElement>('.upx-fdd')
-    if (!rad || !knapp || typeof ResizeObserver === 'undefined') return
-    const satt = () => rad.style.setProperty('--upx-fdd-w', `${knapp.getBoundingClientRect().width}px`)
-    satt()
-    const ro = new ResizeObserver(satt)
-    ro.observe(knapp)
-    return () => ro.disconnect()
-  }, [])
-
   // ── Render ──────────────────────────────────────────────────────────────
   return (
     <div className="upx-shell" ref={shellRef}>
-      <div ref={toppRef} style={{ flexShrink: 0 }}>
-      {/* 2026-11-25 (Tom): ingen topprad här, så att kartan får mer höjd. Sök ligger
-          som en rund knapp på kartan (upx-sokknapp). Meddelanden och notiser nås via
-          Profil i bottenmenyn, som får en prick när något är oläst (Nav.tsx). Från
-          1024 px har sidomenyn sök, meddelanden och notiser som förut. */}
-      {/* Header med region-toggle + filter-dropdown + sök */}
+      <div ref={toppRef} className="upx-topp">
+      {/* Glas (2026-12-16, Toms val A av tre förslag): sök, kategorier och region
+          flyter i frostat glas ovanpå kartan, som kartan går kant i kant under.
+          Samma funktioner som förut: sök filtrerar kartan och listan, kategorierna
+          väljs flera åt gången med antal i filtret, regionerna utan platser göms. */}
       <header className="upx-header">
-        {/* En rad (2026-11-23, mer karta): kategorifiltret först, regionerna
-            scrollar bredvid. Filtret ligger utanför den scrollande raden så att
-            dess meny inte klipps. */}
-        <div className="upx-filterrow" ref={filterRowRef}>
-        <FilterDropdown
-          chips={FILTER_CHIPS}
-          counts={categoryCounts}
-          activeIds={activeCats}
-          onToggle={toggleCat}
-          onClear={clearCats}
-        />
-        {/* Region-toggle pills */}
-        <div className="upx-regions-bar">
-          <button
-            type="button"
-            className={`upx-region-pill ${selectedRegion === 'all' ? 'active' : ''}`}
-            onClick={() => {
-              setSelectedRegion('all')
-              track('filter_changed', { surface: 'upptack', filter: 'region', value: 'all' })
-            }}
-          >
-            Alla
-          </button>
-          {(Object.entries(REGION_CONFIG) as Array<[RegionKey, typeof REGION_CONFIG['stockholm']]>).map(([key, config]) => {
-            const count = pois.filter(p => upptackRegion(p) === key).length
-            // En flik utan platser leder till en tom karta. Visa den inte
-            // förrän regionen har innehåll (kort 08208bd8).
-            if (count === 0 && selectedRegion !== key) return null
-            return (
-              <button
-                key={key}
-                type="button"
-                className={`upx-region-pill ${selectedRegion === key ? 'active' : ''}`}
-                onClick={() => {
-                  setSelectedRegion(key)
-                  track('filter_changed', { surface: 'upptack', filter: 'region', value: key })
-                }}
-                title={`${config.label} (${count} platser)`}
-              >
-                {config.label}
-              </button>
-            )
-          })}
-        </div>
-        </div>
-
-        {/* Mobil: sökfältet döljs tills förstoringsglaset i toppraden öppnar
-            det. Det visas också om en sökning redan är aktiv, t.ex. från en
-            länk med ?q=, så att den går att se och rensa. Tomt och utan fokus
-            stängs det igen. */}
-        <div className={`upx-search ${query || sokOppen ? 'has-query' : ''}`}>
+        <div className="upx-search">
+          <svg className="upx-sok-ikon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input
-            ref={sokInputRef}
             type="search"
             enterKeyHint="search"
-            placeholder="Sök plats, ö eller hamn…"
+            placeholder="Sök plats, ö eller hamn"
             aria-label="Sök plats, ö eller hamn på kartan"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            onBlur={() => { if (!query) setSokOppen(false) }}
           />
-          {(query || sokOppen) && (
+          {query && (
             <button
               type="button"
               className="upx-clear"
               onMouseDown={e => e.preventDefault()}
-              onClick={() => { setQuery(''); setSokOppen(false) }}
-              aria-label="Rensa och stäng sök"
+              onClick={() => setQuery('')}
+              aria-label="Rensa sökningen"
             >×</button>
           )}
+          <FilterDropdown
+            chips={FILTER_CHIPS}
+            counts={categoryCounts}
+            activeIds={activeCats}
+            onToggle={toggleCat}
+            onClear={clearCats}
+            ikonHtml={(k) => `<span style="background:${CATEGORY_META[k].color}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${CATEGORY_ICONS[k]}</svg></span>`}
+          />
         </div>
-        {/* Mobil: vägen till sajtens söksida finns kvar, med sökordet med sig. */}
+
+        <div className="upx-chipsrad" ref={regionRef}>
+          <div className="upx-chips">
+            <button
+              type="button"
+              className={`upx-chip upx-chip-region ${selectedRegion !== 'all' ? 'vald' : ''}`}
+              aria-haspopup="listbox"
+              aria-expanded={regionOppen}
+              onClick={() => setRegionOppen(o => !o)}
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              {selectedRegion === 'all' ? 'Alla regioner' : REGION_CONFIG[selectedRegion].label}
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: regionOppen ? 'rotate(180deg)' : undefined, transition: 'transform 160ms ease' }}><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <span className="upx-chip-skilje" aria-hidden="true" />
+            {FILTER_CHIPS.filter((c): c is { id: Category; label: string } => c.id !== 'all').map(c => {
+              const vald = activeCats.has(c.id)
+              const farg = CATEGORY_META[c.id].color
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`upx-chip ${vald ? 'vald' : ''}`}
+                  style={vald ? { background: farg, borderColor: farg } : undefined}
+                  aria-pressed={vald}
+                  onClick={() => toggleCat(c.id)}
+                >
+                  <span
+                    className="upx-chip-ikon"
+                    style={{ background: vald ? 'rgba(255,255,255,0.22)' : farg }}
+                    dangerouslySetInnerHTML={{ __html: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${CATEGORY_ICONS[c.id]}</svg>` }}
+                  />
+                  {c.label}
+                </button>
+              )
+            })}
+          </div>
+          {regionOppen && (
+            <div className="upx-regionmeny" role="listbox" aria-label="Region">
+              <button
+                type="button"
+                role="option"
+                aria-selected={selectedRegion === 'all'}
+                className={selectedRegion === 'all' ? 'vald' : ''}
+                onClick={() => {
+                  setSelectedRegion('all')
+                  setRegionOppen(false)
+                  track('filter_changed', { surface: 'upptack', filter: 'region', value: 'all' })
+                }}
+              >Alla regioner</button>
+              {(Object.entries(REGION_CONFIG) as Array<[RegionKey, typeof REGION_CONFIG['stockholm']]>).map(([key, config]) => {
+                const count = pois.filter(p => upptackRegion(p) === key).length
+                // En region utan platser leder till en tom karta. Visa den inte
+                // förrän regionen har innehåll (kort 08208bd8).
+                if (count === 0 && selectedRegion !== key) return null
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="option"
+                    aria-selected={selectedRegion === key}
+                    className={selectedRegion === key ? 'vald' : ''}
+                    onClick={() => {
+                      setSelectedRegion(key)
+                      setRegionOppen(false)
+                      track('filter_changed', { surface: 'upptack', filter: 'region', value: key })
+                    }}
+                  >
+                    <span>{config.label}</span>
+                    <span className="upx-regionmeny-antal">{count}</span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Vägen till sajtens söksida, med sökordet med sig. */}
         {query.trim() && (
           <Link href={`/sok?q=${encodeURIComponent(query.trim())}`} className="upx-sok-hela">
             Sök efter ”{query.trim()}” på hela Svalla →
@@ -1251,16 +1380,47 @@ export default function UpptackExplorer() {
             <span className="upx-sheet-grip" aria-hidden />
           </button>
 
-          <div className="upx-list-meta" {...gardinDra}>
-            <span className="upx-list-count">
-              {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : utanWebgl ? `${filteredPois.length} platser` : `${filteredPois.length} platser i denna vy`}
+          {/* Gardinens rubrik (Glas): var på kartan du är och hur många platser som
+              syns. Ett tryck öppnar gardinen på mobil, som handtaget. */}
+          <div
+            className="upx-list-meta"
+            {...gardinDra}
+            onClick={(e) => {
+              if (ignoreraKlickRef.current) return
+              if ((e.target as HTMLElement).closest('.upx-list-toggle')) return
+              if (window.matchMedia('(max-width: 900px)').matches) cycleSheet()
+            }}
+          >
+            {bildstack.length > 0 && !loading && !error && (
+              <span className="upx-bildstack" aria-hidden="true">
+                {bildstack.map(p => (
+                  <Image
+                    key={p.id}
+                    src={p.image_url as string}
+                    alt=""
+                    width={40}
+                    height={40}
+                    sizes="40px"
+                    onError={() => setTrasigaBilder(prev => new Set(prev).add(p.id))}
+                    unoptimized={(p.image_url as string).startsWith('/api/places/photo/')}
+                  />
+                ))}
+              </span>
+            )}
+            <span className="upx-list-titel">
+              <h2 className="upx-list-rubrik">
+                {query.trim() ? `”${query.trim()}”` : utanWebgl || !omrade ? 'Utforska' : `Runt ${omrade}`}
+              </h2>
+              <span className="upx-list-count">
+                {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : utanWebgl ? `${filteredPois.length} platser` : `${filteredPois.length} platser i denna vy`}
+              </span>
             </span>
             <button
               type="button"
               className="upx-list-toggle"
               onClick={toggleList}
-              aria-label="Göm sidobar"
-              title="Göm sidobar"
+              aria-label="Göm listan"
+              title="Göm listan"
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m15 18-6-6 6-6"/>
@@ -1268,6 +1428,7 @@ export default function UpptackExplorer() {
             </button>
           </div>
 
+          <div className="upx-rader" ref={radRef}>
           {loading && (
             <div className="upx-skeletons">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -1349,6 +1510,7 @@ export default function UpptackExplorer() {
               </button>
             )
           })}
+          </div>
         </aside>
 
         {/* Karta */}
@@ -1426,18 +1588,6 @@ export default function UpptackExplorer() {
             </button>
           )}
 
-          {/* Sök på kartan (mobil): rund knapp överst till höger, ovanför + och −.
-              Öppnar sökfältet i rubriken, som filtrerar kartan och listan på namn.
-              Över 900 px står sökfältet alltid framme och knappen döljs. */}
-          <button
-            type="button"
-            className="upx-sokknapp"
-            onClick={oppnaSok}
-            aria-label="Sök plats, ö eller hamn på kartan"
-          >
-            <Icon name="search" size={20} stroke={2} />
-          </button>
-
           {/* "Visa min plats" — bottom-left på kartan */}
           <button
             type="button"
@@ -1464,301 +1614,287 @@ export default function UpptackExplorer() {
 
           {/* Vädervisare — top-left på kartan */}
           <div className="upx-weather-wrap">
-            <WeatherPill lat={(vaderLas ?? mapCenter).lat} lng={(vaderLas ?? mapCenter).lng} />
+            <WeatherPill lat={(vaderLas ?? mapCenter).lat} lng={(vaderLas ?? mapCenter).lng} visaPlats={false} />
           </div>
         </div>
       </div>
 
       {/* Inline styles — Svalla design tokens */}
       <style dangerouslySetInnerHTML={{ __html: `
+        /* ── Glas (2026-12-16, Toms val A) ─────────────────────────────────
+           Kartan går kant i kant. Sök, kategorier, listan och kartknapparna
+           flyter ovanpå i frostat glas. Mörkt läge: mörkt glas, se slutet. */
         .upx-shell {
+          position: relative;
           display: flex;
           flex-direction: column;
           height: 100dvh;
+          overflow: hidden;
           background: var(--bg);
           padding-bottom: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px));
+          --upx-glas: rgba(255, 255, 255, 0.78);
+          --upx-glas-kant: rgba(255, 255, 255, 0.75);
+          --upx-glas-skugga: 0 1px 2px rgba(16, 42, 67, 0.06), 0 10px 28px rgba(16, 42, 67, 0.14);
+          --upx-text: #10212c;
+          --upx-text2: #5f717c;
+          --upx-linje: rgba(16, 42, 67, 0.08);
+        }
+        .upx-glas, .upx-search, .upx-chip, .upx-list, .upx-locate, .upx-list-reopen, .upx-regionmeny,
+        .upx-map .maplibregl-ctrl-group {
+          background: var(--upx-glas);
+          -webkit-backdrop-filter: blur(22px) saturate(180%);
+          backdrop-filter: blur(22px) saturate(180%);
+          border: 1px solid var(--upx-glas-kant);
+          box-shadow: var(--upx-glas-skugga);
+        }
+        .upx-topp {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          /* Över kartans rutor (400) och listan (500), under zoomknapparna (1000)
+             och "Tipsa oss" (800). Kategorimenyn hör till det här lagret. */
+          z-index: 640;
+          pointer-events: none;
         }
         .upx-header {
           display: flex;
-          flex-direction: column;
-          gap: 10px;
-          padding: 14px 18px 12px;
-          background: var(--white);
-          border-bottom: 1px solid rgba(10, 123, 140, 0.08);
-          /* z-index utan position gäller inte. .upx-fdd har z-index 2 så att
-             knappen ligger över regionraden (Safari, 2026-11-27). Det skapar
-             ett eget lager: panelens z-index 1000 gäller bara där inne, och
-             hela menyn målas som lager 2. Kartans rutor ligger på 400 och
-             listan på mobil på 500, så menyn hamnar under dem fast den är
-             öppen. Rubriken är lagret menyn hör till. 640 är över de lagren,
-             under zoomknapparna (1000) och "Tipsa oss" (800). */
-          position: relative;
-          z-index: 640;
-        }
-        /* 2026-11-25: ingen topprad ovanför längre (Tom). Sök finns på kartan,
-           meddelanden och notiser via Profil i bottenmenyn. */
-        .upx-filterrow {
-          display: flex;
           align-items: center;
-          gap: 8px;
-          min-width: 0;
+          gap: 12px;
+          padding: 16px 76px 0 16px;
+          pointer-events: none;
         }
-        .upx-filterrow .upx-regions-bar {
-          flex: 1;
-          min-width: 0;
-          /* Raden sträcker sig in bakom kategoriknappen (Tom 2026-11-27), så
-             att namnen försvinner under knappen utan glapp och utan toning.
-             --upx-fdd-w är knappens uppmätta bredd. Orullad står "Alla" som
-             förut, 8 px från knappen. Utan mätning blir det som en vanlig
-             klippning vid knappens kant. */
-          margin: 0 -18px 0 calc(-1 * var(--upx-fdd-w, 0px) - 8px);
-          /* Uttrycklig lagerordning: raden 1, knappen 2. Safari på iPhone lägger
-             annars den rullande raden ovanpå knappen (Tom 2026-11-27, bild),
-             eftersom raden kommer efter knappen i koden. */
-          position: relative;
-          z-index: 1;
-          padding-left: calc(var(--upx-fdd-w, 0px) + 8px);
-          scroll-padding-left: calc(var(--upx-fdd-w, 0px) + 8px);
-        }
-        /* Täcker det som rullar in bakom knappen. Samma färg som rubrikytan,
-           så knappen ser ut som i dag även när den är tonad (hover, filter).
-           Rak, inte rundad: annars tittar raden fram i knappens hörn. */
-        .upx-filterrow .upx-fdd {
-          background: var(--white, #fff);
-          z-index: 2;
-        }
-        /* Region-toggle pills — horisontell scroll-bar bredvid kategori-filtret */
-        .upx-regions-bar {
-          display: flex;
-          gap: 8px;
-          overflow-x: auto;
-          overflow-y: hidden;
-          scroll-behavior: smooth;
-          -webkit-overflow-scrolling: touch;
-          padding: 0 -18px;
-          margin: 0 -18px;
-          padding-left: 18px;
-          padding-right: 18px;
-          flex-shrink: 0;
-        }
-        .upx-regions-bar::-webkit-scrollbar {
-          display: none;
-        }
-        .upx-region-pill {
-          flex-shrink: 0;
-          padding: 7px 14px;
-          border: 1px solid rgba(10, 123, 140, 0.16);
-          border-radius: 12px;
-          background: var(--white, #fff);
-          color: var(--txt);
-          font-family: 'Inter', sans-serif;
-          font-size: 13px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
-          white-space: nowrap;
-        }
-        .upx-region-pill:hover {
-          background: rgba(10, 123, 140, 0.04);
-          border-color: rgba(10, 123, 140, 0.28);
-        }
-        .upx-region-pill.active {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-          border-color: var(--sea, #1e5c82);
-        }
-        /* (Tidigare .upx-filters / .upx-chip ersatt av FilterDropdown) */
+        .upx-header > * { pointer-events: auto; }
         .upx-search {
           position: relative;
+          flex: 0 0 372px;
+          height: 50px;
+          border-radius: 25px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 0 6px 0 16px;
+          box-shadow: 0 1px 2px rgba(16, 42, 67, 0.06), 0 12px 32px rgba(16, 42, 67, 0.16);
         }
+        .upx-sok-ikon { color: #5b6f7b; flex-shrink: 0; }
         .upx-search input {
-          width: 100%;
-          background: rgba(10, 123, 140, 0.05);
-          border: 1px solid rgba(10, 123, 140, 0.1);
-          border-radius: 12px;
-          padding: 11px 38px 11px 14px;
-          font-size: 14px;
+          flex: 1;
+          min-width: 0;
+          height: 100%;
+          background: transparent;
+          border: 0;
+          padding: 0;
+          font-size: 16px;
           font-family: 'Inter', sans-serif;
-          color: var(--txt);
+          color: var(--upx-text);
           outline: none;
-          transition: 0.15s;
+          -webkit-appearance: none;
+          appearance: none;
         }
-        .upx-search input { -webkit-appearance: none; appearance: none; }
+        .upx-search input::placeholder { color: #6b7d88; opacity: 1; }
         .upx-search input::-webkit-search-cancel-button { display: none; }
-        .upx-search input:focus {
-          background: var(--white);
-          border-color: var(--sea, #1e5c82);
-          box-shadow: 0 0 0 3px rgba(30, 92, 130, 0.1);
-        }
+        .upx-search:focus-within { box-shadow: 0 0 0 3px rgba(30, 92, 130, 0.18), 0 12px 32px rgba(16, 42, 67, 0.16); }
         .upx-clear {
-          position: absolute;
-          right: 8px;
-          top: 50%;
-          transform: translateY(-50%);
-          background: rgba(0, 0, 0, 0.06);
+          flex-shrink: 0;
+          background: rgba(16, 42, 67, 0.08);
           border: none;
           width: 24px;
           height: 24px;
           border-radius: 50%;
           font-size: 18px;
           line-height: 1;
-          color: var(--txt3);
+          color: #4b5d68;
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
         }
-        .upx-clear:hover { background: rgba(0, 0, 0, 0.12); color: var(--txt); }
-        .upx-sok-hela { display: none; }
-
-        .upx-mob-tabs {
-          display: none;
-          padding: 8px 18px;
-          background: var(--white);
-          border-bottom: 1px solid rgba(10, 123, 140, 0.06);
+        .upx-clear:hover { background: rgba(16, 42, 67, 0.14); }
+        .upx-chipsrad { position: relative; flex: 1; min-width: 0; }
+        .upx-chips {
+          display: flex;
+          align-items: center;
           gap: 8px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          /* Skuggorna får plats inom raden. */
+          padding: 8px 4px 12px;
+          margin: -8px -4px -12px;
         }
-        .upx-mob-tab {
-          flex: 1;
-          background: rgba(10, 123, 140, 0.06);
-          border: none;
-          padding: 10px 14px;
-          border-radius: 10px;
-          font-family: 'Inter', sans-serif;
-          font-size: 14px;
-          font-weight: 600;
-          color: var(--txt2);
-          cursor: pointer;
+        .upx-chips::-webkit-scrollbar { display: none; }
+        .upx-chip {
+          flex: 0 0 auto;
+          height: 36px;
           display: inline-flex;
           align-items: center;
-          justify-content: center;
-          gap: 6px;
+          gap: 7px;
+          padding: 0 13px 0 6px;
+          border-radius: 18px;
+          font: 600 13.5px/1 'Inter', sans-serif;
+          letter-spacing: -0.1px;
+          color: var(--upx-text);
+          cursor: pointer;
+          white-space: nowrap;
+          box-shadow: 0 1px 2px rgba(16, 42, 67, 0.06), 0 6px 16px rgba(16, 42, 67, 0.12);
+          -webkit-tap-highlight-color: transparent;
+          transition: background 120ms ease, color 120ms ease;
         }
-        .upx-mob-tab.active {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-        }
-        .upx-count {
-          background: rgba(255, 255, 255, 0.25);
-          color: inherit;
-          padding: 1px 7px;
-          border-radius: 10px;
-          font-size: 11px;
-          font-weight: 700;
-        }
-
-        .upx-split {
-          display: grid;
-          grid-template-columns: minmax(260px, 300px) 1fr;
-          flex: 1;
-          min-height: 0;
-          transition: grid-template-columns 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .upx-split.list-collapsed {
-          grid-template-columns: 0 1fr;
-        }
-        .upx-split.list-collapsed .upx-list {
-          opacity: 0;
-          pointer-events: none;
-          padding-left: 0;
-          padding-right: 0;
-        }
-        .upx-list {
-          background: var(--bg);
-          overflow-y: auto;
-          padding: 16px 14px 24px;
+        .upx-chip.vald { color: #fff; }
+        .upx-chip-ikon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .upx-chip-region { padding: 0 11px 0 12px; gap: 6px; color: #1e3a4c; }
+        .upx-chip-region.vald { background: var(--sea, #1e5c82); border-color: var(--sea, #1e5c82); color: #fff; }
+        .upx-chip-skilje { flex: 0 0 auto; width: 1px; height: 20px; background: rgba(16, 42, 67, 0.16); }
+        .upx-regionmeny {
+          position: absolute;
+          left: 0;
+          top: calc(100% + 10px);
+          width: 240px;
+          padding: 6px;
+          border-radius: 18px;
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          border-right: 1px solid rgba(10, 123, 140, 0.08);
+          background: rgba(255, 255, 255, 0.9);
+          box-shadow: 0 16px 40px rgba(16, 42, 67, 0.22);
+          z-index: 2;
+          animation: upxFddIn 140ms ease-out;
         }
-        .upx-list-meta {
-          padding: 0 4px 4px;
-          font-size: 11px;
-          color: var(--txt3);
-          font-weight: 600;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
+        .upx-regionmeny button {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 10px;
+          text-align: left;
+          padding: 11px 12px;
+          border: 0;
+          background: none;
+          border-radius: 12px;
+          font: 500 15px 'Inter', sans-serif;
+          color: var(--upx-text);
+          cursor: pointer;
         }
+        .upx-regionmeny button:hover { background: rgba(16, 42, 67, 0.05); }
+        .upx-regionmeny button.vald { background: rgba(30, 92, 130, 0.1); color: var(--sea, #1e5c82); font-weight: 650; }
+        .upx-regionmeny-antal { color: #7a8a93; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+        .upx-sok-hela { display: none; }
+
+        .upx-mob-tabs { display: none; }
+        .upx-count { display: none; }
+
+        .upx-split {
+          position: relative;
+          flex: 1;
+          min-height: 0;
+        }
+        .upx-map-wrap { position: absolute; inset: 0; }
+        .upx-list {
+          position: absolute;
+          z-index: 500;
+          left: 16px;
+          top: calc(var(--upx-header-h, 66px) + 12px);
+          bottom: 16px;
+          width: 372px;
+          border-radius: 22px;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .upx-rader {
+          flex: 1;
+          min-height: 0;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
+          padding-bottom: 12px;
+        }
+        .upx-split.list-collapsed .upx-list {
+          opacity: 0;
+          transform: translateX(-24px);
+          pointer-events: none;
+        }
+        .upx-list-meta {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 18px 14px 12px 18px;
+        }
+        .upx-list-titel { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .upx-list-rubrik {
+          margin: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          font: 750 22px/1.15 'Inter', sans-serif;
+          letter-spacing: -0.5px;
+          color: #0d1d27;
+        }
+        .upx-list-count { margin-top: 4px; font: 500 13.5px/1.2 'Inter', sans-serif; color: var(--upx-text2); }
+        .upx-bildstack { display: flex; flex: 0 0 auto; }
+        .upx-bildstack img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px #fff, 0 3px 8px rgba(16, 42, 67, 0.18); background: #dfeaef; }
+        .upx-bildstack img + img { margin-left: -14px; }
         .upx-list-toggle {
-          background: rgba(10, 123, 140, 0.06);
-          border: 1px solid rgba(10, 123, 140, 0.1);
-          color: var(--txt2);
-          width: 28px;
-          height: 28px;
-          border-radius: 8px;
+          flex-shrink: 0;
+          background: rgba(16, 42, 67, 0.06);
+          border: 0;
+          color: #1e3a4c;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
           transition: 0.15s;
-          flex-shrink: 0;
         }
-        .upx-list-toggle:hover {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-          border-color: var(--sea, #1e5c82);
-        }
+        .upx-list-toggle:hover { background: var(--sea, #1e5c82); color: #fff; }
 
         .upx-list-reopen {
           position: absolute;
-          top: 18px;
-          left: 0;
+          top: calc(var(--upx-header-h, 66px) + 12px);
+          left: 16px;
           z-index: 500;
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background: var(--white);
           color: var(--sea, #1e5c82);
-          border: 1px solid rgba(10, 123, 140, 0.18);
-          border-left: none;
-          padding: 9px 14px 9px 10px;
-          border-radius: 0 22px 22px 0;
+          padding: 10px 16px 10px 12px;
+          border-radius: 22px;
           font-family: 'Inter', sans-serif;
-          font-size: 13px;
-          font-weight: 700;
+          font-size: 14px;
+          font-weight: 650;
           cursor: pointer;
-          box-shadow: 0 6px 20px rgba(10, 30, 50, 0.18);
           transition: 0.18s ease;
         }
-        .upx-list-reopen:hover {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-          padding-left: 14px;
-        }
-        .upx-list-reopen-label {
-          letter-spacing: 0.01em;
-        }
+        .upx-list-reopen:hover { background: var(--sea, #1e5c82); color: #fff; }
+        .upx-list-reopen-label { letter-spacing: 0.01em; }
 
         .upx-card {
+          position: relative;
           display: flex;
-          gap: 12px;
-          background: var(--white);
-          border: 1px solid rgba(10, 123, 140, 0.08);
-          border-radius: 14px;
-          padding: 10px;
+          align-items: center;
+          gap: 13px;
+          width: 100%;
+          flex-shrink: 0;
+          background: transparent;
+          border: 0;
+          border-radius: 0;
+          padding: 10px 18px;
           text-align: left;
           cursor: pointer;
-          transition: 0.18s ease;
           font-family: 'Inter', sans-serif;
-          color: var(--txt);
-          align-items: stretch;
+          color: var(--upx-text);
+          transition: background 0.15s ease;
         }
-        .upx-card:hover, .upx-card.hovered {
-          border-color: var(--sea, #1e5c82);
-          transform: translateY(-1px);
-          box-shadow: 0 6px 20px rgba(10, 30, 50, 0.08);
-        }
+        .upx-card + .upx-card::before { content: ''; position: absolute; top: 0; left: 87px; right: 0; height: 1px; background: var(--upx-linje); }
+        .upx-card:hover, .upx-card.hovered { background: rgba(30, 92, 130, 0.07); }
+        .upx-card:focus-visible { outline: 2px solid var(--sea, #1e5c82); outline-offset: -2px; }
         .upx-card-img {
           position: relative;
-          width: 80px;
-          height: 68px;
+          width: 56px;
+          height: 56px;
           flex-shrink: 0;
-          border-radius: 10px;
+          border-radius: 12px;
           overflow: hidden;
           background: rgba(10, 123, 140, 0.08);
         }
@@ -1768,7 +1904,6 @@ export default function UpptackExplorer() {
           display: flex;
           align-items: center;
           justify-content: center;
-          opacity: 0.85;
         }
         .upx-card-body {
           flex: 1;
@@ -1778,32 +1913,37 @@ export default function UpptackExplorer() {
           gap: 3px;
         }
         .upx-card-title {
-          font-size: 14px;
-          font-weight: 700;
-          color: var(--txt);
+          font-size: 15.5px;
+          font-weight: 650;
+          letter-spacing: -0.2px;
+          color: #0d1d27;
           line-height: 1.25;
+          overflow: hidden;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
         }
         .upx-card-meta {
-          font-size: 11px;
-          color: var(--txt3);
+          font-size: 13px;
+          font-weight: 500;
+          color: #66777f;
           display: flex;
           flex-wrap: wrap;
           gap: 3px 4px;
           align-items: center;
           min-width: 0;
         }
-        .upx-card-cat { font-weight: 700; }
-        .upx-card-island { color: var(--txt3); }
+        .upx-card-cat { font-weight: 600; }
+        .upx-card-island { color: #66777f; }
         /* Etiketten radbryts under kategorin när raden är full i stället för att gå ut över kortets kant (granskningen 2026-11-23). */
         .upx-card-medlem { margin-left: 2px; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--acc-d, #9e5318); background: rgba(201,110,42,0.14); border-radius: 999px; padding: 1px 7px; white-space: nowrap; max-width: 100%; }
         .upx-card-desc {
-          font-size: 12px;
-          color: var(--txt2);
-          line-height: 1.45;
-          margin-top: 4px;
+          font-size: 12.5px;
+          color: #6b7d88;
+          line-height: 1.4;
           overflow: hidden;
           display: -webkit-box;
-          -webkit-line-clamp: 2;
+          -webkit-line-clamp: 1;
           -webkit-box-orient: vertical;
         }
 
@@ -1811,10 +1951,11 @@ export default function UpptackExplorer() {
           display: flex;
           flex-direction: column;
           gap: 10px;
+          padding: 0 18px;
         }
         .upx-skeleton {
-          height: 100px;
-          border-radius: 14px;
+          height: 64px;
+          border-radius: 12px;
           background: linear-gradient(90deg, rgba(10,123,140,.06), rgba(10,123,140,.12), rgba(10,123,140,.06));
           background-size: 200% 100%;
           animation: upxShimmer 1.4s ease infinite;
@@ -1824,9 +1965,9 @@ export default function UpptackExplorer() {
           100% { background-position: -200% 0; }
         }
         .upx-empty {
-          padding: 30px 10px;
+          padding: 24px 18px;
           text-align: center;
-          color: var(--txt3);
+          color: var(--upx-text2);
           font-size: 13.5px;
         }
         .upx-empty-cta {
@@ -1834,8 +1975,8 @@ export default function UpptackExplorer() {
           margin-top: 10px;
           background: var(--sea, #1e5c82);
           color: #fff;
-          padding: 9px 18px;
-          border-radius: 10px;
+          padding: 10px 18px;
+          border-radius: 999px;
           font-weight: 600;
           font-size: 14px;
           text-decoration: none;
@@ -1844,10 +1985,7 @@ export default function UpptackExplorer() {
           font-family: inherit;
         }
 
-        .upx-map-wrap {
-          position: relative;
-          background: rgba(10, 123, 140, 0.04);
-        }
+        .upx-map-wrap { background: rgba(10, 123, 140, 0.04); }
         .upx-map {
           width: 100%;
           height: 100%;
@@ -1881,132 +2019,124 @@ export default function UpptackExplorer() {
         [data-theme=dark] .svalla-kort .maplibregl-popup-close-button { background: rgba(22,35,44,0.92); color: #eef4f7; }
         [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-bottom .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: #16232c; }
         [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-top .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-top-left .maplibregl-popup-tip, [data-theme=dark] .svalla-kort.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: #16232c; }
+        /* Grupper: en glaskapsel med upp till tre ikoner för de vanligaste sorterna. */
+        .svalla-cluster { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .upx-kluster-kapsel {
+          display: flex;
+          align-items: center;
+          padding: 4px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.92);
+          -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+          box-shadow: 0 1px 2px rgba(16, 42, 67, 0.12), 0 6px 16px rgba(16, 42, 67, 0.22);
+          transition: transform 140ms ease;
+        }
+        .svalla-cluster:hover .upx-kluster-kapsel { transform: scale(1.06); }
+        .svalla-cluster:focus-visible { outline: none; }
+        .svalla-cluster:focus-visible .upx-kluster-kapsel { box-shadow: 0 0 0 3px var(--sea, #1e5c82), 0 6px 16px rgba(16, 42, 67, 0.22); }
+        .upx-mynt { position: relative; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: 0 0 0 2px #fff; flex-shrink: 0; }
+
+        /* Kartans + och − i en glaskolumn överst till höger. */
+        .upx-map .maplibregl-ctrl-top-right { top: 6px; right: 6px; }
+        .upx-map .maplibregl-ctrl-group { border-radius: 14px; overflow: hidden; }
+        .upx-map .maplibregl-ctrl-group:not(:empty) { box-shadow: var(--upx-glas-skugga); }
+        .upx-map .maplibregl-ctrl-group button { width: 44px; height: 44px; background-color: transparent; }
+        .upx-map .maplibregl-ctrl-group button + button { border-top: 1px solid rgba(16, 42, 67, 0.1); }
+        .upx-map .maplibregl-ctrl-group button:hover { background-color: rgba(16, 42, 67, 0.05); }
+
+        /* OSM-attribution. Liten rad i nederkanten, som på en vanlig karta.
+           På dator sitter den till vänster om "Tipsa oss". */
         .upx-attr {
           position: absolute;
           z-index: 500;
           right: 168px;
           bottom: 6px;
-          left: auto;
-          top: auto;
-          padding: 0 2px;
-          border-radius: 2px;
-          background: rgba(255, 253, 248, 0.45);
-          color: rgba(30, 48, 58, 0.7);
-          border: none;
-          box-shadow: none;
+          padding: 0 3px;
+          border-radius: 3px;
+          background: rgba(255, 253, 248, 0.5);
+          color: rgba(30, 48, 58, 0.62);
           font-family: 'Inter', sans-serif;
           font-size: 10px;
           font-weight: 500;
-          line-height: 1.2;
-          letter-spacing: 0;
+          line-height: 1.3;
           text-decoration: none;
           white-space: nowrap;
         }
         .upx-attr:hover { color: rgba(30, 48, 58, 0.88); }
-        [data-theme="dark"] .upx-attr {
-          background: rgba(8, 16, 24, 0.4);
-          color: rgba(236, 244, 250, 0.82);
-          box-shadow: none;
-        }
-        [data-theme="dark"] .upx-attr:hover { color: rgba(255, 255, 255, 0.92); }
 
-        /* Sökknappen på kartan (2026-11-25). Bara på mobil, se mediefrågan nedan. */
         .upx-sokknapp { display: none; }
 
-        /* Locate-knapp — bottom-left på kartan */
+        /* Visa min plats: under + och −. */
         .upx-locate {
           position: absolute;
-          bottom: 18px;
-          left: 18px;
+          top: 115px;
+          right: 16px;
           z-index: 500;
-          width: 40px;
-          height: 40px;
-          border-radius: 50%;
-          background: var(--white);
-          color: var(--txt2);
-          border: 1px solid rgba(10, 123, 140, 0.15);
-          box-shadow: 0 4px 14px rgba(10, 30, 50, 0.15);
+          width: 44px;
+          height: 44px;
+          border-radius: 14px;
+          color: #1e3a4c;
           cursor: pointer;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          transition: 0.15s ease;
+          transition: background 0.15s ease, color 0.15s ease;
+          -webkit-tap-highlight-color: transparent;
         }
-        .upx-locate:hover:not(:disabled) {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-          transform: translateY(-1px);
-        }
-        .upx-locate.active {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-        }
-        .upx-locate.denied {
-          background: #cc3d3d;
-          color: #fff;
-          cursor: not-allowed;
-        }
+        .upx-locate:hover:not(:disabled) { background: rgba(255, 255, 255, 0.95); }
+        .upx-locate.active { background: var(--sea, #1e5c82); border-color: var(--sea, #1e5c82); color: #fff; }
+        .upx-locate.denied { background: #cc3d3d; border-color: #cc3d3d; color: #fff; cursor: not-allowed; }
         .upx-locate.loading { color: var(--sea, #1e5c82); cursor: wait; }
         @keyframes upxSpin {
           from { transform: rotate(0deg); }
           to   { transform: rotate(360deg); }
         }
 
-        /* Vädervisare — bottom-right.
-           Måste hålla sig ovanför den globala "Tipsa oss"-knappen
-           (FeedbackWidget, fixed, z-index 800). Med bottom:18px låg pillret
-           helt under knappen. Se --fb-top i globals.css. */
+        /* Vädret: nere till vänster, bredvid listan. "Tipsa oss" står till höger. */
         .upx-weather-wrap {
           position: absolute;
-          bottom: calc(var(--fb-top) + 10px);
-          right: 18px;
+          left: 404px;
+          bottom: 16px;
           z-index: 500;
           pointer-events: auto;
+          transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .upx-split.list-collapsed .upx-weather-wrap { left: 16px; }
+        .upx-weather-wrap > * {
+          background: var(--upx-glas) !important;
+          -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+          backdrop-filter: blur(22px) saturate(180%) !important;
+          border: 1px solid var(--upx-glas-kant) !important;
+          box-shadow: var(--upx-glas-skugga) !important;
+          padding-left: 12px !important;
+          padding-right: 12px !important;
         }
 
-        /* Mobile: stack karta (50vh) ovanpå lista — båda alltid synliga.
-           Ingen tab-toggle, ingen display:none. Leaflet får real height
-           från start så tiles + pinnar renderas direkt. */
-        /* Drag-handle på bottom-sheet (visas bara på mobile) */
-        .upx-sheet-handle {
-          display: none;
-        }
+        .upx-sheet-handle { display: none; }
+
         @media (max-width: 900px) {
-          .upx-mob-tabs { display: none !important; }
-          .upx-search:not(.has-query) { display: none; }
-          /* Rund sökknapp, 44 px tryckyta, i samma vita stil som + och −.
-             Leaflets +/− flyttas ner under den så att kartknapparna står i en kolumn. */
-          .upx-sokknapp {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            z-index: 600;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--white, #fff);
-            color: var(--sea, #1e5c82);
-            border: 1px solid rgba(10, 123, 140, 0.15);
-            box-shadow: 0 4px 14px rgba(10, 30, 50, 0.15);
-            cursor: pointer;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
+          .upx-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            padding: calc(env(safe-area-inset-top, 0px) + 10px) 0 0;
           }
-          .upx-sokknapp:active { background: var(--sea, #1e5c82); color: #fff; }
-          .upx-map .maplibregl-ctrl-top-right { top: 54px; }
-          /* Ovanför listans minsta läge, GPS-knappen och cookieremsan.
-             Vädret och "Tipsa oss" tar höger sida. */
-          /* Mobil (2026-11-28): källraden längst upp till vänster i alla lägen.
-             Nere till vänster krockade den med vädret till höger. */
-          .upx-attr { top: 4px; bottom: auto; left: 8px; right: auto; }
-          .upx-empty-cta-dator { display: none; }
+          .upx-search { flex: 0 0 auto; margin: 0 12px; }
+          .upx-chipsrad { flex: 0 0 auto; }
+          .upx-chips { padding: 10px 12px 12px; margin: 0 0 -6px; }
+          .upx-regionmeny { left: 12px; top: calc(100% + 2px); }
           .upx-sok-hela {
             display: block;
-            margin-top: 6px;
-            padding: 4px 2px;
+            align-self: flex-start;
+            max-width: calc(100% - 24px);
+            margin: 6px 12px 0;
+            padding: 7px 12px;
+            border-radius: 16px;
+            background: var(--upx-glas);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            backdrop-filter: blur(22px) saturate(180%);
+            box-shadow: var(--upx-glas-skugga);
             font-size: 13px;
             font-weight: 600;
             color: var(--sea, #1e5c82);
@@ -2015,137 +2145,125 @@ export default function UpptackExplorer() {
             overflow: hidden;
             text-overflow: ellipsis;
           }
-          .upx-header { padding-top: 10px; padding-bottom: 10px; }
-          .upx-split {
-            /* Mobile: kartan tar full höjd; listan blir ett bottom-sheet ovanpå */
-            display: block;
-            position: relative;
-            height: calc(100vh - var(--upx-header-h, 190px) - var(--nav-h, 64px));
-            /* dvh = den synliga höjden. 100vh räknar på iPhone med Safaris adressfält,
-               så listan blev högre än skärmen och handtaget hamnade utanför. */
-            height: calc(100dvh - var(--upx-header-h, 190px) - var(--nav-h, 64px));
-          }
+          .upx-empty-cta-dator { display: none; }
 
-          /* Karta = full höjd bakom sheet */
-          .upx-map-wrap {
-            display: block !important;
-            position: absolute !important;
-            inset: 0;
-            height: auto !important;
-            min-height: 0;
-          }
+          /* Kartans knappar i en kolumn till höger, under sök och kategorier. */
+          .upx-map .maplibregl-ctrl-top-right { top: calc(var(--upx-header-h, 112px) - 4px); right: 2px; }
+          .upx-map .maplibregl-ctrl-group button { width: 40px; height: 40px; }
+          .upx-locate { top: calc(var(--upx-header-h, 112px) + 97px); right: 12px; width: 40px; height: 40px; border-radius: 13px; }
 
-          /* Bottom-sheet: position fixed (men inom .upx-split-kontext) */
+          /* Gardinen: glas längst ned. Tre lägen: rubriken, halv skärm, hela vägen upp till sök. */
           .upx-list,
           .upx-split.list-collapsed .upx-list {
             opacity: 1 !important;
             pointer-events: auto !important;
-            display: flex !important;
-            position: absolute;
+            transform: none !important;
             left: 0;
             right: 0;
+            top: auto;
             bottom: 0;
-            border-right: none;
-            border-top: none;
-            border-radius: 22px 22px 0 0;
-            background: var(--white, #fff);
-            box-shadow: 0 -8px 28px rgba(0, 30, 45, 0.14);
-            padding: 0 14px 24px;
-            min-height: 0;
-            max-height: none;
+            width: auto;
+            border-radius: 24px 24px 0 0;
+            border-width: 1px 0 0;
+            box-shadow: 0 -8px 30px rgba(16, 42, 67, 0.12);
             transition: height 280ms cubic-bezier(0.32, 0.72, 0, 1);
-            z-index: 500;
-            overflow: hidden;
           }
-
-          /* Snap-points: cyclas via handle-knappen */
-          .upx-split.sheet-min  .upx-list { height: 64px; padding-bottom: 8px; }
+          .upx-split.sheet-min  .upx-list { height: 112px; }
           .upx-split.sheet-half .upx-list { height: 50vh; height: 50dvh; }
-          /* Halv- och helskärm går att skrolla med fingret; handtaget står kvar överst. */
-          .upx-split.sheet-half .upx-list,
-          .upx-split.sheet-full .upx-list { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+          /* Helskärm räknas från listans egen ruta: överkanten hamnar under sök och kategorier. */
+          .upx-split.sheet-full .upx-list { height: calc(100% - var(--upx-header-h, 112px) - 8px); }
           /* Halvöppen lista: kartan slutar strax under listans överkant, så att
-             kartans mitt är mitten av det du ser. Annars zoomar + och − mot en
-             punkt under listan, och vädret visar platsen som listan döljer. */
+             kartans mitt är mitten av det du ser. */
           .upx-map { transition: height 280ms cubic-bezier(0.32, 0.72, 0, 1); }
           .upx-split.sheet-half .upx-map { height: calc(100% - 50vh + 24px); height: calc(100% - 50dvh + 24px); }
-          /* Helskärm räknas från listans egen ruta, inte skärmen: överkanten kan
-             då aldrig hamna ovanför filterraden, hur webbläsaren än räknar höjd. */
-          .upx-split.sheet-full .upx-list { height: calc(100% - 24px); }
 
-          /* När minimerat: göm scrollande innehåll så bara handle + count syns */
-          .upx-split.sheet-min:not(.upx-drar) .upx-list > *:not(.upx-sheet-handle):not(.upx-list-meta) {
-            display: none !important;
-          }
-          .upx-split.sheet-min .upx-list-meta { padding-top: 0; }
+          /* Rubriken står kvar när gardinen är nere; raderna göms. */
+          .upx-split.sheet-min:not(.upx-drar) .upx-rader { display: none !important; }
           /* Gardinen dras med fingret i handtaget och rubriken (2026-12-14). */
           .upx-split .upx-sheet-handle, .upx-split .upx-list-meta { touch-action: none; user-select: none; -webkit-user-select: none; }
-          /* Under draget syns listans innehåll, och vädret och positionsknappen göms så att de inte hamnar på gardinen. */
-          .upx-split.upx-drar .upx-weather-wrap, .upx-split.upx-drar .upx-locate { opacity: 0; pointer-events: none; }
-          .upx-split.sheet-min .upx-sheet-handle { height: 20px; margin: 4px 0 0; }
+          .upx-list-meta { padding: 2px 72px 12px 18px; cursor: pointer; }
+          .upx-list-toggle { display: none; }
+          .upx-list-reopen { display: none; }
+          /* Under draget göms vädret, positionsknappen och källraden så att de inte hamnar på gardinen. */
+          .upx-split.upx-drar .upx-weather-wrap, .upx-split.upx-drar .upx-locate, .upx-split.upx-drar .upx-attr { opacity: 0; pointer-events: none; }
 
-          /* Drag-handle */
           .upx-sheet-handle {
             display: flex !important;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
             width: 100%;
-            height: 26px;
+            height: 22px;
             background: transparent;
             border: none;
             padding: 0;
-            margin: 4px 0 2px;
             cursor: pointer;
             touch-action: manipulation;
-            /* Handtaget står kvar överst även om listan skrollats, t.ex. när ett
-               tryck på en kartnål skrollar fram kortet. Annars kommer man inte
-               tillbaka till kartan. */
-            position: sticky;
-            top: 0;
-            z-index: 2;
-            flex-shrink: 0;
-            background: var(--white, #fff);
           }
           .upx-sheet-grip {
             display: block;
-            width: 44px;
+            width: 38px;
             height: 5px;
             border-radius: 999px;
-            background: rgba(10, 123, 140, 0.28);
+            background: rgba(16, 42, 67, 0.2);
             transition: background 120ms ease, width 120ms ease;
           }
           .upx-sheet-handle:hover .upx-sheet-grip,
-          .upx-sheet-handle:active .upx-sheet-grip {
-            background: rgba(10, 123, 140, 0.5);
-            width: 52px;
-          }
+          .upx-sheet-handle:active .upx-sheet-grip { background: rgba(16, 42, 67, 0.36); width: 46px; }
+          /* Raderna får luft under sig, så att den sista inte hamnar under "Tipsa oss". */
+          .upx-rader { padding-bottom: 64px; }
+          .upx-split.sheet-min .upx-bildstack { display: flex; }
+          .upx-split:not(.sheet-min) .upx-bildstack { display: none; }
 
-          .upx-list-toggle { display: none; }
-          .upx-list-reopen { display: none; }
-          /* Kompaktare cards i smal vy */
-          .upx-card { padding: 8px; gap: 10px; }
-          .upx-card-img { width: 72px; height: 60px; }
-          .upx-card-title { font-size: 13.5px; }
-          .upx-card-desc { -webkit-line-clamp: 1; }
-          /* Mindre kart-knappar på mobil — flytta upp ovanför sheet (sheet-min) */
-          .upx-locate { width: 36px; height: 36px; bottom: 76px; left: 12px; }
-          /* 76px lyfter pillret ovanför bottom-sheet i sheet-min-läget (64px), men
-             på mobil ligger "Tipsa oss"-knappen högre än så (--nav-h är 64px
-             här mot 0 på desktop). max() tar det som råkar vara högst. */
-          .upx-weather-wrap { bottom: max(76px, calc(var(--fb-top) + 10px)); right: 12px; }
-          .upx-split.sheet-half .upx-locate,
-          .upx-split.sheet-half .upx-weather-wrap { bottom: calc(50vh + 12px); bottom: calc(50dvh + 12px); }
+          /* Väder och källrad nere till vänster ovanför gardinen. "Tipsa oss" står till höger. */
+          .upx-weather-wrap { left: 12px; right: auto; bottom: 134px; }
+          .upx-split.list-collapsed .upx-weather-wrap { left: 12px; }
+          .upx-attr { left: 12px; right: auto; bottom: 116px; top: auto; font-size: 9px; }
+          .upx-split.sheet-half .upx-weather-wrap { bottom: calc(50vh + 22px); bottom: calc(50dvh + 22px); }
+          .upx-split.sheet-half .upx-attr { bottom: calc(50vh + 4px); bottom: calc(50dvh + 4px); }
+          .upx-split.sheet-half .upx-locate { top: auto; bottom: calc(50vh + 12px); bottom: calc(50dvh + 12px); }
+          /* Helskärm: kartan syns inte, så dess knappar göms. */
           .upx-split.sheet-full .upx-locate,
           .upx-split.sheet-full .upx-weather-wrap,
-          .upx-split.sheet-full .upx-sokknapp,
-          /* Kartans + och − hamnade ovanpå listans första kort i helskärm
-             (Toms iPhone 2026-11-25). Kartan syns inte då, så knapparna gör inget. */
+          .upx-split.sheet-full .upx-attr,
           .upx-split.sheet-full .maplibregl-ctrl-group { display: none; }
           /* Platskortet i nederkanten (2026-12-14): listan och pillren göms medan kortet visas. */
           .upx-split.har-kort .upx-list,
           .upx-split.har-kort .upx-weather-wrap,
+          .upx-split.har-kort .upx-attr,
           .upx-split.har-kort .upx-locate { display: none !important; }
         }
+
+        /* Mörkt läge: mörkt glas. Kartan har sin egen mörka stil (svalla-mork.json). */
+        [data-theme="dark"] .upx-shell {
+          --upx-glas: rgba(22, 35, 44, 0.76);
+          --upx-glas-kant: rgba(255, 255, 255, 0.08);
+          --upx-glas-skugga: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.4);
+          --upx-text: #e6eef3;
+          --upx-text2: #9db4bf;
+          --upx-linje: rgba(255, 255, 255, 0.08);
+        }
+        [data-theme="dark"] .upx-sok-ikon, [data-theme="dark"] .upx-search input::placeholder { color: #93a7b2; }
+        [data-theme="dark"] .upx-clear { background: rgba(255, 255, 255, 0.12); color: #e6eef3; }
+        [data-theme="dark"] .upx-chip-region, [data-theme="dark"] .upx-locate, [data-theme="dark"] .upx-list-toggle { color: #e6eef3; }
+        [data-theme="dark"] .upx-chip-skilje { background: rgba(255, 255, 255, 0.18); }
+        [data-theme="dark"] .upx-regionmeny { background: rgba(22, 35, 44, 0.94); }
+        [data-theme="dark"] .upx-regionmeny button.vald { background: rgba(47, 127, 176, 0.22); color: #9fd0ee; }
+        [data-theme="dark"] .upx-regionmeny-antal { color: #93a7b2; }
+        [data-theme="dark"] .upx-list-rubrik, [data-theme="dark"] .upx-card-title { color: #eef4f7; }
+        [data-theme="dark"] .upx-card-meta, [data-theme="dark"] .upx-card-island, [data-theme="dark"] .upx-card-desc { color: #9db4bf; }
+        [data-theme="dark"] .upx-card:hover, [data-theme="dark"] .upx-card.hovered { background: rgba(255, 255, 255, 0.06); }
+        [data-theme="dark"] .upx-bildstack img { box-shadow: 0 0 0 2.5px #16232c, 0 3px 8px rgba(0, 0, 0, 0.3); }
+        [data-theme="dark"] .upx-list-toggle { background: rgba(255, 255, 255, 0.1); }
+        [data-theme="dark"] .upx-sheet-grip { background: rgba(255, 255, 255, 0.28); }
+        [data-theme="dark"] .upx-list-reopen { color: #9fd0ee; }
+        [data-theme="dark"] .upx-sok-hela { color: #9fd0ee; }
+        [data-theme="dark"] .upx-kluster-kapsel { background: rgba(22, 35, 44, 0.92); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.45); }
+        [data-theme="dark"] .upx-mynt { box-shadow: 0 0 0 2px #16232c; }
+        [data-theme="dark"] .upx-map .maplibregl-ctrl-group button + button { border-top-color: rgba(255, 255, 255, 0.1); }
+        [data-theme="dark"] .upx-map .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
+        [data-theme="dark"] .upx-attr { background: rgba(8, 16, 24, 0.4); color: rgba(236, 244, 250, 0.82); }
+        [data-theme="dark"] .upx-attr:hover { color: rgba(255, 255, 255, 0.92); }
         body.upx-kort-oppet .fb-flytande { display: none !important; }
         .svalla-vald { pointer-events: none; z-index: 20; }
         .svalla-vald-ring { position: absolute; left: 50%; bottom: -10px; width: 34px; height: 14px; margin-left: -17px; border-radius: 50%; background: rgba(30,92,130,0.35); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); animation: svalla-vald-puls 1.6s ease-out infinite; }
@@ -2154,9 +2272,9 @@ export default function UpptackExplorer() {
         .upx-kortyta { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 600; }
         .upx-kortrad { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .upx-kortrad::-webkit-scrollbar { display: none; }
-        .upx-pk { flex: 0 0 calc(100% - 40px); scroll-snap-align: center; display: flex; gap: 12px; padding: 12px; min-height: 128px; box-sizing: border-box; background: var(--white, #fff); border-radius: 18px; box-shadow: 0 10px 30px rgba(10,40,60,0.20), 0 2px 6px rgba(10,40,60,0.10); transition: transform 200ms ease, opacity 200ms ease; opacity: 0.92; transform: scale(0.97); }
+        .upx-pk { flex: 0 0 calc(100% - 40px); scroll-snap-align: center; display: flex; gap: 12px; padding: 12px; min-height: 128px; box-sizing: border-box; background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); border-radius: 22px; box-shadow: 0 1px 2px rgba(16,42,67,0.08), 0 12px 32px rgba(16,42,67,0.2); transition: transform 200ms ease, opacity 200ms ease; opacity: 0.92; transform: scale(0.97); }
         .upx-pk.aktiv { opacity: 1; transform: none; }
-        .upx-pk-bild { position: relative; flex: 0 0 104px; height: 104px; border-radius: 12px; overflow: hidden; background: #dfeaef; }
+        .upx-pk-bild { position: relative; flex: 0 0 104px; height: 104px; border-radius: 14px; overflow: hidden; background: #dfeaef; }
         .upx-pk-ikon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
         .upx-pk-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
         .upx-pk-kat { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b7884; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 26px; }
@@ -2166,7 +2284,7 @@ export default function UpptackExplorer() {
         .upx-pk-knapp:focus { outline: none; }
         .upx-pk-knapp:focus-visible { outline: 2px solid #1e5c82; outline-offset: 2px; }
         .upx-pk-stang { position: absolute; top: 12px; right: 28px; width: 28px; height: 28px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; background: rgba(22,45,58,0.08); color: #162d3a; cursor: pointer; }
-        [data-theme=dark] .upx-pk { background: #16232c; }
+        [data-theme=dark] .upx-pk { background: rgba(22,35,44,0.94); }
         [data-theme=dark] .upx-pk-namn { color: #eef4f7; }
         [data-theme=dark] .upx-pk-kat { color: #9db4bf; }
         [data-theme=dark] .upx-pk-knapp { background: #2f7fb0; }
@@ -2188,9 +2306,11 @@ export default function UpptackExplorer() {
  * och klick anropar onClear (rensar alla val).
  */
 function FilterDropdown<T extends string>({
-  chips, counts, activeIds, onToggle, onClear,
+  chips, counts, activeIds, onToggle, onClear, ikonHtml,
 }: {
   chips: ReadonlyArray<{ id: 'all' | T; label: string }>
+  /** Kategorins ikon i sin färg, som på kartan (Glas, 2026-12-16). */
+  ikonHtml?: (id: T) => string
   counts: Record<'all' | T, number>
   activeIds: Set<T>
   onToggle: (id: T) => void
@@ -2241,38 +2361,30 @@ function FilterDropdown<T extends string>({
 
   return (
     <div className="upx-fdd" ref={wrapRef}>
+      {/* Glas (2026-12-16): en rund filterknapp i sökkapseln. Antalet valda
+          kategorier står i en bricka; listan med antal per kategori öppnas här. */}
       <button
         type="button"
         className={`upx-fdd-btn ${!isAll ? 'has-filter' : ''}`}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={isAll ? `Kategorier: alla, ${buttonCount} platser` : `Kategorier: ${buttonLabel}, ${buttonCount} platser`}
+        title="Kategorier"
         onClick={() => setOpen(o => !o)}
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-          stroke="currentColor" strokeWidth={2.2}
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none"
+          stroke="currentColor" strokeWidth={2.1}
           strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <line x1="3" y1="6" x2="21" y2="6"/>
           <line x1="6" y1="12" x2="18" y2="12"/>
           <line x1="9" y1="18" x2="15" y2="18"/>
         </svg>
-        <span className="upx-fdd-label">{buttonLabel}</span>
-        <span className="upx-fdd-count">{buttonCount}</span>
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
-          stroke="currentColor" strokeWidth={2.4}
-          strokeLinecap="round" strokeLinejoin="round"
-          style={{
-            transition: 'transform 160ms ease',
-            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-            marginLeft: 2,
-          }}
-          aria-hidden
-        >
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
+        {!isAll && <span className="upx-fdd-bricka">{activeIds.size}</span>}
       </button>
 
       {open && (
-        <div className="upx-fdd-panel" role="listbox" aria-multiselectable="true">
+        <div className="upx-fdd-panel" role="listbox" aria-multiselectable="true" aria-label="Kategorier">
+          <div className="upx-fdd-rubrik">Kategorier</div>
           {chips.map(c => {
             const count = counts[c.id] ?? 0
             const isAllRow = c.id === 'all'
@@ -2301,6 +2413,7 @@ function FilterDropdown<T extends string>({
                     </svg>
                   )}
                 </span>
+                {ikonHtml && !isAllRow && <span className="upx-fdd-ikon" aria-hidden dangerouslySetInnerHTML={{ __html: ikonHtml(c.id as T) }} />}
                 <span className="upx-fdd-item-label">{c.label}</span>
                 <span className="upx-fdd-item-count">{count}</span>
               </button>
@@ -2319,150 +2432,85 @@ function FilterDropdown<T extends string>({
       )}
 
       <style>{`
-        .upx-fdd {
-          position: relative;
-          flex-shrink: 0;
-        }
+        .upx-fdd { position: relative; flex-shrink: 0; }
         .upx-fdd-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 8px 12px 8px 12px;
-          border-radius: 12px;
-          background: var(--white, #fff);
-          border: 1px solid rgba(10, 123, 140, 0.16);
-          color: var(--txt);
-          font-family: 'Inter', sans-serif;
-          font-size: 13.5px;
-          font-weight: 700;
-          cursor: pointer;
-          box-shadow: 0 1px 4px rgba(0, 30, 45, 0.06);
-          transition: background 120ms ease, border-color 120ms ease;
+          position: relative;
+          width: 38px; height: 38px; border-radius: 50%; border: 0;
+          background: rgba(16, 42, 67, 0.06); color: #1e3a4c;
+          display: flex; align-items: center; justify-content: center;
+          cursor: pointer; -webkit-tap-highlight-color: transparent;
+          transition: background 120ms ease, color 120ms ease;
         }
-        .upx-fdd-btn:hover {
-          background: rgba(10, 123, 140, 0.04);
-          border-color: rgba(10, 123, 140, 0.28);
-        }
-        .upx-fdd-btn.has-filter {
-          /* Aktivt filter applicerat — ge knappen en distinkt accent */
-          background: rgba(10, 123, 140, 0.06);
-          border-color: rgba(10, 123, 140, 0.34);
-        }
-        .upx-fdd-label { color: var(--txt); }
-        .upx-fdd-count {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-          padding: 2px 9px;
-          border-radius: 999px;
-          font-size: 11.5px;
-          font-weight: 800;
-          letter-spacing: 0;
-          min-width: 22px;
-          text-align: center;
+        .upx-fdd-btn:hover { background: rgba(16, 42, 67, 0.11); }
+        .upx-fdd-btn.has-filter { background: var(--sea, #1e5c82); color: #fff; }
+        .upx-fdd-bricka {
+          position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px;
+          border-radius: 9px; background: #c2410c; color: #fff; font: 700 10.5px/17px 'Inter', sans-serif;
+          text-align: center; box-shadow: 0 0 0 2px #fff;
         }
         .upx-fdd-panel {
           position: absolute;
-          top: calc(100% + 6px);
-          left: 0;
-          min-width: 220px;
-          background: var(--white, #fff);
-          border-radius: 14px;
-          border: 1px solid rgba(10, 123, 140, 0.10);
-          box-shadow: 0 12px 32px rgba(0, 30, 45, 0.16);
-          padding: 6px;
+          top: calc(100% + 12px);
+          right: -6px;
+          width: 280px;
+          max-height: min(70dvh, 560px);
+          overflow-y: auto;
+          background: rgba(255, 255, 255, 0.9);
+          -webkit-backdrop-filter: blur(26px) saturate(180%);
+          backdrop-filter: blur(26px) saturate(180%);
+          border-radius: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.8);
+          box-shadow: 0 16px 40px rgba(16, 42, 67, 0.22);
+          padding: 8px;
           z-index: 1000;
           display: flex;
           flex-direction: column;
-          gap: 2px;
+          gap: 1px;
           animation: upxFddIn 140ms ease-out;
         }
+        .upx-fdd-rubrik { padding: 6px 10px 8px; font: 750 17px 'Inter', sans-serif; letter-spacing: -0.3px; color: #0d1d27; }
         @keyframes upxFddIn {
           from { opacity: 0; transform: translateY(-4px); }
           to { opacity: 1; transform: translateY(0); }
         }
         .upx-fdd-item {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 9px 12px;
-          border-radius: 10px;
-          background: transparent;
-          border: none;
-          color: var(--txt);
-          font-family: 'Inter', sans-serif;
-          font-size: 13.5px;
-          font-weight: 600;
-          text-align: left;
-          cursor: pointer;
-          transition: background 100ms ease;
+          display: flex; align-items: center; gap: 11px;
+          padding: 10px 10px; border-radius: 12px; background: transparent; border: none;
+          color: #10212c; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 500;
+          text-align: left; cursor: pointer; transition: background 100ms ease;
         }
-        .upx-fdd-item:hover {
-          background: rgba(10, 123, 140, 0.06);
-        }
-        .upx-fdd-item.selected {
-          background: rgba(10, 123, 140, 0.08);
-          color: var(--sea, #1e5c82);
-        }
+        .upx-fdd-item:hover { background: rgba(16, 42, 67, 0.05); }
+        .upx-fdd-item.selected { background: rgba(30, 92, 130, 0.09); color: var(--sea, #1e5c82); font-weight: 650; }
         .upx-fdd-item-label { flex: 1; }
-        .upx-fdd-item-count {
-          background: rgba(10, 123, 140, 0.10);
-          color: var(--txt3);
-          padding: 2px 8px;
-          border-radius: 999px;
-          font-size: 11.5px;
-          font-weight: 700;
-          min-width: 24px;
-          text-align: center;
-        }
-        .upx-fdd-item.selected .upx-fdd-item-count {
-          background: var(--sea, #1e5c82);
-          color: #fff;
-        }
-        /* Checkbox-ruta (eller radio för "Allt") */
+        .upx-fdd-ikon { display: inline-flex; flex-shrink: 0; }
+        .upx-fdd-ikon > span { width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+        .upx-fdd-item-count { color: #7a8a93; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+        .upx-fdd-item.selected .upx-fdd-item-count { color: var(--sea, #1e5c82); }
         .upx-fdd-check {
-          width: 18px;
-          height: 18px;
-          flex-shrink: 0;
-          border-radius: 5px;
-          border: 1.6px solid rgba(10, 123, 140, 0.32);
-          background: var(--white, #fff);
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
+          width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px;
+          border: 1.6px solid rgba(16, 42, 67, 0.24); background: rgba(255, 255, 255, 0.7);
+          display: inline-flex; align-items: center; justify-content: center;
           transition: background 100ms ease, border-color 100ms ease;
         }
         .upx-fdd-check.radio { border-radius: 50%; }
-        .upx-fdd-check.on {
-          background: var(--sea, #1e5c82);
-          border-color: var(--sea, #1e5c82);
-        }
-        /* Footer med rensa-knapp */
-        .upx-fdd-footer {
-          margin-top: 4px;
-          padding-top: 6px;
-          border-top: 1px solid rgba(10, 123, 140, 0.10);
-          display: flex;
-          justify-content: flex-end;
-        }
+        .upx-fdd-check.on { background: var(--sea, #1e5c82); border-color: var(--sea, #1e5c82); }
+        .upx-fdd-footer { margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(16, 42, 67, 0.08); display: flex; justify-content: flex-end; }
         .upx-fdd-clear {
-          background: transparent;
-          border: none;
-          color: var(--sea, #1e5c82);
-          font-family: 'Inter', sans-serif;
-          font-size: 12.5px;
-          font-weight: 700;
-          padding: 6px 10px;
-          border-radius: 8px;
-          cursor: pointer;
-          transition: background 100ms ease;
+          background: transparent; border: none; color: var(--sea, #1e5c82);
+          font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 650;
+          padding: 8px 10px; border-radius: 10px; cursor: pointer;
         }
-        .upx-fdd-clear:hover {
-          background: rgba(10, 123, 140, 0.08);
-        }
-
-        /* Mobile: panelen tar full bredd från knappens vänsterkant */
-        @media (max-width: 720px) {
-          .upx-fdd-panel { min-width: min(280px, calc(100vw - 32px)); }
+        .upx-fdd-clear:hover { background: rgba(30, 92, 130, 0.08); }
+        [data-theme="dark"] .upx-fdd-btn { background: rgba(255, 255, 255, 0.1); color: #e6eef3; }
+        [data-theme="dark"] .upx-fdd-btn.has-filter { background: #2f7fb0; color: #fff; }
+        [data-theme="dark"] .upx-fdd-bricka { box-shadow: 0 0 0 2px #16232c; }
+        [data-theme="dark"] .upx-fdd-panel { background: rgba(22, 35, 44, 0.92); border-color: rgba(255, 255, 255, 0.08); }
+        [data-theme="dark"] .upx-fdd-rubrik, [data-theme="dark"] .upx-fdd-item { color: #e6eef3; }
+        [data-theme="dark"] .upx-fdd-item.selected { background: rgba(47, 127, 176, 0.22); color: #9fd0ee; }
+        [data-theme="dark"] .upx-fdd-item-count { color: #93a7b2; }
+        [data-theme="dark"] .upx-fdd-check { background: transparent; border-color: rgba(255, 255, 255, 0.28); }
+        @media (max-width: 900px) {
+          .upx-fdd-panel { width: min(300px, calc(100vw - 24px)); }
         }
       `}</style>
     </div>

@@ -27,23 +27,27 @@ function zIndex(block: string): number {
 }
 
 describe('kategorimenyn på upptack', () => {
-  it('rubriken är ett lager över kartan och mobilens lista', () => {
-    const header = regel('.upx-header {')
-    expect(header).toMatch(/position:\s*relative/)
-    const headerZ = zIndex(header)
-    const lista = zIndex(regel('.upx-list,\n          .upx-split.list-collapsed .upx-list {'))
+  // Glas (2026-12-16): sök, kategorier och region flyter i ett eget lager
+  // (.upx-topp) ovanpå kartan. Kategorimenyn och regionmenyn hör till det.
+  it('rubrikens lager ligger över kartan och listan', () => {
+    const topp = regel('.upx-topp {')
+    expect(topp).toMatch(/position:\s*absolute/)
+    const toppZ = zIndex(topp)
+    const lista = zIndex(regel('.upx-list {'))
     expect(lista).toBe(500)
-    expect(headerZ).toBeGreaterThan(lista)
-    // Kartans rutor (leaflet-pane) ligger på 400. Attributionen är 500 och
-    // ska finnas kvar, men den sitter i nederkanten och delar inte yta med menyn.
-    expect(headerZ).toBeGreaterThan(400)
+    expect(toppZ).toBeGreaterThan(lista)
+    // Kartans rutor ligger på 400. Attributionen är 500 och ska finnas kvar,
+    // men den sitter i nederkanten och delar inte yta med menyn.
+    expect(toppZ).toBeGreaterThan(400)
     expect(regel('.upx-attr {')).toMatch(/z-index:\s*500/)
     expect(KALLA).toContain('© OpenStreetMap')
   })
 
-  it('knappen ligger kvar över regionraden', () => {
-    const knapp = zIndex(regel('.upx-filterrow .upx-fdd {'))
-    const rad = zIndex(regel('.upx-filterrow .upx-regions-bar {'))
-    expect(knapp).toBeGreaterThan(rad)
+  it('kategoriknappen ligger utanför den rullande chipsraden, så att menyn inte klipps', () => {
+    const knapp = KALLA.indexOf('<FilterDropdown')
+    const rad = KALLA.indexOf('<div className="upx-chipsrad"')
+    expect(knapp).toBeGreaterThan(-1)
+    expect(rad).toBeGreaterThan(knapp)
+    expect(regel('.upx-chips {')).toMatch(/overflow-x:\s*auto/)
   })
 })
