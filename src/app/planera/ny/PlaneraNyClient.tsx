@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { DEPARTURES, hamnMedId, sortRegions, requiresLock, isLandlocked, haversineKm, type Departure, type Interest } from '@/lib/planner-client'
 import Icon from '@/components/Icon'
 import Steg3Intressen from './Steg3Intressen'
+import GuideBand from './GuideBand'
 import { track } from '@/lib/analytics-events'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
 
@@ -37,9 +38,6 @@ export default function PlaneraNyClient() {
  }
  }, [])
 
- const steps: Step[] = ['start', 'end', 'interests']
- const stepIdx = steps.indexOf(step === 'saving' ? 'interests' : step)
- const progress = ((stepIdx + 1) / steps.length) * 100
 
  function toggleInterest(v: Interest) {
  setInterests(prev =>
@@ -253,80 +251,36 @@ export default function PlaneraNyClient() {
   )
  }
 
+ // Steg 1 och 2 har samma havsband överst som steg 3 (Tom 2026-12-16: "Gör samma på steg 1–2").
+ const pagaende: 1 | 2 = step === 'end' ? 2 : 1
  return (
- <div style={{
- minHeight: '100dvh', background: 'var(--bg)',
- display: 'flex', flexDirection: 'column',
- paddingBottom: 'calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 16px)',
- }}>
- {/* Header */}
- <header style={{
- position: 'sticky', top: 0, zIndex: 50,
- background: 'var(--grad-sea)',
- padding: '14px 16px 10px',
- paddingTop: 'calc(14px + env(safe-area-inset-top, 0px))',
- }}>
- <div style={{ maxWidth: 520, margin: '0 auto' }}>
- <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
- <button
- onClick={() => {
- if (step === 'start') router.push('/planera')
- else if (step === 'end') setStep('start')
- else if (step === 'interests') setStep('end')
- }}
- aria-label={step === 'start' ? 'Tillbaka till Planera' : 'Föregående steg'}
- style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.15)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
- >
- <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2.5} style={{ width: 16, height: 16 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
- </svg>
- </button>
- <div style={{ flex: 1 }}>
- <div style={{ fontSize: 16, fontWeight: 700, color: '#fff' }}>Planera rutt</div>
- <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)' }}>
- Steg {stepIdx + 1} av {steps.length}
- </div>
- </div>
- </div>
- <div style={{ height: 3, background: 'rgba(255,255,255,0.2)', borderRadius: 2, overflow: 'hidden' }}>
- <div style={{ height: '100%', borderRadius: 2, background: '#fff', width: `${progress}%`, transition: 'width 0.3s ease' }} />
- </div>
- </div>
- </header>
-
- <div style={{ flex: 1, padding: '20px 16px', maxWidth: 520, margin: '0 auto', width: '100%' }}>
-
- {/* Steg 1: Startpunkt */}
- {step === 'start' && (
- <div>
- <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Var börjar turen?</h1>
- <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>
- {endDep ? <>Välj var du startar. Målet är <strong>{endDep.name}</strong>.</> : 'Välj din avgångshamn eller startpunkt.'}
- </p>
- <DepartureGrid
- onSelect={(d) => { setStartDep(d); setStep(endDep && endDep.id !== d.id ? 'interests' : 'end') }}
- selected={startDep}
+ <div style={{ minHeight: '100dvh', background: 'var(--bg)', paddingBottom: 'calc(var(--fb-top) + 16px)' }}>
+ <GuideBand
+ steg={pagaende}
+ tillbaka={() => { if (step === 'end') setStep('start'); else router.push('/planera') }}
+ tillbakaEtikett={step === 'end' ? 'Föregående steg' : 'Tillbaka till Planera'}
+ rubrik={step === 'end' ? 'Vart ska du?' : 'Var börjar turen?'}
+ underrad={step === 'end'
+ ? <>Från <strong style={{ color: '#fff' }}>{startDep?.name}</strong>, välj destination.</>
+ : endDep
+ ? <>Välj var du startar. Målet är <strong style={{ color: '#fff' }}>{endDep.name}</strong>.</>
+ : 'Välj din avgångshamn eller startpunkt.'}
  />
 
- </div>
- )}
-
- {/* Steg 2: Slutpunkt */}
- {step === 'end' && (
- <div>
- <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Vart ska du?</h1>
- <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>
- Från <strong>{startDep?.name}</strong>, välj destination.
- </p>
+ <div style={{ padding: '10px 16px 0', maxWidth: 520, margin: '0 auto', boxSizing: 'border-box' }}>
+ {step === 'end' ? (
  <DepartureGrid
  onSelect={(d) => { setEndDep(d); setStep('interests') }}
  selected={endDep}
  disabledId={startDep?.id}
  fromDep={startDep}
  />
- </div>
+ ) : (
+ <DepartureGrid
+ onSelect={(d) => { setStartDep(d); setStep(endDep && endDep.id !== d.id ? 'interests' : 'end') }}
+ selected={startDep}
+ />
  )}
-
  </div>
  </div>
  )
