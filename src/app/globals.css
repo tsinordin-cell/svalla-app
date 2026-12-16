@@ -1102,6 +1102,9 @@ img {
     backdrop-filter: none !important;
     padding: 6px 12px 2px !important;
     border-bottom-color: transparent !important;
+    /* Raden blir 8 px högre (44 px knappar, 6 px luft upptill: 53 px mot 45). Lika mycket
+       negativ marginal under, så att sidan inte hoppar när läget byts. */
+    margin-bottom: -8px;
   }
   [data-theme="dark"] :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) {
     --topp-frost: color-mix(in srgb, var(--bg) 90%, transparent);
