@@ -142,7 +142,11 @@ export function useUtforska() {
     Promise.all([
       fetchWeatherAt(mitt.lat, mitt.lng, ctrl.signal).catch(() => null),
       fetchPlaceName(mitt.lat, mitt.lng, ctrl.signal).catch(() => null),
-    ]).then(([punkt, ort]) => { if (!ctrl.signal.aborted && punkt) setVader({ punkt, ort }) })
+    ]).then(([punkt, ort]) => {
+      // Ortnamnet kan komma med versaler (VÄRMDÖ); som rubrik skrivs det Värmdö.
+      const snyggt = ort && ort === ort.toLocaleUpperCase('sv') ? ort.charAt(0) + ort.slice(1).toLocaleLowerCase('sv') : ort
+      if (!ctrl.signal.aborted && punkt) setVader({ punkt, ort: snyggt })
+    })
     return () => ctrl.abort()
   }, [mitt.lat, mitt.lng])
 
@@ -184,6 +188,18 @@ export function useUtforska() {
     return { markorer: ut, synliga }
   }, [filtrerade, vy])
 
+  // Områdets namn: ortnamnet från väderrutan (samma källa som i dag). Saknas det,
+  // den ö som flest av de tolv platserna närmast mitten ligger på.
+  const omrade = useMemo(() => {
+    if (vader?.ort) return vader.ort
+    const nara = [...synliga]
+      .map(p => { const [x, y] = tillSkarm(vy, p.latitude, p.longitude); return { p, d: (x - vy.w / 2) ** 2 + (y - vy.h / 2) ** 2 } })
+      .sort((a, b) => a.d - b.d).slice(0, 12)
+    const rakna = new Map<string, number>()
+    for (const { p } of nara) if (p.island) rakna.set(p.island, (rakna.get(p.island) ?? 0) + 1)
+    return [...rakna.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
+  }, [vader, synliga, vy])
+
   const antalPerKat = useMemo(() => {
     const m = new Map<Kat, number>()
     for (const p of pois ?? []) for (const k of platsKategorier(p)) m.set(k, (m.get(k) ?? 0) + 1)
@@ -204,7 +220,7 @@ export function useUtforska() {
     return n
   })
 
-  return { kartRef, vy, pois, laddar: pois === null, filtrerade, synliga, markorer, valda, vaxla, region, valjRegion, zooma, vader, antalPerKat }
+  return { kartRef, vy, pois, omrade, laddar: pois === null, filtrerade, synliga, markorer, valda, vaxla, region, valjRegion, zooma, vader, antalPerKat }
 }
 
 export function Baskarta({ vy, palett, className }: { vy: Vy; palett: Palett; className?: string }) {

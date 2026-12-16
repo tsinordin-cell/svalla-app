@@ -116,6 +116,9 @@ export default function VyBild() {
         <div className="bk-karusell">
           {u.synliga.slice(0, 24).map(p => <Bildkort key={p.id} p={p} />)}
         </div>
+        <button type="button" className="bk-visaalla" onClick={() => setGardin(!gardin)}>
+          <Svg html={gardin ? IKON.pil(15, 2.4) : IKON.upp(15, 2.4)} />{gardin ? 'Visa kartan' : 'Visa alla i en lista'}
+        </button>
       </section>
 
       {filterOppet && (
@@ -134,7 +137,7 @@ function Bildkort({ p }: { p: Poi }) {
   const kat = platsKategori(p)
   return (
     <article className="bk-bildkort">
-      <PlatsBild p={p} kat={kat} storlek={112} radie={0} bred />
+      <PlatsBild p={p} kat={kat} storlek={100} radie={0} bred />
       <span className="bk-bildkort-kat" style={{ background: katFarg(kat) }}><Svg html={katIkon(kat, 12, '#fff', 2.6)} />{KAT_NAMN[kat]}</span>
       <div className="bk-bildkort-text">
         <span className="bk-bildkort-namn">{p.name}</span>
@@ -150,7 +153,7 @@ const CSS = `
   font-family: Inter, system-ui, sans-serif; color: #10212c; }
 .bk-karta { position: absolute; inset: 0; }
 .bk-markorer { position: absolute; inset: 0; pointer-events: none; }
-.bk-attr { position: absolute; right: 8px; bottom: 218px; font-size: 9px; color: rgba(16,33,44,0.45); }
+.bk-attr { position: absolute; right: 8px; bottom: 268px; font-size: 9px; color: rgba(16,33,44,0.45); }
 .bk-ring { position: absolute; pointer-events: auto; cursor: pointer; border: 0; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 0 0 2px #fff, 0 5px 14px rgba(16,42,67,0.28); }
 .bk-ring > span { border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
@@ -163,7 +166,7 @@ const CSS = `
   font: 700 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }
 .bk-kategorier { display: flex; gap: 2px; overflow-x: auto; padding: 10px 6px 0; scrollbar-width: none; }
 .bk-kategorier::-webkit-scrollbar { display: none; }
-.bk-kat { flex: 0 0 auto; width: 66px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+.bk-kat { flex: 0 0 auto; min-width: 62px; padding: 0 3px !important; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
   font: 600 11.5px/1.1 Inter, system-ui, sans-serif; color: #3d4d56; }
 .bk-kat.vald { color: #10212c; font-weight: 750; }
 .bk-kat-ikon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform .15s; }
@@ -179,7 +182,7 @@ const CSS = `
 .bk-zoom button { height: 44px; border: 0; background: none; color: #10212c; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .bk-zoom button + button { border-top: 1px solid #eef1f3; }
 
-.bk-gardin { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 228px; background: #fff; border-radius: 24px 24px 0 0;
+.bk-gardin { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 262px; padding-bottom: 10px; box-sizing: border-box; background: #fff; border-radius: 24px 24px 0 0;
   box-shadow: 0 -6px 26px rgba(16,42,67,0.14); display: flex; flex-direction: column; transition: height 320ms cubic-bezier(0.32,0.72,0,1); }
 .bk-gardin.oppen { height: 72%; }
 .bk-grepp { display: flex; width: 100%; height: 18px; border: 0; background: none; align-items: center; justify-content: center; cursor: pointer; }
@@ -189,9 +192,9 @@ const CSS = `
 .bk-vader { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px; background: #f1f3f4; font: 600 12px/1 Inter, system-ui, sans-serif; color: #3d4d56; white-space: nowrap; }
 .bk-vader b { font-weight: 800; color: #10212c; margin-right: 5px; }
 .bk-vader i { font-style: normal; font-size: 9.5px; color: #7b8a92; margin-left: 4px; }
-.bk-karusell { display: flex; gap: 12px; overflow-x: auto; padding: 2px 16px 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bk-karusell { flex: 0 0 auto; display: flex; gap: 12px; overflow-x: auto; padding: 2px 16px 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .bk-karusell::-webkit-scrollbar { display: none; }
-.bk-gardin.oppen .bk-karusell { flex-direction: column; overflow-x: hidden; overflow-y: auto; scroll-snap-type: none; }
+.bk-gardin.oppen .bk-karusell { flex: 1; min-height: 0; flex-direction: column; overflow-x: hidden; overflow-y: auto; scroll-snap-type: none; }
 .bk-bildkort { position: relative; flex: 0 0 168px; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: #fff;
   box-shadow: 0 1px 2px rgba(16,42,67,0.08), 0 6px 18px rgba(16,42,67,0.12); }
 .bk-gardin.oppen .bk-bildkort { flex: 0 0 auto; }
@@ -202,6 +205,8 @@ const CSS = `
 .bk-bildkort-namn { font: 750 14px/1.25 Inter, system-ui, sans-serif; letter-spacing: -0.2px; color: #10212c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bk-bildkort-o { font: 500 12px/1.2 Inter, system-ui, sans-serif; color: #6b7a83; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bk-bildkort-lank { position: absolute; inset: 0; }
+.bk-visaalla { flex: 0 0 auto; align-self: flex-start; margin: 0 16px; height: 36px; padding: 0 14px 0 10px; border-radius: 18px; border: 1.5px solid #e2e7ea; background: #fff;
+  display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 Inter, system-ui, sans-serif; color: #10212c; cursor: pointer; }
 
 .bk-dimma { position: absolute; inset: 0; z-index: 9; background: rgba(10,25,35,0.3); }
 .bk-fp { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-radius: 24px 24px 0 0; padding: 20px 16px 16px; }
@@ -226,9 +231,10 @@ const CSS = `
   .bk-meny { top: 64px; }
   .bk-kontroller { top: 16px; right: 16px; }
   .bk-gardin { left: 16px; top: 16px; bottom: 16px; width: 392px; height: auto; border-radius: 22px; }
-  .bk-gardin .bk-karusell { display: grid; grid-template-columns: 1fr 1fr; overflow-y: auto; overflow-x: hidden; align-content: start; scroll-snap-type: none; }
-  .bk-gardin .bk-bildkort { flex: none; }
-  .bk-grepp { display: none; }
+  .bk-gardin .bk-karusell { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; overflow-y: auto; overflow-x: hidden; align-content: start; scroll-snap-type: none; }
+  .bk-gardin .bk-bildkort { flex: none; min-width: 0; }
+  .bk-grepp, .bk-visaalla { display: none; }
+  .bk-gardin { padding-bottom: 0; }
   .bk-gardin-topp { padding-top: 18px; }
   .bk-gardin-rad { flex-direction: column; align-items: flex-start; }
   .bk-attr { bottom: 6px; }

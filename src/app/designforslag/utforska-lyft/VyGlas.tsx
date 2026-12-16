@@ -22,7 +22,7 @@ const PALETT_GLAS: Palett = {
 }
 
 function Kluster({ m }: { m: Extract<Markor, { typ: 'kluster' }> }) {
-  const d = m.antal < 8 ? 22 : m.antal < 25 ? 26 : 30
+  const d = m.antal < 8 ? 24 : m.antal < 25 ? 28 : 32
   const mynt = m.kat.slice(0, 3)
   const bredd = d + (mynt.length - 1) * d * 0.62 + 8
   return (
@@ -116,11 +116,7 @@ export default function VyGlas() {
       <section className={`ga-gardin ${gardin ? 'oppen' : ''}`} aria-label="Platser i denna vy">
         <button type="button" className="ga-grepp" onClick={() => setGardin(!gardin)} aria-label={gardin ? 'Dra ner listan' : 'Dra upp listan'}><span /></button>
         <div className="ga-gardin-topp" onClick={() => setGardin(!gardin)}>
-          <div>
-            <h1 className="ga-rubrik">{v?.ort ? `Runt ${v.ort}` : 'Utforska'}</h1>
-            <p className="ga-underrubrik">{u.laddar ? 'Hämtar platser…' : `${u.synliga.length} platser i denna vy`}</p>
-          </div>
-          {!gardin && bilder.length > 0 && (
+          {bilder.length > 0 && (
             <div className="ga-bildstack" aria-hidden="true">
               {bilder.map(p => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -128,6 +124,10 @@ export default function VyGlas() {
               ))}
             </div>
           )}
+          <div className="ga-gardin-titel">
+            <h1 className="ga-rubrik">{u.omrade ? `Runt ${u.omrade}` : 'Utforska'}</h1>
+            <p className="ga-underrubrik">{u.laddar ? 'Hämtar platser…' : `${u.synliga.length} platser i denna vy`}</p>
+          </div>
         </div>
         <ul className="ga-lista">
           {u.synliga.slice(0, 40).map(p => <GlasRad key={p.id} p={p} />)}
@@ -166,7 +166,7 @@ const CSS = `
 .ga-skal { position: relative; height: calc(100dvh - var(--nav-h, 64px) - env(safe-area-inset-bottom, 0px)); overflow: hidden; background: #f6f3ed; font-family: Inter, system-ui, sans-serif; color: #10212c; }
 .ga-karta { position: absolute; inset: 0; }
 .ga-markorer { position: absolute; inset: 0; pointer-events: none; }
-.ga-attr { position: absolute; right: 8px; bottom: 104px; font-size: 9px; color: rgba(16,33,44,0.45); }
+.ga-attr { position: absolute; right: 8px; bottom: 116px; font-size: 9px; color: rgba(16,33,44,0.45); }
 .ga-glas { background: rgba(255,255,255,0.74); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 1px 2px rgba(16,42,67,0.06), 0 10px 28px rgba(16,42,67,0.14); }
 
@@ -209,7 +209,7 @@ const CSS = `
 .ga-zoom span { height: 1px; margin: 0 9px; background: rgba(16,42,67,0.12); }
 .ga-rund { border-radius: 14px; background: rgba(255,255,255,0.74); }
 
-.ga-vader { position: absolute; left: 12px; bottom: 118px; z-index: 4; height: 34px; padding: 0 12px; border-radius: 17px; display: flex; align-items: center; gap: 8px;
+.ga-vader { position: absolute; left: 12px; bottom: 124px; z-index: 4; height: 34px; padding: 0 12px; border-radius: 17px; display: flex; align-items: center; gap: 8px;
   font: 650 13px/1 Inter, system-ui, sans-serif; color: #10212c; }
 .ga-vader-temp { display: inline-flex; align-items: center; gap: 5px; }
 .ga-vader-sep { width: 1px; height: 14px; background: rgba(16,42,67,0.15); }
@@ -217,19 +217,21 @@ const CSS = `
 .ga-vader-vind span { color: #1e5c82; }
 .ga-vader-kalla { font-size: 9.5px; font-weight: 600; color: #6b7d88; letter-spacing: 0.3px; }
 
-.ga-gardin { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 106px; border-radius: 24px 24px 0 0;
+.ga-gardin { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 112px; padding-bottom: 14px; box-sizing: border-box; border-radius: 24px 24px 0 0;
   background: rgba(255,255,255,0.8); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
   border-top: 1px solid rgba(255,255,255,0.8); box-shadow: 0 -8px 30px rgba(16,42,67,0.12); transition: height 320ms cubic-bezier(0.32,0.72,0,1);
   display: flex; flex-direction: column; }
 .ga-gardin.oppen { height: 66%; }
 .ga-grepp { flex: 0 0 auto; height: 20px; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .ga-grepp span { width: 38px; height: 5px; border-radius: 3px; background: rgba(16,42,67,0.2); }
-.ga-gardin-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 18px 12px; cursor: pointer; }
-.ga-rubrik { margin: 0; font: 750 22px/1.15 Inter, system-ui, sans-serif; letter-spacing: -0.5px; color: #0d1d27; }
+.ga-gardin-topp { display: flex; align-items: center; gap: 12px; padding: 2px 72px 12px 18px; cursor: pointer; }
+.ga-gardin-titel { min-width: 0; }
+.ga-gardin.oppen .ga-bildstack { display: none; }
+.ga-rubrik { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 750 22px/1.15 Inter, system-ui, sans-serif; letter-spacing: -0.5px; color: #0d1d27; }
 .ga-underrubrik { margin: 4px 0 0; font: 500 13.5px/1.2 Inter, system-ui, sans-serif; color: #5f717c; }
-.ga-bildstack { display: flex; }
+.ga-bildstack { display: flex; flex: 0 0 auto; }
 .ga-bildstack img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px #fff, 0 3px 8px rgba(16,42,67,0.18); }
-.ga-bildstack img + img { margin-left: -12px; }
+.ga-bildstack img + img { margin-left: -14px; }
 .ga-lista { list-style: none; margin: 0; padding: 0 0 20px; overflow-y: auto; flex: 1; }
 .ga-gardin:not(.oppen) .ga-lista { visibility: hidden; }
 .ga-rad { position: relative; display: flex; align-items: center; gap: 13px; padding: 10px 18px; }
@@ -259,16 +261,17 @@ const CSS = `
 
 @media (min-width: 1024px) {
   .ga-skal { height: 100dvh; }
-  .ga-topp { left: 404px; top: 16px; }
+  .ga-topp { left: 404px; right: 76px; top: 16px; }
   .ga-sok { position: absolute; left: -388px; top: 0; width: 340px; margin: 0; }
   .ga-chips { padding: 0 16px; height: 50px; }
   .ga-meny { left: 16px; top: 58px; }
   .ga-gardin { left: 16px; top: 82px; bottom: 16px; width: 372px; height: auto; border-radius: 22px; border: 1px solid rgba(255,255,255,0.8); }
   .ga-gardin .ga-lista { visibility: visible !important; }
   .ga-grepp, .ga-bildstack { display: none; }
-  .ga-gardin-topp { padding-top: 18px; cursor: default; }
+  .ga-gardin-topp { padding: 18px 18px 12px; cursor: default; }
+  .ga-gardin { padding-bottom: 0; }
   .ga-kontroller { top: 16px; right: 16px; }
-  .ga-vader { left: auto; right: 16px; bottom: 24px; }
+  .ga-vader { left: 404px; bottom: 20px; }
   .ga-attr { bottom: 6px; }
   .ga-fp { left: 50%; right: auto; bottom: auto; top: 50%; width: 420px; transform: translate(-50%, -50%); border-radius: 24px; }
 }

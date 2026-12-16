@@ -55,7 +55,7 @@ export default function VySjokort() {
         <div className="sk-rad1">
           <div className="sk-titel">
             <span className="sk-overrad">Utforska</span>
-            <h1>{v?.ort ? <>Skärgården runt <em>{v.ort}</em></> : 'Skärgården'}</h1>
+            <h1>{u.omrade ? <>Skärgården runt <em>{u.omrade}</em></> : 'Skärgården'}</h1>
           </div>
           <button type="button" className="sk-rund" aria-label="Sök"><Svg html={IKON.sok(19, 1.9)} /></button>
         </div>
@@ -164,7 +164,7 @@ const CSS = `
 .sk-papper { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(120,90,40,0.10) 100%); }
 .sk-markorer { position: absolute; inset: 0; pointer-events: none; }
-.sk-attr { position: absolute; right: 8px; bottom: 90px; font-size: 9px; color: rgba(59,58,49,0.5); }
+.sk-attr { position: absolute; right: 8px; bottom: 102px; font-size: 9px; color: rgba(59,58,49,0.5); }
 .sk-sigill { position: absolute; pointer-events: auto; cursor: pointer; border: 0; padding: 0; border-radius: 50%; background: ${BLACK};
   display: flex; align-items: center; justify-content: center;
   box-shadow: inset 0 0 0 2px ${BLACK}, inset 0 0 0 3.2px rgba(251,246,234,0.85), 0 0 0 2px #fbf6ea, 0 4px 12px rgba(31,58,77,0.35); }
@@ -177,23 +177,23 @@ const CSS = `
 .sk-zoom { border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
 .sk-zoom button { width: 42px; height: 42px; border: 0; background: none; color: ${BLACK}; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .sk-zoom span { height: 1px; margin: 0 8px; background: rgba(31,58,77,0.15); }
-.sk-vader { position: absolute; left: 12px; bottom: 104px; z-index: 4; border-radius: 12px; padding: 7px 12px 7px 10px; display: flex; align-items: center; gap: 9px; }
-.sk-vader-temp { font-family: var(--font-display), Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1; color: ${BLACK}; }
+.sk-vader { position: absolute; left: 12px; bottom: 112px; z-index: 4; border-radius: 12px; padding: 7px 12px 7px 10px; display: flex; align-items: center; gap: 9px; }
+.sk-vader-temp { font: 800 22px/1 Inter, system-ui, sans-serif; letter-spacing: -0.5px; color: ${BLACK}; }
 .sk-vader-info { display: flex; flex-direction: column; gap: 3px; }
 .sk-vader-vind { display: inline-flex; align-items: center; gap: 4px; font: 650 12.5px/1 Inter, system-ui, sans-serif; }
 .sk-vader-kalla { font: 500 10.5px/1 Inter, system-ui, sans-serif; color: #7d6a48; }
 
-.sk-gardin { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 92px; background: #fbf6ea; border-radius: 20px 20px 0 0;
+.sk-gardin { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 98px; padding-bottom: 14px; box-sizing: border-box; background: #fbf6ea; border-radius: 20px 20px 0 0;
   border-top: 1px solid rgba(31,58,77,0.18); box-shadow: 0 -8px 24px rgba(60,45,20,0.12); display: flex; flex-direction: column;
   transition: height 320ms cubic-bezier(0.32,0.72,0,1); }
 .sk-gardin.oppen { height: 64%; }
 .sk-grepp { flex: 0 0 auto; height: 18px; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .sk-grepp span { width: 36px; height: 4px; border-radius: 2px; background: rgba(31,58,77,0.25); }
-.sk-gardin-topp { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 18px 14px; cursor: pointer; border-bottom: 1px solid transparent; }
+.sk-gardin-topp { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 72px 14px 18px; cursor: pointer; border-bottom: 1px solid transparent; }
 .sk-gardin.oppen .sk-gardin-topp { border-bottom-color: rgba(31,58,77,0.12); }
 .sk-gardin-topp h2 { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: -0.2px; color: ${BLACK}; }
 .sk-gardin-topp h2 em { font-weight: 400; font-style: italic; }
-.sk-lank { display: inline-flex; align-items: center; gap: 4px; font: 700 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: 1.4px; text-transform: uppercase; color: #8a6d3b; }
+.sk-lank { display: none; align-items: center; gap: 4px; font: 700 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: 1.4px; text-transform: uppercase; color: #8a6d3b; }
 .sk-lista { list-style: none; margin: 0; padding: 4px 0 20px; overflow-y: auto; flex: 1; }
 .sk-gardin:not(.oppen) .sk-lista { visibility: hidden; }
 .sk-rad { position: relative; display: flex; gap: 14px; align-items: center; padding: 12px 18px; }
@@ -226,12 +226,13 @@ const CSS = `
   .sk-skal { height: 100dvh; }
   .sk-huvud { padding-left: 412px; padding-top: 18px; }
   .sk-rad1 { padding-left: 0; }
-  .sk-katval { margin-left: 0; position: absolute; right: 74px; top: 22px; margin-top: 0; }
+  .sk-katval { margin-left: 0; }
   .sk-flikar { padding-left: 0; }
   .sk-gardin { left: 0; top: 0; bottom: 0; width: 392px; height: auto; border-radius: 0; border-top: 0; border-right: 1px solid rgba(31,58,77,0.18); z-index: 7; box-shadow: 6px 0 20px rgba(60,45,20,0.08); }
   .sk-gardin .sk-lista { visibility: visible !important; }
   .sk-grepp, .sk-lank { display: none; }
-  .sk-gardin-topp { padding-top: 24px; border-bottom-color: rgba(31,58,77,0.12); cursor: default; }
+  .sk-gardin { padding-bottom: 0; }
+  .sk-gardin-topp { padding: 24px 18px 14px; border-bottom-color: rgba(31,58,77,0.12); cursor: default; }
   .sk-karta { margin-left: 392px; }
   .sk-vader { bottom: 24px; }
   .sk-attr { bottom: 6px; }
