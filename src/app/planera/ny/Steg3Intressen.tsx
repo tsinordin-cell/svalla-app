@@ -67,7 +67,7 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
     <div style={{ minHeight: '100dvh', background: 'var(--bg)', paddingBottom: 'calc(var(--fb-top) + 16px)' }}>
       <div style={{ position: 'relative', background: HAV, padding: '12px 20px 34px', paddingTop: 'calc(12px + env(safe-area-inset-top, 0px))', overflow: 'hidden' }}>
         <div style={{ maxWidth: 520, margin: '0 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+          <div className="steg3-topprad" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
             <button type="button" onClick={tillbaka} disabled={sparar} aria-label="Föregående steg" style={{
               width: 34, height: 34, borderRadius: 17, border: '1px solid rgba(255,255,255,0.16)', cursor: 'pointer', flexShrink: 0,
               display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, background: 'rgba(255,255,255,0.12)',
@@ -85,7 +85,7 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
             Välj ett eller flera, så föreslår Svalla stopp längs vägen.
           </p>
 
-          <div style={{
+          <div className="steg3-rutt" style={{
             display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px 10px 14px', borderRadius: 16,
             border: '1px solid rgba(255,255,255,0.16)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
             background: 'rgba(255,255,255,0.10)',
@@ -135,7 +135,7 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
                 background: pa ? `color-mix(in srgb, ${farg} 7%, var(--white))` : 'var(--white)',
               }}>
                 <NalIkon nal={i.nal} />
-                <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--txt)' }}>{i.namn}</span>
+                <span className="steg3-namn" style={{ fontSize: 15, fontWeight: 700, color: 'var(--txt)', lineHeight: 1.3 }}>{i.namn}</span>
                 {pa && <span style={{ position: 'absolute', top: 12, right: 12 }}><Bock farg={farg} /></span>}
               </button>
             )
@@ -162,11 +162,14 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
       {/* Låga skärmar (som iPhone SE): tätare kort så att knappen syns ovanför
           menyn och tipsa-knappen utan att man behöver skrolla. */}
       <style>{`@media (max-height: 760px) {
+  .steg3-topprad { margin-bottom: 10px !important; }
   .steg3-rubrik { font-size: 24px !important; }
+  .steg3-rutt { padding: 8px 12px 8px 14px !important; }
   .steg3-rutnat { gap: 8px !important; }
-  .steg3-kort { min-height: 76px !important; padding: 11px 12px !important; gap: 8px !important; border-radius: 18px !important; }
-  .steg3-ikon { width: 34px !important; height: 34px !important; }
-  .steg3-knapp { margin-top: 12px !important; padding: 13px 18px !important; }
+  .steg3-kort { min-height: 0 !important; padding: 9px 12px 10px !important; gap: 5px !important; border-radius: 18px !important; }
+  .steg3-ikon { width: 30px !important; height: 30px !important; }
+  .steg3-namn { font-size: 14px !important; }
+  .steg3-knapp { margin-top: 12px !important; padding: 12px 18px !important; }
 }`}</style>
     </div>
   )
