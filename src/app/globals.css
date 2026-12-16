@@ -1086,15 +1086,14 @@ img {
    på sidan finns inget band. Version 2 efter Toms "ser ut som tidigare bara att den har en
    fade" och "för tjock skugga": som Instagram ligger en ljus frostning bara bakom telefonens
    klocka. Under den går innehållet ända upp bakom knapparna och blir bara suddigt, gradvis,
-   utan beige dimma. Knapparna är rena vita cirklar (44 px, mörk ikon, ingen skugga) och
-   loggan ligger i en kapsel av samma glas mellan dem. Överst på sidan är havsbandet B2 kvar som förut. */
+   utan beige dimma. Knapparna är rena vita cirklar (44 px, mörk ikon, ingen skugga). Loggan
+   visas inte i det läget, bara knapparna som gör något. Överst på sidan är havsbandet B2 kvar som förut. */
 @media (max-width: 1023px) {
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) {
     --topp-frost: color-mix(in srgb, var(--bg) 92%, transparent);
     --topp-knapp: rgba(255, 255, 255, 0.9);
     --topp-knapp-linje: rgba(10, 30, 45, 0.07);
     --topp-ikon: #13232f;
-    --topp-logga: #1e5c82;
     --topp-ring: #ffffff;
     background: transparent !important;
     -webkit-backdrop-filter: none !important;
@@ -1106,7 +1105,6 @@ img {
     --topp-knapp: rgba(24, 38, 50, 0.88);
     --topp-knapp-linje: rgba(255, 255, 255, 0.08);
     --topp-ikon: #eef4f7;
-    --topp-logga: #eef4f7;
     --topp-ring: #182632;
   }
   /* Frostningen: sidans färg bara upp till knapparnas överkant (telefonens klocka),
@@ -1126,20 +1124,10 @@ img {
     mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
   }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-ljus { display: none; }
-  /* Loggan oförändrad, i en egen glaskapsel i samma glas som knapparna. Fritt över innehållet
-     försvann den blå loggan mot mörka bilder och kort (testat 2026-12-16 på Topplistans kort). */
-  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga {
-    --sea: var(--topp-logga);
-    height: 44px;
-    padding: 0 18px;
-    border-radius: 22px;
-    box-sizing: border-box;
-    justify-content: center;
-    background: var(--topp-knapp);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-    box-shadow: 0 0 0 0.5px var(--topp-knapp-linje);
-  }
+  /* Tom 2026-12-16: "Ta bort Svalla-loggan i det läget och behåll enbart knapparna som har
+     funktion". Loggan döljs bara i skrollat läge; överst på sidan står den kvar i bandet.
+     visibility (inte display) så att knapparna behåller sina platser i rutnätet. */
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga { visibility: hidden; pointer-events: none; }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-atgarder { gap: 10px !important; }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp {
     --sea: var(--topp-ikon);
