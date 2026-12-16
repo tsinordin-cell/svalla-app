@@ -417,9 +417,12 @@ export default function UpptackExplorer() {
     // Helskärm slutar under sök och kategorierna, som i CSS:en (Glas, 2026-12-16).
     const topp = toppRef.current?.getBoundingClientRect().height ?? 112
     const hel = (split?.clientHeight ?? window.innerHeight) - topp - 8
-    const halv = (window.visualViewport?.height ?? window.innerHeight) * 0.5
+    // Gardinen går ned bakom bottenmenyn (glaskapseln, 2026-12-16); menyns del står
+    // som padding nertill och räknas in i varje läge, som i CSS:en.
+    const meny = lista ? parseFloat(getComputedStyle(lista).paddingBottom) || 0 : 0
+    const halv = (window.visualViewport?.height ?? window.innerHeight) * 0.5 + meny
     // Hopfälld gardin 64 px (2026-12-16, Tom: mer karta). Samma som i CSS:en.
-    return { min: 64, half: Math.min(halv, hel), full: hel }
+    return { min: 64 + meny, half: Math.min(halv, hel), full: hel }
   }
   function draStart(e: React.PointerEvent<HTMLElement>) {
     const lista = listScrollRef.current
@@ -1657,7 +1660,9 @@ export default function UpptackExplorer() {
           height: 100dvh;
           overflow: hidden;
           background: var(--bg);
-          padding-bottom: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px));
+          /* Bottenmenyn är en flytande glaskapsel (2026-12-16): kartan går ända ned bakom
+             den, och allt som står längst ned lyfts upp med --upx-nav. */
+          --upx-nav: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px));
           /* Genomskinligare glas som i Apple Kartor (2026-12-16, Tom): kartan syns
              igenom, oskärpan gör texten läsbar. Listan och gardinen är lite tätare. */
           --upx-glas: rgba(255, 255, 255, 0.42);
@@ -1826,7 +1831,7 @@ export default function UpptackExplorer() {
           z-index: 500;
           left: 16px;
           top: calc(var(--upx-header-h, 66px) + 12px);
-          bottom: 16px;
+          bottom: calc(16px + var(--upx-nav));
           width: 372px;
           border-radius: 22px;
           overflow: hidden;
@@ -2088,7 +2093,7 @@ export default function UpptackExplorer() {
           position: absolute;
           z-index: 500;
           right: 12px;
-          bottom: 6px;
+          bottom: calc(6px + var(--upx-nav));
           padding: 0 3px;
           border-radius: 3px;
           background: rgba(255, 253, 248, 0.5);
@@ -2134,7 +2139,7 @@ export default function UpptackExplorer() {
         .upx-weather-wrap {
           position: absolute;
           left: 404px;
-          bottom: 16px;
+          bottom: calc(16px + var(--upx-nav));
           z-index: 500;
           pointer-events: auto;
           transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2201,11 +2206,14 @@ export default function UpptackExplorer() {
             bottom: 0;
             width: auto;
             border-radius: 24px 24px 0 0;
+            /* Gardinen går ned bakom menyn; innehållet står ovanför den. */
+            padding-bottom: var(--upx-nav);
+            box-sizing: border-box;
             border-width: 1px 0 0;
             transition: height 280ms cubic-bezier(0.32, 0.72, 0, 1);
           }
-          .upx-split.sheet-min  .upx-list { height: 64px; }
-          .upx-split.sheet-half .upx-list { height: 50vh; height: 50dvh; }
+          .upx-split.sheet-min  .upx-list { height: calc(64px + var(--upx-nav)); }
+          .upx-split.sheet-half .upx-list { height: calc(50vh + var(--upx-nav)); height: calc(50dvh + var(--upx-nav)); }
           /* Helskärm räknas från listans egen ruta: överkanten hamnar under sök och kategorier. */
           .upx-split.sheet-full .upx-list { height: calc(100% - var(--upx-header-h, 112px) - 8px); }
           /* Halvöppen lista: kartan ligger kvar bakom glaset och får luft nertill i koden
@@ -2260,12 +2268,12 @@ export default function UpptackExplorer() {
           .upx-split.sheet-min .upx-bildstack img + img { margin-left: -10px; }
 
           /* Väder och källrad nere till vänster ovanför gardinen. "Tipsa oss" står till höger. */
-          .upx-weather-wrap { left: 12px; right: auto; bottom: 86px; }
+          .upx-weather-wrap { left: 12px; right: auto; bottom: calc(86px + var(--upx-nav)); }
           .upx-split.list-collapsed .upx-weather-wrap { left: 12px; }
-          .upx-attr { left: 12px; right: auto; bottom: 68px; top: auto; font-size: 9px; }
-          .upx-split.sheet-half .upx-weather-wrap { bottom: calc(50vh + 22px); bottom: calc(50dvh + 22px); }
-          .upx-split.sheet-half .upx-attr { bottom: calc(50vh + 4px); bottom: calc(50dvh + 4px); }
-          .upx-split.sheet-half .upx-locate { top: auto; bottom: calc(50vh + 12px); bottom: calc(50dvh + 12px); }
+          .upx-attr { left: 12px; right: auto; bottom: calc(68px + var(--upx-nav)); top: auto; font-size: 9px; }
+          .upx-split.sheet-half .upx-weather-wrap { bottom: calc(50vh + 22px + var(--upx-nav)); bottom: calc(50dvh + 22px + var(--upx-nav)); }
+          .upx-split.sheet-half .upx-attr { bottom: calc(50vh + 4px + var(--upx-nav)); bottom: calc(50dvh + 4px + var(--upx-nav)); }
+          .upx-split.sheet-half .upx-locate { top: auto; bottom: calc(50vh + 12px + var(--upx-nav)); bottom: calc(50dvh + 12px + var(--upx-nav)); }
           /* Helskärm: kartan syns inte, så dess knappar göms. */
           .upx-split.sheet-full .upx-locate,
           .upx-split.sheet-full .upx-weather-wrap,
@@ -2319,7 +2327,7 @@ export default function UpptackExplorer() {
         .svalla-vald-ring { position: absolute; left: 50%; bottom: -10px; width: 34px; height: 14px; margin-left: -17px; border-radius: 50%; background: rgba(30,92,130,0.35); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); animation: svalla-vald-puls 1.6s ease-out infinite; }
         @keyframes svalla-vald-puls { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .svalla-vald-ring { animation: none; opacity: 0.8; } }
-        .upx-kortyta { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 600; }
+        .upx-kortyta { position: absolute; left: 0; right: 0; bottom: calc(10px + var(--upx-nav)); z-index: 600; }
         .upx-kortrad { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .upx-kortrad::-webkit-scrollbar { display: none; }
         .upx-pk { flex: 0 0 calc(100% - 40px); scroll-snap-align: center; display: flex; gap: 12px; padding: 12px; min-height: 128px; box-sizing: border-box; background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); border-radius: 22px; box-shadow: 0 1px 2px rgba(16,42,67,0.08), 0 12px 32px rgba(16,42,67,0.2); transition: transform 200ms ease, opacity 200ms ease; opacity: 0.92; transform: scale(0.97); }
