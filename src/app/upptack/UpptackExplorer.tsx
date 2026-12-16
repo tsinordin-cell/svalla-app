@@ -1646,9 +1646,10 @@ export default function UpptackExplorer() {
           overflow: hidden;
           background: var(--bg);
           padding-bottom: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px));
-          --upx-glas: rgba(255, 255, 255, 0.78);
-          /* Listan är tätare glas, så att havet under inte färgar den blå. */
-          --upx-glas-tatt: rgba(255, 255, 255, 0.92);
+          /* Genomskinligare glas som i Apple Kartor (2026-12-16, Tom): kartan syns
+             igenom, oskärpan gör texten läsbar. Listan och gardinen är lite tätare. */
+          --upx-glas: rgba(255, 255, 255, 0.56);
+          --upx-glas-tatt: rgba(255, 255, 255, 0.66);
           --upx-glas-kant: rgba(255, 255, 255, 0.75);
           /* Ingen skugga runt glaset (2026-12-16, Tom: "Skippa skuggorna runt menyerna"). */
           --upx-glas-skugga: none;
@@ -1815,6 +1816,8 @@ export default function UpptackExplorer() {
           border-radius: 22px;
           overflow: hidden;
           background: var(--upx-glas-tatt);
+          -webkit-backdrop-filter: blur(32px) saturate(180%);
+          backdrop-filter: blur(32px) saturate(180%);
           display: flex;
           flex-direction: column;
           transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2265,9 +2268,9 @@ export default function UpptackExplorer() {
 
         /* Mörkt läge: mörkt glas. Kartan har sin egen mörka stil (svalla-mork.json). */
         [data-theme="dark"] .upx-shell {
-          --upx-glas: rgba(22, 35, 44, 0.76);
-          --upx-glas-tatt: rgba(22, 35, 44, 0.92);
-          --upx-glas-kant: rgba(255, 255, 255, 0.08);
+          --upx-glas: rgba(22, 35, 44, 0.52);
+          --upx-glas-tatt: rgba(22, 35, 44, 0.68);
+          --upx-glas-kant: rgba(255, 255, 255, 0.14);
           --upx-glas-skugga: none;
           --upx-text: #e6eef3;
           --upx-text2: #9db4bf;
