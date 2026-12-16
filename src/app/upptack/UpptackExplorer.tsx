@@ -464,11 +464,21 @@ export default function UpptackExplorer() {
     window.localStorage.setItem('upx-sheet2', mal)
   }
   const gardinDra = { onPointerDown: draStart, onPointerMove: draFlytt, onPointerUp: draSlut, onPointerCancel: draSlut }
-  // Kartans höjd följer listans läge (halvöppen lista = lägre karta), även när
-  // läget läses in från förra besöket. Kartan behöver då veta den nya storleken.
+  // Halvöppen lista: kartan ligger kvar bakom glaset (2026-12-16, Tom: kartan ska synas
+  // igenom), men får luft nertill så att kartans mitt är mitten av det du ser. Förut
+  // kortades kartan, och då fanns ingen karta bakom gardinen. Gäller även när läget
+  // läses in från förra besöket.
   useEffect(() => {
     const id = setTimeout(() => {
-      mapRef.current?.resize()
+      const map = mapRef.current
+      if (!kartanSitterKvar(map)) return
+      let nere = 0
+      const lista = listScrollRef.current
+      if (sheetState === 'half' && lista && window.matchMedia('(max-width: 900px)').matches) {
+        nere = Math.max(0, Math.round(map.getContainer().getBoundingClientRect().bottom - lista.getBoundingClientRect().top - 24))
+      }
+      map.setPadding({ top: 0, left: 0, right: 0, bottom: nere })
+      map.resize()
     }, 320)
     return () => clearTimeout(id)
   }, [sheetState])
@@ -767,10 +777,13 @@ export default function UpptackExplorer() {
         if (lista && !window.matchMedia('(max-width: 900px)').matches && !lista.closest('.list-collapsed')) {
           vanster = Math.max(0, Math.min(w - 40, lista.getBoundingClientRect().right - ram.left))
         }
+        // Det som ligger under den halvöppna gardinen räknas inte (kartans luft nertill).
+        const nere = map.getPadding?.().bottom ?? 0
+        const synligH = Math.max(topp + 40, h - nere)
         const nv = map.unproject([vanster, topp])
-        const so = map.unproject([w, h])
+        const so = map.unproject([w, synligH])
         setBounds({ swLat: so.lat, swLng: nv.lng, neLat: nv.lat, neLng: so.lng })
-        const c = map.unproject([(vanster + w) / 2, (topp + h) / 2])
+        const c = map.unproject([(vanster + w) / 2, (topp + synligH) / 2])
         setMapCenter({ lat: c.lat, lng: c.lng })
       }
       map.on('moveend', () => { updateBounds(); ritaRef.current() })
@@ -1094,6 +1107,8 @@ export default function UpptackExplorer() {
         if (lista) {
           tacktNere = Math.max(0, behallare.getBoundingClientRect().bottom - lista.getBoundingClientRect().top)
         }
+        // Kartans egen luft nertill räknas redan in av fitBounds.
+        tacktNere = Math.max(0, tacktNere - (map.getPadding?.().bottom ?? 0))
       }
       const maplibregl = await hamtaMaplibre()
       const ram = new maplibregl.LngLatBounds()
@@ -2196,11 +2211,8 @@ export default function UpptackExplorer() {
           .upx-split.sheet-half .upx-list { height: 50vh; height: 50dvh; }
           /* Helskärm räknas från listans egen ruta: överkanten hamnar under sök och kategorier. */
           .upx-split.sheet-full .upx-list { height: calc(100% - var(--upx-header-h, 112px) - 8px); }
-          /* Halvöppen lista: kartan slutar strax under listans överkant, så att
-             kartans mitt är mitten av det du ser. */
-          .upx-map { transition: height 280ms cubic-bezier(0.32, 0.72, 0, 1); }
-          .upx-split.sheet-half .upx-map { height: calc(100% - 50vh + 24px); height: calc(100% - 50dvh + 24px); }
-
+          /* Halvöppen lista: kartan ligger kvar bakom glaset och får luft nertill i koden
+             (setPadding), så att kartans mitt är mitten av det du ser. */
           /* Rubriken står kvar när gardinen är nere; raderna göms. */
           .upx-split.sheet-min:not(.upx-drar) .upx-rader { display: none !important; }
           /* Gardinen dras med fingret i handtaget och rubriken (2026-12-14). */

@@ -221,6 +221,9 @@ class ProvMap {
     return this.flytta({ center: mitt, zoom: z })
   }
   resize() { this.rita(); this.skicka('resize'); return this }
+  private luft = { top: 0, bottom: 0, left: 0, right: 0 }
+  setPadding(p: Partial<{ top: number; bottom: number; left: number; right: number }>) { this.luft = { ...this.luft, ...p }; return this }
+  getPadding() { return this.luft }
   remove() {
     this.borta = true
     window.removeEventListener('resize', this.vidStorlek)
