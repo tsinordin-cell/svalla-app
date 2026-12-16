@@ -319,7 +319,11 @@ function LeaderboardSection({
                 style={{
                   display: 'flex', alignItems: 'center', gap: 10,
                   padding: '10px 12px', borderRadius: 14,
-                  background: isTop3 ? `${accentColor}0d` : 'rgba(10,123,140,0.03)',
+                  // color-mix i stället för `${accentColor}0d` (2026-12-16, Tom: "Fixa Magiska turer"):
+                  // strängen "background:#c96e2a0d" träffade kontrastregeln för orange knappar i
+                  // globals.css (:is(a,button)[style*="background:#c96e2a"]), så raderna blev helt
+                  // orange med mörk text. Samma svaga ton på 5 % som det alltid var tänkt.
+                  background: isTop3 ? `color-mix(in srgb, ${accentColor} 5%, transparent)` : 'rgba(10,123,140,0.03)',
                   border: isTop3 ? `1.5px solid ${accentColor}22` : '1px solid rgba(10,123,140,0.06)',
                   textDecoration: 'none',
                   WebkitTapHighlightColor: 'transparent',
