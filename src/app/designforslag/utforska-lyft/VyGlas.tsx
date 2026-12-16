@@ -163,7 +163,7 @@ function GlasRad({ p }: { p: Poi }) {
 
 
 const CSS = `
-.ga-skal { position: relative; height: calc(100dvh - var(--nav-h, 64px) - env(safe-area-inset-bottom, 0px)); overflow: hidden; background: #f6f3ed; font-family: Inter, system-ui, sans-serif; color: #10212c; }
+.ga-skal { position: relative; height: calc(100dvh - var(--ul-nav, 64px)); overflow: hidden; background: #f6f3ed; font-family: Inter, system-ui, sans-serif; color: #10212c; }
 .ga-karta { position: absolute; inset: 0; }
 .ga-markorer { position: absolute; inset: 0; pointer-events: none; }
 .ga-attr { position: absolute; right: 8px; bottom: 116px; font-size: 9px; color: rgba(16,33,44,0.45); }

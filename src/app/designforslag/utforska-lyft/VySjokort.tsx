@@ -140,7 +140,7 @@ function SjoRad({ p }: { p: Poi }) {
 }
 
 const CSS = `
-.sk-skal { position: relative; height: calc(100dvh - var(--nav-h, 64px) - env(safe-area-inset-bottom, 0px)); overflow: hidden; display: flex; flex-direction: column;
+.sk-skal { position: relative; height: calc(100dvh - var(--ul-nav, 64px)); overflow: hidden; display: flex; flex-direction: column;
   background: #f7f1e5; color: ${BLACK}; font-family: Inter, system-ui, sans-serif; }
 .sk-huvud { position: relative; z-index: 5; background: #f8f2e6; padding: calc(env(safe-area-inset-top, 0px) + 14px) 0 0;
   border-bottom: 1px solid rgba(31,58,77,0.16); box-shadow: 0 6px 18px rgba(60,45,20,0.08); }

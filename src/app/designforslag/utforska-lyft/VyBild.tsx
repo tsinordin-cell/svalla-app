@@ -137,7 +137,7 @@ function Bildkort({ p }: { p: Poi }) {
   const kat = platsKategori(p)
   return (
     <article className="bk-bildkort">
-      <PlatsBild p={p} kat={kat} storlek={100} radie={0} bred />
+      <PlatsBild p={p} kat={kat} storlek={100} radie={0} bred klass="bk-bild" />
       <span className="bk-bildkort-kat" style={{ background: katFarg(kat) }}><Svg html={katIkon(kat, 12, '#fff', 2.6)} />{KAT_NAMN[kat]}</span>
       <div className="bk-bildkort-text">
         <span className="bk-bildkort-namn">{p.name}</span>
@@ -149,7 +149,7 @@ function Bildkort({ p }: { p: Poi }) {
 }
 
 const CSS = `
-.bk-skal { position: relative; height: calc(100dvh - var(--nav-h, 64px) - env(safe-area-inset-bottom, 0px)); overflow: hidden; background: #f4efe6;
+.bk-skal { position: relative; height: calc(100dvh - var(--ul-nav, 64px)); overflow: hidden; background: #f4efe6;
   font-family: Inter, system-ui, sans-serif; color: #10212c; }
 .bk-karta { position: absolute; inset: 0; }
 .bk-markorer { position: absolute; inset: 0; pointer-events: none; }
@@ -198,7 +198,8 @@ const CSS = `
 .bk-bildkort { position: relative; flex: 0 0 168px; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: #fff;
   box-shadow: 0 1px 2px rgba(16,42,67,0.08), 0 6px 18px rgba(16,42,67,0.12); }
 .bk-gardin.oppen .bk-bildkort { flex: 0 0 auto; }
-.bk-gardin.oppen .bk-bildkort > span:first-child { height: 170px !important; }
+.bk-bild { height: 100px; }
+.bk-gardin.oppen .bk-bild { height: 180px; }
 .bk-bildkort-kat { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 6px; border-radius: 999px; color: #fff;
   font: 700 10.5px/1 Inter, system-ui, sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
 .bk-bildkort-text { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 3px; }

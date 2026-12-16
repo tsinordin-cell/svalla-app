@@ -112,6 +112,20 @@ export function useUtforska() {
 
   useEffect(() => { setMitt(vyFranUrl()) }, [])
 
+  // Bottenmenyn är högre än --nav-h (texterna under ikonerna). Sidan mäter den
+  // så att gardinens nederkant inte hamnar bakom menyn.
+  useEffect(() => {
+    const mat = () => {
+      const nav = document.querySelector('.svalla-nav')
+      const h = nav && window.innerWidth < 1024 ? Math.round(nav.getBoundingClientRect().height) : 0
+      document.documentElement.style.setProperty('--ul-nav', `${h || 64}px`)
+    }
+    mat()
+    const t = window.setTimeout(mat, 600)
+    window.addEventListener('resize', mat)
+    return () => { window.clearTimeout(t); window.removeEventListener('resize', mat) }
+  }, [])
+
   useEffect(() => {
     const el = kartRef.current
     if (!el) return
@@ -261,19 +275,19 @@ export function vaderText(v: Vader) {
 }
 
 /** Bild till listan: platsens egen bild, annars en ruta i kategorins färg med ikonen. */
-export function PlatsBild({ p, kat, storlek, radie, bred }: { p: Poi; kat: Kat; storlek: number; radie: number; bred?: boolean }) {
+export function PlatsBild({ p, kat, storlek, radie, bred, klass }: { p: Poi; kat: Kat; storlek: number; radie: number; bred?: boolean; klass?: string }) {
   const [fel, setFel] = useState(false)
-  const stil: React.CSSProperties = { width: bred ? '100%' : storlek, height: storlek, borderRadius: radie, overflow: 'hidden', flex: '0 0 auto', position: 'relative' }
+  const stil: React.CSSProperties = { width: bred ? '100%' : storlek, height: klass ? undefined : storlek, borderRadius: radie, overflow: 'hidden', flex: '0 0 auto', position: 'relative' }
   if (p.image_url && !fel) {
     return (
-      <span style={stil}>
+      <span className={klass} style={stil}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.image_url} alt="" loading="lazy" onError={() => setFel(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </span>
     )
   }
   return (
-    <span style={{ ...stil, background: `linear-gradient(140deg, ${katFarg(kat)}, ${katFarg(kat)}cc)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <span className={klass} style={{ ...stil, background: `linear-gradient(140deg, ${katFarg(kat)}, ${katFarg(kat)}cc)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <Svg html={katIkon(kat, Math.round(Math.min(storlek, 120) * 0.42))} />
     </span>
   )
