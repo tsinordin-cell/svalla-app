@@ -242,7 +242,8 @@ export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer, lad
     </>
   )
   return (
-    <header className="md-sam-huvud">
+    // div och inte <header>: globals.css ger alla <header> i mörkt tema ett tätt band (!important).
+    <div className="md-sam-huvud">
       <Link href="/meddelanden" className="md-sam-knapp md-sam-bak md-bara-mobil" aria-label="Tillbaka till meddelanden">
         <Ikon d={IKON.bak} s={22} w={2.2} />
       </Link>
@@ -252,7 +253,7 @@ export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer, lad
       <button type="button" className="md-sam-knapp md-sam-mer" aria-label="Fler val" onClick={onMer}>
         <Ikon d={IKON.mer} s={24} w={3} />
       </button>
-    </header>
+    </div>
   )
 }
 
