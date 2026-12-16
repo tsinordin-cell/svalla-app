@@ -39,6 +39,13 @@ export default function PlaneraNyClient() {
  }, [])
 
 
+ // Varje nytt steg börjar överst, så att havsbandet med rubriken och stegräknaren
+ // syns. Bandet följer inte med när man skrollar, och utan detta stod steg 2 kvar
+ // långt ner i listan om man hade valt en hamn längre ner i steg 1.
+ useEffect(() => {
+ window.scrollTo({ top: 0 })
+ }, [step])
+
  function toggleInterest(v: Interest) {
  setInterests(prev =>
  prev.includes(v) ? prev.filter(x => x !== v) : [...prev, v]
