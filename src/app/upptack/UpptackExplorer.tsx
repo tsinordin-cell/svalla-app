@@ -418,7 +418,8 @@ export default function UpptackExplorer() {
     const topp = toppRef.current?.getBoundingClientRect().height ?? 112
     const hel = (split?.clientHeight ?? window.innerHeight) - topp - 8
     const halv = (window.visualViewport?.height ?? window.innerHeight) * 0.5
-    return { min: 112, half: Math.min(halv, hel), full: hel }
+    // Hopfälld gardin 64 px (2026-12-16, Tom: mer karta). Samma som i CSS:en.
+    return { min: 64, half: Math.min(halv, hel), full: hel }
   }
   function draStart(e: React.PointerEvent<HTMLElement>) {
     const lista = listScrollRef.current
@@ -1425,7 +1426,7 @@ export default function UpptackExplorer() {
                 {query.trim() ? `”${query.trim()}”` : utanWebgl || !omrade ? 'Utforska' : `Runt ${omrade}`}
               </h2>
               <span className="upx-list-count">
-                {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : utanWebgl ? `${filteredPois.length} platser` : `${filteredPois.length} platser i denna vy`}
+                {loading ? 'Hämtar platser…' : error ? 'Inga platser hämtade' : utanWebgl ? `${filteredPois.length} platser` : <>{filteredPois.length} platser<span className="upx-list-vy"> i denna vy</span></>}
               </span>
             </span>
             <button
@@ -2186,7 +2187,7 @@ export default function UpptackExplorer() {
             box-shadow: 0 -8px 30px rgba(16, 42, 67, 0.12);
             transition: height 280ms cubic-bezier(0.32, 0.72, 0, 1);
           }
-          .upx-split.sheet-min  .upx-list { height: 112px; }
+          .upx-split.sheet-min  .upx-list { height: 64px; }
           .upx-split.sheet-half .upx-list { height: 50vh; height: 50dvh; }
           /* Helskärm räknas från listans egen ruta: överkanten hamnar under sök och kategorier. */
           .upx-split.sheet-full .upx-list { height: calc(100% - var(--upx-header-h, 112px) - 8px); }
@@ -2232,11 +2233,22 @@ export default function UpptackExplorer() {
           .upx-rader { padding-bottom: 64px; }
           .upx-split.sheet-min .upx-bildstack { display: flex; }
           .upx-split:not(.sheet-min) .upx-bildstack { display: none; }
+          /* Hopfälld gardin (2026-12-16, Tom: "tar för mycket", mer karta): en rad med
+             bilder, ortnamn och antal, 64 px hög som före Glas. Raden står ovanför
+             bottenmenyns dyning och Logga tur-knappen; "Tipsa oss" står till höger. */
+          .upx-split.sheet-min .upx-sheet-handle { height: 13px; }
+          .upx-split.sheet-min .upx-list-meta { padding: 0 72px 0 16px; gap: 10px; }
+          .upx-split.sheet-min .upx-list-titel { flex-direction: row; align-items: baseline; gap: 8px; }
+          .upx-split.sheet-min .upx-list-rubrik { flex: 0 1 auto; min-width: 0; font-size: 16px; letter-spacing: -0.3px; }
+          .upx-split.sheet-min .upx-list-count { flex: 0 0 auto; margin-top: 0; font-size: 13px; white-space: nowrap; }
+          .upx-split.sheet-min .upx-list-vy { display: none; }
+          .upx-split.sheet-min .upx-bildstack img { width: 28px; height: 28px; box-shadow: 0 0 0 2px #fff, 0 2px 5px rgba(16, 42, 67, 0.18); }
+          .upx-split.sheet-min .upx-bildstack img + img { margin-left: -10px; }
 
           /* Väder och källrad nere till vänster ovanför gardinen. "Tipsa oss" står till höger. */
-          .upx-weather-wrap { left: 12px; right: auto; bottom: 134px; }
+          .upx-weather-wrap { left: 12px; right: auto; bottom: 86px; }
           .upx-split.list-collapsed .upx-weather-wrap { left: 12px; }
-          .upx-attr { left: 12px; right: auto; bottom: 116px; top: auto; font-size: 9px; }
+          .upx-attr { left: 12px; right: auto; bottom: 68px; top: auto; font-size: 9px; }
           .upx-split.sheet-half .upx-weather-wrap { bottom: calc(50vh + 22px); bottom: calc(50dvh + 22px); }
           .upx-split.sheet-half .upx-attr { bottom: calc(50vh + 4px); bottom: calc(50dvh + 4px); }
           .upx-split.sheet-half .upx-locate { top: auto; bottom: calc(50vh + 12px); bottom: calc(50dvh + 12px); }
@@ -2275,6 +2287,9 @@ export default function UpptackExplorer() {
         [data-theme="dark"] .upx-card-meta, [data-theme="dark"] .upx-card-island, [data-theme="dark"] .upx-card-desc { color: #9db4bf; }
         [data-theme="dark"] .upx-card:hover, [data-theme="dark"] .upx-card.hovered { background: rgba(255, 255, 255, 0.06); }
         [data-theme="dark"] .upx-bildstack img { box-shadow: 0 0 0 2.5px #16232c, 0 3px 8px rgba(0, 0, 0, 0.3); }
+        @media (max-width: 900px) {
+          [data-theme="dark"] .upx-split.sheet-min .upx-bildstack img { box-shadow: 0 0 0 2px #16232c, 0 2px 5px rgba(0, 0, 0, 0.3); }
+        }
         [data-theme="dark"] .upx-list-toggle { background: rgba(255, 255, 255, 0.1); }
         [data-theme="dark"] .upx-sheet-grip { background: rgba(255, 255, 255, 0.28); }
         [data-theme="dark"] .upx-list-reopen { color: #9fd0ee; }
