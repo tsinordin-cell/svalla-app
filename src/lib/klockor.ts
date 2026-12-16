@@ -6,8 +6,8 @@
  * här för att kunna testas utan React (src/lib/klockor.test.ts).
  *
  * 2026-10-21: /planera/[id] (en planerad rutt) har avståndsbadgen längst upp
- * till höger i headern, och klockorna hamnade ovanpå den. /planera och
- * /planera/ny har inget där och behåller klockorna.
+ * till höger i headern, och klockorna hamnade ovanpå den. (/planera/ny döljer
+ * dem sedan 2026-12-15, se nedan.)
  *
  * 2026-10-26: /tur/[id] har dela- och mer-knapparna i samma hörn; klockorna låg
  * ovanpå dem och över texten när man skrollade.
@@ -38,6 +38,9 @@ export function visaGlobalaKlockor(path: string, inloggad: boolean): boolean {
   // 2026-11-19: /planera har flikraden Planera, Rutter, Öar, Färjor överst, och
   // ikonerna låg ovanpå fliken Färjor på telefon. /planera/ny har ingen flikrad.
   if (path === '/planera' || path === '/planera/') return false
+  // 2026-12-15: guiden /planera/ny har en blå topp med egen tillbakaknapp och
+  // stegräknare, och ikonerna låg ovanpå den (Tom valde förslag A, där de döljs).
+  if (path === '/planera/ny' || path === '/planera/ny/') return false
   // 2026-11-25: /logga har toppraden AppTopBar med samma knappar. Undersidorna
   // (/logga/manuell) har den inte och behåller de flytande.
   if (path === '/logga' || path === '/logga/') return false

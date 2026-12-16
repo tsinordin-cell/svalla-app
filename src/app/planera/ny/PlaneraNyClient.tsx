@@ -2,18 +2,10 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { DEPARTURES, hamnMedId, sortRegions, requiresLock, isLandlocked, haversineKm, type Departure, type Interest } from '@/lib/planner-client'
-import Icon, { type IconName } from '@/components/Icon'
+import Icon from '@/components/Icon'
+import Steg3Intressen from './Steg3Intressen'
 import { track } from '@/lib/analytics-events'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
-
-const INTERESTS: { value: Interest; label: string; iconName: IconName }[] = [
- { value: 'krog', label: 'Krog & mat',       iconName: 'utensils' },
- { value: 'bastu', label: 'Bastu',           iconName: 'sun' },
- { value: 'bad', label: 'Bad & klippor',     iconName: 'waves' },
- { value: 'brygga', label: 'Brygga & hamn',  iconName: 'anchor' },
- { value: 'natur', label: 'Natur & vandring', iconName: 'leaf' },
- { value: 'bensin', label: 'Bränslestopp',   iconName: 'fuel' },
-]
 
 type Step = 'start' | 'end' | 'interests' | 'saving'
 
@@ -243,6 +235,24 @@ export default function PlaneraNyClient() {
  )
  }
 
+ // Steg 3 har eget utseende med havsbandet överst (Toms val A, 2026-12-15).
+ // Medan rutten sparas står sidan kvar och knappen visar att Svalla letar.
+ if ((step === 'interests' || step === 'saving') && startDep && endDep) {
+  return (
+   <Steg3Intressen
+    start={startDep}
+    mal={endDep}
+    valda={interests}
+    vaxla={toggleInterest}
+    bytRiktning={() => { setStartDep(endDep); setEndDep(startDep) }}
+    tillbaka={() => setStep('end')}
+    skapa={handleCreate}
+    fel={error}
+    sparar={step === 'saving'}
+   />
+  )
+ }
+
  return (
  <div style={{
  minHeight: '100dvh', background: 'var(--bg)',
@@ -317,115 +327,6 @@ export default function PlaneraNyClient() {
  </div>
  )}
 
- {/* Steg 3: Intressen */}
- {step === 'interests' && (
- <div>
- <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Vad vill du uppleva?</h1>
- <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>
- Välj ett eller flera intressen. Vi föreslår stopp längs vägen.
- </p>
-
- {/* Rutt-sammanfattning */}
- {startDep && endDep && (() => {
- const km = Math.round(haversineKm(startDep.lat, startDep.lng, endDep.lat, endDep.lng))
- const tripType = km < 20 ? 'Kort dagstur' : km < 50 ? 'Dagstur' : km < 100 ? 'Helgtur' : 'Flerdagstur'
- return (
- <div style={{ background: 'var(--white)', borderRadius: 14, padding: '12px 16px', marginBottom: 20, border: '1px solid rgba(10,123,140,0.1)' }}>
- <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
- <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
- <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--sea)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{startDep.name}</span>
- <svg viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={2} style={{ width: 16, height: 16, flexShrink: 0 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
- </svg>
- <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--sea)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{endDep.name}</span>
- </div>
- <button
- onClick={() => { setStartDep(endDep); setEndDep(startDep) }}
- title="Byt riktning"
- aria-label="Byt riktning"
- style={{ flexShrink: 0, width: 30, height: 30, borderRadius: '50%', border: '1px solid rgba(10,123,140,0.15)', background: 'var(--bg)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
- >
- <svg viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={2} style={{ width: 14, height: 14 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
- </svg>
- </button>
- </div>
- <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
- <span style={{ background: 'rgba(10,123,140,0.08)', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 800, color: 'var(--sea)' }}>~{km} km</span>
- <span style={{ background: 'rgba(10,123,140,0.05)', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 600, color: 'var(--txt3)' }}>{tripType}</span>
- </div>
- </div>
- )
- })()}
-
- <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 24 }}>
- {INTERESTS.map(i => (
- <button
- key={i.value}
- onClick={() => toggleInterest(i.value)}
- aria-pressed={interests.includes(i.value)}
- style={{
- padding: '14px', borderRadius: 14, cursor: 'pointer', textAlign: 'left',
- border: interests.includes(i.value) ? 'none' : '1px solid rgba(10,123,140,0.12)',
- background: interests.includes(i.value) ? 'var(--grad-sea)' : 'var(--white)',
- boxShadow: interests.includes(i.value) ? '0 4px 16px rgba(10,123,140,0.3)' : '0 1px 6px rgba(0,45,60,0.06)',
- display: 'flex', alignItems: 'center', gap: 10,
- } as React.CSSProperties}
- >
- <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 10, background: interests.includes(i.value) ? 'rgba(255,255,255,0.18)' : 'rgba(10,123,140,0.10)', color: interests.includes(i.value) ? '#fff' : 'var(--sea)', flexShrink: 0 }}>
- <Icon name={i.iconName} size={18} stroke={2} />
- </span>
- <span style={{ fontSize: 13, fontWeight: 700, color: interests.includes(i.value) ? '#fff' : 'var(--txt)' }}>
- {i.label}
- </span>
- </button>
- ))}
- </div>
-
- {error && (
- <p style={{ fontSize: 13, color: 'var(--red, #c03)', marginBottom: 12 }}>{error}</p>
- )}
-
- <button
- onClick={handleCreate}
- disabled={interests.length === 0}
- style={{
- width: '100%', padding: '16px', borderRadius: 16, border: 'none',
- cursor: interests.length > 0 ? 'pointer' : 'not-allowed',
- background: interests.length > 0 ? 'var(--grad-sea)' : 'var(--txt3)',
- color: '#fff', fontSize: 16, fontWeight: 700,
- boxShadow: interests.length > 0 ? '0 4px 20px rgba(10,123,140,0.4)' : 'none',
- transition: 'all 0.2s',
- }}
- >
- {interests.length > 0 ? 'Hitta stopp längs rutten →' : 'Välj minst ett intresse'}
- </button>
- </div>
- )}
-
- {/* Sparar */}
- {step === 'saving' && (
- <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 220, gap: 18 }}>
- <div style={{
-   display: 'flex', alignItems: 'center', justifyContent: 'center',
-   width: 72, height: 72, borderRadius: '50%',
-   background: 'var(--grad-sea)',
-   boxShadow: '0 4px 20px rgba(10,123,140,0.35)',
-   animation: 'spin 2s linear infinite',
- }}>
-   <svg width={32} height={32} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-     <circle cx={12} cy={12} r={10} />
-     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-     <path d="M2 12h20" />
-   </svg>
- </div>
- <div style={{ textAlign: 'center' }}>
-   <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', margin: '0 0 6px' }}>Tittar på kartan…</p>
-   <p style={{ fontSize: 13, color: 'var(--txt3)' }}>Hittar de bästa stoppen längs din rutt</p>
- </div>
- <style>{`@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }`}</style>
- </div>
- )}
  </div>
  </div>
  )
