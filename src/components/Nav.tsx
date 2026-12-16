@@ -182,6 +182,28 @@ export default function Nav() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [klockorAktiva, path])
+  // 2026-12-16 (Tom: "mindre när man scrollar nedåt ... tillbaka sin storlek så fort man
+  // scrollar uppåt", som Instagram): glaskapseln krymper vid skroll nedåt och blir hel
+  // igen direkt vid skroll uppåt eller nära toppen. Bara utseendet ändras (globals.css,
+  // under 1024 px); --nav-h är densamma, så sidan hoppar inte. Sidor som inte skrollar
+  // själva (Utforska med kartan) behåller hel meny.
+  const [kompakt, setKompakt] = useState(false)
+  useEffect(() => {
+    setKompakt(false)   // ny sida: hel meny tills man skrollar
+    if (!showNav) return
+    let senast = window.scrollY, ack = 0
+    const onScroll = () => {
+      const y = window.scrollY, d = y - senast
+      senast = y
+      if (y < 48) { ack = 0; setKompakt(false); return }
+      if (d === 0) return
+      ack = (ack > 0) === (d > 0) ? ack + d : d
+      if (ack > 32) setKompakt(true)
+      else if (ack < -4) setKompakt(false)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [showNav, path])
   if (!showNav) return null
 
   // Inloggad så fort sessionen finns, utan att vänta på aliaset från users-tabellen.
@@ -300,7 +322,7 @@ export default function Nav() {
           <NotificationBell />
         </div>
       )}
-    <nav aria-label="Navigering" className={iChattrum ? 'svalla-nav svalla-nav--doljmobil' : 'svalla-nav'} style={{
+    <nav aria-label="Navigering" className={['svalla-nav', iChattrum && 'svalla-nav--doljmobil', kompakt && 'svalla-nav--kompakt'].filter(Boolean).join(' ')} style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       height: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px))',
       background: 'var(--nav-bg)',
@@ -318,13 +340,8 @@ export default function Nav() {
       WebkitBackfaceVisibility: 'hidden',
       backfaceVisibility: 'hidden',
     }}>
-      {/* 2026-11-24 (Tom valde riktning C, "Vattenlinjen"): bottenmenyns överkant är en
-          vattenlinje som reser sig i en dyning kring mittknappen. Visas bara under 1024 px
-          (globals.css); sidomenyn på dator är oförändrad. */}
-      <svg className="nav-dyning" viewBox="0 0 152 21" aria-hidden="true">
-        <path d="M0,21 C42,21 46,1 76,1 C106,1 110,21 152,21 Z" fill="var(--nav-yta)" />
-        <path d="M0,20.5 C42,20.5 46,0.5 76,0.5 C106,0.5 110,20.5 152,20.5" fill="none" stroke="var(--nav-border)" strokeWidth="1" />
-      </svg>
+      {/* 2026-12-16 (Tom valde A, "Glaskapsel"): under 1024 px är menyn en flytande
+          glaskapsel (.nav-inner i globals.css) i stället för vattenlinjen med dyningen. */}
 
       {/* Desktop: SVALLA-logotyp längst upp i sidebaren. 2026-11-23 (menyförslaget):
           inloggad går den till flödet, appens hem. Utloggad går den till startsidan. */}
@@ -414,7 +431,7 @@ export default function Nav() {
               textDecoration: 'none',
               // 2026-11-23 (menyförslaget): aktiv flik i --sea (8,0:1 mot vitt) med fet text
               // och tonad bakgrund bakom ikonen. Förut --teal (4,4:1) och halvfet.
-              color: active ? 'var(--sea)' : 'var(--txt3)',
+              color: active ? 'var(--sea)' : 'var(--nav-inaktiv, var(--txt3))',
               fontSize: 11, fontWeight: active ? 700 : 500,
               position: 'relative',
               WebkitTapHighlightColor: 'transparent',
@@ -432,7 +449,7 @@ export default function Nav() {
               <>
                 {/* Bottenmenyn (under 1024 px) säger "Profil": namnet står på profilsidan och
                     långa namn kapades. Sidomenyn på dator visar aliaset som förut. */}
-                <span className="nav-etikett-mobil">Profil</span>
+                <span className="nav-etikett-mobil nav-etikett">Profil</span>
                 <span className="nav-etikett-dator" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 64,
                   // Aliaset döljs tills vi vet vem som är inloggad, så att "Profil" inte blinkar förbi.
                   visibility: profilVantar ? 'hidden' : undefined }}>
@@ -440,17 +457,9 @@ export default function Nav() {
                 </span>
               </>
             ) : (
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 64 }}>
+              <span className="nav-etikett" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 64 }}>
                 {tab.label}
               </span>
-            )}
-            {/* Aktiv flik i bottenmenyn: en krusning på vattenlinjen, samma våg som i loggan.
-                Låg (drygt 2 px) så att den läses som en del av linjen, inte som något ovanför ikonen. */}
-            {active && (
-              <svg className="nav-vag" viewBox="0 0 30 11" aria-hidden="true">
-                <rect x="0" y="5" width="30" height="3" fill="var(--nav-yta)" />
-                <path d="M1,6.5 Q8,2 15,6.5 Q22,2 29,6.5" fill="none" stroke="var(--sea)" strokeWidth="2" strokeLinecap="round" />
-              </svg>
             )}
             {active && (
               <span className="nav-active-bar" style={{
