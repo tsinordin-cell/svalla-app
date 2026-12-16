@@ -2065,11 +2065,11 @@ export default function UpptackExplorer() {
         .upx-map .maplibregl-ctrl-group button:hover { background-color: rgba(16, 42, 67, 0.05); }
 
         /* OSM-attribution. Liten rad i nederkanten, som på en vanlig karta.
-           På dator sitter den till vänster om "Tipsa oss". */
+           "Tipsa oss" finns inte på kartan (2026-12-16), så raden står i hörnet. */
         .upx-attr {
           position: absolute;
           z-index: 500;
-          right: 168px;
+          right: 12px;
           bottom: 6px;
           padding: 0 3px;
           border-radius: 3px;
@@ -2200,7 +2200,7 @@ export default function UpptackExplorer() {
           .upx-split.sheet-min:not(.upx-drar) .upx-rader { display: none !important; }
           /* Gardinen dras med fingret i handtaget och rubriken (2026-12-14). */
           .upx-split .upx-sheet-handle, .upx-split .upx-list-meta { touch-action: none; user-select: none; -webkit-user-select: none; }
-          .upx-list-meta { padding: 2px 72px 12px 18px; cursor: pointer; }
+          .upx-list-meta { padding: 2px 18px 12px 18px; cursor: pointer; }
           .upx-list-toggle { display: none; }
           .upx-list-reopen { display: none; }
           /* Under draget göms vädret, positionsknappen och källraden så att de inte hamnar på gardinen. */
@@ -2237,7 +2237,7 @@ export default function UpptackExplorer() {
              bilder, ortnamn och antal, 64 px hög som före Glas. Raden står ovanför
              bottenmenyns dyning och Logga tur-knappen; "Tipsa oss" står till höger. */
           .upx-split.sheet-min .upx-sheet-handle { height: 13px; }
-          .upx-split.sheet-min .upx-list-meta { padding: 0 72px 0 16px; gap: 10px; }
+          .upx-split.sheet-min .upx-list-meta { padding: 0 16px; gap: 10px; }
           .upx-split.sheet-min .upx-list-titel { flex-direction: row; align-items: baseline; gap: 8px; }
           .upx-split.sheet-min .upx-list-rubrik { flex: 0 1 auto; min-width: 0; font-size: 16px; letter-spacing: -0.3px; }
           .upx-split.sheet-min .upx-list-count { flex: 0 0 auto; margin-top: 0; font-size: 13px; white-space: nowrap; }
