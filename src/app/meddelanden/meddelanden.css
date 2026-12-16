@@ -257,7 +257,7 @@ a.md-sam-vem:active .md-sam-namn { transform: scale(0.97); }
 .md-flode {
   flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   /* Överst plats för toppraden, som ligger ovanpå chatten (2026-12-16). */
-  padding: calc(env(safe-area-inset-top, 0px) + var(--md-huvud-h, 0px) + 12px) 12px 8px; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--md-huvud-h, 0px) + 12px) 12px calc(var(--md-komp-h, 0px) + 8px); display: flex; flex-direction: column;
 }
 /* Förfrågan-rutan ligger överst i chatten, under toppraden. */
 .md-flode > .md-banner { margin: 0 auto 12px; padding: 0 4px; flex-shrink: 0; }
@@ -279,7 +279,7 @@ a.md-sam-vem:active .md-sam-namn { transform: scale(0.97); }
 }
 .md-rad--egen .md-kol { align-items: flex-end; cursor: pointer; }
 @media (min-width: 1024px) {
-  .md-flode { padding: calc(var(--md-huvud-h, 0px) + 16px) 28px 8px; }
+  .md-flode { padding: calc(var(--md-huvud-h, 0px) + 16px) 28px calc(var(--md-komp-h, 0px) + 8px); }
   .md-kol { max-width: min(62%, 520px); }
 }
 
@@ -342,11 +342,29 @@ a.md-sam-vem:active .md-sam-namn { transform: scale(0.97); }
 button.md-bild { padding: 0; border: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
 
 /* Skrivfält */
+/* Tom 2026-12-16: "Kolla vad vi kan göra med bottom bar i meddelanden också. Så att allting matchar".
+   Som toppraden: inget band. Skrivfältet är en glaskapsel som ligger ovanpå chatten, och bakom
+   hemindikatorn finns sidans färg med oskärpa som tonar bort uppåt. Höjden mäts i Skrivfalt
+   (--md-komp-h) så att chatten alltid får plats ovanför fältet. */
 .md-komp {
-  flex-shrink: 0; padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: var(--md-glas);
-  -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
-  border-top: 1px solid var(--md-linje); position: relative; z-index: 5;
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+.md-komp > * { pointer-events: auto; }
+.md-komp::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -12px; bottom: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top,
+    var(--md-topp-frost) 0,
+    var(--md-topp-frost) calc(env(safe-area-inset-bottom, 0px) - 4px),
+    transparent calc(env(safe-area-inset-bottom, 0px) + 10px));
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 calc(env(safe-area-inset-bottom, 0px) + 8px), transparent 100%);
+  mask-image: linear-gradient(to top, #000 0, #000 calc(env(safe-area-inset-bottom, 0px) + 8px), transparent 100%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .md-komp::before { background: linear-gradient(to top, var(--bg) 0, var(--bg) calc(env(safe-area-inset-bottom, 0px) + 8px), transparent 100%); }
 }
 .md-komp-rad { display: flex; align-items: flex-end; gap: 4px; width: 100%; max-width: 760px; margin: 0 auto; }
 .md-komp .md-rund { color: var(--txt2); }
@@ -355,7 +373,14 @@ button.md-bild { padding: 0; border: 0; margin: 0; font: inherit; color: inherit
    syns, fylld och avlång. Rutan är 48 px hög, alla knappar har 44 px tryckyta. */
 .md-falt {
   flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 0; margin: 0;
-  padding: 2px; min-height: 48px; border-radius: 24px; background: var(--md-falt-bg);
+  padding: 2px; min-height: 48px; border-radius: 24px;
+  /* Samma glas som toppradens knappar (2026-12-16), i stället för den täta sandfärgen. */
+  background: var(--md-knapp);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 0 0 0.5px var(--md-knapp-linje);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .md-falt, .md-komp .md-svarsrad, .md-komp .md-insp .md-rund { background: var(--white) !important; }
 }
 /* Ingen ram runt rutan när man trycker i den (Toms önskan 2026-11-26). Markören visar var man skriver. */
 .md-falt textarea {
@@ -523,6 +548,12 @@ button.md-bild { padding: 0; border: 0; margin: 0; font: inherit; color: inherit
 }
 .md-svarsrad-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .md-svarsrad .md-citat-text { -webkit-line-clamp: 1; }
+/* I skrivfältet ligger svarsraden över chatten, så den får samma glas som fältet. */
+.md-komp .md-svarsrad {
+  background: var(--md-knapp);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 0 0 0.5px var(--md-knapp-linje);
+}
 .md-rund--liten { width: 32px !important; height: 32px !important; color: var(--txt2); }
 
 /* Knappar bredvid bubblan på dator */
@@ -563,6 +594,11 @@ button.md-bild { padding: 0; border: 0; margin: 0; font: inherit; color: inherit
 /* Inspelningsraden ersätter skrivfältet medan man spelar in. */
 .md-insp { align-items: center; }
 .md-insp-kasta { color: var(--txt2); }
+.md-komp .md-insp .md-rund {
+  background: var(--md-knapp);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 0 0 0.5px var(--md-knapp-linje);
+}
 .md-insp-falt {
   flex: 1; min-width: 0; height: 44px; margin: 0 2px; padding: 0 14px;
   display: flex; align-items: center; gap: 10px;

@@ -462,9 +462,22 @@ export function Skrivfalt({ text, setText, onSkicka, placeholder, kanSkicka, onB
   rost?: RostInspelning
 }) {
   const ref = useRef<HTMLTextAreaElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
   useEffect(() => {
     if (fokusSignal) ref.current?.focus()
   }, [fokusSignal])
+  // Skrivfältet ligger ovanpå chatten (2026-12-16, samma glas som toppraden). Chatten får lika
+  // mycket plats längst ner som fältet tar, även när det växer eller visar vad man svarar på.
+  useEffect(() => {
+    const form = formRef.current
+    const rot = form?.closest<HTMLElement>('.md-samtal')
+    if (!form || !rot || typeof ResizeObserver === 'undefined') return
+    const satt = () => rot.style.setProperty('--md-komp-h', `${Math.ceil(form.getBoundingClientRect().height)}px`)
+    satt()
+    const ro = new ResizeObserver(satt)
+    ro.observe(form)
+    return () => { ro.disconnect(); rot.style.removeProperty('--md-komp-h') }
+  }, [])
   // Fältet växer med texten upp till sex rader, sedan skrollar det.
   useEffect(() => {
     const el = ref.current
@@ -478,7 +491,7 @@ export function Skrivfalt({ text, setText, onSkicka, placeholder, kanSkicka, onB
   const visaMikrofon = !!rost?.kan && !skriver
 
   return (
-    <form className="md-komp" onSubmit={e => { e.preventDefault(); onSkicka() }}>
+    <form ref={formRef} className="md-komp" onSubmit={e => { e.preventDefault(); onSkicka() }}>
       {ovanfor}
       {spelarIn ? <Inspelningsrad rost={rost!} /> : (
       <div className="md-komp-rad">
