@@ -25,7 +25,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { SEAMARK_TILE } from '@/lib/map-tiles'
 import { kartytaFor } from '@/lib/kartvy'
 import { tagPlatssvar } from './platsdata'
-import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema } from './maplibre'
+import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema, provkartaBegard, startaProvkarta } from './maplibre'
 import { bevakaKartfel, giltigtCentrum, kartanSitterKvar, webglFinns } from '@/lib/kartskydd'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import type { Map as MLMap, Marker as MLMarker, Popup as MLPopup } from 'maplibre-gl'
@@ -691,13 +691,16 @@ export default function UpptackExplorer() {
       if (yta) setBounds(prev => prev ?? yta)
     }
     // Ingen WebGL: rita ingen karta. new Map kastar annars ett ohanterat fel.
-    if (!webglFinns()) {
+    // Undantag: testläget för förhandsvisningarnas skärmbilder (provkarta.ts).
+    const provkarta = provkartaBegard()
+    if (!webglFinns() && !provkarta) {
       setUtanWebgl(true)
       return
     }
     ;(async () => {
       let skapad: MLMap | null = null
       try {
+      if (provkarta) await startaProvkarta('glas')
       const maplibregl = await hamtaMaplibre()
       if (cancelled || !mapDivRef.current) return
 
@@ -1645,8 +1648,11 @@ export default function UpptackExplorer() {
           padding-bottom: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px));
           /* Genomskinligare glas som i Apple Kartor (2026-12-16, Tom): kartan syns
              igenom, oskärpan gör texten läsbar. Listan och gardinen är lite tätare. */
-          --upx-glas: rgba(255, 255, 255, 0.56);
-          --upx-glas-tatt: rgba(255, 255, 255, 0.66);
+          --upx-glas: rgba(255, 255, 255, 0.42);
+          --upx-glas-tatt: rgba(255, 255, 255, 0.5);
+          /* Måttlig oskärpa: kartans former syns igenom, inte bara dess färg (Tom på iPhone). */
+          --upx-glas-sudd: blur(14px) saturate(180%);
+          --upx-glas-sudd-tatt: blur(16px) saturate(180%);
           --upx-glas-kant: rgba(255, 255, 255, 0.75);
           /* Ingen skugga runt glaset (2026-12-16, Tom: "Skippa skuggorna runt menyerna"). */
           --upx-glas-skugga: none;
@@ -1657,8 +1663,8 @@ export default function UpptackExplorer() {
         .upx-glas, .upx-search, .upx-chip, .upx-list, .upx-locate, .upx-list-reopen, .upx-regionmeny,
         .upx-map .maplibregl-ctrl-group {
           background: var(--upx-glas);
-          -webkit-backdrop-filter: blur(22px) saturate(180%);
-          backdrop-filter: blur(22px) saturate(180%);
+          -webkit-backdrop-filter: var(--upx-glas-sudd);
+          backdrop-filter: var(--upx-glas-sudd);
           border: 1px solid var(--upx-glas-kant);
           box-shadow: var(--upx-glas-skugga);
         }
@@ -1813,8 +1819,8 @@ export default function UpptackExplorer() {
           border-radius: 22px;
           overflow: hidden;
           background: var(--upx-glas-tatt);
-          -webkit-backdrop-filter: blur(32px) saturate(180%);
-          backdrop-filter: blur(32px) saturate(180%);
+          -webkit-backdrop-filter: var(--upx-glas-sudd-tatt);
+          backdrop-filter: var(--upx-glas-sudd-tatt);
           display: flex;
           flex-direction: column;
           transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2124,8 +2130,8 @@ export default function UpptackExplorer() {
         .upx-split.list-collapsed .upx-weather-wrap { left: 16px; }
         .upx-weather-wrap > * {
           background: var(--upx-glas) !important;
-          -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-          backdrop-filter: blur(22px) saturate(180%) !important;
+          -webkit-backdrop-filter: var(--upx-glas-sudd) !important;
+          backdrop-filter: var(--upx-glas-sudd) !important;
           border: 1px solid var(--upx-glas-kant) !important;
           box-shadow: var(--upx-glas-skugga) !important;
           padding-left: 12px !important;
@@ -2153,8 +2159,8 @@ export default function UpptackExplorer() {
             padding: 7px 12px;
             border-radius: 16px;
             background: var(--upx-glas);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
-            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: var(--upx-glas-sudd);
+            backdrop-filter: var(--upx-glas-sudd);
             box-shadow: var(--upx-glas-skugga);
             font-size: 13px;
             font-weight: 600;
@@ -2265,8 +2271,8 @@ export default function UpptackExplorer() {
 
         /* Mörkt läge: mörkt glas. Kartan har sin egen mörka stil (svalla-mork.json). */
         [data-theme="dark"] .upx-shell {
-          --upx-glas: rgba(22, 35, 44, 0.52);
-          --upx-glas-tatt: rgba(22, 35, 44, 0.68);
+          --upx-glas: rgba(22, 35, 44, 0.42);
+          --upx-glas-tatt: rgba(22, 35, 44, 0.52);
           --upx-glas-kant: rgba(255, 255, 255, 0.14);
           --upx-glas-skugga: none;
           --upx-text: #e6eef3;
