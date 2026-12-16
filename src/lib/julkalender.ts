@@ -284,12 +284,12 @@ export const LUCKOR: Lucka[] = [
     dag: 20,
     titel: "Nyår i skärgården",
     teaser: "Två ställen i skärgården där du kan fira in det nya året.",
-    text: "Om elva dagar är det nyårsafton, och flera hotell i skärgården har nyårspaket. Sandhamn Seglarhotell firar 31 december med bubbel och en fyrarätters supé. På Marholmen i Roslagens skärgård finns nyårspaket med boende på hotellet, i eget hotellhus eller i villa.",
+    text: "Om elva dagar är det nyårsafton, och flera hotell i skärgården har nyårspaket. Sandhamn Seglarhotell firar 31 december med bubbel och en fyrarätters supé. På Marholmen i Roslagens skärgård finns nyårspaket med boende i eget hotellhus eller i villa. Hotellrummen var slutsålda den 16 december.",
     lank: "/guider/nyar-skargarden",
     lankText: "Läs Svallas guide till nyår i skärgården",
     kallor: [
       { namn: "Sandhamn Seglarhotell", url: "https://www.sandhamn.com/sv/kalender/nyarafton", last: "2026-11-13", citat: "Nyårsfirande | 31 DECEMBER 2026 ... en nyårsafton med bubbel, en festlig fyrarätters supé och skön stämning hela vägen fram till tolvslaget." },
-      { namn: "Marholmen", url: "https://marholmen.se/nyarsfirande/", last: "2026-11-13", citat: "Fira nyår på Marholmen i Roslagens skärgård ... Bo på hotell eller samla familjen och vännerna i ett eget Hotellhus, Skärgårdshus eller villa" }
+      { namn: "Marholmen", url: "https://marholmen.se/nyarsfirande/", last: "2026-12-16", citat: "Sylvesters Nyårspaket med boende i hotellrum | 2 nätter SLUTSÅLT ... Sylvesters Nyårspaket med boende i Hotellhus | 2 nätter BOKNINGEN ÄR ÖPPEN! ... Sylvesters Nyårspaket med boende i villa | 2 nätter BOKNINGEN ÄR ÖPPEN!" }
     ],
   },
   {

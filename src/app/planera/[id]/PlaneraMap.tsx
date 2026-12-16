@@ -368,7 +368,9 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // se en riktig karta med sin start och sitt mål, och samtidigt förstå att
   // linjen är på väg. Vi ritar medvetet INGEN fågelvägslinje i väntan — en rak
   // linje går tvärs över öarna och vore missvisande på en sjökortstjänst.
-  const beraknarRutt = !seaPath
+  // 2026-12-16: när API:t svarat att ingen linje kan ritas (unavailable) är
+  // beräkningen klar. Pillret snurrade då för evigt, på alla sådana rutter.
+  const beraknarRutt = !seaPath && quality !== 'unavailable'
   // Förklaringen under kartan ska rita linjen som kartan gör: heldragen när
   // rutten är beräknad, streckad annars. Den var alltid streckad (2026-12-10).
   const heldragenLinje = quality === 'precomputed' || quality === 'grid'

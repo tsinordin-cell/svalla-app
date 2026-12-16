@@ -11,7 +11,7 @@
  */
 
 import { SEA_WAYPOINTS, SEA_EDGES, buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
-import { pointOnLand, segmentCrossesLand, validatePathLand, inMaskCoverage, findRasterPath } from './landMask'
+import { pointOnLand, segmentCrossesLand, validatePathLand, inMaskCoverage, findRasterPath, vidAvskiltVatten } from './landMask'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
@@ -757,6 +757,14 @@ export function findSeaPathWithQuality(
   //    inte undantagna: spärren är skriven för dem.
   const precompFirst = lookupPrecomputed(startLat, startLng, endLat, endLng)
   if (precompFirst) return { path: precompFirst, quality: 'precomputed' }
+
+  // 0b. Hamn vid vatten som masken inte förbinder med havet (2026-12-16,
+  //     Nacka Strand → Hammarby Sjöstad slutade i Svindersviken, 1,0 km från
+  //     målet). Varje steg nedan snappar då till vatten i en annan vik och
+  //     ritar en linje som slutar på fel ställe. Se vidAvskiltVatten.
+  if (vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)) {
+    return { path: null, quality: 'unavailable' }
+  }
 
   if (
     (!isNearShore(startLat, startLng) && !isKnownSeaHarbour(startLat, startLng)) ||
