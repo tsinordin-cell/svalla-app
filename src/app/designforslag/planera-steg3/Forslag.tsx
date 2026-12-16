@@ -127,9 +127,14 @@ function Knapp({ antal, vit }: { antal: number; vit?: boolean }) {
 }
 
 /** Knappen ligger fast nederst, ovanför menyn, så att den alltid syns. */
+/** På dator ligger knappen direkt under valen i stället för längst ner i fönstret. */
+function DatorStil() {
+  return <style>{`@media (min-width: 760px) { .steg3-innehall { flex: none !important; } .steg3-fast { position: static !important; } .steg3-luft { flex: none !important; height: 4px; } }`}</style>
+}
+
 function FastKnapp({ antal }: { antal: number }) {
   return (
-    <div style={{ position: 'sticky', bottom: 0, padding: '14px 16px 18px', background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, var(--bg) 28%)' }}>
+    <div className="steg3-fast" style={{ position: 'sticky', bottom: 0, padding: '14px 16px 18px', background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, var(--bg) 28%)' }}>
       <div style={{ maxWidth: 520, margin: '0 auto' }}><Knapp antal={antal} /></div>
     </div>
   )
@@ -154,7 +159,7 @@ export default function Forslag({ v, start }: { v: 'a' | 'b' | 'c'; start: Val[]
     return (
       <div style={{ minHeight: '100dvh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
         <Band><Rubrik /><Rutt ljus /></Band>
-        <div style={{ flex: 1, padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+        <div className="steg3-innehall" style={{ flex: 1, padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             {INTRESSEN.map(i => {
               const pa = valda.includes(i.v)
@@ -177,6 +182,7 @@ export default function Forslag({ v, start }: { v: 'a' | 'b' | 'c'; start: Val[]
           </div>
         </div>
         <FastKnapp antal={valda.length} />
+        <DatorStil />
       </div>
     )
   }
@@ -185,7 +191,7 @@ export default function Forslag({ v, start }: { v: 'a' | 'b' | 'c'; start: Val[]
     return (
       <div style={{ minHeight: '100dvh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
         <Band><Rubrik /><Rutt ljus /></Band>
-        <div style={{ flex: 1, padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+        <div className="steg3-innehall" style={{ flex: 1, padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
           <div className="planera-yta" style={{ background: 'var(--white)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 1px 2px rgba(19,32,47,0.05), 0 8px 24px rgba(19,32,47,0.07)' }}>
             {INTRESSEN.map((i, n) => {
               const pa = valda.includes(i.v)
@@ -208,6 +214,7 @@ export default function Forslag({ v, start }: { v: 'a' | 'b' | 'c'; start: Val[]
           </div>
         </div>
         <FastKnapp antal={valda.length} />
+        <DatorStil />
       </div>
     )
   }
@@ -235,11 +242,12 @@ export default function Forslag({ v, start }: { v: 'a' | 'b' | 'c'; start: Val[]
             )
           })}
         </div>
-        <div style={{ flex: 1 }} />
+        <div className="steg3-luft" style={{ flex: 1 }} />
         <div style={{ position: 'sticky', bottom: 0, paddingBottom: 'max(4px, env(safe-area-inset-bottom))' }}>
           <Knapp antal={valda.length} vit />
         </div>
       </Band>
+      <DatorStil />
     </div>
   )
 }
