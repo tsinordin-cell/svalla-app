@@ -17,7 +17,8 @@ import {
   calculatePathDistance,
   type RouteQuality,
 } from './seaPathfinder'
-import { validatePathLand } from './landMask'
+import { validatePathLand, vidAvskiltVatten, inMaskCoverage } from './landMask'
+import { DEPARTURES } from './planner-client'
 
 // ── qualityToConfidence ─────────────────────────────────────────────────────
 
@@ -98,5 +99,40 @@ describe('calculatePathDistance', () => {
     const total = calculatePathDistance(path)
     expect(total).toBeGreaterThan(10)
     expect(total).toBeLessThan(13)
+  })
+})
+
+// ── Hamn vid avskilt vatten (2026-12-16) ────────────────────────────────────
+//
+// Nacka Strand → Hammarby Sjöstad ritades som "Beräknad sjöled" in i
+// Svindersviken och slutade 1,0 km från målnålen. Vattnet vid Hammarby
+// Sjöstad är en avskild ficka i rastret. Se vidAvskiltVatten i landMask.ts.
+
+describe('hamn vid avskilt vatten', () => {
+  const NACKA_STRAND: [number, number] = [59.3183, 18.1601]
+  const HAMMARBY_SJOSTAD: [number, number] = [59.3047, 18.1058]
+
+  it('Nacka Strand → Hammarby Sjöstad ger ingen linje', () => {
+    const r = findSeaPathWithQuality(...NACKA_STRAND, ...HAMMARBY_SJOSTAD)
+    expect(r.quality).toBe('unavailable')
+    expect(r.path).toBeNull()
+  })
+
+  it('gäller åt båda hållen', () => {
+    const r = findSeaPathWithQuality(...HAMMARBY_SJOSTAD, ...NACKA_STRAND)
+    expect(r.quality).toBe('unavailable')
+  })
+
+  it('fångar bara Hammarby Sjöstad bland hamnarna inom täckningen', () => {
+    const fangade = DEPARTURES
+      .filter(d => inMaskCoverage(d.lat, d.lng) && vidAvskiltVatten(d.lat, d.lng))
+      .map(d => d.id)
+    expect(fangade).toEqual(['hammarby-sjostad'])
+  })
+
+  it('grannrutt utan avskilt vatten ritas som förut (Strömkajen → Saltsjöqvarn)', () => {
+    const r = findSeaPathWithQuality(59.3289, 18.0761, 59.3157, 18.108)
+    expect(r.quality).not.toBe('unavailable')
+    expect(r.path).not.toBeNull()
   })
 })

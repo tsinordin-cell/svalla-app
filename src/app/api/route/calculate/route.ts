@@ -22,7 +22,7 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 import { NextRequest, NextResponse, after } from 'next/server'
 import { DEPARTURES, requiresLock, isLandlocked } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
-import { validatePathLand, inMaskCoverage, hasNavigableWaterNear } from '@/lib/landMask'
+import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
@@ -83,6 +83,10 @@ const cacheKey = ruttCacheNyckel
  *   lock_required         hamnarna ligger i skilda vattensystem — Mälaren och
  *                         Saltsjön möts bara genom en sluss, och en slussning
  *                         är ingen sjöled som kan ritas
+ *   disconnected_water    hamnen ligger vid vatten som masken inte förbinder
+ *                         med havet, och närmaste farbara vatten ligger mer än
+ *                         500 m bort (2026-12-16, Hammarby Sjöstad). En linje
+ *                         hade slutat i fel vik. Se vidAvskiltVatten.
  *   no_sea_route          allt annat: ingen sammanhängande vattenväg hittad
  *
  * lock_required avgörs mot den verifierade hamnlistan i planner-client.ts
@@ -90,7 +94,7 @@ const cacheKey = ruttCacheNyckel
  */
 export type UnavailableReason =
   | 'outside_coverage' | 'harbour_not_in_water' | 'lock_required' | 'no_sea_route'
-  | 'landlocked' | 'same_harbour'
+  | 'landlocked' | 'same_harbour' | 'disconnected_water'
 
 /** Samma tolerans som lookupPrecomputed använder: 0,0008° ≈ 80 m. */
 const HAMN_TOL = 0.0008
@@ -171,7 +175,32 @@ function avgorSkal(
   if (harbourLockConflict(startLat, startLng, endLat, endLng)) {
     return 'lock_required'
   }
+  if (vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)) {
+    return 'disconnected_water'
+  }
   return 'no_sea_route'
+}
+
+/**
+ * Sparade vägar (minnescache och planned_routes.cached_path) räknades före
+ * spärren i findSeaPathWithQuality. En sådan väg till eller från en hamn vid
+ * avskilt vatten slutar i fel vik och får inte visas, oavsett när den räknades.
+ * Cachen ändras inte här: svaret filtreras, raden står kvar som den var.
+ * Handvaliderade rutter (precomputed) berörs inte.
+ */
+function avskildCacheVag(
+  quality: RouteQuality, startLat: number, startLng: number, endLat: number, endLng: number,
+): boolean {
+  if (quality === 'precomputed' || quality === 'unavailable') return false
+  return vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)
+}
+
+function avskildSvar(source: string) {
+  return NextResponse.json({
+    path: null, quality: 'unavailable' as RouteQuality, confidence: 0, validated: false,
+    crossesAt: null, source, passager: [],
+    reason: 'disconnected_water' satisfies UnavailableReason,
+  })
 }
 
 export async function POST(req: NextRequest) {
@@ -221,6 +250,9 @@ export async function POST(req: NextRequest) {
     const cached = _routeCache.get(key)
     if (cached) {
       logger.info('route-calculate', `mem-cache-hit: ${key}`)
+      if (avskildCacheVag(cached.quality, startLat, startLng, endLat, endLng)) {
+        return avskildSvar('cache')
+      }
       // 2026-12-10: en varm lambda svarade ur minnet utan att spara vägen på
       // rutten. Spara den nu om rutten saknar sparad väg och anropets
       // koordinater är ruttens egna (samma villkor som steg 2 och 3).
@@ -292,6 +324,9 @@ export async function POST(req: NextRequest) {
           const validQualities: RouteQuality[] = ['precomputed', 'grid', 'waypoint', 'unavailable']
           if (validQualities.includes(dbQuality)) {
             const dbPath = dbCached.cached_path as Array<[number, number]> | null
+            if (avskildCacheVag(dbQuality, startLat, startLng, endLat, endLng)) {
+              return avskildSvar('db-cache')
+            }
             // Värm in-memory cache också
             _routeCache.set(key, {
               path: dbPath,
