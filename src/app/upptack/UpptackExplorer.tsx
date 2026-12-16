@@ -25,7 +25,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { SEAMARK_TILE } from '@/lib/map-tiles'
 import { kartytaFor } from '@/lib/kartvy'
 import { tagPlatssvar } from './platsdata'
-import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema } from './maplibre'
+import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema, provkartaBegard, startaProvkarta } from './maplibre'
 import { bevakaKartfel, giltigtCentrum, kartanSitterKvar, webglFinns } from '@/lib/kartskydd'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import type { Map as MLMap, Marker as MLMarker, Popup as MLPopup } from 'maplibre-gl'
@@ -691,13 +691,16 @@ export default function UpptackExplorer() {
       if (yta) setBounds(prev => prev ?? yta)
     }
     // Ingen WebGL: rita ingen karta. new Map kastar annars ett ohanterat fel.
-    if (!webglFinns()) {
+    // Undantag: testläget för förhandsvisningarnas skärmbilder (provkarta.ts).
+    const provkarta = provkartaBegard()
+    if (!webglFinns() && !provkarta) {
       setUtanWebgl(true)
       return
     }
     ;(async () => {
       let skapad: MLMap | null = null
       try {
+      if (provkarta) await startaProvkarta('glas')
       const maplibregl = await hamtaMaplibre()
       if (cancelled || !mapDivRef.current) return
 
@@ -1647,7 +1650,8 @@ export default function UpptackExplorer() {
           /* Listan är tätare glas, så att havet under inte färgar den blå. */
           --upx-glas-tatt: rgba(255, 255, 255, 0.92);
           --upx-glas-kant: rgba(255, 255, 255, 0.75);
-          --upx-glas-skugga: 0 1px 2px rgba(16, 42, 67, 0.06), 0 10px 28px rgba(16, 42, 67, 0.14);
+          /* Ingen skugga runt glaset (2026-12-16, Tom: "Skippa skuggorna runt menyerna"). */
+          --upx-glas-skugga: none;
           --upx-text: #10212c;
           --upx-text2: #5f717c;
           --upx-linje: rgba(16, 42, 67, 0.08);
@@ -1687,7 +1691,6 @@ export default function UpptackExplorer() {
           align-items: center;
           gap: 10px;
           padding: 0 6px 0 16px;
-          box-shadow: 0 1px 2px rgba(16, 42, 67, 0.06), 0 12px 32px rgba(16, 42, 67, 0.16);
         }
         .upx-sok-ikon { color: #5b6f7b; flex-shrink: 0; }
         .upx-search input {
@@ -1708,7 +1711,7 @@ export default function UpptackExplorer() {
         .upx-search input[type="search"] { background: transparent !important; border: 0 !important; box-shadow: none !important; }
         .upx-search input::placeholder { color: #6b7d88; opacity: 1; }
         .upx-search input::-webkit-search-cancel-button { display: none; }
-        .upx-search:focus-within { box-shadow: 0 0 0 3px rgba(30, 92, 130, 0.18), 0 12px 32px rgba(16, 42, 67, 0.16); }
+        .upx-search:focus-within { box-shadow: 0 0 0 3px rgba(30, 92, 130, 0.18); }
         .upx-clear {
           flex-shrink: 0;
           background: rgba(16, 42, 67, 0.08);
@@ -1751,7 +1754,6 @@ export default function UpptackExplorer() {
           color: var(--upx-text);
           cursor: pointer;
           white-space: nowrap;
-          box-shadow: 0 1px 2px rgba(16, 42, 67, 0.06), 0 6px 16px rgba(16, 42, 67, 0.12);
           -webkit-tap-highlight-color: transparent;
           transition: background 120ms ease, color 120ms ease;
         }
@@ -1770,7 +1772,8 @@ export default function UpptackExplorer() {
           display: flex;
           flex-direction: column;
           background: rgba(255, 255, 255, 0.9);
-          box-shadow: 0 16px 40px rgba(16, 42, 67, 0.22);
+          /* Utan skugga skiljer en tunn linje menyn från listan under. */
+          border-color: rgba(16, 42, 67, 0.12);
           z-index: 2;
           animation: upxFddIn 140ms ease-out;
         }
@@ -2181,7 +2184,6 @@ export default function UpptackExplorer() {
             width: auto;
             border-radius: 24px 24px 0 0;
             border-width: 1px 0 0;
-            box-shadow: 0 -8px 30px rgba(16, 42, 67, 0.12);
             transition: height 280ms cubic-bezier(0.32, 0.72, 0, 1);
           }
           .upx-split.sheet-min  .upx-list { height: 64px; }
@@ -2266,7 +2268,7 @@ export default function UpptackExplorer() {
           --upx-glas: rgba(22, 35, 44, 0.76);
           --upx-glas-tatt: rgba(22, 35, 44, 0.92);
           --upx-glas-kant: rgba(255, 255, 255, 0.08);
-          --upx-glas-skugga: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.4);
+          --upx-glas-skugga: none;
           --upx-text: #e6eef3;
           --upx-text2: #9db4bf;
           --upx-linje: rgba(255, 255, 255, 0.08);
@@ -2275,7 +2277,7 @@ export default function UpptackExplorer() {
         [data-theme="dark"] .upx-clear { background: rgba(255, 255, 255, 0.12); color: #e6eef3; }
         [data-theme="dark"] .upx-chip-region, [data-theme="dark"] .upx-locate, [data-theme="dark"] .upx-list-toggle { color: #e6eef3; }
         [data-theme="dark"] .upx-chip-skilje { background: rgba(255, 255, 255, 0.18); }
-        [data-theme="dark"] .upx-regionmeny { background: rgba(22, 35, 44, 0.94); }
+        [data-theme="dark"] .upx-regionmeny { background: rgba(22, 35, 44, 0.94); border-color: rgba(255, 255, 255, 0.08); }
         [data-theme="dark"] .upx-regionmeny button.vald { background: rgba(47, 127, 176, 0.22); color: #9fd0ee; }
         [data-theme="dark"] .upx-regionmeny-antal { color: #93a7b2; }
         [data-theme="dark"] .upx-list-rubrik, [data-theme="dark"] .upx-card-title { color: #eef4f7; }
@@ -2494,8 +2496,7 @@ function FilterDropdown<T extends string>({
           -webkit-backdrop-filter: blur(26px) saturate(180%);
           backdrop-filter: blur(26px) saturate(180%);
           border-radius: 20px;
-          border: 1px solid rgba(255, 255, 255, 0.8);
-          box-shadow: 0 16px 40px rgba(16, 42, 67, 0.22);
+          border: 1px solid rgba(16, 42, 67, 0.12);
           padding: 8px;
           z-index: 1000;
           display: flex;
