@@ -274,7 +274,7 @@ export default function PlaneraNyClient() {
  : 'Välj din avgångshamn eller startpunkt.'}
  />
 
- <div style={{ padding: '10px 16px 0', maxWidth: 520, margin: '0 auto', boxSizing: 'border-box' }}>
+ <div style={{ padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', boxSizing: 'border-box' }}>
  {step === 'end' ? (
  <DepartureGrid
  onSelect={(d) => { setEndDep(d); setStep('interests') }}
