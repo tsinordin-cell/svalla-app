@@ -280,7 +280,7 @@ export function PlatsBild({ p, kat, storlek, radie, bred, klass }: { p: Poi; kat
   const stil: React.CSSProperties = { width: bred ? '100%' : storlek, height: klass ? undefined : storlek, borderRadius: radie, overflow: 'hidden', flex: '0 0 auto', position: 'relative' }
   if (p.image_url && !fel) {
     return (
-      <span className={klass} style={stil}>
+      <span className={klass} style={{ ...stil, display: 'block' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.image_url} alt="" loading="lazy" onError={() => setFel(true)} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </span>
