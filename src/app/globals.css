@@ -1106,20 +1106,22 @@ img {
     --topp-ring: #0f1c26;
   }
   /* Toningen: sidans egen färg upptill som tonar bort, med oskärpa som också tonar bort.
-     Den går upp bakom telefonens klocka och 22 px ned under raden. */
+     Den går upp bakom telefonens klocka och 4 px ned under raden. */
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig)::before {
     top: calc(-1 * env(safe-area-inset-top, 0px));
-    bottom: -22px;
+    /* Tom 2026-12-16: "För tjock skugga". Tunnare (slutar 4 px under raden, var 22)
+       och svagare (högst 80 %, var 94 %), och oskärpan tonar bort tidigare. */
+    bottom: -4px;
     height: auto;
     z-index: -1;
     background: linear-gradient(to bottom,
-      color-mix(in srgb, var(--bg) 94%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 78%, transparent) 55%,
+      color-mix(in srgb, var(--bg) 80%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 45%, transparent) 55%,
       color-mix(in srgb, var(--bg) 0%, transparent) 100%);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
   }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-ljus { display: none; }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga { --sea: var(--topp-ikon); }
