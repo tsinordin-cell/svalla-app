@@ -198,15 +198,17 @@
   pointer-events: none;
 }
 .md-sam-huvud::before {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -10px; z-index: -1; pointer-events: none;
+  /* Oskärpan räcker ned förbi namnkapseln och tonar bort mjukt, så att text bakom bilden och
+     namnet inte går att läsa och inget skarpt streck syns där den slutar. */
+  content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -28px; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom,
     var(--md-topp-frost) 0,
     var(--md-topp-frost) calc(env(safe-area-inset-top, 0px) - 4px),
     transparent calc(env(safe-area-inset-top, 0px) + 10px));
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 56px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 56px), transparent 100%);
 }
 .md-sam-knapp, .md-sam-namn {
   background: var(--md-knapp);
