@@ -17,7 +17,8 @@ import {
   calculatePathDistance,
   type RouteQuality,
 } from './seaPathfinder'
-import { validatePathLand, vidAvskiltVatten, inMaskCoverage } from './landMask'
+import { validatePathLand, vidAvskiltVatten, inMaskCoverage, ruttensAndpunkt } from './landMask'
+import { passagerLangsRutt } from './farbaraPassager'
 import { DEPARTURES } from './planner-client'
 
 // ── qualityToConfidence ─────────────────────────────────────────────────────
@@ -102,37 +103,59 @@ describe('calculatePathDistance', () => {
   })
 })
 
-// ── Hamn vid avskilt vatten (2026-12-16) ────────────────────────────────────
+// ── Hammarby Sjöstad och Danvikskanalen (2026-12-16) ───────────────────────
 //
 // Nacka Strand → Hammarby Sjöstad ritades som "Beräknad sjöled" in i
-// Svindersviken och slutade 1,0 km från målnålen. Vattnet vid Hammarby
-// Sjöstad är en avskild ficka i rastret. Se vidAvskiltVatten i landMask.ts.
+// Svindersviken och slutade 1,0 km från målnålen: Danvikskanalen saknades i
+// rastret, så Hammarby sjö var en avskild ficka. Kanalen är nu öppnad som
+// farbar passage (farbara-passager.json). vidAvskiltVatten står kvar som
+// spärr ifall en liknande hamn tillkommer.
 
-describe('hamn vid avskilt vatten', () => {
+describe('Hammarby Sjöstad genom Danvikskanalen', () => {
   const NACKA_STRAND: [number, number] = [59.3183, 18.1601]
   const HAMMARBY_SJOSTAD: [number, number] = [59.3047, 18.1058]
+  const STROMKAJEN: [number, number] = [59.3289, 18.0761]
+  const SALTSJOQVARN: [number, number] = [59.3157, 18.108]
+  const meter = (a: [number, number], b: [number, number]) =>
+    Math.hypot((b[0] - a[0]) * 111_320, (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180))
 
-  it('Nacka Strand → Hammarby Sjöstad ger ingen linje', () => {
+  it('Nacka Strand → Hammarby Sjöstad når fram, i vatten, genom kanalen', () => {
     const r = findSeaPathWithQuality(...NACKA_STRAND, ...HAMMARBY_SJOSTAD)
-    expect(r.quality).toBe('unavailable')
-    expect(r.path).toBeNull()
+    expect(r.quality).toBe('grid')
+    expect(r.path).not.toBeNull()
+    const sista = r.path![r.path!.length - 1]!
+    expect(meter(sista, HAMMARBY_SJOSTAD)).toBeLessThan(300)
+    expect(validatePathLand(r.path!).ok).toBe(true)
+    expect(passagerLangsRutt(r.path).map(p => p.namn)).toContain('Danvikskanalen')
   })
 
-  it('gäller åt båda hållen', () => {
+  it('åt andra hållet också', () => {
     const r = findSeaPathWithQuality(...HAMMARBY_SJOSTAD, ...NACKA_STRAND)
-    expect(r.quality).toBe('unavailable')
+    expect(r.quality).toBe('grid')
+    expect(meter(r.path![0]!, HAMMARBY_SJOSTAD)).toBeLessThan(300)
   })
 
-  it('fångar bara Hammarby Sjöstad bland hamnarna inom täckningen', () => {
+  it('ingen hamn inom täckningen ligger längre vid avskilt vatten', () => {
     const fangade = DEPARTURES
       .filter(d => inMaskCoverage(d.lat, d.lng) && vidAvskiltVatten(d.lat, d.lng))
       .map(d => d.id)
-    expect(fangade).toEqual(['hammarby-sjostad'])
+    expect(fangade).toEqual([])
   })
 
-  it('grannrutt utan avskilt vatten ritas som förut (Strömkajen → Saltsjöqvarn)', () => {
-    const r = findSeaPathWithQuality(59.3289, 18.0761, 59.3157, 18.108)
-    expect(r.quality).not.toBe('unavailable')
-    expect(r.path).not.toBeNull()
+  it('Strömkajen → Saltsjöqvarn slutar vid kanalmynningen men får ingen kanalvarning', () => {
+    const r = findSeaPathWithQuality(...STROMKAJEN, ...SALTSJOQVARN)
+    expect(r.quality).toBe('grid')
+    expect(passagerLangsRutt(r.path).map(p => p.namn)).not.toContain('Danvikskanalen')
+  })
+
+  it('Mälaren hänger fortfarande inte ihop med havet (Stadshuskajen → Hammarby Sjöstad ritas inte som rutnätsväg)', () => {
+    const r = findSeaPathWithQuality(59.3275, 18.0537, ...HAMMARBY_SJOSTAD)
+    expect(r.quality).not.toBe('grid')
+  })
+
+  it('ruttensAndpunkt för Hammarby Sjöstad ligger i Hammarby sjö, inte i Svindersviken', () => {
+    const e = ruttensAndpunkt(...HAMMARBY_SJOSTAD)!
+    expect(meter(e, HAMMARBY_SJOSTAD)).toBeLessThan(300)
+    expect(meter(e, [59.30962, 18.12066])).toBeGreaterThan(800)
   })
 })

@@ -380,6 +380,22 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
   return false
 }
 
+/**
+ * Var en beräknad rutt börjar eller slutar för punkten: punkten själv om den
+ * ligger i vatten, annars mitten av den farbara vattencell den snappar till.
+ * Samma regel som findPathViaGrid använder. null om inget farbart vatten finns.
+ *
+ * Används för att känna igen sparade vägar som räknats mot ett äldre raster
+ * (2026-12-16: Hammarby Sjöstad fick en ny slutpunkt när Danvikskanalen
+ * öppnades, men fyra rutter låg kvar med den gamla vägen i cachen).
+ */
+export function ruttensAndpunkt(lat: number, lng: number): [number, number] | null {
+  if (!inMaskCoverage(lat, lng)) return null
+  if (!pointOnLand(lat, lng)) return [lat, lng]
+  const cell = snapToWaterCell(lat, lng)
+  return cell ? [cellCenterLat(cell[0]), cellCenterLng(cell[1])] : null
+}
+
 function snapToWaterCell(lat: number, lng: number): [number, number] | null {
   let r = Math.floor((lat - R.bbox.s) / R.cellLat)
   let c = Math.floor((lng - R.bbox.w) / R.cellLng)

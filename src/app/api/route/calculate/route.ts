@@ -22,7 +22,7 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 import { NextRequest, NextResponse, after } from 'next/server'
 import { DEPARTURES, requiresLock, isLandlocked } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
-import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten } from '@/lib/landMask'
+import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
@@ -195,6 +195,40 @@ function avskildCacheVag(
   return vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)
 }
 
+/**
+ * Är en sparad rutnätsväg räknad mot ett äldre raster? Då börjar eller slutar
+ * den någon annanstans än en ny beräkning skulle göra, och den räknas om.
+ *
+ * 2026-12-16: när Danvikskanalen öppnades fick Hammarby Sjöstad en ny
+ * slutpunkt i Hammarby sjö, men fyra sparade rutter låg kvar med vägen in i
+ * Svindersviken. Utan den här kontrollen hade de visats tills någon tömde
+ * cachen för hand. Bara 'grid' kontrolleras: det är den enda kvaliteten vars
+ * ändpunkter följer rastret.
+ */
+const INAKTUELL_M = 150
+function inaktuellCacheVag(
+  path: Array<[number, number]> | null, quality: RouteQuality,
+  startLat: number, startLng: number, endLat: number, endLng: number,
+): boolean {
+  if (quality !== 'grid' || !path || path.length < 2) return false
+  const ar = (a: [number, number], b: [number, number]) => {
+    const dLat = (b[0] - a[0]) * 111_320
+    const dLng = (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180)
+    return Math.hypot(dLat, dLng)
+  }
+  const s = ruttensAndpunkt(startLat, startLng)
+  const e = ruttensAndpunkt(endLat, endLng)
+  if (!s || !e) return false
+  return ar(path[0]!, s) > INAKTUELL_M || ar(path[path.length - 1]!, e) > INAKTUELL_M
+}
+
+/**
+ * Förhandsvisningar delar databas med svalla.se. En väg som räknats i en
+ * förhandsvisning, med kod som inte är live, får inte sparas på rutten, för
+ * då visar svalla.se den innan den godkänts (2026-12-16).
+ */
+const FAR_SPARA_I_DB = process.env.VERCEL_ENV !== 'preview'
+
 function avskildSvar(source: string) {
   return NextResponse.json({
     path: null, quality: 'unavailable' as RouteQuality, confidence: 0, validated: false,
@@ -247,7 +281,9 @@ export async function POST(req: NextRequest) {
     const key = cacheKey(startLat, startLng, endLat, endLng)
 
     // 1. In-memory cache hit (per Lambda)
-    const cached = _routeCache.get(key)
+    const cachedRad = _routeCache.get(key)
+    const cached = cachedRad && !inaktuellCacheVag(cachedRad.path, cachedRad.quality, startLat, startLng, endLat, endLng)
+      ? cachedRad : undefined
     if (cached) {
       logger.info('route-calculate', `mem-cache-hit: ${key}`)
       if (avskildCacheVag(cached.quality, startLat, startLng, endLat, endLng)) {
@@ -256,7 +292,7 @@ export async function POST(req: NextRequest) {
       // 2026-12-10: en varm lambda svarade ur minnet utan att spara vägen på
       // rutten. Spara den nu om rutten saknar sparad väg och anropets
       // koordinater är ruttens egna (samma villkor som steg 2 och 3).
-      if (routeId && typeof routeId === 'string' && UUID_RE.test(routeId)) {
+      if (FAR_SPARA_I_DB && routeId && typeof routeId === 'string' && UUID_RE.test(routeId)) {
         const sparaId = routeId
         after(async () => {
           try {
@@ -327,26 +363,30 @@ export async function POST(req: NextRequest) {
             if (avskildCacheVag(dbQuality, startLat, startLng, endLat, endLng)) {
               return avskildSvar('db-cache')
             }
-            // Värm in-memory cache också
-            _routeCache.set(key, {
-              path: dbPath,
-              quality: dbQuality,
-              validated: !!dbCached.cached_validated,
-              crossesAt: null,
-            })
-            logger.info('route-calculate', `db-cache-hit: ${routeId} (${dbQuality})`)
-            return NextResponse.json({
-              path: dbPath,
-              quality: dbQuality,
-              confidence: qualityToConfidence(dbQuality),
-              validated: !!dbCached.cached_validated,
-              crossesAt: null,
-              source: 'db-cache',
-              passager: passagerLangsRutt(dbPath).map(tillKlient),
-              // Samma sak som mem-cachen: skälet räknas om, annars tappas det.
-              reason: dbQuality === 'unavailable'
-                ? avgorSkal(startLat, startLng, endLat, endLng) : null,
-            })
+            if (inaktuellCacheVag(dbPath, dbQuality, startLat, startLng, endLat, endLng)) {
+              logger.info('route-calculate', `db-cache inaktuell mot rastret, räknar om: ${routeId}`)
+            } else {
+              // Värm in-memory cache också
+              _routeCache.set(key, {
+                path: dbPath,
+                quality: dbQuality,
+                validated: !!dbCached.cached_validated,
+                crossesAt: null,
+              })
+              logger.info('route-calculate', `db-cache-hit: ${routeId} (${dbQuality})`)
+              return NextResponse.json({
+                path: dbPath,
+                quality: dbQuality,
+                confidence: qualityToConfidence(dbQuality),
+                validated: !!dbCached.cached_validated,
+                crossesAt: null,
+                source: 'db-cache',
+                passager: passagerLangsRutt(dbPath).map(tillKlient),
+                // Samma sak som mem-cachen: skälet räknas om, annars tappas det.
+                reason: dbQuality === 'unavailable'
+                  ? avgorSkal(startLat, startLng, endLat, endLng) : null,
+              })
+            }
           }
         }
       } catch (e) {
@@ -425,7 +465,7 @@ export async function POST(req: NextRequest) {
     // utan att raden ändrades och utan fellogg. Därför syntes varken längd
     // eller karta på ruttkorten. after() håller funktionen vid liv tills
     // skrivningen är klar, utan att svaret väntar.
-    if (dbCacheTillaten && routeId && typeof routeId === 'string') {
+    if (FAR_SPARA_I_DB && dbCacheTillaten && routeId && typeof routeId === 'string') {
       const sparaId = routeId
       after(async () => {
         try {
