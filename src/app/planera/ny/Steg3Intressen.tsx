@@ -11,6 +11,7 @@
  */
 import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import { haversineKm, type Departure, type Interest } from '@/lib/planner-client'
+import GuideBand from './GuideBand'
 
 const INTRESSEN: { v: Interest; namn: string; nal: KartnalKategori }[] = [
   { v: 'krog', namn: 'Krog & mat', nal: 'krog' },
@@ -21,9 +22,7 @@ const INTRESSEN: { v: Interest; namn: string; nal: KartnalKategori }[] = [
   { v: 'bensin', namn: 'Bränslestopp', nal: 'bensin' },
 ]
 
-const HAV = 'linear-gradient(160deg, #13202f 0%, #1b3550 50%, #1e5c82 100%)'
 const BLA = '#1e5c82'
-const SERIF = 'var(--font-display), Georgia, serif'
 /** Läses upp av skärmläsare men syns inte. */
 const DOLD: React.CSSProperties = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }
 
@@ -65,26 +64,8 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
 
   return (
     <div style={{ minHeight: '100dvh', background: 'var(--bg)', paddingBottom: 'calc(var(--fb-top) + 16px)' }}>
-      <div style={{ position: 'relative', background: HAV, padding: '12px 20px 34px', paddingTop: 'calc(12px + env(safe-area-inset-top, 0px))', overflow: 'hidden' }}>
-        <div style={{ maxWidth: 520, margin: '0 auto' }}>
-          <div className="steg3-topprad" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-            <button type="button" onClick={tillbaka} disabled={sparar} aria-label="Föregående steg" style={{
-              width: 34, height: 34, borderRadius: 17, border: '1px solid rgba(255,255,255,0.16)', cursor: 'pointer', flexShrink: 0,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, background: 'rgba(255,255,255,0.12)',
-            }}>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M15 19l-7-7 7-7" /></svg>
-            </button>
-            <span aria-hidden style={{ flex: 1, display: 'flex', gap: 6 }}>
-              {[0, 1, 2].map(i => <span key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: '#fff', opacity: i < 2 ? 0.55 : 1 }} />)}
-            </span>
-            <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.7)' }}>Steg 3 av 3</span>
-          </div>
-
-          <h1 className="steg3-rubrik" style={{ fontFamily: SERIF, fontSize: 28, fontWeight: 700, lineHeight: 1.12, color: '#fff', margin: '0 0 6px', letterSpacing: '-0.01em' }}>Vad vill du uppleva?</h1>
-          <p style={{ fontSize: 14, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: '0 0 14px' }}>
-            Välj ett eller flera, så föreslår Svalla stopp längs vägen.
-          </p>
-
+      <GuideBand steg={3} tillbaka={tillbaka} tillbakaEtikett="Föregående steg" inaktiv={sparar}
+        rubrik="Vad vill du uppleva?" underrad="Välj ett eller flera, så föreslår Svalla stopp längs vägen.">
           <div className="steg3-rutt" style={{
             display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px 10px 14px', borderRadius: 16,
             border: '1px solid rgba(255,255,255,0.16)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
@@ -114,11 +95,7 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4v16M7 4 3.5 7.5M7 4l3.5 3.5M17 20V4m0 16-3.5-3.5M17 20l3.5-3.5" /></svg>
             </button>
           </div>
-        </div>
-        <svg aria-hidden viewBox="0 0 390 28" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: '100%', height: 28, display: 'block' }}>
-          <path d="M0 18 C 65 4, 130 4, 195 14 S 325 26, 390 10 L 390 28 L 0 28 Z" fill="var(--bg)" />
-        </svg>
-      </div>
+      </GuideBand>
 
       <div style={{ padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', boxSizing: 'border-box' }}>
         <div className="steg3-rutnat" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -162,8 +139,8 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
       {/* Låga skärmar (som iPhone SE): tätare kort så att knappen syns ovanför
           menyn och tipsa-knappen utan att man behöver skrolla. */}
       <style>{`@media (max-height: 760px) {
-  .steg3-topprad { margin-bottom: 10px !important; }
-  .steg3-rubrik { font-size: 24px !important; }
+  .guide-topprad { margin-bottom: 10px !important; }
+  .guide-rubrik { font-size: 24px !important; }
   .steg3-rutt { padding: 8px 12px 8px 14px !important; }
   .steg3-rutnat { gap: 8px !important; }
   .steg3-kort { min-height: 0 !important; padding: 9px 12px 10px !important; gap: 5px !important; border-radius: 18px !important; }
