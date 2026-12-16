@@ -27,14 +27,14 @@ const SERIF = 'var(--font-display), Georgia, serif'
 /** Läses upp av skärmläsare men syns inte. */
 const DOLD: React.CSSProperties = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }
 
-function NalIkon({ nal, storlek }: { nal: KartnalKategori; storlek: number }) {
+function NalIkon({ nal }: { nal: KartnalKategori }) {
   const { color, icon } = PIN_META[nal]
   return (
-    <span aria-hidden style={{
-      width: storlek, height: storlek, borderRadius: '50%', background: color, flexShrink: 0,
+    <span aria-hidden className="steg3-ikon" style={{
+      width: 42, height: 42, borderRadius: '50%', background: color, flexShrink: 0,
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     }}>
-      <svg width={Math.round(storlek * 0.55)} height={Math.round(storlek * 0.55)} viewBox="0 0 24 24" fill="none" stroke="#fff"
+      <svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#fff"
         strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: icon }} />
     </span>
   )
@@ -80,7 +80,7 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
             <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.7)' }}>Steg 3 av 3</span>
           </div>
 
-          <h1 style={{ fontFamily: SERIF, fontSize: 28, fontWeight: 700, lineHeight: 1.12, color: '#fff', margin: '0 0 6px', letterSpacing: '-0.01em' }}>Vad vill du uppleva?</h1>
+          <h1 className="steg3-rubrik" style={{ fontFamily: SERIF, fontSize: 28, fontWeight: 700, lineHeight: 1.12, color: '#fff', margin: '0 0 6px', letterSpacing: '-0.01em' }}>Vad vill du uppleva?</h1>
           <p style={{ fontSize: 14, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: '0 0 14px' }}>
             Välj ett eller flera, så föreslår Svalla stopp längs vägen.
           </p>
@@ -121,12 +121,12 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
       </div>
 
       <div style={{ padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', boxSizing: 'border-box' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <div className="steg3-rutnat" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
           {INTRESSEN.map(i => {
             const pa = valda.includes(i.v)
             const farg = PIN_META[i.nal].color
             return (
-              <button key={i.v} type="button" aria-pressed={pa} disabled={sparar} onClick={() => vaxla(i.v)} className="planera-yta" style={{
+              <button key={i.v} type="button" aria-pressed={pa} disabled={sparar} onClick={() => vaxla(i.v)} className="planera-yta steg3-kort" style={{
                 position: 'relative', textAlign: 'left', cursor: sparar ? 'default' : 'pointer', fontFamily: 'inherit', color: 'var(--txt)',
                 padding: '16px 14px 14px', borderRadius: 20, minHeight: 112,
                 display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14,
@@ -134,7 +134,7 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
                 boxShadow: pa ? `0 8px 22px ${farg}33` : '0 1px 2px rgba(19,32,47,0.05), 0 6px 18px rgba(19,32,47,0.06)',
                 background: pa ? `color-mix(in srgb, ${farg} 7%, var(--white))` : 'var(--white)',
               }}>
-                <NalIkon nal={i.nal} storlek={42} />
+                <NalIkon nal={i.nal} />
                 <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--txt)' }}>{i.namn}</span>
                 {pa && <span style={{ position: 'absolute', top: 12, right: 12 }}><Bock farg={farg} /></span>}
               </button>
@@ -144,7 +144,7 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
 
         {fel && <p role="alert" style={{ fontSize: 13, color: 'var(--red, #c03)', margin: '14px 0 0' }}>{fel}</p>}
 
-        <button type="button" onClick={skapa} disabled={!aktiv} aria-busy={sparar} style={{
+        <button type="button" onClick={skapa} disabled={!aktiv} aria-busy={sparar} className="steg3-knapp" style={{
           width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 16,
           padding: '14px 18px', borderRadius: 16, border: 'none', fontFamily: 'inherit', fontSize: 15.5, fontWeight: 800,
           cursor: aktiv ? 'pointer' : 'default', boxSizing: 'border-box', color: '#fff',
@@ -159,6 +159,15 @@ export default function Steg3Intressen({ start, mal, valda, vaxla, bytRiktning, 
           </> : aktiv ? <>Hitta stopp längs vägen <span style={{ opacity: 0.75, fontWeight: 700 }}>· {valda.length} valda</span></> : 'Välj minst ett intresse'}
         </button>
       </div>
+      {/* Låga skärmar (som iPhone SE): tätare kort så att knappen syns ovanför
+          menyn och tipsa-knappen utan att man behöver skrolla. */}
+      <style>{`@media (max-height: 760px) {
+  .steg3-rubrik { font-size: 24px !important; }
+  .steg3-rutnat { gap: 8px !important; }
+  .steg3-kort { min-height: 76px !important; padding: 11px 12px !important; gap: 8px !important; border-radius: 18px !important; }
+  .steg3-ikon { width: 34px !important; height: 34px !important; }
+  .steg3-knapp { margin-top: 12px !important; padding: 13px 18px !important; }
+}`}</style>
     </div>
   )
 }
