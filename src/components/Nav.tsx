@@ -82,7 +82,7 @@ export default function Nav() {
   const EXACT_PATHS = ['/logga', '/meddelanden']
   // Kontrollsidan för arket Redigera profil (bara förhandsversioner) behöver
   // bottenmenyn, eftersom det är den arket ska samspela med.
-  if (process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production') EXACT_PATHS.push('/designforslag/redigera-profil', '/designforslag/utforska-lyft', '/designforslag/utforska-fore')
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production') EXACT_PATHS.push('/designforslag/redigera-profil')
 
   /**
    * Matchningen går på segmentgräns, inte på ren teckenprefix.
@@ -194,8 +194,7 @@ export default function Nav() {
       href: '/upptack',
       label: 'Utforska',
       exact: false,
-      // Förslagssidan för Utforska (bara förhandsversioner) visar Utforska som vald flik.
-      matchPaths: process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production' ? ['/upptack', '/plats/', '/designforslag/utforska-lyft', '/designforslag/utforska-fore'] : ['/upptack', '/plats/'],
+      matchPaths: ['/upptack', '/plats/'],
       icon: (active: boolean) => (
         <Icon name="compass" size={22} stroke={active ? 2.2 : 1.75} />
       ),

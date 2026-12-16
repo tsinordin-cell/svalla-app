@@ -25,7 +25,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { SEAMARK_TILE } from '@/lib/map-tiles'
 import { kartytaFor } from '@/lib/kartvy'
 import { tagPlatssvar } from './platsdata'
-import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema, provkartaBegard, startaProvkarta } from './maplibre'
+import { hamtaMaplibre, tillMaplibreZoom, tillLeafletZoom, cirkelRing, aktuellKartstil, foljTema } from './maplibre'
 import { bevakaKartfel, giltigtCentrum, kartanSitterKvar, webglFinns } from '@/lib/kartskydd'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import type { Map as MLMap, Marker as MLMarker, Popup as MLPopup } from 'maplibre-gl'
@@ -691,16 +691,13 @@ export default function UpptackExplorer() {
       if (yta) setBounds(prev => prev ?? yta)
     }
     // Ingen WebGL: rita ingen karta. new Map kastar annars ett ohanterat fel.
-    // Undantag: testläget för förhandsvisningarnas skärmbilder (provkarta.ts).
-    const provkarta = provkartaBegard()
-    if (!webglFinns() && !provkarta) {
+    if (!webglFinns()) {
       setUtanWebgl(true)
       return
     }
     ;(async () => {
       let skapad: MLMap | null = null
       try {
-      if (provkarta) await startaProvkarta('glas')
       const maplibregl = await hamtaMaplibre()
       if (cancelled || !mapDivRef.current) return
 

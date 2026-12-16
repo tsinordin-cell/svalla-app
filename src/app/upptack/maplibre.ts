@@ -8,23 +8,6 @@ import type * as MapLibre from 'maplibre-gl'
 
 let pagaende: Promise<typeof MapLibre> | null = null
 
-/**
- * Testläge för förhandsvisningar utan WebGL (2026-12-16, se provkarta.ts).
- * Gäller bara med ?provkarta i adressen och aldrig på svalla.se. Tas bort
- * innan Glas-ändringen på Utforska går live.
- */
-export function provkartaBegard(): boolean {
-  if (typeof window === 'undefined') return false
-  if (process.env.NEXT_PUBLIC_VERCEL_ENV === 'production') return false
-  const h = window.location.hostname
-  if (h === 'svalla.se' || h.endsWith('.svalla.se')) return false
-  return new URLSearchParams(window.location.search).has('provkarta')
-}
-export async function startaProvkarta(ljus: 'glas' | 'idag'): Promise<void> {
-  const { provkartaBibliotek } = await import('./provkarta')
-  pagaende = Promise.resolve(provkartaBibliotek(ljus))
-}
-
 export function hamtaMaplibre(): Promise<typeof MapLibre> {
   if (!pagaende) {
     pagaende = import('maplibre-gl')
