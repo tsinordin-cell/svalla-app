@@ -209,8 +209,7 @@
   /* Radens höjd under telefonens klocka: 6 luft + 56 bild + 26 kapselns nedre del. */
   --md-huvud-h: 88px;
 }
-[data-theme="dark"] /* Glasvärdena gäller både chatten och inkorgen (inkorgen fick samma glasknappar 2026-12-16). */
-.md-samtal, .md-inkorg {
+[data-theme="dark"] .md-samtal, [data-theme="dark"] .md-inkorg {
   --md-topp-frost: color-mix(in srgb, var(--bg) 90%, transparent);
   --md-knapp: rgba(24, 38, 50, 0.88);
   --md-knapp-linje: rgba(255, 255, 255, 0.08);
