@@ -1,5 +1,6 @@
 'use client'
 import type { Dispatch, SetStateAction } from 'react'
+import { createPortal } from 'react-dom'
 import { MapPin, MessageCircle, Lock, Globe } from '@/components/icons/LucideIcons'
 import { IconAnchor, IconMotorboat } from '@/components/icons/SvallaIcons'
 import { BOAT_TYPES } from '@/lib/supabase'
@@ -26,7 +27,9 @@ export default function RedigeraTurArk({
   onClose: () => void
   onSave: () => void
 }) {
-  return (
+  // Portal till body: rutan ska ligga över allt (även flytande knappar), oavsett var turkortet sitter.
+  if (typeof document === 'undefined') return null
+  return createPortal(
   <div className="rt-bak" onClick={() => !saving && onClose()}>
     <style dangerouslySetInnerHTML={{ __html: REDIGERA_TUR_CSS }} />
     <div className="rt-ark" role="dialog" aria-modal="true" aria-label="Redigera tur" onClick={e => e.stopPropagation()}>
@@ -155,7 +158,8 @@ export default function RedigeraTurArk({
         </button>
       </div>
     </div>
-  </div>
+  </div>,
+  document.body,
   )
 }
 
@@ -186,9 +190,11 @@ const REDIGERA_TUR_CSS = `
   line-height:1.35;outline:none;-webkit-appearance:none;appearance:none}
 .rt-falt::placeholder{color:var(--txt3);opacity:.8}
 .rt-falt:focus{border-color:rgba(30,92,130,.45);box-shadow:0 0 0 3px rgba(30,92,130,.14)}
-.rt-textruta{position:relative}
-.rt-textruta textarea{resize:none;min-height:96px;padding-bottom:28px}
-.rt-raknare{position:absolute;right:14px;bottom:28px;font-size:12px;font-weight:500;color:var(--txt3);pointer-events:none}
+.rt-textruta{margin:0 0 18px;border-radius:16px;border:1px solid var(--rt-brunn-kant);background:var(--rt-brunn)}
+.rt-textruta:focus-within{border-color:rgba(30,92,130,.45);box-shadow:0 0 0 3px rgba(30,92,130,.14)}
+.rt-textruta .rt-falt{resize:none;min-height:72px;margin:0;border:0;background:transparent;padding-bottom:4px;box-shadow:none}
+.rt-textruta .rt-falt:focus{border:0;box-shadow:none}
+.rt-raknare{display:block;text-align:right;padding:0 14px 10px;font-size:12px;font-weight:500;color:var(--txt3)}
 .rt-segment{display:flex;gap:0;padding:4px;margin:0 0 18px;border-radius:20px;background:var(--rt-spar)}
 .rt-seg{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px 8px;border:0;border-radius:16px;
   background:transparent;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--txt2);
@@ -197,8 +203,9 @@ const REDIGERA_TUR_CSS = `
 .rt-seg[aria-pressed="true"]{background:var(--rt-orange);color:#fff;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 4px 14px rgba(181,89,26,.30)}
 .rt-seg[aria-pressed="true"] .rt-ankare{color:#fff}
-.rt-batar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}
-.rt-chip{height:38px;padding:0 4px;border-radius:999px;border:1px solid var(--rt-brunn-kant);background:var(--rt-brunn);
+.rt-batar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 20px}
+@media (min-width:420px){.rt-batar{gap:8px}}
+.rt-chip{height:38px;padding:0 2px;border-radius:999px;border:1px solid var(--rt-brunn-kant);background:var(--rt-brunn);
   cursor:pointer;font:inherit;font-size:13px;font-weight:500;color:var(--txt2);white-space:nowrap;
   transition:background .15s ease,color .15s ease}
 @media (min-width:420px){.rt-chip{font-size:14px}}

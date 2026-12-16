@@ -13,8 +13,15 @@ export default function Prov({ idag, mork, privat, lang }: { idag: boolean; mork
   const [isPrivate, setIsPrivate] = useState(privat)
   const [oppen, setOppen] = useState(true)
 
+  // Mörkt läge bara för den här kontrollsidan (sparas inte): håll kvar data-theme om temat skriver över det.
   useEffect(() => {
-    if (mork) document.documentElement.setAttribute('data-theme', 'dark')
+    if (!mork) return
+    const html = document.documentElement
+    const satt = () => { if (html.getAttribute('data-theme') !== 'dark') html.setAttribute('data-theme', 'dark') }
+    satt()
+    const obs = new MutationObserver(satt)
+    obs.observe(html, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => obs.disconnect()
   }, [mork])
 
   return (
