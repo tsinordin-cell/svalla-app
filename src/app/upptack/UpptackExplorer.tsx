@@ -924,7 +924,10 @@ export default function UpptackExplorer() {
     if (bara_om_dold) {
       const pt = map.project([p.longitude, p.latitude])
       const h = map.getContainer().clientHeight
-      if (pt.y < h - KORT_HOJD - 48 && pt.y > 56) return
+      const w = map.getContainer().clientWidth
+      // Även i sidled: en nål i kanten syntes bara till hälften bredvid kortet.
+      const topp = toppRef.current?.getBoundingClientRect().height ?? 56
+      if (pt.y < h - KORT_HOJD - 48 && pt.y > topp + 16 && pt.x > 28 && pt.x < w - 28) return
     }
     map.easeTo({ center: [p.longitude, p.latitude], offset: [0, -KORT_HOJD / 2], duration: 450 })
   }, [])
@@ -1633,6 +1636,8 @@ export default function UpptackExplorer() {
           background: var(--bg);
           padding-bottom: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px));
           --upx-glas: rgba(255, 255, 255, 0.78);
+          /* Listan är tätare glas, så att havet under inte färgar den blå. */
+          --upx-glas-tatt: rgba(255, 255, 255, 0.92);
           --upx-glas-kant: rgba(255, 255, 255, 0.75);
           --upx-glas-skugga: 0 1px 2px rgba(16, 42, 67, 0.06), 0 10px 28px rgba(16, 42, 67, 0.14);
           --upx-text: #10212c;
@@ -1691,6 +1696,8 @@ export default function UpptackExplorer() {
           -webkit-appearance: none;
           appearance: none;
         }
+        /* Sajtens mörka tema ger fält en egen bakgrund; här är kapseln fältet. */
+        .upx-search input[type="search"] { background: transparent !important; border: 0 !important; box-shadow: none !important; }
         .upx-search input::placeholder { color: #6b7d88; opacity: 1; }
         .upx-search input::-webkit-search-cancel-button { display: none; }
         .upx-search:focus-within { box-shadow: 0 0 0 3px rgba(30, 92, 130, 0.18), 0 12px 32px rgba(16, 42, 67, 0.16); }
@@ -1796,6 +1803,7 @@ export default function UpptackExplorer() {
           width: 372px;
           border-radius: 22px;
           overflow: hidden;
+          background: var(--upx-glas-tatt);
           display: flex;
           flex-direction: column;
           transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2237,6 +2245,7 @@ export default function UpptackExplorer() {
         /* Mörkt läge: mörkt glas. Kartan har sin egen mörka stil (svalla-mork.json). */
         [data-theme="dark"] .upx-shell {
           --upx-glas: rgba(22, 35, 44, 0.76);
+          --upx-glas-tatt: rgba(22, 35, 44, 0.92);
           --upx-glas-kant: rgba(255, 255, 255, 0.08);
           --upx-glas-skugga: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.4);
           --upx-text: #e6eef3;
@@ -2251,6 +2260,8 @@ export default function UpptackExplorer() {
         [data-theme="dark"] .upx-regionmeny button.vald { background: rgba(47, 127, 176, 0.22); color: #9fd0ee; }
         [data-theme="dark"] .upx-regionmeny-antal { color: #93a7b2; }
         [data-theme="dark"] .upx-list-rubrik, [data-theme="dark"] .upx-card-title { color: #eef4f7; }
+        /* Kategorins färg är mörk; ljusare i mörkt läge så att den går att läsa. */
+        [data-theme="dark"] .upx-card-cat { filter: brightness(1.7) saturate(0.85); }
         [data-theme="dark"] .upx-card-meta, [data-theme="dark"] .upx-card-island, [data-theme="dark"] .upx-card-desc { color: #9db4bf; }
         [data-theme="dark"] .upx-card:hover, [data-theme="dark"] .upx-card.hovered { background: rgba(255, 255, 255, 0.06); }
         [data-theme="dark"] .upx-bildstack img { box-shadow: 0 0 0 2.5px #16232c, 0 3px 8px rgba(0, 0, 0, 0.3); }
@@ -2453,9 +2464,11 @@ function FilterDropdown<T extends string>({
           top: calc(100% + 12px);
           right: -6px;
           width: 280px;
-          max-height: min(70dvh, 560px);
+          max-height: min(78dvh, 640px);
           overflow-y: auto;
-          background: rgba(255, 255, 255, 0.9);
+          /* Nästan helt täckande: menyn ligger i sökkapselns glas, och glas i glas
+             suddar inte det som ligger under, så listans text syntes igenom. */
+          background: rgba(255, 255, 255, 0.98);
           -webkit-backdrop-filter: blur(26px) saturate(180%);
           backdrop-filter: blur(26px) saturate(180%);
           border-radius: 20px;
@@ -2504,7 +2517,7 @@ function FilterDropdown<T extends string>({
         [data-theme="dark"] .upx-fdd-btn { background: rgba(255, 255, 255, 0.1); color: #e6eef3; }
         [data-theme="dark"] .upx-fdd-btn.has-filter { background: #2f7fb0; color: #fff; }
         [data-theme="dark"] .upx-fdd-bricka { box-shadow: 0 0 0 2px #16232c; }
-        [data-theme="dark"] .upx-fdd-panel { background: rgba(22, 35, 44, 0.92); border-color: rgba(255, 255, 255, 0.08); }
+        [data-theme="dark"] .upx-fdd-panel { background: rgba(22, 35, 44, 0.98); border-color: rgba(255, 255, 255, 0.08); }
         [data-theme="dark"] .upx-fdd-rubrik, [data-theme="dark"] .upx-fdd-item { color: #e6eef3; }
         [data-theme="dark"] .upx-fdd-item.selected { background: rgba(47, 127, 176, 0.22); color: #9fd0ee; }
         [data-theme="dark"] .upx-fdd-item-count { color: #93a7b2; }
