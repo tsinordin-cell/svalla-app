@@ -1083,61 +1083,67 @@ img {
 }
 
 /* Skrollat läge på telefon (Tom 2026-12-16, "som Instagram"): när raden kommer tillbaka mitt
-   på sidan finns inget band. Innehållet går ända upp under en mjuk, suddig toning, och sök,
-   meddelanden och notiser svävar som runda glasknappar (samma glas som bottenmenyn, utan
-   skugga) med loggan i mitten. Överst på sidan är havsbandet B2 kvar som förut. */
+   på sidan finns inget band. Version 2 efter Toms "ser ut som tidigare bara att den har en
+   fade" och "för tjock skugga": som Instagram ligger en ljus frostning bara bakom telefonens
+   klocka. Under den går innehållet ända upp bakom knapparna och blir bara suddigt, gradvis,
+   utan beige dimma. Knapparna är rena vita cirklar (44 px, mörk ikon, ingen skugga) och
+   loggan står fritt mellan dem. Överst på sidan är havsbandet B2 kvar som förut. */
 @media (max-width: 1023px) {
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) {
-    --topp-knapp: rgba(255, 255, 255, 0.68);
-    --topp-knapp-kant: rgba(255, 255, 255, 0.8);
-    --topp-knapp-linje: rgba(20, 60, 85, 0.10);
-    --topp-ikon: #1e5c82;
+    --topp-frost: color-mix(in srgb, var(--bg) 92%, transparent);
+    --topp-knapp: rgba(255, 255, 255, 0.9);
+    --topp-knapp-linje: rgba(10, 30, 45, 0.07);
+    --topp-ikon: #13232f;
+    --topp-logga: #1e5c82;
+    --topp-glod: rgba(255, 255, 255, 0.7);
     --topp-ring: #ffffff;
     background: transparent !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    padding: 2px 12px !important;
+    padding: 6px 12px 2px !important;
   }
   [data-theme="dark"] .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) {
-    --topp-knapp: rgba(16, 28, 38, 0.66);
-    --topp-knapp-kant: rgba(255, 255, 255, 0.14);
-    --topp-knapp-linje: rgba(0, 0, 0, 0.35);
-    --topp-ikon: #e6eef3;
-    --topp-ring: #0f1c26;
+    --topp-frost: color-mix(in srgb, var(--bg) 90%, transparent);
+    --topp-knapp: rgba(24, 38, 50, 0.88);
+    --topp-knapp-linje: rgba(255, 255, 255, 0.08);
+    --topp-ikon: #eef4f7;
+    --topp-logga: #eef4f7;
+    --topp-glod: rgba(7, 15, 24, 0.7);
+    --topp-ring: #182632;
   }
-  /* Toningen: sidans egen färg upptill som tonar bort, med oskärpa som också tonar bort.
-     Den går upp bakom telefonens klocka och 4 px ned under raden. */
+  /* Frostningen: sidans färg bara upp till knapparnas överkant (telefonens klocka),
+     därunder bara oskärpa som tonar bort strax under raden. */
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig)::before {
     top: calc(-1 * env(safe-area-inset-top, 0px));
-    /* Tom 2026-12-16: "För tjock skugga". Tunnare (slutar 4 px under raden, var 22)
-       och svagare (högst 80 %, var 94 %), och oskärpan tonar bort tidigare. */
-    bottom: -4px;
+    bottom: -10px;
     height: auto;
     z-index: -1;
     background: linear-gradient(to bottom,
-      color-mix(in srgb, var(--bg) 80%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 45%, transparent) 55%,
-      color-mix(in srgb, var(--bg) 0%, transparent) 100%);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+      var(--topp-frost) 0,
+      var(--topp-frost) calc(env(safe-area-inset-top, 0px) - 4px),
+      transparent calc(env(safe-area-inset-top, 0px) + 10px));
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
   }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-ljus { display: none; }
-  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga { --sea: var(--topp-ikon); }
-  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-atgarder { gap: 8px !important; }
+  /* Loggan oförändrad, med ett svagt ljus bakom så att den syns även över mörka bilder. */
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga { --sea: var(--topp-logga); filter: drop-shadow(0 0 10px var(--topp-glod)); }
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-atgarder { gap: 10px !important; }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp {
     --sea: var(--topp-ikon);
+    width: 44px !important;
+    height: 44px !important;
     background: var(--topp-knapp) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid var(--topp-knapp-kant) !important;
-    box-shadow: 0 0 0 1px var(--topp-knapp-linje);
-    box-sizing: border-box;
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: none !important;
+    box-shadow: 0 0 0 0.5px var(--topp-knapp-linje);
   }
-  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp svg { width: 21px; height: 21px; }
-  /* Räknarens ring i knappens färg i stället för bandets mörkblå. */
-  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp > span { box-shadow: 0 0 0 2px var(--topp-ring) !important; top: -2px !important; right: -3px !important; }
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp svg { width: 22px; height: 22px; stroke-width: 1.75; }
+  /* Räknaren: ring i knappens färg i stället för bandets mörkblå, på cirkelns kant. */
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp > span { box-shadow: 0 0 0 2px var(--topp-ring) !important; top: -1px !important; right: -2px !important; }
 }
 
 
