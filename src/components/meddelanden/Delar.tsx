@@ -212,8 +212,8 @@ export function dagEtikett(iso: string | null | undefined): string {
  * Toppraden i en tråd, i iMessage-stil (Tom valde A 2026-12-16, "A Som iMessage").
  * Ingen bandyta: chatten skrollar ända upp bakom raden. Tillbaka och ⋯ är runda glasknappar
  * med samma glas som nya toppraden i Flöde och Profil, profilbilden står i mitten och namnet
- * i en glaskapsel som överlappar bildens nederkant. Pilen › visar att namnet öppnar profilen
- * (ersätter texten "Visa profil"). Gruppchatter har ingen profil att öppna och därför ingen pil.
+ * i en glaskapsel som överlappar bildens nederkant. Tryck på bilden eller namnet öppnar profilen,
+ * som i iMessage, utan pil (Tom 2026-12-16: "plocka även bort pilen ... Ta bort den helt").
  * Sidan måste ge .md-flode plats överst (meddelanden.css), eftersom raden ligger ovanpå chatten.
  */
 export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer, laddar }: {
@@ -237,7 +237,6 @@ export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer, lad
       <span className="md-sam-bild"><Avatar namn={namn} nyckel={nyckel} bild={bild} s={56} /></span>
       <span className="md-sam-namn">
         <span className="md-sam-namn-text">{namn}</span>
-        {lank && <Ikon d="M9 6l6 6-6 6" s={13} w={2.6} />}
       </span>
     </>
   )
