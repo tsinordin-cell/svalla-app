@@ -1087,7 +1087,7 @@ img {
    fade" och "för tjock skugga": som Instagram ligger en ljus frostning bara bakom telefonens
    klocka. Under den går innehållet ända upp bakom knapparna och blir bara suddigt, gradvis,
    utan beige dimma. Knapparna är rena vita cirklar (44 px, mörk ikon, ingen skugga) och
-   loggan står fritt mellan dem. Överst på sidan är havsbandet B2 kvar som förut. */
+   loggan ligger i en kapsel av samma glas mellan dem. Överst på sidan är havsbandet B2 kvar som förut. */
 @media (max-width: 1023px) {
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) {
     --topp-frost: color-mix(in srgb, var(--bg) 92%, transparent);
@@ -1095,7 +1095,6 @@ img {
     --topp-knapp-linje: rgba(10, 30, 45, 0.07);
     --topp-ikon: #13232f;
     --topp-logga: #1e5c82;
-    --topp-glod: rgba(255, 255, 255, 0.7);
     --topp-ring: #ffffff;
     background: transparent !important;
     -webkit-backdrop-filter: none !important;
@@ -1108,7 +1107,6 @@ img {
     --topp-knapp-linje: rgba(255, 255, 255, 0.08);
     --topp-ikon: #eef4f7;
     --topp-logga: #eef4f7;
-    --topp-glod: rgba(7, 15, 24, 0.7);
     --topp-ring: #182632;
   }
   /* Frostningen: sidans färg bara upp till knapparnas överkant (telefonens klocka),
@@ -1128,8 +1126,20 @@ img {
     mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
   }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-ljus { display: none; }
-  /* Loggan oförändrad, med ett svagt ljus bakom så att den syns även över mörka bilder. */
-  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga { --sea: var(--topp-logga); filter: drop-shadow(0 0 10px var(--topp-glod)); }
+  /* Loggan oförändrad, i en egen glaskapsel i samma glas som knapparna. Fritt över innehållet
+     försvann den blå loggan mot mörka bilder och kort (testat 2026-12-16 på Topplistans kort). */
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga {
+    --sea: var(--topp-logga);
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 22px;
+    box-sizing: border-box;
+    justify-content: center;
+    background: var(--topp-knapp);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: 0 0 0 0.5px var(--topp-knapp-linje);
+  }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-atgarder { gap: 10px !important; }
   .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp {
     --sea: var(--topp-ikon);
