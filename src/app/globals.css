@@ -1082,6 +1082,62 @@ img {
   .app-topbar--stor > div, .app-topbar--stor .app-topbar-logga { transition: none; }
 }
 
+/* Skrollat läge på telefon (Tom 2026-12-16, "som Instagram"): när raden kommer tillbaka mitt
+   på sidan finns inget band. Innehållet går ända upp under en mjuk, suddig toning, och sök,
+   meddelanden och notiser svävar som runda glasknappar (samma glas som bottenmenyn, utan
+   skugga) med loggan i mitten. Överst på sidan är havsbandet B2 kvar som förut. */
+@media (max-width: 1023px) {
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) {
+    --topp-knapp: rgba(255, 255, 255, 0.68);
+    --topp-knapp-kant: rgba(255, 255, 255, 0.8);
+    --topp-knapp-linje: rgba(20, 60, 85, 0.10);
+    --topp-ikon: #1e5c82;
+    --topp-ring: #ffffff;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    padding: 2px 12px !important;
+  }
+  [data-theme="dark"] .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) {
+    --topp-knapp: rgba(16, 28, 38, 0.66);
+    --topp-knapp-kant: rgba(255, 255, 255, 0.14);
+    --topp-knapp-linje: rgba(0, 0, 0, 0.35);
+    --topp-ikon: #e6eef3;
+    --topp-ring: #0f1c26;
+  }
+  /* Toningen: sidans egen färg upptill som tonar bort, med oskärpa som också tonar bort.
+     Den går upp bakom telefonens klocka och 22 px ned under raden. */
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig)::before {
+    top: calc(-1 * env(safe-area-inset-top, 0px));
+    bottom: -22px;
+    height: auto;
+    z-index: -1;
+    background: linear-gradient(to bottom,
+      color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 78%, transparent) 55%,
+      color-mix(in srgb, var(--bg) 0%, transparent) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  }
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-ljus { display: none; }
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-logga { --sea: var(--topp-ikon); }
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .app-topbar-atgarder { gap: 8px !important; }
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp {
+    --sea: var(--topp-ikon);
+    background: var(--topp-knapp) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--topp-knapp-kant) !important;
+    box-shadow: 0 0 0 1px var(--topp-knapp-linje);
+    box-sizing: border-box;
+  }
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp svg { width: 21px; height: 21px; }
+  /* Räknarens ring i knappens färg i stället för bandets mörkblå. */
+  .app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig) .toppknapp > span { box-shadow: 0 0 0 2px var(--topp-ring) !important; top: -2px !important; right: -3px !important; }
+}
+
 
 /* ── Focus visible (keyboard nav) ── */
 :focus-visible {
