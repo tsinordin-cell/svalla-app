@@ -1111,28 +1111,29 @@ export default function ChatPage() {
         onMer={() => setConvMenu(true)}
       />
 
-      {/* Förfrågan, mottagarens sida */}
-      {!loading && arMottagareAvForfragan && (
-        <div className="md-banner">
-          <div className="md-banner-ruta">
-            <strong>{otherName} vill skriva till dig</strong>
-            <p>Acceptera för att svara. Avvisar du försvinner meddelandena.</p>
-            <div className="md-banner-knappar">
-              <button type="button" className="md-knapp" onClick={handleAcceptRequest}>Acceptera</button>
-              <button type="button" className="md-knapp md-knapp--vit" onClick={handleDeclineRequest}>Avvisa</button>
+      <div ref={listRef} className="md-flode" onScroll={onFlodeSkroll}>
+        {/* Förfrågan-rutorna ligger överst i chatten, eftersom toppraden ligger ovanpå chatten (2026-12-16). */}
+        {/* Förfrågan, mottagarens sida */}
+        {!loading && arMottagareAvForfragan && (
+          <div className="md-banner">
+            <div className="md-banner-ruta">
+              <strong>{otherName} vill skriva till dig</strong>
+              <p>Acceptera för att svara. Avvisar du försvinner meddelandena.</p>
+              <div className="md-banner-knappar">
+                <button type="button" className="md-knapp" onClick={handleAcceptRequest}>Acceptera</button>
+                <button type="button" className="md-knapp md-knapp--vit" onClick={handleDeclineRequest}>Avvisa</button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Förfrågan, avsändarens sida */}
-      {!loading && arAvsandareAvForfragan && (
-        <div className="md-banner md-banner--info">
-          <div className="md-banner-ruta">Förfrågan skickad. {otherName} måste acceptera innan ni kan skriva till varandra.</div>
-        </div>
-      )}
+        {/* Förfrågan, avsändarens sida */}
+        {!loading && arAvsandareAvForfragan && (
+          <div className="md-banner md-banner--info">
+            <div className="md-banner-ruta">Förfrågan skickad. {otherName} måste acceptera innan ni kan skriva till varandra.</div>
+          </div>
+        )}
 
-      <div ref={listRef} className="md-flode" onScroll={onFlodeSkroll}>
         <div className="md-flode-inre">
           {loading && <div className="md-snurra" aria-label="Laddar meddelandena" />}
 
