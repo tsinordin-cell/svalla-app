@@ -66,7 +66,7 @@ export default function AppTopBar({
   if (overMorkYta) {
     return (
       <header
-        className={`app-topbar${doljPaDesktop ? ' app-topbar--dold-desktop' : ''} app-topbar--genomskinlig mork-yta`}
+        className={`app-topbar app-topbar--profil${doljPaDesktop ? ' app-topbar--dold-desktop' : ''} app-topbar--genomskinlig mork-yta`}
         style={{
           display: 'flex', alignItems: 'center', gap: 10,
           minHeight: 44,
