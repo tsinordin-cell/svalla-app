@@ -752,18 +752,28 @@ export default function UpptackExplorer() {
       })
 
       // Bounds tracking
+      // Glas (2026-12-16): kartan går in under sök, kategorier och (på dator)
+      // listpanelen. "N platser i denna vy", listans ordning, rubriken och vädret
+      // räknas på den del av kartan som syns, inte på det som ligger bakom glaset.
       const updateBounds = () => {
-        const b = map.getBounds()
-        setBounds({
-          swLat: b.getSouth(),
-          swLng: b.getWest(),
-          neLat: b.getNorth(),
-          neLng: b.getEast(),
-        })
-        const c = map.getCenter()
+        const behallare = map.getContainer()
+        const w = behallare.clientWidth
+        const h = behallare.clientHeight
+        const ram = behallare.getBoundingClientRect()
+        const topp = Math.max(0, Math.min(h - 40, (toppRef.current?.getBoundingClientRect().bottom ?? ram.top) - ram.top))
+        let vanster = 0
+        const lista = listScrollRef.current
+        if (lista && !window.matchMedia('(max-width: 900px)').matches && !lista.closest('.list-collapsed')) {
+          vanster = Math.max(0, Math.min(w - 40, lista.getBoundingClientRect().right - ram.left))
+        }
+        const nv = map.unproject([vanster, topp])
+        const so = map.unproject([w, h])
+        setBounds({ swLat: so.lat, swLng: nv.lng, neLat: nv.lat, neLng: so.lng })
+        const c = map.unproject([(vanster + w) / 2, (topp + h) / 2])
         setMapCenter({ lat: c.lat, lng: c.lng })
       }
       map.on('moveend', () => { updateBounds(); ritaRef.current() })
+      map.on('resize', () => updateBounds())
       map.on('movestart', () => {
         if (autoFlyttRef.current) return
         anvandarFlyttatRef.current = true

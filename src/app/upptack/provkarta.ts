@@ -220,7 +220,7 @@ class ProvMap {
     const mitt = franVarld((x0 + x1) / 2 + (p.right - p.left) / 2, (y0 + y1) / 2 + (p.bottom - p.top) / 2, z)
     return this.flytta({ center: mitt, zoom: z })
   }
-  resize() { this.rita(); return this }
+  resize() { this.rita(); this.skicka('resize'); return this }
   remove() {
     this.borta = true
     window.removeEventListener('resize', this.vidStorlek)
