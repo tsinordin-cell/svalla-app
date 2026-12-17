@@ -64,7 +64,8 @@ describe('kortHamn', async () => {
   it('kortar bara kända kajer', () => {
     expect(kortHamn('Stockholm Strömkajen')).toBe('Strömkajen')
     expect(kortHamn('Göteborg Saltholmen')).toBe('Saltholmen')
-    expect(kortHamn('Stockholm Centralstation')).toBe('Stockholm Centralstation')
+    expect(kortHamn('Stockholm Centralstation')).toBe('Stockholm C')
+    expect(kortHamn('Nynäshamn färjeterminal')).toBe('Nynäshamn färjeterminal')
   })
 })
 

@@ -4,7 +4,7 @@
  * (2026-12-17, upplägg A). Samma vita ruta, rader och knapp som FranTill,
  * så att de två lägena ser ut som samma sida.
  *
- *  - Från: båtens avgångshamn (förvalt) eller "Där jag är nu". Positionen
+ *  - Från: öns vanliga startpunkt (förvalt, t.ex. Strömkajen) eller "Där jag är nu". Positionen
  *    frågas efter först på resesidan, och skickas aldrig i adressen.
  *  - Till: bara öar och orter med Trafiklab-verifierad brygga (kollektivaMal).
  *  - Dag: i dag och 14 dagar framåt, samma gräns som båttiderna på /utflykt.
@@ -52,7 +52,9 @@ export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
   const dagar = useMemo(() => (idag ? kommandeDagar(idag, MAX_TRANSIT_DAYS_AHEAD + 1) : []), [idag])
 
   const valt = mal.find(m => m.slug === till) ?? null
-  const franText = fran === 'position' ? 'Där jag är nu' : valt ? kortHamn(valt.avgangshamn) : 'Båtens hamn'
+  // Startpunkten är den Svalla räknar båttiderna från: en kaj (Strömkajen) eller en
+  // station (Stockholm C) där resan med buss eller tåg och båt börjar.
+  const franText = fran === 'position' ? 'Där jag är nu' : valt ? kortHamn(valt.avgangshamn) : 'Vanlig startpunkt'
   const href = valt
     ? `/planera/kollektivt?till=${encodeURIComponent(valt.slug)}${dag && dag !== idag ? `&datum=${dag}` : ''}${fran === 'position' ? '&fran=position' : ''}`
     : null
@@ -80,7 +82,7 @@ export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
           )}
           <Text etikett="Från" varde={franText} tom={!valt && fran === 'hamn'} />
           <select aria-label="Från" value={fran} onChange={e => setFran(e.target.value === 'position' ? 'position' : 'hamn')} style={VALJARE}>
-            <option value="hamn">{valt ? `${kortHamn(valt.avgangshamn)} (båtens hamn)` : 'Båtens hamn'}</option>
+            <option value="hamn">{valt ? `${kortHamn(valt.avgangshamn)} (vanlig startpunkt)` : 'Vanlig startpunkt'}</option>
             <option value="position">Där jag är nu</option>
           </select>
         </label>

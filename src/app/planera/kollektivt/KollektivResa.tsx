@@ -105,7 +105,8 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {/* Dagarna, i dag först. Rullar i sidled på telefon. */}
+      {/* Dagarna, i dag först. Rullar i sidled på telefon, bryts på flera rader på bredare skärmar. */}
+      <style>{`.kr-dagar::-webkit-scrollbar{display:none}@media (min-width:700px){.kr-dagar{flex-wrap:wrap;overflow:visible!important;margin:0!important;padding:2px 0 4px!important}}`}</style>
       <div role="radiogroup" aria-label="Dag" className="kr-dagar" style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -16px', padding: '2px 16px 4px', scrollbarWidth: 'none' }}>
         {dagar.slice(0, 8).map(d => {
           const aktiv = d === aktivDag
