@@ -51,7 +51,7 @@ export default async function ToplistaPage() {
   // Hämta alla turer (utökad data för flera listor)
   const { data: allTrips } = await supabase
     .from('trips')
-    .select('id, user_id, distance, created_at, average_speed_knots, max_speed_knots, pinnar_rating')
+    .select('id, user_id, distance, created_at, average_speed_knots, max_speed_knots')
     .is('deleted_at', null) // mjukraderade turer ska inte räknas (länkkontroll 2026-09-03)
     .order('created_at', { ascending: false })
     .limit(1000)
@@ -63,7 +63,6 @@ export default async function ToplistaPage() {
     created_at: string
     average_speed_knots: number
     max_speed_knots: number
-    pinnar_rating: number | null
   }[]
 
   // Hämta usernames + avatars separat
@@ -95,12 +94,11 @@ export default async function ToplistaPage() {
 
   // ── Månadens topplista: NM ────────────────────────────────────────────────
   const monthTrips = trips.filter(t => t.created_at >= monthAgo)
-  const monthByNM: Record<string, { nm: number; count: number; magic: number }> = {}
+  const monthByNM: Record<string, { nm: number; count: number }> = {}
   for (const t of monthTrips) {
-    if (!monthByNM[t.user_id]) monthByNM[t.user_id] = { nm: 0, count: 0, magic: 0 }
+    if (!monthByNM[t.user_id]) monthByNM[t.user_id] = { nm: 0, count: 0 }
     monthByNM[t.user_id]!.nm += t.distance ?? 0
     monthByNM[t.user_id]!.count++
-    if (t.pinnar_rating === 3) monthByNM[t.user_id]!.magic++
   }
   const monthTopNM = Object.entries(monthByNM)
     .map(([uid, v]) => ({ uid, ...getUser(uid), ...v }))
@@ -158,7 +156,9 @@ export default async function ToplistaPage() {
 
         {/* ── Community stats ── */}
         <div style={{
-          background: 'linear-gradient(135deg,var(--txt),var(--sea))',
+          // Fasta färger (2026-12-17, Tom: "Rätta båda"): var(--txt) och var(--sea) blir ljusa i
+          // mörkt läge, så rutan blev ljusblå med vit text. Samma färger som ljust läge har.
+          background: 'linear-gradient(135deg,#192830,#1e5c82)',
           borderRadius: 20, padding: '18px 20px', marginBottom: 16,
           boxShadow: '0 6px 28px rgba(26,58,94,0.3)',
           // 2026-12-17 (Tom: "Ta bort"): räknaren Magiska borttagen, tre kolumner.
@@ -194,7 +194,7 @@ export default async function ToplistaPage() {
         <LeaderboardSection
           title="Månadens topp: Nautiska mil"
           subtitle="Senaste 30 dagarna"
-          rows={monthTopNM.map(r => ({ uid: r.uid, username: r.username, avatar: r.avatar, value: r.nm, secondaryLabel: `${r.count} ${r.count === 1 ? 'tur' : 'turer'}${r.magic > 0 ? ` · ${r.magic} magiska` : ''}` }))}
+          rows={monthTopNM.map(r => ({ uid: r.uid, username: r.username, avatar: r.avatar, value: r.nm, secondaryLabel: `${r.count} ${r.count === 1 ? 'tur' : 'turer'}` }))}
           formatValue={v => `${decimal(v)} NM`}
           emptyText="Ingen har loggat distans denna månad än"
           accentColor="#2d7d8a"
