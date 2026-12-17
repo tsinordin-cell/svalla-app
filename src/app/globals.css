@@ -162,9 +162,12 @@ body {
 
 /* ── Hemskärmsappen: bandet bakom telefonens klocka (Tom 2026-12-17) ──
    Klockan är vit (black-translucent), så ytan bakom den ska vara mörk. Statusrad.tsx lägger
-   ett fast band lika högt som klockans yta, i toppradens djupblå toning. Sidor vars egen
-   mörka topp går upp bakom klockan (under-klockan--mork) visar sin egen yta så länge man
-   är överst; bandet tonar in när man skrollar. I en vanlig webbläsare är höjden 0. */
+   ett fast band lika högt som klockans yta, i toppradens djupblå toning. I en vanlig
+   webbläsare är höjden 0.
+   iOS 26 och senare lägger en egen suddig toning över klockans yta i hemskärmsappen. Färgen
+   tar iOS från background-color på ett fast element överst, annars från bodyns ljusa
+   bakgrund (då blev det en vit toning, Toms iPhone 2026-12-17). En toning (background-image)
+   räknas inte, så bandet har en hel färg under toningen och är alltid synligt. */
 .statusrad {
   position: fixed;
   top: 0;
@@ -173,18 +176,13 @@ body {
   height: env(safe-area-inset-top, 0px);
   z-index: 59;
   pointer-events: none;
-  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
-  transition: opacity 0.2s ease;
+  background: #1a2f45 linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
 }
 [data-theme="dark"] .statusrad {
-  background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
+  background: #0b1a28 linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
 }
-html:not([data-skrollad]) body:has(.under-klockan--mork, .profil-hero) .statusrad { opacity: 0; }
 /* /u/[namn] har ett eget band i profilens toning (.u-statusrad). */
 body:has(.u-statusrad) .statusrad { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .statusrad { transition: none; }
-}
 /* Sidtoppar som själva lägger env(safe-area-inset-top) i sin padding: de flyttas upp bakom
    klockan, i stället för att få både bodyns och sin egen luft. */
 .under-klockan { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
@@ -949,7 +947,8 @@ img {
   height: env(safe-area-inset-top, 0px);
   /* Samma toning och storlek som den mörka ytan, så att bandet inte syns som en
      egen rand när sidan ligger överst. */
-  background: linear-gradient(160deg, #0d2240 0%, #1a4a5e 50%, #0a7b8c 100%) top left / 100% calc(140px + env(safe-area-inset-top, 0px)) no-repeat;
+  /* Hel färg under toningen: iOS tonar klockans yta efter background-color (se .statusrad). */
+  background: #0f2a45 linear-gradient(160deg, #0d2240 0%, #1a4a5e 50%, #0a7b8c 100%) top left / 100% calc(140px + env(safe-area-inset-top, 0px)) no-repeat;
   z-index: 59;
   pointer-events: none;
 }
