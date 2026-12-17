@@ -10,7 +10,7 @@
  * Med fran=position frågar sidan efter platsen; nekas den räknas resan från
  * båtens hamn och sidan säger det.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import { CHIP_LABEL, type IslandChip } from '@/lib/islandChips'
@@ -96,9 +96,18 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
   }, [idag])
 
   const dagar = useMemo(() => (idag ? kommandeDagar(idag, MAX_TRANSIT_DAYS_AHEAD + 1) : []), [idag])
+  // Vald dag syns i raden även när den ligger utanför skärmen, t.ex. efter "Nästa resa".
+  const dagRad = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const knapp = dagRad.current?.querySelector<HTMLElement>('[aria-checked="true"]')
+    knapp?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+  }, [aktivDag, dagar])
   // Bara den valda dagens resor. ResRobot fyller på med nästa morgons båtar när dagens
   // har gått, och de såg ut att gå samma kväll.
+  // I tidsordning: ResRobot sorterar på restid ibland (06:38 före 06:26), och knappen
+  // "Nästa resa" visar dagens första avgång.
   const resor = (svar?.trips ?? []).filter(t => !t.startDate || !aktivDag || t.startDate === aktivDag)
+    .slice().sort((a, b) => a.startTime.localeCompare(b.startTime))
   const resa = resor[vald] ?? null
   const hem = svar?.hem ?? null
   const reseplanerare = svar?.reseplanerare
@@ -107,7 +116,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* Dagarna, i dag först. Rullar i sidled på telefon, bryts på flera rader på bredare skärmar. */}
       <style>{`.kr-dagar::-webkit-scrollbar{display:none}@media (min-width:700px){.kr-dagar{flex-wrap:wrap;overflow:visible!important;margin:0!important;padding:2px 0 4px!important}}`}</style>
-      <div role="radiogroup" aria-label="Dag" className="kr-dagar" style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -16px', padding: '2px 16px 4px', scrollbarWidth: 'none' }}>
+      <div ref={dagRad} role="radiogroup" aria-label="Dag" className="kr-dagar" style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -16px', padding: '2px 16px 4px', scrollbarWidth: 'none' }}>
         {dagar.slice(0, 8).map(d => {
           const aktiv = d === aktivDag
           return (
