@@ -15,6 +15,9 @@ export const metadata: Metadata = { title: 'Granskning: Färja och buss', robots
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
+// Söktiden till ResRobot är ingen visad tid: dagens första båtar ska med, uppmätt mot ResRobot 2026-12-17.
+const SOKTID = '05:00'
+
 const resa = (t: TripSummary) =>
   `${t.startDate} ${t.startTime}–${t.endTime} [${t.legs.map(l => `${l.line ?? l.category} ${l.fromName} ${l.fromTime}→${l.toName} ${l.toTime}`).join(' | ')}]`
 
@@ -33,7 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
     if (!cfg) { rader.push(`${m.slug}: ingen konfiguration`); continue }
     if (cfg.stangd) { rader.push(`${m.slug}: STÄNGD (${cfg.stangd.slice(0, 80)})`); continue }
     const [r, batar, hem] = await Promise.all([
-      fetchTripsResult(cfg.originStopId, cfg.destStopId, 6, { date: datum, time: '05:00' }),
+      fetchTripsResult(cfg.originStopId, cfg.destStopId, 6, { date: datum, time: SOKTID }),
       fetchBatarTill(cfg.destStopId, datum),
       sp.hem ? fetchLastTripOfDay(cfg.destStopId, cfg.originStopId, datum, 'start') : Promise.resolve(undefined),
     ])
@@ -47,8 +50,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
       const bryggor = [...new Map(batar.filter(b => b.fromId).map(b => [b.fromId!, b.fromName ?? ''])).entries()].slice(0, 2)
       for (const [id, namn] of bryggor) {
         const [dit, harifran] = await Promise.all([
-          fetchTripsResult(cfg.originStopId, id, 3, { date: datum, time: '05:00' }),
-          fetchTripsResult(id, cfg.destStopId, 6, { date: datum, time: '05:00' }),
+          fetchTripsResult(cfg.originStopId, id, 3, { date: datum, time: SOKTID }),
+          fetchTripsResult(id, cfg.destStopId, 6, { date: datum, time: SOKTID }),
         ])
         rader.push(`  start→${namn}(${id}): ${dit.trips.filter(t => t.startDate === datum).map(resa).join(' ; ') || 'ingen'}`)
         rader.push(`  ${namn}→ön: ${harifran.trips.filter(t => t.startDate === datum).map(t => `${t.startTime}–${t.endTime}`).join(', ') || 'ingen'}`)
