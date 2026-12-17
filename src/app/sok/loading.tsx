@@ -7,7 +7,7 @@ export default function SokLoading() {
         display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px',
         background: 'var(--glass-96, rgba(242,248,250,0.96))',
         borderBottom: '1px solid rgba(10,123,140,0.10)',
-        position: 'sticky', top: 0, zIndex: 50,
+        position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
       }}>
         {/* Search bar skeleton */}
         <div style={{ flex: 1, height: 40, ...sk, borderRadius: 20 }} className="sk" />

@@ -81,7 +81,7 @@ export default async function SegelkursSlugPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(breadcrumb) }} />
 
       {/* Header */}
-      <div style={{ background: 'var(--grad-sea-hero)', padding: '0 20px 48px', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)' }}>
+      <div style={{ background: 'var(--grad-sea-hero)', padding: '0 20px 48px', paddingTop: 16 }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <Link href="/segelkurs" style={{ color: 'var(--white)', opacity: 0.8, fontSize: 14, textDecoration: 'none', display: 'inline-block', marginBottom: 16 }}>
             ← Segelkurser i Sverige

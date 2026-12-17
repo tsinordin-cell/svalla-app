@@ -57,7 +57,7 @@ export default function ForumSokPage() {
  paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px)',
  }}>
  {/* Header */}
- <div style={{
+ <div className="under-klockan under-klockan--mork" style={{
  background: 'linear-gradient(160deg, var(--sea) 0%, #0d8fa3 100%)',
  padding: 'calc(env(safe-area-inset-top, 0px) + 14px) 16px 20px',
  color: '#fff',

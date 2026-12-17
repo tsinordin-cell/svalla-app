@@ -455,7 +455,7 @@ export default function PlaneraRouteSection({
   return (
     <div className="rv">
       <style>{RV_CSS}</style>
-      <div className="rv-grid">
+      <div className="rv-grid under-klockan">
         <div className="rv-karta">
           <div className="rv-kartyta">
             <PlaneraMap

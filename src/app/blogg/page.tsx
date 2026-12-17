@@ -28,7 +28,7 @@ export default function BloggPage() {
       <div style={{
         background: 'var(--grad-sea-hero)',
         padding: '0 20px 44px',
-        paddingTop: 'calc(env(safe-area-inset-top, 0px))',
+        paddingTop: 0,
       }}>
         <div style={{ maxWidth: 960, margin: '0 auto' }}>
 

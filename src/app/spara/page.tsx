@@ -1101,7 +1101,7 @@ export default function SparaPage() {
   if (phase === 'setup') {
     return (
       <div className="min-h-screen">
-        <header className="sticky top-0 z-40 flex items-center gap-3 px-4 py-3 bg-white/96 border-b border-sea-light/40">
+        <header style={{ top: 'env(safe-area-inset-top, 0px)' }} className="sticky top-0 z-40 flex items-center gap-3 px-4 py-3 bg-white/96 border-b border-sea-light/40">
           <button onClick={() => router.back()} aria-label="Tillbaka" className="w-9 h-9 rounded-full flex items-center justify-center bg-sea-xl">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={2.5} className="w-5 h-5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -1785,7 +1785,7 @@ export default function SparaPage() {
           <style>{`@keyframes fadeIn{from{opacity:0}to{opacity:1}}`}</style>
         </div>
       )}
-      <header className="sticky top-0 z-40 px-4 py-3 bg-white/96 border-b border-sea-light/40">
+      <header style={{ top: 'env(safe-area-inset-top, 0px)' }} className="sticky top-0 z-40 px-4 py-3 bg-white/96 border-b border-sea-light/40">
         <h1 className="text-lg font-bold text-sea">Tur avslutad</h1>
       </header>
 

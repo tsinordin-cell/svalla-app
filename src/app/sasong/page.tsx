@@ -44,7 +44,7 @@ export default function SasongIndex() {
         {/* Hero */}
         <div style={{
           background: 'linear-gradient(160deg, #1e5c82 0%, #0d6e6e 100%)',
-          paddingTop: 'calc(env(safe-area-inset-top, 0px))',
+          paddingTop: 0,
           position: 'relative',
           overflow: 'hidden',
         }}>

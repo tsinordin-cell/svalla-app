@@ -90,7 +90,7 @@ export function Havsbalk({ tillbaka, tillbakaEtikett, titel, children }: {
 }) {
   return (
     // En div, inte <header>: globals.css ger alla header i mörkt läge en egen bakgrund med !important.
-    <div className="inst-balk">
+    <div className="inst-balk under-klockan under-klockan--mork">
       <svg className="inst-balk-oar" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 30 C 30 16, 70 12, 104 24 C 124 18, 142 19, 160 30 Z" fill="#13202f" fillOpacity=".55" />
         <path d="M214 30 C 250 8, 296 6, 332 20 C 352 14, 374 16, 390 22 L390 30 Z" fill="#13202f" fillOpacity=".5" />

@@ -73,7 +73,7 @@ const CSS = `
 
 export default function NyhetsbrevPage() {
   return (
-    <div className="nb">
+    <div className="nb under-klockan under-klockan--mork">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       <header className="nb-topp" style={TOPP ? { backgroundImage: `url("${TOPP.url}")` } : undefined}>

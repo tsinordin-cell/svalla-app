@@ -15,6 +15,7 @@ const playfair = Playfair_Display({
 })
 import Nav from '@/components/Nav'
 import Sidtopp from '@/components/Sidtopp'
+import Statusrad from '@/components/Statusrad'
 import InstallPrompt from '@/components/InstallPrompt'
 import PushPrompt from '@/components/PushPrompt'
 import SidSparare from '@/components/SidSparare'
@@ -196,6 +197,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Sidtopp />
               {children}
             </main>
+            <Statusrad />
             <Suspense fallback={null}><Nav /></Suspense>
             <Suspense fallback={null}><InstallPrompt /></Suspense>
             <Suspense fallback={null}><PushPrompt /></Suspense>

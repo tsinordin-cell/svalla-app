@@ -23,7 +23,7 @@ export default function GuideBand({ steg, tillbaka, tillbakaEtikett, inaktiv, ru
   const kompakt = !children
   const vag = kompakt ? 18 : 28
   return (
-    <div style={{ position: 'relative', background: HAV, padding: `10px 20px ${kompakt ? 22 : 34}px`, paddingTop: `calc(${kompakt ? 10 : 12}px + env(safe-area-inset-top, 0px))`, overflow: 'hidden' }}>
+    <div className="under-klockan under-klockan--mork" style={{ position: 'relative', background: HAV, padding: `10px 20px ${kompakt ? 22 : 34}px`, paddingTop: `calc(${kompakt ? 10 : 12}px + env(safe-area-inset-top, 0px))`, overflow: 'hidden' }}>
       <div style={{ maxWidth: 520, margin: '0 auto' }}>
         <div className="guide-topprad" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: kompakt ? 10 : 16 }}>
           <button type="button" onClick={tillbaka} disabled={inaktiv} aria-label={tillbakaEtikett} style={{

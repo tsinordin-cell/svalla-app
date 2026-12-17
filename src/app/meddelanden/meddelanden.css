@@ -41,6 +41,9 @@
 
 /* ── Ram: inkorg + samtal ─────────────────────────────────────────────────── */
 .md-ram { background: var(--bg); color: var(--txt); min-height: 100dvh; }
+/* Toppraderna (.md-ink-topp, .md-sam-huvud) lägger själva luft för telefonens klocka, så ramen
+   flyttas upp bakom den (hemskärmsappen, 2026-12-17). I en vanlig webbläsare är värdet 0. */
+.md-ram { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
 .md-ram-lista { background: var(--bg); min-height: 100dvh; } /* sandfärg bakom vita kort, som Forum och Profil (2026-12-16) */
 .md-ram-innehall { min-width: 0; }
 /* Mobil: en sak i taget. I ett samtal döljs listan, i inkorgen döljs högerspalten. */

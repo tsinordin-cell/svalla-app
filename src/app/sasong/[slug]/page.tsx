@@ -118,7 +118,7 @@ export default async function SasongPage({ params }: Props) {
         {/* Hero */}
         <div style={{
           background: `linear-gradient(160deg, ${season.color} 0%, #0a3d52 100%)`,
-          paddingTop: 'calc(env(safe-area-inset-top, 0px))',
+          paddingTop: 0,
           position: 'relative',
           overflow: 'hidden',
         }}>
