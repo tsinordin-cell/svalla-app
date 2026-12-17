@@ -252,16 +252,22 @@ function IngenResa({ svar, namn, idag, etikett, visa, reseplanerare }: {
       {batar.length > 0 ? (
         <>
           <Rubrik>Båten går, men ingen hel resa hittades</Rubrik>
-          <p style={BRODTEXT}>Trafiklab hittar ingen anslutning från {fran} till båten {nar}. Så här lägger båten till vid {namn}:</p>
-          <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {batar.map((b, i) => (
-              <li key={`${b.toTime}-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <p style={BRODTEXT}>Trafiklab hittar ingen anslutning från {fran} till båten {nar}. Båten till {namn} går de här tiderna, med tiden då den är framme:</p>
+          <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {perBrygga(batar).map(g => (
+              <li key={g.brygga} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                 <span aria-hidden style={{ width: 30, height: 30, borderRadius: 9, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: BLA, color: '#fff' }}>
                   <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">{SLAG.bat.ikon}</svg>
                 </span>
-                <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.4, color: 'var(--txt)' }}>
-                  <span style={{ display: 'block', fontWeight: 700 }}>{b.line ? `Båt ${b.line}` : 'Båt'}{b.fromName ? ` från ${rensaHallplats(b.fromName)}` : ''}{b.fromTime ? ` ${b.fromTime}` : ''}</span>
-                  <span className="planera-sekundar" style={{ display: 'block', fontSize: 12.5, color: 'var(--txt3)' }}>Vid {namn} {b.toTime}{b.operator ? ` · ${b.operator}` : ''}</span>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: 'block', fontSize: 14, fontWeight: 700, lineHeight: 1.4, color: 'var(--txt)' }}>{g.rubrik}</span>
+                  <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+                    {g.turer.map((t, i) => (
+                      <span key={`${t.toTime}-${i}`} className="planera-chip" style={{ padding: '4px 10px', borderRadius: 10, fontSize: 13, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: BLA, background: 'rgba(30,92,130,0.08)' }}>
+                        {t.fromTime ? `${t.fromTime} → ${t.toTime}` : `Vid ${namn} ${t.toTime}`}
+                      </span>
+                    ))}
+                  </span>
                 </span>
               </li>
             ))}
@@ -287,6 +293,24 @@ function IngenResa({ svar, namn, idag, etikett, visa, reseplanerare }: {
       ) : null}
     </div>
   )
+}
+
+/**
+ * Båtarna grupperade per brygga de går från, flest turer först, så att bryggan på
+ * fastlandssidan (oftast den med flest turer) står överst. Klockslagen i tidsordning.
+ */
+function perBrygga(batar: NonNullable<ResaSvar['batarHit']>) {
+  const grupper = new Map<string, { brygga: string; rubrik: string; turer: typeof batar }>()
+  for (const b of batar) {
+    const brygga = b.fromName ? rensaHallplats(b.fromName) : ''
+    const nyckel = `${brygga}|${b.line ?? ''}`
+    const g = grupper.get(nyckel) ?? { brygga: nyckel, rubrik: `${b.line ? `Båt ${b.line}` : 'Båt'}${brygga ? ` från ${brygga}` : ''}`, turer: [] }
+    g.turer.push(b)
+    grupper.set(nyckel, g)
+  }
+  return [...grupper.values()]
+    .map(g => ({ ...g, turer: [...g.turer].sort((x, y) => (x.fromTime ?? x.toTime).localeCompare(y.fromTime ?? y.toTime)) }))
+    .sort((x, y) => y.turer.length - x.turer.length || (x.turer[0]!.fromTime ?? '').localeCompare(y.turer[0]!.fromTime ?? ''))
 }
 
 const SLAG: Record<BenSlag, { namn: string; farg: string; ikon: React.ReactNode }> = {

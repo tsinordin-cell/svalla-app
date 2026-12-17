@@ -73,8 +73,10 @@ export async function GET(req: NextRequest) {
     nastaSokt = sokdagar.length
     // Nästa dag först (vanligast: kvällen är slut, i morgon går båten), resten bara
     // om den också är tom. Sparar anrop mot Trafiklabs kvot.
-    const sok = (d: string) => fetchTripsResult(position ?? cfg.originStopId, cfg.destStopId, 1, { date: d, time: '06:00' })
-      .then(r => r.trips.find(t => t.startDate === d) ?? null)
+    // Samma fråga som sidan ställer för den dagen (fyra resor från 06:00), så att
+    // knappen visar samma första avgång som dagen sedan visar, och svaret cachas.
+    const sok = (d: string) => fetchTripsResult(position ?? cfg.originStopId, cfg.destStopId, 4, { date: d, time: '06:00' })
+      .then(r => r.trips.filter(t => t.startDate === d).sort((a, b) => a.startTime.localeCompare(b.startTime))[0] ?? null)
     const [batar, forsta] = await Promise.all([
       fetchBatarTill(cfg.destStopId, dag, datum ? '00:00' : nu.time),
       sokdagar[0] ? sok(sokdagar[0]) : Promise.resolve(null),
