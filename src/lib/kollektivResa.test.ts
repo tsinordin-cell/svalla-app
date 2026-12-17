@@ -149,3 +149,14 @@ describe('kombineraDit och kombineraHem (2026-12-17, Gräskö)', () => {
     expect(plusMinuter('23:58', 5)).toBeNull()
   })
 })
+
+describe('startEtikett', () => {
+  it('centralstationerna blir centrala staden, bryggorna som kortHamn', async () => {
+    const { startEtikett } = await import('./kollektivResa')
+    expect(startEtikett('Stockholm Centralstation')).toBe('centrala Stockholm')
+    expect(startEtikett('Göteborg Centralstation')).toBe('centrala Göteborg')
+    expect(startEtikett('Karlskrona Centralstation')).toBe('centrala Karlskrona')
+    expect(startEtikett('Stockholm Strömkajen')).toBe('Strömkajen')
+    expect(startEtikett('Nynäshamn färjeterminal')).toBe('Nynäshamn färjeterminal')
+  })
+})

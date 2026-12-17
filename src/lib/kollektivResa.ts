@@ -238,6 +238,17 @@ export function kortHamn(namn: string): string {
     .replace(/^(Stockholm|Göteborg) Centralstation$/, '$1 C')
 }
 
+/**
+ * Var resan räknas från, i rubriken och texterna (putsen 2026-12-17, Toms "Ja, putsa
+ * först"): från Stockholm C börjar resan oftast med en promenad till T-Centralen eller
+ * Cityterminalen, så "Från Stockholm C" stämde inte med första avgången. Centralstationerna
+ * blir "centrala Stockholm" och "centrala Göteborg"; bryggorna heter som i kortHamn.
+ */
+export function startEtikett(namn: string): string {
+  const m = /^(Stockholm|Göteborg|Karlskrona) (Centralstation|C)$/.exec(namn.trim())
+  return m ? `centrala ${m[1]}` : kortHamn(namn)
+}
+
 /** "Grinda Södra bryggan (Värmdö kn)" → "Grinda Södra bryggan": kommunen i Trafiklabs namn hjälper ingen på bryggan. */
 export function rensaHallplats(namn: string): string {
   return namn.replace(/\s*\([^()]*\bkn\)\s*$/, '').trim()
