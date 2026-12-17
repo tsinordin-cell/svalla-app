@@ -344,6 +344,9 @@ function benRubrik(l: TripLeg): string {
 function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) {
   // Promenader utan tid eller utan förflyttning visas inte.
   const ben = (resa.allLegs?.length ? resa.allLegs : resa.legs).filter(l => !l.isWalk || (l.fromTime && l.toTime && l.fromTime !== l.toTime && l.fromName !== l.toName))
+  // Framme när sista benet är klart, promenaden till bryggan medräknad (granskningen 2026-12-17:
+  // Furusund visade "Framme 08:26" under en promenad 08:26–08:35).
+  const framme = ben[ben.length - 1]?.toTime || resa.endTime
   return (
     <ol style={{ listStyle: 'none', margin: '14px 0 0', padding: 0 }}>
       {ben.map((l, i) => {
@@ -378,7 +381,7 @@ function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) 
           <svg width="16" height="19" viewBox="0 0 24 28" fill="var(--acc)"><path d="M12 0a12 12 0 0 0-12 12c0 9 12 16 12 16s12-7 12-16A12 12 0 0 0 12 0Z" /><circle cx="12" cy="12" r="4.5" fill="#fff" /></svg>
         </span>
         <span style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--txt)' }}>
-          Framme vid {rensaHallplats(slutNamn)} <span style={{ fontVariantNumeric: 'tabular-nums' }}>{resa.endTime}</span>
+          Framme vid {rensaHallplats(slutNamn)} <span style={{ fontVariantNumeric: 'tabular-nums' }}>{framme}</span>
         </span>
       </li>
     </ol>
