@@ -1,6 +1,6 @@
 import { getReseplanerare, type IslandTransitConfig } from './transit-stops'
 import { fetchBatarTill, fetchLastTripOfDay, fetchSistaResan, fetchTripsResult, nuIStockholm, resaViaBrygga, type BatHit, type TripPosition, type TripSummary } from './trafiklab'
-import { harBat, nastaSokdagar } from './kollektivResa'
+import { harBat, nastaSokdagar, utanSlagna } from './kollektivResa'
 
 /**
  * Det resesidan för Färja och buss visar, för ett mål och en dag (2026-12-17).
@@ -60,7 +60,7 @@ export async function hamtaResa(slug: string, cfg: IslandTransitConfig, datum: s
     // Samma fråga som sidan ställer för den dagen (fyra resor från 06:00), så att
     // knappen visar samma första avgång som dagen sedan visar, och svaret cachas.
     const sok = (d: string) => fetchTripsResult(position ?? cfg.originStopId, cfg.destStopId, 4, { date: d, time: '06:00' })
-      .then(r => r.trips.filter(t => t.startDate === d).sort((a, b) => a.startTime.localeCompare(b.startTime))[0] ?? null)
+      .then(r => utanSlagna(r.trips.filter(t => t.startDate === d))[0] ?? null)
     const forsta = sokdagar[0] ? await sok(sokdagar[0]) : null
     if (forsta) {
       nastaResa = { date: sokdagar[0]!, startTime: forsta.startTime, endTime: forsta.endTime }
@@ -70,6 +70,9 @@ export async function hamtaResa(slug: string, cfg: IslandTransitConfig, datum: s
       if (i >= 0) nastaResa = { date: sokdagar[i + 1]!, startTime: resten[i]!.startTime, endTime: resten[i]!.endTime }
     }
   }
+
+  // Resor som en annan slår visas inte (granskningen 2026-12-17).
+  trips = utanSlagna(trips)
 
   // Mål som nås utan båt (granskningen 2026-12-17: Furusund, Gräddö, Singö med flera):
   // hemresan är dagens sista resa, inte sista båten.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { benSlag, dagEtikett, giltigPosition, kombineraDit, kombineraHem, kommandeDagar, nastaSokdagar, plusMinuter, tidPaOn } from './kollektivResa'
+import { benSlag, dagEtikett, giltigPosition, utanSlagna, kombineraDit, kombineraHem, kommandeDagar, nastaSokdagar, plusMinuter, tidPaOn } from './kollektivResa'
 import { tolkaAnkomster } from './trafiklab'
 import { kollektivaMal, kollektivtMal } from './kollektivaMal'
 import { ISLAND_TRANSIT, ISLAND_NO_TRANSIT } from './transit-stops'
@@ -139,6 +139,10 @@ describe('kombineraDit och kombineraHem (2026-12-17, Gräskö)', () => {
     const sen = resa([leg('Stockholm', '15:04', 'Furusund brygga', '18:05', '634')])
     const ut = kombineraDit([tidig, sen], [bat('17:10', '17:25'), bat('18:15', '18:50')], '2026-12-22')
     expect(ut.map(t => `${t.startTime}-${t.endTime}`)).toEqual(['15:04-17:25'])
+  })
+  it('utanSlagna: senare start och samma ankomst vinner, lika resor visas en gång', () => {
+    const r = (a: string, b: string) => ({ startTime: a, endTime: b, startDate: '2026-12-22' })
+    expect(utanSlagna([r('06:46', '09:15'), r('06:33', '09:15'), r('08:57', '12:25'), r('08:57', '12:25')])).toEqual([r('06:46', '09:15'), r('08:57', '12:25')])
   })
   it('plusMinuter passerar inte midnatt', () => {
     expect(plusMinuter('16:55', 5)).toBe('17:00')

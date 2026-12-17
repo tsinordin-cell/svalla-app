@@ -148,9 +148,19 @@ export function kombineraDit(tillBrygga: TripSummary[], batar: TripSummary[], da
   }
   // Bara resor som ingen annan slår: en resa som startar tidigare och kommer fram
   // senare än en annan visas inte (granskningen 2026-12-17: 15:04→17:25 och 15:04→18:50).
-  const alla = [...ut.values()]
-  return alla
-    .filter(t => !alla.some(u => u !== t && u.startTime >= t.startTime && u.endTime <= t.endTime && (u.startTime > t.startTime || u.endTime < t.endTime)))
+  return utanSlagna([...ut.values()])
+}
+
+/**
+ * Tar bort resor som en annan resa samma dag slår: startar senare eller samtidigt och
+ * är framme tidigare eller samtidigt (granskningen 2026-12-17: Finnhamn 06:33 och 06:46
+ * var båda framme 09:15, och då behövs bara 06:46). Lika resor behåller den första.
+ * I tidsordning.
+ */
+export function utanSlagna<T extends Pick<TripSummary, 'startTime' | 'endTime' | 'startDate'>>(resor: T[]): T[] {
+  const slar = (u: T, t: T) => (u.startDate ?? '') === (t.startDate ?? '') && u.startTime >= t.startTime && u.endTime <= t.endTime
+  return resor
+    .filter((t, i) => !resor.some((u, j) => j !== i && slar(u, t) && (u.startTime > t.startTime || u.endTime < t.endTime || j < i)))
     .sort((x, y) => x.startTime.localeCompare(y.startTime))
 }
 
