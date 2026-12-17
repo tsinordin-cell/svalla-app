@@ -1654,9 +1654,6 @@ export default function UpptackExplorer() {
            Kartan går kant i kant. Sök, kategorier, listan och kartknapparna
            flyter ovanpå i frostat glas. Mörkt läge: mörkt glas, se slutet. */
         .upx-shell {
-          /* Hemskärmsappen (2026-12-17): ytan börjar i fönstrets överkant, glaset har egen
-             luft för klockan. I en vanlig webbläsare är värdet 0. */
-          margin-top: calc(-1 * env(safe-area-inset-top, 0px));
           position: relative;
           display: flex;
           flex-direction: column;

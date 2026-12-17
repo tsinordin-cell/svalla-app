@@ -1239,7 +1239,9 @@ img {
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  transform: translateY(-200%);
+  /* Klockans höjd också, annars sticker länkens nederkant fram bakom klockan i hemskärmsappen
+     (2026-12-17). I en vanlig webbläsare är värdet 0. */
+  transform: translateY(calc(-200% - env(safe-area-inset-top, 0px)));
 }
 .skip-link:focus {
   transform: none;

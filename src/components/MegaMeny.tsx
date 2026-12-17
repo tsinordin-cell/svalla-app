@@ -243,7 +243,7 @@ export default function MegaMeny({ overStart = false }: { overStart?: boolean })
   return (
     <>
       <style>{MM_CSS}</style>
-      <header className={['mm', 'under-klockan--mork', overStart ? 'mm-start' : '', solid ? 'mm-solid' : ''].join(' ')} onMouseLeave={hoverUt} onMouseEnter={() => window.clearTimeout(stangT.current)}>
+      <header className={['mm', overStart ? 'mm-start' : '', solid ? 'mm-solid' : ''].join(' ')} onMouseLeave={hoverUt} onMouseEnter={() => window.clearTimeout(stangT.current)}>
         <div className="mm-rad">
           <Link href="/" className="mm-logga" aria-label="Svalla, till startsidan"><SvallaLogo height={24} color="#ffffff" /></Link>
 
@@ -400,8 +400,8 @@ function UtvaltKort({ u, onKlick }: { u: Utvalt; onKlick: () => void }) {
 }
 
 const MM_CSS = `
-.mm{position:relative;z-index:200;background:linear-gradient(90deg,#0d2440 0%,#164a6b 100%);color:#fff;transition:background .35s ease,box-shadow .35s ease;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
-.mm-start{position:fixed;top:0;left:0;right:0;background:transparent;margin-top:0}
+.mm{position:relative;z-index:200;background:linear-gradient(90deg,#0d2440 0%,#164a6b 100%);color:#fff;transition:background .35s ease,box-shadow .35s ease}
+.mm-start{position:fixed;top:0;left:0;right:0;background:transparent}
 .mm-start.mm-solid{background:rgba(13,36,64,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 2px 20px rgba(0,0,0,.2)}
 .mm-rad{display:flex;align-items:center;gap:20px;height:68px;padding:0 40px;max-width:1440px;margin:0 auto}
 .mm-logga{display:inline-flex;flex-shrink:0}

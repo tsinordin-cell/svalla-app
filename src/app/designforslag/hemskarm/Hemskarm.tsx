@@ -39,7 +39,7 @@ function lappa(d: Document, inset: number) {
   })
 }
 
-function Ram({ sida, ned, inset, w, h }: { sida: string; ned: number; inset: number; w: number; h: number }) {
+function Ram({ sida, ned, upp, inset, w, h }: { sida: string; ned: number; upp: number; inset: number; w: number; h: number }) {
   const ref = useRef<HTMLIFrameElement>(null)
   const [klar, setKlar] = useState(false)
   useEffect(() => {
@@ -61,18 +61,22 @@ function Ram({ sida, ned, inset, w, h }: { sida: string; ned: number; inset: num
           const t = window.setInterval(() => {
             steg++
             f.contentWindow?.scrollBy(0, ned / 10)
-            if (steg >= 10) { window.clearInterval(t); window.setTimeout(() => setKlar(true), 900) }
+            if (steg >= 10) {
+              window.clearInterval(t)
+              if (upp) window.setTimeout(() => f.contentWindow?.scrollBy(0, -upp), 500)
+              window.setTimeout(() => setKlar(true), upp ? 1500 : 900)
+            }
           }, 40)
         } else setKlar(true)
       }, 1800)
     }
     f.addEventListener('load', start)
     return () => { f.removeEventListener('load', start); obs?.disconnect(); if (ram) cancelAnimationFrame(ram) }
-  }, [ned, inset])
+  }, [ned, upp, inset])
   return (
     <figure style={{ margin: 0 }}>
       <figcaption style={{ fontSize: 13, fontWeight: 700, margin: '0 0 6px', color: '#fff' }}>
-        {sida}{ned ? `, skrollat ${ned} px` : ', överst'}{klar ? '' : ' …'}
+        {sida}{ned ? `, skrollat ${ned} px${upp ? ` och ${upp} px upp` : ''}` : ', överst'}{klar ? '' : ' …'}
       </figcaption>
       <div data-telefon style={{ position: 'relative', width: w, height: h, borderRadius: 22, overflow: 'hidden', background: '#000' }}>
         <iframe ref={ref} title={sida} src={sida} style={{ width: w, height: h, border: 0, display: 'block' }} />
@@ -99,7 +103,7 @@ function Statusrad({ inset, w }: { inset: number; w: number }) {
   )
 }
 
-export default function Hemskarm({ sidor, ned, morkt, inset, w, h }: { sidor: string[]; ned: number; morkt: boolean; inset: number; w: number; h: number }) {
+export default function Hemskarm({ sidor, ned, upp, morkt, inset, w, h }: { sidor: string[]; ned: number; upp: number; morkt: boolean; inset: number; w: number; h: number }) {
   const [tema, setTema] = useState(false)
   // Ramarna delar localStorage med den här sidan: temat sätts innan de laddas.
   useEffect(() => {
@@ -112,7 +116,7 @@ export default function Hemskarm({ sidor, ned, morkt, inset, w, h }: { sidor: st
         Hemskärmsappen simulerad: env(safe-area-inset-top) = {inset} px{morkt ? ', mörkt läge' : ''}. Klockan och ön är ritade.
       </p>
       <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-        {tema && sidor.map(s => <Ram key={s} sida={s} ned={ned} inset={inset} w={w} h={h} />)}
+        {tema && sidor.map(s => <Ram key={s} sida={s} ned={ned} upp={upp} inset={inset} w={w} h={h} />)}
       </div>
     </div>
   )
