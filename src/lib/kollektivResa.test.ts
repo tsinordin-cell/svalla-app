@@ -134,6 +134,12 @@ describe('kombineraDit och kombineraHem (2026-12-17, Gräskö)', () => {
     expect(kombineraHem(hemBat, [tidig], '2026-12-22')).toBeNull()
     expect(kombineraHem(null, [sen], '2026-12-22')).toBeNull()
   })
+  it('en resa som startar samtidigt men kommer fram senare visas inte', () => {
+    const tidig = resa([leg('Stockholm', '15:04', 'Furusund brygga', '17:00', '634')])
+    const sen = resa([leg('Stockholm', '15:04', 'Furusund brygga', '18:05', '634')])
+    const ut = kombineraDit([tidig, sen], [bat('17:10', '17:25'), bat('18:15', '18:50')], '2026-12-22')
+    expect(ut.map(t => `${t.startTime}-${t.endTime}`)).toEqual(['15:04-17:25'])
+  })
   it('plusMinuter passerar inte midnatt', () => {
     expect(plusMinuter('16:55', 5)).toBe('17:00')
     expect(plusMinuter('23:58', 5)).toBeNull()

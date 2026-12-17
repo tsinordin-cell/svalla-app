@@ -1,6 +1,6 @@
 import { getReseplanerare, type IslandTransitConfig } from './transit-stops'
-import { fetchBatarTill, fetchLastTripOfDay, fetchTripsResult, nuIStockholm, resaViaBrygga, type BatHit, type TripPosition, type TripSummary } from './trafiklab'
-import { nastaSokdagar } from './kollektivResa'
+import { fetchBatarTill, fetchLastTripOfDay, fetchSistaResan, fetchTripsResult, nuIStockholm, resaViaBrygga, type BatHit, type TripPosition, type TripSummary } from './trafiklab'
+import { harBat, nastaSokdagar } from './kollektivResa'
 
 /**
  * Det resesidan för Färja och buss visar, för ett mål och en dag (2026-12-17).
@@ -71,6 +71,13 @@ export async function hamtaResa(slug: string, cfg: IslandTransitConfig, datum: s
     }
   }
 
+  // Mål som nås utan båt (granskningen 2026-12-17: Furusund, Gräddö, Singö med flera):
+  // hemresan är dagens sista resa, inte sista båten.
+  const dagensTrips = trips.filter(t => t.startDate === dag)
+  if (!hemUt && !resor.fel && dagensTrips.length > 0 && !harBat(dagensTrips)) {
+    hemUt = await fetchSistaResan(cfg.destStopId, cfg.originStopId, dag)
+  }
+
   return {
     slug,
     destName: cfg.destStopName,
@@ -86,6 +93,7 @@ export async function hamtaResa(slug: string, cfg: IslandTransitConfig, datum: s
     hem: hemUt,
     bytesVid,
     fel: resor.fel,
+    felKod: resor.errorCode ?? null,
     batarHit,
     nastaResa,
     nastaSokt,

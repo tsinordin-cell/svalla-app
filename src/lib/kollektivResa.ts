@@ -146,7 +146,17 @@ export function kombineraDit(tillBrygga: TripSummary[], batar: TripSummary[], da
     const forra = ut.get(nyckel)
     if (!forra || b.endTime < forra.endTime) ut.set(nyckel, lagIhop(basta, b))
   }
-  return [...ut.values()].sort((x, y) => x.startTime.localeCompare(y.startTime))
+  // Bara resor som ingen annan slår: en resa som startar tidigare och kommer fram
+  // senare än en annan visas inte (granskningen 2026-12-17: 15:04→17:25 och 15:04→18:50).
+  const alla = [...ut.values()]
+  return alla
+    .filter(t => !alla.some(u => u !== t && u.startTime >= t.startTime && u.endTime <= t.endTime && (u.startTime > t.startTime || u.endTime < t.endTime)))
+    .sort((x, y) => x.startTime.localeCompare(y.startTime))
+}
+
+/** Sant om någon resa i listan har ett båtben (granskningen 2026-12-17: mål som nås med buss). */
+export function harBat(resor: Pick<TripSummary, 'legs'>[]): boolean {
+  return resor.some(t => t.legs.some(l => l.catCode === '8' || l.cls === '256'))
 }
 
 /**

@@ -406,7 +406,7 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
           {batHem && hem ? (
             <>
               <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>
-                Sista båten hem <span style={{ fontFamily: SANS, fontVariantNumeric: 'tabular-nums' }}>{batHem.fromTime}</span>
+                {batHem.catCode === '8' || batHem.cls === '256' ? 'Sista båten hem' : 'Sista resan hem'} <span style={{ fontFamily: SANS, fontVariantNumeric: 'tabular-nums' }}>{batHem.fromTime}</span>
               </h2>
               <p className="planera-sekundar" style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--txt3)', margin: '2px 0 0' }}>
                 Från {rensaHallplats(batHem.fromName)}, framme vid {kortHamn(hamn)} {hem.endTime}
@@ -421,9 +421,9 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
             </>
           ) : (
             <>
-              <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>Ingen båt hem hittad</h2>
+              <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>Ingen resa hem hittad</h2>
               <p style={BRODTEXT}>
-                Trafiklab har ingen båt från {namn} samma dag. Kontrollera hemresan
+                Trafiklab hittar ingen resa hem från {namn} samma dag. Kontrollera hemresan
                 {reseplanerare ? <> i <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sea)', fontWeight: 700 }}>{reseplanerare.namn}</a></> : ' hos operatören'} innan du åker.
               </p>
             </>

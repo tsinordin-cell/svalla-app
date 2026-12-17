@@ -471,11 +471,33 @@ export async function fetchLastTripOfDay(
   //    och pendeltåg), och kortet försvann. Hemresan får fortsätta med buss
   //    eller tåg, men benet som lämnar ön måste vara en båt (valjSistaBaten).
   const sokFran = ['14:00', '19:00']
-  const svar = await Promise.all([
-    ...sokFran.map(time => fetchTripsResult(originId, destId, 6, { date, time }, { products: RESROBOT_PRODUKT_FARJA }).then(r => r.trips)),
-    ...sokFran.map(time => fetchTripsResult(originId, destId, 6, { date, time }).then(r => r.trips)),
+  const sok = (tider: string[]) => Promise.all([
+    ...tider.map(time => fetchTripsResult(originId, destId, 6, { date, time }, { products: RESROBOT_PRODUKT_FARJA }).then(r => r.trips)),
+    ...tider.map(time => fetchTripsResult(originId, destId, 6, { date, time }).then(r => r.trips)),
   ])
-  return valjSistaBaten(svar.flat(), date, on)
+  const svar = await sok(sokFran)
+  const sista = valjSistaBaten(svar.flat(), date, on)
+  if (sista) return sista
+  // Färja och buss-granskningen 2026-12-17 (MÄTT, Arholma tisdag 22 december): båten
+  // från ön efter 14:00 når Stockholm först nästa morgon, och de tidigare båtarna låg
+  // före sökningen, så kortet sa att ingen båt gick hem. Bara när inget hittats söks
+  // också från förmiddagen (söktid, ingen visad tid, uppmätt mot ResRobot 2026-12-17).
+  const tidigare = await sok(['09:00'])
+  return valjSistaBaten([...svar.flat(), ...tidigare.flat()], date, on)
+}
+
+/**
+ * Dagens sista resa utan krav på båt (2026-12-17): för mål som nås med buss, till
+ * exempel Furusund och Gräddö (MÄTT i granskningen tisdag 22 december: bussar hem fanns,
+ * men kortet sa "Ingen båt hem hittad" eftersom sista båten måste vara en färja).
+ * Den resa som startar senast och kommer fram samma dag vinner.
+ */
+export async function fetchSistaResan(originId: string, destId: string, date: string): Promise<TripSummary | null> {
+  // Söktider, inga visade tider (uppmätt mot ResRobot 2026-12-17).
+  const svar = await Promise.all(['14:00', '19:00'].map(time => fetchTripsResult(originId, destId, 6, { date, time }).then(r => r.trips)))
+  const giltiga = svar.flat().filter(t => t.startDate === date && (!t.endDate || t.endDate === date) && t.legs.length > 0)
+  giltiga.sort((a, b) => a.startTime.localeCompare(b.startTime) || b.endTime.localeCompare(a.endTime))
+  return giltiga[giltiga.length - 1] ?? null
 }
 
 /**

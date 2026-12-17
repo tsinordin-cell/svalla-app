@@ -43,12 +43,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
     const dagens = s.trips.filter(t => t.startDate === datum).sort((a, b) => a.startTime.localeCompare(b.startTime))
     const dit = dagens.length
       ? `dit ${dagens.length}: ${dagens.map(t => `${t.startTime}→${t.endTime}`).join(' ')} [${ben(dagens[0]!)}]`
-      : `dit 0${s.fel ? ` FEL ${s.fel}` : ''}${s.batarHit.length ? `, båtar ${s.batarHit.length}` : ''}${s.nastaResa ? `, nästa ${s.nastaResa.date} ${s.nastaResa.startTime}` : ''}`
+      : `dit 0${s.fel ? ` FEL ${s.fel} ${s.felKod ?? ''}` : ''}${s.batarHit.length ? `, båtar ${s.batarHit.length}` : ''}${s.nastaResa ? `, nästa ${s.nastaResa.date} ${s.nastaResa.startTime}` : ''}`
     const hem = s.hem ? `hem ${s.hem.legs[0]?.fromTime} ${kort(s.hem.legs[0]?.fromName ?? '')}→${s.hem.endTime}` : 'hem INGEN'
     rader.push(`${alla.indexOf(m)} ${m.slug} (${kort(cfg.originStopName)}→${kort(cfg.destStopName)}): ${dit} | ${hem}${s.bytesVid ? ` | IHOPSATT vid ${kort(s.bytesVid)}` : ''}`)
     if (!s.hem) {
       const r = await fetchTripsResult(cfg.destStopId, cfg.originStopId, 6, { date: datum, time: SOKTID_HEM })
-      rader.push(`   hemrå: ${r.fel ?? ''} ${r.trips.map(t => `${t.startDate.slice(5)} ${t.startTime}→${t.endDate?.slice(5) ?? ''} ${t.endTime} [${ben(t)}]`).join(' ; ') || 'inga'}`)
+      rader.push(`   hemrå: ${r.fel ?? ''} ${r.errorCode ?? ''} ${r.trips.map(t => `${t.startDate.slice(5)} ${t.startTime}→${t.endDate?.slice(5) ?? ''} ${t.endTime} [${ben(t)}]`).join(' ; ') || 'inga'}`)
     }
     if (batar) {
       const g = new Map<string, string[]>()
