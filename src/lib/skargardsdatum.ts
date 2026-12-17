@@ -298,16 +298,16 @@ export const SKARGARDSDATUM: Skargardsdatum[] = [
     regel: 'Politisk mötesplats i Visby med fri entré.',
     lank: { href: '/gotland', text: 'Gotland' },
   },
-  // KÄLLA: https://gotlandrunt.se — "4 juli 2027 Sandhamn"; https://ksss.se/ssyr-2027/gotland-runt/ — "Gotland Runt Offshore Race 2-7 July"; Notice of Race publiceras 1 december 2026 (läst 2026-11-27). Kontrollera mot inbjudan efter 1 december.
+  // KÄLLA: https://gotlandrunt.se — "4 juli 2027 Sandhamn", "Anmälan öppen", "The entry for the Gotland Runt 2027 is now open and Notice of Race is published."; https://www.ksss.se/nyheter/nyheter/2026/gotland-runt-fyller-90-ar-2027/ — KSSS 16 december 2026: "Starten går den 4 juli i Sandhamn och anmälan är öppen.", Gotland Runt fyller 90 år och EM i Double Handed seglas 29 juni till 7 juli (läst 2026-12-17). Visit Stockholms evenemangssida anger 25 till 30 juni 2027, vilket är fel enligt KSSS.
   {
     iso: '2027-07-04', nar: '4 juli 2027', vad: 'Gotland Runt startar i Sandhamn',
-    regel: 'Arrangeras av KSSS. Inbjudan till seglingen publiceras 1 december 2026.',
+    regel: 'Start i Sandhamn. Gotland Runt fyller 90 år och 2027 seglas samtidigt EM i Double Handed. Anmälan är öppen. Enligt KSSS.',
     lank: { href: '/o/sandhamn', text: 'Sandhamn' },
   },
-  // KÄLLA: https://via.tt.se/pressmeddelande/4605433/gronwall-pa-stor-sommarturne-2027?publisherId=3237072 — "20 juli – Borgholm, Slottsruinen", Nöjet Konsert lokal arrangör (läst 2026-11-27)
+  // KÄLLA: https://via.tt.se/pressmeddelande/4605433/gronwall-pa-stor-sommarturne-2027?publisherId=3237072 — "20 juli – Borgholm, Slottsruinen" (läst 2026-11-27); https://www.borgholmsslott.se/evenemang/ — "Arrangör Nöjet Konsert", "20 juli 2027" (läst 2026-12-17)
   {
     iso: '2027-07-20', nar: '20 juli 2027', vad: 'Erik Grönwall i Borgholms slottsruin',
-    regel: 'Nöjet Konsert är lokal arrangör.',
+    regel: 'Arrangör är Nöjet Konsert.',
     lank: { href: '/oland', text: 'Öland' },
   },
   // KÄLLA: https://via.tt.se/pressmeddelande/4609626/the-cardigans-gor-comeback-pa-den-svenska-turnescenen-fem-exklusiva-konserter-sommaren-2027?publisherId=3237072 — "THE CARDIGANS – SOMMAREN 2027 … 29 juli – Borgholm, Slottsruinen" (läst 2026-11-27)
@@ -327,7 +327,7 @@ export const SKARGARDSDATUM: Skargardsdatum[] = [
   {
     iso: '2027-08-03', slut: '2027-08-08', nar: '3 till 8 augusti 2027', vad: 'Karlskrona Skärgårdsfest',
     regel: 'Sex dagars stadsfest med musik, mat och skärgård. Roxette spelar på Stortorget 3 augusti.',
-    lank: { href: '/sasong/sommar', text: 'Skärgården på sommaren' },
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
   },
   // KÄLLA: https://www.hallberg-rassy.com/news/open-yard — "Open Boatyard/Öppet Varv in Ellös will take place 27-29 August 2027.", "Scandinavia's largest sailboat show" (läst 2026-11-27)
   {
@@ -355,6 +355,420 @@ export const SKARGARDSDATUM: Skargardsdatum[] = [
     kort: 'Utö Vandrarhem öppnar för säsongen',
     regel: 'Säsongen enligt Utö Värdshus.',
     lank: { href: '/o/uto', text: 'Utö' },
+  },
+  // ---- Runda 3, skärgårdskalendern 2027 del 2 (Max 2026-12-17). 50 poster ur "SKÄRGÅRDSKALENDERN 2027 granskning
+  // (2026-12-17)" och 17 ur "SKÄRGÅRDSKALENDERN 2027 runda 3 visit-sajter (2026-12-17)", båda i Drive 04_Rapporter.
+  // Varje källa öppnad och citerad 2026-12-17. Sweden Rock och Rock the Night ströks av Max. ----
+  // KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/boat-trip-to-vaxholm-from-stockholm/ — "2027: January 2 – 6: Saturday–Sunday: 12:00". 2 januari 2027 är en lördag och 6 januari en onsdag, så turerna går 2 och 3 januari (läst 2026-12-17)
+  {
+    iso: '2027-01-02', slut: '2027-01-03', nar: '2 och 3 januari 2027', vad: 'S/S Stockholm går till Vaxholm första helgen i januari',
+    kort: 'S/S Stockholm går till Vaxholm',
+    regel: 'Avgång klockan 12 från Strandvägen. Enligt Strömma.',
+    lank: { href: '/o/vaxholm', text: 'Vaxholm' },
+  },
+  // KÄLLA: https://via.tt.se/pressmeddelande/4686022/kosteroarna-blir-en-del-av-zon-c — "Från och med 7 januari 2027 ingår Kosteröarna helt i Västtrafiks zon C.", "De särskilda biljetter som funnits i Kostertrafiken slutar att säljas den 6 januari." (läst 2026-12-17)
+  {
+    iso: '2027-01-07', nar: '7 januari 2027', vad: 'Kosteröarna blir en del av Västtrafiks zon C',
+    regel: 'Specialbiljetterna i Kostertrafiken slutar säljas 6 januari. Enligt Västtrafik.',
+    lank: { href: '/o/kosterhavet', text: 'Kosterhavet' },
+  },
+  // KÄLLA: https://www.trafikverket.se/om-oss/nyheter/lansnyheter/gotland/2026/2026-11/uppdaterad-tidtabell-for-farjetrafiken-till-och-fran-gotland-fran-den-1-februari-2027/ — "alla eftermiddagens avgångar under lågsäsong måndag till torsdag ändras med 15 minuter tidigare avgång för färjan till Nynäshamn och med 20 min för färjan till Oskarshamn", "de nya avgångstiderna från och med den 1 februari 2027 kommer att vara 16.15 för Nynäshamn och 16.30 för Oskarshamn" (läst 2026-12-17)
+  {
+    iso: '2027-02-01', nar: '1 februari 2027', vad: 'Ny tidtabell för Gotlandsfärjorna',
+    regel: 'Måndag till torsdag under lågsäsong går eftermiddagens färjor från Gotland klockan 16.15 till Nynäshamn och 16.30 till Oskarshamn. Enligt Trafikverket.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/boat-trip-to-vaxholm-from-stockholm/ — "February 13 – March 24: Saturday–Sunday: 12:00" (läst 2026-12-17)
+  {
+    iso: '2027-02-13', nar: '13 februari 2027', vad: 'S/S Stockholm börjar gå till Vaxholm igen',
+    regel: 'Helgturer klockan 12 från Strandvägen. Enligt Strömma.',
+    lank: { href: '/o/vaxholm', text: 'Vaxholm' },
+  },
+  // KÄLLA: https://www.lulea.se/uppleva--gora/evenemang/lulea-on-ice.html — "26 februari - 28 februari 2027. Have an ice day!", "Under tre dagar", "Program till Luleå on Ice släpps i början på februari." (läst 2026-12-17)
+  {
+    iso: '2027-02-26', slut: '2027-02-28', nar: '26 till 28 februari 2027', vad: 'Luleå On Ice',
+    regel: 'Tre dagar på isbanan och Södra hamnplan i Luleå. Programmet släpps i början av februari. Enligt Luleå kommun.',
+    lank: { href: '/guider/norrbottens-skargard', text: 'Norrbottens skärgård' },
+  },
+  // KÄLLA: https://visitlulea.se/evenemang/2027/sea-ice-marathon-lulea-2027-lopning-pa-havsis-28-feb-2027/ — "Den 28 februari 2027 arrangeras Sea Ice Marathon i Luleå, ett löplopp där hela banan går på naturlig havsis.", "Banan och tiderna kan ändras beroende på väder och isförhållanden." (läst 2026-12-17)
+  {
+    iso: '2027-02-28', nar: '28 februari 2027', vad: 'Sea Ice Marathon på havsisen i Luleå',
+    regel: 'Lopp på 42, 21, 10 och 5 kilometer där hela banan går på naturlig havsis. Banan kan ändras efter isläget. Enligt Visit Luleå.',
+    lank: { href: '/guider/norrbottens-skargard', text: 'Norrbottens skärgård' },
+  },
+  // KÄLLA: https://via.tt.se/pressmeddelande/4686022/kosteroarna-blir-en-del-av-zon-c — "Sista giltighetsdatum för biljetterna är den 28 februari", "Från och med 1 mars gäller endast resa med biljetter från Västtrafiks ordinarier biljettsortiment." (läst 2026-12-17)
+  {
+    iso: '2027-02-28', nar: '28 februari 2027', vad: 'Sista dagen för Kosterbåtarnas gamla specialbiljetter',
+    kort: 'Sista dagen för Kosterbåtarnas specialbiljetter',
+    regel: 'Från 1 mars gäller bara Västtrafiks ordinarie biljetter. Enligt Västtrafik.',
+    lank: { href: '/o/kosterhavet', text: 'Kosterhavet' },
+  },
+  // KÄLLA: https://www.osthammar.se/roslagen/evenemang/oregrundsveckan-15-21-mars-2027/ — "Öregrundsveckan 2027 börjar 15 mars och avslutas 21 mars.", "Öregrundsveckan pågår samma vecka som Öregrund firar födelsedag den 18 mars." /o/oregrund finns inte, Gräsö nås med färja från Öregrund (läst 2026-12-17)
+  {
+    iso: '2027-03-15', slut: '2027-03-21', nar: '15 till 21 mars 2027', vad: 'Öregrundsveckan',
+    regel: 'Veckan kring Öregrunds födelsedag den 18 mars. Företag och föreningar i staden står för programmet. Enligt Östhammars kommun.',
+    lank: { href: '/o/graso', text: 'Gräsö' },
+  },
+  // KÄLLA: https://www.borgholmsslott.se/evenemang/ — "Säsongsöppning 2027 2027-03-20" (läst 2026-12-17)
+  {
+    iso: '2027-03-20', nar: '20 mars 2027', vad: 'Borgholms slott öppnar säsongen',
+    regel: 'Säsongsöppning på slottet. Enligt Borgholms slott.',
+    lank: { href: '/oland', text: 'Öland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "Easter Witches, bunnies and chickens", "to the streets of Visby", "March 25, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-03-25', nar: '25 mars 2027', vad: 'Påskmarschen i Visby',
+    regel: 'Utklädda påskkärringar, harar och kycklingar på Visbys gator. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "24/4-2/5: Outdoorveckan (Gotland outdoor week)" (läst 2026-12-17)
+  {
+    iso: '2027-04-24', slut: '2027-05-02', nar: '24 april till 2 maj 2027', vad: 'Outdoorveckan på Gotland',
+    regel: 'En vecka med friluftsliv på Gotland. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "30/4: Valpurgis celebrations" (läst 2026-12-17)
+  {
+    iso: '2027-04-30', nar: '30 april 2027', vad: 'Valborg på Gotland',
+    regel: 'Valborgsfirande på Gotland. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "culture, markets, flea markets, fashion shows, city walks", "World Heritage city of Visby", "April 30 – May 2, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-04-30', slut: '2027-05-02', nar: '30 april till 2 maj 2027', vad: 'Visby Vårdagar',
+    regel: 'Marknader, loppis, modevisningar och stadsvandringar i världsarvsstaden. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/fjaderholmarna/ — "Timetable 2027 May 1 – June 17 & August 16 – September 12", "June 18 – August 15" "Every 30 min: 10:30–17:00" "Daily" (läst 2026-12-17)
+  {
+    iso: '2027-05-01', slut: '2027-09-12', nar: '1 maj till 12 september 2027', vad: 'Strömmas båt till Fjäderholmarna går',
+    regel: 'Från Strandvägen. Mellan 18 juni och 15 augusti går båten var 30:e minut på dagen. Enligt Strömma.',
+    lank: { href: '/o/fjaderholmarna', text: 'Fjäderholmarna' },
+  },
+  // KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/boat-trip-to-artipelag/ — "2027" "May 1–June 18 and August 30–September 19: Saturday–Sunday" / "June 19–August 29: Tuesday–Sunday". GUL i runda 3: tidtabellen läst en gång, den svenska sidan säger "Från maj 2027" (läst 2026-12-17)
+  {
+    iso: '2027-05-01', slut: '2027-09-19', nar: '1 maj till 19 september 2027', vad: 'Strömmas båt till Artipelag går',
+    regel: 'M/S Gustafsberg VII går från Strandvägen genom Skurusundet och Baggenstäket till Artipelag på Värmdö. Helger i maj, juni och september, tisdag till söndag 19 juni till 29 augusti. Enligt Strömma.',
+    lank: { href: '/stockholms-skargard', text: 'Stockholms skärgård' },
+  },
+  // KÄLLA: https://www.gotakanal.se/sv/batsemester/oppettider-tidsatgang — "2027 är farleden öppen 4 maj till 30 september", "Försäsong: 4 maj - 14 juni" "Högsäsong: 15 juni - 19 augusti" "Eftersäsong: 20 augusti - 30 september". Ingen Göta kanalsida finns, länken går till /regioner (läst 2026-12-17)
+  {
+    iso: '2027-05-04', slut: '2027-09-30', nar: '4 maj till 30 september 2027', vad: 'Göta kanal är öppen för fritidsbåtar',
+    regel: 'Försäsong 4 maj till 14 juni, högsäsong 15 juni till 19 augusti och eftersäsong till 30 september. Under för och eftersäsong går båtarna i konvoj. Enligt Göta kanalbolag.',
+    lank: { href: '/regioner', text: 'Regioner' },
+  },
+  // KÄLLA: https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/2027/v44_birka_tidtabell_stockholm_a3s.pdf — "5 MAJ – 24 OKTOBER, 2027", "5 – 31 maj Torsdag Lördag - söndag", "20 sep - 24 okt - Lördag - söndag", "Klara Mälarstrand" "Björkö/Birka" (läst 2026-12-17)
+  {
+    iso: '2027-05-05', slut: '2027-10-24', nar: '5 maj till 24 oktober 2027', vad: 'Båten till Birka går',
+    regel: 'M/S Mälar Victoria går från Klara Mälarstrand till Björkö och Birka. I maj går båten torsdagar, lördagar och söndagar, och sista turen är 24 oktober. Enligt Strömmas tidtabell.',
+    lank: { href: '/o/birka', text: 'Birka' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "6-9/5: Öppna Ateljéer (open studios)" (läst 2026-12-17)
+  {
+    iso: '2027-05-06', slut: '2027-05-09', nar: '6 till 9 maj 2027', vad: 'Öppna ateljéer på Gotland',
+    regel: 'Konstnärer på Gotland öppnar sina ateljéer. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.goteborg.com/en/arts-culture/fairs — "Gothenburg Floating Docks 2027 May 14–16 2027 Place:Eriksbergs Färjeläge", "Located at the entrance to Gothenburg's harbour" (läst 2026-12-17)
+  {
+    iso: '2027-05-14', slut: '2027-05-16', nar: '14 till 16 maj 2027', vad: 'Gothenburg Floating Docks vid Eriksbergs färjeläge',
+    kort: 'Båtmässan Gothenburg Floating Docks',
+    regel: 'Göteborgs flytande båtmässa vid hamninloppet, där du kan gå ombord på båtarna i vattnet. Enligt Göteborg & Co.',
+    lank: { href: '/goteborg-skargard', text: 'Göteborgs skärgård' },
+  },
+  // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/drottningholm/ — "Avgångar 2027" "15–28 maj: Lördag-söndag" … "20 september–24 oktober: Lördag-Söndag" (läst 2026-12-17)
+  {
+    iso: '2027-05-15', slut: '2027-10-24', nar: '15 maj till 24 oktober 2027', vad: 'Båten till Drottningholm går',
+    regel: 'M/S Prins Carl Philip går över Mälaren från Klara Mälarstrand till Drottningholms slott. Helger i maj och från 20 september, dagligen 29 maj till 19 september. Enligt Strömma.',
+    lank: { href: '/malaren', text: 'Mälaren' },
+  },
+  // KÄLLA: https://gkss.se/sv/nyheter/sail-rally-5-juni-2027-en-seglarfest-alla — "Datum: Lördag 5 juni 2027", "Start och målgång sker vid GKSS i Långedrag.", "genom Göteborgs södra skärgård" (läst 2026-12-17)
+  {
+    iso: '2027-06-05', nar: '5 juni 2027', vad: 'Sail Rally Göteborg',
+    regel: 'Segling för alla genom Göteborgs södra skärgård, med start och mål vid GKSS i Långedrag. En cruisingklass och en kappseglingsklass. Enligt GKSS.',
+    lank: { href: '/goteborg-skargard', text: 'Göteborgs skärgård' },
+  },
+  // KÄLLA: https://www.ksss.se/kappsegling/ksss-kappseglingar-2027/ — "SANDHAMN OPEN Datum: 11-13 juni Plats: Sandhamn Klasser: Havskappsegling & (SRS) Fullcrew och Havskappsegling (SRS) Shorthanded." (läst 2026-12-17)
+  {
+    iso: '2027-06-11', slut: '2027-06-13', nar: '11 till 13 juni 2027', vad: 'Sandhamn Open',
+    regel: 'Havskappsegling vid Sandhamn för fullbesatta båtar och shorthanded. Enligt KSSS.',
+    lank: { href: '/o/sandhamn', text: 'Sandhamn' },
+  },
+  // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/sandhamn/ — "Tidtabell 2027" "12 juni – 22 augusti: Tisdag – söndag" "Avgångstid från Nybrokajen: 09:45" "Tid på Sandhamn: 2 timmar" (läst 2026-12-17)
+  {
+    iso: '2027-06-12', slut: '2027-08-22', nar: '12 juni till 22 augusti 2027', vad: 'Strömmas kanaltur till Sandhamn',
+    regel: 'Guidad båtresa från Nybrokajen genom Strömma kanal till Sandhamn, med två timmar på ön. Går tisdag till söndag. Enligt Strömma.',
+    lank: { href: '/o/sandhamn', text: 'Sandhamn' },
+  },
+  // KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/boat-trip-to-vaxholm-from-stockholm/ — "June 19 – September 12: Monday–Sunday: 12:00 and 15:00" (läst 2026-12-17)
+  {
+    iso: '2027-06-19', slut: '2027-09-12', nar: '19 juni till 12 september 2027', vad: 'S/S Stockholm går två turer om dagen till Vaxholm',
+    kort: 'S/S Stockholm går till Vaxholm varje dag',
+    regel: 'Avgångar klockan 12 och 15 från Strandvägen varje dag. Enligt Strömma.',
+    lank: { href: '/o/vaxholm', text: 'Vaxholm' },
+  },
+  // KÄLLA: https://www.visitkarlskrona.se/sv/l%C3%B6vmarknadsinfo — "Karlskrona Lövmarknad 24 juni 2027", "I Karlskrona startar midsommar redan på torsdagen", "Skärgårdstrafiken erbjuder extra turer med M/F Axel mellan Fisktorget - Nättraby, samt med Hasslöpendeln och Sturköpendeln." (läst 2026-12-17)
+  {
+    iso: '2027-06-24', nar: '24 juni 2027', vad: 'Karlskrona Lövmarknad',
+    regel: 'Midsommar börjar redan på torsdagen när Stortorget fylls med omkring 500 marknadshandlare. Hantverksmarknad i Amiralitetsparken, där midsommarstången kläs. Extra skärgårdsbåtar går under dagen. Enligt Visit Karlskrona.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "We celebrate the Swedish holiday Midsummer on Paviljongsplan in Visby with dancing around the Midsummer pole, flowers and music.", "June 25, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-06-25', nar: '25 juni 2027', vad: 'Midsommar på Paviljongsplan i Visby',
+    regel: 'Dans kring midsommarstången med musik. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/midsummer-cruise-to-grinda/ — "Date 2027: June 25 (Midsummer Eve)", "Departure from Stockholm: 11:00", "Departures from: Nybrokajen" (läst 2026-12-17)
+  {
+    iso: '2027-06-25', nar: '25 juni 2027', vad: 'Midsommarkryssning till Grinda',
+    regel: 'Båt från Nybrokajen till midsommarfirande på Grinda. Enligt Strömma.',
+    lank: { href: '/o/grinda', text: 'Grinda' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "Bergman Week will be arranged on Fårö, the Baltic isle that for 40 years was the home of Ingmar Bergman.", "June 28 – July 2, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-06-28', slut: '2027-07-02', nar: '28 juni till 2 juli 2027', vad: 'Bergmanveckan på Fårö',
+    regel: 'Bergmanveckan arrangeras på Fårö, ön som i 40 år var Ingmar Bergmans hem. Enligt Region Gotland.',
+    lank: { href: '/o/faro', text: 'Fårö' },
+  },
+  // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/tusen-oars-kryssning/ — "Tidtabell 2027" "1 juli–15 augusti: Tisdag–lördag" "16–29 augusti: Lördag–söndag", "stopp på skärgårdsöarna Bullerö, Sandhamn och Kymmendö." (läst 2026-12-17)
+  {
+    iso: '2027-07-01', slut: '2027-08-29', nar: '1 juli till 29 augusti 2027', vad: 'Tusen öars kryssning till Kymmendö, Bullerö och Sandhamn',
+    kort: 'Tusen öars kryssning börjar gå',
+    regel: 'Heldagstur med M/S Waxholm III från Nybrokajen genom Nämdöskärgårdens nationalpark, med guidade stopp på tre öar. Tisdag till lördag till 15 augusti, sedan helger. Enligt Strömma.',
+    lank: { href: '/o/kymmendo', text: 'Kymmendö' },
+  },
+  // KÄLLA: https://www.ksss.se/kappsegling/ksss-kappseglingar-2027/ — "ETON ARCHIPELAGO RACE Datum: 2 juli Plats: Jaktstart från Saltsjöbaden till Sandhamn", "ORC DOUBLE HANDED EUROPEAN CHAMPIONSHIP 2027 Datum: 29 juni-7 juli Plats: Saltsjöbaden och Sandhamn"; https://www.ksss.se/nyheter/nyheter/2026/gotland-runt-fyller-90-ar-2027/ — "kappseglingen från Saltsjöbaden till Sandhamn är öppen även för båtar som inte deltar i Gotland Runt" (läst 2026-12-17)
+  {
+    iso: '2027-07-02', nar: '2 juli 2027', vad: 'Eton Archipelago Race från Saltsjöbaden till Sandhamn',
+    kort: 'Eton Archipelago Race till Sandhamn',
+    regel: 'Jaktstart från Saltsjöbaden med mål i Sandhamn, öppen även för båtar som inte seglar Gotland Runt. Första delseglingen i EM i Double Handed, som pågår 29 juni till 7 juli. Enligt KSSS.',
+    lank: { href: '/o/sandhamn', text: 'Sandhamn' },
+  },
+  // KÄLLA: https://via.tt.se/pressmeddelande/4661503/tomas-ledin-atervander-till-lovvik-exklusiv-konsertsommar-med-hoga-kusten-kapellet-2027 — "Premiär: 8 juli 2027 Spelperiod: 8 juli–8 augusti 2027 Plats: Höga Kusten Friluftsteater, Lövvik", "Arrangör: Live Nation, 2Entertain och Vicky Nöjesproduktion" (läst 2026-12-17)
+  {
+    iso: '2027-07-08', slut: '2027-08-08', nar: '8 juli till 8 augusti 2027', vad: 'Tomas Ledin och Höga Kusten Kapellet i Lövvik',
+    kort: 'Tomas Ledin i Lövvik i Höga Kusten',
+    regel: 'Konserter på Höga Kusten Friluftsteater, premiär 8 juli. Enligt arrangörerna Live Nation, 2Entertain och Vicky Nöjesproduktion.',
+    lank: { href: '/hoga-kusten', text: 'Höga Kusten' },
+  },
+  // KÄLLA: https://www.vastsverige.com/amal/evenemang/amals-bluesfest/ — "Åmål's Blues Fest 8-10 juli 2027 - The 35th annual Blues Fest", "Allt ligger centralt beläget vid Vänerns vackra strand."; bluesfest.net/hem/biljetter.html — "2027-07-08 Torsdag" … "2027-07-10 Lördag". Ingen Vänernsida finns, länken går till /regioner (läst 2026-12-17)
+  {
+    iso: '2027-07-08', slut: '2027-07-10', nar: '8 till 10 juli 2027', vad: 'Åmåls Blues Fest',
+    regel: 'Sveriges största bluesfestival för 35:e gången, på gator, torg och i Bluesterminalen, centralt vid Vänerns strand. Enligt Visit Åmål.',
+    lank: { href: '/regioner', text: 'Regioner' },
+  },
+  // KÄLLA: https://www.tv4.se/artikel/tt-261204-oregrundfestival1-5e1dc49f/elin-rombo-till-oregrunds-musikfestival — "2027 fyller Öregrunds musikfestival fem år.", "under festivalen som pågår 9–11 juli", "Temat för 2027 års festival är ”Eld och lågor”." GUL i runda 3: datumet finns bara hos TT, därför "Enligt TT" (läst 2026-12-17)
+  {
+    iso: '2027-07-09', slut: '2027-07-11', nar: '9 till 11 juli 2027', vad: 'Öregrunds musikfestival fyller fem år',
+    regel: 'Hovsångerskan Elin Rombo är hedersgäst. Konserter i Öregrunds kyrka, Gröna Huset och Societetshuset. Temat är Eld och lågor. Enligt TT.',
+    lank: { href: '/o/graso', text: 'Gräsö' },
+  },
+  // KÄLLA: https://www.lackoslott.se/evenemang/lackovarvet/ — "Datum 10 juli 2027" "Plats Läckö Slott", "21 km – Kållandsö runt". Ingen Vänernsida finns, länken går till /regioner (läst 2026-12-17)
+  {
+    iso: '2027-07-10', nar: '10 juli 2027', vad: 'Läckövarvet runt Kållandsö',
+    regel: 'Löpning med start och mål vid Läckö slott, längs Vänerns strand. Barnlopp, 5, 10 och 21 kilometer, där den längsta banan går runt Kållandsö. Enligt Läckö slott.',
+    lank: { href: '/regioner', text: 'Regioner' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "14-18/7: Stångaspelen (Gotland's own annual Olympics, featuring traditional games)" (läst 2026-12-17)
+  {
+    iso: '2027-07-14', slut: '2027-07-18', nar: '14 till 18 juli 2027', vad: 'Stångaspelen på Gotland',
+    regel: 'Gotlands egna årliga olympiska spel med traditionella grenar. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: Naturscen Skuleberget (Krall Entertainment) — "den 16 juli återvänder han till Höga Kusten och Naturscen Skuleberget", "med sig som support har han inga mindre än Sahara Hotnights"; turnélistan https://via.tt.se/pressmeddelande/4663448/lars-winnerback-kommer-till-sofiero-pa-sommarturnen-2027-med-special-guest-sahara-hotnights — "16/7 Höga Kusten, Naturscen Skuleberget" (läst 2026-12-17)
+  {
+    iso: '2027-07-16', nar: '16 juli 2027', vad: 'Lars Winnerbäck på Naturscen Skuleberget',
+    regel: 'Med Sahara Hotnights. Enligt Naturscen Skuleberget.',
+    lank: { href: '/hoga-kusten', text: 'Höga Kusten' },
+  },
+  // KÄLLA: https://www.lackoslott.se/en/events/les-genies/ — "Sommaren 2027 firar Läcköoperan 30 år", "Mademoiselle Duvals Les Génies är en fransk operabalett", "Samtliga speldatum 2027: 16,17, 20, 21, 23, 24, 27, 28, 30, 31 juli, samt 3, 4, 6, 7 augusti.", "Borggården Läckö Slott". Ingen Vänernsida finns, länken går till /regioner (läst 2026-12-17)
+  {
+    iso: '2027-07-16', slut: '2027-08-07', nar: '16 juli till 7 augusti 2027', vad: 'Läcköoperan fyller 30 år med Les Génies',
+    regel: 'Den franska operabaletten Les Génies av Mademoiselle Duval spelas i borggården på Läckö slott. Premiär 16 juli. Enligt Läckö slott.',
+    lank: { href: '/regioner', text: 'Regioner' },
+  },
+  // KÄLLA: https://www.borgholmsslott.se/evenemang/ — "Albin Lee Meldau 2027-07-17" (läst 2026-12-17)
+  {
+    iso: '2027-07-17', nar: '17 juli 2027', vad: 'Albin Lee Meldau i Borgholms slottsruin',
+    regel: 'Konsert. Enligt Borgholms slott.',
+    lank: { href: '/oland', text: 'Öland' },
+  },
+  // KÄLLA: https://via.tt.se/pressmeddelande/4663448/lars-winnerback-kommer-till-sofiero-pa-sommarturnen-2027-med-special-guest-sahara-hotnights — "20/7 Visby, Krusmyntagården"; TT (tv4.se) — "20 juli, Visby". Ingen arrangör i Visby bekräftar, därför "enligt turnélistan" (läst 2026-12-17)
+  {
+    iso: '2027-07-20', nar: '20 juli 2027', vad: 'Lars Winnerbäck i Krusmyntagården i Visby',
+    regel: 'Med Sahara Hotnights. Enligt turnélistan i Sofiero slotts pressmeddelande.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.borgholmsslott.se/evenemang/ — "Lars Winnerbäck 2027-07-24"; https://via.tt.se/pressmeddelande/4663448/lars-winnerback-kommer-till-sofiero-pa-sommarturnen-2027-med-special-guest-sahara-hotnights — "24/7 Borgholm, Slottsruinen" (läst 2026-12-17)
+  {
+    iso: '2027-07-24', nar: '24 juli 2027', vad: 'Lars Winnerbäck i Borgholms slottsruin',
+    regel: 'Med Sahara Hotnights. Enligt Borgholms slott.',
+    lank: { href: '/oland', text: 'Öland' },
+  },
+  // KÄLLA: https://via.tt.se/pressmeddelande/4685593/amerikanske-countrystjarnan-drake-milligan-till-naturscen-2027 — "Den amerikanske countrystjärnan Drake Milligan kommer till Naturscen den 24 juli 2027 – hans enda spelning i Sverige." (läst 2026-12-17)
+  {
+    iso: '2027-07-24', nar: '24 juli 2027', vad: 'Countryfesten med Drake Milligan på Naturscen Skuleberget',
+    kort: 'Drake Milligan på Naturscen Skuleberget',
+    regel: 'Den amerikanske countryartistens enda spelning i Sverige. Enligt Naturscen Skuleberget.',
+    lank: { href: '/hoga-kusten', text: 'Höga Kusten' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "26-30/7: Gotland Chamber Music Festival" (läst 2026-12-17)
+  {
+    iso: '2027-07-26', slut: '2027-07-30', nar: '26 till 30 juli 2027', vad: 'Gotland Chamber Music Festival',
+    regel: 'Kammarmusikfestival på Gotland. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://visitpitea.se/evenemang/pitea-dansar-och-ler-pdol-2027/ — "Nästa tillfälle: 28 juli – 1 augusti 2027", "har PDOL sedan 2014 varit entréfritt". GUL i runda 3: stadsfest i en kuststad (läst 2026-12-17)
+  {
+    iso: '2027-07-28', slut: '2027-08-01', nar: '28 juli till 1 augusti 2027', vad: 'Piteå Dansar och Ler',
+    regel: 'Gratis folkfest på gator och torg i centrala Piteå med musik, dans, marknad och mat. Enligt Visit Piteå.',
+    lank: { href: '/guider/norrbottens-skargard', text: 'Norrbottens skärgård' },
+  },
+  // KÄLLA: https://via.tt.se/pressmeddelande/4663448/lars-winnerback-kommer-till-sofiero-pa-sommarturnen-2027-med-special-guest-sahara-hotnights — "29/7 Smögen, Ocean Concert"; TT — "29 juli, Smögen". Ingen arrangör på Smögen bekräftar, därför "enligt turnélistan" (läst 2026-12-17)
+  {
+    iso: '2027-07-29', nar: '29 juli 2027', vad: 'Lars Winnerbäck på Ocean Concert på Smögen',
+    regel: 'Med Sahara Hotnights. Enligt turnélistan i Sofiero slotts pressmeddelande.',
+    lank: { href: '/o/smogen', text: 'Smögen' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/ — "Gratis färja" "3 aug" "Aspö, Lökanabben" "12:00", "traditionsenligt inleder festen ute på vackra Aspö", "allt från loppis och löplopp till lokala smaker och musik", "gratis färja från Handelshamnen" (läst 2026-12-17)
+  {
+    iso: '2027-08-03', nar: '3 augusti 2027', vad: 'Aspödagen',
+    regel: 'Karlskrona Skärgårdsfest inleds på Aspö med loppis, löplopp, lokala smaker och musik. Gratis färja från Handelshamnen. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/o/aspo-blekinge', text: 'Aspö' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/oluffa-i-karlskrona-skargard/ — "3 aug, 4 aug, 5 aug, 6 aug, 7 aug, 8 aug" "Fisktorget", "Hoppa ombord på någon av skärgårdsbåtarna och upptäck pärlor som Aspö, Hasslö, Sturkö, Tjurkö, Stenshamn eller Ytterön." (läst 2026-12-17)
+  {
+    iso: '2027-08-03', slut: '2027-08-08', nar: '3 till 8 augusti 2027', vad: 'Öluffa i Karlskrona skärgård',
+    regel: 'Under Skärgårdsfesten går skärgårdsbåtarna från Fisktorget och Handelshamnen till bland annat Aspö, Hasslö, Sturkö, Tjurkö, Stenshamn och Ytterön, och flera öar går att kombinera samma dag. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/ — "Hasslödagen" "5 aug" "Hasslö" "12:00", "frossa i lokala delikatesser, fynda på loppisar, njuta av kultur och musik eller bara ta ett dopp" (läst 2026-12-17)
+  {
+    iso: '2027-08-05', nar: '5 augusti 2027', vad: 'Hasslödagen',
+    regel: 'Lokala delikatesser, loppis, kultur och musik på Hasslö under Karlskrona Skärgårdsfest. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/ — "Lars Winnerbäck" "5 aug" "Stortorget" "Tid meddelas senare" (läst 2026-12-17)
+  {
+    iso: '2027-08-05', nar: '5 augusti 2027', vad: 'Lars Winnerbäck på Stortorget i Karlskrona',
+    regel: 'En av konserterna under Karlskrona Skärgårdsfest. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/ — "Örlogsstaden Poker Run" "6 aug, 7 aug" "Fisktorget" "11:00" (läst 2026-12-17)
+  {
+    iso: '2027-08-06', slut: '2027-08-07', nar: '6 och 7 augusti 2027', vad: 'Örlogsstaden Poker Run',
+    regel: 'Poker Run från Fisktorget under Karlskrona Skärgårdsfest. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/ — "Royal Republic" "6 aug" "Stortorget" "Tid meddelas senare", "Anis Don Demina" "6 aug" "Stortorget" (läst 2026-12-17)
+  {
+    iso: '2027-08-06', nar: '6 augusti 2027', vad: 'Royal Republic på Stortorget i Karlskrona',
+    regel: 'Konsert under Karlskrona Skärgårdsfest. Samma kväll spelar Anis Don Demina. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/ — "Icona Pop" "7 aug" "Stortorget", "Dante" "7 aug", "Korslagda" "7 aug", "Sinn Fenn" "7 aug" (läst 2026-12-17)
+  {
+    iso: '2027-08-07', nar: '7 augusti 2027', vad: 'Icona Pop på Stortorget i Karlskrona',
+    regel: 'Konsert under Karlskrona Skärgårdsfest. Samma dag spelar Dante, Korslagda och Sinn Fenn. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://karlskronaskargardsfest.se/program/ — "8 aug" "Kristianopel" "11:00", "Avsluta Skärgårdsfesten traditionsenligt med marknad, musik och havsluft" (läst 2026-12-17)
+  {
+    iso: '2027-08-08', nar: '8 augusti 2027', vad: 'Kristianopels Hamnfest',
+    regel: 'Avslutar Karlskrona Skärgårdsfest. Enligt Karlskrona Skärgårdsfest.',
+    lank: { href: '/blekinge-skargard', text: 'Blekinge skärgård' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "August 8-15, 2027"; https://www.medeltidsveckan.se/ — "Välkomna till Medeltidsveckan 2027 tema Sport, spel och lekar!", "främst i Visby men även på landsbygden"; https://tickets.nortic.se/ticket/event/88920 — "INVIGNING!" sön 8 aug (läst 2026-12-17)
+  {
+    iso: '2027-08-08', slut: '2027-08-15', nar: '8 till 15 augusti 2027', vad: 'Medeltidsveckan på Gotland',
+    regel: 'Medeltidsfestival i Visby och på landsbygden, invigning söndag 8 augusti. Temat 2027 är sport, spel och lekar. Enligt Medeltidsveckan.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.ksss.se/ssyr-2027/ — "Preliminary Regatta Data" "11-14 August 2027" "Superyacht, >80 feet", "Official Notice of Race will be published later.", "Courses designed around the islands and open waters surrounding Sandhamn." (läst 2026-12-17)
+  {
+    iso: '2027-08-11', slut: '2027-08-14', nar: '11 till 14 augusti 2027', vad: 'Sandhamn Superyacht Regatta (preliminärt datum)',
+    regel: 'Preliminärt datum enligt KSSS. Kappsegling för superyachter över 80 fot, med banor runt öarna och på öppet vatten kring Sandhamn. Inbjudan publiceras senare.',
+    lank: { href: '/o/sandhamn', text: 'Sandhamn' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "21/8: Barndagen (events for children in Almedalen)" (läst 2026-12-17)
+  {
+    iso: '2027-08-21', nar: '21 augusti 2027', vad: 'Barndagen i Almedalen',
+    regel: 'Aktiviteter för barn i Almedalen i Visby. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "28-29/8: Market in Slite" (läst 2026-12-17)
+  {
+    iso: '2027-08-28', slut: '2027-08-29', nar: '28 och 29 augusti 2027', vad: 'Slite marknad',
+    regel: 'Marknad i Slite på Gotland. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "food artisans" "exhibitions of both animals and machines and a large, lovely food market", "September 4-5, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-09-04', slut: '2027-09-05', nar: '4 och 5 september 2027', vad: 'Gotlands skördefestival i Roma',
+    regel: 'Matmarknad, mathantverkare och djur och maskiner. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "11/9: Market in Kräklingbo" (läst 2026-12-17)
+  {
+    iso: '2027-09-11', nar: '11 september 2027', vad: 'Kräklingbo marknad',
+    regel: 'Marknad i Kräklingbo på Gotland. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.ksss.se/kappsegling/ksss-kappseglingar-2027/skargardsrallygrand-prix-mal-sandhamn-hostmarknad/ — "KSSS välkomnar till premiären av Skärgårdsrally / Grand Prix 2027. En ny kappsegling genom Stockholms skärgård med målgång i Sandhamn i samband med den traditionsrika höstmarknaden.", "DATUM: 11 september" (läst 2026-12-17)
+  {
+    iso: '2027-09-11', nar: '11 september 2027', vad: 'Skärgårdsrally med mål vid höstmarknaden i Sandhamn',
+    kort: 'Skärgårdsrally med mål i Sandhamn',
+    regel: 'Ny kappsegling genom Stockholms skärgård som går i mål i Sandhamn samma dag som den traditionsrika höstmarknaden. Premiär 2027. Enligt KSSS.',
+    lank: { href: '/o/sandhamn', text: 'Sandhamn' },
+  },
+  // KÄLLA: https://malaromilen.se/ — "Ekerö 12 september 2027", "Den 12 september 2027 är vi tillbaka på Träkvistavallen."; visitstockholm.com/events/malaromilen-2/2027-09-12/ — "On September 12, 2027, runners of all levels are welcomed" (läst 2026-12-17)
+  {
+    iso: '2027-09-12', nar: '12 september 2027', vad: 'Mälarömilen på Ekerö',
+    regel: 'Löplopp för alla åldrar med start och mål på Träkvistavallen, från knattelopp till tio kilometer. Enligt arrangören Mälarö SOK.',
+    lank: { href: '/malaren', text: 'Mälaren' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "18/9: Fårönatta (events on Fårö the whole day and evening)" (läst 2026-12-17)
+  {
+    iso: '2027-09-18', nar: '18 september 2027', vad: 'Fårönatta',
+    regel: 'Evenemang över hela Fårö hela dagen och kvällen. Enligt Region Gotland.',
+    lank: { href: '/o/faro', text: 'Fårö' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "we set the table for the best that Gotland's autumn has to offer", "September 24-26, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-09-24', slut: '2027-09-26', nar: '24 till 26 september 2027', vad: 'Gotland Taste Festival',
+    regel: 'Gotlands höstmat i fokus. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "market, music, dance, shopping, fashion shows, flea markets", "World Heritage City", "October 1-3, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-10-01', slut: '2027-10-03', nar: '1 till 3 oktober 2027', vad: 'Visbydagarna',
+    regel: 'Marknad, musik, dans och loppis i världsarvsstaden. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://www.gotlandgrandnational.se/ — "Tillbaka 29-30 oktober 2027", "Välkommen till världens största endurotävling", "Gotland Grand National i Hejdeby och på Gotland sedan 1984", "arrangeras av Nordic Sport & Event" (läst 2026-12-17)
+  {
+    iso: '2027-10-29', slut: '2027-10-30', nar: '29 och 30 oktober 2027', vad: 'Gotland Grand National',
+    regel: 'Världens största endurotävling, i Hejdeby på Gotland. Enligt arrangören Nordic Sport & Event.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "Lots of lovely vendors in the market stalls on Stora Torget and traditional dancing around the tree.", "November 28, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-11-28', nar: '28 november 2027', vad: 'Första advent och julmarknad i Visby',
+    regel: 'Marknadsstånd på Stora torget och dans kring granen. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "with concerts, shows, theaters, Glühwein and of course: the Christmas Market", "December 3-5, 2027" (läst 2026-12-17)
+  {
+    iso: '2027-12-03', slut: '2027-12-05', nar: '3 till 5 december 2027', vad: 'Medeltida jul i Visby',
+    regel: 'Medeltida julmarknad och konserter. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
+  },
+  // KÄLLA: https://gotland.com/major-events-on-gotland/ (Region Gotland, ändrad 2026-12-10) — "4/12: Tomteparaden (Christmas parade)" (läst 2026-12-17)
+  {
+    iso: '2027-12-04', nar: '4 december 2027', vad: 'Tomteparaden i Visby',
+    regel: 'Julparad genom Visby. Enligt Region Gotland.',
+    lank: { href: '/gotland', text: 'Gotland' },
   },
 ]
 
