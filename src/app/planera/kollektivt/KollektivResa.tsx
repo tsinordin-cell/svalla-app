@@ -16,7 +16,7 @@ import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import { CHIP_LABEL, type IslandChip } from '@/lib/islandChips'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
 import type { TripLeg, TripSummary } from '@/lib/trafiklab'
-import { BYTESMARGINAL_MIN, benSlag, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
+import { BYTESMARGINAL_MIN, benSlag, framVid, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
 
 const BLA = '#1e5c82'
 /** Brödtextens typsnitt, för klockslag i rubriker (rubrikerna är Playfair och har gemena siffror). */
@@ -396,7 +396,7 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
   reseplanerare?: { namn: string; url: string }
 }) {
   const batHem = hem?.legs[0] ?? null
-  const paOn = resa ? tidPaOn(resa, hem) : null
+  const paOn = resa ? tidPaOn({ ...resa, endTime: framVid(resa) }, hem) : null
   const forSent = paOn !== null && paOn <= 0
   return (
     // Ramen som outline: .planera-yta byter kantfärg i mörkt läge, och varningsfärgen ska synas där också.

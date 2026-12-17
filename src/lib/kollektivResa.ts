@@ -91,8 +91,8 @@ export function plusMinuter(hhmm: string, min: number): string | null {
   return tidSomText(m + min)
 }
 
-/** När man är framme vid bryggan: sista benet, promenaden dit medräknad. */
-function framVid(t: TripSummary): string {
+/** När man är framme: sista benet, promenaden sist medräknad. */
+export function framVid(t: TripSummary): string {
   const ben = t.allLegs?.length ? t.allLegs : t.legs
   return ben[ben.length - 1]?.toTime || t.endTime
 }
