@@ -9,17 +9,16 @@ type Grupp = CSSRule & { cssRules: CSSRuleList; conditionText?: string; name?: s
 /** Byter env(safe-area-inset-top) mot inset px i sidans CSS och style-attribut. */
 function lappa(d: Document, inset: number) {
   const ut: string[] = []
+  // Reglerna kommer från ramens fönster: instanceof mot den här sidans klasser fungerar inte,
+  // så typen läses från konstruktorns namn.
   const gaIgenom = (regler: CSSRuleList, fore: string, efter: string) => {
     for (const r of Array.from(regler)) {
       const g = r as Grupp
-      if (g.cssRules && typeof CSSStyleRule !== 'undefined' && !(r instanceof CSSStyleRule)) {
-        let oppna = ''
-        if (typeof CSSMediaRule !== 'undefined' && r instanceof CSSMediaRule) oppna = `@media ${r.conditionText}{`
-        else if (typeof CSSSupportsRule !== 'undefined' && r instanceof CSSSupportsRule) oppna = `@supports ${r.conditionText}{`
-        else if (g.name !== undefined) oppna = `@layer ${g.name}{`
-        else continue
+      const typ = r.constructor?.name ?? ''
+      if (typ === 'CSSMediaRule' || typ === 'CSSSupportsRule' || typ === 'CSSLayerBlockRule') {
+        const oppna = typ === 'CSSMediaRule' ? `@media ${g.conditionText}{` : typ === 'CSSSupportsRule' ? `@supports ${g.conditionText}{` : `@layer ${g.name ?? ''}{`
         gaIgenom(g.cssRules, fore + oppna, '}' + efter)
-      } else if (r.cssText.includes('safe-area-inset-top')) {
+      } else if (typ === 'CSSStyleRule' && r.cssText.includes('safe-area-inset-top')) {
         ut.push(fore + r.cssText.replace(ENV, `${inset}px`) + efter)
       }
     }
