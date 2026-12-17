@@ -385,20 +385,22 @@ function Resvag({ resa, slutNamn, bytesVid, bestallningTabell }: {
           const namn = l.isWalk ? `Gå ${minMellan(l.fromTime, l.toTime)} minuter` : `${slag!.namn}${linje ? ` ${linje}` : ''}`
           return (
             <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              {i > 0 && (
-                <svg aria-hidden width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-              )}
               <span aria-label={namn} style={{
-                display: 'inline-flex', alignItems: 'center', gap: 4, height: 28, padding: linje || l.isWalk ? '0 8px 0 4px' : '0 4px', borderRadius: 8,
-                background: slag ? slag.farg : 'rgba(10,30,50,0.07)', color: slag ? '#fff' : 'var(--txt2)',
-                fontSize: 13, fontWeight: 800, fontVariantNumeric: 'tabular-nums',
+                display: 'inline-flex', alignItems: 'center', gap: l.isWalk ? 2 : 4, height: 28,
+                padding: l.isWalk ? 0 : linje ? '0 8px 0 4px' : '0 4px', borderRadius: 8,
+                background: slag ? slag.farg : 'transparent', color: slag ? '#fff' : 'var(--txt3)',
+                fontSize: l.isWalk ? 12.5 : 13, fontWeight: l.isWalk ? 700 : 800, fontVariantNumeric: 'tabular-nums',
                 textDecoration: l.cancelled ? 'line-through' : 'none',
-              }} className={slag ? undefined : 'planera-chip'}>
-                <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round">
+              }} className={slag ? undefined : 'planera-sekundar'}>
+                <svg aria-hidden width={l.isWalk ? 15 : 17} height={l.isWalk ? 15 : 17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round">
                   {slag ? slag.ikon : GA_IKON}
                 </svg>
                 {l.isWalk ? minMellan(l.fromTime, l.toTime) : linje}
               </span>
+              {/* Pilen hör till steget före, så att en radbrytning aldrig börjar med en pil. */}
+              {i < raden.length - 1 && (
+                <svg aria-hidden width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+              )}
             </li>
           )
         })}
