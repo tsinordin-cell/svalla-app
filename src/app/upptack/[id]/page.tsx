@@ -572,7 +572,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  />
 
  {/* ── Hero-galleri (thatsup-style: flera bilder synliga, scroll-snap, pilar) ── */}
- <div style={{ position: 'relative' }}>
+ <div className={kartaSomToppbild ? 'under-klockan' : 'under-klockan under-klockan--mork'} style={{ position: 'relative' }}>
    {/* SEO: rikare alt-text för Google Image Search.
        Ex: "Bistro Sands — Restaurang på Sandhamn" */}
    {/* Utan foto visas kartan överst i stället för en tom yta (2026-11-28,

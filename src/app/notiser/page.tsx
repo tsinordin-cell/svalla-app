@@ -213,7 +213,7 @@ export default function NotiserPage() {
  background: 'var(--header-bg, var(--glass-96))',
  backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
  borderBottom: '1px solid rgba(10,123,140,0.10)',
- position: 'sticky', top: 0, zIndex: 50,
+ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
  }}>
  <button
  onClick={handleBack}

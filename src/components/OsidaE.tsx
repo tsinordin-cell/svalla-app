@@ -596,7 +596,7 @@ a.e-bra-rad:hover{border-color:#1e5c82}
 .e-rad i::after{transform:rotate(90deg)}
 .e-rad-oppen i::after{transform:rotate(0)}
 .e-fler{display:block;width:100%;padding:14px;border:0;border-top:1px solid rgba(13,36,64,.12);background:transparent;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#1e5c82;text-align:left}
-.e-bar{position:sticky;top:var(--e-topp,0px);z-index:45;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,110,60,.18)}
+.e-bar{position:sticky;top:calc(var(--e-topp,0px) + env(safe-area-inset-top,0px));z-index:45;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,110,60,.18)}
 .e-bak{flex-shrink:0;font:700 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:0;background:#0d2440;color:#fff;cursor:pointer}
 .e-bar-steg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .e-bar-steg::-webkit-scrollbar{display:none}

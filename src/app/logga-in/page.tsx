@@ -211,15 +211,18 @@ function LoginContent() {
   }
 
   return (
-    <div style={{
+    // Havsytan går upp bakom telefonens klocka i hemskärmsappen (2026-12-17); i en vanlig
+    // webbläsare är env(safe-area-inset-top) 0 och inget ändras.
+    <div className="under-klockan under-klockan--mork" style={{
       minHeight: '100dvh', display: 'flex', flexDirection: 'column',
+      paddingTop: 'env(safe-area-inset-top, 0px)',
       background: 'linear-gradient(175deg, #09253a 0%, #0e3d5c 35%, #1a5c7a 65%, #e8f4f8 100%)',
     }}>
       {/* ── Tillbaka-knapp ── */}
       <button
         onClick={() => router.push('/')}
         style={{
-          position: 'absolute', top: 16, left: 16, zIndex: 10,
+          position: 'absolute', top: 'calc(16px + env(safe-area-inset-top, 0px))', left: 16, zIndex: 10,
           background: 'rgba(255,255,255,0.12)',
           border: '1px solid rgba(255,255,255,0.18)',
           backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',

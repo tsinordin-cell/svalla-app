@@ -74,7 +74,7 @@ export default function AppTopBar({
           background: 'var(--header-bg)',
           backdropFilter: 'saturate(1.4) blur(16px)', WebkitBackdropFilter: 'saturate(1.4) blur(16px)',
           borderBottom: '1px solid rgba(10,123,140,0.10)',
-          position: sticky ? 'sticky' : 'relative', top: 0, zIndex: 50,
+          position: sticky ? 'sticky' : 'relative', top: sticky ? 'env(safe-area-inset-top, 0px)' : 0, zIndex: 50,
         }}
       >
         <div style={{ minWidth: 0, flex: 1 }}>
@@ -123,7 +123,7 @@ export default function AppTopBar({
           padding: '2px 8px',
           // Kanten är genomskinlig men finns kvar: raden är 44 + 1 px, som profilens hero räknar med.
           borderBottom: '1px solid transparent',
-          position: sticky ? 'sticky' : 'relative', top: 0, zIndex: 50,
+          position: sticky ? 'sticky' : 'relative', top: sticky ? 'env(safe-area-inset-top, 0px)' : 0, zIndex: 50,
         }}
       >
         <HavLjus />

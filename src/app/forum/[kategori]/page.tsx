@@ -105,7 +105,7 @@ export default async function ForumKategoriPage({ params }: Props) {
  }}>
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(jsonLd) }} />
  {/* Header */}
- <div style={{
+ <div className="under-klockan under-klockan--mork" style={{
  background: 'linear-gradient(160deg, var(--sea) 0%, #0d8fa3 100%)',
  padding: 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 24px',
  color: '#fff',

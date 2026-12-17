@@ -46,7 +46,7 @@ export default function Sidtopp() {
   if (!traff(KONTO, path)) return null
   return (
     <div
-      className="mork-yta"
+      className="mork-yta under-klockan under-klockan--mork"
       style={{
         background: 'linear-gradient(90deg,#0d2440 0%,#164a6b 100%)',
         borderBottom: '1px solid rgba(255,255,255,.08)',

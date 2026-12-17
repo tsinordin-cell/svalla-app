@@ -461,7 +461,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
   const resten = suggestions.filter(q => !topp.includes(q))
 
   return (
-    <div className="thorkel-sida" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', background: 'var(--ark)' }}>
+    <div className="thorkel-sida under-klockan under-klockan--mork" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', background: 'var(--ark)' }}>
       {/* Toppen: havet bakom Thorkel. Stor på den tomma sidan, smal när man chattar.
           Medvetet en div och inte <header>: mörkt läge skriver över alla <header> med en platt bakgrund. */}
       <div style={{

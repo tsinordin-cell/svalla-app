@@ -139,8 +139,6 @@
 
 html {
   height: 100%;
-  /* Respektera notch på iPhone */
-  padding-top: env(safe-area-inset-top, 0px);
 }
 
 html, body {
@@ -155,7 +153,41 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, Helvetica, Arial, sans-serif;
   min-height: 100dvh;
   text-rendering: optimizeLegibility;
+  /* Telefonens klocka i hemskärmsappen (black-translucent): sidan börjar under den.
+     Låg på html till 2026-12-17. På body i stället, så att en sticky rad med top: 0 alltid
+     fastnar i fönstrets överkant i både Safari och Chrome; raderna som ska stanna under
+     klockan har top: env(safe-area-inset-top). I en vanlig webbläsare är värdet 0. */
+  padding-top: env(safe-area-inset-top, 0px);
 }
+
+/* ── Hemskärmsappen: bandet bakom telefonens klocka (Tom 2026-12-17) ──
+   Klockan är vit (black-translucent), så ytan bakom den ska vara mörk. Statusrad.tsx lägger
+   ett fast band lika högt som klockans yta, i toppradens djupblå toning. Sidor vars egen
+   mörka topp går upp bakom klockan (under-klockan--mork) visar sin egen yta så länge man
+   är överst; bandet tonar in när man skrollar. I en vanlig webbläsare är höjden 0. */
+.statusrad {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 59;
+  pointer-events: none;
+  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+  transition: opacity 0.2s ease;
+}
+[data-theme="dark"] .statusrad {
+  background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
+}
+html:not([data-skrollad]) body:has(.under-klockan--mork, .profil-hero) .statusrad { opacity: 0; }
+/* /u/[namn] har ett eget band i profilens toning (.u-statusrad). */
+body:has(.u-statusrad) .statusrad { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .statusrad { transition: none; }
+}
+/* Sidtoppar som själva lägger env(safe-area-inset-top) i sin padding: de flyttas upp bakom
+   klockan, i stället för att få både bodyns och sin egen luft. */
+.under-klockan { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
 
 /* Alla rubriker använder display-typsnittet (Playfair Display) globalt.
    Body-text fortsätter vara system sans-serif för läsbarhet. */
@@ -856,7 +888,7 @@ img {
     --sea: #ffffff;
   }
   /* Profilens mörka yta går upp under toppraden (44 px + 1 px kant) och under
-     telefonens statusrad (html har padding-top för notchen). Synlig höjd under
+     telefonens statusrad (body har padding-top för notchen). Synlig höjd under
      raden blir 140 - 45 px, så innehållet flyttar upp 45 px. */
   .profil-hero {
     margin-top: calc(-45px - env(safe-area-inset-top, 0px));
@@ -864,7 +896,7 @@ img {
   }
 }
 /* Profilsidan /u/[namn] (2026-11-25, Tom): ingen rad överst längre. Den mörka ytan
-   går upp under telefonens statusrad (html har padding-top för notchen), och
+   går upp under telefonens statusrad (body har padding-top för notchen), och
    tillbaka-knappen ligger rund i hörnet ovanpå den och står kvar vid skroll.
    Plattan är mörk och halvgenomskinlig så att knappen syns även över ljust innehåll. */
 .u-profil-hero {
@@ -1009,7 +1041,7 @@ img {
 [data-theme="dark"] .app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
   background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%) !important;
 }
-/* I appen och på hemskärmen ligger telefonens statusrad ovanför raden (html har padding för
+/* I appen och på hemskärmen ligger telefonens statusrad ovanför raden (body har padding för
    notchen). Bandet fortsätter upp bakom klockan, som på bilden av B2. I en vanlig webbläsare
    är höjden 0. */
 .app-topbar--hav:not(.app-topbar--genomskinlig)::before {
@@ -1207,7 +1239,9 @@ img {
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  transform: translateY(-200%);
+  /* Klockans höjd också, annars sticker länkens nederkant fram bakom klockan i hemskärmsappen
+     (2026-12-17). I en vanlig webbläsare är värdet 0. */
+  transform: translateY(calc(-200% - env(safe-area-inset-top, 0px)));
 }
 .skip-link:focus {
   transform: none;

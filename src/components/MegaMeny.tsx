@@ -486,7 +486,7 @@ const MM_CSS = `
   .mm-hoger{margin-left:auto;gap:6px}
   .mm-mob-sok{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:#fff}
   .mm-mob-knapp{display:block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
-  .mm-mob{display:block;position:fixed;inset:0;z-index:300;background:#f7f1e7;color:#14202a;transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+  .mm-mob{display:block;position:fixed;inset:0;z-index:300;background:#f7f1e7;border-top:env(safe-area-inset-top,0px) solid #0d2440;color:#14202a;transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
   .mm-mob.oppen{transform:none;opacity:1;visibility:visible;transition:opacity .25s ease,transform .25s ease,visibility 0s}
   .mm-mob-topp{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px;border-bottom:1px solid rgba(150,110,60,.15)}
   .mm-mob-stang{background:none;border:none;font:inherit;font-size:14px;font-weight:700;color:#14202a;cursor:pointer;padding:8px}

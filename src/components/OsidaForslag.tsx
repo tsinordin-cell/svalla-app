@@ -474,7 +474,7 @@ const CSS = `
 .os-klick{cursor:pointer}
 .os-klick:hover{background:rgba(255,253,248,.24)}
 .os-foto{margin-top:14px;font-size:11px;color:rgba(255,255,255,.7)}
-.os-flikar{position:sticky;top:0;z-index:40;background:#f3ece0;border-bottom:1px solid rgba(150,110,60,.2)}
+.os-flikar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#f3ece0;border-bottom:1px solid rgba(150,110,60,.2)}
 .os-flikar-inre{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .os-flikar-inre::-webkit-scrollbar{display:none}
 .os-flik{flex-shrink:0;font:600 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(13,36,64,.18);background:#fffdf8;color:#0d2440;cursor:pointer}

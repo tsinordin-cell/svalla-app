@@ -508,7 +508,7 @@ function ManuellForm() {
         background: 'var(--glass-96)',
         backdropFilter: 'blur(12px)',
         borderBottom: '1px solid rgba(10,123,140,0.10)',
-        position: 'sticky', top: 0, zIndex: 50,
+        position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
       }}>
         <button onClick={() => router.back()} aria-label="Tillbaka" className="press-feedback" style={{
           width: 36, height: 36, borderRadius: '50%',
