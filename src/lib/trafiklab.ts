@@ -494,10 +494,18 @@ export async function fetchLastTripOfDay(
  */
 export async function fetchSistaResan(originId: string, destId: string, date: string): Promise<TripSummary | null> {
   // Söktider, inga visade tider (uppmätt mot ResRobot 2026-12-17).
-  const svar = await Promise.all(['14:00', '19:00'].map(time => fetchTripsResult(originId, destId, 6, { date, time }).then(r => r.trips)))
-  const giltiga = svar.flat().filter(t => t.startDate === date && (!t.endDate || t.endDate === date) && t.legs.length > 0)
-  giltiga.sort((a, b) => a.startTime.localeCompare(b.startTime) || b.endTime.localeCompare(a.endTime))
-  return giltiga[giltiga.length - 1] ?? null
+  const sok = (tider: string[]) => Promise.all(tider.map(time => fetchTripsResult(originId, destId, 6, { date, time }).then(r => r.trips)))
+  const valj = (resor: TripSummary[]) => {
+    const giltiga = resor.filter(t => t.startDate === date && (!t.endDate || t.endDate === date) && t.legs.length > 0)
+    giltiga.sort((a, b) => a.startTime.localeCompare(b.startTime) || b.endTime.localeCompare(a.endTime))
+    return giltiga[giltiga.length - 1] ?? null
+  }
+  // Söktider, inga visade tider (uppmätt mot ResRobot 2026-12-17).
+  const svar = (await sok(['14:00', '19:00'])).flat()
+  // Som fetchLastTripOfDay: från förmiddagen bara när inget hittats (julafton 2026-12-24, MÄTT:
+  // sista bussen från Muskö gick före 14:00).
+  // Söktid 09:00, ingen visad tid (uppmätt mot ResRobot 2026-12-24).
+  return valj(svar) ?? valj([...svar, ...(await sok(['09:00'])).flat()])
 }
 
 /**
