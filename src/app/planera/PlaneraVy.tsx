@@ -119,8 +119,10 @@ export default function PlaneraVy({
             exempelrutan med Prova planera och Logga in. */}
         {(!inloggad || myRoutes.length === 0) && <FardigaTurer turer={turer} />}
 
+        {/* Utloggad (Planera är publik sedan 2026-12-17): tillbaka hit efter inloggning,
+            och en webbläsare som aldrig haft konto får "Skapa konto" först (kontoLage.ts). */}
         {!inloggad && (
-          <Link href="/logga-in" className="planera-yta" style={{
+          <Link href="/logga-in?returnTo=%2Fplanera" className="planera-yta" style={{
             display: 'flex', alignItems: 'center', gap: 12, marginTop: 4, padding: '14px 16px', borderRadius: 18,
             background: 'var(--white)', textDecoration: 'none',
             boxShadow: '0 1px 2px rgba(19,32,47,0.05), 0 6px 18px rgba(19,32,47,0.06)',
