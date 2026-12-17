@@ -404,13 +404,14 @@ function Resvag({ resa, slutNamn, bytesVid, bestallningTabell }: {
         })}
       </ol>
       <p style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.45, color: 'var(--txt)', margin: '10px 0 0', fontVariantNumeric: 'tabular-nums' }}>
-        {forsta ? <>{rensaHallplats(forsta.fromName)} {forsta.fromTime}</> : <>{resa.startTime}</>}
+        {/* "T-Centralen T-bana" blir "T-Centralen": ikonen säger redan att det är tunnelbanan. */}
+        {forsta ? <>{rensaHallplats(forsta.fromName).replace(/ T-bana$/, '')} {forsta.fromTime}</> : <>{resa.startTime}</>}
         <span aria-hidden style={{ color: 'var(--txt3)', fontWeight: 600 }}> → </span>
         <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>till </span>{rensaHallplats(slutNamn)} {framme}
       </p>
       <p className="planera-sekundar" style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--txt3)', margin: '2px 0 0' }}>
         {byten === 0 ? 'Inga byten' : `${byten} ${byten === 1 ? 'byte' : 'byten'}`}
-        {bytesVid ? `, byte till båten vid ${rensaHallplats(bytesVid)} med minst ${BYTESMARGINAL_MIN} minuter på dig` : ''}
+        {bytesVid ? `, minst ${BYTESMARGINAL_MIN} min för bytet till båten` : ''}
       </p>
       {andrad && (
         <p style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.45, color: '#b45309', margin: '6px 0 0' }}>En del av resan har ändrad tid eller är inställd. Se stegen.</p>
