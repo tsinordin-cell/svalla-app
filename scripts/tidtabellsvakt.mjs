@@ -180,7 +180,9 @@ export function tabellText(slut, poster, stampel) {
   ]
   for (const p of poster) {
     if (p.url.startsWith('svalla:')) {
-      const [, fil, o] = p.url.match(/^svalla:(.+)#([^:]+):\d+$/) || [, p.filer[0], '?']
+      const traff = p.url.match(/^svalla:(.+)#([^:]+):\d+$/)
+      const fil = traff?.[1] ?? p.filer[0]
+      const o = traff?.[2] ?? '?'
       const foljd = /resvagFakta/.test(fil)
         ? 'Efter den dagen döljs pris, biljett och vanliga frågor på resvägssidan'
         : /bestallning/.test(fil)

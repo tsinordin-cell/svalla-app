@@ -29,6 +29,7 @@ describe('adminToken', () => {
   it('avvisar ändrad tidsstämpel, framtida tid och gamla kakor utan tid', async () => {
     const t = await computeAdminToken('hemligt-ord', NU)
     const sig = t.split('.')[1]
+    if (sig === undefined) throw new Error('token utan signatur')
     expect(await verifyAdminToken(`${NU + 60_000}.${sig}`, 'hemligt-ord', NU + 120_000)).toBe(false)
     const framtid = await computeAdminToken('hemligt-ord', NU + 60 * 60 * 1000)
     expect(await verifyAdminToken(framtid, 'hemligt-ord', NU)).toBe(false)

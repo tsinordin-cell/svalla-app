@@ -264,6 +264,7 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
                   {menyId === route.id && (
                     <div
                       role="menu"
+                      tabIndex={-1}
                       onClick={(e) => { e.preventDefault(); e.stopPropagation() }}
                       style={{
                         position: 'absolute', top: 'calc(100% + 4px)', right: 0, zIndex: 20,
