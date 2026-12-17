@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { kollektivtMal } from '@/lib/kollektivaMal'
+import { kollektivaMal, kollektivtMal } from '@/lib/kollektivaMal'
+import KollektivFranTill from '../KollektivFranTill'
 import { parseTransitDate } from '@/lib/transitDate'
 import KollektivResa from './KollektivResa'
 import { kortHamn } from '@/lib/kollektivResa'
@@ -49,8 +50,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           </h1>
           <p style={{ fontSize: 14, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: 0 }}>
             {mal
-              ? (franPosition ? 'Från där du är, med buss och båt.' : `Från ${kortHamn(mal.avgangshamn)}, med skärgårdsbåten.`)
-              : 'Vi hittar ingen ö med båttider i länken.'}
+              ? (franPosition ? 'Från där du är.' : `Från ${kortHamn(mal.avgangshamn)}.`)
+              : 'Välj ö och dag, så visar Svalla båten dit och sista båten hem.'}
           </p>
         </div>
         <svg aria-hidden viewBox="0 0 390 28" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: '100%', height: 28, display: 'block' }}>
@@ -66,13 +67,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             franPosition={franPosition}
           />
         ) : (
-          <Link href="/planera?satt=farja" prefetch={false} className="planera-yta" style={{
-            display: 'block', marginTop: 8, padding: '16px 18px', borderRadius: 18, background: 'var(--white)',
-            color: 'var(--txt)', textDecoration: 'none', fontSize: 15, fontWeight: 700,
-            boxShadow: '0 1px 2px rgba(19,32,47,0.05), 0 6px 18px rgba(19,32,47,0.06)',
-          }}>
-            Välj en ö på Planera
-          </Link>
+          // Länken saknar en ö vi har båttider för: samma ruta som på Planera, så att man kan välja direkt.
+          <div style={{ marginTop: 8 }}>
+            <KollektivFranTill mal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn }))} />
+          </div>
         )}
       </div>
     </div>

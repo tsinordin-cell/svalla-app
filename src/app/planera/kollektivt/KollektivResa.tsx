@@ -96,7 +96,9 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
   }, [idag])
 
   const dagar = useMemo(() => (idag ? kommandeDagar(idag, MAX_TRANSIT_DAYS_AHEAD + 1) : []), [idag])
-  const resor = svar?.trips ?? []
+  // Bara den valda dagens resor. ResRobot fyller på med nästa morgons båtar när dagens
+  // har gått, och de såg ut att gå samma kväll.
+  const resor = (svar?.trips ?? []).filter(t => !t.startDate || !aktivDag || t.startDate === aktivDag)
   const resa = resor[vald] ?? null
   const hem = svar?.hem ?? null
   const reseplanerare = svar?.reseplanerare
@@ -302,7 +304,8 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
   const paOn = resa ? tidPaOn(resa, hem) : null
   const forSent = paOn !== null && paOn <= 0
   return (
-    <section className="planera-yta" aria-labelledby="kr-hem" style={{ ...KORT, border: `1.5px solid ${forSent ? '#dc2626' : '#e8924a'}` }}>
+    // Ramen som outline: .planera-yta byter kantfärg i mörkt läge, och varningsfärgen ska synas där också.
+    <section className="planera-yta" aria-labelledby="kr-hem" style={{ ...KORT, outline: `1.5px solid ${forSent ? '#dc2626' : '#e8924a'}`, outlineOffset: -1.5 }}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
         <span aria-hidden style={{ width: 38, height: 38, borderRadius: 12, background: forSent ? 'rgba(220,38,38,0.12)' : 'rgba(232,146,74,0.16)', color: forSent ? '#b91c1c' : '#a2521a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
@@ -319,7 +322,7 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
               {paOn !== null && (
                 <p style={{ fontSize: 14, lineHeight: 1.45, fontWeight: 700, margin: '8px 0 0', color: forSent ? '#b91c1c' : 'var(--txt)' }}>
                   {forSent
-                    ? 'Den här resan kommer fram efter sista båten hem. Välj en tidigare avgång eller en annan dag.'
+                    ? 'Med den här avgången hinner du inte stanna, för sista båten hem går innan du är framme. Välj en tidigare avgång eller en annan dag.'
                     : `Du hinner vara ${fmtMin(paOn)} på ${namn}`}
                 </p>
               )}
