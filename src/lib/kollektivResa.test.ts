@@ -99,8 +99,8 @@ describe('tolkaAnkomster (2026-12-17)', () => {
       { time: '07:00:00', date: '2026-12-19', Product: [{ line: '28' }] },
     ], '740034555', '2026-12-18')
     expect(ut).toEqual([
-      { line: '28', operator: null, fromName: 'Furusund brygga', fromTime: null, toTime: '10:38' },
-      { line: '28', operator: 'Waxholmsbolaget', fromName: 'Furusund brygga (Norrtälje kn)', fromTime: '15:35', toTime: '16:10' },
+      { line: '28', operator: null, fromName: 'Furusund brygga', fromId: null, fromTime: null, toTime: '10:38' },
+      { line: '28', operator: 'Waxholmsbolaget', fromName: 'Furusund brygga (Norrtälje kn)', fromId: '1', fromTime: '15:35', toTime: '16:10' },
     ])
   })
 })

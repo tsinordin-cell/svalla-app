@@ -520,6 +520,8 @@ export interface BatHit {
   operator: string | null
   /** Bryggan där båtens tur börjar, om ResRobot anger den. */
   fromName: string | null
+  /** Bryggans hållplats-id i Trafiklab, om ResRobot anger det. */
+  fromId: string | null
   /** Båtens avgång från den bryggan, HH:MM. */
   fromTime: string | null
   /** När båten lägger till vid ön, HH:MM. */
@@ -594,11 +596,12 @@ export function tolkaAnkomster(ankomster: ResRobotArrival[], stopId: string, dat
     const stopp = (a.Stops?.Stop ?? []).filter(s => s.extId !== stopId)
     const forsta = stopp.find(s => s.depTime)
     const fromName = forsta?.name ?? a.origin ?? null
+    const fromId = forsta?.extId ?? null
     const fromTime = forsta?.depTime ? forsta.depTime.slice(0, 5) : null
     const nyckel = `${line ?? ''}|${toTime}`
     if (sett.has(nyckel)) continue
     sett.add(nyckel)
-    ut.push({ line, operator, fromName, fromTime, toTime })
+    ut.push({ line, operator, fromName, fromId, fromTime, toTime })
   }
   return ut.sort((x, y) => x.toTime.localeCompare(y.toTime))
 }
