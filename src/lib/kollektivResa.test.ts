@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { benSlag, dagEtikett, giltigPosition, kommandeDagar, nastaSokdagar, tidPaOn } from './kollektivResa'
+import { benSlag, dagEtikett, giltigPosition, kombineraDit, kombineraHem, kommandeDagar, nastaSokdagar, plusMinuter, tidPaOn } from './kollektivResa'
 import { tolkaAnkomster } from './trafiklab'
 import { kollektivaMal, kollektivtMal } from './kollektivaMal'
 import { ISLAND_TRANSIT, ISLAND_NO_TRANSIT } from './transit-stops'
@@ -102,5 +102,40 @@ describe('tolkaAnkomster (2026-12-17)', () => {
       { line: '28', operator: null, fromName: 'Furusund brygga', fromId: null, fromTime: null, toTime: '10:38' },
       { line: '28', operator: 'Waxholmsbolaget', fromName: 'Furusund brygga (Norrtälje kn)', fromId: '1', fromTime: '15:35', toTime: '16:10' },
     ])
+  })
+})
+
+describe('kombineraDit och kombineraHem (2026-12-17, Gräskö)', () => {
+  const leg = (fromName: string, fromTime: string, toName: string, toTime: string, line: string, isWalk = false) =>
+    ({ fromName, fromTime, toName, toTime, line, isWalk, category: isWalk ? 'Walk' : 'x', operator: null })
+  const resa = (legs: ReturnType<typeof leg>[], date = '2026-12-22') => {
+    const t = legs.filter(l => !l.isWalk)
+    return { durationMin: 0, startTime: t[0]!.fromTime, startDate: date, endTime: t[t.length - 1]!.toTime, endDate: date, changes: 0, legs: t, allLegs: legs }
+  }
+  const buss = resa([leg('Stockholm', '06:26', 'Furusund färjeläge', '08:28', '634'), leg('Furusund färjeläge', '08:28', 'Furusund brygga', '08:40', '', true)])
+  const buss2 = resa([leg('Stockholm', '13:14', 'Furusund färjeläge', '15:20', '634')])
+  const bat = (fran: string, till: string) => resa([leg('Furusund brygga', fran, 'Gräskö brygga', till, '28')])
+
+  it('varje båt får den senaste bussen som hinner fram, båtar som inte nås tas bort', () => {
+    const ut = kombineraDit([buss2, buss], [bat('06:30', '06:45'), bat('10:03', '10:38'), bat('15:35', '16:10'), bat('15:22', '15:40')], '2026-12-22')
+    expect(ut.map(t => `${t.startTime}-${t.endTime}`)).toEqual(['06:26-10:38', '13:14-16:10'])
+    expect(ut[0]!.legs.map(l => l.line)).toEqual(['634', '28'])
+    expect(ut[0]!.durationMin).toBe(252)
+  })
+  it('promenaden till bryggan räknas, marginalen gäller från den', () => {
+    expect(kombineraDit([buss], [bat('08:44', '09:00')], '2026-12-22')).toEqual([])
+    expect(kombineraDit([buss], [bat('08:45', '09:00')], '2026-12-22')).toHaveLength(1)
+  })
+  it('hemresan: sista båten och första resan vidare efter marginalen', () => {
+    const hemBat = resa([leg('Gräskö brygga', '16:20', 'Furusund brygga', '16:55', '28')])
+    const tidig = resa([leg('Furusund brygga', '16:57', 'Stockholm', '19:00', '634')])
+    const sen = resa([leg('Furusund brygga', '17:10', 'Stockholm', '19:30', '634')])
+    expect(kombineraHem(hemBat, [sen, tidig], '2026-12-22')?.legs.map(l => l.fromTime)).toEqual(['16:20', '17:10'])
+    expect(kombineraHem(hemBat, [tidig], '2026-12-22')).toBeNull()
+    expect(kombineraHem(null, [sen], '2026-12-22')).toBeNull()
+  })
+  it('plusMinuter passerar inte midnatt', () => {
+    expect(plusMinuter('16:55', 5)).toBe('17:00')
+    expect(plusMinuter('23:58', 5)).toBeNull()
   })
 })

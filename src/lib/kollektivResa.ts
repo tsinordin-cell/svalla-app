@@ -27,6 +27,11 @@ export type ResaSvar = {
   nastaResa?: { date: string; startTime: string; endTime: string } | null
   /** Hur många dagar efter den valda som söktes. */
   nastaSokt?: number
+  /**
+   * Bryggan där resan är ihopsatt (2026-12-17, Gräskö): reseplaneraren hittar ingen hel
+   * resa, så resan till bryggan och båten därifrån har sökts var för sig. null annars.
+   */
+  bytesVid?: string | null
 }
 
 /**
@@ -68,6 +73,96 @@ export function tidPaOn(dit: Pick<TripSummary, 'endTime' | 'endDate' | 'startDat
   const ditDag = dit.endDate || dit.startDate
   if (ditDag && hem.startDate && ditDag !== hem.startDate) return null
   return avgar - framme
+}
+
+/**
+ * Minsta tid mellan att man är framme vid bryggan och att båten går, och mellan att
+ * båten är framme och att resan vidare startar, när en resa sätts ihop av två sökningar
+ * (2026-12-17). Vårt eget val, inte operatörens: reseplaneraren räknar bytet annars själv.
+ */
+export const BYTESMARGINAL_MIN = 5
+
+const tidSomText = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
+
+/** HH:MM plus minuter, samma dag. null om tiden är fel eller passerar midnatt. */
+export function plusMinuter(hhmm: string, min: number): string | null {
+  const m = minuter(hhmm)
+  if (m === null || m + min >= 24 * 60) return null
+  return tidSomText(m + min)
+}
+
+/** När man är framme vid bryggan: sista benet, promenaden dit medräknad. */
+function framVid(t: TripSummary): string {
+  const ben = t.allLegs?.length ? t.allLegs : t.legs
+  return ben[ben.length - 1]?.toTime || t.endTime
+}
+
+/** När man lämnar bryggan: första benet, promenaden därifrån medräknad. */
+function lamnar(t: TripSummary): string {
+  const ben = t.allLegs?.length ? t.allLegs : t.legs
+  return ben[0]?.fromTime || t.startTime
+}
+
+function lagIhop(a: TripSummary, b: TripSummary): TripSummary {
+  const start = minuter(a.startTime), slut = minuter(b.endTime)
+  const legs = [...a.legs, ...b.legs]
+  return {
+    durationMin: start !== null && slut !== null ? slut - start : a.durationMin + b.durationMin,
+    startTime: a.startTime,
+    startDate: a.startDate,
+    endTime: b.endTime,
+    endDate: b.endDate,
+    changes: Math.max(0, legs.length - 1),
+    legs,
+    allLegs: [...(a.allLegs?.length ? a.allLegs : a.legs), ...(b.allLegs?.length ? b.allLegs : b.legs)],
+    cancelled: a.cancelled || b.cancelled || undefined,
+  }
+}
+
+const sammaDag = (t: TripSummary, date: string) => t.startDate === date && (!t.endDate || t.endDate === date)
+
+/**
+ * Resor dit som två sökningar (2026-12-17, Gräskö): resan till bryggan och båten därifrån.
+ * Varje båt får den resa till bryggan som är framme senast, minst BYTESMARGINAL_MIN före
+ * avgång. Båtar man inte hinner till samma dag tas bort. I tidsordning.
+ */
+export function kombineraDit(tillBrygga: TripSummary[], batar: TripSummary[], date: string): TripSummary[] {
+  const ut = new Map<string, TripSummary>()
+  for (const b of batar) {
+    if (!sammaDag(b, date)) continue
+    const avgar = minuter(lamnar(b))
+    if (avgar === null) continue
+    let basta: TripSummary | null = null
+    for (const t of tillBrygga) {
+      if (!sammaDag(t, date)) continue
+      const framme = minuter(framVid(t))
+      if (framme === null || framme + BYTESMARGINAL_MIN > avgar) continue
+      if (!basta || framVid(t) > framVid(basta) || (framVid(t) === framVid(basta) && t.startTime > basta.startTime)) basta = t
+    }
+    if (!basta) continue
+    // Samma resa till bryggan används bara för den första båten den hinner till:
+    // ingen väntar på bryggan till en senare båt när en tidigare går.
+    const nyckel = `${basta.startTime}|${framVid(basta)}`
+    const forra = ut.get(nyckel)
+    if (!forra || b.endTime < forra.endTime) ut.set(nyckel, lagIhop(basta, b))
+  }
+  return [...ut.values()].sort((x, y) => x.startTime.localeCompare(y.startTime))
+}
+
+/**
+ * Hemresan som två sökningar: dagens sista båt till bryggan och den första resan
+ * därifrån som startar minst BYTESMARGINAL_MIN efter att båten är framme. null om
+ * någon del saknas.
+ */
+export function kombineraHem(bat: TripSummary | null, franBrygga: TripSummary[], date: string): TripSummary | null {
+  if (!bat || !sammaDag(bat, date)) return null
+  const framme = minuter(framVid(bat))
+  if (framme === null) return null
+  const vidare = franBrygga
+    .filter(t => sammaDag(t, date))
+    .filter(t => { const m = minuter(lamnar(t)); return m !== null && m >= framme + BYTESMARGINAL_MIN })
+    .sort((x, y) => lamnar(x).localeCompare(lamnar(y)) || x.endTime.localeCompare(y.endTime))[0]
+  return vidare ? lagIhop(bat, vidare) : null
 }
 
 export function fmtMin(min: number): string {

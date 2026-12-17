@@ -16,7 +16,7 @@ import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import { CHIP_LABEL, type IslandChip } from '@/lib/islandChips'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
 import type { TripLeg, TripSummary } from '@/lib/trafiklab'
-import { benSlag, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
+import { BYTESMARGINAL_MIN, benSlag, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
 
 const BLA = '#1e5c82'
 /** Brödtextens typsnitt, för klockslag i rubriker (rubrikerna är Playfair och har gemena siffror). */
@@ -153,6 +153,9 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
         <IngenResa svar={svar} namn={mal.namn} idag={aktivDag === idag} etikett={d => (idag ? dagEtikett(d, idag) : d)} visa={byttDag} reseplanerare={reseplanerare} />
       ) : (
         <>
+          {svar.bytesVid && (
+            <Notis>Trafiklab hittar ingen hel resa hit, så Svalla har satt ihop resan av två sökningar: resan till {rensaHallplats(svar.bytesVid)} och båten därifrån, med minst {BYTESMARGINAL_MIN} minuter för bytet.</Notis>
+          )}
           <section className="planera-yta" style={KORT} aria-labelledby="kr-dit">
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
               <Rubrik id="kr-dit">Så tar du dig dit</Rubrik>

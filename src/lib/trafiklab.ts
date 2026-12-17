@@ -15,6 +15,8 @@
  * aldrig till klienten.
  */
 
+import { kombineraDit, kombineraHem, plusMinuter, BYTESMARGINAL_MIN } from './kollektivResa'
+
 const RESROBOT_BASE = 'https://api.resrobot.se/v2.1'
 const KEY = process.env.TRAFIKLAB_RESROBOT_KEY
 
@@ -604,4 +606,44 @@ export function tolkaAnkomster(ankomster: ResRobotArrival[], stopId: string, dat
     ut.push({ line, operator, fromName, fromId, fromTime, toTime })
   }
   return ut.sort((x, y) => x.toTime.localeCompare(y.toTime))
+}
+
+// ─── Resa ihopsatt vid bryggan (2026-12-17) ─────────────────────────────────
+
+/**
+ * Färja och buss (Toms fråga 2026-12-17, Gräskö: "Här bör en annan rutt föreslås").
+ * MÄTT 2026-12-17 i förhandsvisningen: Trafiklab hittar resor från Stockholm C till
+ * Furusund brygga (buss 676 och 634) och båtar från Furusund brygga till Gräskö (linje
+ * 28), men ingen resa hela vägen. Den här funktionen söker de två delarna var för sig
+ * och sätter ihop dem (kombineraDit och kombineraHem i kollektivResa.ts).
+ * Söker resan till bryggan från starttiden och, om den är före middag, även från
+ * middag, så att eftermiddagens båtar får en anslutning (numF är högst 6).
+ */
+export async function resaViaBrygga(
+  start: string | TripPosition,
+  destId: string,
+  bryggaId: string,
+  hemTill: string,
+  date: string,
+  fromTime: string,
+): Promise<{ trips: TripSummary[]; hem: TripSummary | null }> {
+  // Andra söktiden mitt på dagen är ingen visad tid, bara var den andra sökningen börjar.
+  // Räcker för eftermiddagens båtar, uppmätt mot ResRobot 2026-12-17 (Gräskö, 15.35).
+  const mitt = '12:00'
+  const andra = fromTime < mitt ? mitt : null
+  const [t1, t2, b1, b2, sistaBat] = await Promise.all([
+    fetchTripsResult(start, bryggaId, 6, { date, time: fromTime }),
+    andra ? fetchTripsResult(start, bryggaId, 6, { date, time: andra }) : Promise.resolve(null),
+    fetchTripsResult(bryggaId, destId, 6, { date, time: fromTime }, { products: RESROBOT_PRODUKT_FARJA }),
+    andra ? fetchTripsResult(bryggaId, destId, 6, { date, time: andra }, { products: RESROBOT_PRODUKT_FARJA }) : Promise.resolve(null),
+    fetchLastTripOfDay(destId, bryggaId, date, 'start'),
+  ])
+  const trips = kombineraDit([...t1.trips, ...(t2?.trips ?? [])], [...b1.trips, ...(b2?.trips ?? [])], date)
+  let hem: TripSummary | null = null
+  const framme = sistaBat ? plusMinuter(sistaBat.allLegs?.[sistaBat.allLegs.length - 1]?.toTime || sistaBat.endTime, BYTESMARGINAL_MIN) : null
+  if (sistaBat && framme) {
+    const vidare = await fetchTripsResult(bryggaId, hemTill, 3, { date, time: framme })
+    hem = kombineraHem(sistaBat, vidare.trips, date)
+  }
+  return { trips, hem }
 }
