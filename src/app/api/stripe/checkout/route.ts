@@ -65,14 +65,15 @@ export async function POST(req: Request) {
       .eq('id', user.id)
   }
 
-  const origin = req.headers.get('origin') ?? 'https://svalla.se'
+  // Origin-headern går att sätta själv. Tillbaka till sajten, som loppis-boosten.
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://svalla.se'
 
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
     mode: 'subscription',
     line_items: [{ price: priceId, quantity: 1 }],
-    success_url: `${origin}/pro?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/pro`,
+    success_url: `${baseUrl}/pro?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${baseUrl}/pro`,
     subscription_data: {
       metadata: { supabase_user_id: user.id },
     },

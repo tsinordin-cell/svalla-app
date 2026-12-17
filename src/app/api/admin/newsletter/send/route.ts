@@ -22,6 +22,7 @@
 
 import { NextResponse } from 'next/server'
 import { getAdminClient } from '@/lib/supabase-admin'
+import { bearerArHemlighet } from '@/lib/cronAuth'
 import { arSegment } from '@/lib/mejlsegment'
 import { avregLank } from '@/lib/avregistrering'
 
@@ -94,7 +95,7 @@ export async function POST(req: Request) {
   // Auth
   const auth = req.headers.get('authorization') || ''
   const secret = process.env.CRON_SECRET
-  if (!secret || auth !== `Bearer ${secret}`) {
+  if (!secret || !bearerArHemlighet(auth, secret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
