@@ -11,7 +11,8 @@ import Icon from '@/components/Icon'
 import AppTopBar from '@/components/AppTopBar'
 import type { PlannedRoute } from './ruttkort'
 import type { BoatProfile } from '@/lib/routeTime'
-import FranTill from './FranTill'
+import Fardsatt, { type Satt } from './Fardsatt'
+import type { MalIVal } from './KollektivFranTill'
 import FardigaTurer from './FardigaTurer'
 import type { FardigTur } from './fardigaTurer'
 
@@ -25,6 +26,8 @@ export default function PlaneraVy({
   batt,
   turer = [],
   medTopprad = false,
+  kollektivaMal = [],
+  satt = 'bat',
 }: {
   inloggad: boolean
   myRoutes: PlannedRoute[]
@@ -35,6 +38,10 @@ export default function PlaneraVy({
   turer?: FardigTur[]
   /** Bara för förhandsvisningens före-bild (/designforslag/planera-lista?fore=1). */
   medTopprad?: boolean
+  /** Målen för Färja och buss (lib/kollektivaMal), färdiga för klienten. */
+  kollektivaMal?: MalIVal[]
+  /** Läget som visas först: ?satt=farja i adressen ger Färja och buss. */
+  satt?: Satt
 }) {
   return (
     <div style={{
@@ -87,18 +94,9 @@ export default function PlaneraVy({
           <h1 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 26, fontWeight: 700, lineHeight: 1.12, color: '#fff', margin: '0 0 6px', letterSpacing: '-0.01em' }}>
             Planera din skärgårdsrutt
           </h1>
-          <p style={{ fontSize: 13.5, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: '0 0 12px', maxWidth: 340 }}>
-            Välj start och mål, så hittar Svalla krogar, bad och bryggor längs vägen.
-          </p>
-          {/* Väder för innerskärgården, serverrenderat (se WeatherPillServer), i en glasruta. */}
-          <div style={{
-            marginBottom: 12, display: 'inline-flex', maxWidth: '100%', padding: '6px 12px', borderRadius: 14,
-            background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.14)',
-            backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
-          }}>
-            {vader}
-          </div>
-          <FranTill />
+          {/* Raden under rubriken, vädret, växeln Egen båt / Färja och buss och rutan
+              med start och mål (2026-12-17, upplägg A). Se Fardsatt.tsx. */}
+          <Fardsatt vader={vader} mal={kollektivaMal} start={satt} />
         </div>
         {/* Vågen i underkanten, samma form som i toppraden. */}
         <svg aria-hidden viewBox="0 0 390 28" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: '100%', height: 28, display: 'block' }}>

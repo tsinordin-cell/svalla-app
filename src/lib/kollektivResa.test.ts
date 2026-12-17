@@ -1,0 +1,60 @@
+import { describe, it, expect } from 'vitest'
+import { benSlag, dagEtikett, giltigPosition, kommandeDagar, tidPaOn } from './kollektivResa'
+import { kollektivaMal, kollektivtMal } from './kollektivaMal'
+import { ISLAND_TRANSIT, ISLAND_NO_TRANSIT } from './transit-stops'
+
+const ben = (fromTime: string) => ({ fromTime, toTime: '', category: 'Färja', operator: null, line: null, fromName: '', toName: '', isWalk: false })
+
+describe('tidPaOn', () => {
+  it('räknar från ankomst till sista båtens avgång från ön', () => {
+    expect(tidPaOn({ endTime: '11:05', startDate: '2026-12-19', endDate: '2026-12-19' }, { startDate: '2026-12-19', legs: [ben('15:40')] })).toBe(275)
+  })
+  it('är negativ när sista båten går innan man är framme', () => {
+    expect(tidPaOn({ endTime: '16:00', startDate: '2026-12-19' }, { startDate: '2026-12-19', legs: [ben('15:40')] })).toBe(-20)
+  })
+  it('ger null utan hemresa eller när dagarna skiljer sig', () => {
+    expect(tidPaOn({ endTime: '11:05', startDate: '2026-12-19' }, null)).toBeNull()
+    expect(tidPaOn({ endTime: '11:05', startDate: '2026-12-19' }, { startDate: '2026-12-20', legs: [ben('15:40')] })).toBeNull()
+  })
+})
+
+describe('giltigPosition', () => {
+  it('tar Stockholm och Göteborg men inte Oslo eller nollpunkten', () => {
+    expect(giltigPosition({ lat: 59.33, lng: 18.07 })).toBe(true)
+    expect(giltigPosition({ lat: 57.7, lng: 11.97 })).toBe(true)
+    expect(giltigPosition({ lat: 59.91, lng: 10.0 })).toBe(false)
+    expect(giltigPosition({ lat: 0, lng: 0 })).toBe(false)
+    expect(giltigPosition({ lat: NaN, lng: 18 })).toBe(false)
+  })
+})
+
+describe('benSlag', () => {
+  it('känner igen båt på catCode 8 och buss på kategorin', () => {
+    expect(benSlag({ category: 'Länstrafik - Färja', catCode: '8' })).toBe('bat')
+    expect(benSlag({ category: 'Länstrafik - Buss' })).toBe('buss')
+    expect(benSlag({ category: 'Länstrafik - Tunnelbana' })).toBe('tunnelbana')
+  })
+})
+
+describe('dagar', () => {
+  it('ger i dag, i morgon och veckodag', () => {
+    const d = kommandeDagar('2026-12-17', 3)
+    expect(d).toEqual(['2026-12-17', '2026-12-18', '2026-12-19'])
+    expect(dagEtikett(d[0]!, '2026-12-17')).toBe('I dag')
+    expect(dagEtikett(d[1]!, '2026-12-17')).toBe('I morgon')
+    expect(dagEtikett(d[2]!, '2026-12-17')).toBe('Lör 19 dec')
+  })
+})
+
+describe('kollektivaMal', () => {
+  it('har bara öar med verifierad brygga och ingen utan trafik', () => {
+    const mal = kollektivaMal()
+    expect(mal.length).toBeGreaterThan(40)
+    for (const m of mal) {
+      expect(ISLAND_TRANSIT[m.slug]).toBeTruthy()
+      expect(ISLAND_NO_TRANSIT[m.slug]).toBeUndefined()
+    }
+    expect(kollektivtMal('grinda')?.avgangshamn).toBe('Stockholm Strömkajen')
+    expect(kollektivtMal('finns-inte')).toBeNull()
+  })
+})
