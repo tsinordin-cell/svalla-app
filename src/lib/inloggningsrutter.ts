@@ -24,12 +24,14 @@ export const SKYDDADE: readonly string[] = [
 
 /** Publika undantag under /planera, samma som i middleware: guiden och delade rutter. */
 export const PUBLIK_PLANERA_GUIDE = '/planera/ny'
+/** Resesidan för Färja och buss (2026-12-17). */
+export const PUBLIK_PLANERA_KOLLEKTIVT = '/planera/kollektivt'
 export const PUBLIK_PLANERA_RUTT = /^\/planera\/[0-9a-f-]{36}$/
 
 export function kraverInloggning(href: string): boolean {
   if (!href.startsWith('/')) return false
   const sokvag = href.split(/[?#]/)[0] ?? ''
-  if (sokvag === PUBLIK_PLANERA_GUIDE || PUBLIK_PLANERA_RUTT.test(sokvag)) return false
+  if (sokvag === PUBLIK_PLANERA_GUIDE || sokvag === PUBLIK_PLANERA_KOLLEKTIVT || PUBLIK_PLANERA_RUTT.test(sokvag)) return false
   return SKYDDADE.some(r => sokvag === r || sokvag.startsWith(r + '/'))
 }
 

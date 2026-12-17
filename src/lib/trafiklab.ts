@@ -294,8 +294,21 @@ export type TripResult = {
  */
 export const RESROBOT_PRODUKT_FARJA = 256
 
+/**
+ * Startpunkt som koordinat (2026-12-17, Färja och buss i Planera). ResRobot tar
+ * originCoordLat/originCoordLong i stället för originId och räknar själv ut
+ * promenaden till första hållplatsen.
+ * KÄLLA: https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/route-planner — "Either originId or originCoordLat+originCoordLong are required", "Coordinates of the origin. ResRobot will calculate walking legs if needed" (läst 2026-12-16)
+ */
+export type TripPosition = { lat: number; lng: number }
+
+/** Avrundar till tre decimaler (ungefär 100 m): räcker för resan och skickar inte exakt plats vidare. */
+export function avrundaPosition(p: TripPosition): TripPosition {
+  return { lat: Math.round(p.lat * 1000) / 1000, lng: Math.round(p.lng * 1000) / 1000 }
+}
+
 export async function fetchTripsResult(
-  originId: string,
+  originId: string | TripPosition,
   destId: string,
   numTrips = 4,
   departAfter?: { date: string; time: string }, // YYYY-MM-DD + HH:MM
@@ -316,12 +329,19 @@ export async function fetchTripsResult(
   const products = opts?.products
   // revision 2026-10-02: filtret ingår i cachenyckeln, annars kunde en
   // båtsökning få en allt-trafik-sökning ur cachen (och tvärtom).
-  const cacheKey = `trip:${originId}:${destId}:${numTrips}:${fran.date}:${fran.time}${products ? `:p${products}` : ''}`
+  const pos = typeof originId === 'string' ? null : avrundaPosition(originId)
+  const ursprung = pos ? `pos${pos.lat},${pos.lng}` : originId
+  const cacheKey = `trip:${ursprung}:${destId}:${numTrips}:${fran.date}:${fran.time}${products ? `:p${products}` : ''}`
   const hit = cacheGet<TripSummary[]>(cacheKey)
   if (hit) return { trips: hit, fel: null }
 
   const url = new URL(`${RESROBOT_BASE}/trip`)
-  url.searchParams.set('originId', originId)
+  if (pos) {
+    url.searchParams.set('originCoordLat', String(pos.lat))
+    url.searchParams.set('originCoordLong', String(pos.lng))
+  } else {
+    url.searchParams.set('originId', originId as string)
+  }
   url.searchParams.set('destId', destId)
   url.searchParams.set('numF', String(numTrips))
   url.searchParams.set('format', 'json')

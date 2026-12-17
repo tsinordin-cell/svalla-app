@@ -196,7 +196,9 @@ export async function middleware(request: NextRequest) {
   // "Skapa konto" utan ett ord om att rutten fanns. Det såg ut som att
   // arbetet försvann. Bara ruttlistan (exakt /planera) förblir skyddad —
   // den visar DINA rutter och kräver rimligen inloggning.
-  if (pathname === '/planera/ny' || /^\/planera\/[0-9a-f-]{36}$/.test(pathname)) {
+  // /planera/kollektivt (2026-12-17, Färja och buss): resesidan för den som saknar
+  // båt är publik, så att en delad länk till en resa fungerar utan konto.
+  if (pathname === '/planera/ny' || pathname === '/planera/kollektivt' || /^\/planera\/[0-9a-f-]{36}$/.test(pathname)) {
     isProtected = false
   }
 

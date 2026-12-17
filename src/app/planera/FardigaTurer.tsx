@@ -1,13 +1,21 @@
+'use client'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import type { FardigTur } from './fardigaTurer'
+import { useSatt } from './sattKontext'
+import { kortHamn } from '@/lib/kollektivResa'
 
 /**
  * Den tomma sidan (2026-12-15, Tom: punkt 1). Vid lansering har alla noll
  * rutter, så det här är det första en ny användare ser. Tre färdiga turer från
  * Utvalda turer; ett tryck öppnar guiden med start och mål ifyllda.
+ * Med Färja och buss valt (2026-12-17) leder samma kort till resesidan för
+ * målet, med båtens avgångshamn, och kort vars mål saknar båttider visas inte.
  */
-export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
+export default function FardigaTurer({ turer: allaTurer }: { turer: FardigTur[] }) {
+  const { satt, mal } = useSatt()
+  const farja = satt === 'farja'
+  const turer = farja ? allaTurer.filter(t => mal.some(m => m.slug === t.till)) : allaTurer
   if (turer.length === 0) return null
   return (
     <section aria-labelledby="fardiga-rubrik">
@@ -15,7 +23,7 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
         Börja med en färdig tur
       </h2>
       <p className="planera-sekundar" style={{ fontSize: 13, color: 'var(--txt3)', margin: '0 2px 10px', lineHeight: 1.45 }}>
-        Tryck på en tur, så visar Svalla stoppen längs vägen.
+        {farja ? 'Tryck på en tur, så visar Svalla båten dit och sista båten hem.' : 'Tryck på en tur, så visar Svalla stoppen längs vägen.'}
       </p>
       {/* Telefon: korten bläddras i sidled. Dator: tre i bredd, inget som klipps. */}
       <style>{`@media (min-width: 900px) {
@@ -28,7 +36,7 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
         margin: '0 -16px', padding: '2px 16px 14px', scrollbarWidth: 'none',
       }}>
         {turer.map(t => (
-          <Link key={t.slug} href={`/planera/ny?fran=${encodeURIComponent(t.fran)}&till=${encodeURIComponent(t.till)}`} style={{
+          <Link key={t.slug} href={farja ? `/planera/kollektivt?till=${encodeURIComponent(t.till)}` : `/planera/ny?fran=${encodeURIComponent(t.fran)}&till=${encodeURIComponent(t.till)}`} style={{
             position: 'relative', flex: '0 0 62%', maxWidth: 240, aspectRatio: '1 / 1', borderRadius: 20, overflow: 'hidden',
             scrollSnapAlign: 'start', textDecoration: 'none', background: '#1b3550',
             boxShadow: '0 1px 2px rgba(10,30,50,0.08), 0 10px 28px rgba(10,30,50,0.14)',
@@ -54,9 +62,9 @@ export default function FardigaTurer({ turer }: { turer: FardigTur[] }) {
                 {t.tillNamn}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3, fontSize: 12.5, color: 'rgba(255,255,255,0.85)' }}>
-                <span style={{ minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Från {t.franNamn}</span>
+                <span style={{ minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Från {farja ? kortHamn(mal.find(m => m.slug === t.till)?.avgangshamn ?? t.franNamn) : t.franNamn}</span>
                 <span className="fardiga-planera" style={{ marginLeft: 'auto', flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 800, color: '#fff' }}>
-                  <span className="fardiga-ord">Planera</span> <Icon name="arrowRight" size={14} stroke={2.4} />
+                  <span className="fardiga-ord">{farja ? 'Visa resan' : 'Planera'}</span> <Icon name="arrowRight" size={14} stroke={2.4} />
                 </span>
               </span>
             </span>
