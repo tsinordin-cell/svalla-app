@@ -4,34 +4,26 @@ import { useEffect, useRef, useState } from 'react'
 // env(safe-area-inset-top) och env(safe-area-inset-top, 0px) i all form.
 const ENV = /env\(\s*safe-area-inset-top\s*(?:,[^()]*)?\)/g
 
-type Grupp = CSSRule & { cssRules: CSSRuleList; conditionText?: string; name?: string }
+type Grupp = CSSRule & { cssRules?: CSSRuleList; style?: CSSStyleDeclaration }
 
-/** Byter env(safe-area-inset-top) mot inset px i sidans CSS och style-attribut. */
+/** Byter env(safe-area-inset-top) mot inset px i sidans CSS och style-attribut.
+ *  Reglerna ändras där de står, så att ordningen mellan dem (vilken regel som vinner) är
+ *  densamma som på riktigt. En kopia sist i head vann inte mot sidans egna style-taggar i body. */
 function lappa(d: Document, inset: number) {
-  const ut: string[] = []
   // Reglerna kommer från ramens fönster: instanceof mot den här sidans klasser fungerar inte,
-  // så typen läses från konstruktorns namn.
-  const gaIgenom = (regler: CSSRuleList, fore: string, efter: string) => {
+  // så bara egenskaperna används.
+  const gaIgenom = (regler: CSSRuleList) => {
     for (const r of Array.from(regler)) {
       const g = r as Grupp
-      const typ = r.constructor?.name ?? ''
-      if (typ === 'CSSMediaRule' || typ === 'CSSSupportsRule' || typ === 'CSSLayerBlockRule') {
-        const oppna = typ === 'CSSMediaRule' ? `@media ${g.conditionText}{` : typ === 'CSSSupportsRule' ? `@supports ${g.conditionText}{` : `@layer ${g.name ?? ''}{`
-        gaIgenom(g.cssRules, fore + oppna, '}' + efter)
-      } else if (typ === 'CSSStyleRule' && r.cssText.includes('safe-area-inset-top')) {
-        ut.push(fore + r.cssText.replace(ENV, `${inset}px`) + efter)
+      if (g.style && g.style.cssText.includes('safe-area-inset-top')) {
+        g.style.cssText = g.style.cssText.replace(ENV, `${inset}px`)
       }
+      if (g.cssRules) gaIgenom(g.cssRules)
     }
   }
   for (const s of Array.from(d.styleSheets)) {
-    if ((s.ownerNode as Element | null)?.id === 'hemskarm-lapp') continue
-    try { gaIgenom(s.cssRules, '', '') } catch { /* annat ursprung */ }
+    try { gaIgenom(s.cssRules) } catch { /* annat ursprung */ }
   }
-  let st = d.getElementById('hemskarm-lapp') as HTMLStyleElement | null
-  if (!st) { st = d.createElement('style'); st.id = 'hemskarm-lapp' }
-  const text = ut.join('\n')
-  if (st.textContent !== text) st.textContent = text
-  if (d.head.lastElementChild !== st) d.head.appendChild(st)
   d.querySelectorAll<HTMLElement>('[style*="safe-area-inset-top"]').forEach(el => {
     const v = el.getAttribute('style') ?? ''
     const n = v.replace(ENV, `${inset}px`)
