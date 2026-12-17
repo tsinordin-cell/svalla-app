@@ -11,7 +11,8 @@ import Icon from '@/components/Icon'
 import AppTopBar from '@/components/AppTopBar'
 import type { PlannedRoute } from './ruttkort'
 import type { BoatProfile } from '@/lib/routeTime'
-import Fardsatt, { type Satt } from './Fardsatt'
+import Fardsatt from './Fardsatt'
+import { SattProvider, type Satt } from './sattKontext'
 import type { MalIVal } from './KollektivFranTill'
 import FardigaTurer from './FardigaTurer'
 import type { FardigTur } from './fardigaTurer'
@@ -44,6 +45,7 @@ export default function PlaneraVy({
   satt?: Satt
 }) {
   return (
+    <SattProvider start={satt} mal={kollektivaMal}>
     <div style={{
       minHeight: '100dvh', background: 'var(--bg)',
       // 2026-12-09 (Tom): den flytande Tipsa oss-knappen låg över "Se alla" på
@@ -96,7 +98,7 @@ export default function PlaneraVy({
           </h1>
           {/* Raden under rubriken, vädret, växeln Egen båt / Färja och buss och rutan
               med start och mål (2026-12-17, upplägg A). Se Fardsatt.tsx. */}
-          <Fardsatt vader={vader} mal={kollektivaMal} start={satt} />
+          <Fardsatt vader={vader} />
         </div>
         {/* Vågen i underkanten, samma form som i toppraden. */}
         <svg aria-hidden viewBox="0 0 390 28" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: '100%', height: 28, display: 'block' }}>
@@ -152,6 +154,7 @@ export default function PlaneraVy({
       </div>
       </div>
     </div>
+    </SattProvider>
   )
 }
 

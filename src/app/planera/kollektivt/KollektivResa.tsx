@@ -16,9 +16,11 @@ import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import { CHIP_LABEL, type IslandChip } from '@/lib/islandChips'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
 import type { TripLeg, TripSummary } from '@/lib/trafiklab'
-import { benSlag, dagEtikett, fmtMin, kommandeDagar, kortHamn, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
+import { benSlag, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
 
 const BLA = '#1e5c82'
+/** Brödtextens typsnitt, för klockslag i rubriker (rubrikerna är Playfair och har gemena siffror). */
+const SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
 
 type Mal = { slug: string; namn: string; avgangshamn: string; tagline: string; chips: IslandChip[]; stangd: string | null }
 type Plats = { lat: number; lng: number }
@@ -171,18 +173,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
 
           <SistaBaten resa={resa} hem={hem} namn={mal.namn} hamn={svar.originName ?? mal.avgangshamn} reseplanerare={reseplanerare} />
 
-          {(svar.bestallning || svar.tidsObs || svar.bestallningTabell || svar.note) && (
-            <section className="planera-yta" style={{ ...KORT, display: 'flex', gap: 12 }} aria-label="Bra att veta om turerna">
-              <span aria-hidden className="planera-ikon" style={{ width: 32, height: 32, borderRadius: 10, background: 'rgba(30,92,130,0.10)', color: BLA, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
-              </span>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
-                {[svar.bestallning, svar.tidsObs, svar.bestallningTabell, svar.note].filter(Boolean).map((t, i) => (
-                  <p key={i} className="planera-sekundar" style={{ ...BRODTEXT, margin: 0 }}>{t}</p>
-                ))}
-              </div>
-            </section>
-          )}
+          <BraAttVeta svar={svar} />
         </>
       )}
 
@@ -250,7 +241,7 @@ const SLAG: Record<BenSlag, { namn: string; farg: string; ikon: React.ReactNode 
 }
 
 function benRubrik(l: TripLeg): string {
-  if (l.isWalk) return `Gå till ${l.toName}`
+  if (l.isWalk) return `Gå till ${rensaHallplats(l.toName)}`
   const slag = SLAG[benSlag(l)].namn
   const linje = l.line && !/^\d{4,}$/.test(l.line) ? ` ${l.line}` : ''
   return `${slag}${linje}${l.operator ? ` · ${l.operator}` : ''}`
@@ -280,7 +271,7 @@ function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) 
             <div style={{ paddingBottom: 14, minWidth: 0 }}>
               <span style={{ display: 'block', fontSize: 14.5, fontWeight: 700, color: 'var(--txt)', textDecoration: l.cancelled ? 'line-through' : 'none' }}>{benRubrik(l)}</span>
               <span className="planera-sekundar" style={{ display: 'block', fontSize: 13, lineHeight: 1.45, color: 'var(--txt3)', fontVariantNumeric: 'tabular-nums' }}>
-                {l.isWalk ? `${l.fromTime}–${l.toTime}` : `${l.fromName} ${l.fromTime} · ${l.toName} ${l.toTime}`}
+                {l.isWalk ? `${l.fromTime}–${l.toTime}` : `${rensaHallplats(l.fromName)} ${l.fromTime} · ${rensaHallplats(l.toName)} ${l.toTime}`}
               </span>
               {l.cancelled && <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: '#b91c1c' }}>Inställd enligt Trafiklab</span>}
               {!l.cancelled && nyTid && <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: '#b45309' }}>Ny tid {nyTid}</span>}
@@ -293,7 +284,7 @@ function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) 
           <svg width="16" height="19" viewBox="0 0 24 28" fill="var(--acc)"><path d="M12 0a12 12 0 0 0-12 12c0 9 12 16 12 16s12-7 12-16A12 12 0 0 0 12 0Z" /><circle cx="12" cy="12" r="4.5" fill="#fff" /></svg>
         </span>
         <span style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--txt)' }}>
-          Framme vid {slutNamn} <span style={{ fontVariantNumeric: 'tabular-nums' }}>{resa.endTime}</span>
+          Framme vid {rensaHallplats(slutNamn)} <span style={{ fontVariantNumeric: 'tabular-nums' }}>{resa.endTime}</span>
         </span>
       </li>
     </ol>
@@ -320,10 +311,10 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
           {batHem && hem ? (
             <>
               <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>
-                Sista båten hem <span style={{ fontVariantNumeric: 'tabular-nums' }}>{batHem.fromTime}</span>
+                Sista båten hem <span style={{ fontFamily: SANS, fontVariantNumeric: 'tabular-nums' }}>{batHem.fromTime}</span>
               </h2>
               <p className="planera-sekundar" style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--txt3)', margin: '2px 0 0' }}>
-                Från {batHem.fromName}, framme vid {kortHamn(hamn)} {hem.endTime}
+                Från {rensaHallplats(batHem.fromName)}, framme vid {kortHamn(hamn)} {hem.endTime}
               </p>
               {paOn !== null && (
                 <p style={{ fontSize: 14, lineHeight: 1.45, fontWeight: 700, margin: '8px 0 0', color: forSent ? '#b91c1c' : 'var(--txt)' }}>
@@ -387,5 +378,36 @@ function PaOn({ mal }: { mal: Mal }) {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 6l6 6-6 6" /></svg>
       </Link>
     </section>
+  )
+}
+
+/**
+ * Det operatören säger om turerna (transit-stops.ts), hopfällt så att resan syns
+ * först. Rubriken säger det viktigaste: att turer måste beställas, eller att
+ * tiderna vid bryggan inte är fasta.
+ */
+function BraAttVeta({ svar }: { svar: ResaSvar }) {
+  // Tabellen nämns bara om texten om beställning inte redan gör det.
+  const tabell = svar.bestallningTabell && !(svar.bestallning ?? '').includes(svar.bestallningTabell)
+    ? `Om din tur kräver beställning står i ${svar.bestallningTabell}.` : null
+  const texter = [svar.bestallning, tabell, svar.tidsObs, svar.note].filter((t): t is string => !!t)
+  if (texter.length === 0) return null
+  const rubrik = svar.bestallning
+    ? 'Vissa turer måste beställas i förväg'
+    : svar.tidsObs ? 'Tiderna vid bryggan är inte fasta' : 'Bra att veta om båtarna hit'
+  return (
+    <details className="planera-yta kr-veta" style={{ ...KORT, padding: 0 }}>
+      <summary style={{ listStyle: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', minHeight: 44 }}>
+        <span aria-hidden className="planera-ikon" style={{ width: 32, height: 32, borderRadius: 10, background: svar.bestallning ? 'rgba(232,146,74,0.16)' : 'rgba(30,92,130,0.10)', color: svar.bestallning ? '#a2521a' : BLA, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+        </span>
+        <span style={{ flex: 1, fontSize: 14.5, fontWeight: 700, color: 'var(--txt)' }}>{rubrik}</span>
+        <svg className="kr-veta-pil" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
+      </summary>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '0 16px 16px 60px' }}>
+        {texter.map((t, i) => <p key={i} className="planera-sekundar" style={{ ...BRODTEXT, margin: 0, fontSize: 13.5 }}>{t}</p>)}
+      </div>
+      <style>{`.kr-veta summary::-webkit-details-marker{display:none}.kr-veta[open] .kr-veta-pil{transform:rotate(180deg)}.kr-veta-pil{transition:transform .15s}`}</style>
+    </details>
   )
 }

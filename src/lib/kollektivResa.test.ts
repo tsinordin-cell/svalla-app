@@ -58,3 +58,21 @@ describe('kollektivaMal', () => {
     expect(kollektivtMal('finns-inte')).toBeNull()
   })
 })
+
+describe('kortHamn', async () => {
+  const { kortHamn } = await import('./kollektivResa')
+  it('kortar bara kända kajer', () => {
+    expect(kortHamn('Stockholm Strömkajen')).toBe('Strömkajen')
+    expect(kortHamn('Göteborg Saltholmen')).toBe('Saltholmen')
+    expect(kortHamn('Stockholm Centralstation')).toBe('Stockholm Centralstation')
+  })
+})
+
+describe('rensaHallplats', async () => {
+  const { rensaHallplats } = await import('./kollektivResa')
+  it('tar bort kommunen men inget annat', () => {
+    expect(rensaHallplats('Grinda Södra bryggan (Värmdö kn)')).toBe('Grinda Södra bryggan')
+    expect(rensaHallplats('Stockholm Strömkajen')).toBe('Stockholm Strömkajen')
+    expect(rensaHallplats('Vaxholm (Vaxholmen)')).toBe('Vaxholm (Vaxholmen)')
+  })
+})

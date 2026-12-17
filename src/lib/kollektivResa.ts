@@ -92,7 +92,15 @@ export function dagEtikett(iso: string, idag: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
-/** "Stockholm Strömkajen" → "Strömkajen": orten står redan i regionen. */
+/**
+ * "Stockholm Strömkajen" → "Strömkajen" och "Göteborg Saltholmen" → "Saltholmen", där
+ * kajen är känd utan stadens namn. Övriga namn, som "Stockholm Centralstation", lämnas hela.
+ */
 export function kortHamn(namn: string): string {
-  return namn.replace(/^(Stockholm|Göteborg) /, '')
+  return namn.replace(/^Stockholm (Strömkajen)$/, '$1').replace(/^Göteborg (Saltholmen)$/, '$1')
+}
+
+/** "Grinda Södra bryggan (Värmdö kn)" → "Grinda Södra bryggan": kommunen i Trafiklabs namn hjälper ingen på bryggan. */
+export function rensaHallplats(namn: string): string {
+  return namn.replace(/\s*\([^()]*\bkn\)\s*$/, '').trim()
 }

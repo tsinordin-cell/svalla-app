@@ -10,25 +10,22 @@
  * så att en länk kan öppna Planera direkt i det läget och tillbakaknappen på
  * resesidan kommer tillbaka hit.
  */
-import { useState, type ReactNode } from 'react'
+export type { Satt }
+import type { ReactNode } from 'react'
 import FranTill from './FranTill'
-import KollektivFranTill, { type MalIVal } from './KollektivFranTill'
-
-export type Satt = 'bat' | 'farja'
+import KollektivFranTill from './KollektivFranTill'
+import { useSatt, type Satt } from './sattKontext'
 
 const TEXT: Record<Satt, string> = {
   bat: 'Välj start och mål, så hittar Svalla krogar, bad och bryggor längs vägen.',
   farja: 'Välj ö och dag, så visar Svalla båten dit, sista båten hem och hur länge du hinner stanna.',
 }
 
-export default function Fardsatt({ vader, mal, start = 'bat' }: {
-  vader: ReactNode
-  mal: MalIVal[]
-  start?: Satt
-}) {
-  // Utan mål (listan tom) finns inget att välja: växeln visas inte och sidan ser ut som förut.
+export default function Fardsatt({ vader }: { vader: ReactNode }) {
+  // Läget delas med de färdiga turerna (sattKontext). Utan mål (listan tom) finns inget
+  // att välja: växeln visas inte och sidan ser ut som förut.
+  const { satt, setSatt, mal } = useSatt()
   const medVaxel = mal.length > 0
-  const [satt, setSatt] = useState<Satt>(medVaxel ? start : 'bat')
 
   function valj(s: Satt) {
     setSatt(s)
