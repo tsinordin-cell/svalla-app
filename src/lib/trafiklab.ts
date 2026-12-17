@@ -502,3 +502,103 @@ export function valjSistaBaten(resor: TripSummary[], date: string, on: 'start' |
     || (on === 'start' ? b.endTime.localeCompare(a.endTime) : a.startTime.localeCompare(b.startTime)))
   return giltiga[giltiga.length - 1] ?? null
 }
+
+// ─── Båtar som lägger till vid en brygga (2026-12-17) ─────────────────────────
+
+/**
+ * En båt som lägger till vid bryggan en viss dag, ur ResRobots ankomsttavla.
+ * Färja och buss (Toms fråga 2026-12-17, Gräskö): när reseplaneraren inte hittar
+ * någon hel resa från avgångshamnen kan båten ändå gå. Exempel MÄTT 2026-12-17:
+ * Stockholm C till Gräskö gav inga resor fredag 18 december, men en sökning från
+ * Furusund brygga gav linje 28 06:30, 07:45, 10:03 och 15:35, samma tider som
+ * Waxholmsbolagets tabell 28 (https://kund.printhuset-sthlm.se/wa/w28.pdf, "GÄLLER
+ * 13 DECEMBER 2026 – 11 APRIL 2027", läst 2026-12-17).
+ */
+export interface BatHit {
+  /** Linjen, t.ex. "28". */
+  line: string | null
+  operator: string | null
+  /** Bryggan där båtens tur börjar, om ResRobot anger den. */
+  fromName: string | null
+  /** Båtens avgång från den bryggan, HH:MM. */
+  fromTime: string | null
+  /** När båten lägger till vid ön, HH:MM. */
+  toTime: string
+}
+
+interface ResRobotStop {
+  name?: string
+  depTime?: string
+  arrTime?: string
+  extId?: string
+}
+
+interface ResRobotArrival {
+  time?: string
+  date?: string
+  origin?: string
+  stopExtId?: string
+  Product?: ResRobotProduct[] | ResRobotProduct
+  ProductAtStop?: ResRobotProduct
+  Stops?: { Stop?: ResRobotStop[] }
+}
+
+/**
+ * Ankomsttavlan vid ön för en dag, bara färjor (products 256), med turens hållplatser
+ * (passlist) så att bryggan där båten börjar kan visas. Parametrarna id, date, time,
+ * duration, products, passlist, format och accessId enligt Trafiklab:
+ * KÄLLA: https://www.trafiklab.se/api/trafiklab-apis/resrobot-v21/timetables/ — "Stop id",
+ * "duration", "products", "passlist" (läst 2026-12-17).
+ * Tomt resultat vid fel: rutan ska aldrig hitta på en båt.
+ */
+export async function fetchBatarTill(stopId: string, date: string, fromTime = '00:00'): Promise<BatHit[]> {
+  if (!KEY) return []
+  const startMin = Number(fromTime.slice(0, 2)) * 60 + Number(fromTime.slice(3, 5))
+  const duration = Math.max(1, 24 * 60 - 1 - (Number.isFinite(startMin) ? startMin : 0))
+  const cacheKey = `arr:${stopId}:${date}:${fromTime}`
+  const cached = cacheGet<BatHit[]>(cacheKey)
+  if (cached) return cached
+  const url = new URL(`${RESROBOT_BASE}/arrivalBoard`)
+  url.searchParams.set('id', stopId)
+  url.searchParams.set('date', date)
+  url.searchParams.set('time', fromTime)
+  url.searchParams.set('duration', String(duration))
+  url.searchParams.set('products', String(RESROBOT_PRODUKT_FARJA))
+  url.searchParams.set('passlist', '1')
+  url.searchParams.set('format', 'json')
+  url.searchParams.set('accessId', KEY)
+  try {
+    const res = await fetch(url.toString(), { signal: AbortSignal.timeout(8000), next: { revalidate: 60 } })
+    if (!res.ok) return []
+    const data = (await res.json()) as { Arrival?: ResRobotArrival[] }
+    const hits = tolkaAnkomster(data.Arrival ?? [], stopId, date)
+    cacheSet(cacheKey, hits)
+    return hits
+  } catch {
+    return []
+  }
+}
+
+/** Exporteras för tester. Sorterar på tid och tar bort dubbletter (samma linje och tid). */
+export function tolkaAnkomster(ankomster: ResRobotArrival[], stopId: string, date: string): BatHit[] {
+  const sett = new Set<string>()
+  const ut: BatHit[] = []
+  for (const a of ankomster) {
+    if (a.date && a.date.slice(0, 10) !== date) continue
+    const toTime = (a.time ?? '').slice(0, 5)
+    if (!/^\d{2}:\d{2}$/.test(toTime)) continue
+    const p = Array.isArray(a.Product) ? a.Product[0] : (a.Product ?? a.ProductAtStop)
+    const line = p?.line ? String(p.line) : null
+    const operator = p?.operator ?? null
+    // Första hållplatsen före ön där båten avgår. Ön själv räknas inte.
+    const stopp = (a.Stops?.Stop ?? []).filter(s => s.extId !== stopId)
+    const forsta = stopp.find(s => s.depTime)
+    const fromName = forsta?.name ?? a.origin ?? null
+    const fromTime = forsta?.depTime ? forsta.depTime.slice(0, 5) : null
+    const nyckel = `${line ?? ''}|${toTime}`
+    if (sett.has(nyckel)) continue
+    sett.add(nyckel)
+    ut.push({ line, operator, fromName, fromTime, toTime })
+  }
+  return ut.sort((x, y) => x.toTime.localeCompare(y.toTime))
+}

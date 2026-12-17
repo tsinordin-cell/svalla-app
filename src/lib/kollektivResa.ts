@@ -2,7 +2,7 @@
  * Hjälpare för Färja och buss i Planera (2026-12-17, upplägg A). Rena
  * funktioner utan serverberoenden, så att både API:t och sidan kan använda dem.
  */
-import type { TripLeg, TripSummary } from './trafiklab'
+import type { BatHit, TripLeg, TripSummary } from './trafiklab'
 
 export type ResaSvar = {
   error?: 'missing_dest' | 'invalid_date' | 'invalid_position' | 'no_transit' | 'unknown_destination' | 'stangd'
@@ -21,6 +21,27 @@ export type ResaSvar = {
   trips?: TripSummary[]
   hem?: TripSummary | null
   fel?: 'ingen_nyckel' | 'api_fel' | 'kvot' | 'timeout' | null
+  /** Båtar som lägger till vid ön den dagen, när ingen hel resa hittades (2026-12-17). */
+  batarHit?: BatHit[]
+  /** Första hela resan de närmaste dagarna, när den valda dagen saknar resor. */
+  nastaResa?: { date: string; startTime: string; endTime: string } | null
+  /** Hur många dagar efter den valda som söktes. */
+  nastaSokt?: number
+}
+
+/**
+ * Dagarna att söka nästa resa på (2026-12-17): dagarna efter den valda, till och med
+ * en vecka från i dag, samma dagar som sidans dagknappar visar. Tom lista om den
+ * valda dagen redan är den sista.
+ */
+export function nastaSokdagar(dag: string, idag: string, sistaOffset = 7): string[] {
+  const dagMs = Date.parse(`${dag}T12:00:00Z`), idagMs = Date.parse(`${idag}T12:00:00Z`)
+  if (Number.isNaN(dagMs) || Number.isNaN(idagMs)) return []
+  const ut: string[] = []
+  for (let ms = dagMs + 86_400_000; ms <= idagMs + sistaOffset * 86_400_000; ms += 86_400_000) {
+    ut.push(new Date(ms).toISOString().slice(0, 10))
+  }
+  return ut
 }
 
 /** Sverige med marginal. Allt annat avvisas, så att en felaktig position inte ger en konstig resa. */

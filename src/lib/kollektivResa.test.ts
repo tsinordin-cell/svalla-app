@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { benSlag, dagEtikett, giltigPosition, kommandeDagar, tidPaOn } from './kollektivResa'
+import { benSlag, dagEtikett, giltigPosition, kommandeDagar, nastaSokdagar, tidPaOn } from './kollektivResa'
+import { tolkaAnkomster } from './trafiklab'
 import { kollektivaMal, kollektivtMal } from './kollektivaMal'
 import { ISLAND_TRANSIT, ISLAND_NO_TRANSIT } from './transit-stops'
 
@@ -75,5 +76,31 @@ describe('rensaHallplats', async () => {
     expect(rensaHallplats('Grinda Södra bryggan (Värmdö kn)')).toBe('Grinda Södra bryggan')
     expect(rensaHallplats('Stockholm Strömkajen')).toBe('Stockholm Strömkajen')
     expect(rensaHallplats('Vaxholm (Vaxholmen)')).toBe('Vaxholm (Vaxholmen)')
+  })
+})
+
+describe('nastaSokdagar (2026-12-17)', () => {
+  it('dagarna efter den valda, till och med en vecka från i dag', () => {
+    expect(nastaSokdagar('2026-12-18', '2026-12-17')).toEqual(['2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'])
+    expect(nastaSokdagar('2026-12-17', '2026-12-17')).toHaveLength(7)
+  })
+  it('tom när den valda dagen är den sista eller datumet är fel', () => {
+    expect(nastaSokdagar('2026-12-24', '2026-12-17')).toEqual([])
+    expect(nastaSokdagar('x', '2026-12-17')).toEqual([])
+  })
+})
+
+describe('tolkaAnkomster (2026-12-17)', () => {
+  it('bryggan där båten börjar, sorterat och utan dubbletter', () => {
+    const ut = tolkaAnkomster([
+      { time: '16:10:00', date: '2026-12-18', Product: [{ line: '28', operator: 'Waxholmsbolaget' }], Stops: { Stop: [{ name: 'Furusund brygga (Norrtälje kn)', depTime: '15:35:00', extId: '1' }, { name: 'Gräskö brygga', arrTime: '16:10:00', extId: '740034555' }] } },
+      { time: '10:38:00', date: '2026-12-18', Product: [{ line: '28' }], origin: 'Furusund brygga' },
+      { time: '10:38:00', date: '2026-12-18', Product: [{ line: '28' }], origin: 'Furusund brygga' },
+      { time: '07:00:00', date: '2026-12-19', Product: [{ line: '28' }] },
+    ], '740034555', '2026-12-18')
+    expect(ut).toEqual([
+      { line: '28', operator: null, fromName: 'Furusund brygga', fromTime: null, toTime: '10:38' },
+      { line: '28', operator: 'Waxholmsbolaget', fromName: 'Furusund brygga (Norrtälje kn)', fromTime: '15:35', toTime: '16:10' },
+    ])
   })
 })

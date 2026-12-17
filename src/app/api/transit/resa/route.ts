@@ -14,14 +14,22 @@
  * `date` som i /api/transit/departures: i dag t.o.m. 14 dagar fram. Utan date,
  * eller med dagens datum, räknas resorna från nu.
  *
+ * När dagen saknar resor (Toms fråga 2026-12-17, Gräskö: "Här bör en annan rutt
+ * föreslås eller en annan dag"):
+ *  - batarHit: båtarna som ändå lägger till vid ön den dagen (ankomsttavlan), med
+ *    bryggan där de börjar. Reseplaneraren kan sakna anslutningen dit fast båten går.
+ *  - nastaResa: första resan de närmaste dagarna (högst en vecka från i dag), så
+ *    att man slipper prova dag för dag.
+ *
  * Svar: { slug, destName, originName, fran: 'hamn' | 'position', date, note,
- *         bestallning, tidsObs, trips, hem, fel } eller { error }.
+ *         bestallning, tidsObs, trips, hem, fel, batarHit, nastaResa, nastaSokt }
+ *       eller { error }.
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { getIslandTransit, getIslandNoTransitReason, getReseplanerare } from '@/lib/transit-stops'
-import { avrundaPosition, fetchLastTripOfDay, fetchTripsResult } from '@/lib/trafiklab'
+import { avrundaPosition, fetchBatarTill, fetchLastTripOfDay, fetchTripsResult, nuIStockholm, type BatHit } from '@/lib/trafiklab'
 import { parseTransitDate } from '@/lib/transitDate'
-import { giltigPosition } from '@/lib/kollektivResa'
+import { giltigPosition, nastaSokdagar } from '@/lib/kollektivResa'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -53,6 +61,34 @@ export async function GET(req: NextRequest) {
     fetchLastTripOfDay(cfg.destStopId, cfg.originStopId, datum ?? undefined, 'start'),
   ])
 
+  // Dagen utan resor: båtarna som ändå går dit, och nästa dag med en hel resa.
+  const nu = nuIStockholm()
+  const dag = datum ?? nu.date
+  const dagensResor = resor.trips.filter(t => !t.startDate || t.startDate === dag)
+  let batarHit: BatHit[] = []
+  let nastaResa: { date: string; startTime: string; endTime: string } | null = null
+  let nastaSokt = 0
+  if (!resor.fel && dagensResor.length === 0) {
+    const sokdagar = nastaSokdagar(dag, nu.date)
+    nastaSokt = sokdagar.length
+    // Nästa dag först (vanligast: kvällen är slut, i morgon går båten), resten bara
+    // om den också är tom. Sparar anrop mot Trafiklabs kvot.
+    const sok = (d: string) => fetchTripsResult(position ?? cfg.originStopId, cfg.destStopId, 1, { date: d, time: '06:00' })
+      .then(r => r.trips.find(t => t.startDate === d) ?? null)
+    const [batar, forsta] = await Promise.all([
+      fetchBatarTill(cfg.destStopId, dag, datum ? '00:00' : nu.time),
+      sokdagar[0] ? sok(sokdagar[0]) : Promise.resolve(null),
+    ])
+    batarHit = batar
+    if (forsta) {
+      nastaResa = { date: sokdagar[0]!, startTime: forsta.startTime, endTime: forsta.endTime }
+    } else if (sokdagar.length > 1) {
+      const resten = await Promise.all(sokdagar.slice(1).map(sok))
+      const i = resten.findIndex(t => t !== null)
+      if (i >= 0) nastaResa = { date: sokdagar[i + 1]!, startTime: resten[i]!.startTime, endTime: resten[i]!.endTime }
+    }
+  }
+
   return NextResponse.json(
     {
       slug,
@@ -68,6 +104,9 @@ export async function GET(req: NextRequest) {
       trips: resor.trips,
       hem,
       fel: resor.fel,
+      batarHit,
+      nastaResa,
+      nastaSokt,
       checkedAt: new Date().toISOString(),
     },
     // Med position är svaret personligt: ingen delad cache.

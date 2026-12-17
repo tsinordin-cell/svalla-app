@@ -141,13 +141,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
       ) : svar.fel ? (
         <Fel text="Trafiklab svarar inte just nu." igen={() => setForsok(f => f + 1)} reseplanerare={reseplanerare} />
       ) : resor.length === 0 ? (
-        <div className="planera-yta" style={KORT}>
-          <Rubrik>{aktivDag === idag ? 'Inga fler båtar i dag' : 'Inga båtar den dagen'}</Rubrik>
-          <p style={BRODTEXT}>Trafiklab har inga resor till {mal.namn} {aktivDag === idag ? 'resten av dagen' : 'den dagen'}.</p>
-          {aktivDag === idag && dagar[1] && (
-            <button type="button" onClick={() => byttDag(dagar[1]!)} style={{ ...KNAPP, marginTop: 12 }}>Visa i morgon</button>
-          )}
-        </div>
+        <IngenResa svar={svar} namn={mal.namn} idag={aktivDag === idag} etikett={d => (idag ? dagEtikett(d, idag) : d)} visa={byttDag} reseplanerare={reseplanerare} />
       ) : (
         <>
           <section className="planera-yta" style={KORT} aria-labelledby="kr-dit">
@@ -230,6 +224,67 @@ function Fel({ text, igen, reseplanerare }: { text: string; igen: () => void; re
         Försök igen om en stund{reseplanerare ? <>, eller se tiderna i <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sea)', fontWeight: 700 }}>{reseplanerare.namn}</a></> : null}.
       </p>
       <button type="button" onClick={igen} style={{ ...KNAPP, marginTop: 12 }}>Försök igen</button>
+    </div>
+  )
+}
+
+/**
+ * Rutan när dagen saknar resor (Toms fråga 2026-12-17: "Här bör en annan rutt föreslås
+ * eller en annan dag när båten föreslås. Så man slipper testa varje dag").
+ *  - Båtarna som ändå lägger till vid ön, med bryggan de går från. Reseplaneraren
+ *    kan sakna anslutningen till bryggan fast båten går (Gräskö från Stockholm C).
+ *  - Nästa dag med en hel resa, som en knapp som visar den dagen.
+ *  - Annars att inget hittades de närmaste dagarna, och var man kan kolla.
+ */
+function IngenResa({ svar, namn, idag, etikett, visa, reseplanerare }: {
+  svar: ResaSvar; namn: string; idag: boolean; etikett: (d: string) => string; visa: (d: string) => void
+  reseplanerare?: { namn: string; url: string }
+}) {
+  const batar = svar.batarHit ?? []
+  const nasta = svar.nastaResa ?? null
+  const fran = svar.fran === 'position' ? 'där du är' : kortHamn(svar.originName ?? '')
+  const nar = idag ? 'resten av dagen' : 'den dagen'
+  const lank = reseplanerare
+    ? <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sea)', fontWeight: 700 }}>{reseplanerare.namn}</a>
+    : null
+  return (
+    <div className="planera-yta" style={KORT}>
+      {batar.length > 0 ? (
+        <>
+          <Rubrik>Båten går, men ingen hel resa hittades</Rubrik>
+          <p style={BRODTEXT}>Trafiklab hittar ingen anslutning från {fran} till båten {nar}. Så här lägger båten till vid {namn}:</p>
+          <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {batar.map((b, i) => (
+              <li key={`${b.toTime}-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <span aria-hidden style={{ width: 30, height: 30, borderRadius: 9, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: BLA, color: '#fff' }}>
+                  <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">{SLAG.bat.ikon}</svg>
+                </span>
+                <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.4, color: 'var(--txt)' }}>
+                  <span style={{ display: 'block', fontWeight: 700 }}>{b.line ? `Båt ${b.line}` : 'Båt'}{b.fromName ? ` från ${rensaHallplats(b.fromName)}` : ''}{b.fromTime ? ` ${b.fromTime}` : ''}</span>
+                  <span className="planera-sekundar" style={{ display: 'block', fontSize: 12.5, color: 'var(--txt3)' }}>Vid {namn} {b.toTime}{b.operator ? ` · ${b.operator}` : ''}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          {svar.bestallningTabell && (
+            <p className="planera-sekundar" style={{ ...BRODTEXT, fontSize: 13, color: 'var(--txt3)', marginTop: 12 }}>Vissa turer måste beställas i förväg. Se {svar.bestallningTabell}.</p>
+          )}
+        </>
+      ) : (
+        <>
+          <Rubrik>{nasta || !svar.nastaSokt ? (idag ? 'Inga fler båtar i dag' : 'Inga båtar den dagen') : 'Inga resor de närmaste dagarna'}</Rubrik>
+          <p style={BRODTEXT}>Trafiklab har inga resor till {namn} {nar}{!nasta && svar.nastaSokt ? ` eller de ${svar.nastaSokt} dagarna efter` : ''}.</p>
+        </>
+      )}
+      {nasta ? (
+        <button type="button" onClick={() => visa(nasta.date)} style={{ ...KNAPP, marginTop: 14 }}>
+          Nästa resa {etikett(nasta.date).toLowerCase()} kl. {nasta.startTime}
+        </button>
+      ) : lank ? (
+        <p style={{ ...BRODTEXT, marginTop: batar.length > 0 ? 8 : 6 }}>
+          {batar.length > 0 && svar.nastaSokt ? `Ingen hel resa härifrån de ${svar.nastaSokt} dagarna efter heller. ` : ''}Se hela resan i {lank}.
+        </p>
+      ) : null}
     </div>
   )
 }
