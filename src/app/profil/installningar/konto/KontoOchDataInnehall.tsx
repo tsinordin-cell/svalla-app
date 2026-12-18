@@ -20,7 +20,7 @@ export default function KontoOchDataInnehall() {
               <RadInnehall ikon="soptunna" titel="Radera mitt konto" ton="fara" />
             </Link>
           </div>
-          <p className="inst-not">Nästa steg visar vad som raderas, och du skriver RADERA för att bekräfta.</p>
+          <p className="inst-not">Nästa steg visar vad som tas bort och vad som kan ligga kvar. Du skriver RADERA för att bekräfta.</p>
         </div>
       </div>
     </div>

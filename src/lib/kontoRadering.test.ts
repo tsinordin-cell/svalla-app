@@ -11,7 +11,11 @@ import * as Sentry from '@sentry/nextjs'
 import { logger } from '@/lib/logger'
 import {
   epostAdresser,
+  mejlloggAldreAn,
+  raderaPostHogPerson,
+  raderingsbekraftelse,
   rapporteraRaderingsfel,
+  rensaGammalMejllogg,
   stadaPersonuppgifter,
   type RaderingsDb,
 } from './kontoRadering'
@@ -23,6 +27,9 @@ interface Rad {
   kolumn: string
   varde: string
 }
+interface Andring extends Rad {
+  rad: Record<string, unknown>
+}
 interface Bort {
   hink: string
   sokvagar: string[]
@@ -33,21 +40,48 @@ function db(opts: {
   felTabell?: string
   felHinkLista?: string
   felHinkBort?: string
+  bidrag?: { id: string; epost: string }[]
+  saknas?: string
 } = {}) {
   const raderingar: Rad[] = []
+  const andringar: Andring[] = []
   const borttag: Bort[] = []
   const listor: { hink: string; mapp: string; offset: number }[] = []
   const filer = opts.filer ?? []
   const klient: RaderingsDb = {
     from(tabell: string) {
+      const fel = (kolumn: string) =>
+        opts.felTabell === tabell && kolumn === 'user_id'
+          ? { message: `${tabell} nere` }
+          : opts.saknas === tabell
+            ? { message: `Could not find the table 'public.${tabell}' in the schema cache` }
+            : null
       return {
         delete: () => ({
           eq: async (kolumn: string, varde: string) => {
-            if (opts.felTabell === tabell && kolumn === 'user_id') {
-              return { error: { message: `${tabell} nere` } }
-            }
+            const error = fel(kolumn)
+            if (error && opts.felTabell === tabell) return { error }
+            if (error && opts.saknas === tabell) return { error }
             raderingar.push({ tabell, kolumn, varde })
             return { error: null }
+          },
+        }),
+        update: (rad: Record<string, unknown>) => ({
+          eq: async (kolumn: string, varde: string) => {
+            const error = fel(kolumn)
+            if (error) return { error }
+            andringar.push({ tabell, kolumn, varde, rad })
+            return { error: null }
+          },
+        }),
+        select: () => ({
+          eq: async (kolumn: string, varde: string) => {
+            const error = fel(kolumn)
+            if (error && opts.saknas === tabell) return { data: null, error }
+            const data = (opts.bidrag ?? [])
+              .filter(b => tabell === 'agar_bidrag' && kolumn === 'epost' && b.epost === varde)
+              .map(b => ({ id: b.id }))
+            return { data, error: null }
           },
         }),
       }
@@ -77,12 +111,14 @@ function db(opts: {
       },
     },
   }
-  return { klient, raderingar, borttag, listor }
+  return { klient, raderingar, andringar, borttag, listor }
 }
 
 beforeEach(() => {
   vi.mocked(Sentry.captureException).mockClear()
   vi.mocked(logger.error).mockClear()
+  vi.stubEnv('POSTHOG_PERSONAL_API_KEY', '')
+  vi.stubEnv('POSTHOG_PROJECT_ID', '')
 })
 
 describe('epostAdresser', () => {
@@ -113,7 +149,27 @@ describe('stadaPersonuppgifter', () => {
       { tabell: 'email_subscribers', kolumn: 'user_id', varde: ID },
       { tabell: 'email_subscribers', kolumn: 'email', varde: 'Ada@Svalla.se' },
       { tabell: 'email_subscribers', kolumn: 'email', varde: 'ada@svalla.se' },
+      { tabell: 'partner_inquiries', kolumn: 'email', varde: 'Ada@Svalla.se' },
+      { tabell: 'partner_inquiries', kolumn: 'email', varde: 'ada@svalla.se' },
+      { tabell: 'business_leads', kolumn: 'contact_email', varde: 'Ada@Svalla.se' },
+      { tabell: 'business_leads', kolumn: 'contact_email', varde: 'ada@svalla.se' },
+      { tabell: 'reports', kolumn: 'reporter_id', varde: ID },
+      { tabell: 'trip_tags', kolumn: 'tagged_user_id', varde: ID },
+      { tabell: 'push_log', kolumn: 'target_user_id', varde: ID },
     ])
+    const statistik = k.andringar.find(a => a.tabell === 'analytics_events')
+    expect(statistik?.rad).toEqual({
+      user_id: null, session_id: null, user_agent: null, referer: null, props: {},
+    })
+    expect(k.andringar).toContainEqual({
+      tabell: 'place_photos', kolumn: 'uploaded_by', varde: ID, rad: { uploaded_by: null, credit: null },
+    })
+    expect(k.andringar).toContainEqual({
+      tabell: 'site_feedback', kolumn: 'user_id', varde: ID, rad: { user_id: null },
+    })
+    expect(k.andringar).toContainEqual({
+      tabell: 'route_feedback', kolumn: 'user_id', varde: ID, rad: { user_id: null },
+    })
     expect(k.borttag).toEqual([
       { hink: 'forum-images', sokvagar: [`${ID}/a.jpg`, `${ID}/b.jpg`] },
     ])
@@ -122,7 +178,10 @@ describe('stadaPersonuppgifter', () => {
   it('hoppar över adressraderingen när kontot saknar e-post', async () => {
     const k = db()
     await stadaPersonuppgifter(k.klient, ID, undefined, () => {})
-    expect(k.raderingar.map(r => r.kolumn)).toEqual(['user_id', 'user_id'])
+    expect(k.raderingar.some(r => r.kolumn === 'email' || r.kolumn === 'contact_email')).toBe(false)
+    expect(k.raderingar).toContainEqual({ tabell: 'email_log', kolumn: 'user_id', varde: ID })
+    expect(k.raderingar).toContainEqual({ tabell: 'reports', kolumn: 'reporter_id', varde: ID })
+    expect(k.raderingar).toContainEqual({ tabell: 'push_log', kolumn: 'target_user_id', varde: ID })
   })
 
   it('listar fler än en sida och tar bort alla filer', async () => {
@@ -178,6 +237,99 @@ describe('stadaPersonuppgifter', () => {
     await stadaPersonuppgifter(k.klient, ID, 'a@b.se', steg => fel.push(steg))
     expect(fel).toEqual(['forum-images'])
     expect(k.raderingar.some(r => r.tabell === 'email_subscribers')).toBe(true)
+  })
+})
+
+describe('det som inte har user_id', () => {
+  it('tar bort ägarbidragets bilder och rad när adressen träffar', async () => {
+    const bidrag = '77777777-7777-4777-8777-777777777777'
+    const k = db({
+      bidrag: [{ id: bidrag, epost: 'ada@svalla.se' }],
+      filer: [{ hink: 'agar-bidrag', sokvag: `${bidrag}/0.jpg` }],
+    })
+    const fel: string[] = []
+    await stadaPersonuppgifter(k.klient, ID, 'Ada@Svalla.se', steg => fel.push(steg))
+    expect(fel).toEqual([])
+    expect(k.borttag).toContainEqual({ hink: 'agar-bidrag', sokvagar: [`${bidrag}/0.jpg`] })
+    expect(k.raderingar).toContainEqual({ tabell: 'agar_bidrag', kolumn: 'id', varde: bidrag })
+  })
+
+  it('en tabell som inte finns är inget fel', async () => {
+    const k = db({ saknas: 'business_leads' })
+    const fel: string[] = []
+    await stadaPersonuppgifter(k.klient, ID, 'a@b.se', steg => fel.push(steg))
+    expect(fel).not.toContain('business_leads')
+    expect(k.raderingar.some(r => r.tabell === 'business_leads')).toBe(false)
+    expect(k.raderingar.some(r => r.tabell === 'email_log')).toBe(true)
+  })
+})
+
+describe('PostHog', () => {
+  it('hoppar över när nyckel eller projekt saknas, och skickar aldrig e-post', async () => {
+    vi.stubEnv('POSTHOG_PERSONAL_API_KEY', '')
+    vi.stubEnv('POSTHOG_PROJECT_ID', '')
+    const hamta = vi.fn(async (_url: string, _init?: RequestInit) => new Response('{}', { status: 200 }))
+    await expect(raderaPostHogPerson(ID, process.env, hamta)).resolves.toBe('hoppad')
+    const k = db()
+    const fel: string[] = []
+    await stadaPersonuppgifter(k.klient, ID, 'a@b.se', steg => fel.push(steg))
+    expect(fel).not.toContain('posthog')
+    expect(hamta).not.toHaveBeenCalled()
+  })
+
+  it('anropar PostHog med konto-id när nyckeln finns', async () => {
+    const hamta = vi.fn(async (_url: string, _init?: RequestInit) => new Response('{}', { status: 200 }))
+    const utfall = await raderaPostHogPerson(ID, {
+      POSTHOG_PERSONAL_API_KEY: 'phx_test',
+      POSTHOG_PROJECT_ID: '42',
+    }, hamta)
+    expect(utfall).toBe('skickad')
+    expect(hamta).toHaveBeenCalledTimes(1)
+    const anrop = hamta.mock.calls[0]
+    if (!anrop) throw new Error('saknar posthog-anrop')
+    const [url, init] = anrop
+    if (!init?.headers) throw new Error('saknar posthog-anrop')
+    expect(url).toBe('https://us.posthog.com/api/projects/42/persons/bulk_delete/')
+    expect((init.headers as Record<string, string>).Authorization).toBe('Bearer phx_test')
+    expect(JSON.parse(String(init.body))).toEqual({ distinct_ids: [ID] })
+    expect(String(init.body)).not.toContain('@')
+  })
+
+  it('kastar utan att ta med nyckeln när PostHog svarar fel', async () => {
+    const hamta = vi.fn(async () => new Response('hemligt', { status: 401 }))
+    await expect(raderaPostHogPerson(ID, {
+      POSTHOG_PERSONAL_API_KEY: 'phx_test',
+      POSTHOG_PROJECT_ID: '42',
+    }, hamta)).rejects.toThrow('posthog svarade 401')
+  })
+})
+
+describe('mejllogg och bekräftelse', () => {
+  it('räknar ett år bakåt och raderar bara äldre rader', async () => {
+    const nu = new Date('2026-12-18T12:00:00.000Z')
+    expect(mejlloggAldreAn(nu)).toBe('2025-12-18T12:00:00.000Z')
+    const lt: string[] = []
+    await rensaGammalMejllogg({
+      from: () => ({
+        delete: () => ({
+          lt: async (_kolumn: string, varde: string) => {
+            lt.push(varde)
+            return { error: null }
+          },
+        }),
+      }),
+    }, nu)
+    expect(lt).toEqual(['2025-12-18T12:00:00.000Z'])
+  })
+
+  it('bekräftelsen har inget tankstreck och lovar inte att allt är borta', () => {
+    const brev = raderingsbekraftelse()
+    expect(brev.text).not.toMatch(/[\u2012\u2013\u2014\u2015]/)
+    expect(brev.text).toContain('[Borttaget av användare]')
+    expect(brev.text).toContain('Foton du lagt på en plats')
+    expect(brev.text).toContain('Stripe')
+    expect(brev.text).not.toMatch(/personliga data har tagits bort/i)
+    expect(brev.text.trim().endsWith('Svalla')).toBe(true)
   })
 })
 
