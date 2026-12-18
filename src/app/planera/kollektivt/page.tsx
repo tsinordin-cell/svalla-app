@@ -4,7 +4,7 @@ import { kollektivaMal, kollektivtMal } from '@/lib/kollektivaMal'
 import KollektivFranTill from '../KollektivFranTill'
 import { parseTransitDate } from '@/lib/transitDate'
 import KollektivResa from './KollektivResa'
-import { kortHamn } from '@/lib/kollektivResa'
+import { startEtikett } from '@/lib/kollektivResa'
 
 /**
  * Resesidan för Färja och buss i Planera (2026-12-17, Tom: "Ja, du kan börja
@@ -50,7 +50,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           </h1>
           <p style={{ fontSize: 14, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: 0 }}>
             {mal
-              ? (franPosition ? 'Från där du är.' : `Från ${kortHamn(mal.avgangshamn)}.`)
+              ? (franPosition ? 'Från där du är.' : `Från ${startEtikett(mal.avgangshamn)}.`)
               : 'Välj ö och dag, så visar Svalla båten dit och sista båten hem.'}
           </p>
         </div>

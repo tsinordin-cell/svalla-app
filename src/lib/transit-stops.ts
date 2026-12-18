@@ -736,7 +736,12 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     bestallningTabell: 'Waxholmsbolagets tabell 22',
   },
   orno: {
-    destStopId: '740034475', destStopName: 'Ornö Kyrka brygga',
+    // Färja och buss-granskningen 2026-12-17 (MÄTT): Ornö kyrka brygga 740034475 hade inga båtar alls
+    // tisdag 22 december och inga resor veckan efter, eftersom vintertabellen 19 inte angör den (se
+    // f300a-0288 nedan). Bytt till Ornöboda brygga, som både h19 och w19 angör (KÄLLA-raderna nedan:
+    // "Ornöboda (Ornö)"), så att rutan har båtar året om. /api/transit/stop-lookup?q=Ornö gav
+    // "Ornöboda brygga (Haninge kn)" 740034471.
+    destStopId: '740034471', destStopName: 'Ornöboda brygga',
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h19.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "19A STOCKHOLM – DALARÖ – ORNÖ (ÖSTRA SIDAN) – UTÖ" (läst 2026-10-29)
     // P0 2026-10-29: avgångsrutan räknade från Nynäshamns färjeterminal. Ingen av Waxholmsbolagets tabeller för perioden har båt därifrån till Ornö.
     originStopId: CENTRALEN_ID, originStopName: 'Stockholm Centralstation',
@@ -1030,7 +1035,11 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
   },
   tynningo: {
     // 128 min, 2 byten, uppmätt 2026-08-05
-    destStopId: '740034529', destStopName: 'Orrlunda (Tynningö) brygga',
+    // Färja och buss-granskningen 2026-12-17 (MÄTT): ResRobot svarar SVC_LOC (okänd hållplats) för
+    // Orrlunda 740034529, så rutan visade "Trafiklab svarar inte". Bytt till Norra Tynningö brygga,
+    // den enda bryggan på ön som vintertabellen 4 angör (se KÄLLA w4 nedan) och som ResRobot känner:
+    // /api/transit/stop-lookup?q=Tynningö gav "Norra Tynningö brygga (Vaxholm kn)" 740068755.
+    destStopId: '740068755', destStopName: 'Norra Tynningö brygga',
     originStopId: CENTRALEN_ID, originStopName: 'Stockholm Centralstation',
     // P0 2026-11-07 (Kontrollanten, sb2-k004): vägfärjan går från Lagnö på Värmdö, inte från Bogesund.
     // KÄLLA: https://kund.printhuset-sthlm.se/sl/v670_670x.pdf — "Stockholm–Vaxholm", "Tekniska högskolan", "Västerhamnsplan", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-13)

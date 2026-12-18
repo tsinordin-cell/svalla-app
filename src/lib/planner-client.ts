@@ -201,7 +201,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'smadalaroe',     name: 'Smådalarö',         lat: 59.1619, lng: 18.4446, region: 'Södra', emoji: '' },
   { id: 'dalaroe',        name: 'Dalarö',            lat: 59.1353, lng: 18.4106, region: 'Södra', emoji: '' },
   { id: 'galo',           name: 'Gålö',              lat: 59.0914, lng: 18.2814, region: 'Södra', emoji: '' },
-  // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Ornös avgångsruta (transit-stops.ts). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Ornö kyrka brygga", 740034475
+  // Bryggan, inte öns mitt (2026-12-13). Var samma brygga som Ornös avgångsruta; den räknas sedan 2026-12-17 till Ornöboda brygga (transit-stops.ts), eftersom vintertabellen inte angör Ornö kyrka. UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Ornö kyrka brygga", 740034475
   { id: 'orno',           name: 'Ornö',              lat: 59.052099, lng: 18.4331, region: 'Södra', emoji: '' },
   // Bryggan, inte öns mitt (2026-12-13). Samma brygga som Utös avgångsruta (transit-stops.ts). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.name "Gruvbryggan" 2026-12-13: "Utö Gruvbryggan brygga", 740020695
   { id: 'uto',            name: 'Utö',               lat: 58.970415, lng: 18.325113, region: 'Södra', emoji: '' },

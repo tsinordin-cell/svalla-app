@@ -14,12 +14,21 @@
  * `date` som i /api/transit/departures: i dag t.o.m. 14 dagar fram. Utan date,
  * eller med dagens datum, räknas resorna från nu.
  *
+ * När dagen saknar resor (Toms fråga 2026-12-17, Gräskö: "Här bör en annan rutt
+ * föreslås eller en annan dag"):
+ *  - batarHit: båtarna som ändå lägger till vid ön den dagen (ankomsttavlan), med
+ *    bryggan där de börjar. Reseplaneraren kan sakna anslutningen dit fast båten går.
+ *  - nastaResa: första resan de närmaste dagarna (högst en vecka från i dag), så
+ *    att man slipper prova dag för dag.
+ *
  * Svar: { slug, destName, originName, fran: 'hamn' | 'position', date, note,
- *         bestallning, tidsObs, trips, hem, fel } eller { error }.
+ *         bestallning, tidsObs, trips, hem, fel, batarHit, nastaResa, nastaSokt }
+ *       eller { error }.
  */
 import { NextRequest, NextResponse } from 'next/server'
-import { getIslandTransit, getIslandNoTransitReason, getReseplanerare } from '@/lib/transit-stops'
-import { avrundaPosition, fetchLastTripOfDay, fetchTripsResult } from '@/lib/trafiklab'
+import { getIslandTransit, getIslandNoTransitReason } from '@/lib/transit-stops'
+import { avrundaPosition } from '@/lib/trafiklab'
+import { hamtaResa } from '@/lib/kollektivResaServer'
 import { parseTransitDate } from '@/lib/transitDate'
 import { giltigPosition } from '@/lib/kollektivResa'
 import { checkRateLimit } from '@/lib/rateLimit'
@@ -55,27 +64,11 @@ export async function GET(req: NextRequest) {
   if (!cfg) return NextResponse.json({ error: 'unknown_destination', slug })
   if (cfg.stangd) return NextResponse.json({ error: 'stangd', slug, stangd: cfg.stangd })
 
-  const departAfter = datum ? { date: datum, time: '06:00' } : undefined
-  const [resor, hem] = await Promise.all([
-    fetchTripsResult(position ?? cfg.originStopId, cfg.destStopId, 4, departAfter),
-    fetchLastTripOfDay(cfg.destStopId, cfg.originStopId, datum ?? undefined, 'start'),
-  ])
+  const svar = await hamtaResa(slug, cfg, datum, position)
 
   return NextResponse.json(
     {
-      slug,
-      destName: cfg.destStopName,
-      originName: cfg.originStopName,
-      fran: position ? 'position' : 'hamn',
-      date: datum,
-      note: cfg.note ?? null,
-      bestallning: cfg.bestallning ?? null,
-      bestallningTabell: cfg.bestallningTabell ?? null,
-      tidsObs: cfg.tidsObs ?? null,
-      reseplanerare: getReseplanerare(slug),
-      trips: resor.trips,
-      hem,
-      fel: resor.fel,
+      ...svar,
       checkedAt: new Date().toISOString(),
     },
     // Med position är svaret personligt: ingen delad cache.
