@@ -21,11 +21,16 @@ export default function ToppradGenomskinlig() {
     if (!rad) return
     const uppdatera = () => {
       const yta = document.querySelector<HTMLElement>('[data-topprad-mork-yta]')
-      if (!yta) { rad.classList.remove('app-topbar--genomskinlig', 'mork-yta'); return }
+      if (!yta) {
+        rad.classList.remove('app-topbar--genomskinlig')
+        if (!rad.classList.contains('app-topbar--hav')) rad.classList.remove('mork-yta')
+        return
+      }
       const bage = Number(yta.dataset.toppradMorkYta) || 0
       const over = yta.getBoundingClientRect().bottom - bage > rad.getBoundingClientRect().bottom
       rad.classList.toggle('app-topbar--genomskinlig', over)
-      rad.classList.toggle('mork-yta', over)
+      // Havsbandet (2026-12-14) är mörkt även när man skrollat förbi, så den vita fokusringen ligger kvar.
+      if (!rad.classList.contains('app-topbar--hav')) rad.classList.toggle('mork-yta', over)
     }
     uppdatera()
     window.addEventListener('scroll', uppdatera, { passive: true })
@@ -33,7 +38,8 @@ export default function ToppradGenomskinlig() {
     return () => {
       window.removeEventListener('scroll', uppdatera)
       window.removeEventListener('resize', uppdatera)
-      rad.classList.remove('app-topbar--genomskinlig', 'mork-yta')
+      rad.classList.remove('app-topbar--genomskinlig')
+      if (!rad.classList.contains('app-topbar--hav')) rad.classList.remove('mork-yta')
     }
   }, [])
 

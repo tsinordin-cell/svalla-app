@@ -530,6 +530,32 @@ export function synligaYrken(h: Hantverkare): Yrke[] {
 }
 
 /**
+ * Mejladressen vi får visa, eller undefined.
+ *
+ * GDPR-linjen, alternativ 1 (Tom 2026-12-01, kort 217201d7): bara företagsnamn,
+ * telefon och webbplats. Aldrig personnamn, aldrig namngiven mejl. För en enskild
+ * firma är soren@… eller patrik@… en personuppgift, även när den står på
+ * företagets egen sida. En funktionsadress som info@ eller kontakt@ pekar på
+ * företaget och får visas.
+ *
+ * Listan är med flit kort och sluten: en adress vi inte känner igen som
+ * funktionsadress visas inte. Ett gmail-konto med firmanamnet visas inte heller,
+ * eftersom det är en privat brevlåda.
+ */
+const FUNKTIONSADRESSER = new Set([
+  'info', 'kontakt', 'post', 'order', 'offert', 'bokning', 'kundtjanst',
+  'service', 'office', 'kontoret', 'mail', 'hej', 'hello',
+])
+const PRIVATA_DOMANER = /@(gmail|hotmail|outlook|live|yahoo|icloud|me|telia|spray|bredband)\./i
+
+export function visadEpost(h: Hantverkare): string | undefined {
+  if (!h.epost) return undefined
+  const lokal = h.epost.split('@')[0]?.toLowerCase() ?? ''
+  if (PRIVATA_DOMANER.test(h.epost)) return undefined
+  return FUNKTIONSADRESSER.has(lokal) ? h.epost : undefined
+}
+
+/**
  * Hantverkare att visa på en ösida.
  *
  * Spärren här är EN, och den ska inte "optimeras bort": poster vars enda yrke

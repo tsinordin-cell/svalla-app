@@ -8,11 +8,11 @@ describe('visaGlobalaKlockor', () => {
     expect(visaGlobalaKlockor('/oar', false)).toBe(false)
   })
 
-  it('visas på /planera/ny men inte på /planera (flikraden) eller en planerad rutt', () => {
+  it('visas inte på /planera (flikraden), guiden /planera/ny eller en planerad rutt', () => {
     expect(visaGlobalaKlockor('/planera', true)).toBe(false)
     expect(visaGlobalaKlockor('/planera/', true)).toBe(false)
-    expect(visaGlobalaKlockor('/planera/ny', true)).toBe(true)
-    expect(visaGlobalaKlockor('/planera/ny/', true)).toBe(true)
+    expect(visaGlobalaKlockor('/planera/ny', true)).toBe(false)
+    expect(visaGlobalaKlockor('/planera/ny/', true)).toBe(false)
     expect(visaGlobalaKlockor('/planera/3f2a-1234', true)).toBe(false)
     expect(visaGlobalaKlockor('/planera/3f2a-1234/dela', true)).toBe(false)
   })

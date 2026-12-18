@@ -1,4 +1,5 @@
 import { serializeForScript } from '@/lib/serializeForScript'
+import { aktuelltAr } from '@/lib/aktuelltAr'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!island) notFound()
   // "på och nära" när någon aktivitet gäller en annan plats (mo01-k049, k057; runda 7).
   const allaPa = aktivitetsGrupper(island).every(g => g.lage === 'pa')
-  const title = `Aktiviteter ${allaPa ? 'på' : 'på och nära'} ${island.name}, vad göra 2026`
+  const title = `Aktiviteter ${allaPa ? 'på' : 'på och nära'} ${island.name}, vad göra ${aktuelltAr()}`
   // Namnen som de står: gemener gav "vaxholms kastell" och "tycho brahe-museet" (2026-11-02, mall-0124 omarbete).
   // "på och från": listan har också utflykter till grannöar och orter i närheten, som "Bad på
   // Djurö" (Vindö) och Bovikens badplats på Hamburgö (Hamburgsund) (mall-0124 omarbete 2).

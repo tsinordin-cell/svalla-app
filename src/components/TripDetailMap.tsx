@@ -7,6 +7,7 @@ import type { WindArrowSample } from '@/lib/weather'
 import { windColor, windDirectionLabel } from '@/lib/weather'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
+import { giltigtCentrum, kartanSitterKvar } from '@/lib/kartskydd'
 import { speedRuns } from '@/lib/speedColor'
 
 type LeafletNS = typeof import('leaflet')
@@ -78,7 +79,9 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
 
  // ── Huvudinit — karta, tiles, polyline, markers, legend ──────────────
  useEffect(() => {
- if (!mapRef.current || initializedRef.current || points.length < 2) return
+ if (!mapRef.current || initializedRef.current) return
+ const punkter = points.filter(p => giltigtCentrum(p.lng, p.lat))
+ if (punkter.length < 2) return
  initializedRef.current = true
 
  let map: LeafletMap | null = null
@@ -87,8 +90,8 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
  const L = (await import('leaflet')).default
  LRef.current = L
 
- const lats = points.map(p => p.lat)
- const lngs = points.map(p => p.lng)
+ const lats = punkter.map(p => p.lat)
+ const lngs = punkter.map(p => p.lng)
  if (lats.length === 0 || lngs.length === 0) return
 
  const bounds = L.latLngBounds(
@@ -111,7 +114,7 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
 
  // Färgade segment efter fart — ett lager per sammanhängande färg, inte per
  // punkt (14 400 lager för en fyratimmarstur fick telefonen på knä).
- for (const run of speedRuns(points)) {
+ for (const run of speedRuns(punkter)) {
  L.polyline(run.latlngs, { color: run.color, weight: 4, opacity: 0.85 }).addTo(map)
  }
 
@@ -120,7 +123,7 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
  html: `<div style="width:14px;height:14px;border-radius:50%;background:#0f9e64;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3)"></div>`,
  iconSize: [14, 14], iconAnchor: [7, 7], className: '',
  })
- L.marker([points[0]!.lat, points[0]!.lng], { icon: startIcon })
+ L.marker([punkter[0]!.lat, punkter[0]!.lng], { icon: startIcon })
  .bindTooltip('Start', { direction: 'top', offset: [0, -8] }).addTo(map)
 
  // END
@@ -128,11 +131,11 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
  html: `<div style="width:14px;height:14px;border-radius:50%;background:#cc3d3d;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3)"></div>`,
  iconSize: [14, 14], iconAnchor: [7, 7], className: '',
  })
- L.marker([points[points.length - 1]!.lat, points[points.length - 1]!.lng], { icon: endIcon })
+ L.marker([punkter[punkter.length - 1]!.lat, punkter[punkter.length - 1]!.lng], { icon: endIcon })
  .bindTooltip('Slut', { direction: 'top', offset: [0, -8] }).addTo(map)
 
  // STOPS
- stops.forEach(s => {
+ stops.filter(s => giltigtCentrum(s.lng, s.lat)).forEach(s => {
  const isPause = s.type === 'pause'
  const dur = s.durationSeconds > 60
  ? `${Math.round(s.durationSeconds / 60)} min`
@@ -147,7 +150,7 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
  })
 
  // RESTAURANGER
- restaurants.forEach(r => {
+ restaurants.filter(r => giltigtCentrum(r.longitude, r.latitude)).forEach(r => {
  const icon = L.divIcon({
  html: `<div style="background:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.2);border:2px solid #c96e2a"> </div>`,
  iconSize: [28, 28], iconAnchor: [14, 14], className: '',
@@ -178,7 +181,7 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
  })
  new LegendControl({ position: 'bottomright' }).addTo(map)
 
- map.fitBounds(bounds)
+ if (kartanSitterKvar(map)) map.fitBounds(bounds)
  setMapReady(true)
  }
 
@@ -215,6 +218,7 @@ export default function TripDetailMap({ points, stops, restaurants = [], windSam
  
  const layer = L.layerGroup()
  for (const s of windSamples) {
+ if (!giltigtCentrum(s.lng, s.lat)) continue
  const time = new Date(s.timeMs).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })
  const icon = L.divIcon({
  html: windArrowHtml(s),

@@ -9,9 +9,9 @@
  * F: [fil eller bildadress, md5-prefix ('' = Flickr direkt, '~' = museisamling via Next bildoptimering), licens, fotograf, storlek 0 = minst 1920 px, 1 = 961 till 1919 px, 2 = högst 960 px]
  * D: slug -> [toppbild, [dag, bo, bat, barn, aktiv, bor, visa], { ställe: bild }, [övriga vägar], { övriga ställen }]
  */
-export type Bild = { url: string; fotograf: string; licens: string; fil: string; ovrig?: boolean }
+export type Bild = { url: string; fotograf: string; licens: string; fil: string; ovrig?: boolean; kalla?: string; licensUrl?: string }
 const LIC = ["CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 3.0 de", "CC BY-SA 4.0", "CC0", "Public domain", "Public Domain Mark"]
-const FOT = ["9or Svensson", "Adam Fröjdfeldt", "AleWi", "Alexey Komarov", "Alf Nordström", "Alicia Fagerving", "Allie_Caulfield", "Anass Sedrati", "Anchor2009", "AndersHogmark", "Andrzej Otrębski", "Anita Fors", "Ankara", "Annalovisa", "Antoine Apollis", "Arild Vågen", "ArildV", "Asaessingen", "Ascilto", "Averater", "Axel Pettersson", "Bene Riobó", "Bengt Nyman", "Bengt Oberger", "Benreis", "Bergskilen", "Bernt Fransson", "Bjoertvedt", "Björn J.", "Bo Randstedt", "Boatbuilder", "Boberger", "BoneheadElsewhere", "Brion Vibber", "Bulver", "Carlo Pelagalli", "Catasa", "Chell Hill", "ChrisPsi", "Christer T Johansson", "Christopher Björk", "Cliffaksw", "Cphoto", "Dalruwa", "Dan Koehl", "Daniel Nilsson", "David Haskiya", "David Stanley", "DavidIvar", "Deeped Niclas & Amanda Strandh", "Dguendel", "Dick Rochester", "Dittmerm", "Dokos", "Einar 100", "Einarspetz", "En-cas-de-soleil", "EnDumEn", "Entheta", "Erik Lundin", "Esquilo", "F.A.E.", "FabBengtsson", "Fanny S Forsdik", "Fiffsan", "Fireardi90", "Frank Förster", "Franke 1", "Fry72, Karel Frydrýšek", "G och J", "Gabrielwennstig", "Gaisjonke", "Gamborg", "Geological Survey of Sweden SGU", "Gerda Arendt", "Glen Hodgson", "Gotogo", "Graham", "Grapetonix", "Gyfjonas", "H. Lindenhag", "Hanel2015", "Hangsna", "Hans Hillewaert", "Hans Lindqvist", "Harald Johnsen", "HasBS", "Havardtl", "Heleen Podsedkowska", "Helen Simonsson", "Helle Krog", "Helmut Seger", "Henrik Sendelbach", "Hofres", "Holger.Ellgaard", "I99pema", "Ingeborg van Leeuwen", "Ingemar Lundgren, Ocean Discovery", "Ingwik", "Irina Jonsson", "Jacek Toporski", "Jan Ainali", "Jan Augustsson", "Jan Eve Olsson", "Jan Norrman", "Janders", "Jenbuc", "Jerryviaja.com", "Johan Jönsson (Julle)", "Johan Wessman / News Oresund", "Jopparn", "Joshua06", "Jukka", "Jörgen Eriksson", "Karin Grånäs", "Karl von Lindenau", "Kateryna Baiduzha", "Kenneth Vetter", "Kentlundgren", "Kmtextor", "Kr-val", "Kristianwhedberg", "Kristofer Erlandsson", "Krr005", "Kuriosatempel", "L.G.foto", "Lars (Lon) Olsson", "Larske", "Lavallen", "Liberaler Humanist", "Lidingo", "Lionmats", "LittleGun", "Ljiljana Sundać", "Lunch ett", "M0aslu1001", "Magnus Bäck", "Manfred Werner (Tsui)", "Maria Eklind", "Markus Bernet", "Markus Braun", "Mats Höglund", "Mats Sjödin", "Mattias Blomgren", "Mattias Ek", "Meleagros", "Mettemarielle", "Mgr", "Mikael Gripsvik", "Mikael Lindmark", "MiltonMinaj", "Mingusrude", "Mohsen Ramezanimofrad", "Moralist", "Morgan Antonsson", "Nathan Meijer", "Nicesmurf", "Nick Sieger", "Nol Aders", "Nusydnas", "Ny Björn Gustafsson", "Okänd fotograf", "Olaf Meister", "One Trick Pony", "Oregran", "Palickap", "Patrik Nylin", "Per A.J. Andersson", "Per Enström", "Per Ola Wiberg", "Peter Bures", "Peterappelros", "Pewee", "PierreSelim", "Prachi Mittal", "Pudelek", "Pymouss", "Pål-Nils Nilsson", "René Bongard", "Robert Anders", "Robertigbg", "Robin", "Rolf Broberg", "Romāns Kolduns", "Rémih", "STynelius", "Saftgurka", "Salgo60", "Saramg90", "Semin", "Sinikka Halme", "Skogsfrun", "Slcasares", "Smiley.toerist", "Sniper Zeta", "So9q", "Sofia Örberg", "Ssu", "Sune Hamrin", "Susanne Nilsson", "Svens Welt", "TheMeanMan", "TheSwordfish", "Tine", "Tjustorparn", "Tommie Hansen", "Tommy Karlsson", "Udo Schröter", "Ulkl", "Unsound", "Vogler", "W.carter", "Xauxa", "Xauxa Håkan Svensson", "Y-näsmannen", "Yqir", "acediscovery", "allen watkin", "babbelfisk", "bjaglin", "ckrantz", "jonsson", "jorchr", "karlheinz klingbeil", "malouette", "neekoh.fi", "Ö1joga1103", "Ölänning", "Adbar", "Andreas Holmberg", "Artifex", "Bengt Littorin", "Blondinrikard Fröberg", "CATXALOT", "Dag Lindgren", "David Castor", "Departementet", "E. Zetterberg", "Greger Ravik", "Guillaume Baviere", "Gärdhemmar'n", "Hans Norelius", "Holger Ellgaard", "Håkan Dahlström", "Håkan Svensson (Xauxa)", "Ingmar Thoresson", "Jonas B", "Jonas Löwgren", "Jorelm51", "Jukka (Jukk_a)", "Julien Carnot", "Karlheinz Klingbeil", "Khawa", "Magnus D", "Marcus.linneberg", "Marcusroos", "Matthias Schalk", "Mattias Pontén", "Mitchelldwhalen", "MrSpektra", "Nils E (Eklandet)", "Okänd (Riksantikvarieämbetet, Kulturmiljöbild)", "Orf3us", "Oskar Karlin", "Patrik Andersson", "Patrik Theander", "Pererikjohan", "Petr Vodička", "Pjotr'k", "Richardmaackphotography", "Robert Nyman", "Serise40", "Simba5678", "Skvattram", "Stefan Gunnarsson", "Stjarn733", "Thomas Fabian", "Uli@wiki", "Värmdö Kommun", "freddie boy", "Daniel Olsson, Länsmuseet Gävleborg", "Lotsverket", "Okänd (Kulturmiljöbild, Riksantikvarieämbetet)", "Håkan Skogsjö", "Gustavb", "jaakkoafs", "Kruosio", "AndreasGannholm", "Jonaldos", "Jakob Nilsson-Ehle", "CTHOE", "Torbjörn Einarsson", "Torbjörn Einarsson (tobbee)", "Okejuppfattat", "PeterKz", "Gösta Klingström", "Johan Wessman / News Øresund", "Filipsdotter", "Jorchr", "Peyman Zehtab Fard", "LoJarl", "Snoddas", "Christer Ericsson", "Erikboralv", "Martin Sillaots", "R. Rohdin", "Simmmox", "Rickard Törnblad", "Eskil Malmberg", "Magnlind", "svensmail", "Erik Wannee", "Cederskjold", "Nord68", "Nasko", "Edvinsen", "Virtualheritage", "Iin208", "Vanerpaddel", "Enricokamasa", "Gunnel Ilonen", "Arnoldius", "Pandorask", "Nina Spiess", "Wolfhorner", "Jukka (jukk_a)", "Erik Salvén", "Nils Lagergren", "Birgitta Olsson", "Hsskberra", "Olaaaa77", "Gunnar Ullenius", "TS Eriksson", "Tulipasylvestris", "Isaac Fosty", "Philaweb", "Stark", "Nannabeata", "Tsjo", "Peppetheone", "Sjunnesson", "Okänd", "Heje", "Wikinaut", "J K", "Anki Kallhede", "Green Yoshi", "Kossan Mu", "Okänd (Sörmlands museum)", "Ulf Andersson/Södermanlands museum", "Dan Samuelsson", "Kerstin Martinsson", "Press & Reportagebilder", "Iwar Nilsson/Södermanlands länsmuseum", "Jan Norrman / Riksantikvarieämbetet", "Okänd (Norrbottens museum)", "Jan Norrman / Riksantikvarieämbetet (Kulturmiljöbild)", "Magnus Johansson / Kalmar läns museum", "Nils J. Nilsson / Kalmar läns museum", "Manne Hofrén / Kalmar läns museum", "Anders Karnell / Göteborgs Naturhistoriska Museum", "Björn Ahnlund, Kulturmiljö Halland"]
+const FOT = ["9or Svensson", "Adam Fröjdfeldt", "AleWi", "Alexey Komarov", "Alf Nordström", "Alicia Fagerving", "Allie_Caulfield", "Anass Sedrati", "Anchor2009", "AndersHogmark", "Andrzej Otrębski", "Anita Fors", "Ankara", "Annalovisa", "Antoine Apollis", "Arild Vågen", "ArildV", "Asaessingen", "Ascilto", "Averater", "Axel Pettersson", "Bene Riobó", "Bengt Nyman", "Bengt Oberger", "Benreis", "Bergskilen", "Bernt Fransson", "Bjoertvedt", "Björn J.", "Bo Randstedt", "Boatbuilder", "Boberger", "BoneheadElsewhere", "Brion Vibber", "Bulver", "Carlo Pelagalli", "Catasa", "Chell Hill", "ChrisPsi", "Christer T Johansson", "Christopher Björk", "Cliffaksw", "Cphoto", "Dalruwa", "Dan Koehl", "Daniel Nilsson", "David Haskiya", "David Stanley", "DavidIvar", "Deeped Niclas & Amanda Strandh", "Dguendel", "Dick Rochester", "Dittmerm", "Dokos", "Einar 100", "Einarspetz", "En-cas-de-soleil", "EnDumEn", "Entheta", "Erik Lundin", "Esquilo", "F.A.E.", "FabBengtsson", "Fanny S Forsdik", "Fiffsan", "Fireardi90", "Frank Förster", "Franke 1", "Fry72, Karel Frydrýšek", "G och J", "Gabrielwennstig", "Gaisjonke", "Gamborg", "Geological Survey of Sweden SGU", "Gerda Arendt", "Glen Hodgson", "Gotogo", "Graham", "Grapetonix", "Gyfjonas", "H. Lindenhag", "Hanel2015", "Hangsna", "Hans Hillewaert", "Hans Lindqvist", "Harald Johnsen", "HasBS", "Havardtl", "Heleen Podsedkowska", "Helen Simonsson", "Helle Krog", "Helmut Seger", "Henrik Sendelbach", "Hofres", "Holger.Ellgaard", "I99pema", "Ingeborg van Leeuwen", "Ingemar Lundgren, Ocean Discovery", "Ingwik", "Irina Jonsson", "Jacek Toporski", "Jan Ainali", "Jan Augustsson", "Jan Eve Olsson", "Jan Norrman", "Janders", "Jenbuc", "Jerryviaja.com", "Johan Jönsson (Julle)", "Johan Wessman / News Oresund", "Jopparn", "Joshua06", "Jukka", "Jörgen Eriksson", "Karin Grånäs", "Karl von Lindenau", "Kateryna Baiduzha", "Kenneth Vetter", "Kentlundgren", "Kmtextor", "Kr-val", "Kristianwhedberg", "Kristofer Erlandsson", "Krr005", "Kuriosatempel", "L.G.foto", "Lars (Lon) Olsson", "Larske", "Lavallen", "Liberaler Humanist", "Lidingo", "Lionmats", "LittleGun", "Ljiljana Sundać", "Lunch ett", "M0aslu1001", "Magnus Bäck", "Manfred Werner (Tsui)", "Maria Eklind", "Markus Bernet", "Markus Braun", "Mats Höglund", "Mats Sjödin", "Mattias Blomgren", "Mattias Ek", "Meleagros", "Mettemarielle", "Mgr", "Mikael Gripsvik", "Mikael Lindmark", "MiltonMinaj", "Mingusrude", "Mohsen Ramezanimofrad", "Moralist", "Morgan Antonsson", "Nathan Meijer", "Nicesmurf", "Nick Sieger", "Nol Aders", "Nusydnas", "Ny Björn Gustafsson", "Okänd fotograf", "Olaf Meister", "One Trick Pony", "Oregran", "Palickap", "Patrik Nylin", "Per A.J. Andersson", "Per Enström", "Per Ola Wiberg", "Peter Bures", "Peterappelros", "Pewee", "PierreSelim", "Prachi Mittal", "Pudelek", "Pymouss", "Pål-Nils Nilsson", "René Bongard", "Robert Anders", "Robertigbg", "Robin", "Rolf Broberg", "Romāns Kolduns", "Rémih", "STynelius", "Saftgurka", "Salgo60", "Saramg90", "Semin", "Sinikka Halme", "Skogsfrun", "Slcasares", "Smiley.toerist", "Sniper Zeta", "So9q", "Sofia Örberg", "Ssu", "Sune Hamrin", "Susanne Nilsson", "Svens Welt", "TheMeanMan", "TheSwordfish", "Tine", "Tjustorparn", "Tommie Hansen", "Tommy Karlsson", "Udo Schröter", "Ulkl", "Unsound", "Vogler", "W.carter", "Xauxa", "Xauxa Håkan Svensson", "Y-näsmannen", "Yqir", "acediscovery", "allen watkin", "babbelfisk", "bjaglin", "ckrantz", "jonsson", "jorchr", "karlheinz klingbeil", "malouette", "neekoh.fi", "Ö1joga1103", "Ölänning", "Adbar", "Andreas Holmberg", "Artifex", "Bengt Littorin", "Blondinrikard Fröberg", "CATXALOT", "Dag Lindgren", "David Castor", "Departementet", "E. Zetterberg", "Greger Ravik", "Guillaume Baviere", "Gärdhemmar'n", "Hans Norelius", "Holger Ellgaard", "Håkan Dahlström", "Håkan Svensson (Xauxa)", "Ingmar Thoresson", "Jonas B", "Jonas Löwgren", "Jorelm51", "Jukka (Jukk_a)", "Julien Carnot", "Karlheinz Klingbeil", "Khawa", "Magnus D", "Marcus.linneberg", "Marcusroos", "Matthias Schalk", "Mattias Pontén", "Mitchelldwhalen", "MrSpektra", "Nils E (Eklandet)", "Okänd (Riksantikvarieämbetet, Kulturmiljöbild)", "Orf3us", "Oskar Karlin", "Patrik Andersson", "Patrik Theander", "Pererikjohan", "Petr Vodička", "Pjotr'k", "Richardmaackphotography", "Robert Nyman", "Serise40", "Simba5678", "Skvattram", "Stefan Gunnarsson", "Stjarn733", "Thomas Fabian", "Uli@wiki", "Värmdö Kommun", "freddie boy", "Daniel Olsson, Länsmuseet Gävleborg", "Lotsverket", "Okänd (Kulturmiljöbild, Riksantikvarieämbetet)", "Håkan Skogsjö", "Gustavb", "jaakkoafs", "Kruosio", "AndreasGannholm", "Jonaldos", "Jakob Nilsson-Ehle", "CTHOE", "Torbjörn Einarsson", "Torbjörn Einarsson (tobbee)", "Okejuppfattat", "PeterKz", "Gösta Klingström", "Johan Wessman / News Øresund", "Filipsdotter", "Jorchr", "Peyman Zehtab Fard", "LoJarl", "Snoddas", "Christer Ericsson", "Erikboralv", "Martin Sillaots", "R. Rohdin", "Simmmox", "Rickard Törnblad", "Eskil Malmberg", "Magnlind", "svensmail", "Erik Wannee", "Cederskjold", "Nord68", "Nasko", "Edvinsen", "Virtualheritage", "Iin208", "Vanerpaddel", "Enricokamasa", "Gunnel Ilonen", "Arnoldius", "Pandorask", "Nina Spiess", "Wolfhorner", "Jukka (jukk_a)", "Erik Salvén", "Nils Lagergren", "Birgitta Olsson", "Hsskberra", "Olaaaa77", "Gunnar Ullenius", "TS Eriksson", "Tulipasylvestris", "Isaac Fosty", "Philaweb", "Stark", "Nannabeata", "Tsjo", "Peppetheone", "Sjunnesson", "Okänd", "Heje", "Wikinaut", "J K", "Anki Kallhede", "Green Yoshi", "Kossan Mu", "Okänd (Sörmlands museum)", "Ulf Andersson/Södermanlands museum", "Dan Samuelsson", "Kerstin Martinsson", "Press & Reportagebilder", "Iwar Nilsson/Södermanlands länsmuseum", "Jan Norrman / Riksantikvarieämbetet", "Okänd (Norrbottens museum)", "Jan Norrman / Riksantikvarieämbetet (Kulturmiljöbild)", "Magnus Johansson / Kalmar läns museum", "Nils J. Nilsson / Kalmar läns museum", "Manne Hofrén / Kalmar läns museum", "Anders Karnell / Göteborgs Naturhistoriska Museum", "Björn Ahnlund, Kulturmiljö Halland", "Andersreilund", "Danica", "Marrian Mariusz Daraż", "Peterkz", "Mikael Karlsmyr", "Rotsee", "Leszek Szleg", "Zejo", "Kristian Persson"]
 const F: [string, string, number, number, number][] = [
 ["Adelsön, Byviken, 2016.jpg","a9",8,94,0],
 ["Hovgårdsfjärden 2008a.jpg","9b",6,94,1],
@@ -1676,6 +1676,43 @@ const F: [string, string, number, number, number][] = [
 ["https://pub.raa.se/dokumentation/95fa3290-ae72-4ced-aec1-77672634eee8/original","~",3,361,0],
 ["https://pub.raa.se/dokumentation/7c06ccdf-4125-4258-968e-6c8065ac057d/original","~",3,361,0],
 ["https://pub.raa.se/dokumentation/a7df3acc-eb6a-48cd-b3d5-1a08e72829b3/original","~",3,361,0],
+["Björkö hamn ca 2021.jpg","e2",8,362,0],
+["Björkö hamn.jpg","29",9,363,0],
+["Fotö sedd från Hönö Klåva.jpg","f2",8,143,0],
+["Bybyggelse på Fotö sedd från Fotö Tån.jpg","6a",8,143,0],
+["View, Källö-Knipplan, Sweden - panoramio.jpg","d8",2,90,1],
+["Knippla kapell.jpg","7f",8,143,0],
+["Hyppeln med belyst holme (PICT9719k).jpg","15",8,167,0],
+["Sandtångsvägen, Hyppeln.jpg","f1",6,129,0],
+["Björkö-widok na Kalvsund.jpg","6e",6,364,0],
+["Malmön Häuser Hafen.JPG","16",2,24,0],
+["Malmön, 2016 -08.jpg","d1",8,95,0],
+["Hamnen, Väderöarna, Bohuslän.jpg","f2",3,365,0],
+["Stenristning, Väderöarna, Bohuslän.jpg","f0",3,365,0],
+["Lyrleden cable ferry Annie on her way from Lyr to Lyresten-Orust 01.jpg","0e",8,190,0],
+["Sommar på Stora Nassa.jpg","4f",8,366,0],
+["Stora Nassa 2009.JPG","cf",6,367,0],
+["MS Sedna 02.JPG","05",8,23,0],
+["Ferry to Vinön - panoramio.jpg","bb",2,368,0],
+["Utö hus, juli 2018b.jpg","36",8,94,0],
+["Arnö kyrka 2.jpg","2c",9,369,0],
+["Uddevalla Ängöleden Ängön and ferry Malin seen from Fruvik 01.jpg","14",8,190,0],
+["Malö strömmar 3.JPG","87",1,370,1],
+["Uddevalla Malöleden cable ferry Kornelia from Fröjdendal ferry slip Orust to Malö 01.jpg","b5",8,190,0],
+["Ottero.JPG","c9",2,67,0],
+["Otterö hamn.jpg","2c",9,67,0],
+["Älgön från öst.JPG","f6",9,38,0],
+["Älgön - KMB - 16000300022840.jpg","b0",1,104,2],
+["Högbonden.jpg","66",6,92,0],
+["Högbondens hamn.jpg","c1",6,92,0],
+["Seskaro Aludden.jpg","97",6,213,0],
+["Seskaro Folkskola.jpg","64",6,213,0],
+["Brommö från Torsö.JPG","6a",6,38,0],
+["Torsöbron.JPG","6e",6,38,0],
+["Fångö - KMB - 16000300022257.jpg","79",1,104,2],
+["Fångö - KMB - 16000300022256.jpg","e9",1,104,2],
+["Kägelbanan Norrbyskär 01.JPG","9c",8,84,0],
+["Kägelbanan Norrbyskär 05.JPG","f6",8,84,0],
 ]
 type Rad = [number | null, (number | null)[], Record<string, number>, (number | null)[], Record<string, number>]
 const D: Record<string, Rad> = {
@@ -1823,8 +1860,35 @@ const D: Record<string, Rad> = {
 "tarno":[1591,[1592,1593,1594,1595,1596,1597,1598],{"Vandringsleder":1599,"Träfyren på Ifberget":1600},[null,null,null,null,null,null,null],{"Sandvik":1601}],
 "utklippan":[1602,[1603,null,1604,null,null,1605,1606],{"Utklippans fyr":1607},[null,1608,null,1609,1610,null,null],{"Sälar":1611}],
 "vendelso":[1612,[1613,1614,1615,null,null,1616,1617],{},[null,null,null,1618,1619,null,null],{"Strandgrottorna":1620,"Kajak":1621}],
+"bjorko-ockero":[1663,[null,null,1664,null,null,null,null],{"Björkö gästhamn":1664},[1664,1663,null,1663,1664,1663,1664],{}],
+"foto":[1665,[null,null,null,null,null,null,null],{},[1666,1665,1666,1665,1666,1665,1666],{}],
+"kallo-knippla":[1667,[null,null,null,null,null,null,null],{},[1668,1667,1668,1667,1668,1667,1668],{}],
+"hyppeln":[1669,[null,null,null,null,null,null,null],{},[1670,1669,1670,1669,1670,1669,1670],{}],
+"kalvsund":[1671,[null,null,null,null,null,null,null],{},[1671,1671,1671,1671,1671,1671,1671],{}],
+"malmon":[1672,[null,null,null,null,null,null,null],{},[1673,1672,1673,1672,1673,1672,1673],{}],
+"vaderoarna":[1674,[null,null,null,null,null,null,null],{},[1675,1674,1675,1674,1675,1674,1675],{}],
+"lyr":[641,[null,null,null,null,null,null,null],{"Bryggvingen":641},[1676,641,1676,641,1676,641,1676],{}],
+"stora-nassa":[1677,[null,null,null,null,null,null,null],{},[1678,1677,1678,1677,1678,1677,1678],{}],
+"vinon":[1679,[null,null,null,null,null,null,null],{},[1680,1679,1680,1679,1680,1679,1680],{}],
+"arno":[1681,[null,null,null,null,null,null,null],{"Utö hus":1681,"Arnö kyrka":1682},[1682,1681,1682,1681,1682,1681,1682],{}],
+"flaton":[1683,[null,null,null,null,null,null,null],{},[1684,1685,1684,1683,1684,1685,1684],{}],
+"otteron":[1686,[null,null,null,null,null,null,null],{},[270,1687,270,1686,270,1687,270],{}],
+"algon":[1688,[null,null,null,null,null,null,null],{},[1689,1688,1689,1688,1689,1688,1689],{}],
+"hogbonden":[1690,[null,null,null,null,null,null,null],{},[1691,1690,1691,1690,1691,1690,1691],{}],
+"seskaro":[1692,[null,null,null,null,null,null,null],{},[1693,1692,1693,1692,1693,1692,1693],{}],
+"torso":[1695,[null,null,null,null,null,null,null],{},[1694,1695,1694,1695,1694,1695,1694],{}],
+"fango":[1696,[null,null,null,null,null,null,null],{},[1697,1696,1697,1696,1697,1696,1697],{}],
+"norrbyskar":[1698,[null,null,null,null,null,null,null],{},[1699,1698,1699,1698,1699,1698,1699],{}],
 }
 const VAGAR = ['dag', 'bo', 'bat', 'barn', 'aktiv', 'bor', 'visa']
+const LICENSLANK: Record<string, string> = {
+  'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/',
+  'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
+  'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/', 'CC BY-SA 2.5': 'https://creativecommons.org/licenses/by-sa/2.5/',
+  'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 3.0 de': 'https://creativecommons.org/licenses/by-sa/3.0/de/',
+  'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/', 'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'Public Domain Mark': 'https://creativecommons.org/publicdomain/mark/1.0/',
+}
 const BAS = 'https://upload.wikimedia.org/wikipedia/commons/'
 const TUMME = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
 function koda(fil: string): string {
@@ -1845,12 +1909,20 @@ function bild(i: number | null | undefined, bredd: 960 | 1920, ovrig = false): B
     url = original ? BAS + sti : TUMME + sti + '/' + bredd + 'px-' + k
   }
   const b: Bild = { url, fotograf: FOT[a] ?? '', licens: LIC[l] ?? '', fil }
+  // Källsida och licenslänk för strukturerad data och delningskort (2026-11-30). Bara Commons har en känd filsida.
+  if (h && h !== '~') b.kalla = 'https://commons.wikimedia.org/wiki/File:' + koda(fil)
+  const lu = LICENSLANK[LIC[l] ?? '']
+  if (lu) b.licensUrl = lu
   if (ovrig) b.ovrig = true
   return b
 }
 /** Öns toppbild, 1920 px bred när filen räcker till. */
 export function toppbild(slug: string): Bild | undefined {
   return bild(D[slug]?.[0], 1920)
+}
+/** Öns toppbild i 960 px, till delningskort (og:image) och strukturerad data. Samma foto som överst på ösidan. */
+export function delningsbild(slug: string): Bild | undefined {
+  return bild(D[slug]?.[0], 960)
 }
 /** Bild till vägkortet. Saknas exakt bild används ett foto från ön (ovrig). */
 export function vagbild(slug: string, vag: string): Bild | undefined {

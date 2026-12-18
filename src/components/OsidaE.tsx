@@ -1,4 +1,5 @@
 'use client'
+import TillbakaTillRutt from '@/components/TillbakaTillRutt'
 /**
  * Förslag E, Navet (Max 2026-11-27): ösidan som ett kort nav i stället för ett långt dokument.
  *
@@ -369,6 +370,9 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
       {!aktiv ? (
         <>
           <header className="e-topp" style={hubfoto ? { backgroundImage: "url('" + hubfoto.url + "')" } : undefined}>
+            {/* Säger var man kom ifrån och tar en tillbaka dit; med en direktlänk
+                går den till öns region i listan Öar (Tom 2026-12-14). */}
+            <TillbakaTillRutt radKlass="e-rutt-rad" className="e-chip e-chip-lank e-rutt" reserv={{ href: data.oarHref ?? '/oar', text: 'Öar', namn: 'Till listan med öar' }} />
             <div className="e-topp-inre">
               <nav className="e-smulor" aria-label="Brödsmulor"><a href="/">Hem</a> › <a href={data.regionHref}>{data.region}</a> › <span>{data.namn}</span></nav>
               <h1 className="e-h1">{data.namn}</h1>
@@ -430,6 +434,7 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
               <div className="e-bra">
                 <a href={'/o/' + slug + '/komma-dit'} className="e-bra-rad"><Ikon namn="ship" klass="e-bra-ikon" /><span><b>Ta dig hit och hem</b><span>{data.restid || 'Båtar, tider och bryggor'}</span></span><i>→</i></a>
                 <a href={'/o/' + slug + '/hamnar'} className="e-bra-rad"><Ikon namn="anchor" klass="e-bra-ikon" /><span><b>Hamnar och bryggor</b><span>För dig som kommer med egen båt</span></span><i>→</i></a>
+                {data.planeraTill && <a href={'/planera/ny?till=' + encodeURIComponent(data.planeraTill)} className="e-bra-rad"><Ikon namn="navigation" klass="e-bra-ikon" /><span><b>Planera en rutt hit</b><span>Med egen båt, från din hamn och med stopp på vägen</span></span><i>→</i></a>}
                 <a href={'/o/' + slug + '/hantverkare'} className="e-bra-rad"><Ikon namn="map" klass="e-bra-ikon" /><span><b>Hantverkare och service</b><span>För dig som bor eller har stuga här</span></span><i>→</i></a>
               </div>
             </div>
@@ -480,7 +485,12 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
       {aktiv && hosts.slut && createPortal(
         <div className="e-slut">
           <div className="e-liten">Gå vidare</div>
-          <div className="e-slutlankar">{aktiv.lankar(slug).map(l => <a key={l.href} href={l.href}>{l.text} →</a>)}</div>
+          <div className="e-slutlankar">{[
+            ...aktiv.lankar(slug),
+            // Kort B2: från båtvägen in i appen, planera rutten och logga turen.
+            ...(aktiv.id === 'bat' && data.planeraTill ? [{ text: 'Planera en rutt hit', href: '/planera/ny?till=' + encodeURIComponent(data.planeraTill) }] : []),
+            ...(aktiv.id === 'bat' ? [{ text: 'Logga turen i appen', href: '/logga' }] : []),
+          ].map(l => <a key={l.href} href={l.href}>{l.text} →</a>)}</div>
           <div className="e-liten" style={{ marginTop: 22 }}>Eller välj en annan väg</div>
           <div className="e-andra">
             {[...VAGAR, FORSTA].filter(v => v.id !== aktiv.id).map(v => <button key={v.id} type="button" onClick={() => valj(v.id)}>{v.namn}</button>)}
@@ -516,6 +526,8 @@ const CSS = `
 .e-chip-lank{color:#fff;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .e-chip-lank:hover{background:rgba(255,253,248,.28)}
 .e-chip i{font-style:normal;opacity:.9}
+.e-rutt-rad{position:absolute;top:16px;left:0;right:0;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px;pointer-events:none}
+.e-rutt{pointer-events:auto;gap:4px;padding:7px 14px 7px 9px;text-shadow:none}
 .e-passar{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3d5865}
 .e-passar b{color:#0d2440;margin-right:4px}
 .e-kredit{position:absolute;right:12px;bottom:40px;font-size:10px;color:rgba(255,255,255,.7)}
@@ -584,7 +596,7 @@ a.e-bra-rad:hover{border-color:#1e5c82}
 .e-rad i::after{transform:rotate(90deg)}
 .e-rad-oppen i::after{transform:rotate(0)}
 .e-fler{display:block;width:100%;padding:14px;border:0;border-top:1px solid rgba(13,36,64,.12);background:transparent;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#1e5c82;text-align:left}
-.e-bar{position:sticky;top:var(--e-topp,0px);z-index:45;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,110,60,.18)}
+.e-bar{position:sticky;top:calc(var(--e-topp,0px) + env(safe-area-inset-top,0px));z-index:45;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,110,60,.18)}
 .e-bak{flex-shrink:0;font:700 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:0;background:#0d2440;color:#fff;cursor:pointer}
 .e-bar-steg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .e-bar-steg::-webkit-scrollbar{display:none}
@@ -610,8 +622,19 @@ a.e-bra-rad:hover{border-color:#1e5c82}
   .e-pilar{display:flex;gap:8px;position:absolute;top:-58px;right:0}
   .e-pilar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(13,36,64,.18);background:#fffdf8;color:#0d2440;font-size:16px;cursor:pointer}
 }
+/* Mobil: brödsmulorna högt upp i bilden, rubrik och ingress i mitten, pillren längst ned.
+   Toppen får växa om ingressen är lång, så att inget hamnar utanför bilden.
+   Pilen tillbaka ligger absolut 16 px från toppen och är 32 px hög, så brödsmulorna
+   börjar under den (22 px utfyllnad + 36 px marginal = 58 px, en liten glipa under pilen). */
+@media (max-width:767px){
+  .e-topp{height:auto;min-height:clamp(380px,58vh,620px)}
+  .e-topp>.e-topp-inre{align-self:stretch;display:flex;flex-direction:column;padding-top:22px}
+  .e-topp>.e-topp-inre>.e-smulor{margin-top:36px}
+  .e-topp>.e-topp-inre>.e-h1{margin-top:auto}
+  .e-topp>.e-topp-inre>.e-chips:not(:empty){margin-top:auto}
+}
 @media (max-width:700px){
-  .e-topp{height:clamp(340px,50svh,460px)}
+  .e-topp{height:auto;min-height:clamp(340px,50svh,460px)}
   .e-vagtopp{height:210px}
   .e-topp-inre{padding:0 16px 52px}
   .e-inre{padding:0 16px}

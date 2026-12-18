@@ -72,6 +72,7 @@ export default function RouteMapSVG({
   const strokeW = Math.max(2.5, Math.min(4, w / 120))
 
   return (
+    <>
     <svg
       viewBox={`0 0 ${w} ${h}`}
       xmlns="http://www.w3.org/2000/svg"
@@ -122,5 +123,9 @@ export default function RouteMapSVG({
       {/* Slut-prick (orange) */}
       <circle cx={ex} cy={ey} r={Math.max(5, strokeW + 1.5)} fill="#e8520a" stroke="white" strokeWidth="2" />
     </svg>
+    {/* OpenStreetMaps och OpenSeaMaps licenser kräver att källan syns på kartan
+        (osm.org/copyright). Samma rad som kartan i meddelanden. */}
+    <span className="route-map-attr" aria-hidden="true">© OpenStreetMap · OpenSeaMap</span>
+    </>
   )
 }

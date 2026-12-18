@@ -1,19 +1,12 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { DEPARTURES, sortRegions, requiresLock, isLandlocked, haversineKm, type Departure, type Interest } from '@/lib/planner-client'
-import Icon, { type IconName } from '@/components/Icon'
+import { DEPARTURES, hamnMedId, sortRegions, requiresLock, isLandlocked, haversineKm, type Departure, type Interest } from '@/lib/planner-client'
+import Icon from '@/components/Icon'
+import Steg3Intressen from './Steg3Intressen'
+import GuideBand from './GuideBand'
 import { track } from '@/lib/analytics-events'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
-
-const INTERESTS: { value: Interest; label: string; iconName: IconName }[] = [
- { value: 'krog', label: 'Krog & mat',       iconName: 'utensils' },
- { value: 'bastu', label: 'Bastu',           iconName: 'sun' },
- { value: 'bad', label: 'Bad & klippor',     iconName: 'waves' },
- { value: 'brygga', label: 'Brygga & hamn',  iconName: 'anchor' },
- { value: 'natur', label: 'Natur & vandring', iconName: 'leaf' },
- { value: 'bensin', label: 'Bränslestopp',   iconName: 'fuel' },
-]
 
 type Step = 'start' | 'end' | 'interests' | 'saving'
 
@@ -25,9 +18,33 @@ export default function PlaneraNyClient() {
  const [interests, setInterests] = useState<Interest[]>([])
  const [error, setError] = useState<string | null>(null)
 
- const steps: Step[] = ['start', 'end', 'interests']
- const stepIdx = steps.indexOf(step === 'saving' ? 'interests' : step)
- const progress = ((stepIdx + 1) / steps.length) * 100
+ // Från ösidans "Planera en rutt hit": ?till=<hamn-id> fyller i målet.
+ // Från Planera (Från/Till på sidan och färdiga turer, 2026-12-15): ?fran=<hamn-id>
+ // fyller i starten. Finns båda hoppar guiden direkt till intressena, finns bara
+ // starten börjar den på målet. Hamnar utan sjöförbindelse tas inte emot, samma
+ // regel som i listan.
+ useEffect(() => {
+ const p = new URLSearchParams(window.location.search)
+ const franId = p.get('fran')
+ const tillId = p.get('till')
+ const fran = franId ? hamnMedId(franId) : null
+ const till = tillId ? hamnMedId(tillId) : null
+ const giltigFran = fran && !isLandlocked(fran) ? fran : null
+ const giltigTill = till && !isLandlocked(till) && till.id !== giltigFran?.id ? till : null
+ if (giltigTill) setEndDep(giltigTill)
+ if (giltigFran) {
+ setStartDep(giltigFran)
+ setStep(giltigTill ? 'interests' : 'end')
+ }
+ }, [])
+
+
+ // Varje nytt steg börjar överst, så att havsbandet med rubriken och stegräknaren
+ // syns. Bandet följer inte med när man skrollar, och utan detta stod steg 2 kvar
+ // långt ner i listan om man hade valt en hamn längre ner i steg 1.
+ useEffect(() => {
+ window.scrollTo({ top: 0 })
+ }, [step])
 
  function toggleInterest(v: Interest) {
  setInterests(prev =>
@@ -223,186 +240,53 @@ export default function PlaneraNyClient() {
  )
  }
 
+ // Steg 3 har eget utseende med havsbandet överst (Toms val A, 2026-12-15).
+ // Medan rutten sparas står sidan kvar och knappen visar att Svalla letar.
+ if ((step === 'interests' || step === 'saving') && startDep && endDep) {
+  return (
+   <Steg3Intressen
+    start={startDep}
+    mal={endDep}
+    valda={interests}
+    vaxla={toggleInterest}
+    bytRiktning={() => { setStartDep(endDep); setEndDep(startDep) }}
+    tillbaka={() => setStep('end')}
+    skapa={handleCreate}
+    fel={error}
+    sparar={step === 'saving'}
+   />
+  )
+ }
+
+ // Steg 1 och 2 har samma havsband överst som steg 3 (Tom 2026-12-16: "Gör samma på steg 1–2").
+ const pagaende: 1 | 2 = step === 'end' ? 2 : 1
  return (
- <div style={{
- minHeight: '100dvh', background: 'var(--bg)',
- display: 'flex', flexDirection: 'column',
- paddingBottom: 'calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 16px)',
- }}>
- {/* Header */}
- <header style={{
- position: 'sticky', top: 0, zIndex: 50,
- background: 'var(--grad-sea)',
- padding: '14px 16px 10px',
- paddingTop: 'calc(14px + env(safe-area-inset-top, 0px))',
- }}>
- <div style={{ maxWidth: 520, margin: '0 auto' }}>
- <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
- <button
- onClick={() => {
- if (step === 'start') router.push('/planera')
- else if (step === 'end') setStep('start')
- else if (step === 'interests') setStep('end')
- }}
- aria-label={step === 'start' ? 'Tillbaka till Planera' : 'Föregående steg'}
- style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.15)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
- >
- <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2.5} style={{ width: 16, height: 16 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
- </svg>
- </button>
- <div style={{ flex: 1 }}>
- <div style={{ fontSize: 16, fontWeight: 700, color: '#fff' }}>Planera rutt</div>
- <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)' }}>
- Steg {stepIdx + 1} av {steps.length}
- </div>
- </div>
- </div>
- <div style={{ height: 3, background: 'rgba(255,255,255,0.2)', borderRadius: 2, overflow: 'hidden' }}>
- <div style={{ height: '100%', borderRadius: 2, background: '#fff', width: `${progress}%`, transition: 'width 0.3s ease' }} />
- </div>
- </div>
- </header>
-
- <div style={{ flex: 1, padding: '20px 16px', maxWidth: 520, margin: '0 auto', width: '100%' }}>
-
- {/* Steg 1: Startpunkt */}
- {step === 'start' && (
- <div>
- <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Var börjar turen?</h1>
- <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>Välj din avgångshamn eller startpunkt.</p>
- <DepartureGrid
- onSelect={(d) => { setStartDep(d); setStep('end') }}
- selected={startDep}
+ <div style={{ minHeight: '100dvh', background: 'var(--bg)', paddingBottom: 'calc(var(--fb-top) + 16px)' }}>
+ <GuideBand
+ steg={pagaende}
+ tillbaka={() => { if (step === 'end') setStep('start'); else router.push('/planera') }}
+ tillbakaEtikett={step === 'end' ? 'Föregående steg' : 'Tillbaka till Planera'}
+ rubrik={step === 'end' ? 'Vart ska du?' : 'Var börjar turen?'}
+ underrad={step === 'end'
+ ? <>Från <strong style={{ color: '#fff' }}>{startDep?.name}</strong>, välj destination.</>
+ : endDep
+ ? <>Välj var du startar. Målet är <strong style={{ color: '#fff' }}>{endDep.name}</strong>.</>
+ : 'Välj din avgångshamn eller startpunkt.'}
  />
 
- </div>
- )}
-
- {/* Steg 2: Slutpunkt */}
- {step === 'end' && (
- <div>
- <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Vart ska du?</h1>
- <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>
- Från <strong>{startDep?.name}</strong>, välj destination.
- </p>
+ <div style={{ padding: '10px 16px 0', maxWidth: 552, margin: '0 auto', boxSizing: 'border-box' }}>
+ {step === 'end' ? (
  <DepartureGrid
  onSelect={(d) => { setEndDep(d); setStep('interests') }}
  selected={endDep}
  disabledId={startDep?.id}
  fromDep={startDep}
  />
- </div>
- )}
-
- {/* Steg 3: Intressen */}
- {step === 'interests' && (
- <div>
- <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Vad vill du uppleva?</h1>
- <p style={{ fontSize: 14, color: 'var(--txt3)', margin: '0 0 20px' }}>
- Välj ett eller flera intressen. Vi föreslår stopp längs vägen.
- </p>
-
- {/* Rutt-sammanfattning */}
- {startDep && endDep && (() => {
- const km = Math.round(haversineKm(startDep.lat, startDep.lng, endDep.lat, endDep.lng))
- const tripType = km < 20 ? 'Kort dagstur' : km < 50 ? 'Dagstur' : km < 100 ? 'Helgtur' : 'Flerdagstur'
- return (
- <div style={{ background: 'var(--white)', borderRadius: 14, padding: '12px 16px', marginBottom: 20, border: '1px solid rgba(10,123,140,0.1)' }}>
- <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
- <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
- <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--sea)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{startDep.name}</span>
- <svg viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={2} style={{ width: 16, height: 16, flexShrink: 0 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
- </svg>
- <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--sea)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{endDep.name}</span>
- </div>
- <button
- onClick={() => { setStartDep(endDep); setEndDep(startDep) }}
- title="Byt riktning"
- aria-label="Byt riktning"
- style={{ flexShrink: 0, width: 30, height: 30, borderRadius: '50%', border: '1px solid rgba(10,123,140,0.15)', background: 'var(--bg)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
- >
- <svg viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={2} style={{ width: 14, height: 14 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
- </svg>
- </button>
- </div>
- <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
- <span style={{ background: 'rgba(10,123,140,0.08)', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 800, color: 'var(--sea)' }}>~{km} km</span>
- <span style={{ background: 'rgba(10,123,140,0.05)', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 600, color: 'var(--txt3)' }}>{tripType}</span>
- </div>
- </div>
- )
- })()}
-
- <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 24 }}>
- {INTERESTS.map(i => (
- <button
- key={i.value}
- onClick={() => toggleInterest(i.value)}
- aria-pressed={interests.includes(i.value)}
- style={{
- padding: '14px', borderRadius: 14, cursor: 'pointer', textAlign: 'left',
- border: interests.includes(i.value) ? 'none' : '1px solid rgba(10,123,140,0.12)',
- background: interests.includes(i.value) ? 'var(--grad-sea)' : 'var(--white)',
- boxShadow: interests.includes(i.value) ? '0 4px 16px rgba(10,123,140,0.3)' : '0 1px 6px rgba(0,45,60,0.06)',
- display: 'flex', alignItems: 'center', gap: 10,
- } as React.CSSProperties}
- >
- <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 10, background: interests.includes(i.value) ? 'rgba(255,255,255,0.18)' : 'rgba(10,123,140,0.10)', color: interests.includes(i.value) ? '#fff' : 'var(--sea)', flexShrink: 0 }}>
- <Icon name={i.iconName} size={18} stroke={2} />
- </span>
- <span style={{ fontSize: 13, fontWeight: 700, color: interests.includes(i.value) ? '#fff' : 'var(--txt)' }}>
- {i.label}
- </span>
- </button>
- ))}
- </div>
-
- {error && (
- <p style={{ fontSize: 13, color: 'var(--red, #c03)', marginBottom: 12 }}>{error}</p>
- )}
-
- <button
- onClick={handleCreate}
- disabled={interests.length === 0}
- style={{
- width: '100%', padding: '16px', borderRadius: 16, border: 'none',
- cursor: interests.length > 0 ? 'pointer' : 'not-allowed',
- background: interests.length > 0 ? 'var(--grad-sea)' : 'var(--txt3)',
- color: '#fff', fontSize: 16, fontWeight: 700,
- boxShadow: interests.length > 0 ? '0 4px 20px rgba(10,123,140,0.4)' : 'none',
- transition: 'all 0.2s',
- }}
- >
- {interests.length > 0 ? 'Hitta stopp längs rutten →' : 'Välj minst ett intresse'}
- </button>
- </div>
- )}
-
- {/* Sparar */}
- {step === 'saving' && (
- <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 220, gap: 18 }}>
- <div style={{
-   display: 'flex', alignItems: 'center', justifyContent: 'center',
-   width: 72, height: 72, borderRadius: '50%',
-   background: 'var(--grad-sea)',
-   boxShadow: '0 4px 20px rgba(10,123,140,0.35)',
-   animation: 'spin 2s linear infinite',
- }}>
-   <svg width={32} height={32} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-     <circle cx={12} cy={12} r={10} />
-     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-     <path d="M2 12h20" />
-   </svg>
- </div>
- <div style={{ textAlign: 'center' }}>
-   <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', margin: '0 0 6px' }}>Tittar på kartan…</p>
-   <p style={{ fontSize: 13, color: 'var(--txt3)' }}>Hittar de bästa stoppen längs din rutt</p>
- </div>
- <style>{`@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }`}</style>
- </div>
+ ) : (
+ <DepartureGrid
+ onSelect={(d) => { setStartDep(d); setStep(endDep && endDep.id !== d.id ? 'interests' : 'end') }}
+ selected={startDep}
+ />
  )}
  </div>
  </div>

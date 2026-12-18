@@ -202,6 +202,34 @@ const HANDPLOCKADE = {
   'aspo-blekinge': 'Gäraviken, Aspö, Karlskrona.jpg',
   asperon: 'Asperö July 2025 01.jpg',
   bjorko: 'Björkö (powi) 3.jpg',
+  // 2026-12-01: Björkö i Öckerö kommun (slug bjorko-ockero). Kategorin Bohus-Björkö, hamnen sedd över vattnet.
+  'bjorko-ockero': 'Björkö hamn ca 2021.jpg',
+  // 2026-12-01, omgång 2: Fotö, Källö-Knippla, Hyppeln och Kalvsund. Valda ur Commons-kategorin för varje ö.
+  foto: 'Fotö sedd från Hönö Klåva.jpg',
+  'kallo-knippla': 'View, Källö-Knipplan, Sweden - panoramio.jpg',
+  hyppeln: 'Hyppeln med belyst holme (PICT9719k).jpg',
+  kalvsund: 'Björkö-widok na Kalvsund.jpg',
+  // 2026-12-01, omgång 3: Malmön (Sotenäs) och Väderöarna. Valda ur Commons-kategorin Malmön, Sotenäs och ur Väderöarna-bilderna; motivet står i bildbeskrivningen.
+  malmon: 'Malmön Häuser Hafen.JPG',
+  vaderoarna: 'Hamnen, Väderöarna, Bohuslän.jpg',
+  // 2026-12-01, omgång 4: Lyr (Orust) och Stora Nassa. Lyr: Bryggvingen vid hamnen på Lyr. Stora Nassa: Commons-kategorin Stora Nassa.
+  lyr: 'Bryggvingen Lyr Äng Orust Sweden 01.jpg',
+  'stora-nassa': 'Sommar på Stora Nassa.jpg',
+  // 2026-12-01, omgång 5: Vinön och Arnö. Vinön: färjan M/S Sedna mellan Hampetorp och Vinön (inga andra fria bilder av ön på Commons). Arnö: Utö hus på södra Arnö.
+  vinon: 'MS Sedna 02.JPG',
+  arno: 'Utö hus, juli 2018b.jpg',
+  // 2026-12-01, omgång 6: Flatön, Malön och Ängön (en sida). Ängön och färjeläget sett från Fruvik.
+  flaton: 'Uddevalla Ängöleden Ängön and ferry Malin seen from Fruvik 01.jpg',
+  // 2026-12-01, omgång 7: Otterön (ön sedd från vattnet, kategori Otterön) och Älgön (kategori Älgöns naturreservat).
+  otteron: 'Ottero.JPG',
+  algon: 'Älgön från öst.JPG',
+  // 2026-12-01, omgång 8: Högbonden sedd från väster och Aludden på Seskarö (båda i öns kategori på Commons).
+  hogbonden: 'Högbonden.jpg',
+  seskaro: 'Seskaro Aludden.jpg',
+  // 2026-12-01, omgång 9: Torsö (bron till Torsö, kategori Torsö), Fångö (flygbild från Riksantikvarieämbetet, motiv Fångö) och Norrbyskär (kägelbanan).
+  torso: 'Torsöbron.JPG',
+  fango: 'Fångö - KMB - 16000300022257.jpg',
+  norrbyskar: 'Kägelbanan Norrbyskär 01.JPG',
   'bla-jungfrun': '0047Blå Jungfruns nationalpark.jpg',
   djuro: 'DIMG 1020 (6001707836).jpg',
   dyron: 'Stora Dyrön July 2023 04.jpg',

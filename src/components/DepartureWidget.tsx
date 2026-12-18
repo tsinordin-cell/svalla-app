@@ -203,9 +203,12 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
   }
 
   // Toms beslut 2026-11-29 ("Dölj lång väntan"): resor med över 2 timmars väntan vid ett byte döljs (src/lib/langa-resor.ts).
-  const visade = data ? utanLangVantan(data.trips) : []
-  const allaDolda = Boolean(data && data.trips.length > 0 && visade.length === 0)
-  const forstaDolda = allaDolda ? data?.trips[0] : undefined
+  // Svaret kan sakna trips, eller en resa kan sakna ben. .length på det kastar och tar ner ösidan.
+  const tripsSaknas = data != null && !Array.isArray(data.trips)
+  const trips = (Array.isArray(data?.trips) ? data.trips : []).filter(t => Array.isArray(t.legs))
+  const visade = utanLangVantan(trips)
+  const allaDolda = trips.length > 0 && visade.length === 0
+  const forstaDolda = allaDolda ? trips[0] : undefined
   const nattresa = forstaDolda ? batenGarEfterMidnatt(forstaDolda, arBatben) : false
 
   // Rubriken hette "Hur du tar dig till X" fram till 2026-09-19. Ö-sidan har
@@ -230,7 +233,7 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
           Nästa avgångar till {islandName}
         </h2>
         {/* Märket visades före laddning, även på öar utan avgångar (granskning 2026-10-19). */}
-        {!loading && !error && data && data.trips.length > 0 && (
+        {!loading && !error && !tripsSaknas && data && trips.length > 0 && (
         <span style={{
           background: 'rgba(74, 222, 128, 0.20)',
           color: '#9be59c',
@@ -246,7 +249,7 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
 
       {loading && <Skeleton />}
 
-      {!loading && error && (
+      {!loading && (error || tripsSaknas) && (
         <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', margin: 0 }}>
           Tidtabellinfo ej tillgänglig just nu: prova{' '}
           <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer"
@@ -256,7 +259,7 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
         </p>
       )}
 
-      {!loading && !error && data && data.trips.length === 0 && (
+      {!loading && !error && !tripsSaknas && data && trips.length === 0 && (
         <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', margin: 0 }}>
           Inga avgångar hittade just nu. Försök igen senare eller öppna{' '}
           <a href={reseplanerare.url}
@@ -267,7 +270,7 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
         </p>
       )}
 
-      {!loading && !error && data && data.trips.length > 0 && (
+      {!loading && !error && !tripsSaknas && data && trips.length > 0 && (
         <>
           <div style={{
             display: 'flex', flexDirection: 'column', gap: 10,

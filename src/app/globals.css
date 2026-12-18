@@ -21,6 +21,8 @@
   /* Knappar med vit text på sjöfärgen: i mörkt tema är --sea ljus (#4ab8d4, 2,3:1 mot vitt),
      så knappar använder --sea-knapp i stället (ljust 7,2:1, mörkt 4,6:1). */
   --sea-knapp: #1e5c82;
+  /* Blå fyllning med vit text som ska förbli blå i ljust tema (D1 gör --sea-knapp orange där). Ljust = --sea. */
+  --sea-fylld: #1e5c82;
   /* Statusfärger för små etiketter (säsong, svårighet). Varje par: text + svag bakgrund.
      Valda så att texten håller 4,5:1 även på sin egen tonade bakgrund, i båda temana. */
   --ok:              #1b6e3e;
@@ -46,7 +48,9 @@
   --white: #fffdf8;   /* förhandsvisning 2026-11-19: varmvitt (var #fafeff) */
   --green: #22c55e;
   --red:   #ef4444;
-  --nav-h: 64px;
+  /* Bottenmenyns plats: glaskapseln 64 px + 8 px luft under (2026-12-16). Med hemindikator
+     (safe area) står kapseln 12 px ned i den, därför dras upp till 14 px av. */
+  --nav-h: calc(72px - min(14px, env(safe-area-inset-bottom, 0px)));
   /* ── "Tipsa oss"-knappens yta i nedre högra hörnet ──
      FeedbackWidget är position:fixed och renderas i layout.tsx, alltså på
      VARJE sida. Den ligger på z-index 800 och äter upp hörnet.
@@ -137,8 +141,6 @@
 
 html {
   height: 100%;
-  /* Respektera notch på iPhone */
-  padding-top: env(safe-area-inset-top, 0px);
 }
 
 html, body {
@@ -153,7 +155,39 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, Helvetica, Arial, sans-serif;
   min-height: 100dvh;
   text-rendering: optimizeLegibility;
+  /* Telefonens klocka i hemskärmsappen (black-translucent): sidan börjar under den.
+     Låg på html till 2026-12-17. På body i stället, så att en sticky rad med top: 0 alltid
+     fastnar i fönstrets överkant i både Safari och Chrome; raderna som ska stanna under
+     klockan har top: env(safe-area-inset-top). I en vanlig webbläsare är värdet 0. */
+  padding-top: env(safe-area-inset-top, 0px);
 }
+
+/* ── Hemskärmsappen: bandet bakom telefonens klocka (Tom 2026-12-17) ──
+   Klockan är vit (black-translucent), så ytan bakom den ska vara mörk. Statusrad.tsx lägger
+   ett fast band lika högt som klockans yta, i toppradens djupblå toning. I en vanlig
+   webbläsare är höjden 0.
+   iOS 26 och senare lägger en egen suddig toning över klockans yta i hemskärmsappen. Färgen
+   tar iOS från background-color på ett fast element överst, annars från bodyns ljusa
+   bakgrund (då blev det en vit toning, Toms iPhone 2026-12-17). En toning (background-image)
+   räknas inte, så bandet har en hel färg under toningen och är alltid synligt. */
+.statusrad {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 59;
+  pointer-events: none;
+  background: #1a2f45 linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+}
+[data-theme="dark"] .statusrad {
+  background: #0b1a28 linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
+}
+/* /u/[namn] har ett eget band i profilens toning (.u-statusrad). */
+body:has(.u-statusrad) .statusrad { display: none; }
+/* Sidtoppar som själva lägger env(safe-area-inset-top) i sin padding: de flyttas upp bakom
+   klockan, i stället för att få både bodyns och sin egen luft. */
+.under-klockan { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
 
 /* Alla rubriker använder display-typsnittet (Playfair Display) globalt.
    Body-text fortsätter vara system sans-serif för läsbarhet. */
@@ -224,6 +258,7 @@ img {
   --acc-knapp:  #b5591a;
   --acc-text:   #e8924a;  /* orange TEXT på mörk yta: 6,3:1 mot #22262c */
   --sea-knapp:  #1c7f98;
+  --sea-fylld:  #1c7f98;  /* mörkt: som --sea-knapp, men utan D1-regelns orange i ljust tema */
   --ok:              #4fb874;
   --ok-bg:           rgba(79,184,116,0.14);
   --varning:         #d49a2e;
@@ -347,6 +382,15 @@ img {
 [data-theme="dark"] .route-map-tile {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* Källrad på turkartorna (OSM-licensen). Samma utseende som .md-attr i meddelanden. */
+.route-map-attr {
+  position: absolute; right: 6px; bottom: 5px; z-index: 1;
+  font-size: 10px; line-height: 1.4; padding: 1px 6px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85); color: #3d5865;
+  pointer-events: none; white-space: nowrap;
+}
+[data-theme="dark"] .route-map-attr { background: rgba(7, 15, 24, 0.78); color: #9abccc; }
 
 /* ── Subtle tinted backgrounds ── */
 [data-theme="dark"] [style*="background: rgba(10,123,140,0.04)"],
@@ -845,7 +889,7 @@ img {
     --sea: #ffffff;
   }
   /* Profilens mörka yta går upp under toppraden (44 px + 1 px kant) och under
-     telefonens statusrad (html har padding-top för notchen). Synlig höjd under
+     telefonens statusrad (body har padding-top för notchen). Synlig höjd under
      raden blir 140 - 45 px, så innehållet flyttar upp 45 px. */
   .profil-hero {
     margin-top: calc(-45px - env(safe-area-inset-top, 0px));
@@ -853,7 +897,7 @@ img {
   }
 }
 /* Profilsidan /u/[namn] (2026-11-25, Tom): ingen rad överst längre. Den mörka ytan
-   går upp under telefonens statusrad (html har padding-top för notchen), och
+   går upp under telefonens statusrad (body har padding-top för notchen), och
    tillbaka-knappen ligger rund i hörnet ovanpå den och står kvar vid skroll.
    Plattan är mörk och halvgenomskinlig så att knappen syns även över ljust innehåll. */
 .u-profil-hero {
@@ -906,7 +950,8 @@ img {
   height: env(safe-area-inset-top, 0px);
   /* Samma toning och storlek som den mörka ytan, så att bandet inte syns som en
      egen rand när sidan ligger överst. */
-  background: linear-gradient(160deg, #0d2240 0%, #1a4a5e 50%, #0a7b8c 100%) top left / 100% calc(140px + env(safe-area-inset-top, 0px)) no-repeat;
+  /* Hel färg under toningen: iOS tonar klockans yta efter background-color (se .statusrad). */
+  background: #0f2a45 linear-gradient(160deg, #0d2240 0%, #1a4a5e 50%, #0a7b8c 100%) top left / 100% calc(140px + env(safe-area-inset-top, 0px)) no-repeat;
   z-index: 59;
   pointer-events: none;
 }
@@ -976,6 +1021,177 @@ img {
   }
 }
 
+/* ── Toppraden B2 Havet (Tom 2026-12-14: "Gå live med B2") ──
+   Djupblått havsband med vit logga, samma toning som Inställningarnas havsbalk.
+   Bakgrunden ligger här och inte inline: [data-theme="dark"] header skriver annars över den.
+   :not(.app-topbar--genomskinlig) så att Profilens genomskinliga rad över hero fungerar som förut. */
+.app-topbar--hav:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, rgba(19,32,47,0.97) 0%, rgba(34,56,79,0.97) 45%, rgba(30,92,130,0.97) 100%);
+  backdrop-filter: saturate(1.4) blur(16px);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+}
+[data-theme="dark"] .app-topbar--hav:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, rgba(6,13,22,0.97) 0%, rgba(14,34,51,0.97) 45%, rgba(22,74,106,0.97) 100%) !important;
+  border-bottom-color: transparent !important;
+}
+.app-topbar--genomskinlig .app-topbar-ljus { display: none; }
+/* Överst på sidan är raden helt täckande, så att den och vågen under blir ett band utan skarv
+   (0,97 släppte igenom sidans beige och gav en ljusare rand). Skrollat är den lätt genomskinlig. */
+.app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+}
+[data-theme="dark"] .app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
+  background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%) !important;
+}
+/* I appen och på hemskärmen ligger telefonens statusrad ovanför raden (body har padding för
+   notchen). Bandet fortsätter upp bakom klockan, som på bilden av B2. I en vanlig webbläsare
+   är höjden 0. */
+.app-topbar--hav:not(.app-topbar--genomskinlig)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: env(safe-area-inset-top, 0px);
+  background: inherit;
+  pointer-events: none;
+}
+/* Planera, Rutter, Öar och Färjor utan topprad (Tom 2026-12-15): flikraden ligger överst. I appen och på hemskärmen
+   är telefonens klocka vit (statusBarStyle black-translucent, StatusBar Dark), så ytan bakom
+   klockan får samma djupblå band som toppraden har på övriga sidor. I en vanlig webbläsare
+   är höjden 0. */
+.planera-flikar { position: relative; }
+.planera-flikar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: env(safe-area-inset-top, 0px);
+  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+  pointer-events: none;
+}
+[data-theme="dark"] .planera-flikar::before {
+  background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
+}
+/* Loggan, ikonerna och räknarnas ring: vita mot bandet. Bara på knapparna och loggan,
+   inte på notispanelen som ligger i samma header. */
+.app-topbar--hav .toppknapp,
+.app-topbar--hav .app-topbar-logga {
+  --sea: #ffffff;
+}
+/* Vågen under raden: ligger i sidan och skrollar bort med den. Den går 12 px in över
+   raden under (flikarna), så att ingen bakgrund syns mellan vågen och flikraden. */
+.app-topbar-vag {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -12px;
+  pointer-events: none;
+}
+.app-topbar-vag-1 { stop-color: #13202f; }
+.app-topbar-vag-2 { stop-color: #22384f; }
+.app-topbar-vag-3 { stop-color: #1e5c82; }
+[data-theme="dark"] .app-topbar-vag-1 { stop-color: #060d16; }
+[data-theme="dark"] .app-topbar-vag-2 { stop-color: #0e2233; }
+[data-theme="dark"] .app-topbar-vag-3 { stop-color: #164a6a; }
+@media (min-width: 1024px) {
+  .app-topbar-vag--dold-desktop { display: none; }
+}
+/* Flikraden Flöde · Forum · Topplista under bandet (Tom 2026-12-14: "smälter inte in bra"):
+   på mobil utan vit bakgrund, så att texten och det blå strecket står direkt på sidan under
+   vågen. På dator, där toppraden är dold, är raden som förut. */
+@media (max-width: 1023px) {
+  .flode-flikar { background: transparent !important; }
+}
+
+/* B2 som på bilden (Tom 2026-12-14): överst på sidan sitter raden 11 px lägre och loggan är
+   1,5 gånger större, inne i det högre bandet. Raden är fortfarande 44 + 1 px i sidan, så inget
+   under den flyttar sig när den blir smal. top i stället för transform, eftersom notispanelen
+   är position: fixed och skulle hamna fel inuti ett transformerat element. */
+.app-topbar--stor > div { transition: top 0.22s ease; }
+.app-topbar--stor.app-topbar--overst > div { top: 11px; }
+.app-topbar--stor .app-topbar-logga { transition: transform 0.22s ease; transform-origin: 50% 50%; }
+.app-topbar--stor.app-topbar--overst .app-topbar-logga { transform: scale(1.5); }
+@media (prefers-reduced-motion: reduce) {
+  .app-topbar--stor > div, .app-topbar--stor .app-topbar-logga { transition: none; }
+}
+
+/* Skrollat läge på telefon (Tom 2026-12-16, "som Instagram"): när raden kommer tillbaka mitt
+   på sidan finns inget band. Version 2 efter Toms "ser ut som tidigare bara att den har en
+   fade" och "för tjock skugga": som Instagram ligger en ljus frostning bara bakom telefonens
+   klocka. Under den går innehållet ända upp bakom knapparna och blir bara suddigt, gradvis,
+   utan beige dimma. Knapparna är rena vita cirklar (44 px, mörk ikon, ingen skugga). Loggan
+   visas inte i det läget, bara knapparna som gör något. Överst på sidan är havsbandet B2 kvar som förut.
+   Profilen (Tom 2026-12-16: "Profil har fortfarande gammal top bar när man scrollar upp")
+   får samma läge när man skrollat förbi den mörka ytan: chatt, klocka och kugghjul. */
+@media (max-width: 1023px) {
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) {
+    --topp-frost: color-mix(in srgb, var(--bg) 92%, transparent);
+    --topp-knapp: rgba(255, 255, 255, 0.9);
+    --topp-knapp-linje: rgba(10, 30, 45, 0.07);
+    --topp-ikon: #13232f;
+    --topp-ring: #ffffff;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    padding: 6px 12px 2px !important;
+    border-bottom-color: transparent !important;
+    /* Raden blir 8 px högre (44 px knappar, 6 px luft upptill: 53 px mot 45). Lika mycket
+       negativ marginal under, så att sidan inte hoppar när läget byts. */
+    margin-bottom: -8px;
+  }
+  [data-theme="dark"] :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) {
+    --topp-frost: color-mix(in srgb, var(--bg) 90%, transparent);
+    --topp-knapp: rgba(24, 38, 50, 0.88);
+    --topp-knapp-linje: rgba(255, 255, 255, 0.08);
+    --topp-ikon: #eef4f7;
+    --topp-ring: #182632;
+  }
+  /* Frostningen: sidans färg bara upp till knapparnas överkant (telefonens klocka),
+     därunder bara oskärpa som tonar bort strax under raden. */
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig))::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    top: calc(-1 * env(safe-area-inset-top, 0px));
+    bottom: -10px;
+    height: auto;
+    z-index: -1;
+    background: linear-gradient(to bottom,
+      var(--topp-frost) 0,
+      var(--topp-frost) calc(env(safe-area-inset-top, 0px) - 4px),
+      transparent calc(env(safe-area-inset-top, 0px) + 10px));
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(env(safe-area-inset-top, 0px) + 8px), transparent 100%);
+  }
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) .app-topbar-ljus { display: none; }
+  /* Tom 2026-12-16: "Ta bort Svalla-loggan i det läget och behåll enbart knapparna som har
+     funktion". Loggan döljs bara i skrollat läge; överst på sidan står den kvar i bandet.
+     visibility (inte display) så att knapparna behåller sina platser i rutnätet. */
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) .app-topbar-logga { visibility: hidden; pointer-events: none; }
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) .app-topbar-atgarder { gap: 10px !important; }
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) .toppknapp {
+    --sea: var(--topp-ikon);
+    width: 44px !important;
+    height: 44px !important;
+    background: var(--topp-knapp) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: none !important;
+    box-shadow: 0 0 0 0.5px var(--topp-knapp-linje);
+  }
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) .toppknapp svg { width: 22px; height: 22px; stroke-width: 1.75; }
+  /* Profilen: kugghjulet ligger utanför gruppen med chatt och klocka. */
+  .app-topbar--profil:not(.app-topbar--genomskinlig) .app-topbar-atgarder { margin-right: 8px; }
+  /* Räknaren: ring i knappens färg i stället för bandets mörkblå, på cirkelns kant. */
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) .toppknapp > span { box-shadow: 0 0 0 2px var(--topp-ring) !important; top: -1px !important; right: -2px !important; }
+}
+
+
 /* ── Focus visible (keyboard nav) ── */
 :focus-visible {
   outline: 2.5px solid var(--sea);
@@ -1025,7 +1241,9 @@ img {
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  transform: translateY(-200%);
+  /* Klockans höjd också, annars sticker länkens nederkant fram bakom klockan i hemskärmsappen
+     (2026-12-17). I en vanlig webbläsare är värdet 0. */
+  transform: translateY(calc(-200% - env(safe-area-inset-top, 0px)));
 }
 .skip-link:focus {
   transform: none;
@@ -1115,32 +1333,28 @@ img {
 }
 
 /* ── Nav FAB — två varianter: mobil cirkel, desktop full-width pill ── */
-/* 2026-11-24 (riktning C, "Vattenlinjen"): cirkel i appens sjöblå med loggans segel,
-   utan glans. Den sticker upp ur menyn och står i dyningen (.nav-dyning). Vald sida
-   (/logga) visas med en ring och fet text. Syns bara under 1024 px. */
+/* 2026-12-16 (Tom valde A, "Glaskapsel"): under 1024 px är bottenmenyn en flytande
+   glaskapsel med samma glas som Utforska (vitt glas, oskärpa, ingen skugga). Logga tur
+   är en mörkblå cirkel med loggans segel mitt i kapseln, utan text under (namnet finns
+   kvar för skärmläsare). Vid skroll nedåt krymper kapseln (.svalla-nav--kompakt, Nav.tsx). */
 .nav-fab-plats {
   display: block;
   position: relative;
-  width: 52px;
-  height: 30px;
+  width: 50px;
+  height: 50px;
 }
 .nav-fab-mobile {
-  position: absolute;
-  top: -23px;
-  left: 50%;
-  margin-left: -23px;
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: var(--sea-knapp);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 5px 14px rgba(20, 63, 92, 0.28);
-  transition: box-shadow 0.16s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
 .nav-fab-wrap[aria-current="page"] .nav-fab-mobile {
-  box-shadow: 0 0 0 3px var(--nav-yta), 0 0 0 5px var(--sea);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 2px var(--nav-kapsel-ring, #fff), 0 0 0 4px var(--sea);
 }
 .nav-fab-label {
   font-size: 11px;
@@ -1152,52 +1366,77 @@ img {
   color: var(--sea);
 }
 /* Delar som bara finns i bottenmenyn (visas i mediefrågan nedan). */
-.nav-dyning,
-.nav-vag,
 .nav-etikett-mobil,
 .nav-olast-prick {
   display: none;
 }
 @media (max-width: 1023px) {
-  /* Heltäckande varmvit yta: dyningen ritas i samma färg, och en genomskinlig
-     meny med oskärpa hade fått en annan ton än den. */
-  /* Mörkt tema har en allmän regel för allt med oskärpa (rgba(9,21,35,0.90)); den
-     andra väljaren här vinner över den. */
-  .svalla-nav,
-  [data-theme="dark"] .svalla-nav {
-    background: var(--nav-yta) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+  /* Själva <nav> är kapseln: glaset ligger på samma element som förut, eftersom Safari
+     bara suddar bakgrunden för ett element som har oskärpan själv (inte för ett barn
+     till ett lager med transform). Platsen under den hålls av --nav-h. */
+  nav.svalla-nav,
+  [data-theme="dark"] nav.svalla-nav {
+    --nav-inaktiv: #35505e;
+    --nav-kapsel: rgba(255, 255, 255, 0.68);
+    --nav-kapsel-kant: rgba(255, 255, 255, 0.8);
+    --nav-kapsel-linje: rgba(20, 60, 85, 0.10);
+    --nav-kapsel-ring: #fff;
+    --nav-markering: rgba(30, 92, 130, 0.13);
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 auto;
+    bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px)) !important;
+    height: 64px !important;
+    width: auto !important;
+    max-width: min(460px, calc(100% - 24px)) !important;
+    padding: 0 6px !important;
+    box-sizing: border-box;
+    border-radius: 32px !important;
+    transform: translateZ(0) !important;
+    background: var(--nav-kapsel) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    border: 1px solid var(--nav-kapsel-kant) !important;
+    /* En hårlinje utanför glaset, ingen skugga: kapseln syns mot ljust glas och vit sida. */
+    box-shadow: 0 0 0 1px var(--nav-kapsel-linje) !important;
   }
-  .nav-dyning {
-    display: block;
+  [data-theme="dark"] nav.svalla-nav {
+    --nav-inaktiv: #a9c1cc;
+    --nav-kapsel: rgba(16, 28, 38, 0.66);
+    --nav-kapsel-kant: rgba(255, 255, 255, 0.14);
+    --nav-kapsel-linje: rgba(0, 0, 0, 0.35);
+    --nav-kapsel-ring: #0f1c26;
+    --nav-markering: rgba(74, 184, 212, 0.16);
+  }
+  .svalla-nav .nav-inner {
+    height: 100%;
+    align-items: center !important;
+  }
+  .svalla-nav .nav-tab-link,
+  .svalla-nav .nav-fab-wrap {
+    height: 100%;
+    min-width: 0;
+    isolation: isolate;
+  }
+  /* Vald flik: en ljus kapsel bakom ikon och namn (som Instagram och iOS). */
+  .svalla-nav .nav-tab-link[aria-current="page"]::before {
+    content: '';
     position: absolute;
-    left: 50%;
-    top: -21px;
-    margin-left: -76px;
-    width: 152px;
-    height: 21px;
-    pointer-events: none;
+    inset: 5px 2px;
+    border-radius: 999px;
+    background: var(--nav-markering);
+    z-index: -1;
   }
-  /* En signal för aktiv flik (vågen) i stället för tre (streck, platta, fet text). */
-  .nav-tab-ikon { background: transparent !important; }
+  .nav-tab-ikon { background: transparent !important; height: 28px !important; }
   .nav-active-bar { display: none !important; }
-  .nav-vag {
-    display: block;
-    position: absolute;
-    top: -7px;
-    left: 50%;
-    margin-left: -15px;
-    width: 30px;
-    height: 11px;
-    pointer-events: none;
-  }
-  .nav-etikett-mobil { display: inline; }
+  .nav-fab-label { display: none; }
+  .nav-etikett { display: block; line-height: 13px; max-height: 13px; }
+  .nav-etikett-mobil { display: block; }
   .nav-etikett-dator { display: none; }
   /* Pricken sa bara att man är inloggad hos sig själv. */
   .nav-online-prick { display: none; }
   /* 2026-11-25 (Tom): olästa notiser eller meddelanden. Samma orange som räknarna
-     på klockorna, med en kant i menyns färg så att den syns mot profilbilden. */
+     på klockorna, med en kant i kapselns färg så att den syns mot profilbilden. */
   .nav-olast-prick {
     display: block;
     position: absolute;
@@ -1207,16 +1446,31 @@ img {
     height: 10px;
     border-radius: 50%;
     background: var(--acc-knapp, #b5591a);
-    border: 2px solid var(--nav-yta);
+    border: 2px solid var(--nav-kapsel-ring);
     box-sizing: content-box;
     pointer-events: none;
   }
+  /* Krympt kapsel vid skroll nedåt: lägre och smalare, bara ikoner. Tryckytorna är
+     minst 48 x 56 px. Sidans utrymme (--nav-h) ändras inte, så inget hoppar. */
+  nav.svalla-nav.svalla-nav--kompakt {
+    height: 50px !important;
+    max-width: min(310px, calc(100% - 24px)) !important;
+    border-radius: 25px !important;
+    padding: 0 4px !important;
+  }
+  .svalla-nav--kompakt .nav-etikett { opacity: 0; max-height: 0; }
+  .svalla-nav--kompakt .nav-tab-link,
+  .svalla-nav--kompakt .nav-fab-wrap { gap: 0 !important; }
+  .svalla-nav--kompakt .nav-tab-link[aria-current="page"]::before { inset: 4px 3px; }
+  .svalla-nav--kompakt .nav-fab-mobile { transform: scale(0.8); }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .nav-vag { animation: navVag 0.18s ease-out; }
-}
-@keyframes navVag {
-  from { opacity: 0; transform: scaleX(0.4); }
+  nav.svalla-nav {
+    transition: height 0.26s cubic-bezier(0.32, 0.72, 0, 1), max-width 0.26s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .nav-etikett { transition: opacity 0.16s ease, max-height 0.26s cubic-bezier(0.32, 0.72, 0, 1); }
+  .nav-fab-mobile { transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.16s ease; }
+  .svalla-nav .nav-tab-link[aria-current="page"]::before { transition: inset 0.26s cubic-bezier(0.32, 0.72, 0, 1); }
 }
 @media (min-width: 1024px) {
   /* Sidomenyn har sin egen Logga tur-knapp; platsen för cirkeln ska inte ta höjd där. */
@@ -1293,6 +1547,8 @@ img {
 .bild-knapp:hover { background: rgba(0, 30, 45, 0.72); }
 .bild-knapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .bild-knapp svg { width: 18px; height: 18px; }
+/* Pilen med text "Rutten" när man kom från en rutt (Tom 2026-12-14). */
+.bild-knapp.bild-knapp-text { width: auto; padding: 0 15px 0 10px; gap: 4px; border-radius: 20px; font: 600 14px/1 Inter, system-ui, sans-serif; }
 
 /* Logga tur (2026-11-24): tipset om att spåra med telefonen visas bara på dator. */
 .logga-mobiltips { display: none; }
@@ -1310,6 +1566,13 @@ img {
    (2026-11-26, premiumsteg 1). På dator syns sidomenyn som på övriga appsidor. */
 @media (max-width: 1023px) {
   nav.svalla-nav.svalla-nav--doljmobil { display: none !important; }
+}
+
+/* Arket Redigera profil på telefon: bottenmenyn döljs medan arket är öppet, så
+   att den inte skär Avbryt och Spara eller lägger sig över formuläret när
+   tangentbordet är uppe (2026-12-15, Toms bilder). */
+@media (max-width: 1023px) {
+  body.redigerar-profil nav.svalla-nav { display: none !important; }
 }
 
 /* ── Desktop nav — left sidebar ≥1024px ── */
@@ -1462,7 +1725,9 @@ img {
   top: 0;
   left: 0;
   right: 0;
-  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  /* 2026-12-16 (Glaskapseln): kartan går ända ned, bakom den flytande menyn.
+     Gardinen, vädret och kortet står ovanför menyn (UpptackExplorer, --upx-nav). */
+  bottom: 0;
   overflow: hidden;
 }
 @media (min-width: 1024px) {
@@ -2019,3 +2284,69 @@ html:not([data-theme="dark"]) [style*="color:#3f9d5a"]{color:#2b7a43!important}
 h2[style^="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:16px"],h2[style^="font-size:16px;font-weight:700;margin-bottom:8px"]{font-size:24px!important;line-height:1.2!important}
 h2[style^="font-size:15px;font-weight:700;color:var(--txt);margin:0 0 6px"]{font-size:18px!important}
 html:not([data-theme="dark"]) :is(a,button)[style*="background:#1a4a6b;color:#fff"]{background:var(--acc-knapp,#b5591a)!important}
+
+/* ── Platssidan (2026-12-05, Toms beslut D) ─────────────────────────────
+   Telefon: en spalt i samma ordning som förut. Dator: rubrik och innehåll
+   till vänster, kontakt, karta och knappar i en klistrad spalt till höger,
+   så att sidan inte blir en smal remsa mitt på en bred skärm. */
+.plats-yta { max-width: 600px; margin: 0 auto; padding: 0 16px 16px; }
+@media (min-width: 1024px) {
+  .plats-yta {
+    max-width: 1120px; padding: 0 32px 40px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 32px;
+    grid-template-areas: "huvud sida" "resten sida"; align-items: start;
+  }
+  .plats-huvud { grid-area: huvud; min-width: 0; }
+  .plats-resten { grid-area: resten; min-width: 0; }
+  .plats-sida { grid-area: sida; position: sticky; top: 24px; margin-top: 24px; min-width: 0; }
+  .plats-sida > section:first-child { margin-top: 0 !important; }
+}
+
+/* Ägarrutan: bara när sidan öppnas från vårt mejl (PlaceAgarRuta). */
+.agar-ruta {
+  background: var(--white); border: 1px solid rgba(10,123,140,0.14); border-radius: 18px;
+  padding: 18px; margin: 0 0 14px; box-shadow: 0 10px 30px rgba(0,45,60,0.10);
+}
+.agar-ruta-topp { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.agar-ruta-etikett { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-text); }
+.agar-ruta-not { font-size: 12px; color: var(--txt3); }
+.agar-ruta-rubrik { margin: 10px 0 6px; font-size: 22px; line-height: 1.2; color: var(--txt); }
+.agar-ruta-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--txt2); }
+.agar-ruta-underrubrik { margin: 16px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--txt3); }
+.agar-ruta-lista { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: var(--txt); }
+.agar-ruta-lista li { display: flex; gap: 10px; align-items: center; }
+.agar-plus { width: 22px; height: 22px; flex-shrink: 0; border-radius: 11px; background: rgba(10,123,140,0.10); color: var(--acc-text); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; line-height: 1; }
+.agar-ruta-finns { margin: 12px 0 0; font-size: 12.5px; color: var(--txt3); line-height: 1.45; }
+.agar-ruta-knapp {
+  margin-top: 16px; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 50px;
+  border: none; cursor: pointer; font-family: inherit;
+  border-radius: 14px; background: var(--acc-knapp); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700;
+}
+.agar-ruta-knapp:hover { filter: brightness(0.95); }
+.agar-ruta-knapp:disabled { opacity: 0.7; cursor: progress; }
+.agar-ruta-knapp:focus-visible, .agar-valj:focus-visible, .agar-tummar button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.agar-form { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; border-top: 1px solid rgba(10,123,140,0.12); padding-top: 16px; }
+.agar-falt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.agar-rad > .agar-falt { flex: 1 1 200px; }
+.agar-rad { display: flex; flex-wrap: wrap; gap: 14px; }
+.agar-etikett { font-size: 13px; font-weight: 600; color: var(--txt); }
+.agar-valfri { font-weight: 400; color: var(--txt3); }
+.agar-form input[type="text"], .agar-form input[type="email"], .agar-form textarea {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--txt);
+  background: var(--bg); border: 1.5px solid rgba(10,123,140,0.22); border-radius: 12px; padding: 10px 12px;
+}
+.agar-form textarea { resize: vertical; line-height: 1.45; }
+.agar-form input:focus, .agar-form textarea:focus { outline: none; border-color: var(--sea); box-shadow: 0 0 0 3px rgba(10,123,140,0.15); }
+.agar-valj {
+  align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+  background: transparent; color: var(--acc-text); border: 1.5px dashed rgba(10,123,140,0.45);
+}
+.agar-tummar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.agar-tummar li { position: relative; aspect-ratio: 1; max-width: 100%; border-radius: 10px; overflow: hidden; background: rgba(10,123,140,0.08); }
+.agar-tummar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.agar-tummar button {
+  position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 14px; border: none; cursor: pointer;
+  background: rgba(0,0,0,0.6); color: #fff; font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center;
+}
+.agar-fel { margin: 0; font-size: 13.5px; color: #b42318; font-weight: 600; }
+.agar-ruta-fot { margin: 10px 0 0; font-size: 12px; color: var(--txt3); text-align: center; }

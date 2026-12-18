@@ -20,7 +20,6 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import type { Tour } from '@/lib/supabase'
-import AppTopBar from '@/components/AppTopBar'
 import EmptyState from '@/components/EmptyState'
 import { categoryColor as categoryColorTokens } from '@/lib/tokens'
 import type { TurBild } from './page'
@@ -220,7 +219,10 @@ export default function RutterVyer({
           notiser). Före: egen rad med sidnamn, antal och Thorkel-knapp. Thorkel
           nås från Planera-fliken och menyn. Sidnamnet är kvar som h1 för
           skärmläsare och sökmotorer; antalet vid filtrering står ovanför listan. */}
-      <AppTopBar doljPaDesktop />
+      {/* 2026-12-15 (Tom: "Bort me top bar", efter Planera samma dag): ingen topprad på
+          Rutter, Öar och Färjor heller. Flikraden ligger överst; bakom telefonens klocka i
+          appen ligger samma djupblå band (.planera-flikar i globals.css). Dator oförändrad,
+          raden var redan dold där. */}
       <h1 className="sr-only">{vy === 'oar' ? 'Öar' : vy === 'farjor' ? 'Färjor' : 'Rutter'}</h1>
 
       {/* Vy-toggle: Planera / Rutter / Öar / Färjor.
@@ -230,6 +232,7 @@ export default function RutterVyer({
           med aria-current på den aktiva, som Tab och skärmläsare förstår. */}
       <nav
         aria-label="Vy"
+        className="planera-flikar"
         style={{
           display: 'flex',
           gap: 0,

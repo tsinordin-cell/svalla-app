@@ -54,9 +54,10 @@ const ITEMS: LandingItem[] = [
  // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/uto.html — "Kollektivtrafik: Pendeltåg till Västerhaninge. Buss till Årsta brygga. Waxholmsbåt året om till Gruvbryggan." (läst 2026-11-09)
  // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "Men från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året." (läst 2026-11-09)
  // KÄLLA: https://kund.printhuset-sthlm.se/wa/h21.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "21A ÅRSTA – UTÖ"; uppmätt i tabellen: Årsta brygga–Gruvbryggan (Utö) 35–75 min (läst 2026-11-09)
- description: 'Södra skärgårdens unika ö, en före detta järngruva med pittoresk by. Utö Värdshus, cykelleder och naturreservat. Nås året om med Waxholmsbolaget från Årsta brygga i Haninge, 35 till 75 min. Fantastisk höstdestination när trängseln försvunnit.',
+ // KÄLLA: https://kund.printhuset-sthlm.se/wa/w21.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "21A ÅRSTA – UTÖ", "Årsta brygga"; uppmätt i tabell 21A: Årsta brygga–Gruvbryggan 50–75 min på 15 turer, 55 min på 9 av dem; tur 2107 (måndag–torsdag 18.00) angör inte Gruvbryggan, bara Näsudden och Spränga (läst 2026-12-08)
+ description: 'Södra skärgårdens unika ö, en före detta järngruva med pittoresk by. Utö Värdshus, cykelleder och naturreservat. Nås året om med Waxholmsbolaget från Årsta brygga i Haninge, 35 till 75 min (vintertabellen 13 december 2026 till 11 april 2027: 50 till 75 min). Fantastisk höstdestination när trängseln försvunnit.',
  href: '/o/uto',
- meta: 'Södra skärgården · Via Årsta brygga · 35 till 75 min',
+ meta: 'Södra skärgården · Via Årsta brygga · 35 till 75 min, vintertabellen 50 till 75 min',
  },
  {
  icon: '🏰',
@@ -77,10 +78,10 @@ const ITEMS: LandingItem[] = [
  icon: '🍦',
  title: 'Möja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
- description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Drygt 30 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
+ description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Cirka 30 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
  href: '/o/moja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
-    // UPPMÄTT: precomputed-routes stromkajen_to_moja 58,7 km = 31,7 NM, validated (2026-08-23). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
+    // UPPMÄTT: precomputed-routes stromkajen_to_moja 55,5 km = 30,0 NM till Möjaström brygga, validated (2026-12-13; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
     meta: 'Mellanskärgården · 30 sjömil',
  },
  {

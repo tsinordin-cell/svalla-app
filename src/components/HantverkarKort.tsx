@@ -1,6 +1,6 @@
 import Icon from '@/components/Icon'
 import {
-  synligaYrken, YRKE_ETIKETT,
+  synligaYrken, visadEpost, YRKE_ETIKETT,
   type Hantverkare, type Kallniva,
 } from '@/app/o/hantverkare-data'
 
@@ -52,6 +52,8 @@ export function nasUtanBat(gettingThere: { method: string; desc: string }[], nam
 
 export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantverkare; oSlug?: string; utanBat?: boolean }) {
   const yrken = synligaYrken(h)
+  // GDPR alt 1: namngivna mejladresser visas aldrig (2026-12-01, kort 217201d7).
+  const epost = visadEpost(h)
   // Grönt märke bara när en människa ringt, dvs. när verifierad är ett objekt (2026-11-02, mall-0071).
   const uppringd = typeof h.verifierad === 'object' && h.verifierad !== null
 
@@ -88,7 +90,7 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
           <a
             href={h.behorighetKalla}
             target="_blank"
-            rel="nofollow noopener"
+            rel="nofollow noopener noreferrer"
             style={{
               fontSize: 11, padding: '2px 9px', borderRadius: 999,
               background: 'var(--sea-08)', color: 'var(--sea)',
@@ -133,13 +135,13 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
             {h.telefon}
           </a>
         )}
-        {h.epost && (
-          <a href={`mailto:${h.epost}`} style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
-            {h.epost}
+        {epost && (
+          <a href={`mailto:${epost}`} style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
+            {epost}
           </a>
         )}
         {h.webb && (
-          <a href={h.webb} target="_blank" rel="nofollow noopener" style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
+          <a href={h.webb} target="_blank" rel="nofollow noopener noreferrer" style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
             {h.webb.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
           </a>
         )}
@@ -159,7 +161,7 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
         {KALL_TEXT[h.kalla.niva]}
         {h.kalla.niva === 'egen-sajt' ? ' ' : ', '}
         {h.kalla.niva === 'egen-sajt' && (
-          <a href={h.kalla.url} target="_blank" rel="nofollow noopener" style={{ color: 'var(--txt3)' }}>
+          <a href={h.kalla.url} target="_blank" rel="nofollow noopener noreferrer" style={{ color: 'var(--txt3)' }}>
             ({h.kalla.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]})
           </a>
         )}

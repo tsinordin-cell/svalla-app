@@ -23,6 +23,7 @@
  * inga sökord från den gamla titeln faller bort utom "buss" där öns data
  * inte har någon buss.
  */
+import { aktuelltAr, medAktuelltAr } from '@/lib/aktuelltAr'
 export const KOMMA_DIT_TITLAR: Record<string, { titel: string; hamn: string }> = {
   karingon: { titel: 'Båt och färja till Käringön från Tuvesvik: hur tar man sig dit 2026', hamn: 'Tuvesvik' },
   vrango: { titel: 'Färja till Vrångö: båt 281 från Saltholmen: hur tar man sig dit 2026', hamn: 'Saltholmen' },
@@ -66,9 +67,9 @@ export function harBat(fardsatt: string[]): boolean {
  */
 export function kommaDitTitel(slug: string, namn: string, fardsatt: string[] = []): string {
   const egen = KOMMA_DIT_TITLAR[slug]?.titel
-  if (egen) return egen
+  if (egen) return medAktuelltAr(egen)
   const satt = harBat(fardsatt)
     ? 'Båt och resväg'
     : fardsatt.some(m => /buss/i.test(m)) && fardsatt.some(m => /bil/i.test(m)) ? 'Bil och buss' : 'Resväg'
-  return `Hur tar man sig till ${namn}? ${satt} 2026`
+  return `Hur tar man sig till ${namn}? ${satt} ${aktuelltAr()}`
 }

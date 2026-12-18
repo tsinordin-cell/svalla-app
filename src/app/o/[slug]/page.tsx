@@ -1,4 +1,5 @@
 import { serializeForScript } from '@/lib/serializeForScript'
+import { aktuelltAr, medAktuelltAr } from '@/lib/aktuelltAr'
 import type { Metadata } from 'next'
 import SidHuvud from '@/components/SidHuvud'
 import { regionForIsland } from '@/lib/region-lank'
@@ -8,6 +9,7 @@ import { ALL_ISLANDS, getIsland } from '../island-data'
 import SvallaLogo from '@/components/SvallaLogo'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { ISLAND_COORD_MAP } from '@/lib/islandCoords'
+import { planeraHamnForO } from '@/lib/planner-client'
 import IslandWeatherClient from '@/components/IslandWeatherClient'
 import SaveIslandButton from '@/components/SaveIslandButton'
 import MarkVisitedButton from '@/components/MarkVisitedButton'
@@ -41,9 +43,14 @@ import { stryksKlockslag } from '@/lib/klockslagStrykning'
 import { krogarIDatabasen } from '@/lib/islandPlaces'
 // Ösidan Navet (förslag E), godkänd av Max 2026-11-28. Förslagsväxlaren finns bara på grenen forslag/osidor.
 import OsidaForslag from '@/components/OsidaForslag'
+import { gruppFor } from '@/app/oar/oar-categories'
+
+/** Grupperna i listan Öar (/oar), för ösidans pil vid direktlänk. */
+const OAR_GRUPPER = { norra: 1, mellersta: 1, södra: 1, malaren: 1, sormland: 1, bohuslan: 1, goteborg: 1, ovriga: 1 }
 import { commonsTumme } from '@/lib/commonsTumme'
-import { platsbild } from '@/lib/platsbilder'
+import { platsbild, delningsbild } from '@/lib/platsbilder'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import BestallningsRuta from '@/components/BestallningsRuta'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -86,7 +93,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  const beskrAmnen = [...amnen, ...(harBadData ? ['badplatser'] : []), 'hur du tar dig dit']
  return {
  // Faktagranskningen 2026-11-02 (mall-0002): "restauranger" stämde inte för Husarö (kafé i lanthandeln).
- title: island.seoTitle ? `${island.seoTitle}` : `${island.name} 2026: ${amnen.length > 1 ? `${amnen.slice(0, -1).join(', ')} & ${amnen[amnen.length - 1]}` : amnen[0]}`,
+ // Året följer kalendern (Max 2026-12-01): titeln anger säsongen, inte ett datum. Se src/lib/aktuelltAr.ts.
+ title: island.seoTitle ? medAktuelltAr(island.seoTitle) : `${island.name} ${aktuelltAr()}: ${amnen.length > 1 ? `${amnen.slice(0, -1).join(', ')} & ${amnen[amnen.length - 1]}` : amnen[0]}`,
  description: metaBeskrivning(island.seoDescription ?? `Guide till ${island.name}: ${beskrAmnen.slice(0, -1).join(', ')} och ${beskrAmnen[beskrAmnen.length - 1]}. ${island.tagline}`),
  keywords: [
   `${island.name.toLowerCase()} guide`,
@@ -220,6 +228,7 @@ export default async function IslandPage({ params }: Props) {
    const coordLng = island.lng ?? ISLAND_COORD_MAP[slug]?.lng
    const hasCoords = !!(coordLat && coordLng)
    const foto = OBILDER[island.slug]
+   const topp = delningsbild(island.slug)
    const scb = SCB_OAR[island.slug]
    const mapsUrl = hasCoords
      ? `https://www.google.com/maps?q=${coordLat},${coordLng}`
@@ -238,7 +247,16 @@ export default async function IslandPage({ params }: Props) {
            url: `https://svalla.se/o/${island.slug}`,
            // Delningskortet (färgtoning med namn och restid) är ingen bild av ön. Fotot som
            // visas på sidan, med fotograf och licens; saknas foto står ingen bild (2026-11-02, mall-0011 omarbete).
-           ...(foto ? {
+           // Samma foto som överst på sidan (platsbilder.ts) i första hand, annars det äldre fotot (2026-11-30).
+           ...(topp && topp.url.startsWith('https://') ? {
+             image: {
+               '@type': 'ImageObject',
+               contentUrl: topp.url,
+               creditText: topp.fotograf,
+               ...(topp.licensUrl ? { license: topp.licensUrl } : {}),
+               ...(topp.kalla ? { acquireLicensePage: topp.kalla } : {}),
+             },
+           } : foto ? {
              image: {
                '@type': 'ImageObject',
                contentUrl: foto.url,
@@ -317,12 +335,15 @@ export default async function IslandPage({ params }: Props) {
    tagline: island.tagline,
    region: regionForIsland(island.regionLabel).namn,
    regionHref: regionForIsland(island.regionLabel).href,
+   oarHref: `/oar#region-${gruppFor(island, OAR_GRUPPER)}`,
    ingress: island.description?.[0] ?? island.tagline,
    foto: OBILDER[island.slug] ? { url: commonsTumme(OBILDER[island.slug]!.url, 1280), fotograf: OBILDER[island.slug]!.fotograf, licens: OBILDER[island.slug]!.licens } : null,
    restid: klockslagsregler(stryksKlockslag(slug, 'ösidan')).utanKlockslag(island.facts.travel_time ?? ''),
    sasong: island.facts.season ?? '',
    perfekt: island.facts.best_for ?? '',
    karaktar: island.facts.character ?? '',
+   // Kort B2: målet i ruttplaneraren, bara där planeraren har en hamn med öns namn.
+   planeraTill: planeraHamnForO(island.name, island.lat ?? ISLAND_COORD_MAP[island.slug]?.lat, island.lng ?? ISLAND_COORD_MAP[island.slug]?.lng)?.id ?? null,
    krogar: island.restaurants.map(r => ({ namn: r.name, typ: r.type, text: r.desc, ...(r.open_season ? { sasong: r.open_season } : {}), ...(platsbild(island.slug, r.name) ? { foto: platsbild(island.slug, r.name)! } : {}) })),
    boenden: island.accommodation.map(a => ({ namn: a.name, typ: a.type, text: a.desc, ...(platsbild(island.slug, a.name) ? { foto: platsbild(island.slug, a.name)! } : {}) })),
    gora: island.activities.map(a => ({ namn: a.name, text: a.desc, ikon: String(emojiToIcon(a.icon) ?? 'tower') })),
@@ -925,6 +946,8 @@ export default async function IslandPage({ params }: Props) {
  {island.getting_there.length > 0 && (
  <section data-vidareklick="resa" style={{ marginBottom: 52 }}>
  <SectionHeader icon="ship" title="Ta sig dit" />
+ {/* Beställningsrutan (Toms ja 2026-12-14), före färdsätten. */}
+ <BestallningsRuta slug={slug} niva={3} />
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  {/* Korten utan klockslag (tid och text), som på komma-dit; enligt Toms beslut 10 (src/lib/klockslagStrykning.ts;
      mallarnas runda 7, 2026-11-17). "från" bara när from är en ort (arOrt). */}

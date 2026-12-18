@@ -6,29 +6,22 @@ import Link from 'next/link'
 import { createServerSupabaseClient as createClient } from '@/lib/supabase-server'
 import type { ScoredStop } from '@/lib/planner'
 import { haversineKm, crossTrack } from '@/lib/planner'
-import { buildRouteForecast } from '@/lib/routeForecast'
-import PlaneraCTA from './PlaneraCTA'
-import PlaneraShare from './PlaneraShare'
+import { buildRouteForecast, classifyBand } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
-import PlaneraDistanceBadge from './PlaneraDistanceBadge'
-import PlaneraIslands from './PlaneraIslands'
-import PlaneraMarkVisited from './PlaneraMarkVisited'
-import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
+import RuttHandlingar from './RuttHandlingar'
+import { bortDolda, naraLeden } from '@/lib/stoppNara'
+import VindRad, { type VindData } from './VindRad'
+import type { LangsPost } from './LangsVagen'
+import { OBILDER } from '@/app/o/obilder.generated'
+import { commonsTumme } from '@/lib/commonsTumme'
+import { islandsAlongRoute, sjoledFor } from '@/lib/islandsAlongRoute'
 import RouteDisclaimer from '@/components/RouteDisclaimer'
 import RouteFeedbackButton from '@/components/RouteFeedbackButton'
-import RouteWeatherStrip from '@/components/RouteWeatherStrip'
-import SaveRouteCTA from '@/components/SaveRouteCTA'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
 type Props = { params: Promise<{ id: string }> }
 
 // ── Display helpers ────────────────────────────────────────────────────────
-
-// Mappning från intresse/anledning till SVG-ikonnamn (Icon-komponenten).
-// Tomma emoji-strängar bröt ut som tomma blåa cirklar på kartan.
-const INTEREST_ICON: Record<string, 'utensils' | 'sun' | 'waves' | 'anchor' | 'leaf' | 'fuel'> = {
- krog: 'utensils', bastu: 'sun', bad: 'waves', brygga: 'anchor', natur: 'leaf', bensin: 'fuel',
-}
 
 const REASON_ICON: Record<string, 'utensils' | 'sun' | 'waves' | 'anchor' | 'leaf' | 'fuel'> = {
  'Krog längs rutten': 'utensils',
@@ -66,15 +59,6 @@ const REASON_COLOR: Record<string, string> = {
  'Brygga att lägga till vid': '#1a4a5e',
  'Naturupplevelse längs rutten': '#2a9d5c',
  'Bränslestopp längs rutten': '#c96e2a',
-}
-
-const REASON_BG: Record<string, string> = {
- 'Krog längs rutten': 'rgba(232,146,74,0.12)',
- 'Bastu längs rutten': 'rgba(217,119,6,0.12)',
- 'Badplats längs rutten': 'rgba(45,122,170,0.12)',
- 'Brygga att lägga till vid': 'rgba(26,74,94,0.10)',
- 'Naturupplevelse längs rutten': 'rgba(42,157,92,0.12)',
- 'Bränslestopp längs rutten': 'rgba(201,110,42,0.12)',
 }
 
 // ── Metadata ───────────────────────────────────────────────────────────────
@@ -171,7 +155,9 @@ export default async function PlaneraIdPage({ params }: Props) {
  if (egenTur?.id) doneTripId = egenTur.id
  }
 
- const stops: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
+ // Bara stopp inom 2 km från leden, även på rutter som sparades med den gamla
+ // korridoren på upp till 8 km (2026-12-13).
+ const sparadeStopp: ScoredStop[] = Array.isArray(route.suggested_stops) ? route.suggested_stops : []
  const interests: string[] = Array.isArray(route.interests) ? route.interests : []
 
  // Haversine-distans (rät linje) — visas direkt i headern.
@@ -179,7 +165,7 @@ export default async function PlaneraIdPage({ params }: Props) {
  const haversineDistKm = Math.round(haversineKm(route.start_lat, route.start_lng, route.end_lat, route.end_lng))
 
  // Hämta stops + väderprognos parallellt för kortast möjlig väntetid
- const fetchStops = stops.length === 0
+ const fetchStops = (sparadeStopp.length === 0
    ? fetch(`${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://svalla.se'}/api/planera`, {
        method: 'POST',
        headers: { 'content-type': 'application/json' },
@@ -189,7 +175,13 @@ export default async function PlaneraIdPage({ params }: Props) {
        .then(r => r.ok ? r.json() as Promise<{ stops?: ScoredStop[] }> : Promise.resolve({ stops: [] }))
        .then(j => j.stops ?? [])
        .catch((): ScoredStop[] => [])
-   : Promise.resolve(stops)
+   : Promise.resolve(sparadeStopp)
+ ).then(naraLeden).then(async stopp => {
+   // Platser som dolts efter att rutten sparades visas inte (2026-12-14).
+   if (stopp.length === 0) return stopp
+   const { data, error } = await supabase.from('restaurants').select('id').in('id', stopp.map(s => s.id))
+   return bortDolda(stopp, error || !data ? null : data.map(r => r.id as string))
+ })
 
  const fetchForecast = buildRouteForecast(
    route.start_name, route.start_lat, route.start_lng,
@@ -197,8 +189,11 @@ export default async function PlaneraIdPage({ params }: Props) {
  ).catch(() => null)
 
  const [resolvedStops, forecast] = await Promise.all([fetchStops, fetchForecast])
- // Öar längs rutten (2026-09-28): ösidor inom 5 km från linjen start→mål, i ruttordning.
- const islands = islandsAlongRoute(route.start_lat, route.start_lng, route.end_lat, route.end_lng)
+ // Öar längs rutten: öns strand högst 2 km från sjöleden (2026-12-13), i
+ // ruttordning. Leden är den sparade (cached_path) eller räknas fram här.
+ const islands = islandsAlongRoute(route.start_lat, route.start_lng, route.end_lat, route.end_lng, {
+   path: sjoledFor(route),
+ })
 
  // Sort stops geographically along the route (start → end)
  const sortedStops = [...resolvedStops].sort((a, b) => {
@@ -209,6 +204,7 @@ export default async function PlaneraIdPage({ params }: Props) {
 
  // Map stop data (only what PlaneraMap needs)
  const mapStops = sortedStops.map(s => ({
+ key: `s-${s.id}`,
  lat: s.lat,
  lng: s.lng,
  name: s.name,
@@ -217,231 +213,153 @@ export default async function PlaneraIdPage({ params }: Props) {
  emoji: (MARKER_SVG[REASON_ICON[s.reason] ?? 'pin'] ?? MARKER_SVG.pin ?? '') as string,
  }))
 
+
+ // Bilder till listan Längs vägen (2026-12-12, Max punkt 3). Bara bilder vi
+ // redan har: platsens egen bild (image_url) först, som i Utforska, annars
+ // första lagrade fotot (place_photos). Inga stockbilder och inga anrop till
+ // Google (svarar 403 sedan augusti). Saknas bild visas kategoriikonen.
+ const stoppIds = sortedStops.map(s => String(s.id))
+ const [{ data: egnaBilder }, { data: lagradeFoton }] = stoppIds.length > 0
+   ? await Promise.all([
+       supabase.from('restaurants').select('id, image_url').in('id', stoppIds),
+       supabase.from('place_photos')
+         .select('place_id, url, credit, source, source_ref, is_hero, sort_order')
+         .in('place_id', stoppIds)
+         .order('is_hero', { ascending: false })
+         .order('sort_order', { ascending: true }),
+     ])
+   : [{ data: null }, { data: null }]
+ type Foto = { url: string; kredit?: { text: string; href: string | null } }
+ const fotoPerStopp = new Map<string, Foto>()
+ for (const r of (egnaBilder ?? []) as Array<{ id: string; image_url: string | null }>) {
+   if (r.image_url && /^https:\/\//.test(r.image_url) && !r.image_url.includes('images.unsplash.com')) {
+     fotoPerStopp.set(String(r.id), { url: r.image_url })
+   }
+ }
+ for (const f of (lagradeFoton ?? []) as Array<{ place_id: string; url: string; credit: string | null; source: string | null; source_ref: string | null }>) {
+   const id = String(f.place_id)
+   if (fotoPerStopp.has(id) || !/^https:\/\//.test(f.url) || f.url.includes('images.unsplash.com')) continue
+   // Commons-bilder kräver fotograf och licens; de står under listan.
+   const wiki = f.source === 'wikimedia'
+   if (wiki && !f.credit) continue
+   fotoPerStopp.set(id, {
+     url: wiki ? commonsTumme(f.url, 330) : f.url,
+     ...(wiki ? { kredit: { text: f.credit!.replace(/^Foto:\s*/, '').replace(/,\s*Wikimedia Commons$/, ''), href: f.source_ref } } : {}),
+   })
+ }
+
+ // Längs vägen: öar och stopp i en lista, i ordning från start till mål.
+ const poster: Array<LangsPost & { t: number }> = [
+   ...islands.map(o => {
+     const b = OBILDER[o.slug]
+     return {
+     key: `o-${o.slug}`,
+     namn: o.name,
+     typ: 'Ö',
+     under: o.regionLabel,
+     ikon: 'island' as const,
+     farg: '#1e5c82',
+     distKm: o.distKm,
+     href: `/o/${o.slug}`,
+     o: { slug: o.slug, chips: o.chips },
+     ...(b ? {
+       bild: commonsTumme(b.url, 330),
+       kredit: { text: `${b.fotograf}, ${b.licens}`, href: b.kalla },
+     } : {}),
+     t: o.t,
+   }
+   }),
+   ...sortedStops.map(s => ({
+     key: `s-${s.id}`,
+     namn: s.name,
+     typ: REASON_SHORT[s.reason] ?? s.reason,
+     under: s.island ?? '',
+     ikon: REASON_ICON[s.reason] ?? ('pin' as const),
+     farg: REASON_COLOR[s.reason] ?? '#1e5c82',
+     distKm: s.distance_from_line_km,
+     href: `/upptack/${s.id}`,
+     stopp: { lat: s.lat, lng: s.lng },
+     ...((f => f ? { bild: f.url, ...(f.kredit ? { kredit: f.kredit } : {}) } : {})(fotoPerStopp.get(String(s.id)))),
+     t: crossTrack(s.lat, s.lng, route.start_lat, route.start_lng, route.end_lat, route.end_lng).t,
+   })),
+ ].sort((a, b) => a.t - b.t)
+
+ const vind: VindData | null = forecast ? {
+   band: forecast.summary.band,
+   medelMs: forecast.summary.avgSpeedMs,
+   medelKnop: forecast.summary.avgSpeedKnots,
+   byarMs: forecast.summary.maxGustMs,
+   punkter: forecast.waypoints.map(w => ({
+     namn: w.name,
+     ms: w.forecast?.speedMs ?? null,
+     grad: w.forecast?.directionDeg ?? null,
+     kompass: w.forecast?.directionCompass ?? null,
+   })),
+   // Vinden över dagen: varannan timme, sex värden (~10 h). Klockslag i svensk tid.
+   timmar: forecast.overDagen
+     .filter((_, i) => i % 2 === 0)
+     .slice(0, 6)
+     .map(h => ({
+       klocka: new Intl.DateTimeFormat('sv-SE', { hour: '2-digit', timeZone: 'Europe/Stockholm' }).format(new Date(h.timeIso)),
+       ms: h.speedMs,
+       grad: h.directionDeg,
+       band: classifyBand(h.speedMs),
+     })),
+ } : null
+
+ // Kartan först (2026-12-10, Tom valde A). Sidhuvudet, sträck-brickan och
+ // intresse-chipsen är borta: namnet och sträckan står i arket över kartan.
  return (
- <div style={{
- minHeight: '100dvh', background: 'var(--bg)',
- paddingBottom: 'calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 24px)',
- }}>
- {/* Header */}
- <header style={{
- background: 'var(--grad-sea)',
- padding: '14px 16px 20px',
- paddingTop: 'calc(14px + env(safe-area-inset-top, 0px))',
- }}>
- <div style={{ maxWidth: 560, margin: '0 auto' }}>
- <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
- <Link href="/planera" prefetch={false} style={{
- width: 34, height: 34, borderRadius: '50%',
- background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
- }}>
- <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2.5} style={{ width: 16, height: 16 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
- </svg>
- </Link>
- <div style={{ flex: 1, minWidth: 0 }}>
- <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
- Planerad rutt
- </div>
- <h1 style={{ fontSize: 20, fontWeight: 800, color: '#fff', margin: 0, lineHeight: 1.2 }}>
- {route.start_name} → {route.end_name}
- </h1>
- </div>
- {/* Total distance badge — uppdateras till faktisk sjöväg när /api/route/calculate svarat */}
- <PlaneraDistanceBadge
-   startLat={route.start_lat}
-   startLng={route.start_lng}
-   endLat={route.end_lat}
-   endLng={route.end_lng}
-   haversineDistKm={haversineDistKm}
-   routeId={route.id}
- />
- </div>
-
- {/* Intresse-chips */}
- <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
- {interests.map(i => (
- <span key={i} style={{
- fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 20,
- background: 'rgba(255,255,255,0.15)', color: '#fff',
- }}>
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, verticalAlign: 'middle' }}>
- <Icon name={INTEREST_ICON[i] ?? 'pin'} size={11} stroke={2.2} />
- {i}
- </span>
- </span>
- ))}
- </div>
- </div>
- </header>
-
- <div style={{ padding: '20px 16px', maxWidth: 560, margin: '0 auto' }}>
-
- {/* Karta + tidsestimat — klientkomponent som fetchar rutten async */}
- <PlaneraRouteSection
- startLat={route.start_lat}
- startLng={route.start_lng}
- startName={route.start_name}
- endLat={route.end_lat}
- endLng={route.end_lng}
- endName={route.end_name}
- stops={mapStops}
- haversineDistKm={haversineDistKm}
- routeId={route.id}
- />
-
- {/* Öar längs rutten — Svallas ösidor, med spara-knapp */}
- <PlaneraIslands islands={islands} />
-
- {/* Vindprognos längs rutten */}
- {forecast && <RouteWeatherStrip forecast={forecast} />}
-
- {/* Spara/claim CTA — främst för utloggade */}
- <Suspense fallback={null}>
- <SaveRouteCTA
- routeId={route.id}
- hasOwner={hasOwner}
- isLoggedIn={isLoggedIn}
- ownsRoute={ownsRoute}
- />
- </Suspense>
-
- {/* Säkerhets-disclaimer + datakälla */}
- <RouteDisclaimer />
-
- {/* Stop list */}
- {sortedStops.length > 0 ? (
- <>
- <div style={{
- fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
- color: 'var(--sea)', marginBottom: 14,
- }}>
- {sortedStops.length} stopp längs rutten
- </div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
- {sortedStops.map((stop, idx) => {
- const iconName = REASON_ICON[stop.reason] ?? 'pin'
- const short = REASON_SHORT[stop.reason] ?? stop.reason
- const color = REASON_COLOR[stop.reason] ?? '#1e5c82'
- const bg = REASON_BG[stop.reason] ?? 'rgba(10,123,140,0.08)'
- const isFar = stop.distance_from_line_km > 5
- const distLabel = stop.distance_from_line_km < 1
- ? '<1 km'
- : `${String(stop.distance_from_line_km).replace('.', ',')} km`
- return (
- <Link key={stop.id} href={`/upptack/${stop.id}`} style={{ textDecoration: 'none' }}>
- <div style={{
- background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
- border: `1px solid ${isFar ? 'rgba(232,146,74,0.2)' : 'rgba(10,123,140,0.08)'}`,
- boxShadow: '0 2px 8px rgba(0,45,60,0.06)',
- display: 'flex', alignItems: 'center', gap: 14,
- }}>
- {/* Step number + icon */}
- <div style={{
- width: 40, height: 40, borderRadius: '50%', flexShrink: 0,
- background: bg, color: color,
- display: 'flex', alignItems: 'center', justifyContent: 'center',
- position: 'relative',
- }}>
- <Icon name={iconName} size={18} stroke={2} />
- <span style={{
- position: 'absolute', top: -4, right: -4,
- width: 16, height: 16, borderRadius: '50%',
- background: color, color: '#fff',
- fontSize: 9, fontWeight: 800,
- display: 'flex', alignItems: 'center', justifyContent: 'center',
- border: '1.5px solid var(--white)',
- }}>
- {idx + 1}
- </span>
- </div>
-
- <div style={{ flex: 1, minWidth: 0 }}>
- <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginBottom: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
- {stop.name}
- </div>
- <div style={{ fontSize: 12, color: 'var(--txt3)', display: 'flex', gap: 6, alignItems: 'center' }}>
- {stop.island && <span>{stop.island}</span>}
- {stop.island && <span>·</span>}
- <span style={{ color, fontWeight: 600 }}>{short}</span>
- </div>
- </div>
-
- <div style={{ flexShrink: 0, textAlign: 'right' }}>
- <div style={{ fontSize: 11, color: isFar ? '#e8924a' : 'var(--txt3)', fontWeight: isFar ? 700 : 400, whiteSpace: 'nowrap' }}>
- {distLabel}
- </div>
- <div style={{ fontSize: 10, color: isFar ? '#e8924a' : 'var(--txt3)', opacity: 0.7 }}>
- {isFar ? 'omväg' : 'från rutten'}
- </div>
- </div>
-
- <svg viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2} style={{ width: 16, height: 16, flexShrink: 0 }}>
- <path strokeLinecap="round" strokeLinejoin="round" d="M9 18l6-6-6-6" />
- </svg>
- </div>
- </Link>
- )
- })}
- </div>
- </>
- ) : (
- <div style={{
- background: 'var(--white)', borderRadius: 16, padding: '24px 20px',
- border: '1px solid rgba(10,123,140,0.08)',
- }}>
- <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-   <div aria-hidden><Icon name="map" size={24} /></div>
-   <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--txt)', margin: 0 }}>Inga registrerade stopp längs rutten</p>
- </div>
- <p style={{ fontSize: 13, color: 'var(--txt3)', margin: '0 0 14px', lineHeight: 1.5 }}>
-   Vi hittade inga platser som matchar dina intressen ({interests.length > 0 ? interests.join(', ') : 'alla'}) längs den här sträckan. Det kan bero på att rutten går utanför skärgårdsområden vi täcker, eller att platser ännu inte lagts till.
- </p>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-   <Link href="/upptack" style={{
-     display: 'flex', alignItems: 'center', gap: 8,
-     padding: '11px 14px', borderRadius: 12,
-     background: 'rgba(10,123,140,0.06)', border: '1px solid rgba(10,123,140,0.12)',
-     textDecoration: 'none', color: 'var(--sea)', fontSize: 13, fontWeight: 600,
-   }}>
-     <span aria-hidden><Icon name="compass" size={20} /></span> Utforska platser i hela skärgården
-   </Link>
-   <Link href="/planera/ny" style={{
-     display: 'flex', alignItems: 'center', gap: 8,
-     padding: '11px 14px', borderRadius: 12,
-     background: 'rgba(10,123,140,0.04)', border: '1px solid rgba(10,123,140,0.08)',
-     textDecoration: 'none', color: 'var(--txt2)', fontSize: 13, fontWeight: 500,
-   }}>
-     <span aria-hidden><Icon name="compass" size={20} /></span> Planera en annan rutt
-   </Link>
- </div>
- </div>
- )}
-
- {/* CTA */}
- <PlaneraCTA routeId={route.id} doneTripId={doneTripId} />
- {/* Avslut utan GPS: markera öarna längs rutten som besökta */}
- <PlaneraMarkVisited routeId={route.id} slugs={islands.map(i => i.slug)} names={islands.map(i => i.name)} />
-
- {/* Share */}
- <PlaneraShare routeId={route.id} startName={route.start_name} endName={route.end_name} />
-
- {/* Plan new route */}
- <Link href="/planera/ny" style={{
- display: 'block', marginTop: 16, textAlign: 'center',
- fontSize: 13, color: 'var(--sea)', fontWeight: 700, textDecoration: 'none',
- }}>
- + Planera en ny rutt
- </Link>
-
- {/* Felrapport-knapp — crowdsourcad förbättring av farledsdata */}
- <div style={{ display: 'flex', justifyContent: 'center', marginTop: 14 }}>
- <RouteFeedbackButton
- routeId={route.id}
- startName={route.start_name}
- endName={route.end_name}
- />
- </div>
- </div>
- </div>
+   <PlaneraRouteSection
+     startLat={route.start_lat}
+     startLng={route.start_lng}
+     startName={route.start_name}
+     endLat={route.end_lat}
+     endLng={route.end_lng}
+     endName={route.end_name}
+     stops={mapStops}
+     haversineDistKm={haversineDistKm}
+     routeId={route.id}
+     vind={vind ? <VindRad vind={vind} /> : undefined}
+     handlingar={
+       <Suspense fallback={null}>
+         <RuttHandlingar
+           routeId={route.id}
+           doneTripId={doneTripId}
+           startName={route.start_name}
+           endName={route.end_name}
+           oar={{ slugs: islands.map(i => i.slug), names: islands.map(i => i.name) }}
+           spara={{ hasOwner, isLoggedIn, ownsRoute }}
+         />
+       </Suspense>
+     }
+     poster={poster.map(({ t: _t, ...p }) => p)}
+     intressen={interests}
+     fot={
+       <>
+         <RouteDisclaimer />
+         <div style={{
+           display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap',
+           gap: 12, marginTop: 16,
+         }}>
+           <Link href="/planera/ny" style={{
+             display: 'inline-flex', alignItems: 'center', gap: 6,
+             padding: '7px 12px', borderRadius: 18,
+             border: '1px solid rgba(10,123,140,0.25)',
+             fontSize: 12, color: 'var(--sea)', fontWeight: 700, textDecoration: 'none',
+           }}>
+             <Icon name="plus" size={13} stroke={2.4} />
+             Planera en ny rutt
+           </Link>
+           {/* Felrapport-knapp — crowdsourcad förbättring av farledsdata */}
+           <RouteFeedbackButton
+             routeId={route.id}
+             startName={route.start_name}
+             endName={route.end_name}
+           />
+         </div>
+       </>
+     }
+   />
  )
 }

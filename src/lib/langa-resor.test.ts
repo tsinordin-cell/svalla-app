@@ -34,6 +34,14 @@ describe('utanLangVantan', () => {
     const resa = { durationMin: 0, startTime: '08:00', endTime: '09:00', legs: [{ fromTime: '08:00', bat: true }, { fromTime: '', bat: false }] }
     expect(utanLangVantan([resa])).toHaveLength(1)
   })
+  it('saknad reslista eller en resa utan ben kraschar inte', () => {
+    const utanBen = { durationMin: 30, startTime: '08:00', endTime: '08:30', legs: undefined as unknown as typeof nattresa.legs }
+    expect(langstaVantan(utanBen)).toBe(0)
+    expect(batenGarEfterMidnatt(utanBen, arBat)).toBe(false)
+    expect(utanLangVantan(undefined)).toEqual([])
+    expect(utanLangVantan(null)).toEqual([])
+    expect(utanLangVantan([utanBen, nattresa])).toEqual([])
+  })
 })
 
 describe('batenGarEfterMidnatt', () => {

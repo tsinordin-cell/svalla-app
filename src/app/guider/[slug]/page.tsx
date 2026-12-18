@@ -183,7 +183,7 @@ export default async function GuidePage({ params }: Props) {
       {/* Header */}
       <div style={{
         background: 'linear-gradient(160deg, #1a4a6b 0%, #0d6e6e 100%)',
-        paddingTop: 'calc(env(safe-area-inset-top, 0px))',
+        paddingTop: 0,
         position: 'relative',
         overflow: 'hidden',
       }}>
@@ -367,7 +367,7 @@ export default async function GuidePage({ params }: Props) {
             source={`guide-${slug}-bottom`}
             variant="inline"
             title="Få nya guider som denna i inkorgen"
-            description="Vi skriver om skärgårdsöar, öppettider och insidertips du inte hittar på TripAdvisor. Gratis."
+            description="Nya guider om skärgårdsöar och insidertips du inte hittar på TripAdvisor. Gratis."
             buttonLabel="Skriv upp mig →"
           />
         </div>

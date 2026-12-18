@@ -61,6 +61,7 @@ export const DAG_HUBS: DagHub[] = [
     // P0 20 del 3 (2026-11-09): båten från Nynäshamn går vår och höst till Ålö, inte till Utö (tabell 22).
     // Bara Nord/Sydlinjen går sommartid från Nynäshamn till Gruvbryggan, och planeraren visar ingen säsong.
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h22.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ"; uppmätt i tabellen: ingen brygga på Utö (läst 2026-11-09)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ"; uppmätt i tabellen: ingen brygga på Utö (läst 2026-12-08)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/s40.pdf — "GÄLLER 22 JUNI 2026 – 16 AUGUSTI 2026", "40B NORDSYDLINJEN: NYNÄSHAMN – SANDHAMN – ARHOLMA / NORRTÄLJE", "Gruvbryggan (Utö)" (läst 2026-11-09)
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "Men från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året." (läst 2026-11-09)
     exclude: ['uto'],
@@ -68,6 +69,7 @@ export const DAG_HUBS: DagHub[] = [
     // Utö utesluts sedan P0 20 del 3 (exclude) och står inte heller här.
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/s40.pdf — "GÄLLER 22 JUNI 2026 – 16 AUGUSTI 2026", "40B NORDSYDLINJEN: NYNÄSHAMN – SANDHAMN – ARHOLMA / NORRTÄLJE", "Ornö Kyrka", "Fjärdlång" (läst 2026-11-09)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h19.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "19A STOCKHOLM – DALARÖ – ORNÖ (ÖSTRA SIDAN) – UTÖ", "Fjärdlång" (läst 2026-11-09)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w19.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "19A DALARÖ – ORNÖ (ÖSTRA SIDAN) – MEFJÄRD"; uppmätt i tabellen: ingen brygga på Fjärdlång (läst 2026-12-08)
     // KÄLLA: https://ornosjotrafik.se/ — "Avgår från Hässelmara brygga på Ornö och Hotellbryggan på Dalarö." (läst 2026-11-09)
     extra: ['nattaro', 'landsort'],
   },

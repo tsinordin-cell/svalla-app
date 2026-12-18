@@ -111,7 +111,7 @@ export default function AIGuidePage() {
       {/* Hero */}
       <div style={{
         background: 'linear-gradient(160deg, #1a4a6b 0%, #0d6e6e 100%)',
-        padding: 'calc(env(safe-area-inset-top, 0px) + 80px) 24px 64px',
+        padding: '80px 24px 64px',
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden',

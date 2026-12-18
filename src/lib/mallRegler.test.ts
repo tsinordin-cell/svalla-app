@@ -65,7 +65,14 @@ describe('utanKlockslagsmeningar', () => {
     expect(utanKlockslagsmeningar('Närtrafiken går mellan Bräkne-Hoby station och Tjäröbåten i Järnavik alla dagar kl. 08–18. Boka hos Blekingetrafiken.'))
       .toBe('Boka hos Blekingetrafiken.')
     expect(utanKlockslagsmeningar('Resan måste beställas minst 1 timme före avgång, dock senast kl. 17.00. Tidtabellen gäller 2 april–18 juni.'))
-      .toBe('Tidtabellen gäller 2 april–18 juni.')
+      .toBe('Resan måste beställas minst 1 timme före avgång, dock senast kl. 17.00. Tidtabellen gäller 2 april–18 juni.')
+    // P0 37: beställningsgränser står kvar, avgångstider stryks fortfarande, också i en mening om beställning.
+    expect(utanKlockslagsmeningar('Vissa turer ska beställas "senast kl. 19.00 dag före resdag". Avgång 09.00.'))
+      .toBe('Vissa turer ska beställas "senast kl. 19.00 dag före resdag".')
+    expect(utanKlockslagsmeningar('Turen 19.40 ska beställas senast kl. 17.00. Boka i SL-appen.'))
+      .toBe('Boka i SL-appen.')
+    expect(utanKlockslagsmeningar('Båten går senast kl. 17.00 från bryggan.'))
+      .toBe('')
   })
 
   it('stryker en parentes med klockslag och låter resten av meningen stå', () => {

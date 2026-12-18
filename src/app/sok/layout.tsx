@@ -19,5 +19,7 @@ export const metadata: Metadata = {
 }
 
 export default function SokLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  // Sidan saknade h1 (UX-genomgången 2026-12-01). Dold rubrik för skärmläsare och sökmotorer,
+  // som på /rutter, /topplista och /forum.
+  return <><h1 className="sr-only">Sök på Svalla</h1>{children}</>
 }

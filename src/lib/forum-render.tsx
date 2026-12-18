@@ -105,7 +105,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
             key={`${keyPrefix}-u${n++}`}
             href={url}
             target="_blank"
-            rel="noopener nofollow ugc"
+            rel="noopener noreferrer nofollow ugc"
             style={{
               color: 'var(--sea)',
               textDecoration: 'underline',

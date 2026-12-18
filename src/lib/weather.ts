@@ -1,6 +1,12 @@
 import { openMeteoUrl } from '@/lib/openMeteo'
+import { hamtaStationsvind } from '@/lib/smhiObs'
 /**
- * Väder för en loggad tur, från Open-Meteo.
+ * Väder för en loggad tur.
+ *
+ * 2026-12-05 (Tom, "Ja, bygg det"): vinden är uppmätt vid närmaste SMHI-station
+ * inom 40 km (src/lib/smhiObs.ts). Finns ingen sådan station med data för
+ * turens timmar används Open-Meteo som förut, så att sidan inte blir tunnare.
+ * Våghöjden kommer fortfarande från Open-Meteos Marine API.
  *
  * Används av tur-sidan för att visa vind/våg-förhållanden som rådde
  * vid turens tidpunkt.
@@ -47,7 +53,11 @@ export type TripWeather = {
   /** Per-timme-data mellan start och end — används av kartan för att rita vind-pilar. */
   hourly: HourlyWind[]
   /** Indikerar datakälla — för debug och UI-fallbacks */
-  source: 'forecast' | 'forecast+marine' | 'marine' | 'empty'
+  source: 'smhi' | 'smhi+marine' | 'forecast' | 'forecast+marine' | 'marine' | 'empty'
+  /** Var vinden kommer ifrån, för källraden under rutan. */
+  windKalla: { typ: 'smhi'; station: string; km: number } | { typ: 'open-meteo' } | null
+  /** Var byvinden kommer ifrån. Alla stationer mäter inte byvind (Bromma gör det inte). */
+  byvindKalla: 'smhi' | 'open-meteo' | null
 }
 
 // Shape av Open-Meteos hourly-block i prognos-svaret. Intern, exporteras inte.
@@ -109,112 +119,160 @@ function filterByRange(times: string[], startIso: string, endIso: string): numbe
   return indices
 }
 
+/**
+ * Index för timmen närmast turens mitt. Används när turen inte rymmer någon
+ * hel timme. Tidigare togs mitten av hela dygnets serie (kl 12 UTC), vilket
+ * gav fel timme för turer som gick på morgonen eller kvällen.
+ */
+function narmasteTimme(times: string[], startIso: string, endIso: string): number {
+  const mitt = (new Date(startIso).getTime() + new Date(endIso).getTime()) / 2
+  let best = 0
+  let bestDelta = Infinity
+  for (let i = 0; i < times.length; i++) {
+    const d = Math.abs(new Date(times[i] + 'Z').getTime() - mitt)
+    if (d < bestDelta) { best = i; bestDelta = d }
+  }
+  return best
+}
+
+type Vind = { wind: TripWeather['wind']; hourly: HourlyWind[] }
+
+/** Medelvind, cirkulär medelriktning och maxby ur en serie. */
+function sammanfatta(speeds: (number | null)[], dirs: (number | null)[], gusts: (number | null)[]): TripWeather['wind'] {
+  const speedMs = avg(speeds)
+  const directionDeg = avgDirection(dirs)
+  const gustMaxMs = maxOrNull(gusts)
+  if (speedMs == null || directionDeg == null) return null
+  return {
+    speedMs,
+    speedKnots: speedMs * 1.94384,
+    directionDeg,
+    gustMaxMs,
+    gustMaxKnots: gustMaxMs != null ? gustMaxMs * 1.94384 : null,
+  }
+}
+
+/** Uppmätt vind vid närmaste SMHI-station, eller null. */
+async function smhiVind(lat: number, lng: number, startAt: string, effectiveEnd: string): Promise<(Vind & { station: string; km: number }) | null> {
+  const s = await hamtaStationsvind(lat, lng, new Date(startAt).getTime(), new Date(effectiveEnd).getTime())
+  if (!s) return null
+  const wind = sammanfatta(s.timmar.map(t => t.speedMs), s.timmar.map(t => t.directionDeg), s.timmar.map(t => t.gustMs))
+  if (!wind) return null
+  const hourly = s.timmar.map(t => ({
+    timeIso: new Date(t.timeMs).toISOString(), timeMs: t.timeMs, speedMs: t.speedMs, directionDeg: t.directionDeg,
+  }))
+  return { wind, hourly, station: s.station.name, km: s.station.km }
+}
+
+/** Vind från Open-Meteos prognos-API, som också har de senaste 92 dagarna. */
+async function openMeteoVind(lat: number, lng: number, startAt: string, effectiveEnd: string): Promise<Vind | null> {
+  try {
+    const url = new URLSearchParams()
+    url.set('latitude', lat.toFixed(4))
+    url.set('longitude', lng.toFixed(4))
+    url.set('start_date', isoDate(startAt))
+    url.set('end_date', isoDate(effectiveEnd))
+    url.set('hourly', 'wind_speed_10m,wind_direction_10m,wind_gusts_10m')
+    url.set('wind_speed_unit', 'ms')
+    url.set('timezone', 'UTC')
+
+    const res = await fetch(openMeteoUrl('forecast', url), { next: { revalidate: 24 * 3600 } })
+    if (!res.ok) return null
+    const data = (await res.json()) as { hourly?: OpenMeteoHourlyResponse }
+    const h = data.hourly
+    if (!h?.time || h.time.length === 0) return null
+    const idx = filterByRange(h.time, startAt, effectiveEnd)
+    // Ingen hel timme under turen (kort tur, eller endAt saknas) → timmen närmast turens mitt
+    const use = idx.length > 0 ? idx : [narmasteTimme(h.time, startAt, effectiveEnd)]
+    const gustsArr = h.wind_gusts_10m
+    const wind = sammanfatta(
+      use.map(i => h.wind_speed_10m[i] ?? null),
+      use.map(i => h.wind_direction_10m[i] ?? null),
+      gustsArr ? use.map(i => gustsArr[i] ?? null) : [],
+    )
+    // Per-timme-array för kart-pilarna (tomma timmar filtreras bort).
+    const hourly = use
+      .map((i): HourlyWind | null => {
+        const s = h.wind_speed_10m[i]
+        const d = h.wind_direction_10m[i]
+        if (s == null || d == null) return null
+        const t = h.time[i]!
+        return { timeIso: t, timeMs: new Date(t + 'Z').getTime(), speedMs: s, directionDeg: d }
+      })
+      .filter((x): x is HourlyWind => x !== null)
+    return wind ? { wind, hourly } : null
+  } catch {
+    return null // Tyst degradering — väder är garnering, inte kritiskt
+  }
+}
+
+/** Våghöjd från Open-Meteos Marine API, samma 92 dagar. */
+async function openMeteoVag(lat: number, lng: number, startAt: string, effectiveEnd: string): Promise<TripWeather['wave']> {
+  try {
+    const url = new URLSearchParams()
+    url.set('latitude', lat.toFixed(4))
+    url.set('longitude', lng.toFixed(4))
+    url.set('start_date', isoDate(startAt))
+    url.set('end_date', isoDate(effectiveEnd))
+    url.set('hourly', 'wave_height')
+    url.set('timezone', 'UTC')
+
+    const res = await fetch(openMeteoUrl('marine', url), { next: { revalidate: 24 * 3600 } })
+    if (!res.ok) return null
+    const data = (await res.json()) as { hourly?: MarineHourly }
+    const h = data.hourly
+    if (!h?.time || h.time.length === 0) return null
+    const idx = filterByRange(h.time, startAt, effectiveEnd)
+    const use = idx.length > 0 ? idx : [narmasteTimme(h.time, startAt, effectiveEnd)]
+    const heightM = avg(use.map(i => h.wave_height[i]))
+    return heightM != null ? { heightM } : null
+  } catch {
+    return null
+  }
+}
+
 export async function getTripWeather(
   lat: number,
   lng: number,
   startAt: string,
   endAt?: string | null,
 ): Promise<TripWeather> {
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-    return { wind: null, wave: null, hourly: [], source: 'empty' }
-  }
+  const tom: TripWeather = { wind: null, wave: null, hourly: [], source: 'empty', windKalla: null, byvindKalla: null }
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return tom
 
-  // Äldre turer: prognos- och våg-API:et har inga data så långt bakåt.
-  if (!harVaderData(startAt)) {
-    return { wind: null, wave: null, hourly: [], source: 'empty' }
-  }
+  // Äldre turer: varken SMHI:s fyramånadersfil eller Open-Meteo räcker så långt bakåt.
+  if (!harVaderData(startAt)) return tom
 
   const effectiveEnd = endAt ?? startAt
-  const startDate = isoDate(startAt)
-  const endDate = isoDate(effectiveEnd)
 
-  // ── Vind (prognos-API:et, de senaste 92 dagarna) ───────────────────────
-  let windResult: TripWeather['wind'] = null
-  let hourlyWind: HourlyWind[] = []
-  try {
-    const url = new URLSearchParams()
-    url.set('latitude', lat.toFixed(4))
-    url.set('longitude', lng.toFixed(4))
-    url.set('start_date', startDate)
-    url.set('end_date', endDate)
-    url.set('hourly', 'wind_speed_10m,wind_direction_10m,wind_gusts_10m')
-    url.set('wind_speed_unit', 'ms')
-    url.set('timezone', 'UTC')
-
-    const res = await fetch(openMeteoUrl('forecast', url), { next: { revalidate: 24 * 3600 } })
-    if (res.ok) {
-      const data = (await res.json()) as { hourly?: OpenMeteoHourlyResponse }
-      const h = data.hourly
-      if (h?.time && h.time.length > 0) {
-        const idx = filterByRange(h.time, startAt, effectiveEnd)
-        // Om endAt saknas (point-in-time) → bara närmaste timme
-        const use = idx.length > 0 ? idx : [Math.floor(h.time.length / 2)]
-        const speeds = use.map(i => h.wind_speed_10m[i])
-        const dirs = use.map(i => h.wind_direction_10m[i])
-        const gusts = h.wind_gusts_10m ? use.map(i => (h.wind_gusts_10m as (number | null)[])[i]) : []
-
-        // Bygg per-timme-array för kart-pilarna (filtrera tomma timmar).
-        hourlyWind = use
-          .map((i): HourlyWind | null => {
-            const s = h.wind_speed_10m[i]
-            const d = h.wind_direction_10m[i]
-            if (s == null || d == null) return null
-            const t = h.time[i]!
-            return { timeIso: t, timeMs: new Date(t + 'Z').getTime(), speedMs: s, directionDeg: d }
-          })
-          .filter((x): x is HourlyWind => x !== null)
-
-        const speedMs = avg(speeds)
-        const directionDeg = avgDirection(dirs)
-        const gustMaxMs = maxOrNull(gusts)
-
-        if (speedMs != null && directionDeg != null) {
-          windResult = {
-            speedMs,
-            speedKnots: speedMs * 1.94384,
-            directionDeg,
-            gustMaxMs,
-            gustMaxKnots: gustMaxMs != null ? gustMaxMs * 1.94384 : null,
-          }
-        }
-      }
-    }
-  } catch {
-    // Tyst degradering — väder är garnering, inte kritiskt
+  const [smhi, wave] = await Promise.all([
+    smhiVind(lat, lng, startAt, effectiveEnd),
+    openMeteoVag(lat, lng, startAt, effectiveEnd),
+  ])
+  // Open-Meteo hämtas när ingen station har mätt vinden, eller när stationen
+  // saknar byvind, så att rutan inte tappar byvinden (sidan får inte bli tunnare).
+  const behoverOm = !smhi || smhi.wind?.gustMaxMs == null
+  const om = behoverOm ? await openMeteoVind(lat, lng, startAt, effectiveEnd) : null
+  let vind: Vind | null = smhi ?? om
+  let byvindKalla: TripWeather['byvindKalla'] = vind?.wind?.gustMaxMs != null ? (smhi ? 'smhi' : 'open-meteo') : null
+  if (smhi?.wind && smhi.wind.gustMaxMs == null && om?.wind?.gustMaxMs != null) {
+    const g = om.wind.gustMaxMs
+    vind = { ...smhi, wind: { ...smhi.wind, gustMaxMs: g, gustMaxKnots: g * 1.94384 } }
+    byvindKalla = 'open-meteo'
   }
 
-  // ── Vågor (Marine API, samma 92 dagar) ─────────────────────────────────
-  let waveResult: TripWeather['wave'] = null
-  try {
-    const url = new URLSearchParams()
-    url.set('latitude', lat.toFixed(4))
-    url.set('longitude', lng.toFixed(4))
-    url.set('start_date', startDate)
-    url.set('end_date', endDate)
-    url.set('hourly', 'wave_height')
-    url.set('timezone', 'UTC')
-
-    const res = await fetch(openMeteoUrl('marine', url), { next: { revalidate: 24 * 3600 } })
-    if (res.ok) {
-      const data = (await res.json()) as { hourly?: MarineHourly }
-      const h = data.hourly
-      if (h?.time && h.time.length > 0) {
-        const idx = filterByRange(h.time, startAt, effectiveEnd)
-        const use = idx.length > 0 ? idx : [Math.floor(h.time.length / 2)]
-        const heights = use.map(i => h.wave_height[i])
-        const heightM = avg(heights)
-        if (heightM != null) waveResult = { heightM }
-      }
-    }
-  } catch { /* tyst */ }
+  const windKalla: TripWeather['windKalla'] =
+    smhi ? { typ: 'smhi', station: smhi.station, km: smhi.km }
+    : om ? { typ: 'open-meteo' }
+    : null
 
   const source: TripWeather['source'] =
-    windResult && waveResult ? 'forecast+marine'
-    : windResult ? 'forecast'
-    : waveResult ? 'marine'
+    smhi ? (wave ? 'smhi+marine' : 'smhi')
+    : om ? (wave ? 'forecast+marine' : 'forecast')
+    : wave ? 'marine'
     : 'empty'
 
-  return { wind: windResult, wave: waveResult, hourly: hourlyWind, source }
+  return { wind: vind?.wind ?? null, wave, hourly: vind?.hourly ?? [], source, windKalla, byvindKalla }
 }
 
 /**

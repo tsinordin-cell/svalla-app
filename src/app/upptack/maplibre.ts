@@ -54,13 +54,74 @@ export function aktuellKartstil(): string {
  * 'style.load', som körs både första gången och efter varje byte.
  */
 export function foljTema(map: import('maplibre-gl').Map): void {
+  // Alla fyra MapLibre-kartor anropar foljTema, så reserven kopplas in här.
+  reservOmOpenFreeMapFaller(map as unknown as ReservKarta)
   let nu = aktuellKartstil()
   const obs = new MutationObserver(() => {
     const ny = aktuellKartstil()
     if (ny === nu) return
     nu = ny
-    map.setStyle(ny, { diff: false })
+    try { map.setStyle(ny, { diff: false }) } catch { /* kartan borta */ }
   })
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   map.once('remove', () => obs.disconnect())
+}
+
+/**
+ * Reserv när OpenFreeMap inte svarar (2026-12-14).
+ *
+ * MÄTT 2026-12-14: med OpenFreeMaps rutor spärrade (svar 503) blev Utforska och
+ * minikartan helt beige, utan vatten och namn, eftersom bara bakgrundslagret
+ * gick att rita. OpenFreeMap har ingen avtalad drift (openfreemap.org).
+ *
+ * Får källan 'openmaptiles' fel innan någon ruta har laddats, läggs OSM:s
+ * rasterrutor in direkt ovanför bakgrunden, samma reserv som Leaflet-kartorna
+ * redan har (src/lib/baskarta.ts). Det är en nödlösning: OSM:s regler tillåter
+ * inte tung användning, så den används bara när huvudkällan inte svarar.
+ * Efter ett temabyte läggs reserven in igen om felet kvarstår.
+ */
+export const RESERV_KALLA = 'svalla-reserv-osm'
+const RESERV_LAGER = 'svalla-reserv-osm'
+const HUVUDKALLA = 'openmaptiles'
+
+type ReservKarta = {
+  on: (typ: string, fn: (h: { sourceId?: string; dataType?: string; tile?: unknown; isSourceLoaded?: boolean }) => void) => unknown
+  getSource: (id: string) => unknown
+  addSource: (id: string, kalla: object) => unknown
+  addLayer: (lager: object, fore?: string) => unknown
+  getLayer: (id: string) => unknown
+  getStyle: () => { layers?: Array<{ id: string; type: string }> } | undefined
+}
+
+export function reservOmOpenFreeMapFaller(map: ReservKarta): void {
+  let harLaddat = false
+  let reservPa = false
+  const laggIn = () => {
+    try {
+      if (!map.getSource(RESERV_KALLA)) {
+        map.addSource(RESERV_KALLA, {
+          type: 'raster',
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          maxzoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsgivare',
+        })
+      }
+      if (!map.getLayer(RESERV_LAGER)) {
+        const lager = map.getStyle()?.layers ?? []
+        const bakgrund = lager.findIndex((l) => l.type === 'background')
+        const nasta = lager[bakgrund + 1]?.id
+        map.addLayer({ id: RESERV_LAGER, type: 'raster', source: RESERV_KALLA }, nasta)
+      }
+      reservPa = true
+    } catch { /* stilen är inte klar än; försöker igen vid nästa fel eller style.load */ }
+  }
+  map.on('data', (h) => {
+    if (h.sourceId === HUVUDKALLA && h.dataType === 'source' && h.tile) harLaddat = true
+  })
+  map.on('error', (h) => {
+    if (h.sourceId !== HUVUDKALLA || harLaddat) return
+    laggIn()
+  })
+  map.on('style.load', () => { if (reservPa) laggIn() })
 }

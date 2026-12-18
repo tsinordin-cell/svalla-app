@@ -197,7 +197,7 @@ export default function ImporteraPage() {
  return (
  <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingBottom: 80 }}>
  <header style={{
- position: 'sticky', top: 0, zIndex: 50,
+ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
  display: 'flex', alignItems: 'center', gap: 10, padding: '12px 16px',
  background: 'var(--glass-96)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
  borderBottom: '1px solid rgba(10,123,140,0.10)',

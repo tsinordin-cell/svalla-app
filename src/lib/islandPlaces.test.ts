@@ -19,7 +19,7 @@ vi.mock('@/lib/supabase-server', () => {
   return { createPublicSupabaseClient: () => ({ from: () => fraga() }) }
 })
 
-import { ofaltMotOn, arPaOn, platsRadie, getIslandPlaces, utanDubbletter, normaliseraPlatsnamn } from './islandPlaces'
+import { ofaltMotOn, ofaltNara, arPaOn, platsRadie, getIslandPlaces, utanDubbletter, normaliseraPlatsnamn, platserForO } from './islandPlaces'
 import { ISLAND_COORD_MAP } from './islandCoords'
 import { boendeINamnet, arBoendetyp, BOENDETYPER } from './platstyper'
 
@@ -38,8 +38,23 @@ describe('ofaltMotOn', () => {
     expect(ofaltMotOn('Södermöja', { slug: 'moja', name: 'Möja' })).toBe('samma')
     expect(ofaltMotOn('Björkö', { slug: 'birka', name: 'Birka' })).toBe('samma')
     expect(ofaltMotOn('Nämndö', { slug: 'namdo', name: 'Nämdö' })).toBe('samma')
+    expect(ofaltMotOn('Storö, Väderöarna', { slug: 'vaderoarna', name: 'Väderöarna' })).toBe('samma')
+    expect(ofaltMotOn('Storö', { slug: 'vaderoarna', name: 'Väderöarna' })).toBe('annan')
     // Inget närmande mellan olika öar: Blidö är inte Lidö.
     expect(ofaltMotOn('Blidö', { slug: 'lido', name: 'Lidö' })).toBe('annan')
+  })
+})
+
+describe('samma önamn på två håll', () => {
+  it('räknar inte en plats med ö-fältet Björkö vid Birka som på Björkö i Öckerö', () => {
+    const rad = { slug: 'x', name: 'Ställe', type: 'restaurant', description: null, island: 'Björkö', latitude: 59.3254, longitude: 17.5615 }
+    const p = platserForO([rad], { slug: 'bjorko-ockero', name: 'Björkö', lat: 57.7397, lng: 11.6836 }, ['restaurant'])
+    expect(p).toEqual([])
+  })
+  it('räknar fortfarande ö-fältet inom rimligt avstånd', () => {
+    const rad = { slug: 'y', name: 'Ställe', type: 'restaurant', description: null, island: 'Björkö', latitude: 59.33, longitude: 17.55 }
+    const p = platserForO([rad], { slug: 'birka', name: 'Birka', lat: 59.3254, lng: 17.5615 }, ['restaurant'])
+    expect(p.map(x => x.onIsland)).toEqual([true])
   })
 })
 
@@ -135,5 +150,18 @@ describe('utanDubbletter', () => {
     expect(utanDubbletter([{ name: 'Grinda Gästhamn', slug: 'grinda-gasthamn', onIsland: true }], ['Grinda Gästhamn (Hemviken)'], 'Grinda')).toEqual([])
     expect(utanDubbletter([{ name: 'STF Vandrarhem Landsort', slug: 'landsort-stf', onIsland: true }], ['Landsorts Vandrarhem'], 'Landsort')).toEqual([])
     expect(utanDubbletter([{ name: 'Gästhamn Sandudden Utö', slug: 'sandudden', onIsland: true }], ['Utö Gästhamn'], 'Utö').map(p => p.slug)).toEqual(['sandudden'])
+  })
+})
+
+describe('ofaltNara: en sida med flera öar', () => {
+  it('räknar Malö som Flatön, Malön och Ängön bara nära nålen', () => {
+    expect(ofaltNara('annan', 'Malö', 'flaton', 3.4)).toBe('samma')
+    expect(ofaltNara('annan', 'Ängön', 'flaton', 2.2)).toBe('samma')
+    // Ängön i Lysekil ligger 18 km bort och är en annan ö.
+    expect(ofaltNara('annan', 'Ängön', 'flaton', 18)).toBe('annan')
+    expect(ofaltNara('annan', 'Skaftö', 'flaton', 3.4)).toBe('annan')
+    // Andra ösidor påverkas inte.
+    expect(ofaltNara('annan', 'Malö', 'orust', 1)).toBe('annan')
+    expect(ofaltNara('tomt', null, 'flaton', 1)).toBe('tomt')
   })
 })

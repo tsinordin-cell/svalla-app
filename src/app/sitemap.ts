@@ -190,7 +190,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/goteborg-skargard`,     lastModified: now, priority: 0.85, changeFrequency: 'monthly' as const },
     // Region + kategori-sidor (/goteborg/krogar osv.) läggs till nedan från databasen,
     // bara när kategorin har minst en plats.
-    { url: `${base}/goteborg`,               lastModified: now, priority: 0.85, changeFrequency: 'weekly'  as const },
+    // /goteborg skickas vidare till /goteborg-skargard sedan 2026-12-01 och står därför inte här.
     { url: `${base}/oland`,                  lastModified: now, priority: 0.85, changeFrequency: 'weekly'  as const },
     // Kategori-landningssidor (dropdown-mål) — kurerade, SEO-optimerade
     { url: `${base}/resmal`,                 lastModified: now, priority: 0.85, changeFrequency: 'weekly' as const },

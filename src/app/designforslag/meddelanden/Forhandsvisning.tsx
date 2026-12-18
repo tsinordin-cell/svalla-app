@@ -80,7 +80,7 @@ function kortText(m: M) {
  * ?rost=prov: visar vilket format webbläsaren spelar in i. Utan rost= fungerar mikrofonen på riktigt:
  *   klippet stannar i webbläsaren och läggs sist i samtalet, inget laddas upp.
  */
-export default function Forhandsvisning({ vy, tema, meny, svar, db, plus, pek, rost, konv }: { vy: string; tema?: string; meny?: string; svar?: string; db?: string; plus?: string; pek?: string; rost?: string; konv?: string }) {
+export default function Forhandsvisning({ vy, tema, meny, svar, db, plus, pek, rost, konv, huvud }: { vy: string; tema?: string; meny?: string; svar?: string; db?: string; plus?: string; pek?: string; rost?: string; konv?: string; huvud?: string }) {
   // ?tema=mork|ljust: sätter samma inställning som appens temaväljare (bara i förhandsversionens webbläsare).
   useEffect(() => {
     if (tema !== 'mork' && tema !== 'ljust') return
@@ -134,7 +134,7 @@ export default function Forhandsvisning({ vy, tema, meny, svar, db, plus, pek, r
           />
         </aside>
         <section className="md-ram-innehall">
-          {iSamtal ? <Samtal text={text} setText={setText} startMeny={meny} startSvar={svar === '1'} medDb={db !== 'nej'} startPlus={plus} rostLage={rost} /> : (
+          {iSamtal ? <Samtal text={text} setText={setText} startMeny={meny} startSvar={svar === '1'} medDb={db !== 'nej'} startPlus={plus} rostLage={rost} huvud={huvud} /> : (
             <div className="md-valj">
               <TomtLage ikon={IKON.pratbubbla} rubrik="Dina meddelanden" text="Välj någon till vänster eller skriv ett nytt meddelande." />
             </div>
@@ -193,7 +193,8 @@ function useProvLankar(): Record<string, string> {
   return lankar
 }
 
-function Samtal({ text, setText, startMeny, startSvar, medDb, startPlus, rostLage }: {
+function Samtal({ text, setText, startMeny, startSvar, medDb, startPlus, rostLage, huvud }: {
+  huvud?: string
   text: string; setText: (t: string) => void; startMeny?: string; startSvar: boolean; medDb: boolean; startPlus?: string; rostLage?: string
 }) {
   const [plusLage, setPlusLage] = useState<string | null>(startPlus ?? null)
@@ -288,17 +289,38 @@ function Samtal({ text, setText, startMeny, startSvar, medDb, startPlus, rostLag
 
   return (
     <div className="md-samtal md-rot">
-      <SamtalsHuvud namn="Elin Berg" nyckel="elinberg" bild={null} profilHref={null} under="Visa profil" onMer={() => {}} />
-      {rostLage === 'prov' && (
-        <div className="md-banner md-banner--info"><div className="md-banner-ruta">
-          <strong>Prova röstmeddelanden</strong>
-          <p style={{ marginBottom: 0 }}>
-            Den här webbläsaren spelar in som {format ?? '…'}. Elins klipp har Chromes format, ditt har iPhones.
-            Tryck på mikrofonen för att prova att spela in. Inget laddas upp.
-          </p>
-        </div></div>
-      )}
+      {/* ?huvud=lang|grupp|laddar|foto|forfragan: toppradens svåra fall (2026-12-16). Profillänken går till
+          förhandsvisningens egen sida, så att pilen › och trycket kan provas utan inloggning. */}
+      <SamtalsHuvud
+        namn={huvud === 'lang' ? 'Anna-Karin Westerberg Lindqvist' : huvud === 'grupp' ? 'Seglargänget Möja' : 'Elin Berg'}
+        nyckel={huvud === 'grupp' ? 'seglarganget' : 'elinberg'}
+        bild={huvud === 'foto' ? '/kreativ/scen-o-kvall.webp' : null}
+        profilHref={huvud === 'grupp' ? null : '/designforslag/meddelanden?vy=samtal'}
+        under={huvud === 'grupp' ? 'Grupp' : 'Visa profil'}
+        laddar={huvud === 'laddar'}
+        onMer={() => {}} />
       <div className="md-flode" ref={flode}>
+        {huvud === 'forfragan' && (
+          <div className="md-banner">
+            <div className="md-banner-ruta">
+              <strong>Elin Berg vill skriva till dig</strong>
+              <p>Acceptera för att svara. Avvisar du försvinner meddelandena.</p>
+              <div className="md-banner-knappar">
+                <button type="button" className="md-knapp">Acceptera</button>
+                <button type="button" className="md-knapp md-knapp--vit">Avvisa</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {rostLage === 'prov' && (
+          <div className="md-banner md-banner--info"><div className="md-banner-ruta">
+            <strong>Prova röstmeddelanden</strong>
+            <p style={{ marginBottom: 0 }}>
+              Den här webbläsaren spelar in som {format ?? '…'}. Elins klipp har Chromes format, ditt har iPhones.
+              Tryck på mikrofonen för att prova att spela in. Inget laddas upp.
+            </p>
+          </div></div>
+        )}
         <div className="md-flode-inre">
           {ALLA.map((m, i) => {
             const fore = ALLA[i - 1]

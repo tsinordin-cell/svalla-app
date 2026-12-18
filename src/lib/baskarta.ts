@@ -19,6 +19,7 @@
 
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Map as LeafletMap } from 'leaflet'
+import { arWebGLFel, webglFinns } from './kartskydd'
 import { CARTO_ATTR, CARTO_TILE_LIGHT } from './map-tiles'
 
 type LeafletNS = typeof import('leaflet')
@@ -44,6 +45,32 @@ const PANEL = 'svallaBaskarta'
  * Lägger OpenFreeMaps vektorkarta som baskarta på en Leaflet-karta.
  * Anropas där kartan förut fick L.tileLayer(OSM).
  */
+type GlKarta = {
+  on(typ: string, fn: (handelse?: { error?: unknown }) => void): void
+  setStyle(stil: string, opts: { diff: boolean }): void
+  remove?: () => void
+}
+
+type GlLager = {
+  addTo(map: LeafletMap): void
+  getMaplibreMap?: () => GlKarta | null | undefined
+  _glMap?: { remove(): void } | null
+}
+
+/**
+ * maplibre-gl-leaflet kopplar move-lyssnare innan WebGL-kartan finns.
+ * Om skapandet kastar är _glMap undefined, och nästa invalidateSize anropar
+ * jumpTo på undefined. Lagret tas då bort, med en tom remove så onRemove inte kastar.
+ */
+function taBortGlLager(map: LeafletMap, lager: GlLager | null): void {
+  if (!lager) return
+  try {
+    const gl = lager.getMaplibreMap?.()
+    if (!gl) lager._glMap = { remove() {} }
+    map.removeLayer(lager as unknown as Parameters<LeafletMap['removeLayer']>[0])
+  } catch { /* kartan eller lagret är redan borta */ }
+}
+
 export function laggTillBaskarta(L: LeafletNS, map: LeafletMap): void {
   if (!map.getPane(PANEL)) {
     const panel = map.createPane(PANEL)
@@ -54,9 +81,17 @@ export function laggTillBaskarta(L: LeafletNS, map: LeafletMap): void {
   let borta = false
   map.once('unload', () => { borta = true })
 
+  let reservLagts = false
   const reserv = () => {
-    if (borta) return
+    if (borta || reservLagts) return
+    reservLagts = true
     L.tileLayer(CARTO_TILE_LIGHT, { attribution: CARTO_ATTR, maxZoom: 18, pane: PANEL }).addTo(map)
+  }
+
+  // Utan WebGL blir vektorlagret aldrig en karta, och dess kamerasynk kastar.
+  if (!webglFinns()) {
+    reserv()
+    return
   }
 
   // CJS-bygget med flit: ESM-bygget gör `import * as maplibregl` och får då
@@ -69,22 +104,46 @@ export function laggTillBaskarta(L: LeafletNS, map: LeafletMap): void {
       if (typeof skapa !== 'function') { reserv(); return }
 
       let stil = kartstil()
-      const lager = skapa({
-        style: stil,
-        pane: PANEL,
-        interactive: false,
-        attributionControl: { customAttribution: BASKARTA_ATTR },
-      } as Parameters<typeof skapa>[0])
-      lager.addTo(map)
+      let lager: GlLager | null = null
+      try {
+        lager = skapa({
+          style: stil,
+          pane: PANEL,
+          interactive: false,
+          attributionControl: { customAttribution: BASKARTA_ATTR },
+        } as Parameters<typeof skapa>[0]) as GlLager
+        lager.addTo(map)
+      } catch (fel) {
+        taBortGlLager(map, lager)
+        console.warn('[baskarta] OpenFreeMap kunde inte ritas, visar OSM i stället', fel)
+        reserv()
+        return
+      }
 
-      // Följ temat, som Utforska gör.
+      const gl = lager.getMaplibreMap?.()
+      if (!gl) {
+        taBortGlLager(map, lager)
+        reserv()
+        return
+      }
+
       const obs = new MutationObserver(() => {
         const ny = kartstil()
         if (ny === stil) return
         stil = ny
-        try { lager.getMaplibreMap().setStyle(ny, { diff: false }) } catch { /* kartan borta */ }
+        try { gl.setStyle(ny, { diff: false }) } catch { /* kartan borta */ }
       })
       obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
+      const fallTillbaka = () => {
+        obs.disconnect()
+        taBortGlLager(map, lager)
+        reserv()
+      }
+      gl.on('error', (handelse) => {
+        if (arWebGLFel(handelse?.error)) fallTillbaka()
+      })
+      gl.on('webglcontextlost', fallTillbaka)
       map.once('unload', () => obs.disconnect())
     })
     .catch((fel) => {

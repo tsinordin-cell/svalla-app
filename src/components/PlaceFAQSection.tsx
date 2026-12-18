@@ -77,7 +77,9 @@ export default function PlaceFAQSection({
     } else if (phone) {
       faqs.push({
         q: `Behöver man boka bord på ${name}?`,
-        a: `Det finns ingen online-bokning, men du kan ringa direkt på ${phone} för att reservera bord.`,
+        // Vi vet inte om platsen saknar bokning på nätet bara för att vi saknar en bokningslänk
+        // (Stavsnäs Krog har en, 2026-12-03). Säg bara det vi vet: telefonnumret och den egna sidan.
+        a: `Ring ${name} på ${phone}${websiteUrl ? ' eller se deras egen sida' : ''} för att fråga om bordsbokning.`,
       })
     }
   }

@@ -75,7 +75,7 @@ export default async function TagPage({ params }: Props) {
  <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
  {/* ── Header ── */}
  <header style={{
- position: 'sticky', top: 0, zIndex: 50,
+ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
  display: 'flex', alignItems: 'center', gap: 10,
  padding: '12px 16px 10px',
  background: 'var(--glass-96)',

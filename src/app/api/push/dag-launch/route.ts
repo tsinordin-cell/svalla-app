@@ -17,6 +17,7 @@ export const dynamic = 'force-dynamic'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { NextResponse } from 'next/server'
 import webpush from 'web-push'
+import { bearerArHemlighet } from '@/lib/cronAuth'
 
 export async function POST(req: Request) {
   webpush.setVapidDetails(
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
   const secret = process.env.CRON_SECRET
   if (!secret) return NextResponse.json({ error: 'CRON_SECRET saknas i env' }, { status: 500 })
   const authHeader = req.headers.get('authorization') ?? ''
-  if (authHeader !== `Bearer ${secret}`) {
+  if (!bearerArHemlighet(authHeader, secret)) {
     return NextResponse.json({ error: 'Obehörig' }, { status: 401 })
   }
 

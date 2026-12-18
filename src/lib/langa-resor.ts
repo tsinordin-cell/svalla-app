@@ -39,10 +39,12 @@ function minuter(hhmm: string | undefined): number | null {
  * bens avgång). Går väntan över midnatt räknas dygnet in. Okända tider ger 0, så att resan visas.
  */
 export function langstaVantan(resa: Resa): number {
+  // Ett svar kan sakna ben (ofullständig tidtabell). Då finns ingen väntan att mäta.
+  const ben = Array.isArray(resa.legs) ? resa.legs : []
   let langst = 0
-  for (let i = 1; i < resa.legs.length; i++) {
-    const ankomst = minuter(resa.legs[i - 1]?.toTime)
-    const avgang = minuter(resa.legs[i]?.fromTime)
+  for (let i = 1; i < ben.length; i++) {
+    const ankomst = minuter(ben[i - 1]?.toTime)
+    const avgang = minuter(ben[i]?.fromTime)
     if (ankomst === null || avgang === null) continue
     let vantan = avgang - ankomst
     if (vantan < 0) vantan += 24 * 60
@@ -51,9 +53,13 @@ export function langstaVantan(resa: Resa): number {
   return langst
 }
 
-/** Resor som får visas: de utan en väntan på över 2 timmar vid något byte. */
-export function utanLangVantan<T extends Resa>(resor: T[]): T[] {
-  return resor.filter(r => !(langstaVantan(r) > MAX_VANTAN_MIN))
+/**
+ * Resor som får visas: de utan en väntan på över 2 timmar vid något byte.
+ * Saknas listan, eller saknar en resa sina ben, hoppas den över i stället för att krascha sidan.
+ */
+export function utanLangVantan<T extends Resa>(resor: T[] | null | undefined): T[] {
+  if (!Array.isArray(resor)) return []
+  return resor.filter(r => Array.isArray(r?.legs) && !(langstaVantan(r) > MAX_VANTAN_MIN))
 }
 
 /**
@@ -63,7 +69,8 @@ export function utanLangVantan<T extends Resa>(resor: T[]): T[] {
 export function batenGarEfterMidnatt<T extends Resa>(resa: T, arBat: (ben: T['legs'][number]) => boolean): boolean {
   const start = minuter(resa.startTime)
   if (start === null) return false
-  const bat = resa.legs.find(arBat)
+  const ben = Array.isArray(resa.legs) ? resa.legs : []
+  const bat = ben.find(arBat)
   if (!bat) return false
   const batTid = minuter(bat.fromTime)
   return batTid !== null && batTid < start

@@ -1,33 +1,20 @@
 'use client'
-// Väderwidget för ö-sidor — hämtar data från Open-Meteo (gratis, ingen API-nyckel)
+// Väderwidget för ö-sidor — aktuellt väder från SMHI via /api/vader (2026-12-05).
 import { decimal } from '@/lib/gps'
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
+import { smhiSymbol, SMHI_KALLA } from '@/lib/smhiSymbol'
 
 interface WeatherData {
  temp: number // °C
  windSpeed: number // m/s
- weatherCode: number // WMO-kod
+ weatherCode: number // SMHI:s vädersymbol 1–27
  isDay: number
 }
 
-// WMO-kod → ikon-namn + svensk text
+// SMHI:s vädersymbol → ikon-namn + svensk text (2026-12-05; förut Open-Meteos WMO-koder).
 function weatherDesc(code: number, isDay: number): { icon: string; text: string } {
- if (code === 0) return { icon: isDay ? 'sun' : 'moon', text: isDay ? 'Klart' : 'Klar natt' }
- // Exakta koder ur Open-Meteos tabell: intervallen gav förut "Åska" för 85–86 (snöbyar) och för koder som inte finns
- // (full-22 utanför-1; mallarnas runda 5, 2026-11-10).
- // KÄLLA: https://open-meteo.com/en/docs — "1 Mainly clear", "2 Partly cloudy", "3 Overcast", "45 Fog", "51 Light drizzle", "61 Slight rain", "71 Slight snowfall", "80 Slight rain showers", "82 Violent rain showers", "85 Slight snow showers", "86 Heavy snow showers", "95 Thunderstorm", "99 Thunderstorm with heavy hail" (läst 2026-11-10)
- if (code === 1) return { icon: 'sun', text: 'Mestadels klart' }
- if (code === 2) return { icon: 'sun', text: 'Delvis molnigt' }
- if (code === 3) return { icon: 'cloud', text: 'Molnigt' }
- if (code === 45 || code === 48) return { icon: 'fog', text: 'Dimma' }
- if (code >= 51 && code <= 57) return { icon: 'rain', text: 'Duggregn' }
- if (code >= 61 && code <= 67) return { icon: 'rain', text: 'Regn' }
- if (code >= 71 && code <= 77) return { icon: 'snow', text: 'Snö' }
- if (code >= 80 && code <= 82) return { icon: 'rain', text: 'Regnskurar' }
- if (code === 85 || code === 86) return { icon: 'snow', text: 'Snöbyar' }
- if (code >= 95 && code <= 99) return { icon: 'cloud', text: 'Åska' }
- return { icon: 'cloud', text: 'Okänd väderkod' }
+ return smhiSymbol(code, isDay === 1)
 }
 
 // Ingen vindriktning (mallarnas runda 7, 2026-11-17). Bokstäverna ("SV") säger enligt SMHI väderstrecket varifrån det blåser
@@ -56,8 +43,8 @@ export default function IslandWeather({ lat, lng }: { lat: number; lng: number; 
  const [error, setError] = useState(false)
 
  useEffect(() => {
- // Via /api/vader, så att Open-Meteos nyckel stannar på servern.
- const url = `/api/vader?latitude=${lat}&longitude=${lng}`
+ // Via /api/vader, som hämtar från SMHI på servern.
+ const url = `/api/vader?latitude=${lat}&longitude=${lng}&kalla=smhi`
 
  fetch(url, { signal: AbortSignal.timeout(6000) })
  .then(r => r.json())
@@ -125,6 +112,11 @@ export default function IslandWeather({ lat, lng }: { lat: number; lng: number; 
  {/* Beaufort + väderbeskrivning */}
  <span style={{ fontSize: 11, color: 'rgba(255,255,255,.75)', fontWeight: 600 }}>
  {bft} · {text}
+ </span>
+
+ {/* Källa: SMHI:s villkor kräver att SMHI anges (src/lib/smhi.ts). */}
+ <span title="Källa: SMHI" style={{ fontSize: 10, color: 'rgba(255,255,255,.6)', fontWeight: 600 }}>
+ {SMHI_KALLA}
  </span>
  </div>
  )

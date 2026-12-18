@@ -282,7 +282,9 @@ Det finns inte en avgångshamn utan flera, och vilken du använder beror på var
 
 **Strömkajen** i centrala Stockholm är den största. Härifrån går båtar till Vaxholm, Grinda, Möja, Sandhamn (vissa), Husarö, Finnhamn och hela mellersta och norra skärgården. Strömkajen ligger granne med Grand Hotell och Nationalmuseum. Buss 65 stannar utanför.
 
-**Stavsnäs vinterhamn** på Värmdö är knutpunkten för många öar i mellersta skärgården, inte minst Sandhamn och Möja. Buss 433 eller 434 från Slussen tar dig dit på ungefär en timme. Båtarna från Stavsnäs är ofta snabbare till destinationen än de som går hela vägen från Strömkajen.
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: Slussen–Stavsnäs vinterhamn 47–56 min alla dagtyper. -->
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/sl/v434.pdf — "Slussen–Överby", "Stavsnäs vinterhamn 2)", "2) Endast vissa turer.", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: 46–53 min på de turer som stannar vid Stavsnäs vinterhamn. -->
+**Stavsnäs vinterhamn** på Värmdö är knutpunkten för många öar i mellersta skärgården, inte minst Sandhamn och Möja. Buss 433 från Slussen tar dig dit på 47 till 56 minuter, och vissa turer på 434 stannar också där. Båtarna från Stavsnäs är ofta snabbare till destinationen än de som går hela vägen från Strömkajen.
 
 **Nynäshamn** är södra skärgårdens utgångspunkt, pendeltåg dit tar cirka femtio minuter från Stockholm Central. Härifrån går Waxholmsbolaget till Utö, Ornö, Nåttarö och Landsort.
 
@@ -476,7 +478,9 @@ Använd reseplanerarna:
 - **Waxholmsbolagets sida** visar tidtabell och biljettyper för deras båtar
 - **Trafiklabs reseplanerare** kombinerar allt och kan föreslå smartaste väg
 
-Säg du planerar Grinda. SL:s reseplanerare visar dig direkt att den kortaste vägen är buss 434 till Stavsnäs (SL-kort räcker) + Waxholmsbolaget till Grinda (egen biljett). Du sparar både tid och pengar jämfört med direktbåt från Strömkajen.
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: Slussen–Stavsnäs vinterhamn 47–56 min alla dagtyper. -->
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/sl/v434.pdf — "Slussen–Överby", "Stavsnäs vinterhamn 2)", "2) Endast vissa turer.", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: 46–53 min på de turer som stannar vid Stavsnäs vinterhamn. -->
+Säg att du ska ut i skärgården från Stavsnäs vinterhamn. Dit går SL-buss 433 från Slussen på 47 till 56 minuter, och vissa turer på 434 stannar också där.
 
 ## Sammanfattning i en mening
 

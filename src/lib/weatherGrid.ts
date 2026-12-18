@@ -1,10 +1,10 @@
 import { kortOrtnamn } from './vaderOrtnamn'
+import { smhiSymbol, type VaderIkon } from './smhiSymbol'
 // Väder-/vindlayer för Upptäck-kartan.
-// Hämtar aktuell vind + temperatur från Open-Meteo i ett zoom-adaptivt rutnät
+// Hämtar aktuell vind + temperatur (från SMHI sedan 2026-12-05) i ett zoom-adaptivt rutnät
 // och exponerar rena helpers för rendering (SVG-pilar, färger, Beaufort).
 //
-// Går via /api/vader, som lägger på Open-Meteos nyckel på servern (se
-// src/lib/openMeteo.ts). Open-Meteo accepterar flera lat/lng i en query. In-memory cache 10 min per grid-punkt.
+// Går via /api/vader, som hämtar från SMHI på servern (se src/app/api/vader/route.ts). In-memory cache 10 min per grid-punkt.
 
 export interface WeatherPoint {
  lat: number
@@ -12,7 +12,7 @@ export interface WeatherPoint {
  temp: number // °C, avrundad
  windSpeed: number // m/s, 1 decimal
  windDir: number // grader (0-360), meteorologisk "från"-riktning
- weatherCode: number // WMO
+ weatherCode: number // SMHI:s vädersymbol 1–27 (2026-12-05; förut WMO)
  isDay: number // 0 eller 1
 }
 
@@ -62,7 +62,8 @@ export function sampleGrid(
  }
  }
 
- // Open-Meteo batch tar max 100 punkter — sub-sampla vid behov
+ // Högst 100 punkter (förr Open-Meteos gräns). /api/vader tar sedan 2026-12-05 högst 20,
+ // men rutnätet används inte i dag (ingen anropar fetchWeatherGrid).
  if (points.length > 100) {
  const stride = Math.ceil(points.length / 100)
  return points.filter((_, i) => i % stride === 0).slice(0, 100)
@@ -119,18 +120,17 @@ export function windDirLabel(deg: number): string {
  return dirs[Math.round(deg / 22.5) % 16]!
 }
 
-// ── WMO-kod → emoji + svensk text ────────────────────────────────────────────
+// ── SMHI:s vädersymbol → emoji + svensk text ─────────────────────────────────
+// 2026-12-05: vädret kommer från SMHI (src/lib/smhi.ts). Texten tas från
+// smhiSymbol; emojin följer samma val som förut för samma sorts väder
+// (halvklart gav tom emoji även förut, regnskurar ⛈️).
+const EMOJI: Record<VaderIkon, string> = { sun: '', moon: '🌙', cloud: '☁️', fog: '🌫️', rain: '🌧️', snow: '❄️' }
 export function weatherDesc(code: number, isDay: number): { emoji: string; text: string } {
- if (code === 0) return { emoji: isDay ? '☀️' : '🌙', text: isDay ? 'Klart' : 'Klar natt' }
- if (code <= 2) return { emoji: '', text: 'Delvis molnigt' }
- if (code === 3) return { emoji: '☁️', text: 'Molnigt' }
- if (code <= 49) return { emoji: '🌫️', text: 'Dimma' }
- if (code <= 59) return { emoji: '🌦️', text: 'Duggregn' }
- if (code <= 69) return { emoji: '🌧️', text: 'Regn' }
- if (code <= 79) return { emoji: '❄️', text: 'Snö' }
- if (code <= 84) return { emoji: '⛈️', text: 'Regnskurar' }
- if (code <= 99) return { emoji: '⛈️', text: 'Åska' }
- return { emoji: '🌤', text: 'Varierat' }
+ const { icon, text } = smhiSymbol(code, isDay === 1)
+ if (code === 1) return { emoji: isDay ? '☀️' : '🌙', text }
+ if (code >= 8 && code <= 10) return { emoji: '⛈️', text }
+ if (code === 11 || code === 21) return { emoji: '⛈️', text }
+ return { emoji: EMOJI[icon], text }
 }
 
 // ── In-memory cache (10 min TTL) ─────────────────────────────────────────────
@@ -142,7 +142,7 @@ function cacheKey(lat: number, lng: number): string {
  return `${lat.toFixed(2)},${lng.toFixed(2)}`
 }
 
-// ── Fetch från Open-Meteo (batch-endpoint) ───────────────────────────────────
+// ── Fetch via /api/vader (SMHI sedan 2026-12-05) ─────────────────────────────
 // Hämtar bara punkter som saknar färsk cache; slår ihop cached + fresh innan
 // retur. Hoppar tyst över fel; kastar bara AbortError vidare.
 export async function fetchWeatherGrid(
@@ -167,7 +167,7 @@ export async function fetchWeatherGrid(
  const lats = toFetch.map(p => p.lat.toFixed(3)).join(',')
  const lngs = toFetch.map(p => p.lng.toFixed(3)).join(',')
  const url =
- `/api/vader?latitude=${lats}&longitude=${lngs}`
+ `/api/vader?latitude=${lats}&longitude=${lngs}&kalla=smhi`
 
  try {
  const res = await fetch(url, { signal })
@@ -254,7 +254,7 @@ export async function fetchWeatherAt(
  if (entry && entry.expires > Date.now()) return entry.data
 
  const url =
- `/api/vader?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}`
+ `/api/vader?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}&kalla=smhi`
 
  try {
  const res = await fetch(url, { signal })
@@ -384,7 +384,7 @@ export function windPopupHTML(w: WeatherPoint): string {
  </div>
  </div>
  <div style="font-size:10px;color:#8a9aa7;margin-top:8px;letter-spacing:.2px;">
- Data: Open-Meteo · uppdateras var 10:e min
+ Källa: SMHI · uppdateras var 10:e min
  </div>
  </div>
  `

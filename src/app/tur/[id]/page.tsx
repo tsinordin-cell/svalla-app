@@ -140,9 +140,9 @@ export default async function TurPage({ params }: { params: Promise<{ id: string
    recordedAt: trip.started_at ?? new Date().toISOString(),
  }))
 
- // Historiska väderförhållanden vid turens start — berikar sidan med
- // kontext (vind, gust, våg). Degraderar tyst om API:t inte svarar.
- // Cache 24h via Next fetch-cache (väder för en historisk timestamp är immutabelt).
+ // Väderförhållanden under turen (vind från närmaste SMHI-station, våg från
+ // Open-Meteo). Degraderar tyst om källorna inte svarar. Cachas i Nexts
+ // fetch-cache, se src/lib/smhiObs.ts och src/lib/weather.ts.
  const weather = displayPoints.length > 0 && trip.started_at
  ? await getTripWeather(
  displayPoints[0]!.lat,
@@ -519,8 +519,9 @@ export default async function TurPage({ params }: { params: Promise<{ id: string
  />
  </div>
 
- {/* Väder — historiska förhållanden vid turens tidpunkt (ERA5 archive + Marine).
- Visas bara om vi fick minst vind-data, annars hoppas sektionen över. */}
+ {/* Väder vid turens tidpunkt: vind uppmätt vid närmaste SMHI-station (annars
+ Open-Meteo), våghöjd från Open-Meteo. Visas bara om vi fick minst vind-data.
+ Källraden under rutan krävs av SMHI:s villkor (CC BY 4.0). */}
  {weather && weather.wind && (
  <div style={{ marginBottom: 16 }}>
  <SectionTitle>Förhållanden</SectionTitle>
@@ -596,6 +597,13 @@ export default async function TurPage({ params }: { params: Promise<{ id: string
  )}
  </div>
  </div>
+ <p style={{ fontSize: 11, color: 'var(--txt3)', margin: '6px 4px 0', lineHeight: 1.4 }}>
+ {weather.windKalla?.typ === 'smhi'
+ ? `Vind uppmätt av SMHI vid stationen ${weather.windKalla.station}, ${weather.windKalla.km < 1 ? 'under 1' : Math.round(weather.windKalla.km)} km bort.`
+ : 'Vind: Open-Meteo.'}
+ {weather.windKalla?.typ === 'smhi' && weather.byvindKalla === 'open-meteo' && weather.wind?.gustMaxMs != null && weather.wind.gustMaxMs > weather.wind.speedMs + 0.5 ? ' Byvind: Open-Meteo.' : ''}
+ {weather.wave && weather.wave.heightM > 0.05 ? ' Våghöjd: Open-Meteo.' : ''}
+ </p>
  </div>
  )}
 

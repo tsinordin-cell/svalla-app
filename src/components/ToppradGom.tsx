@@ -20,9 +20,14 @@ export default function ToppradGom() {
 
     let senast = window.scrollY, ack = 0
     const visa = () => rad.classList.remove('app-topbar--gomd')
+    // B2 (2026-12-14): överst på sidan är loggan stor (app-topbar--overst), annars smal rad.
+    const stor = rad.classList.contains('app-topbar--stor')
+    const overst = (y: number) => { if (stor) rad.classList.toggle('app-topbar--overst', y < 24) }
+    overst(window.scrollY)
     const onScroll = () => {
       const y = window.scrollY, d = y - senast
       senast = y
+      overst(y)
       if (y < 24) { ack = 0; visa(); return }
       ack = (ack > 0) === (d > 0) ? ack + d : d
       if (ack > 24) {

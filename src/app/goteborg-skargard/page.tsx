@@ -220,6 +220,11 @@ export default function GoteborgSkargardPage() {
         }
         cta={{ label: 'Skapa gratis konto', href: '/logga-in' }}
         related={[
+          // Kategorisidorna, som tidigare bara länkades från /goteborg (omdirigeras hit sedan 2026-12-01).
+          { label: 'Krogar och restauranger', href: '/goteborg/krogar' },
+          { label: 'Gästhamnar och marinor', href: '/goteborg/gasthamnar' },
+          { label: 'Sjömackar och drivmedel', href: '/goteborg/sjomackar' },
+          { label: 'Bastu och kallbadhus', href: '/goteborg/bastu' },
           { label: 'Segelrutter', href: '/segelrutter' },
           { label: 'Hamnar & bryggor', href: '/hamnar-och-bryggor' },
           { label: 'Bohuslän', href: '/bohuslan' },

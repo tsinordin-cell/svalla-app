@@ -28,12 +28,16 @@ export type OsidaData = {
   tagline: string
   region: string
   regionHref: string
+  /** Pilen på ösidan när man kom dit med en direktlänk: öns region i listan Öar. */
+  oarHref?: string
   ingress: string
   foto: Foto | null
   restid: string
   sasong: string
   perfekt: string
   karaktar: string
+  /** Hamn-id i ruttplaneraren (kort B2), null där planeraren saknar ön. */
+  planeraTill?: string | null
   krogar: Kort[]
   boenden: Kort[]
   gora: Gora[]
@@ -364,7 +368,7 @@ export default function OsidaForslag({ data }: { data: OsidaData }) {
             <h1 className="os-h1">{data.namn}</h1>
             <p className="os-tagline">{data.tagline}</p>
             <div className="os-fakta">
-              {data.restid && <a href={v === 'a' ? undefined : '#'} onClick={e => { e.preventDefault(); if (v === 'a') valjFlik('dit'); else document.querySelector('[data-osdel="dit"]')?.scrollIntoView({ behavior: 'smooth' }) }} className="os-fakta-ruta os-klick"><small>Restid</small><span className="os-tre">{data.restid}</span><em>Se båtar och tider →</em></a>}
+              {data.restid && <button type="button" onClick={() => { if (v === 'a') valjFlik('dit'); else document.querySelector('[data-osdel="dit"]')?.scrollIntoView({ behavior: 'smooth' }) }} className="os-fakta-ruta os-klick"><small>Restid</small><span className="os-tre">{data.restid}</span><em>Se båtar och tider →</em></button>}
               {data.sasong && <div className="os-fakta-ruta"><small>Säsong</small>{data.sasong}</div>}
               {data.perfekt && <div className="os-fakta-ruta"><small>Perfekt för</small>{data.perfekt}</div>}
             </div>
@@ -465,12 +469,13 @@ const CSS = `
 .os-tagline{font-size:clamp(16px,2vw,19px);line-height:1.5;margin:0 0 20px;max-width:46ch;color:rgba(255,255,255,.95)}
 .os-fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .os-fakta-ruta{display:flex;flex-direction:column;gap:3px;background:rgba(255,253,248,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;line-height:1.4;color:#fff;text-decoration:none}
+button.os-fakta-ruta{font-family:inherit;text-align:left;align-items:stretch;appearance:none;-webkit-appearance:none;width:100%}
 .os-fakta-ruta small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .os-fakta-ruta em{font-style:normal;font-size:12.5px;color:#f2c27a;margin-top:2px}
 .os-klick{cursor:pointer}
 .os-klick:hover{background:rgba(255,253,248,.24)}
 .os-foto{margin-top:14px;font-size:11px;color:rgba(255,255,255,.7)}
-.os-flikar{position:sticky;top:0;z-index:40;background:#f3ece0;border-bottom:1px solid rgba(150,110,60,.2)}
+.os-flikar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#f3ece0;border-bottom:1px solid rgba(150,110,60,.2)}
 .os-flikar-inre{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .os-flikar-inre::-webkit-scrollbar{display:none}
 .os-flik{flex-shrink:0;font:600 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(13,36,64,.18);background:#fffdf8;color:#0d2440;cursor:pointer}

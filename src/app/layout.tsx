@@ -15,8 +15,10 @@ const playfair = Playfair_Display({
 })
 import Nav from '@/components/Nav'
 import Sidtopp from '@/components/Sidtopp'
+import Statusrad from '@/components/Statusrad'
 import InstallPrompt from '@/components/InstallPrompt'
 import PushPrompt from '@/components/PushPrompt'
+import SidSparare from '@/components/SidSparare'
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister'
 import ToastContainer from '@/components/Toast'
 import ThemeProvider from '@/components/ThemeProvider'
@@ -76,6 +78,11 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'Svalla',
+  },
+  // Next 15 skriver bara mobile-web-app-capable för appleWebApp.capable. Äldre iOS läser den
+  // gamla apple-taggen för att öppna hemskärmsikonen som app, så den skrivs ut här också.
+  other: {
+    'apple-mobile-web-app-capable': 'yes',
   },
   icons: {
     icon: [
@@ -190,9 +197,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Sidtopp />
               {children}
             </main>
+            <Statusrad />
             <Suspense fallback={null}><Nav /></Suspense>
             <Suspense fallback={null}><InstallPrompt /></Suspense>
             <Suspense fallback={null}><PushPrompt /></Suspense>
+            <Suspense fallback={null}><SidSparare /></Suspense>
             <ServiceWorkerRegister />
             <ToastContainer />
             <OfflineToast />

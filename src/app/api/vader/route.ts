@@ -1,17 +1,23 @@
-// Webbläsarens väglag till Open-Meteo (aktuellt väder för en eller flera
-// punkter). Finns för att API-nyckeln aldrig ska nå webbläsaren, se
-// src/lib/openMeteo.ts.
+// Webbläsarens väg till aktuellt väder för en eller flera punkter.
 //
-// Bara ett fast urval fält går att hämta, och bara för punkter i Norden, så
-// att ingen annan kan använda vår kvot till något annat. Svaret cachas i
-// Vercels CDN i 10 minuter per punktlista, samma tid som klientens cache.
+// 2026-12-05: vädret kommer från SMHI (src/lib/smhi.ts), inte Open-Meteo.
+// Svaret har samma form som förut (current.temperature_2m osv.), så att
+// klienterna inte behövde skrivas om, men current.weather_code är nu SMHI:s
+// vädersymbol 1–27. Klienterna frågar med &kalla=smhi, så att CDN-cache med
+// Open-Meteos koder från före bytet aldrig når den nya koden.
+//
+// Bara punkter i Norden. SMHI har ingen fråga för flera punkter åt gången och
+// ber användare att inte massladda, så antalet punkter är begränsat och högst
+// fyra frågor går samtidigt. Varje punkt cachas 10 minuter på servern, och
+// hela svaret i Vercels CDN lika länge. Kartans rutnät (fetchWeatherGrid)
+// används inte av någon sida 2026-12-05; de som används frågar om en punkt.
 
 import { NextRequest, NextResponse } from 'next/server'
-import { openMeteoUrl } from '@/lib/openMeteo'
+import { hamtaAktuelltVader } from '@/lib/smhi'
 import { checkRateLimit } from '@/lib/rateLimit'
 
-const FALT = 'temperature_2m,wind_speed_10m,wind_direction_10m,weather_code,is_day'
-const MAX_PUNKTER = 60
+const MAX_PUNKTER = 20
+const SAMTIDIGA = 4
 
 function tal(lista: string | null, min: number, max: number): number[] | null {
   if (!lista) return null
@@ -39,28 +45,30 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'För många anrop' }, { status: 429 })
   }
 
-  const query = new URLSearchParams({
-    latitude: lats.map(n => n.toFixed(3)).join(','),
-    longitude: lngs.map(n => n.toFixed(3)).join(','),
-    current: FALT,
-    wind_speed_unit: 'ms',
-    timezone: 'Europe/Stockholm',
-  })
-
-  try {
-    const res = await fetch(openMeteoUrl('forecast', query), {
-      // Bara next.revalidate, ingen egen signal: de två tillsammans tar
-      // fetchen ur Nexts cache (se src/lib/weatherServer.ts, 2026-08-05).
-      next: { revalidate: 600 },
-    })
-    if (!res.ok) {
-      return NextResponse.json({ error: `Open-Meteo ${res.status}` }, { status: 502 })
+  const svar: Array<{ current?: Record<string, number> }> = new Array(lats.length)
+  let nasta = 0
+  async function arbetare() {
+    while (nasta < lats!.length) {
+      const i = nasta++
+      const v = await hamtaAktuelltVader(lats![i]!, lngs![i]!, 600)
+      svar[i] = v ? {
+        current: {
+          temperature_2m: v.tempC,
+          wind_speed_10m: v.windMs,
+          wind_direction_10m: v.windDir,
+          weather_code: v.symbol,
+          is_day: v.isDay ? 1 : 0,
+        },
+      } : {}
     }
-    const data = await res.json()
-    return NextResponse.json(data, {
-      headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=600' },
-    })
-  } catch {
-    return NextResponse.json({ error: 'Open-Meteo svarade inte' }, { status: 504 })
   }
+  await Promise.all(Array.from({ length: Math.min(SAMTIDIGA, lats.length) }, arbetare))
+
+  if (svar.every(r => !r.current)) {
+    return NextResponse.json({ error: 'SMHI svarade inte' }, { status: 502 })
+  }
+  // En punkt ger ett objekt, flera en lista (samma form som Open-Meteo gav).
+  return NextResponse.json(svar.length === 1 ? svar[0] : svar, {
+    headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=600' },
+  })
 }
