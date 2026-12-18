@@ -17,6 +17,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { buildRoutePoints }          from '@/lib/routeSmooth'
 import { checkRateLimit }            from '@/lib/rateLimit'
+import { bearerArHemlighet }         from '@/lib/cronAuth'
 import { fetchAllGpsPoints } from '@/lib/gpsRows'
 
 const PAGE = 50 // process N trips per call
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
   }
   const auth = req.headers.get('authorization') ?? ''
   const secret = process.env.BACKFILL_SECRET ?? ''
-  if (!secret || auth !== `Bearer ${secret}`) {
+  if (!secret || !bearerArHemlighet(auth, secret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

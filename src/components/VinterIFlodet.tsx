@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Icon, { type IconName } from './Icon'
 
@@ -10,8 +11,8 @@ import Icon, { type IconName } from './Icon'
  * (vintertrafikguiden), att planera sommarens turer (ruttplaneraren, nu
  * med koppling till loggningen) och att fråga Thorkel.
  *
- * ORDNING: julkalendern ligger redan överst 1–24 december
- * (JulkalenderFlodeKort). Därefter det här blocket: vintertrafik,
+ * ORDNING: 1–24 december ligger julkalendern (JulkalenderFlodeKort) först
+ * i raden, via propen `forst` (2026-12-09, Tom). Därefter vintertrafik,
  * planera, Thorkel. Visas för alla, in- och utloggade. Inga påståenden om
  * tidtabeller här; de står i guiden med källa.
  *
@@ -45,7 +46,7 @@ const RADER: Rad[] = [
   },
 ]
 
-export default function VinterIFlodet({ manad = new Date().getMonth() + 1 }: { manad?: number }) {
+export default function VinterIFlodet({ manad = new Date().getMonth() + 1, forst }: { manad?: number; forst?: ReactNode }) {
   if (!VINTERMANADER.has(manad)) return null
 
   return (
@@ -58,6 +59,7 @@ export default function VinterIFlodet({ manad = new Date().getMonth() + 1 }: { m
           ligger de under varandra som förut. Layouten står i globals.css
           (.vinter-rad, .vinter-kort). */}
       <div className="vinter-rad">
+        {forst}
         {RADER.map(r => (
           <Link
             key={r.href}

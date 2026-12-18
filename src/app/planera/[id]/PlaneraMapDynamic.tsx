@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
  * Platshållaren visas medan Leaflet-chunken hämtas — uppmätt upp till 20 s på
  * långsam uppkoppling. Den var tidigare en tom ruta utan text, vilket lästes
  * som att sidan var trasig (rapporterat 2026-08-13). Nu säger den vad som
- * händer, och har SAMMA höjd som den riktiga kartan (300 px) så layouten inte
+ * händer, och har SAMMA höjd som den riktiga kartan (300 px, eller --karta-h) så layouten inte
  * hoppar när den byts ut.
  */
 const PlaneraMap = dynamic(() => import('./PlaneraMap'), {
@@ -13,9 +13,9 @@ const PlaneraMap = dynamic(() => import('./PlaneraMap'), {
   loading: () => (
     <div
       style={{
-        height: 300, borderRadius: 18, marginBottom: 20,
+        height: 'var(--karta-h, 300px)', borderRadius: 'var(--karta-r, 18px)', marginBottom: 'var(--karta-mb, 20px)',
         background: 'var(--sea-xl,#e8f2fa)',
-        border: '1px solid rgba(10,123,140,0.1)',
+        border: 'var(--karta-kant, 1px solid rgba(10,123,140,0.1))',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         gap: 10, color: 'var(--txt3)', fontSize: 13,
       }}

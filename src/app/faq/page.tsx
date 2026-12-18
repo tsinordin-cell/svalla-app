@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import SidHuvud from '@/components/SidHuvud'
-import Link from 'next/link'
 import PublicFooter from '@/components/PublicFooter'
 import { ogSida } from '@/lib/og-standard'
 

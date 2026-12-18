@@ -54,7 +54,7 @@ export const HIKES: Hike[] = [
     durationMax: 4.5,
     difficulty: 'medel',
     // Rättad 2026-11-09 (P0 20 del 3): båten till Utö går från Årsta brygga, inte från Nynäshamn.
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h4343x.pdf — "Bålsta–Nynäshamn", "Västerhaninge", "Giltig från och med 17 augusti till och med 12 december 2026." (läst 2026-11-09)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v4343x.pdf — "Bålsta–Nynäshamn", "Västerhaninge", "Giltig från och med 13 december 2026 till och med 20 juni 2027." (läst 2026-12-08)
     // KÄLLA: https://kund.printhuset-sthlm.se/sl/h846.pdf — "Västerhaninge station–Årsta (–Årsta slott)", "Årsta brygga" (läst 2026-11-09)
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "Men från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året." (läst 2026-11-09)
     transport: 'Pendeltåg linje 43 → Västerhaninge → buss 846 → Årsta brygga → båt till Utö',
@@ -248,9 +248,9 @@ export const HIKES: Hike[] = [
     difficulty: 'lätt',
     // Rättad 2026-11-09 (P0 21): båten till Landsort går från Ankaruddens brygga, inte från Nynäshamn.
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/landsort — "Båtarna till Landsort går från Ankaruddens brygga. Den ligger strax söder om Nynäshamn, och det går SL-trafik mellan Nynäshamn och Ankarudden." (läst 2026-11-09)
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 17 augusti–12 december 2026" (läst 2026-11-09)
-    // KÄLLA: https://kund.printhuset-sthlm.se/sl/h4343x.pdf — "Bålsta–Nynäshamn", "Giltig från och med 17 augusti till och med 12 december 2026." (läst 2026-11-09)
-    // KÄLLA: https://kund.printhuset-sthlm.se/wa/h29.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "29A ANKARUDDEN – LANDSORT" (läst 2026-11-09)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-08)
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v4343x.pdf — "Bålsta–Nynäshamn", "Giltig från och med 13 december 2026 till och med 20 juni 2027." (läst 2026-12-08)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w29.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "29A ANKARUDDEN – LANDSORT" (läst 2026-12-08)
     transport: 'Pendeltåg till Nynäshamn, buss 852 till Ankarudden och båt därifrån (kontrollera aktuell tidtabell)',
     carRequired: false,
     ferryRequired: true,
@@ -351,6 +351,9 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
+    // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014501100000/ — "Spårvagn 11: Saltholmen - Majvallen - Centrum - Bergsjön" (läst 2026-12-13)
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "Vrångö–Saltholmen och omvänt", "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-13)
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5282__0__LINE__20261213__20270606__88571092-4dde-497a-beb0-0953dbb1b7ee__1,0__2871378.html — "Brännö Husvik–Saltholmen och omvänt", "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-13)
     transport: 'Spårvagn linje 11 → Saltholmen, sedan båt linje 281/282',
     carRequired: false,
     ferryRequired: true,

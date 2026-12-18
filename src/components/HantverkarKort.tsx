@@ -90,7 +90,7 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
           <a
             href={h.behorighetKalla}
             target="_blank"
-            rel="nofollow noopener"
+            rel="nofollow noopener noreferrer"
             style={{
               fontSize: 11, padding: '2px 9px', borderRadius: 999,
               background: 'var(--sea-08)', color: 'var(--sea)',
@@ -141,7 +141,7 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
           </a>
         )}
         {h.webb && (
-          <a href={h.webb} target="_blank" rel="nofollow noopener" style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
+          <a href={h.webb} target="_blank" rel="nofollow noopener noreferrer" style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
             {h.webb.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
           </a>
         )}
@@ -161,7 +161,7 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
         {KALL_TEXT[h.kalla.niva]}
         {h.kalla.niva === 'egen-sajt' ? ' ' : ', '}
         {h.kalla.niva === 'egen-sajt' && (
-          <a href={h.kalla.url} target="_blank" rel="nofollow noopener" style={{ color: 'var(--txt3)' }}>
+          <a href={h.kalla.url} target="_blank" rel="nofollow noopener noreferrer" style={{ color: 'var(--txt3)' }}>
             ({h.kalla.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]})
           </a>
         )}

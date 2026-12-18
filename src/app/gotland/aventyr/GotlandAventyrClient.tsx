@@ -143,7 +143,7 @@ export default function GotlandAventyrClient() {
       <div style={{
         background: 'linear-gradient(160deg, #0a1f35 0%, #1a4a5e 55%, #1e6070 100%)',
         padding: '0 24px',
-        paddingTop: 'calc(env(safe-area-inset-top, 0px))',
+        paddingTop: 0,
         position: 'relative',
         overflow: 'hidden',
       }}>

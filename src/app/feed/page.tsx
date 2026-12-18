@@ -251,11 +251,9 @@ export default async function FeedPage(
  <div className="feed-layout-wrap">
  <div className="feed-main-col">
 
- {/* Julkalendern 1–24 december: kort överst för inloggade */}
- {!!user && <SilentBoundary><JulkalenderFlodeKort /></SilentBoundary>}
-
- {/* Vinterläge nov–mars: vintertrafik, planera sommaren, Thorkel (VinterIFlodet) */}
- <VinterIFlodet />
+ {/* Vinterläge nov–mars: vintertrafik, planera sommaren, Thorkel (VinterIFlodet).
+ Julkalendern 1–24 december ligger först i samma rad, för inloggade. */}
+ <VinterIFlodet forst={user ? <SilentBoundary><JulkalenderFlodeKort /></SilentBoundary> : null} />
 
  {SAFE && (
  <div role="status" style={{

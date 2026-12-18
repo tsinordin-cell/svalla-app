@@ -4,8 +4,11 @@ import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
+import { spridNalar } from './spridNalar'
 
 type Stop = {
+  /** Samma nyckel som raden i listan under kartan (s-<id>). */
+  key?: string
   lat: number
   lng: number
   name: string
@@ -38,14 +41,90 @@ type Props = {
   seaPath: [number, number][] | null
   /** Routing-safety: avgör linjestil (solid vs streckad) */
   quality?: RouteQuality | null
+  /**
+   * Ruttsidan med kartan först (2026-12-10): extra luft i pixlar ovanför och
+   * under rutten när kartan zoomas in, så att linjen inte hamnar under
+   * knapparna överst eller under arket som täcker kartans nederkant.
+   */
+  luftTopp?: number
+  luftBotten?: number
+  /** Nycklarna för stoppen som ligger i rutten (plus i listan under kartan). */
+  valda?: string[]
 }
 
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality }: Props) {
+/**
+ * Stoppets nål på kartan (2026-12-12, Tom valde "Bygg klart först"). Alla
+ * föreslagna stopp syns som förut, med kategorins ikon. När man har lagt till
+ * stopp i rutten blir de valda större med en vit bock, och de andra tonas ned,
+ * så att man ser vilka stopp rutten går via.
+ */
+type NalLage = 'normal' | 'vald' | 'nedtonad'
+function stoppNal(stop: Stop, lage: NalLage, dx = 0) {
+  const d = lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+  const kant = lage === 'vald' ? 3 : 2.5
+  const skugga = lage === 'vald'
+    ? '0 0 0 3px rgba(255,255,255,0.55), 0 4px 14px rgba(0,45,60,0.35)'
+    : '0 0 0 1px rgba(0,45,60,0.06), 0 3px 10px rgba(0,45,60,0.22)'
+  const bock = lage === 'vald'
+    ? `<span style="position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,45,60,0.3);">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#157a3e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>
+      </span>`
+    : ''
+  return {
+    html: `<div style="
+      position:relative;width:${d}px;height:${d}px;border-radius:50%;
+      background:${stop.color};
+      border:${kant}px solid #fff;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:${skugga};
+      opacity:${lage === 'nedtonad' ? 0.6 : 1};
+      transition: transform 140ms ease;
+    ">${stop.emoji}${bock}</div>`,
+    iconSize: [d, d] as [number, number],
+    // dx flyttar nålen åt sidan i pixlar när den annars skulle ligga
+    // ovanpå en annan nål (se spridNalar nedan). 0 = exakt på platsen.
+    iconAnchor: [d / 2 - dx, d / 2] as [number, number],
+    className: '',
+  }
+}
+
+/** Nålens diameter i pixlar, samma som i stoppNal. */
+function nalStorlek(lage: NalLage) {
+  return lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+}
+
+
+/** Safaris gesture-händelser: stoppar att hela sidan zoomas när man nyper på kartan. */
+function stoppaSidzoom(e: Event) {
+  e.preventDefault()
+}
+
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, valda = [] }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
   // Refs to current route polylines so they can be replaced when seaPath updates
   const routeLinesRef = useRef<Array<{ remove: () => void }>>([])
+  // Stoppens nålar, i samma ordning som stops, så att de kan byta utseende
+  // när ett stopp läggs till eller tas bort.
+  const stoppNalarRef = useRef<import('leaflet').Marker[]>([])
+  // Varje nåls läge (normal/vald/nedtonad) och sidoförskjutning i pixlar,
+  // så att båda kan ändras var för sig utan att den andra försvinner.
+  const nalLagenRef = useRef<NalLage[]>([])
+  const nalDxRef = useRef<number[]>([])
+  const spridRef = useRef<(() => void) | null>(null)
+
+  /** Ritar om stopp nummer i med dess nuvarande läge och sidoförskjutning. */
+  function ritaNal(L: typeof import('leaflet'), i: number) {
+    const nal = stoppNalarRef.current[i]
+    const stop = stops[i]
+    if (!nal || !stop) return
+    const lage = nalLagenRef.current[i] ?? 'normal'
+    const dx = nalDxRef.current[i] ?? 0
+    nal.setIcon(L.divIcon(stoppNal(stop, lage, dx)))
+    const tips = nal.getTooltip()
+    if (tips) tips.options.offset = [dx, lage === 'vald' ? -22 : -16]
+  }
   // Kartan initieras asynkront (dynamisk import av Leaflet). Rit-effekten nedan
   // måste veta NÄR den blivit klar — annars uppstår en kapplöpning där en snabb
   // rutt anländer före kartan, effekten avbryter på mapRef.current === null och
@@ -74,9 +153,23 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         zoomControl: false,
         attributionControl: false,
         scrollWheelZoom: false,
+        // Ett finger flyttar kartan, två fingrar zoomar (Max, 2026-12-11).
+        // Sidan bläddras från arket under kartan, som alltid syns i mobilen.
         dragging: true,
       })
       mapRef.current = map
+
+      // iPhone (Max video 2026-12-13): två fingrar på kartan zoomade HELA
+      // sidan i Safari samtidigt som kartan. Sidan blev 2–3 gånger förstorad,
+      // arket och menyn försvann ur bild och kartan verkade hoppa. Safari
+      // bryr sig inte om touch-action för nypzoom, så sidans zoom stoppas med
+      // Safaris egna gesture-händelser, men bara när nypet sker på kartan.
+      // Kartans egen zoom går via pekarhändelser och påverkas inte. Nypzoom
+      // på resten av sidan fungerar som förut (WCAG 1.4.4).
+      const behall = containerRef.current!
+      for (const typ of ['gesturestart', 'gesturechange', 'gestureend']) {
+        behall.addEventListener(typ, stoppaSidzoom, { passive: false })
+      }
 
       laggTillBaskarta(L, map)
 
@@ -134,26 +227,41 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         }),
       }).addTo(map).bindTooltip(`Mål · ${endName}`, { direction: 'top', offset: [0, -32] })
 
-      // ── Stop markers — kategorifärgad cirkel med outer ring för "lifted" feel ──
-      for (const stop of stops) {
-        L.marker([stop.lat, stop.lng], {
-          icon: L.divIcon({
-            html: `<div style="
-              width:34px;height:34px;border-radius:50%;
-              background:${stop.color};
-              border:2.5px solid #fff;
-              display:flex;align-items:center;justify-content:center;
-              box-shadow: 0 0 0 1px rgba(0,45,60,0.06), 0 3px 10px rgba(0,45,60,0.22);
-              transition: transform 140ms ease;
-            ">${stop.emoji}</div>`,
-            iconSize: [34, 34], iconAnchor: [17, 17], className: '',
-          }),
-        }).addTo(map)
-          .bindTooltip(stop.name, { direction: 'top', offset: [0, -16] })
+      // ── Stop markers — kategorifärgad cirkel med kategorins ikon ──
+      stoppNalarRef.current = stops.map(stop =>
+        L.marker([stop.lat, stop.lng], { icon: L.divIcon(stoppNal(stop, 'normal')) })
+          .addTo(map)
+          .bindTooltip(stop.name, { direction: 'top', offset: [0, -16] }),
+      )
+      nalLagenRef.current = stops.map(() => 'normal')
+      nalDxRef.current = stops.map(() => 0)
+
+      // Nålar som krockar läggs bredvid varandra; räknas om efter varje zoom.
+      spridRef.current = () => {
+        const nalar = stoppNalarRef.current
+        if (nalar.length < 2) return
+        const punkter = nalar.map(m => map.latLngToContainerPoint(m.getLatLng()))
+        const storst = Math.max(...nalLagenRef.current.map(nalStorlek))
+        spridNalar(punkter, storst + 4).forEach((dx, i) => {
+          if (dx !== nalDxRef.current[i]) {
+            nalDxRef.current[i] = dx
+            ritaNal(L, i)
+          }
+        })
       }
+      map.on('zoomend', () => spridRef.current?.())
+
+      // Namnet över en nål låg kvar på mobilen efter ett tryck, även när man
+      // zoomade eller tryckte någon annanstans (Max video 2026-12-13). På
+      // en pekskärm finns ingen "mus lämnar nålen" som stänger det, så det
+      // stängs när man trycker på kartan eller börjar zooma.
+      map.on('click zoomstart', () => {
+        map.eachLayer(lager => { if (lager instanceof L.Marker) lager.closeTooltip() })
+      })
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
-      map.fitBounds(bounds, { padding: [48, 40], maxZoom: 13 })
+      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      spridRef.current()
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
       // ritar en rutt som redan hunnit anlända.
@@ -162,7 +270,11 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
 
     init().catch(console.error)
 
+    const behall = containerRef.current
     return () => {
+      for (const typ of ['gesturestart', 'gesturechange', 'gestureend']) {
+        behall.removeEventListener(typ, stoppaSidzoom)
+      }
       if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; initializedRef.current = false }
       setMapReady(false)
     }
@@ -215,7 +327,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
       )
-      map.fitBounds(bounds, { padding: [48, 40], maxZoom: 13 })
+      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
     }
 
     update().catch(console.error)
@@ -223,22 +335,57 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // mapReady MÅSTE vara med: utan den ritas aldrig en rutt som anlände före kartan.
   }, [seaPath, quality, mapReady])
 
+  // ── Valda stopp: större nål med bock, övriga nedtonade ─────────────────────
+  const valdaNyckel = valda.join(',')
+  useEffect(() => {
+    if (!mapReady) return
+    let avbruten = false
+    ;(async () => {
+      const L = (await import('leaflet')).default
+      if (avbruten) return
+      const harValda = valda.length > 0
+      stoppNalarRef.current.forEach((nal, i) => {
+        const stop = stops[i]
+        if (!stop) return
+        const ar = !!stop.key && valda.includes(stop.key)
+        const lage: NalLage = !harValda ? 'normal' : ar ? 'vald' : 'nedtonad'
+        nalLagenRef.current[i] = lage
+        ritaNal(L, i)
+        nal.setZIndexOffset(lage === 'vald' ? 1000 : 0)
+        nal.setTooltipContent(ar ? `I rutten · ${stop.name}` : stop.name)
+      })
+      // Valda nålar är större, så avståndet mellan krockande nålar räknas om.
+      spridRef.current?.()
+    })().catch(console.error)
+    return () => { avbruten = true }
+  // stops ändras inte efter att sidan laddats; valdaNyckel räcker för att köra om.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [valdaNyckel, mapReady])
+
   // Kartan ritas ut direkt med start, mål och platser. Sjöleden kan dröja —
   // grid-sökningen går igenom 80 000 punkter för par som inte är förberäknade.
   // Under tiden ligger beskedet OVANPÅ kartan, inte under den: användaren ska
   // se en riktig karta med sin start och sitt mål, och samtidigt förstå att
   // linjen är på väg. Vi ritar medvetet INGEN fågelvägslinje i väntan — en rak
   // linje går tvärs över öarna och vore missvisande på en sjökortstjänst.
-  const beraknarRutt = !seaPath
+  // 2026-12-16: när API:t svarat att ingen linje kan ritas (unavailable) är
+  // beräkningen klar. Pillret snurrade då för evigt, på alla sådana rutter.
+  const beraknarRutt = !seaPath && quality !== 'unavailable'
+  // Förklaringen under kartan ska rita linjen som kartan gör: heldragen när
+  // rutten är beräknad, streckad annars. Den var alltid streckad (2026-12-10).
+  const heldragenLinje = quality === 'precomputed' || quality === 'grid'
 
   return (
-    <div style={{ marginBottom: 20 }}>
+    // Höjd, hörn, kant och förklaringsraden går att styra med CSS-variabler
+    // från sidan runt kartan (--karta-h, --karta-r, --karta-kant,
+    // --karta-mb, --karta-forklaring). Utan dem ser kartan ut som förut.
+    <div style={{ marginBottom: 'var(--karta-mb, 20px)' }}>
       <div style={{ position: 'relative' }}>
         <div
           ref={containerRef}
           style={{
-            width: '100%', height: 300, borderRadius: 18, overflow: 'hidden',
-            border: '1px solid rgba(10,123,140,0.15)',
+            width: '100%', height: 'var(--karta-h, 300px)', borderRadius: 'var(--karta-r, 18px)', overflow: 'hidden',
+            border: 'var(--karta-kant, 1px solid rgba(10,123,140,0.15))',
             background: 'var(--sea-xl, #e8f2fa)',
           }}
         />
@@ -247,7 +394,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
             role="status"
             aria-live="polite"
             style={{
-              position: 'absolute', left: '50%', bottom: 14,
+              position: 'absolute', left: '50%', bottom: 'calc(14px + var(--karta-pill-lyft, 0px))',
               transform: 'translateX(-50%)',
               display: 'inline-flex', alignItems: 'center', gap: 8,
               padding: '7px 14px', borderRadius: 999,
@@ -273,7 +420,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         )}
       </div>
       <div style={{
-        display: 'flex', alignItems: 'center', gap: 14, marginTop: 10, flexWrap: 'wrap',
+        display: 'var(--karta-forklaring, flex)', alignItems: 'center', gap: 14, marginTop: 10, flexWrap: 'wrap',
         fontSize: 11, color: 'var(--txt3)',
       }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -285,7 +432,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
           {startName}
         </span>
         <svg viewBox="0 0 20 4" style={{ width: 20, height: 4, flexShrink: 0 }} aria-hidden="true">
-          <line x1="0" y1="2" x2="20" y2="2" stroke="var(--teal,#1e5c82)" strokeWidth="2" strokeDasharray="5,4" />
+          <line x1="0" y1="2" x2="20" y2="2" stroke="var(--teal,#1e5c82)" strokeWidth="2" strokeDasharray={heldragenLinje ? undefined : '5,4'} />
         </svg>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           {/* Mini end-pin matchar markören på kartan */}

@@ -315,7 +315,7 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;color:#e8ee
     </table>
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="tagline" style="max-width:600px;margin-top:14px">
       <tr><td align="center">
-        <p style="font-size:11px;color:#93aab6;margin:0;letter-spacing:0.3px">Svalla AB · Stockholm · Skärgården börjar här</p>
+        <p style="font-size:11px;color:#93aab6;margin:0;letter-spacing:0.3px">Svalla · Stockholm · Skärgården börjar här</p>
       </td></tr>
     </table>
   </td></tr>

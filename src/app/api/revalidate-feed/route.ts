@@ -2,6 +2,7 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 import { NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { tripCacheTag } from '@/lib/trip-cache'
+import { checkRateLimit } from '@/lib/rateLimit'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -27,6 +28,12 @@ export async function POST(req: Request) {
     userId = user.id
   } catch {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  // Spara, dela och byt synlighet anropar en gång per handling. 60/min är
+  // långt över vad en människa hinner, och stoppar en loop som tömmer cachen.
+  if (!(await checkRateLimit(`revalidate-feed:${userId}`, 60, 60_000))) {
+    return NextResponse.json({ error: 'För många förfrågningar' }, { status: 429 })
   }
 
   let tripId: string | undefined

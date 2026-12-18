@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { timeAgoShort } from '@/lib/utils'
 import Icon, { type IconName } from '@/components/Icon'
 import { oNamn } from '@/lib/oNamn'
-import { RAKNARE_STIL, TOPPKNAPP_STIL } from '@/components/toppradStil'
+import { RAKNARE_HAV_STIL, RAKNARE_STIL, TOPPKNAPP_STIL } from '@/components/toppradStil'
 
 type Notif = {
  id: string
@@ -68,7 +68,8 @@ const TYPE_COLOR: Record<string, string> = {
  friend_visit: 'var(--sea)',
 }
 
-export default function NotificationBell() {
+/** hav: toppraden B2 Havet, skeppsklocka och mindre räknare (Tom 2026-12-14). */
+export default function NotificationBell({ hav = false }: { hav?: boolean } = {}) {
  const supabase = useRef(createClient()).current
  const [notifs, setNotifs] = useState<Notif[]>([])
  const [open, setOpen] = useState(false)
@@ -200,9 +201,9 @@ export default function NotificationBell() {
  style={{ ...TOPPKNAPP_STIL, border: 'none', cursor: 'pointer' }}
  >
  {/* 2026-11-23 (menyförslaget): Lucides klocka från Icon.tsx, 44 px tryckyta, räknare 11 px. */}
- <Icon name="bell" size={22} stroke={2} />
+ {hav ? <Icon name="skeppsklocka" size={25} stroke={1.5} /> : <Icon name="bell" size={22} stroke={2} />}
  {unread > 0 && (
- <span style={RAKNARE_STIL}>
+ <span style={hav ? RAKNARE_HAV_STIL : RAKNARE_STIL}>
  {unread > 9 ? '9+' : unread}
  </span>
  )}

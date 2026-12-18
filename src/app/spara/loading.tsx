@@ -5,7 +5,7 @@
  */
 export default function SparaLoading() {
   return (
-    <div style={{
+    <div className="under-klockan under-klockan--mork" style={{
       minHeight: '100dvh',
       background: 'linear-gradient(180deg, #0e3d52 0%, #0a2030 65%, #080e18 100%)',
       color: '#fff',

@@ -119,6 +119,14 @@ type AdminTool = {
 
 const ADMIN_TOOLS: AdminTool[] = [
   {
+    href:  '/admin/agarbidrag',
+    icon:  <IcoMapPin color="#b5591a" />,
+    title: 'Ägarnas bidrag',
+    desc:  'Bilder och text från verksamheter via mejlet, och hur många som kommer dit',
+    badge: 'NY',
+    color: '#b5591a',
+  },
+  {
     href:  '/admin/malet',
     icon:  <IcoTarget color="#7c3aed" />,
     title: 'Vägen till miljonen',

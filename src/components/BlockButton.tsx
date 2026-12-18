@@ -12,10 +12,15 @@ interface Props {
   bare?: boolean
   /** Hel rad i turmenyn: neutral text, samma bekräftelse som annars. */
   menu?: boolean
+  /**
+   * Hel rad i profilens ⋯-ruta (2026-12-14, Tom: "stilrent och enkelt"): ikon och
+   * text i en röd nyans, hela raden trycks. Samma bekräftelse och samma anrop.
+   */
+  rad?: boolean
 }
 
 export default function BlockButton({
-  targetUserId, targetUsername, initialBlocked, bare = false, menu = false,
+  targetUserId, targetUsername, initialBlocked, bare = false, menu = false, rad = false,
 }: Props) {
   const [blocked, setBlocked] = useState(initialBlocked)
   const [confirm, setConfirm] = useState(false)
@@ -55,7 +60,18 @@ export default function BlockButton({
 
   return (
     <>
-      {menu ? (
+      {rad ? (
+        <button
+          type="button"
+          onClick={() => blocked ? doUnblock() : setConfirm(true)}
+          disabled={busy}
+          className="pm-rad"
+          aria-label={blocked ? `Avblockera ${targetUsername || 'användaren'}` : `Blockera ${targetUsername || 'användaren'}`}
+        >
+          <Ban size={19} />
+          <span>{busy ? 'Vänta…' : blocked ? 'Avblockera' : 'Blockera'}</span>
+        </button>
+      ) : menu ? (
         <button
           type="button"
           onClick={() => blocked ? doUnblock() : setConfirm(true)}
@@ -138,7 +154,7 @@ export default function BlockButton({
             }}
           >
             <div style={{textAlign: 'center', marginBottom: 14}} aria-hidden><Icon name="x" size={32} /></div>
-            <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--txt)', textAlign: 'center', margin: '0 0 10px' }}>
+            <h2 style={{ fontFamily: 'inherit', fontVariantNumeric: 'lining-nums', fontSize: 17, fontWeight: 700, color: 'var(--txt)', textAlign: 'center', margin: '0 0 10px', letterSpacing: '-0.2px' }}>
               Blockera @{targetUsername}?
             </h2>
             <p style={{ fontSize: 13, color: 'var(--txt3)', textAlign: 'center', lineHeight: 1.5, margin: '0 0 20px' }}>

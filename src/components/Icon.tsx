@@ -102,6 +102,9 @@ const PATHS = {
   x:        '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
   quote:    '<path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>',
   bell:     '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+  // Toppraden B2 Havet (Tom 2026-12-14): rundare pratbubbla (Lucide, ISC) och en skeppsklocka.
+  pratbubbla:   '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  skeppsklocka: '<path d="M12 2.2v2.3"/><path d="M9.6 4.5h4.8"/><path d="M6.8 15.6c.2-5.6 2.1-9.1 5.2-9.1s5 3.5 5.2 9.1"/><path d="M5 16.2h14"/><path d="M12 16.6v2.2"/><circle cx="12" cy="19.9" r="1.15"/>',
   flag:     '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
   // === Tillagda 2026-08-17: en ikon per begrepp ===
   // Uppsattningen gick fran 64 till 110 ikoner. Innan detta pekade 144

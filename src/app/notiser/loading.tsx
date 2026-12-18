@@ -7,7 +7,7 @@ export default function NotiserLoading() {
         display: 'flex', alignItems: 'center', padding: '14px 16px 12px',
         background: 'var(--glass-96, rgba(242,248,250,0.96))',
         borderBottom: '1px solid rgba(10,123,140,0.10)',
-        position: 'sticky', top: 0, zIndex: 50,
+        position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
       }}>
         <div style={{ width: 80, height: 20, ...sk }} className="sk" />
         <div style={{ marginLeft: 'auto', width: 68, height: 28, ...sk, borderRadius: 14 }} className="sk" />

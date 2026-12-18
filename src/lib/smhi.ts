@@ -52,14 +52,40 @@ export function varde(v: number | undefined): number | null {
  * Hämtar punktprognosen. Returnerar null vid fel eller om svaret inte hinner
  * komma inom `maxMs`. Bara next.revalidate, ingen egen signal: de två
  * tillsammans tar fetchen ur Nexts cache (se src/lib/weatherServer.ts, 2026-08-05).
+ *
+ * 2026-12-11: Nexts cache lämnar ut det gamla svaret först och hämtar nytt i
+ * bakgrunden. Har ingen frågat på länge kan det gamla svaret vara ett dygn
+ * gammalt (uppmätt på en förhandsvisning: gårdagens vind och ingen vindremsa).
+ * SMHI:s serie börjar på innevarande timme, så om första steget är mer än
+ * GAMMAL_MS gammalt hämtas prognosen en gång till direkt från SMHI.
  */
 export async function hamtaSmhi(
   lat: number, lng: number, parametrar: string[],
   { revalidate, tidssteg, maxMs = 4000 }: { revalidate: number; tidssteg?: number; maxMs?: number },
 ): Promise<SmhiSteg[] | null> {
+  const url = smhiPunktUrl(lat, lng, parametrar, tidssteg)
+  const serie = await hamtaSerie(url, { next: { revalidate } }, maxMs, lat, lng)
+  if (!serie || !arGammal(serie)) return serie
+  console.warn('[smhi] cachat svar var gammalt, hämtar nytt för', lat, lng)
+  const farsk = await hamtaSerie(url, { cache: 'no-store' }, maxMs, lat, lng)
+  // Går det inte att få ett nytt svar visas inget, hellre än gammal vind.
+  return farsk && !arGammal(farsk) ? farsk : null
+}
+
+/** Första steget äldre än så här betyder att svaret kommer från en gammal cache. */
+export const GAMMAL_MS = 3 * 3600 * 1000
+
+export function arGammal(serie: SmhiSteg[], nuMs: number = Date.now()): boolean {
+  const forsta = new Date(serie[0]?.time ?? '').getTime()
+  return !Number.isFinite(forsta) || forsta < nuMs - GAMMAL_MS
+}
+
+async function hamtaSerie(
+  url: string, init: RequestInit & { next?: { revalidate: number } }, maxMs: number, lat: number, lng: number,
+): Promise<SmhiSteg[] | null> {
   try {
     const res = await Promise.race([
-      fetch(smhiPunktUrl(lat, lng, parametrar, tidssteg), { next: { revalidate } }),
+      fetch(url, init),
       new Promise<null>(resolve => setTimeout(() => resolve(null), maxMs)),
     ])
     if (!res) {

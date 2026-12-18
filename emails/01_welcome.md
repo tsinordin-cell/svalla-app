@@ -42,7 +42,7 @@ Möja är ön dit man åker för att äta räkor på en klippa med utsikt mot in
 :::
 
 :::knapp
-[Öppna din profil](https://svalla.se/min-skargard)
+[Bläddra bland öarna](https://svalla.se/oar)
 :::
 
 :::signatur

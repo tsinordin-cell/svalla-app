@@ -22,6 +22,7 @@
 
 import { NextResponse } from 'next/server'
 import { getAdminClient } from '@/lib/supabase-admin'
+import { bearerArHemlighet } from '@/lib/cronAuth'
 import { arSegment } from '@/lib/mejlsegment'
 import { avregLank } from '@/lib/avregistrering'
 
@@ -81,7 +82,7 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;color:#eef3
     </table>
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin-top:12px">
       <tr><td align="center">
-        <p style="font-size:11px;color:#8aa4b0;margin:0">Svalla AB · Stockholm · svalla.se</p>
+        <p style="font-size:11px;color:#8aa4b0;margin:0">Svalla · Stockholm · svalla.se</p>
       </td></tr>
     </table>
   </td></tr>
@@ -94,7 +95,7 @@ export async function POST(req: Request) {
   // Auth
   const auth = req.headers.get('authorization') || ''
   const secret = process.env.CRON_SECRET
-  if (!secret || auth !== `Bearer ${secret}`) {
+  if (!secret || !bearerArHemlighet(auth, secret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

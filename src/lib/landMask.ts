@@ -301,6 +301,101 @@ export function hasNavigableWaterNear(lat: number, lng: number): boolean {
   return snapToWaterCell(lat, lng) !== null
 }
 
+// ── Hamn vid vatten som masken inte förbinder med havet ───────────────────
+//
+// 2026-12-16 (Tom, skärmbild): Nacka Strand → Hammarby Sjöstad ritades som
+// "Beräknad sjöled" in i Svindersviken, där linjen slutade 1,0 km från
+// målnålen. Orsak, uppmätt: i rastret är vattnet vid Hammarby Sjöstad en
+// avskild ficka på 321 celler (0,2 km²) utan förbindelse med Saltsjön. Den
+// är för liten för MIN_NAVIGABLE_CELLS, så snapToWaterCell letade vidare och
+// tog närmaste farbara vatten 1,0 km bort, i en annan vik. Målpunkten ligger
+// på land i rastret och lades därför inte till som slutpunkt. Ingen spärr
+// såg att linjen slutade någon annanstans än vid hamnen.
+//
+// Mönstret som fångas: hamnen ligger nära (≤ 300 m) ett vatten som är
+// större än en damm, men det vattnet hänger inte ihop med havet i masken,
+// och närmaste farbara vatten ligger mer än 500 m bort. Då slutar en
+// beräknad linje i fel vatten, och den är värre än ingen linje.
+//
+// Gränserna är uppmätta mot alla 80 hamnar inom täckningen (2026-12-16):
+// bara Hammarby Sjöstad fångas. Närmast gränsen bland dem som INTE fångas:
+// Gålö (ficka 390 m bort), Ingmarsö (375 m), Boo (876 m), Singö (1 193 m).
+// Dammar under 30 celler (Möjas damm: 6) räknas inte.
+const AVSKILT_NARA_M = 300
+const AVSKILT_MIN_SNAP_M = 500
+const AVSKILT_MIN_FICKA = 30
+
+function avstandM(la1: number, ln1: number, la2: number, ln2: number): number {
+  const dLat = (la2 - la1) * 111_320
+  const dLng = (ln2 - ln1) * 111_320 * Math.cos(la1 * Math.PI / 180)
+  return Math.hypot(dLat, dLng)
+}
+
+/** Antal 4-grannar-sammanhängande vattenceller, räknat upp till tak. */
+function vattenytaCeller(r: number, c: number, tak: number): number {
+  const sedda = new Set<number>([r * R.cols + c])
+  const ko = [r * R.cols + c]
+  let h = 0
+  while (h < ko.length && sedda.size < tak) {
+    const id = ko[h++]!
+    const rr = (id / R.cols) | 0, cc = id % R.cols
+    for (let k = 0; k < 4; k++) {
+      const nr = rr + RASTER_DR[k]!, nc = cc + RASTER_DC[k]!
+      if (nr < 0 || nr >= R.rows || nc < 0 || nc >= R.cols) continue
+      const nid = nr * R.cols + nc
+      if (sedda.has(nid) || cellLand(nr, nc)) continue
+      sedda.add(nid)
+      ko.push(nid)
+    }
+  }
+  return sedda.size
+}
+
+/**
+ * Sant när punkten ligger vid ett vatten som masken inte förbinder med havet,
+ * och närmaste farbara vatten ligger så långt bort att en beräknad linje
+ * skulle sluta på fel ställe. Se kommentaren ovan.
+ */
+export function vidAvskiltVatten(lat: number, lng: number): boolean {
+  if (!inMaskCoverage(lat, lng)) return false
+  const farbar = snapToWaterCell(lat, lng)
+  if (!farbar) return false // hanteras som harbour_not_in_water
+  if (avstandM(lat, lng, cellCenterLat(farbar[0]), cellCenterLng(farbar[1])) <= AVSKILT_MIN_SNAP_M) {
+    return false
+  }
+  const r = Math.floor((lat - R.bbox.s) / R.cellLat)
+  const c = Math.floor((lng - R.bbox.w) / R.cellLng)
+  const maxRad = Math.ceil(AVSKILT_NARA_M / 20)
+  for (let rad = 0; rad <= maxRad; rad++)
+    for (let dr = -rad; dr <= rad; dr++)
+      for (let dc = -rad; dc <= rad; dc++) {
+        if (Math.max(Math.abs(dr), Math.abs(dc)) !== rad) continue
+        const nr = r + dr, nc = c + dc
+        if (nr < 0 || nr >= R.rows || nc < 0 || nc >= R.cols || cellLand(nr, nc)) continue
+        if (avstandM(lat, lng, cellCenterLat(nr), cellCenterLng(nc)) > AVSKILT_NARA_M) continue
+        const yta = vattenytaCeller(nr, nc, MIN_NAVIGABLE_CELLS)
+        if (yta < AVSKILT_MIN_FICKA) continue // damm, räknas inte
+        return yta < MIN_NAVIGABLE_CELLS
+      }
+  return false
+}
+
+/**
+ * Var en beräknad rutt börjar eller slutar för punkten: punkten själv om den
+ * ligger i vatten, annars mitten av den farbara vattencell den snappar till.
+ * Samma regel som findPathViaGrid använder. null om inget farbart vatten finns.
+ *
+ * Används för att känna igen sparade vägar som räknats mot ett äldre raster
+ * (2026-12-16: Hammarby Sjöstad fick en ny slutpunkt när Danvikskanalen
+ * öppnades, men fyra rutter låg kvar med den gamla vägen i cachen).
+ */
+export function ruttensAndpunkt(lat: number, lng: number): [number, number] | null {
+  if (!inMaskCoverage(lat, lng)) return null
+  if (!pointOnLand(lat, lng)) return [lat, lng]
+  const cell = snapToWaterCell(lat, lng)
+  return cell ? [cellCenterLat(cell[0]), cellCenterLng(cell[1])] : null
+}
+
 function snapToWaterCell(lat: number, lng: number): [number, number] | null {
   let r = Math.floor((lat - R.bbox.s) / R.cellLat)
   let c = Math.floor((lng - R.bbox.w) / R.cellLng)

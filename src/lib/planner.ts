@@ -13,6 +13,7 @@
  */
 
 import { findSeaPath, calculatePathDistance, crossTrackDistanceToPath } from './seaPathfinder'
+import { MAX_STOPP_KM } from './stoppNara'
 
 export type Interest = 'krog' | 'bastu' | 'bad' | 'brygga' | 'natur' | 'bensin'
 
@@ -159,7 +160,7 @@ export function matchesInterest(place: PlaceInput, interests: Interest[]): Inter
  return null
 }
 
-const INTEREST_LABELS: Record<Interest, string> = {
+export const INTEREST_LABELS: Record<Interest, string> = {
  krog: 'Krog längs rutten',
  bastu: 'Bastu längs rutten',
  bad: 'Badplats längs rutten',
@@ -181,8 +182,10 @@ export function suggestStops(
  const seaPath = findSeaPath(start.lat, start.lng, end.lat, end.lng)
  const pathDistKm = calculatePathDistance(seaPath)
 
- // 2. Adaptiv korridor: max 8 km från vägen (en detour på 8 km = 16 km extra)
- const corridorKm = opts.corridorKm ?? Math.max(3, Math.min(8, pathDistKm * 0.22))
+ // 2. Korridor: högst 2 km från leden (2026-12-13, se stoppNara.ts). Förut
+ //    22 % av ruttens längd, upp till 8 km, vilket gav badplatser på andra
+ //    sidan land på Värtahamnen → Ingarö.
+ const corridorKm = Math.min(opts.corridorKm ?? MAX_STOPP_KM, MAX_STOPP_KM, Math.max(1, pathDistKm * 0.22))
  const maxStops = opts.maxStops ?? 8
 
  const candidates: ScoredStop[] = []

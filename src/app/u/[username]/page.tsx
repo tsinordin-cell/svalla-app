@@ -294,7 +294,7 @@ export default async function PublicProfilePage({
  <FollowPrefsButton followingId={userRow.id} followingUsername={userRow.username} iHero />
  <DmButton targetUserId={userRow.id} targetUsername={userRow.username} iHero />
  <FollowButton targetUserId={userRow.id} hideCount darkBg />
- <ProfileMoreMenu targetUserId={userRow.id} targetUsername={userRow.username} iHero />
+ <ProfileMoreMenu targetUserId={userRow.id} targetUsername={userRow.username} targetAvatar={userRow.avatar} iHero />
  </div>
  {/* Decorative wave/pattern */}
  <div style={{
@@ -339,7 +339,7 @@ export default async function PublicProfilePage({
 
  {/* ── Name + bio + chips ── */}
  <div style={{ marginBottom: 16 }}>
- <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px', letterSpacing: '-0.3px', display: 'flex', alignItems: 'center', gap: 7 }}>
+ <h1 style={{ fontFamily: 'inherit', fontVariantNumeric: 'lining-nums', fontSize: 22, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px', letterSpacing: '-0.4px', display: 'flex', alignItems: 'center', gap: 7 }}>
  {userRow.username}
  {isProUser && (
  <span title="Svalla Pro" aria-label="Pro-användare" style={{

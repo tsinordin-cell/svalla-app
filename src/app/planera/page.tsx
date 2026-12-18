@@ -1,15 +1,14 @@
-import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { createServerSupabaseClient as createClient } from '@/lib/supabase-server'
-import type { ScoredStop } from '@/lib/planner'
-import MyRoutesList from './MyRoutesList'
-import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
-import Icon from '@/components/Icon'
-import AppTopBar from '@/components/AppTopBar'
+import PlaneraVy from './PlaneraVy'
+import { battFranProfil, tillRuttKort, type PlannedRoute, type RuttRad } from './ruttkort'
+import type { BoatProfile } from '@/lib/routeTime'
 import WeatherPillServer from '@/components/WeatherPillServer'
 import { ogSida } from '@/lib/og-standard'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
+import { getViewerId } from '@/lib/authClaims'
+import { hamtaFardigaTurer, type FardigTur } from './fardigaTurer'
+import { kollektivaMal } from '@/lib/kollektivaMal'
 
 export const metadata: Metadata = {
   title: 'Planera din skärgårdsrutt',
@@ -32,258 +31,43 @@ export const dynamic = 'force-dynamic'
  */
 const VADERORT = ISLAND_COORDS.find(o => o.slug === 'vaxholm') ?? { name: 'Vaxholm', lat: 59.4022, lng: 18.3520 }
 
-type PlannedRoute = {
-  id: string
-  start_name: string
-  end_name: string
-  interests: string[]
-  suggested_stops: ScoredStop[]
-  status: string
-  created_at: string
-}
-
-export default async function PlaneraPage() {
+export default async function PlaneraPage({ searchParams }: { searchParams: Promise<{ satt?: string }> }) {
+  const { satt } = await searchParams
   const supabase = await createClient()
-  const { data: { session } } = await supabase.auth.getSession()
+  // getViewerId verifierar token (getClaims); session.user ur cookien är overifierad
+  const viewerId = await getViewerId(supabase)
 
   let myRoutes: PlannedRoute[] = []
-  if (session) {
-    const { data } = await supabase
+  let batt: BoatProfile | null = null
+  if (viewerId) {
+    const [{ data }, { data: profil }] = await Promise.all([supabase
       .from('planned_routes')
-      .select('id, start_name, end_name, interests, suggested_stops, status, created_at')
-      .eq('user_id', session.user.id)
+      .select('id, start_name, end_name, interests, suggested_stops, status, created_at, start_lat, start_lng, end_lat, end_lng, cached_path, cached_quality')
+      .eq('user_id', viewerId)
       .order('created_at', { ascending: false })
-      .limit(20)
-    myRoutes = data ?? []
+      .limit(20),
+      // Egen profil via min_profil(): båttypen går inte att läsa direkt ur users.
+      supabase.rpc('min_profil').maybeSingle<{ vessel_type: string | null }>(),
+    ])
+    // Vägen räknas om här på servern; webbläsaren får bara längden, formen och
+    // en förenklad väg för kartbilden.
+    myRoutes = ((data ?? []) as RuttRad[]).map(tillRuttKort)
+    batt = battFranProfil(profil?.vessel_type)
   }
+
+  // Färdiga turer visas bara när man inte har några egna rutter (förslag A, 2026-12-15).
+  const turer: FardigTur[] = myRoutes.length === 0 ? await hamtaFardigaTurer() : []
 
   return (
     <PlaneraVy
-      inloggad={!!session}
+      inloggad={!!viewerId}
       myRoutes={myRoutes}
-      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} />}
+      batt={batt}
+      turer={turer}
+      kollektivaMal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn }))}
+      satt={satt === 'farja' ? 'farja' : 'bat'}
+      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
   )
 }
 
-function PlaneraVy({
-  inloggad,
-  myRoutes,
-  vader,
-}: {
-  inloggad: boolean
-  myRoutes: PlannedRoute[]
-  vader: ReactNode
-}) {
-  return (
-    <div style={{
-      minHeight: '100dvh', background: 'var(--bg)',
-      paddingBottom: 'calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 24px)',
-    }}>
-      {/* 2026-11-23 (menyförslaget): samma topprad som övriga huvudsidor. Planera
-          saknade sök-, meddelande- och notisknapp. */}
-      {/* 2026-11-24 (Tom): loggan i stället för sidnamnet, som Flöde, Forum och Topplista. */}
-      <AppTopBar doljPaDesktop />
-
-      {/* Delade flikar: Planera / Rutter / Öar / Färjor. Länkar till egna sidor,
-          så en navigering med aria-current, som på /rutter (granskningen 2026-11-22). */}
-      <nav aria-label="Vy" style={{
-        display: 'flex', gap: 0, padding: '0 16px',
-        background: 'var(--glass-96)',
-        borderBottom: '1px solid rgba(10,123,140,0.10)',
-      }}>
-        {([
-          { label: 'Planera', href: '/planera',          active: true },
-          { label: 'Rutter',  href: '/rutter',           active: false },
-          { label: 'Öar',     href: '/rutter?vy=oar',    active: false },
-          { label: 'Färjor',  href: '/rutter?vy=farjor', active: false },
-        ]).map(t => (
-          <Link key={t.href} href={t.href} aria-current={t.active ? 'page' : undefined} style={{
-            flex: 1, textAlign: 'center', padding: '12px 0 10px',
-            fontSize: 14, fontWeight: t.active ? 700 : 600,
-            color: t.active ? 'var(--sea)' : 'var(--txt3)',
-            textDecoration: 'none',
-            borderBottom: t.active ? '2.5px solid var(--sea)' : '2.5px solid transparent',
-            transition: 'color 160ms ease, border-color 160ms ease',
-            marginBottom: -1,
-          }}>{t.label}</Link>
-        ))}
-      </nav>
-
-      {/* Hero */}
-      <div style={{
-        background: 'var(--grad-sea)',
-        padding: '16px 16px 28px',
-      }}>
-        <div className="planera-innehall">
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: 6 }}>
-            Ruttplanerare
-          </div>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#fff', margin: '0 0 8px', lineHeight: 1.15 }}>
-            Planera din skärgårdsrutt
-          </h1>
-          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.72)', margin: '0 0 20px', lineHeight: 1.55 }}>
-            Välj start, mål och intressen. Vi hittar krogar, bastur och bryggor längs vägen.
-          </p>
-          <Link href="/planera/ny" className="planera-ny-rutt" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            padding: '13px 24px', borderRadius: 50,
-            background: '#fff', color: 'var(--sea)',
-            fontSize: 14, fontWeight: 800, textDecoration: 'none',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
-          }}>
-            <Icon name="map" size={16} stroke={2} />
-            Planera ny rutt
-          </Link>
-          {/* Väder för innerskärgården — hjälper användaren bedöma om det är värt
-              att ge sig ut. Serverrenderad sedan 2026-08-05: klientwidgeten satt
-              fast i "Laddar väder…" eftersom hero-delträdet aldrig hydrerades. */}
-          <div style={{ marginTop: 16 }}>
-            {vader}
-          </div>
-        </div>
-      </div>
-
-      <div style={{ padding: '20px 16px' }}>
-      <div className="planera-innehall">
-
-        {/* Mina rutter */}
-        {inloggad && myRoutes.length > 0 && (
-          <MyRoutesList initialRoutes={myRoutes} />
-        )}
-
-        {/* Inte inloggad — Visa exempel-rutt */}
-        {!inloggad && (
-          <>
-            <div className="planera-yta" style={{
-              background: 'var(--white)', borderRadius: 16, padding: '24px',
-              border: '1px solid rgba(10,123,140,0.08)', marginBottom: 24,
-            }}>
-              <div style={{
-                display: 'flex', alignItems: 'flex-start', gap: 16,
-              }}>
-                <div className="planera-ikon" style={{
-                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                  width: 56, height: 56, borderRadius: 14,
-                  background: 'rgba(10,123,140,0.08)', color: 'var(--sea)',
-                  flexShrink: 0,
-                }}>
-                  <Icon name="map" size={28} stroke={1.8} />
-                </div>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--txt)', margin: '0 0 4px' }}>Planera en rutt utan att logga in</p>
-                  <p className="planera-sekundar" style={{ fontSize: 13, color: 'var(--txt3)', margin: '0 0 14px', lineHeight: 1.5 }}>
-                    Testa ruttplaneringen direkt: se hur Svalla hittar krogar, hamnar och stopp längs vägen. Logga in när du vill spara och dela.
-                  </p>
-                  <div className="planera-inre" style={{
-                    background: 'rgba(10,123,140,0.04)', borderRadius: 12, padding: '12px 16px',
-                    fontSize: 13, color: 'var(--txt)', lineHeight: 1.6, marginBottom: 14,
-                  }}>
-                    <div style={{ fontWeight: 600, marginBottom: 6, color: 'var(--sea)' }}>Exempel: Strömkajen → Sandhamn</div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, fontSize: 12 }}>
-                      <div>Distans: ~50 km</div>
-                      <div>Segling: ~5h</div>
-                      <div>Motorbåt: ~1h 30m</div>
-                      <div>Stopp: 12+</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div style={{
-              display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 24,
-            }}>
-              <Link href="/planera/ny" style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                padding: '14px 20px', borderRadius: 50,
-                background: 'var(--grad-sea)', color: '#fff', fontSize: 14, fontWeight: 700, textDecoration: 'none',
-                transition: 'transform 120ms, box-shadow 120ms',
-              }}>
-                <Icon name="map" size={16} stroke={2} />
-                Prova planera
-              </Link>
-              <Link href="/logga-in" style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                padding: '14px 20px', borderRadius: 50,
-                background: 'rgba(10,123,140,0.08)', color: 'var(--sea)', fontSize: 14, fontWeight: 700, textDecoration: 'none',
-                border: '1.5px solid rgba(10,123,140,0.16)',
-                transition: 'transform 120ms, background 120ms',
-              }}>
-                <Icon name="user" size={16} stroke={2} />
-                Logga in
-              </Link>
-            </div>
-          </>
-        )}
-
-        {/* Tom state */}
-        {inloggad && myRoutes.length === 0 && (
-          <div className="planera-yta" style={{
-            background: 'var(--white)', borderRadius: 16, padding: '32px 20px',
-            border: '1px solid rgba(10,123,140,0.08)', textAlign: 'center',
-          }}>
-            <div className="planera-ikon" style={{
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              width: 60, height: 60, borderRadius: 16,
-              background: 'rgba(10,123,140,0.08)', color: 'var(--sea)',
-              marginBottom: 14,
-            }}>
-              <Icon name="map" size={32} stroke={1.6} />
-            </div>
-            <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', margin: '0 0 6px' }}>Inga rutter ännu</p>
-            {/* Knappen "Planera din första rutt" togs bort: heron har redan
-                "Planera ny rutt" till samma sida (beslut 9, 2026-11-22). */}
-            <p className="planera-sekundar" style={{ fontSize: 13, color: 'var(--txt3)', margin: 0 }}>
-              Tryck på Planera ny rutt ovan för att se vilka stopp som passar din första skärgårdsrutt.
-            </p>
-          </div>
-        )}
-
-        {/* Länk till Thorkel */}
-        <div className="planera-yta" style={{
-          background: 'rgba(10,123,140,0.05)', borderRadius: 16, padding: '16px',
-          border: '1px solid rgba(10,123,140,0.1)', marginTop: 8,
-          display: 'flex', alignItems: 'center', gap: 14,
-        }}>
-          <ThorkelAvatar size={56} />
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginBottom: 3 }}>Fråga Thorkel</div>
-            <div className="planera-sekundar" style={{ fontSize: 12, color: 'var(--txt3)', lineHeight: 1.45 }}>Berätta vad du letar efter, vår skärgårdsguide svarar på sekunder.</div>
-          </div>
-          <Link href="/guide" className="planera-chip" style={{
-            fontSize: 12, fontWeight: 700, color: 'var(--sea)', textDecoration: 'none',
-            padding: '7px 14px', borderRadius: 20, background: 'rgba(10,123,140,0.1)',
-            flexShrink: 0,
-          }}>
-            Testa →
-          </Link>
-        </div>
-
-        {/* Länk till kurerade turer */}
-        <div className="planera-yta" style={{
-          background: 'rgba(10,123,140,0.05)', borderRadius: 16, padding: '14px 16px',
-          border: '1px solid rgba(10,123,140,0.1)', marginTop: 8,
-          display: 'flex', alignItems: 'center', gap: 12,
-        }}>
-          <span className="planera-ikon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: 10, background: 'rgba(10,123,140,0.10)', color: 'var(--sea)' }}>
-            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M2 20h20M12 4v12M12 4L5 16h14L12 4Z" />
-            </svg>
-          </span>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt)', marginBottom: 2 }}>Utforska utvalda turer</div>
-            <div className="planera-sekundar" style={{ fontSize: 12, color: 'var(--txt3)' }}>Redaktionella rutter med vägpunkter, svårighetsgrad och tips.</div>
-          </div>
-          <Link href="/rutter" className="planera-chip" style={{
-            fontSize: 12, fontWeight: 700, color: 'var(--sea)', textDecoration: 'none',
-            padding: '6px 12px', borderRadius: 20, background: 'rgba(10,123,140,0.1)',
-          }}>
-            Se alla →
-          </Link>
-        </div>
-      </div>
-      </div>
-    </div>
-  )
-}

@@ -1,4 +1,5 @@
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
+import { naraLeden } from '@/lib/stoppNara'
 import { haversineKm } from '@/lib/planner'
 import type { Punkt } from '@/lib/dela-klistermarken'
 import { ritaOgKort, OgRutt, OgStartMal, type OgTal } from '../../_mall/kort'
@@ -52,7 +53,7 @@ export async function GET(
   } else {
     tal.push({ val: String(Math.round(haversineKm(route.start_lat, route.start_lng, route.end_lat, route.end_lng))), enhet: 'km', etikett: 'FÅGELVÄGEN' })
   }
-  const stopp = Array.isArray(route.suggested_stops) ? (route.suggested_stops as unknown[]).length : 0
+  const stopp = Array.isArray(route.suggested_stops) ? naraLeden(route.suggested_stops as Array<{ distance_from_line_km?: number | null }>).length : 0
   if (stopp > 0) tal.push({ val: String(stopp), etikett: 'STOPP' })
 
   const intressen = (Array.isArray(route.interests) ? route.interests as string[] : [])
