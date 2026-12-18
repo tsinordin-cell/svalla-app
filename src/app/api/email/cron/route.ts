@@ -21,6 +21,7 @@ import { sendEmail } from '@/lib/email'
 import { korAvstangdaFloden } from './floden'
 import { hamtaEngagemang } from './engagemang'
 import { stadaTurbilder, type Stadresultat } from '@/lib/turbildStadning'
+import { rensaGammalMejllogg } from '@/lib/kontoRadering'
 import { hamtaSmhi, dygnsPrognos } from '@/lib/smhi'
 
 export const dynamic = 'force-dynamic'
@@ -541,6 +542,16 @@ async function handle(req: Request) {
   const eng = await hamtaEngagemang(service)
   results.engagemang = { sent: eng.uppdaterade, errors: eng.errors, details: eng.skipped ? { skipped: eng.skipped } : undefined }
 
+  // ── Mejllogg äldre än 12 månader ─────────────────────────────────────────
+  // Dubblettkollen behöver bara de senaste dagarna. Äldre rader, även sådana
+  // utan user_id, är e-postadresser vi inte behöver spara. Får inte fälla mejlen.
+  let mejllogg: { grans: string } | { avbrutet: string }
+  try {
+    mejllogg = { grans: await rensaGammalMejllogg(service) }
+  } catch (e) {
+    mejllogg = { avbrutet: e instanceof Error ? e.message : String(e) }
+  }
+
   // ── Städning av övergivna turbilder (måndagar) ───────────────────────────
   // Ligger här för att slippa ett tredje schemalagt jobb. Har inget med mejlen
   // att göra och får aldrig fälla dem: fel fångas och rapporteras i svaret.
@@ -554,5 +565,5 @@ async function handle(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, today: today.toISOString().slice(0, 10), results, turbilder })
+  return NextResponse.json({ ok: true, today: today.toISOString().slice(0, 10), results, turbilder, mejllogg })
 }

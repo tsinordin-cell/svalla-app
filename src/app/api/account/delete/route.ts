@@ -12,7 +12,7 @@ import { arDmBildSokvag } from '@/lib/dmBilder'
 import { taBortDmBilder, rensaBilderForRaderadeSamtal } from '@/lib/dmBilderRensning'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { harLosenord, farskInloggning, raderingBekraftad } from '@/lib/kontoBekraftelse'
-import { rapporteraRaderingsfel, stadaPersonuppgifter } from '@/lib/kontoRadering'
+import { rapporteraRaderingsfel, raderingsbekraftelse, stadaPersonuppgifter, type RaderingsDb } from '@/lib/kontoRadering'
 // TODO: wrap handlers with withSentrySimple(handler, 'account/delete') — se src/lib/api-handler.ts
 
 /**
@@ -173,8 +173,8 @@ export async function POST(req: NextRequest) {
     'bookmarks',
     'visited_islands',
     'push_subscriptions',
-    'partner_inquiries',
-    'reports',
+    // partner_inquiries har e-post men ingen user_id. Städas i lib/kontoRadering.
+    // reports, trip_tags, push_log och place_photos saknar user_id och städas där.
     // Reaktioner på meddelanden (2026-11-26). Försvinner även via on delete cascade.
     'message_reactions',
     'messages',
@@ -190,10 +190,7 @@ export async function POST(req: NextRequest) {
     'comments',
     'achievement_events',
     'trip_highlights',
-    'trip_tags',
-    'place_photos',
     'place_reviews',
-    'gps_points',
     'invites',
     'reposts',
     'tag_follows',
@@ -201,10 +198,15 @@ export async function POST(req: NextRequest) {
     'event_attendees',
     'follow_prefs',
     'user_presence',
-    'push_log',
     // Saknar främmande nyckel till users, så user_id låg kvar efter raderingen (2026-11-29).
     'route_metrics',
     'route_reports',
+    // Finns i appen och i exporten, med user_id, men saknades i listan.
+    'place_saves',
+    'saved_islands',
+    'reviews',
+    'passerade_oar',
+    'julkalender_paminnelser',
   ]
 
   // user_blocks har blocker_id/blocked_id, inte user_id (tabellen finns sedan 2026-10-11).
@@ -222,6 +224,34 @@ export async function POST(req: NextRequest) {
     () => null,
     (e: unknown) => logger.error('account-delete', 'follows clear failed', { e: String(e), userId })
   )
+
+  // GPS och stopp har ingen user_id. De hör till turen och ska bort innan
+  // turen själv, även om en främmande nyckel saknas i databasen.
+  const turId: string[] = []
+  try {
+    for (let fran = 0; ; fran += 1000) {
+      const { data, error } = await s.from('trips').select('id').eq('user_id', userId).range(fran, fran + 999)
+      if (error) {
+        logger.error('account-delete', 'trips lookup failed', { e: error.message, userId })
+        break
+      }
+      for (const r of data ?? []) {
+        const id = (r as { id?: unknown }).id
+        if (typeof id === 'string') turId.push(id)
+      }
+      if (!data || data.length < 1000) break
+    }
+  } catch (e) {
+    logger.error('account-delete', 'trips lookup failed', { e: String(e), userId })
+  }
+  for (const tur of turId) {
+    for (const tabell of ['gps_points', 'stops'] as const) {
+      const { error } = await s.from(tabell).delete().eq('trip_id', tur)
+      if (error && !error.message.includes('does not exist')) {
+        logger.error('account-delete', `clear ${tabell} failed`, { e: error.message, userId })
+      }
+    }
+  }
 
   // Trips raderas helt (inkluderar route_points + bilder)
   await s.from('trips').delete().eq('user_id', userId)
@@ -271,12 +301,12 @@ export async function POST(req: NextRequest) {
     logger.error('account-delete', 'trips storage cleanup failed', { e: String(e), userId })
   }
 
-  // ─── Steg 3c: Mejllogg, nyhetsbrev och användarens bildmappar ─────────
-  // email_log (konto och adress), email_subscribers och forum-images/{id}.
-  // Ett steg som fallerar stoppar inte raderingen. Felet går till Sentry.
-  // PostHog-personen tas inte bort: koden har bara projektnyckeln
-  // NEXT_PUBLIC_POSTHOG_KEY, och radering kräver en personlig API-nyckel.
-  await stadaPersonuppgifter(s, userId, userEmail ?? null, (steg, fel) => {
+  // ─── Steg 3c: Det som inte har user_id, plus bildmappar ──────────────
+  // Mejllogg och nyhetsbrev (även rader utan user_id), partnerförfrågan,
+  // ägarbidrag, anmälningar, taggar, push-logg, statistik, platsfoton,
+  // feedback och forum-images/{id}. PostHog bara om en personlig nyckel
+  // är satt. Ett steg som fallerar stoppar inte raderingen.
+  await stadaPersonuppgifter(s as unknown as RaderingsDb, userId, userEmail ?? null, (steg, fel) => {
     rapporteraRaderingsfel(steg, fel, userId)
   })
 
@@ -292,8 +322,7 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           from: process.env.EMAIL_FROM ?? 'hello@svalla.se',
           to: userEmail,
-          subject: 'Ditt Svallakonto har raderats',
-          text: 'Hej,\n\nDitt Svallakonto har raderats permanent. Din personliga data har tagits bort enligt GDPR. Dina foruminlägg visas som borttagna, och anonym statistik sparas utan koppling till dig.\n\nTack för tiden hos oss. Du är välkommen tillbaka när som helst.\n\n— Svalla',
+          ...raderingsbekraftelse(),
         }),
       })
     } catch (e) {
@@ -312,7 +341,7 @@ export async function POST(req: NextRequest) {
     // försök kan ta bort inloggningen. Felet går även till Sentry.
     rapporteraRaderingsfel('auth', authDelErr, userId)
     return NextResponse.json(
-      { error: 'Din data är borttagen, men kontot kunde inte tas bort helt. Försök igen om en stund.' },
+      { error: 'Mycket är redan borta, men inloggningen finns kvar. Försök igen om en stund.' },
       { status: 500 },
     )
   }
