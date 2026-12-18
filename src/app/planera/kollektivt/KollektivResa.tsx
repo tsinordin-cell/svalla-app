@@ -10,13 +10,13 @@
  * Med fran=position frågar sidan efter platsen; nekas den räknas resan från
  * båtens hamn och sidan säger det.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import { CHIP_LABEL, type IslandChip } from '@/lib/islandChips'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
 import type { TripLeg, TripSummary } from '@/lib/trafiklab'
-import { benSlag, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
+import { BYTESMARGINAL_MIN, benSlag, framVid, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, startEtikett, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
 
 const BLA = '#1e5c82'
 /** Brödtextens typsnitt, för klockslag i rubriker (rubrikerna är Playfair och har gemena siffror). */
@@ -96,9 +96,18 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
   }, [idag])
 
   const dagar = useMemo(() => (idag ? kommandeDagar(idag, MAX_TRANSIT_DAYS_AHEAD + 1) : []), [idag])
+  // Vald dag syns i raden även när den ligger utanför skärmen, t.ex. efter "Nästa resa".
+  const dagRad = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const knapp = dagRad.current?.querySelector<HTMLElement>('[aria-checked="true"]')
+    knapp?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+  }, [aktivDag, dagar])
   // Bara den valda dagens resor. ResRobot fyller på med nästa morgons båtar när dagens
   // har gått, och de såg ut att gå samma kväll.
+  // I tidsordning: ResRobot sorterar på restid ibland (06:38 före 06:26), och knappen
+  // "Nästa resa" visar dagens första avgång.
   const resor = (svar?.trips ?? []).filter(t => !t.startDate || !aktivDag || t.startDate === aktivDag)
+    .slice().sort((a, b) => a.startTime.localeCompare(b.startTime))
   const resa = resor[vald] ?? null
   const hem = svar?.hem ?? null
   const reseplanerare = svar?.reseplanerare
@@ -107,7 +116,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* Dagarna, i dag först. Rullar i sidled på telefon, bryts på flera rader på bredare skärmar. */}
       <style>{`.kr-dagar::-webkit-scrollbar{display:none}@media (min-width:700px){.kr-dagar{flex-wrap:wrap;overflow:visible!important;margin:0!important;padding:2px 0 4px!important}}`}</style>
-      <div role="radiogroup" aria-label="Dag" className="kr-dagar" style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -16px', padding: '2px 16px 4px', scrollbarWidth: 'none' }}>
+      <div ref={dagRad} role="radiogroup" aria-label="Dag" className="kr-dagar" style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -16px', padding: '2px 16px 4px', scrollbarWidth: 'none' }}>
         {dagar.slice(0, 8).map(d => {
           const aktiv = d === aktivDag
           return (
@@ -122,7 +131,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
       </div>
 
       {platsLage === 'nekad' && (
-        <Notis>Vi fick inte din position, så resan räknas från {kortHamn(mal.avgangshamn)}. Du kan tillåta platsen i webbläsarens inställningar.</Notis>
+        <Notis>Vi fick inte din position, så resan räknas från {startEtikett(mal.avgangshamn)}. Du kan tillåta platsen i webbläsarens inställningar.</Notis>
       )}
 
       {mal.stangd ? (
@@ -132,22 +141,16 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
       ) : natfel ? (
         <Fel text="Kunde inte hämta tiderna just nu." igen={() => setForsok(f => f + 1)} reseplanerare={reseplanerare} />
       ) : !svar ? (
-        <Laddar text="Hämtar resor från Trafiklab…" />
+        <Laddar text="Hämtar resor…" />
       ) : svar.error ? (
         <div className="planera-yta" style={KORT}>
           <Rubrik>Inga båttider hit</Rubrik>
-          <p style={BRODTEXT}>{svar.stangd ?? 'Trafiklab har inga båttider för den här ön. Ösidan berättar hur du tar dig dit.'}</p>
+          <p style={BRODTEXT}>{svar.stangd ?? 'Vi har inga båttider för den här ön än. Ösidan berättar hur du tar dig dit.'}</p>
         </div>
       ) : svar.fel ? (
-        <Fel text="Trafiklab svarar inte just nu." igen={() => setForsok(f => f + 1)} reseplanerare={reseplanerare} />
+        <Fel text="Tiderna går inte att hämta just nu." igen={() => setForsok(f => f + 1)} reseplanerare={reseplanerare} />
       ) : resor.length === 0 ? (
-        <div className="planera-yta" style={KORT}>
-          <Rubrik>{aktivDag === idag ? 'Inga fler båtar i dag' : 'Inga båtar den dagen'}</Rubrik>
-          <p style={BRODTEXT}>Trafiklab har inga resor till {mal.namn} {aktivDag === idag ? 'resten av dagen' : 'den dagen'}.</p>
-          {aktivDag === idag && dagar[1] && (
-            <button type="button" onClick={() => byttDag(dagar[1]!)} style={{ ...KNAPP, marginTop: 12 }}>Visa i morgon</button>
-          )}
-        </div>
+        <IngenResa svar={svar} namn={mal.namn} idag={aktivDag === idag} etikett={d => (idag ? dagEtikett(d, idag) : d)} visa={byttDag} reseplanerare={reseplanerare} />
       ) : (
         <>
           <section className="planera-yta" style={KORT} aria-labelledby="kr-dit">
@@ -160,18 +163,23 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
                 {resor.map((r, i) => {
                   const aktiv = i === vald
                   return (
-                    <button key={`${r.startTime}-${i}`} type="button" role="radio" aria-checked={aktiv} onClick={() => setVald(i)} className={aktiv ? undefined : 'planera-chip'} style={{
-                      minHeight: 38, padding: '0 14px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit',
-                      fontSize: 14, fontWeight: 800, fontVariantNumeric: 'tabular-nums', border: 'none',
+                    <button key={`${r.startTime}-${i}`} type="button" role="radio" aria-checked={aktiv} aria-label={`Avgång ${r.startTime}, framme ${framVid(r)}`} onClick={() => setVald(i)} className={aktiv ? undefined : 'planera-chip'} style={{
+                      minHeight: 44, padding: '5px 14px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit',
+                      display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', gap: 1,
+                      fontSize: 14, fontWeight: 800, fontVariantNumeric: 'tabular-nums', border: 'none', lineHeight: 1.15,
                       textDecoration: r.cancelled ? 'line-through' : 'none',
                       color: aktiv ? '#fff' : BLA,
                       background: aktiv ? BLA : 'rgba(30,92,130,0.08)',
-                    }}>{r.startTime}</button>
+                    }}>
+                      {r.startTime}
+                      {/* Framme-tiden under avgången (putsen 2026-12-17): man väljer ofta på när man är framme. */}
+                      <span style={{ fontSize: 11.5, fontWeight: 600, opacity: aktiv ? 0.85 : 0.75 }}>→ {framVid(r)}</span>
+                    </button>
                   )
                 })}
               </div>
             )}
-            {resa && <Tidslinje resa={resa} slutNamn={svar.destName ?? mal.namn} />}
+            {resa && <Resvag key={`${aktivDag}-${vald}`} resa={resa} slutNamn={svar.destName ?? mal.namn} bytesVid={svar.bytesVid ?? null} bestallningTabell={svar.bestallning ? (svar.bestallningTabell ?? null) : null} />}
           </section>
 
           <SistaBaten resa={resa} hem={hem} namn={mal.namn} hamn={svar.originName ?? mal.avgangshamn} reseplanerare={reseplanerare} />
@@ -184,7 +192,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
 
       {svar && !svar.error && (
         <p className="planera-sekundar" style={{ fontSize: 12, lineHeight: 1.5, color: 'var(--txt3)', margin: '2px 4px 0' }}>
-          Tider från Trafiklab (ResRobot){hamtat ? `, hämtade ${hamtat}` : ''}. Tiderna kan ändras, så kontrollera hos operatören innan du åker
+          Tiderna kommer från Trafiklab{hamtat ? ` och hämtades ${hamtat}` : ''}. De kan ändras, så kontrollera hos operatören innan du åker
           {reseplanerare ? <>, till exempel i <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sea)', fontWeight: 600 }}>{reseplanerare.namn}</a></> : null}.
         </p>
       )}
@@ -234,6 +242,91 @@ function Fel({ text, igen, reseplanerare }: { text: string; igen: () => void; re
   )
 }
 
+/**
+ * Rutan när dagen saknar resor (Toms fråga 2026-12-17: "Här bör en annan rutt föreslås
+ * eller en annan dag när båten föreslås. Så man slipper testa varje dag").
+ *  - Båtarna som ändå lägger till vid ön, med bryggan de går från. Reseplaneraren
+ *    kan sakna anslutningen till bryggan fast båten går (Gräskö från Stockholm C).
+ *  - Nästa dag med en hel resa, som en knapp som visar den dagen.
+ *  - Annars att inget hittades de närmaste dagarna, och var man kan kolla.
+ */
+function IngenResa({ svar, namn, idag, etikett, visa, reseplanerare }: {
+  svar: ResaSvar; namn: string; idag: boolean; etikett: (d: string) => string; visa: (d: string) => void
+  reseplanerare?: { namn: string; url: string }
+}) {
+  const batar = svar.batarHit ?? []
+  const nasta = svar.nastaResa ?? null
+  const fran = svar.fran === 'position' ? 'där du är' : startEtikett(svar.originName ?? '')
+  const nar = idag ? 'resten av dagen' : 'den dagen'
+  const lank = reseplanerare
+    ? <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sea)', fontWeight: 700 }}>{reseplanerare.namn}</a>
+    : null
+  return (
+    <div className="planera-yta" style={KORT}>
+      {batar.length > 0 ? (
+        <>
+          <Rubrik>Båten går, men vi hittar ingen anslutning</Rubrik>
+          <p style={BRODTEXT}>Vi hittar ingen buss eller tåg från {fran} som når båten {nar}. Båten till {namn} går de här tiderna, med tiden då den är framme:</p>
+          <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {perBrygga(batar).map(g => (
+              <li key={g.brygga} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                <span aria-hidden style={{ width: 30, height: 30, borderRadius: 9, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: BLA, color: '#fff' }}>
+                  <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">{SLAG.bat.ikon}</svg>
+                </span>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: 'block', fontSize: 14, fontWeight: 700, lineHeight: 1.4, color: 'var(--txt)' }}>{g.rubrik}</span>
+                  <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+                    {g.turer.map((t, i) => (
+                      <span key={`${t.toTime}-${i}`} className="planera-chip" style={{ padding: '4px 10px', borderRadius: 10, fontSize: 13, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: BLA, background: 'rgba(30,92,130,0.08)' }}>
+                        {t.fromTime ? `${t.fromTime} → ${t.toTime}` : `Vid ${namn} ${t.toTime}`}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          {svar.bestallningTabell && (
+            <p className="planera-sekundar" style={{ ...BRODTEXT, fontSize: 13, color: 'var(--txt3)', marginTop: 12 }}>En del turer går bara om de har beställts i förväg. Turens anmärkning står i {svar.bestallningTabell}.</p>
+          )}
+        </>
+      ) : (
+        <>
+          <Rubrik>{nasta || !svar.nastaSokt ? (idag ? 'Inga fler båtar i dag' : 'Inga båtar den dagen') : 'Inga resor de närmaste dagarna'}</Rubrik>
+          <p style={BRODTEXT}>Vi hittar inga resor till {namn} {nar}{!nasta && svar.nastaSokt ? ` eller de ${svar.nastaSokt} dagarna efter` : ''}.</p>
+        </>
+      )}
+      {nasta ? (
+        <button type="button" onClick={() => visa(nasta.date)} style={{ ...KNAPP, marginTop: 14 }}>
+          Nästa resa {etikett(nasta.date).toLowerCase()} kl. {nasta.startTime}
+        </button>
+      ) : lank ? (
+        <p style={{ ...BRODTEXT, marginTop: batar.length > 0 ? 8 : 6 }}>
+          {batar.length > 0 && svar.nastaSokt ? `Ingen hel resa härifrån de ${svar.nastaSokt} dagarna efter heller. ` : ''}Se hela resan i {lank}.
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/**
+ * Båtarna grupperade per brygga de går från, flest turer först, så att bryggan på
+ * fastlandssidan (oftast den med flest turer) står överst. Klockslagen i tidsordning.
+ */
+function perBrygga(batar: NonNullable<ResaSvar['batarHit']>) {
+  const grupper = new Map<string, { brygga: string; rubrik: string; turer: typeof batar }>()
+  for (const b of batar) {
+    const brygga = b.fromName ? rensaHallplats(b.fromName) : ''
+    const nyckel = `${brygga}|${b.line ?? ''}`
+    const g = grupper.get(nyckel) ?? { brygga: nyckel, rubrik: `${b.line ? `Båt ${b.line}` : 'Båt'}${brygga ? ` från ${brygga}` : ''}`, turer: [] }
+    g.turer.push(b)
+    grupper.set(nyckel, g)
+  }
+  return [...grupper.values()]
+    .map(g => ({ ...g, turer: [...g.turer].sort((x, y) => (x.fromTime ?? x.toTime).localeCompare(y.fromTime ?? y.toTime)) }))
+    .sort((x, y) => y.turer.length - x.turer.length || (x.turer[0]!.fromTime ?? '').localeCompare(y.turer[0]!.fromTime ?? ''))
+}
+
 const SLAG: Record<BenSlag, { namn: string; farg: string; ikon: React.ReactNode }> = {
   bat: { namn: 'Båt', farg: BLA, ikon: <><path d="M3.5 15.5 5.5 19h13l2-3.5H3.5Z" /><path d="M6 15.5V10h12v5.5" /><path d="M9.5 10V6.5h5V10" /></> },
   buss: { namn: 'Buss', farg: '#0f766e', ikon: <><rect x="5" y="3.5" width="14" height="14" rx="2.5" /><path d="M5 11h14M8 20.5v-3M16 20.5v-3" /><circle cx="8.5" cy="14.5" r=".8" /><circle cx="15.5" cy="14.5" r=".8" /></> },
@@ -250,11 +343,108 @@ function benRubrik(l: TripLeg): string {
   return `${slag}${linje}${l.operator ? ` · ${l.operator}` : ''}`
 }
 
-function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) {
-  // Promenader utan tid eller utan förflyttning visas inte.
-  const ben = (resa.allLegs?.length ? resa.allLegs : resa.legs).filter(l => !l.isWalk || (l.fromTime && l.toTime && l.fromTime !== l.toTime && l.fromName !== l.toName))
+/** Promenader utan tid eller utan förflyttning visas inte. */
+function synligaBen(resa: TripSummary): TripLeg[] {
+  return (resa.allLegs?.length ? resa.allLegs : resa.legs).filter(l => !l.isWalk || (l.fromTime && l.toTime && l.fromTime !== l.toTime && l.fromName !== l.toName))
+}
+
+function minMellan(fran: string, till: string): number {
+  const [a, b] = fran.split(':').map(Number), [c, d] = till.split(':').map(Number)
+  const m = (c! * 60 + d!) - (a! * 60 + b!)
+  return m < 0 ? m + 24 * 60 : m
+}
+
+function linjeText(l: TripLeg): string | null {
+  return l.line && !/^\d{4,}$/.test(l.line) && l.line.length <= 5 ? l.line : null
+}
+
+/**
+ * Resvägen som en rad (putsen 2026-12-17, Toms "Ja, putsa först"): ikonerna i ordning med
+ * linjenumret, var man kliver på första gången och när man är framme. Alla steg fälls ut
+ * vid tryck. Gräskö visade förut fem steg innan båten ens syntes.
+ */
+function Resvag({ resa, slutNamn, bytesVid, bestallningTabell }: {
+  resa: TripSummary; slutNamn: string; bytesVid: string | null; bestallningTabell: string | null
+}) {
+  const [oppen, setOppen] = useState(false)
+  const ben = synligaBen(resa)
+  const fordon = ben.filter(l => !l.isWalk)
+  const forsta = fordon[0] ?? null
+  const framme = ben[ben.length - 1]?.toTime || resa.endTime
+  const byten = Math.max(0, fordon.length - 1)
+  const bat = fordon.find(l => benSlag(l) === 'bat') ?? null
+  const andrad = ben.some(l => l.cancelled || (l.rtFromTime && l.rtFromTime !== l.fromTime))
+  // Promenader på tre minuter eller mer syns i raden; kortare är bara ett byte.
+  const raden = ben.filter(l => !l.isWalk || minMellan(l.fromTime, l.toTime) >= 3)
   return (
-    <ol style={{ listStyle: 'none', margin: '14px 0 0', padding: 0 }}>
+    <div style={{ marginTop: 14 }}>
+      <ol aria-label="Resvägen" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+        {raden.map((l, i) => {
+          const slag = l.isWalk ? null : SLAG[benSlag(l)]
+          const linje = l.isWalk ? null : linjeText(l)
+          const namn = l.isWalk ? `Gå ${minMellan(l.fromTime, l.toTime)} minuter` : `${slag!.namn}${linje ? ` ${linje}` : ''}`
+          return (
+            <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span aria-label={namn} style={{
+                display: 'inline-flex', alignItems: 'center', gap: l.isWalk ? 2 : 4, height: 28,
+                padding: l.isWalk ? 0 : linje ? '0 8px 0 4px' : '0 4px', borderRadius: 8,
+                background: slag ? slag.farg : 'transparent', color: slag ? '#fff' : 'var(--txt3)',
+                fontSize: l.isWalk ? 12.5 : 13, fontWeight: l.isWalk ? 700 : 800, fontVariantNumeric: 'tabular-nums',
+                textDecoration: l.cancelled ? 'line-through' : 'none',
+              }} className={slag ? undefined : 'planera-sekundar'}>
+                <svg aria-hidden width={l.isWalk ? 15 : 17} height={l.isWalk ? 15 : 17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round">
+                  {slag ? slag.ikon : GA_IKON}
+                </svg>
+                {l.isWalk ? minMellan(l.fromTime, l.toTime) : linje}
+              </span>
+              {/* Pilen hör till steget före, så att en radbrytning aldrig börjar med en pil. */}
+              {i < raden.length - 1 && (
+                <svg aria-hidden width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+      <p style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.45, color: 'var(--txt)', margin: '10px 0 0', fontVariantNumeric: 'tabular-nums' }}>
+        {/* "T-Centralen T-bana" blir "T-Centralen": ikonen säger redan att det är tunnelbanan. */}
+        {forsta ? <>{rensaHallplats(forsta.fromName).replace(/ T-bana$/, '')} {forsta.fromTime}</> : <>{resa.startTime}</>}
+        <span aria-hidden style={{ color: 'var(--txt3)', fontWeight: 600 }}> → </span>
+        <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>till </span>{rensaHallplats(slutNamn)} {framme}
+      </p>
+      <p className="planera-sekundar" style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--txt3)', margin: '2px 0 0' }}>
+        {byten === 0 ? 'Inga byten' : `${byten} ${byten === 1 ? 'byte' : 'byten'}`}
+        {bytesVid ? `, minst ${BYTESMARGINAL_MIN} min för bytet till båten` : ''}
+      </p>
+      {andrad && (
+        <p style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.45, color: '#b45309', margin: '6px 0 0' }}>En del av resan har ändrad tid eller är inställd. Se stegen.</p>
+      )}
+      {bat && bestallningTabell && (
+        <p style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13, lineHeight: 1.45, color: 'var(--txt2)', margin: '10px 0 0', padding: '9px 12px', borderRadius: 12, background: 'rgba(232,146,74,0.12)' }} className="kr-bestall">
+          <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a2521a" strokeWidth={2.2} strokeLinecap="round" style={{ flexShrink: 0, marginTop: 1 }}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+          <span>Kolla om båten {bat.fromTime} från {rensaHallplats(bat.fromName)} måste beställas. Turens anmärkning står i {bestallningTabell}.</span>
+        </p>
+      )}
+      <button type="button" aria-expanded={oppen} onClick={() => setOppen(o => !o)} style={{
+        display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 44, marginTop: 4, padding: 0, border: 'none', background: 'none',
+        cursor: 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 700, color: 'var(--sea)',
+      }}>
+        {oppen ? 'Dölj stegen' : `Visa alla ${ben.length} steg`}
+        <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" style={{ transform: oppen ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }}><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      {oppen && <Tidslinje resa={resa} slutNamn={slutNamn} />}
+    </div>
+  )
+}
+
+const GA_IKON = <><circle cx="13" cy="4" r="2" /><path d="M9 22l2-7 3 3v4M10 10l3-3 3 4 3 1M10 10l-2 4" /></>
+
+function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) {
+  const ben = synligaBen(resa)
+  // Framme när sista benet är klart, promenaden till bryggan medräknad (granskningen 2026-12-17:
+  // Furusund visade "Framme 08:26" under en promenad 08:26–08:35).
+  const framme = ben[ben.length - 1]?.toTime || resa.endTime
+  return (
+    <ol style={{ listStyle: 'none', margin: '8px 0 0', padding: 0 }}>
       {ben.map((l, i) => {
         const slag = l.isWalk ? null : SLAG[benSlag(l)]
         const nyTid = l.rtFromTime && l.rtFromTime !== l.fromTime ? l.rtFromTime : null
@@ -266,7 +456,7 @@ function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) 
                 background: slag ? slag.farg : 'rgba(10,30,50,0.07)', color: slag ? '#fff' : 'var(--txt2)',
               }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round">
-                  {slag ? slag.ikon : <><circle cx="13" cy="4" r="2" /><path d="M9 22l2-7 3 3v4M10 10l3-3 3 4 3 1M10 10l-2 4" /></>}
+                  {slag ? slag.ikon : GA_IKON}
                 </svg>
               </span>
               <span aria-hidden style={{ flex: 1, width: 2, minHeight: 12, background: 'rgba(30,92,130,0.18)', margin: '3px 0' }} />
@@ -276,7 +466,7 @@ function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) 
               <span className="planera-sekundar" style={{ display: 'block', fontSize: 13, lineHeight: 1.45, color: 'var(--txt3)', fontVariantNumeric: 'tabular-nums' }}>
                 {l.isWalk ? `${l.fromTime}–${l.toTime}` : `${rensaHallplats(l.fromName)} ${l.fromTime} · ${rensaHallplats(l.toName)} ${l.toTime}`}
               </span>
-              {l.cancelled && <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: '#b91c1c' }}>Inställd enligt Trafiklab</span>}
+              {l.cancelled && <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: '#b91c1c' }}>Inställd</span>}
               {!l.cancelled && nyTid && <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: '#b45309' }}>Ny tid {nyTid}</span>}
             </div>
           </li>
@@ -287,7 +477,7 @@ function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) 
           <svg width="16" height="19" viewBox="0 0 24 28" fill="var(--acc)"><path d="M12 0a12 12 0 0 0-12 12c0 9 12 16 12 16s12-7 12-16A12 12 0 0 0 12 0Z" /><circle cx="12" cy="12" r="4.5" fill="#fff" /></svg>
         </span>
         <span style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--txt)' }}>
-          Framme vid {rensaHallplats(slutNamn)} <span style={{ fontVariantNumeric: 'tabular-nums' }}>{resa.endTime}</span>
+          Framme vid {rensaHallplats(slutNamn)} <span style={{ fontVariantNumeric: 'tabular-nums' }}>{framme}</span>
         </span>
       </li>
     </ol>
@@ -302,7 +492,7 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
   reseplanerare?: { namn: string; url: string }
 }) {
   const batHem = hem?.legs[0] ?? null
-  const paOn = resa ? tidPaOn(resa, hem) : null
+  const paOn = resa ? tidPaOn({ ...resa, endTime: framVid(resa) }, hem) : null
   const forSent = paOn !== null && paOn <= 0
   return (
     // Ramen som outline: .planera-yta byter kantfärg i mörkt läge, och varningsfärgen ska synas där också.
@@ -315,7 +505,7 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
           {batHem && hem ? (
             <>
               <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>
-                Sista båten hem <span style={{ fontFamily: SANS, fontVariantNumeric: 'tabular-nums' }}>{batHem.fromTime}</span>
+                {batHem.catCode === '8' || batHem.cls === '256' ? 'Sista båten hem' : 'Sista resan hem'} <span style={{ fontFamily: SANS, fontVariantNumeric: 'tabular-nums' }}>{batHem.fromTime}</span>
               </h2>
               <p className="planera-sekundar" style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--txt3)', margin: '2px 0 0' }}>
                 Från {rensaHallplats(batHem.fromName)}, framme vid {kortHamn(hamn)} {hem.endTime}
@@ -330,9 +520,9 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
             </>
           ) : (
             <>
-              <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>Ingen båt hem hittad</h2>
+              <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>Ingen resa hem hittad</h2>
               <p style={BRODTEXT}>
-                Trafiklab har ingen båt från {namn} samma dag. Kontrollera hemresan
+                Vi hittar ingen resa hem från {namn} samma dag. Kontrollera hemresan
                 {reseplanerare ? <> i <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sea)', fontWeight: 700 }}>{reseplanerare.namn}</a></> : ' hos operatören'} innan du åker.
               </p>
             </>
@@ -397,7 +587,7 @@ function BraAttVeta({ svar }: { svar: ResaSvar }) {
   const texter = [svar.bestallning, tabell, svar.tidsObs, svar.note].filter((t): t is string => !!t)
   if (texter.length === 0) return null
   const rubrik = svar.bestallning
-    ? 'Vissa turer måste beställas i förväg'
+    ? 'Så beställer du en båttur'
     : svar.tidsObs ? 'Tiderna vid bryggan är inte fasta' : 'Bra att veta om båtarna hit'
   return (
     <details className="planera-yta kr-veta" style={{ ...KORT, padding: 0 }}>
