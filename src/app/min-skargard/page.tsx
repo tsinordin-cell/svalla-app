@@ -151,8 +151,9 @@ export default async function MinSkargardPage() {
             Min skärgård
           </div>
           <h1 style={{
-            fontSize: 36, fontWeight: 700, margin: '0 0 8px',
-            fontFamily: "'Playfair Display', Georgia, serif",
+            fontSize: 34, fontWeight: 700, margin: '0 0 8px', letterSpacing: '-0.6px',
+            // 2026-12-14 (Tom: "Byt alla sex"): hälsningen med namnet i vanlig font, inte Playfair.
+            fontFamily: 'inherit', fontVariantNumeric: 'lining-nums',
           }}>
             {/* 2026-11-22: föll tillbaka på början av e-postadressen när aliaset saknades.
                 E-posten ska inte synas (samma regel som i Nav.tsx). Aliaset från users-raden först. */}

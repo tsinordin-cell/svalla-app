@@ -41,7 +41,8 @@ function klient(opts: { filer: string[]; anmalda?: string[]; samtal?: string[]; 
             const namn = new Set<string>()
             for (const f of filer) {
               const p = f.split('/')
-              if (p.slice(0, delar.length).join('/') === prefix && p.length > delar.length) namn.add(p[delar.length])
+              const namnDel = p[delar.length]
+              if (p.slice(0, delar.length).join('/') === prefix && p.length > delar.length && namnDel !== undefined) namn.add(namnDel)
             }
             return {
               data: [...namn].map(name => {

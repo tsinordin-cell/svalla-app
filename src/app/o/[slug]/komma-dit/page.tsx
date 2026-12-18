@@ -12,6 +12,8 @@ import { fardsattFran, klockslagsregler, arOrt } from '@/lib/mallRegler'
 import { stryksKlockslag } from '@/lib/klockslagStrykning'
 import { LOKALA_BATREGLER, batrutaGranskad, batregelInledning } from '@/lib/batregler'
 import { ogO } from '@/lib/og-standard'
+import { resvagFor } from '@/lib/resvagFakta'
+import BestallningsRuta from '@/components/BestallningsRuta'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -25,6 +27,9 @@ type Props = { params: Promise<{ slug: string }> }
 // i routern, före skalet. Gäller INTE db-backade rutter (upptack, tur,
 // u) — nya rader där måste kunna renderas utan ny deploy.
 export const dynamicParams = false
+// Beställningsrutan byter till "Kontrollera" när tabellen slutar gälla, så sidan byggs om varje timme som öns sida
+// (annars stod gamla regler kvar till nästa publicering).
+export const revalidate = 3600
 
 export async function generateStaticParams() {
   return ALL_ISLANDS.map(island => ({ slug: island.slug }))
@@ -63,10 +68,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     restid ? ` Restid: ${restid}.` : '',
     operator && !(vag ?? '').toLowerCase().includes(operator.toLowerCase()) ? ` Trafik: ${operator}.` : '',
   ].join('')
+  // Kontrollerad beskrivning med restid, varifrån och pris när öns resvägsfakta gäller (src/lib/resvagFakta.ts, 2026-12-14).
+  const fakta = resvagFor(slug)
+  const sokText = fakta?.beskrivning ?? beskrivning
   return {
     // Egen titel med färdsätt och hamn för öarna i src/lib/kommaDitTitlar.ts.
     title: kommaDitTitel(slug, island.name, titelFardsatt),
-    description: beskrivning,
+    description: sokText,
     keywords: [
       `hur tar man sig till ${island.name.toLowerCase()}`,
       `${island.name.toLowerCase()} båt`,
@@ -81,8 +89,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: ogO(island.slug),
       title: kommaDitTitel(slug, island.name, titelFardsatt),
       // Tidigare lovade delningstexten "avgångstider, priser" och buss för alla
-      // öar. Sidorna har inga priser. Nu samma text som metabeskrivningen.
-      description: beskrivning,
+      // öar. Nu samma text som metabeskrivningen (med pris där resvägsfakta finns, 2026-12-14).
+      description: sokText,
       url: `https://svalla.se/o/${slug}/komma-dit`,
     },
     alternates: { canonical: `https://svalla.se/o/${slug}/komma-dit` },
@@ -93,6 +101,7 @@ export default async function IslandKommaDitPage({ params }: Props) {
   const { slug } = await params
   const island = getIsland(slug)
   if (!island) notFound()
+  const fakta = resvagFor(slug)
 
   // Påståenden som bara är sanna för vissa öar ska inte stå på alla 103.
   // "Ingen egen båt krävs" var hårdkodat även för öar utan reguljärtrafik, och
@@ -159,7 +168,8 @@ export default async function IslandKommaDitPage({ params }: Props) {
   const transportSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
+    // Kontrollerade frågor och svar när öns resvägsfakta gäller, annars de tre frågorna som byggs ur öns data.
+    mainEntity: fakta ? fakta.faq.map(f => ({ '@type': 'Question', name: f.fraga, acceptedAnswer: { '@type': 'Answer', text: f.svar } })) : [
       {
         '@type': 'Question',
         name: `Hur tar man sig till ${island.name}?`,
@@ -209,8 +219,12 @@ export default async function IslandKommaDitPage({ params }: Props) {
 
       <div style={{ maxWidth: 900, margin: '24px auto 0', padding: '0 16px 60px' }}>
 
+        {/* Beställningsrutan (Toms ja 2026-12-14): först, så att beställningskravet syns innan restid och färdsätt. */}
+        <BestallningsRuta slug={island.slug} />
+
         {/* Snabb restid-info */}
-        {island.transport_meta && (
+        {/* Rutan visas också för öar utan transport_meta, så att kontrollerat pris och biljett alltid syns. */}
+        {(island.transport_meta || fakta?.pris || fakta?.biljett) && (
           <div style={{
             background: 'var(--white)', borderRadius: 16, padding: '20px 22px',
             boxShadow: '0 2px 16px rgba(0,0,0,0.06)',
@@ -218,6 +232,7 @@ export default async function IslandKommaDitPage({ params }: Props) {
             marginBottom: 24,
             display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16,
           }}>
+            {island.transport_meta && (<>
             <div>
               {/* "Från Stockholm" stod även på Bohusläns och Göteborgs öar. */}
               <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--txt3)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 }}>{stockholm ? 'Från Stockholm' : `Från ${island.transport_meta.nearest_hub}`}</div>
@@ -238,6 +253,20 @@ export default async function IslandKommaDitPage({ params }: Props) {
                 </a>
               )}
             </div>
+            </>)}
+            {/* Pris och biljett ur kontrollerade resvägsfakta (src/lib/resvagFakta.ts). */}
+            {fakta?.pris && (
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--txt3)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 }}>Pris</div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)' }}>{fakta.pris}</div>
+            </div>
+            )}
+            {fakta?.biljett && (
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--txt3)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 }}>Biljett</div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)' }}>{fakta.biljett}</div>
+            </div>
+            )}
             {turtathet && (
             <div>
               <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--txt3)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 }}>Turtäthet</div>
@@ -317,6 +346,24 @@ export default async function IslandKommaDitPage({ params }: Props) {
           </div>
         )}
 
+        {/* Vanliga frågor om resan, ur kontrollerade resvägsfakta (src/lib/resvagFakta.ts, 2026-12-14). Samma text som FAQ-schemat. */}
+        {fakta && fakta.faq.length > 0 && (
+          <section aria-labelledby="resvag-faq" style={{ marginBottom: 28 }}>
+            <h2 id="resvag-faq" style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', marginBottom: 12 }}>
+              Vanliga frågor om resan till {island.name}
+            </h2>
+            <div style={{ display: 'grid', gap: 10 }}>
+              {fakta.faq.map(f => (
+                <details key={f.fraga} style={{ background: 'var(--white)', borderRadius: 14, padding: '14px 18px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
+                  <summary style={{ cursor: 'pointer', fontSize: 16, fontWeight: 700, color: 'var(--txt)', minHeight: 28, lineHeight: 1.4 }}>{f.fraga}</summary>
+                  <p style={{ margin: '10px 0 0', fontSize: 15, lineHeight: 1.65, color: 'var(--txt2)' }}>{f.svar}</p>
+                </details>
+              ))}
+            </div>
+            <p style={{ margin: '10px 0 0', fontSize: 12.5, color: 'var(--txt3)' }}>Kontrollerat {fakta.kontrollerad} mot operatörernas egna uppgifter.</p>
+          </section>
+        )}
+
         {/* Praktisk info — visas bara när det finns något som gäller den här ön */}
         {(usesWaxholmsbolaget || slTrafik || parkering || batruta) && (
         <div style={{
@@ -334,7 +381,7 @@ export default async function IslandKommaDitPage({ params }: Props) {
             {usesWaxholmsbolaget && (<>
               <li>Barn under 7 år åker gratis med Waxholmsbolaget i sällskap med en annan betalande resenär, och 7 till 19 år betalar rabatterat pris.</li>
               <li>Alla SL-biljetter gäller på Waxholmsbolaget mellan Strömkajen och Vaxholm med omnejd. Längre ut krävs Waxholmsbolagets biljett 30 april till 13 september; 14 september till 29 april gäller SL-periodbiljetter på 30 dagar eller mer i hela trafiken.</li>
-              {/* KÄLLA: https://kund.printhuset-sthlm.se/wa/h10.pdf — "ANMÄRKNING TUR", "ANMÄRKNING BRYGGA", "Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00" (tabell 10, gäller 2 april–18 juni och 17 augusti–12 december 2026; tabell 24 gällde till 1 november) (läst 2026-10-29) */}
+              {/* KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Beställ resan i SL-appen, på", "ANMÄRKNING TUR", "ANMÄRKNING BRYGGA" (läst 2026-12-13) */}
               {/* KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Beställ resan i SL-appen, på", "08-600 10 00 minst 2 timmar innan" (läst 2026-11-28; f300b-0127) */}
               <li>Vissa bryggor och turer är beställningstrafik. Beställ resan i SL-appen, på Waxholmsbolagets webb eller på 08-600 10 00. Vilka turer och bryggor det gäller, och hur långt i förväg, står i anmärkningarna i linjens tidtabell.</li>
             </>)}

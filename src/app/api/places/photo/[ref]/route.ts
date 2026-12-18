@@ -12,6 +12,7 @@
  */
 import { NextRequest } from 'next/server'
 import { checkRateLimit } from '@/lib/rateLimit'
+import { giltigtFotoNamn, lasFotoNamn } from '@/lib/platsFoto'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -36,17 +37,10 @@ export async function GET(
   }
 
   const { ref } = await ctx.params
-  // ref kan vara base64 (om vi encodar för att slippa "/" i URL) eller plain
-  let photoName: string
-  try {
-    // Försök base64-decode först — annars använd som den är
-    photoName = ref.includes('/') ? ref : Buffer.from(ref, 'base64url').toString('utf-8')
-  } catch {
-    photoName = ref
-  }
-
-  // photoName format: "places/{placeId}/photos/{photoRef}"
-  if (!photoName.startsWith('places/')) {
+  // ref är base64url (så att "/" inte ligger i URL:en) eller redan ett namn.
+  // Bara places/{id}/photos/{ref} får klistras in i Googles URL.
+  const photoName = lasFotoNamn(ref)
+  if (!photoName) {
     return new Response('Invalid photo reference', { status: 400 })
   }
 
@@ -226,7 +220,7 @@ async function forsokLagaPlats(
     const data = await r.json() as { photos?: { name?: string }[] }
     const namn = (data.photos ?? [])
       .map(p => p.name)
-      .filter((n): n is string => typeof n === 'string' && n.startsWith('places/'))
+      .filter((n): n is string => typeof n === 'string' && giltigtFotoNamn(n))
       .slice(0, 6)
     if (namn.length === 0) return null
 

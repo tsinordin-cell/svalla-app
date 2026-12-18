@@ -19,10 +19,10 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 // kör räknas mot Fluid-minnesposten på fakturan ($41 av $94 i juli–aug).
 // 150 täcker det uppmätta med marginal men halverar taket för skenande anrop.
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, after } from 'next/server'
 import { DEPARTURES, requiresLock, isLandlocked } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
-import { validatePathLand, inMaskCoverage, hasNavigableWaterNear } from '@/lib/landMask'
+import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
@@ -83,6 +83,10 @@ const cacheKey = ruttCacheNyckel
  *   lock_required         hamnarna ligger i skilda vattensystem — Mälaren och
  *                         Saltsjön möts bara genom en sluss, och en slussning
  *                         är ingen sjöled som kan ritas
+ *   disconnected_water    hamnen ligger vid vatten som masken inte förbinder
+ *                         med havet, och närmaste farbara vatten ligger mer än
+ *                         500 m bort (2026-12-16, Hammarby Sjöstad). En linje
+ *                         hade slutat i fel vik. Se vidAvskiltVatten.
  *   no_sea_route          allt annat: ingen sammanhängande vattenväg hittad
  *
  * lock_required avgörs mot den verifierade hamnlistan i planner-client.ts
@@ -90,7 +94,7 @@ const cacheKey = ruttCacheNyckel
  */
 export type UnavailableReason =
   | 'outside_coverage' | 'harbour_not_in_water' | 'lock_required' | 'no_sea_route'
-  | 'landlocked' | 'same_harbour'
+  | 'landlocked' | 'same_harbour' | 'disconnected_water'
 
 /** Samma tolerans som lookupPrecomputed använder: 0,0008° ≈ 80 m. */
 const HAMN_TOL = 0.0008
@@ -171,7 +175,66 @@ function avgorSkal(
   if (harbourLockConflict(startLat, startLng, endLat, endLng)) {
     return 'lock_required'
   }
+  if (vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)) {
+    return 'disconnected_water'
+  }
   return 'no_sea_route'
+}
+
+/**
+ * Sparade vägar (minnescache och planned_routes.cached_path) räknades före
+ * spärren i findSeaPathWithQuality. En sådan väg till eller från en hamn vid
+ * avskilt vatten slutar i fel vik och får inte visas, oavsett när den räknades.
+ * Cachen ändras inte här: svaret filtreras, raden står kvar som den var.
+ * Handvaliderade rutter (precomputed) berörs inte.
+ */
+function avskildCacheVag(
+  quality: RouteQuality, startLat: number, startLng: number, endLat: number, endLng: number,
+): boolean {
+  if (quality === 'precomputed' || quality === 'unavailable') return false
+  return vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)
+}
+
+/**
+ * Är en sparad rutnätsväg räknad mot ett äldre raster? Då börjar eller slutar
+ * den någon annanstans än en ny beräkning skulle göra, och den räknas om.
+ *
+ * 2026-12-16: när Danvikskanalen öppnades fick Hammarby Sjöstad en ny
+ * slutpunkt i Hammarby sjö, men fyra sparade rutter låg kvar med vägen in i
+ * Svindersviken. Utan den här kontrollen hade de visats tills någon tömde
+ * cachen för hand. Bara 'grid' kontrolleras: det är den enda kvaliteten vars
+ * ändpunkter följer rastret.
+ */
+const INAKTUELL_M = 150
+function inaktuellCacheVag(
+  path: Array<[number, number]> | null, quality: RouteQuality,
+  startLat: number, startLng: number, endLat: number, endLng: number,
+): boolean {
+  if (quality !== 'grid' || !path || path.length < 2) return false
+  const ar = (a: [number, number], b: [number, number]) => {
+    const dLat = (b[0] - a[0]) * 111_320
+    const dLng = (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180)
+    return Math.hypot(dLat, dLng)
+  }
+  const s = ruttensAndpunkt(startLat, startLng)
+  const e = ruttensAndpunkt(endLat, endLng)
+  if (!s || !e) return false
+  return ar(path[0]!, s) > INAKTUELL_M || ar(path[path.length - 1]!, e) > INAKTUELL_M
+}
+
+/**
+ * Förhandsvisningar delar databas med svalla.se. En väg som räknats i en
+ * förhandsvisning, med kod som inte är live, får inte sparas på rutten, för
+ * då visar svalla.se den innan den godkänts (2026-12-16).
+ */
+const FAR_SPARA_I_DB = process.env.VERCEL_ENV !== 'preview'
+
+function avskildSvar(source: string) {
+  return NextResponse.json({
+    path: null, quality: 'unavailable' as RouteQuality, confidence: 0, validated: false,
+    crossesAt: null, source, passager: [],
+    reason: 'disconnected_water' satisfies UnavailableReason,
+  })
 }
 
 export async function POST(req: NextRequest) {
@@ -218,9 +281,42 @@ export async function POST(req: NextRequest) {
     const key = cacheKey(startLat, startLng, endLat, endLng)
 
     // 1. In-memory cache hit (per Lambda)
-    const cached = _routeCache.get(key)
+    const cachedRad = _routeCache.get(key)
+    const cached = cachedRad && !inaktuellCacheVag(cachedRad.path, cachedRad.quality, startLat, startLng, endLat, endLng)
+      ? cachedRad : undefined
     if (cached) {
       logger.info('route-calculate', `mem-cache-hit: ${key}`)
+      if (avskildCacheVag(cached.quality, startLat, startLng, endLat, endLng)) {
+        return avskildSvar('cache')
+      }
+      // 2026-12-10: en varm lambda svarade ur minnet utan att spara vägen på
+      // rutten. Spara den nu om rutten saknar sparad väg och anropets
+      // koordinater är ruttens egna (samma villkor som steg 2 och 3).
+      if (FAR_SPARA_I_DB && routeId && typeof routeId === 'string' && UUID_RE.test(routeId)) {
+        const sparaId = routeId
+        after(async () => {
+          try {
+            const admin = getAdminClient()
+            const { data: rad } = await admin.from('planned_routes')
+              .select('start_lat, start_lng, end_lat, end_lng, cached_at')
+              .eq('id', sparaId)
+              .maybeSingle()
+            if (!rad || rad.cached_at || !dbCacheGaller(key, rad)) return
+            const { error } = await admin.from('planned_routes')
+              .update({
+                cached_path: cached.path,
+                cached_quality: cached.quality,
+                cached_validated: cached.validated,
+                cached_at: new Date().toISOString(),
+              })
+              .eq('id', sparaId)
+              .is('cached_at', null)
+            if (error) logger.error('route-calculate', 'db-cache write failed', { routeId: sparaId, error: error.message })
+          } catch (e) {
+            logger.error('route-calculate', 'db-cache write threw', { error: String(e) })
+          }
+        })
+      }
       return NextResponse.json({
         path: cached.path,
         quality: cached.quality,
@@ -264,26 +360,33 @@ export async function POST(req: NextRequest) {
           const validQualities: RouteQuality[] = ['precomputed', 'grid', 'waypoint', 'unavailable']
           if (validQualities.includes(dbQuality)) {
             const dbPath = dbCached.cached_path as Array<[number, number]> | null
-            // Värm in-memory cache också
-            _routeCache.set(key, {
-              path: dbPath,
-              quality: dbQuality,
-              validated: !!dbCached.cached_validated,
-              crossesAt: null,
-            })
-            logger.info('route-calculate', `db-cache-hit: ${routeId} (${dbQuality})`)
-            return NextResponse.json({
-              path: dbPath,
-              quality: dbQuality,
-              confidence: qualityToConfidence(dbQuality),
-              validated: !!dbCached.cached_validated,
-              crossesAt: null,
-              source: 'db-cache',
-              passager: passagerLangsRutt(dbPath).map(tillKlient),
-              // Samma sak som mem-cachen: skälet räknas om, annars tappas det.
-              reason: dbQuality === 'unavailable'
-                ? avgorSkal(startLat, startLng, endLat, endLng) : null,
-            })
+            if (avskildCacheVag(dbQuality, startLat, startLng, endLat, endLng)) {
+              return avskildSvar('db-cache')
+            }
+            if (inaktuellCacheVag(dbPath, dbQuality, startLat, startLng, endLat, endLng)) {
+              logger.info('route-calculate', `db-cache inaktuell mot rastret, räknar om: ${routeId}`)
+            } else {
+              // Värm in-memory cache också
+              _routeCache.set(key, {
+                path: dbPath,
+                quality: dbQuality,
+                validated: !!dbCached.cached_validated,
+                crossesAt: null,
+              })
+              logger.info('route-calculate', `db-cache-hit: ${routeId} (${dbQuality})`)
+              return NextResponse.json({
+                path: dbPath,
+                quality: dbQuality,
+                confidence: qualityToConfidence(dbQuality),
+                validated: !!dbCached.cached_validated,
+                crossesAt: null,
+                source: 'db-cache',
+                passager: passagerLangsRutt(dbPath).map(tillKlient),
+                // Samma sak som mem-cachen: skälet räknas om, annars tappas det.
+                reason: dbQuality === 'unavailable'
+                  ? avgorSkal(startLat, startLng, endLat, endLng) : null,
+              })
+            }
           }
         }
       } catch (e) {
@@ -355,23 +458,30 @@ export async function POST(req: NextRequest) {
     // Cacha i DB om routeId angetts (persistent över cold-starts) och
     // koordinaterna är ruttens egna (dbCacheTillaten, se steg 2).
     // Best-effort, icke-blockerande — failar fetch ändå returneras svaret.
-    if (dbCacheTillaten && routeId && typeof routeId === 'string') {
-      try {
-        const admin = getAdminClient()
-        admin.from('planned_routes')
-          .update({
-            cached_path: finalPath,
-            cached_quality: finalQuality,
-            cached_validated: validated,
-            cached_at: new Date().toISOString(),
-          })
-          .eq('id', routeId)
-          .then(({ error }) => {
-            if (error) logger.error('route-calculate', 'db-cache write failed', { routeId, error: error.message })
-          })
-      } catch (e) {
-        logger.error('route-calculate', 'db-cache write threw', { error: String(e) })
-      }
+    //
+    // 2026-12-10: skrivningen kördes som ett löst löfte efter svaret och
+    // hann aldrig köras på Vercel. Uppmätt: ingen rutt fick sparad väg efter
+    // 2026-11-19, och Frihamnen → Saltsjöbaden räknades (grid, 33 punkter)
+    // utan att raden ändrades och utan fellogg. Därför syntes varken längd
+    // eller karta på ruttkorten. after() håller funktionen vid liv tills
+    // skrivningen är klar, utan att svaret väntar.
+    if (FAR_SPARA_I_DB && dbCacheTillaten && routeId && typeof routeId === 'string') {
+      const sparaId = routeId
+      after(async () => {
+        try {
+          const { error } = await getAdminClient().from('planned_routes')
+            .update({
+              cached_path: finalPath,
+              cached_quality: finalQuality,
+              cached_validated: validated,
+              cached_at: new Date().toISOString(),
+            })
+            .eq('id', sparaId)
+          if (error) logger.error('route-calculate', 'db-cache write failed', { routeId: sparaId, error: error.message })
+        } catch (e) {
+          logger.error('route-calculate', 'db-cache write threw', { error: String(e) })
+        }
+      })
     }
 
     // Logga metric (best-effort, icke-blockerande)

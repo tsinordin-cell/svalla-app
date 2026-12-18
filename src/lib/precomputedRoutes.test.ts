@@ -43,7 +43,8 @@ describe('precomputed-routes', () => {
     // Öppet vatten, orörda — sidorna citerar dem som källa (KÄLLA-kommentarer).
     expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.3)
     expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.9)
-    expect(by['stromkajen_to_moja']!.distanceKm).toBe(58.7)
+    // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
+    expect(by['stromkajen_to_moja']!.distanceKm).toBe(55.5)
   })
 
   it('kända omvägar > 2,5× fågelvägen: listan ska bara krympa', () => {
@@ -58,10 +59,18 @@ describe('precomputed-routes', () => {
     // Fågelvägen går rakt över Färingsö; sjövägen går ut ur Skarven, runt
     // Färingsös nordspets och ner till Björkö. Det är geografi, inte en
     // stängd passage — rutten lades till med lagg-till-precompute.ts.
+    //
+    // 2026-12-13: Gustavsbergs mål flyttat till Kattholmen (Lantmäteriets
+    // Min karta), 2,4 km närmare Vaxholm fågelvägen. Vaxholm–Gustavsberg är
+    // samma led som förut (25,5 → 25,1 km) men kvoten passerar 2,5 eftersom
+    // fågelvägen krympte, inte för att leden blev längre.
     const kvar = ROUTES
       .filter(r => gcKm(r.from, r.to) > 0.5 && r.distanceKm / gcKm(r.from, r.to) > 2.5)
       .map(r => r.id)
       .sort()
-    expect(kvar).toEqual(['grinda_to_gustavsberg', 'gustavsberg_to_grinda', 'maelaren-skarven_to_birka'])
+    expect(kvar).toEqual([
+      'grinda_to_gustavsberg', 'gustavsberg_to_grinda', 'gustavsberg_to_vaxholm',
+      'maelaren-skarven_to_birka', 'vaxholm_to_gustavsberg',
+    ])
   })
 })

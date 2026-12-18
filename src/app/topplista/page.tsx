@@ -51,7 +51,7 @@ export default async function ToplistaPage() {
   // Hämta alla turer (utökad data för flera listor)
   const { data: allTrips } = await supabase
     .from('trips')
-    .select('id, user_id, distance, created_at, average_speed_knots, max_speed_knots, pinnar_rating')
+    .select('id, user_id, distance, created_at, average_speed_knots, max_speed_knots')
     .is('deleted_at', null) // mjukraderade turer ska inte räknas (länkkontroll 2026-09-03)
     .order('created_at', { ascending: false })
     .limit(1000)
@@ -63,7 +63,6 @@ export default async function ToplistaPage() {
     created_at: string
     average_speed_knots: number
     max_speed_knots: number
-    pinnar_rating: number | null
   }[]
 
   // Hämta usernames + avatars separat
@@ -95,12 +94,11 @@ export default async function ToplistaPage() {
 
   // ── Månadens topplista: NM ────────────────────────────────────────────────
   const monthTrips = trips.filter(t => t.created_at >= monthAgo)
-  const monthByNM: Record<string, { nm: number; count: number; magic: number }> = {}
+  const monthByNM: Record<string, { nm: number; count: number }> = {}
   for (const t of monthTrips) {
-    if (!monthByNM[t.user_id]) monthByNM[t.user_id] = { nm: 0, count: 0, magic: 0 }
+    if (!monthByNM[t.user_id]) monthByNM[t.user_id] = { nm: 0, count: 0 }
     monthByNM[t.user_id]!.nm += t.distance ?? 0
     monthByNM[t.user_id]!.count++
-    if (t.pinnar_rating === 3) monthByNM[t.user_id]!.magic++
   }
   const monthTopNM = Object.entries(monthByNM)
     .map(([uid, v]) => ({ uid, ...getUser(uid), ...v }))
@@ -109,13 +107,12 @@ export default async function ToplistaPage() {
     .slice(0, 10)
 
   // ── Alltime topplista: NM ─────────────────────────────────────────────────
-  const allByNM: Record<string, { nm: number; count: number; magic: number; maxSpeedKnots: number; avgSpeedSum: number; avgSpeedCount: number }> = {}
+  const allByNM: Record<string, { nm: number; count: number; maxSpeedKnots: number; avgSpeedSum: number; avgSpeedCount: number }> = {}
   for (const t of trips) {
     const uid = t.user_id
-    if (!allByNM[uid]) allByNM[uid] = { nm: 0, count: 0, magic: 0, maxSpeedKnots: 0, avgSpeedSum: 0, avgSpeedCount: 0 }
+    if (!allByNM[uid]) allByNM[uid] = { nm: 0, count: 0, maxSpeedKnots: 0, avgSpeedSum: 0, avgSpeedCount: 0 }
     allByNM[uid].nm += t.distance ?? 0
     allByNM[uid].count++
-    if (t.pinnar_rating === 3) allByNM[uid].magic++
     if ((t.max_speed_knots ?? 0) > allByNM[uid].maxSpeedKnots) allByNM[uid].maxSpeedKnots = t.max_speed_knots ?? 0
     if ((t.average_speed_knots ?? 0) > 0) {
       allByNM[uid].avgSpeedSum += t.average_speed_knots
@@ -128,7 +125,6 @@ export default async function ToplistaPage() {
     ...getUser(uid),
     nm:           v.nm,
     count:        v.count,
-    magic:        v.magic,
     maxSpeed:     v.maxSpeedKnots,
     avgSpeed:     v.avgSpeedCount > 0 ? v.avgSpeedSum / v.avgSpeedCount : 0,
   }))
@@ -138,13 +134,11 @@ export default async function ToplistaPage() {
   // alla har noll rangordnar ingenting.
   const allTopNM     = [...allUsers].filter(u => u.nm > 0).sort((a, b) => b.nm - a.nm).slice(0, 10)
   const allTopCount  = [...allUsers].sort((a, b) => b.count - a.count).slice(0, 10)
-  const allTopMagic  = [...allUsers].filter(u => u.magic > 0).sort((a, b) => b.magic - a.magic).slice(0, 10)
   const allTopSpeed  = [...allUsers].filter(u => u.maxSpeed > 0).sort((a, b) => b.maxSpeed - a.maxSpeed).slice(0, 10)
 
   // ── Stats banner ─────────────────────────────────────────────────────────
   const totalNM     = trips.reduce((a, t) => a + (t.distance ?? 0), 0)
   const uniqueUsers = new Set(trips.map(t => t.user_id)).size
-  const magicTotal  = trips.filter(t => t.pinnar_rating === 3).length
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px)' }}>
@@ -162,10 +156,13 @@ export default async function ToplistaPage() {
 
         {/* ── Community stats ── */}
         <div style={{
-          background: 'linear-gradient(135deg,var(--txt),var(--sea))',
+          // Fasta färger (2026-12-17, Tom: "Rätta båda"): var(--txt) och var(--sea) blir ljusa i
+          // mörkt läge, så rutan blev ljusblå med vit text. Samma färger som ljust läge har.
+          background: 'linear-gradient(135deg,#192830,#1e5c82)',
           borderRadius: 20, padding: '18px 20px', marginBottom: 16,
           boxShadow: '0 6px 28px rgba(26,58,94,0.3)',
-          display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10,
+          // 2026-12-17 (Tom: "Ta bort"): räknaren Magiska borttagen, tre kolumner.
+          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10,
         }}>
           {[
             { val: trips.length, label: 'Turer',
@@ -174,8 +171,6 @@ export default async function ToplistaPage() {
               icon: <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="12" x2="15" y2="15"/></svg> },
             { val: uniqueUsers, label: 'Seglare',
               icon: <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
-            { val: magicTotal, label: 'Magiska',
-              icon: <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> },
           ].map(({ val, label, icon }) => (
             <div key={label} style={{ textAlign: 'center' }}>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 2 }}>{icon}</div>
@@ -199,7 +194,7 @@ export default async function ToplistaPage() {
         <LeaderboardSection
           title="Månadens topp: Nautiska mil"
           subtitle="Senaste 30 dagarna"
-          rows={monthTopNM.map(r => ({ uid: r.uid, username: r.username, avatar: r.avatar, value: r.nm, secondaryLabel: `${r.count} ${r.count === 1 ? 'tur' : 'turer'}${r.magic > 0 ? ` · ${r.magic} magiska` : ''}` }))}
+          rows={monthTopNM.map(r => ({ uid: r.uid, username: r.username, avatar: r.avatar, value: r.nm, secondaryLabel: `${r.count} ${r.count === 1 ? 'tur' : 'turer'}` }))}
           formatValue={v => `${decimal(v)} NM`}
           emptyText="Ingen har loggat distans denna månad än"
           accentColor="#2d7d8a"
@@ -225,17 +220,9 @@ export default async function ToplistaPage() {
           accentColor="#2a9d5c"
         />
 
-        {/* ── Magic trips leaderboard ── */}
-        {allTopMagic.length > 0 && (
-          <LeaderboardSection
-            title="Genom tiderna: Magiska turer"
-            subtitle="Flest magiska turer"
-            rows={allTopMagic.map(r => ({ uid: r.uid, username: r.username, avatar: r.avatar, value: r.magic, secondaryLabel: `${r.nm.toFixed(0)} NM totalt` }))}
-            formatValue={v => `×${v} magiska`}
-            emptyText="Inga magiska turer loggade"
-            accentColor="#c96e2a"
-          />
-        )}
+        {/* Genom tiderna: Magiska turer borttagen 2026-12-17 (Tom: "Ta bort"). Man betygsätter
+            sina egna turer, så listan mätte vem som ger sig själv högst betyg. Magisk-betyget
+            finns kvar på turerna. */}
 
         {/* ── Speed leaderboard ── */}
         {allTopSpeed.length > 0 && (
@@ -319,7 +306,12 @@ function LeaderboardSection({
                 style={{
                   display: 'flex', alignItems: 'center', gap: 10,
                   padding: '10px 12px', borderRadius: 14,
-                  background: isTop3 ? `${accentColor}0d` : 'rgba(10,123,140,0.03)',
+                  // color-mix i stället för `${accentColor}0d` (2026-12-16, Tom: "Fixa Magiska turer"):
+                  // strängen "background:#c96e2a0d" träffade kontrastregeln för orange knappar i
+                  // globals.css (:is(a,button)[style*="background:#c96e2a"]), så raderna blev helt
+                  // orange med mörk text. Samma svaga ton på 5 % som det alltid var tänkt.
+                  // Gäller nu Veckans topp (samma orange accent) sedan Magiska turer togs bort.
+                  background: isTop3 ? `color-mix(in srgb, ${accentColor} 5%, transparent)` : 'rgba(10,123,140,0.03)',
                   border: isTop3 ? `1.5px solid ${accentColor}22` : '1px solid rgba(10,123,140,0.06)',
                   textDecoration: 'none',
                   WebkitTapHighlightColor: 'transparent',

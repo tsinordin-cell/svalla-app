@@ -208,36 +208,48 @@ export function dagEtikett(iso: string | null | undefined): string {
   return `${d.getDate()} ${d.toLocaleDateString('sv-SE', { month: 'long' })}`
 }
 
+/**
+ * Toppraden i en tråd, i iMessage-stil (Tom valde A 2026-12-16, "A Som iMessage").
+ * Ingen bandyta: chatten skrollar ända upp bakom raden. Tillbaka och ⋯ är runda glasknappar
+ * med samma glas som nya toppraden i Flöde och Profil, profilbilden står i mitten och namnet
+ * i en glaskapsel som överlappar bildens nederkant. Tryck på bilden eller namnet öppnar profilen,
+ * som i iMessage, utan pil (Tom 2026-12-16: "plocka även bort pilen ... Ta bort den helt").
+ * Sidan måste ge .md-flode plats överst (meddelanden.css), eftersom raden ligger ovanpå chatten.
+ */
 export function SamtalsHuvud({ namn, nyckel, bild, profilHref, under, onMer, laddar }: {
-  namn: string; nyckel: string; bild: string | null; profilHref: string | null; under?: string; onMer: () => void
-  /** Namnet är inte hämtat än: visa en neutral platshållare i stället för "?" (2026-11-27) */
+  namn: string; nyckel: string; bild: string | null; profilHref: string | null
+  /** Visas inte längre som text; används bara som tillägg i skärmläsarens etikett (t.ex. "Grupp"). */
+  under?: string
+  onMer: () => void
+  /** Namnet är inte hämtat än: visa neutrala platshållare i stället för "?" (2026-11-27) */
   laddar?: boolean
 }) {
+  const lank = !!profilHref && !laddar
   const vem = laddar ? (
     <>
-      <div className="md-skel" style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0 }} aria-hidden="true" />
-      <div className="md-sam-text" style={{ flex: 1 }}>
-        <div className="md-skel" style={{ width: 120, maxWidth: '60%', height: 14 }} aria-label="Laddar" />
-      </div>
+      <span className="md-sam-bild md-skel" aria-hidden="true" />
+      <span className="md-sam-namn md-sam-namn--laddar" aria-label="Laddar">
+        <span className="md-skel" style={{ display: 'block', width: 72, height: 10, borderRadius: 5 }} />
+      </span>
     </>
   ) : (
     <>
-      <Avatar namn={namn} nyckel={nyckel} bild={bild} s={40} />
-      <div className="md-sam-text">
-        <div className="md-sam-namn">{namn}</div>
-        {under && <div className="md-sam-under">{under}</div>}
-      </div>
+      <span className="md-sam-bild"><Avatar namn={namn} nyckel={nyckel} bild={bild} s={56} /></span>
+      <span className="md-sam-namn">
+        <span className="md-sam-namn-text">{namn}</span>
+      </span>
     </>
   )
   return (
+    // div och inte <header>: globals.css ger alla <header> i mörkt tema ett tätt band (!important).
     <div className="md-sam-huvud">
-      <Link href="/meddelanden" className="md-rund md-bara-mobil" aria-label="Tillbaka till meddelanden">
-        <Ikon d={IKON.bak} s={22} w={2.4} />
+      <Link href="/meddelanden" className="md-sam-knapp md-sam-bak md-bara-mobil" aria-label="Tillbaka till meddelanden">
+        <Ikon d={IKON.bak} s={22} w={2.2} />
       </Link>
-      {profilHref && !laddar
-        ? <Link href={profilHref} className="md-sam-vem">{vem}</Link>
-        : <div className="md-sam-vem">{vem}</div>}
-      <button type="button" className="md-rund" aria-label="Fler val" onClick={onMer}>
+      {lank
+        ? <Link href={profilHref!} className="md-sam-vem" aria-label={`Visa profil för ${namn}`}>{vem}</Link>
+        : <div className="md-sam-vem" role={under && !laddar ? 'group' : undefined} aria-label={under && !laddar ? `${under}: ${namn}` : undefined}>{vem}</div>}
+      <button type="button" className="md-sam-knapp md-sam-mer" aria-label="Fler val" onClick={onMer}>
         <Ikon d={IKON.mer} s={24} w={3} />
       </button>
     </div>
@@ -450,9 +462,22 @@ export function Skrivfalt({ text, setText, onSkicka, placeholder, kanSkicka, onB
   rost?: RostInspelning
 }) {
   const ref = useRef<HTMLTextAreaElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
   useEffect(() => {
     if (fokusSignal) ref.current?.focus()
   }, [fokusSignal])
+  // Skrivfältet ligger ovanpå chatten (2026-12-16, samma glas som toppraden). Chatten får lika
+  // mycket plats längst ner som fältet tar, även när det växer eller visar vad man svarar på.
+  useEffect(() => {
+    const form = formRef.current
+    const rot = form?.closest<HTMLElement>('.md-samtal')
+    if (!form || !rot || typeof ResizeObserver === 'undefined') return
+    const satt = () => rot.style.setProperty('--md-komp-h', `${Math.ceil(form.getBoundingClientRect().height)}px`)
+    satt()
+    const ro = new ResizeObserver(satt)
+    ro.observe(form)
+    return () => { ro.disconnect(); rot.style.removeProperty('--md-komp-h') }
+  }, [])
   // Fältet växer med texten upp till sex rader, sedan skrollar det.
   useEffect(() => {
     const el = ref.current
@@ -466,7 +491,7 @@ export function Skrivfalt({ text, setText, onSkicka, placeholder, kanSkicka, onB
   const visaMikrofon = !!rost?.kan && !skriver
 
   return (
-    <form className="md-komp" onSubmit={e => { e.preventDefault(); onSkicka() }}>
+    <form ref={formRef} className="md-komp" onSubmit={e => { e.preventDefault(); onSkicka() }}>
       {ovanfor}
       {spelarIn ? <Inspelningsrad rost={rost!} /> : (
       <div className="md-komp-rad">

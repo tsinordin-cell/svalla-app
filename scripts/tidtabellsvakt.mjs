@@ -115,6 +115,33 @@ export function lasKallor(rot = ROT) {
 }
 
 /**
+ * Svallas egna sista giltighetsdagar (2026-12-14, punkt 2 efter resvägssidorna).
+ * Beställningsrutan (src/lib/bestallning.ts) och resvägsfakta (src/lib/resvagFakta.ts)
+ * har fältet giltigTill. Efter den dagen visar beställningsrutan bara en neutral
+ * uppmaning, och resvägssidan döljer pris, biljett och frågor. Det är säkert men
+ * sidan blir tunnare, så vakten varnar 21 dagar innan, precis som för tabellerna.
+ * Varje fält blir en egen "källa" med adressen svalla:<fil>#<ö>:<rad>.
+ */
+export function lasGiltigTill(rot = ROT) {
+  const ut = []
+  for (const fil of filer(join(rot, 'src'))) {
+    const text = readFileSync(fil, 'utf8')
+    if (!/giltigTill["']?\s*:\s*["']20\d\d-/.test(text)) continue
+    const rader = text.split('\n')
+    let o = ''
+    rader.forEach((rad, i) => {
+      const nyckel = rad.match(/^ {2}["']?([a-z0-9-]+)["']?\s*:\s*[[{]\s*$/)
+      if (nyckel) o = nyckel[1]
+      const m = rad.match(/giltigTill["']?\s*:\s*["'](20\d\d-\d\d-\d\d)["']/)
+      if (!m) return
+      const rel = relative(rot, fil)
+      ut.push({ fil: rel, rad: i + 1, url: `svalla:${rel}#${o || '?'}:${i + 1}`, vardnamn: 'svalla (giltigTill)', start: m[1], slut: m[1], egen: true })
+    })
+  }
+  return ut
+}
+
+/**
  * Källor vars senast citerade period slutar mellan idag och idag + dagar.
  * Källor som redan gått ut räknas inte: de citeras oftast med avsikt, till
  * exempel förra sommarens tabell som jämförelse.
@@ -152,6 +179,18 @@ export function tabellText(slut, poster, stampel) {
     '',
   ]
   for (const p of poster) {
+    if (p.url.startsWith('svalla:')) {
+      const traff = p.url.match(/^svalla:(.+)#([^:]+):\d+$/)
+      const fil = traff?.[1] ?? p.filer[0]
+      const o = traff?.[2] ?? '?'
+      const foljd = /resvagFakta/.test(fil)
+        ? 'Efter den dagen döljs pris, biljett och vanliga frågor på resvägssidan'
+        : /bestallning/.test(fil)
+          ? 'Efter den dagen visar beställningsrutan bara en uppmaning att kontrollera hos operatören'
+          : 'Efter den dagen visas uppgiften inte längre'
+      delar.push(`- ${fil} rad ${p.rader[0].rad} (${o}): giltigTill ${p.slut}. ${foljd}. Mät om mot operatörens nya tabell, uppdatera uppgifterna och flytta giltigTill.`)
+      continue
+    }
     const var_ = p.filer.map(f => {
       const nr = p.rader.filter(r => r.fil === f).map(r => r.rad)
       return `${f} (rad ${nr.slice(0, 8).join(', ')}${nr.length > 8 ? ` och ${nr.length - 8} till` : ''})`
@@ -208,7 +247,7 @@ async function main() {
   const torr = process.argv.includes('--torr')
   const idag = arg('idag') || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(new Date())
 
-  const kallor = lasKallor()
+  const kallor = [...lasKallor(), ...lasGiltigTill()]
   const poster = utgaende(kallor, idag)
   const perSlut = new Map()
   for (const p of poster) (perSlut.get(p.slut) ?? perSlut.set(p.slut, []).get(p.slut)).push(p)

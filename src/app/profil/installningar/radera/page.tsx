@@ -48,14 +48,14 @@ export default async function RaderaKontoPage() {
       }}>
         <div style={{ maxWidth: 560, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 34 }}>
-            <Link href="/profil" aria-label="Tillbaka till profilen" style={{
+            <Link href="/profil/installningar/konto" aria-label="Tillbaka till Konto och data" style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
               color: 'rgba(255,255,255,0.85)', textDecoration: 'none', fontSize: 13, fontWeight: 600,
             }}>
               <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 5.5L8.5 12L15 18.5" />
               </svg>
-              Profil
+              Tillbaka
             </Link>
             <SvallaLogo height={22} color="#ffffff" />
           </div>

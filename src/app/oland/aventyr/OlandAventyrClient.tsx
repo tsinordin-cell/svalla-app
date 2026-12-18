@@ -154,7 +154,7 @@ export default function OlandAventyrClient() {
       <div style={{
         background: 'linear-gradient(160deg, #1e0e06 0%, #6b3a1a 55%, #8b5220 100%)',
         padding: '0 24px',
-        paddingTop: 'calc(env(safe-area-inset-top, 0px))',
+        paddingTop: 0,
         position: 'relative',
         overflow: 'hidden',
       }}>

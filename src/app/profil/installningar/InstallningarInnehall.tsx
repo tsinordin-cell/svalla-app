@@ -1,20 +1,30 @@
 'use client'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import { useTheme, type Theme, type Lang } from '@/components/ThemeProvider'
-import { Sun, Moon, SunMoon } from '@/components/icons/LucideIcons'
-import Icon from '@/components/Icon'
 import LogoutConfirm from '@/components/LogoutConfirm'
+import { INST_CSS, Havsbalk, Ikon, MiniSkarm, RadInnehall } from './InstallningarDelar'
+import { FlaggaSverige, FlaggaStorbritannien } from './Flaggor'
 
 /**
- * Inställningar, flyttade från profilsidan 2026-11-23 (menyförslaget, Toms ja).
- * Före: tema, språk och Radera konto låg längst ned på /profil, och Logga ut
- * var en textlänk i profilens sidhuvud. Nu ligger allt här, bakom kugghjulet.
- * Innehållet är detsamma som förut; inget val är borttaget.
+ * Inställningar, riktning B "Förhandsbild" (2026-12-14). Tom: "Denna sida behöver
+ * snyggas till, ger ingen premium känsla", valde B av tre: "Kör på B".
+ * Före: tre kort med pillerknappar (tema, språk, konto) och två understrukna
+ * länkar. Nu: havsbalk med profilen, utseende som små bilder av appen, språk som
+ * två rutor, och Logga ut plus Konto och data i ett kort.
+ *
+ * Radera mitt konto ligger ett steg ner under Konto och data (Tom 2026-12-14:
+ * "Vill inte ha Radera mitt konto så tillgängligt"). Apples regel 5.1.1(v)
+ * kräver att kontot går att radera inifrån appen, så raden finns kvar där.
+ *
+ * Auto ger i dag ljust läge hela dygnet (ThemeProvider, beslut 2026-11-19), så
+ * bilden för Auto visar ljust och inte ett delat ljust/mörkt läge.
  */
-export default function InstallningarInnehall() {
+export default function InstallningarInnehall({ namn, epost, avatar }: {
+  namn: string; epost: string | null; avatar: string | null
+}) {
   const { theme, setTheme, lang, setLang } = useTheme()
   const router = useRouter()
   const [signOutOpen, setSignOutOpen] = useState(false)
@@ -26,33 +36,20 @@ export default function InstallningarInnehall() {
     router.push('/logga-in')
   }
 
-  const pill = (active: boolean): React.CSSProperties => ({
-    padding: '8px 16px', borderRadius: 20, cursor: 'pointer', border: 'none', minHeight: 40,
-    fontFamily: 'inherit', fontSize: 13, fontWeight: active ? 600 : 500,
-    transition: 'all 0.15s',
-    background: active ? 'var(--grad-sea)' : 'rgba(10,123,140,0.07)',
-    color: active ? '#fff' : 'var(--txt2)',
-    boxShadow: active ? '0 2px 8px rgba(30,92,130,0.25)' : 'none',
-  })
-  const themes = [
-    { val: 'auto'  as Theme, label: 'Auto',  icon: <SunMoon size={13} /> },
-    { val: 'light' as Theme, label: 'Ljust', icon: <Sun size={13} /> },
-    { val: 'dark'  as Theme, label: 'Mörkt', icon: <Moon size={13} /> },
+  const teman: { val: Theme; label: string; bild: 'ljus' | 'mork' }[] = [
+    { val: 'auto', label: 'Auto', bild: 'ljus' },
+    { val: 'light', label: 'Ljust', bild: 'ljus' },
+    { val: 'dark', label: 'Mörkt', bild: 'mork' },
   ]
-  const langs: { val: Lang; label: string; flag: string }[] = [
-    { val: 'sv', label: 'Svenska', flag: '🇸🇪' },
-    { val: 'en', label: 'English', flag: '🇬🇧' },
+  const sprak: { val: Lang; label: string; flagga: ReactNode }[] = [
+    { val: 'sv', label: 'Svenska', flagga: <FlaggaSverige /> },
+    { val: 'en', label: 'English', flagga: <FlaggaStorbritannien /> },
   ]
-  const kort: React.CSSProperties = {
-    background: 'var(--white)', borderRadius: 18, padding: '18px 16px', marginTop: 12,
-    boxShadow: '0 1px 8px rgba(0,45,60,0.07)',
-  }
-  const rubrik: React.CSSProperties = {
-    fontSize: 11, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', margin: '0 0 12px',
-  }
+  const initial = (namn.trim()[0] ?? '?').toUpperCase()
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px)' }}>
+    <div className="inst-sida">
+      <style dangerouslySetInnerHTML={{ __html: INST_CSS }} />
       <LogoutConfirm
         open={signOutOpen}
         busy={signingOut}
@@ -60,64 +57,63 @@ export default function InstallningarInnehall() {
         onConfirm={performSignOut}
       />
 
-      <header style={{
-        display: 'flex', alignItems: 'center', gap: 8, minHeight: 60, padding: '8px 16px 8px 8px',
-        background: 'var(--header-bg)',
-        backdropFilter: 'saturate(1.4) blur(16px)', WebkitBackdropFilter: 'saturate(1.4) blur(16px)',
-        borderBottom: '1px solid rgba(10,123,140,0.10)',
-        position: 'sticky', top: 0, zIndex: 50,
-      }}>
-        <Link href="/profil" aria-label="Tillbaka till profilen" style={{
-          width: 44, height: 44, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: 'var(--sea)', textDecoration: 'none', flexShrink: 0,
-        }}>
-          <Icon name="chevronLeft" size={22} stroke={2} />
-        </Link>
-        <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--sea)', margin: 0 }}>Inställningar</h1>
-      </header>
-
-      <div style={{ maxWidth: 520, margin: '0 auto', padding: '4px 16px 0' }}>
-        <section style={kort} aria-labelledby="inst-tema">
-          <h2 id="inst-tema" style={rubrik}>Tema</h2>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            {themes.map(t => (
-              <button key={t.val} onClick={() => setTheme(t.val)} aria-pressed={theme === t.val} style={pill(theme === t.val)}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>{t.icon} {t.label}</span>
-              </button>
-            ))}
+      <Havsbalk tillbaka="/profil" tillbakaEtikett="Tillbaka till profilen" titel="Inställningar">
+        <div className="inst-profil">
+          <span className="inst-avatar">
+            {avatar
+              // eslint-disable-next-line @next/next/no-img-element
+              ? <img src={avatar} alt="" />
+              : initial}
+          </span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="inst-namn">{namn}</div>
+            {epost && <div className="inst-epost">{epost}</div>}
           </div>
-        </section>
+          <Link href="/profil" className="inst-profilknapp">Profil</Link>
+        </div>
+      </Havsbalk>
 
-        <section style={kort} aria-labelledby="inst-sprak">
-          <h2 id="inst-sprak" style={rubrik}>Språk</h2>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            {langs.map(l => (
-              <button key={l.val} onClick={() => setLang(l.val)} aria-pressed={lang === l.val} style={pill(lang === l.val)}>{l.flag} {l.label}</button>
-            ))}
+      <div className="inst-ark">
+        <div className="inst-ark-inre">
+          <h2 className="inst-rubrik" id="inst-utseende">Utseende</h2>
+          <div className="inst-rutor3" role="group" aria-labelledby="inst-utseende">
+            {teman.map(t => {
+              const vald = theme === t.val
+              return (
+                <button key={t.val} type="button" className="inst-ruta inst-tema" aria-pressed={vald} onClick={() => setTheme(t.val)}>
+                  <span className="inst-mini"><MiniSkarm typ={t.bild} /></span>
+                  <span className="inst-etikett">
+                    <span className="inst-radio">{vald && <Ikon namn="bock" size={12} w={3} color="var(--i-bock)" />}</span>
+                    {t.label}
+                  </span>
+                </button>
+              )
+            })}
           </div>
-        </section>
 
-        <section style={kort} aria-labelledby="inst-konto">
-          <h2 id="inst-konto" style={rubrik}>Konto</h2>
-          <button onClick={() => setSignOutOpen(true)} style={{
-            display: 'flex', alignItems: 'center', gap: 10, width: '100%', minHeight: 48, padding: '0 4px',
-            background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-            fontSize: 15, fontWeight: 600, color: 'var(--sea)', textAlign: 'left',
-          }}>
-            <Icon name="logOut" size={18} stroke={2} />
-            Logga ut
-          </button>
-          <div style={{ borderTop: '1px solid rgba(10,123,140,0.10)', margin: '6px 0' }} />
-          {/* Dataexport (granskningskort cf891314, 2026-11-29): samma stil som Radera mitt konto. */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-            <a href="/api/account/export" download style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 4px', fontSize: 13, color: 'var(--txt2)', textDecoration: 'underline' }}>
-              Ladda ner mina uppgifter
-            </a>
-            <Link href="/profil/installningar/radera" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 4px', fontSize: 13, color: 'var(--txt2)', textDecoration: 'underline' }}>
-              Radera mitt konto
+          <h2 className="inst-rubrik" id="inst-sprak">Språk</h2>
+          <div className="inst-rutor2" role="group" aria-labelledby="inst-sprak">
+            {sprak.map(s => {
+              const vald = lang === s.val
+              return (
+                <button key={s.val} type="button" className="inst-ruta inst-sprak" aria-pressed={vald} onClick={() => setLang(s.val)}>
+                  <span className="inst-flagga" aria-hidden="true">{s.flagga}</span>
+                  <span className="inst-sprak-namn">{s.label}</span>
+                  {vald && <span style={{ color: 'var(--i-sea)' }}><Ikon namn="bock" size={18} w={2.6} /></span>}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="inst-kort">
+            <button type="button" className="inst-rad" onClick={() => setSignOutOpen(true)}>
+              <RadInnehall ikon="ut" titel="Logga ut" />
+            </button>
+            <Link href="/profil/installningar/konto" className="inst-rad">
+              <RadInnehall ikon="data" titel="Konto och data" ton="dampad" />
             </Link>
           </div>
-        </section>
+        </div>
       </div>
     </div>
   )

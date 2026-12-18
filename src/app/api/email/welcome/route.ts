@@ -9,13 +9,15 @@
 import { NextResponse } from 'next/server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { sendEmail } from '@/lib/email'
+import { bearerArHemlighet } from '@/lib/cronAuth'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: Request) {
   // Auth: kräver CRON_SECRET för att förhindra att vem som helst spammar mail
   const auth = req.headers.get('authorization') || ''
-  if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) {
+  const secret = process.env.CRON_SECRET
+  if (!secret || !bearerArHemlighet(auth, secret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

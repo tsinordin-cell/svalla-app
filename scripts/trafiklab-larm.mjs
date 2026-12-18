@@ -51,7 +51,7 @@ export async function lasGtfs(fil, fn) {
   for await (const r of rl) {
     if (!r) continue
     const v = csvRad(r)
-    if (!rubrik) { rubrik = v.map(x => x.replace(/^﻿/, '').trim()); continue }
+    if (!rubrik) { rubrik = v.map(x => x.replace(/^\uFEFF/, '').trim()); continue }
     const o = {}
     rubrik.forEach((k, i) => { o[k] = v[i] ?? '' })
     fn(o)

@@ -93,6 +93,7 @@ export const GUIDE_ISLAND_MAP: Record<string, string[]> = {
   'surstrommning-guide':              ['ulvon'],
   'kajak-hoga-kusten':                ['ulvon'],
   'vandring-skuleskogen':             ['ulvon'],
+  'hoga-kusten-vinter':               ['ulvon'],
   'barnfamilj-hoga-kusten':           ['ulvon'],
   'camping-hoga-kusten':              ['ulvon'],
   'trysunda-guide':                   ['ulvon'],

@@ -8,7 +8,7 @@ import { HAR_KONTO_KAKA, harHaftKonto } from '@/lib/kontoLage'
 // auth-check, men listan här fångar om någon framtida sida glömmer redirect.
 const PROTECTED_ROUTES = [
   '/feed', '/profil', '/spara', '/logga', '/notiser',
-  '/planera', '/sparade', '/meddelanden', '/min-skargard',
+  '/sparade', '/meddelanden', '/min-skargard',
   '/onboarding', '/check-in', '/loppis/sparat', '/loppis/mina-annonser',
 ]
 
@@ -184,23 +184,19 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // /planera/ny och /planera/<id> är PUBLIKA — hela den anonyma tratten är
-  // byggd för det: create-API:t tillåter user_id null ("för att undvika
-  // RLS-problem med anonyma användare"), RLS-policyn heter ordagrant
-  // "published routes viewable by anyone", SaveRouteCTA visar claim-länkar
-  // för utloggade, /api/planera/claim knyter rutten till kontot efteråt,
-  // och robots.txt fick "Allow: /planera/" 2026-07-28 för att delbara
-  // rutter ska kunna indexeras. Skyddet av hela /planera-trädet bröt allt
-  // detta: uppmätt 2026-08-12 — en utloggad besökare kunde slutföra alla
-  // tre stegen i guiden, rutten SPARADES, och personen dumpades ändå på
-  // "Skapa konto" utan ett ord om att rutten fanns. Det såg ut som att
-  // arbetet försvann. Bara ruttlistan (exakt /planera) förblir skyddad —
-  // den visar DINA rutter och kräver rimligen inloggning.
-  if (pathname === '/planera/ny' || /^\/planera\/[0-9a-f-]{36}$/.test(pathname)) {
-    isProtected = false
-  }
+  // /planera är öppen för alla sedan 2026-12-17 (Tom: "Ja, ta fram det"): man kan
+  // planera utan konto, och inloggning krävs först när man sparar en rutt
+  // (SaveRouteCTA och /api/planera/claim i /planera/ny). Sidan visade redan
+  // "Logga in för att spara" för utloggade. Det som kostar pengar per anrop
+  // (Thorkel, /api/guide) har en egen inloggningskontroll i API:t.
+  // Före 2026-12-17 var bara exakt /planera skyddad; /planera/ny, /planera/<uuid>
+  // och /planera/kollektivt var redan publika.
+  // Sessionen förnyas ändå här på /planera, som när sidan var skyddad: annars
+  // skulle en inloggad person med utgången access-token se sidan som utloggad
+  // (utan Mina rutter), eftersom serverkomponenten inte kan skriva nya cookies.
+  const fornyUtanKrav = pathname === '/planera'
 
-  if (!isProtected) return NextResponse.next()
+  if (!isProtected && !fornyUtanKrav) return NextResponse.next()
 
   // Skapa en delad response-referens som setAll kan uppdatera.
   // Kritiskt: setAll måste sätta cookies på SAMMA response som returneras —
@@ -246,6 +242,10 @@ export async function middleware(request: NextRequest) {
     console.error('[middleware] auth check failed:', err)
     authenticated = false
   }
+
+  // Publik sida där sessionen bara förnyas: ingen omdirigering, men förnyade
+  // cookies ska med i svaret.
+  if (!authenticated && fornyUtanKrav) return supabaseResponse
 
   if (!authenticated) {
     const url = request.nextUrl.clone()

@@ -1,10 +1,12 @@
 import { serializeForScript } from '@/lib/serializeForScript'
 import { kastaVidDatabasfel } from '@/lib/databasfel'
+import { hamtaMedOmforsok, PLATSFRAGA_TIMEOUT_MS } from '@/lib/hamtaMedOmforsok'
 import { forbyggUrval } from '@/lib/forbygge'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import type { Restaurant } from '@/lib/supabase'
 import Image from 'next/image'
 import Link from 'next/link'
+import PlatsTillbakaPil from '@/components/PlatsTillbakaPil'
 import { notFound } from 'next/navigation'
 import ReviewSection from '@/components/ReviewForm'
 import BookmarkButton from '@/components/BookmarkButton'
@@ -24,6 +26,7 @@ import { fixMojibake, fixMojibakeLista } from '@/lib/mojibake'
 import { regionEtikett } from '@/lib/regionEtikett'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import { platsRattelse } from '@/lib/platsRattelser'
 
 // PRESTANDA (2026-08-02): stod tidigare på 60 s "för att uppdatera recensioner
 // ofta". Med 699 platssidor hann cachen nästan alltid gå ut mellan två besök på
@@ -83,7 +86,19 @@ async function fetchRestaurant(rawIdOrSlug: string, columns: string) {
   const supabase = createPublicSupabaseClient()
   const isUuid = UUID_RE.test(idOrSlug)
   const col = isUuid ? 'id' : 'slug'
-  const { data, error } = await supabase.from('restaurants').select(columns).eq(col, idOrSlug).maybeSingle()
+  // Avbryt efter 10 s och försök en gång till vid tillfälligt fel (2026-12-12).
+  // Signalen är AbortSignal.timeout(10_000), samma gräns som i articles.ts.
+  // En hängande fråga ska inte vänta i två minuter. Saknad rad och ogiltigt
+  // värde försöks inte om. Två fel kastas nedan, så den cachade sidan står kvar.
+  const { data, error } = await hamtaMedOmforsok((signal) =>
+    supabase
+      .from('restaurants')
+      .select(columns)
+      .eq(col, idOrSlug)
+      .abortSignal(signal)
+      .maybeSingle(),
+    PLATSFRAGA_TIMEOUT_MS,
+  )
   // Databasfel kastas, så att den cachade platssidan står kvar vid ett avbrott i stället
   // för att bli 404 (avbrottet 30 okt–3 nov; src/lib/databasfel.ts).
   kastaVidDatabasfel(error, 'upptack/[id]')
@@ -227,6 +242,12 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  for (const nyckel of ['tags', 'best_for', 'categories', 'facilities'] as const) {
    if (Array.isArray(raden[nyckel])) raden[nyckel] = fixMojibakeLista(raden[nyckel] as string[])
  }
+ // Förvaltarens egna rättelser (src/lib/platsRattelser.ts) läggs efter beskrivningen.
+ const rattelse = platsRattelse(raden.slug as string | null | undefined)
+ if (rattelse?.beskrivningTillagg) {
+   const fore = typeof raden.description === 'string' ? raden.description.trim() : ''
+   raden.description = fore ? `${fore} ${rattelse.beskrivningTillagg}` : rattelse.beskrivningTillagg
+ }
  const r = data as unknown as Restaurant & { slug?: string; postal_code?: string | null; city?: string | null }
  // Verklig UUID — används för reviews/place-relations som har FK till restaurants.id
  const id = r.id
@@ -294,7 +315,10 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  const placePhotoRows = (placePhotoRowsRaw ?? []) as Array<{ url: string; credit: string | null; source: string | null; source_ref: string | null; sort_order: number | null; is_hero: boolean | null }>
  // Fotograf och licens för bilder som kräver det (Wikimedia Commons, 2026-11-28).
  const fotoKrediter: Record<string, { text: string; href: string | null }> = Object.fromEntries(
-   placePhotoRows.filter(p => p.credit && p.source === 'wikimedia').map(p => [p.url, { text: p.credit!, href: p.source_ref }]),
+   placePhotoRows
+     .filter(p => p.credit && (p.source === 'wikimedia' || p.source === 'agare'))
+     // Ägarnas bilder (2026-12-14): fotografen de angav, ingen länk.
+     .map(p => [p.url, p.source === 'agare' ? { text: `Foto: ${p.credit}`, href: null } : { text: p.credit!, href: p.source_ref }]),
  )
 
  // Turer på platssidan (2026-11-28): förut visades de sex senaste turerna i
@@ -515,12 +539,14 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
 
  // Det den som driver stället ser i ägarrutan (2026-12-05). Bara det vi faktiskt
  // visar räknas som klart: obekräftade öppettider visas inte, så de räknas inte.
- const agarPunkter = [
-   { text: 'Läge på sjökortet', klar: !!r.latitude && !!r.longitude },
-   { text: 'Bilder', klar: placePhotos.length > 0 },
-   { text: 'Några rader om stället', klar: !!r.description || !!r.core_experience },
-   { text: 'Säsong och öppettider', klar: !!(r as Restaurant & { verified_at?: string | null }).verified_at && !!(r as Restaurant & { opening_hours?: string | null }).opening_hours },
-   { text: 'Telefon eller hemsida', klar: !!((r as Restaurant & { phone?: string | null }).phone ?? r.contact_phone) || !!r.website },
+ // Toms beslut 2026-12-08: rutan visar vad ägaren kan lägga till, inte en
+ // poängsättning av vad som "saknas".
+ const agarDelar = [
+   { text: 'Era egna bilder', finns: placePhotos.length > 0 },
+   { text: 'Några rader om stället', finns: !!r.description || !!r.core_experience },
+   { text: 'Säsong och öppettider', finns: !!(r as Restaurant & { verified_at?: string | null }).verified_at && !!(r as Restaurant & { opening_hours?: string | null }).opening_hours },
+   { text: 'Telefon eller hemsida', finns: !!((r as Restaurant & { phone?: string | null }).phone ?? r.contact_phone) || !!r.website },
+   { text: 'Läget på sjökortet', finns: !!r.latitude && !!r.longitude },
  ]
 
  return (
@@ -546,7 +572,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  />
 
  {/* ── Hero-galleri (thatsup-style: flera bilder synliga, scroll-snap, pilar) ── */}
- <div style={{ position: 'relative' }}>
+ <div className={kartaSomToppbild ? 'under-klockan' : 'under-klockan under-klockan--mork'} style={{ position: 'relative' }}>
    {/* SEO: rikare alt-text för Google Image Search.
        Ex: "Bistro Sands — Restaurang på Sandhamn" */}
    {/* Utan foto visas kartan överst i stället för en tom yta (2026-11-28,
@@ -573,20 +599,15 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
        (mörk pill med text, blå pill "Dela", vit rundel, vita pilar). Nu en
        stil för alla: lika stora runda, halvgenomskinligt mörka knappar med
        vit ikon (.bild-knapp i globals.css). */}
-   <Link
-     href="/upptack"
-     aria-label="Tillbaka till Utforska"
-     title="Tillbaka till Utforska"
+   {/* Samma pil som förut. Kom man hit direkt från en rutt står "Rutten"
+       bredvid pilen och den går tillbaka dit (Tom 2026-12-14). */}
+   <PlatsTillbakaPil
      className="bild-knapp"
      style={{
        position: 'absolute', top: 'calc(14px + env(safe-area-inset-top, 0px))', left: 14,
        zIndex: 4,
      }}
-   >
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden>
-       <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-     </svg>
-   </Link>
+   />
 
    <div style={{
      position: 'absolute', top: 'calc(14px + env(safe-area-inset-top, 0px))', right: 14,
@@ -625,6 +646,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    priceLevel={null}
    websiteUrl={r.website}
    endastMedlemmar={(r as Restaurant & { endast_medlemmar?: boolean }).endast_medlemmar === true}
+   medlemsText={rattelse?.medlemsText}
    menuUrl={(r as Restaurant & { menu_url?: string | null }).menu_url ?? null}
    bookingUrl={r.booking_url}
    instagram={(r as Restaurant & { instagram?: string | null }).instagram ?? null}
@@ -652,8 +674,9 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      (?fran=mejl). Visar vad som finns och vad som saknas på profilen. */}
  {!utanDrift && (
    <PlaceAgarRuta
+     placeId={r.id}
      namn={r.name}
-     punkter={agarPunkter}
+     delar={agarDelar}
    />
  )}
  </div>
