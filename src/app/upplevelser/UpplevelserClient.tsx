@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { EXPERIENCES, PROVISION_AKTIV, type ExperienceCategory } from './experiences-data'
+import { EXPERIENCES, PROVISION_AKTIV } from './experiences-data'
 
 const CATEGORY_LABELS: Record<string, string> = {
   ribbåtstur: 'Ribbåtsturer',

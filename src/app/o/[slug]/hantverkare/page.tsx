@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ALL_ISLANDS, getIsland } from '../../island-data'
-import { getHantverkareForIsland, synligaYrken, YRKE_ETIKETT, type Yrke } from '../../hantverkare-data'
+import { getHantverkareForIsland, synligaYrken, type Yrke } from '../../hantverkare-data'
 import IslandSubPageHeader from '@/components/IslandSubPageHeader'
 import Vidareklick from '@/components/Vidareklick'
 import HantverkarKort, { nasUtanBat } from '@/components/HantverkarKort'
