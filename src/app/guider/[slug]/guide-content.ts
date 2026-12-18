@@ -1,4 +1,4 @@
-import { hummerpremiar, surstrommingspremiar, kraftpremiar, midsommarafton, midsommardagen, allaHelgonsDag, KALLA_SURSTROMMING, KALLA_KRAFTOR, KALLA_HELGDAGAR } from '@/lib/arsdatum'
+import { hummerpremiar, surstrommingspremiar, kraftpremiar, midsommarafton, midsommardagen, allaHelgonsDag, KALLA_SURSTROMMING, KALLA_HELGDAGAR } from '@/lib/arsdatum'
 
 export function getGuideContent(slug: string): string {
   const guides: Record<string, string> = {

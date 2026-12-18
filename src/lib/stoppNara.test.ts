@@ -14,7 +14,7 @@ describe('naraLeden', () => {
     expect(naraLeden(stopp).map(s => s.name)).toEqual(['Dalenbadet', 'Fårnabben', 'Rindö Hamn'])
   })
   it('behåller stopp utan avstånd', () => {
-    expect(naraLeden([{ name: 'x' }])).toHaveLength(1)
+    expect(naraLeden([{ name: 'x', distance_from_line_km: undefined }])).toHaveLength(1)
   })
 })
 
