@@ -31,6 +31,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { bearerArHemlighet } from '@/lib/cronAuth'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -76,7 +77,7 @@ async function hamtaFotoNamn(placeId: string, key: string): Promise<string[] | n
 export async function POST(req: NextRequest) {
   const auth = req.headers.get('authorization')
   const expected = process.env.CRON_SECRET
-  if (!expected || auth !== `Bearer ${expected}`) {
+  if (!expected || !bearerArHemlighet(auth, expected)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

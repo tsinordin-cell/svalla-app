@@ -5,7 +5,7 @@ import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
-export async function POST(req: Request) {
+export async function POST() {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
   const cookieStore = await cookies()
   const supabase = createServerClient(
@@ -32,11 +32,12 @@ export async function POST(req: Request) {
   const customerId = userRow?.stripe_customer_id as string | undefined
   if (!customerId) return NextResponse.json({ error: 'Ingen prenumeration' }, { status: 400 })
 
-  const origin = req.headers.get('origin') ?? 'https://svalla.se'
+  // Origin-headern går att sätta själv. Tillbaka till sajten, som loppis-boosten.
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://svalla.se'
 
   const session = await stripe.billingPortal.sessions.create({
     customer: customerId,
-    return_url: `${origin}/pro`,
+    return_url: `${baseUrl}/pro`,
   })
 
   return NextResponse.json({ url: session.url })

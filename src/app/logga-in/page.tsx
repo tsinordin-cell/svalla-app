@@ -12,6 +12,7 @@ import { VILLKOR_VERSION, VILLKOR_SOKVAG } from '@/lib/villkor'
 import { track } from '@/lib/analytics-events'
 import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { startlage, harHaftKonto, kaknamnIWebblasaren, skapaKontoRad, franSokvag, sattHarKontoKaka } from '@/lib/kontoLage'
+import { inloggningsMal } from '@/lib/sakerRetur'
 
 const inputStyle: React.CSSProperties = {
   width: '100%', padding: '14px 16px', borderRadius: 14, boxSizing: 'border-box',
@@ -38,8 +39,9 @@ function LoginContent() {
   const router   = useRouter()
   const sp       = useSearchParams()
   const rawReturnTo = sp.get('returnTo') ?? ''
-  // Whitelist: bara interna sökvägar tillåts för att undvika open redirect
-  const returnTo = rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//') ? rawReturnTo : '/feed'
+  // Admin och /team skickar ?next=, övriga sidor ?returnTo=. Bara en intern
+  // sökväg släpps igenom: //evil.com och /\evil.com blir flödet.
+  const returnTo = inloggningsMal(sp.get('returnTo'), sp.get('next'))
   const [supabase] = useState(() => createClient())
 
   const [email,        setEmail]        = useState('')
