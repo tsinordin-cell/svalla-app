@@ -368,7 +368,7 @@ export default function OsidaForslag({ data }: { data: OsidaData }) {
             <h1 className="os-h1">{data.namn}</h1>
             <p className="os-tagline">{data.tagline}</p>
             <div className="os-fakta">
-              {data.restid && <a href={v === 'a' ? undefined : '#'} onClick={e => { e.preventDefault(); if (v === 'a') valjFlik('dit'); else document.querySelector('[data-osdel="dit"]')?.scrollIntoView({ behavior: 'smooth' }) }} className="os-fakta-ruta os-klick"><small>Restid</small><span className="os-tre">{data.restid}</span><em>Se båtar och tider →</em></a>}
+              {data.restid && <button type="button" onClick={() => { if (v === 'a') valjFlik('dit'); else document.querySelector('[data-osdel="dit"]')?.scrollIntoView({ behavior: 'smooth' }) }} className="os-fakta-ruta os-klick"><small>Restid</small><span className="os-tre">{data.restid}</span><em>Se båtar och tider →</em></button>}
               {data.sasong && <div className="os-fakta-ruta"><small>Säsong</small>{data.sasong}</div>}
               {data.perfekt && <div className="os-fakta-ruta"><small>Perfekt för</small>{data.perfekt}</div>}
             </div>
@@ -469,6 +469,7 @@ const CSS = `
 .os-tagline{font-size:clamp(16px,2vw,19px);line-height:1.5;margin:0 0 20px;max-width:46ch;color:rgba(255,255,255,.95)}
 .os-fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .os-fakta-ruta{display:flex;flex-direction:column;gap:3px;background:rgba(255,253,248,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;line-height:1.4;color:#fff;text-decoration:none}
+button.os-fakta-ruta{font-family:inherit;text-align:left;align-items:stretch;appearance:none;-webkit-appearance:none;width:100%}
 .os-fakta-ruta small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .os-fakta-ruta em{font-style:normal;font-size:12.5px;color:#f2c27a;margin-top:2px}
 .os-klick{cursor:pointer}

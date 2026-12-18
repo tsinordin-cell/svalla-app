@@ -31,11 +31,19 @@ import { avrundaPosition } from '@/lib/trafiklab'
 import { hamtaResa } from '@/lib/kollektivResaServer'
 import { parseTransitDate } from '@/lib/transitDate'
 import { giltigPosition } from '@/lib/kollektivResa'
+import { checkRateLimit } from '@/lib/rateLimit'
+import { klientIp } from '@/lib/klientIp'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
+  // Kollektivresan hämtar en gång per ö och dag. 120/min och IP rymmer det,
+  // även flera flikar, men inte en skrapare mot Trafiklab.
+  if (!(await checkRateLimit(`transit-resa:${klientIp(req)}`, 120, 60_000))) {
+    return NextResponse.json({ error: 'För många förfrågningar' }, { status: 429 })
+  }
+
   const sp = req.nextUrl.searchParams
   const slug = sp.get('dest')?.trim().toLowerCase() ?? ''
   if (!slug) return NextResponse.json({ error: 'missing_dest' }, { status: 400 })

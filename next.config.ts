@@ -169,9 +169,6 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'samlingar.norrbottensmuseum.se' },
     ],
   },
-  experimental: {
-    optimizePackageImports: ['@turf/turf'],
-  },
   async headers() {
     return [
       {
