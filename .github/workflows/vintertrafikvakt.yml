@@ -1,10 +1,13 @@
 name: Vintertrafikvakten
 
-# Varje morgon 06:15 svensk vintertid: samlar trafikbolagets egna
-# störningsmeddelanden för båt och färja (SL:s öppna störnings-API, ingen
-# nyckel) på ett kort på /team (scripts/vintertrafik-vakt.mjs). Bara nya
-# ärenden läggs till. Ändrar inget på sajten. Samma hemligheter som
-# hälsovakten, ingen ny.
+# Varje morgon 06:15 svensk vintertid: samlar störningsmeddelanden för båt
+# (SHIP) och färja (FERRY) från SL:s öppna störnings-API, ingen nyckel, på
+# ett kort på /team (scripts/vintertrafik-vakt.mjs). Nya ärenden och ändrad
+# text läggs till. Redan sedda ärendenummer sparas även när loggen kortas.
+# Ett kort som är markerat klart skrivs vidare på plats, markeringen står
+# kvar. Inget kort skapas om det inte finns något att berätta. Ändrar inget
+# på sajten. Samma hemligheter som hälsovakten, ingen ny. Västtrafik och
+# Trafikverkets egen trafikinfo ingår inte.
 on:
   schedule:
     - cron: '15 5 * * *'
