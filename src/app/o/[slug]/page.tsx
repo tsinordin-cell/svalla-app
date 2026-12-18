@@ -43,9 +43,14 @@ import { stryksKlockslag } from '@/lib/klockslagStrykning'
 import { krogarIDatabasen } from '@/lib/islandPlaces'
 // Ösidan Navet (förslag E), godkänd av Max 2026-11-28. Förslagsväxlaren finns bara på grenen forslag/osidor.
 import OsidaForslag from '@/components/OsidaForslag'
+import { gruppFor } from '@/app/oar/oar-categories'
+
+/** Grupperna i listan Öar (/oar), för ösidans pil vid direktlänk. */
+const OAR_GRUPPER = { norra: 1, mellersta: 1, södra: 1, malaren: 1, sormland: 1, bohuslan: 1, goteborg: 1, ovriga: 1 }
 import { commonsTumme } from '@/lib/commonsTumme'
 import { platsbild, delningsbild } from '@/lib/platsbilder'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import BestallningsRuta from '@/components/BestallningsRuta'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -330,6 +335,7 @@ export default async function IslandPage({ params }: Props) {
    tagline: island.tagline,
    region: regionForIsland(island.regionLabel).namn,
    regionHref: regionForIsland(island.regionLabel).href,
+   oarHref: `/oar#region-${gruppFor(island, OAR_GRUPPER)}`,
    ingress: island.description?.[0] ?? island.tagline,
    foto: OBILDER[island.slug] ? { url: commonsTumme(OBILDER[island.slug]!.url, 1280), fotograf: OBILDER[island.slug]!.fotograf, licens: OBILDER[island.slug]!.licens } : null,
    restid: klockslagsregler(stryksKlockslag(slug, 'ösidan')).utanKlockslag(island.facts.travel_time ?? ''),
@@ -940,6 +946,8 @@ export default async function IslandPage({ params }: Props) {
  {island.getting_there.length > 0 && (
  <section data-vidareklick="resa" style={{ marginBottom: 52 }}>
  <SectionHeader icon="ship" title="Ta sig dit" />
+ {/* Beställningsrutan (Toms ja 2026-12-14), före färdsätten. */}
+ <BestallningsRuta slug={slug} niva={3} />
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  {/* Korten utan klockslag (tid och text), som på komma-dit; enligt Toms beslut 10 (src/lib/klockslagStrykning.ts;
      mallarnas runda 7, 2026-11-17). "från" bara när from är en ort (arOrt). */}

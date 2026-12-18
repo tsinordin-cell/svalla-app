@@ -1,17 +1,16 @@
 /**
- * seaPathfinder.ts — A*-baserad sjöleds-navigering med GARANTERAD land-avoidance
+ * seaPathfinder.ts — sjöleds-navigering med garanterad land-avoidance
  *
  * Hybrid-strategi:
- * 1. Använd pre-computed klassiska rutter för kända sträckor (snabbt)
- * 2. För nya sträckor: A*-sökning på dynamisk grid (vattennoder)
- * 3. GARANTERA: Ingen path returneras om det korsar land (error istället)
+ * 1. Pre-computed klassiska rutter för kända sträckor
+ * 2. A* på 50 m-rastret (findRasterPath) för nya sträckor inom täckning
+ * 3. Waypoint-graf som fallback, validerad mot landmasken
  *
- * Data-källa: ~500 slutna polygoner från OSM coastline (swedish-coastline.json)
- * Validering: Turf.js point-in-polygon och line-intersection
+ * Landkontroll: raster i landMask.ts. Ingen path returneras om den korsar land.
  */
 
-import { SEA_WAYPOINTS, SEA_EDGES, buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
-import { pointOnLand, segmentCrossesLand, validatePathLand, inMaskCoverage, findRasterPath } from './landMask'
+import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
+import { pointOnLand, validatePathLand, findRasterPath, vidAvskiltVatten } from './landMask'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
@@ -73,19 +72,6 @@ export type ValidatedSeaPath = {
   validatedAt: string
 }
 
-type GridNode = {
-  id: string
-  lat: number
-  lng: number
-  onLand: boolean
-}
-
-type GridEdge = {
-  from: string
-  to: string
-  distKm: number
-}
-
 /**
  * Haversine-distans mellan två lat/lng, i km
  */
@@ -100,205 +86,8 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 
 /**
- * Snapp en punkt till närmaste vatten-punkt i en lista
- * Använd för att starta search från säker plats
- */
-function snapToWater(lat: number, lng: number, candidates: [number, number][]): [number, number] {
-  let nearest = candidates[0]!
-  let minDist = haversineKm(lat, lng, candidates[0]![0], candidates[0]![1])
-
-  for (const [cLat, cLng] of candidates) {
-    const dist = haversineKm(lat, lng, cLat, cLng)
-    if (dist < minDist) {
-      minDist = dist
-      nearest = [cLat, cLng]
-    }
-  }
-
-  return nearest
-}
-
-/**
- * Generera ett dynamisk grid av vattennoder runt start/end
- * Filtrerar bort noder på land
- */
-function generateWaterGrid(
-  startLat: number,
-  startLng: number,
-  endLat: number,
-  endLng: number,
-  cellSize: number = 0.005, // ~500m på svenska breddgrader
-): GridNode[] {
-  // Expand bbox med padding
-  const padding = 0.01
-  const minLat = Math.min(startLat, endLat) - padding
-  const maxLat = Math.max(startLat, endLat) + padding
-  const minLng = Math.min(startLng, endLng) - padding
-  const maxLng = Math.max(startLng, endLng) + padding
-
-  // 2026-08-04: utanför rastrets täckning ser pointOnLand ALLT som vatten.
-  // Ett grid där skulle bli en rak linje över land med kvalitetsstämpel.
-  // Utan täckning: inget grid — flödet faller vidare till waypoint-fallback
-  // som är ärligt märkt som approximation.
-  if (!inMaskCoverage(minLat, minLng) || !inMaskCoverage(maxLat, maxLng) ||
-      !inMaskCoverage(minLat, maxLng) || !inMaskCoverage(maxLat, minLng)) {
-    return []
-  }
-
-  const nodes: GridNode[] = []
-  let id = 0
-
-  for (let lat = minLat; lat <= maxLat; lat += cellSize) {
-    for (let lng = minLng; lng <= maxLng; lng += cellSize) {
-      const isLand = pointOnLand(lat, lng)
-      nodes.push({
-        id: `grid_${id++}`,
-        lat,
-        lng,
-        onLand: isLand,
-      })
-    }
-  }
-
-  return nodes.filter(n => !n.onLand)
-}
-
-/**
- * Bygga 8-connected edges mellan grid-noder
- * Endast om edge inte korsar land
- */
-function buildGridEdges(nodes: GridNode[]): GridEdge[] {
-  const nodeMap = new Map<string, GridNode>()
-  for (const node of nodes) {
-    nodeMap.set(`${node.lat.toFixed(5)},${node.lng.toFixed(5)}`, node)
-  }
-
-  const edges: GridEdge[] = []
-  const dirs = [
-    [-1, -1], [-1, 0], [-1, 1],
-    [0, -1],           [0, 1],
-    [1, -1],  [1, 0],  [1, 1],
-  ]
-
-  for (const node of nodes) {
-    for (const dir of dirs) {
-      const dlat = dir[0]!
-      const dlng = dir[1]!
-      const nLat = parseFloat((node.lat + dlat * 0.005).toFixed(5))
-      const nLng = parseFloat((node.lng + dlng * 0.005).toFixed(5))
-      const key = `${nLat},${nLng}`
-
-      if (nodeMap.has(key)) {
-        const neighbor = nodeMap.get(key)!
-        // Validera att edge inte korsar land
-        if (!segmentCrossesLand(node.lat, node.lng, neighbor.lat, neighbor.lng)) {
-          edges.push({
-            from: node.id,
-            to: neighbor.id,
-            distKm: haversineKm(node.lat, node.lng, neighbor.lat, neighbor.lng),
-          })
-        }
-      }
-    }
-  }
-
-  return edges
-}
-
-/**
- * A*-algoritm för pathfinding på grid
- * Returnerar lista av node-IDs från start till end, eller tom array om ingen väg
- */
-function aStar(
-  startId: string,
-  endId: string,
-  nodes: GridNode[],
-  edges: GridEdge[],
-  endLat: number,
-  endLng: number,
-): string[] {
-  const nodeMap = new Map<string, GridNode>()
-  for (const node of nodes) {
-    nodeMap.set(node.id, node)
-  }
-
-  const edgeMap = new Map<string, GridEdge[]>()
-  for (const edge of edges) {
-    if (!edgeMap.has(edge.from)) {
-      edgeMap.set(edge.from, [])
-    }
-    edgeMap.get(edge.from)!.push(edge)
-  }
-
-  // gScore: cost från start till nod
-  // fScore: gScore + heuristic (euclidean till end)
-  const gScore = new Map<string, number>()
-  const fScore = new Map<string, number>()
-  const previous = new Map<string, string | null>()
-  const openSet = new Set<string>()
-
-  const heuristic = (nid: string): number => {
-    const n = nodeMap.get(nid)
-    if (!n) return Infinity
-    return haversineKm(n.lat, n.lng, endLat, endLng)
-  }
-
-  gScore.set(startId, 0)
-  fScore.set(startId, heuristic(startId))
-  openSet.add(startId)
-
-  while (openSet.size > 0) {
-    // Hitta nod med minsta fScore i openSet
-    let current: string | null = null
-    let minF = Infinity
-
-    for (const id of openSet) {
-      const f = fScore.get(id) || Infinity
-      if (f < minF) {
-        minF = f
-        current = id
-      }
-    }
-
-    if (current === null) break
-    if (current === endId) {
-      // Rekonstruera vägen
-      const path: string[] = []
-      let node: string | null = endId
-      while (node !== null) {
-        path.unshift(node)
-        node = previous.get(node) || null
-      }
-      return path
-    }
-
-    openSet.delete(current)
-
-    const neighbors = edgeMap.get(current) || []
-    const currentG = gScore.get(current) || Infinity
-
-    for (const edge of neighbors) {
-      const tentativeG = currentG + edge.distKm
-      const neighborG = gScore.get(edge.to) || Infinity
-
-      if (tentativeG < neighborG) {
-        previous.set(edge.to, current)
-        gScore.set(edge.to, tentativeG)
-        fScore.set(edge.to, tentativeG + heuristic(edge.to))
-
-        if (!openSet.has(edge.to)) {
-          openSet.add(edge.to)
-        }
-      }
-    }
-  }
-
-  return [] // Ingen väg hittad
-}
-
-/**
- * Försöksgenerera väg med A*-algoritm på dynamisk grid
- * Returnerar path eller null om ingen väg hittas
+ * Försök generera väg med A* på 50 m-rastret.
+ * Returnerar path eller null om ingen väg hittas.
  */
 function findPathViaGrid(
   startLat: number,
@@ -306,12 +95,10 @@ function findPathViaGrid(
   endLat: number,
   endLng: number,
 ): Array<[number, number]> | null {
-  // 2026-08-04 (kväll): det gamla 550 m-gridet ersatt av A* direkt på
-  // 50 m-rastret (findRasterPath i landMask.ts). Gamla gridet byggde dels
-  // aldrig en enda kant (parseFloat-nycklar matchade aldrig toFixed-nycklar),
-  // dels var 550 m för grovt för skärgårdens sund (~300 m). Hjälparna
-  // generateWaterGrid/buildGridEdges/aStar nedan är därmed döda — tas bort
-  // i städuppgiften för seaWaypoints-grafen.
+  // 2026-08-04: det gamla 550 m-gridet (generateWaterGrid/buildGridEdges/aStar)
+  // ersattes av A* direkt på 50 m-rastret. Gridet byggde aldrig en enda kant
+  // (parseFloat-nycklar matchade aldrig toFixed-nycklar) och var för grovt
+  // för skärgårdens sund (~300 m).
   const raster = findRasterPath(startLat, startLng, endLat, endLng)
   if (!raster || raster.length < 2) return null
 
@@ -757,6 +544,14 @@ export function findSeaPathWithQuality(
   //    inte undantagna: spärren är skriven för dem.
   const precompFirst = lookupPrecomputed(startLat, startLng, endLat, endLng)
   if (precompFirst) return { path: precompFirst, quality: 'precomputed' }
+
+  // 0b. Hamn vid vatten som masken inte förbinder med havet (2026-12-16,
+  //     Nacka Strand → Hammarby Sjöstad slutade i Svindersviken, 1,0 km från
+  //     målet). Varje steg nedan snappar då till vatten i en annan vik och
+  //     ritar en linje som slutar på fel ställe. Se vidAvskiltVatten.
+  if (vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)) {
+    return { path: null, quality: 'unavailable' }
+  }
 
   if (
     (!isNearShore(startLat, startLng) && !isKnownSeaHarbour(startLat, startLng)) ||

@@ -16,6 +16,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { bearerArHemlighet } from '@/lib/cronAuth'
 
 // Vercel Hobby: 10s default. Vi ber om 60s så vi har spelrum för långsamma OSM-svar.
 export const maxDuration = 60
@@ -93,7 +94,7 @@ export async function POST(req: NextRequest) {
   // Auth
   const auth = req.headers.get('authorization') ?? ''
   const expected = process.env.CRON_SECRET
-  if (!expected || auth !== `Bearer ${expected}`) {
+  if (!expected || !bearerArHemlighet(auth, expected)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

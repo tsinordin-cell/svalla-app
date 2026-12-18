@@ -18,12 +18,15 @@
  * När svaret kommer ritas sjöleden och tiderna räknas om.
  */
 
-import { useState, useEffect, type CSSProperties, type ReactNode } from 'react'
+import { useState, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import Link from 'next/link'
 import PlaneraMap from './PlaneraMapDynamic'
+import LangsVagen, { type LangsPost } from './LangsVagen'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
+import { ViaKontext, viaSok } from './viaKontext'
+import { glomRutten, tasSkrollForRutt } from '@/lib/franRutt'
 
 // ── Inline haversine ────────────────────────────────────────────────────────
 // Importera ALDRIG calculatePathDistanceKm från seaPathfinder här —
@@ -49,6 +52,7 @@ function pathKm(path: [number, number][]): number {
 // ── Types ───────────────────────────────────────────────────────────────────
 
 type Stop = {
+  key?: string
   lat: number
   lng: number
   name: string
@@ -73,8 +77,9 @@ type Props = {
   vind?: ReactNode
   /** Starta turen och de fyra rutorna (RuttHandlingar). */
   handlingar: ReactNode
-  /** Längs vägen (LangsVagen). */
-  langs: ReactNode
+  /** Öarna och stoppen längs vägen, i ruttordning (listan under kartan). */
+  poster: LangsPost[]
+  intressen: string[]
   /** Ansvarsraden och sidfoten. */
   fot: ReactNode
 }
@@ -92,7 +97,7 @@ type RouteQuality = 'precomputed' | 'grid' | 'waypoint' | 'unavailable'
  */
 type UnavailableReason =
   | 'outside_coverage' | 'harbour_not_in_water' | 'lock_required' | 'no_sea_route'
-  | 'landlocked' | 'same_harbour'
+  | 'landlocked' | 'same_harbour' | 'disconnected_water'
 
 export default function PlaneraRouteSection({
   startLat, startLng, startName,
@@ -102,7 +107,8 @@ export default function PlaneraRouteSection({
   routeId,
   vind,
   handlingar,
-  langs,
+  poster,
+  intressen,
   fot,
 }: Props) {
   const [seaPath, setSeaPath] = useState<[number, number][] | null>(null)
@@ -121,6 +127,123 @@ export default function PlaneraRouteSection({
   const [visaKvalitetText, setVisaKvalitetText] = useState(false)
   const [visaPassager, setVisaPassager] = useState(false)
   const [batt, setBatt] = useState<BoatProfile>('segel')
+
+  // ── Stopp i rutten (2026-12-12, Max punkt 3, Tom: "Direkt, lägg till med
+  // plus") ──────────────────────────────────────────────────────────────────
+  // Rutten börjar direkt från start till mål (ovan). Plus på ett stopp i
+  // listan lägger till det, minus tar bort det, och sjöleden räknas om via de
+  // valda stoppen i ruttordning (/api/route/via). Valet sparas bara i adressen
+  // (?via=), inte i databasen.
+  type ViaRutt = { path: [number, number][]; quality: RouteQuality; passager: typeof passager }
+  const [valda, setValda] = useState<string[]>([])
+  const [via, setVia] = useState<ViaRutt | null>(null)
+  const [laddar, setLaddar] = useState<string | null>(null)
+  const [fel, setFel] = useState<{ key: string; text: string } | null>(null)
+  const anrop = useRef(0)
+
+  const skrivAdress = (keys: string[]) => {
+    try {
+      const url = new URL(window.location.href)
+      const via = new URLSearchParams(viaSok(keys)).get('via')
+      if (via) url.searchParams.set('via', via)
+      else url.searchParams.delete('via')
+      window.history.replaceState(window.history.state, '', url)
+    } catch { /* adressen är bara en bekvämlighet */ }
+  }
+
+  async function raknaVia(nyaKeys: string[], key: string) {
+    // Alltid i ruttordning: listan är sorterad från start till mål.
+    const ordnade = poster.filter(p => p.stopp && nyaKeys.includes(p.key))
+    if (ordnade.length === 0) {
+      anrop.current++
+      setValda([]); setVia(null); setLaddar(null); skrivAdress([])
+      return
+    }
+    const id = ++anrop.current
+    setLaddar(key)
+    setFel(null)
+    try {
+      const r = await fetch('/api/route/via', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          startLat, startLng, endLat, endLng,
+          via: ordnade.map(p => ({ lat: p.stopp!.lat, lng: p.stopp!.lng })),
+        }),
+      })
+      const data = await r.json().catch(() => null) as
+        | { ok: true; path: [number, number][]; quality: RouteQuality; passager?: ViaRutt['passager'] }
+        | { ok: false; ejNaddStopp: number }
+        | null
+      if (id !== anrop.current) return
+      if (r.ok && data && data.ok && Array.isArray(data.path) && data.path.length > 1) {
+        const keys = ordnade.map(p => p.key)
+        setValda(keys)
+        setVia({ path: data.path, quality: data.quality, passager: Array.isArray(data.passager) ? data.passager : [] })
+        skrivAdress(keys)
+      } else {
+        // Rutten står kvar som den var före trycket.
+        setFel({
+          key,
+          text: r.status === 429
+            ? 'För många försök just nu. Vänta en minut och försök igen.'
+            : data && data.ok === false
+              ? 'Vi hittar ingen sjöväg via det här stoppet.'
+              : 'Det gick inte att räkna om rutten. Försök igen.',
+        })
+      }
+    } catch {
+      if (id === anrop.current) setFel({ key, text: 'Det gick inte att räkna om rutten. Försök igen.' })
+    } finally {
+      if (id === anrop.current) setLaddar(null)
+    }
+  }
+
+  const vaxla = (key: string) => {
+    const nya = valda.includes(key) ? valda.filter(k => k !== key) : [...valda, key]
+    raknaVia(nya, key)
+  }
+
+  // Tillbaka från en ö- eller platssida (Tom 2026-12-13): hamna på samma
+  // ställe i listan som när man lämnade rutten. Två bildrutor väntar in
+  // listan och kartan innan sidan skrollas.
+  useEffect(() => {
+    glomRutten()
+    const lage = tasSkrollForRutt(window.location.pathname)
+    if (lage === null) return
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (lage.y) window.scrollTo({ top: lage.y, behavior: 'instant' as ScrollBehavior })
+      // På dator skrollar panelen till höger, inte sidan.
+      const ark = document.querySelector('.rv-ark')
+      if (lage.ark && ark) ark.scrollTop = lage.ark
+    }))
+  }, [])
+
+  // Stopp i adressen (?via=id,id) läggs till när sidan öppnas.
+  useEffect(() => {
+    const ids = new URLSearchParams(window.location.search).get('via')
+    if (!ids) return
+    const keys = ids.split(',').map(i => `s-${i.trim()}`).filter(k => poster.some(p => p.key === k && p.stopp))
+    if (keys.length > 0) raknaVia(keys, '__adress')
+  // Läses en gång när sidan öppnas.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const viaAktiv = valda.length > 0 && via !== null
+  const visadPath = viaAktiv ? via.path : seaPath
+  const visadQuality = viaAktiv ? via.quality : quality
+  const visadPassager = viaAktiv ? via.passager : passager
+  const visadKm = viaAktiv ? Math.max(1, Math.round(pathKm(via.path))) : routeKm
+  // Fågelvägen via de valda stoppen, för omvägskvoten nedan.
+  const fagelKm = viaAktiv
+    ? pathKm([
+        [startLat, startLng],
+        ...poster.filter(p => p.stopp && valda.includes(p.key)).map(p => [p.stopp!.lat, p.stopp!.lng] as [number, number]),
+        [endLat, endLng],
+      ])
+    : haversineDistKm
+  // Plus visas inte när det inte finns någon sjöväg att lägga stopp på.
+  const kanLaggaTill = !(status === 'error' || (status === 'ready' && (quality === 'unavailable' || !seaPath || seaPath.length < 2)))
 
   // ── Fetch route ─────────────────────────────────────────────────────────
   useEffect(() => {
@@ -186,13 +309,13 @@ export default function PlaneraRouteSection({
   // öppnats.
   const OMVAG_TROSKEL = 2.5
   const omvagsKvot =
-    status === 'ready' && haversineDistKm > 0.5 && routeKm > 0
-      ? routeKm / haversineDistKm
+    status === 'ready' && fagelKm > 0.5 && visadKm > 0
+      ? visadKm / fagelKm
       : null
   const orimligOmvag = omvagsKvot !== null && omvagsKvot > OMVAG_TROSKEL
 
   const qualityBanner = ((): { tone: 'success' | 'warning' | 'danger' | 'info'; label: string; desc: string } | null => {
-    if (status !== 'ready' || !quality) return null
+    if (status !== 'ready' || !visadQuality) return null
     // 2026-08-03 (em): precomputed ÅTERSTÄLLD till success. Alla 609 rutter
     // är omgenererade mot riktig kustlinje (939 563 OSM-segment, 8/8 hand-
     // kontrollerade sanity-punkter) och verifierade mot produktionens
@@ -204,25 +327,25 @@ export default function PlaneraRouteSection({
     // inte den en båt faktiskt tar. Att då skriva "Verifierad sjöled" är
     // formellt sant och ändå vilseledande: användaren läser det som "det här
     // är vägen", inte "det här är en väg som inte går i land".
-    if (orimligOmvag && (quality === 'precomputed' || quality === 'grid')) {
+    if (orimligOmvag && (visadQuality === 'precomputed' || visadQuality === 'grid')) {
       const kvot = omvagsKvot!.toFixed(1).replace('.', ',')
       return {
         tone: 'warning' as const,
         label: 'Ovanligt lång omväg: stäm av mot sjökort',
-        desc: `Sjövägen vi hittat är ${kvot} gånger längre än fågelvägen (${Math.round(routeKm)} km mot ${Math.round(haversineDistKm)} km). Rutten håller sig i vatten hela vägen, men en så stor omväg beror oftast på att vår kustlinjedata stängt en passage som i verkligheten är farbar. Använd den inte som planeringsunderlag utan att stämma av mot sjökort.`,
+        desc: `Sjövägen vi hittat är ${kvot} gånger längre än fågelvägen${viaAktiv ? ' via stoppen' : ''} (${Math.round(visadKm)} km mot ${Math.round(fagelKm)} km). Rutten håller sig i vatten hela vägen, men en så stor omväg beror oftast på att vår kustlinjedata stängt en passage som i verkligheten är farbar. Använd den inte som planeringsunderlag utan att stämma av mot sjökort.`,
       }
     }
-    if (quality === 'precomputed') {
+    if (visadQuality === 'precomputed') {
       return { tone: 'success' as const, label: 'Verifierad sjöled', desc: 'Rutten är verifierad mot OSM:s kustlinje och korsar inte land. Följ sjökort för djup och farled.' }
     }
     // 2026-08-04: grid uppgraderad till success — runtime-masken utbytt mot
     // 50 m-rastret från riktiga kustlinjen (villkoret i kommentaren ovan är
     // uppfyllt). Grid-sökningen går i verifierat vatten och vägrar helt
     // utanför maskens täckning.
-    if (quality === 'grid') {
+    if (visadQuality === 'grid') {
       return { tone: 'success' as const, label: 'Beräknad sjöled', desc: 'Beräknad i verifierat vatten (50 m-upplösning) och kontrollerad mot kustlinjen. Följ sjökort för djup och farled.' }
     }
-    if (quality === 'waypoint') {
+    if (visadQuality === 'waypoint') {
       return { tone: 'warning' as const, label: 'Approximerad rutt (streckad linje)', desc: 'Grov sjöled via huvudleder. Streckad linje signalerar att rutten är preliminär, verifiera mot sjökort innan avgång.' }
     }
     // 2026-08-05: kommentaren här sa tidigare att 'unavailable' aldrig
@@ -230,7 +353,7 @@ export default function PlaneraRouteSection({
     // unavailable, mätt i produktion. Följden var att en rutt UTAN linje på
     // kartan fick etiketten "Approximerad rutt", alltså ett påstående om att
     // en ungefärlig sjöled fanns. Det är sämre än tystnad.
-    if (quality === 'unavailable') {
+    if (visadQuality === 'unavailable') {
       const texter: Record<UnavailableReason, { label: string; desc: string }> = {
         lock_required: {
           label: 'Mellan hamnarna ligger en sluss',
@@ -252,6 +375,12 @@ export default function PlaneraRouteSection({
           label: 'Insjöhamn utan förbindelse med havet',
           desc: 'Någon av hamnarna ligger i en insjö som saknar farbar förbindelse med skärgården. Det är inget fel. Det finns helt enkelt ingen sjöväg att rita. Båten behöver trailas mellan vattnen.',
         },
+        // 2026-12-16: Nacka Strand → Hammarby Sjöstad ritades in i fel vik.
+        // Se vidAvskiltVatten i lib/landMask.ts.
+        disconnected_water: {
+          label: 'Vi kan inte rita vägen ända fram till hamnen',
+          desc: 'Hamnen ligger vid ett vatten som inte hänger ihop med resten av skärgården i vår kustlinjedata, troligen för att en smal kanal eller ett sund saknas där. En beräknad linje hade slutat i fel vik, så vi ritar ingen. Följ sjökort hela vägen fram.',
+        },
         same_harbour: {
           label: 'Start och mål är samma hamn',
           desc: 'Välj två olika hamnar för att få en rutt. Vill du planera en rundtur, lägg till ett delmål.',
@@ -262,8 +391,11 @@ export default function PlaneraRouteSection({
       // inte slussningar. En röd varningsruta hade sagt något osant om läget.
       // Insjöfallet är, precis som slussfallet, inte ett fel — rutten är
       // omöjlig av geografi, inte av databrist. Ingen röd ruta för det.
-      const tone: 'info' | 'danger' =
-        reason === 'lock_required' || reason === 'landlocked' || reason === 'same_harbour' ? 'info' : 'danger'
+      // Avskilt vatten är en lucka i vår data, inte ett besked om att
+      // sträckan saknar sjöväg. Därför orange, inte röd.
+      const tone: 'info' | 'warning' | 'danger' =
+        reason === 'lock_required' || reason === 'landlocked' || reason === 'same_harbour' ? 'info'
+          : reason === 'disconnected_water' ? 'warning' : 'danger'
       return { tone, label: t.label, desc: t.desc }
     }
 
@@ -275,9 +407,9 @@ export default function PlaneraRouteSection({
     }
   })()
 
-  const dagsljus = useDagsljus(status === 'ready' ? routeKm : 0, endLat, endLng)
-  const visaTider = (status === 'ready' && quality !== 'unavailable') || status === 'loading'
-  const harSjovag = status === 'ready' && quality !== 'unavailable' && !!seaPath && seaPath.length > 1
+  const dagsljus = useDagsljus(status === 'ready' ? visadKm : 0, endLat, endLng)
+  const visaTider = (status === 'ready' && visadQuality !== 'unavailable') || status === 'loading'
+  const harSjovag = status === 'ready' && visadQuality !== 'unavailable' && !!visadPath && visadPath.length > 1
   const godkand = qualityBanner?.tone === 'success'
 
   const toneFarg = (tone: 'success' | 'warning' | 'danger' | 'info') =>
@@ -309,31 +441,32 @@ export default function PlaneraRouteSection({
   // Passagerna på en rad: antal och de snävaste gränserna. Hela listan, med
   // samma ord som förut ("skyltat", "vid stängd bro", brons öppettider),
   // bakom ett tryck.
-  const minDjup = passager.map(p => p.maxDjupM).filter((x): x is number => x != null)
-  const minHojd = passager.map(p => p.segelfriHojdM).filter((x): x is number => x != null)
+  const minDjup = visadPassager.map(p => p.maxDjupM).filter((x): x is number => x != null)
+  const minHojd = visadPassager.map(p => p.segelfriHojdM).filter((x): x is number => x != null)
   const passageSammanfattning = [
     minDjup.length ? `max ${komma(Math.min(...minDjup))} m djupgående` : null,
     minHojd.length ? `${komma(Math.min(...minHojd))} m segelfri höjd` : null,
   ].filter(Boolean).join(' · ')
 
   const senast = status === 'ready' ? dagsljus?.senast[batt] : undefined
-  const tidStil: CSSProperties = { opacity: status === 'loading' ? 0.45 : 1, transition: 'opacity .2s' }
+  const raknar = status === 'loading' || laddar !== null
+  const tidStil: CSSProperties = { opacity: raknar ? 0.45 : 1, transition: 'opacity .2s' }
 
   return (
     <div className="rv">
       <style>{RV_CSS}</style>
-      <div className="rv-grid">
+      <div className="rv-grid under-klockan">
         <div className="rv-karta">
           <div className="rv-kartyta">
             <PlaneraMap
               startLat={startLat} startLng={startLng} startName={startName}
               endLat={endLat} endLng={endLng} endName={endName}
               stops={stops}
-              seaPath={seaPath}
-              quality={quality}
+              seaPath={visadPath}
+              quality={visadQuality}
+              valda={viaAktiv ? valda : []}
               luftTopp={44}
               luftBotten={28}
-              ettFingerBladdrar
             />
           </div>
           {/* Tillbaka-knappen ligger som en glasknapp ovanpå kartan. */}
@@ -361,8 +494,8 @@ export default function PlaneraRouteSection({
 
           {/* Sträcka och ruttens kvalitet på en rad. */}
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 8px', marginTop: 8, fontSize: 13.5, color: 'var(--txt3)' }}>
-            <span>{harSjovag ? `${routeKm} km sjöväg` : `~${haversineDistKm} km fågelväg`}</span>
-            {status === 'loading' && (
+            <span>{harSjovag ? `${visadKm} km sjöväg` : `~${haversineDistKm} km fågelväg`}{viaAktiv ? ` · ${valda.length} stopp` : ''}</span>
+            {raknar && (
               <>
                 <span aria-hidden>·</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--sea)' }}>
@@ -373,7 +506,7 @@ export default function PlaneraRouteSection({
                 </span>
               </>
             )}
-            {godkand && qualityBanner && (
+            {godkand && qualityBanner && !raknar && (
               <>
                 <span aria-hidden>·</span>
                 <button
@@ -435,7 +568,7 @@ export default function PlaneraRouteSection({
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', marginTop: 18, color: 'var(--txt)' }}>
                 <div style={tidStil}>
-                  <Tid p={batt} km={routeKm} />
+                  <Tid p={batt} km={visadKm} />
                   <div style={ETIKETT}>Restid · ~{KNOP[batt]} kn</div>
                 </div>
                 <div style={{ paddingLeft: 14, borderLeft: '1px solid rgba(0,30,50,0.08)' }}>
@@ -459,7 +592,7 @@ export default function PlaneraRouteSection({
           {/* Passager. Rasteriseringen kan bara säga vatten eller land, aldrig
               "farbar men bara till 2 meters djupgående". Den här raden säger
               det rakt ut, med de snävaste gränserna synliga direkt. */}
-          {status === 'ready' && passager.length > 0 && (
+          {status === 'ready' && visadPassager.length > 0 && (
             <div style={{
               marginTop: 14, borderRadius: 16,
               background: 'rgba(232,146,74,0.10)', border: '1px solid rgba(232,146,74,0.28)',
@@ -476,7 +609,7 @@ export default function PlaneraRouteSection({
                 <span style={{ color: '#a4561e', display: 'inline-flex' }}><Icon name="warning" size={18} stroke={2.2} /></span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: 'var(--txt)' }}>
-                    {passager.length === 1 ? '1 trång passage' : `${passager.length} trånga passager`}
+                    {visadPassager.length === 1 ? '1 trång passage' : `${visadPassager.length} trånga passager`}
                   </span>
                   {passageSammanfattning && (
                     <span style={{ display: 'block', fontSize: 12.5, color: 'var(--txt2)' }}>{passageSammanfattning}</span>
@@ -488,7 +621,7 @@ export default function PlaneraRouteSection({
               </button>
               {visaPassager && (
                 <div style={{ padding: '0 14px 12px 44px', fontSize: 13, lineHeight: 1.5, color: 'var(--txt2)' }}>
-                  {passager.map(p => {
+                  {visadPassager.map(p => {
                     const bitar: string[] = []
                     // "skyltat" när siffran är den anslagna gränsen på plats.
                     // Utan ordet läser man den som ett lodat djup.
@@ -518,8 +651,20 @@ export default function PlaneraRouteSection({
             </div>
           )}
 
-          <div style={{ marginTop: 20 }}>{handlingar}</div>
-          <div style={{ marginTop: 30 }}>{langs}</div>
+          <div style={{ marginTop: 20 }}>
+            <ViaKontext.Provider value={viaAktiv ? viaSok(valda) : ''}>{handlingar}</ViaKontext.Provider>
+          </div>
+          <div style={{ marginTop: 30 }}>
+            <LangsVagen
+              poster={poster}
+              intressen={intressen}
+              valda={valda}
+              onVaxla={vaxla}
+              laddar={laddar}
+              fel={fel}
+              kanLaggaTill={kanLaggaTill}
+            />
+          </div>
           <div style={{ marginTop: 32 }}>{fot}</div>
         </div>
       </div>
@@ -588,9 +733,18 @@ const RV_CSS = `
 .rv-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 40px;background:linear-gradient(180deg,rgba(10,30,45,0.30),transparent)}
 .rv-ark{position:relative;z-index:2;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--white);padding:10px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,0.08)}
 .rv-handtag{width:38px;height:5px;border-radius:3px;background:rgba(0,30,50,0.15);margin:0 auto 18px}
-.rv-langs{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
-.rv-langs::-webkit-scrollbar{display:none}
-.rv-kort{flex:0 0 150px;scroll-snap-align:start}
+.rv-lista{list-style:none;margin:10px 0 0;padding:0}
+.rv-rad{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(0,30,50,0.07)}
+.rv-rad:first-child{border-top:none}
+.rv-rad-lank{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.rv-tumme{position:relative;flex:0 0 56px;width:56px;height:56px;border-radius:14px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:rgba(30,92,130,0.06);transition:box-shadow .15s}
+.rv-rad-vald .rv-tumme{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--sea)}
+.rv-rad-knapp{flex:0 0 auto;display:inline-flex}
+.rv-plus{all:unset;box-sizing:border-box;cursor:pointer;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(30,92,130,0.35);color:var(--sea);background:var(--white);transition:background .15s,color .15s,border-color .15s,transform .12s}
+.rv-plus:active{transform:scale(.92)}
+.rv-plus-vald{background:var(--sea);border-color:var(--sea);color:#fff}
+.rv-plus:disabled{cursor:default}
+.rv-plus:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
 .rv-tryck{transition:transform .12s ease}
 .rv-tryck:active{transform:scale(.97)}
 @media (min-width:900px){
@@ -599,7 +753,5 @@ const RV_CSS = `
   .rv-karta .leaflet-control-zoom{display:block}
   .rv-ark{margin-top:0;border-radius:0;box-shadow:-12px 0 40px rgba(0,30,50,0.08);max-height:100vh;overflow-y:auto;padding:32px 28px 40px}
   .rv-handtag{display:none}
-  .rv-langs{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}
-  .rv-kort{flex:none}
 }
 `

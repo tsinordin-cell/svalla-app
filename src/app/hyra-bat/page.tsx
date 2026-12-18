@@ -83,7 +83,7 @@ export default function HyraBatPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(breadcrumb) }} />
 
       {/* Header */}
-      <div style={{ background: 'var(--grad-sea-hero)', padding: '0 20px 48px', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)' }}>
+      <div style={{ background: 'var(--grad-sea-hero)', padding: '0 20px 48px', paddingTop: 16 }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div style={{ marginBottom: 12, color: 'var(--white)', display: 'flex', justifyContent: 'center' }}><Icon name="sailboat" size={40} stroke={1.5} /></div>
           <h1 style={{ fontSize: 'clamp(26px, 5vw, 40px)', fontWeight: 800, color: 'var(--white)', margin: '0 0 12px' }}>

@@ -59,6 +59,18 @@ export type Passage = {
   segelfriHojdM: number | null
   /** Finns bron? Då gäller segelfriHojdM bara vid stängd bro. */
   oppningsbarBro?: OppningsbarBro | null
+  /**
+   * Punkter INNE i passagen som avgör om rutten går igenom den. Saknas fältet
+   * används mittlinjens punkter, som förut.
+   *
+   * VARFÖR (2026-12-16, Danvikskanalen): mittlinjen måste sticka ut i öppet
+   * vatten för att kanalen ska kopplas ihop med havet i rastret. Med 250 m
+   * tröskel mot mittlinjens ändpunkt fick då rutten Strömkajen → Saltsjöqvarn,
+   * som slutar vid kanalmynningen men aldrig går in, en varning om Danviksbron.
+   * Avståndet mäts här mot ruttens SEGMENT, inte bara dess punkter, eftersom
+   * en förenklad rutt kan gå rakt igenom kanalen utan en enda punkt i den.
+   */
+  varningspunkter?: Array<[number, number]>
   mittlinje: Array<[number, number]>
 }
 
@@ -91,11 +103,35 @@ export function passagerLangsRutt(
   const traffar: Passage[] = []
   for (const p of PASSAGER) {
     if (p.maxDjupM == null && p.segelfriHojdM == null) continue
-    const nara = p.mittlinje.some(([mLat, mLng]) =>
-      path.some(([lat, lng]) => meter(lat, lng, mLat, mLng) < TROSKEL_M))
+    const nara = p.varningspunkter
+      ? p.varningspunkter.some(([mLat, mLng]) => meterTillVag(mLat, mLng, path) < VARNING_INNE_M)
+      : p.mittlinje.some(([mLat, mLng]) =>
+        path.some(([lat, lng]) => meter(lat, lng, mLat, mLng) < TROSKEL_M))
     if (nara) traffar.push(p)
   }
   return traffar
+}
+
+/**
+ * Tröskel för varningspunkter. De ligger mitt i passagen, så en rutt som går
+ * igenom passerar inom några tiotal meter. 100 m ger marginal för att rastret
+ * och färjeleden inte ligger exakt i kanalens mitt.
+ */
+const VARNING_INNE_M = 100
+
+/** Kortaste avstånd i meter från en punkt till någon av vägens sträckor. */
+function meterTillVag(lat: number, lng: number, path: Array<[number, number]>): number {
+  const kx = 111_320 * Math.cos(lat * Math.PI / 180), ky = 111_320
+  let bast = Infinity
+  for (let i = 0; i + 1 < path.length; i++) {
+    const ax = (path[i]![1] - lng) * kx, ay = (path[i]![0] - lat) * ky
+    const bx = (path[i + 1]![1] - lng) * kx, by = (path[i + 1]![0] - lat) * ky
+    const dx = bx - ax, dy = by - ay
+    const len2 = dx * dx + dy * dy
+    const t = len2 > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0
+    bast = Math.min(bast, Math.hypot(ax + t * dx, ay + t * dy))
+  }
+  return bast
 }
 
 /**

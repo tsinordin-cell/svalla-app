@@ -533,7 +533,7 @@ export default function OstlistanPage() {
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <div style={{
         background: 'linear-gradient(160deg, #0e3a5c 0%, #1a6b7a 100%)',
-        paddingTop: 'calc(env(safe-area-inset-top,0px) + 16px)',
+        paddingTop: 16,
         position: 'relative',
         overflow: 'hidden',
       }}>

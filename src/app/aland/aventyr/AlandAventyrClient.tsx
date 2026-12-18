@@ -140,7 +140,7 @@ export default function AlandAventyrClient() {
       <div style={{
         background: 'linear-gradient(160deg, #082014 0%, #1a5c3a 55%, #1e7a4d 100%)',
         padding: '0 24px',
-        paddingTop: 'calc(env(safe-area-inset-top, 0px))',
+        paddingTop: 0,
         position: 'relative',
         overflow: 'hidden',
       }}>

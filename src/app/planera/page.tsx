@@ -7,6 +7,8 @@ import WeatherPillServer from '@/components/WeatherPillServer'
 import { ogSida } from '@/lib/og-standard'
 import { ISLAND_COORDS } from '@/lib/islandCoords'
 import { getViewerId } from '@/lib/authClaims'
+import { hamtaFardigaTurer, type FardigTur } from './fardigaTurer'
+import { kollektivaMal } from '@/lib/kollektivaMal'
 
 export const metadata: Metadata = {
   title: 'Planera din skärgårdsrutt',
@@ -29,7 +31,8 @@ export const dynamic = 'force-dynamic'
  */
 const VADERORT = ISLAND_COORDS.find(o => o.slug === 'vaxholm') ?? { name: 'Vaxholm', lat: 59.4022, lng: 18.3520 }
 
-export default async function PlaneraPage() {
+export default async function PlaneraPage({ searchParams }: { searchParams: Promise<{ satt?: string }> }) {
+  const { satt } = await searchParams
   const supabase = await createClient()
   // getViewerId verifierar token (getClaims); session.user ur cookien är overifierad
   const viewerId = await getViewerId(supabase)
@@ -52,11 +55,17 @@ export default async function PlaneraPage() {
     batt = battFranProfil(profil?.vessel_type)
   }
 
+  // Färdiga turer visas bara när man inte har några egna rutter (förslag A, 2026-12-15).
+  const turer: FardigTur[] = myRoutes.length === 0 ? await hamtaFardigaTurer() : []
+
   return (
     <PlaneraVy
       inloggad={!!viewerId}
       myRoutes={myRoutes}
       batt={batt}
+      turer={turer}
+      kollektivaMal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn }))}
+      satt={satt === 'farja' ? 'farja' : 'bat'}
       vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
   )

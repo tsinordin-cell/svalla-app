@@ -6,7 +6,8 @@
  * Körs bara på servern: hela vägen stannar här, kortet får bara det som visas.
  */
 import { haversineKm, INTEREST_LABELS, type Interest, type ScoredStop } from '@/lib/planner'
-import { islandsAlongRoute } from '@/lib/islandsAlongRoute'
+import { naraLeden } from '@/lib/stoppNara'
+import { islandsAlongRoute, sjoledFor } from '@/lib/islandsAlongRoute'
 import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
 import type { BoatProfile } from '@/lib/routeTime'
 
@@ -85,8 +86,8 @@ const INTRESSE_FOR_SKAL = Object.fromEntries(
 ) as Record<string, Interest>
 
 function langsVagenFor(r: RuttRad): { langsVagen: number; hittat: Interest[] } {
-  const stopp = Array.isArray(r.suggested_stops) ? r.suggested_stops : []
-  const oar = islandsAlongRoute(r.start_lat, r.start_lng, r.end_lat, r.end_lng)
+  const stopp = Array.isArray(r.suggested_stops) ? naraLeden(r.suggested_stops) : []
+  const oar = islandsAlongRoute(r.start_lat, r.start_lng, r.end_lat, r.end_lng, { path: sjoledFor(r, { rakna: false }) })
   const funna = new Set<Interest>()
   for (const s of stopp) {
     const k = INTRESSE_FOR_SKAL[s.reason]

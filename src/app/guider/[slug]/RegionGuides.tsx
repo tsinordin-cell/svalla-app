@@ -114,7 +114,7 @@ export default function RegionGuides({ regionSlug }: { regionSlug: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(itemList) }} />
 
       {/* Header */}
-      <div style={{
+      <div className="under-klockan under-klockan--mork" style={{
         background: 'var(--grad-sea-hero)',
         padding: '0 20px 48px',
         paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)',

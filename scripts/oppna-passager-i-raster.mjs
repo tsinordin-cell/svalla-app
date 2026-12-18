@@ -154,6 +154,17 @@ const HAV = komponent(59.3238, 18.0776)   // Strömmen
 const [fr, fc] = rc(59.3265, 18.3680)
 if (!HAV || !HAV.has(fr * COLS + fc)) { console.error('FARSTAVIKEN ÄR INTE IHOP MED HAVET — skriver INGET'); process.exit(1) }
 console.log('  Farstaviken                 ihop med havet OK')
+// 2026-12-16: Hammarby sjö ska hänga ihop med havet genom Danvikskanalen,
+// men Mälaren får INTE göra det. Mellan Hammarby sjö och Mälaren ligger
+// Hammarbyslussen, och en slussning är ingen sjöled (se lock_required).
+{
+  const [hr, hc] = rc(59.3070, 18.1000)   // Hammarby sjö vid Henriksdal
+  if (!HAV.has(hr * COLS + hc)) { console.error('HAMMARBY SJÖ ÄR INTE IHOP MED HAVET — skriver INGET'); process.exit(1) }
+  console.log('  Hammarby sjö                ihop med havet OK')
+  const [mr, mc] = rc(59.3240, 18.0350)   // Riddarfjärden
+  if (HAV.has(mr * COLS + mc)) { console.error('MÄLAREN HAR KOPPLATS IHOP MED HAVET — skriver INGET'); process.exit(1) }
+  console.log('  Mälaren                     skild från havet OK')
+}
 let saknas = 0
 for (const [namn, la, ln] of KOPPLADE) {
   const [r, c] = rc(la, ln)

@@ -20,11 +20,19 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getIslandTransit, getIslandNoTransitReason } from '@/lib/transit-stops'
 import { fetchTripsResult } from '@/lib/trafiklab'
 import { parseTransitDate } from '@/lib/transitDate'
+import { checkRateLimit } from '@/lib/rateLimit'
+import { klientIp } from '@/lib/klientIp'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
+  // Ösidan pollar var 60:e sekund och utflykten hämtar tider per ö. 120/min
+  // och IP rymmer det, även flera flikar, men inte en skrapare mot Trafiklab.
+  if (!(await checkRateLimit(`transit-departures:${klientIp(req)}`, 120, 60_000))) {
+    return NextResponse.json({ error: 'För många förfrågningar' }, { status: 429 })
+  }
+
   const slug = req.nextUrl.searchParams.get('dest')?.trim().toLowerCase() ?? ''
   if (!slug) {
     return NextResponse.json({ error: 'missing_dest' }, { status: 400 })

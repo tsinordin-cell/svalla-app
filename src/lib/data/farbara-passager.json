@@ -63,6 +63,23 @@
         [59.32264, 18.3563], [59.32287, 18.3565], [59.32309, 18.3574],
         [59.32354, 18.3577], [59.32399, 18.3583], [59.32466, 18.3594]
       ]
+    },
+    {
+      "namn": "Danvikskanalen",
+      "kalla": "Farbarhet: Tom Nordin 2026-12-16 (\"Lägg in kanalen\"), efter att Nacka Strand → Hammarby Sjöstad ritats in i Svindersviken. MITTLINJEN ÄR OSM:s färjeleder way 839607462 och 839607465 (noder 10782633083, 4009662203, 4009662206, 4009662207, 4009662208, 1305968321, avlästa ur src/lib/data/osm-edges.json och osm-waypoints.json), alltså samma kartkälla som kustlinjen, inte sjökort. breddM är bredden vi öppnar i rastret, inte kanalens uppmätta bredd. Höjd och djupgående: Sjöfartsverket, Stockholms lotsområde, \"Lotspliktsgräns Max djg\" 2023-02-07: \"Seglingsfri höjd Danviksbron 11,8 m\" och \"Danvikskanalen/Hammarbykanal 5,3 m maximalt djupgående\" (justeras med vattenståndet). Broöppning: Ports of Stockholm, Pleasure boats opening hours (ändrad 6/6/2026, läst 2026-12-16). Avstängning: Sjöfartsverket, Hammarbyleden fritidsbåtar (uppdaterad 2026-10-20, läst 2026-12-16): 12 oktober 2026–9 mars 2027 delvis avlyst farled med 17 m bredd, bron öppnas inte (UfS 20333). TA BORT avstängningsmeningen i oppettider efter 9 mars 2027. Hammarbyslussen, mellan Hammarby sjö och Mälaren, öppnas INTE här. Ej kontrollerat mot sjökort.",
+      "breddM": 25,
+      "maxDjupM": 5.3,
+      "segelfriHojdM": 11.8,
+      "oppningsbarBro": {
+        "namn": "Danviksbron",
+        "oppettider": "27 april–27 september en gång i timmen 07.00–23.30, utom vardagar 06.30–09.15 och 15.30–18.30. Övrig tid bara på beställning. Bron öppnas inte 12 oktober 2026–9 mars 2027 på grund av renovering.",
+        "kontakt": "Hamn- och trafikkontrollen 08-670 28 10, beställ minst 5 timmar före"
+      },
+      "varningspunkter": [[59.3131, 18.1038]],
+      "mittlinje": [
+        [59.3091922, 18.1010882], [59.3096021, 18.1009601], [59.312226, 18.1024134],
+        [59.3140621, 18.1053017], [59.3154199, 18.1075576], [59.3164724, 18.1075694]
+      ]
     }
   ]
 }

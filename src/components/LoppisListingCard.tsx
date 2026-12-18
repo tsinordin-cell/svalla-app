@@ -261,7 +261,7 @@ export default function LoppisListingCard({
         <a
           href={listing.external_link}
           target="_blank"
-          rel="noopener nofollow ugc"
+          rel="noopener noreferrer nofollow ugc"
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             padding: '14px 18px',

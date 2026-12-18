@@ -2,7 +2,7 @@
  * Regler som flera sidmallar under /o/[slug] delar, så att ösidan och undersidorna säger samma sak
  * om samma data (faktagranskningen, omarbete 4, 2026-11-07).
  */
-import { harKlockslag } from './klockslag.mjs'
+import { harKlockslag, klockslagsSpann } from './klockslag.mjs'
 
 export { harKlockslag }
 
@@ -110,8 +110,20 @@ export function meningar(text: string): string[] {
  * meningarna delas inte vid förkortningar (mallarnas runda 6, 2026-11-16, ma5011).
  */
 export function utanKlockslagsmeningar(text: string): string {
-  const utanParentes = text.replace(/\s*\([^()]*\)/g, p => (harKlockslag(p) ? '' : p))
-  return meningar(utanParentes).filter(m => !harKlockslag(m)).join(' ').trim()
+  const utanParentes = text.replace(/\s*\([^()]*\)/g, p => (harKlockslag(p) && !baraBestallningsgranser(p) ? '' : p))
+  return meningar(utanParentes).filter(m => !harKlockslag(m) || baraBestallningsgranser(m)).join(' ').trim()
+}
+
+/**
+ * true när en mening handlar om beställning och alla dess klockslag är beställningsgränser ("dock senast kl. 17.00",
+ * "senast kl. 19.00 dag före resdag"). En sådan gräns är en regel, inte en avgångstid, och utan den kan den som läser
+ * resvägssidan åka utan att beställa och bli stående (faktagranskningen fas 3, P0 37, 2026-12-13: 8 öar tappade all
+ * beställningsinformation på komma-dit). Har meningen också en avgångstid stryks den som förut.
+ */
+export function baraBestallningsgranser(mening: string): boolean {
+  if (!/beställ/i.test(mening)) return false
+  const spann = klockslagsSpann(mening)
+  return spann.length > 0 && spann.every(k => /senast\s+(?:kl\.?\s*)?$/i.test(mening.slice(Math.max(0, k.start - 20), k.start)))
 }
 
 /**
