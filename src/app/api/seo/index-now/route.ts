@@ -13,11 +13,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { pingaIndexNow } from '@/lib/indexnow'
+import { checkRateLimit } from '@/lib/rateLimit'
 
 export async function POST(req: NextRequest) {
   const supabase = await createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Inte inloggad.' }, { status: 401 })
+
+  // Forumet pingar IndexNow direkt, inte via den här rutten. 30 per 10 min
+  // räcker för den som pingar enstaka nya adresser.
+  if (!(await checkRateLimit(`index-now:${user.id}`, 30, 10 * 60 * 1000))) {
+    return NextResponse.json({ error: 'För många förfrågningar' }, { status: 429 })
+  }
 
   let body: { url?: unknown }
   try { body = await req.json() } catch {
