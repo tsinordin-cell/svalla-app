@@ -36,9 +36,13 @@ describe('beställningsrutan', () => {
     }
     BESTALLNING['__test'] = [post]
     try {
-      expect(bestallningFor('__test', '2027-04-11')[0].lage).toBe('giltig')
-      expect(bestallningFor('__test', '2027-04-12')[0].lage).toBe('utgangen')
-      expect(bestallningFor('__test', '2026-12-12')[0].lage).toBe('utgangen')
+      const giltig = bestallningFor('__test', '2027-04-11')[0]
+      const efter = bestallningFor('__test', '2027-04-12')[0]
+      const fore = bestallningFor('__test', '2026-12-12')[0]
+      if (!giltig || !efter || !fore) throw new Error('saknar beställningspost')
+      expect(giltig.lage).toBe('giltig')
+      expect(efter.lage).toBe('utgangen')
+      expect(fore.lage).toBe('utgangen')
     } finally {
       delete BESTALLNING['__test']
     }

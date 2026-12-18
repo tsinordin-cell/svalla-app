@@ -30,7 +30,9 @@ describe('tidtabellsvakten', () => {
     ]
     const ut = utgaende(kallor, '2026-11-29')
     expect(ut.map((p: { url: string }) => p.url)).toEqual(['https://kund.printhuset-sthlm.se/wa/h11.pdf'])
-    expect(ut[0].nasta.url).toBe('https://kund.printhuset-sthlm.se/wa/w11.pdf')
+    const forsta = ut[0]
+    if (!forsta) throw new Error('saknar utgående tabell')
+    expect(forsta.nasta.url).toBe('https://kund.printhuset-sthlm.se/wa/w11.pdf')
     expect(utgaende(kallor, '2026-11-20')).toHaveLength(0)
   })
 
