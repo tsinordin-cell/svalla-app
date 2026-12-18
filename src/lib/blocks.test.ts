@@ -4,6 +4,12 @@ import { blockUser, unblockUser, isBlocked, arBlockerad, arRegelstopp } from './
 
 type Anrop = { metod: string; args: unknown[] }
 
+function anropVid(anrop: Anrop[], index: number): Anrop {
+  const rad = anrop[index]
+  if (!rad) throw new Error(`saknar anrop ${index}`)
+  return rad
+}
+
 /** Minimal falsk klient som loggar anropen och svarar med `svar`. */
 function klient(svar: { data?: unknown; error?: unknown } | 'kast') {
   const anrop: Anrop[] = []
@@ -31,7 +37,7 @@ describe('blockUser', () => {
     const { supabase, anrop } = klient({ error: null })
     expect(await blockUser(supabase, 'a', 'b')).toBe(true)
     expect(anrop[0]).toEqual({ metod: 'from', args: ['user_blocks'] })
-    expect(anrop[1].args[0]).toEqual({ blocker_id: 'a', blocked_id: 'b' })
+    expect(anropVid(anrop, 1).args[0]).toEqual({ blocker_id: 'a', blocked_id: 'b' })
   })
   it('svarar false vid databasfel och nätfel', async () => {
     expect(await blockUser(klient({ error: { message: 'x' } }).supabase, 'a', 'b')).toBe(false)
@@ -44,8 +50,8 @@ describe('unblockUser', () => {
     const { supabase, anrop } = klient({ error: null })
     expect(await unblockUser(supabase, 'a', 'b')).toBe(true)
     expect(anrop.map(x => x.metod)).toEqual(['from', 'delete', 'eq', 'eq'])
-    expect(anrop[2].args).toEqual(['blocker_id', 'a'])
-    expect(anrop[3].args).toEqual(['blocked_id', 'b'])
+    expect(anropVid(anrop, 2).args).toEqual(['blocker_id', 'a'])
+    expect(anropVid(anrop, 3).args).toEqual(['blocked_id', 'b'])
   })
   it('kan inte avblockera sig själv', async () => {
     expect(await unblockUser(klient({ error: null }).supabase, 'a', 'a')).toBe(false)

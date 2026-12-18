@@ -7,7 +7,7 @@ import Visning from './Visning'
 /**
  * Riktning B "Havet" byggd i den riktiga chatten (src/app/guide/GuideChatt.tsx), med
  * exempelmeddelanden eftersom chatten kräver inloggning. Platskorten och kartan är riktiga
- * (ur databasen), texten i bubblorna är exempeltext. ?v=tom | tangentbord | chatt, och &tema=mork för mörkt läge.
+ * (ur databasen), texten i bubblorna är exempeltext. ?v=tom | tangentbord | chatt | krediter-fore | krediter, och &tema=mork för mörkt läge.
  * Finns bara i förhandsversioner, aldrig på svalla.se.
  */
 export const metadata: Metadata = {

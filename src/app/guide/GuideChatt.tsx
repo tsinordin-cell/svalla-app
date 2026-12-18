@@ -7,9 +7,9 @@ import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import ThorkelRouteCard from '@/components/thorkel/ThorkelRouteCard'
 import ThorkelPlatser from '@/components/thorkel/ThorkelPlatser'
 import { THORKEL } from '@/lib/thorkel/persona'
-import { THORKEL_COPY } from '@/lib/thorkel/copy'
 import { track } from '@/lib/analytics-events'
 import type { PlanData, TransitData, Platskort } from '@/app/api/guide/route'
+import { felText } from '@/lib/thorkel/felText'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
 import { PIN_META } from '@/lib/kartnal'
 
@@ -344,7 +344,9 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
     track('thorkel_fraga', { tecken: msg.length, sida: 'guide' })
 
     try {
-      const res = await fetch('/api/guide', {
+      // ?simulera=krediter på sidan förs vidare; servern bryr sig bara om den på förhandsvisningar.
+      const simulera = new URLSearchParams(window.location.search).get('simulera')
+      const res = await fetch(simulera ? `/api/guide?simulera=${encodeURIComponent(simulera)}` : '/api/guide', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
@@ -391,7 +393,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
                 fick = true
                 setMessages(prev => {
                   const u = [...prev]
-                  u[assistantIdx] = { role: 'assistant', content: 'Något gick fel hos mig. Försök igen om en stund.' }
+                  u[assistantIdx] = { role: 'assistant', content: felText(event.fel) }
                   return u
                 })
               } else if (event.t !== undefined) {
@@ -458,7 +460,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
   const resten = suggestions.filter(q => !topp.includes(q))
 
   return (
-    <div className="thorkel-sida" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', background: 'var(--ark)' }}>
+    <div className="thorkel-sida under-klockan under-klockan--mork" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', background: 'var(--ark)' }}>
       {/* Toppen: havet bakom Thorkel. Stor på den tomma sidan, smal när man chattar.
           Medvetet en div och inte <header>: mörkt läge skriver över alla <header> med en platt bakgrund. */}
       <div style={{
@@ -485,7 +487,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
               </span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 20, fontWeight: 700, lineHeight: 1.1 }}>{THORKEL.name}</div>
-                <div style={{ fontSize: 12.5, color: 'rgba(239,228,204,0.85)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{THORKEL.title} · {THORKEL.bio}</div>
+                <div style={{ fontSize: 12.5, color: 'rgba(239,228,204,0.85)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{THORKEL.aiRad}</div>
               </div>
               {!tom && (
                 <button
@@ -504,7 +506,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
                 <ThorkelAvatar size={86} priority />
               </span>
               <div style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 30, fontWeight: 700, marginTop: 14, letterSpacing: '-0.01em' }}>{THORKEL.name}</div>
-              <div style={{ fontSize: 14, color: 'rgba(239,228,204,0.85)', marginTop: 4 }}>{THORKEL.title} · {THORKEL.bio}</div>
+              <div style={{ fontSize: 14, color: 'rgba(239,228,204,0.85)', marginTop: 4 }}>{THORKEL.aiRad}</div>
             </div>
           )}
         </div>

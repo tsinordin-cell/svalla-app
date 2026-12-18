@@ -1,4 +1,4 @@
-import { hummerpremiar, surstrommingspremiar, kraftpremiar, midsommarafton, midsommardagen, allaHelgonsDag, KALLA_SURSTROMMING, KALLA_KRAFTOR, KALLA_HELGDAGAR } from '@/lib/arsdatum'
+import { hummerpremiar, surstrommingspremiar, kraftpremiar, midsommarafton, midsommardagen, allaHelgonsDag, KALLA_SURSTROMMING, KALLA_HELGDAGAR } from '@/lib/arsdatum'
 
 export function getGuideContent(slug: string): string {
   const guides: Record<string, string> = {
@@ -4703,9 +4703,9 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Utö Värdshus: weekendpaket i södra skärgården</h3>
 <!-- KÄLLA: https://www.utovardshus.se/ — "rum & hotellstugor"; "(200 bäddar)"; "Möten, weekends, bröllop eller fest. Allt får plats." (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.utovardshus.se/erbjudanden_paket/fredagskvall-i-skargarden/ — "14 AUGUSTI - 20 NOVEMBER"; "Logi i dubbelrum/hotellstuga en natt"; "Drink före middagen"; "2-rättersmiddag"; "Värdshusets frukostbuffé" (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Utö Värdshus har rum och hotellstugor och säljer weekendpaket. Paketet Fredagskväll i skärgården gäller 14 augusti till 20 november och innehåller en natt i dubbelrum eller hotellstuga, en drink före middagen, tvårättersmiddag och frukostbuffé.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Utö Värdshus har rum och hotellstugor och säljer weekendpaket. Paketet Fredagskväll i skärgården gällde 14 augusti till 20 november 2026 och innehöll en natt i dubbelrum eller hotellstuga, en drink före middagen, tvårättersmiddag och frukostbuffé.</p>
 <!-- KÄLLA: https://www.utovardshus.se/erbjudanden/ — "Vandringsweekend"; "1 SEPTEMBER – 22 NOVEMBER"; "Vandra på Utö & Ålö!" (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Hösten 2026 säljer värdshuset även en vandringsweekend på Utö och Ålö, 1 september till 22 november. Aktuella paket och priser står på värdshusets sida.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Hösten 2026 sålde värdshuset även en vandringsweekend på Utö och Ålö, 1 september till 22 november. Aktuella paket och priser står på värdshusets sida.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Smådalarö Gård: spahotell nära Dalarö</h3>
 <!-- KÄLLA: https://www.smadalarogard.se/ — "Ett av Sveriges största spahotell i Stockholms skärgård" (läst 2026-09-27) -->
@@ -10541,22 +10541,23 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 <!-- OMSKRIVEN 2026-09-28. Borttaget utan källa eller fel: "Utö Värdshus arrangerar nyårsmiddag och fest med övernattning" (inget nyårspaket publicerat på Utö Värdshus sida), "Sandhamns Värdshus har liknande arrangemang" (inget nyårspaket publicerat på Sandhamn Seglarhotells sida), "ett av de mest eftertraktade nyårspaketen", "nyårspaket på Utö och Sandhamn är fullbokade i september–oktober", "Vaxholm med sina belysta gränder", "vintrarna kan vara torra", påståendet att Waxholmsbolaget kör specialtidtabell och att sista båten går tidigt, samt värdeord. -->
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Jul- och nyårsveckorna 2026-2027"; "Nyårsafton torsdag 31 december: trafiken går som en lördag" (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.smadalarogard.se/erbjudanden/sasongens-paket/nyarspaket/ — "NYÅRSPAKET 2026"; "Exklusivt nyårsfirande i Stockholms skärgård" (läst 2026-09-28) -->
-<p style="font-size:17px;line-height:1.8;color:var(--txt2)">Nyårsfirande i skärgården 2026 till 2027: här är vad hotell och restauranger i skärgården faktiskt har publicerat när vi senast läste deras sidor i mitten av november 2026, hur Waxholmsbolagets båtar går på nyårsafton, som i år infaller en torsdag, och vad som gäller för fyrverkerier om du firar nyår i en egen stuga.</p>
+<p style="font-size:17px;line-height:1.8;color:var(--txt2)">Nyårsfirande i skärgården 2026 till 2027: här är vad hotell och restauranger i skärgården faktiskt har publicerat när vi senast läste deras sidor, i november och december 2026, hur Waxholmsbolagets båtar går på nyårsafton, som i år infaller en torsdag, och vad som gäller för fyrverkerier om du firar nyår i en egen stuga.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Nyårsfirande i skärgården 2026: vilka har nyårspaket?</h2>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Många hotell och värdshus publicerar sina nyårspaket först under hösten. Listan nedan tar bara med ställen som på sin egen webbplats visar nyår 2026, alltså nyårsafton 2026 och nyårsdagen 2027. Menyer och slutliga program är i flera fall inte klara ännu, så kontrollera alltid på hotellets egen sida innan du bokar.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Smådalarö Gård: nyårspaket 2026 vid Dalarö</h3>
-<!-- KÄLLA: https://www.smadalarogard.se/erbjudanden/sasongens-paket/nyarspaket/ — "Nyårspaket 2026"; "Meny kommer inom kort." (läst 2026-11-02) -->
+<!-- KÄLLA: https://www.smadalarogard.se/erbjudanden/sasongens-paket/nyarspaket/ — "Nyårspaket 2026"; "Meny kommer inom kort."; "Lån av morgonrock & tofflor"; "Tillgång till gym"; "gäller i mån av plats" (läst 2026-12-16) -->
 <!-- KÄLLA: https://www.smadalarogard.se/erbjudanden/sasongens-paket/nyarspaket/ — "Övernattning"; "Nyårsdrink med tilltugg i Bloms Bar"; "Fyrarätters nyårssmiddag"; "Eldkorgar & ljushow"; "Ett glas mousserande vid 12-slaget"; "Vickning i Bloms bar"; "Frukostbuffé" (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.smadalarogard.se/erbjudanden/sasongens-paket/nyarspaket/ — "vi bjuder på en stämningsfull ljusshow med utsikt mot Hemviken"; "Adress Smådalarö Gård AB, 137 70 Dalarö" (läst 2026-09-28) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Smådalarö Gård Hotell &amp; Spa utanför <a href="/o/dalaro">Dalarö</a> har publicerat ett nyårspaket för nyår 2026. I paketet ingår enligt hotellet övernattning, nyårsdrink med tilltugg i Bloms Bar, en fyrarätters nyårsmiddag, eldkorgar och en ljusshow med utsikt mot Hemviken, ett glas mousserande vid tolvslaget, vickning och frukostbuffé. Menyn var ännu inte publicerad i början av november 2026, hotellet skriver att den kommer inom kort. Läs mer om ön på <a href="/o/smadalaro">Smådalarö</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Smådalarö Gård Hotell &amp; Spa utanför <a href="/o/dalaro">Dalarö</a> har publicerat ett nyårspaket för nyår 2026. I paketet ingår enligt hotellet övernattning, nyårsdrink med tilltugg i Bloms Bar, en fyrarätters nyårsmiddag, eldkorgar och en ljusshow med utsikt mot Hemviken, ett glas mousserande vid tolvslaget, vickning och frukostbuffé, och du får låna morgonrock och tofflor och använda gymmet. Menyn var ännu inte publicerad den 16 december 2026, och hotellet skriver att den kommer inom kort. Läs mer om ön på <a href="/o/smadalaro">Smådalarö</a>.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Marholmen i Roslagen: bokningen för nyår 2026 är öppen</h3>
 <!-- KÄLLA: https://marholmen.se/nyarsfirande/ — "BOKNINGEN ÄR ÖPPEN!"; "ge 2027 en magisk start" (läst 2026-11-02) -->
+<!-- KÄLLA: https://marholmen.se/nyarsfirande/ — "Sylvesters Nyårspaket med boende i hotellrum | 1 natt" "SLUTSÅLT"; "Sylvesters Nyårspaket med boende i hotellrum | 2 nätter" "SLUTSÅLT"; "Sylvesters Nyårspaket med boende i Hotellhus | 2 nätter" "BOKNINGEN ÄR ÖPPEN!"; "Sylvesters Nyårspaket med boende i villa | 2 nätter" "BOKNINGEN ÄR ÖPPEN!"; "Fira nyår i eget hus med nyårskasse | min 2 nätter"; "Boka ett Skärgårdshus eller villa med självhushåll och gör kvällen extra festlig med vår Nyårskasse"; "som består av en trerättersmeny som våra kockar förbereder och ni lagar klart i husets kök." (läst 2026-12-16) -->
 <!-- KÄLLA: https://marholmen.se/nyarsfirande/ — "Nyårspaket med boende på hotellet med egen balkong eller terrass."; "Nyårspaket med boende i hotellrum i två nätter med egen balkong eller terrass."; "Nyårspaket med boende i eget Hotellhus i två nätter."; "Nyårspaket med boende i egen villa i två nätter." (läst 2026-11-02) -->
 <!-- KÄLLA: https://marholmen.se/nyarsfirande/ — "en ö i Roslagens vackra skärgård bara en timmes bilfärd från Stockholm och Uppsala"; "Marholmen 1, 761 97 Norrtälje" (läst 2026-09-28) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Marholmen är en ö i Roslagens skärgård i Norrtälje kommun, enligt Marholmen en timmes bilfärd från Stockholm och Uppsala. Bokningen för nyår 2026 är öppen. Nyårssidan har fyra paket: hotellrum med egen balkong eller terrass i en eller två nätter, eget hotellhus i två nätter och egen villa i två nätter. Nyårssidan anger inga priser.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Marholmen är en ö i Roslagens skärgård i Norrtälje kommun, enligt Marholmen en timmes bilfärd från Stockholm och Uppsala. Nyårssidan har fem paket. Hotellrummen med egen balkong eller terrass, i en eller två nätter, var slutsålda den 16 december 2026. Bokningen är öppen för två nätter i eget hotellhus eller i egen villa. Det femte paketet är ett skärgårdshus eller en villa med självhushåll i minst två nätter, med en nyårskasse: en trerättersmeny som Marholmens kockar förbereder och som du lagar klart i husets kök. Nyårssidan anger inga priser.</p>
 <!-- KÄLLA: https://marholmen.se/nyarsfirande/ — "Vi skjuter själva inga smällare eller fyrverkerier under nyårsafton här på Marholmen och vi ber våra boende gäster att tänka på och i största möjliga mån ta hänsyn till alla våra fyrbenta vänner." (läst 2026-09-28) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Marholmen skjuter själv inte upp några fyrverkerier på nyårsafton och ber gästerna att ta hänsyn till hundar.</p>
 
@@ -10583,14 +10584,14 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">På Marstrand serverar Grand Hotel Marstrand en sylvestersupé i fem rätter i restaurang Tenan på nyårsafton. Supén börjar klockan 19.00 och kostar 1 695 kronor per person. Efteråt fortsätter festen i baren till klockan 02.00. Hela menyn finns på <a href="https://grandmarstrand.se/restaurang-tenan/">restaurangens sida</a>, och du bokar på 0303-603 22 eller info@grandmarstrand.se.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Nyår i skärgården: här finns inga nyårspaket publicerade ännu</h2>
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Flera kända skärgårdshotell hade i början av november 2026 inte lagt ut något nyårserbjudande för nyår 2026. Det betyder inte att de inte firar nyår, bara att inget var publicerat när vi läste deras sidor. Så här bokar du eller frågar direkt:</p>
-<!-- KÄLLA: https://www.utovardshus.se/erbjudanden/ — "Vandringsweekend"; "1 september – 22 november"; "Fredagskväll i Skärgården"; "Utö Backyard – boendepaket"; inget nyårspaket listat (läst 2026-11-02) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Flera kända skärgårdshotell hade inte lagt ut något nyårserbjudande för nyår 2026 när vi läste deras sidor igen den 16 december 2026. Det betyder inte att de inte firar nyår, bara att inget var publicerat när vi läste deras sidor. Så här bokar du eller frågar direkt:</p>
+<!-- KÄLLA: https://www.utovardshus.se/erbjudanden/ — "Fredagskväll i Skärgården"; "14 Augusti – 20 November"; "Utö Backyard – boendepaket"; "24 – 25 April 2027"; "Weekend med vovven"; inget nyårspaket listat (läst 2026-12-16) -->
 <!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår hotell- och konferensbokning är öppen vardagar 08:00–16:00."; "E-post: receptionen@utovardshus.se" (läst 2026-09-28) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong>Utö Värdshus</strong> på <a href="/o/uto">Utö</a>: erbjudandesidan listade vandringsweekends till och med 22 november och paket inför våren 2027, men inget nyårspaket. Hotellbokningen nås via telefon och e-post på vardagar enligt värdshusets sida med öppettider.</li>
+<li><strong>Utö Värdshus</strong> på <a href="/o/uto">Utö</a>: erbjudandesidan listade den 16 december 2026 ett boendepaket 24 till 25 april 2027 och ett erbjudande för dig som reser med hund, men inget nyårspaket. Hotellbokningen nås via telefon och e-post på vardagar enligt värdshusets sida med öppettider.</li>
 </ul>
-<!-- KÄLLA: https://www.grinda.se/evenemang/ — "Halloween på Grinda – vågar ni gå spökrundan?" (1 nov 2026, sista evenemanget i kalendern; inget i december) (läst 2026-11-02) -->
-<!-- KÄLLA: https://www.waxholmshotell.se/ — "Waxholms Hotell har varit hjärtat i skärgårdens huvudstad sedan 1902"; "Hamngatan 2, 185 32 Vaxholm"; "info@waxholmshotell.se"; "JULBORD" (läst 2026-09-28) -->
+<!-- KÄLLA: https://www.grinda.se/evenemang/ — "Halloween på Grinda – vågar ni gå spökrundan?" (1 nov 2026, sista evenemanget i kalendern för 2026; nästa är "Drop-In Bröllop" i maj 2027; inget i december) (läst 2026-12-16) -->
+<!-- KÄLLA: https://www.waxholmshotell.se/ — "Waxholms Hotell har varit hjärtat i skärgårdens huvudstad sedan 1902"; "Hamngatan 2, 185 32 Vaxholm"; "info@waxholmshotell.se"; "JULBORD" (läst 2026-09-28); startsidan nämner inte nyår (läst 2026-12-16) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
 <li><strong>Grinda Wärdshus</strong> på <a href="/o/grinda">Grinda</a>: evenemangskalendern slutade med Halloween på Grinda den 1 november 2026. Inget nyår och inget i december fanns med.</li>
 <li><strong>Waxholms Hotell</strong> i <a href="/o/vaxholm">Vaxholm</a>: hotellet vid Hamngatan har funnits sedan 1902. Startsidan visade inget nyårserbjudande. Fråga hotellet via e-post.</li>
@@ -10630,13 +10631,13 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 
 <div style="background:rgba(10,123,140,0.06);border-left:3px solid var(--sea);padding:16px 20px;border-radius:8px;margin-top:24px">
 <strong style="color:var(--sea)">Bra att veta:</strong>
-<!-- KÄLLA: https://marholmen.se/nyarsfirande/ — "BOKNINGEN ÄR ÖPPEN!" (läst 2026-11-02) -->
-<!-- KÄLLA: https://www.smadalarogard.se/erbjudanden/sasongens-paket/nyarspaket/ — "i mån av plats" (läst 2026-11-02) -->
+<!-- KÄLLA: https://marholmen.se/nyarsfirande/ — "BOKNINGEN ÄR ÖPPEN!"; "SLUTSÅLT" (läst 2026-12-16) -->
+<!-- KÄLLA: https://www.smadalarogard.se/erbjudanden/sasongens-paket/nyarspaket/ — "i mån av plats"; "Meny kommer inom kort." (läst 2026-12-16) -->
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/nyarafton — "BOKA NYÅRSPAKETET" (läst 2026-11-07) -->
 <!-- KÄLLA: https://www.djuronaset.com/evenemang/storaevent/nyarsafton/ : "Nyårsafton med storband och stil" (läst 2026-11-16) -->
 <!-- KÄLLA: https://grandmarstrand.se/restaurang-tenan/ : "Sylvestersupé 2026"; "Menypris 1695pp" (läst 2026-11-16) -->
 <!-- KÄLLA: https://grandmarstrand.se/kontakt/ : "TELEFON 0303-603 22"; "E-POST info@grandmarstrand.se" (läst 2026-11-16) -->
-<p style="margin:8px 0 0;font-size:14px">Nyårspaketen gäller i mån av plats. Smådalarö Gård, Marholmen, Sandhamn Seglarhotell, Djurönäset och Grand Hotel Marstrand tar emot bokningar, men Smådalarös meny var inte klar i början av november. Övriga hotell i listan hade inget nyårspaket ute. Fråga dem direkt eller håll koll på deras nyhetsbrev.</p>
+<p style="margin:8px 0 0;font-size:14px">Nyårspaketen gäller i mån av plats. Smådalarö Gård, Marholmen, Sandhamn Seglarhotell, Djurönäset och Grand Hotel Marstrand tar emot bokningar. Marholmens hotellrum var slutsålda och Smådalarös meny var inte publicerad den 16 december. Övriga hotell i listan hade inget nyårspaket ute. Fråga dem direkt eller håll koll på deras nyhetsbrev.</p>
 </div>
 `,
 
@@ -12172,7 +12173,8 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 <!-- KÄLLA: https://www.hogakusten.com/sv/mf-ulvon — "Färjan körs av Örnsköldsviks Hamn & Logistik. Färjan avgår året runt och extra frekvent under sommarmånaderna från kajen i Köpmanholmen."; "Parkeringsavgift vid kajen. Båten trafikerar Ulvön, Trysunda och Strängöarna." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.mfulvon.se/turlistor — "Turlista 14 sep - 31 okt 2026"; "* Turen går endast vid förbokade biljetter"; "Turlistorna gäller med reservation för hinder orsakade av väderförhållanden, is eller andra omständigheter." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.mfulvon.se/turlistor — "Turlista 1 nov - 23 dec 2026"; "Turlista 24 - 31 december 2026" (läst 2026-11-29) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">M/F Ulvön går året runt från kajen i Köpmanholmen och tätast under sommarmånaderna. Båten trafikerar Ulvön, <a href="/o/trysunda">Trysunda</a> och Strängöarna. Hösttidtabellen gällde 14 september till 31 oktober 2026. Nu gäller turlistan 1 november till 23 december 2026, och för 24 till 31 december 2026 finns en egen turlista. En del turer går bara om biljett är förbokad, och turlistan gäller med reservation för väder och is. Kolla aktuell turlista på mfulvon.se.</p>
+<!-- KÄLLA: https://www.mfulvon.se/turlistor — "Turlista 1 nov - 23 dec 2026"; "Turlista 24 - 31 december 2026"; ingen turlista för 2027 publicerad (läst 2026-12-14) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">M/F Ulvön går året runt från kajen i Köpmanholmen och tätast under sommarmånaderna. Båten trafikerar Ulvön, <a href="/o/trysunda">Trysunda</a> och Strängöarna. Hösttidtabellen gällde 14 september till 31 oktober 2026. Turlistan 1 november till 23 december 2026 följs av en egen turlista för 24 till 31 december 2026. En del turer går bara om biljett är förbokad, och turlistan gäller med reservation för väder och is. Kolla aktuell turlista på mfulvon.se.</p>
 <!-- KÄLLA: https://www.mfulvon.se/bra-att-veta — "Alla turer utgår från färjeläget i Köpmanholmen, där det även finns parkeringsmöjligheter för besökare som kommer med bil."; "Kom ihåg att boka biljett för alla resenärer i sällskapet, även barn 0–5 år som reser gratis."; "På parkeringen vid färjeläget i Köpmanholmen finns även sex laddplatser för elbilar."; "Boka gärna din biljett i förväg via webben eller köp den i biljettkontoret vid färjeläget i Köpmanholmen." (läst 2026-09-28) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Vid färjeläget i Köpmanholmen finns parkering (avgift) och sex laddplatser för elbil. Biljetten kan bokas på webben eller köpas i biljettkontoret vid färjeläget. Boka biljett för alla i sällskapet, även för barn 0 till 5 år som reser gratis.</p>
 
@@ -15103,8 +15105,9 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Ven: båten går hela hösten</h2>
 <!-- KÄLLA: https://ventrafiken.se/tidtabell/ — "Gäller fr.o.m. 2022-01-01 t.o.m. 2026-12-31"; "Överfarten tar cirka 30 minuter"; extraturer bara "Gäller fr.o.m. 2026-06-27 t.o.m. 2026-08-16" (läst 2026-10-18) -->
+<!-- KÄLLA: https://ventrafiken.se/tidtabell/ — "Gäller fr.o.m. 2022-01-01 t.o.m. 2027-12-31"; "Överfarten tar cirka 30 minuter"; extraturer "Gäller fr.o.m. 2027-06-26 t.o.m. 2027-08-15" (läst 2026-12-14) -->
 <!-- KÄLLA: https://www.hven.com/ — julbord "26 november till och med 12 december 2026" (läst 2026-09-30) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till <a href="/o/ven">Ven</a> går Ventrafiken från Landskrona enligt en tidtabell som gäller till 31 december 2026. Överfarten tar cirka 30 minuter. Sommarens extraturer slutade 16 augusti, så det är grundtabellen som gäller nu. Spirit of Hven Backafallsbyn på ön serverade julbord 26 november till 12 december 2026.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till <a href="/o/ven">Ven</a> går Ventrafiken från Landskrona enligt en tidtabell som gäller till 31 december 2027. Överfarten tar cirka 30 minuter. Sommarens extraturer slutade 16 augusti, så det är grundtabellen som gäller nu. Spirit of Hven Backafallsbyn på ön serverade julbord 26 november till 12 december 2026.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Så reser du utan bil</h2>
 <!-- Sammanställning av källorna ovan: Trafikverket (linje 100 och 300), Länsstyrelsen Skåne (buss till Mölle, 5 km till naturum), Sveriges nationalparker (Skåneexpressen 3, Mellby skola), Skånetrafiken (Pågatåg 6 till 12 december 2026), Ventrafiken (tidtabell till 31 december 2026). -->
@@ -15112,7 +15115,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <li><strong>Falsterbo och Måkläppen:</strong> buss 100 eller 300 från Malmö ut på Falsterbonäset.</li>
 <li><strong>Kullaberg:</strong> buss till Mölle, sedan cirka 5 kilometer till fots till naturum. Bussen ända ut till fyren går bara sommartid.</li>
 <li><strong>Stenshuvud:</strong> Pågatåg linje 6 till Simrishamn, Skåneexpressen 3 mot Kristianstad till Mellby skola, sedan ungefär tre kilometer till fots.</li>
-<li><strong>Ven:</strong> Ventrafiken från Landskrona, cirka 30 minuter, tidtabell till 31 december 2026.</li>
+<li><strong>Ven:</strong> Ventrafiken från Landskrona, cirka 30 minuter, tidtabell till 31 december 2027.</li>
 </ul>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Innan du åker</h2>
@@ -15536,7 +15539,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://www.destinationgotland.se/allt-om-resan/infor-resan/anslutningstrafik-till-gotlandsfarjan/ — "Uppsala-Arlanda-Stockholm C-Nynäshamn"; "Pendeltågsstationen i Nynäshamn ligger några hundra meter från färjeterminalen."; "rekommenderar vi att du planerar att anlända till Nynäshamn minst en timme före din färjeavgång"; "Notera att Gotlandsfärjans avgångstider är fasta och inte anpassas efter eventuella förseningar i tågtrafiken." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.destinationgotland.se/allt-om-resan/infor-resan/anslutningstrafik-till-gotlandsfarjan/ — "* Tillgängligt 12/6-16/8-2026" (läst 2026-09-28) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li>Båtbussen går från Uppsala, Arlanda och Stockholm C till färjan i Nynäshamn. Båtbussarna till Oskarshamn gick bara på sommaren i år (12 juni till 16 augusti 2026).</li>
+<li>Båtbussen går från Uppsala, Arlanda och Stockholm C till färjan i Nynäshamn. Båtbussarna till Oskarshamn gick bara på sommaren 2026, 12 juni till 16 augusti.</li>
 <li>Pendeltågsstationen i Nynäshamn ligger några hundra meter från färjeterminalen. Destination Gotland rekommenderar att du är i Nynäshamn minst en timme före avgång, eftersom färjan inte väntar på försenade tåg.</li>
 </ul>
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Flyg till Visby</h3>
@@ -19571,10 +19574,10 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://www.ottenby.se/ — "Ottenby fågelstation ägs och drivs av BirdLife Sverige, och har verkat oavbrutet sedan 1946"; "Trafiken av flyttfåglar vid Ottenby är som mest intensiv under april-maj och september-oktober" (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.ottenby.se/guidning-besok/ — "För den som är nyfiken på verksamheten och själv vill uppleva ringmärkning av vilda fåglar går det bra att boka en guidning." (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Ottenby fågelstation drivs av BirdLife Sverige och har varit i gång sedan 1946. Flyttfågelsträcket är som intensivast i april till maj och september till oktober, och på vintern är det i stället havsörn och övervintrande fåglar du ser. Vill du se ringmärkning kan du boka en guidning hos fågelstationen.</p>
-<!-- KÄLLA: https://naturumottenby.se/oppettider/ — "Höstlov 24-31 oktober dagligen 11-16"; inga perioder efter 31 oktober publicerade (läst 2026-11-02) -->
+<!-- KÄLLA: https://naturumottenby.se/oppettider/ — "Höstlov 24-31 oktober dagligen 11-16"; inga perioder efter 31 oktober publicerade (läst 2026-12-16) -->
 <!-- KÄLLA: https://www.oland.se/olandstips/vinteraktiviteter — "Har du inte besökt Ölands södra udde under vinterhalvåret är det hög tid att göra det nu!" (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.ottenby.se/ — "Fyren Långe Jan är med sina 42 meter Sveriges högsta fyr och är öppen för besök under vår, sommar och höst" (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Naturum Ottenby och fyren Långe Jan har säsongsöppet. Naturums öppettider för 2026 slutade med höstlovet 24 till 31 oktober, och i början av november fanns inga tider för vintern eller 2027 publicerade. Långe Jan, som är 42 meter och Sveriges högsta fyr, är öppen på våren, sommaren och hösten. Naturen på udden kan du besöka hela vintern.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Naturum Ottenby och fyren Långe Jan har säsongsöppet. Naturums öppettider för 2026 slutade med höstlovet 24 till 31 oktober, och den 16 december 2026 fanns inga tider för vintern eller 2027 publicerade. Långe Jan, som är 42 meter och Sveriges högsta fyr, är öppen på våren, sommaren och hösten. Naturen på udden kan du besöka hela vintern.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Vad kan man göra på Öland på vintern?</h2>
 
@@ -19598,9 +19601,9 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Gråborg nära Färjestaden är Ölands största fornborg och alltid öppen för besökare. Intill finns kapellruinen S:t Knuts kapell och en grillplats. Eketorps borg längst söderut är tillgänglig året runt, och väster om borgen går Eketorpsleden, 1,6 kilometer över alvaret.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Borgholms slott på vintern</h3>
-<!-- KÄLLA: https://www.borgholmsslott.se/oppettider/ — "Öppettider 2026"; "1 oktober – 1 november: Dagligen kl. 10-16"; inga tider för 2027 publicerade (läst 2026-11-02) -->
+<!-- KÄLLA: https://www.borgholmsslott.se/oppettider/ — "Öppettider 2026"; "1 oktober – 1 november: Dagligen kl. 10-16"; inga tider för 2027 publicerade (läst 2026-12-16) -->
 <!-- KÄLLA: https://www.oland.se/vinterutflykter — "Starta din tur längs Strandvägen vid kallbadhuset intill hamnen."; "Passa på att gå runt den ståtliga ruinen och speja ut över Kalmarsund."; "Återvänd sedan till Borgholm via Garderobstrappan ner till Slottsskogen." (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Borgholms slott stängde för säsongen den 1 november 2026, och öppettider för 2027 var ännu inte publicerade på slottets egen sida. Som vinterutflykt föreslår oland.se en promenad som börjar vid hamnen i Borgholm, går förbi slottsruinen med utsikt över Kalmarsund och tillbaka ner genom Slottsskogen. Mer om staden finns i <a href="/guider/borgholm-guide">guiden till Borgholm</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Borgholms slott stängde för säsongen den 1 november 2026, och öppettider för 2027 var ännu inte publicerade på slottets egen sida den 16 december 2026. Som vinterutflykt föreslår oland.se en promenad som börjar vid hamnen i Borgholm, går förbi slottsruinen med utsikt över Kalmarsund och tillbaka ner genom Slottsskogen. Mer om staden finns i <a href="/guider/borgholm-guide">guiden till Borgholm</a>.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Kallbad och skridskor</h3>
 <!-- KÄLLA: https://www.oland.se/kallbada-i-vinter — "Sjöstugan i Borgholm."; "Kallbadhuset i Borgholm."; "Färjestadens hamn."; "Kalvhagens badplats (dubbelkolla med Mörbylånga kommun så stegen är i när isen lagt sig)."; "Bada aldrig ensam!"; "Doppa inte huvudet när det är minusgrader." (läst 2026-09-27) -->
@@ -20307,7 +20310,8 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Turlista och biljetter</h3>
 <!-- KÄLLA: https://www.mfulvon.se/turlistor — "Turlista 14 sep - 31 okt 2026"; "* Turen går endast vid förbokade biljetter"; "Turlistorna gäller med reservation för hinder orsakade av väderförhållanden, is eller andra omständigheter." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.mfulvon.se/turlistor — "Turlista 1 nov - 23 dec 2026"; "Turlista 24 - 31 december 2026"; "Turlistorna gäller med reservation för hinder orsakade av väderförhållanden, is eller andra omständigheter." (läst 2026-11-29) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Hösttabellen gällde 14 september till 31 oktober 2026. Nu gäller turlistan 1 november till 23 december 2026, och för 24 till 31 december 2026 finns en egen turlista. Enligt turlistorna går flera av turerna bara om det finns förbokade biljetter. Turlistorna gäller med reservation för väder, is och andra hinder. Kolla aktuell turlista på mfulvon.se innan du åker.</p>
+<!-- KÄLLA: https://www.mfulvon.se/turlistor — "Turlista 1 nov - 23 dec 2026"; "Turlista 24 - 31 december 2026"; ingen turlista för 2027 publicerad (läst 2026-12-14) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Hösttabellen gällde 14 september till 31 oktober 2026. Turlistan 1 november till 23 december 2026 följs av en egen turlista för 24 till 31 december 2026. Enligt turlistorna går flera av turerna bara om det finns förbokade biljetter. Turlistorna gäller med reservation för väder, is och andra hinder. Kolla aktuell turlista på mfulvon.se innan du åker.</p>
 <!-- KÄLLA: https://www.mfulvon.se/bra-att-veta — "Boka gärna din biljett i förväg via webben eller köp den i biljettkontoret vid färjeläget i Köpmanholmen."; "När biljetten är köpt är din plats ombord garanterad. Kom ihåg att boka biljett för alla resenärer i sällskapet, även barn 0–5 år som reser gratis." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.mfulvon.se/om-oss — "Biljettkontoret vid färjeläget i Köpmanholmen öppnar cirka en timme före varje avgång." (läst 2026-09-28) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
@@ -21087,12 +21091,13 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Vilka öar i Stockholms skärgård kan man åka till på hösten?</h2>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/sandhamn — "Ut till Sandhamn går det turer året runt."; "Du kan åka till Sandhamn med båt från Stavsnäs och då tar resan drygt en timme. Under sommaren så kan du också åka till Sandhamn från Strömkajen." (läst 2026-09-26) -->
 <!-- KÄLLA: https://battaxi.se/sandhamnslinjen-2/ — "Höst 2 2026 (21/9-20/12)"; "Sandhamnslinjen är en direkt reguljär tur som tar dig mellan Stavsnäs och Sandhamn på endast 30 minuter!" (läst 2026-09-26) -->
+<!-- KÄLLA: https://battaxi.se/sandhamnslinjen-2/ — "Höst 2 2026 (21/9-20/12)"; "Jul 2026 v.52"; "Nyår 2026/2027 v.53"; "Trettonhelgen 2027 v1" (läst 2026-12-14) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/grinda — "Du kan åka till Grinda från Strömkajen, via Vaxholm. Resan från Strömkajen tar ungefär en och en halv timme."; "Grinda har trafik året om" (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året. Till Årsta brygga kommer du med pendeltåg och sedan buss." (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/moja — "Båtar går året runt från Boda brygga på Värmdö till flera bryggor på Möja. Till Boda kan du resa med båt från Strömkajen eller med buss från Slussen." (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme och under sommaren går det turer många gånger om dagen, och övrig tid på året går det flera per dag." (läst 2026-09-26) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong><a href="/o/sandhamn">Sandhamn</a>:</strong> Waxholmsbolaget går dit året runt från Stavsnäs, och resan tar drygt en timme. Turerna från Strömkajen går bara på sommaren. Stavsnäs Båttaxis Sandhamnslinje tar 30 minuter och har hösttidtabell 21 september till 20 december 2026.</li>
+<li><strong><a href="/o/sandhamn">Sandhamn</a>:</strong> Waxholmsbolaget går dit året runt från Stavsnäs, och resan tar drygt en timme. Turerna från Strömkajen går bara på sommaren. Stavsnäs Båttaxis Sandhamnslinje tar 30 minuter och har hösttidtabell 21 september till 20 december 2026 och egna turlistor för jul (vecka 52), nyår (vecka 53) och trettonhelgen 2027 (vecka 1).</li>
 <li><strong><a href="/o/grinda">Grinda</a>:</strong> har trafik året om. Båten från Strömkajen går via Vaxholm och tar ungefär en och en halv timme.</li>
 <li><strong><a href="/o/uto">Utö</a>:</strong> båtarna går från Årsta brygga i Haninge, dit du tar dig med pendeltåg och buss. Utanför sommaren går de mer sällan än sju till åtta gånger om dagen.</li>
 <li><strong><a href="/o/moja">Möja</a>:</strong> båtarna går året runt från Boda brygga på Värmdö. Till Boda kommer du med båt från Strömkajen eller buss från Slussen.</li>

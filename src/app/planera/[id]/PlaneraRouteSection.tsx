@@ -26,6 +26,7 @@ import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
+import { glomRutten, tasSkrollForRutt } from '@/lib/franRutt'
 
 // ── Inline haversine ────────────────────────────────────────────────────────
 // Importera ALDRIG calculatePathDistanceKm från seaPathfinder här —
@@ -96,7 +97,7 @@ type RouteQuality = 'precomputed' | 'grid' | 'waypoint' | 'unavailable'
  */
 type UnavailableReason =
   | 'outside_coverage' | 'harbour_not_in_water' | 'lock_required' | 'no_sea_route'
-  | 'landlocked' | 'same_harbour'
+  | 'landlocked' | 'same_harbour' | 'disconnected_water'
 
 export default function PlaneraRouteSection({
   startLat, startLng, startName,
@@ -202,6 +203,21 @@ export default function PlaneraRouteSection({
     const nya = valda.includes(key) ? valda.filter(k => k !== key) : [...valda, key]
     raknaVia(nya, key)
   }
+
+  // Tillbaka från en ö- eller platssida (Tom 2026-12-13): hamna på samma
+  // ställe i listan som när man lämnade rutten. Två bildrutor väntar in
+  // listan och kartan innan sidan skrollas.
+  useEffect(() => {
+    glomRutten()
+    const lage = tasSkrollForRutt(window.location.pathname)
+    if (lage === null) return
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (lage.y) window.scrollTo({ top: lage.y, behavior: 'instant' as ScrollBehavior })
+      // På dator skrollar panelen till höger, inte sidan.
+      const ark = document.querySelector('.rv-ark')
+      if (lage.ark && ark) ark.scrollTop = lage.ark
+    }))
+  }, [])
 
   // Stopp i adressen (?via=id,id) läggs till när sidan öppnas.
   useEffect(() => {
@@ -359,6 +375,12 @@ export default function PlaneraRouteSection({
           label: 'Insjöhamn utan förbindelse med havet',
           desc: 'Någon av hamnarna ligger i en insjö som saknar farbar förbindelse med skärgården. Det är inget fel. Det finns helt enkelt ingen sjöväg att rita. Båten behöver trailas mellan vattnen.',
         },
+        // 2026-12-16: Nacka Strand → Hammarby Sjöstad ritades in i fel vik.
+        // Se vidAvskiltVatten i lib/landMask.ts.
+        disconnected_water: {
+          label: 'Vi kan inte rita vägen ända fram till hamnen',
+          desc: 'Hamnen ligger vid ett vatten som inte hänger ihop med resten av skärgården i vår kustlinjedata, troligen för att en smal kanal eller ett sund saknas där. En beräknad linje hade slutat i fel vik, så vi ritar ingen. Följ sjökort hela vägen fram.',
+        },
         same_harbour: {
           label: 'Start och mål är samma hamn',
           desc: 'Välj två olika hamnar för att få en rutt. Vill du planera en rundtur, lägg till ett delmål.',
@@ -369,8 +391,11 @@ export default function PlaneraRouteSection({
       // inte slussningar. En röd varningsruta hade sagt något osant om läget.
       // Insjöfallet är, precis som slussfallet, inte ett fel — rutten är
       // omöjlig av geografi, inte av databrist. Ingen röd ruta för det.
-      const tone: 'info' | 'danger' =
-        reason === 'lock_required' || reason === 'landlocked' || reason === 'same_harbour' ? 'info' : 'danger'
+      // Avskilt vatten är en lucka i vår data, inte ett besked om att
+      // sträckan saknar sjöväg. Därför orange, inte röd.
+      const tone: 'info' | 'warning' | 'danger' =
+        reason === 'lock_required' || reason === 'landlocked' || reason === 'same_harbour' ? 'info'
+          : reason === 'disconnected_water' ? 'warning' : 'danger'
       return { tone, label: t.label, desc: t.desc }
     }
 
@@ -430,7 +455,7 @@ export default function PlaneraRouteSection({
   return (
     <div className="rv">
       <style>{RV_CSS}</style>
-      <div className="rv-grid">
+      <div className="rv-grid under-klockan">
         <div className="rv-karta">
           <div className="rv-kartyta">
             <PlaneraMap

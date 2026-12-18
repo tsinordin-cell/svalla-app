@@ -148,11 +148,13 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
   }
 
   return (
-    <section style={{ marginBottom: 32 }}>
-      <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--sea)', marginBottom: 14 }}>
-        Mina rutter ({routes.length})
+    <section style={{ marginBottom: 4 }}>
+      {/* 2026-12-15 (Tom, förslag A): rubriken i Playfair med antalet bredvid. */}
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, margin: '0 2px 12px' }}>
+        <h2 style={{ fontFamily: 'var(--font-display), Georgia, serif', fontSize: 22, fontWeight: 700, margin: 0, color: 'var(--txt)' }}>Mina rutter</h2>
+        <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt3)' }}>{routes.length}</span>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {routes.map(route => {
           const label = `${route.start_name} → ${route.end_name}`
           const isDeleting = deletingId === route.id
@@ -162,11 +164,10 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
               href={`/planera/${route.id}`}
               style={{ textDecoration: 'none', opacity: isDeleting ? 0.4 : 1, pointerEvents: isDeleting ? 'none' : 'auto' }}
             >
-              <div style={{
-                background: 'var(--white)', borderRadius: 16, padding: '14px 16px',
-                border: '1px solid rgba(10,123,140,0.08)',
-                boxShadow: '0 2px 8px rgba(0,45,60,0.06)',
-                display: 'flex', alignItems: 'center', gap: 12,
+              <div className="planera-yta" style={{
+                background: 'var(--white)', borderRadius: 20, padding: '12px 8px 12px 12px',
+                boxShadow: '0 1px 2px rgba(10,30,50,0.05), 0 8px 24px rgba(10,30,50,0.07)',
+                display: 'flex', alignItems: 'center', gap: 14,
               }}>
                 {/* 2026-12-10: kartbild av rutten (RuttMiniatyr); tills den är klar,
                     och om den inte går att rita, den ritade formen som förut. */}
@@ -174,14 +175,16 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
                   <RuttMiniatyr
                     id={route.id}
                     punkter={route.punkter ?? []}
+                    storlek={78}
+                    radie={16}
                     reserv={
                       <div style={{
-                        width: 60, height: 60, borderRadius: 14,
+                        width: 78, height: 78, borderRadius: 16,
                         background: 'rgba(10,123,140,0.08)',
                         border: '1px solid rgba(10,123,140,0.10)',
                         overflow: 'hidden', boxSizing: 'border-box',
                       }}>
-                        <svg viewBox="0 0 60 60" width={60} height={60} style={{ display: 'block' }}>
+                        <svg viewBox="0 0 60 60" width={78} height={78} style={{ display: 'block' }}>
                           <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeOpacity={0.18} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
                           <path d={route.karta.d} fill="none" stroke="var(--sea)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
                           <circle cx={route.karta.start[0]} cy={route.karta.start[1]} r={3.2} fill="var(--white)" stroke="var(--sea)" strokeWidth={1.8} />
@@ -205,7 +208,7 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
                 )}
                 {/* Innehåll */}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--txt)', marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--txt)', marginBottom: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {label}
                   </div>
                   {/* Restid för användarens båttyp och längd: samma tal som ruttsidan
@@ -261,6 +264,7 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
                   {menyId === route.id && (
                     <div
                       role="menu"
+                      tabIndex={-1}
                       onClick={(e) => { e.preventDefault(); e.stopPropagation() }}
                       style={{
                         position: 'absolute', top: 'calc(100% + 4px)', right: 0, zIndex: 20,

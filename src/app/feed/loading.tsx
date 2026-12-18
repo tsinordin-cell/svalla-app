@@ -8,7 +8,7 @@ export default function FeedLoading() {
         background: 'var(--header-bg, var(--glass-96))',
         backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
         borderBottom: '1px solid rgba(10,123,140,0.10)',
-        position: 'sticky', top: 0, zIndex: 50,
+        position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
       }}>
         <div style={{ width: 80, height: 22, background: 'rgba(30,92,130,0.12)', borderRadius: 8 }} className="sk" />
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>

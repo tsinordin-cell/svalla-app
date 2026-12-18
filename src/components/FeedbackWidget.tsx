@@ -34,7 +34,9 @@ const TYPE_PLACEHOLDERS: Record<FeedbackType, string> = {
 // 2026-12-10 (Tom, "Gör 1–3"): bara listsidan /planera, inte /planera/… .
 // Knappen låg i vila över "Färjor →" på vinterkortet (iPhone-bild från Tom),
 // och högerkanten där är full av knappar (rutternas tre prickar, Färjor, Thorkel).
-const UTAN_FLYTANDE_KNAPP_EXAKT = ['/planera']
+// 2026-12-16 (Tom, "Bara Utforska"): kartan /upptack, så att mer karta syns.
+// Platssidorna /upptack/… behåller knappen.
+const UTAN_FLYTANDE_KNAPP_EXAKT = ['/planera', '/upptack']
 const UTAN_FLYTANDE_KNAPP = ['/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
 
 export default function FeedbackWidget() {

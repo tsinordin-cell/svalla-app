@@ -53,7 +53,7 @@ export default async function JulkalenderPage({ searchParams }: Props) {
     : 0
 
   return (
-    <div className="jk">
+    <div className="jk under-klockan under-klockan--mork">
       <style dangerouslySetInnerHTML={{ __html: JULKALENDER_CSS }} />
       {!forhand && <JulkalenderVisad dag={oppna} inloggad={!!user} />}
       {forhand && (

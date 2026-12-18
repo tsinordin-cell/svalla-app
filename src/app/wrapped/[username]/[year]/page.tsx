@@ -204,7 +204,7 @@ export default async function WrappedPage({ params }: Props) {
  <p style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 10px', position: 'relative' }}>
  Säsongsrecap {year}
  </p>
- <h1 style={{ fontSize: 28, fontWeight: 800, color: '#fff', margin: '0 0 6px', position: 'relative' }}>
+ <h1 style={{ fontFamily: 'inherit', fontVariantNumeric: 'lining-nums', fontSize: 28, fontWeight: 800, color: '#fff', margin: '0 0 6px', position: 'relative', letterSpacing: '-0.5px' }}>
  {username}s {year}
  </h1>
  {(u.vessel_name || u.home_port) && (

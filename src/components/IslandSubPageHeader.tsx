@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 import SidHuvud from './SidHuvud'
 import { regionForIsland } from '@/lib/region-lank'

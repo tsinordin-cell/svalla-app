@@ -39,6 +39,7 @@ import { cookies } from 'next/headers'
 import sharp from 'sharp'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { adminRad } from '@/lib/adminRad'
+import { bearerArHemlighet } from '@/lib/cronAuth'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -69,8 +70,7 @@ async function arAdminSession(): Promise<boolean> {
 }
 
 export async function POST(req: NextRequest) {
-  const bearer = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '')
-  const cronOk = !!process.env.CRON_SECRET && bearer === process.env.CRON_SECRET
+  const cronOk = !!process.env.CRON_SECRET && bearerArHemlighet(req.headers.get('authorization'), process.env.CRON_SECRET)
   if (!cronOk && !(await arAdminSession())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }

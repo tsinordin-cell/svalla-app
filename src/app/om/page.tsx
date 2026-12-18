@@ -98,7 +98,7 @@ export default function OmPage() {
         {/* Hero */}
         <div style={{
           background: 'var(--grad-sea-hero, linear-gradient(160deg, #1e5c82 0%, #0d6e6e 100%))',
-          paddingTop: 'calc(env(safe-area-inset-top, 0px) + 40px)',
+          paddingTop: 40,
           paddingBottom: 40,
           position: 'relative',
           overflow: 'hidden',

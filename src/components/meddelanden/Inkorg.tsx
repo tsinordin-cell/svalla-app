@@ -116,26 +116,18 @@ export function InkorgVy({ lage, rader, aktivaAntal, forfragningarAntal, flik, s
               <input type="search" value={sok} onChange={e => setSok(e.target.value)} placeholder="Sök på namn" aria-label="Sök bland meddelanden" />
             </label>
             {lage === 'klar' && (
-              <div className="md-ink-under">
-                {flik === 'active' ? (
-                  <>
-                    <button
-                      type="button"
-                      className="md-ink-forfr"
-                      onClick={() => setFlik('requests')}
-                      aria-label={forfragningarAntal > 0 ? `Förfrågningar, ${forfragningarAntal} nya` : 'Förfrågningar'}
-                    >
-                      Förfrågningar{forfragningarAntal > 0 && ` (${forfragningarAntal > 9 ? '9+' : forfragningarAntal})`}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button type="button" className="md-ink-bak" onClick={() => setFlik('active')} aria-label="Tillbaka till meddelanden">
-                      <Ikon d={IKON.bak} s={20} w={2.2} />
-                    </button>
-                    <h2>Förfrågningar</h2>
-                  </>
-                )}
+              /* Tom 2026-12-16: B (kort som Forum) men "förfrågningarna är som i A": två flikar som kapslar. */
+              <div className="md-ink-flikar" role="tablist" aria-label="Visa meddelanden">
+                <button type="button" role="tab" aria-selected={flik === 'active'} className="md-ink-flik" onClick={() => setFlik('active')}>
+                  Alla
+                </button>
+                <button
+                  type="button" role="tab" aria-selected={flik === 'requests'} className="md-ink-flik" onClick={() => setFlik('requests')}
+                  aria-label={forfragningarAntal > 0 ? `Förfrågningar, ${forfragningarAntal} nya` : 'Förfrågningar'}
+                >
+                  Förfrågningar
+                  {forfragningarAntal > 0 && <span className="md-ink-flik-tal" aria-hidden="true">{forfragningarAntal > 9 ? '9+' : forfragningarAntal}</span>}
+                </button>
               </div>
             )}
           </>
@@ -143,7 +135,7 @@ export function InkorgVy({ lage, rader, aktivaAntal, forfragningarAntal, flik, s
       </div>
 
       <div className="md-rader">
-        {lage === 'laddar' && [0, 1, 2, 3, 4].map(i => <SkelettRad key={i} />)}
+        {lage === 'laddar' && <div className="md-rader-kort">{[0, 1, 2, 3, 4].map(i => <SkelettRad key={i} />)}</div>}
 
         {lage === 'utloggad' && (
           <TomtLage ikon={IKON.pratbubbla} rubrik="Logga in för att skriva meddelanden" text="Skriv med andra seglare och dela var du ligger.">
@@ -169,9 +161,13 @@ export function InkorgVy({ lage, rader, aktivaAntal, forfragningarAntal, flik, s
           </p>
         )}
 
-        {lage === 'klar' && rader.map(r => onMeny
-          ? <TryckbarRad key={r.id} r={r} vald={r.id === valtId} href={hrefFor(r.id)} onMeny={onMeny} />
-          : <KonvRad key={r.id} r={r} vald={r.id === valtId} href={hrefFor(r.id)} />
+        {lage === 'klar' && rader.length > 0 && (
+          <div className="md-rader-kort">
+            {rader.map(r => onMeny
+              ? <TryckbarRad key={r.id} r={r} vald={r.id === valtId} href={hrefFor(r.id)} onMeny={onMeny} />
+              : <KonvRad key={r.id} r={r} vald={r.id === valtId} href={hrefFor(r.id)} />
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -12,6 +12,7 @@ import { VILLKOR_VERSION, VILLKOR_SOKVAG } from '@/lib/villkor'
 import { track } from '@/lib/analytics-events'
 import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { startlage, harHaftKonto, kaknamnIWebblasaren, skapaKontoRad, franSokvag, sattHarKontoKaka } from '@/lib/kontoLage'
+import { inloggningsMal } from '@/lib/sakerRetur'
 
 const inputStyle: React.CSSProperties = {
   width: '100%', padding: '14px 16px', borderRadius: 14, boxSizing: 'border-box',
@@ -38,8 +39,9 @@ function LoginContent() {
   const router   = useRouter()
   const sp       = useSearchParams()
   const rawReturnTo = sp.get('returnTo') ?? ''
-  // Whitelist: bara interna sökvägar tillåts för att undvika open redirect
-  const returnTo = rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//') ? rawReturnTo : '/feed'
+  // Admin och /team skickar ?next=, övriga sidor ?returnTo=. Bara en intern
+  // sökväg släpps igenom: //evil.com och /\evil.com blir flödet.
+  const returnTo = inloggningsMal(sp.get('returnTo'), sp.get('next'))
   const [supabase] = useState(() => createClient())
 
   const [email,        setEmail]        = useState('')
@@ -211,15 +213,18 @@ function LoginContent() {
   }
 
   return (
-    <div style={{
+    // Havsytan går upp bakom telefonens klocka i hemskärmsappen (2026-12-17); i en vanlig
+    // webbläsare är env(safe-area-inset-top) 0 och inget ändras.
+    <div className="under-klockan under-klockan--mork" style={{
       minHeight: '100dvh', display: 'flex', flexDirection: 'column',
+      paddingTop: 'env(safe-area-inset-top, 0px)',
       background: 'linear-gradient(175deg, #09253a 0%, #0e3d5c 35%, #1a5c7a 65%, #e8f4f8 100%)',
     }}>
       {/* ── Tillbaka-knapp ── */}
       <button
         onClick={() => router.push('/')}
         style={{
-          position: 'absolute', top: 16, left: 16, zIndex: 10,
+          position: 'absolute', top: 'calc(16px + env(safe-area-inset-top, 0px))', left: 16, zIndex: 10,
           background: 'rgba(255,255,255,0.12)',
           border: '1px solid rgba(255,255,255,0.18)',
           backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',

@@ -7,7 +7,7 @@ export default function TaggLoading() {
         display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px',
         background: 'var(--glass-96, rgba(242,248,250,0.96))',
         borderBottom: '1px solid rgba(10,123,140,0.10)',
-        position: 'sticky', top: 0, zIndex: 50,
+        position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 50,
       }}>
         <div style={{ width: 36, height: 36, flexShrink: 0, ...sk, borderRadius: '50%' }} className="sk" />
         <div style={{ width: 120, height: 20, ...sk }} className="sk" />

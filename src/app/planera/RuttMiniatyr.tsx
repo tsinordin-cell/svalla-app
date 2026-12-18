@@ -25,7 +25,7 @@ const MAX_ZOOM = 13
 
 type Punkt = [number, number] // [lat, lng]
 type Tema = 'ljus' | 'mork'
-type Jobb = { punkter: Punkt[]; tema: Tema; klar: (url: string | null) => void }
+type Jobb = { punkter: Punkt[]; tema: Tema; storlek: number; klar: (url: string | null) => void }
 
 /** Samma färger som kartstilen (vatten, land). */
 const FARGER: Record<Tema, { vatten: [number, number, number]; land: [number, number, number] }> = {
@@ -46,8 +46,10 @@ function forhoje(): number {
   return Math.min(Math.max(window.devicePixelRatio || 1, 2), 3)
 }
 
-function nyckel(id: string, tema: Tema, n: number): string {
-  return `svalla:ruttbild:${VERSION}:${tema}:${id}:${n}`
+function nyckel(id: string, tema: Tema, n: number, storlek: number): string {
+  // Storleken ingår bara när den inte är standard, så sparade bilder på 60 px gäller som förut.
+  const s = storlek === STORLEK ? '' : `:${storlek}`
+  return `svalla:ruttbild:${VERSION}:${tema}:${id}:${n}${s}`
 }
 
 function lasSparad(k: string): string | null {
@@ -155,7 +157,7 @@ function tvaFarger(ctx: CanvasRenderingContext2D, sida: number, tema: Tema): voi
 /** Kartbilden med rutten ovanpå, som JPEG. null om något gick fel. */
 async function rita(jobb: Jobb): Promise<string | null> {
   const r = forhoje()
-  const sida = Math.round(STORLEK * r)
+  const sida = Math.round(jobb.storlek * r)
   const luft = 9 * r
 
   // Rutten ska fylla bilden: räkna fram exakt zoom, hämta rutor på närmaste
@@ -216,10 +218,14 @@ async function korKo(): Promise<void> {
   arbetar = false
 }
 
-export default function RuttMiniatyr({ id, punkter, reserv }: {
+export default function RuttMiniatyr({ id, punkter, reserv, storlek = STORLEK, radie = 14 }: {
   id: string
   punkter: Punkt[]
   reserv: ReactNode
+  /** Bildens sida i px (2026-12-15, förslagen till nytt utseende). Standard 60, som på ruttkorten i dag. */
+  storlek?: number
+  /** Hörnens rundning i px. Standard 14. */
+  radie?: number
 }) {
   const [url, setUrl] = useState<string | null>(null)
   const ref = useRef<HTMLDivElement | null>(null)
@@ -227,7 +233,7 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
   useEffect(() => {
     if (punkter.length < 2) return
     const tema = aktuelltTema()
-    const k = nyckel(id, tema, punkter.length)
+    const k = nyckel(id, tema, punkter.length, storlek)
     const sparad = lasSparad(k)
     if (sparad) { setUrl(sparad); return }
     if (!ref.current) return
@@ -237,7 +243,7 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
       if (!poster.some(p => p.isIntersecting)) return
       io.disconnect()
       ko.push({
-        punkter, tema,
+        punkter, tema, storlek,
         klar: (u) => {
           if (!u) return
           spara(k, u)
@@ -248,11 +254,11 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
     }, { rootMargin: '200px' })
     io.observe(ref.current)
     return () => { avbruten = true; io.disconnect() }
-  }, [id, punkter])
+  }, [id, punkter, storlek])
 
   return (
     <div ref={ref} aria-hidden style={{
-      position: 'relative', width: STORLEK, height: STORLEK, borderRadius: 14, flexShrink: 0,
+      position: 'relative', width: storlek, height: storlek, borderRadius: radie, flexShrink: 0,
       overflow: 'hidden',
     }}>
       {reserv}
@@ -261,18 +267,18 @@ export default function RuttMiniatyr({ id, punkter, reserv }: {
         <img
           src={url}
           alt=""
-          width={STORLEK}
-          height={STORLEK}
+          width={storlek}
+          height={storlek}
           style={{
-            position: 'absolute', inset: 0, width: STORLEK, height: STORLEK,
-            borderRadius: 14, display: 'block',
+            position: 'absolute', inset: 0, width: storlek, height: storlek,
+            borderRadius: radie, display: 'block',
             animation: 'svalla-ruttbild-in 220ms ease-out',
           }}
         />
       )}
       {url && (
         <span style={{
-          position: 'absolute', inset: 0, borderRadius: 14, pointerEvents: 'none',
+          position: 'absolute', inset: 0, borderRadius: radie, pointerEvents: 'none',
           boxShadow: 'inset 0 0 0 1px rgba(10,40,60,0.12)',
         }} />
       )}

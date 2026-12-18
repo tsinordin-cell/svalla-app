@@ -185,7 +185,9 @@ describe('rapporteraRaderingsfel', () => {
   it('skickar felet till Sentry och loggen, utan att kasta', () => {
     rapporteraRaderingsfel('email_log', new Error('nere'), ID)
     expect(Sentry.captureException).toHaveBeenCalledTimes(1)
-    const [err, kontext] = vi.mocked(Sentry.captureException).mock.calls[0]
+    const anrop = vi.mocked(Sentry.captureException).mock.calls[0]
+    if (!anrop) throw new Error('saknar sentry-anrop')
+    const [err, kontext] = anrop
     expect(err).toBeInstanceOf(Error)
     expect((err as Error).message).toBe('nere')
     expect(kontext).toMatchObject({ tags: { scope: 'account-delete', steg: 'email_log' }, extra: { userId: ID } })
@@ -194,7 +196,9 @@ describe('rapporteraRaderingsfel', () => {
 
   it('gör en Error av något som inte redan är ett fel', () => {
     rapporteraRaderingsfel('forum-images', 'strängfel', ID)
-    const [err] = vi.mocked(Sentry.captureException).mock.calls[0]
+    const anrop = vi.mocked(Sentry.captureException).mock.calls[0]
+    if (!anrop) throw new Error('saknar sentry-anrop')
+    const [err] = anrop
     expect((err as Error).message).toBe('strängfel')
   })
 })

@@ -1,8 +1,8 @@
 /**
  * Sökvägar som kräver inloggning (revision 2026-10-02).
  *
- * Speglar PROTECTED_ROUTES i src/middleware.ts, inklusive undantaget att
- * /planera/ny och /planera/<uuid> är publika (bara exakt /planera är skyddad).
+ * Speglar PROTECTED_ROUTES i src/middleware.ts. /planera med alla undersidor är
+ * publik sedan 2026-12-17 (inloggning krävs först när man sparar en rutt).
  * Middleware skickar utloggade besökare från de här sidorna till /logga-in.
  * /admin har en egen grind (admin-cookie) och ingår inte här.
  *
@@ -18,18 +18,13 @@
  */
 export const SKYDDADE: readonly string[] = [
   '/feed', '/profil', '/spara', '/logga', '/notiser',
-  '/planera', '/sparade', '/meddelanden', '/min-skargard',
+  '/sparade', '/meddelanden', '/min-skargard',
   '/onboarding', '/check-in', '/loppis/sparat', '/loppis/mina-annonser',
 ]
-
-/** Publika undantag under /planera, samma som i middleware: guiden och delade rutter. */
-export const PUBLIK_PLANERA_GUIDE = '/planera/ny'
-export const PUBLIK_PLANERA_RUTT = /^\/planera\/[0-9a-f-]{36}$/
 
 export function kraverInloggning(href: string): boolean {
   if (!href.startsWith('/')) return false
   const sokvag = href.split(/[?#]/)[0] ?? ''
-  if (sokvag === PUBLIK_PLANERA_GUIDE || PUBLIK_PLANERA_RUTT.test(sokvag)) return false
   return SKYDDADE.some(r => sokvag === r || sokvag.startsWith(r + '/'))
 }
 
