@@ -17,6 +17,7 @@ export type ResaSvar = {
   bestallning?: string | null
   bestallningTabell?: string | null
   tidsObs?: string | null
+  hemresaObs?: string | null
   reseplanerare?: { namn: string; url: string }
   trips?: TripSummary[]
   hem?: TripSummary | null
