@@ -50,6 +50,13 @@ export interface IslandTransitConfig {
    */
   bestallningTabell?: string
   /**
+   * Fas Färja och buss (2026-12-19): när reseplaneraren som rutorna använder
+   * (Trafiklab) inte hittar alla resor hem som operatörens tabell har. Visas i
+   * rutan om resan hem, både när en resa hem hittas och när ingen gör det.
+   * Inga klockslag. Måste ha KÄLLA-rad ovanför värdet.
+   */
+  hemresaObs?: string
+  /**
    * P0 24 (2026-11-17): reseplaneraren som rutorna länkar till, när den inte
    * följer av ursprunget (getReseplanerare). Måste ha KÄLLA-rad ovanför värdet.
    */
@@ -394,6 +401,10 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w30.pdf — "avgång från aktuell brygga, dock senast kl." (läst 2026-11-28)
     bestallning: 'Några turer till och från Arholma går bara om resan har beställts i förväg. Den ska beställas minst två timmar före avgång från bryggan, dock senast kl. 17.00 (anmärkning B), eller senast kl. 19.00 dagen före resdagen (anmärkning C). Kontrollera anmärkningen för din tur i Waxholmsbolagets tabell 30 i god tid innan du åker.',
     bestallningTabell: 'Waxholmsbolagets tabell 30',
+    // Färja och buss (2026-12-19): Trafiklabs reseplanerare ger ingen resa Simpnäs brygga–Norrtälje med de 636-turer som först kör mot Björkö eller Östersjö brygga (MÄTT i SL:s och Resrobots reseplanerare 2026-12-19: SL visar dem som 636 med byte där man står kvar; Resrobots avgångstavla har turen men resesökningen ger ingen resa).
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v636.pdf — "636 Norrtälje–Björkö", "Simpnäs brygga", "Östersjö brygga", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-17)
+    // KÄLLA: https://sl.se/ — "Simpnäs brygga", "Norrtälje busstation", "Byte: stå kvar", "Buss 636 mot Björkö" (läst 2026-12-19)
+    hemresaObs: 'SL:s tabell för buss 636 har fler bussar från Simpnäs brygga till Norrtälje än de som syns här. Bussar som först kör en sväng mot Björkö eller Östersjö brygga kommer inte med, så det kan gå en senare resa hem.',
   },
   blido: {
     destStopId: '740001021', destStopName: 'Blidö Bromskär brygga',

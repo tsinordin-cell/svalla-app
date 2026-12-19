@@ -182,7 +182,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
             {resa && <Resvag key={`${aktivDag}-${vald}`} resa={resa} slutNamn={svar.destName ?? mal.namn} bytesVid={svar.bytesVid ?? null} bestallningTabell={svar.bestallning ? (svar.bestallningTabell ?? null) : null} />}
           </section>
 
-          <SistaBaten resa={resa} hem={hem} namn={mal.namn} hamn={svar.originName ?? mal.avgangshamn} reseplanerare={reseplanerare} />
+          <SistaBaten resa={resa} hem={hem} namn={mal.namn} hamn={svar.originName ?? mal.avgangshamn} reseplanerare={reseplanerare} hemresaObs={svar.hemresaObs ?? null} />
 
           <BraAttVeta svar={svar} />
         </>
@@ -484,15 +484,19 @@ function Tidslinje({ resa, slutNamn }: { resa: TripSummary; slutNamn: string }) 
   )
 }
 
-function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
+function SistaBaten({ resa, hem, namn, hamn, reseplanerare, hemresaObs }: {
   resa: TripSummary | null
   hem: TripSummary | null
   namn: string
   hamn: string
   reseplanerare?: { namn: string; url: string }
+  /** Operatörens tabell har fler resor hem än reseplaneraren hittar (transit-stops.ts). */
+  hemresaObs: string | null
 }) {
-  const batHem = hem?.legs[0] ?? null
-  const paOn = resa ? tidPaOn({ ...resa, endTime: framVid(resa) }, hem) : null
+  // Hittar reseplaneraren inte alla resor hem (hemresaObs) är "sista båten" och
+  // tiden på ön inte att lita på; rutan säger då bara det, utan klockslag.
+  const batHem = hemresaObs ? null : hem?.legs[0] ?? null
+  const paOn = resa && !hemresaObs ? tidPaOn({ ...resa, endTime: framVid(resa) }, hem) : null
   const forSent = paOn !== null && paOn <= 0
   return (
     // Ramen som outline: .planera-yta byter kantfärg i mörkt läge, och varningsfärgen ska synas där också.
@@ -517,6 +521,14 @@ function SistaBaten({ resa, hem, namn, hamn, reseplanerare }: {
                     : `Du hinner vara ${fmtMin(paOn)} på ${namn}`}
                 </p>
               )}
+            </>
+          ) : hemresaObs ? (
+            <>
+              <h2 id="kr-hem" style={{ fontSize: 16, fontWeight: 800, color: 'var(--txt)', margin: 0 }}>Kolla resan hem</h2>
+              <p style={BRODTEXT}>
+                {hemresaObs} Sök hemresan
+                {reseplanerare ? <> i <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sea)', fontWeight: 700 }}>{reseplanerare.namn}</a></> : ' hos operatören'} innan du åker.
+              </p>
             </>
           ) : (
             <>
