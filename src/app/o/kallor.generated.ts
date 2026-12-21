@@ -1257,31 +1257,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://kund.printhuset-sthlm.se/sl/h437.pdf",
-      "org": "SL",
-      "vad": "437 Slussen–Lillsved; Giltig 17 augusti–12 december 2026",
-      "last": "2026-10-29",
-      "myndighet": false
-    },
-    {
-      "url": "https://kund.printhuset-sthlm.se/sl/h438.pdf",
-      "org": "SL",
-      "vad": "438 Slussen–Boda; Giltig 17 augusti–12 december 2026",
-      "last": "2026-10-29",
-      "myndighet": false
-    },
-    {
       "url": "https://kund.printhuset-sthlm.se/sl/v437.pdf",
       "org": "SL",
-      "vad": "Slussen–Lillsved, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
-      "last": "2026-12-14",
+      "vad": "437, Slussen–Lillsved, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-21",
       "myndighet": false
     },
     {
       "url": "https://kund.printhuset-sthlm.se/sl/v438.pdf",
       "org": "SL",
       "vad": "Slussen–Boda, Boda brygga ank, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
-      "last": "2026-12-14",
+      "last": "2026-12-21",
       "myndighet": false
     },
     {
