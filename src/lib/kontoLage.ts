@@ -62,7 +62,7 @@ export function startlage(
 export function skapaKontoRad(returnTo: string | null | undefined): string {
   const r = returnTo ?? ''
   if (r === '/guide' || r.startsWith('/guide?') || r.startsWith('/guide/')) return 'Skapa konto och fråga Thorkel'
-  if (r.startsWith('/plats/') || r.startsWith('/planera/') || r.startsWith('/forum/loppis/')) return 'Skapa konto och spara det du hittat'
+  if (r.startsWith('/plats/') || r.startsWith('/upptack/') || r.startsWith('/planera/') || r.startsWith('/forum/loppis/')) return 'Skapa konto och spara det du hittat'
   if (r.startsWith('/o/')) return 'Skapa konto och spara dina öar'
   return 'Skapa konto och börja logga turer'
 }
