@@ -267,7 +267,7 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   },
 
   brando: {
-    body: 'Brändö är en av de minsta bilfria öarna i södra Göteborgs skärgård med en enkel strandpromenad och vy mot Göteborg. En trivsam halvdag för den som vill ha lugn utan att resa långt.',
+    body: 'Brännö är en av de minsta bilfria öarna i södra Göteborgs skärgård med en enkel strandpromenad och vy mot Göteborg. En trivsam halvdag för den som vill ha lugn utan att resa långt.',
     tips: [
       'Spårvagn linje 11 → Saltholmen, båt linje 282.',
       'Perfekt att kombinera med Styrsö eller Asperö.',

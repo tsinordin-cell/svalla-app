@@ -551,7 +551,7 @@ export const TRIPS: Trip[] = [
         desc: 'Ca 1,5 tim bil norr om Stockholm till Simpnäs. Därifrån går Waxholmsbolagets linje 30 till Arholma, 15 minuter i vintertabellen 13 december 2026–11 april 2027. När det är is går båten i stället från Östersjö till Granö på Arholma.',
         // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "30 Simpnäs / Östersjö - Arholma; Gäller: 2026-12-13 till 2027-04-11" (läst 2026-12-21)
         tip: 'Kolla Waxholmsbolagets tidtabell för linje 30, avgångarna är begränsade.',
-        bookingUrl: 'https://www.arholmabattrafik.se',
+        bookingUrl: 'https://waxholmsbolaget.linjetidtabeller.se/',
       },
       {
         name: 'Arholma båk',
@@ -580,7 +580,8 @@ export const TRIPS: Trip[] = [
       },
     ],
     resources: [
-      { label: 'Arholma Båttrafik: tidtabell', url: 'https://www.arholmabattrafik.se' },
+      // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "30 Simpnäs / Östersjö - Arholma; Gäller: 2026-12-13 till 2027-04-11" (läst 2026-12-21)
+      { label: 'Waxholmsbolaget: tidtabell linje 30', url: 'https://waxholmsbolaget.linjetidtabeller.se/' },
       { label: 'Roslagen turistinfo', url: 'https://www.roslagen.se' },
     ],
     islandSlugs: ['arholma'],
@@ -905,7 +906,8 @@ export const TRIPS: Trip[] = [
       },
     ],
     resources: [
-      { label: 'Trosa turistbyrå', url: 'https://www.trosa.se/uppleva' },
+      // KÄLLA: https://www.haninge.se/uppleva-och-gora/lekplatser-natur-och-sevardheter/platser-att-besoka/kymmendo/ — "Waxholmsbolaget har turer till Kymmendö från både Dalarö och Strömkajen i Stockholm." (läst 2026-12-21)
+      { label: 'Haninge kommun om Kymmendö', url: 'https://www.haninge.se/uppleva-och-gora/lekplatser-natur-och-sevardheter/platser-att-besoka/kymmendo/' },
     ],
     islandSlugs: ['kymmendo'],
   },
@@ -1202,7 +1204,8 @@ export const TRIPS: Trip[] = [
     ],
     resources: [
       { label: 'Waxholmsbolagets tidtabell', url: 'https://waxholmsbolaget.se/tidtabeller' },
-      { label: 'Norrtälje turistinfo', url: 'https://www.norrtalje.se/uppleva' },
+      // KÄLLA: https://www.osteraker.se/upplevagora/sevardheter/oariosterakersskargard/husaroby.4.77723db318514fad117e383.html — "Du tar dig till Husarö med Waxholmsbolaget som utgår från Strömkajen." (läst 2026-12-21)
+      { label: 'Österåkers kommun om Husarö', url: 'https://www.osteraker.se/upplevagora/sevardheter/oariosterakersskargard/husaroby.4.77723db318514fad117e383.html' },
     ],
     islandSlugs: ['husaro'],
   },
