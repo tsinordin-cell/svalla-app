@@ -141,7 +141,7 @@ Värdshus och pensionat på Sandhamn, Grinda och Finnhamn fyller juli långt inn
 
 :::ruta
 ### 2. Borden
-Sandhamns Värdshus och de andra krogarna öppnar normalt bokningarna i april. Ett bokat bord i solnedgången slår varje medhavd matlåda.
+Boka bord på Sandhamns Värdshus och de andra krogarna i god tid. Ett bokat bord i solnedgången slår varje medhavd matlåda.
 
 [Se öarnas krogar →](https://svalla.se/oar)
 :::
@@ -228,8 +228,10 @@ Prognosen för **{{best_day}}**: **{{temp}}°** och bara **{{wind}} m/s**. Det �
 
 :::ruta
 ### Grinda: den enkla
-<!-- KÄLLA: src/app/o/island-data.ts (grinda) — Waxholmsbolagets tabell 11, snabbast 1 tim 35, de flesta ~2 h -->
-Naturreservat mitt i skärgården: vandringsleder, klippbad och ett av skärgårdens bästa värdshus. Cirka 2 timmar med Waxholmsbåten från Strömkajen (snabbast 1 tim 35), och den ingår i SL-kortet. Lägre tröskel finns inte.
+<!-- KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027", "Grinda 1 tim 30 min" (läst 2026-12-21) -->
+<!-- KÄLLA: https://sl.se/biljetter/sortiment-och-regler/biljetter-for-resor-med-waxholmsbolagets-skargardsbatar — "Det är inte lågsäsong. Det vill säga att du reser under perioden 30 april–13 september." (läst 2026-12-21) -->
+<!-- KÄLLA: https://grinda.se/en/the-heart-of-the-archipelago-is-set-to-receivesome-love-in-return/ — "In May 2027, we expect to be able to unveil our gem" (läst 2026-12-21) -->
+Naturreservat mitt i skärgården: vandringsleder, klippbad och ett av skärgårdens bästa värdshus, Grinda Wärdshus, som har renoverats sedan hösten 2026 och väntas öppna igen i maj 2027. Cirka 1 timme 30 minuter med Cinderellabåten från Strandvägen, som går 30 april till 26 september 2027, eller med Waxholmsbåten från Strömkajen (kolla restiden i sommartabellen). Mellan 30 april och 13 september gäller SL-biljetten bara inom SL-området mellan Strömkajen och Vaxholm med omnejd, så till Grinda behöver du en Waxholmsbolaget-biljett för resten av resan. Lägre tröskel finns inte.
 
 [Grinda-guiden →](https://svalla.se/o/grinda)
 :::
@@ -243,6 +245,7 @@ Seglarcentrum med bageri, klippor mot öppet hav och Sandhamns Värdshus. Vill d
 
 :::ruta
 ### Finnhamn: den lugna
+<!-- KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-finnhamns-vandrarhem/ — "Juni till augusti är allt öppet på Finnhamn" (läst 2026-12-21) -->
 STF:s vandrarhem och krog i ett naturreservat, med bra kajaktillgång. Lugnt, välskött och sällan trångt, även när prognosen ser ut så här.
 
 [Finnhamn-guiden →](https://svalla.se/o/finnhamn)
@@ -582,7 +585,7 @@ trigger: konto + 90 dagar, ingen tur loggad och ingen ö sparad
 layout: fullt
 subject_options:
   - "Båtarna går året runt"
-preheader: Fyra öar i Stockholms skärgård har båt hela året.
+preheader: Fyra av öarna i Stockholms skärgård som har båt hela året.
 from: "Team Svalla <hej@mail.svalla.se>"
 ---
 
@@ -590,6 +593,7 @@ from: "Team Svalla <hej@mail.svalla.se>"
 
 Det här är sista mejlet vi skickar om att komma igång. Skärgården är inte bara sommar. Till de här öarna går båten hela året:
 
+<!-- KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "Gäller: 2026-12-13 till 2027-04-11 (25 passagerartidtabeller under "Beställ tryckta tidtabeller")" (läst 2026-12-21) -->
 <!-- KÄLLA: https://www.waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme och under sommaren går det turer många gånger om dagen, och övrig tid på året går det flera per dag." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.waxholmsbolaget.se/reseplanering/resmal/grinda — "Grinda har trafik året om" (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.waxholmsbolaget.se/reseplanering/resmal/moja — "Båtar går året runt från Boda brygga på Värmdö till flera bryggor på Möja." (läst 2026-09-28) -->
