@@ -44,6 +44,7 @@ export default function robots(): MetadataRoute.Robots {
           '/meddelanden',
           '/importera',
           '/hero-preview',
+          '/gast',
           '/loppis/sparat',
           '/loppis/mina-annonser',
           '/forum/loppis/*/redigera',
