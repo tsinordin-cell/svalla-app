@@ -12,14 +12,14 @@ const KATEGORI_ORD: { kategori: GastKategori; ord: string[] }[] = [
   { kategori: 'naturhamn', ord: ['naturhamn', 'naturhamnar', 'ankarplats', 'svaj'] },
   { kategori: 'bad', ord: ['bad', 'bada', 'badplats', 'badplatser', 'strand', 'stränder'] },
   { kategori: 'bastu', ord: ['bastu', 'bastur', 'sauna'] },
-  { kategori: 'bensin', ord: ['bensin', 'diesel', 'mack', 'tank'] },
+  { kategori: 'bensin', ord: ['bensin', 'diesel', 'mack', 'sjömack', 'bensinmack', 'tank', 'tanka', 'tankning', 'bränsle'] },
   { kategori: 'butik', ord: ['butik', 'butiker', 'affär', 'lanthandel', 'handla'] },
   { kategori: 'boende', ord: ['boende', 'hotell', 'vandrarhem', 'stuga', 'camping', 'sova'] },
   { kategori: 'brygga', ord: ['brygga', 'bryggor', 'ångbåtsbrygga'] },
   { kategori: 'sevardhet', ord: ['sevärdhet', 'sevärdheter', 'museum', 'kyrka'] },
 ]
 
-const RUTT_ORD = ['rutt', 'runda', 'tur ', 'dagsrutt', 'flera stopp', 'hållplatser', 'hållplats']
+const RUTT_ORD = ['rutt', 'runda', 'tur', 'dagsrutt', 'flera stopp', 'hållplatser', 'hållplats']
 const TIDTABELL_ORD = ['tidtabell', 'tidtabellen', 'avgång', 'avgångar', 'båttid', 'båttider', 'nästa båt', 'sista båt', 'färja', 'färjan']
 const SKYDD_ORD = ['lä', 'skydd', 'skyddad', 'lähamn', 'i lä']
 
@@ -37,7 +37,7 @@ export function tolkaFraga(raw: string): TolkaFraga {
     if (rad.ord.some(o => innehallerOrd(lower, o))) kategorier.push(rad.kategori)
   }
 
-  const villHaRutt = RUTT_ORD.some(o => lower.includes(o.trim())) || kategorier.length >= 2
+  const villHaRutt = RUTT_ORD.some(o => innehallerOrd(lower, o)) || kategorier.length >= 2
   const villHaTidtabell = TIDTABELL_ORD.some(o => innehallerOrd(lower, o) || lower.includes(o))
   const villHaSkydd = SKYDD_ORD.some(o => innehallerOrd(lower, o))
 

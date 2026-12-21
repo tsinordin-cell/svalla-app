@@ -72,6 +72,29 @@ describe('gast fråga och validering', () => {
     expect(tolkaFraga('nästa båt till Sandhamn').lage).toBe('tidtabell')
   })
 
+  it('tolkar naturhamn som sökning och inte som rutt', () => {
+    const nara = tolkaFraga('naturhamn nära mig')
+    expect(nara.lage).toBe('sok')
+    expect(nara.kategorier).toContain('naturhamn')
+    const vilka = tolkaFraga('vilka naturhamnar finns')
+    expect(vilka.lage).toBe('sok')
+    expect(vilka.kategorier).toContain('naturhamn')
+  })
+
+  it('tolkar riktiga ruttfrågor, även fristående tur, som rutt', () => {
+    expect(tolkaFraga('tur').lage).toBe('rutt')
+    expect(tolkaFraga('en tur med fika').lage).toBe('rutt')
+    expect(tolkaFraga('rutt').lage).toBe('rutt')
+    expect(tolkaFraga('dagsrutt').lage).toBe('rutt')
+    expect(tolkaFraga('runda med bad').lage).toBe('rutt')
+  })
+
+  it('tolkar tanka som bränslefråga', () => {
+    const fraga = tolkaFraga('var kan jag tanka')
+    expect(fraga.lage).toBe('sok')
+    expect(fraga.kategorier).toContain('bensin')
+  })
+
   it('avvisar ogiltiga koordinater och tom fråga', () => {
     expect(lasKoordinat(10, 18)).toBeNull()
     expect(lasKoordinat(59.3, 18.1)).toEqual({ lat: 59.3, lng: 18.1 })
