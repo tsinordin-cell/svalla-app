@@ -58,6 +58,8 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Kan man vandra i skärgården utan bil?',
+    // KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/periodbiljetter/tillfallig-prissankning — "Under Waxholmsbolagets lågsäsong, som gäller till och med 29 april 2027, kan du resa i hela Waxholmsbolagets trafik med SL-biljetter som gäller för 30 dagar eller längre." (läst 2026-12-21)
+    // KÄLLA: https://sl.se/biljetter/sortiment-och-regler/biljetter-for-resor-med-waxholmsbolagets-skargardsbatar — "Det är inte lågsäsong. Det vill säga att du reser under perioden 30 april–13 september." (läst 2026-12-21)
     a: 'Ja. De flesta välkända vandringsöarna i Stockholms skärgård nås med Waxholmsbolaget eller pendelbåt från Nynäshamn. Räkna med Waxholmsbolagets egen biljett: SL-biljetten gäller bara mellan Strömkajen och Vaxholm med omnejd (44 bryggor), utom 14 september till 29 april då SL:s periodbiljetter på 30 dagar eller längre gäller i hela trafiken. Det är en av de stora fördelarna med Stockholms skärgård jämfört med t.ex. Bohuslän och Höga kusten.',
   },
   {
@@ -70,6 +72,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Kan man ta med hund på skärgårdsvandring?',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "tillträdesförbud mellan 1 februari och 15 augusti"; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "under tiden 1 mars–31 augusti" (läst 2026-12-21)
     a: 'Generellt ja, men med viktiga undantag. Hundar är förbjudna i fågelskyddsområden under häckningstid (perioderna varierar mellan områden, vanligen någon gång mellan 1 februari och 31 augusti, datumen står på skyltarna och i länsstyrelsens föreskrifter). Naturreservat med strikta regler kan ha hundförbud året runt. Kontrollera alltid lokala föreskrifter. Waxholmsbolaget tillåter hundar ombord.',
   },
   {
@@ -90,11 +93,14 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Finns det vandringsleder nära Stockholm stad?',
-    a: 'Närmast Stockholm är Fjäderholmarna (25 min med båt, kortpromenad), Vaxholm (1 h) och Nacka naturreservat (längs kusten, nås med buss). De mer klassiska vandringsöarna, Finnhamn, Grinda, Utö, ligger 2 till 3 timmar bort med färja.',
+    // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/fjaderholmarna/ — "Från maj 2027", "1 maj – 17 juni & 16 augusti – 12 september", "Vi tar dig dit på 30 minuter från centrala Stockholm."; https://www.kungligaslotten.se/download/18.16d82aa19d24cb639bac92/1774540689906/Fjaderholmsguiden_KDF_2026.pdf — "During the 25-minute boat trip" (läst 2026-12-21)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "1301 MÅNDAG Strömkajen 07.30 … Södra Grinda 09.50; 1371 SÖNDAG Strömkajen 08.45 … Södra Grinda 11.25"; https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40"; https://waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme" (läst 2026-12-21)
+    a: 'Närmast Stockholm är Fjäderholmarna (25 till 30 min med båt, som går 1 maj till 12 september 2027, kortpromenad), Vaxholm (1 h) och Nacka naturreservat (längs kusten, nås med buss). De mer klassiska vandringsöarna, Finnhamn, Grinda, Utö, ligger 2 till 3 timmar bort med färja. I vintertabellen 13 december 2026 till 11 april 2027 tar Waxholmsbåten från Strömkajen dock 2 timmar 20 minuter till 2 timmar 40 minuter till Södra Grinda och 4 timmar 55 minuter till 5 timmar 40 minuter till Finnhamn.',
   },
   {
     q: 'Vilka kustleder är bäst i Sverige?',
     // KÄLLA: STF (Signaturled Öland/Mörbylångaleden 84 km) + Länsstyrelsen Gotland (Klintkustleden 30 km). Ölandsleden och Gotlandsleden är cykelleder, inte vandringsleder.
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000." (läst 2026-12-21)
     a: 'Höga kustenleden (130 km, UNESCO-området Höga kusten), Skåneledens kustdelar (bl.a. Kullaberg), Bohusleden (Göteborg till Strömstad), Sörmlandsleden (delar), Mörbylångaleden på Öland (84 km genom världsarvet) och Klintkustleden på Gotland (30 km) är de mest etablerade. Höga kusten och Kullaberg rankas ofta högst för dramatik.',
   },
   {
@@ -122,7 +128,8 @@ const GUIDES = [
   },
   {
     title: 'Hur funkar allemansrätten i skärgården?',
-    body: 'Allemansrätten gäller i skärgården som på fastlandet, med viktiga tillägg. Du får röra dig fritt i skog och mark, tälta kortare tid (normalt 1 till 2 nätter på samma plats) och plocka bär, svamp och blommor som inte är fridlysta. Du får inte tälta, göra upp eld eller beträda naturreservat med strikta tillträdesrestriktioner, eller köra motorbåt för nära land i fågelskyddsområden under häckningstid: perioderna varierar mellan områden, vanligen någon gång mellan 1 februari och 31 augusti. Hundar: i fågelskyddsområden är hundar förbjudna hela eller delar av året. Kontrollera Länsstyrelsens webbplats för regler i specifika reservat.',
+    // KÄLLA: https://www.naturvardsverket.se/amnesomraden/allemansratten/sa-gor-vi-allemansratt/taltning/ — "I allmänhet är det inte tillåtet att tälta annat än på särskilt angivna platser."; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/svenska-hogarna.html och https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/arholma-ido.html — "inom område A med tillträdesförbud", "de områden (fågelskyddsområden) som har markerats på karta"; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "tillträdesförbud mellan 1 februari och 15 augusti" (läst 2026-12-21)
+    body: 'Allemansrätten gäller i skärgården som på fastlandet, med viktiga tillägg. Du får röra dig fritt i skog och mark, tälta kortare tid (normalt 1 till 2 nätter på samma plats) och plocka bär, svamp och blommor som inte är fridlysta. Du får inte tälta eller göra upp eld där ett naturreservats föreskrifter förbjuder det, och inte beträda de kartmarkerade fågelskyddsområden eller öar som har tillträdesförbud, eller köra motorbåt för nära land i fågelskyddsområden under häckningstid: perioderna varierar mellan områden, vanligen någon gång mellan 1 februari och 31 augusti. Hundar: i fågelskyddsområden är hundar förbjudna hela eller delar av året. Kontrollera Länsstyrelsens webbplats för regler i specifika reservat.',
   },
   {
     title: 'Kan man vandra utan bil?',
@@ -140,15 +147,18 @@ const GUIDES = [
     // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/trysunda.html — "Sommartid går det dagliga passagerarbåtar från Köpmanholmen till Trysunda. Under vintern är turlistan begränsad." (läst 2026-11-09)
     // KÄLLA: https://www.mfulvon.se/ovrigt/angoringsbryggor — "Alla våra turer till Strängöarna, Trysunda och Ulvön utgår från Köpmanholmens färjeläge." (läst 2026-11-09)
     // KÄLLA: https://www.mfulvon.se/ — "RES MED OSS TILL HÖGA KUSTENS SKÄRGÅRD", "Turlista 1 nov - 23 dec 2026" (läst 2026-11-09)
-    body: 'Ja, och för Stockholms skärgård är det faktiskt enklare utan bil. Waxholmsbolaget ansvarar för den kollektiva sjötrafiken i Stockholms skärgård och trafikerar sommartid bryggor från den norra till den södra skärgården. Till Utö tar du pendeltåg till Västerhaninge, buss 846 till Årsta brygga och båt därifrån. Till Nåttarö tar du pendeltåg linje 43 från Stockholm City till Nynäshamn, 59 till 65 minuter, och båt därifrån, och till Landsort pendeltåg till Nynäshamn, buss 852 till Ankarudden och båt därifrån. Bohuslän: Västtrafik har båtlinjer till södra skärgårdens öar (Vrångö, Styrsö, Donsö). Till Marstrand tar du buss 302/312 från Göteborg. Gotland: Destination Gotland kör färja Nynäshamn till Visby, och enligt turlistan för 9 november 2026 tar överfarten 3 h 15 min eller 3 h 35 min. Höga kusten: SJ/Norrtåg till Härnösand och Kramfors, lokal busstrafik finns men är gles. Till Trysunda går passagerarbåtar från Köpmanholmen dagligen sommartid och med begränsad turlista på vintern, och båten M/F Ulvön, som går från Köpmanholmen till Ulvön, har turlista även för 1 november till 23 december 2026.',
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "281Vrångö–Saltholmen och omvänt | Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-21)
+    body: 'Ja, och för Stockholms skärgård är det faktiskt enklare utan bil. Waxholmsbolaget ansvarar för den kollektiva sjötrafiken i Stockholms skärgård och trafikerar sommartid bryggor från den norra till den södra skärgården. Till Utö tar du pendeltåg till Västerhaninge, buss 846 till Årsta brygga och båt därifrån. Till Nåttarö tar du pendeltåg linje 43 från Stockholm City till Nynäshamn, 59 till 65 minuter, och båt därifrån, och till Landsort pendeltåg till Nynäshamn, buss 852 till Ankarudden och båt därifrån. Bohuslän: Västtrafik har båtlinjer till södra skärgårdens öar, bland annat linje 281 från Saltholmen till Styrsö, Donsö och Vrångö (tabellen 13 december 2026 till 6 juni 2027). Till Marstrand tar du buss 302/312 från Göteborg. Gotland: Destination Gotland kör färja Nynäshamn till Visby, och enligt turlistan för 9 november 2026 tar överfarten 3 h 15 min eller 3 h 35 min. Höga kusten: SJ/Norrtåg till Härnösand och Kramfors, lokal busstrafik finns men är gles. Till Trysunda går passagerarbåtar från Köpmanholmen dagligen sommartid och med begränsad turlista på vintern, och båten M/F Ulvön, som går från Köpmanholmen till Ulvön, hade turlista även för 1 november till 23 december 2026, och aktuella turlistor står på mfulvon.se.',
   },
   {
     title: 'Vilka vandringar passar barn?',
-    body: 'Barn under 10 är generellt lyckligast på öar med: kort vandringsled (max 4 till 5 km), tydlig badplats längs vägen, café eller kiosk och breda, välmarkerade stigar. Bästa val Stockholm: Grinda (3 km, café, bad), Sandhamn (välmarkerat, café), Finnhamn (STF-stämning, kort). Bästa val Bohuslän: Marstrand (fästning, kort rund), Vrångö (bilfri, badklippor). Undvik med småbarn: Nåttarö (primitiv, ingen service), Arholma (lång restid) och Kullaberg (branter).',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "Bad/badplats | Eldplats | Torrdass | Tältplats | Rast-/övernattningsstuga" (läst 2026-12-21)
+    body: 'Barn under 10 är generellt lyckligast på öar med: kort vandringsled (max 4 till 5 km), tydlig badplats längs vägen, café eller kiosk och breda, välmarkerade stigar. Bästa val Stockholm: Grinda (3 km, café, bad), Sandhamn (välmarkerat, café), Finnhamn (STF-stämning, kort). Bästa val Bohuslän: Marstrand (fästning, kort rund), Vrångö (bilfri, badklippor). Undvik med småbarn: Nåttarö (primitiv, bara enkel service som torrdass, eldplats och rast- och övernattningsstuga), Arholma (lång restid) och Kullaberg (branter).',
   },
   {
     title: 'Behöver man boka färja?',
-    body: 'Stockholms skärgård: Waxholmsbolaget kräver inte bokning: betala ombord med SL-kort, app eller kontant. Under midsommar och den första julihelgen kan båtarna bli fullsatta. Gotland: Destination Gotland kräver ALLTID bokning under sommarsäsongen. Boka minst 6 till 8 veckor i förväg för juli. Bohuslän: Västtrafiks linjer till södra skärgårdens öar kräver inte bokning. Marstrandsfärjan ingår i Västtrafikbiljetten. Höga kusten: Sommarbåtarna till Trysunda och Ulvön körs av lokala aktörer. Kontrollera respektive operatör.',
+    // KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/Enkelbiljetter/enkelbiljett-180-minuter — "Du köper enkelbiljetten i SL-appen eller ombord på ett Waxholmsbolaget-fartyg.", "Ombord kan du köpa en enkel eller tur-och retur-biljett med Visa/Mastercard."; https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/kop-biljett-i-sl-appen-och-res-med-waxholmsbolaget — "Funktioner som turbeställning och störningsinformation flyttades in i SL-appen." (läst 2026-12-21)
+    body: 'Stockholms skärgård: Hos Waxholmsbolaget bokar du inte plats, men vissa turer är beställningsturer som står i tidtabellen och beställs i SL-appen. Köp biljetten i SL-appen eller ombord, där du betalar med Visa eller Mastercard. Under midsommar och den första julihelgen kan båtarna bli fullsatta. Gotland: Destination Gotland kräver ALLTID bokning under sommarsäsongen. Boka minst 6 till 8 veckor i förväg för juli. Bohuslän: Västtrafiks linjer till södra skärgårdens öar kräver inte bokning. Marstrandsfärjan ingår i Västtrafikbiljetten. Höga kusten: Sommarbåtarna till Trysunda och Ulvön körs av lokala aktörer. Kontrollera respektive operatör.',
   },
   {
     title: 'Vad ska man tänka på för att inte missa sista båten hem?',
@@ -166,7 +176,8 @@ const TOP_10 = [
   { rank: 3, name: 'Digerhuvud, Fårö', region: 'Gotland', desc: 'Raukarna är surrealistiska, klippformationer mot öppet hav som ser ut som en annan planet. En halvdag som sitter kvar länge.', slug: '/aktivitet/vandring/digerhuvud-faro' },
   // KÄLLA: Länsstyrelsen Västra Götaland — Kosterhavets nationalpark 2009, Kosteröarna naturreservat (läst 2026-09-14)
   { rank: 4, name: 'Nordkoster, Kosterhavet', region: 'Bohuslän', desc: 'Sveriges första marina nationalpark. Dramatiska klippor och Västerhavet i alla riktningar. Bilfri ö med välmarkerade leder.', slug: '/aktivitet/vandring/nordkoster' },
-  { rank: 5, name: 'Kullaberg, Skåne', region: 'Nordvästra Skåne', desc: '70 meter höga klippavsatser, fyrar och sällsynt flora. Naturreservat med Sverige-unik geologi och välskött lednat.', slug: '/aktivitet/vandring/kullaberg' },
+  // KÄLLA: https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/kullaberg.html — "Bildat: 1965 (östra) och 1971 (västra)", "en urbergsrygg som skjuter ut i havet i nordvästra Skåne" (läst 2026-12-21)
+  { rank: 5, name: 'Kullaberg, Skåne', region: 'Nordvästra Skåne', desc: '70 meter höga klippavsatser, fyrar och sällsynt flora. Naturreservat på en urbergsrygg som skjuter ut i havet i nordvästra Skåne, med välskött lednat.', slug: '/aktivitet/vandring/kullaberg' },
   { rank: 6, name: 'Finnhamn, Stockholms skärgård', region: 'Stockholms skärgård', desc: 'Det perfekta skärgårdsintrot: kompakt, vacker, utan bil och med STF-vandrarhem om du vill stanna kvar.', slug: '/aktivitet/vandring/finnhamn' },
   { rank: 7, name: 'Trollskogen, Öland', region: 'Öland', desc: 'Urskog med gamla vridna träd precis vid havsstranden, en av Sveriges märkligaste och mest fotogeniska naturupplevelser.', slug: '/aktivitet/vandring/trollskogen-oland' },
   { rank: 8, name: 'Trysunda, Höga kusten', region: 'Höga kusten', desc: 'Liten fiskehamnsö med Ångermanlandskustens bäst bevarade fiskeläge och kapell från 1600-talet. Kort led men stor känsla. Nås med sommarbåt.', slug: '/aktivitet/vandring/trysunda' },
@@ -202,7 +213,8 @@ const STARTED_CARDS = [
   {
     situation: 'Vildmark utan turiststråk',
     name: 'Nåttarö',
-    desc: 'Naturreservat, gammal barrskog, klippor. Ingen service.',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "Bad/badplats | Eldplats | Torrdass | Tältplats | Rast-/övernattningsstuga" (läst 2026-12-21)
+    desc: 'Naturreservat, gammal barrskog, klippor. Bara enkel service: torrdass, eldplats, tältplats och rast- och övernattningsstuga.',
     slug: '/aktivitet/vandring/nattaro',
   },
   {

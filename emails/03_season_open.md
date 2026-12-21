@@ -27,7 +27,7 @@ Värdshus och pensionat på Sandhamn, Grinda och Finnhamn fyller juli långt inn
 
 :::ruta
 ### 2. Borden
-Sandhamns Värdshus och de andra krogarna öppnar normalt bokningarna i april. Ett bokat bord i solnedgången slår varje medhavd matlåda.
+Boka bord på Sandhamns Värdshus och de andra krogarna i god tid. Ett bokat bord i solnedgången slår varje medhavd matlåda.
 
 [Se öarnas krogar →](https://svalla.se/oar)
 :::
