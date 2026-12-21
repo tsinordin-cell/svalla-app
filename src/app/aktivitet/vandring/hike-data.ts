@@ -560,7 +560,8 @@ export const HIKES: Hike[] = [
   },
   {
     slug: 'brando',
-    name: 'Brändö',
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5282__0__LINE__20261213__20270606__88571092-4dde-497a-beb0-0953dbb1b7ee__1,0__2871378.html — "Brännö Husvik–Saltholmen och omvänt" (läst 2026-12-13)
+    name: 'Brännö',
     region: 'goteborg-skargard',
     distanceKm: 2,
     durationMin: 1,

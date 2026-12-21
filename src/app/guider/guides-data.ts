@@ -2989,8 +2989,8 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "hyra-stuga-gotland",
-    title: "Hyra stuga på Gotland 2026: stugbyar och så bokar du boende",
-    excerpt: "Hyra stuga på Gotland 2026: stugbyar och campingar med stugor i Visby, Tofta, Ljugarn, Fårö och Burgsvik, paket med färjan och hur du bokar boende på Gotland.",
+    title: "Hyra stuga på Gotland: stugbyar och så bokar du boende",
+    excerpt: "Hyra stuga på Gotland: stugbyar och campingar med stugor i Visby, Tofta, Ljugarn, Fårö och Burgsvik, paket med färjan och hur du bokar boende på Gotland.",
     category: "Praktisk", emoji: "🏘", readTime: "4 min", fullContent: true,
     faqs: [
       // KÄLLA: https://www.destinationgotland.se/boende/ — "Hitta rätt stuga eller lägenhet för din Gotlandsvistelse, nära havet, naturen eller mitt i Visby. Resan tur och retur med Gotlandsfärjan ingår."; https://kneippbyn.se/boende/semesterstugor/ — "Välkommen till Kneippbyn Resort Visby, vackert beläget vid havet strax söder om Visby"; https://visbystrandby.se/sv/ — "Stugbyn erbjuder flera varianter av stugor."; https://www.toftacamping.se/stugor/ — "Stugorna hyrs ut dygns- eller veckovis, minimum är två dygn."; https://semesterby.se/ — "bo bekvämt i stugor eller campingområdet"; https://www.sudersand.se/sv/boenden — "Vi har över 100 fantastiska stugor med 2 till 6 bäddar på anläggningen."; https://gotland.com/besoka-uppleva/hitta-boende/ — "Här hittar du allt från enkla campingstugor till större och lyxigare hus/stugor."
@@ -5263,7 +5263,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "weekendresa-host-havet",
-    title: "Weekendresa höst vid havet: 10 resmål att boka nu",
+    title: "Weekendresa höst vid havet: 10 resmål längs kusten",
     excerpt: "Weekendresa höst vid havet 2026: tio resmål längs kusten från Göteborgs skärgård och Bohuslän till Sandhamn, Visby, Ven och Karlskrona, med resa, boende och vad som har öppet i oktober och november, kontrollerat mot operatörernas och verksamheternas egna sidor.",
     category: "Praktisk", emoji: "🗺", readTime: "8 min", fullContent: true,
     faqs: [

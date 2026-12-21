@@ -295,8 +295,8 @@ Vilka öar som är i säsong, vad som har fullservice och vad som drar ner. Uppd
 
 :::ruta
 ### Hitta din ö
-<!-- KÄLLA: src/app/o/island-data.ts — 84 publicerade öguider (räknat 2026-08) -->
-84 öguider. Filtrera på barnvänligt, bilfritt, segling, romantiskt, eller bläddra och låt dig överraskas.
+<!-- KÄLLA: src/app/o/island-data.ts — ANTAL_OAR = 151 publicerade öguider (räknat 2026-12-21) -->
+151 öguider. Filtrera på barnvänligt, bilfritt, segling, romantiskt, eller bläddra och låt dig överraskas.
 
 [svalla.se/oar →](https://svalla.se/oar)
 :::
