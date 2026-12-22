@@ -1,7 +1,8 @@
 export const dynamic = 'force-dynamic'
 
 import { NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import { PLATS_LISTA_TAG, platsIdTag, platsSlugTag } from '@/lib/platsSidaData'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { adminRad } from '@/lib/adminRad'
@@ -83,6 +84,12 @@ export async function POST(request: Request) {
     if (error) return NextResponse.json({ error: 'Kunde inte spara bilden på platsen' }, { status: 500 })
   }
 
-  if (plats?.slug) revalidatePath(`/upptack/${plats.slug}`)
+  if (bidrag.place_id) revalidateTag(platsIdTag(String(bidrag.place_id)))
+  revalidateTag(PLATS_LISTA_TAG)
+  if (plats?.slug) {
+    revalidateTag(platsSlugTag(plats.slug))
+    revalidatePath(`/upptack/${plats.slug}`)
+  }
+  if (bidrag.place_id) revalidatePath(`/upptack/${bidrag.place_id}`)
   return NextResponse.json({ ok: true, url })
 }
