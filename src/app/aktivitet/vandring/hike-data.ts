@@ -69,6 +69,7 @@ export const HIKES: Hike[] = [
     // KÄLLA: Stockholm Archipelago Trail — Ornö-etappen 34,1 km, Utö-etappen 18,4 km
     // (stockholmarchipelagotrail.com, läst 2026-09-18). Utös rundslinga på 8 km är
     // alltså inte skärgårdens längsta led. Påståendet togs bort 2026-09-21.
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/uto.html — "Reservatet utgör norra delen av Utö samt ett antal öar i omgivande vatten." (läst 2026-12-21)
     tagline: 'Skärgårdens mest varierade led: gruvor, kvarn, naturreservat och havsklippor på samma ö.',
     islandSlug: 'uto',
     featured: true,
@@ -82,7 +83,9 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Waxholmsbolaget linje 3 från Strömkajen',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b, Husarö 14.55, Finnhamn 15.00" (läst 2026-12-21)
+    transport: 'Waxholmsbolaget linje 13 från Strömkajen (4h50 till 5h40) eller linje 10 från Åsättra (ca 55 min när det är isfritt), vintertabell 13 dec 2026–11 apr 2027',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -104,7 +107,8 @@ export const HIKES: Hike[] = [
     durationMin: 1,
     durationMax: 1.5,
     difficulty: 'lätt',
-    transport: 'Waxholmsbolaget från Strömkajen (~1h40)',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "1301 MÅNDAG Strömkajen 07.30 … Södra Grinda 09.50; 1421 FREDAG Strömkajen 08.30 … Södra Grinda 11.00" (läst 2026-12-21)
+    transport: 'Waxholmsbolaget linje 11 från Strömkajen till Södra Grinda (2h20 till 2h40 i vintertabellen 13 dec 2026–11 apr 2027)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -125,7 +129,10 @@ export const HIKES: Hike[] = [
     durationMin: 2,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Waxholmsbolaget linje 5 från Strömkajen (~2h30)',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf — "16A STAVSNÄS – SANDHAMN – HAGEDE: tur 1603 Stavsnäs 09.45 … Sandhamn 10.45bz" (läst 2026-12-21)
+    // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/tidtabeller/ — "Sandhamn 2 tim 30 min" (läst 2026-12-21)
+    // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
+    transport: 'Waxholmsbolaget linje 16 från Stavsnäs (ca 1h i vintertabellen 13 dec 2026–11 apr 2027) eller Cinderellabåten från Strandvägen (2h30, 30 apr–26 sep 2027)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -145,7 +152,8 @@ export const HIKES: Hike[] = [
     durationMin: 3,
     durationMax: 4,
     difficulty: 'medel',
-    transport: 'Pendelbåt från Nynäshamn (kontrollera aktuell tidtabell)',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ: DAG ONSDAG / FREDAG / LÖRDAG / SÖNDAG; tur 2201 Nynäshamn 10.10, Nåttarö 10.40b … Ålö 11.10" (läst 2026-12-21)
+    transport: 'Waxholmsbolaget linje 22 från Nynäshamn (ca 30 min; i vintertabellen 13 dec 2026–11 apr 2027 bara ons, fre, lör och sön)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -166,7 +174,9 @@ export const HIKES: Hike[] = [
     durationMin: 2.5,
     durationMax: 3.5,
     difficulty: 'medel',
-    transport: 'Waxholmsbolaget från Strömkajen (~2h30)',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w14.pdf — "Tur 1405 MÅ,TI,TO: Sollenkroka 17.57 … Norra Stavsudda 18.25b … Korsö (vid Möja) 18.45b … Möjaström (Möja) 19.10" (läst 2026-12-21)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w14.pdf — "Tur 1421 FREDAG (Gällnö G): Strömkajen 08.30 … Boda brygga 11.19/11.30, Sollenkroka 11.50/11.55 … Möjaström (Möja) 13.25, Berg (Möja) 13.40" (läst 2026-12-21)
+    transport: 'Waxholmsbolaget linje 14 från Sollenkroka (1h10 till 1h25), direkt från Strömkajen bara fredagar (ca 5h), vintertabell 13 dec 2026–11 apr 2027',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -186,7 +196,9 @@ export const HIKES: Hike[] = [
     durationMin: 2,
     durationMax: 3,
     difficulty: 'medel',
-    transport: 'Waxholmsbolaget eller buss + färja via Norrtälje (~3 till 4h från Stockholm)',
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v636.pdf — "636 Norrtälje–Björkö … Marums brygga … Simpnäs brygga … ÖSTERSJÖ BRYGGA … Giltig 13 december 2026–20 juni 2027" (läst 2026-12-21)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w30.pdf — "30A SIMPNÄS – ARHOLMA GÄLLER ISFRI PERIOD: 3001 Simpnäs (Björkö) 07.05, Arholma 07.20" (läst 2026-12-21)
+    transport: 'Buss 636 Norrtälje → Simpnäs brygga, sedan Waxholmsbolagets linje 30 till Arholma, 15 min (~3 till 4h från Stockholm); ingen båt från Strömkajen i vintertabellen 13 dec 2026–11 apr 2027',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -206,7 +218,9 @@ export const HIKES: Hike[] = [
     durationMin: 2.5,
     durationMax: 3,
     difficulty: 'medel',
-    transport: 'Waxholmsbolaget från Strömkajen (~2h)',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 Strömkajen 07.30 … Södra Ingmarsö 12.00b; 1351 Strömkajen 08.20 … Södra Ingmarsö 12.55b; 1374 Strömkajen 08.45 … Södra Ingmarsö 13.40b" (läst 2026-12-21)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b" (läst 2026-12-21)
+    transport: 'Waxholmsbolaget linje 13 från Strömkajen till Södra Ingmarsö (4h30 till 4h55) eller linje 10 från Åsättra (ca 30 min när det är isfritt), vintertabell 13 dec 2026–11 apr 2027',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -226,7 +240,8 @@ export const HIKES: Hike[] = [
     durationMin: 2,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Waxholmsbolaget från Strömkajen (~2h)',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "1301 MÅNDAG Strömkajen 07.30 … Boda brygga 10.10/10.15, Puttisholmen |, Gällnö 10.25b; 1351 LÖRDAG Strömkajen 08.20 … Gällnö 11.25b; 1371 SÖNDAG Strömkajen 08.45 … Gällnö 11.55bz" (läst 2026-12-21)
+    transport: 'Waxholmsbolaget linje 11 från Strömkajen (2h55 till 3h10 i vintertabellen 13 dec 2026–11 apr 2027, stoppet vid Gällnö beställs i förväg)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -282,6 +297,7 @@ export const HIKES: Hike[] = [
     suitableForChildren: true,
     suitableForDogs: true,
     bestSeason: 'Maj till september',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "Kosterhavet är Sveriges första marina nationalpark." (läst 2026-12-21)
     tagline: 'Sveriges första marina nationalpark, dramatiska klippor och Västerhavet i alla riktningar.',
     topSweden: 4,
   },
@@ -332,7 +348,8 @@ export const HIKES: Hike[] = [
     durationMin: 1,
     durationMax: 2,
     difficulty: 'lätt',
-    transport: 'Buss 302/312 från Göteborg C → Koön, sedan Marstrandsfärjan (ingår i biljetten)',
+    // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014630200000/ — "Marstrand - Ytterby - Kungälv | Marstrands färjeläge A | Ytterby station B | Kungälv resecentrum 2" (läst 2026-12-21)
+    transport: 'Buss 312 från Göteborg C eller buss 302 från Kungälv/Ytterby station → Marstrands färjeläge på Koön, sedan Marstrandsfärjan (ingår i biljetten)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -354,7 +371,8 @@ export const HIKES: Hike[] = [
     // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014501100000/ — "Spårvagn 11: Saltholmen - Majvallen - Centrum - Bergsjön" (läst 2026-12-13)
     // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "Vrångö–Saltholmen och omvänt", "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-13)
     // KÄLLA: https://tidtabeller.vasttrafik.se/5282__0__LINE__20261213__20270606__88571092-4dde-497a-beb0-0953dbb1b7ee__1,0__2871378.html — "Brännö Husvik–Saltholmen och omvänt", "Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-13)
-    transport: 'Spårvagn linje 11 → Saltholmen, sedan båt linje 281/282',
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "281Vrångö–Saltholmen och omvänt | Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-21)
+    transport: 'Spårvagn linje 11 → Saltholmen, sedan båt linje 281',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -470,7 +488,8 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Spårvagn linje 11 → Saltholmen, båt linje 281/282',
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "281Vrångö–Saltholmen och omvänt | Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-21)
+    transport: 'Spårvagn linje 11 → Saltholmen, båt linje 281',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -527,7 +546,8 @@ export const HIKES: Hike[] = [
     durationMin: 1,
     durationMax: 1.5,
     difficulty: 'lätt',
-    transport: 'Spårvagn linje 11 → Saltholmen, båt linje 282',
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "281Vrångö–Saltholmen och omvänt | Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-21)
+    transport: 'Spårvagn linje 11 → Saltholmen, båt linje 281',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -540,7 +560,8 @@ export const HIKES: Hike[] = [
   },
   {
     slug: 'brando',
-    name: 'Brändö',
+    // KÄLLA: https://tidtabeller.vasttrafik.se/5282__0__LINE__20261213__20270606__88571092-4dde-497a-beb0-0953dbb1b7ee__1,0__2871378.html — "Brännö Husvik–Saltholmen och omvänt" (läst 2026-12-13)
+    name: 'Brännö',
     region: 'goteborg-skargard',
     distanceKm: 2,
     durationMin: 1,
@@ -864,7 +885,9 @@ export const HIKES: Hike[] = [
     suitableForChildren: false,
     suitableForDogs: true,
     bestSeason: 'Maj till oktober',
-    tagline: 'UNESCO-reservat med dramatiska bergssidor och urskogsstämning, Höga kustens hjärta.',
+    // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/skuleskogens-nationalpark — "Bildades 1984 | Här kan du lära dig mer om nationalparken och världsarvet" (läst 2026-12-21)
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000." (läst 2026-12-21)
+    tagline: 'Nationalpark i världsarvet Höga kusten med dramatiska bergssidor och urskogsstämning, kustens hjärta.',
     topSweden: 1,
   },
   {
@@ -894,7 +917,8 @@ export const HIKES: Hike[] = [
     durationMin: 1,
     durationMax: 2,
     difficulty: 'lätt',
-    transport: 'SJ/Norrtåg → Kramfors, sedan sommarbåt (kontrollera aktuell tidtabell)',
+    // KÄLLA: https://www.mfulvon.se/download/18.4c79dab71a0f7d3d19e19fb/1790929130231/%C3%96vik_HAMN_Tidtabell_Ulvon_202609_1nov-23dec.pdf — "M/F Ulvön avgår från Köpmanholmen | Turlista 1 november–23 december 2026" (läst 2026-12-21)
+    transport: 'Båten M/F Ulvön från Köpmanholmen, som enligt turlistan 1 nov–23 dec 2026 går även vintertid (kontrollera aktuell turlista)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -904,7 +928,8 @@ export const HIKES: Hike[] = [
     suitableForDogs: true,
     bestSeason: 'Juni till september',
     // KÄLLA: Länsstyrelsen Västernorrland — Ångermanlandskustens bäst bevarade fiskeläge, grundat på 1500-talet, kapell från 1600-talet.
-    tagline: 'Ångermanlandskustens bäst bevarade fiskeläge på liten ö, nås med sommarbåt och stannar kvar i minnet.',
+    // KÄLLA: https://www.mfulvon.se/download/18.4c79dab71a0f7d3d19e19fb/1790929130231/%C3%96vik_HAMN_Tidtabell_Ulvon_202609_1nov-23dec.pdf — "M/F Ulvön avgår från Köpmanholmen | Turlista 1 november–23 december 2026" (läst 2026-12-21)
+    tagline: 'Ångermanlandskustens bäst bevarade fiskeläge på liten ö, nås med båt från Köpmanholmen och stannar kvar i minnet.',
     topSweden: 8,
   },
   {
@@ -915,7 +940,8 @@ export const HIKES: Hike[] = [
     durationMin: 2.5,
     durationMax: 3.5,
     difficulty: 'medel',
-    transport: 'SJ/Norrtåg → Härnösand/Kramfors, sedan sommarbåt',
+    // KÄLLA: https://www.mfulvon.se/turlistor — "M/F Ulvön avgår från Köpmanholmen | Turen går endast med förbokade biljetter" (läst 2026-12-21)
+    transport: 'Båten M/F Ulvön från Köpmanholmen, med turlistor även för hösten och vintern 2026 (vissa turer bara med förbokad biljett)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -1019,6 +1045,7 @@ export const HIKES: Hike[] = [
     suitableForChildren: false,
     suitableForDogs: true,
     bestSeason: 'Maj till oktober',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000." (läst 2026-12-21)
     tagline: '130 km längs UNESCO-kustens ryggrad. Välj valfri etapp för en oförglömlig vandring.',
   },
   {
@@ -1050,7 +1077,8 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'SJ → Karlskrona/Sölvesborg, sedan bil/buss till Nogersund, sommarbåt till Hanö',
+    // KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/solvesborg-skargard/ — "Mellan den 1 september och 31 maj körs trafiken mellan Nogersund och Hanö som en båtpendel. | Under den perioden gäller samma priser, biljetter och rabatter som på buss och tåg" (läst 2026-12-21)
+    transport: 'SJ → Karlskrona/Sölvesborg, sedan bil/buss till Nogersund, båt till Hanö (25 min, går även vintertid)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -1070,7 +1098,8 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'SJ → Karlskrona, Blekingetrafiken pendelbåt',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "mellan Karlskrona och Aspö | Resan med vägfärjan är avgiftsfri." (läst 2026-12-21)
+    transport: 'SJ → Karlskrona, Trafikverkets avgiftsfria vägfärja Aspöleden',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -1833,7 +1862,8 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Tåg → Valdemarsvik, sedan sommarbåt (kontrollera aktuell tidtabell)',
+    // KÄLLA: https://www.valdemarsvik.se/visit/resa/ — "Östgötatrafikens linjer 46 och 460 trafikerar sträckan längs E22 via Söderköping till Valdemarsvik. | Från Valdemarsvik går linje 464 vidare mot Gryt och Fyrudden." (läst 2026-12-21)
+    transport: 'Buss 46 eller 460 via Söderköping → Valdemarsvik, sedan sommarbåt (kontrollera aktuell tidtabell)',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,
@@ -1852,7 +1882,8 @@ export const HIKES: Hike[] = [
     durationMin: 2,
     durationMax: 3,
     difficulty: 'medel',
-    transport: 'Tåg → Valdemarsvik, sedan buss (kontrollera aktuell tidtabell)',
+    // KÄLLA: https://www.valdemarsvik.se/visit/resa/ — "Östgötatrafikens linjer 46 och 460 trafikerar sträckan längs E22 via Söderköping till Valdemarsvik. | Från Valdemarsvik går linje 464 vidare mot Gryt och Fyrudden." (läst 2026-12-21)
+    transport: 'Buss 46 eller 460 via Söderköping → Valdemarsvik, sedan buss 464 mot Gryt och Fyrudden (kontrollera aktuell tidtabell)',
     carRequired: false,
     ferryRequired: false,
     hasBathing: true,
@@ -1890,7 +1921,8 @@ export const HIKES: Hike[] = [
     durationMin: 2,
     durationMax: 3,
     difficulty: 'medel',
-    transport: 'Tåg → Valdemarsvik, sedan buss eller bil',
+    // KÄLLA: https://www.valdemarsvik.se/visit/resa/ — "Östgötatrafikens linjer 46 och 460 trafikerar sträckan längs E22 via Söderköping till Valdemarsvik. | Från Valdemarsvik går linje 464 vidare mot Gryt och Fyrudden." (läst 2026-12-21)
+    transport: 'Buss 46 eller 460 via Söderköping → Valdemarsvik, sedan buss eller bil',
     carRequired: false,
     ferryRequired: false,
     hasBathing: true,
@@ -1909,7 +1941,8 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Tåg → Valdemarsvik direkt (~2h från Stockholm)',
+    // KÄLLA: https://www.valdemarsvik.se/visit/resa/ — "Östgötatrafikens linjer 46 och 460 trafikerar sträckan längs E22 via Söderköping till Valdemarsvik. | Från Valdemarsvik går linje 464 vidare mot Gryt och Fyrudden." (läst 2026-12-21)
+    transport: 'Buss 46 eller 460 via Söderköping → Valdemarsvik',
     carRequired: false,
     ferryRequired: false,
     hasBathing: true,
@@ -1966,7 +1999,8 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Bil rekommenderas, eller tåg → Valdemarsvik + buss',
+    // KÄLLA: https://www.valdemarsvik.se/visit/resa/ — "Östgötatrafikens linjer 46 och 460 trafikerar sträckan längs E22 via Söderköping till Valdemarsvik. | Från Valdemarsvik går linje 464 vidare mot Gryt och Fyrudden." (läst 2026-12-21)
+    transport: 'Bil rekommenderas, eller buss 46 eller 460 via Söderköping → Valdemarsvik + buss',
     carRequired: false,
     ferryRequired: false,
     hasBathing: true,
@@ -2177,7 +2211,8 @@ export const HIKES: Hike[] = [
     durationMin: 1.5,
     durationMax: 2.5,
     difficulty: 'lätt',
-    transport: 'Bil eller tåg → Valdemarsvik + buss',
+    // KÄLLA: https://www.valdemarsvik.se/visit/resa/ — "Östgötatrafikens linjer 46 och 460 trafikerar sträckan längs E22 via Söderköping till Valdemarsvik. | Från Valdemarsvik går linje 464 vidare mot Gryt och Fyrudden." (läst 2026-12-21)
+    transport: 'Bil eller buss 46 eller 460 via Söderköping → Valdemarsvik + buss',
     carRequired: false,
     ferryRequired: false,
     hasBathing: true,
@@ -2426,7 +2461,8 @@ export const REGIONS: RegionMeta[] = [
   {
     id: 'goteborg-skargard',
     name: 'Göteborgs skärgård',
-    shortDesc: 'Bilfria öar en timme från Göteborg med spårvagn och pendelbåt: Vrångö, Styrsö, Donsö och Marstrand.',
+    // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014630200000/ — "Marstrand - Ytterby - Kungälv | Marstrands färjeläge A | Ytterby station B | Kungälv resecentrum 2" (läst 2026-12-21)
+    shortDesc: 'Bilfria öar en timme från Göteborg: Vrångö, Styrsö och Donsö med spårvagn och pendelbåt, och Marstrand med buss och färja.',
     relatedUrl: '/goteborg-skargard',
   },
   {

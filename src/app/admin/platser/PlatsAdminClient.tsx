@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase'
+import { revalidatePlatsSida } from '@/lib/revalidate-plats'
 
 type PlatsRow = {
   id: string
@@ -48,6 +49,7 @@ export default function PlatsAdminClient({ restaurants }: { restaurants: PlatsRo
       website:       form.website.trim() || null,
       booking_url:   form.booking_url.trim() || null,
     }).eq('id', id)
+    void revalidatePlatsSida(id)
     setSaving(false)
     setSaved(id)
     setEditing(null)
