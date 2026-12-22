@@ -80,7 +80,8 @@ export function JustNu() {
 
 const TURER: [string, string][] = [
   ['/resetips/djuro-grinda-dagstur', 'Djurö till Grinda'],
-  ['/resetips/sandhamn-ytterskargard', 'Sandhamn med Cinderellabåten'],
+  // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
+  ['/resetips/sandhamn-ytterskargard', 'Sandhamn med Cinderellabåten (från 30 april 2027)'],
   ['/resetips/uto-cykeldag', 'Utö på cykel'],
   ['/resetips/marstrand-fastning-och-klippor', 'Marstrand: fästning och klippbad'],
   ['/resetips', 'Alla dagsplaner'],

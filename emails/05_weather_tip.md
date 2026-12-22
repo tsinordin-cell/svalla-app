@@ -15,8 +15,10 @@ Prognosen för **{{best_day}}**: **{{temp}}°** och bara **{{wind}} m/s**. Det �
 
 :::ruta
 ### Grinda: den enkla
-<!-- KÄLLA: src/app/o/island-data.ts (grinda) — Waxholmsbolagets tabell 11, snabbast 1 tim 35, de flesta ~2 h -->
-Naturreservat mitt i skärgården: vandringsleder, klippbad och ett av skärgårdens bästa värdshus. Cirka 2 timmar med Waxholmsbåten från Strömkajen (snabbast 1 tim 35), och den ingår i SL-kortet. Lägre tröskel finns inte.
+<!-- KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027", "Grinda 1 tim 30 min" (läst 2026-12-21) -->
+<!-- KÄLLA: https://sl.se/biljetter/sortiment-och-regler/biljetter-for-resor-med-waxholmsbolagets-skargardsbatar — "Det är inte lågsäsong. Det vill säga att du reser under perioden 30 april–13 september." (läst 2026-12-21) -->
+<!-- KÄLLA: https://grinda.se/en/the-heart-of-the-archipelago-is-set-to-receivesome-love-in-return/ — "In May 2027, we expect to be able to unveil our gem" (läst 2026-12-21) -->
+Naturreservat mitt i skärgården: vandringsleder, klippbad och ett av skärgårdens bästa värdshus, Grinda Wärdshus, som har renoverats sedan hösten 2026 och väntas öppna igen i maj 2027. Cirka 1 timme 30 minuter med Cinderellabåten från Strandvägen, som går 30 april till 26 september 2027, eller med Waxholmsbåten från Strömkajen (kolla restiden i sommartabellen). Mellan 30 april och 13 september gäller SL-biljetten bara inom SL-området mellan Strömkajen och Vaxholm med omnejd, så till Grinda behöver du en Waxholmsbolaget-biljett för resten av resan. Lägre tröskel finns inte.
 
 [Grinda-guiden →](https://svalla.se/o/grinda)
 :::
@@ -30,6 +32,7 @@ Seglarcentrum med bageri, klippor mot öppet hav och Sandhamns Värdshus. Vill d
 
 :::ruta
 ### Finnhamn: den lugna
+<!-- KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-finnhamns-vandrarhem/ — "Juni till augusti är allt öppet på Finnhamn" (läst 2026-12-21) -->
 STF:s vandrarhem och krog i ett naturreservat, med bra kajaktillgång. Lugnt, välskött och sällan trångt, även när prognosen ser ut så här.
 
 [Finnhamn-guiden →](https://svalla.se/o/finnhamn)

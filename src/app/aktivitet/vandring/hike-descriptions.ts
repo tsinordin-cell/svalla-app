@@ -29,9 +29,12 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   finnhamn: {
     // KÄLLA: Stockholm Archipelago Trail, stockholmarchipelagotrail.com (läst 2026-09-18):
     // Finnhamn-etappen är 10,1 km, klassad som medel. Öns egen rundslinga är ~4 km.
-    body: 'Finnhamn i mellersta skärgården är den ö folk rekommenderar för vänner som aldrig vandrat i skärgården. De 4 km är välmarkerade, stigarna är tydliga och utsikten mot omgivande öar är svår att slå. STF-vandrarhemskaféet gör att du kan ta det lugnt med lunch utan att behöva planera matsäck. Stockholm Archipelago Trail går också över ön, i en längre etapp på 10,1 km.',
+    // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-finnhamns-vandrarhem/ — "Juni till augusti är allt öppet på Finnhamn" (läst 2026-12-21)
+    body: 'Finnhamn i mellersta skärgården är den ö folk rekommenderar för vänner som aldrig vandrat i skärgården. De 4 km är välmarkerade, stigarna är tydliga och utsikten mot omgivande öar är svår att slå. Juni till augusti, när allt på Finnhamn har öppet, gör STF-vandrarhemskaféet att du kan ta det lugnt med lunch utan att behöva planera matsäck. Resten av året är öppethållningen begränsad, så ta med egen mat då. Stockholm Archipelago Trail går också över ön, i en längre etapp på 10,1 km.',
     tips: [
-      'Waxholmsbolaget linje 10 från Strömkajen. Räkna med 2 timmars båtresa.',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b, Husarö 14.55, Finnhamn 15.00" (läst 2026-12-21)
+      'Waxholmsbolaget linje 13 från Strömkajen tar 4 tim 50 min till 5 tim 40 min i vintertabellen 13 december 2026–11 april 2027. Snabbare är linje 10 från Åsättra på Ljusterö, cirka 55 minuter när det är isfritt.',
       'Klippbadet på öns södra sida passar utmärkt som avslutning.',
       'Hundar är välkomna. Kolla STF:s regler för vandrarhemsområdet.',
     ],
@@ -40,25 +43,34 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   grinda: {
     body: 'Grinda är öen som gör konverteringen, folk som aldrig vandrat i skärgården förstår det direkt när de kliver av färjan. Den 3 km långa leden kombinerar öppen tallskog med havsvy och slutar vid en av de få sandstränder som finns i Stockholms skärgård. STF-gästgården i hamnen är en av de bästa i skärgården.',
     tips: [
-      'Waxholmsbolaget från Strömkajen (~1h40), köp SL-biljett.',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "1301 MÅNDAG Strömkajen 07.30 … Södra Grinda 09.50; 1421 FREDAG Strömkajen 08.30 … Södra Grinda 11.00" (läst 2026-12-21)
+      // KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/alla-sl-biljetter-galler-mellan-44-bryggor — "Om du till exempel ska resa från Strömkajen till Grinda kan du resa på SL-biljett mellan Strömkajen och Vaxholm och sedan resa på en Waxhomsbolaget-biljett för sträckan mellan Vaxholm och Grinda." (läst 2026-12-21)
+      // KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/sa-galler-sl-biljetten-pa-baten — "Under lågsäsong kan du resa med Waxholmsbolaget med SL:s periodbiljetter som gäller för 30 dagar eller längre." (läst 2026-12-21)
+      'Waxholmsbolaget linje 11 från Strömkajen till Södra Grinda tar 2 tim 20 min till 2 tim 40 min i vintertabellen 13 december 2026–11 april 2027. SL-biljett gäller till Vaxholm, och för sträckan Vaxholm–Grinda behövs en Waxholmsbolaget-biljett, utom under lågsäsong 14 september–29 april då SL:s periodbiljetter för 30 dagar eller längre räcker hela vägen.',
       'Sandstranden är sällsynt i skärgårdssammanhang. Passa på att bada.',
-      'Boka lunch på STF Grinda Wärdshus i förväg under högsommar.',
+      // KÄLLA: https://grinda.se/en/the-heart-of-the-archipelago-is-set-to-receivesome-love-in-return/ — "In May 2027, we expect to be able to unveil our gem ... Our hotel annexes and the rest of the island remain open as always" (läst 2026-12-21)
+      'Boka lunch på STF Grinda Wärdshus i förväg under högsommar. Värdshuset renoveras och väntas öppna igen i maj 2027, men hotellannexen och resten av ön är öppna som vanligt.',
     ],
   },
 
   sandhamn: {
     body: 'Sandhamn i yttre skärgården är lika mycket en plats som en vandring. Rundan runt ön (~5 km) bjuder på färgglada fiskebyggnader, Trouvillestranden och miljöer som inte förändrats sedan segelns guldålder. Avsluta med middag på Sandhamns Värdshus för en dag som sitter kvar länge.',
     tips: [
-      'Waxholmsbolaget linje 12 från Strömkajen (~2h30).',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf — "16A STAVSNÄS – SANDHAMN – HAGEDE: tur 1603 Stavsnäs 09.45 … Sandhamn 10.45bz" (läst 2026-12-21)
+      // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/tidtabeller/ — "Sandhamn 2 tim 30 min" (läst 2026-12-21)
+      // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
+      'Waxholmsbolaget linje 16 från Stavsnäs, cirka en timme i vintertabellen 13 december 2026–11 april 2027. Under säsongen 30 april–26 september 2027 går Cinderellabåten från Strandvägen på 2,5 timmar.',
       'Undvik midsommar och första julihelen, ön är då fullpackad.',
       'Trouvillestranden är populär. Ta en tidig morgonpromenad dit.',
     ],
   },
 
   nattaro: {
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "Skyddat sedan: 2008 | Förvaltare: Skärgårdsstiftelsen" (läst 2026-12-21)
     body: 'Nåttarö naturreservat är vad Stockholms skärgård var innan den moderniserades. Inget folktoget, ingen bryggrestaurang: bara gammal barrskog, klippor och havet längs en ~8 km led. En av de få öar i Stockholms skärgård som fortfarande ger en känsla av verklig vildmark.',
     tips: [
-      'Pendelbåt från Nynäshamn. Kontrollera tidtabellen, trafiken är glesare än till de centrala öarna.',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ: DAG ONSDAG / FREDAG / LÖRDAG / SÖNDAG; tur 2201 Nynäshamn 10.10, Nåttarö 10.40b … Ålö 11.10" (läst 2026-12-21)
+      'Waxholmsbolagets linje 22 från Nynäshamn, cirka en halvtimme. I vintertabellen 13 december 2026–11 april 2027 går båten bara onsdag, fredag, lördag och söndag, så kontrollera tidtabellen.',
       'Packa med all mat och dryck, ingen service på ön.',
       'Delar av reservatet har restriktioner för hundar. Kontrollera Länsstyrelsens webbplats.',
     ],
@@ -67,7 +79,9 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   moja: {
     body: 'Möja är en av få öar i Stockholms skärgård med ett levande, helårsbebott samhälle. Vandringen längs öns vägar och stigar ger en inblick i ett skärgårdsliv som försvunnit från de flesta turistöar: bakgårdar, fiskebryggor och en gammal skola. En vandring som berättar en historia.',
     tips: [
-      'Waxholmsbolaget från Strömkajen (~2h30).',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w14.pdf — "Tur 1405 MÅ,TI,TO: Sollenkroka 17.57 … Norra Stavsudda 18.25b … Korsö (vid Möja) 18.45b … Möjaström (Möja) 19.10" (läst 2026-12-21)
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w14.pdf — "Tur 1421 FREDAG (Gällnö G): Strömkajen 08.30 … Boda brygga 11.19/11.30, Sollenkroka 11.50/11.55 … Möjaström (Möja) 13.25, Berg (Möja) 13.40" (läst 2026-12-21)
+      'Waxholmsbolaget linje 14 från Sollenkroka, 1 tim 10 min till 1 tim 25 min. Direkt från Strömkajen går båten bara på fredagar i vintertabellen 13 december 2026–11 april 2027 och tar då nästan 5 timmar.',
       'Möja Krog har enklare lunch sommartid.',
       'Leden är mer varierad än på Grinda och Finnhamn, bra bekväma skor rekommenderas.',
     ],
@@ -77,7 +91,9 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
     // KÄLLA: sjofartsverket.se, Arholma båk — känningsbåk från 1768 som aldrig haft fyrljus och som tjänade som lotsutkik fram till 1875. Ön har ingen fyr.
     body: 'Arholma är norra skärgårdens yttersta ö och en hel dag i sig. Båken från 1768, en känningsbåk utan fyrljus, som tjänade som lotsutkik fram till 1875, och havsklipporna mot öppet hav skapar en stämning som är svår att hitta närmre Stockholm.',
     tips: [
-      'Räkna med 3 till 4 timmars restid vardera väg. Planera för en tidig start.',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w30.pdf — "30A SIMPNÄS – ARHOLMA GÄLLER ISFRI PERIOD: 3001 Simpnäs (Björkö) 07.05, Arholma 07.20" (läst 2026-12-21)
+      // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "Linjelistan "Gäller: 2026-12-13 till 2027-04-11" hoppar från 25 till 28 (ingen linje 26 eller 27)" (läst 2026-12-21)
+      'Räkna med 3 till 4 timmars restid vardera väg. Sista biten är Waxholmsbolagets linje 30 från Simpnäs, 15 minuter, och ingen båt går från Strömkajen i vintertabellen 13 december 2026–11 april 2027. Planera för en tidig start.',
       'Ta med extra mat, utbudet på ön är begränsat.',
       'Kontrollera aktuella reservatsregler för hundar.',
     ],
@@ -86,7 +102,9 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   ingmarso: {
     body: 'Ingmarsö naturreservat i mellersta skärgården erbjuder välhållen kustnatur utan turistbroschyrer. De ~6 km stigarna tar dig genom omväxlande skog och ut på klipphällar mot havet. En lugn halvdag för den som vill ha skärgårdskaraktär utan folkmassor.',
     tips: [
-      'Waxholmsbolaget från Strömkajen (~2h).',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 Strömkajen 07.30 … Södra Ingmarsö 12.00b; 1351 Strömkajen 08.20 … Södra Ingmarsö 12.55b; 1374 Strömkajen 08.45 … Södra Ingmarsö 13.40b" (läst 2026-12-21)
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b" (läst 2026-12-21)
+      'Waxholmsbolaget linje 13 från Strömkajen till Södra Ingmarsö tar 4 tim 30 min till 4 tim 55 min i vintertabellen 13 december 2026–11 april 2027. Snabbare är linje 10 från Åsättra på Ljusterö till Norra Ingmarsö, cirka 30 minuter när det är isfritt.',
       'Perfekt att kombinera med ett klippbad på öns sydöstra sida.',
       'Bra för familjer med yngre barn, stigarna är tydliga och terrängen hanteras.',
     ],
@@ -95,7 +113,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   gallno: {
     body: 'Gällnö naturreservat har ett tydligt dubbelliv: tät barrskog inåt ön och öppna havsklippor mot yttersidan. Den ~5 km långa leden tar dig igenom båda, en kontrast som är karaktäristisk för mellersta skärgården. Bra kafévagnsdrift vid hamnen sommartid.',
     tips: [
-      'Waxholmsbolaget från Strömkajen (~2h).',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "1301 MÅNDAG Strömkajen 07.30 … Boda brygga 10.10/10.15, Puttisholmen |, Gällnö 10.25b; 1351 LÖRDAG Strömkajen 08.20 … Gällnö 11.25b; 1371 SÖNDAG Strömkajen 08.45 … Gällnö 11.55bz" (läst 2026-12-21)
+      'Waxholmsbolaget linje 11 från Strömkajen, 2 tim 55 min till 3 tim 10 min i vintertabellen 13 december 2026–11 april 2027. På direktturerna från Strömkajen måste stoppet vid Gällnö beställas i förväg.',
       'Reservatets regler är specifika. Läs skyltarna vid bryggan.',
       'Leden är lättgången och passar familjer.',
     ],
@@ -116,6 +135,7 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   // ── BOHUSLÄN ──────────────────────────────────────────────────────────
 
   nordkoster: {
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "Kosterhavet är Sveriges första marina nationalpark." (läst 2026-12-21)
     body: 'Nordkoster är centrum av Sveriges första marina nationalpark och en av landets bästa vandringsöar. De ~8 km längs leden tar dig runt dramatiska klippavsatser mot Västerhavet, ett landskap som ser ut som det är hämtat från en atlantisk nationalpark. Kombineras bäst med ett besök på systerön Sydkoster.',
     tips: [
       'Tåg Göteborg → Strömstad, sedan båt till Koster (~3 till 4h totalt).',
@@ -145,6 +165,7 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   marstrand: {
     body: 'Marstrand är en bilfri ö med Carlstens fästning som dominerande landmärke och en av Bohusläns mest välbevarade stadsmiljöer. Rundan runt ön (~3 km) kombinerar fästningshistoria med havsvy och en av de bästa matscenerna i regionen. Nås enkelt med buss och färja.',
     tips: [
+      // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014630200000/ — "Marstrand - Ytterby - Kungälv | Marstrands färjeläge A | Ytterby station B | Kungälv resecentrum 2" (läst 2026-12-21)
       'Buss 302 mot Ytterby, sedan tåg in till Göteborg, eller ta Marstrandsexpressen direkt. Marstrandsfärjan ingår i Västtrafikbiljetten.',
       'Boka bord på restaurang i god tid under midsommar och regattaveckor.',
       'Fästningen kan besökas med guidade turer sommartid.',
@@ -210,7 +231,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   'vrango-goteborg': {
     body: 'Vrångö längst söderut i Göteborgs skärgård är ett bilfritt naturreservat med direktkontakt med Västerhavet. Klipporna på öns västra sida är råa och obearbetade, en känsla av vildmark som är svår att tro att den nås med spårvagn och pendelbåt från centrala Göteborg.',
     tips: [
-      'Spårvagn linje 11 → Saltholmen, båt linje 281/282.',
+      // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "281Vrångö–Saltholmen och omvänt | Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-21)
+      'Spårvagn linje 11 → Saltholmen, båt linje 281.',
       'Ta med mat, ingen servering på ön.',
       'Stranden på öns södra del är populär för bad.',
     ],
@@ -237,14 +259,15 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   'aspero': {
     body: 'Asperö är den lugna grannen i södra skärgården: bilfri, enkel och med välvalda badklippor längs den korta leden. Perfekt för en halvdag när du vill ha skärgårdskaraktär utan att planera för en hel dag.',
     tips: [
-      'Spårvagn linje 11 → Saltholmen, båt linje 282.',
+      // KÄLLA: https://tidtabeller.vasttrafik.se/5281__0__LINE__20261213__20270606__95d872ec-b99b-40c5-b0db-6cda6c7d2b17__1,0__2871349.html — "281Vrångö–Saltholmen och omvänt | Gäller 13 dec 2026 – 6 jun 2027" (läst 2026-12-21)
+      'Spårvagn linje 11 → Saltholmen, båt linje 281.',
       'Ingen servering. Ta med matsäck.',
       'Lätt att kombinera med Styrsö på samma tur.',
     ],
   },
 
   brando: {
-    body: 'Brändö är en av de minsta bilfria öarna i södra Göteborgs skärgård med en enkel strandpromenad och vy mot Göteborg. En trivsam halvdag för den som vill ha lugn utan att resa långt.',
+    body: 'Brännö är en av de minsta bilfria öarna i södra Göteborgs skärgård med en enkel strandpromenad och vy mot Göteborg. En trivsam halvdag för den som vill ha lugn utan att resa långt.',
     tips: [
       'Spårvagn linje 11 → Saltholmen, båt linje 282.',
       'Perfekt att kombinera med Styrsö eller Asperö.',
@@ -282,7 +305,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   'marstrand-goteborg': {
     body: 'Marstrand med Carlstens fästning är Bohusläns klassiskaste dagsmål och en av de bäst tillgängliga historiska miljöerna i västra Sverige. Rundan runt den bilfria ön (~3 km) kombinerar fästningshistoria med havsvy och ett rikt restaurangutsläpp.',
     tips: [
-      'Buss 302/312 från Göteborg C, sedan Marstrandsfärjan (ingår i Västtrafikbiljetten).',
+      // KÄLLA: https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014630200000/ — "Marstrand - Ytterby - Kungälv | Marstrands färjeläge A | Ytterby station B | Kungälv resecentrum 2" (läst 2026-12-21)
+      'Buss 312 från Göteborg C eller buss 302 från Kungälv eller Ytterby station till Marstrands färjeläge, sedan Marstrandsfärjan (ingår i Västtrafikbiljetten).',
       'Boka restaurang i förväg under sommarsäsongen.',
       'Fästningen erbjuder guidade turer sommartid.',
     ],
@@ -302,7 +326,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
     body: 'Digerhuvud på Fårö har de mest dramatiska raukarna i Sverige, kalkstenskolonner upp till tio meter höga som reser sig ur havet som ett surrealistiskt landskap. Den korta leden (~3 km) tar dig längs strandlinjen förbi formationer som ser ut som skulpturer. En halvdag som stannar kvar länge.',
     tips: [
       'Destination Gotland Nynäshamn → Visby, sedan bil till Fårö (nödvändigt).',
-      'Fårösund till Fåröfärjan ingår inte i Destination Gotland-biljetten.',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/farosundsleden/ — "The Fårösund route runs between Fårösund on northern Gotland and Broa on Fårö. | the crossing time is six minutes. | The journey with the road ferry is free of charge." (läst 2026-12-21)
+      'Fåröfärjan, Trafikverkets Fårösundsleden mellan Fårösund och Broa på Fårö, är avgiftsfri och överfarten tar sex minuter.',
       'Maj och september är bäst, sommaren är het och torr.',
     ],
   },
@@ -389,7 +414,10 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   // ── HÖGA KUSTEN ───────────────────────────────────────────────────────
 
   skuleskogen: {
-    body: 'Skuleskogen är Höga kustens hjärta och ett av de mest dramatiska naturreservaten i Skandinavien. UNESCO-klassade bergsidor reser sig direkt ur havet, ett landskap format av landisens avsmältning och landets fortsatta landhöjning. Spårnätet på 30 km rymmer allt från korta utflykter till flerdagsvandringar.',
+    // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/skuleskogens-nationalpark — "Bildades 1984 | Här kan du lära dig mer om nationalparken och världsarvet" (läst 2026-12-21)
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/skuleskogens-nationalpark.html — "(sammanfattat) more than 30 kilometers of marked trails / över 30 km" (läst 2026-12-21)
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000." (läst 2026-12-21)
+    body: 'Skuleskogen är Höga kustens hjärta och en av de mest dramatiska nationalparkerna i Skandinavien. UNESCO-klassade bergsidor reser sig direkt ur havet, ett landskap format av landisens avsmältning och landets fortsatta landhöjning. Spårnätet på mer än 30 km markerade leder rymmer allt från korta utflykter till flerdagsvandringar.',
     tips: [
       'SJ/Norrtåg → Härnösand eller Kramfors, sedan lokal buss eller bil.',
       // KÄLLA: SVT Västernorrland 2023-05-22 "Vandringsled genom Slåttdalsskrevan stängs av säkerhetsskäl" (Länsstyrelsen Västernorrland: risk för fallande sten, leden omdragen) + sverigesnationalparker.se (200 m lång, 30 m djup)
@@ -410,9 +438,11 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
 
   trysunda: {
     // KÄLLA: Länsstyrelsen Västernorrland (lansstyrelsen.se, naturreservatet Trysunda) — fiskeläget grundat av Gävlefiskare på 1500-talet, kapell från 1600-talet, Ångermanlandskustens bäst bevarade fiskeläge. Även Maringuiden.
-    body: 'Trysunda är en liten fiskehamnsö med Ångermanlandskustens bäst bevarade fiskeläge, grundat av Gävlefiskare på 1500-talet, med fiskarkapell från 1600-talet, nådd med sommarbåt. Den korta leden (~3 km) ger stor känsla: tyst, välhållen och med en hamnatmosfär som är genuint annorlunda. En av de starkaste upplevelserna längs Höga kusten.',
+    // KÄLLA: https://www.mfulvon.se/download/18.4c79dab71a0f7d3d19e19fb/1790929130231/%C3%96vik_HAMN_Tidtabell_Ulvon_202609_1nov-23dec.pdf — "M/F Ulvön avgår från Köpmanholmen | Turlista 1 november–23 december 2026" (läst 2026-12-21)
+    body: 'Trysunda är en liten fiskehamnsö med Ångermanlandskustens bäst bevarade fiskeläge, grundat av Gävlefiskare på 1500-talet, med fiskarkapell från 1600-talet, nådd med båt från Köpmanholmen. Den korta leden (~3 km) ger stor känsla: tyst, välhållen och med en hamnatmosfär som är genuint annorlunda. En av de starkaste upplevelserna längs Höga kusten.',
     tips: [
-      'Sommarbåt från Kramforshållet. Kontrollera aktuella tidtabeller.',
+      // KÄLLA: https://www.mfulvon.se/download/18.4c79dab71a0f7d3d19e19fb/1790929130231/%C3%96vik_HAMN_Tidtabell_Ulvon_202609_1nov-23dec.pdf — "M/F Ulvön avgår från Köpmanholmen | Turlista 1 november–23 december 2026" (läst 2026-12-21)
+      'Båten M/F Ulvön från Köpmanholmen. Den går även på vintern enligt turlistan för 1 november–23 december 2026. Kontrollera aktuella tidtabeller.',
       'Restaurang och café öppet sommartid.',
       'Boka boende i god tid, ön har begränsad kapacitet.',
     ],
@@ -421,13 +451,15 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   ulvon: {
     body: 'Ulvön är mest känd för surströmming men vandringen runt ön (~6 km) är en av Höga kustens bästa. Leden går längs dramatisk klippkust med vy mot Bottenhavet och passerar det välbevarade fiskeläget Ulvöhamn.',
     tips: [
-      'Sommarbåt från Kramforshållet. Kontrollera tidtabell.',
+      // KÄLLA: https://www.mfulvon.se/turlistor — "M/F Ulvön avgår från Köpmanholmen | Turen går endast med förbokade biljetter" (läst 2026-12-21)
+      'Båten M/F Ulvön från Köpmanholmen, med turlistor även för hösten och vintern 2026. Vissa turer går bara med förbokade biljetter. Kontrollera tidtabell.',
       'Ulvöhamns kapell är ett av de vackraste i Norrland.',
       'Surströmmingens säsong är i slutet av augusti.',
     ],
   },
 
   'hogakustenleden': {
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000." (läst 2026-12-21)
     body: 'Höga kustenleden (130 km, UNESCO) är ett av Sveriges mest kompletta vandringsäventyr längs havslinjen. Leden sträcker sig från Härnösand till Örnsköldsvik längs dramatisk kustterräng med extrema höjdskillnader och urskogssektioner.',
     tips: [
       'Dela upp i etapper. De flesta vandrar 2 till 5 dagar.',
@@ -471,18 +503,22 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   // ── BLEKINGE ──────────────────────────────────────────────────────────
 
   'hano': {
-    body: 'Hanö är Blekinges mest mytomspunna ö: en unik engelsk kyrkogård från Napoleonskrigen, fågelrika strandängar och råa ankringsplatser längs en orörd kustlinje. Nås med sommarbåt från Nogersund och ger en känsla av att ha kommit till en annan tid.',
+    // KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/solvesborg-skargard/ — "Mellan den 1 september och 31 maj körs trafiken mellan Nogersund och Hanö som en båtpendel." (läst 2026-12-21)
+    body: 'Hanö är Blekinges mest mytomspunna ö: en unik engelsk kyrkogård från Napoleonskrigen, fågelrika strandängar och råa ankringsplatser längs en orörd kustlinje. Nås med båt från Nogersund och ger en känsla av att ha kommit till en annan tid.',
     tips: [
-      'Sommarbåt från Nogersund. Kontrollera aktuell tidtabell.',
+      // KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/solvesborg-skargard/ — "Mellan den 1 september och 31 maj körs trafiken mellan Nogersund och Hanö som en båtpendel. | Under den perioden gäller samma priser, biljetter och rabatter som på buss och tåg" (läst 2026-12-21)
+      'Båt från Nogersund med M/F Vitaskär, 25 minuter. Mellan 1 september och 31 maj går den som båtpendel med samma biljetter som på buss och tåg. Kontrollera aktuell tidtabell.',
       'Den engelska begravningsplatsen är ett unikt historiskt stopp.',
       'Ingen permanent service på ön. Ta med matsäck.',
     ],
   },
 
   'aspo-blekinge': {
-    body: 'Aspö är en välbevarad skärgårdsö nära Karlskrona med gästbrygga och byatmosfär som är annorlunda mot Stockholms skärgård. Pendelbåten tar dig dit på kort tid och leden (~4 km) ger en fin genomgång av öns kustlandskap.',
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "mellan Karlskrona och Aspö | Resan med vägfärjan är avgiftsfri." (läst 2026-12-21)
+    body: 'Aspö är en välbevarad skärgårdsö nära Karlskrona med gästbrygga och byatmosfär som är annorlunda mot Stockholms skärgård. Vägfärjan tar dig dit på kort tid och leden (~4 km) ger en fin genomgång av öns kustlandskap.',
     tips: [
-      'Blekingetrafiken pendelbåt från Karlskrona.',
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "mellan Karlskrona och Aspö | Resan med vägfärjan är avgiftsfri." (läst 2026-12-21)
+      'Trafikverkets avgiftsfria vägfärja Aspöleden från Karlskrona.',
       'Gästbrygga för de som tar sig dit med egen båt.',
     ],
   },
@@ -549,7 +585,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
     body: 'Nogersund är avresehamnen för Hanöbåten och en charmig fiskehamn i sig med en kort promenad längs vattnet. En bra uppvärmning eller avslutning för en Hanödag.',
     tips: [
       'SJ → Sölvesborg, sedan buss.',
-      'Sommarbåten till Hanö avgår härifrån. Kolla tidtabell.',
+      // KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/solvesborg-skargard/ — "Mellan den 1 september och 31 maj körs trafiken mellan Nogersund och Hanö som en båtpendel." (läst 2026-12-21)
+      'Båten till Hanö avgår härifrån, även vintertid. Kolla tidtabell.',
       'Restaurang och café i byn.',
     ],
   },
@@ -566,7 +603,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   },
 
   'ottenby-oland': {
-    body: 'Ottenby naturreservat på södra Öland är Europas bästa fågelskådningslokal och en av de viktigaste rastplatserna för migrande fåglar i hela Skandinavien. Leden (~5 km) går längs strandängar och kalkstenshällar med Östersjön på ena sidan och alvaret på den andra.',
+    // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/ottenby.html — "under tiden 04-01 - 08-31 beträda det på bilagd karta" (läst 2026-12-21)
+    body: 'Ottenby naturreservat på södra Öland är Europas bästa fågelskådningslokal och en av de viktigaste rastplatserna för migrande fåglar i hela Skandinavien. Leden (~5 km) går längs strandängar och kalkstenshällar med Östersjön på ena sidan och alvaret på den andra. Tänk på att det är tillträdesförbud i ett kartmarkerat område söder om allévägen 1 april–31 augusti.',
     tips: [
       'Tåg → Kalmar, sedan buss KLT söderut på Öland.',
       'Ottenby fågelstation har öppet och erbjuder ringmärkning.',
@@ -578,7 +616,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
     body: 'Borgholm och det dramatiska ruinslottet dominerar centrala Ölands kustlinje. Vandringen runt slottsruinen och längs Borgholms strandkant kombinerar kulturhistoria med kustvy mot Kalmarsund och Gotland i fjärran.',
     tips: [
       'Tåg → Kalmar, sedan buss KLT till Borgholm.',
-      'Borgholms slott kan besökas, öppet sommarsäsong.',
+      // KÄLLA: https://borgholmsslott.se/en/opening-hours/ — "Opening hours 2027: March 20 – April 30: Daily 10 a.m. – 4 p.m. … Oktober 1 – November 7: Daily 10 a.m. – 4 p.m." (läst 2026-12-21)
+      'Borgholms slott kan besökas. Säsongen 2027 är det öppet 20 mars–7 november.',
       'Solliden-palatset (kungafamiljen) ligger intill, kan ses utifrån.',
     ],
   },

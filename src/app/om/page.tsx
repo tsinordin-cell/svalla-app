@@ -236,7 +236,7 @@ export default function OmPage() {
                 <strong>Färje- och busstider</strong>: live från Trafiklab (ResRobot). Datan kommer direkt från SL, Waxholmsbolaget och deras systerbolag. Vi tar inte ansvar för avvikelser.
               </li>
               <li>
-                <strong>Ö-guider och FAQ</strong>: handskrivna av Svallateamet. Vi använder Skärgårdsstiftelsen, Visit Stockholm, vastsverige.com och kommunala turistsidor som källor. Texter granskas innan publicering.
+                <strong>Ö-guider och FAQ</strong>: handskrivna av Svallateamet. Vi använder i första hand kommuner, myndigheter, Skärgårdsstiftelsen och verksamheterna själva som källor, till exempel rederiernas egna tidtabeller. Texter granskas innan publicering.
               </li>
               <li>
                 <strong>Thorkels svar</strong>: genererade av en stor språkmodell (Anthropic Claude). Thorkel hämtar faktadata från Svallas databaser plus live-trafiklab-data. Han kan göra fel, så kontrollera viktiga uppgifter mot officiella källor.
