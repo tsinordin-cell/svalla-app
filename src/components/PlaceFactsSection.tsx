@@ -155,7 +155,7 @@ export default function PlaceFactsSection({
   const groups: FactGroup[] = []
 
   const typeLabel = type ? TYPE_LABEL[type] : null
-  if (typeLabel) groups.push({ label: 'Typ', values: [typeLabel] })
+  // Typen står redan över namnet, så den upprepas inte här (2026-12-23).
 
   const cats = (categories ?? [])
     // Okända koder visas inte – hellre ingen etikett än engelsk rådata.
@@ -172,7 +172,7 @@ export default function PlaceFactsSection({
 
   const fac = (facilities ?? [])
     .map(f => FACILITY_LABEL[f] ?? capitalize(f))
-    .filter(Boolean)
+    .filter(f => !!f && f !== typeLabel)
   if (fac.length > 0) groups.push({ label: 'Faciliteter', values: fac })
 
   // Säsongsfältet visas inte längre. Granskningen 2026-10-19 fann "Endast sommar"
@@ -180,8 +180,7 @@ export default function PlaceFactsSection({
   // utan källa på nästan alla andra. Fältet saknar källa per rad, så hellre tomt.
   void seasonality; void SEASONALITY_LABEL
 
-  // Bara typen står redan i rubrikkortet; då behövs ingen ruta (2026-11-28).
-  if (groups.length === 0 || (groups.length === 1 && groups[0]!.label === 'Typ')) return null
+  if (groups.length === 0) return null
 
   return (
     <section style={{

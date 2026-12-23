@@ -39,7 +39,8 @@ const TYPE_PLACEHOLDERS: Record<FeedbackType, string> = {
 const UTAN_FLYTANDE_KNAPP_EXAKT = ['/planera', '/upptack']
 // 2026-12-23: /o/…, knappen låg ovanpå ösidans kort på telefon. Formuläret öppnas där från "Berätta för oss" längst ner.
 // 2026-12-23: /farjor, knappen täckte klockslagen i linjelistan.
-const UTAN_FLYTANDE_KNAPP = ['/o', '/farjor', '/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
+// 2026-12-23: /upptack/…, knappen täckte texten i kortet. Där står i stället vart man skriver.
+const UTAN_FLYTANDE_KNAPP = ['/o', '/upptack', '/farjor', '/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
 
 export default function FeedbackWidget() {
   const [open, setOpen]       = useState(false)
