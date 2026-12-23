@@ -90,8 +90,15 @@ export default function LastBoatPanel({ islandSlug, islandName }: Props) {
       }
     }
     load()
-    const id = setInterval(load, 60_000)
-    return () => { cancelled = true; clearInterval(id) }
+    // En flik i bakgrunden hämtar inget (kvoten 2026-12-23), men direkt när den visas igen.
+    const id = setInterval(() => { if (!document.hidden) load() }, 60_000)
+    const vidVisning = () => { if (!document.hidden) load() }
+    document.addEventListener('visibilitychange', vidVisning)
+    return () => {
+      cancelled = true
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', vidVisning)
+    }
   }, [islandSlug])
 
   // Live nedräkning — uppdatera klockan var 30 sek
