@@ -12,12 +12,25 @@ export const metadata: Metadata = {
 }
 
 const RADERAS = [
-  'Profil, profilbild, båtinfo och hemmahamn',
-  'Alla loggade turer, med GPS-rutter och foton',
-  'Följningar, bokmärken och gillamarkeringar',
+  'Profil, profilbild, båt och hemmahamn',
+  'Loggade turer, med GPS och turbilder',
+  'Forumbilder',
+  'Följningar, bokmärken, sparade platser och gillamarkeringar',
   'Privata meddelanden',
-  'Pushprenumerationer och notiser',
-  'En aktiv prenumeration avslutas hos Stripe',
+  'Mejllogg och nyhetsbrev',
+  'Pushnotiser',
+  'En pågående betalning avslutas hos Stripe',
+]
+
+const KVAR = [
+  'Forumtexter visas som [Borttaget av användare], så att andras svar fortfarande hör ihop. Ditt namn står inte på dem.',
+  'Foton du lagt på en plats kan ligga kvar där, utan ditt namn.',
+  'Besöksstatistik kan ligga kvar utan konto, webbläsare eller session. Vilket land besöket kom från kan finnas kvar. Hos PostHog är statistiken anonym och inte kopplad till din e-post.',
+  'Feedback du skickat kan ligga kvar, utan koppling till kontot.',
+  'Har du avregistrerat mejl sparas adressen, så att vi inte mejlar igen.',
+  'Stripe behåller kunduppgiften. En pågående betalning avslutas.',
+  'En anmäld kopia av ett meddelande eller en bild kan ligga kvar en tid, som underlag.',
+  'Säkerhetskopior kan finnas kvar en tid.',
 ]
 
 /**
@@ -70,7 +83,7 @@ export default async function RaderaKontoPage() {
             Radera ditt konto
           </h1>
           <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.85)', maxWidth: 460 }}>
-            Vi tar bort ditt konto och din personliga data för gott. Det går inte att ångra.
+            Vi tar bort kontot. Det går inte att ångra. Här ser du vad som försvinner, och vad som kan bli kvar.
           </p>
         </div>
       </header>
@@ -95,10 +108,21 @@ export default async function RaderaKontoPage() {
         </section>
 
         <section style={kort}>
-          <h2 style={kortRubrik}>Det här blir kvar, utan ditt namn</h2>
-          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--txt2)' }}>
-            Dina forumtrådar och svar visas som &ldquo;[Borttaget av användare]&rdquo;, så att andras diskussioner hänger ihop. Ditt namn kopplas inte till dem. Anonym besöksstatistik och feedback du har skickat sparas också, utan koppling till ditt konto.
-          </p>
+          <h2 style={kortRubrik}>Det här kan bli kvar</h2>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 }}>
+            {KVAR.map(rad => (
+              <li key={rad} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, lineHeight: 1.5, color: 'var(--txt2)' }}>
+                <span aria-hidden="true" style={{
+                  flexShrink: 0, width: 18, height: 18, marginTop: 1, borderRadius: '50%',
+                  background: 'rgba(10,123,140,0.1)', color: 'var(--sea, #0a7b8c)',
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700,
+                }}>
+                  ·
+                </span>
+                {rad}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <DeleteAccountForm
