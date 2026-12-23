@@ -1,6 +1,5 @@
 import PlatsSvar from '@/components/PlatsSvar'
 import { oppetRad, resRader } from '@/lib/platsSvar'
-import { datumIStockholm } from '@/lib/thorkel/fakta'
 import { serializeForScript } from '@/lib/serializeForScript'
 import { forbyggUrval } from '@/lib/forbygge'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
@@ -403,7 +402,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    tider: (r as Restaurant & { opening_hours?: string | null }).opening_hours ?? null,
    kontrollerad: (r as Restaurant & { verified_at?: string | null }).verified_at ?? null,
    hemsida: r.website ?? null,
- }, datumIStockholm(new Date()).manad)
+ })
  const svarRader = [...(tidRad ? [tidRad] : []), ...resRader(oSida?.slug ?? null, oSida?.namn ?? '')]
 
  // Det den som driver stället ser i ägarrutan (2026-12-05). Bara det vi faktiskt
@@ -503,7 +502,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
 
  {/* ── Premium-header: namn, one-liner, betyg, prisklass, action-pills ── */}
  <PlacePremiumHeader
-   stangt={!!tidRad?.stangt}
+   stangdaManader={tidRad?.stangdaManader}
    name={r.name}
    oneLiner={oneLiner}
    typeLabel={typeLabel}

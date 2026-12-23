@@ -6,15 +6,14 @@ import { getLandvag } from '@/lib/landvag'
 import { oppettidKort } from '@/lib/oppettidKort'
 import { getIslandNoTransitReason, getIslandTransit } from '@/lib/transit-stops'
 
-export type SvarRad = { ikon: 'clock' | 'ship' | 'sailboat' | 'car' | 'home'; rubrik: string; varde: string; under?: string; lank?: { text: string; href: string }; /** Beskedet visas under namnet, tiderna i rutan. */ stangt?: boolean }
+export type SvarRad = { ikon: 'clock' | 'ship' | 'sailboat' | 'car' | 'home'; rubrik: string; varde: string; under?: string; lank?: { text: string; href: string }; /** Månaderna då det är stängt för säsongen. Beskedet visas under namnet, tiderna i rutan. */ stangdaManader?: number[] }
 
-export function oppetRad(p: { tider: string | null; kontrollerad: string | null; hemsida: string | null }, manad: number): SvarRad | null {
-  const kort = p.kontrollerad ? oppettidKort(p.tider, manad) : null
-  if (kort) {
+export function oppetRad(p: { tider: string | null; kontrollerad: string | null; hemsida: string | null }): SvarRad | null {
+  const tider = p.kontrollerad ? p.tider?.replace(/\s+/g, ' ').trim() : null
+  if (tider) {
     const dag = new Date(p.kontrollerad!).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Stockholm' })
-    return kort.stangt
-      ? { ikon: 'clock', rubrik: 'Öppettider', varde: p.tider!.trim(), under: `Kontrollerat ${dag}.`, stangt: true }
-      : { ikon: 'clock', rubrik: 'Öppettider', varde: kort.text, under: `Kontrollerat ${dag}.` }
+    const stangdaManader = Array.from({ length: 12 }, (_, i) => i + 1).filter(m => oppettidKort(tider, m)?.stangt)
+    return { ikon: 'clock', rubrik: 'Öppettider', varde: tider, under: `Kontrollerat ${dag}.`, stangdaManader }
   }
   if (!p.hemsida) return null
   return { ikon: 'clock', rubrik: 'Öppettider', varde: 'Vi har inga kontrollerade tider', lank: { text: 'Kolla på hemsidan', href: p.hemsida } }
