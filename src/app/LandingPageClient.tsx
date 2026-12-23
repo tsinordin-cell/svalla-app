@@ -1,4 +1,6 @@
 'use client'
+import InlineFeedbackButton from '@/components/InlineFeedbackButton'
+import type { FarjeO } from '@/lib/farjelista-sok'
 import { serializeForScript } from '@/lib/serializeForScript'
 import { useEffect } from 'react'
 import RegionKarta from '@/components/RegionKarta'
@@ -23,6 +25,10 @@ import Startscen from '@/components/Startscen'
 const START_CSS = `
 /* Menyn ljus i samma ton som himlen, marinblå text och logga (Max och Thomas 2026-11-24) */
 .lp-start .mm{background:#efe7d6;color:#0a2540;box-shadow:0 1px 0 rgba(10,37,64,.08)}
+/* Mörkt läge gör annars menyn mörk med marinblå text, alltså oläslig */
+[data-theme="dark"] .lp-start header.mm{background:#efe7d6!important}
+[data-theme="dark"] .lp-start input{color:var(--txt)!important;-webkit-text-fill-color:currentColor}
+[data-theme="dark"] .lp-start input::placeholder{color:var(--txt3)!important;-webkit-text-fill-color:currentColor}
 .lp-start .mm-logga svg [fill="#ffffff"]{fill:#0a2540}
 .lp-start .mm-logga svg [stroke="#ffffff"]{stroke:#0a2540}
 .lp-start .mm-punkt{color:rgba(10,37,64,.85)}
@@ -41,8 +47,8 @@ const START_CSS = `
 .hf-scen{position:relative;z-index:1;background:#efe7d6}
 .hf-scen .ki-scen{border-radius:0;box-shadow:none}
 /* Max 2026-11-24: hela rutan under heron (Tre sätt att ta sig ut) ska synas utan att man scrollar.
-   Heron får det som blir över av skärmhöjden när menyn (68 px) och rutan (cirka 350 px) är borträknade, minst 380 och högst 640 px. */
-@media (min-width:861px){.hf-scen .ki-scen{aspect-ratio:auto;height:clamp(380px,calc(100svh - 418px),640px);min-height:0}}
+   Heron får det som blir över av skärmhöjden när menyn (68 px) och rutan (cirka 410 px med ö-sökningen) är borträknade, minst 380 och högst 640 px. */
+@media (min-width:861px){.hf-scen .ki-scen{aspect-ratio:auto;height:clamp(380px,calc(100svh - 476px),640px);min-height:0}}
 /* Thorkels frågeruta lite lägre och mindre, så att den inte täcker skylten Intresserad av samarbete i den lägre heron */
 .lp-start .th{bottom:12px;scale:.86;transform-origin:left bottom}
 @media (max-width:860px) and (orientation:portrait){.hf-scen .ki-scen{aspect-ratio:1/1}}
@@ -57,6 +63,8 @@ const START_CSS = `
 @media (min-width:861px){.lp-start .julskylt{top:166px;right:22px}}
 /* Julkalenderns paket ligger uppe till vänster, så Spela igen och Hoppa över står under ljudknappen till höger */
 .hf-scen .ki-styr,.hf-scen .ki-styr.ljus{display:none}
+.lp-tips{position:relative;z-index:9;margin:0;padding:12px 20px 36px;text-align:center;font-size:16px;line-height:1.5;color:var(--txt2)}
+.lp-tips button{font-size:16px!important;min-height:44px}
 .lp-dold{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 `
 
@@ -1082,7 +1090,7 @@ function bildkallorHtml(k: Bildkalla[]): string {
   return `<section aria-label="Bildkällor" style="max-width:1160px;margin:0 auto;padding:28px 24px 36px;font-size:12px;line-height:1.7;color:var(--txt3)"><strong style="font-weight:600">Bildkällor</strong> (Wikimedia Commons): ${rader}</section>`
 }
 
-export default function LandingPageClient({ photoMap, bildkallor = [], antalOar, kanslor = [], antalKrogar = 0 }: { kanslor?: StartKansla[]; antalKrogar?: number; photoMap?: Record<string, string>; bildkallor?: Bildkalla[]; antalOar: number }) {
+export default function LandingPageClient({ photoMap, bildkallor = [], antalOar, kanslor = [], antalKrogar = 0, oar = [] }: { oar?: FarjeO[]; kanslor?: StartKansla[]; antalKrogar?: number; photoMap?: Record<string, string>; bildkallor?: Bildkalla[]; antalOar: number }) {
  const router = useRouter()
  useEffect(() => {
  // Auto-redirect till feed borttagen — inloggade användare ska kunna besöka startsidan
@@ -1369,7 +1377,7 @@ export default function LandingPageClient({ photoMap, bildkallor = [], antalOar,
    <Startscen varld dygn="dag" />
   </div>
  <ThorkelHero />
- <TreSatt />
+ <TreSatt oar={oar} />
  <JustNu />
  <VadVillDuKanna kanslor={kanslor} />
  {andraHtml !== null && (
@@ -1403,6 +1411,8 @@ export default function LandingPageClient({ photoMap, bildkallor = [], antalOar,
  </details>
  )}
  <GuidePaVattnet antalKrogar={antalKrogar} />
+ {/* 2026-12-23: i stället för den flytande tipsknappen, som täckte texten i mobilen. */}
+ <p className="lp-tips">Saknar du något eller har du hittat ett fel? <InlineFeedbackButton /></p>
  {slutHtml && <div style={{ position: 'relative', zIndex: 1 }} dangerouslySetInnerHTML={{ __html: slutHtml }} />}
  {/* Julkalendern: litet paket med skylt uppe till vänster i himlen, 1–24 december */}
  <JulkalenderSkylt />

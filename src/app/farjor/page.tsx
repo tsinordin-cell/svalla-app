@@ -5,6 +5,7 @@ import Link from 'next/link'
 import PublicFooter from '@/components/PublicFooter'
 import { SEED_FERRY_ROUTES, fetchDeparturesResult } from '@/lib/ferries'
 import { farjeOmraden } from '@/lib/farjelista'
+import { SOK_CSS } from '@/lib/farjelista-sok'
 import { FarjeSok } from '@/components/FarjeVal'
 import { ogSida } from '@/lib/og-standard'
 
@@ -397,7 +398,7 @@ export default async function FarjorPage() {
   )
 }
 
-const CSS = `
+const CSS = `${SOK_CSS}
 .fa{max-width:760px;margin:0 auto;padding:28px 20px 56px;color:var(--txt)}
 .fa h1{font-family:var(--font-display);font-size:32px;line-height:1.15;margin:0 0 6px}
 .fa h2{font-family:var(--font-display);font-size:24px;line-height:1.2;margin:0 0 4px}
@@ -405,22 +406,7 @@ const CSS = `
 #farjor-intro{font-size:18px;line-height:1.45;color:var(--txt2);margin:0 0 18px}
 .fa-not{font-size:14px;line-height:1.5;color:var(--txt2);margin:0 0 14px}
 .fa-mer{font-size:16px;margin:14px 0 0}
-.fa-mer a,.fv-tom a{color:var(--sea);font-weight:600;text-underline-offset:3px}
-.fv-rad{display:flex;align-items:center;gap:10px;background:var(--surface-1);border:1px solid var(--hairline-strong);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow-soft);color:var(--sea)}
-.fv-rad:focus-within{border-color:var(--sea)}
-.fv-rad input{flex:1;min-width:0;height:44px;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--txt);font:inherit;font-size:18px;padding:0}
-.fv-rad button{height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--sea-knapp);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.fv-antal{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-.fv-tom{font-size:16px;margin:16px 4px 0;color:var(--txt2)}
-.fv-vanliga{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.fv-vanliga a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--hairline-strong);background:var(--surface-1);color:var(--txt);font-size:16px;font-weight:600;text-decoration:none}
-.fv-lista{list-style:none;margin:0;padding:0;background:var(--surface-1);border:1px solid var(--hairline-strong);border-radius:20px;overflow:hidden}
-.fv-traffar{margin-top:12px;box-shadow:var(--shadow-soft)}
-.fv-lista li+li{border-top:1px solid var(--hairline-strong)}
-.fv-lista a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:12px 16px;color:var(--sea);text-decoration:none}
-.fv-lista a>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
-.fv-lista b{font-size:16px;font-weight:600;color:var(--txt)}
-.fv-lista a>span>span{font-size:14px;line-height:1.45;color:var(--txt2)}
+.fa-mer a{color:var(--sea);font-weight:600;text-underline-offset:3px}
 .fa-tid{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
 .fa-tid b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .fa-tabell{font-size:14px;font-weight:600;color:var(--sea);text-align:right;flex-shrink:0;max-width:96px}
@@ -435,6 +421,5 @@ const CSS = `
 .fa-oar{margin-bottom:16px}
 .fa-text{padding:4px 0 20px}
 .fa :is(a,button,summary):focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-@media (hover:hover){.fv-lista a:hover,.fv-vanliga a:hover{background:var(--sea-10)}}
 @media (min-width:768px){.fa{padding-top:44px}.fa h1{font-size:44px}.fa-oar{display:grid;grid-template-columns:1fr 1fr}.fa-oar li+li{border-top:0}.fa-oar li{border-bottom:1px solid var(--hairline-strong)}}
 `

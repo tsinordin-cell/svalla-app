@@ -6,6 +6,8 @@
  * Thorkel-delen och GuidePaVattnet i stället för Din guide / Sätt er krog.
  * Varje del har egen bakgrund, så att den ser likadan ut i ljust och mörkt läge.
  */
+import { FarjeSok } from '@/components/FarjeVal'
+import { SOK_CSS, type FarjeO } from '@/lib/farjelista-sok'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { kommandeDatum, datumBricka } from '@/lib/skargardsdatum'
@@ -19,13 +21,18 @@ const SATT: { rubrik: string; text: string; lank: string; href: string }[] = [
   { rubrik: 'Med egen båt', text: 'Gästhamnar, bryggor och naturhamnar samlade på ett ställe.', lank: 'Hamnar och bryggor', href: '/hamnar-och-bryggor' },
 ]
 
-export function TreSatt() {
+export function TreSatt({ oar }: { oar: FarjeO[] }) {
   return (
-    <section className="sd sd-satt" aria-label="Tre sätt att ta sig ut">
-      <style>{CSS}</style>
+    <section className="sd sd-satt" aria-label="Vart ska du?">
+      <style>{CSS + SOK_CSS}</style>
       <div className="sd-inre">
-        <div className="sd-liten">Ta dig ut</div>
-        <h2 className="sd-h2">Tre sätt att ta sig ut</h2>
+        <div className="sd-vart">
+          <div>
+            <h2 className="sd-h2">Vart ska du?</h2>
+            <p>Se hur du tar dig dit, vad som är öppet och hur du kommer hem.</p>
+          </div>
+          <FarjeSok omraden={[{ namn: 'Alla öar', oar }]} />
+        </div>
         <div className="sd-satt-rad">
           {SATT.map((s, i) => (
             <Link key={s.href} href={s.href} className="sd-satt-spalt">
@@ -198,10 +205,14 @@ const CSS = `
 .sd-knapp{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:#1e5c82;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .sd-knapp-acc{background:#b5591a;flex-shrink:0}
 
+.sd-vart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start;margin-bottom:22px}
+.sd-vart .sd-h2{margin-bottom:8px}
+.sd-vart p:not([class]){margin:0;font-size:16px;line-height:1.5;color:var(--txt2)}
+@media (max-width:860px){.sd-vart{grid-template-columns:minmax(0,1fr);gap:16px}.sd-vart .fv-vanliga{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -24px 0;padding:2px 24px}.sd-vart .fv-vanliga::-webkit-scrollbar{display:none}.sd-vart .fv-vanliga a{flex:none}}
 .sd-satt-rad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fffdf8;border-radius:24px;overflow:hidden;border:1px solid rgba(150,110,60,.16)}
 .sd-satt-spalt{padding:28px;text-decoration:none;color:#192830;border-right:1px solid rgba(150,110,60,.16);display:flex;flex-direction:column;gap:8px;transition:background .2s ease}
 .sd-satt-spalt:last-child{border-right:none}
-.sd-satt-spalt:hover{background:#f6f0e4}
+@media (hover:hover){.sd-satt-spalt:hover{background:#f6f0e4}}
 .sd-satt-nr{font-family:'Playfair Display',Georgia,serif;font-size:40px;line-height:1;color:#b5591a}
 .sd-satt-spalt b{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:#0d2440}
 .sd-satt-spalt p{margin:0;font-size:14.5px;line-height:1.6;color:#3d5865;flex:1}

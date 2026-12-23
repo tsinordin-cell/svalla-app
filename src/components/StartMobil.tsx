@@ -36,11 +36,12 @@ const CSS = `
   .sd-h2,#resmål .section-title,#karta-start .section-title{font-family:'Playfair Display',Georgia,serif;font-size:28px!important;font-weight:700!important;line-height:1.12!important;letter-spacing:-.01em;color:#0d2440!important;margin:0 0 8px!important}
   #resmål .section-sub,#karta-start .section-sub{font-size:15px!important;font-weight:400!important;line-height:1.55!important;color:#3d5865!important;margin:0!important}
   #resmål .section-header,#karta-start .section-header{margin-bottom:20px!important}
-  .sd-satt .sd-h2,.sd-kansla .sd-h2{margin-bottom:18px!important}
+  .sd-kansla .sd-h2{margin-bottom:18px!important}
 
   /* Tre sätt: bladet är ytan, så kortet runt raderna behövs inte */
   .sd-satt-rad{background:transparent;border:none;border-radius:0}
-  .sd-satt-spalt{padding:18px 0;border-bottom:1px solid rgba(150,110,60,.18)}
+  .sd-satt-spalt p{display:none}
+  .sd-satt-spalt{padding:14px 0;border-bottom:1px solid rgba(150,110,60,.18)}
   .sd-satt-spalt:first-child{padding-top:4px}
   .sd-satt-spalt:last-child{padding-bottom:0}
   .sd-satt-nr{width:36px;height:36px;border-radius:50%;background:#f3ece0;display:flex;align-items:center;justify-content:center;font-size:19px!important;font-weight:700}
