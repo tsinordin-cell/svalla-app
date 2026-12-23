@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { arMikrofonNekad, lasGuideStrom, rostTexterUtanStreck, talbarText, THORKEL_ROST_PROMPT, ROST_TEXT } from './rost'
+import { arMikrofonNekad, lasGuideStrom, rostLageText, rostTexterUtanStreck, talbarText, THORKEL_ROST_PROMPT, ROST_TEXT } from './rost'
 
 describe('talbarText', () => {
   it('tar bort länkar, fetstil och adresser', () => {
@@ -25,6 +25,9 @@ describe('röstcopy', () => {
   it('saknar tankstreck', () => {
     expect(rostTexterUtanStreck()).toBe(true)
     expect(ROST_TEXT.knapp).toBe('Prata med Thorkel')
+    expect(ROST_TEXT.skriv).toBe('Skriv i stället')
+    expect(rostLageText('lyssnar')).toBe('Lyssnar')
+    expect(rostLageText('pratar')).toBe('Thorkel pratar')
     expect(THORKEL_ROST_PROMPT).toContain('fraga_thorkel')
   })
 })

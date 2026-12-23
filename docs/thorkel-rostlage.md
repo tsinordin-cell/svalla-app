@@ -16,6 +16,8 @@ ElevenLabs-nycklarna är desamma som för `/gast`.
 
 Utan `ELEVENLABS_API_KEY` och `ELEVENLABS_AGENT_ID` kör röstläget i förhandsvisning. Då lyssnar webbläsaren och läser upp svaret. Textchatten fungerar som vanligt.
 
+När röstläget är igång byts skrivfältet mot en mörk samtalsrad. Där syns Lyssnar, Thorkel tänker eller Thorkel pratar, med lugna vågor. Tangentbordet fälls ihop. Knappen med tangentbord går tillbaka till text, och krysset avslutar röstläget. Korta pauser i talet byter inte texten fram och tillbaka.
+
 ## Nycklar
 
 Samma tre värden som i `docs/gast-rostbot.md`:
