@@ -165,27 +165,24 @@ function FotoKort({ k, ort }: { k: EKort; ort: string }) {
   )
 }
 
-function PartnerKort() {
+/* Egen rad under karusellen: syns utan att man sveper och bryter inte Svallas egna tips (Tom 2026-12-23). */
+function PartnerRad({ ort }: { ort: string }) {
   return (
-    <a href="/partner" className="e-kort e-partner">
-      <span className="e-partner-etikett">Samarbetspartner</span>
-      <b>Din plats här</b>
-      <span>Riktigt foto, öppettider, bokningsknapp och ett erbjudande. Tydligt märkt, och övriga ställen visas som vanligt.</span>
-      <i>Synas på ön →</i>
+    <a href="/partner" className="e-partner">
+      <span><b>Driver du något på {ort}?</b><span>Syns här med foto, öppettider och bokning</span></span>
+      <i aria-hidden="true">→</i>
     </a>
   )
 }
 
-function Karusell({ kort, partner, ort }: { kort: EKort[]; partner?: boolean; ort: string }) {
+function Karusell({ kort, ort }: { kort: EKort[]; ort: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const flytta = (d: number) => { const el = ref.current; if (el) el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' }) }
-  const lista: (EKort | 'partner')[] = [...kort.filter(k => k.foto), ...kort.filter(k => !k.foto)]
-  // Sist, så att besökaren får tipsen först (Tom 2026-12-23).
-  if (partner) lista.push('partner')
+  const lista = [...kort.filter(k => k.foto), ...kort.filter(k => !k.foto)]
   return (
     <div className="e-kar-ram">
       <div className="e-kar" ref={ref}>
-        {lista.map((k, i) => k === 'partner' ? <PartnerKort key="partner" /> : <FotoKort key={k.namn + i} k={k} ort={ort} />)}
+        {lista.map((k, i) => <FotoKort key={k.namn + i} k={k} ort={ort} />)}
       </div>
       {lista.length > 3 && (
         <div className="e-pilar">
@@ -359,10 +356,13 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
 
   const vaxla = (k: string) => setOppna(o => ({ ...o, [k]: !o[k] }))
 
+  // Ett ställe att äta på, ett att bo på och två saker att göra. Samma foto visas aldrig två gånger.
+  const ata = kort.__krogar[0]
+  const bo = kort.__boenden.find(k => k.foto && k.foto.url !== ata?.foto?.url) ?? kort.__boenden[0]
   const urval: EKort[] = [
-    ...kort.__krogar.slice(0, 1).map(k => ({ ...k, etikett: 'Äta' })),
-    ...kort.__boenden.slice(0, 1).map(k => ({ ...k, etikett: 'Bo' })),
-    ...kort.__gora.filter(g => g.foto).slice(0, 2),
+    ...(ata ? [{ ...ata, etikett: 'Äta' }] : []),
+    ...(bo ? [{ ...bo, etikett: 'Bo' }] : []),
+    ...kort.__gora.filter(g => g.foto && g.foto.url !== ata?.foto?.url && g.foto.url !== bo?.foto?.url).slice(0, 2),
   ]
 
   const restidKort = (data.restid.split(' · ')[0] ?? data.restid).trim()
@@ -430,8 +430,9 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
                   {data.boenden.length > 0 && <a href={'/o/' + slug + '/boende'}>Bo <span>{data.boenden.length}</span></a>}
                   {data.gora.length > 0 && <a href={'/o/' + slug + '/aktiviteter'}>Göra <span>{data.gora.length}</span></a>}
                 </nav>
-                <Karusell kort={urval} partner ort={data.namn} />
+                <Karusell kort={urval} ort={data.namn} />
                 <p className="e-not">Utvalt av Svalla. Ordningen bygger inte på betyg eller betalning.</p>
+                <PartnerRad ort={data.namn} />
               </div>
             </section>
           )}
@@ -487,8 +488,9 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
         </div>, hosts['steg-' + si]!, 'steg' + si) : null)}
       {aktiv && (['__krogar', '__boenden', '__gora'] as VirtKey[]).map(k => hosts['v' + k] && plats(aktiv, k) >= 0 ? createPortal(
         <div className="e-stegblock">
-          <Karusell kort={kort[k]} partner={aktiv.partner === k} ort={data.namn} />
+          <Karusell kort={kort[k]} ort={data.namn} />
           <a className="e-allalank" href={kort[k][0]?.href ?? '/o/' + slug}>{k === '__krogar' ? 'Alla krogar och kaféer' : k === '__boenden' ? 'Alla boenden' : 'Allt att göra'} →</a>
+          {aktiv.partner === k && <PartnerRad ort={data.namn} />}
         </div>, hosts['v' + k]!, k) : null)}
       {aktiv && hosts.slut && createPortal(
         <div className="e-slut">
@@ -545,7 +547,7 @@ const CSS = `
 .e-valgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .e-valkort{position:relative;display:flex;align-items:flex-end;height:200px;padding:16px;border-radius:20px;overflow:hidden;border:0;cursor:pointer;text-align:left;color:#fff;background:#1e5c82 center/cover no-repeat;font:inherit;transition:transform .25s ease,box-shadow .25s ease}
 .e-valkort::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,0) 35%,rgba(8,24,38,.8) 100%);transition:opacity .25s ease}
-.e-valkort:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--hairline-strong)}
+@media (hover:hover){.e-valkort:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--hairline-strong)}}
 .e-valkort:hover::before{opacity:.8}
 .e-valkort-mal{background:var(--surface-1);color:var(--txt);border:1px solid var(--hairline-strong)}
 .e-valkort-mal::before{display:none}
@@ -571,7 +573,7 @@ const CSS = `
 .e-kar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .e-kar::-webkit-scrollbar{display:none}
 .e-kort{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;height:320px;padding:18px;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background:#0d2440 center/cover no-repeat;transition:transform .25s ease,box-shadow .25s ease}
-.e-kort:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,36,64,.16)}
+@media (hover:hover){.e-kort:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,36,64,.16)}}
 .e-kort-foto::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,0) 30%,rgba(8,24,38,.85) 100%)}
 .e-kort-mal{background:var(--surface-1);color:var(--txt);border:1px solid var(--hairline-strong)}
 .e-kort-ikon{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:120px;height:120px;object-fit:contain}
@@ -581,11 +583,12 @@ const CSS = `
 .e-kort-besk{font-size:13.5px;line-height:1.45;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .e-kort-text i{font-style:normal;font-size:12px;font-weight:600;opacity:.85}
 .e-kort-text em{font-style:normal;font-size:12px;opacity:.85;margin-top:4px}
-.e-partner{background:var(--surface-1);color:var(--txt);border:2px dashed #b5591a;justify-content:center;gap:8px}
-.e-partner-etikett{font:800 10.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-text)}
-.e-partner b{font-family:'Playfair Display',Georgia,serif;font-size:24px}
-.e-partner span{font-size:13.5px;line-height:1.5;color:var(--txt2)}
-.e-partner i{font-style:normal;font-size:14px;font-weight:700;color:var(--sea)}
+.e-partner{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 18px;border-radius:20px;border:1px solid var(--hairline-strong);background:var(--surface-1);color:var(--txt);text-decoration:none}
+.e-partner>span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.e-partner b{font-size:16px;font-weight:600}
+.e-partner>span>span{font-size:14px;line-height:1.5;color:var(--txt2)}
+.e-partner i{font-style:normal;font-size:20px;color:var(--sea)}
+.e-partner:hover{border-color:var(--sea)}
 .e-pilar{display:none}
 .e-not{font-size:12px;color:var(--txt3);margin:10px 0 0}
 .e-bra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
@@ -658,7 +661,7 @@ a.e-bra-rad:hover{border-color:var(--sea)}
   }
 #osida-innehall>[data-osdel]:not([data-ehost]){max-width:860px;width:100%}
 [data-ehubopen]>div:first-child:has(>h2),[data-ehubopen]>h2{display:none !important}
-.e-valkort:focus-visible,.e-kort:focus-visible,.e-rad:focus-visible,.e-forsta:focus-visible,.e-bra-rad:focus-visible,.e-snabb a:focus-visible,.e-chip-lank:focus-visible,.e-bak:focus-visible{outline:3px solid #f2a25c;outline-offset:3px}
+.e-valkort:focus-visible,.e-kort:focus-visible,.e-rad:focus-visible,.e-forsta:focus-visible,.e-bra-rad:focus-visible,.e-partner:focus-visible,.e-snabb a:focus-visible,.e-chip-lank:focus-visible,.e-bak:focus-visible{outline:3px solid #f2a25c;outline-offset:3px}
 @media (min-width:901px){.e-sektion{padding-top:56px}.e-allt{padding-top:64px}}
 @media (max-width:700px){#osida-innehall{padding-left:16px !important;padding-right:16px !important}}
 @media (prefers-reduced-motion:reduce){.e-valkort,.e-kort{transition:none}}
