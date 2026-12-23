@@ -1,6 +1,8 @@
 'use client'
 import TillbakaTillRutt from '@/components/TillbakaTillRutt'
 import SaveIslandButton from '@/components/SaveIslandButton'
+import OsidaIdag from '@/components/OsidaIdag'
+import BilderOchFotografer, { type NamngivenBild } from '@/components/BilderOchFotografer'
 /**
  * Förslag E, Navet (Max 2026-11-27): ösidan som ett kort nav i stället för ett långt dokument.
  *
@@ -18,7 +20,7 @@ import { createPortal } from 'react-dom'
 import type { OsidaData } from './OsidaForslag'
 import { platsbild, vagbild, toppbild } from '@/lib/platsbilder'
 
-type Foto = { url: string; fotograf: string; licens: string; ovrig?: boolean }
+type Foto = { url: string; fotograf: string; licens: string; ovrig?: boolean; kalla?: string; licensUrl?: string }
 type EKort = { namn: string; etikett?: string; text: string; sasong?: string; foto?: Foto; ikon: string; href: string }
 type VirtKey = '__krogar' | '__boenden' | '__gora'
 type Vag = {
@@ -157,7 +159,7 @@ function FotoKort({ k, ort }: { k: EKort; ort: string }) {
         <b>{k.namn}</b>
         <span className="e-kort-besk">{k.text}</span>
         {k.sasong && <i>Säsong: {k.sasong}</i>}
-        {k.foto && <em>{k.foto.ovrig ? 'Bild från ' + ort + '. ' : ''}Foto: {k.foto.fotograf}, {k.foto.licens}</em>}
+        {k.foto?.ovrig && <em>Bild från {ort}</em>}
       </span>
     </a>
   )
@@ -241,7 +243,7 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
         if (el.dataset.ehost) continue
         const k = nyckel(el)
         el.dataset.osdel = k
-        if (k === 'avgang' && tomAvgang(el)) continue
+        if ((k === 'avgang' && tomAvgang(el)) || (k === 'sistabat' && !el.textContent?.trim())) continue
         if (!finns.has(k)) finns.set(k, el.querySelector('h2')?.textContent?.trim() ?? '')
       }
       setRader(ALLT.filter(a => finns.has(a.k)).map(a => ({ k: a.k, etikett: finns.get(a.k) || a.etikett })))
@@ -258,6 +260,7 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
       for (let i = 0; i < 4; i++) ny('steg-' + i)
       ny('v__krogar'); ny('v__boenden'); ny('v__gora')
       ny('slut')
+      ny('bilder')
       setHosts(h)
       c.addEventListener('click', klick)
     }
@@ -291,7 +294,8 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
       const id = el.dataset.ehost
       if (id) {
         let ord = -1
-        if (!aktiv) {
+        if (id === 'bilder') ord = 999
+        else if (!aktiv) {
           if (id === 'allt') ord = 296
           else if (id === 'fler') ord = rader.length > SYNLIGA_RADER && !flerRader ? 300 + 4 * SYNLIGA_RADER - 1 : -1
           else if (id.startsWith('rad-')) {
@@ -362,6 +366,11 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
 
   const restidKort = (data.restid.split(' · ')[0] ?? data.restid).trim()
   const hubfoto = toppbild(slug) ?? data.foto
+  const bilder: NamngivenBild[] = [
+    ...(hubfoto ? [{ kort: 'Bilden överst', bild: hubfoto }] : []),
+    ...ALLA_VAGAR.flatMap(v => { const b = vagbild(slug, v.id); return b ? [{ kort: v.namn, bild: b }] : [] }),
+    ...[...kort.__krogar, ...kort.__boenden, ...kort.__gora].flatMap(k => k.foto ? [{ kort: k.namn, bild: k.foto }] : []),
+  ]
   const topbild = aktiv ? (vagbild(slug, aktiv.id) ?? hubfoto) : hubfoto
 
   return (
@@ -370,7 +379,8 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
 
       {!aktiv ? (
         <>
-          <header className="e-topp" style={hubfoto ? { backgroundImage: "url('" + hubfoto.url + "')" } : undefined}>
+          {/* div, inte header: globals.css målar över varje header i mörkt läge, så fotot försvann (2026-12-23). */}
+          <div className="e-topp" style={hubfoto ? { backgroundImage: "url('" + hubfoto.url + "')" } : undefined}>
             {/* Säger var man kom ifrån och tar en tillbaka dit; med en direktlänk
                 går den till öns region i listan Öar (Tom 2026-12-14). */}
             <TillbakaTillRutt radKlass="e-rutt-rad" className="e-chip e-chip-lank e-rutt" reserv={{ href: data.oarHref ?? '/oar', text: 'Öar', namn: 'Till listan med öar' }} />
@@ -380,17 +390,12 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
               <nav className="e-smulor" aria-label="Brödsmulor"><a href="/">Hem</a> › <a href={data.regionHref}>{data.region}</a> › <span>{data.namn}</span></nav>
               <h1 className="e-h1">{data.namn}</h1>
               <p className="e-tagline">{data.tagline}</p>
-              <div className="e-chips">
-                {data.restid && <a href={'/o/' + slug + '/komma-dit'} className="e-chip e-chip-lank" title={data.restid} aria-label={'Ta dig till ' + data.namn + ': ' + data.restid}><Ikon namn="ship" klass="e-chip-ikon" /><span>{restidKort}</span><i aria-hidden="true">→</i></a>}
-                {data.sasong && <span className="e-chip"><Ikon namn="sun" klass="e-chip-ikon" /><span>{data.sasong}</span></span>}
-              </div>
             </div>
-            {hubfoto && <div className="e-kredit">Foto: {hubfoto.fotograf}, {hubfoto.licens}</div>}
-          </header>
+          </div>
 
           <section className="e-val" id="e-val">
             <div className="e-inre">
-              <div className="e-liten">Välj din väg</div>
+              <OsidaIdag slug={slug} namn={data.namn} restid={restidKort} sasong={data.sasong} />
               <h2 className="e-h2">Vad vill du göra på {data.namn}?</h2>
               {data.perfekt && <p className="e-passar"><b>Passar för</b> {data.perfekt}</p>}
               <div className="e-valgrid">
@@ -401,7 +406,6 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
                       {!f && <Ikon namn={v.ikon} klass="e-valkort-ikon" />}
                       {senast === v.id && <span className="e-senast">Ditt senaste val</span>}
                       <span className="e-valkort-text"><b>{v.namn}</b><span>{v.fraga}</span></span>
-                      {f && <span className="e-valkort-kredit">{f.ovrig ? 'Bild från ' + data.namn + '. ' : ''}Foto: {f.fotograf}, {f.licens}</span>}
                     </button>
                   )
                 })}
@@ -451,14 +455,13 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
               {aktiv.steg.map((s, i) => <a key={s.rubrik} href={'#e-steg-' + i}><span>{i + 1}</span>{s.rubrik}</a>)}
             </div>
           </div>
-          <header className="e-vagtopp" style={topbild ? { backgroundImage: "url('" + topbild.url + "')" } : undefined}>
+          <div className="e-vagtopp" style={topbild ? { backgroundImage: "url('" + topbild.url + "')" } : undefined}>
             <div className="e-topp-inre">
               <div className="e-liten e-ljus">Din väg på {data.namn}</div>
               <h1 className="e-h1 e-h1-vag">{aktiv.id === 'visa' ? 'Första gången på ' + data.namn : aktiv.namn + ' på ' + data.namn}</h1>
               <p className="e-tagline">{aktiv.fraga}</p>
             </div>
-            {topbild && <div className="e-kredit">{topbild.ovrig ? 'Bild från ' + data.namn + '. ' : ''}Foto: {topbild.fotograf}, {topbild.licens}</div>}
-          </header>
+          </div>
         </>
       )}
 
@@ -468,6 +471,7 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
           <h2 className="e-h2">Läs på i lugn och ro</h2>
           <p>Allt vi vet om ön, samlat. Tryck på en rubrik för att öppna.</p>
         </div>, hosts.allt)}
+      {hosts.bilder && createPortal(<BilderOchFotografer bilder={bilder} ort={data.namn} />, hosts.bilder)}
       {rader.map(r => hosts['rad-' + r.k] ? createPortal(
         <button type="button" className={'e-rad' + (oppna[r.k] ? ' e-rad-oppen' : '')} aria-expanded={!!oppna[r.k]} onClick={() => vaxla(r.k)}>
           <span>{r.etikett}</span><i aria-hidden="true" />
@@ -507,20 +511,20 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
 const CSS = `
 #osida-hero{display:none}
 .e-inre{max-width:1080px;margin:0 auto;padding:0 20px}
-.e-liten{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a8501a;margin:0 0 6px}
+.e-liten{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-text);margin:0 0 6px}
 .e-ljus{color:#f2c27a}
-.e-h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.12;color:#0d2440;margin:0;letter-spacing:-.01em}
+.oi+.e-h2{margin-top:32px}
+.e-h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.12;color:var(--txt);margin:0;letter-spacing:-.01em}
 .e-topp,.e-vagtopp{position:relative;display:flex;align-items:flex-end;color:#fff;background:#1e5c82 center/cover no-repeat}
 .e-topp{height:clamp(380px,58vh,620px)}
 .e-vagtopp{height:clamp(220px,32vh,340px)}
-.e-topp::before,.e-vagtopp::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,.12) 0%,rgba(8,24,38,.3) 45%,rgba(8,24,38,.84) 100%)}
+.e-topp::before,.e-vagtopp::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,.2) 0%,rgba(8,24,38,.28) 35%,rgba(8,24,38,.68) 68%,rgba(8,24,38,.88) 100%)}
 .e-topp-inre{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .e-topp-inre{position:relative;width:100%;max-width:1080px;margin:0 auto;padding:0 20px 64px}
 .e-vagtopp .e-topp-inre{padding-bottom:28px}
 .e-smulor{font-size:12.5px;color:rgba(255,255,255,.85);margin-bottom:10px}
 .e-smulor a{color:rgba(255,255,255,.92);text-decoration:none}
-.e-h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(48px,9vw,96px);line-height:.95;margin:0 0 10px;letter-spacing:-.02em;color:#fff}
-.e-h1-vag{font-size:clamp(34px,6vw,60px);line-height:1.02}
+.e-h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(32px,3.2vw + 8px,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;color:#fff}
 .e-tagline{font-size:clamp(16px,2vw,20px);line-height:1.45;margin:0 0 16px;max-width:44ch;color:rgba(255,255,255,.95)}
 .e-chips{display:flex;flex-wrap:wrap;gap:8px}
 .e-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 14px 7px 8px;border-radius:18px;text-shadow:none;background:rgba(255,253,248,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);font:600 13px Inter,system-ui,sans-serif}
@@ -534,99 +538,96 @@ const CSS = `
 .e-spara-rad{position:absolute;top:16px;left:0;right:0;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px;display:flex;justify-content:flex-end;pointer-events:none}
 .e-spara{pointer-events:auto;gap:6px;padding:7px 14px 7px 11px;color:#fff;text-shadow:none}
 .e-spara:focus-visible{outline:3px solid #f2a25c;outline-offset:3px}
-.e-passar{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3d5865}
-.e-passar b{color:#0d2440;margin-right:4px}
-.e-kredit{position:absolute;right:12px;bottom:40px;font-size:10px;color:rgba(255,255,255,.7)}
-.e-vagtopp .e-kredit{bottom:8px}
-.e-val{position:relative;margin-top:-30px;background:#f7f1e7;border-radius:28px 28px 0 0;padding:26px 0 8px;scroll-margin-top:calc(var(--e-topp,0px) + 8px)}
+.e-passar{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--txt2)}
+.e-passar b{color:var(--txt);margin-right:4px}
+.e-val{position:relative;margin-top:-30px;background:var(--bg);border-radius:28px 28px 0 0;padding:26px 0 8px;scroll-margin-top:calc(var(--e-topp,0px) + 8px)}
 .e-valgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .e-valkort{position:relative;display:flex;align-items:flex-end;height:200px;padding:16px;border-radius:20px;overflow:hidden;border:0;cursor:pointer;text-align:left;color:#fff;background:#1e5c82 center/cover no-repeat;font:inherit;transition:transform .25s ease,box-shadow .25s ease}
 .e-valkort::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,0) 35%,rgba(8,24,38,.8) 100%);transition:opacity .25s ease}
-.e-valkort:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,36,64,.18)}
+.e-valkort:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--hairline-strong)}
 .e-valkort:hover::before{opacity:.8}
-.e-valkort-mal{background:linear-gradient(160deg,#fffaf1,#efe4d0);color:#0d2440;border:1px solid rgba(150,110,60,.18)}
+.e-valkort-mal{background:var(--surface-1);color:var(--txt);border:1px solid var(--hairline-strong)}
 .e-valkort-mal::before{display:none}
 .e-valkort-ikon{position:absolute;top:14px;right:14px;width:64px;height:64px;object-fit:contain}
 .e-valkort-text{position:relative;display:flex;flex-direction:column;gap:2px}
-.e-valkort-kredit{position:absolute;top:10px;right:12px;max-width:70%;text-align:right;font-size:10px;line-height:1.3;color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .e-valkort-text b{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.1}
 .e-valkort-text span{font-size:13.5px;opacity:.92}
 .e-senast{position:absolute;top:12px;left:12px;z-index:1;font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#f2a25c;color:#0d2440;border-radius:999px;padding:5px 10px}
-.e-forsta{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:14px 18px;border-radius:18px;border:1px dashed rgba(30,92,130,.45);background:#fffdf8;color:#0d2440;cursor:pointer;text-align:left;font:inherit}
-.e-forsta:hover{border-style:solid;border-color:#1e5c82}
+.e-forsta{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:14px 18px;border-radius:18px;border:1px dashed var(--sea);background:var(--surface-1);color:var(--txt);cursor:pointer;text-align:left;font:inherit}
+.e-forsta:hover{border-style:solid;border-color:var(--sea)}
 .e-forsta-ikon{width:40px;height:40px;object-fit:contain;flex-shrink:0}
 .e-forsta>span{display:flex;flex-direction:column;flex:1}
 .e-forsta b{font-family:'Playfair Display',Georgia,serif;font-size:19px}
-.e-forsta>span>span{font-size:13.5px;color:#3d5865}
-.e-forsta i,.e-bra-rad i{font-style:normal;font-size:20px;color:#1e5c82}
+.e-forsta>span>span{font-size:13.5px;color:var(--txt2)}
+.e-forsta i,.e-bra-rad i{font-style:normal;font-size:20px;color:var(--sea)}
 .e-sektion{padding:40px 0 0}
 .e-rubrikrad{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:12px}
 .e-snabb{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.e-snabb a{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;color:#0d2440;text-decoration:none;background:#fffdf8;border:1px solid rgba(150,110,60,.22);border-radius:999px;padding:8px 10px 8px 16px;transition:border-color .2s ease}
-.e-snabb a:hover{border-color:#1e5c82}
-.e-snabb span{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#f3ece0;color:#a8501a;font-size:12px;font-weight:700}
+.e-snabb a{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;color:var(--txt);text-decoration:none;background:var(--surface-1);border:1px solid var(--hairline-strong);border-radius:999px;padding:8px 10px 8px 16px;transition:border-color .2s ease}
+.e-snabb a:hover{border-color:var(--sea)}
+.e-snabb span{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--sea-10);color:var(--acc-text);font-size:12px;font-weight:700}
 .e-kar-ram{position:relative}
 .e-kar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .e-kar::-webkit-scrollbar{display:none}
 .e-kort{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;height:320px;padding:18px;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background:#0d2440 center/cover no-repeat;transition:transform .25s ease,box-shadow .25s ease}
 .e-kort:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,36,64,.16)}
 .e-kort-foto::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,0) 30%,rgba(8,24,38,.85) 100%)}
-.e-kort-mal{background:linear-gradient(165deg,#fffaf1,#efe4d0);color:#0d2440;border:1px solid rgba(150,110,60,.18)}
+.e-kort-mal{background:var(--surface-1);color:var(--txt);border:1px solid var(--hairline-strong)}
 .e-kort-ikon{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:120px;height:120px;object-fit:contain}
 .e-kort-text{position:relative;display:flex;flex-direction:column;gap:3px}
 .e-kort-text small{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 .e-kort-text b{font-family:'Playfair Display',Georgia,serif;font-size:23px;line-height:1.12}
 .e-kort-besk{font-size:13.5px;line-height:1.45;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .e-kort-text i{font-style:normal;font-size:12px;font-weight:600;opacity:.85}
-.e-kort-text em{font-style:normal;font-size:10px;opacity:.7;margin-top:4px}
-.e-partner{background:#fff7ec;color:#0d2440;border:2px dashed #b5591a;justify-content:center;gap:8px}
-.e-partner-etikett{font:800 10.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a8501a}
+.e-kort-text em{font-style:normal;font-size:12px;opacity:.85;margin-top:4px}
+.e-partner{background:var(--surface-1);color:var(--txt);border:2px dashed #b5591a;justify-content:center;gap:8px}
+.e-partner-etikett{font:800 10.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-text)}
 .e-partner b{font-family:'Playfair Display',Georgia,serif;font-size:24px}
-.e-partner span{font-size:13.5px;line-height:1.5;color:#3d5865}
-.e-partner i{font-style:normal;font-size:14px;font-weight:700;color:#1e5c82}
+.e-partner span{font-size:13.5px;line-height:1.5;color:var(--txt2)}
+.e-partner i{font-style:normal;font-size:14px;font-weight:700;color:var(--sea)}
 .e-pilar{display:none}
-.e-not{font-size:12px;color:#5b7280;margin:10px 0 0}
+.e-not{font-size:12px;color:var(--txt3);margin:10px 0 0}
 .e-bra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.e-bra-rad{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#fffdf8;border:1px solid rgba(150,110,60,.16);color:#0d2440;text-decoration:none}
-a.e-bra-rad:hover{border-color:#1e5c82}
+.e-bra-rad{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--surface-1);border:1px solid var(--hairline-strong);color:var(--txt);text-decoration:none}
+a.e-bra-rad:hover{border-color:var(--sea)}
 .e-bra-ikon{width:40px;height:40px;object-fit:contain;flex-shrink:0}
 .e-bra-rad>span{display:flex;flex-direction:column;flex:1;min-width:0}
 .e-bra-rad b{font-size:15px}
-.e-bra-rad>span>span{font-size:13px;color:#3d5865;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.e-bra-rad>span>span{font-size:13px;color:var(--txt2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .e-allt{padding:48px 0 14px}
-.e-allt p{font-size:14px;color:#3d5865;margin:8px 0 0}
-.e-rad{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 4px;border:0;border-top:1px solid rgba(13,36,64,.12);background:transparent;cursor:pointer;font:600 16px Inter,system-ui,sans-serif;color:#0d2440;text-align:left}
+.e-allt p{font-size:14px;color:var(--txt2);margin:8px 0 0}
+.e-rad{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 4px;border:0;border-top:1px solid var(--hairline-strong);background:transparent;cursor:pointer;font:600 16px Inter,system-ui,sans-serif;color:var(--txt);text-align:left}
 .e-rad i{position:relative;width:14px;height:14px;flex-shrink:0}
-.e-rad:hover{color:#1e5c82}
-.e-rad i::before,.e-rad i::after{content:'';position:absolute;left:0;top:6px;width:14px;height:2px;background:#1e5c82;border-radius:2px;transition:transform .2s ease}
+.e-rad:hover{color:var(--sea)}
+.e-rad i::before,.e-rad i::after{content:'';position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--sea);border-radius:2px;transition:transform .2s ease}
 .e-rad i::after{transform:rotate(90deg)}
 .e-rad-oppen i::after{transform:rotate(0)}
-.e-fler{display:block;width:100%;padding:14px;border:0;border-top:1px solid rgba(13,36,64,.12);background:transparent;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#1e5c82;text-align:left}
-.e-bar{position:sticky;top:calc(var(--e-topp,0px) + env(safe-area-inset-top,0px));z-index:45;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,110,60,.18)}
+.e-fler{display:block;width:100%;padding:14px;border:0;border-top:1px solid var(--hairline-strong);background:transparent;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:var(--sea);text-align:left}
+.e-bar{position:sticky;top:calc(var(--e-topp,0px) + env(safe-area-inset-top,0px));z-index:45;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline-strong)}
 .e-bak{flex-shrink:0;font:700 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:0;background:#0d2440;color:#fff;cursor:pointer}
 .e-bar-steg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .e-bar-steg::-webkit-scrollbar{display:none}
-.e-bar-steg a{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;font:600 13px Inter,system-ui,sans-serif;color:#0d2440;text-decoration:none;background:#fffdf8;border:1px solid rgba(150,110,60,.2);border-radius:999px;padding:5px 12px 5px 5px}
+.e-bar-steg a{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;font:600 13px Inter,system-ui,sans-serif;color:var(--txt);text-decoration:none;background:var(--surface-1);border:1px solid var(--hairline-strong);border-radius:999px;padding:5px 12px 5px 5px}
 .e-bar-steg a span,.e-stegnr{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#b5591a;color:#fff;font-size:11.5px;font-weight:700}
 .e-steghuvud{display:flex;align-items:center;gap:14px;padding:28px 0 12px;scroll-margin-top:calc(var(--e-topp,0px) + 64px)}
 .e-stegnr{width:40px;height:40px;font-size:17px;flex-shrink:0}
-.e-steghuvud small{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a8501a}
-.e-steghuvud h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,30px);line-height:1.15;color:#0d2440;margin:2px 0 0}
+.e-steghuvud small{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-text)}
+.e-steghuvud h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,30px);line-height:1.15;color:var(--txt);margin:2px 0 0}
 .e-stegblock{margin-bottom:8px}
-.e-allalank{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#1e5c82;text-decoration:none}
+.e-allalank{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--sea);text-decoration:none}
 [data-eklamp]{max-height:460px;overflow:hidden;position:relative;cursor:pointer}
-[data-eklamp]::after{content:'Visa allt';position:absolute;left:0;right:0;bottom:0;height:130px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;background:linear-gradient(180deg,rgba(247,241,231,0),#f7f1e7 70%);font:700 14px Inter,system-ui,sans-serif;color:#1e5c82}
-.e-slut{margin:36px 0 12px;padding:24px;border-radius:22px;background:#fffdf8;border:1px solid rgba(150,110,60,.16)}
+[data-eklamp]::after{content:'Visa allt';position:absolute;left:0;right:0;bottom:0;height:130px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;background:linear-gradient(180deg,transparent,var(--bg) 70%);font:700 14px Inter,system-ui,sans-serif;color:var(--sea)}
+.e-slut{margin:36px 0 12px;padding:24px;border-radius:22px;background:var(--surface-1);border:1px solid var(--hairline-strong)}
 .e-slutlankar{display:flex;gap:18px;flex-wrap:wrap}
-.e-slutlankar a{font-size:15px;font-weight:700;color:#1e5c82;text-decoration:none}
+.e-slutlankar a{font-size:15px;font-weight:700;color:var(--sea);text-decoration:none}
 .e-andra{display:flex;gap:8px;flex-wrap:wrap}
-.e-andra button{font:600 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(13,36,64,.18);background:#fff;color:#0d2440;cursor:pointer}
-.e-andra button:hover{border-color:#1e5c82}
+.e-andra button{font:600 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--hairline-strong);background:var(--surface-1);color:var(--txt);cursor:pointer}
+.e-andra button:hover{border-color:var(--sea)}
 .e-tillbaka-stor{margin-top:22px;font:700 15px Inter,system-ui,sans-serif;padding:12px 20px;border-radius:999px;border:0;background:#0d2440;color:#fff;cursor:pointer}
 @media (min-width:901px){
   .e-kar{grid-auto-columns:calc((100% - 28px) / 3)}
   .e-pilar{display:flex;gap:8px;position:absolute;top:-58px;right:0}
-  .e-pilar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(13,36,64,.18);background:#fffdf8;color:#0d2440;font-size:16px;cursor:pointer}
+  .e-pilar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--hairline-strong);background:var(--surface-1);color:var(--txt);font-size:16px;cursor:pointer}
 }
 /* Mobil: brödsmulorna högt upp i bilden, rubrik och ingress i mitten, pillren längst ned.
    Toppen får växa om ingressen är lång, så att inget hamnar utanför bilden.
@@ -653,8 +654,7 @@ a.e-bra-rad:hover{border-color:#1e5c82}
   .e-kort{height:300px}
   .e-bra{grid-template-columns:1fr}
   .e-sektion{padding-top:34px}
-  .e-kredit{bottom:36px}
-}
+  }
 #osida-innehall>[data-osdel]:not([data-ehost]){max-width:860px;width:100%}
 [data-ehubopen]>div:first-child:has(>h2),[data-ehubopen]>h2{display:none !important}
 .e-valkort:focus-visible,.e-kort:focus-visible,.e-rad:focus-visible,.e-forsta:focus-visible,.e-bra-rad:focus-visible,.e-snabb a:focus-visible,.e-chip-lank:focus-visible,.e-bak:focus-visible{outline:3px solid #f2a25c;outline-offset:3px}

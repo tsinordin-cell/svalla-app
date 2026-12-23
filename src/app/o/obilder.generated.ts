@@ -4,8 +4,9 @@
 // P18 ("bild") där den finns och Commons-kategorin annars. Fritextsökning
 // används inte: den ger fel motiv, och ett foto av fel sak är sämre än inget.
 //
-// Alla bilder har fri licens och namngiven fotograf. Bägge MÅSTE visas vid
-// bilden — det är villkoret för att vi får använda den.
+// Alla bilder har fri licens och namngiven fotograf. Bägge MÅSTE stå på sidan
+// där bilden visas, med länk till licens och original. En samlad lista som
+// säger vilken bild det gäller räcker (BilderOchFotografer, Bildkallor).
 
 export type Obild = {
   url: string
