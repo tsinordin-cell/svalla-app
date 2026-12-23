@@ -337,7 +337,7 @@ export default async function IslandPage({ params }: Props) {
    regionHref: regionForIsland(island.regionLabel).href,
    oarHref: `/oar#region-${gruppFor(island, OAR_GRUPPER)}`,
    ingress: island.description?.[0] ?? island.tagline,
-   foto: OBILDER[island.slug] ? { url: commonsTumme(OBILDER[island.slug]!.url, 1280), fotograf: OBILDER[island.slug]!.fotograf, licens: OBILDER[island.slug]!.licens } : null,
+   foto: OBILDER[island.slug] ? { url: commonsTumme(OBILDER[island.slug]!.url, 1280), fotograf: OBILDER[island.slug]!.fotograf, licens: OBILDER[island.slug]!.licens, kalla: OBILDER[island.slug]!.kalla, ...(OBILDER[island.slug]!.licensUrl ? { licensUrl: OBILDER[island.slug]!.licensUrl! } : {}) } : null,
    restid: klockslagsregler(stryksKlockslag(slug, 'ösidan')).utanKlockslag(island.facts.travel_time ?? ''),
    sasong: island.facts.season ?? '',
    perfekt: island.facts.best_for ?? '',
@@ -609,7 +609,7 @@ export default async function IslandPage({ params }: Props) {
  <DepartureWidget islandSlug={island.slug} islandName={island.name} />
 
  {/* Sista båten tillbaka idag — varning när det börjar närma sig */}
- <LastBoatPanel islandSlug={island.slug} islandName={island.name} />
+ <div data-osdel="sistabat"><LastBoatPanel islandSlug={island.slug} islandName={island.name} /></div>
 
  {/* Äventyrsbanner — visas bara för Gotland, Åland och Öland */}
  {ADVENTURE_PAGES[island.slug] && (() => {
