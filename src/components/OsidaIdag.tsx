@@ -9,7 +9,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { getIslandTransit, getIslandNoTransitReason, getReseplanerare } from '@/lib/transit-stops'
 import { utanLangVantan } from '@/lib/langa-resor'
 import { dagEtikett } from '@/lib/transitDate'
-import { bryggnamn, minuterKvar } from '@/lib/osidaIdag'
+import { bryggnamn, delaText, minuterKvar } from '@/lib/osidaIdag'
 import Icon from '@/components/Icon'
 
 type Ben = { fromName: string; fromTime: string; toName: string; toTime: string; isWalk: boolean; rtFromTime?: string }
@@ -32,7 +32,7 @@ function Rad({ ikon, rubrik, varde, under, lugn }: { ikon: 'ship' | 'home' | 'su
       <span className="oi-ikon"><Icon name={ikon} size={20} aria-hidden /></span>
       <div className="oi-text">
         <span className="oi-rubrik">{rubrik}</span>
-        <span className={lugn ? 'oi-varde oi-lugn' : 'oi-varde'}>{varde}</span>
+        <span className={!lugn ? 'oi-varde' : typeof varde === 'string' && varde.length > 60 ? 'oi-varde oi-lugn oi-lang' : 'oi-varde oi-lugn'}>{varde}</span>
         {under && <span className="oi-under">{under}</span>}
       </div>
     </div>
@@ -70,12 +70,9 @@ export default function OsidaIdag({ slug, namn, restid, sasong }: { slug: string
     return () => { av = true; clearInterval(id); document.removeEventListener('visibilitychange', visad) }
   }, [slug, harTider])
 
-  // Parenteserna i restiden är giltighetsdatum; de står kvar på Komma dit.
-  const kortRestid = restid.replace(/\s*\([^)]*\)/g, '').trim().replace(/\.$/, '')
-  // "Maj till September (hotellet: helår)" → "Maj till september" med tillägget på egen rad.
-  const sasongDelar = /^([^()]+)\(([^()]*)\)\.?$/.exec(sasong.trim())
-  const sasongKort = (sasongDelar?.[1] ?? sasong).trim().replace(/(till|–|-) ([A-ZÅÄÖ])/g, (_, o, b) => `${o} ${b.toLowerCase()}`)
-  const sasongTillagg = sasongDelar?.[2]
+  // Lång restid kortas till tre rader; hela texten står på Komma dit. Säsongen visas hel, den står ingen annanstans.
+  const res = delaText(restid)
+  const sas = delaText(sasong)
   const planerare = getReseplanerare(slug)
   const planerarLank = <a href={planerare.url} target="_blank" rel="noopener noreferrer">{planerare.namn}</a>
   const vagen = <a href={`/o/${slug}/komma-dit`}>Så tar du dig hit</a>
@@ -96,8 +93,8 @@ export default function OsidaIdag({ slug, namn, restid, sasong }: { slug: string
 
       {klar && (!harTider || (!ditOk && !hemOk)) && (
         <Rad ikon="ship" rubrik="Ta dig hit" lugn
-          varde={harTider ? 'Tiderna saknas just nu' : kortRestid || `Vägen till ${namn}`}
-          under={harTider ? <>{kortRestid && <>{kortRestid}. </>}Se tiderna i {planerarLank}.</> : vagen} />
+          varde={harTider ? 'Tiderna saknas just nu' : res.kort || `Vägen till ${namn}`}
+          under={harTider ? <>{restid && <span className="oi-kap">{restid}</span>}Se tiderna i {planerarLank}.</> : <>{res.mer && <span className="oi-kap">{res.mer}</span>}{vagen}</>} />
       )}
 
       {klar && harTider && (ditOk || hemOk) && (
@@ -121,7 +118,7 @@ export default function OsidaIdag({ slug, namn, restid, sasong }: { slug: string
         </>
       )}
 
-      {sasong && <Rad ikon="sun" rubrik="Säsong" lugn varde={sasongKort} under={sasongTillagg || undefined} />}
+      {sas.kort && <Rad ikon="sun" rubrik="Säsong" lugn varde={sas.kort} under={sas.mer || undefined} />}
     </section>
   )
 }
@@ -136,6 +133,8 @@ const CSS = `
 .oi-varde{font-size:24px;font-weight:700;line-height:1.2;color:var(--txt);font-variant-numeric:tabular-nums}
 .oi-varde small{font-size:16px;font-weight:600;margin-left:8px;color:var(--txt2)}
 .oi-lugn{font-size:16px;font-weight:600;line-height:1.4}
+.oi-lang{font-weight:400}
+.oi-kap{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .oi-under{font-size:14px;line-height:1.5;color:var(--txt2)}
 .oi-under a{color:var(--sea);font-weight:600;text-underline-offset:3px}
 .oi-fara{color:var(--fara);font-size:18px}
