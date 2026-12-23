@@ -115,3 +115,55 @@ describe('kvotspärr och delade anrop', () => {
     expect(f.anrop.every(u => u.searchParams.get('time') !== '09:00')).toBe(true)
   })
 })
+
+describe('återanvändning av svar (kvoten 2026-12-23)', () => {
+  afterEach(() => { vi.useRealTimers() })
+
+  const farja = {
+    Trip: [{
+      duration: 'PT1H',
+      LegList: { Leg: [{
+        type: 'JNY',
+        Origin: { name: 'A', date: '2026-12-23', time: '19:30:00' },
+        Destination: { name: 'B', date: '2026-12-23', time: '20:30:00' },
+        Product: [{ catCode: '8', cls: '256', catOutL: 'Färja', num: '1' }],
+      }] },
+    }],
+  }
+
+  it('sista båten: en timmes hämtning varje minut ger bara två omgångar anrop', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-23T12:00:00Z'))
+    const f = stubba(() => ({ body: farja }))
+    const { fetchLastTripOfDayMedFel } = await ladda()
+    for (let min = 0; min <= 60; min++) {
+      vi.setSystemTime(new Date(Date.UTC(2026, 11, 23, 12, min)))
+      const svar = await fetchLastTripOfDayMedFel('1', '2', '2026-12-23', 'start')
+      expect(svar.trip?.startTime).toBe('19:30')
+    }
+    expect(f.anrop).toHaveLength(8) // 4 frågor, minut 0 och 31
+  })
+
+  it('en ny dag ger alltid nya frågor, aldrig gårdagens svar', async () => {
+    const f = stubba(() => ({ body: farja }))
+    const { fetchLastTripOfDayMedFel } = await ladda()
+    await fetchLastTripOfDayMedFel('1', '2', '2026-12-23', 'start')
+    const nasta = await fetchLastTripOfDayMedFel('1', '2', '2026-12-24', 'start')
+    expect(nasta.trip).toBeNull()
+    expect(f.anrop.some(u => u.searchParams.get('date') === '2026-12-24')).toBe(true)
+  })
+
+  it('avgångar från nu frågas på nytt när klockslaget byts, och cachetiderna skickas med', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-23T12:00:00Z'))
+    const f = stubba(() => ({ body: { Trip: [] } }))
+    const { fetchTripsResult, CACHE_FAST_S, CACHE_NU_S } = await ladda()
+    await fetchTripsResult('1', '2')
+    vi.setSystemTime(new Date('2026-12-23T12:06:00Z'))
+    await fetchTripsResult('1', '2')
+    await fetchTripsResult('1', '2', 4, FRAN)
+    expect(f.anrop.map(u => u.searchParams.get('time'))).toEqual(['13:00', '13:05', '12:00'])
+    const tider = (f.fn.mock.calls as unknown as [string, { next: { revalidate: number } }][]).map(c => c[1].next.revalidate)
+    expect(tider).toEqual([CACHE_NU_S, CACHE_NU_S, CACHE_FAST_S])
+  })
+})

@@ -34,6 +34,24 @@ type CacheEntry<T> = { data: T; expiresAt: number }
 const cache = new Map<string, CacheEntry<unknown>>()
 const TTL_MS = 5 * 60 * 1000 // 5 min — tillräckligt fräscht för avgångstavla
 
+/**
+ * Hur länge ett ResRobot-svar återanvänds (sekunder), 2026-12-23. Var 60 överallt.
+ * Rutan Sista båten ställer 8 till 12 frågor per hämtning och hämtar om varje minut,
+ * så en öppen ösida gjorde 88 anrop i timmen per server (nu 16, se trafiklab-fel.test.ts).
+ * Kvoten tog slut 2026-12-23.
+ *
+ * KÄLLA: https://www.trafiklab.se/api/our-apis/resrobot-v21/route-planner/ — "The static
+ * data used for this API is updated when changes are made, at most once per day." (läst 2026-11-28)
+ *
+ * FAST: frågor med uttryckligt datum och klockslag. Svaret är detsamma hela dagen, men
+ * hålls till 30 minuter så att en rättad tidtabell syns samma timme.
+ * NU: "från nu". Klockslaget i frågan byts var femte minut (nuIStockholm), så ett gammalt
+ * svar kan inte återkomma. 600 är samma tal som /farjor och /rutter lovar; ett lägre tal
+ * här sänker hela sidans revalidate i Next.
+ */
+export const CACHE_FAST_S = 30 * 60
+export const CACHE_NU_S = 10 * 60
+
 function cacheGet<T>(key: string): T | null {
   const hit = cache.get(key)
   if (!hit) return null
@@ -44,8 +62,8 @@ function cacheGet<T>(key: string): T | null {
   return hit.data as T
 }
 
-function cacheSet<T>(key: string, data: T): void {
-  cache.set(key, { data, expiresAt: Date.now() + TTL_MS })
+function cacheSet<T>(key: string, data: T, ttlMs = TTL_MS): void {
+  cache.set(key, { data, expiresAt: Date.now() + ttlMs })
 }
 
 // Spärr när ResRobot nyss sagt att kvoten är slut eller nyckeln nekas.
@@ -395,7 +413,7 @@ export async function fetchTripsResult(
   const pagaende = pagaendeTrip.get(cacheKey)
   if (pagaende) return pagaende
 
-  const jobb = hamtaTripsFranResRobot(originId, destId, numTrips, fran, products, pos, cacheKey)
+  const jobb = hamtaTripsFranResRobot(originId, destId, numTrips, fran, products, pos, cacheKey, departAfter !== undefined)
   pagaendeTrip.set(cacheKey, jobb)
   try {
     return await jobb
@@ -412,6 +430,7 @@ async function hamtaTripsFranResRobot(
   products: number | undefined,
   pos: TripPosition | null,
   cacheKey: string,
+  fastTid: boolean,
 ): Promise<TripResult> {
   const url = new URL(`${RESROBOT_BASE}/trip`)
   if (pos) {
@@ -432,13 +451,10 @@ async function hamtaTripsFranResRobot(
     const res = await fetch(url.toString(), {
       // ResRobot är inte alltid blixtsnabb — 8 sek timeout via AbortController
       signal: AbortSignal.timeout(8000),
-      // 60 s delad cache. Var 'no-store', vilket TYST gjorde varje sida som
-      // rör färjedata dynamisk: /farjor deklarerade revalidate=600 och
-      // /api/ferries PÅSTOD i kommentar att den cachades 60 s — båda var
-      // verkningslösa (uppmätt 2026-08-12: /farjor x-vercel-cache: MISS på
-      // varje anrop, /api/ferries 3,5 s). Avgångar är tidtabellsdata på
-      // minutnivå; 60 s färskhet är samma kontrakt som koden redan lovade.
-      next: { revalidate: 60 },
+      // Delad cache. Var 'no-store', vilket TYST gjorde varje sida som rör färjedata
+      // dynamisk (uppmätt 2026-08-12: /farjor x-vercel-cache: MISS på varje anrop).
+      // Tiderna: se CACHE_FAST_S och CACHE_NU_S.
+      next: { revalidate: fastTid ? CACHE_FAST_S : CACHE_NU_S },
     })
     if (!res.ok) {
       // revision 2026-10-02: errorCode läses ur kroppen. 2026-12-23: API_QUOTA
@@ -484,7 +500,7 @@ async function hamtaTripsFranResRobot(
       .filter((t) => t.legs.length > 0)
       // Hängslen till livremmen ovan: en resa som startade i går är aldrig "nästa avgång".
       .filter((t) => !arGammalResa(t.startDate, fran.date))
-    cacheSet(cacheKey, trips)
+    cacheSet(cacheKey, trips, fastTid ? CACHE_FAST_S * 1000 : TTL_MS)
     return { trips, fel: null, errorCode: typeof data.errorCode === 'string' ? data.errorCode : null }
   } catch {
     // AbortError (8 s timeout) eller nätverksfel.
@@ -715,7 +731,7 @@ async function hamtaAnkomsterFranResRobot(
   url.searchParams.set('format', 'json')
   url.searchParams.set('accessId', KEY ?? '')
   try {
-    const res = await fetch(url.toString(), { signal: AbortSignal.timeout(8000), next: { revalidate: 60 } })
+    const res = await fetch(url.toString(), { signal: AbortSignal.timeout(8000), next: { revalidate: CACHE_FAST_S } })
     if (!res.ok) {
       const kropp = (await res.json().catch(() => null)) as { errorCode?: unknown } | null
       const errorCode = typeof kropp?.errorCode === 'string' ? kropp.errorCode : null

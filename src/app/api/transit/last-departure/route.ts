@@ -17,7 +17,7 @@
  *     checkedAt: ISO timestamp,
  *   }
  *
- * Cachas 5 min via ResRobot-cachen i lib/trafiklab.ts. CDN-edge cachar
+ * Cachas 30 min via ResRobot-cachen i lib/trafiklab.ts. CDN-edge cachar
  * 60 s + 5 min stale-while-revalidate — tidtabeller ändras inte ofta.
  */
 import { NextRequest, NextResponse } from 'next/server'
