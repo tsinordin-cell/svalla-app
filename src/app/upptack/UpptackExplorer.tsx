@@ -51,6 +51,9 @@ interface Poi {
   island: string | null
   archipelago_region: string | null
   endast_medlemmar?: boolean
+  /** Kontrollerad öppettid på en rad, se src/lib/oppettidKort.ts. */
+  tider?: string
+  stangt?: boolean
 }
 
 type Category = PlatsKategori
@@ -262,6 +265,22 @@ function lugnaKartfarger(map: MLMap): void {
 }
 
 // ── Komponent ────────────────────────────────────────────────────────────
+/** Väntar tills listan glidit klart. På en långsam telefon tar det längre än någon fast tid,
+ *  och mäts listan för tidigt hamnar träffarna bakom den. */
+async function listanStilla(lista: HTMLElement | null): Promise<void> {
+  await Promise.all((lista?.getAnimations?.() ?? []).map(a => a.finished.catch(() => undefined)))
+}
+
+/** Öppettiden i listan och på platskortet. Platser utan kontrollerad tid visar ingen rad. */
+function Oppettid({ p }: { p: Poi }) {
+  return (
+    <div className={p.stangt ? 'upx-tid stangt' : 'upx-tid'}>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+      <span>{p.tider}</span>
+    </div>
+  )
+}
+
 export default function UpptackExplorer() {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -472,18 +491,24 @@ export default function UpptackExplorer() {
   // kortades kartan, och då fanns ingen karta bakom gardinen. Gäller även när läget
   // läses in från förra besöket.
   useEffect(() => {
-    const id = setTimeout(() => {
+    let avbruten = false
+    const id = setTimeout(async () => {
+      await listanStilla(listScrollRef.current)
       const map = mapRef.current
-      if (!kartanSitterKvar(map)) return
+      if (avbruten || !kartanSitterKvar(map)) return
       let nere = 0
       const lista = listScrollRef.current
       if (sheetState === 'half' && lista && window.matchMedia('(max-width: 900px)').matches) {
         nere = Math.max(0, Math.round(map.getContainer().getBoundingClientRect().bottom - lista.getBoundingClientRect().top - 24))
       }
+      // Vår egen flytt, inte besökarens: annars passas en sökning inte in på nytt när listan öppnas (2026-12-23).
+      autoFlyttRef.current = true
       map.setPadding({ top: 0, left: 0, right: 0, bottom: nere })
+      autoFlyttRef.current = true // setPadding avslutar med moveend, som släpper flaggan
       map.resize()
+      autoFlyttRef.current = false
     }, 320)
-    return () => clearTimeout(id)
+    return () => { avbruten = true; clearTimeout(id) }
   }, [sheetState])
 
   // Refs
@@ -1076,9 +1101,11 @@ export default function UpptackExplorer() {
   useEffect(() => {
     if (!sokTraffar) { senastZoomadRef.current = ''; senastSokRef.current = ''; return }
     if (!kartaKlar) return
+    let avbruten = false
     const id = setTimeout(async () => {
+      await listanStilla(listScrollRef.current)
       const map = mapRef.current
-      if (!kartanSitterKvar(map)) return
+      if (avbruten || !kartanSitterKvar(map)) return
       // Samma träffar som listan och pinnarna (sokTraffar), inom valda kategorier.
       const traffar = pois.filter(p => sokTraffar.has(p) && (isAllMode || iValdaKat(p, activeCats)) && giltigtCentrum(p.longitude, p.latitude))
       if (traffar.length === 0) return
@@ -1115,11 +1142,19 @@ export default function UpptackExplorer() {
       for (const p of traffar) ram.extend([p.longitude, p.latitude])
       if (!kartanSitterKvar(map)) return
       autoFlyttRef.current = true
-      map.fitBounds(ram, { padding: { top: 48, left: 48, right: 48, bottom: 48 + tacktNere }, maxZoom: tillMaplibreZoom(13), duration: 600 })
+      // 2026-12-23: sökfältet och kategorierna täcker kartans överkant och listan dess vänsterkant på dator.
+      // Utan dem hamnade träffarna bakom glaset, och listan sa "0 platser" (sökning på Sandhamn i mobilen).
+      const kartram = map.getContainer().getBoundingClientRect()
+      const tacktUppe = Math.max(0, (toppRef.current?.getBoundingClientRect().bottom ?? kartram.top) - kartram.top)
+      const listram = window.matchMedia('(max-width: 900px)').matches ? null : listScrollRef.current
+      const tacktVanster = listram && !listram.closest('.list-collapsed') ? Math.max(0, listram.getBoundingClientRect().right - kartram.left) : 0
+      // På en låg skärm får marginalerna inte äta upp hela kartan, då flyttar MapLibre den inte alls.
+      const luft = Math.max(8, Math.min(48, (kartram.height - tacktUppe - tacktNere - (map.getPadding?.().bottom ?? 0)) / 4))
+      map.fitBounds(ram, { padding: { top: luft + tacktUppe, left: 48 + tacktVanster, right: 48, bottom: luft + tacktNere }, maxZoom: tillMaplibreZoom(13), duration: 600 })
       // Om kartan redan stod rätt kommer ingen moveend; släpp flaggan ändå.
       setTimeout(() => { autoFlyttRef.current = false }, 1200)
     }, 450)
-    return () => clearTimeout(id)
+    return () => { avbruten = true; clearTimeout(id) }
   }, [sokTraffar, pois, isAllMode, activeCats, kartaKlar, query, sheetState])
 
   // ── Hover-state: byt nålens utseende för aktiv plats ──────────────────
@@ -1532,7 +1567,7 @@ export default function UpptackExplorer() {
                     {p.island && <span className="upx-card-island">· {p.island}</span>}
                     {p.endast_medlemmar && <span className="upx-card-medlem">Endast medlemmar</span>}
                   </div>
-                  {p.description && (
+                  {p.tider ? <Oppettid p={p} /> : p.description && (
                     <div className="upx-card-desc">{p.description.slice(0, 80)}{p.description.length > 80 ? '…' : ''}</div>
                   )}
                 </div>
@@ -1577,6 +1612,7 @@ export default function UpptackExplorer() {
                       <div className="upx-pk-text">
                         <div className="upx-pk-kat"><span className="upx-pk-prick" style={{ background: meta.color }} />{meta.label}{p.island ? ` · ${p.island}` : ''}</div>
                         <div className="upx-pk-namn">{p.name}</div>
+                        {p.tider && <Oppettid p={p} />}
                         {p.slug && <Link href={`/upptack/${p.slug}`} className="upx-pk-knapp">Visa platsen</Link>}
                       </div>
                     </article>
@@ -1989,6 +2025,17 @@ export default function UpptackExplorer() {
           -webkit-box-orient: vertical;
         }
 
+        .upx-tid { display: flex; gap: 6px; font-size: 14px; line-height: 1.35; font-weight: 500; color: var(--txt); }
+        .upx-tid svg { flex: none; margin-top: 2px; color: var(--sea); }
+        .upx-tid span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .upx-tid.stangt, .upx-tid.stangt svg { color: var(--acc-text); }
+        .upx-pk-text .upx-tid { margin: 4px 0 10px; }
+        /* Tryckytor på minst 44 px utan att knapparna ser större ut (2026-12-23). */
+        .upx-chip { position: relative; }
+        .upx-fdd-btn::after { content: ''; position: absolute; inset: -4px; }
+        .upx-chip::after { content: ''; position: absolute; inset: -5px 0; }
+        .upx-pk-stang::after { content: ''; position: absolute; inset: -8px; }
+
         .upx-skeletons {
           display: flex;
           flex-direction: column;
@@ -2191,8 +2238,8 @@ export default function UpptackExplorer() {
 
           /* Kartans knappar i en kolumn till höger, under sök och kategorier. */
           .upx-map .maplibregl-ctrl-top-right { top: calc(var(--upx-header-h, 112px) - 4px); right: 2px; }
-          .upx-map .maplibregl-ctrl-group button { width: 40px; height: 40px; }
-          .upx-locate { top: calc(var(--upx-header-h, 112px) + 97px); right: 12px; width: 40px; height: 40px; border-radius: 13px; }
+          .upx-map .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+          .upx-locate { top: calc(var(--upx-header-h, 112px) + 105px); right: 12px; width: 44px; height: 44px; border-radius: 13px; }
 
           /* Gardinen: glas längst ned. Tre lägen: rubriken, halv skärm, hela vägen upp till sök. */
           .upx-list,
@@ -2284,6 +2331,8 @@ export default function UpptackExplorer() {
           .upx-split.har-kort .upx-weather-wrap,
           .upx-split.har-kort .upx-attr,
           .upx-split.har-kort .upx-locate { display: none !important; }
+          /* Med sökraden framme är kartan för låg för både zoom och min plats. */
+          .upx-shell:has(.upx-sok-hela) .upx-split.sheet-half .upx-locate { display: none; }
         }
 
         /* Mörkt läge: mörkt glas. Kartan har sin egen mörka stil (svalla-mork.json). */
@@ -2338,7 +2387,7 @@ export default function UpptackExplorer() {
         .upx-pk-kat { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b7884; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 26px; }
         .upx-pk-prick { width: 8px; height: 8px; border-radius: 50%; flex: none; }
         .upx-pk-namn { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.25; color: #162d3a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .upx-pk-knapp { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 999px; background: #1e5c82; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+        .upx-pk-knapp { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: #1e5c82; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
         .upx-pk-knapp:focus { outline: none; }
         .upx-pk-knapp:focus-visible { outline: 2px solid #1e5c82; outline-offset: 2px; }
         .upx-pk-stang { position: absolute; top: 12px; right: 28px; width: 28px; height: 28px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; background: rgba(22,45,58,0.08); color: #162d3a; cursor: pointer; }
