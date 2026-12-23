@@ -13,6 +13,10 @@ finns bara i Toms original).
 ## Git och leverans
 
 - Egen gren och PR för allt. `main` är skyddad. Försök inte gå runt skyddet.
+- Allt som syns för besökaren visas som förhandsvisning innan det går live
+  (Tom och Max 2026-12-23).
+- Ett git-repo får aldrig ligga i iCloud eller annan synkad mapp: synken kan
+  skada repot (Tom och Max 2026-12-23).
 - Kör aldrig `deploy.sh` och aldrig `verify-claims --uppdatera-baslinje`.
 - Rör inte andras grenar, PR:er eller kort. Flera personer och verktyg arbetar
   i repot: hämta senaste `main` och läs öppna PR:er innan du börjar.

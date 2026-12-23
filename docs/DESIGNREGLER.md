@@ -72,6 +72,8 @@ upplägget automatiskt. Bygg ingen egen sida för en enskild ö.
 
 - Kort, konkret och på svenska. Säg vad som händer när man trycker.
 - Inga värdeord utan källa, inga emojis som ikoner, inga tankstreck.
+  Bindestreck är tillåtna där svenskan kräver dem, som i "e-post" (Tom och Max
+  2026-12-23).
 - Visa källa och datum vid tider och fakta. Det är det som skiljer oss.
 
 ## 7. Hastighet
