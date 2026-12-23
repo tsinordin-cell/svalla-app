@@ -1,5 +1,6 @@
 'use client'
 import TillbakaTillRutt from '@/components/TillbakaTillRutt'
+import SaveIslandButton from '@/components/SaveIslandButton'
 /**
  * Förslag E, Navet (Max 2026-11-27): ösidan som ett kort nav i stället för ett långt dokument.
  *
@@ -373,6 +374,8 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
             {/* Säger var man kom ifrån och tar en tillbaka dit; med en direktlänk
                 går den till öns region i listan Öar (Tom 2026-12-14). */}
             <TillbakaTillRutt radKlass="e-rutt-rad" className="e-chip e-chip-lank e-rutt" reserv={{ href: data.oarHref ?? '/oar', text: 'Öar', namn: 'Till listan med öar' }} />
+            {/* Spara ön, i samma glas-chip som Öar. Syns för alla: utloggad går till att skapa konto och kommer tillbaka med ön sparad (2026-12-21). */}
+            <div className="e-spara-rad"><SaveIslandButton islandSlug={slug} islandName={data.namn} variant="chip" className="e-chip e-chip-lank e-spara" /></div>
             <div className="e-topp-inre">
               <nav className="e-smulor" aria-label="Brödsmulor"><a href="/">Hem</a> › <a href={data.regionHref}>{data.region}</a> › <span>{data.namn}</span></nav>
               <h1 className="e-h1">{data.namn}</h1>
@@ -528,6 +531,9 @@ const CSS = `
 .e-chip i{font-style:normal;opacity:.9}
 .e-rutt-rad{position:absolute;top:16px;left:0;right:0;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px;pointer-events:none}
 .e-rutt{pointer-events:auto;gap:4px;padding:7px 14px 7px 9px;text-shadow:none}
+.e-spara-rad{position:absolute;top:16px;left:0;right:0;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px;display:flex;justify-content:flex-end;pointer-events:none}
+.e-spara{pointer-events:auto;gap:6px;padding:7px 14px 7px 11px;color:#fff;text-shadow:none}
+.e-spara:focus-visible{outline:3px solid #f2a25c;outline-offset:3px}
 .e-passar{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3d5865}
 .e-passar b{color:#0d2440;margin-right:4px}
 .e-kredit{position:absolute;right:12px;bottom:40px;font-size:10px;color:rgba(255,255,255,.7)}

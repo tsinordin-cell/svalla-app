@@ -91,6 +91,7 @@ export async function hamtaResa(slug: string, cfg: IslandTransitConfig, datum: s
     bestallning: cfg.bestallning ?? null,
     bestallningTabell: cfg.bestallningTabell ?? null,
     tidsObs: cfg.tidsObs ?? null,
+    hemresaObs: cfg.hemresaObs ?? null,
     reseplanerare: getReseplanerare(slug),
     trips,
     hem: hemUt,

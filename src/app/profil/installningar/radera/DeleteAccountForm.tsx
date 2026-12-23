@@ -173,7 +173,7 @@ export default function DeleteAccountForm({ medLosenord, medGoogle, nyssInloggad
           border: '1px solid rgba(185,28,28,0.18)',
         }}>
           <p style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 600, color: 'var(--txt)', lineHeight: 1.5 }}>
-            Sista steget. Allt raderas nu och går inte att få tillbaka.
+            Sista steget. Kontot raderas nu och går inte att få tillbaka.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button type="button" onClick={() => setSistaSteget(false)} disabled={loading} style={{ ...sekundar, flex: 1, minWidth: 120 }}>

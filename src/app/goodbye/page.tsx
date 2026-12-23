@@ -32,7 +32,7 @@ export default function GoodbyePage() {
           Hej då, och tack
         </h1>
         <p style={{ fontSize: 16, lineHeight: 1.65, opacity: 0.92, margin: '0 0 28px' }}>
-          Ditt konto och din data är raderade. En bekräftelse skickades till din e-post.
+          Ditt konto är raderat. En bekräftelse skickades till din e-post. Där står också vad som kan ligga kvar.
           <br /><br />
           Om du ändrar dig är du alltid välkommen tillbaka.
         </p>

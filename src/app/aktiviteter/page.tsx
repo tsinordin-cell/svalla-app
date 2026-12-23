@@ -52,7 +52,8 @@ const ITEMS: LandingItem[] = [
     icon: 'fishing',
     title: 'Fiske',
     // KÄLLA: https://www.lansstyrelsen.se/stockholm/djur/fiske.html — "I havet längs kusten och i de fem stora sjöarna får du fiska fritt med handredskap utan fiskekort." (läst 2026-11-16)
-    description: 'Gädda i vassbrynen, havsöring längs kusten, strömming från bryggan och torsk i djupare vatten. I havet längs kusten fiskar du fritt med handredskap utan fiskekort, men fredningsområden, fredningstider och artregler gäller.',
+    // KÄLLA: https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/arter-regler-for-fiske-och-rapportering/torsk---regler-for-fritidsfiskare.html — "Fritidsfiske efter torsk i Östersjön (delområde 22–32) är förbjudet under hela året." (läst 2026-12-21)
+    description: 'Gädda i vassbrynen, havsöring längs kusten och strömming från bryggan. Fritidsfiske efter torsk är förbjudet hela året i Östersjön. I havet längs kusten fiskar du fritt med handredskap utan fiskekort, men fredningsområden, fredningstider och artregler gäller.',
     href: '/aktivitet/fiske',
   },
   {
@@ -174,8 +175,9 @@ export default function AktiviteterPage() {
           <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '0 0 12px' }}>
             Segling: från kurs till kappseglingsbåt
           </h2>
+          {/* KÄLLA: https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/kunskap-och-kompetens/utbildning-for-fritidsbat/ — "Nämnden för båtlivsutbildning (NFB) bär det administrativa ansvaret för krav på, kunskapskontroll för samt registrering av vissa intyg" (läst 2026-12-21) */}
           <p>
-            Segling är sporten som helt förändrar hur du förhåller dig till vattnet. En nybörjarkurs tar bara två helger och kostar mellan 1 500 och 2 500 kronor. Många följer upp med en seglarbevis (RYA/SSS-certifikat) som många chartrar och försäkringsbolag kräver.
+            Segling är sporten som helt förändrar hur du förhåller dig till vattnet. En nybörjarkurs tar bara två helger och kostar mellan 1 500 och 2 500 kronor. Många följer upp med ett svenskt intyg, förarintyg eller kustskepparintyg, som Nämnden för båtlivsutbildning (NFB) administrerar. RYA-certifikat är inget svenskt intyg.
           </p>
           <p>
             <strong>Stockholms skärgård</strong> har flera kursanordnare vid Saltsjön: Stockholms Seglarskola, KSSS (Kungliga Svenska Segel Sällskapet) och privata instruktörer. <strong>Gotland</strong> är känt för långseglatser i lugnt vatten, perfekt för familjer. <strong>Bohuslän</strong> har mer utmanande väder och är populärt bland erfarna seglare.
@@ -207,6 +209,7 @@ export default function AktiviteterPage() {
           <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--txt)', margin: '20px 0 8px' }}>
             Allemansrätten och havskajak
           </h3>
+          {/* KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "tillträdesförbud mellan 1 februari och 15 augusti"; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "under tiden 1 mars–31 augusti" (läst 2026-12-21) */}
           <p>
             Du får bygga läger nästan överallt i Sverige, men vissa öar har landstigningsförbud under fågelskyddsperioden (perioderna varierar mellan områden, vanligen någon gång mellan 1 februari och 31 augusti, datumen står på skyltarna och i länsstyrelsens föreskrifter). Naturreservat kan ha egna regler. Innan du paddlar långt bort bör du kolla dessa restriktioner på länsstyrelsens webbplats eller kontakta naturvårdsverket.
           </p>
@@ -223,8 +226,9 @@ export default function AktiviteterPage() {
           <p>
             Fiske är en av de mest tillgängliga aktiviteterna längs kusten. Här är det viktiga att förstå: <strong>i havet längs kusten och i de fem stora sjöarna får du fiska fritt med handredskap utan fiskekort</strong>. För andra redskap än handredskap skiljer sig reglerna mellan olika områden, och Länsstyrelsen i Stockholms fiskeguide påpekar att trolling, dragrodd, angel, kastnät och ismete inte räknas som handredskap. I mindre sjöar, åar och vattendrag behöver du tillstånd från fiskerättsägaren, och oftast köper du då ett fiskekort.
           </p>
+          {/* KÄLLA: https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/arter-regler-for-fiske-och-rapportering/oring---minimimatt-fredningstid-och-fangstbegransningar.html — "Det är inte tillåtet att fiska öring i Skagerrak och Kattegatt 1 oktober–31 mars.", "Generellt gäller 50 centimeter som minimimått i Östersjöns samtliga delområden.", "Fredningstiderna varierar längs kusten beroende på område i Östersjön"; https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/arter-regler-for-fiske-och-rapportering/torsk---regler-for-fritidsfiskare.html — "Fritidsfiske efter torsk i Östersjön (delområde 22–32) är förbjudet under hela året." (läst 2026-12-21) */}
           <p>
-            <strong>Havsöring</strong> är en premiumfisk som finns längs hela västkusten och Gotland. Den är fredad och bör släppas tillbaka om du inte har särskild tillåtelse. <strong>Torsk</strong> och <strong>makrill</strong> fiskas från båt i djupare vatten. <strong>Strömming</strong> är gratis och rolig att fiska från brygga eller båt året runt.
+            <strong>Havsöring</strong> är en premiumfisk som finns längs hela västkusten och Gotland. Den är inte fredad året runt, men i Skagerrak och Kattegatt är det förbjudet att fiska öring 1 oktober till 31 mars. Minimimåttet är 45 centimeter där och 50 centimeter i Östersjön, där fredningstiderna varierar mellan områden. <strong>Torsk</strong> får du inte fiska som fritidsfiskare i Östersjön och Kattegatt, där det är förbjudet hela året, men <strong>makrill</strong> fiskas från båt i djupare vatten. <strong>Strömming</strong> är gratis och rolig att fiska från brygga eller båt året runt.
           </p>
           {/* KÄLLA: https://www.lansstyrelsen.se/download/18.1b1d393819324610c374853c/1732515630171/Fiskeguide%20Stockholms%20l%C3%A4n.pdf — "Fiskemetoden får inte vara angeldonsfiske eller kräva användande av båt, exempelvis dragrodd eller trolling."; "Trolling, dragrodd och angel får endast bedrivas med fiskerättsägarens tillstånd (exv TDA-kortet, sid 47) eller på allmänt vatten"; "det krävs fiskekort eller tillstånd för trolling, dragrodd och angel fiske på Mälaren och i skärgården" (läst 2026-11-16) */}
           {/* KÄLLA: https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/fiskeregler-for-fritidsfiske.html — "Det är förbjudet för fritidsfiskare att sälja fångst från havet." (läst 2026-11-16) */}
@@ -235,8 +239,9 @@ export default function AktiviteterPage() {
           <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--txt)', margin: '20px 0 8px' }}>
             Regler och fredningsperioder
           </h3>
+          {/* KÄLLA: https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/arter-regler-for-fiske-och-rapportering/oring---minimimatt-fredningstid-och-fangstbegransningar.html — "Det är inte tillåtet att fiska öring i Skagerrak och Kattegatt 1 oktober–31 mars.", "Fredningstiderna varierar längs kusten beroende på område i Östersjön"; https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/arter-regler-for-fiske-och-rapportering/torsk---regler-for-fritidsfiskare.html — "Fritidsfiske efter torsk i Östersjön (delområde 22–32) är förbjudet under hela året." (läst 2026-12-21) */}
           <p>
-            Havsöring är fredad från 1 oktober till 31 mars i de flesta områden, slapp då. Torsk har ibland fiskförbud sommartid för att ge den tid att föröka sig. Kolla fiskeriverkets hemsida före varje säsong.
+            Öring får inte fiskas i Skagerrak och Kattegatt 1 oktober till 31 mars, och i Östersjön varierar fredningstiderna längs kusten. Fritidsfiske efter torsk är förbjudet hela året i Östersjön och Kattegatt. Kolla Havs- och vattenmyndigheten och svenskafiskeregler.se före varje säsong.
           </p>
 
           <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '24px 0 12px' }}>
@@ -274,8 +279,9 @@ export default function AktiviteterPage() {
           <p>
             <strong>Sörmlandsleden</strong> (genom Sörmland och öar utanför) är en klassisk multi-day trail, många gör den genom att paddla mellan nattställen. <strong>Roslagsleden</strong> går längs Stockholms skärgård och många avsnitt når du bara från båt. <strong>Stora Alvaret på Öland</strong> är del av UNESCO-världsarvet Södra Ölands odlingslandskap. Där kan du vandra på öppen hedbygd. Många kombinerar det med både paddling och bad.
           </p>
+          {/* KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "På Nord- och Sydkoster är övernattning förbudet, förutom på campingplatsen på Nordkoster." (läst 2026-12-21) */}
           <p>
-            <strong>Kosteröarna</strong> har flera utmärkta vandringsleder och ligger nära till hands från Strömstad. Du kan boka en övernattning i stugan eller tälta enligt allemansrätten.
+            <strong>Kosteröarna</strong> har flera utmärkta vandringsleder och ligger nära till hands från Strömstad. Du kan boka en övernattning i stugan, men tälta fritt enligt allemansrätten får du inte: på Nord- och Sydkoster är övernattning förbjuden utom på campingplatsen på Nordkoster.
           </p>
 
           <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '24px 0 12px' }}>
@@ -291,11 +297,13 @@ export default function AktiviteterPage() {
           <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '24px 0 12px' }}>
             Allemansrätten i skärgården
           </h2>
+          {/* KÄLLA: https://www.naturvardsverket.se/amnesomraden/allemansratten/sa-gor-vi-allemansratt/taltning/ — "Du får tälta något enstaka dygn i naturen", "Stanna inte för länge, en eller två nätter är en bra tumregel."; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "tillträdesförbud mellan 1 februari och 15 augusti"; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/nationalparker/kosterhavets-nationalpark.html — "under tiden 1 mars–31 augusti" (läst 2026-12-21) */}
           <p>
-            Allemansrätten gäller men med lokala variationer, vissa öar har landstigningsförbud under fågelskyddsperioden (perioderna varierar mellan områden, vanligen någon gång mellan 1 februari och 31 augusti, datumen står på skyltarna och i länsstyrelsens föreskrifter) och naturreservat kan ha egna regler. Du får tälta i naturen, men tältet ska stå utom syn- och hörhåll från boningshus, någon fast meteruppgift finns inte, det är terrängen och växtligheten som avgör hur långt bort det blir, och inte stå på samma plats mer än något eller några dygn.
+            Allemansrätten gäller men med lokala variationer, vissa öar har landstigningsförbud under fågelskyddsperioden (perioderna varierar mellan områden, vanligen någon gång mellan 1 februari och 31 augusti, datumen står på skyltarna och i länsstyrelsens föreskrifter) och naturreservat kan ha egna regler. Du får tälta i naturen, men tältet ska stå utom syn- och hörhåll från boningshus, någon fast meteruppgift finns inte, det är terrängen och växtligheten som avgör hur långt bort det blir, och inte stå på samma plats mer än något enstaka dygn, och en eller två nätter är en bra tumregel.
           </p>
+          {/* KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/svenska-hogarna.html och https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/arholma-ido.html — "inom område A med tillträdesförbud", "de områden (fågelskyddsområden) som har markerats på karta" (läst 2026-12-21) */}
           <p>
-            Många öar längs kusten är naturreservat, dessa är ofta helt avstängda för beträdande under våren för att inte störa fågelkolonierna. Kontrollera alltid innan du paddlar långt bort.
+            Många öar längs kusten är naturreservat, och i dem är ofta avgränsade fågelskyddsområden eller enskilda öar avstängda för beträdande under våren för att inte störa fågelkolonierna. Kontrollera alltid innan du paddlar långt bort.
           </p>
 
           <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '24px 0 12px' }}>
@@ -352,8 +360,9 @@ export default function AktiviteterPage() {
           <p>
             <strong>2. Informera någon.</strong> Berätta för en vän eller familjemedlem var du är på väg och när du förväntas vara tillbaka. Låt honom/henne veta när du är framme.
           </p>
+          {/* KÄLLA: https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/sjosakerhet/pa-sjon/anvand-flytvast/ — "Samtliga ombord ska ha en flytväst i rätt storlek", "Barn och vuxna som inte kan simma ska använda räddningsväst." (läst 2026-12-21) */}
           <p>
-            <strong>3. Använd alltid livväst.</strong> I båt är det lag. I kajak är det överlevnad.
+            <strong>3. Använd alltid livväst.</strong> Transportstyrelsen säger att alla ombord ska ha en flytväst i rätt storlek och rekommenderar att den används. I kajak är det överlevnad.
           </p>
           <p>
             <strong>4. Börja små.</strong> Om du aldrig seglat förr, ta en kurs. Om du aldrig paddlat, hyr kajak i lugnt vatten innan du åker långt. Många olyckor beror på övermod.

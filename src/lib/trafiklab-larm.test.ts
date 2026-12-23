@@ -25,7 +25,7 @@ describe('Trafiklab-larmet', () => {
     const s = sajtensPerioder()
     for (const n of ['wa:7', 'wa:8', 'wa:12']) {
       const p = s.get(n) || []
-      expect(p.some(x => x.start === '2026-12-13' && x.slut === '2027-04-11')).toBe(true)
+      expect(p.some((x: { start: string; slut: string }) => x.start === '2026-12-13' && x.slut === '2027-04-11')).toBe(true)
     }
     // Linje 14X har ingen vintertabell. Den ska inte få en KÄLLA-rad förrän operatören publicerar en period.
     expect(s.has('wa:14x')).toBe(false)

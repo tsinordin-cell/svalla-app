@@ -112,7 +112,13 @@ async function platsFinns(idOrSlug: string): Promise<boolean | null> {
   try {
     const res = await fetch(
       `${base}/rest/v1/restaurants?select=id&limit=1&${col}=eq.${encodeURIComponent(idOrSlug)}`,
-      { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(1500) },
+      {
+        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        signal: AbortSignal.timeout(1500),
+        // Existenskollen körs före CDN-cachen. Utan fetch-cache slog en
+        // crawlrunda mot databasen en gång per plats, även när HTML:en var HIT.
+        next: { revalidate: 600 },
+      },
     )
     if (!res.ok) return null
     const rows = (await res.json()) as unknown[]
