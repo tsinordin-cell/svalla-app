@@ -35,10 +35,12 @@ Svaret avgör hur steg 5 formuleras.
 | Spärrkedjan i prebuild (7 steg) | Alla 7 gröna | MÄTT |
 | Skydd på `main` | PR krävs, gäller även admin, ingen force-push | MÄTT (GitHub API) |
 | Krävda kontroller före merge | "Vercel". Vercels bygge kör `prebuild`, som innehåller både spärrkedjan och testerna, så de krävs redan | MÄTT |
-| CLAUDE.md i repot | Finns inte och har aldrig funnits (GitHub-historiken). Koden hänvisar till p1–p33 på 46 ställen | MÄTT |
+| CLAUDE.md i repot | Finns inte och har aldrig funnits (GitHub-historiken). Koden hänvisar till punkter mellan p1 och p35 | MÄTT |
 | Öppna PR:er | 6 st: #868, #900, #1033 (claude), #1032, #1035, #1036 (cursor) | MÄTT |
 | svalla.se från Claude Code | Svarar 200 i miljön `svalla-app` (skapad 2026-12-21) | MÄTT |
-| Innehållet i Coworks regelminne | Okänt. Claude Code kan inte läsa det | — |
+| Numrerade CLAUDE.md | Inte hittad. Cowork-sessionen svarar att den aldrig haft filen, och den finns inte i Toms Drive | Cowork: uppgift från sessionen. Drive: MÄTT 2026-12-23 |
+| Coworks projektminne | Gick inte att läsa från Cowork-sessionen. Kan ändå ha innehåll | Uppgift från sessionen |
+| Coworks klon | Borta. Den låg i en molnmiljö som byttes ut, inte på Toms Mac | Uppgift från sessionen |
 
 ## Steg för steg
 
@@ -57,32 +59,31 @@ Inget får försvinna i övergången.
 
 Bevis: lokal klon ren och ingenting opushat, och ett beslut per öppen PR.
 
-### Steg 1: Hämta regelminnet ur Cowork (Tom, cirka 10 min)
+### Steg 1: Hitta den numrerade CLAUDE.md (Tom)
 
-Klistra in det här i Svalla-projektet i Cowork:
+Frågan till Cowork är ställd och besvarad 2026-12-22: filen finns inte där.
+Nästa ställe är Toms Mac. Hittas den inte där återskapas punkterna ur
+kommentarerna i koden, och märks som återskapade, inte som original.
 
-> Skriv ut hela din CLAUDE.md för Svalla ordagrant, med numreringen p1, p2 …
-> kvar. Skriv sedan ut, ordagrant, allt annat du har i projektminnet om Svalla:
-> regler, beslut, push-flöde, sökvägar, skript och arbetssätt. Sammanfatta
-> inget och utelämna inget. Avsluta med en lista över vad som INTE har skrivits
-> ut och varför.
+Cowork-sessionens egna regler och beslut förs över som text, inte skärmbild,
+eftersom raderna är avklippta i bild.
 
-Bevis: texten finns, och den har punkterna p1 till minst p33.
+Bevis: filen finns, eller ett beslut om att återskapa den.
 
 ### Steg 2: Lägg in reglerna i CLAUDE.md (Claude Code)
 
 - Klistra in texten i Claude Code. Claude lägger in den i `CLAUDE.md` under
-  "Numrerade regler från Cowork", ordagrant och med samma numrering.
+  "Numrerade regler", ordagrant och med samma numrering.
 - Det som bara gäller Cowork (lokala sökvägar på din Mac, `.command`-filer,
   push-skript, auto-commit) markeras som **gäller inte i Claude Code**. Det
   raderas inte, eftersom numreringen måste stämma med koden.
 - Övrigt projektminne läggs i `docs/` om det är bestående, annars stannar det
   i Cowork.
 
-Bevis: varje "CLAUDE.md pN" i koden (i dag p1, p6, p10, p11, p13, p18, p19,
-p26, p27, p28, p33) har en motsvarande punkt i filen.
-Kontrollkommando:
-`grep -rhoE "CLAUDE\.md p[0-9]+(/p[0-9]+)*" src scripts | grep -oE "p[0-9]+" | sort -uV`
+Bevis: varje "CLAUDE.md pN" i koden (p1, p6, p7, p10, p11, p13, p18, p19,
+p21, p26, p27, p28, p33, p35) har en motsvarande punkt i filen.
+Kontrollkommando: `git grep -n "CLAUDE\.md" src scripts`. Läs raderna, för
+hänvisningarna skrivs på flera sätt ("p27", "punkt 18", "punkt 35 i CLAUDE.md").
 
 ### Steg 3: In på main via PR (Claude Code, Tom godkänner)
 

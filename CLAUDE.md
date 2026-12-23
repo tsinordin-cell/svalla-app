@@ -1,7 +1,7 @@
 # Svalla — regler för Claude Code
 
 Den här filen läses automatiskt av varje Claude Code-session i repot.
-Den ersätter Cowork-projektets regelminne för allt som rör kod, data och push.
+Den gäller för allt som rör kod, data och push.
 Planering, research och dashboarden kan ligga kvar i Cowork.
 
 ## Grundregler
@@ -30,11 +30,12 @@ verifieringsordningen, källreglerna och reglerna för platstexter.
 - Data i Supabase läses och skrivs via Supabase-anslutningen, inte via skript
   med service-nyckel. Skrivning i produktionsdata kräver Toms ja i förväg.
 
-## Numrerade regler från Cowork (p1–p33)
+## Numrerade regler (p1–p35) — SAKNAS
 
-Koden hänvisar till "CLAUDE.md pN" på över 35 ställen (till exempel p1, p6,
-p10, p11, p13, p18, p19, p26, p27, p28, p33). Den filen låg i Cowork-projektet.
-Den klistras in här nedan, ordagrant och med samma numrering, så att
-hänvisningarna i koden stämmer.
+Koden hänvisar till numrerade punkter i en CLAUDE.md som aldrig har legat i
+repot: p1, p6, p7, p10, p11, p13, p18, p19, p21, p26, p27, p28, p33 och p35.
+Originalet är inte hittat (2026-12-23: inte i Cowork-sessionen, inte i Drive).
+Hitta inte på innehållet. Tills originalet finns gäller kommentaren i koden
+där hänvisningen står.
 
-<!-- KLISTRA IN COWORK-REGLERNA HÄR, ORDAGRANT, MED NUMRERINGEN KVAR -->
+<!-- ORIGINALET LÄGGS IN HÄR, ORDAGRANT, MED NUMRERINGEN KVAR -->
