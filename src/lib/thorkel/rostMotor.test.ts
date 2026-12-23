@@ -115,6 +115,56 @@ describe('rostMotor uppkoppling', () => {
     expect(motor.lage().aktiv).toBe(false)
   })
 
+  it('stoppar samtalet direkt med stoppaNu utan att vänta på endSession', async () => {
+    let slapp: () => void = () => {}
+    const endSession = vi.fn(() => new Promise<void>(resolve => { slapp = resolve }))
+    const slappMikrofon = vi.fn()
+    const { motor } = nyMotor({
+      elevenlabsPa: () => true,
+      hamtaToken: async () => ({ ok: true, conversationToken: 'tokentoken' }),
+      startaSamtal: async () => ({ endSession }),
+      slappMikrofon,
+    })
+
+    await motor.vaxla()
+    expect(motor.lage().aktiv).toBe(true)
+    motor.stoppaNu()
+    expect(motor.lage()).toEqual({ aktiv: false, fas: 'vila' })
+    expect(slappMikrofon).toHaveBeenCalledTimes(1)
+    expect(endSession).toHaveBeenCalledTimes(1)
+    slapp()
+  })
+
+  it('visar inget fel när samtalet bryts efter att sidan lämnats', async () => {
+    let opts: RostSamtalOpts | null = null
+    const { motor, fel } = nyMotor({
+      elevenlabsPa: () => true,
+      hamtaToken: async () => ({ ok: true, conversationToken: 'tokentoken' }),
+      startaSamtal: async (o) => {
+        opts = o
+        return { endSession: async () => {} }
+      },
+    })
+
+    await motor.vaxla()
+    motor.stoppaNu()
+    opts!.onError()
+    opts!.onDisconnect()
+    expect(fel).toEqual([])
+    expect(motor.lage()).toEqual({ aktiv: false, fas: 'vila' })
+  })
+
+  it('startar inte om webbläsarens lyssning efter stoppaNu', async () => {
+    const { motor } = nyMotor()
+    await motor.vaxla()
+    expect(FejkTal.startRaknare).toBe(1)
+    const rec = FejkTal.instanser[0]!
+    motor.stoppaNu()
+    rec.onend?.()
+    expect(FejkTal.startRaknare).toBe(1)
+    expect(motor.lage()).toEqual({ aktiv: false, fas: 'vila' })
+  })
+
   it('städar och stänger samtalet vid onError', async () => {
     let opts: RostSamtalOpts | null = null
     const endSession = vi.fn(async () => {})
