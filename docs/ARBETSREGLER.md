@@ -100,7 +100,8 @@ rome2rio, moovit, restaurangguider, bokningsplattformar som ensam källa,
 nyhetsartiklar som ensam källa.
 
 Aldrig i datafilerna: priser utan publicerad prislista, öppettider,
-avgångstider. Superlativ ("bäst", "finast", "mest hyllade") kräver att en
+avgångstider. Ett pris får stå bara med KÄLLA-rad till prislistan och datumet
+då den lästes (Tom och Max 2026-12-23). Superlativ ("bäst", "finast", "mest hyllade") kräver att en
 myndighet eller operatör säger det — annars bort.
 
 TOMT ÄR ALLTID TILLÅTET. Går påståendet inte att belägga, ta bort det.
