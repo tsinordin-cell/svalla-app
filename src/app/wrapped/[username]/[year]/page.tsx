@@ -4,6 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { Trip } from '@/lib/supabase'
+import Icon from '@/components/Icon'
 
 // ÄRLIGT DYNAMISK (2026-08-02): den här sidan deklarerade `revalidate` men
 // läser cookies/auth/searchParams, vilket tvingar dynamisk rendering — så
@@ -43,6 +44,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  },
  twitter: { card: 'summary_large_image', title, description, images: [ogUrl] },
  }
+}
+
+// Samma runda brickor som topplistan (PR #876): guld, silver och brons med siffran, utan emoji.
+const METALL: Record<number, string> = { 1: 'var(--medalj-guld)', 2: 'var(--medalj-silver)', 3: 'var(--medalj-brons)' }
+function MedaljBricka({ plats }: { plats: number }) {
+ const farg = METALL[plats]
+ return (
+ <svg width={24} height={24} viewBox="0 0 24 24" aria-label={`Plats ${plats}`} style={{ flexShrink: 0 }}>
+ <circle cx="12" cy="12" r="12" fill={farg} />
+ <text x="12" y="12.5" textAnchor="middle" dominantBaseline="central" fill="white" fontSize="12" fontWeight="800">{plats}</text>
+ </svg>
+ )
 }
 
 async function harTurerAr(username: string, yr: number): Promise<boolean> {
@@ -209,7 +222,7 @@ export default async function WrappedPage({ params }: Props) {
  </h1>
  {(u.vessel_name || u.home_port) && (
  <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.65)', margin: '0 0 24px', position: 'relative' }}>
- {u.vessel_name ? `${u.vessel_name}` : ''}{u.vessel_name && u.home_port ? ' · ' : ''}{u.home_port ? `📍 ${u.home_port}` : ''}
+ {u.vessel_name ? `${u.vessel_name}` : ''}{u.vessel_name && u.home_port ? ' · ' : ''}{u.home_port ? <><Icon name="pin" size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />{u.home_port}</> : ''}
  </p>
  )}
  <div style={{ display: 'flex', justifyContent: 'center', gap: 24, position: 'relative' }}>
@@ -267,13 +280,13 @@ export default async function WrappedPage({ params }: Props) {
  {/* ── Highlights ── */}
  <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
  {[
- { icon: '', val: `${decimal(maxSpeed)} kn`, label: 'Toppfart' },
- { icon: '', val: magiskCount.toString(), label: 'Magiska turer' },
- { icon: '📍', val: uniqueLocs.toString(), label: 'Unika platser' },
- { icon: '🏆', val: `${decimal(totalDist / Math.max(trips.length, 1))} nm`, label: 'Snitttur' },
+ { icon: null, val: `${decimal(maxSpeed)} kn`, label: 'Toppfart' },
+ { icon: null, val: magiskCount.toString(), label: 'Magiska turer' },
+ { icon: <Icon name="pin" size={22} />, val: uniqueLocs.toString(), label: 'Unika platser' },
+ { icon: <Icon name="trophy" size={22} />, val: `${decimal(totalDist / Math.max(trips.length, 1))} nm`, label: 'Snitttur' },
  ].map(h => (
  <div key={h.label} style={{ background: 'var(--white)', borderRadius: 16, padding: '14px 14px', boxShadow: '0 2px 12px rgba(0,45,60,0.07)' }}>
- <div style={{ fontSize: 22, marginBottom: 6 }}>{h.icon}</div>
+ <div style={{ fontSize: 22, marginBottom: 6, color: 'var(--sea)', minHeight: 22 }}>{h.icon}</div>
  <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--txt)', lineHeight: 1 }}>{h.val}</div>
  <div style={{ fontSize: 11, color: 'var(--txt3)', marginTop: 3 }}>{h.label}</div>
  </div>
@@ -286,7 +299,7 @@ export default async function WrappedPage({ params }: Props) {
  <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', margin: '0 0 12px' }}>Längsta turer</p>
  {top3Long.map((t, i) => (
  <Link key={t.id} href={`/tur/${t.id}`} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderBottom: i < top3Long.length - 1 ? '1px solid rgba(10,123,140,0.08)' : 'none' }}>
- <span style={{ fontSize: 16, width: 24, textAlign: 'center', flexShrink: 0 }}>{'🥇🥈🥉'[i]}</span>
+ <MedaljBricka plats={i + 1} />
  <div style={{ flex: 1, minWidth: 0 }}>
  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--txt)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
  {t.location_name ?? t.caption ?? 'Tur'}
@@ -304,7 +317,7 @@ export default async function WrappedPage({ params }: Props) {
  <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', margin: '0 0 12px' }}>Snabbaste turer</p>
  {top3Fast.map((t, i) => (
  <Link key={t.id} href={`/tur/${t.id}`} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderBottom: i < top3Fast.length - 1 ? '1px solid rgba(10,123,140,0.08)' : 'none' }}>
- <span style={{ fontSize: 16, width: 24, textAlign: 'center', flexShrink: 0 }}>{'🥇🥈🥉'[i]}</span>
+ <MedaljBricka plats={i + 1} />
  <div style={{ flex: 1, minWidth: 0 }}>
  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--txt)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
  {t.location_name ?? t.caption ?? 'Tur'}
