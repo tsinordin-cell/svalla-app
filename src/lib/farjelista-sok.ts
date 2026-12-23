@@ -4,12 +4,40 @@ export type FarjeOmrade = { namn: string; oar: FarjeO[] }
 
 const norm = (s: string) => s.toLocaleLowerCase('sv').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
-/** Öar vars namn, eller ett ord i namnet, börjar på det skrivna. Först de som börjar så, sedan övriga. */
+const rangFor = (namn: string, n: string) => { const t = norm(namn); return t.startsWith(n) ? 0 : t.split(/[\s,:()-]+/).some(d => d.startsWith(n)) ? 1 : n.length > 2 && t.includes(n) ? 2 : 9 }
+
+/** Skiljer högst ett tecken: utbytt, tillagt, borttaget eller två som bytt plats. */
+function nastanLika(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false
+  let i = 0
+  while (i < a.length && i < b.length && a[i] === b[i]) i++
+  const x = a.slice(i), y = b.slice(i)
+  return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2))
+}
+
+/** Öar vars namn, eller ett ord i namnet, börjar på det skrivna. Hittas ingen provas ett felstavat tecken ("alholma" ger Arholma). */
 export function sokO(oar: FarjeO[], q: string): FarjeO[] {
   const n = norm(q.trim())
   if (!n) return []
-  const rang = (o: FarjeO) => { const t = norm(o.namn); return t.startsWith(n) ? 0 : t.split(/[\s,()-]+/).some(d => d.startsWith(n)) ? 1 : n.length > 2 && t.includes(n) ? 2 : 9 }
-  return oar.map(o => ({ o, r: rang(o) })).filter(x => x.r < 9).sort((a, b) => a.r - b.r || a.o.namn.localeCompare(b.o.namn, 'sv')).slice(0, 6).map(x => x.o)
+  const ut = oar.map(o => ({ o, r: rangFor(o.namn, n) })).filter(x => x.r < 9).sort((a, b) => a.r - b.r || a.o.namn.localeCompare(b.o.namn, 'sv')).slice(0, 6).map(x => x.o)
+  if (ut.length || n.length < 4) return ut
+  return oar.filter(o => nastanLika(norm(o.namn), n)).slice(0, 3)
+}
+
+/** En krog, hamn, butik och så vidare, med egen sida på /upptack. */
+export type SokPlats = { namn: string; slug: string; o: string; typ: string }
+
+const TYP: Record<string, string> = {
+  restaurant: 'Restaurang', cafe: 'Kafé', bar: 'Bar', marina: 'Gästhamn', harbor: 'Hamn', anchorage: 'Naturhamn', nature_harbor: 'Naturhamn', fuel: 'Bränsle', fuel_station: 'Bränsle',
+  beach: 'Bad', sauna: 'Bastu', shop: 'Butik', hotel: 'Hotell', hostel: 'Vandrarhem', cabin: 'Stugor', camping: 'Camping', pension: 'Pensionat', nature: 'Naturplats', attraction: 'Sevärdhet', pier: 'Brygga', pumpout: 'Tömning', service: 'Service',
+}
+export const platsTyp = (typ: string | null) => TYP[typ ?? ''] ?? 'Plats'
+
+/** Platser på namn, från två tecken. Öarna visas först, det sköter sökrutan. */
+export function sokPlats(platser: SokPlats[], q: string, antal: number): SokPlats[] {
+  const n = norm(q.trim())
+  if (n.length < 2 || antal < 1) return []
+  return platser.map(p => ({ p, r: rangFor(p.namn, n) })).filter(x => x.r < 9).sort((a, b) => a.r - b.r || a.p.namn.localeCompare(b.p.namn, 'sv')).slice(0, antal).map(x => x.p)
 }
 
 /** Ö-sökningens utseende, samma på Färjor och startsidan. */

@@ -31,7 +31,7 @@ export function TreSatt({ oar }: { oar: FarjeO[] }) {
             <h2 className="sd-h2">Vart ska du?</h2>
             <p>Se hur du tar dig dit, vad som är öppet och hur du kommer hem.</p>
           </div>
-          <FarjeSok omraden={[{ namn: 'Alla öar', oar }]} />
+          <FarjeSok omraden={[{ namn: 'Alla öar', oar }]} medPlatser />
         </div>
         <div className="sd-satt-rad">
           {SATT.map((s, i) => (
@@ -208,7 +208,7 @@ const CSS = `
 .sd-vart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start;margin-bottom:22px}
 .sd-vart .sd-h2{margin-bottom:8px}
 .sd-vart p:not([class]){margin:0;font-size:16px;line-height:1.5;color:var(--txt2)}
-@media (max-width:860px){.sd-vart{grid-template-columns:minmax(0,1fr);gap:16px}.sd-vart .fv-vanliga{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -24px 0;padding:2px 24px}.sd-vart .fv-vanliga::-webkit-scrollbar{display:none}.sd-vart .fv-vanliga a{flex:none}}
+@media (max-width:860px){.sd-vart{grid-template-columns:minmax(0,1fr);gap:16px}.sd-vart .fv-vanliga{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -20px 0;padding:2px 20px}.sd-vart .fv-vanliga::-webkit-scrollbar{display:none}.sd-vart .fv-vanliga a{flex:none}}
 .sd-satt-rad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fffdf8;border-radius:24px;overflow:hidden;border:1px solid rgba(150,110,60,.16)}
 .sd-satt-spalt{padding:28px;text-decoration:none;color:#192830;border-right:1px solid rgba(150,110,60,.16);display:flex;flex-direction:column;gap:8px;transition:background .2s ease}
 .sd-satt-spalt:last-child{border-right:none}

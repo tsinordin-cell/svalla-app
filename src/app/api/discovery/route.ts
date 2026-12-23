@@ -5,6 +5,7 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
+import { platsTyp } from '@/lib/farjelista-sok'
 import { oppettidKort, type OppettidKort } from '@/lib/oppettidKort'
 import { datumIStockholm } from '@/lib/thorkel/fakta'
 
@@ -59,6 +60,16 @@ export async function GET(req: Request) {
     return NextResponse.json(data, {
       headers: { 'Cache-Control': 'private, s-maxage=3600, stale-while-revalidate=300' },
     })
+  }
+
+  // Sökrutan på startsidan: bara namn, så att svaret är litet. Hämtas först när någon börjar skriva.
+  if (type === 'namn') {
+    const { data, error } = await hamtaAllaSidor((fran, till) => supabase
+      .from('restaurants').select('id, name, slug, island, type').order('id').range(fran, till))
+    if (error) return NextResponse.json({ error: 'Kunde inte hämta platserna' }, { status: 500 })
+    const rader = (data as { id: string; name: string; slug: string | null; island: string | null; type: string | null }[] | null ?? [])
+      .map(r => ({ namn: r.name, slug: r.slug || r.id, o: r.island ?? '', typ: platsTyp(r.type) }))
+    return NextResponse.json(rader, { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800' } })
   }
 
   if (type === 'poi') {

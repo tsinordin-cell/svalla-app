@@ -63,6 +63,8 @@ const START_CSS = `
 @media (min-width:861px){.lp-start .julskylt{top:166px;right:22px}}
 /* Julkalenderns paket ligger uppe till vänster, så Spela igen och Hoppa över står under ljudknappen till höger */
 .hf-scen .ki-styr,.hf-scen .ki-styr.ljus{display:none}
+/* Länkarna längst ner: stora nog för tummen */
+@media (max-width:760px){.lp-start .footer-col ul li{margin:0}.lp-start .footer-col ul li a{display:flex;align-items:center;min-height:44px;font-size:14px;color:rgba(255,255,255,.75)}.lp-start .footer-col h3{margin-bottom:6px}}
 .lp-tips{position:relative;z-index:9;margin:0;padding:12px 20px 36px;text-align:center;font-size:16px;line-height:1.5;color:var(--txt2)}
 .lp-tips button{font-size:16px!important;min-height:44px}
 .lp-dold{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

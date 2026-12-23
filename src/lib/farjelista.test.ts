@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { farjeOmraden } from './farjelista'
-import { sokO } from './farjelista-sok'
+import { sokO, sokPlats } from './farjelista-sok'
 
 const omraden = farjeOmraden()
 const alla = omraden.flatMap(o => o.oar)
@@ -26,5 +26,21 @@ describe('Färjor-sidans öar', () => {
     expect(sokO(alla, 'sandön').map(o => o.slug)).toContain('gotska-sandon')
     expect(sokO(alla, '  ')).toEqual([])
     expect(sokO(alla, 'xyz')).toEqual([])
+    // Riktig sökning i december 2026 som gav noll träffar
+    expect(sokO(alla, 'alholma')[0]?.slug).toBe('arholma')
+    expect(sokO(alla, 'sandhman')[0]?.slug).toBe('sandhamn')
+    expect(sokO(alla, 'qwerty')).toEqual([])
+  })
+})
+
+describe('sokPlats', () => {
+  const p = [{ namn: 'Dykarbaren', slug: 'dykarbaren', o: 'Sandhamn', typ: 'Bar' }, { namn: 'Sandhamns Värdshus', slug: 'sandhamns-vardshus', o: 'Sandhamn', typ: 'Restaurang' }]
+  it('hittar på namn, utan å, ä och ö', () => {
+    expect(sokPlats(p, 'dyk', 5).map(x => x.slug)).toEqual(['dykarbaren'])
+    expect(sokPlats(p, 'vards', 5).map(x => x.slug)).toEqual(['sandhamns-vardshus'])
+  })
+  it('håller sig till antalet och kräver två tecken', () => {
+    expect(sokPlats(p, 'd', 5)).toEqual([])
+    expect(sokPlats(p, 'dyk', 0)).toEqual([])
   })
 })

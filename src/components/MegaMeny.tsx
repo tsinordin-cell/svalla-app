@@ -404,7 +404,7 @@ const MM_CSS = `
 .mm-start{position:fixed;top:0;left:0;right:0;background:transparent}
 .mm-start.mm-solid{background:rgba(13,36,64,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 2px 20px rgba(0,0,0,.2)}
 .mm-rad{display:flex;align-items:center;gap:20px;height:68px;padding:0 40px;max-width:1440px;margin:0 auto}
-.mm-logga{display:inline-flex;flex-shrink:0}
+.mm-logga{display:inline-flex;align-items:center;min-height:44px;flex-shrink:0}
 .mm-nav{display:flex;align-items:center;justify-content:center;gap:4px;flex:1}
 .mm-punkt{position:relative;background:none;border:none;color:rgba(255,255,255,.9);font:inherit;font-size:15px;font-weight:600;padding:10px 14px;cursor:pointer;letter-spacing:.01em}
 .mm-punkt::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:#e8924a;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
@@ -484,8 +484,8 @@ const MM_CSS = `
   .mm-rad{padding:0 16px;height:64px;gap:10px}
   .mm-nav,.mm-sok,.mm-liten,.mm-konto,.mm-panel,.mm-dimma{display:none}
   .mm-hoger{margin-left:auto;gap:6px}
-  .mm-mob-sok{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:#fff}
-  .mm-mob-knapp{display:block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .mm-mob-sok{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff}
+  .mm-mob-knapp{display:block;min-height:44px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
   .mm-mob{display:block;position:fixed;inset:0;z-index:300;background:#f7f1e7;border-top:env(safe-area-inset-top,0px) solid #0d2440;color:#14202a;transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
   .mm-mob.oppen{transform:none;opacity:1;visibility:visible;transition:opacity .25s ease,transform .25s ease,visibility 0s}
   .mm-mob-topp{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px;border-bottom:1px solid rgba(150,110,60,.15)}
