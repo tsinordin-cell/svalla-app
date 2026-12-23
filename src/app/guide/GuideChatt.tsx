@@ -12,6 +12,9 @@ import type { PlanData, TransitData, Platskort } from '@/app/api/guide/route'
 import { felText } from '@/lib/thorkel/felText'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
 import { PIN_META } from '@/lib/kartnal'
+import ThorkelRostKnapp from './ThorkelRostKnapp'
+import { useThorkelRost } from './useThorkelRost'
+import { ROST_TEXT } from '@/lib/thorkel/rost'
 
 export type Message = {
   role: 'user' | 'assistant'
@@ -277,6 +280,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
   const [visaFler, setVisaFler] = useState(false)
   // Tangentbordet uppe på telefon: synliga ytan krymper. Då blir havsbilden en smal balk.
   const [tangentbord, setTangentbord] = useState(false)
+  const [rostFel, setRostFel] = useState<string | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
@@ -329,9 +333,9 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
     }
   }
 
-  async function send(text?: string) {
+  async function send(text?: string): Promise<string | null> {
     const msg = (text ?? input).trim()
-    if (!msg || loading) return
+    if (!msg || loading) return null
     setInput('')
 
     const userMsg: Message = { role: 'user', content: msg }
@@ -355,21 +359,23 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
       })
 
       if (res.status === 401) {
+        const text401 = 'Du behöver logga in för att prata med mig. Jag sparar mina bästa tips till mina egna seglare.'
         setIsLoggedIn(false)
         setMessages(prev => {
           const u = [...prev]
-          u[assistantIdx] = { role: 'assistant', content: 'Du behöver logga in för att prata med mig. Jag sparar mina bästa tips till mina egna seglare.' }
+          u[assistantIdx] = { role: 'assistant', content: text401 }
           return u
         })
-        return
+        return text401
       }
       if (res.status === 429) {
+        const text429 = 'Tar en paus, vänta en minut så pratar vi vidare.'
         setMessages(prev => {
           const u = [...prev]
-          u[assistantIdx] = { role: 'assistant', content: 'Tar en paus, vänta en minut så pratar vi vidare.' }
+          u[assistantIdx] = { role: 'assistant', content: text429 }
           return u
         })
-        return
+        return text429
       }
 
       if (res.body && res.headers.get('content-type')?.includes('text/event-stream')) {
@@ -378,6 +384,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
         let buffer = ''
         let accText = ''
         let fick = false
+        let felSvar: string | null = null
 
         while (true) {
           const { done, value } = await reader.read()
@@ -391,9 +398,10 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
               const event = JSON.parse(line.slice(6)) as { t?: string; done?: boolean; fel?: string; followUps?: string[]; planData?: PlanData | null; transitData?: TransitData | null; platskort?: Platskort[] }
               if (event.fel !== undefined) {
                 fick = true
+                felSvar = felText(event.fel)
                 setMessages(prev => {
                   const u = [...prev]
-                  u[assistantIdx] = { role: 'assistant', content: felText(event.fel) }
+                  u[assistantIdx] = { role: 'assistant', content: felSvar! }
                   return u
                 })
               } else if (event.t !== undefined) {
@@ -423,21 +431,26 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
           }
         }
         if (!fick) throw new Error('tomt svar')
+        return felSvar ?? accText
       } else {
         // Fallback for non-stream JSON (shouldn't happen for 200 responses)
         const data = await res.json().catch(() => ({} as { reply?: string }))
+        const reply = data.reply ?? 'Något gick fel, försök igen.'
         setMessages(prev => {
           const u = [...prev]
-          u[assistantIdx] = { role: 'assistant', content: data.reply ?? 'Något gick fel, försök igen.' }
+          u[assistantIdx] = { role: 'assistant', content: reply }
           return u
         })
+        return reply
       }
     } catch {
+      const miss = 'Kunde inte nå Thorkel just nu.'
       setMessages(prev => {
         const u = [...prev]
-        u[assistantIdx] = { role: 'assistant', content: 'Kunde inte nå Thorkel just nu.' }
+        u[assistantIdx] = { role: 'assistant', content: miss }
         return u
       })
+      return miss
     } finally {
       setLoading(false)
       setTimeout(() => inputRef.current?.focus(), 100)
@@ -458,6 +471,11 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
   const smal = !tom || tangentbord || !!tvingaSmal
   const topp = suggestions.filter(q => TOPPFORSLAG[q]).slice(0, 4)
   const resten = suggestions.filter(q => !topp.includes(q))
+  const rost = useThorkelRost({
+    tillaten: authChecked && isLoggedIn,
+    fragaThorkel: send,
+    onFel: setRostFel,
+  })
 
   return (
     <div className="thorkel-sida under-klockan under-klockan--mork" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', background: 'var(--ark)' }}>
@@ -491,7 +509,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
               </div>
               {!tom && (
                 <button
-                  onClick={() => { setMessages([]); setInput(''); setVisaFler(false) }}
+                  onClick={() => { void rost.stoppa(); setMessages([]); setInput(''); setVisaFler(false); setRostFel(null) }}
                   aria-label="Starta ny konversation" title="Ny konversation"
                   style={RUND_KNAPP}
                 >
@@ -681,13 +699,14 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
             Logga in för att prata med Thorkel →
           </Link>
         ) : (
+        <>
         <div className="thorkel-falt" style={{ display: 'flex', gap: 8, alignItems: 'flex-end', background: 'var(--falt)', borderRadius: 24, padding: 5 }}>
           <textarea
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKey}
-            placeholder="Fråga Thorkel"
+            placeholder={rost.platshallare}
             aria-label="Fråga Thorkel"
             rows={1}
             style={{
@@ -696,6 +715,12 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
               fontFamily: 'inherit', color: 'var(--txt)',
               maxHeight: 120, overflowY: 'auto',
             }}
+          />
+          <ThorkelRostKnapp
+            aktiv={rost.aktiv}
+            fas={rost.fas}
+            disabled={loading && !rost.aktiv}
+            onClick={() => { setRostFel(null); void rost.vaxla() }}
           />
           <button
             onClick={() => send()}
@@ -712,6 +737,14 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
             <Ikon d={IKON.upp} size={19} color="#fff" w={2.4} />
           </button>
         </div>
+        <span className="sr-only" role="status">{rost.aktiv ? rost.platshallare : ''}</span>
+        {rostFel && (
+          <p style={{ margin: '8px 6px 0', fontSize: 13, color: 'var(--txt2)', lineHeight: 1.4 }}>{rostFel}</p>
+        )}
+        {rost.aktiv && rost.forhandsvisning && !rostFel && (
+          <p style={{ margin: '8px 6px 0', fontSize: 13, color: 'var(--txt2)', lineHeight: 1.4 }}>{ROST_TEXT.forhandsvisning}</p>
+        )}
+        </>
         )}
         </div>
       </div>
