@@ -61,7 +61,9 @@ export async function hamtaGastTidtabell(oSlug: string): Promise<TidtabellSvar> 
       saknas: true,
       skal: fel === 'ingen_nyckel'
         ? 'Tidtabellsnyckeln saknas, så båttider kan inte hämtas.'
-        : 'Tidtabellen kunde inte hämtas just nu.',
+        : fel === 'kvot'
+          ? 'Trafiklabs kvot för tidtabellen är slut, så båttider kan inte hämtas just nu.'
+          : 'Tidtabellen kunde inte hämtas just nu.',
     }
   }
 

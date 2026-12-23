@@ -322,11 +322,17 @@ describe('bakåtkompatibilitet', () => {
     expect((await fetchLiveDepartures(rutt('wxb-grinda'), 3)).map(d => d.line)).toEqual(['12', '13'])
   })
 
-  it('transit-lagret: utan filter inget products, och fel klassas som förut (errorCode skickas bara med)', async () => {
+  it('transit-lagret: utan filter inget products, och SVC_FAILED_SEARCH blir api_fel', async () => {
     const f = stubba(() => ({ status: 500, body: { errorCode: 'SVC_FAILED_SEARCH' } }))
     const { fetchTripsResult } = await ladda()
     expect(await fetchTripsResult('740020691', '740098471', 4)).toEqual({ trips: [], fel: 'api_fel', errorCode: 'SVC_FAILED_SEARCH' })
     expect(f.anrop[0]?.searchParams.has('products')).toBe(false)
+  })
+
+  it('transit-lagret: API_QUOTA med HTTP 400 blir kvot, samma som färjelagret', async () => {
+    stubba(() => ({ status: 400, body: { errorCode: 'API_QUOTA' } }))
+    const { fetchTripsResult } = await ladda()
+    expect(await fetchTripsResult('740020691', '740098471', 4)).toEqual({ trips: [], fel: 'kvot', errorCode: 'API_QUOTA' })
   })
 
   it('filtret ingår i cachenyckeln: båtsökning och allt-sökning delar inte cache', async () => {

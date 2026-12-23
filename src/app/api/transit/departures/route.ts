@@ -13,7 +13,9 @@
  * Trafiklab-credentials.
  *
  * Svarsformat:
- *   { slug, originName, destName, note?, trips: TripSummary[] }
+ *   { slug, originName, destName, note?, trips: TripSummary[], fel, errorCode }
+ *   fel: null när uppslaget lyckades. kvot när ResRobot svarat API_QUOTA eller
+ *   429. api_fel vid 401/403 och andra API-fel. timeout vid nätfel.
  *   eller { error: 'unknown_destination' } / { error: 'unavailable' }
  */
 import { NextRequest, NextResponse } from 'next/server'
@@ -68,7 +70,7 @@ export async function GET(req: NextRequest) {
 
   // fel skickas med (2026-09-28): tom lista + fel är "vi vet inte", tom lista
   // utan fel är "inga resor". Klienten ska inte visa det förra som det senare.
-  const { trips, fel } = await fetchTripsResult(
+  const { trips, fel, errorCode } = await fetchTripsResult(
     cfg.originStopId, cfg.destStopId, 4,
     datum ? { date: datum, time: '06:00' } : undefined,
   )
@@ -83,6 +85,7 @@ export async function GET(req: NextRequest) {
       tidsObs: cfg.tidsObs ?? null,
       date: datum,
       fel,
+      errorCode: errorCode ?? null,
       trips,
     },
     {

@@ -23,6 +23,7 @@ import { getIslandTransit, getReseplanerare } from '@/lib/transit-stops'
 import { arBatben } from '@/lib/batben'
 import { utanLangVantan, batenGarEfterMidnatt } from '@/lib/langa-resor'
 import { dagEtikett } from '@/lib/transitDate'
+import { tidtabellFelText } from '@/lib/resrobotFel'
 
 interface TripLeg {
   category: string
@@ -251,7 +252,7 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
 
       {!loading && (error || tripsSaknas) && (
         <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', margin: 0 }}>
-          Tidtabellinfo ej tillgänglig just nu: prova{' '}
+          {tidtabellFelText(data?.fel)} Prova{' '}
           <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer"
              style={{ color: '#ffd28a', textDecoration: 'underline' }}>
             {reseplanerare.namn}

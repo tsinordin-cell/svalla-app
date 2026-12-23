@@ -19,7 +19,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { checkRateLimit } from '@/lib/rateLimit'
-import { fetchTrips } from '@/lib/trafiklab'
+import { fetchTrips, resrobotSparrFel } from '@/lib/trafiklab'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,6 +47,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'För många förfrågningar' }, { status: 429 })
   }
   if (!KEY) return NextResponse.json({ error: 'nyckel saknas', stops: [] }, { status: 503 })
+  const sparr = resrobotSparrFel()
+  if (sparr) return NextResponse.json({ error: sparr, stops: [] }, { status: sparr === 'kvot' ? 429 : 502 })
 
   const p = req.nextUrl.searchParams
   const q = p.get('q')?.trim()

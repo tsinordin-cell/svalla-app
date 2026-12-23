@@ -447,7 +447,10 @@ function Battider({ slug, name, iso }: { slug: string; name: string; iso: string
     return <div style={box}>{dep.stangd}</div>
   }
   if (dep.fel) {
-    return <div style={box}>Trafiklab svarade inte just nu, försök igen om en stund. <Link href={`/o/${slug}/komma-dit`} style={{ color: '#9be59c', fontWeight: 700 }}>Så tar du dig till {name} →</Link></div>
+    const text = dep.fel === 'kvot'
+      ? 'Trafiklabs kvot för tidtabellen är slut, så båttiderna kan inte hämtas just nu.'
+      : 'Trafiklab svarade inte just nu, försök igen om en stund.'
+    return <div style={box}>{text} <Link href={`/o/${slug}/komma-dit`} style={{ color: '#9be59c', fontWeight: 700 }}>Så tar du dig till {name} →</Link></div>
   }
   if (dep.error) {
     return <div style={box}>Trafiklab har inga tider för {name} den här dagen. <Link href={`/o/${slug}/komma-dit`} style={{ color: '#9be59c', fontWeight: 700 }}>Så tar du dig hit →</Link></div>
