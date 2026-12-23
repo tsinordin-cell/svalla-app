@@ -11,6 +11,7 @@ import { utanLangVantan } from '@/lib/langa-resor'
 import { dagEtikett } from '@/lib/transitDate'
 import { bryggnamn, delaText, minuterKvar } from '@/lib/osidaIdag'
 import { getLandvag } from '@/lib/landvag'
+import { getBatvag, HEM_BAT } from '@/lib/batvag'
 import Icon from '@/components/Icon'
 
 type Ben = { fromName: string; fromTime: string; toName: string; toTime: string; isWalk: boolean; rtFromTime?: string }
@@ -27,7 +28,7 @@ async function hamta<T>(url: string): Promise<T | null> {
   }
 }
 
-function Rad({ ikon, rubrik, varde, under, lugn }: { ikon: 'ship' | 'home' | 'sun' | 'car' | 'compass'; rubrik: string; varde: ReactNode; under?: ReactNode; lugn?: boolean }) {
+function Rad({ ikon, rubrik, varde, under, lugn }: { ikon: 'ship' | 'home' | 'sun' | 'car' | 'compass' | 'sailboat'; rubrik: string; varde: ReactNode; under?: ReactNode; lugn?: boolean }) {
   return (
     <div className="oi-rad">
       <span className="oi-ikon"><Icon name={ikon} size={20} aria-hidden /></span>
@@ -44,6 +45,8 @@ export default function OsidaIdag({ slug, namn, restid, sasong }: { slug: string
   const cfg = getIslandTransit(slug)
   const harTider = !!cfg && !cfg.stangd && !getIslandNoTransitReason(slug)
   const land = harTider ? null : getLandvag(slug)
+  const bat = harTider || land ? null : getBatvag(slug)
+  const hemBat = bat && (bat.hem ?? HEM_BAT[bat.satt])
   const [dit, setDit] = useState<Dit | null>(null)
   const [hem, setHem] = useState<Hem | null>(null)
   const [klar, setKlar] = useState(!harTider)
@@ -105,7 +108,15 @@ export default function OsidaIdag({ slug, namn, restid, sasong }: { slug: string
         </>
       )}
 
-      {klar && !land && (!harTider || (!ditOk && !hemOk)) && (
+      {bat && hemBat && (
+        <>
+          <Rad ikon={bat.satt === 'tur' ? 'ship' : 'sailboat'} rubrik="Ta dig hit" lugn varde={bat.kort} under={vagen} />
+          <Rad ikon="home" rubrik="Hem igen" lugn varde={hemBat.kort}
+            under={<>{hemBat.mer}{bat.turer && <> <a href={bat.turer} target="_blank" rel="noopener noreferrer">Turer och bokning</a></>}</>} />
+        </>
+      )}
+
+      {klar && !land && !bat && (!harTider || (!ditOk && !hemOk)) && (
         <Rad ikon={harTider || res.kort ? 'ship' : 'compass'} rubrik="Ta dig hit" lugn
           varde={harTider ? 'Tiderna saknas just nu' : res.kort || `Vägen till ${namn}`}
           under={harTider ? <>{restid && <span className="oi-kap">{restid}</span>}Se tiderna i {planerarLank}.</> : <>{res.mer && <span className="oi-kap">{res.mer}</span>}{vagen}</>} />
