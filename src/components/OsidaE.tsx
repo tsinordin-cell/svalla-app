@@ -168,8 +168,8 @@ function FotoKort({ k, ort }: { k: EKort; ort: string }) {
 function PartnerKort() {
   return (
     <a href="/partner" className="e-kort e-partner">
-      <span className="e-partner-etikett">Samarbetspartner · exempel</span>
-      <b>Din verksamhet här</b>
+      <span className="e-partner-etikett">Samarbetspartner</span>
+      <b>Din plats här</b>
       <span>Riktigt foto, öppettider, bokningsknapp och ett erbjudande. Tydligt märkt, och övriga ställen visas som vanligt.</span>
       <i>Synas på ön →</i>
     </a>
@@ -180,7 +180,8 @@ function Karusell({ kort, partner, ort }: { kort: EKort[]; partner?: boolean; or
   const ref = useRef<HTMLDivElement>(null)
   const flytta = (d: number) => { const el = ref.current; if (el) el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' }) }
   const lista: (EKort | 'partner')[] = [...kort.filter(k => k.foto), ...kort.filter(k => !k.foto)]
-  if (partner) lista.splice(Math.min(1, lista.length), 0, 'partner')
+  // Sist, så att besökaren får tipsen först (Tom 2026-12-23).
+  if (partner) lista.push('partner')
   return (
     <div className="e-kar-ram">
       <div className="e-kar" ref={ref}>
