@@ -18,6 +18,8 @@ Utan `ELEVENLABS_API_KEY` och `ELEVENLABS_AGENT_ID` kör röstläget i förhands
 
 När röstläget är igång byts skrivfältet mot en mörk samtalsrad. Där syns Lyssnar, Thorkel tänker eller Thorkel pratar, med lugna vågor. Tangentbordet fälls ihop. Knappen med tangentbord går tillbaka till text, och krysset avslutar röstläget. Korta pauser i talet byter inte texten fram och tillbaka.
 
+Röstläget avslutas direkt om du lämnar `/guide`, byter flik eller app, eller låser telefonen. Mikrofonen släpps och samtalet med ElevenLabs stängs. När du kommer tillbaka syns det vanliga skrivfältet.
+
 ## Nycklar
 
 Samma tre värden som i `docs/gast-rostbot.md`:

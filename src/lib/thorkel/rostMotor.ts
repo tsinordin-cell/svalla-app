@@ -57,11 +57,15 @@ export type RostMotorDeps = {
   onFel: (text: string) => void
   onLage: (lage: RostMotorLage) => void
   hamtaTal?: () => TaligenkanningKonstruktor | null
+  /** Stoppar mikrofonspår synkront. Behövs när iOS fryser sidan efter hidden. */
+  slappMikrofon?: () => void
 }
 
 export type RostMotor = {
   vaxla: () => Promise<void>
   stoppa: () => Promise<void>
+  /** Samma städning som stoppa, men väntar inte. Används när sidan lämnas. */
+  stoppaNu: () => void
   unmount: () => Promise<void>
   lage: () => RostMotorLage
 }
@@ -130,20 +134,37 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
 
   const stoppaRec = () => {
     stoppaOmstart = true
-    try { rec?.stop() } catch { /* redan stoppad */ }
+    const aktuell = rec
     rec = null
+    if (!aktuell) return
+    try {
+      const medAbort = aktuell as Taligenkanning & { abort?: () => void }
+      if (typeof medAbort.abort === 'function') medAbort.abort()
+      else aktuell.stop()
+    } catch { /* redan stoppad */ }
   }
 
-  const stoppa = async () => {
+  const stang = () => {
     generation += 1
     startar = false
     bearbetar = false
     verktygPagar = false
     rensaLyssnarTimer()
     stoppaRec()
+    deps.slappMikrofon?.()
     const oppet = samtal
     samtal = null
     visaNu(false, 'vila')
+    return oppet
+  }
+
+  const stoppaNu = () => {
+    const oppet = stang()
+    if (oppet) void oppet.endSession().catch(() => { /* redan stängd */ })
+  }
+
+  const stoppa = async () => {
+    const oppet = stang()
     if (oppet) {
       try { await oppet.endSession() } catch { /* redan stängd */ }
     }
@@ -278,6 +299,8 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
         }
       },
       onError: () => {
+        // Avslutat samtal, till exempel när sidan lämnas, ska inte visa felbanner.
+        if (!aktiv || gen !== generation || unmounted) return
         deps.onFel(ROST_TEXT.rostFel)
         void stoppa()
       },
@@ -333,6 +356,7 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
   return {
     vaxla,
     stoppa,
+    stoppaNu,
     unmount: async () => {
       unmounted = true
       await stoppa()
