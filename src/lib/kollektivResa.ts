@@ -22,6 +22,7 @@ export type ResaSvar = {
   trips?: TripSummary[]
   hem?: TripSummary | null
   fel?: 'ingen_nyckel' | 'api_fel' | 'kvot' | 'timeout' | null
+  felKod?: string | null
   /** Båtar som lägger till vid ön den dagen, när ingen hel resa hittades (2026-12-17). */
   batarHit?: BatHit[]
   /** Första hela resan de närmaste dagarna, när den valda dagen saknar resor. */

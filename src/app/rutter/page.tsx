@@ -317,7 +317,7 @@ async function FerriesView() {
                   <div style={{ fontSize: 12, color: 'var(--txt2)', lineHeight: 1.5, padding: '2px 0' }}>
                     {/* revision 2026-10-02: ett hämtfel får inte se ut som "inga båtar" */}
                     {fel
-                      ? <>Avgångarna kunde inte hämtas, se {operatorWebbplats(r)}.</>
+                      ? <>{fel === 'kvot' ? 'Trafiklabs kvot för tidtabellen är slut, så avgångarna kan inte visas just nu.' : 'Avgångarna kunde inte hämtas'}, se {operatorWebbplats(r)}.</>
                       : <>Ingen båtavgång hittad, se operatörens tidtabell.</>}
                   </div>
                 ) : deps.map((d, i) => (

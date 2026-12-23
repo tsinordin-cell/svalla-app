@@ -16,6 +16,8 @@
  */
 import { useEffect, useState } from 'react'
 import { getIslandTransit, getReseplanerare } from '@/lib/transit-stops'
+import { tidtabellFelText } from '@/lib/resrobotFel'
+import Icon from '@/components/Icon'
 
 interface TripLeg {
   category: string
@@ -56,6 +58,7 @@ interface ApiResponse {
   return: TripSummary | null
   checkedAt: string
   error?: string
+  fel?: string | null
 }
 
 interface Props {
@@ -120,6 +123,28 @@ export default function LastBoatPanel({ islandSlug, islandName }: Props) {
   if (loading) return null
   if (error) return null
   if (!data || data.error === 'unknown_destination') return null
+  // Kvot eller annat hämtfel: visa att vi inte vet, så rutan inte ser ut som
+  // att sista båten redan har gått (2026-12-23).
+  if (data.fel) {
+    const reseplanerare = getReseplanerare(islandSlug)
+    return (
+      <section aria-labelledby="last-boat-title" style={{
+        background: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)', borderRadius: 16,
+        padding: '20px 22px', marginBottom: 28, color: '#fff',
+      }}>
+        <h2 id="last-boat-title" style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px' }}>
+          Sista båten från {islandName}
+        </h2>
+        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)', margin: 0, lineHeight: 1.5 }}>
+          {tidtabellFelText(data.fel)}{' '}
+          <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer"
+             style={{ color: '#ffd28a', textDecoration: 'underline' }}>
+            {reseplanerare.namn}
+          </a>
+        </p>
+      </section>
+    )
+  }
   // Hemresan kan saknas, eller sakna ben. .length på benen kastar annars.
   if (!data.return || !Array.isArray(data.return.legs) || data.return.legs.length === 0) return null
 
@@ -272,7 +297,8 @@ export default function LastBoatPanel({ islandSlug, islandName }: Props) {
           margin: '12px 0 0', lineHeight: 1.5, fontWeight: 600,
         }}>
           {/* P0 24 (2026-11-17): länken gick till SL även på Västtrafiks öar. */}
-          ⚠️ Sista avgången är inställd: kolla{' '}
+          <Icon name="warning" size={14} aria-hidden style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
+          Sista avgången är inställd: kolla{' '}
           <a href={reseplanerare.url} target="_blank" rel="noopener noreferrer"
              style={{ color: '#fde68a', textDecoration: 'underline' }}>
             {reseplanerare.namn}
@@ -284,7 +310,8 @@ export default function LastBoatPanel({ islandSlug, islandName }: Props) {
           fontSize: 12, color: 'rgba(255,255,255,0.92)',
           margin: '12px 0 0', lineHeight: 1.5, fontWeight: 600,
         }}>
-          🏃 Rör på dig, sista båten går snart.
+          <Icon name="clock" size={14} aria-hidden style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
+          Rör på dig, sista båten går snart.
         </p>
       )}
 

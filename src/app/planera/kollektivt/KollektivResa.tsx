@@ -148,7 +148,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
           <p style={BRODTEXT}>{svar.stangd ?? 'Vi har inga båttider för den här ön än. Ösidan berättar hur du tar dig dit.'}</p>
         </div>
       ) : svar.fel ? (
-        <Fel text="Tiderna går inte att hämta just nu." igen={() => setForsok(f => f + 1)} reseplanerare={reseplanerare} />
+        <Fel text={svar.fel === 'kvot' ? 'Trafiklabs kvot för tidtabellen är slut, så tiderna kan inte hämtas just nu.' : 'Tiderna går inte att hämta just nu.'} igen={() => setForsok(f => f + 1)} reseplanerare={reseplanerare} />
       ) : resor.length === 0 ? (
         <IngenResa svar={svar} namn={mal.namn} idag={aktivDag === idag} etikett={d => (idag ? dagEtikett(d, idag) : d)} visa={byttDag} reseplanerare={reseplanerare} />
       ) : (
