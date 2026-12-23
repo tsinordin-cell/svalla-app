@@ -1,3 +1,6 @@
+import PlatsSvar from '@/components/PlatsSvar'
+import { oppetRad, resRader } from '@/lib/platsSvar'
+import { datumIStockholm } from '@/lib/thorkel/fakta'
 import { serializeForScript } from '@/lib/serializeForScript'
 import { forbyggUrval } from '@/lib/forbygge'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
@@ -395,6 +398,14 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  const utanDrift = UTAN_DRIFT.has(r.type ?? '') || /naturreservat/i.test(r.name)
  const kartaSomToppbild = placePhotos.length === 0 && !!r.latitude && !!r.longitude
 
+ // Svarsrutan (2026-12-23): öppet, dit och hem. Öppettiderna står här och inte en gång till i kontaktrutan.
+ const tidRad = utanDrift && !(r as Restaurant & { verified_at?: string | null }).verified_at ? null : oppetRad({
+   tider: (r as Restaurant & { opening_hours?: string | null }).opening_hours ?? null,
+   kontrollerad: (r as Restaurant & { verified_at?: string | null }).verified_at ?? null,
+   hemsida: r.website ?? null,
+ }, datumIStockholm(new Date()).manad)
+ const svarRader = [...(tidRad ? [tidRad] : []), ...resRader(oSida?.slug ?? null, oSida?.namn ?? '')]
+
  // Det den som driver stället ser i ägarrutan (2026-12-05). Bara det vi faktiskt
  // visar räknas som klart: obekräftade öppettider visas inte, så de räknas inte.
  // Toms beslut 2026-12-08: rutan visar vad ägaren kan lägga till, inte en
@@ -492,6 +503,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
 
  {/* ── Premium-header: namn, one-liner, betyg, prisklass, action-pills ── */}
  <PlacePremiumHeader
+   stangt={!!tidRad?.stangt}
    name={r.name}
    oneLiner={oneLiner}
    typeLabel={typeLabel}
@@ -510,6 +522,8 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    instagram={(r as Restaurant & { instagram?: string | null }).instagram ?? null}
    placeId={r.id}
  />
+
+ <PlatsSvar namn={r.name} rader={svarRader} />
 
  {/* Rutan "Varför hit?" borttagen 2026-11-28: den visade core_experience,
      som redan står som one-liner i rubrikkortet, så samma mening stod två
@@ -560,9 +574,9 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
    googleKalla={!!(r as Restaurant & { google_rating?: number | null }).google_rating}
    googlePlaceId={(r as Restaurant & { google_place_id?: string | null }).google_place_id}
    // Obekräftade öppettider skickas inte ens med till klienten (de hamnade annars i RSC-datat).
-   openingHours={(r as Restaurant & { verified_at?: string | null }).verified_at ? (r as Restaurant & { opening_hours?: string | null }).opening_hours : null}
-   hoursVerifiedAt={(r as Restaurant & { verified_at?: string | null }).verified_at ?? null}
-   harObekraftadeTider={!!(r as Restaurant & { opening_hours?: string | null }).opening_hours && !(r as Restaurant & { verified_at?: string | null }).verified_at}
+   openingHours={null}
+   hoursVerifiedAt={null}
+   harObekraftadeTider={false}
    openingHoursJson={(r as Restaurant & { opening_hours_json?: unknown }).opening_hours_json}
    latitude={r.latitude}
    longitude={r.longitude}
@@ -574,7 +588,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      den som driver stället kan få det ändrat eller borttaget. */}
  {/* Bryggor, naturhamnar, badplatser m.fl. har ingen som "driver" dem
      (2026-11-28). Där frågar vi efter fel i stället; vägen att rätta finns kvar. */}
- <p style={{ fontSize: 12.5, color: 'var(--txt3)', margin: '-4px 2px 14px', lineHeight: 1.5 }}>
+ <p style={{ fontSize: 12.5, color: 'var(--txt3)', margin: '12px 2px 16px', lineHeight: 1.5 }}>
    {utanDrift ? <>Ser något fel ut om {r.name}?</> : <>Driver du {r.name}?</>} Skriv till{' '}
    <a href="mailto:info@svalla.se" style={{ color: 'var(--sea)', fontWeight: 600 }}>info@svalla.se</a>{' '}
    {utanDrift ? 'så rättar vi.' : 'om du vill ändra eller ta bort något.'}
@@ -597,18 +611,17 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  href={`/logga/manuell?plats=${encodeURIComponent(r.name)}`}
  style={{
  display: 'flex', alignItems: 'center', gap: 12,
- background: 'var(--grad-acc)',
- borderRadius: 18, padding: '16px 20px', marginBottom: 14,
+ background: 'var(--white)', border: '1px solid var(--hairline-strong)',
+ borderRadius: 20, padding: '14px 18px', marginBottom: 14,
  textDecoration: 'none',
- boxShadow: '0 4px 20px rgba(201,110,42,0.35)',
+ boxShadow: 'var(--shadow-soft)',
  }}
  >
- <span style={{ fontSize: 28 }}> </span>
  <div>
- <div style={{ fontSize: 15, fontWeight: 700, color: '#fff' }}>Jag var här!</div>
- <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)' }}>Logga ditt besök och dela med gemenskapen</div>
+ <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--txt)' }}>Jag var här</div>
+ <div style={{ fontSize: 14, color: 'var(--txt2)' }}>Logga ditt besök och dela med gemenskapen</div>
  </div>
- <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2.5} style={{ width: 18, height: 18, marginLeft: 'auto', flexShrink: 0 }}>
+ <svg viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2} style={{ width: 16, height: 16, marginLeft: 'auto', flexShrink: 0 }}>
  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
  </svg>
  </Link>

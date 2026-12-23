@@ -43,6 +43,8 @@ interface Props {
   placeId?: string
 
   /** Klubb- eller föreningshamn: platserna är för medlemmar (restaurants.endast_medlemmar). */
+  /** Operatörens egna uppgifter säger att säsongen är slut. */
+  stangt?: boolean
   endastMedlemmar?: boolean
   /** Förvaltarens egen text i medlemsrutan (src/lib/platsRattelser.ts). Annars den allmänna texten. */
   medlemsText?: string
@@ -59,7 +61,7 @@ export default function PlacePremiumHeader({
   name, oneLiner, typeLabel, island, region,
   googleRating, googleRatingsTotal, svallaRating, svallaRatingCount,
   priceLevel,
-  websiteUrl, menuUrl, bookingUrl, instagram, placeId, endastMedlemmar, medlemsText,
+  websiteUrl, menuUrl, bookingUrl, instagram, placeId, stangt, endastMedlemmar, medlemsText,
 }: Props) {
   const hasGoogle = typeof googleRating === 'number' && googleRating > 0
   const hasSvalla = typeof svallaRating === 'number' && svallaRating > 0
@@ -118,6 +120,8 @@ export default function PlacePremiumHeader({
       }}>
         {name}
       </h1>
+
+      {stangt && <p style={{ fontSize: 16, fontWeight: 600, color: 'var(--acc-text)', margin: '0 0 8px' }}>Stängt för säsongen</p>}
 
       {/* Klubbhamn — sägs före allt annat, så att ingen planerar en natt här i onödan */}
       {endastMedlemmar && (
