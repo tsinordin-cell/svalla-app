@@ -21,10 +21,9 @@ verktyg är den största risken med upplägget. Koden visar redan att ett
 automatiskt commit-verktyg har skrivit över filer förut
 (guard-cache-regler.mjs, "CLAUDE.md p1/p10/p11").
 
-**Öppen fråga till Tom:** repot har även Cursor-agenter som skriver kod
-(`cursor/`-grenar, PR #1032, #1035 och #1036, de två senare öppnade i dag).
-Ska Cursor fortsätta parallellt med Claude Code, eller också stängas för kod?
-Svaret avgör hur steg 5 formuleras.
+**Cursor:** Tom använder Cursor vid sidan av (besked 2026-12-23). Det kan
+fortsätta, på egna `cursor/`-grenar och med samma regler via `AGENTS.md`.
+En uppgift görs i ett verktyg. Låt inte båda ändra samma filer samtidigt.
 
 ## Läget, kontrollerat 2026-12-21
 
@@ -106,8 +105,8 @@ formuläret för nätverkshemligheter. Se ARBETSREGLER regel 5.
 
 Lägg in i Cowork-projektets instruktioner:
 
-> Från 2026-12-21 ändras, committas och pushas Svallas kod enbart från Claude
-> Code. Ändra aldrig filer i svalla-app härifrån, kör inga push- eller
+> Från 2026-12-23 ändras, committas och pushas Svallas kod inte längre härifrån,
+> utan från Claude Code. Ändra aldrig filer i svalla-app härifrån, kör inga push- eller
 > deploy-skript och inga .command-filer. Behövs en kodändring: skriv en
 > uppgift till Claude Code med vad som ska göras och varför, och med källor
 > om det rör fakta.
@@ -140,7 +139,7 @@ och Cowork fungerar som förut. `CLAUDE.md` i repot skadar inte Cowork.
    går bara att kontrollera mot koden (steg 2). Regler som koden aldrig
    hänvisar till fångas inte av kontrollen. Läs igenom texten själv.
 2. **Flera verktyg skriver kod** (Cowork, Cursor, Claude Code). Hanteras av
-   steg 5 och den öppna frågan om Cursor, men bara så länge instruktionen följs.
+   steg 5 och av att varje uppgift görs i ett verktyg.
    Skyddet på main hindrar direktpush, men inte två grenar som ändrar samma fil.
 3. **Källkontroll i webbläsare.** Claude Code i molnet har en webbläsare, men
    nätverket släpper inte igenom källsajterna (sl.se, waxholmsbolaget.se med
