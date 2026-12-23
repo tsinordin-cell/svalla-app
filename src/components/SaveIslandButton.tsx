@@ -8,7 +8,9 @@ import { slugVarianter } from '@/lib/gamlaSlugs'
 interface Props {
   islandSlug: string
   islandName: string
-  variant?: 'pill' | 'icon'
+  variant?: 'pill' | 'icon' | 'chip'
+  /** Bara för 'chip': klasserna som ger knappen sidans egen chip-stil. */
+  className?: string
 }
 
 /**
@@ -18,8 +20,9 @@ interface Props {
  *
  * Variant 'pill': stor textknapp för ösidan.
  * Variant 'icon': liten knapp för listor/cards.
+ * Variant 'chip': ösidans toppbild (OsidaE), i samma glas-chip som "Öar"-knappen (2026-12-21).
  */
-export default function SaveIslandButton({ islandSlug, islandName, variant = 'pill' }: Props) {
+export default function SaveIslandButton({ islandSlug, islandName, variant = 'pill', className }: Props) {
   const supabase = useRef(createClient()).current
   const router = useRouter()
   const [saved, setSaved] = useState(false)
@@ -27,6 +30,7 @@ export default function SaveIslandButton({ islandSlug, islandName, variant = 'pi
   const [loading, setLoading] = useState(false)
   const [showToast, setShowToast] = useState(false)
   const [hydrated, setHydrated] = useState(false)
+  const knapp = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setHydrated(true)
@@ -44,6 +48,9 @@ export default function SaveIslandButton({ islandSlug, islandName, variant = 'pi
       if (data) { setSaved(true); takePendingAction('save_island', islandSlug); return }
       // Kom hon hit från "Spara ön" → skapa konto → tillbaka? Då sparar vi nu,
       // så klicket hon gjorde som utloggad blir gjort (se lib/pendingAction.ts).
+      // En knapp som inte syns (ösidans gamla topp är dold i den nya ösidan) lämnar
+      // avsikten åt den synliga, så att det är den som visar "Sparad" (2026-12-21).
+      if (knapp.current && knapp.current.offsetParent === null) return
       if (takePendingAction('save_island', islandSlug)) {
         const { error } = await supabase.from('saved_islands').insert({ user_id: user.id, island_slug: islandSlug })
         if (!error) {
@@ -94,6 +101,7 @@ export default function SaveIslandButton({ islandSlug, islandName, variant = 'pi
   if (variant === 'icon') {
     return (
       <button
+        ref={knapp}
         onClick={toggle}
         aria-label={saved ? `Ta bort ${islandName} från sparade` : `Spara ${islandName}`}
         className="press-feedback"
@@ -113,9 +121,51 @@ export default function SaveIslandButton({ islandSlug, islandName, variant = 'pi
     )
   }
 
+  const ruta = showToast && (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        position: 'fixed', bottom: 80, left: '50%', transform: 'translateX(-50%)',
+        background: 'rgba(20,30,40,0.92)', color: '#fff',
+        padding: '12px 20px', borderRadius: 12, fontSize: 14, fontWeight: 600,
+        boxShadow: '0 8px 32px rgba(0,0,0,0.25)',
+        zIndex: 9999, animation: 'svalla-fade-in .2s ease',
+      }}
+    >
+      {islandName} sparad: se din lista i <a href="/min-skargard" style={{ color: '#ffb27a', textDecoration: 'underline' }}>Min skärgård</a>
+    </div>
+  )
+
+  if (variant === 'chip') {
+    return (
+      <>
+        <button
+          ref={knapp}
+          type="button"
+          onClick={toggle}
+          disabled={loading}
+          aria-pressed={saved}
+          aria-label={saved ? `${islandName} sparad: tryck för att ta bort` : `Spara ${islandName}`}
+          className={className}
+          style={{ opacity: loading ? 0.6 : 1, cursor: loading ? 'wait' : 'pointer' }}
+        >
+          <svg viewBox="0 0 24 24" fill={saved ? '#f0a35e' : 'none'} stroke={saved ? '#f0a35e' : 'currentColor'} strokeWidth={2.2} aria-hidden="true"
+            style={{ width: 16, height: 16, flexShrink: 0 }}>
+            <path strokeLinecap="round" strokeLinejoin="round"
+              d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+          </svg>
+          <span>{saved ? 'Sparad' : 'Spara'}</span>
+        </button>
+        {ruta}
+      </>
+    )
+  }
+
   return (
     <>
       <button
+        ref={knapp}
         onClick={toggle}
         disabled={loading}
         aria-label={saved ? `${islandName} sparad: tryck för att ta bort` : `Spara ${islandName}`}

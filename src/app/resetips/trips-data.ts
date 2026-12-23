@@ -101,17 +101,21 @@ export const TRIPS: Trip[] = [
     title: 'Sandhamn: ytterskärgårdens pärla',
     tagline: 'Lång båtresa, fantastisk strand och KSSS-hamnen med segelbåtar.',
     duration: 'Heldag (10 timmar)',
-    startPoint: 'Strömkajen, Stockholm',
+    // KÄLLA: https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/cinderella/2027/cinderella_stockholm_sandhamn_2027.pdf — "Strandvägen - kajplats 14" (läst 2026-12-21)
+    startPoint: 'Strandvägen kajplats 14, Stockholm',
     transport: 'Båt (Cinderellabåten)',
     transportTags: ['båt'] as TransportTag[],
     season: 'Juni till Augusti',
     difficulty: 'lätt',
     featured: true,
-    description: 'Sandhamn är målet om du vill känna den riktiga ytterskärgården. Cinderellabåten från Strandvägen tar dig dit på cirka 2,5 timmar, resan är en del av upplevelsen. Väl framme väntar Trouvillestranden, KSSS-hamnen och Sandhamns Värdshus.',
+    // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/tidtabeller/ — "Sandhamn 2 tim 30 min" (läst 2026-12-21)
+    // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
+    description: 'Sandhamn är målet om du vill känna den riktiga ytterskärgården. Cinderellabåten från Strandvägen tar dig dit på cirka 2,5 timmar under säsongen 30 april–26 september 2027, resan är en del av upplevelsen. Väl framme väntar Trouvillestranden, KSSS-hamnen och Sandhamns Värdshus.',
     stops: [
       {
         name: 'Cinderellabåten från Strandvägen',
         type: 'transport',
+        // KÄLLA: https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/cinderella/2027/cinderella_stockholm_sandhamn_2027.pdf — "Strandvägen - kajplats 14" (läst 2026-12-21)
         desc: 'Avgår från Strandvägen kaj 14 (Nybroplan). Cirka 2,5 timmar med stopp längs vägen. Servering ombord och magnifik utsikt.',
         tip: 'Boka biljett i förväg under högsäsong, sittplatser på däck tar slut tidigt.',
         bookingUrl: 'https://www.stromma.com/sv-se/stockholm/cinderellabatarna/',
@@ -172,7 +176,7 @@ export const TRIPS: Trip[] = [
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/h22.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ"; uppmätt i tabellen: ingen brygga på Utö (läst 2026-11-09)
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ", "Rånö", "Ålö"; uppmätt i tabellen: ingen brygga på Utö (läst 2026-12-08)
         // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/alo-rano.html — "Ålö har broförbindelse med Utö medan Rånö nås med reguljär Waxholmsbåt." (läst 2026-11-09)
-        desc: 'Waxholmsbolagets båt går året om från Årsta brygga i Haninge till Gruvbryggan, 35 till 75 minuter enligt höst- och vårtidtabellen (tabell 21) och 50 till 75 minuter enligt vintertabellen 13 december 2026 till 11 april 2027. Sommartid går också Nord/Sydlinjen från Nynäshamn till Gruvbryggan, 1 timme och 20 minuter (2026: 22 juni till 16 augusti). Vår och höst, och enligt vintertabellen 13 december 2026 till 11 april 2027 även på vintern, går båten från Nynäshamn i stället till grannön Ålö, som har bro till Utö.',
+        desc: 'Waxholmsbolagets båt går året om från Årsta brygga i Haninge till Gruvbryggan, 35 till 75 minuter enligt vår- och hösttabellen 2026 (tabell 21), som gällde till 12 december 2026, och 50 till 75 minuter enligt vintertabellen 13 december 2026 till 11 april 2027. Sommartid går också Nord/Sydlinjen från Nynäshamn till Gruvbryggan, 1 timme och 20 minuter (2026: 22 juni till 16 augusti). Vår och höst, och enligt vintertabellen 13 december 2026 till 11 april 2027 även på vintern, går båten från Nynäshamn i stället till grannön Ålö, som har bro till Utö.',
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/h846.pdf — "Västerhaninge station–Årsta (–Årsta slott)", "Årsta brygga" (läst 2026-11-09)
         // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/uto.html — "Bil: Nynäsvägen (väg 73) söderut. Skyltad avfart mot Årsta brygga.", "Den största delen av södra Utö har varit militärt skjutfält sedan 1940-talet.", "Tillträdesförbud på Utö skjutfält vissa tider. Info på försvarsmaktens hemsida eller på 010 - 823 30 00" (läst 2026-11-09)
         // KÄLLA: https://stockholmarchipelagotrail.com/section/uto-alo-connector-2/ — "The gravel road can take you all the way south to the ferry quay on Ålö and Båtshaket, or all the way north to Gruvbryggan on Utö and all the services available there.", "It passes through an active military firing range, which is located on both sides of the road." (läst 2026-11-09)
@@ -248,7 +252,8 @@ export const TRIPS: Trip[] = [
         name: 'Färjan över till Marstrandsön',
         type: 'transport',
         desc: 'Personfärjan går dygnet runt och överfarten tar ungefär två minuter. Dagtid går den varje kvart.',
-        tip: 'Biljetten köper du på marstrandsfarja.se och den gäller tur och retur från Koön. Sena kvällar och nätter behöver färjan beställas i förväg.',
+        // KÄLLA: https://www.marstrandsfarja.se/om-farjetrafiken/tidtabell — "Går på beställning | senast 5 minuter före avresa" (läst 2026-12-21)
+        tip: 'Biljetten köper du på marstrandsfarja.se och den gäller tur och retur från Koön. Sena kvällar och nätter går en del turer bara på beställning, och då trycker du på knappen vid färjeläget senast 5 minuter före avgång.',
         bookingUrl: 'https://www.marstrandsfarja.se',
       },
       {
@@ -304,12 +309,16 @@ export const TRIPS: Trip[] = [
     transportTags: ['båt'] as TransportTag[],
     season: 'Hela året',
     difficulty: 'lätt',
-    description: 'Vaxholm är det närmaste du kommer äkta skärgårdskänsla utan att åka långt. Waxholmsbåten tar dig dit på 75 minuter, fästningen imponerar på alla åldrar och gamla stan bjuder på träkåkar och trevliga kaféer.',
+    // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme" (läst 2026-12-21)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "Tur 1301 MÅNDAG: Strömkajen (Stockholm) 07.30 … Vaxholm 08.47/08.50" (läst 2026-12-21)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w9.pdf — "0923 FREDAG (Waxholm I): Strömkajen 17.00 … Vaxholm 18.34/18.35" (läst 2026-12-21)
+    description: 'Vaxholm är det närmaste du kommer äkta skärgårdskänsla utan att åka långt. Waxholmsbåten tar dig dit på en till en och en halv timme, fästningen imponerar på alla åldrar och gamla stan bjuder på träkåkar och trevliga kaféer.',
     stops: [
       {
         name: 'Waxholmsbåten från Strömkajen',
         type: 'transport',
-        desc: '75 minuter genom den inre skärgården. Avgår varje timme.',
+        // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/vaxholm — "övrig tid på året går det flera per dag" (läst 2026-12-21)
+        desc: 'En till en och en halv timme genom den inre skärgården i vintertabellen 13 december 2026–11 april 2027. Utanför sommaren går det flera turer om dagen.',
         tip: 'Sitt på däck oavsett väder, utsikten är värd det.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
@@ -354,13 +363,16 @@ export const TRIPS: Trip[] = [
     transportTags: ['båt'] as TransportTag[],
     season: 'Maj till September',
     difficulty: 'lätt',
+    // KÄLLA: https://www.kungligaslotten.se/download/18.16d82aa19d24cb639bac92/1774540689906/Fjaderholmsguiden_KDF_2026.pdf — "Take the boat from Slussen or Nybroplan to these historic islands | During the 25-minute boat trip" (läst 2026-12-21)
     description: 'Fjäderholmarna är Stockholms närmaste skärgårdsö, 25 minuter med båt från Gamla stan. Hantverksbod, bryggerier, klippbad. Inget behöver bokas i förväg.',
     stops: [
       {
         name: 'Fjäderholmslinjen från Skeppsbron i Gamla stan',
         type: 'transport',
         desc: 'Cirka 25 minuter. Båten stannar vid Nacka Strand om du säger till ombord.',
-        tip: 'Strömmas båt från Strandvägen är ett alternativ, cirka 30 minuter.',
+        // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/fjaderholmarna/ — "Strandvägen, kajplats 13 | Nacka Strand, vid pontonbryggan | Vissa turer stannar även vid Nacka Strand | Vi tar dig dit på 30 minuter från centrala Stockholm." (läst 2026-12-21)
+        // KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/fjaderholmarna/ — "Från maj 2027 | 1 maj – 17 juni & 16 augusti – 12 september | 18 juni – 15 augusti" (läst 2026-12-21)
+        tip: 'Strömmas båt från Strandvägen kajplats 13 är ett alternativ, cirka 30 minuter. Den går inte vintertid, utan 1 maj–12 september 2027.',
         bookingUrl: 'http://www.fjaderholmslinjen.se/valkommen/index.asp',
       },
       {
@@ -404,7 +416,10 @@ export const TRIPS: Trip[] = [
       {
         name: 'Waxholmsbåten till Finnhamn',
         type: 'transport',
-        desc: 'Waxholmsbåtens direktbåt från Strömkajen går bara 19 juni till 16 augusti och tar då 3 tim 45 min eller mer; Cinderella från Strandvägen går till 27 september. Fantastisk utsikt längs hela rutten.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b, Husarö 14.55, Finnhamn 15.00" (läst 2026-12-21)
+        // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
+        desc: 'I vintertabellen 13 december 2026–11 april 2027 går linje 13 direkt från Strömkajen till Finnhamn på 4 tim 50 min till 5 tim 40 min, och stoppet vid Finnhamn måste beställas i förväg. Snabbare är linje 10 från Åsättra på Ljusterö, cirka 55 minuter när det är isfritt. Cinderellabåtarnas säsong 2027 är 30 april–26 september. Fantastisk utsikt längs hela rutten.',
         tip: 'Kolla tidtabellen noga, begränsat med avgångar på vardagar.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
@@ -531,9 +546,12 @@ export const TRIPS: Trip[] = [
       {
         name: 'Bil till Simpnäs + färja',
         type: 'transport',
-        desc: 'Ca 1,5 tim bil norr om Stockholm till Simpnäs. Färja till Arholma därifrån.',
-        tip: 'Kolla Arholma Båttrafiks tidtabell, avgångarna är begränsade.',
-        bookingUrl: 'https://www.arholmabattrafik.se',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w30.pdf — "30A SIMPNÄS – ARHOLMA GÄLLER ISFRI PERIOD: 3001 Simpnäs (Björkö) 07.05, Arholma 07.20" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w30.pdf — "30C ÖSTERSJÖ – GRANÖ (ARHOLMA) GÄLLER ISPERIOD" (läst 2026-12-21)
+        desc: 'Ca 1,5 tim bil norr om Stockholm till Simpnäs. Därifrån går Waxholmsbolagets linje 30 till Arholma, 15 minuter i vintertabellen 13 december 2026–11 april 2027. När det är is går båten i stället från Östersjö till Granö på Arholma.',
+        // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "30 Simpnäs / Östersjö - Arholma; Gäller: 2026-12-13 till 2027-04-11" (läst 2026-12-21)
+        tip: 'Kolla Waxholmsbolagets tidtabell för linje 30, avgångarna är begränsade.',
+        bookingUrl: 'https://waxholmsbolaget.linjetidtabeller.se/',
       },
       {
         name: 'Arholma båk',
@@ -551,7 +569,8 @@ export const TRIPS: Trip[] = [
         name: 'Vandring runt ön',
         type: 'natur',
         desc: 'Markerade leder runt Arholma, ca 8 km. Passerar fågelkolonier och naturhamnar.',
-        tip: 'Häckningssäsong mars till juli. Håll dig till lederna.',
+        // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/arholma-ido.html — "(sammanfattat av hämtverktyget) landstigningsförbud 1 april–31 juli på Rödkobben och Nollekobb" (läst 2026-12-21)
+        tip: 'På Rödkobben och Nollekobb är det landstigningsförbud 1 april–31 juli för att skydda fåglarna. Håll dig till lederna.',
       },
       {
         name: 'Arholma Krog',
@@ -561,7 +580,8 @@ export const TRIPS: Trip[] = [
       },
     ],
     resources: [
-      { label: 'Arholma Båttrafik: tidtabell', url: 'https://www.arholmabattrafik.se' },
+      // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "30 Simpnäs / Östersjö - Arholma; Gäller: 2026-12-13 till 2027-04-11" (läst 2026-12-21)
+      { label: 'Waxholmsbolaget: tidtabell linje 30', url: 'https://waxholmsbolaget.linjetidtabeller.se/' },
       { label: 'Roslagen turistinfo', url: 'https://www.roslagen.se' },
     ],
     islandSlugs: ['arholma'],
@@ -570,6 +590,7 @@ export const TRIPS: Trip[] = [
   {
     slug: 'nattaro-vild-natur',
     title: 'Nåttarö: naturreservat och sälar',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "Skyddat sedan: 2008 | Förvaltare: Skärgårdsstiftelsen" (läst 2026-12-21)
     tagline: 'Södra skärgårdens vildaste naturreservat med sälar, klippbad och tystnad.',
     duration: 'Heldag',
     startPoint: 'Nynäshamn (bil/tåg)',
@@ -582,15 +603,18 @@ export const TRIPS: Trip[] = [
       {
         name: 'Tåg till Nynäshamn + båt',
         type: 'transport',
-        desc: 'Pendeltåg från Stockholm C (ca 1 tim). Waxholmsbolagets båt till Nåttarö.',
-        tip: 'SL-kortet gäller till Nynäshamn. Waxholmsbiljett köps separat.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w22.pdf — "22A NYNÄSHAMN – NÅTTARÖ – ÅLÖ: DAG ONSDAG / FREDAG / LÖRDAG / SÖNDAG; tur 2201 Nynäshamn 10.10, Nåttarö 10.40b … Ålö 11.10" (läst 2026-12-21)
+        desc: 'Pendeltåg från Stockholm C (ca 1 tim). Waxholmsbolagets linje 22 till Nåttarö tar ungefär en halvtimme. I vintertabellen 13 december 2026–11 april 2027 går båten bara onsdag, fredag, lördag och söndag.',
+        // KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/sa-galler-sl-biljetten-pa-baten — "Under lågsäsong kan du resa med Waxholmsbolaget med SL:s periodbiljetter som gäller för 30 dagar eller längre." (läst 2026-12-21)
+        tip: 'SL-kortet gäller till Nynäshamn. På båten behövs en Waxholmsbolaget-biljett, utom under lågsäsong 14 september–29 april då SL:s periodbiljetter för 30 dagar eller längre gäller även ombord.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
       {
         name: 'Sälskådning vid sydspetsen',
         type: 'natur',
         desc: 'Knubbsälar brukar sola på skären söder om ön. Ta med kikare.',
-        tip: 'Håll minst 100 meters avstånd så att de inte skräms.',
+        // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "För att skydda fågellivet råder tillträdesförbud mellan 1 februari och 15 augusti." (läst 2026-12-21)
+        tip: 'Håll gott avstånd så att de inte skräms. På vissa öar i Nåttaröfladen är det landstigningsförbud 1 februari–15 augusti, och då får du inte heller åka närmare än 100 meter från dem. På Bodskär och Österskär gäller landstigningsförbud 1 april–31 juli.',
       },
       {
         name: 'Vandring genom naturreservatet',
@@ -601,6 +625,7 @@ export const TRIPS: Trip[] = [
         name: 'Picknick med havsutsikt',
         type: 'mat',
         desc: 'Inga restauranger. Ta med allt. Köp räkor vid Nynäshamns hamn.',
+        // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/nattaro.html — "Bad/badplats | Eldplats | Torrdass | Tältplats | Rast-/övernattningsstuga" (läst 2026-12-21)
         tip: 'Eldplatser finns men ta med egen ved.',
       },
     ],
@@ -732,7 +757,8 @@ export const TRIPS: Trip[] = [
         name: 'Bil till Stavsnäs + båt',
         type: 'transport',
         desc: 'Ca 1 timme bil till Stavsnäs. Waxholmsbolagets båt avgår därifrån till Runmarö.',
-        tip: 'Boka biljett via Waxholmsbolagets app. Schema kan variera, verifiera tidtabell.',
+        // KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/kop-biljett-i-sl-appen-och-res-med-waxholmsbolaget — "Waxholmsbolagets app avvecklad. Våren 2025 stängdes Waxholmsbolagets app. Funktioner som turbeställning och störningsinformation flyttades in i SL-appen." (läst 2026-12-21)
+        tip: 'Köp biljett och beställ turer i SL-appen, Waxholmsbolagets egen app finns inte längre. Schema kan variera, verifiera tidtabell.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
       {
@@ -846,18 +872,21 @@ export const TRIPS: Trip[] = [
     title: 'Kymmendö: Strindbergs ö i skärgården',
     tagline: 'Den lilla ö där August Strindberg hämtade inspiration till Hemsöborna.',
     duration: 'Heldag',
-    startPoint: 'Trosa eller Stav (bil + båt)',
-    transport: 'Bil + charter/privat båt',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w19.pdf — "19A DALARÖ – ORNÖ (ÖSTRA SIDAN) – MEFJÄRD: MÅNDAG / TISDAG / FREDAG / LÖRDAG / SÖNDAG" (läst 2026-12-21)
+    startPoint: 'Dalarö (bil + båt)',
+    transport: 'Bil + Waxholmsbåt',
     transportTags: ['bil', 'båt'] as TransportTag[],
     season: 'Juni till Augusti',
     difficulty: 'krävande',
-    description: 'Kymmendö är en liten ö söder om Stockholm med stark litterär koppling, August Strindberg bodde här och hämtade inspiration till Hemsöborna. Nås bäst med privat båt eller chartrad tur.',
+    description: 'Kymmendö är en liten ö söder om Stockholm med stark litterär koppling, August Strindberg bodde här och hämtade inspiration till Hemsöborna. Nås med Waxholmsbolagets linje 19 från Dalarö.',
     stops: [
       {
-        name: 'Charter från Trosa',
+        name: 'Waxholmsbåt från Dalarö',
         type: 'transport',
-        desc: 'Chartertur till Kymmendö avgår från Trosa eller Stav. Boka i förväg.',
-        tip: 'Inga reguljära linjer. Kolla lokala båtcharterföretag i Södertälje/Trosa-trakten.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w19.pdf — "1903: Dalarö 16.35, Kymmendö 16.50 … Mefjärd 17.20; 1921: Dalarö 11.55, Kymmendö 12.15b … Mefjärd 12.57" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w19.pdf — "19A DALARÖ – ORNÖ (ÖSTRA SIDAN) – MEFJÄRD: MÅNDAG / TISDAG / FREDAG / LÖRDAG / SÖNDAG" (läst 2026-12-21)
+        desc: 'Waxholmsbolagets linje 19 går från Dalarö till Kymmendö. I vintertabellen 13 december 2026–11 april 2027 tar resan 12 till 40 minuter beroende på tur, och båten går måndag (bara när det är isfritt), tisdag, fredag, lördag och söndag. På vissa turer måste stoppet vid Kymmendö beställas i förväg.',
+        tip: 'Det finns reguljär båt från Dalarö, men den går inte alla dagar. Kolla Waxholmsbolagets tidtabell för linje 19 innan du åker.',
       },
       {
         name: 'Strindbergs Kymmendö',
@@ -873,11 +902,12 @@ export const TRIPS: Trip[] = [
         name: 'Medtagen picknick',
         type: 'mat',
         desc: 'Ingen servering på ön. Ta med allt du behöver.',
-        tip: 'Köp med dig räkor eller smörgåsar från Trosa innan du åker.',
+        tip: 'Handla med dig mat och dryck innan du tar båten från Dalarö.',
       },
     ],
     resources: [
-      { label: 'Trosa turistbyrå', url: 'https://www.trosa.se/uppleva' },
+      // KÄLLA: https://www.haninge.se/uppleva-och-gora/lekplatser-natur-och-sevardheter/platser-att-besoka/kymmendo/ — "Waxholmsbolaget har turer till Kymmendö från både Dalarö och Strömkajen i Stockholm." (läst 2026-12-21)
+      { label: 'Haninge kommun om Kymmendö', url: 'https://www.haninge.se/uppleva-och-gora/lekplatser-natur-och-sevardheter/platser-att-besoka/kymmendo/' },
     ],
     islandSlugs: ['kymmendo'],
   },
@@ -972,7 +1002,8 @@ export const TRIPS: Trip[] = [
     title: 'Ingmarsö: klassisk skärgård utan bilar',
     tagline: 'Bilfri ö med cyklar, naturhamnar och ett lugn som är sällsynt nära stan.',
     duration: 'Heldag eller övernattning',
-    startPoint: 'Stavsnäs, Värmdö (bil)',
+    // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "16 Stavsnäs - Sandhamn - Hagede; 17 Stavsnäs - Nämdö - Mörtö; 23 Stavsnäs - Runmarö" (läst 2026-12-21)
+    startPoint: 'Åsättra brygga, Ljusterö (bil)',
     transport: 'Bil + båt',
     transportTags: ['bil', 'båt'] as TransportTag[],
     season: 'Juni till Augusti',
@@ -980,9 +1011,10 @@ export const TRIPS: Trip[] = [
     description: 'Ingmarsö är en bilfri ö i Stockholms skärgård. Hyr cykel vid bryggan och utforska ön på egna villkor: naturhamnar, klippbad och lokalt café.',
     stops: [
       {
-        name: 'Bil till Stavsnäs + båt',
+        name: 'Bil till Åsättra + båt',
         type: 'transport',
-        desc: 'Ca 1 timme bil till Stavsnäs. Waxholmsbåten till Ingmarsö.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b" (läst 2026-12-21)
+        desc: 'Kör till Åsättra brygga på Ljusterö. Därifrån går Waxholmsbolagets linje 10 till Norra Ingmarsö, cirka 30 minuter i vintertabellen 13 december 2026–11 april 2027 när det är isfritt. Från Stavsnäs går ingen Waxholmsbåt till Ingmarsö.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
       {
@@ -1070,7 +1102,8 @@ export const TRIPS: Trip[] = [
       {
         name: 'Smådalarö Gård Hotell & Spa',
         type: 'mat',
-        desc: 'Smådalarö Gård är ett av Sveriges största spahotell, med restaurangen Brasserie & Bränneri som har skärgårdsmeny och egen brännerikällare.',
+        // KÄLLA: https://www.smadalarogard.se — "Ett av Sveriges största spahotell i Stockholms skärgård" (läst 2026-12-21)
+        desc: 'Smådalarö Gård beskriver sig som ett av Sveriges största spahotell i Stockholms skärgård, med restaurangen Brasserie & Bränneri som har skärgårdsmeny och egen brännerikällare.',
         tip: 'Boka bord i förväg på helger, populärt resmål.',
         bookingUrl: 'https://www.smadalarogard.se',
       },
@@ -1134,7 +1167,8 @@ export const TRIPS: Trip[] = [
     title: 'Husarö: en av skärgårdens mest avskilda öar',
     tagline: 'Liten, tyst och vacker, Husarö kräver lite mer planering men ger det tillbaka dubbelt.',
     duration: 'Heldag',
-    startPoint: 'Åsättra (Ljusterö) eller Stavsnäs',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
+    startPoint: 'Åsättra (Ljusterö) eller Strömkajen',
     transport: 'Bil + båt',
     transportTags: ['bil', 'båt'] as TransportTag[],
     season: 'Juni till Augusti',
@@ -1144,7 +1178,10 @@ export const TRIPS: Trip[] = [
       {
         name: 'Bil till Åsättra + Waxholmsbåt till Husarö',
         type: 'transport',
-        desc: 'Snabbast: kör till Åsättra brygga på Ljusterö (ca 1 tim 15 min från Stockholm) och ta Waxholmsbåten över till Husarö. Alternativt från Stavsnäs.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b, Husarö 14.55" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
+        // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "godstabell 63 Stavsnäs - Möja - Husarö - Ingmarsö, 2026-01-02 till 2026-12-31" (läst 2026-12-21)
+        desc: 'Snabbast: kör till Åsättra brygga på Ljusterö (ca 1 tim 15 min från Stockholm) och ta Waxholmsbolagets linje 10 över till Husarö, cirka 50 minuter i vintertabellen 13 december 2026–11 april 2027 när det är isfritt. Alternativt går linje 13 direkt från Strömkajen, en resa på drygt fem timmar. Från Stavsnäs går ingen passagerarbåt till Husarö.',
         tip: 'Begränsade avgångar, verifiera tidtabellen via Waxholmsbolaget innan avfärd.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
@@ -1162,12 +1199,13 @@ export const TRIPS: Trip[] = [
         name: 'Medtagen mat',
         type: 'mat',
         desc: 'Ingen service på ön. Ta med allt du behöver för hela dagen.',
-        tip: 'Köp räkor och smörgåsar i Norrtälje innan du tar båten.',
+        tip: 'Handla med dig mat och dryck innan du tar båten från Åsättra.',
       },
     ],
     resources: [
       { label: 'Waxholmsbolagets tidtabell', url: 'https://waxholmsbolaget.se/tidtabeller' },
-      { label: 'Norrtälje turistinfo', url: 'https://www.norrtalje.se/uppleva' },
+      // KÄLLA: https://www.osteraker.se/upplevagora/sevardheter/oariosterakersskargard/husaroby.4.77723db318514fad117e383.html — "Du tar dig till Husarö med Waxholmsbolaget som utgår från Strömkajen." (läst 2026-12-21)
+      { label: 'Österåkers kommun om Husarö', url: 'https://www.osteraker.se/upplevagora/sevardheter/oariosterakersskargard/husaroby.4.77723db318514fad117e383.html' },
     ],
     islandSlugs: ['husaro'],
   },
@@ -1177,7 +1215,7 @@ export const TRIPS: Trip[] = [
     title: 'Rödlöga: ytterskärgård och vind i håret',
     tagline: 'En av Stockholmsskärgårdens yttersta öar. Vild, vacker och värd varje timme det tar att ta sig dit.',
     duration: 'Heldag (tidigt start krävs)',
-    startPoint: 'Norrtälje (bil + båt)',
+    startPoint: 'Furusund (bil + båt)',
     transport: 'Bil + båt',
     transportTags: ['bil', 'båt'] as TransportTag[],
     season: 'Juni till Augusti',
@@ -1185,9 +1223,12 @@ export const TRIPS: Trip[] = [
     description: 'Rödlöga ligger i ytterskärgårdens norra del. Det kräver planering att ta sig dit, men belöningen är en av de mest storslagna naturupplevelserna i hela Stockholms skärgård.',
     stops: [
       {
-        name: 'Bil till Norrtälje + lång båttur',
+        name: 'Bil till Furusund + lång båttur',
         type: 'transport',
-        desc: 'Waxholmsbåt från Norrtälje till Rödlöga. Resan kan ta 2 till 3 timmar.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "2851 LÖRDAG (Yxlan): Furusund 11.20 … Söderöra 12.40b, Bromskär (Blidö) |, Svartlöga 13.10bh, Rödlöga 13.40h" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "2871 SÖNDAG: Furusund 09.35 … Svartlöga 11.20ch, Rödlöga 11.50h" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "h Vid kraftig isläggning kan trafiken till och från bryggan komma att ställas in." (läst 2026-12-21)
+        desc: 'Waxholmsbolagets linje 28 går från Furusund till Rödlöga. I vintertabellen 13 december 2026–11 april 2027 går båten dit bara fredag, lördag och söndag, och resan tar 2 tim 15 min till 2 tim 20 min. Vid kraftig is kan turerna till Rödlöga ställas in.',
         tip: 'Avgångarna är mycket begränsade. Planera minst en vecka i förväg och verifiera via Waxholmsbolaget.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
@@ -1229,7 +1270,9 @@ export const TRIPS: Trip[] = [
       {
         name: 'Bil till Räfsnäs + båt till Fejan',
         type: 'transport',
-        desc: 'Reguljär båttrafik till Fejan från Räfsnäs/Norrtälje. Verifiera aktuell tidtabell.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w31.pdf — "3105 (H): Räfsnäs 10.05, Tjockö ångbåtsbrygga 10.10, Lidö 10.15b, Tyvö Xb, Rovholmen 10.25b, Enskär 10.30b … Fejan 11.00" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w31.pdf — "31A RÄFSNÄS – TJOCKÖ – FEJAN; 3139 (I): Räfsnäs 15.20, Tjockö 15.35, Enskär 15.50, Fejan 16.10" (läst 2026-12-21)
+        desc: 'Waxholmsbolagets linje 31 går från Räfsnäs via Tjockö till Fejan och tar cirka 50–55 minuter i vintertabellen 13 december 2026–11 april 2027. Verifiera aktuell tidtabell.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
       {
@@ -1285,7 +1328,7 @@ export const TRIPS: Trip[] = [
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/v852.pdf — "Nynäshamns station–Torö", "ANKARUDDEN", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027"; uppmätt i tabellen: Nynäshamns station–Ankarudden 35–43 min (måndag–fredag 37–43, lördag, söndag och helgdag 35–40) (läst 2026-12-08)
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/h29.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026", "29A ANKARUDDEN – LANDSORT"; uppmätt i tabellen: Ankarudden–Landsort 30 min på alla turer (läst 2026-11-09)
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/w29.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "29A ANKARUDDEN – LANDSORT"; uppmätt i tabellen: Ankarudden–Landsort 40 min på alla turer (läst 2026-12-08)
-        desc: 'Pendeltåg från Stockholm City till Nynäshamn (59 till 65 min), buss 852 till Ankarudden (35 till 43 min) och Waxholmsbolagets båt till Landsort på ön Öja (30 min enligt hösttabellen för linje 29 och 40 min enligt vintertabellen 13 december 2026 till 11 april 2027).',
+        desc: 'Pendeltåg från Stockholm City till Nynäshamn (59 till 65 min), buss 852 till Ankarudden (35 till 43 min) och Waxholmsbolagets båt till Landsort på ön Öja (30 min enligt vår- och hösttabellen 2026 för linje 29, som gällde till 12 december 2026, och 40 min enligt vintertabellen 13 december 2026 till 11 april 2027).',
         tip: 'Mycket begränsat med avgångar. Planera och verifiera tidtabellen noga. Tur-och-retur samma dag kräver tidigt start.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
@@ -1330,12 +1373,16 @@ export const TRIPS: Trip[] = [
     transportTags: ['båt'] as TransportTag[],
     season: 'Juni till Augusti',
     difficulty: 'medel',
-    description: 'Grinda är en av de mest kompletta dagsmålen i Stockholms skärgård: kajak, vandring, lunch och bad allt på samma ö. Waxholmsbåten tar dig dit på drygt en timme.',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "1301 MÅNDAG Strömkajen 07.30 … Södra Grinda 09.50; 1421 FREDAG Strömkajen 08.30 … Södra Grinda 11.00" (läst 2026-12-21)
+    // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/tidtabeller/ — "Grinda 1 tim 30 min" (läst 2026-12-21)
+    // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
+    description: 'Grinda är en av de mest kompletta dagsmålen i Stockholms skärgård: kajak, vandring, lunch och bad allt på samma ö. Med Waxholmsbåten direkt från Strömkajen tar resan 2 tim 20 min till 2 tim 40 min i vintertabellen 13 december 2026–11 april 2027, och Cinderellabåten från Strandvägen är framme på 1,5 timme under säsongen 30 april–26 september 2027.',
     stops: [
       {
         name: 'Waxholmsbåten till Grinda',
         type: 'transport',
-        desc: 'Ca 1,5 timme från Strömkajen. Avgår regelbundet.',
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "1351 LÖRDAG Strömkajen 08.20 … Södra Grinda 10.50; 1371 SÖNDAG Strömkajen 08.45 … Södra Grinda 11.25" (läst 2026-12-21)
+        desc: 'Linje 11 från Strömkajen till Södra Grinda. I vintertabellen 13 december 2026–11 april 2027 går direktbåten måndag, fredag, lördag och söndag och tar 2 tim 20 min till 2 tim 40 min. Cinderellabåten från Strandvägen tar 1,5 timme under säsongen 30 april–26 september 2027.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
       {
@@ -1409,7 +1456,8 @@ export const TRIPS: Trip[] = [
   {
     slug: 'bullero-naturreservat',
     title: 'Bullerö: orörd nationalparksö i ytterskärgården',
-    tagline: 'Ett av Stockholms skärgårds bäst bevarade naturreservat, vild natur och nästan inga turister.',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/nationalparker/namdoskargardens-nationalpark.html — "Bullerö är nationalparkens entré." (läst 2026-12-21)
+    tagline: 'Ett av Stockholms skärgårds bäst bevarade naturområden och entrén till Nämdöskärgårdens nationalpark, vild natur och nästan inga turister.',
     duration: 'Heldag',
     startPoint: 'Stavsnäs, Värmdö (bil)',
     transport: 'Bil + båt',
@@ -1417,7 +1465,9 @@ export const TRIPS: Trip[] = [
     season: 'Juni till Augusti',
     difficulty: 'krävande',
     // KÄLLA: Naturvårdsverket 2025-09-05 — Nämdöskärgårdens nationalpark invigd; Bullerö naturreservat uppgick i parken (läst 2026-08-23)
-    description: 'Bullerö ligger i Nämdöskärgårdens nationalpark, Sveriges 31:a, invigd 2025, och nås med privat båt eller chartrad tur från Stavsnäs. Ön är skyddad och känd för sitt rika fågelliv, öppna hällmarker och storslagna havsvyer.',
+    // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/namdoskargardens-nationalpark — "När nationalparken bildades år 2025" (läst 2026-12-21)
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/nationalparker/namdoskargardens-nationalpark.html — "Bullerö är nationalparkens entré." (läst 2026-12-21)
+    description: 'Bullerö är entrén till Nämdöskärgårdens nationalpark, som bildades 2025, och nås med privat båt eller chartrad tur från Stavsnäs. Ön är skyddad och känd för sitt rika fågelliv, öppna hällmarker och storslagna havsvyer.',
     stops: [
       {
         name: 'Båt från Stavsnäs',
@@ -1429,7 +1479,8 @@ export const TRIPS: Trip[] = [
       {
         name: 'Vandring på Bullerö',
         type: 'natur',
-        desc: 'Öppna hällmarker, gammal skog och fågelkolonier. Markerade leder runt reservatet.',
+        // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/nationalparker/namdoskargardens-nationalpark.html — "Bullerö är nationalparkens entré." (läst 2026-12-21)
+        desc: 'Öppna hällmarker, gammal skog och fågelkolonier. Markerade leder runt ön.',
         tip: 'Håll dig till lederna under häckningstiden för att inte störa fåglarna: perioderna varierar mellan områden, vanligen någon gång mellan 1 februari och 31 augusti.',
       },
       {

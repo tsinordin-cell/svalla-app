@@ -50,6 +50,13 @@ export interface IslandTransitConfig {
    */
   bestallningTabell?: string
   /**
+   * Fas Färja och buss (2026-12-19): när reseplaneraren som rutorna använder
+   * (Trafiklab) inte hittar alla resor hem som operatörens tabell har. Visas i
+   * rutan om resan hem, både när en resa hem hittas och när ingen gör det.
+   * Inga klockslag. Måste ha KÄLLA-rad ovanför värdet.
+   */
+  hemresaObs?: string
+  /**
    * P0 24 (2026-11-17): reseplaneraren som rutorna länkar till, när den inte
    * följer av ursprunget (getReseplanerare). Måste ha KÄLLA-rad ovanför värdet.
    */
@@ -145,6 +152,8 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w4.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Vaxholm ank.", "Vaxholm avg.", "minst 2 timmar innan", "senast kl. 19.00 dag före", "Går under isfri period", "dock senast kl." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w5.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Vaxholm ank.", "Vaxholm avg.", "minst 2 timmar innan", "senast kl. 19.00 dag före", "Går under isfri period", "dock senast kl." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w7.pdf — "7A STOCKHOLM – VAXHOLM – LINDALSSUNDET", "Vaxholm ank.", "Vaxholm avg.", "minst 2 timmar innan", "Går under isfri period för linje 2 eller linje 4.", "dock senast kl." (läst 2026-11-28)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w7.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "7A STOCKHOLM – VAXHOLM – LINDALSSUNDET" (läst 2026-12-18)
+    // Trafiklab-larmet 2026-12-18: flödet den 14 december 2026 hade inga turer på linje 8 från den 14 december 2026 till den 11 april 2027. Sista trafikdag för linje 8 i flödet var den 13 december. Waxholmsbolagets tabell 8 och linjetidtabellerna säger att linjen gäller 13 december 2026 till 11 april 2027, och tabellen har avgångar. Perioden står kvar, för flödet är inte tabellen.
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w8.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Vaxholm ank.", "Vaxholm avg.", "Går under isfri period för linje 2 eller linje 4." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w9.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Vaxholm ank.", "Vaxholm avg.", "Går under isfri period för linje 2 eller linje 4." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Vaxholm ank.", "Vaxholm avg.", "minst 2 timmar innan", "Går under isfri period för linje 14.", "dock senast kl." (läst 2026-11-28)
@@ -394,6 +403,10 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w30.pdf — "avgång från aktuell brygga, dock senast kl." (läst 2026-11-28)
     bestallning: 'Några turer till och från Arholma går bara om resan har beställts i förväg. Den ska beställas minst två timmar före avgång från bryggan, dock senast kl. 17.00 (anmärkning B), eller senast kl. 19.00 dagen före resdagen (anmärkning C). Kontrollera anmärkningen för din tur i Waxholmsbolagets tabell 30 i god tid innan du åker.',
     bestallningTabell: 'Waxholmsbolagets tabell 30',
+    // Färja och buss (2026-12-19): Trafiklabs reseplanerare ger ingen resa Simpnäs brygga–Norrtälje med de 636-turer som först kör mot Björkö eller Östersjö brygga (MÄTT i SL:s och Resrobots reseplanerare 2026-12-19: SL visar dem som 636 med byte där man står kvar; Resrobots avgångstavla har turen men resesökningen ger ingen resa).
+    // KÄLLA: https://kund.printhuset-sthlm.se/sl/v636.pdf — "636 Norrtälje–Björkö", "Simpnäs brygga", "Östersjö brygga", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-17)
+    // KÄLLA: https://sl.se/ — "Simpnäs brygga", "Norrtälje busstation", "Byte: stå kvar", "Buss 636 mot Björkö" (läst 2026-12-19)
+    hemresaObs: 'SL:s tabell för buss 636 har fler bussar från Simpnäs brygga till Norrtälje än de som syns här. Bussar som först kör en sväng mot Björkö eller Östersjö brygga kommer inte med, så det kan gå en senare resa hem.',
   },
   blido: {
     destStopId: '740001021', destStopName: 'Blidö Bromskär brygga',
@@ -559,6 +572,7 @@ export const ISLAND_TRANSIT: Record<string, IslandTransitConfig> = {
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w9.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Linanäs (Ljusterö)", "Öran (Ljusterö)", "minst 1 timme innan avgång", "isläggning", "dock senast kl." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Åsättra brygga", "minst 2 timmar innan", "senast kl. 19.00 dag före", "dock senast kl." (läst 2026-11-28)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w12.pdf — "GÄLLER 13/12 – 6/1 OCH 25/3 – 11/4 SAMT ISFRI PERIOD 7/1 – 24/3", "Hummelmora (Ljusterö)", "Staveström (Ljusterö)", "minst 1 timme innan avgång", "senast kl. 19.00 dag före", "dock senast kl." (läst 2026-11-28)
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w12.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "12A STOCKHOLM – LILLSVED – NORRA INGMARSÖ" (läst 2026-12-18)
     // Fas 3, övergången 13 december 2026 (v13a): halvorna till 12 december 2026 strukna; b i w9 och w12, B i w10, C i w10 och w12, h i w8 och w9 MÄTT med genomgang.py; K (svävare) på alla turer i 10E och 10F (Åsättra brygga) och 12C och 12D (Hummelmora och Stensvik), MÄTT med pdftotext -raw.
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w8.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Grundvik (Ljusterö)", "isläggning" (läst 2026-12-13)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w9.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "Linanäs (Ljusterö)", "Öran (Ljusterö)", "minst 1 timme innan avgång", "isläggning" (läst 2026-12-13)

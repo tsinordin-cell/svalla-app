@@ -55,6 +55,7 @@ const DELAR: Del[] = [
   },
   {
     id: 'norr', namn: 'Norrlandskusten', ankare: 'norrlandskusten',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/varldsarvet-hoga-kusten.html — "Höga Kusten blev utsedd till världsarv år 2000." (läst 2026-12-21)
     text: 'Höga Kusten, som är ett världsarv, och skärgårdarna längs kusten upp mot Luleå.',
     regioner: [{ namn: 'Höga Kusten', href: '/hoga-kusten' }],
     etikett: { x: 215, y: 250, anchor: 'start' },

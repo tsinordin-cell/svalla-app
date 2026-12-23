@@ -54,7 +54,8 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Vilken utrustning behöver man för kajak i skärgården?',
-    a: 'Flytväst är obligatorisk och ingår alltid i uthyrningen. Paddeljacka eller våtdräkt rekommenderas för tidigt på säsongen (maj till juni) när vattnet är kallt. Ta med solskydd, vatten, lätt mat och en drybag för värdesaker. En visselpipa och mobiltelefon i vattentätt fodral är bra säkerhetsutrustning.',
+    // KÄLLA: https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/sjosakerhet/pa-sjon/anvand-flytvast/ — "Samtliga ombord ska ha en flytväst i rätt storlek", "Barn och vuxna som inte kan simma ska använda räddningsväst." (läst 2026-12-21)
+    a: 'Transportstyrelsen säger att alla ombord ska ha en flytväst i rätt storlek och rekommenderar att den används, och den ingår alltid i uthyrningen. Paddeljacka eller våtdräkt rekommenderas för tidigt på säsongen (maj till juni) när vattnet är kallt. Ta med solskydd, vatten, lätt mat och en drybag för värdesaker. En visselpipa och mobiltelefon i vattentätt fodral är bra säkerhetsutrustning.',
   },
   {
     q: 'Hur svårt är det att paddla kajak i skärgården?',
@@ -84,7 +85,9 @@ const STEG = [
   {
     nr: 2,
     titel: 'Ta dig till ön',
-    text: 'Ta Waxholmsbolaget från Strömkajen eller Stavsnäs. Kajaken väntar vid uthyrningsstället vid hamnen. Du behöver inte ta med något eget.',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — "Tur 1301 MÅNDAG: Strömkajen (Stockholm) 07.30 … Vaxholm 08.47/08.50 … Lillsved 09.40 … Södra Grinda 09.50" (läst 2026-12-21)
+    // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "16 Stavsnäs - Sandhamn - Hagede; Gäller: 2026-12-13 till 2027-04-11"; https://kund.printhuset-sthlm.se/wa/w21.pdf — "21A ÅRSTA – UTÖ: Årsta brygga, Gruvbryggan (Utö), Näsudden (Utö), Spränga (Utö)" (läst 2026-12-21)
+    text: 'Ta Waxholmsbolaget från Strömkajen till Grinda, från Stavsnäs till Sandhamn eller från Årsta brygga till Utö. Kajaken väntar vid uthyrningsstället vid hamnen. Du behöver inte ta med något eget.',
   },
   {
     nr: 3,

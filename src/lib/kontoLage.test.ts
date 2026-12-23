@@ -38,6 +38,7 @@ describe('skapaKontoRad', () => {
   it('säger vad kontot ger', () => {
     expect(skapaKontoRad('/guide')).toBe('Skapa konto och fråga Thorkel')
     expect(skapaKontoRad('/plats/ekno')).toBe('Skapa konto och spara det du hittat')
+    expect(skapaKontoRad('/upptack/haro-krog')).toBe('Skapa konto och spara det du hittat')
     expect(skapaKontoRad('/o/uto')).toBe('Skapa konto och spara dina öar')
     expect(skapaKontoRad(null)).toBe('Skapa konto och börja logga turer')
   })
