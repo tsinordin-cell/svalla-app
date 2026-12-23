@@ -11,7 +11,7 @@ import { SEED_FERRY_ROUTES, fetchDeparturesResult } from '@/lib/ferries'
  *   → returnerar avgångar för en specifik rutt
  *
  * CDN-cachas 60 s (public + s-maxage — 'private' hade gjort s-maxage
- * verkningslös, se CLAUDE.md p19). Upstream-fetchen cachas enligt CACHE_NU_S
+ * verkningslös, se CLAUDE.md p19). Upstream-fetchen cachas enligt cacheSekunder
  * i lib/trafiklab.ts.
  *
  * revision 2026-10-02: svaret har ett `fel`-fält, per rutt i listan och på

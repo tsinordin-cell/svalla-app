@@ -104,8 +104,15 @@ export default function DepartureWidget({ islandSlug, islandName }: Props) {
     load()
     // Polling var 60 sek — håller tider fräscha utan att hamra Trafiklab
     // (server-cachen filtrerar ändå alla anrop inom 5 min).
-    const id = setInterval(load, 60_000)
-    return () => { cancelled = true; clearInterval(id) }
+    // En flik i bakgrunden hämtar inget (kvoten 2026-12-23), men direkt när den visas igen.
+    const id = setInterval(() => { if (!document.hidden) load() }, 60_000)
+    const vidVisning = () => { if (!document.hidden) load() }
+    document.addEventListener('visibilitychange', vidVisning)
+    return () => {
+      cancelled = true
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', vidVisning)
+    }
   }, [islandSlug])
 
   // P0 24 (2026-11-17): se bestallningTabell och getReseplanerare i transit-stops.ts.

@@ -131,7 +131,7 @@ describe('återanvändning av svar (kvoten 2026-12-23)', () => {
     }],
   }
 
-  it('sista båten: en timmes hämtning varje minut ger bara två omgångar anrop', async () => {
+  it('sista båten: en timmes hämtning varje minut ger sex omgångar anrop (var elva)', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2026-12-23T12:00:00Z'))
     const f = stubba(() => ({ body: farja }))
@@ -141,7 +141,7 @@ describe('återanvändning av svar (kvoten 2026-12-23)', () => {
       const svar = await fetchLastTripOfDayMedFel('1', '2', '2026-12-23', 'start')
       expect(svar.trip?.startTime).toBe('19:30')
     }
-    expect(f.anrop).toHaveLength(8) // 4 frågor, minut 0 och 31
+    expect(f.anrop).toHaveLength(24) // 4 frågor, minut 0, 11, 22, 33, 44 och 55
   })
 
   it('en ny dag ger alltid nya frågor, aldrig gårdagens svar', async () => {
@@ -157,13 +157,13 @@ describe('återanvändning av svar (kvoten 2026-12-23)', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2026-12-23T12:00:00Z'))
     const f = stubba(() => ({ body: { Trip: [] } }))
-    const { fetchTripsResult, CACHE_FAST_S, CACHE_NU_S } = await ladda()
+    const { fetchTripsResult, CACHE_IDAG_S, CACHE_ANNAN_DAG_S } = await ladda()
     await fetchTripsResult('1', '2')
     vi.setSystemTime(new Date('2026-12-23T12:06:00Z'))
     await fetchTripsResult('1', '2')
-    await fetchTripsResult('1', '2', 4, FRAN)
-    expect(f.anrop.map(u => u.searchParams.get('time'))).toEqual(['13:00', '13:05', '12:00'])
+    await fetchTripsResult('1', '2', 4, { date: '2026-12-24', time: '06:00' })
+    expect(f.anrop.map(u => u.searchParams.get('time'))).toEqual(['13:00', '13:05', '06:00'])
     const tider = (f.fn.mock.calls as unknown as [string, { next: { revalidate: number } }][]).map(c => c[1].next.revalidate)
-    expect(tider).toEqual([CACHE_NU_S, CACHE_NU_S, CACHE_FAST_S])
+    expect(tider).toEqual([CACHE_IDAG_S, CACHE_IDAG_S, CACHE_ANNAN_DAG_S])
   })
 })

@@ -36,21 +36,23 @@ const TTL_MS = 5 * 60 * 1000 // 5 min — tillräckligt fräscht för avgångsta
 
 /**
  * Hur länge ett ResRobot-svar återanvänds (sekunder), 2026-12-23. Var 60 överallt.
- * Rutan Sista båten ställer 8 till 12 frågor per hämtning och hämtar om varje minut,
- * så en öppen ösida gjorde 88 anrop i timmen per server (nu 16, se trafiklab-fel.test.ts).
+ * Rutan Sista båten ställer 8 till 12 frågor per hämtning och hämtar om varje minut.
  * Kvoten tog slut 2026-12-23.
  *
  * KÄLLA: https://www.trafiklab.se/api/our-apis/resrobot-v21/route-planner/ — "The static
  * data used for this API is updated when changes are made, at most once per day." (läst 2026-11-28)
  *
- * FAST: frågor med uttryckligt datum och klockslag. Svaret är detsamma hela dagen, men
- * hålls till 30 minuter så att en rättad tidtabell syns samma timme.
- * NU: "från nu". Klockslaget i frågan byts var femte minut (nuIStockholm), så ett gammalt
- * svar kan inte återkomma. 600 är samma tal som /farjor och /rutter lovar; ett lägre tal
- * här sänker hela sidans revalidate i Next.
+ * Dagens resor: 10 minuter, inte längre. Källan säger inget om inställda turer, och rutan
+ * Sista båten visar "Inställd" när svaret säger det. 600 är också vad /farjor och /rutter
+ * lovar; ett lägre tal här sänker hela sidans revalidate i Next.
+ * Andra dagar: 30 minuter. Där är det bara tidtabellen som kan ändras.
  */
-export const CACHE_FAST_S = 30 * 60
-export const CACHE_NU_S = 10 * 60
+export const CACHE_IDAG_S = 10 * 60
+export const CACHE_ANNAN_DAG_S = 30 * 60
+
+export function cacheSekunder(date: string): number {
+  return date === nuIStockholm().date ? CACHE_IDAG_S : CACHE_ANNAN_DAG_S
+}
 
 function cacheGet<T>(key: string): T | null {
   const hit = cache.get(key)
@@ -413,7 +415,7 @@ export async function fetchTripsResult(
   const pagaende = pagaendeTrip.get(cacheKey)
   if (pagaende) return pagaende
 
-  const jobb = hamtaTripsFranResRobot(originId, destId, numTrips, fran, products, pos, cacheKey, departAfter !== undefined)
+  const jobb = hamtaTripsFranResRobot(originId, destId, numTrips, fran, products, pos, cacheKey)
   pagaendeTrip.set(cacheKey, jobb)
   try {
     return await jobb
@@ -430,7 +432,6 @@ async function hamtaTripsFranResRobot(
   products: number | undefined,
   pos: TripPosition | null,
   cacheKey: string,
-  fastTid: boolean,
 ): Promise<TripResult> {
   const url = new URL(`${RESROBOT_BASE}/trip`)
   if (pos) {
@@ -453,8 +454,8 @@ async function hamtaTripsFranResRobot(
       signal: AbortSignal.timeout(8000),
       // Delad cache. Var 'no-store', vilket TYST gjorde varje sida som rör färjedata
       // dynamisk (uppmätt 2026-08-12: /farjor x-vercel-cache: MISS på varje anrop).
-      // Tiderna: se CACHE_FAST_S och CACHE_NU_S.
-      next: { revalidate: fastTid ? CACHE_FAST_S : CACHE_NU_S },
+      // Tiderna: se cacheSekunder.
+      next: { revalidate: cacheSekunder(fran.date) },
     })
     if (!res.ok) {
       // revision 2026-10-02: errorCode läses ur kroppen. 2026-12-23: API_QUOTA
@@ -500,7 +501,7 @@ async function hamtaTripsFranResRobot(
       .filter((t) => t.legs.length > 0)
       // Hängslen till livremmen ovan: en resa som startade i går är aldrig "nästa avgång".
       .filter((t) => !arGammalResa(t.startDate, fran.date))
-    cacheSet(cacheKey, trips, fastTid ? CACHE_FAST_S * 1000 : TTL_MS)
+    cacheSet(cacheKey, trips, cacheSekunder(fran.date) * 1000)
     return { trips, fel: null, errorCode: typeof data.errorCode === 'string' ? data.errorCode : null }
   } catch {
     // AbortError (8 s timeout) eller nätverksfel.
@@ -731,7 +732,7 @@ async function hamtaAnkomsterFranResRobot(
   url.searchParams.set('format', 'json')
   url.searchParams.set('accessId', KEY ?? '')
   try {
-    const res = await fetch(url.toString(), { signal: AbortSignal.timeout(8000), next: { revalidate: CACHE_FAST_S } })
+    const res = await fetch(url.toString(), { signal: AbortSignal.timeout(8000), next: { revalidate: cacheSekunder(date) } })
     if (!res.ok) {
       const kropp = (await res.json().catch(() => null)) as { errorCode?: unknown } | null
       const errorCode = typeof kropp?.errorCode === 'string' ? kropp.errorCode : null
