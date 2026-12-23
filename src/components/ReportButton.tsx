@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { REASON_LABELS } from '@/lib/moderation'
 import type { ReportReason, ReportTargetType } from '@/lib/moderation'
+import Icon from '@/components/Icon'
 
 interface Props {
   /** 'conversation' anmäler den andra personen i en meddelandetråd */
@@ -137,7 +138,9 @@ export default function ReportButton({
             {done ? (
               /* Bekräftelse */
               <div style={{ textAlign: 'center', paddingBottom: 10 }}>
-                <div style={{ fontSize: 40, marginBottom: 12 }}>{done === 'sent' ? '✅' : 'ℹ️'}</div>
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, color: done === 'sent' ? 'var(--ok)' : 'var(--sea)' }}>
+                  <Icon name={done === 'sent' ? 'check' : 'info'} size={40} />
+                </div>
                 <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', marginBottom: 8 }}>
                   {done === 'sent' ? 'Anmälan skickad' : 'Redan anmält'}
                 </div>

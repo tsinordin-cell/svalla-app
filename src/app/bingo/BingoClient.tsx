@@ -70,7 +70,7 @@ export default function BingoClient({ items }: Props) {
     const text = count === 0
       ? `Jag har precis börjat min Skärgårdsbingo 2026 till 25 utmaningar att bocka av. Hur många kan du klara?`
       : count === total
-      ? `🎉 Jag har klarat ALLA 25 utmaningar i Skärgårdsbingo 2026! Klarar du det också?`
+      ? `Jag har klarat ALLA 25 utmaningar i Skärgårdsbingo 2026! Klarar du det också?`
       : `Jag har bockat av ${count}/${total} utmaningar i Skärgårdsbingo 2026. Hur många klarar du?`
     const url = 'https://svalla.se/bingo'
 
@@ -262,9 +262,11 @@ export default function BingoClient({ items }: Props) {
                 {isChecked && (
                   <span style={{
                     position: 'absolute', top: 8, right: 10,
-                    fontSize: 18, fontWeight: 700, color: '#fff',
-                  }}>
-                    ✓
+                    color: '#fff', display: 'inline-flex',
+                  }} aria-hidden>
+                    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                   </span>
                 )}
               </button>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import SidHuvud from '@/components/SidHuvud'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { bildFor } from '@/lib/omraden'
+import { commonsViaSvalla } from '@/lib/commonsTumme'
 import { RadKort, Fotokrediter, ListRubrik, KORT_CSS, type KortBild } from '@/components/SvallaKort'
 
 /**
@@ -67,7 +68,8 @@ export default function RegionerPage() {
         if (b && forsta) { bild = b; motiv = forsta.name }
       }
       if (bild) anvanda.add(bild.url)
-      return { ...r, antal: oar.length, bild, motiv }
+      // Via Svallas bildoptimering, så att Wikimedia inte ser besökaren före kakvalet (samma som startsidan).
+      return { ...r, antal: oar.length, bild: bild ? { ...bild, url: commonsViaSvalla(bild.url, 960) } : bild, motiv }
     }),
   }))
   return (
