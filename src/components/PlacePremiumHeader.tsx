@@ -10,6 +10,8 @@
  *
  * Server Component — interaktiviteten ligger i <PlaceActionPill> (klient).
  */
+import StangtForSasongen from '@/components/StangtForSasongen'
+import { stockholmManad } from '@/lib/stockholmManad'
 import { decimal } from '@/lib/gps'
 import PlaceActionPill from './PlaceActionPill'
 import { regionEtikett } from '@/lib/regionEtikett'
@@ -43,8 +45,8 @@ interface Props {
   placeId?: string
 
   /** Klubb- eller föreningshamn: platserna är för medlemmar (restaurants.endast_medlemmar). */
-  /** Operatörens egna uppgifter säger att säsongen är slut. */
-  stangt?: boolean
+  /** Månaderna då operatörens egna uppgifter säger att det är stängt för säsongen. */
+  stangdaManader?: number[]
   endastMedlemmar?: boolean
   /** Förvaltarens egen text i medlemsrutan (src/lib/platsRattelser.ts). Annars den allmänna texten. */
   medlemsText?: string
@@ -61,7 +63,7 @@ export default function PlacePremiumHeader({
   name, oneLiner, typeLabel, island, region,
   googleRating, googleRatingsTotal, svallaRating, svallaRatingCount,
   priceLevel,
-  websiteUrl, menuUrl, bookingUrl, instagram, placeId, stangt, endastMedlemmar, medlemsText,
+  websiteUrl, menuUrl, bookingUrl, instagram, placeId, stangdaManader, endastMedlemmar, medlemsText,
 }: Props) {
   const hasGoogle = typeof googleRating === 'number' && googleRating > 0
   const hasSvalla = typeof svallaRating === 'number' && svallaRating > 0
@@ -121,7 +123,7 @@ export default function PlacePremiumHeader({
         {name}
       </h1>
 
-      {stangt && <p style={{ fontSize: 16, fontWeight: 600, color: 'var(--acc-text)', margin: '0 0 8px' }}>Stängt för säsongen</p>}
+      {!!stangdaManader?.length && <StangtForSasongen manader={stangdaManader} start={stockholmManad(new Date())} />}
 
       {/* Klubbhamn — sägs före allt annat, så att ingen planerar en natt här i onödan */}
       {endastMedlemmar && (
