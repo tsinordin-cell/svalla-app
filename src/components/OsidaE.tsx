@@ -656,8 +656,12 @@ a.e-bra-rad:hover{border-color:var(--sea)}
   .e-valkort-text b{font-size:19px}
   .e-valkort-text span{font-size:12.5px}
   .e-valkort-ikon{width:48px;height:48px;top:10px;right:10px}
-  .e-kar{grid-auto-columns:78%}
-  .e-kort{height:300px}
+  /* Två hela kort och en skymt av nästa, ut till skärmkanten (Tom 2026-12-23). Beskrivningen står på sidan kortet leder till. */
+  .e-kar{grid-auto-columns:46%;gap:12px;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}
+  .e-kort{height:220px;padding:14px}
+  .e-kort-text b{font-size:18px;overflow-wrap:break-word;hyphens:auto}
+  .e-kort-besk{display:none}
+  .e-kort-ikon{top:16px;width:80px;height:80px}
   .e-bra{grid-template-columns:1fr}
   .e-sektion{padding-top:34px}
   }
@@ -666,5 +670,6 @@ a.e-bra-rad:hover{border-color:var(--sea)}
 .e-valkort:focus-visible,.e-kort:focus-visible,.e-rad:focus-visible,.e-forsta:focus-visible,.e-bra-rad:focus-visible,.e-partner:focus-visible,.e-snabb a:focus-visible,.e-chip-lank:focus-visible,.e-bak:focus-visible{outline:3px solid #f2a25c;outline-offset:3px}
 @media (min-width:901px){.e-sektion{padding-top:56px}.e-allt{padding-top:64px}}
 @media (max-width:700px){#osida-innehall{padding-left:16px !important;padding-right:16px !important}}
+@media (max-width:350px){.e-kar{grid-auto-columns:58%}}
 @media (prefers-reduced-motion:reduce){.e-valkort,.e-kort{transition:none}}
 `
