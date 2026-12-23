@@ -38,7 +38,7 @@ Svaret avgör hur steg 5 formuleras.
 | CLAUDE.md i repot | Finns inte och har aldrig funnits (GitHub-historiken). Koden hänvisar till punkter mellan p1 och p35 | MÄTT |
 | Öppna PR:er | 6 st: #868, #900, #1033 (claude), #1032, #1035, #1036 (cursor) | MÄTT |
 | svalla.se från Claude Code | Svarar 200 i miljön `svalla-app` (skapad 2026-12-21) | MÄTT |
-| Numrerade CLAUDE.md | Inte hittad. Cowork-sessionen svarar att den aldrig haft filen, och den finns inte i Toms Drive | Cowork: uppgift från sessionen. Drive: MÄTT 2026-12-23 |
+| Numrerade CLAUDE.md | Hittad 2026-12-23 på Toms Mac, punkterna p1–p47. Säkerhetskopierad | MÄTT |
 | Coworks projektminne | Gick inte att läsa från Cowork-sessionen. Kan ändå ha innehåll | Uppgift från sessionen |
 | Coworks klon | Borta. Den låg i en molnmiljö som byttes ut, inte på Toms Mac | Uppgift från sessionen |
 
@@ -59,31 +59,22 @@ Inget får försvinna i övergången.
 
 Bevis: lokal klon ren och ingenting opushat, och ett beslut per öppen PR.
 
-### Steg 1: Hitta den numrerade CLAUDE.md (Tom)
+### Steg 1: Hitta den numrerade CLAUDE.md — KLART 2026-12-23
 
-Frågan till Cowork är ställd och besvarad 2026-12-22: filen finns inte där.
-Nästa ställe är Toms Mac. Hittas den inte där återskapas punkterna ur
-kommentarerna i koden, och märks som återskapade, inte som original.
+Originalet låg i arbetskopian på Toms Mac, utanför git.
 
-Cowork-sessionens egna regler och beslut förs över som text, inte skärmbild,
-eftersom raderna är avklippta i bild.
+### Steg 2: Lägg in reglerna i CLAUDE.md — KLART, väntar på tillägg
 
-Bevis: filen finns, eller ett beslut om att återskapa den.
+Originalet läggs inte upp: repot är publikt och filen innehåller interna
+uppgifter. `CLAUDE.md` här är en rensad version med samma numrering. Den
+fullständiga filen ligger kvar på Svallas delade Drive.
 
-### Steg 2: Lägg in reglerna i CLAUDE.md (Claude Code)
+Bevis: alla punkter som koden hänvisar till finns i filen (p1, p6, p7, p10,
+p11, p13, p18, p19, p21, p26, p27, p28, p33, p35).
 
-- Klistra in texten i Claude Code. Claude lägger in den i `CLAUDE.md` under
-  "Numrerade regler", ordagrant och med samma numrering.
-- Det som bara gäller Cowork (lokala sökvägar på din Mac, `.command`-filer,
-  push-skript, auto-commit) markeras som **gäller inte i Claude Code**. Det
-  raderas inte, eftersom numreringen måste stämma med koden.
-- Övrigt projektminne läggs i `docs/` om det är bestående, annars stannar det
-  i Cowork.
-
-Bevis: varje "CLAUDE.md pN" i koden (p1, p6, p7, p10, p11, p13, p18, p19,
-p21, p26, p27, p28, p33, p35) har en motsvarande punkt i filen.
-Kontrollkommando: `git grep -n "CLAUDE\.md" src scripts`. Läs raderna, för
-hänvisningarna skrivs på flera sätt ("p27", "punkt 18", "punkt 35 i CLAUDE.md").
+Kvar: Cowork-besluten från 2026-11-20 och regeln om databasändringar. Tills de
+är inlagda gäller den strängare regeln: allt i produktionsdatabasen kräver
+Toms ja.
 
 ### Steg 3: In på main via PR (Claude Code, Tom godkänner)
 
@@ -94,6 +85,10 @@ Obs: PR:en innehåller bara .md-filer, så Vercel hoppar över bygget
 (`ignoreCommand` i vercel.json). Kontrollera att Vercel-kontrollen ändå blir
 grön, annars går PR:en inte att merga.
 
+**Före merge:** den som har en egen `CLAUDE.md` i sin lokala klon kopierar den
+till en mapp utanför repot först. Filen har legat utanför git, så `git pull` kan
+skriva över den utan att fråga.
+
 Bevis: PR-numret är mergat och `CLAUDE.md` finns på `origin/main`.
 
 ### Steg 4: Miljön i Claude Code (Tom godkänner varje kort)
@@ -102,7 +97,7 @@ Bevis: PR-numret är mergat och `CLAUDE.md` finns på `origin/main`.
 |---|---|---|
 | Tillåt `svalla.se` | Kontrollen i produktion väger tyngst enligt verifieringsordningen | KLART 2026-12-21, miljön `svalla-app` |
 | Setup-skript `npm ci` | Varje ny session startar med beroendena installerade | KLART i `svalla-app`. Bevisat först när en ny session startar där |
-| Supabase | Data läses via Supabase-anslutningen, inte via nyckel i miljön | Kontrollera att anslutningen pekar på rätt projekt |
+| Supabase | Data läses via Supabase-anslutningen, inte via nyckel i miljön | KLART 2026-12-23: anslutningen når projektet `svalla` |
 
 Inga nycklar i miljövariabler, filer eller chatt. Behövs en nyckel används
 formuläret för nätverkshemligheter. Se ARBETSREGLER regel 5.
@@ -117,8 +112,8 @@ Lägg in i Cowork-projektets instruktioner:
 > uppgift till Claude Code med vad som ska göras och varför, och med källor
 > om det rör fakta.
 
-Om Cowork har en lokal klon på din Mac: låt den ligga kvar och använd den inte
-för ändringar. Gör en `git pull` om du vill läsa i den.
+Arbetskopian på Toms Mac har ändringar som inte är committade. Radera den inte
+och kör inte `git pull` där förrän de är genomgångna.
 
 Bevis: instruktionen syns i Cowork-projektet.
 
