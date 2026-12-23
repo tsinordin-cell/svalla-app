@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { perioderI, sajtnyckel, jamfor, kalldelar, FLODEN } from '../../scripts/trafiklab-larm.mjs'
+import { perioderI, sajtnyckel, sajtensPerioder, jamfor, kalldelar, FLODEN } from '../../scripts/trafiklab-larm.mjs'
 
 describe('Trafiklab-larmet', () => {
   it('läser perioder i citaten', () => {
@@ -19,6 +19,16 @@ describe('Trafiklab-larmet', () => {
       ['https://kund.printhuset-sthlm.se/wa/s15.pdf', [{ start: '2026-06-19', slut: '2026-08-16' }]],
       ['https://kund.printhuset-sthlm.se/wa/h11.pdf', [{ start: '2026-08-17', slut: '2026-12-12' }]],
     ])
+  })
+
+  it('citerar vinterperioden för linje 7 och 12, och behåller den för linje 8', () => {
+    const s = sajtensPerioder()
+    for (const n of ['wa:7', 'wa:8', 'wa:12']) {
+      const p = s.get(n) || []
+      expect(p.some((x: { start: string; slut: string }) => x.start === '2026-12-13' && x.slut === '2027-04-11')).toBe(true)
+    }
+    // Linje 14X har ingen vintertabell. Den ska inte få en KÄLLA-rad förrän operatören publicerar en period.
+    expect(s.has('wa:14x')).toBe(false)
   })
 
   it('ger linjenycklar för tryckeriet och Västtrafik', () => {

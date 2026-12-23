@@ -19,20 +19,34 @@ const s = vi.hoisted(() => ({
   authFel: false,
   meddelanden: [] as { conversation_id: string; attachment_url: string }[],
   samtal: [] as { conversation_id: string }[],
+  turer: [] as { id: string }[],
   filer: {} as Record<string, { name: string }[]>,
 }))
 
 vi.mock('next/headers', () => ({ cookies: async () => ({ getAll: () => [] }) }))
-vi.mock('@/lib/logger', () => ({ logger: { error: () => {}, info: () => {}, warn: () => {}, debug: () => {} } }))
+vi.mock('@/lib/logger', () => ({
+  logger: {
+    error: () => {},
+    info: (_omrade: string, _handelse: string, extra?: { userId?: string }) => {
+      s.logg.push(`info:${extra?.userId ?? ''}`)
+    },
+    warn: () => {},
+    debug: () => {},
+  },
+}))
 vi.mock('@/lib/rateLimit', () => ({ checkRateLimit: async () => s.tillaten }))
 vi.mock('@/lib/kontoBekraftelse', async (orig) => ({
   ...(await orig<typeof import('@/lib/kontoBekraftelse')>()),
   farskInloggning: () => s.farsk,
 }))
-vi.mock('@/lib/kontoRadering', () => ({
-  stadaPersonuppgifter: async (_db: unknown, id: string, epost: string | null) => { s.logg.push(`stada:${id}:${epost}`) },
-  rapporteraRaderingsfel: (steg: string) => { s.logg.push(`rapport:${steg}`) },
-}))
+vi.mock('@/lib/kontoRadering', async (orig) => {
+  const riktig = await orig<typeof import('@/lib/kontoRadering')>()
+  return {
+    ...riktig,
+    stadaPersonuppgifter: async (_db: unknown, id: string, epost: string | null) => { s.logg.push(`stada:${id}:${epost}`) },
+    rapporteraRaderingsfel: (steg: string) => { s.logg.push(`rapport:${steg}`) },
+  }
+})
 vi.mock('@/lib/dmBilderRensning', () => ({
   taBortDmBilder: async (_db: unknown, sokvagar: string[]) => { s.logg.push(`dmbilder:${sokvagar.join(',')}`); return sokvagar.length },
   rensaBilderForRaderadeSamtal: async (_db: unknown, ids: string[]) => { s.logg.push(`samtal:${ids.join(',')}`); return 0 },
@@ -62,6 +76,7 @@ function svar(steg: Anrop) {
   if (steg.tabell === 'subscriptions') return { data: s.prenumeration, error: null }
   if (steg.tabell === 'messages') return { data: s.meddelanden, error: null }
   if (steg.tabell === 'conversation_participants') return { data: s.samtal, error: null }
+  if (steg.tabell === 'trips') return { data: s.turer, error: null }
   return { data: [], error: null }
 }
 
@@ -129,12 +144,13 @@ const post = (body: unknown) => POST(new NextRequest('https://svalla.se/api/acco
 // Tabellerna rutten tömmer med user_id. Tas en bort ur rutten ska testet larma.
 const TABELLER = [
   'forum_post_likes', 'forum_subscriptions', 'trip_likes', 'trip_comments', 'bookmarks',
-  'visited_islands', 'push_subscriptions', 'partner_inquiries', 'reports', 'message_reactions',
+  'visited_islands', 'push_subscriptions', 'message_reactions',
   'messages', 'conversation_participants', 'planned_routes', 'notifications', 'loppis_saves',
   'stories', 'story_views', 'check_ins', 'likes', 'comments', 'achievement_events',
-  'trip_highlights', 'trip_tags', 'place_photos', 'place_reviews', 'gps_points', 'invites',
+  'trip_highlights', 'place_reviews', 'invites',
   'reposts', 'tag_follows', 'club_members', 'event_attendees', 'follow_prefs', 'user_presence',
-  'push_log', 'route_metrics', 'route_reports', 'trips', 'subscriptions',
+  'route_metrics', 'route_reports', 'place_saves', 'saved_islands', 'reviews', 'passerade_oar',
+  'julkalender_paminnelser', 'trips', 'subscriptions',
 ]
 
 const raderingar = () => s.anrop.filter(a => a.metod === 'delete')
@@ -142,6 +158,7 @@ const raderadMed = (tabell: string, filter: unknown) =>
   raderingar().some(a => a.tabell === tabell && JSON.stringify(a.filter) === JSON.stringify([filter]))
 
 beforeEach(() => {
+  vi.unstubAllGlobals()
   s.anrop.length = 0
   s.logg.length = 0
   s.user = { id: ID, email: 'test@example.com', identities: [{ provider: 'google' }] }
@@ -153,6 +170,7 @@ beforeEach(() => {
   s.authFel = false
   s.meddelanden = []
   s.samtal = []
+  s.turer = []
   s.filer = {}
   vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x')
   vi.stubEnv('RESEND_API_KEY', '')
@@ -205,6 +223,9 @@ describe('/api/account/delete: allt tas bort', () => {
     expect(raderadMed('user_blocks', ['or', `blocker_id.eq.${ID},blocked_id.eq.${ID}`])).toBe(true)
     expect(raderadMed('users', ['eq', 'id', ID])).toBe(true)
     expect(s.logg).toContain(`stada:${ID}:test@example.com`)
+    const info = s.logg.filter(r => r.startsWith('info:'))
+    expect(info).toEqual([`info:${ID}`])
+    expect(info.join(' ')).not.toContain('@')
   })
 
   it('maskerar forumtexterna i stället för att radera trådarna', async () => {
@@ -228,6 +249,40 @@ describe('/api/account/delete: allt tas bort', () => {
     expect(logg).toBeDefined()
     expect(JSON.stringify(logg!.rad)).not.toContain(ID)
     expect((logg!.rad as { user_id_hash: string }).user_id_hash).toMatch(/^[0-9a-f]{64}$/)
+  })
+
+  it('tar bort gps och stopp för turerna innan turen själv', async () => {
+    const tur = '66666666-6666-4666-8666-666666666666'
+    s.turer = [{ id: tur }]
+    await post({ confirm: 'RADERA' })
+    expect(raderadMed('gps_points', ['eq', 'trip_id', tur])).toBe(true)
+    expect(raderadMed('stops', ['eq', 'trip_id', tur])).toBe(true)
+    const gps = s.logg.indexOf('delete:gps_points')
+    const turen = s.logg.indexOf('delete:trips')
+    expect(gps).toBeGreaterThan(-1)
+    expect(turen).toBeGreaterThan(gps)
+  })
+
+  it('mejlet lovar bara det som blir kvar, och har inget tankstreck', async () => {
+    vi.stubEnv('RESEND_API_KEY', 're_test')
+    const hamta = vi.fn(async (_url: string, _init?: RequestInit) => new Response('{}', { status: 200 }))
+    vi.stubGlobal('fetch', hamta)
+    const res = await post({ confirm: 'RADERA' })
+    expect(res.status).toBe(200)
+    expect(hamta).toHaveBeenCalledTimes(1)
+    const anrop = hamta.mock.calls[0]
+    if (!anrop) throw new Error('saknar mejlanrop')
+    const init = anrop[1]
+    if (!init) throw new Error('saknar mejlanrop')
+    const brev = JSON.parse(String(init.body)) as { subject: string; text: string; to: string }
+    expect(brev.to).toBe('test@example.com')
+    expect(brev.subject).toBe('Ditt Svallakonto har raderats')
+    expect(brev.text).not.toMatch(/[\u2012\u2013\u2014\u2015]/)
+    expect(brev.text).toContain('[Borttaget av användare]')
+    expect(brev.text).toContain('Stripe')
+    expect(brev.text).toContain('PostHog')
+    expect(brev.text).not.toMatch(/personliga data har tagits bort/i)
+    expect(brev.text.trim().endsWith('Svalla')).toBe(true)
   })
 
   it('tar bort avatar, turbilder och bara användarens egna bilder i meddelanden', async () => {

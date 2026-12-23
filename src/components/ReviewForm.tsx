@@ -2,6 +2,7 @@
 import { decimal } from '@/lib/gps'
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
+import { revalidatePlatsSida } from '@/lib/revalidate-plats'
 
 type Review = {
  id: string
@@ -81,6 +82,7 @@ export default function ReviewSection({ restaurantId }: { restaurantId: string }
  } else {
  await supabase.from('reviews').insert(payload)
  }
+ void revalidatePlatsSida(restaurantId)
 
  setLoading(false)
  setSubmitted(true)

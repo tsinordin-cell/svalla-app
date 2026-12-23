@@ -60,7 +60,7 @@ const FAQS = [
   },
   {
     q: 'Hur raderar jag mitt konto?',
-    a: 'Skicka en förfrågan till info@svalla.se, så raderar vi ditt konto och all tillhörande data inom 5 arbetsdagar.',
+    a: 'Gå till Inställningar, sedan Konto och data, och välj Radera mitt konto. Där står vad som tas bort och vad som kan ligga kvar. Du kan också skriva till info@svalla.se.',
   },
 ]
 
