@@ -10,6 +10,9 @@
  * skapas ett LARM-kort på /team, om inget öppet sådant kort redan finns.
  * Fungerar tjänsten igen markeras ett öppet LARM-kort som klart.
  *
+ * 2026-12-23: kvot (ResRobot API_QUOTA / 429) skiljs från nyckelfel. Larmet
+ * ska inte säga att nyckeln i Vercel är trasig när kvoten är slut.
+ *
  * Körs av .github/workflows/transit-halsa.yml var tredje timme.
  * Kräver SUPABASE_URL och SUPABASE_SERVICE_ROLE_KEY (finns redan som
  * GitHub-hemligheter för backup-arbetsflödet). Inga hemligheter loggas.
@@ -25,6 +28,32 @@ export function bedom(status, json) {
   if (json.error) return { ok: false, skal: `error: ${json.error}` }
   if (json.fel) return { ok: false, skal: `fel: ${json.fel}` }
   return { ok: true, skal: `${Array.isArray(json.trips) ? json.trips.length : 0} turer` }
+}
+
+function allaHarFel(resultat, fel) {
+  return resultat.length > 0 && resultat.every(r => !r.ok && r.skal === `fel: ${fel}`)
+}
+
+/**
+ * Larmtexten på /team. Kvoten och nyckeln kräver olika åtgärder, så texten
+ * får inte blanda ihop dem.
+ */
+export function larmBeskrivning(resultat, stampel, rad) {
+  const huvud = `${stampel} (hälsovakten): MÄTT: ${rad}.\n`
+  if (allaHarFel(resultat, 'kvot')) {
+    return huvud +
+      'Rutorna Avgångar och Sista båten visar inga tider. Trafiklabs ResRobot-kvot är slut, så tidtabellen svarar inte. ' +
+      'Nyckeln i Vercel är inte det som ska felsökas nu. Kvoten återställs hos Trafiklab. ' +
+      'Kortet markeras klart automatiskt när tjänsten fungerar igen.'
+  }
+  if (allaHarFel(resultat, 'ingen_nyckel') || allaHarFel(resultat, 'api_fel')) {
+    return huvud +
+      'Rutorna Avgångar och Sista båten visar inga tider. Vanligaste orsaken: Trafiklab-nyckeln (TRAFIKLAB_RESROBOT_KEY i Vercel) fungerar inte, ' +
+      'till exempel 401 eller 403 från ResRobot. Kontrollera nyckeln på trafiklab.se och i Vercel. Kortet markeras klart automatiskt när tjänsten fungerar igen.'
+  }
+  return huvud +
+    'Rutorna Avgångar och Sista båten visar inga tider. Svaret var varken en tydlig kvot eller ett tydligt nyckelfel. ' +
+    'Kontrollera Trafiklab och /api/transit/departures. Kortet markeras klart automatiskt när tjänsten fungerar igen.'
 }
 
 async function provaOn(slug) {
@@ -78,9 +107,7 @@ async function main() {
         title: LARM_TITEL,
         status: 'todo',
         priority: 'high',
-        description: `${stampel()} (hälsovakten): MÄTT: ${rad}.\n` +
-          'Rutorna Avgångar och Sista båten visar inga tider. Vanligaste orsaken: Trafiklab-nyckeln (TRAFIKLAB_RESROBOT_KEY i Vercel) fungerar inte, ' +
-          'till exempel 401 från ResRobot. Kontrollera nyckeln på trafiklab.se och i Vercel. Kortet markeras klart automatiskt när tjänsten fungerar igen.',
+        description: larmBeskrivning(resultat, stampel(), rad),
       }),
     })
     console.log('LARM-kort skapat')

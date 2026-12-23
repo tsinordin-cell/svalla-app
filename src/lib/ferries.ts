@@ -26,6 +26,7 @@ import {
   type TripLeg,
   type TripSummary,
 } from './trafiklab'
+import { felFranResRobot as felFranResRobotDelad } from './resrobotFel'
 
 export type FerrySource = 'live' | 'seed'
 
@@ -254,17 +255,11 @@ export const HALLPLATS_ID: Readonly<Record<string, { fran: string; till: string 
  *   SVC_NO_MATCH på ett konfigurationsfel, och feltexten på sidan anger
  *   ingen orsak.
  * Utan errorCode gäller transportlagrets egen klassning (ingen_nyckel,
- * timeout, api_fel, kvot vid 429).
+ * timeout, api_fel, kvot). Samma regler som trafiklab.ts, via resrobotFel.ts
+ * (2026-12-23: API_QUOTA kommer som HTTP 400, inte bara 429).
  */
-const KVOT = new Set(['API_QUOTA', 'API_TOO_MANY_REQUESTS'])
-
 export function felFranResRobot(fel: TripFel | null, errorCode: string | null | undefined): FerryFel | null {
-  if (errorCode) {
-    if (errorCode === 'SVC_NO_RESULT') return null
-    if (KVOT.has(errorCode)) return 'kvot'
-    return 'api_fel'
-  }
-  return fel
+  return felFranResRobotDelad(fel, errorCode)
 }
 
 /**

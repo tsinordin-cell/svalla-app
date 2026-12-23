@@ -16,6 +16,13 @@
  */
 
 import { kombineraDit, kombineraHem, plusMinuter, BYTESMARGINAL_MIN } from './kollektivResa'
+import {
+  arNyckelFel,
+  klassificeraResRobotFel,
+  type TripFel,
+} from './resrobotFel'
+
+export type { TripFel }
 
 const RESROBOT_BASE = 'https://api.resrobot.se/v2.1'
 const KEY = process.env.TRAFIKLAB_RESROBOT_KEY
@@ -39,6 +46,53 @@ function cacheGet<T>(key: string): T | null {
 
 function cacheSet<T>(key: string, data: T): void {
   cache.set(key, { data, expiresAt: Date.now() + TTL_MS })
+}
+
+// Spärr när ResRobot nyss sagt att kvoten är slut eller nyckeln nekas.
+// Samma mönster som foto-API:t mot Google: ett nej gäller hela nyckeln, så
+// nästa ö, färjerutt eller hälsokontroll ska inte hamra samma nej igen.
+// API_QUOTA (månads- eller dygnskvot) vilar längre än 429 (tillfällig takt).
+const KVOT_SPARR_MS = 10 * 60 * 1000
+const TAKT_SPARR_MS = 60 * 1000
+const NYCKEL_SPARR_MS = 5 * 60 * 1000
+let sparrTill = 0
+let sparrFel: TripFel | null = null
+let sparrKod: string | null = null
+
+/** Pågående identiska anrop delas, så två rutor på samma ö inte blir två ResRobot-frågor. */
+const pagaendeTrip = new Map<string, Promise<TripResult>>()
+const pagaendeAnkomst = new Map<string, Promise<BatHit[]>>()
+
+export function nollstallResRobotSparr(): void {
+  sparrTill = 0
+  sparrFel = null
+  sparrKod = null
+}
+
+export function resrobotSparrFel(): TripFel | null {
+  if (Date.now() < sparrTill && sparrFel) return sparrFel
+  return null
+}
+
+function sattSparr(fel: TripFel, status: number, errorCode: string | null): void {
+  if (fel === 'kvot') {
+    const takt = (status === 429 || errorCode === 'API_TOO_MANY_REQUESTS') && errorCode !== 'API_QUOTA'
+    sparrTill = Date.now() + (takt ? TAKT_SPARR_MS : KVOT_SPARR_MS)
+    sparrFel = 'kvot'
+    sparrKod = errorCode
+    return
+  }
+  if (arNyckelFel(status, errorCode)) {
+    sparrTill = Date.now() + NYCKEL_SPARR_MS
+    sparrFel = 'api_fel'
+    sparrKod = errorCode
+  }
+}
+
+function sparrSvar(): TripResult | null {
+  const fel = resrobotSparrFel()
+  if (!fel) return null
+  return { trips: [], fel, errorCode: sparrKod }
 }
 
 
@@ -271,17 +325,15 @@ function normalizeLeg(raw: ResRobotLeg): TripLeg {
  * Med `departAfter` kan man fråga efter resor som startar EFTER ett specifikt
  * datum/tid — används för "sista båten"-feature: vi pingar sent på dagen.
  */
-export type TripFel = 'ingen_nyckel' | 'api_fel' | 'kvot' | 'timeout'
-
 export type TripResult = {
   trips: TripSummary[]
   /** null = uppslaget lyckades. Tom trips + fel: null betyder ÄKTA inga avgångar. */
   fel: TripFel | null
   /**
    * revision 2026-10-02: ResRobots errorCode ur svarskroppen, när det fanns
-   * en (t.ex. 'SVC_NO_RESULT', 'API_QUOTA'). Bara tillagt: `fel` klassas som
-   * förut, så transit-lagrets anropare påverkas inte. Färjelagret använder
-   * koden för att skilja "sökningen gav inget" från riktiga fel.
+   * en (t.ex. 'SVC_NO_RESULT', 'API_QUOTA'). 2026-12-23: `fel` följer samma
+   * koder som färjelagret. API_QUOTA och API_TOO_MANY_REQUESTS blir kvot,
+   * även när HTTP-koden är 400. 401/403 och API_AUTH blir api_fel.
    */
   errorCode?: string | null
 }
@@ -337,6 +389,30 @@ export async function fetchTripsResult(
   const hit = cacheGet<TripSummary[]>(cacheKey)
   if (hit) return { trips: hit, fel: null }
 
+  const sparrad = sparrSvar()
+  if (sparrad) return sparrad
+
+  const pagaende = pagaendeTrip.get(cacheKey)
+  if (pagaende) return pagaende
+
+  const jobb = hamtaTripsFranResRobot(originId, destId, numTrips, fran, products, pos, cacheKey)
+  pagaendeTrip.set(cacheKey, jobb)
+  try {
+    return await jobb
+  } finally {
+    if (pagaendeTrip.get(cacheKey) === jobb) pagaendeTrip.delete(cacheKey)
+  }
+}
+
+async function hamtaTripsFranResRobot(
+  originId: string | TripPosition,
+  destId: string,
+  numTrips: number,
+  fran: { date: string; time: string },
+  products: number | undefined,
+  pos: TripPosition | null,
+  cacheKey: string,
+): Promise<TripResult> {
   const url = new URL(`${RESROBOT_BASE}/trip`)
   if (pos) {
     url.searchParams.set('originCoordLat', String(pos.lat))
@@ -347,7 +423,7 @@ export async function fetchTripsResult(
   url.searchParams.set('destId', destId)
   url.searchParams.set('numF', String(numTrips))
   url.searchParams.set('format', 'json')
-  url.searchParams.set('accessId', KEY)
+  url.searchParams.set('accessId', KEY ?? '')
   url.searchParams.set('date', fran.date)
   url.searchParams.set('time', fran.time)
   if (products) url.searchParams.set('products', String(products))
@@ -365,11 +441,14 @@ export async function fetchTripsResult(
       next: { revalidate: 60 },
     })
     if (!res.ok) {
-      // 429 = kvot slut. Skiljs ut eftersom det är åtgärdbart och tillfälligt.
-      // revision 2026-10-02: errorCode läses också ur kroppen och skickas med.
+      // revision 2026-10-02: errorCode läses ur kroppen. 2026-12-23: API_QUOTA
+      // kommer som HTTP 400 med errorCode API_QUOTA, inte bara som 429.
+      // 401/403 och API_AUTH förblir api_fel så nyckelfel syns skilt från kvot.
       const kropp = (await res.json().catch(() => null)) as { errorCode?: unknown } | null
       const errorCode = typeof kropp?.errorCode === 'string' ? kropp.errorCode : null
-      return { trips: [], fel: res.status === 429 ? 'kvot' : 'api_fel', errorCode }
+      const fel = klassificeraResRobotFel(res.status, errorCode)
+      sattSparr(fel, res.status, errorCode)
+      return { trips: [], fel, errorCode }
     }
     const data = (await res.json()) as ResRobotTripResponse
     const trips = (data.Trip ?? []).map<TripSummary>((t) => {
@@ -434,7 +513,7 @@ export async function fetchTrips(
  * (14:00 + 19:00) och slår ihop. Det fångar både eftermiddagsavgångar och
  * sena kvällsturer — viktigt för öar med tät trafik där 6 trips från 14:00
  * inte sträcker sig till kvällens sista. Varje start-tid frågas både med
- * bara färjor och med alla trafikslag (se kommentaren i funktionen).
+ * bara färjor och med alla trafikslag (se kommentaren vid fetchLastTripOfDayMedFel).
  *
  * Returnerar null om ingen kvarvarande avgång finns idag (sista båten har
  * redan gått, eller helt enkelt ingen ytterligare båt idag).
@@ -449,41 +528,52 @@ export async function fetchLastTripOfDay(
   /** Vilken ände av resan som är ön: 'start' för hemresan, 'slut' för resan dit. */
   on: 'start' | 'slut' = 'start',
 ): Promise<TripSummary | null> {
-  // Stockholm timezone — Vercel kör i UTC, vi måste explicit konvertera
-  const date = todayISO ?? new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' })
+  const { trip } = await fetchLastTripOfDayMedFel(originId, destId, todayISO, on)
+  return trip
+}
 
-  // Två söktider: 14:00 fångar eftermiddag, 19:00 fångar sena kvällsturer.
-  // ResRobot max numF=6 — annars returnerar API:t API_PARAM IllegalArgumentException
-  // och vi får tomt svar (vilket var orsak till första-release-buggen där alla
-  // last-departure-anrop returnerade null).
+export type LastTripResult = { trip: TripSummary | null; fel: TripFel | null }
+
+/**
+ * Samma sökning som fetchLastTripOfDay, men med felorsaken kvar. Används av
+ * /api/transit/last-departure så att kvot inte ser ut som "sista båten har gått".
+ *
+ * Två söktider: 14:00 fångar eftermiddag, 19:00 fångar sena kvällsturer.
+ * ResRobot max numF=6. Söktiderna är startpunkter mot ResRobot, inte visade tider.
+ * Varje söktid frågas två gånger:
+ *  - bara färjor (produkt 256). P0 2026-11-02 (faktagranskningen,
+ *    vaxholm-0078): utan filter blev "sista båten" från Vaxholm en resa med
+ *    buss och tunnelbana som gick senare än båten.
+ *  - alla trafikslag. Sista båten 2026-11-03: med bara färjor gav sökningen
+ *    ingen resa alls för 34 av 50 öar, till exempel Sandhamn och Utö.
+ */
+export async function fetchLastTripOfDayMedFel(
+  originId: string,
+  destId: string,
+  todayISO?: string,
+  on: 'start' | 'slut' = 'start',
+): Promise<LastTripResult> {
+  const date = todayISO ?? new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' })
+  const sok = (tider: string[]) => Promise.all([
+    ...tider.map(time => fetchTripsResult(originId, destId, 6, { date, time }, { products: RESROBOT_PRODUKT_FARJA })),
+    ...tider.map(time => fetchTripsResult(originId, destId, 6, { date, time })),
+  ])
   // Söktiderna är startpunkter för frågan mot ResRobot, inte avgångstider som
   // visas för någon. Valda i första versionen (uppmätt mot ResRobot: numF=6
   // per anrop räcker från 14:00 respektive 19:00 till dagens sista tur).
-  //
-  // Varje söktid frågas två gånger:
-  //  - bara färjor (produkt 256). P0 2026-11-02 (faktagranskningen,
-  //    vaxholm-0078): utan filter blev "sista båten" från Vaxholm en resa med
-  //    buss och tunnelbana som gick senare än båten (20:02 i stället för 18.25).
-  //    Med filtret kommer båten med även när bussarna går tätare.
-  //  - alla trafikslag. Sista båten 2026-11-03 (MÄTT i produktion efter P0 9):
-  //    med bara färjor gav sökningen ingen resa alls för 34 av 50 öar, till
-  //    exempel Sandhamn (båt till Stavsnäs och buss 433) och Utö (båt, buss
-  //    och pendeltåg), och kortet försvann. Hemresan får fortsätta med buss
-  //    eller tåg, men benet som lämnar ön måste vara en båt (valjSistaBaten).
-  const sokFran = ['14:00', '19:00']
-  const sok = (tider: string[]) => Promise.all([
-    ...tider.map(time => fetchTripsResult(originId, destId, 6, { date, time }, { products: RESROBOT_PRODUKT_FARJA }).then(r => r.trips)),
-    ...tider.map(time => fetchTripsResult(originId, destId, 6, { date, time }).then(r => r.trips)),
-  ])
-  const svar = await sok(sokFran)
-  const sista = valjSistaBaten(svar.flat(), date, on)
-  if (sista) return sista
+  const svar = await sok(['14:00', '19:00'])
+  const sista = valjSistaBaten(svar.flatMap(r => r.trips), date, on)
+  if (sista) return { trip: sista, fel: null }
+  const fel = svar.find(r => r.fel)?.fel ?? null
+  // Kvoten eller nyckeln gäller hela ResRobot. Förmiddagssökningen skulle bara
+  // ge samma nej och bränna mer kvot (2026-12-23).
+  if (fel === 'kvot' || fel === 'api_fel' || fel === 'ingen_nyckel') return { trip: null, fel }
   // Färja och buss-granskningen 2026-12-17 (MÄTT, Arholma tisdag 22 december): båten
-  // från ön efter 14:00 når Stockholm först nästa morgon, och de tidigare båtarna låg
-  // före sökningen, så kortet sa att ingen båt gick hem. Bara när inget hittats söks
-  // också från förmiddagen (söktid, ingen visad tid, uppmätt mot ResRobot 2026-12-17).
+  // från ön efter 14:00 når Stockholm först nästa morgon. Söktid, ingen visad tid,
+  // uppmätt mot ResRobot 2026-12-17.
   const tidigare = await sok(['09:00'])
-  return valjSistaBaten([...svar.flat(), ...tidigare.flat()], date, on)
+  const trip = valjSistaBaten([...svar, ...tidigare].flatMap(r => r.trips), date, on)
+  return { trip, fel: trip ? null : (tidigare.find(r => r.fel)?.fel ?? fel) }
 }
 
 /**
@@ -494,18 +584,22 @@ export async function fetchLastTripOfDay(
  */
 export async function fetchSistaResan(originId: string, destId: string, date: string): Promise<TripSummary | null> {
   // Söktider, inga visade tider (uppmätt mot ResRobot 2026-12-17).
-  const sok = (tider: string[]) => Promise.all(tider.map(time => fetchTripsResult(originId, destId, 6, { date, time }).then(r => r.trips)))
+  const sok = (tider: string[]) => Promise.all(tider.map(time => fetchTripsResult(originId, destId, 6, { date, time })))
   const valj = (resor: TripSummary[]) => {
     const giltiga = resor.filter(t => t.startDate === date && (!t.endDate || t.endDate === date) && t.legs.length > 0)
     giltiga.sort((a, b) => a.startTime.localeCompare(b.startTime) || b.endTime.localeCompare(a.endTime))
     return giltiga[giltiga.length - 1] ?? null
   }
   // Söktider, inga visade tider (uppmätt mot ResRobot 2026-12-17).
-  const svar = (await sok(['14:00', '19:00'])).flat()
+  const forsta = await sok(['14:00', '19:00'])
+  const svar = forsta.flatMap(r => r.trips)
+  const hittad = valj(svar)
+  if (hittad) return hittad
+  if (forsta.some(r => r.fel === 'kvot' || r.fel === 'api_fel' || r.fel === 'ingen_nyckel')) return null
   // Som fetchLastTripOfDay: från förmiddagen bara när inget hittats (julafton 2026-12-24, MÄTT:
   // sista bussen från Muskö gick före 14:00).
   // Söktid 09:00, ingen visad tid (uppmätt mot ResRobot 2026-12-24).
-  return valj(svar) ?? valj([...svar, ...(await sok(['09:00'])).flat()])
+  return valj([...svar, ...(await sok(['09:00'])).flatMap(r => r.trips)])
 }
 
 /**
@@ -587,11 +681,30 @@ interface ResRobotArrival {
  */
 export async function fetchBatarTill(stopId: string, date: string, fromTime = '00:00'): Promise<BatHit[]> {
   if (!KEY) return []
+  if (resrobotSparrFel()) return []
   const startMin = Number(fromTime.slice(0, 2)) * 60 + Number(fromTime.slice(3, 5))
   const duration = Math.max(1, 24 * 60 - 1 - (Number.isFinite(startMin) ? startMin : 0))
   const cacheKey = `arr:${stopId}:${date}:${fromTime}`
   const cached = cacheGet<BatHit[]>(cacheKey)
   if (cached) return cached
+  const pagaende = pagaendeAnkomst.get(cacheKey)
+  if (pagaende) return pagaende
+  const jobb = hamtaAnkomsterFranResRobot(stopId, date, fromTime, duration, cacheKey)
+  pagaendeAnkomst.set(cacheKey, jobb)
+  try {
+    return await jobb
+  } finally {
+    if (pagaendeAnkomst.get(cacheKey) === jobb) pagaendeAnkomst.delete(cacheKey)
+  }
+}
+
+async function hamtaAnkomsterFranResRobot(
+  stopId: string,
+  date: string,
+  fromTime: string,
+  duration: number,
+  cacheKey: string,
+): Promise<BatHit[]> {
   const url = new URL(`${RESROBOT_BASE}/arrivalBoard`)
   url.searchParams.set('id', stopId)
   url.searchParams.set('date', date)
@@ -600,10 +713,15 @@ export async function fetchBatarTill(stopId: string, date: string, fromTime = '0
   url.searchParams.set('products', String(RESROBOT_PRODUKT_FARJA))
   url.searchParams.set('passlist', '1')
   url.searchParams.set('format', 'json')
-  url.searchParams.set('accessId', KEY)
+  url.searchParams.set('accessId', KEY ?? '')
   try {
     const res = await fetch(url.toString(), { signal: AbortSignal.timeout(8000), next: { revalidate: 60 } })
-    if (!res.ok) return []
+    if (!res.ok) {
+      const kropp = (await res.json().catch(() => null)) as { errorCode?: unknown } | null
+      const errorCode = typeof kropp?.errorCode === 'string' ? kropp.errorCode : null
+      sattSparr(klassificeraResRobotFel(res.status, errorCode), res.status, errorCode)
+      return []
+    }
     const data = (await res.json()) as { Arrival?: ResRobotArrival[] }
     const hits = tolkaAnkomster(data.Arrival ?? [], stopId, date)
     cacheSet(cacheKey, hits)

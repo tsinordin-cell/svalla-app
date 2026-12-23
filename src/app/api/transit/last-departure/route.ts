@@ -22,7 +22,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { getIslandTransit } from '@/lib/transit-stops'
-import { fetchLastTripOfDay } from '@/lib/trafiklab'
+import { fetchLastTripOfDayMedFel } from '@/lib/trafiklab'
 import { parseTransitDate } from '@/lib/transitDate'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { klientIp } from '@/lib/klientIp'
@@ -58,11 +58,12 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'stangd', slug, stangd: cfg.stangd, outbound: null, return: null }, { status: 200 })
   }
 
-  // Parallella anrop — outbound och return är oberoende
-  const [outbound, returnTrip] = await Promise.all([
-    fetchLastTripOfDay(cfg.originStopId, cfg.destStopId, datum ?? undefined, 'slut'),
-    fetchLastTripOfDay(cfg.destStopId, cfg.originStopId, datum ?? undefined, 'start'),
+  // Parallella anrop: outbound och return är oberoende
+  const [ut, hem] = await Promise.all([
+    fetchLastTripOfDayMedFel(cfg.originStopId, cfg.destStopId, datum ?? undefined, 'slut'),
+    fetchLastTripOfDayMedFel(cfg.destStopId, cfg.originStopId, datum ?? undefined, 'start'),
   ])
+  const fel = ut.fel ?? hem.fel ?? null
 
   return NextResponse.json(
     {
@@ -72,8 +73,9 @@ export async function GET(req: NextRequest) {
       date: datum,
       bestallning: cfg.bestallning ?? null,
       tidsObs: cfg.tidsObs ?? null,
-      outbound,
-      return: returnTrip,
+      outbound: ut.trip,
+      return: hem.trip,
+      fel,
       checkedAt: new Date().toISOString(),
     },
     {
