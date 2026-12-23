@@ -1,6 +1,12 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ROST_TEXT, type Taligenkanning, type TaligenkanningKonstruktor } from './rost'
-import { skapaRostMotor, type RostSamtal, type RostSamtalOpts } from './rostMotor'
+import {
+  ROST_PRATAR_HALL_MS,
+  ROST_TANKER_HALL_MS,
+  skapaRostMotor,
+  type RostSamtal,
+  type RostSamtalOpts,
+} from './rostMotor'
 
 class FejkTal implements Taligenkanning {
   static instanser: FejkTal[] = []
@@ -127,5 +133,108 @@ describe('rostMotor uppkoppling', () => {
     await vi.waitFor(() => expect(endSession).toHaveBeenCalledTimes(1))
     expect(fel).toEqual([ROST_TEXT.rostFel])
     expect(motor.lage()).toEqual({ aktiv: false, fas: 'vila' })
+  })
+})
+
+describe('rostMotor stabilt samtalsläge', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  async function startaEleven(fragaThorkel: (text: string) => Promise<string | null> = async () => 'Svar från Thorkel') {
+    let opts: RostSamtalOpts | null = null
+    const { motor, lagen } = nyMotor({
+      elevenlabsPa: () => true,
+      hamtaToken: async () => ({ ok: true, conversationToken: 'tokentoken' }),
+      startaSamtal: async (o) => {
+        opts = o
+        return { endSession: async () => {} }
+      },
+      fragaThorkel,
+    })
+    await motor.vaxla()
+    expect(opts).not.toBeNull()
+    return { motor, lagen, opts: opts! }
+  }
+
+  it('stannar på Thorkel pratar vid korta listening-blippar', async () => {
+    vi.useFakeTimers()
+    const { motor, opts } = await startaEleven()
+    opts.onModeChange('speaking')
+    expect(motor.lage().fas).toBe('pratar')
+
+    opts.onModeChange('listening')
+    opts.onModeChange('speaking')
+    opts.onModeChange('listening')
+    opts.onModeChange('speaking')
+    expect(motor.lage().fas).toBe('pratar')
+
+    await vi.advanceTimersByTimeAsync(ROST_PRATAR_HALL_MS - 1)
+    expect(motor.lage().fas).toBe('pratar')
+  })
+
+  it('går till Lyssnar först när pausen efter talet har hållit i sig', async () => {
+    vi.useFakeTimers()
+    const { motor, opts } = await startaEleven()
+    opts.onModeChange('speaking')
+    opts.onModeChange('listening')
+    expect(motor.lage().fas).toBe('pratar')
+
+    await vi.advanceTimersByTimeAsync(ROST_PRATAR_HALL_MS)
+    expect(motor.lage().fas).toBe('lyssnar')
+  })
+
+  it('behåller Thorkel tänker medan verktyget fraga_thorkel körs', async () => {
+    vi.useFakeTimers()
+    let slapp: (svar: string) => void = () => {}
+    const { motor, opts } = await startaEleven(() => new Promise<string>(resolve => { slapp = resolve }))
+
+    const verktyg = opts.fragaThorkel('Vilka öar är bilfria?')
+    expect(motor.lage().fas).toBe('tanker')
+
+    opts.onModeChange('listening')
+    await vi.advanceTimersByTimeAsync(ROST_TANKER_HALL_MS + 50)
+    expect(motor.lage().fas).toBe('tanker')
+
+    slapp('Sandhamn och Möja saknar bilväg.')
+    await verktyg
+    expect(motor.lage().fas).toBe('tanker')
+  })
+
+  it('visar inte Thorkel pratar innan talet faktiskt har börjat', async () => {
+    vi.useFakeTimers()
+    const { motor, opts } = await startaEleven()
+    await opts.fragaThorkel('Var kan jag bada på Möja?')
+    expect(motor.lage().fas).toBe('tanker')
+
+    opts.onModeChange('listening')
+    expect(motor.lage().fas).toBe('tanker')
+
+    await vi.advanceTimersByTimeAsync(ROST_TANKER_HALL_MS - 1)
+    expect(motor.lage().fas).toBe('tanker')
+
+    opts.onModeChange('speaking')
+    expect(motor.lage().fas).toBe('pratar')
+  })
+
+  it('skriver inte över en påbörjad hälsning med Lyssnar när sessionen är klar', async () => {
+    let opts: RostSamtalOpts | null = null
+    let slapp: (samtal: RostSamtal) => void = () => {}
+    const { motor } = nyMotor({
+      elevenlabsPa: () => true,
+      hamtaToken: async () => ({ ok: true, conversationToken: 'tokentoken' }),
+      startaSamtal: (o) => {
+        opts = o
+        o.onModeChange('speaking')
+        return new Promise<RostSamtal>(resolve => { slapp = resolve })
+      },
+    })
+
+    const start = motor.vaxla()
+    await vi.waitFor(() => expect(opts).not.toBeNull())
+    expect(motor.lage().fas).toBe('pratar')
+    slapp({ endSession: async () => {} })
+    await start
+    expect(motor.lage()).toEqual({ aktiv: true, fas: 'pratar' })
   })
 })

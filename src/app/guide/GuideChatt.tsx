@@ -13,6 +13,7 @@ import { felText } from '@/lib/thorkel/felText'
 import { sparaAnsprak } from '@/lib/ruttAnsprakKlient'
 import { PIN_META } from '@/lib/kartnal'
 import ThorkelRostKnapp from './ThorkelRostKnapp'
+import ThorkelRostFalt from './ThorkelRostFalt'
 import { useThorkelRost } from './useThorkelRost'
 import { ROST_TEXT } from '@/lib/thorkel/rost'
 
@@ -283,6 +284,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
   const [rostFel, setRostFel] = useState<string | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
+  const rostAktivRef = useRef(false)
 
   useEffect(() => {
     if (forhandsvisning) return
@@ -453,7 +455,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
       return miss
     } finally {
       setLoading(false)
-      setTimeout(() => inputRef.current?.focus(), 100)
+      if (!rostAktivRef.current) setTimeout(() => inputRef.current?.focus(), 100)
     }
   }
 
@@ -476,6 +478,19 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
     fragaThorkel: send,
     onFel: setRostFel,
   })
+  rostAktivRef.current = rost.aktiv
+
+  useEffect(() => {
+    if (!rost.aktiv) return
+    inputRef.current?.blur()
+    const aktiv = document.activeElement
+    if (aktiv instanceof HTMLElement) aktiv.blur()
+  }, [rost.aktiv])
+
+  async function tillText() {
+    await rost.stoppa()
+    window.setTimeout(() => inputRef.current?.focus(), 80)
+  }
 
   return (
     <div className="thorkel-sida under-klockan under-klockan--mork" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', background: 'var(--ark)' }}>
@@ -700,6 +715,13 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
           </Link>
         ) : (
         <>
+        {rost.aktiv ? (
+          <ThorkelRostFalt
+            fas={rost.fas}
+            onSkriv={() => { setRostFel(null); void tillText() }}
+            onAvsluta={() => { setRostFel(null); void rost.stoppa() }}
+          />
+        ) : (
         <div className="thorkel-falt" style={{ display: 'flex', gap: 8, alignItems: 'flex-end', background: 'var(--falt)', borderRadius: 24, padding: 5 }}>
           <textarea
             ref={inputRef}
@@ -717,10 +739,16 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
             }}
           />
           <ThorkelRostKnapp
-            aktiv={rost.aktiv}
+            aktiv={false}
             fas={rost.fas}
-            disabled={(loading && !rost.aktiv) || rost.fas === 'kopplar'}
-            onClick={() => { setRostFel(null); void rost.vaxla() }}
+            disabled={loading}
+            onClick={() => {
+              setRostFel(null)
+              inputRef.current?.blur()
+              const aktiv = document.activeElement
+              if (aktiv instanceof HTMLElement) aktiv.blur()
+              void rost.vaxla()
+            }}
           />
           <button
             onClick={() => send()}
@@ -737,6 +765,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
             <Ikon d={IKON.upp} size={19} color="#fff" w={2.4} />
           </button>
         </div>
+        )}
         <span className="sr-only" role="status">{rost.aktiv ? rost.platshallare : ''}</span>
         {rostFel && (
           <p style={{ margin: '8px 6px 0', fontSize: 13, color: 'var(--txt2)', lineHeight: 1.4 }}>{rostFel}</p>

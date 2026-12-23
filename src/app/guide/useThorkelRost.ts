@@ -2,7 +2,7 @@
 
 import { Conversation } from '@elevenlabs/client'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ROST_TEXT, talbarText, THORKEL_ROST_FORSTA, THORKEL_ROST_PROMPT } from '@/lib/thorkel/rost'
+import { ROST_TEXT, rostLageText, talbarText, THORKEL_ROST_FORSTA, THORKEL_ROST_PROMPT } from '@/lib/thorkel/rost'
 import { skapaRostMotor, type RostFas, type RostSamtalOpts } from '@/lib/thorkel/rostMotor'
 
 type StatusSvar = { elevenlabs: boolean; lage: 'rost' | 'forhandsvisning' }
@@ -154,12 +154,7 @@ export function useThorkelRost({
     await motorRef.current?.stoppa()
   }, [stoppaLjud])
 
-  const platshallare = !aktiv
-    ? ROST_TEXT.fraga
-    : fas === 'kopplar' ? ROST_TEXT.kopplar
-    : fas === 'tanker' ? ROST_TEXT.tanker
-    : fas === 'pratar' ? ROST_TEXT.pratar
-    : ROST_TEXT.lyssnar
+  const platshallare = aktiv ? rostLageText(fas) : ROST_TEXT.fraga
 
   return {
     aktiv,

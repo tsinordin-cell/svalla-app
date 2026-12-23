@@ -7,6 +7,7 @@
 export const ROST_TEXT = {
   knapp: 'Prata med Thorkel',
   avsluta: 'Avsluta röstläget',
+  skriv: 'Skriv i stället',
   lyssnar: 'Lyssnar',
   tanker: 'Thorkel tänker',
   pratar: 'Thorkel pratar',
@@ -17,6 +18,14 @@ export const ROST_TEXT = {
   rostFel: 'Röstläget kunde inte startas. Du kan fortsätta med text.',
   forhandsvisning: 'Röstläget körs med webbläsarens tal tills ElevenLabs är inkopplat.',
 } as const
+
+export function rostLageText(fas: 'vila' | 'kopplar' | 'lyssnar' | 'tanker' | 'pratar'): string {
+  if (fas === 'kopplar') return ROST_TEXT.kopplar
+  if (fas === 'tanker') return ROST_TEXT.tanker
+  if (fas === 'pratar') return ROST_TEXT.pratar
+  if (fas === 'lyssnar') return ROST_TEXT.lyssnar
+  return ROST_TEXT.fraga
+}
 
 export const THORKEL_ROST_FORSTA = 'Hej. Thorkel här. Vad vill du göra i skärgården?'
 

@@ -15,6 +15,11 @@ import {
 
 export type RostFas = 'vila' | 'kopplar' | 'lyssnar' | 'tanker' | 'pratar'
 
+/** Hur länge "Thorkel pratar" hålls kvar efter att SDK:t kort sagt listening. */
+export const ROST_PRATAR_HALL_MS = 750
+/** Hur länge "Thorkel tänker" hålls kvar innan läget får gå tillbaka till lyssnar. */
+export const ROST_TANKER_HALL_MS = 1500
+
 export type RostMotorLage = {
   aktiv: boolean
   fas: RostFas
@@ -73,13 +78,37 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
   let samtal: RostSamtal | null = null
   let senaste: { fraga: string; svar: string | null } | null = null
   let pagaende: Promise<string | null> | null = null
+  let lyssnarTimer: ReturnType<typeof setTimeout> | null = null
+  let verktygPagar = false
 
   const hamtaTal = deps.hamtaTal ?? hamtaTaligenkanning
 
+  const rensaLyssnarTimer = () => {
+    if (lyssnarTimer === null) return
+    clearTimeout(lyssnarTimer)
+    lyssnarTimer = null
+  }
+
   const sattLage = (nastaAktiv: boolean, nastaFas: RostFas) => {
+    if (aktiv === nastaAktiv && fas === nastaFas) return
     aktiv = nastaAktiv
     fas = nastaFas
     if (!unmounted) deps.onLage({ aktiv, fas })
+  }
+
+  const visaNu = (nastaAktiv: boolean, nastaFas: RostFas) => {
+    rensaLyssnarTimer()
+    sattLage(nastaAktiv, nastaFas)
+  }
+
+  const planeraLyssnar = (ms: number, efter?: () => void) => {
+    rensaLyssnarTimer()
+    lyssnarTimer = setTimeout(() => {
+      lyssnarTimer = null
+      if (!aktiv || unmounted || verktygPagar) return
+      efter?.()
+      sattLage(true, 'lyssnar')
+    }, ms)
   }
 
   const korFraga = async (fraga: string) => {
@@ -109,10 +138,12 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
     generation += 1
     startar = false
     bearbetar = false
+    verktygPagar = false
+    rensaLyssnarTimer()
     stoppaRec()
     const oppet = samtal
     samtal = null
-    sattLage(false, 'vila')
+    visaNu(false, 'vila')
     if (oppet) {
       try { await oppet.endSession() } catch { /* redan stängd */ }
     }
@@ -179,38 +210,70 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
   }
 
   const startaElevenLabs = async (gen: number) => {
-    sattLage(true, 'kopplar')
+    visaNu(true, 'kopplar')
     const token = await deps.hamtaToken()
     if (gen !== generation || unmounted) return
     if (!token.ok) throw new Error(token.fel || ROST_TEXT.rostFel)
     if (!token.conversationToken && !token.signedUrl) throw new Error(ROST_TEXT.rostFel)
 
     let verktygAnropat = false
+    const borjaTanka = () => {
+      verktygAnropat = true
+      verktygPagar = true
+      visaNu(true, 'tanker')
+    }
+    const tankeKlar = () => {
+      verktygPagar = false
+      if (aktiv && gen === generation && fas === 'tanker') {
+        planeraLyssnar(ROST_TANKER_HALL_MS)
+      }
+    }
     const conversation = await deps.startaSamtal({
       conversationToken: token.conversationToken,
       signedUrl: token.signedUrl,
       voiceId: token.voiceId,
       fragaThorkel: async (fraga: string) => {
-        verktygAnropat = true
-        sattLage(true, 'tanker')
-        const svar = await korFraga(fraga)
-        sattLage(true, 'pratar')
-        return talbarText(svar ?? '')
+        borjaTanka()
+        try {
+          const svar = await korFraga(fraga)
+          return talbarText(svar ?? '')
+        } finally {
+          tankeKlar()
+        }
       },
       onModeChange: mode => {
         if (!aktiv || gen !== generation) return
-        if (mode === 'listening') {
-          verktygAnropat = false
-          senaste = null
+        if (mode === 'speaking') {
+          visaNu(true, 'pratar')
+          return
         }
-        sattLage(true, mode === 'speaking' ? 'pratar' : 'lyssnar')
+        // WebRTC bygger läget på LiveKit ActiveSpeakersChanged, som släpper
+        // "speaking" vid korta pauser mellan meningar och under verktygsanrop.
+        // UI:t ska inte hoppa till Lyssnar på de blipparna.
+        if (verktygPagar) return
+        if (fas === 'pratar') {
+          planeraLyssnar(ROST_PRATAR_HALL_MS, () => {
+            verktygAnropat = false
+            senaste = null
+          })
+          return
+        }
+        if (fas === 'tanker') {
+          planeraLyssnar(ROST_TANKER_HALL_MS, () => {
+            verktygAnropat = false
+            senaste = null
+          })
+          return
+        }
+        verktygAnropat = false
+        senaste = null
+        visaNu(true, 'lyssnar')
       },
       onMessage: msg => {
         if (msg.source === 'user' && msg.message && !verktygAnropat) {
-          verktygAnropat = true
-          sattLage(true, 'tanker')
-          void korFraga(msg.message).then(() => {
-            if (aktiv && gen === generation) sattLage(true, 'pratar')
+          borjaTanka()
+          void korFraga(msg.message).finally(() => {
+            if (gen === generation) tankeKlar()
           })
         }
       },
@@ -221,7 +284,8 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
       onDisconnect: () => {
         if (!aktiv || gen !== generation) return
         samtal = null
-        sattLage(false, 'vila')
+        verktygPagar = false
+        visaNu(false, 'vila')
       },
     })
 
@@ -232,7 +296,8 @@ export function skapaRostMotor(deps: RostMotorDeps): RostMotor {
 
     senaste = null
     samtal = conversation
-    sattLage(true, 'lyssnar')
+    // Hälsningen kan redan ha börjat medan sessionen kopplades upp.
+    if (fas === 'kopplar') visaNu(true, 'lyssnar')
   }
 
   const vaxla = async () => {
