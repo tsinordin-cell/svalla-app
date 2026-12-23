@@ -10,6 +10,7 @@ import { getIslandTransit, getIslandNoTransitReason, getReseplanerare } from '@/
 import { utanLangVantan } from '@/lib/langa-resor'
 import { dagEtikett } from '@/lib/transitDate'
 import { bryggnamn, delaText, minuterKvar } from '@/lib/osidaIdag'
+import { getLandvag } from '@/lib/landvag'
 import Icon from '@/components/Icon'
 
 type Ben = { fromName: string; fromTime: string; toName: string; toTime: string; isWalk: boolean; rtFromTime?: string }
@@ -26,7 +27,7 @@ async function hamta<T>(url: string): Promise<T | null> {
   }
 }
 
-function Rad({ ikon, rubrik, varde, under, lugn }: { ikon: 'ship' | 'home' | 'sun'; rubrik: string; varde: ReactNode; under?: ReactNode; lugn?: boolean }) {
+function Rad({ ikon, rubrik, varde, under, lugn }: { ikon: 'ship' | 'home' | 'sun' | 'car' | 'compass'; rubrik: string; varde: ReactNode; under?: ReactNode; lugn?: boolean }) {
   return (
     <div className="oi-rad">
       <span className="oi-ikon"><Icon name={ikon} size={20} aria-hidden /></span>
@@ -42,6 +43,7 @@ function Rad({ ikon, rubrik, varde, under, lugn }: { ikon: 'ship' | 'home' | 'su
 export default function OsidaIdag({ slug, namn, restid, sasong }: { slug: string; namn: string; restid: string; sasong: string }) {
   const cfg = getIslandTransit(slug)
   const harTider = !!cfg && !cfg.stangd && !getIslandNoTransitReason(slug)
+  const land = harTider ? null : getLandvag(slug)
   const [dit, setDit] = useState<Dit | null>(null)
   const [hem, setHem] = useState<Hem | null>(null)
   const [klar, setKlar] = useState(!harTider)
@@ -91,8 +93,20 @@ export default function OsidaIdag({ slug, namn, restid, sasong }: { slug: string
         <div key={i} className="oi-rad" aria-hidden="true"><span className="oi-ikon" /><div className="oi-text"><span className="oi-sk oi-sk-kort" /><span className="oi-sk" /></div></div>
       ))}
 
-      {klar && (!harTider || (!ditOk && !hemOk)) && (
-        <Rad ikon="ship" rubrik="Ta dig hit" lugn
+      {land && (
+        <>
+          <Rad ikon="car" rubrik="Ta dig hit" lugn varde={land.kort} under={vagen} />
+          {land.satt === 'vag' ? (
+            <Rad ikon="home" rubrik="Hem igen" lugn varde="Ingen sista båt att passa" under="Med bil åker du när du vill. Åker du buss, kolla sista turen." />
+          ) : (
+            <Rad ikon="home" rubrik="Hem igen" lugn varde={land.hem?.kort ?? 'Kolla när sista färjan går'}
+              under={<>{land.hem && <>{land.hem.mer} </>}{land.led ? <a href={land.led} target="_blank" rel="noopener noreferrer">Färjan hos Trafikverket</a> : !land.hem && 'Vi har inga tider för den här färjan.'}</>} />
+          )}
+        </>
+      )}
+
+      {klar && !land && (!harTider || (!ditOk && !hemOk)) && (
+        <Rad ikon={harTider || res.kort ? 'ship' : 'compass'} rubrik="Ta dig hit" lugn
           varde={harTider ? 'Tiderna saknas just nu' : res.kort || `Vägen till ${namn}`}
           under={harTider ? <>{restid && <span className="oi-kap">{restid}</span>}Se tiderna i {planerarLank}.</> : <>{res.mer && <span className="oi-kap">{res.mer}</span>}{vagen}</>} />
       )}

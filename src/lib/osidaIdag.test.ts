@@ -19,6 +19,7 @@ describe('ösidans svarsruta', () => {
   it('delar säsong och restid i kort svar och tillägg', () => {
     expect(delaText('Maj till September (Seglarhotellet: helår)')).toEqual({ kort: 'Maj till september', mer: 'Seglarhotellet: helår' })
     expect(delaText('Året runt. Naturum är stängt.')).toEqual({ kort: 'Året runt', mer: 'Naturum är stängt.' })
+    expect(delaText('Året runt (färjan går året om); buss på ön sommartid').mer).toBe('Färjan går året om. Buss på ön sommartid')
     expect(delaText('Båt till Stavsnäs')).toEqual({ kort: 'Båt till Stavsnäs', mer: '' })
     expect(delaText('Båt (sommar) från Furusund')).toEqual({ kort: 'Båt (sommar) från Furusund', mer: '' })
     expect(delaText('')).toEqual({ kort: '', mer: '' })

@@ -27,6 +27,7 @@ export function delaText(text: string): { kort: string; mer: string } {
   // En parentes mitt i en mening går inte att lyfta ut utan att meningen går sönder.
   const mittIMening = !!snitt?.[3]?.replace(/^[.;,\s]+/, '') && !/^[.;]/.test(snitt[3]!)
   if (!snitt || mittIMening) return { kort: t.replace(/\.$/, ''), mer: '' }
-  const mer = [snitt[2], snitt[3]?.replace(/^[.;\s]+/, ''), snitt[4], snitt[5]].filter(Boolean).join('. ')
-  return { kort: snitt[1]!, mer: mer.charAt(0).toUpperCase() + mer.slice(1) }
+  const stor = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+  const mer = [snitt[2], snitt[3]?.replace(/^[.;\s]+/, ''), snitt[4], snitt[5]].filter(Boolean).map(s => stor(s!)).join('. ')
+  return { kort: snitt[1]!, mer }
 }
