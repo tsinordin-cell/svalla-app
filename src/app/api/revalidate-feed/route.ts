@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { tripCacheTag } from '@/lib/trip-cache'
 import { checkRateLimit } from '@/lib/rateLimit'
+import { PLATS_TURER_TAG, platsIdTag, platsSlugTag } from '@/lib/platsSidaData'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -48,10 +49,31 @@ export async function POST(req: Request) {
   if (tripId) {
     // RLS: ägaren ser sin egen tur även om den är privat eller nyss raderad
     // (deleted_at filtreras inte här — annars kan raderingen inte tömmas).
-    const { data } = await supabase.from('trips').select('user_id').eq('id', tripId).maybeSingle()
+    const { data } = await supabase.from('trips').select('user_id, location_name').eq('id', tripId).maybeSingle()
     if (data?.user_id === userId) {
       revalidateTag(tripCacheTag(tripId))
+      revalidateTag(PLATS_TURER_TAG)
       tripRevalidated = true
+      // Platssidans HTML är ISR-cachad. Töm de sidor vars ö eller namn matchar
+      // turens plats, samma regel som turerTillPlatsen.
+      const ort = ((data.location_name ?? '').split(',')[0] ?? '').trim()
+      if (ort) {
+        const [{ data: viaOn }, { data: viaNamn }] = await Promise.all([
+          supabase.from('restaurants').select('id, slug').ilike('island', ort).limit(20),
+          supabase.from('restaurants').select('id, slug').ilike('name', ort).limit(20),
+        ])
+        const sedda = new Set<string>()
+        for (const p of [...(viaOn ?? []), ...(viaNamn ?? [])]) {
+          if (!p?.id || sedda.has(p.id)) continue
+          sedda.add(p.id)
+          revalidateTag(platsIdTag(p.id))
+          revalidatePath(`/upptack/${p.id}`)
+          if (p.slug) {
+            revalidateTag(platsSlugTag(p.slug))
+            revalidatePath(`/upptack/${p.slug}`)
+          }
+        }
+      }
     }
   }
 
