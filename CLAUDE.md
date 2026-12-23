@@ -3,7 +3,8 @@
 Läses automatiskt av varje Claude Code-session i repot. Repot är PUBLIKT:
 skriv aldrig in personuppgifter, nycklar, interna rapporter eller öppna
 säkerhetsbrister här. Den fullständiga historiken bakom reglerna finns i
-"CLAUDE-arbetsinstruktioner.md" på Svallas delade Drive.
+"CLAUDE-arbetsinstruktioner.md" på Svallas delade Drive (p47 saknas där och
+finns bara i Toms original).
 
 ## Grundregler
 
@@ -16,6 +17,11 @@ säkerhetsbrister här. Den fullständiga historiken bakom reglerna finns i
 - Rör inte andras grenar, PR:er eller kort. Flera personer och verktyg arbetar
   i repot: hämta senaste `main` och läs öppna PR:er innan du börjar.
 - `npm test` och spärrarna i `prebuild` ska vara gröna innan en PR öppnas.
+- **Claude mergar sina egna PR:er åt Tom** (Toms beslut 2026-12-23), efter två
+  granskningar. Först: är ändringen rätt, och är alla kontroller gröna? Sedan:
+  behövs den, och blir Svalla bättre av den? Är svaret nej eller osäkert på
+  någon punkt mergas den inte, utan Tom får veta varför. Gäller inte andras
+  PR:er, och ersätter inte Toms ja där ett sådant krävs i reglerna.
 - En fix är klar först när den finns på `origin/main` OCH beteendet är
   kontrollerat på svalla.se. En pushad gren är inte klar.
 - Vercel deployar `main` själv. Supabase-ref och Vercel-id slås upp via

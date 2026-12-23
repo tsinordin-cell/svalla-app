@@ -66,7 +66,7 @@ Originalet låg i arbetskopian på Toms Mac, utanför git.
 
 Originalet läggs inte upp: repot är publikt och filen innehåller interna
 uppgifter. `CLAUDE.md` här är en rensad version med samma numrering. Den
-fullständiga filen ligger kvar på Svallas delade Drive.
+fullständiga filen ligger kvar hos Tom, och utan p47 på Svallas delade Drive.
 
 Bevis: alla punkter som koden hänvisar till finns i filen (p1, p6, p7, p10,
 p11, p13, p18, p19, p21, p26, p27, p28, p33, p35).
@@ -75,10 +75,10 @@ Kvar: Cowork-besluten från 2026-11-20 och regeln om databasändringar. Tills de
 är inlagda gäller den strängare regeln: allt i produktionsdatabasen kräver
 Toms ja.
 
-### Steg 3: In på main via PR (Claude Code, Tom godkänner)
+### Steg 3: In på main via PR #1040 (Claude Code)
 
-Gren `claude/flytt-till-claude-code` med `CLAUDE.md` och den här filen. Tom
-läser och mergar.
+Gren `claude/flytt-till-claude-code` med `CLAUDE.md`, `AGENTS.md` och den här
+filen. Claude granskar två gånger och mergar, enligt Toms beslut 2026-12-23.
 
 Obs: PR:en innehåller bara .md-filer, så Vercel hoppar över bygget
 (`ignoreCommand` i vercel.json). Kontrollera att Vercel-kontrollen ändå blir
