@@ -1,6 +1,6 @@
 # Flytt av Svallas kodarbete från Cowork till Claude Code
 
-Upprättad 2026-12-21. Status: plan, inte genomförd.
+Upprättad 2026-12-21. Status 2026-12-23: steg 1–4 klara när PR #1040 är mergad, steg 0, 5 och 6 återstår.
 
 ## Beslutet
 
