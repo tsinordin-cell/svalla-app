@@ -1,6 +1,7 @@
 'use client'
 import TillbakaTillRutt from '@/components/TillbakaTillRutt'
 import SaveIslandButton from '@/components/SaveIslandButton'
+import { getLandvag } from '@/lib/landvag'
 import OsidaIdag from '@/components/OsidaIdag'
 import BilderOchFotografer, { type NamngivenBild } from '@/components/BilderOchFotografer'
 /**
@@ -365,6 +366,7 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
     ...kort.__gora.filter(g => g.foto && g.foto.url !== ata?.foto?.url && g.foto.url !== bo?.foto?.url).slice(0, 2),
   ]
 
+  const land = getLandvag(slug)
   const restidKort = (data.restid.split(' · ')[0] ?? data.restid).trim()
   const hubfoto = toppbild(slug) ?? data.foto
   const bilder: NamngivenBild[] = [
@@ -441,7 +443,7 @@ export default function OsidaE({ data, nyckel }: { data: OsidaData; nyckel: (el:
             <div className="e-inre">
               <div className="e-liten">Bra att veta</div>
               <div className="e-bra">
-                <a href={'/o/' + slug + '/komma-dit'} className="e-bra-rad"><Ikon namn="ship" klass="e-bra-ikon" /><span><b>Ta dig hit och hem</b><span>{data.restid || 'Båtar, tider och bryggor'}</span></span><i>→</i></a>
+                <a href={'/o/' + slug + '/komma-dit'} className="e-bra-rad"><Ikon namn={land ? 'pin' : 'ship'} klass="e-bra-ikon" /><span><b>Ta dig hit och hem</b><span>{data.restid || land?.kort || 'Båtar, tider och bryggor'}</span></span><i>→</i></a>
                 <a href={'/o/' + slug + '/hamnar'} className="e-bra-rad"><Ikon namn="anchor" klass="e-bra-ikon" /><span><b>Hamnar och bryggor</b><span>För dig som kommer med egen båt</span></span><i>→</i></a>
                 {data.planeraTill && <a href={'/planera/ny?till=' + encodeURIComponent(data.planeraTill)} className="e-bra-rad"><Ikon namn="navigation" klass="e-bra-ikon" /><span><b>Planera en rutt hit</b><span>Med egen båt, från din hamn och med stopp på vägen</span></span><i>→</i></a>}
                 <a href={'/o/' + slug + '/hantverkare'} className="e-bra-rad"><Ikon namn="map" klass="e-bra-ikon" /><span><b>Hantverkare och service</b><span>För dig som bor eller har stuga här</span></span><i>→</i></a>
