@@ -115,15 +115,22 @@ export async function lasGuideStrom(res: Response): Promise<GuideStromSvar> {
   return { content: accText, followUps, planData, transitData, platskort, fel }
 }
 
+export type TaligenkanningFel = { error?: string }
+
 export type Taligenkanning = {
   lang: string
   interimResults: boolean
   continuous: boolean
   onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
   onend: (() => void) | null
-  onerror: (() => void) | null
+  onerror: ((ev: TaligenkanningFel) => void) | null
   start: () => void
   stop: () => void
+}
+
+/** Mikrofonen är nekad eller blockerad. Då ska lyssningen inte startas om. */
+export function arMikrofonNekad(fel: string | undefined): boolean {
+  return fel === 'not-allowed' || fel === 'service-not-allowed'
 }
 
 export type TaligenkanningKonstruktor = new () => Taligenkanning

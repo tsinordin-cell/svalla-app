@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lasGuideStrom, rostTexterUtanStreck, talbarText, THORKEL_ROST_PROMPT, ROST_TEXT } from './rost'
+import { arMikrofonNekad, lasGuideStrom, rostTexterUtanStreck, talbarText, THORKEL_ROST_PROMPT, ROST_TEXT } from './rost'
 
 describe('talbarText', () => {
   it('tar bort länkar, fetstil och adresser', () => {
@@ -9,6 +9,15 @@ describe('talbarText', () => {
 
   it('lämnar vanlig text orörd', () => {
     expect(talbarText('Möja ligger still i kväll.')).toBe('Möja ligger still i kväll.')
+  })
+})
+
+describe('arMikrofonNekad', () => {
+  it('känner igen nekad och blockerad mikrofon', () => {
+    expect(arMikrofonNekad('not-allowed')).toBe(true)
+    expect(arMikrofonNekad('service-not-allowed')).toBe(true)
+    expect(arMikrofonNekad('no-speech')).toBe(false)
+    expect(arMikrofonNekad(undefined)).toBe(false)
   })
 })
 

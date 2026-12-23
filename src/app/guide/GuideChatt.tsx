@@ -719,7 +719,7 @@ export default function GuideChatt({ startMeddelanden, tvingaSmal, forhandsvisni
           <ThorkelRostKnapp
             aktiv={rost.aktiv}
             fas={rost.fas}
-            disabled={loading && !rost.aktiv}
+            disabled={(loading && !rost.aktiv) || rost.fas === 'kopplar'}
             onClick={() => { setRostFel(null); void rost.vaxla() }}
           />
           <button

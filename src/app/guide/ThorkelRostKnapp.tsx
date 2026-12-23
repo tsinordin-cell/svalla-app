@@ -1,10 +1,11 @@
 'use client'
 
 import { ROST_TEXT } from '@/lib/thorkel/rost'
+import type { RostFas } from '@/lib/thorkel/rostMotor'
+
+export type { RostFas }
 
 const HAV = 'linear-gradient(165deg, #13202f 0%, #22384f 45%, #1e5c82 100%)'
-
-export type RostFas = 'vila' | 'kopplar' | 'lyssnar' | 'tanker' | 'pratar'
 
 function VagIkon({ aktiv, fas }: { aktiv: boolean; fas: RostFas }) {
   const fart = fas === 'pratar' ? '0.55s' : fas === 'lyssnar' ? '0.9s' : '1.3s'
