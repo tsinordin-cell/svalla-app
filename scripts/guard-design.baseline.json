@@ -1,0 +1,2027 @@
+{
+ "src/app/LandingPageClient.tsx": {
+  "text": 88,
+  "horn": 22,
+  "farg": 47
+ },
+ "src/app/ai-guide/page.tsx": {
+  "text": 4,
+  "horn": 5,
+  "farg": 38
+ },
+ "src/app/aktivitet/[type]/[island]/page.tsx": {
+  "text": 10,
+  "horn": 4,
+  "farg": 3
+ },
+ "src/app/aktivitet/[type]/page.tsx": {
+  "text": 15,
+  "horn": 4,
+  "farg": 3
+ },
+ "src/app/aktivitet/kajak/page.tsx": {
+  "text": 10,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/aktivitet/page.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/app/aktivitet/vandring/[slug]/page.tsx": {
+  "text": 16,
+  "horn": 6,
+  "farg": 14
+ },
+ "src/app/aktivitet/vandring/page.tsx": {
+  "text": 19,
+  "horn": 7,
+  "farg": 17
+ },
+ "src/app/aktiviteter/page.tsx": {
+  "text": 8,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/aland/aventyr/AlandAventyrClient.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 36
+ },
+ "src/app/aland/page.tsx": {
+  "text": 7,
+  "horn": 1,
+  "farg": 9
+ },
+ "src/app/anvandarvillkor/page.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/app/barnvanliga-oar/page.tsx": {
+  "text": 7,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/bastu-och-bad/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/bekrafta-epost/page.tsx": {
+  "text": 4,
+  "horn": 1,
+  "farg": 5
+ },
+ "src/app/bingo/BingoClient.tsx": {
+  "text": 6,
+  "horn": 5,
+  "farg": 12
+ },
+ "src/app/bingo/page.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/app/bjud-in/page.tsx": {
+  "text": 9,
+  "horn": 12,
+  "farg": 6
+ },
+ "src/app/blekinge-skargard/page.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/blogg/[slug]/page.tsx": {
+  "text": 11,
+  "horn": 3,
+  "farg": 7
+ },
+ "src/app/blogg/page.tsx": {
+  "text": 10,
+  "horn": 2,
+  "farg": 5
+ },
+ "src/app/boende/bb/page.tsx": {
+  "text": 1,
+  "horn": 2,
+  "farg": 5
+ },
+ "src/app/boende/camping-talt/page.tsx": {
+  "text": 2,
+  "horn": 3,
+  "farg": 8
+ },
+ "src/app/boende/hotell-vandrarhem/page.tsx": {
+  "text": 1,
+  "horn": 5,
+  "farg": 8
+ },
+ "src/app/boende/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/boende/stugor-stugbyar/page.tsx": {
+  "text": 1,
+  "horn": 3,
+  "farg": 6
+ },
+ "src/app/bohuslan/page.tsx": {
+  "text": 9,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/app/check-in/page.tsx": {
+  "text": 10,
+  "horn": 4,
+  "farg": 2
+ },
+ "src/app/cinderella-baaten/page.tsx": {
+  "text": 7,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/dag/[slug]/page.tsx": {
+  "text": 22,
+  "horn": 11,
+  "farg": 14
+ },
+ "src/app/dag/page.tsx": {
+  "text": 7,
+  "horn": 5,
+  "farg": 5
+ },
+ "src/app/dagsturer/page.tsx": {
+  "text": 4,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/erbjudanden/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/error.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/app/event/[slug]/page.tsx": {
+  "text": 5,
+  "horn": 3,
+  "farg": 5
+ },
+ "src/app/event/page.tsx": {
+  "text": 11,
+  "horn": 10,
+  "farg": 7
+ },
+ "src/app/faq/page.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/app/farjor/page.tsx": {
+  "text": 22,
+  "horn": 8,
+  "farg": 6
+ },
+ "src/app/feed/error.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/app/feed/loading.tsx": {
+  "text": 0,
+  "horn": 5,
+  "farg": 0
+ },
+ "src/app/feed/page.tsx": {
+  "text": 3,
+  "horn": 2,
+  "farg": 7
+ },
+ "src/app/forum/[kategori]/LoppisGrid.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 10
+ },
+ "src/app/forum/[kategori]/[trad]/BestAnswerButton.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/forum/[kategori]/[trad]/ForumLikeButton.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/forum/[kategori]/[trad]/ForumPostActions.tsx": {
+  "text": 1,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/app/forum/[kategori]/[trad]/ForumPostList.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 5
+ },
+ "src/app/forum/[kategori]/[trad]/ForumRealtimeListener.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/app/forum/[kategori]/[trad]/ForumReplyForm.tsx": {
+  "text": 3,
+  "horn": 4,
+  "farg": 3
+ },
+ "src/app/forum/[kategori]/[trad]/ForumShareButton.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/forum/[kategori]/[trad]/ForumSortTabs.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/app/forum/[kategori]/[trad]/ForumSubscribeButton.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/app/forum/[kategori]/[trad]/MentionAutocomplete.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/app/forum/[kategori]/[trad]/TripPickerModal.tsx": {
+  "text": 4,
+  "horn": 5,
+  "farg": 5
+ },
+ "src/app/forum/[kategori]/[trad]/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/forum/[kategori]/[trad]/page.tsx": {
+  "text": 10,
+  "horn": 4,
+  "farg": 9
+ },
+ "src/app/forum/[kategori]/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/forum/[kategori]/page.tsx": {
+  "text": 6,
+  "horn": 6,
+  "farg": 9
+ },
+ "src/app/forum/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/forum/loppis/[id]/redigera/LoppisEditForm.tsx": {
+  "text": 9,
+  "horn": 6,
+  "farg": 11
+ },
+ "src/app/forum/loppis/ny-annons/page.tsx": {
+  "text": 10,
+  "horn": 8,
+  "farg": 18
+ },
+ "src/app/forum/ny-trad/page.tsx": {
+  "text": 10,
+  "horn": 6,
+  "farg": 11
+ },
+ "src/app/forum/o/[slug]/page.tsx": {
+  "text": 5,
+  "horn": 4,
+  "farg": 7
+ },
+ "src/app/forum/page.tsx": {
+  "text": 8,
+  "horn": 2,
+  "farg": 4
+ },
+ "src/app/forum/sok/page.tsx": {
+  "text": 7,
+  "horn": 3,
+  "farg": 4
+ },
+ "src/app/gast/GastKlient.tsx": {
+  "text": 2,
+  "horn": 5,
+  "farg": 5
+ },
+ "src/app/global-error.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/app/glomt-losenord/page.tsx": {
+  "text": 6,
+  "horn": 4,
+  "farg": 7
+ },
+ "src/app/goodbye/page.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 4
+ },
+ "src/app/goteborg-skargard/page.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/goteborg/page.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/app/gotland/aventyr/GotlandAventyrClient.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 36
+ },
+ "src/app/gotland/page.tsx": {
+  "text": 7,
+  "horn": 1,
+  "farg": 9
+ },
+ "src/app/guide/GuideChatt.tsx": {
+  "text": 9,
+  "horn": 4,
+  "farg": 56
+ },
+ "src/app/guide/ThorkelRostFalt.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 5
+ },
+ "src/app/guide/ThorkelRostKnapp.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/app/guide/stockholm/[manad]/page.tsx": {
+  "text": 9,
+  "horn": 7,
+  "farg": 10
+ },
+ "src/app/guide/stockholm/page.tsx": {
+  "text": 3,
+  "horn": 1,
+  "farg": 6
+ },
+ "src/app/guider/[slug]/RegionGuides.tsx": {
+  "text": 6,
+  "horn": 3,
+  "farg": 0
+ },
+ "src/app/guider/[slug]/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/guider/[slug]/page.tsx": {
+  "text": 9,
+  "horn": 1,
+  "farg": 6
+ },
+ "src/app/guider/page.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/app/halland/page.tsx": {
+  "text": 6,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/hamnar-och-bryggor/page.tsx": {
+  "text": 9,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/helgturer/page.tsx": {
+  "text": 2,
+  "horn": 2,
+  "farg": 3
+ },
+ "src/app/hero-preview/page.tsx": {
+  "text": 7,
+  "horn": 3,
+  "farg": 13
+ },
+ "src/app/hoga-kusten/page.tsx": {
+  "text": 7,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/host/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/hyra-bat/[slug]/page.tsx": {
+  "text": 9,
+  "horn": 3,
+  "farg": 0
+ },
+ "src/app/hyra-bat/page.tsx": {
+  "text": 16,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/i/[code]/InviteRedeemClient.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 2
+ },
+ "src/app/i/[code]/page.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 2
+ },
+ "src/app/importera/page.tsx": {
+  "text": 13,
+  "horn": 7,
+  "farg": 5
+ },
+ "src/app/insikter/page.tsx": {
+  "text": 14,
+  "horn": 6,
+  "farg": 17
+ },
+ "src/app/integritetspolicy/page.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/app/jamfor/[pair]/page.tsx": {
+  "text": 9,
+  "horn": 2,
+  "farg": 8
+ },
+ "src/app/jamfor/page.tsx": {
+  "text": 4,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/app/julkalender/JulkalenderFramsteg.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/julkalender/JulkalenderPaminnelse.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/julkalender/[dag]/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/julkalender/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/karta/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/klubb/[slug]/page.tsx": {
+  "text": 11,
+  "horn": 4,
+  "farg": 7
+ },
+ "src/app/klubbar/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/klubbar/page.tsx": {
+  "text": 11,
+  "horn": 11,
+  "farg": 10
+ },
+ "src/app/kom-igang/page.tsx": {
+  "text": 20,
+  "horn": 7,
+  "farg": 43
+ },
+ "src/app/krogar-och-mat/fika-cafe/page.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 6
+ },
+ "src/app/krogar-och-mat/fisk-skaldjur/page.tsx": {
+  "text": 2,
+  "horn": 3,
+  "farg": 8
+ },
+ "src/app/krogar-och-mat/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/krogar-och-mat/take-away-kiosker/page.tsx": {
+  "text": 2,
+  "horn": 3,
+  "farg": 8
+ },
+ "src/app/krogar-och-mat/vardshus-restauranger/page.tsx": {
+  "text": 1,
+  "horn": 4,
+  "farg": 7
+ },
+ "src/app/layout.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/logga-in/page.tsx": {
+  "text": 12,
+  "horn": 5,
+  "farg": 15
+ },
+ "src/app/logga/manuell/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/logga/manuell/loading.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/app/logga/manuell/page.tsx": {
+  "text": 26,
+  "horn": 10,
+  "farg": 16
+ },
+ "src/app/logga/page.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/app/loppis/mina-annonser/page.tsx": {
+  "text": 9,
+  "horn": 4,
+  "farg": 14
+ },
+ "src/app/loppis/sparat/page.tsx": {
+  "text": 7,
+  "horn": 3,
+  "farg": 9
+ },
+ "src/app/malaren/page.tsx": {
+  "text": 4,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/meddelanden/[id]/error.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/meddelanden/[id]/loading.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/app/meddelanden/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/meddelanden/ny/page.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 4
+ },
+ "src/app/min-skargard/page.tsx": {
+  "text": 21,
+  "horn": 14,
+  "farg": 25
+ },
+ "src/app/naturhamnar/page.tsx": {
+  "text": 6,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/not-found.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/notiser/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/notiser/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/notiser/page.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 8
+ },
+ "src/app/nyborjare-segling/page.tsx": {
+  "text": 10,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/nyhetsbrev/bekrafta/page.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/app/nyhetsbrev/page.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/nytt-losenord/page.tsx": {
+  "text": 6,
+  "horn": 3,
+  "farg": 6
+ },
+ "src/app/o/[slug]/aktiviteter/page.tsx": {
+  "text": 9,
+  "horn": 3,
+  "farg": 3
+ },
+ "src/app/o/[slug]/bad/page.tsx": {
+  "text": 10,
+  "horn": 4,
+  "farg": 8
+ },
+ "src/app/o/[slug]/boende/page.tsx": {
+  "text": 14,
+  "horn": 3,
+  "farg": 8
+ },
+ "src/app/o/[slug]/hamnar/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/o/[slug]/hantverkare/page.tsx": {
+  "text": 9,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/app/o/[slug]/komma-dit/page.tsx": {
+  "text": 13,
+  "horn": 5,
+  "farg": 5
+ },
+ "src/app/o/[slug]/loading.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/app/o/[slug]/med-barn/page.tsx": {
+  "text": 7,
+  "horn": 5,
+  "farg": 6
+ },
+ "src/app/o/[slug]/page.tsx": {
+  "text": 46,
+  "horn": 27,
+  "farg": 31
+ },
+ "src/app/o/[slug]/restauranger/page.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/o/page.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 10
+ },
+ "src/app/oar/OarSnabbfilter.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/app/oar/[kategori]/page.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 5
+ },
+ "src/app/oar/page.tsx": {
+  "text": 16,
+  "horn": 4,
+  "farg": 20
+ },
+ "src/app/oland/aventyr/OlandAventyrClient.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 36
+ },
+ "src/app/oland/page.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 7
+ },
+ "src/app/om/page.tsx": {
+  "text": 8,
+  "horn": 5,
+  "farg": 6
+ },
+ "src/app/onboarding/OnboardingFlow.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 15
+ },
+ "src/app/onboarding/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/oppet-nu/page.tsx": {
+  "text": 9,
+  "horn": 2,
+  "farg": 8
+ },
+ "src/app/ostlistan/page.tsx": {
+  "text": 7,
+  "horn": 3,
+  "farg": 27
+ },
+ "src/app/partner/PartnerForm.tsx": {
+  "text": 1,
+  "horn": 2,
+  "farg": 5
+ },
+ "src/app/partner/page.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 7
+ },
+ "src/app/partner/tack/page.tsx": {
+  "text": 1,
+  "horn": 3,
+  "farg": 4
+ },
+ "src/app/planera-tur/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/planera/FardigaTurer.tsx": {
+  "text": 5,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/app/planera/Fardsatt.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/app/planera/FranTill.tsx": {
+  "text": 4,
+  "horn": 2,
+  "farg": 2
+ },
+ "src/app/planera/KollektivFranTill.tsx": {
+  "text": 4,
+  "horn": 2,
+  "farg": 2
+ },
+ "src/app/planera/MyRoutesList.tsx": {
+  "text": 6,
+  "horn": 4,
+  "farg": 3
+ },
+ "src/app/planera/PlaneraVy.tsx": {
+  "text": 5,
+  "horn": 5,
+  "farg": 9
+ },
+ "src/app/planera/RuttMiniatyr.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 5
+ },
+ "src/app/planera/[id]/LangsVagen.tsx": {
+  "text": 7,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/app/planera/[id]/PlaneraMap.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 23
+ },
+ "src/app/planera/[id]/PlaneraMapDynamic.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/planera/[id]/PlaneraRouteSection.tsx": {
+  "text": 12,
+  "horn": 4,
+  "farg": 7
+ },
+ "src/app/planera/[id]/RuttHandlingar.tsx": {
+  "text": 3,
+  "horn": 7,
+  "farg": 5
+ },
+ "src/app/planera/[id]/VindRad.tsx": {
+  "text": 7,
+  "horn": 0,
+  "farg": 5
+ },
+ "src/app/planera/[id]/page.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 9
+ },
+ "src/app/planera/kollektivt/KollektivResa.tsx": {
+  "text": 23,
+  "horn": 10,
+  "farg": 26
+ },
+ "src/app/planera/kollektivt/page.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 5
+ },
+ "src/app/planera/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/planera/ny/GuideBand.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/app/planera/ny/PlaneraNyClient.tsx": {
+  "text": 4,
+  "horn": 0,
+  "farg": 7
+ },
+ "src/app/planera/ny/Steg3Intressen.tsx": {
+  "text": 7,
+  "horn": 6,
+  "farg": 11
+ },
+ "src/app/plats/[slug]/PlatsHeroBild.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/plats/[slug]/SaveButton.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/app/plats/[slug]/page.tsx": {
+  "text": 11,
+  "horn": 2,
+  "farg": 30
+ },
+ "src/app/platser/[id]/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/populara-turer/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/pro/page.tsx": {
+  "text": 12,
+  "horn": 4,
+  "farg": 3
+ },
+ "src/app/profil/RedigeraProfilArk.tsx": {
+  "text": 11,
+  "horn": 8,
+  "farg": 3
+ },
+ "src/app/profil/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/profil/installningar/Flaggor.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 8
+ },
+ "src/app/profil/installningar/InstallningarDelar.tsx": {
+  "text": 8,
+  "horn": 5,
+  "farg": 16
+ },
+ "src/app/profil/installningar/radera/DeleteAccountForm.tsx": {
+  "text": 7,
+  "horn": 6,
+  "farg": 6
+ },
+ "src/app/profil/installningar/radera/page.tsx": {
+  "text": 3,
+  "horn": 1,
+  "farg": 8
+ },
+ "src/app/profil/loading.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/app/profil/page.tsx": {
+  "text": 27,
+  "horn": 27,
+  "farg": 25
+ },
+ "src/app/regioner/page.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/app/registrera-krog/page.tsx": {
+  "text": 11,
+  "horn": 3,
+  "farg": 18
+ },
+ "src/app/resetips/[slug]/page.tsx": {
+  "text": 12,
+  "horn": 3,
+  "farg": 31
+ },
+ "src/app/resmal/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/rutter/RutterVyer.tsx": {
+  "text": 9,
+  "horn": 4,
+  "farg": 5
+ },
+ "src/app/rutter/[id]/page.tsx": {
+  "text": 14,
+  "horn": 6,
+  "farg": 4
+ },
+ "src/app/rutter/page.tsx": {
+  "text": 12,
+  "horn": 4,
+  "farg": 6
+ },
+ "src/app/samarbete/hotell/page.tsx": {
+  "text": 34,
+  "horn": 17,
+  "farg": 8
+ },
+ "src/app/sasong/[slug]/page.tsx": {
+  "text": 8,
+  "horn": 4,
+  "farg": 6
+ },
+ "src/app/sasong/page.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 8
+ },
+ "src/app/segelkurs/[slug]/page.tsx": {
+  "text": 12,
+  "horn": 4,
+  "farg": 0
+ },
+ "src/app/segelkurs/page.tsx": {
+  "text": 12,
+  "horn": 3,
+  "farg": 6
+ },
+ "src/app/segelrutter/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/skargardsdatum/page.tsx": {
+  "text": 6,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/snabbaste-vagen/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/sok/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/sok/page.tsx": {
+  "text": 14,
+  "horn": 3,
+  "farg": 15
+ },
+ "src/app/sommar/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/spara/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/spara/loading.tsx": {
+  "text": 0,
+  "horn": 4,
+  "farg": 4
+ },
+ "src/app/spara/page.tsx": {
+  "text": 34,
+  "horn": 23,
+  "farg": 43
+ },
+ "src/app/sparade/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/sparade/page.tsx": {
+  "text": 5,
+  "horn": 6,
+  "farg": 11
+ },
+ "src/app/statistik/page.tsx": {
+  "text": 7,
+  "horn": 4,
+  "farg": 9
+ },
+ "src/app/stockholm-archipelago-trail/page.tsx": {
+  "text": 11,
+  "horn": 5,
+  "farg": 11
+ },
+ "src/app/stockholms-skargard/page.tsx": {
+  "text": 8,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/ta-dig-till/[slug]/page.tsx": {
+  "text": 3,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/ta-dig-till/page.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 13
+ },
+ "src/app/tagg/[slug]/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/tagg/[slug]/page.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/teambuilding/[slug]/page.tsx": {
+  "text": 9,
+  "horn": 3,
+  "farg": 0
+ },
+ "src/app/teambuilding/page.tsx": {
+  "text": 15,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/tips/[slug]/page.tsx": {
+  "text": 7,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/tips/page.tsx": {
+  "text": 9,
+  "horn": 2,
+  "farg": 22
+ },
+ "src/app/topplista/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/topplista/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/topplista/page.tsx": {
+  "text": 6,
+  "horn": 0,
+  "farg": 14
+ },
+ "src/app/tur/[id]/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/tur/[id]/page.tsx": {
+  "text": 25,
+  "horn": 3,
+  "farg": 11
+ },
+ "src/app/u/[username]/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/u/[username]/loading.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/app/u/[username]/page.tsx": {
+  "text": 23,
+  "horn": 11,
+  "farg": 18
+ },
+ "src/app/upplevelser/UpplevelserClient.tsx": {
+  "text": 8,
+  "horn": 0,
+  "farg": 25
+ },
+ "src/app/upplevelser/[slug]/page.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 15
+ },
+ "src/app/upptack/UpptackExplorer.tsx": {
+  "text": 12,
+  "horn": 18,
+  "farg": 134
+ },
+ "src/app/upptack/[id]/error.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/app/upptack/[id]/loading.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/app/upptack/[id]/not-found.tsx": {
+  "text": 5,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/app/upptack/[id]/page.tsx": {
+  "text": 14,
+  "horn": 8,
+  "farg": 3
+ },
+ "src/app/upptack/loading.tsx": {
+  "text": 0,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/app/utflykt/UtflyktClient.tsx": {
+  "text": 25,
+  "horn": 1,
+  "farg": 10
+ },
+ "src/app/utflykt/page.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/app/vandring-och-natur/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/vasterhav/page.tsx": {
+  "text": 4,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/vinter/page.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/app/vintertidtabeller/page.tsx": {
+  "text": 6,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/app/wrapped/[username]/[year]/page.tsx": {
+  "text": 20,
+  "horn": 9,
+  "farg": 13
+ },
+ "src/app/wrapped/page.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/AchievementFeedCard.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/components/AffiliateLink.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/components/AppTopBar.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 5
+ },
+ "src/components/AppleInloggningKnapp.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/components/BackButtonInline.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/BekraftaEpost.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/BestallningsRuta.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/components/BlockButton.tsx": {
+  "text": 6,
+  "horn": 4,
+  "farg": 5
+ },
+ "src/components/BookmarkButton.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 6
+ },
+ "src/components/Breadcrumb.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/CategoryLanding.tsx": {
+  "text": 15,
+  "horn": 5,
+  "farg": 8
+ },
+ "src/components/Comments.tsx": {
+  "text": 8,
+  "horn": 2,
+  "farg": 12
+ },
+ "src/components/CookieConsent.tsx": {
+  "text": 3,
+  "horn": 3,
+  "farg": 5
+ },
+ "src/components/CopyLinkButton.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/CrewPicker.tsx": {
+  "text": 3,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/DatumTidFalt.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/DepartureWidget.tsx": {
+  "text": 25,
+  "horn": 3,
+  "farg": 20
+ },
+ "src/components/DmButton.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/EmailSignup.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 10
+ },
+ "src/components/EmptyState.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/FAQSection.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/FeedClientBoundary.tsx": {
+  "text": 0,
+  "horn": 3,
+  "farg": 1
+ },
+ "src/components/FeedTabs.tsx": {
+  "text": 4,
+  "horn": 8,
+  "farg": 4
+ },
+ "src/components/FeedWeatherRow.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/FeedbackWidget.tsx": {
+  "text": 7,
+  "horn": 5,
+  "farg": 5
+ },
+ "src/components/FlodeFlikar.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/FollowButton.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/components/FollowListSheet.tsx": {
+  "text": 4,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/FollowPrefsButton.tsx": {
+  "text": 4,
+  "horn": 5,
+  "farg": 7
+ },
+ "src/components/ForstaBesok.tsx": {
+  "text": 8,
+  "horn": 5,
+  "farg": 2
+ },
+ "src/components/ForumTripAttachment.tsx": {
+  "text": 4,
+  "horn": 4,
+  "farg": 4
+ },
+ "src/components/Gardiner.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/GuideFilm.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 18
+ },
+ "src/components/GuideHero.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/components/GuideUppskattning.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/GuideVal.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/HantverkarKort.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 1
+ },
+ "src/components/HeroAnimation.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 158
+ },
+ "src/components/InlineFeedbackButton.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/InstallPrompt.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/IslandB2BCTA.tsx": {
+  "text": 3,
+  "horn": 4,
+  "farg": 8
+ },
+ "src/components/IslandFakta.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/IslandFoto.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/IslandHantverkare.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/IslandKallor.tsx": {
+  "text": 7,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/IslandPlacesList.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/IslandSubPageHeader.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/IslandTabRow.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/IslandThumb.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 61
+ },
+ "src/components/IslandWeather.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/JulkalenderFlodeKort.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 5
+ },
+ "src/components/JulkalenderSkylt.tsx": {
+  "text": 3,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/components/KartaUtanWebGL.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 5
+ },
+ "src/components/LastBoatPanel.tsx": {
+  "text": 16,
+  "horn": 4,
+  "farg": 24
+ },
+ "src/components/LikeButton.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 4
+ },
+ "src/components/LiveTrackMap.tsx": {
+  "text": 2,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/components/LocationSearch.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/LoppisBoostButton.tsx": {
+  "text": 2,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/components/LoppisFeedBanner.tsx": {
+  "text": 1,
+  "horn": 2,
+  "farg": 4
+ },
+ "src/components/LoppisFilters.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/components/LoppisImageEditor.tsx": {
+  "text": 3,
+  "horn": 2,
+  "farg": 10
+ },
+ "src/components/LoppisListingCard.tsx": {
+  "text": 9,
+  "horn": 4,
+  "farg": 9
+ },
+ "src/components/LoppisListingGallery.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 7
+ },
+ "src/components/LoppisListingLightbox.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 5
+ },
+ "src/components/LoppisOwnerStats.tsx": {
+  "text": 3,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/components/LoppisReportButton.tsx": {
+  "text": 4,
+  "horn": 6,
+  "farg": 6
+ },
+ "src/components/LoppisSaveButton.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/LoppisSellerTrust.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/LoppisSimilarAds.tsx": {
+  "text": 3,
+  "horn": 2,
+  "farg": 5
+ },
+ "src/components/LoppisStatusToggle.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 11
+ },
+ "src/components/MapCornerPills.tsx": {
+  "text": 4,
+  "horn": 0,
+  "farg": 8
+ },
+ "src/components/MarkVisitedButton.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/MegaMeny.tsx": {
+  "text": 19,
+  "horn": 2,
+  "farg": 7
+ },
+ "src/components/Nav.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/components/NewsletterOptInBanner.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 3
+ },
+ "src/components/NotificationBell.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 7
+ },
+ "src/components/OfflineToast.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/OmradesVal.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/OsidaE.tsx": {
+  "text": 15,
+  "horn": 6,
+  "farg": 3
+ },
+ "src/components/OsidaForslag.tsx": {
+  "text": 19,
+  "horn": 7,
+  "farg": 12
+ },
+ "src/components/PasseradO.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/PlaceActionPill.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/PlaceContactSection.tsx": {
+  "text": 6,
+  "horn": 4,
+  "farg": 13
+ },
+ "src/components/PlaceFAQSection.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/PlaceFactsSection.tsx": {
+  "text": 3,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/PlaceHeroGallery.tsx": {
+  "text": 2,
+  "horn": 1,
+  "farg": 4
+ },
+ "src/components/PlaceMiniMap.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/components/PlacePremiumHeader.tsx": {
+  "text": 9,
+  "horn": 2,
+  "farg": 5
+ },
+ "src/components/Prisobservation.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/Prisuppskattning.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/ProfileBadgeGrid.tsx": {
+  "text": 3,
+  "horn": 3,
+  "farg": 0
+ },
+ "src/components/ProfileForumSubscriptions.tsx": {
+  "text": 6,
+  "horn": 5,
+  "farg": 1
+ },
+ "src/components/ProfileMoreMenu.tsx": {
+  "text": 3,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/components/ProfileTabs.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/ProfileTeaserPopover.tsx": {
+  "text": 6,
+  "horn": 4,
+  "farg": 2
+ },
+ "src/components/PublicFooter.tsx": {
+  "text": 4,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/components/PushPrompt.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/components/RealtimeFeedBanner.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/components/RedaktionellEtikett.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/RedigeraTurArk.tsx": {
+  "text": 5,
+  "horn": 8,
+  "farg": 2
+ },
+ "src/components/RegionCategoryPage.tsx": {
+  "text": 2,
+  "horn": 2,
+  "farg": 12
+ },
+ "src/components/RegionKarta.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 16
+ },
+ "src/components/RegionNav.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/RegionOar.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/RelatedPosts.tsx": {
+  "text": 1,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/components/ReportButton.tsx": {
+  "text": 8,
+  "horn": 9,
+  "farg": 5
+ },
+ "src/components/ReviewForm.tsx": {
+  "text": 10,
+  "horn": 8,
+  "farg": 7
+ },
+ "src/components/RouteDisclaimer.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/RouteFeedbackButton.tsx": {
+  "text": 5,
+  "horn": 5,
+  "farg": 2
+ },
+ "src/components/RouteMap.tsx": {
+  "text": 5,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/components/RouteMapClient.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 0
+ },
+ "src/components/RouteMapSVG.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/components/SaveIslandButton.tsx": {
+  "text": 1,
+  "horn": 2,
+  "farg": 12
+ },
+ "src/components/SeasonToolBanner.tsx": {
+  "text": 1,
+  "horn": 1,
+  "farg": 4
+ },
+ "src/components/ShareButton.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 6
+ },
+ "src/components/ShareTripModal.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 3
+ },
+ "src/components/Sidtopp.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 3
+ },
+ "src/components/SnabbSok.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 12
+ },
+ "src/components/SpeedChart.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/StartDelar.tsx": {
+  "text": 26,
+  "horn": 5,
+  "farg": 5
+ },
+ "src/components/StartKarta.tsx": {
+  "text": 10,
+  "horn": 7,
+  "farg": 6
+ },
+ "src/components/StartMobil.tsx": {
+  "text": 14,
+  "horn": 5,
+  "farg": 4
+ },
+ "src/components/Startscen.tsx": {
+  "text": 4,
+  "horn": 1,
+  "farg": 22
+ },
+ "src/components/StickyNewsletterBar.tsx": {
+  "text": 2,
+  "horn": 2,
+  "farg": 8
+ },
+ "src/components/StoriesStrip.tsx": {
+  "text": 9,
+  "horn": 6,
+  "farg": 16
+ },
+ "src/components/SuggestedUsers.tsx": {
+  "text": 3,
+  "horn": 4,
+  "farg": 10
+ },
+ "src/components/SvallaKort.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 7
+ },
+ "src/components/SvallaLogo.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/SynlighetVaxel.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/components/TagFollowButton.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 1
+ },
+ "src/components/TagInput.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/ThorkelHero.tsx": {
+  "text": 6,
+  "horn": 2,
+  "farg": 6
+ },
+ "src/components/TillbakaRad.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/Toast.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 5
+ },
+ "src/components/TripActions.tsx": {
+  "text": 9,
+  "horn": 7,
+  "farg": 6
+ },
+ "src/components/TripCard.tsx": {
+  "text": 10,
+  "horn": 2,
+  "farg": 22
+ },
+ "src/components/TripDetailMap.tsx": {
+  "text": 1,
+  "horn": 6,
+  "farg": 5
+ },
+ "src/components/TripGearAffiliate.tsx": {
+  "text": 5,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/TripHeroCarousel.tsx": {
+  "text": 4,
+  "horn": 1,
+  "farg": 13
+ },
+ "src/components/TripHighlightPrompt.tsx": {
+  "text": 4,
+  "horn": 4,
+  "farg": 1
+ },
+ "src/components/TripShareModal.tsx": {
+  "text": 11,
+  "horn": 6,
+  "farg": 30
+ },
+ "src/components/TripSignupCta.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/components/TripTagger.tsx": {
+  "text": 7,
+  "horn": 2,
+  "farg": 3
+ },
+ "src/components/TurBildvisare.tsx": {
+  "text": 4,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/components/TurKartvisare.tsx": {
+  "text": 4,
+  "horn": 1,
+  "farg": 10
+ },
+ "src/components/VinterIFlodet.tsx": {
+  "text": 3,
+  "horn": 2,
+  "farg": 0
+ },
+ "src/components/WeatherPillServer.tsx": {
+  "text": 3,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/meddelanden/Delar.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 2
+ },
+ "src/components/meddelanden/Inkorg.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 0
+ },
+ "src/components/thorkel/ThorkelPlatsKarta.tsx": {
+  "text": 0,
+  "horn": 1,
+  "farg": 1
+ },
+ "src/components/thorkel/ThorkelPlatskort.tsx": {
+  "text": 3,
+  "horn": 1,
+  "farg": 3
+ },
+ "src/components/thorkel/ThorkelRouteCard.tsx": {
+  "text": 5,
+  "horn": 1,
+  "farg": 11
+ },
+ "src/components/ui/Pill.tsx": {
+  "text": 1,
+  "horn": 0,
+  "farg": 4
+ },
+ "src/components/ui/icons.tsx": {
+  "text": 0,
+  "horn": 0,
+  "farg": 2
+ },
+ "src/components/useSparaRutt.tsx": {
+  "text": 2,
+  "horn": 4,
+  "farg": 3
+ }
+}
