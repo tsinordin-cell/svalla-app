@@ -78,7 +78,8 @@ export const SEASONS: Season[] = [
       'Nackdelen: trängsel. Sandhamn, Grinda, Smögen och Marstrand kan vara överfulla i juli. För dem som vill ha lugn. Välj en yttre eller mindre känd ö, eller besök i juni eller sena augusti.',
     ],
     whatChanges: [
-      'Färjor: högsta frekvens, fler avgångar, Cinderellabåtarna går',
+      // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
+      'Färjor: högsta frekvens, fler avgångar, Cinderellabåtarna går (säsongen 2027: 30 april till 26 september)',
       'Restauranger: alla öppna, längsta öppettider, oftast bokningskrav på populära krogar',
       'Boende: dyrast och svårast att få: boka månader i förväg',
       'Bad: vattnet 16 till 22 °C, sandstränder och klippvikar',
@@ -141,7 +142,9 @@ export const SEASONS: Season[] = [
       'För dem som vill uppleva skärgården i full tystnad är vintern ovärderlig. Bastubad i isvak, vinterpromenad på frusen brygga och vintersolnedgång över snötäckta klippor är minnesvärda upplevelser.',
     ],
     whatChanges: [
-      'Färjor: minimal trafik: endast skolskjuts och pendlartrafik på vissa linjer',
+      // KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "Gäller: 2026-12-13 till 2027-04-11 (25 passagerartidtabeller under "Beställ tryckta tidtabeller")", "14 Stockholm - Vaxholm - Sollenkroka - Möja", "16 Stavsnäs - Sandhamn - Hagede", "21 Årsta - Utö" (läst 2026-12-21)
+      // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme ... övrig tid på året går det flera per dag" (läst 2026-12-21)
+      'Färjor: glesare trafik än på sommaren, men Waxholmsbolagets vintertabeller 13 december 2026 till 11 april 2027 har 25 reguljära passagerarlinjer, bland annat till Vaxholm, Möja, Sandhamn (från Stavsnäs) och Utö (från Årsta brygga)',
       'Restauranger: nästan alla stängda, undantag på året-runt-öar',
       'Boende: vandrarhem och hotell med helårsverksamhet, t.ex. Sandhamns Seglarhotell',
       'Is: i kalla vintrar fryser delar av innerskärgården: kräver lokal kunskap',

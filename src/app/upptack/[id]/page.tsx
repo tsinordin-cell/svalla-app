@@ -1,8 +1,13 @@
 import { serializeForScript } from '@/lib/serializeForScript'
-import { kastaVidDatabasfel } from '@/lib/databasfel'
-import { hamtaMedOmforsok, PLATSFRAGA_TIMEOUT_MS } from '@/lib/hamtaMedOmforsok'
 import { forbyggUrval } from '@/lib/forbygge'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
+import {
+  hamtaPlatsRad,
+  hamtaPlatsSidaBundle,
+  naraPlatserFran,
+  rutterNaraPlatsen,
+  snittBetyg,
+} from '@/lib/platsSidaData'
 import type { Restaurant } from '@/lib/supabase'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -30,12 +35,13 @@ import { platsRattelse } from '@/lib/platsRattelser'
 
 // PRESTANDA (2026-08-02): stod tidigare på 60 s "för att uppdatera recensioner
 // ofta". Med 699 platssidor hann cachen nästan alltid gå ut mellan två besök på
-// samma sida, så i praktiken byggdes varje sida om vid varje besök —
-// x-vercel-cache: MISS genomgående och ~3-4 s svarstid.
-// Platsdata (namn, bilder, öppettider) ändras via /admin och recensioner är
-// sällsynta; en timme är gott om färskhet och gör att de allra flesta besök
-// serveras direkt från CDN:en i stället.
-export const revalidate = 3600
+// samma sida, så i praktiken byggdes varje sida om vid varje besök.
+// 2026-12-21: en timme räckte inte heller. En crawlrunda över ~1 051
+// sitemap-adresser hittade nästan bara inaktuella sidor, och varje träff
+// förnyade ISR med cirka 7 databasfrågor. Platsfakta ändras sällan.
+// Inloggat läge, sparat, egna omdömen och ägarrutan hämtas i webbläsaren.
+// Sju dagar ISR, plus tömning när någon sparar omdöme, foto eller platsfakta.
+export const revalidate = 604800
 
 /**
  * Förgenerera alla platssidor.
@@ -67,43 +73,8 @@ export async function generateStaticParams() {
   }
 }
 
-/**
- * Hämta restaurang via slug ELLER UUID. UUIDv4 har 36 tecken med bindestreck.
- * Slugs är kortare och innehåller bara a-z/0-9/-. Vi försöker slug först
- * (snyggare URL), fallback till UUID för bakåtkompatibilitet.
- */
 // Platstyper som ingen driver som verksamhet.
 const UTAN_DRIFT = new Set(['pier', 'nature_harbor', 'anchorage', 'beach', 'pumpout', 'nature'])
-
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-async function fetchRestaurant(rawIdOrSlug: string, columns: string) {
-  // Next avkodar inte dynamiska segment (CLAUDE.md p13/p33): /upptack/svartsö-…
-  // kommer in som svarts%C3%B6-… och matchade aldrig sluggen i databasen.
-  // Fem synliga platser visade därför "Platsen kunde inte hittas" (revision
-  // 2026-10-02). decodeURIComponent är en no-op för ASCII-slugs och UUID:n.
-  let idOrSlug = rawIdOrSlug
-  try { idOrSlug = decodeURIComponent(rawIdOrSlug) } catch { /* ogiltig kodning: slå upp som den är */ }
-  const supabase = createPublicSupabaseClient()
-  const isUuid = UUID_RE.test(idOrSlug)
-  const col = isUuid ? 'id' : 'slug'
-  // Avbryt efter 10 s och försök en gång till vid tillfälligt fel (2026-12-12).
-  // Signalen är AbortSignal.timeout(10_000), samma gräns som i articles.ts.
-  // En hängande fråga ska inte vänta i två minuter. Saknad rad och ogiltigt
-  // värde försöks inte om. Två fel kastas nedan, så den cachade sidan står kvar.
-  const { data, error } = await hamtaMedOmforsok((signal) =>
-    supabase
-      .from('restaurants')
-      .select(columns)
-      .eq(col, idOrSlug)
-      .abortSignal(signal)
-      .maybeSingle(),
-    PLATSFRAGA_TIMEOUT_MS,
-  )
-  // Databasfel kastas, så att den cachade platssidan står kvar vid ett avbrott i stället
-  // för att bli 404 (avbrottet 30 okt–3 nov; src/lib/databasfel.ts).
-  kastaVidDatabasfel(error, 'upptack/[id]')
-  return data
-}
 
 /** Typord för titel, metabeskrivning och nyckelord (små bokstäver). */
 const META_TYP_ORD: Record<string, string> = {
@@ -148,10 +119,7 @@ function kmTextSv(km: number): string {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
  const { id } = await params
- const data = await fetchRestaurant(
-   id,
-   'id, name, description, island, image_url, tags, slug, google_photo_refs, type, archipelago_region',
- ) as {
+ const data = await hamtaPlatsRad(id) as {
    id: string; name: string; description?: string; island?: string;
    type?: string | null; archipelago_region?: string | null;
    image_url?: string; tags?: string[]; slug?: string;
@@ -221,13 +189,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function RestaurantPage({ params }: { params: Promise<{ id: string }> }) {
  const { id: idOrSlug } = await params
- const supabase = createPublicSupabaseClient()
 
- const data = await fetchRestaurant(
-   idOrSlug,
-   'id, slug, name, latitude, longitude, images, menu, menu_url, opening_hours, opening_hours_json, description, tags, core_experience, type, categories, best_for, facilities, seasonality, archipelago_region, island, contact_phone, phone, email, website, booking_url, instagram, facebook, formatted_address, postal_code, city, google_rating, google_ratings_total, google_place_id, google_photo_refs, google_rating_updated, verified_at, endast_medlemmar'
- )
- if (!data) notFound()
+ const bundle = await hamtaPlatsSidaBundle(idOrSlug)
+ if (!bundle) notFound()
+ const data = bundle.rad
  // Sanera dubbelkodad UTF-8 innan raden anvands. En del platsdata har
  // importerats med fel teckenkodning, sa taggar visades som "mÃ¶lle" och
  // "Ã¶resund" i stallet for "molle"/"oresund" (upptackt 2026-08-01).
@@ -254,65 +219,10 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  // Canonical slug-URL för länkar och delningar
  const canonicalPath = r.slug ?? r.id
 
- // ── place_photos: lagrade kopior av platsens Google-foton ──────────────────
- // (scripts/cache-google-photos.mjs, source='google'). Visas först i galleriet;
- // se placePhotos nedan för ordningen. Felar tyst om platsen saknar rader.
- // PRESTANDA (2026-08-02): de här fyra frågorna är oberoende av varandra och
- // kördes tidigare i serie, en efter en. Varje led lade på full nätverkslatens
- // mot Supabase — platssidan låg på ~4 s TTFB, och det är sajtens tyngsta
- // sidtyp (699 sidor). Nu körs de parallellt. Bara users-uppslaget nedan är
- // äkta beroende (det behöver user_id från trips).
- //
- // place_photos: lagrade kopior av Google-foton, se ovan.
- //
- // tours: hoppas över helt när platsen saknar koordinater — nearbyTours blir
- // ändå tom då, så anropet var rent slöseri. Frågan är dessutom begränsad nu;
- // förut hämtades HELA tours-tabellen för att sedan filtreras i JavaScript.
- const [
-   { data: placePhotoRowsRaw },
-   { data: recentTripsRaw },
-   { data: allTours },
-   { data: reviewStats },
-   { data: allaPlatser },
- ] = await Promise.all([
-   supabase
-     .from('place_photos')
-     .select('url, credit, source, source_ref, sort_order, is_hero')
-     .eq('place_id', id)
-     .order('is_hero', { ascending: false })
-     .order('sort_order', { ascending: true })
-     .limit(12),
-   supabase
-     .from('trips')
-     .select('id, image, location_name, created_at, user_id')
-     // LÄNKKONTROLL 2026-09-03: en mjukraderad tur (deleted_at satt) låg kvar
-     // här och länkades från 835 sidor till en 404. Raderat är raderat.
-     .is('deleted_at', null)
-     .not('image', 'is', null)
-     .order('created_at', { ascending: false })
-     .limit(60),
-   r.latitude && r.longitude
-     ? supabase
-         .from('tours')
-         .select('id, title, usp, duration_label, start_location, destination, waypoints, best_for, cover_image')
-         .order('title', { ascending: true })
-         .limit(200)
-     : Promise.resolve({ data: null }),
-   supabase
-     .from('reviews')
-     .select('rating')
-     .eq('place_id', id),
-   // I närheten: alla synliga platser med läge (RLS döljer dolda). ~600 rader.
-   r.latitude && r.longitude
-     ? supabase
-         .from('restaurants')
-         .select('id, slug, name, type, island, latitude, longitude')
-         .not('latitude', 'is', null)
-         .limit(3000)
-     : Promise.resolve({ data: null }),
- ])
-
- const placePhotoRows = (placePhotoRowsRaw ?? []) as Array<{ url: string; credit: string | null; source: string | null; source_ref: string | null; sort_order: number | null; is_hero: boolean | null }>
+ // Publik sidodata kommer från hamtaPlatsSidaBundle: samma frågor som förut,
+ // men generateMetadata och sidan delar platsraden, och listor som är lika
+ // för alla platser (turer, rutter, närliggande) delas via datacachen.
+ const placePhotoRows = bundle.foton
  // Fotograf och licens för bilder som kräver det (Wikimedia Commons, 2026-11-28).
  const fotoKrediter: Record<string, { text: string; href: string | null }> = Object.fromEntries(
    placePhotoRows
@@ -321,75 +231,23 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
      .map(p => [p.url, p.source === 'agare' ? { text: `Foto: ${p.credit}`, href: null } : { text: p.credit!, href: p.source_ref }]),
  )
 
- // Turer på platssidan (2026-11-28): förut visades de sex senaste turerna i
- // hela skärgården på varje platssida, även på en brygga på Möja. Nu bara
- // turer vars plats (första delen av location_name) är platsens ö eller namn.
- // Inga träffar ger ingen sektion.
- const platsOrd = [r.island, r.name].filter(Boolean).map(v => String(v).toLowerCase().trim())
- const tripsHar = ((recentTripsRaw ?? []) as Array<{ location_name: string | null; user_id: string }>)
-   .filter(t => {
-     const plats = ((t.location_name ?? '').split(',')[0] ?? '').toLowerCase().trim()
-     return plats.length > 0 && platsOrd.includes(plats)
-   })
-   .slice(0, 6)
- const tripUids = [...new Set(tripsHar.map((t: { user_id: string }) => t.user_id).filter(Boolean))]
- const { data: tripUserRows } = tripUids.length
- ? await supabase.from('users').select('id, username').in('id', tripUids)
- : { data: [] }
- const tripUmap: Record<string, string> = {}
- for (const u of tripUserRows ?? []) {
- if (u?.id) tripUmap[u.id] = u.username ?? 'Seglare'
- }
- // eslint-disable-next-line @typescript-eslint/no-explicit-any
- const recentTrips = tripsHar.map((t: any) => ({ ...t, users: { username: tripUmap[t.user_id] ?? 'Seglare' } }))
+ // Turer på platssidan (2026-11-28): bara turer vars plats (första delen av
+ // location_name) är platsens ö eller namn. Filtreringen sker i platsSidaData.
+ const recentTrips = bundle.turer
 
- // Rutter som passerar nära platsen (allTours hämtas parallellt ovan)
- function haversineNM(lat1: number, lon1: number, lat2: number, lon2: number): number {
- const R = 3440.065
- const dLat = (lat2 - lat1) * Math.PI / 180
- const dLon = (lon2 - lon1) * Math.PI / 180
- const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2
- return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))
- }
-
- // Rutter som passar (2026-11-28): gränsen var 25 sjömil, vilket gav
- // Stockholm–Fjäderholmarna på Möjas sidor. Nu krävs att rutten har en
- // punkt inom 3 sjömil, och de närmaste visas först.
- type TourRad = { waypoints: { lat: number; lng: number }[] }
- const RUTT_MAX_NM = 3
+ // Rutter som passar (2026-11-28): en punkt inom 3 sjömil, närmast först.
  const nearbyTours = r.latitude && r.longitude
- ? ((allTours ?? []) as TourRad[])
-     .filter((t: TourRad) => Array.isArray(t.waypoints) && t.waypoints.length > 0)
-     .map((t: TourRad) => ({
-       t,
-       nm: Math.min(...t.waypoints.map((wp: { lat: number; lng: number }) => haversineNM(r.latitude!, r.longitude!, wp.lat, wp.lng))),
-     }))
-     .filter(x => x.nm <= RUTT_MAX_NM)
-     .sort((a, b) => a.nm - b.nm)
-     .slice(0, 3)
-     .map(x => x.t)
+ ? rutterNaraPlatsen(bundle.rutter, r.latitude, r.longitude)
  : []
 
  // I närheten (SEO + nytta, Tom 2026-09-23): de sex närmaste synliga
- // platserna inom 20 km, med typ och fågelvägsavstånd. Räknat från platsernas
- // egna koordinater – inga påståenden utöver läget. Ger varje platssida unikt
- // innehåll och interna länkar.
- type NaraRad = { id: string; slug: string | null; name: string; type: string | null; island: string | null; latitude: number; longitude: number }
+ // platserna inom 20 km, med typ och fågelvägsavstånd.
  const naraPlatser = r.latitude && r.longitude
-   ? ((allaPlatser ?? []) as NaraRad[])
-       .filter(p => p.id !== r.id && typeof p.latitude === 'number' && typeof p.longitude === 'number')
-       .map(p => ({ ...p, km: haversineNM(r.latitude!, r.longitude!, p.latitude, p.longitude) * 1.852 }))
-       .filter(p => p.km <= 20)
-       .sort((a, b) => a.km - b.km)
-       .slice(0, 6)
+   ? naraPlatserFran(bundle.naraUnderlag, { id: r.id, latitude: r.latitude, longitude: r.longitude })
    : []
  const oSida = oSidaFor(r.island)
 
- // Aggregate review stats for header (reviewStats hämtas parallellt ovan)
- const avgRating = reviewStats && reviewStats.length > 0
- ? (reviewStats.reduce((a: number, r: { rating?: number }) => a + (r?.rating ?? 0), 0) / reviewStats.length)
- : null
- const reviewCount = reviewStats?.length ?? 0
+ const { avg: avgRating, count: reviewCount } = snittBetyg(bundle.betyg)
 
  // JSON-LD structured data
  const schemaTyp = (r.type && SCHEMA_TYP[r.type]) || 'TouristAttraction'

@@ -1,12 +1,12 @@
 Svalla — Log Your Archipelago Adventures
 
-Svalla is the app for sailors exploring the Stockholm Archipelago. Track GPS routes, discover 69 islands, and follow other sailors' adventures.
+Svalla is the app for sailors exploring the Swedish coast and its archipelagos. Track GPS routes, discover 151 islands, and follow other sailors' adventures.
 
 LOG YOUR TRIPS
 Start GPS tracking with one tap. Svalla records your route automatically in the background, even with the screen off. Add photos, write about your trip, and rate it with the ⚓ system.
 
 EXPLORE THE ARCHIPELAGO
-69 islands with restaurants, docks, and natural harbors. Find new favorites and plan your next trip directly in the app.
+151 islands with restaurants, docks, and natural harbors. Find new favorites and plan your next trip directly in the app.
 
 FOLLOW SAILORS
 See what others are logging in real time. Follow the sailors you like, like trips, and leave comments. Share your trip as a link to friends who don't have the app.
