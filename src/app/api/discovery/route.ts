@@ -5,7 +5,11 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
+import { oppettidKort, type OppettidKort } from '@/lib/oppettidKort'
+import { datumIStockholm } from '@/lib/thorkel/fakta'
 
+
+const tiderFor = (k: OppettidKort | null) => k ? { tider: k.text.slice(0, 160), ...(k.stangt ? { stangt: true } : {}) } : {}
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
@@ -61,7 +65,7 @@ export async function GET(req: Request) {
     // Sida för sida: Supabase ger högst 1000 rader per anrop (se hamtaAllaSidor).
     const { data, error } = await hamtaAllaSidor((fran, till) => supabase
       .from('restaurants')
-      .select('id, name, latitude, longitude, type, categories, description, image_url, slug, island, archipelago_region, google_photo_refs, endast_medlemmar')
+      .select('id, name, latitude, longitude, type, categories, description, image_url, slug, island, archipelago_region, google_photo_refs, endast_medlemmar, opening_hours, verified_at')
       .not('latitude', 'is', null)
       .not('longitude', 'is', null)
       .order('id')
@@ -86,7 +90,9 @@ export async function GET(req: Request) {
       archipelago_region: string | null;
       google_photo_refs: { reference: string }[] | null;
       endast_medlemmar: boolean | null;
+      opening_hours: string | null; verified_at: string | null;
     }
+    const manad = datumIStockholm(new Date()).manad
     const projected = (data as RawRow[] | null ?? []).map((r) => {
       let imageUrl = r.image_url
       const ref = r.google_photo_refs?.[0]?.reference
@@ -107,6 +113,8 @@ export async function GET(req: Request) {
         archipelago_region: r.archipelago_region,
         // Skickas bara när den är sann — håller listsvaret litet.
         ...(r.endast_medlemmar ? { endast_medlemmar: true } : {}),
+        // 2026-12-23: bara kontrollerade öppettider, samma regel som platssidan.
+        ...tiderFor(r.verified_at ? oppettidKort(r.opening_hours, manad) : null),
       }
     })
 
