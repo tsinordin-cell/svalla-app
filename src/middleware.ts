@@ -49,7 +49,6 @@ const PERMANENT_REDIRECTS: Record<string, string> = {
 // samma ort. Ingen omdirigering till något som inte svarar på samma fråga.
 const DOLD_PLATS_REDIRECT: Record<string, string> = {
   // Dubbletter: samma verksamhet finns under annan slug
-  'furusund-cafe-kiosk': '/upptack/furusunds-brygga-restaurang',
   'waxholms-camping-servering': '/upptack/vaxholm-waxholms-camping',
   'gasthamn-gratis-kommunala-gastplatser': '/upptack/norrbergshamnen',
   'sandhamns-vardshus': '/upptack/sandhamn-sandhamns-vardshus',
@@ -73,6 +72,8 @@ const DOLD_PLATS_REDIRECT: Record<string, string> = {
   'toro-ankarudden': '/upptack/sjoboden-toro-ankarudden',
   'salt-sill': '/upptack/salt-och-sill-hotell-konferens-och-restaurang-bohuslan',
   // Poster som inte motsvarade en verklig verksamhet → öns sida
+  // Målet Furusunds Hamnkrog doldes 28 november 2026 och svarar 404
+  'furusund-cafe-kiosk': '/o/furusund',
   'alice-foodtruck-skarhamn': '/o/tjorn',
   'blido-sommarcafe': '/o/blido',
   'flatons-krog': '/o/orust',
