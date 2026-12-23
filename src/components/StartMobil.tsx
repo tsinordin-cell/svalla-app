@@ -36,11 +36,12 @@ const CSS = `
   .sd-h2,#resmål .section-title,#karta-start .section-title{font-family:'Playfair Display',Georgia,serif;font-size:28px!important;font-weight:700!important;line-height:1.12!important;letter-spacing:-.01em;color:#0d2440!important;margin:0 0 8px!important}
   #resmål .section-sub,#karta-start .section-sub{font-size:15px!important;font-weight:400!important;line-height:1.55!important;color:#3d5865!important;margin:0!important}
   #resmål .section-header,#karta-start .section-header{margin-bottom:20px!important}
-  .sd-satt .sd-h2,.sd-kansla .sd-h2{margin-bottom:18px!important}
+  .sd-kansla .sd-h2{margin-bottom:18px!important}
 
   /* Tre sätt: bladet är ytan, så kortet runt raderna behövs inte */
   .sd-satt-rad{background:transparent;border:none;border-radius:0}
-  .sd-satt-spalt{padding:18px 0;border-bottom:1px solid rgba(150,110,60,.18)}
+  .sd-satt-spalt p{display:none}
+  .sd-satt-spalt{padding:14px 0;border-bottom:1px solid rgba(150,110,60,.18)}
   .sd-satt-spalt:first-child{padding-top:4px}
   .sd-satt-spalt:last-child{padding-bottom:0}
   .sd-satt-nr{width:36px;height:36px;border-radius:50%;background:#f3ece0;display:flex;align-items:center;justify-content:center;font-size:19px!important;font-weight:700}
@@ -51,7 +52,8 @@ const CSS = `
   .sd-nu-klocka{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
   .sd-nu-klocka .sd-liten{grid-column:1 / -1}
   .sd-nu-tid{font-size:30px;margin:0}
-  .sd-nu-klocka a{grid-column:1 / -1;margin-top:6px}
+  .sd-nu-klocka a{grid-column:1 / -1;display:flex;align-items:center;min-height:44px;font-size:16px}
+  .sd-nu-rad:nth-child(n+4){display:none}
   .sd-nu-lista{gap:2px;border-top:1px solid rgba(150,110,60,.18);padding-top:8px}
   .sd-nu-rad{padding:10px 0;border-radius:0;border-bottom:1px solid rgba(150,110,60,.12)}
   .sd-nu-rad:last-child{border-bottom:none}
@@ -73,6 +75,7 @@ const CSS = `
   .sd-mer b{grid-column:1 / -1;display:block;font-size:11px;letter-spacing:.16em;color:#a8501a;margin:0 0 4px}
   .sd-mer a{display:flex;align-items:center;min-height:52px;padding:10px 14px;border-radius:16px;margin:0!important;white-space:normal!important;background:#f3ece0;border:1px solid rgba(150,110,60,.18);color:#0d2440!important;font-size:14px;font-weight:600}
   .sd-mer a[href="/resetips"]{background:#1e5c82;border-color:#1e5c82;color:#fff!important}
+  .sd-mer a[href="/resetips"]{grid-column:1 / -1;justify-content:center}
   .sd-mer a[href="/resetips"]::after{content:' →';white-space:pre}
 
   /* Välj din del: liten karta överst, flikarna på en rad, innehållet i ett kort */
@@ -81,15 +84,16 @@ const CSS = `
   .rk-karta{max-height:250px!important;order:-1;justify-self:center}
   .rk-flikar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px!important;padding:2px 20px}
   .rk-flikar::-webkit-scrollbar{display:none}
-  .rk-flikar button{flex-shrink:0;white-space:nowrap;min-height:40px;padding:0 16px!important;font-size:14px!important}
+  .rk-flikar button{flex-shrink:0;white-space:nowrap;min-height:44px;padding:0 16px!important;font-size:14px!important}
   .rk-rad{flex-wrap:wrap;justify-content:flex-start;gap:10px!important;background:#fffdf8;border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(60,40,15,.08)}
   .rk-innehall{order:-1;flex:1 1 100%!important}
   .rk-innehall h3{font-size:28px!important;margin-bottom:8px!important}
   .rk-innehall p{font-size:15px!important;margin-bottom:14px!important}
   .rk-regioner{gap:8px!important;margin-bottom:16px!important}
-  .rk-regioner a{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid rgba(30,92,130,.25)!important;background:#f5f8fa}
+  .rk-regioner a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(30,92,130,.25)!important;background:#f5f8fa}
   .rk-knapp{display:flex!important;justify-content:center;width:100%;height:48px!important;font-size:15px!important}
-  .rk-pil{width:40px!important;height:40px!important;font-size:18px!important}
+  /* Flikarna ovanför kortet gör samma sak som pilarna */
+  .rk-pil{display:none!important}
 
   /* Kartan: lagom hög, filterraden tonar ut i kanten så att man ser att den går att svepa */
   .skn-ram{height:470px!important;border-radius:22px!important}
@@ -103,7 +107,9 @@ const CSS = `
   .sd-thorkel-falt input{font-size:16px!important;padding:9px 0!important}
   .sd-thorkel-falt button{width:44px!important;height:44px!important}
   .sd-thorkel-chips{margin:12px -20px 0!important;padding:0 20px!important;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  .sd-thorkel-chips a{min-height:40px;display:inline-flex;align-items:center;font-size:13.5px!important;padding:0 14px!important}
+  .sd-thorkel-not a{display:inline-flex;align-items:center;min-height:44px}
+  .skn-lista button,.skn-aterstall{min-height:44px!important}
+  .sd-thorkel-chips a{min-height:44px;display:inline-flex;align-items:center;font-size:13.5px!important;padding:0 14px!important}
 
   /* Vanliga frågor */
   .sd-faq-gardin summary{border-radius:20px!important;padding:18px 20px!important}

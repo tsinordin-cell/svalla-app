@@ -26,6 +26,7 @@ import LandingPageClient from './LandingPageClient'
 import { commonsViaSvalla } from '@/lib/commonsTumme'
 import { ANTAL_OAR, ALL_ISLANDS } from '@/app/o/island-data'
 import { OAR_CATEGORIES, islandsForCategory } from '@/app/oar/oar-categories'
+import { farjeOmraden } from '@/lib/farjelista'
 import type { StartKansla } from '@/components/StartDelar'
 
 // Känslan är vår rubrik. Listan bakom är den ökategori som redan finns på /oar.
@@ -65,7 +66,9 @@ export default async function Page() {
     const b = o ? OBILDER[o.slug] : undefined
     return [{ href: `/oar/${slug}`, kansla, rubrik: kat.kort, antal: oar.length, bild: b ? { url: commonsViaSvalla(b.url, 960), fotograf: b.fotograf, licens: b.licens } : null }]
   })
+  // Ö-sökningen: bara namn, adress och resväg, så att ödatan inte hamnar i webbläsaren.
+  const oar = farjeOmraden().flatMap(o => o.oar)
   const antalKrogar = ALL_ISLANDS.reduce((n, o) => n + (o.restaurants?.length ?? 0), 0)
 
-  return <LandingPageClient antalOar={ANTAL_OAR} kanslor={kanslor} antalKrogar={antalKrogar} />
+  return <LandingPageClient antalOar={ANTAL_OAR} kanslor={kanslor} antalKrogar={antalKrogar} oar={oar} />
 }

@@ -36,7 +36,7 @@ const TYPE_PLACEHOLDERS: Record<FeedbackType, string> = {
 // och högerkanten där är full av knappar (rutternas tre prickar, Färjor, Thorkel).
 // 2026-12-16 (Tom, "Bara Utforska"): kartan /upptack, så att mer karta syns.
 // Platssidorna /upptack/… behåller knappen.
-const UTAN_FLYTANDE_KNAPP_EXAKT = ['/planera', '/upptack']
+const UTAN_FLYTANDE_KNAPP_EXAKT = ['/', '/planera', '/upptack']
 // 2026-12-23: /o/…, knappen låg ovanpå ösidans kort på telefon. Formuläret öppnas där från "Berätta för oss" längst ner.
 // 2026-12-23: /farjor, knappen täckte klockslagen i linjelistan.
 // 2026-12-23: /upptack/…, knappen täckte texten i kortet. Där står i stället vart man skriver.
