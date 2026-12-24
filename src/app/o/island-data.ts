@@ -3465,7 +3465,9 @@ export const ISLANDS: Island[] = [
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Saltkråkan är framför allt inspelat på Norröra. Där ligger till exempel det bostadshus som i tv-serien kallades Snickargården" (läst 2026-09-27)
     // KÄLLA: https://www.norrora.se/gronomraden/ — "totalt på ön ca 7 km stigar som är röjda" (läst 2026-09-27)
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/h26.pdf — "STOCKHOLM – VAXHOLM – NORRSUND – RÖDLÖGA", Strömkajen–Norröra (läst 2026-09-27)
-    tagline: 'Ön som blev Saltkråkan: Snickargården, sju kilometer stigar och Waxholmsbåt från Strömkajen.',
+    // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Under våren, sommaren och hösten kommer du till Norröra och Söderöra genom att åka från Strömkajen.", "Under vintern och början av våren behöver du åka från Köpmanholm på Yxlan för att ta dig till Norröra eller Söderöra." (läst 2026-11-17)
+    // Rättad 2026-12-24: "vår till höst" tillagt. Underrubriken sa "Waxholmsbåt från Strömkajen" utan säsong, fast linje 26 inte finns bland vintertabellerna (se getting_there).
+    tagline: 'Ön som blev Saltkråkan: Snickargården, sju kilometer stigar och Waxholmsbåt från Strömkajen vår till höst.',
     // KÄLLA: https://www.norrora.se/saltkrakan/ — "Sommaren 1963 förverkligades Astrid Lindgrens manuskript för TV" (läst 2026-09-27)
     // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Under våren, sommaren och hösten kommer du till Norröra och Söderöra genom att åka från Strömkajen", "så se till att ta med dig picknickkorgen" (läst 2026-09-27). Furusund: https://kund.printhuset-sthlm.se/wa/h28.pdf — "FURUSUND – ÖSTERNÄS – SÖDERÖRA – BROMSKÄR / RÖDLÖGA" (läst 2026-09-27)
     seoTitle: 'Norröra: Saltkråkans ö: båt, Snickargården & stigar',
@@ -3486,7 +3488,9 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h26.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026": Strömkajen 08.45 → Norröra 12.15 (3 h 30 min), söndag 10.00 → 13.10 (3 h 10 min) (läst 2026-09-27)
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/s26.pdf — "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026": Strömkajen 09.00 → Norröra 12.10 (3 h 10 min), 17.15 → 20.50 (3 h 35 min) (läst 2026-09-27)
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h28.pdf — "FURUSUND – ÖSTERNÄS – SÖDERÖRA – BROMSKÄR / RÖDLÖGA": Furusund 07.50 → Norröra 08.30, 10.05 → 10.45, 15.40 → 16.20 (40 min) (läst 2026-09-27)
-      travel_time: 'ca 3 h 10 till 3 h 35 min med Waxholmsbåt från Strömkajen · ca 40 min från Furusund',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA", "Furusund", "Norröra"; uppmätt i 28A: Furusund → Norröra 60 min på 9 av 16 turer, 55 min på 3, 30 min på 2, 20 min på 1 och 1 h 30 min på 1 (läst 2026-12-08; samma mätning som under getting_there)
+      // Rättad 2026-12-24: restiden stod utan säsong ("med Waxholmsbåt från Strömkajen · ca 40 min från Furusund"), fast båten från Strömkajen inte går i vinter och resan från Furusund tar längre tid i vintertabellen. Säsongen står först så att den syns också där texten kortas. Vinterns tabell är inte läst på nytt i dag; talen är de som redan var mätta 2026-12-08.
+      travel_time: 'vår till höst ca 3 h 10 till 3 h 35 min från Strömkajen · från Furusund ca 40 min vår och höst, oftast 1 tim i vinter',
       // KÄLLA: https://www.norrora.se/saltkrakan/ (inspelningsö), https://www.norrora.se/gronomraden/ — "vårt vägnät på 4 km grusvägar", "totalt på ön ca 7 km stigar"; https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Det finns varken livsmedelsbutiker eller restauranger på öarna" (läst 2026-09-29)
       character: 'Saltkråkans inspelningsö, stigar och grusvägar, ingen service',
       // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Under våren, sommaren och hösten kommer du till Norröra och Söderöra genom att åka från Strömkajen.", "Under vintern och början av våren behöver du åka från Köpmanholm på Yxlan för att ta dig till Norröra eller Söderöra." (läst 2026-11-17)
@@ -3547,7 +3551,10 @@ export const ISLANDS: Island[] = [
       // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "Det finns varken livsmedelsbutiker eller restauranger på öarna", "Du ser om fartyget har en kafeteria när du söker fram din resa i tidtabellen eller i reseplaneraren" (läst 2026-09-27)
       'Ta med mat och dryck. Det finns varken affär eller restaurang på Norröra eller Söderöra. Kolla i reseplaneraren om båten har kafeteria ombord.',
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h26.pdf och https://kund.printhuset-sthlm.se/wa/s26.pdf — Strömkajen–Norröra 3 h 10 min–3 h 35 min; https://kund.printhuset-sthlm.se/wa/h28.pdf — Furusund–Norröra 40 min (läst 2026-09-27)
-      'Från Strömkajen tar båten över tre timmar enkel väg. Med bil kan du i stället köra till Furusund och ta linje 28, ungefär 40 minuter över.',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/h26.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026"; https://kund.printhuset-sthlm.se/wa/s26.pdf — "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026" (läst 2026-09-27)
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w28.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "28A FURUSUND – ÖSTERNÄS – SÖDERÖRA – RÖDLÖGA"; uppmätt i 28A: Furusund → Norröra 60 min på 9 av 16 turer (läst 2026-12-08; samma mätning som under getting_there)
+      // Rättad 2026-12-24: tipset sa "Från Strömkajen tar båten över tre timmar" och "ungefär 40 minuter över" utan säsong. Linje 26 går inte i vinter, och linje 28 tar oftast en timme i vintertabellen.
+      'Båten från Strömkajen går vår till höst (2026: 2 april till 1 november) och tar över tre timmar enkel väg. Med bil kan du i stället köra till Furusund och ta linje 28: ungefär 40 minuter vår och höst, oftast en timme i vintertabellen 13 december 2026 till 11 april 2027.',
       // KÄLLA: https://www.norrora.se/regler/ — "Hundar ska vara kopplade vilket gäller alla öar utan vägförbindelse" (läst 2026-09-27)
       'Hund ska vara kopplad på ön, enligt samfällighetens regler.',
       // KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/norrora-och-soderora — "det bostadshus som i tv-serien kallades Snickargården" (läst 2026-09-27)
