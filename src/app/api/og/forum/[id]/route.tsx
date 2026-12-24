@@ -1,5 +1,6 @@
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { ritaOgKort, ogFoto } from '../../_mall/kort'
+import { arTomd, tradrubrik } from '@/lib/forumBorttagen'
 
 export const runtime = 'nodejs'
 export const revalidate = 3600
@@ -57,8 +58,8 @@ export async function GET(
   const svar = thread.reply_count ?? 0
   return ritaOgKort({
     etikett: cat?.name ? `Forum · ${cat.name}` : 'Forum',
-    rubrik: thread.title,
-    ingress: text,
+    rubrik: tradrubrik(thread),
+    ingress: arTomd(thread) ? null : text,
     under: [svar === 1 ? '1 svar' : `${svar} svar`],
     avsandare: author?.username ?? null,
     adress: 'svalla.se/forum',

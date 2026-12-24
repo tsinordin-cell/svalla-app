@@ -108,7 +108,8 @@ export async function POST(req: NextRequest) {
 interface NotifyParams {
   threadId:           string
   threadTitle:        string
-  threadOwnerId:      string
+  /** null när den som startade tråden har raderat sitt konto */
+  threadOwnerId:      string | null
   categoryId:         string
   posterId:           string
   mentionedUsernames: string[]
@@ -176,12 +177,13 @@ async function notifyForumParticipants({
         .neq('user_id', posterId),
     ])
 
-    const prevParticipants = [...new Set((prevPosts ?? []).map((p: { user_id: string }) => p.user_id))]
+    const prevParticipants = [...new Set((prevPosts ?? []).map((p: { user_id: string | null }) => p.user_id))]
+      .filter((id): id is string => !!id)
     const subscriberIds    = (subscribers ?? []).map((s: { user_id: string }) => s.user_id)
 
     // Collect recipients: thread owner + subscribers + past participants, excluding poster + mentioned
     const recipientSet = new Set<string>()
-    if (threadOwnerId !== posterId && !mentionedIds.has(threadOwnerId)) recipientSet.add(threadOwnerId)
+    if (threadOwnerId && threadOwnerId !== posterId && !mentionedIds.has(threadOwnerId)) recipientSet.add(threadOwnerId)
     subscriberIds.forEach(uid => { if (!mentionedIds.has(uid)) recipientSet.add(uid) })
     prevParticipants
       .filter(uid => uid !== threadOwnerId && !mentionedIds.has(uid))
@@ -191,7 +193,7 @@ async function notifyForumParticipants({
     if (recipientSet.size === 0) return
 
     // Insert DB notification for thread owner (only if not already mentioned)
-    if (threadOwnerId !== posterId && !mentionedIds.has(threadOwnerId)) {
+    if (threadOwnerId && threadOwnerId !== posterId && !mentionedIds.has(threadOwnerId)) {
       const { error: notifErr } = await svc.from('notifications').insert({
         user_id:      threadOwnerId,
         actor_id:     posterId,

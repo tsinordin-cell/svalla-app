@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { checkRateLimit } from '@/lib/rateLimit'
+import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
 
 // PostgREST .or() använder ',' '(' ')' som syntaxseparatorer och '*' som ILIKE-wildcard.
 // Användarinput måste sanitas så att en sökterm inte kan bryta ut ur ilike-värdet
@@ -39,6 +40,7 @@ export async function GET(req: NextRequest) {
       .from('forum_threads')
       .select('id, category_id, title, body, created_at, user_id, reply_count')
       .eq('in_spam_queue', false)
+      .neq('title', BORTTAGEN_TEXT)
       .or(`title.ilike.${pattern},body.ilike.${pattern}`)
       .order('last_reply_at', { ascending: false })
       .limit(20)
@@ -48,7 +50,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Enrich with author usernames
-    const userIds = [...new Set(data.map(t => t.user_id))]
+    const userIds = [...new Set(data.map(t => t.user_id))].filter((id): id is string => !!id)
     const { data: users } = await supabase
       .from('users')
       .select('id, username')

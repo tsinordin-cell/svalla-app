@@ -6,6 +6,7 @@
  */
 
 import { kastaVidDatabasfel } from '@/lib/databasfel'
+import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
 import { createPublicSupabaseClient, createServerSupabaseClient } from '@/lib/supabase-server'
 
 // Re-exportera typer + statisk data från den client-säkra filen
@@ -107,8 +108,20 @@ export async function getForumCategories(publik = false): Promise<ForumCategory[
       .select('id, name, description, icon, sort_order, thread_count, post_count')
       .order('sort_order')
     if (error || !data) return STATIC_CATEGORIES
-    const merged = (data as Array<Partial<ForumCategory> & { id: string }>)
-      .map(mergeWithStatic)
+    const rader = data as Array<Partial<ForumCategory> & { id: string }>
+    // Antalet trådar räknas ur trådarna. Databasens räknare går bara uppåt, och stod fel i tre av
+    // nio kategorier (mätt 2026-12-24: Segling 6 mot 9, Nybörjare 1 mot 2, Loppis 7 mot 4).
+    const antal = await Promise.all(rader.map(async r => {
+      const { count, error: raknaFel } = await supabase
+        .from('forum_threads')
+        .select('id', { count: 'exact', head: true })
+        .eq('category_id', r.id)
+        .eq('in_spam_queue', false)
+        .neq('title', BORTTAGEN_TEXT)
+      return raknaFel || count === null ? r.thread_count : count
+    }))
+    const merged = rader
+      .map((r, i) => mergeWithStatic({ ...r, thread_count: antal[i] }))
       .filter((c): c is ForumCategory => c !== null)
     return merged.length > 0 ? merged : STATIC_CATEGORIES
   } catch {
@@ -149,6 +162,7 @@ export async function getThreadsByCategory(categoryId: string, page = 0, publik 
       .select('id, category_id, user_id, title, body, is_pinned, is_locked, view_count, reply_count, last_reply_at, last_reply_user_id, in_spam_queue, created_at, listing_data')
       .eq('category_id', categoryId)
       .eq('in_spam_queue', false)
+      .neq('title', BORTTAGEN_TEXT) // tömda trådar nås med länk men listas inte
       .order('is_pinned', { ascending: false })
       .order('last_reply_at', { ascending: false })
       .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
@@ -156,7 +170,8 @@ export async function getThreadsByCategory(categoryId: string, page = 0, publik 
     if (!data || data.length === 0) return []
 
     // Enrich with author names + last reply authors
-    const authorIds = [...new Set(data.map(t => t.user_id))]
+    // Raderade konton har user_id null, och null i .in() fäller hela frågan: då saknade alla namn.
+    const authorIds = [...new Set(data.map(t => t.user_id))].filter((id): id is string => !!id)
     const lastReplyIds = data
       .map(t => t.last_reply_user_id)
       .filter((id): id is string => !!id && !authorIds.includes(id))
@@ -213,12 +228,14 @@ export async function getThreadsByIsland(
       .select('id, category_id, user_id, title, body, is_pinned, is_locked, view_count, reply_count, last_reply_at, last_reply_user_id, in_spam_queue, created_at, island_slug')
       .eq('island_slug', islandSlug)
       .eq('in_spam_queue', false)
+      .neq('title', BORTTAGEN_TEXT)
       .order('last_reply_at', { ascending: false })
       .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
 
     if (!data || data.length === 0) return []
 
-    const authorIds = [...new Set(data.map(t => t.user_id))]
+    // Raderade konton har user_id null, och null i .in() fäller hela frågan: då saknade alla namn.
+    const authorIds = [...new Set(data.map(t => t.user_id))].filter((id): id is string => !!id)
     const lastReplyIds = data
       .map(t => t.last_reply_user_id)
       .filter((id): id is string => !!id && !authorIds.includes(id))
@@ -288,7 +305,7 @@ export async function getPostsByThread(
     if (!data) return []
 
     const postIds = data.map(p => p.id)
-    const userIds = [...new Set(data.map(p => p.user_id))]
+    const userIds = [...new Set(data.map(p => p.user_id))].filter((id): id is string => !!id)
 
     // Batch: authors + like counts + user-liked
     const [usersResult, likeCountsResult, userLikedResult] = await Promise.all([

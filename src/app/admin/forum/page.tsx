@@ -3,6 +3,7 @@ import { getAdminClient } from '@/lib/supabase-admin'
 import { redirect } from 'next/navigation'
 import ForumQueueActions from './ForumQueueActions'
 import { adminRad } from '@/lib/adminRad'
+import { kastaVidDatabasfel } from '@/lib/databasfel'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,26 +25,30 @@ export default async function AdminForumPage({
   const page  = Math.max(0, parseInt(sp.page ?? '0', 10))
   const LIMIT = 25
 
-  // Hämta spam-kö
+  // Hämta spam-kö. Med admin-klienten: databasens regler visar bara ens egna köade rader, även för
+  // en admin, så andras inlägg syntes aldrig här (2026-12-24). Admin-kontrollen ovan är redan gjord.
+  const db = getAdminClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let items: Array<Record<string, any>> = []
 
   if (tab === 'threads') {
-    const { data } = await supabase
+    const { data, error } = await db
       .from('forum_threads')
       .select('id, title, body, created_at, category_id, user_id')
       .eq('in_spam_queue', true)
       .order('created_at', { ascending: false })
       .range(page * LIMIT, (page + 1) * LIMIT - 1)
+    kastaVidDatabasfel(error, 'forumkön') // ett fel får inte se ut som en tom kö
     items = data ?? []
   } else {
-    const { data } = await supabase
+    const { data, error } = await db
       .from('forum_posts')
       .select('id, body, created_at, thread_id, user_id')
       .eq('in_spam_queue', true)
       .eq('is_deleted', false)
       .order('created_at', { ascending: false })
       .range(page * LIMIT, (page + 1) * LIMIT - 1)
+    kastaVidDatabasfel(error, 'forumkön') // ett fel får inte se ut som en tom kö
     items = data ?? []
   }
 
@@ -51,9 +56,9 @@ export default async function AdminForumPage({
   // E-post läses med tjänsteklienten (revision 2026-10-02): användares e-post
   // ska bara läsas på servern, aldrig via en användarsession. Admin-kontrollen
   // ovan har redan körts.
-  const userIds = [...new Set(items.map(i => i.user_id as string))]
+  const userIds = [...new Set(items.map(i => i.user_id as string | null))].filter((id): id is string => !!id)
   const { data: users } = userIds.length
-    ? await getAdminClient().from('users').select('id, username, email').in('id', userIds)
+    ? await db.from('users').select('id, username, email').in('id', userIds)
     : { data: [] }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const umap = new Map((users ?? []).map((u: any) => [u.id, u]))
@@ -62,8 +67,8 @@ export default async function AdminForumPage({
 
   // Räkna totalt i kön
   const [{ count: threadCount }, { count: postCount }] = await Promise.all([
-    supabase.from('forum_threads').select('*', { count: 'exact', head: true }).eq('in_spam_queue', true),
-    supabase.from('forum_posts').select('*', { count: 'exact', head: true }).eq('in_spam_queue', true).eq('is_deleted', false),
+    db.from('forum_threads').select('id', { count: 'exact', head: true }).eq('in_spam_queue', true),
+    db.from('forum_posts').select('id', { count: 'exact', head: true }).eq('in_spam_queue', true).eq('is_deleted', false),
   ])
 
   return (

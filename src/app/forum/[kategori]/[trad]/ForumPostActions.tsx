@@ -5,7 +5,7 @@ import { useForumViewer } from './ForumViewer'
 
 interface Props {
   postId: string
-  authorId: string
+  authorId: string | null
   initialBody: string
   /** Om det är en tråd (OP) — skickar till threads-API och omdirigerar vid delete */
   isThread?: boolean
@@ -27,10 +27,11 @@ export default function ForumPostActions({
   const { viewerId } = useForumViewer()
   const currentUserId = viewerId ?? null
   const router = useRouter()
-  const [mode, setMode] = useState<'idle' | 'edit' | 'deleting'>('idle')
+  const [mode, setMode] = useState<'idle' | 'edit'>('idle')
   const [body, setBody]   = useState(initialBody)
   const [title, setTitle] = useState(initialTitle)
   const [saving, setSaving] = useState(false)
+  const [tarBort, setTarBort] = useState(false)
   const [err, setErr]     = useState('')
   const [deleted, setDeleted] = useState(false)
 
@@ -70,20 +71,34 @@ export default function ForumPostActions({
   }
 
   async function del() {
-    if (!confirm('Vill du verkligen ta bort detta?')) return
+    const fraga = !isThread
+      ? 'Ta bort svaret? Det går inte att ångra.'
+      : categoryId === 'loppis'
+        ? 'Ta bort annonsen? Text, uppgifter och bilder försvinner. Har andra svarat ligger deras svar kvar. Det går inte att ångra.'
+        : 'Ta bort tråden? Rubrik, text och bilder försvinner. Har andra svarat ligger deras svar kvar. Det går inte att ångra.'
+    if (!confirm(fraga)) return
     setSaving(true)
+    setTarBort(true)
+    setErr('')
     try {
       const res = await fetch(apiBase, { method: 'DELETE' })
       if (res.ok) {
         if (isThread && categoryId) {
-          router.push(`/forum/${categoryId}`)
-        } else {
-          setDeleted(true)
-          router.refresh()
+          // Riktig sidladdning: routerns egen cache kan annars visa listan som den såg ut nyss.
+          window.location.assign(`/forum/${categoryId}`)
+          return
         }
+        setDeleted(true)
+        router.refresh()
+        return
       }
+      const data = await res.json().catch(() => null)
+      setErr(data?.error ?? 'Det gick inte att ta bort just nu. Försök igen om en stund.')
+    } catch {
+      setErr('Ingen kontakt med Svalla just nu. Ladda om sidan och se om det ligger kvar.')
     } finally {
       setSaving(false)
+      setTarBort(false)
     }
   }
 
@@ -151,9 +166,9 @@ export default function ForumPostActions({
   }
 
   return (
-    <div style={{ display: 'flex', gap: 4, marginTop: 8 }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
       <button
-        onClick={() => setMode('edit')}
+        onClick={() => { setErr(''); setMode('edit') }}
         style={{ ...btnBase, color: 'var(--sea)', background: 'rgba(10,123,140,0.06)' }}
       >
         Redigera
@@ -163,8 +178,9 @@ export default function ForumPostActions({
         disabled={saving}
         style={{ ...btnBase, color: 'var(--red, #ef4444)', background: 'rgba(239,68,68,0.06)' }}
       >
-        {saving && mode === 'deleting' ? '…' : 'Ta bort'}
+        {tarBort ? 'Tar bort …' : 'Ta bort'}
       </button>
+      {err && <p role="alert" style={{ flexBasis: '100%', fontSize: 14, lineHeight: 1.45, color: 'var(--red-text)', margin: '6px 0 0' }}>{err}</p>}
     </div>
   )
 }

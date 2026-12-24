@@ -139,10 +139,13 @@ export default function ForumPostList({
   posts,
   threadId,
   bestPostId,
+  stangd = false,
 }: {
   posts: PostData[]
   threadId: string
   bestPostId: string | null
+  /** Tråden tar inte emot svar, så det finns inget att citera till. */
+  stangd?: boolean
 }) {
   const { isThreadOwner } = useForumViewer()
   // Utgångsläget måste matcha serverns rendering ('aldst'), annars
@@ -218,7 +221,7 @@ export default function ForumPostList({
                       isBest={isBest}
                     />
                   )}
-                  <ForumQuoteButton username={post.author?.username ?? 'Okänd'} body={post.body} />
+                  {!stangd && <ForumQuoteButton username={post.author?.username ?? 'Okänd'} body={post.body} />}
                   <ForumPostActions
                     postId={post.id}
                     authorId={post.user_id}

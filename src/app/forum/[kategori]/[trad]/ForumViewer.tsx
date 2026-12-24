@@ -56,7 +56,8 @@ export function ForumViewerProvider({
   children,
 }: {
   threadId: string
-  threadOwnerId: string
+  /** null när den som skrev har tagit bort tråden eller raderat sitt konto */
+  threadOwnerId: string | null
   postIds: string[]
   isLoppis: boolean
   children: ReactNode
@@ -96,7 +97,8 @@ export function ForumViewerProvider({
   return (
     <Ctx.Provider value={{
       viewerId,
-      isThreadOwner: viewerId === threadOwnerId,
+      // Utan ägare är ingen ägare: null === null gjorde annars varje utloggad till det.
+      isThreadOwner: !!viewerId && viewerId === threadOwnerId,
       likedPostIds,
       isSubscribed,
       isSaved,

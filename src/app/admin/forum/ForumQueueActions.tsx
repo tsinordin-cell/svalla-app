@@ -9,17 +9,25 @@ export default function ForumQueueActions({
   type: 'thread' | 'post'
 }) {
   const [loading, setLoading] = useState<'approve' | 'delete' | null>(null)
+  const [fel, setFel] = useState('')
   const [done, setDone] = useState<'approved' | 'deleted' | null>(null)
 
   async function act(action: 'approve' | 'delete') {
+    const vad = type === 'thread' ? 'tråden' : 'svaret'
+    if (action === 'delete' && !confirm(`Ta bort ${vad}? Det går inte att ångra.`)) return
     setLoading(action)
+    setFel('')
     try {
       const res = await fetch('/api/admin/forum', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, type, action }),
       })
-      if (res.ok) setDone(action === 'approve' ? 'approved' : 'deleted')
+      if (res.ok) { setDone(action === 'approve' ? 'approved' : 'deleted'); return }
+      const data = await res.json().catch(() => null)
+      setFel(data?.error ?? 'Det gick inte just nu. Försök igen om en stund.')
+    } catch {
+      setFel('Ingen kontakt med Svalla just nu. Ladda om sidan och se om inlägget ligger kvar.')
     } finally {
       setLoading(null)
     }
@@ -37,7 +45,7 @@ export default function ForumQueueActions({
   }
 
   return (
-    <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
       <button
         onClick={() => act('approve')}
         disabled={loading !== null}
@@ -64,6 +72,7 @@ export default function ForumQueueActions({
       >
         {loading === 'delete' ? '…' : '✗ Ta bort'}
       </button>
+      {fel && <p role="alert" style={{ flexBasis: '100%', fontSize: 14, lineHeight: 1.45, color: 'var(--red-text)', margin: 0 }}>{fel}</p>}
     </div>
   )
 }

@@ -281,7 +281,7 @@ describe('/api/account/delete: allt tas bort', () => {
     const bort = raderingar().filter(a => a.tabell === 'forum_threads')
     expect(bort.map(a => a.filter)).toEqual([[['eq', 'user_id', ID], ['in', 'id', ['a1', 'a3']]]])
     const mask = s.anrop.find(a => a.metod === 'update' && a.tabell === 'forum_threads')
-    expect(mask?.rad).toEqual({ body: '[Borttaget av användare]', title: '[Borttaget av användare]', listing_data: null })
+    expect(mask?.rad).toEqual({ body: '[Borttaget av användare]', title: '[Borttaget av användare]', listing_data: null, island_slug: null, is_locked: true })
     const fraga = s.anrop.find(a => a.metod === 'select' && a.tabell === 'forum_posts')
     expect(fraga?.filter).toContainEqual(['or', `user_id.is.null,user_id.neq.${ID}`])
   })

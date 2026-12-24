@@ -23,6 +23,7 @@ import Icon from '@/components/Icon'
 import { emojiToIcon } from '@/lib/iconMap'
 import { ogSida } from '@/lib/og-standard'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import { tradrubrik } from '@/lib/forumBorttagen'
 
 export const revalidate = 60
 
@@ -199,6 +200,7 @@ export default async function PublicProfilePage({
  .select('id, body, created_at, thread_id, forum_threads(id, title, category_id)')
  .eq('user_id', userRow.id)
  .eq('in_spam_queue', false)
+ .eq('is_deleted', false) // borttagna svar visades annars kvar här (2026-12-24)
  .order('created_at', { ascending: false })
  .limit(20),
  ])
@@ -694,7 +696,7 @@ function ForumActivityTab({
  const href = thread?.id && thread?.category_id
  ? `/forum/${thread.category_id}/${thread.id}#post-${p.id}`
  : '/forum'
- const threadTitle = thread?.title ?? 'Okänd tråd'
+ const threadTitle = thread ? tradrubrik(thread) : 'Okänd tråd'
  const bodyPreview = (p.body as string).slice(0, 100).replace(/\s+/g, ' ').trim()
 
  return (
