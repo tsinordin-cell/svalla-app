@@ -1,4 +1,4 @@
-import { AVATAR_MAX_PX, ritaOmBildUtanMetadata } from './komprimeraBild'
+import { AVATAR_MAX_PX, FEL_BILD, ritaOmBildUtanMetadata } from './komprimeraBild'
 
 /**
  * Profilbilden, samma väg i guiden för nya konton och i "Redigera profil" (2026-12-24):
@@ -14,7 +14,7 @@ type Klient = {
   from: (tabell: 'users') => { update: (rad: { avatar: string }) => { eq: (kolumn: 'id', id: string) => PromiseLike<{ error: Fel }> } }
 }
 
-export const FEL_LASA = 'Den filen går inte att läsa som bild. Välj en annan, gärna JPG eller PNG.'
+export const FEL_LASA = FEL_BILD
 export const FEL_UPPLADDNING = 'Bilden gick inte att ladda upp. Kolla uppkopplingen och försök igen, eller hoppa över så länge.'
 export const FEL_SPARA = 'Kunde inte spara bilden. Försök igen, eller hoppa över så länge.'
 

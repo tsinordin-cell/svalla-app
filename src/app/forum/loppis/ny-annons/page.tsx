@@ -11,6 +11,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { createClient, getViewer } from '@/lib/supabase'
 import { analytics } from '@/lib/analytics'
+import { bildUtanMetadata, FEL_BILD } from '@/lib/komprimeraBild'
 
 const CONDITIONS = ['Nyskick', 'Mycket bra', 'Bra', 'Acceptabelt', 'Renoveringsobjekt'] as const
 const CATEGORIES = ['Båt', 'Motor', 'Tillbehör', 'Säkerhet', 'Övrigt'] as const
@@ -68,7 +69,9 @@ export default function NyAnnonsPage() {
           continue
         }
         const fd = new FormData()
-        fd.append('file', file)
+        const klar = await bildUtanMetadata(file).catch(() => null)
+        if (!klar) { setErr(FEL_BILD); continue }
+        fd.append('file', klar)
         const res = await fetch('/api/forum/upload-image', { method: 'POST', body: fd })
         const data = await res.json()
         if (!res.ok) {

@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase'
 import Icon from '@/components/Icon'
 import MentionAutocomplete, { type MentionUser } from './MentionAutocomplete'
 import TripPickerModal from './TripPickerModal'
+import { bildUtanMetadata, FEL_BILD } from '@/lib/komprimeraBild'
 
 interface Props {
   threadId: string
@@ -106,7 +107,9 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
     setErr('')
     try {
       const fd = new FormData()
-      fd.append('file', file)
+      const klar = await bildUtanMetadata(file).catch(() => null)
+      if (!klar) { setErr(FEL_BILD); return }
+      fd.append('file', klar)
       const res = await fetch('/api/forum/upload-image', { method: 'POST', body: fd })
       const data = await res.json()
       if (!res.ok || !data.url) {

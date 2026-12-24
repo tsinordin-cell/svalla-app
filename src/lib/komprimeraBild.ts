@@ -16,10 +16,30 @@
  * bara kopierad inne i `/logga/manuell`. Den bor här nu så att alla
  * uppladdningsvägar delar samma beteende.
  *
- * Faller alltid tillbaka på originalfilen om något går fel (trasig fil,
- * canvas som inte kan rita, format webbläsaren inte kan avkoda). En
- * uppladdning ska aldrig misslyckas för att komprimeringen inte gick.
+ * Vinner komprimeringen inget behålls originalet, med samma kvalitet men utan dolda
+ * uppgifter i filen (bildMetadata.ts, 2026-12-24). En fil som varken går att rita om
+ * eller rensa stoppas med FEL_BILD, så att anroparen kan be om en annan bild.
  */
+import { utanMetadata } from './bildMetadata'
+
+export const FEL_BILD = 'Den filen går inte att läsa som bild. Välj en annan, gärna JPG eller PNG.'
+
+/** Samma bild utan metadata, eller null om formatet inte går att rensa (HEIC, trasig fil). */
+async function rensad(file: File): Promise<File | null> {
+  const ren = utanMetadata(new Uint8Array(await file.arrayBuffer()))
+  return ren && new File([ren as BlobPart], file.name, { type: file.type })
+}
+
+/**
+ * Bilden i full kvalitet men utan metadata, för uppladdningar som inte förminskas.
+ * HEIC går inte att rensa på plats och ritas om, om webbläsaren kan läsa det.
+ */
+export async function bildUtanMetadata(file: File): Promise<File> {
+  const ren = await rensad(file)
+  if (ren) return ren
+  // 4096 px: större ytor än så kan iPhone inte alltid rita.
+  try { return await ritaOmBildUtanMetadata(file, 4096, 0.92) } catch { throw new Error(FEL_BILD) }
+}
 
 /** Foton: 1920 px räcker för allt vi visar, även lightbox på stor skärm. */
 export const FOTO_MAX_PX = 1920
@@ -31,9 +51,13 @@ export async function komprimeraBild(
   maxPx = FOTO_MAX_PX,
   kvalitet = 0.82,
 ): Promise<File> {
-  // Inte en bild (t.ex. video eller HEIC som webbläsaren inte avkodar) → orörd.
-  if (!file.type.startsWith('image/')) return file
-  return new Promise((resolve) => {
+  const utanAttKrympa = async (omritad?: File) => {
+    const ut = (await rensad(file)) ?? omritad
+    if (!ut) throw new Error(FEL_BILD)
+    return ut
+  }
+  if (!file.type.startsWith('image/')) return utanAttKrympa()
+  return new Promise((resolve, reject) => {
     const img = new Image()
     const url = URL.createObjectURL(file)
     img.onload = () => {
@@ -46,26 +70,27 @@ export async function komprimeraBild(
       const canvas = document.createElement('canvas')
       canvas.width = width; canvas.height = height
       const ctx = canvas.getContext('2d')
-      if (!ctx) { resolve(file); return }
+      if (!ctx) { utanAttKrympa().then(resolve, reject); return }
       ctx.drawImage(img, 0, 0, width, height)
       canvas.toBlob(
         (blob) => {
-          if (!blob) { resolve(file); return }
+          if (!blob) { utanAttKrympa().then(resolve, reject); return }
+          const omritad = new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' })
           // Om komprimeringen inte vann något (redan liten, eller PNG med
-          // transparens som blir större som JPEG) — behåll originalet.
-          if (blob.size >= file.size) { resolve(file); return }
-          resolve(new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' }))
+          // transparens som blir större som JPEG): behåll originalets bild.
+          if (blob.size >= file.size) { utanAttKrympa(omritad).then(resolve, reject); return }
+          resolve(omritad)
         },
         'image/jpeg', kvalitet,
       )
     }
-    img.onerror = () => { URL.revokeObjectURL(url); resolve(file) }
+    img.onerror = () => { URL.revokeObjectURL(url); utanAttKrympa().then(resolve, reject) }
     img.src = url
   })
 }
 
 /**
- * Som komprimeraBild, men faller ALDRIG tillbaka på originalfilen.
+ * Som komprimeraBild, men ritar ALLTID om bilden.
  *
  * Används för bilder i direktmeddelanden (2026-11-25). Originalfilen från
  * telefonen bär ofta platsdata (GPS) i EXIF. Att rita om bilden på en canvas
