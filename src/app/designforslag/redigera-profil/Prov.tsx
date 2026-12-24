@@ -2,6 +2,7 @@
 import { useLayoutEffect, useEffect, useState } from 'react'
 import type { User } from '@/lib/supabase'
 import EditSheet from '@/app/profil/RedigeraProfilArk'
+import ProvBilder from './ProvBilder'
 
 const TESTKONTO = {
   id: '00000000-0000-0000-0000-000000000000',
@@ -28,7 +29,7 @@ function simuleraTangentbord(kb: number) {
   }
 }
 
-export default function Prov({ kb, lage, fokus, skrollaTillBotten }: { kb: number; lage: 'over' | 'krymper'; fokus: boolean; skrollaTillBotten: boolean }) {
+export default function Prov({ kb, lage, fokus, skrollaTillBotten, provbilder = false }: { provbilder?: boolean; kb: number; lage: 'over' | 'krymper'; fokus: boolean; skrollaTillBotten: boolean }) {
   const [oppen, setOppen] = useState(false)
   const [visaTangentbord, setVisaTangentbord] = useState<null | (() => void)>(null)
 
@@ -56,6 +57,7 @@ export default function Prov({ kb, lage, fokus, skrollaTillBotten }: { kb: numbe
       <h1 style={{ fontSize: 20, margin: '0 0 8px' }}>Kontrollsida: Redigera profil</h1>
       <p style={{ fontSize: 14, color: 'var(--txt2)', margin: '0 0 16px' }}>Samma ark som på din profil. Inget sparas här.</p>
       <button onClick={() => setOppen(true)} style={{ padding: '10px 16px', borderRadius: 12, border: '1.5px solid rgba(10,123,140,0.2)', background: 'var(--white)', fontWeight: 700, color: 'var(--sea)' }}>Öppna Redigera profil</button>
+      {provbilder && <ProvBilder />}
       {oppen && <EditSheet user={TESTKONTO} provlage onClose={() => setOppen(false)} onSaved={() => setOppen(false)} />}
       {kb > 0 && lage === 'over' && (
         <div aria-hidden="true" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, height: kb, background: '#cfd3d9', zIndex: 2147483647, display: 'flex', alignItems: 'center', justifyContent: 'center', font: '600 14px system-ui', color: '#555', pointerEvents: 'none' }}>Tangentbord (simulerat)</div>

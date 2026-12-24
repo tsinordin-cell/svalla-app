@@ -6,8 +6,7 @@ import { createClient } from '@/lib/supabase'
 import { track } from '@/lib/analytics-events'
 import { rangordnaForslag } from '@/lib/rangordnaForslag'
 import { validateUsername } from '@/lib/username'
-import { ritaOmBildUtanMetadata, AVATAR_MAX_PX } from '@/lib/komprimeraBild'
-import { laddaUppProfilbild, sparaProfilbild } from '@/lib/sparaProfilbild'
+import { FEL_LASA, lasProfilbild, laddaUppProfilbild, sparaProfilbild } from '@/lib/sparaProfilbild'
 import { GUIDE_VERSION } from '@/lib/guidenForst'
 import { GUIDE_OK_NYCKEL } from '@/components/GuideKontroll'
 import { normaliseraHamn, ortForHamn, hittaHamn } from '@/lib/hamnval'
@@ -476,11 +475,11 @@ export default function OnboardingFlow({ userId, halsning, befintligt = false, s
     if (!fil) return
     setError(''); setLaserBild(true)
     try {
-      const klar = await ritaOmBildUtanMetadata(fil, AVATAR_MAX_PX)
+      const klar = await lasProfilbild(fil)
       setBildFil(klar)
       setBildVisning(URL.createObjectURL(klar))
     } catch {
-      setError('Den filen går inte att läsa som bild. Välj en annan, gärna JPG eller PNG.')
+      setError(FEL_LASA)
     }
     setLaserBild(false)
   }
