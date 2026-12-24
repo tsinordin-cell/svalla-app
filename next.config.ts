@@ -4,8 +4,7 @@ import {
   kallkartDevtool,
   kallkartLage,
   kallkartRad,
-  sentryPluginInstallningar,
-} from './src/lib/sentryKallkartor'
+  sentryPluginInstallningar, kartorUtanforFunktionerna } from './src/lib/sentryKallkartor'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -444,6 +443,11 @@ function medKallkartor(
     // kompileringen (next/dist/build/index.js, useBuildWorker). De behövs för
     // minnet: byggmaskinen har 8 GB.
     experimental: { ...grund.experimental, webpackBuildWorker: true },
+    // Serverns kartor laddas upp men ska inte in i serverfunktionerna.
+    outputFileTracingExcludes: {
+      ...grund.outputFileTracingExcludes,
+      '*': [...(grund.outputFileTracingExcludes?.['*'] ?? []), ...kartorUtanforFunktionerna(grund.distDir)],
+    },
     webpack(config, { dev, isServer, nextRuntime, dir }) {
       if (dev) return config
       if (!config.devtool) config.devtool = kallkartDevtool(isServer)

@@ -88,6 +88,16 @@ export function kallkartDevtool(isServer: boolean): 'source-map' | 'hidden-sourc
   return isServer ? 'source-map' : 'hidden-source-map'
 }
 
+/**
+ * Serverns kartor ska inte följa med in i serverfunktionerna. Next spårar annars in dem
+ * (MÄTT i provbygge 2026-12-24: 4 357 hänvisningar i 371 spårfiler, kartorna 85 MB mot
+ * kodens 74 MB). Sentry läser kartorna från uppladdningen, servern behöver dem aldrig.
+ * Värdet läggs under nyckeln '*' i outputFileTracingExcludes.
+ */
+export function kartorUtanforFunktionerna(distDir?: string): string[] {
+  return [path.posix.join((distDir ?? '.next').replace(/\\/g, '/'), 'server', '**', '*.map')]
+}
+
 /** Tar bort nyckeln ur en text innan den skrivs i byggloggen. */
 export function utanNyckel(text: string, nyckel: string): string {
   const utan = nyckel.length > 0 ? text.split(nyckel).join('[nyckeln dold]') : text
@@ -143,7 +153,7 @@ export function sentryPluginInstallningar(
     errorHandler(fel: Error) {
       console.warn(
         `[källkartor] VARNING: ${namn} kunde inte laddas upp till Sentry. Bygget fortsätter. ` +
-          utanNyckel(fel.message, nyckel),
+          utanNyckel(fel.message, nyckel).replace(/--header \S+ /g, ''),
       )
     },
     sourcemaps: {
@@ -151,12 +161,13 @@ export function sentryPluginInstallningar(
       ignore: hoppaOver,
       rewriteSources: rensaKallvag,
       // Bara webbläsardelens kartor tas bort: det är de som annars skulle gå
-      // att hämta från sajten. Serverns kartor ligger kvar, för enligt
+      // att hämta från sajten. Stilmallarnas kartor också (sex stycken låg kvar
+      // i provbygget 2026-12-24). Serverns kartor ligger kvar, för enligt
       // @sentry/nextjs faller Vercels bygge om de tas bort
       // (getsentry/sentry-javascript#13099).
       filesToDeleteAfterUpload: del.isServer
         ? undefined
-        : ['*.js.map', '*.mjs.map', '*.cjs.map'].map(f => path.posix.join(bygg, 'static', '**', f)),
+        : ['*.js.map', '*.mjs.map', '*.cjs.map', '*.css.map'].map(f => path.posix.join(bygg, 'static', '**', f)),
     },
     release: {
       inject: false,
