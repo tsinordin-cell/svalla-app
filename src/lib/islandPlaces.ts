@@ -147,7 +147,7 @@ const hamtaAllaPlatser = unstable_cache(
     if (!data || data.length === 0) throw new Error('islandPlaces: tom platslista')
     return data as Platsrad[]
   },
-  ['island-places-alla-v1'],
+  ['island-places-alla-v2'],
   { revalidate: 3600 },
 )
 
