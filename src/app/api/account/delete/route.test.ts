@@ -21,6 +21,7 @@ const s = vi.hoisted(() => ({
   samtal: [] as { conversation_id: string }[],
   turer: [] as { id: string }[],
   filer: {} as Record<string, { name: string }[]>,
+  lagringFel: '',
 }))
 
 vi.mock('next/headers', () => ({ cookies: async () => ({ getAll: () => [] }) }))
@@ -120,7 +121,15 @@ vi.mock('@/lib/supabase-admin', () => ({
     storage: {
       from: (hink: string) => ({
         list: async (mapp: string) => ({ data: s.filer[`${hink}/${mapp}`] ?? [], error: null }),
-        remove: async (sokvagar: string[]) => { s.logg.push(`remove:${hink}:${sokvagar.join(',')}`); return { error: null } },
+        remove: async (sokvagar: string[]) => {
+          if (s.lagringFel === hink) return { error: { message: 'lagringen nere' } }
+          s.logg.push(`remove:${hink}:${sokvagar.join(',')}`)
+          for (const nyckel of Object.keys(s.filer)) {
+            const mapp = nyckel.slice(nyckel.indexOf('/') + 1)
+            if (nyckel.startsWith(`${hink}/`)) s.filer[nyckel] = s.filer[nyckel]!.filter(f => !sokvagar.includes(mapp ? `${mapp}/${f.name}` : f.name))
+          }
+          return { error: null }
+        },
       }),
     },
     auth: { admin: { deleteUser: async (id: string) => { s.logg.push(`deleteUser:${id}`); return { error: s.authFel ? { message: 'auth nere' } : null } } } },
@@ -172,6 +181,7 @@ beforeEach(() => {
   s.samtal = []
   s.turer = []
   s.filer = {}
+  s.lagringFel = ''
   vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x')
   vi.stubEnv('RESEND_API_KEY', '')
 })
@@ -301,6 +311,29 @@ describe('/api/account/delete: allt tas bort', () => {
     expect(s.logg).toContain(`remove:trips:${ID}-1.jpg`)
     expect(s.logg).toContain(`dmbilder:${K1}/${ID}/${FIL}.jpg`)
     expect(s.logg).toContain(`samtal:${K1}`)
+  })
+
+  it('går en bild inte att ta bort raderas inget annat, och nästa försök blir klart', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, advanceTimeDelta: 1000 })
+    s.filer['images/avatars'] = [{ name: `${ID}.jpg` }]
+    s.filer['trips/'] = [{ name: `${ID}-1.jpg` }]
+    s.filer[`forum-images/${ID}`] = [{ name: 'a.jpg' }]
+    s.prenumeration = { stripe_subscription_id: 'sub_9', stripe_customer_id: 'cus_9', status: 'active' }
+    s.lagringFel = 'trips'
+    const res = await post({ confirm: 'RADERA' })
+    expect(res.status).toBe(503)
+    expect((await res.json()).error).toContain('Kontot är inte raderat än')
+    expect(s.logg).toContain('rapport:turbilder')
+    expect(s.anrop).toEqual([])
+    expect(s.logg.some(r => /^(deleteUser|stripe-cancel|stada)/.test(r))).toBe(false)
+    expect(s.filer['images/avatars']).toEqual([])
+    expect(s.filer['trips/']).toHaveLength(1)
+
+    s.lagringFel = ''
+    expect((await post({ confirm: 'RADERA' })).status).toBe(200)
+    expect(Object.values(s.filer).flat()).toEqual([])
+    expect(s.logg).toContain(`deleteUser:${ID}`)
+    vi.useRealTimers()
   })
 
   it('säger upp en aktiv prenumeration, och ett Stripe-fel stoppar inte raderingen', async () => {

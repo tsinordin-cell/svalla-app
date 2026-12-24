@@ -12,11 +12,13 @@ import { logger } from '@/lib/logger'
 import {
   epostAdresser,
   mejlloggAldreAn,
+  raderaPublikaBilder,
   raderaPostHogPerson,
   raderingsbekraftelse,
   rapporteraRaderingsfel,
   rensaGammalMejllogg,
   stadaPersonuppgifter,
+  taBortEgnaFiler,
   type RaderingsDb,
 } from './kontoRadering'
 
@@ -352,5 +354,77 @@ describe('rapporteraRaderingsfel', () => {
     if (!anrop) throw new Error('saknar sentry-anrop')
     const [err] = anrop
     expect((err as Error).message).toBe('strängfel')
+  })
+})
+
+/* Efterbildad lagring som svarar som Supabase: högst 100 filer om ingen gräns anges, sökning
+   på början av namnet, och fel som ett svar i stället för ett kastat fel. */
+describe('publika bilder vid kontoradering', () => {
+  const EGEN = '11111111-1111-4111-8111-111111111111'
+  const ANNAN = '22222222-2222-4222-8222-222222222222'
+  function lagring(start: string[]) {
+    const kvar = new Set(start)
+    const lage = { kvar, fel: (_sokvagar: string[] | null): string | null => null, blind: false }
+    const db = { storage: { from: (hink: string) => ({
+      list: async (mapp: string, val?: { limit?: number; offset?: number; search?: string }) => {
+        const nej = lage.fel(null)
+        if (nej) return { data: null, error: { message: nej } }
+        const forled = `${hink}/${mapp ? `${mapp}/` : ''}`
+        const namn = [...kvar].filter(f => f.startsWith(forled)).map(f => f.slice(forled.length)).filter(n => !n.includes('/') && n.startsWith(val?.search ?? ''))
+        return { data: namn.slice(val?.offset ?? 0, (val?.offset ?? 0) + (val?.limit ?? 100)).map(name => ({ name })), error: null }
+      },
+      remove: async (sokvagar: string[]) => {
+        const nej = lage.fel(sokvagar)
+        if (nej) return { error: { message: nej } }
+        if (!lage.blind) for (const p of sokvagar) kvar.delete(`${hink}/${p}`)
+        return { error: null }
+      },
+    }) } } as unknown as RaderingsDb
+    return { db, lage }
+  }
+  const andras = [`images/avatars/${ANNAN}.jpg`, `images/avatars/x-${EGEN}.jpg`, 'images/places/a.jpg', `trips/${ANNAN}-1.jpg`, `forum-images/${ANNAN}/a.jpg`]
+  const turer = (n: number) => Array.from({ length: n }, (_, i) => `trips/${EGEN}-${i}.jpg`)
+  const utanVantan = async () => {}
+
+  it('tar bort alla personens bilder, även fler än 100 och fler än 1000 turbilder, men ingen annans', async () => {
+    for (const antal of [101, 2300]) {
+      const { db, lage } = lagring([...andras, ...turer(antal), `images/avatars/${EGEN}.jpg`, `images/avatars/${EGEN}.png`, `forum-images/${EGEN}/a.jpg`])
+      expect(await raderaPublikaBilder(db, EGEN, vi.fn(), utanVantan)).toEqual([])
+      expect([...lage.kvar].sort()).toEqual([...andras].sort())
+    }
+  })
+  it('ett fel halvvägs märks, och nästa försök gör klart resten', async () => {
+    const { db, lage } = lagring([...andras, ...turer(2300), `forum-images/${EGEN}/a.jpg`])
+    let turanrop = 0
+    lage.fel = s => (s?.[0]?.startsWith(`${EGEN}-`) && ++turanrop > 1 ? 'lagringen nere' : null)
+    const vidFel = vi.fn()
+    expect(await raderaPublikaBilder(db, EGEN, vidFel, utanVantan)).toEqual(['turbilder'])
+    expect(vidFel).toHaveBeenCalledTimes(1)
+    expect([...lage.kvar].filter(f => f.startsWith(`trips/${EGEN}`))).toHaveLength(1300)
+    expect(lage.kvar.has(`forum-images/${EGEN}/a.jpg`)).toBe(false)
+    lage.fel = () => null
+    expect(await raderaPublikaBilder(db, EGEN, vidFel, utanVantan)).toEqual([])
+    expect([...lage.kvar].sort()).toEqual([...andras].sort())
+  })
+  it('ett tillfälligt fel klaras utan att personen märker något', async () => {
+    const { db, lage } = lagring([...andras, ...turer(3)])
+    let n = 0
+    lage.fel = () => (++n === 1 ? 'tillfälligt' : null)
+    const vidFel = vi.fn()
+    expect(await raderaPublikaBilder(db, EGEN, vidFel, utanVantan)).toEqual([])
+    expect(vidFel).not.toHaveBeenCalled()
+    expect([...lage.kvar].sort()).toEqual([...andras].sort())
+  })
+  it('säger till när lagringen svarar ja men filerna ligger kvar', async () => {
+    const { db, lage } = lagring(turer(2))
+    lage.blind = true
+    await expect(taBortEgnaFiler(db, 'trips', '', EGEN)).rejects.toThrow('ligger kvar')
+  })
+  it('rör inget utan ett giltigt konto-id', async () => {
+    for (const id of ['', '%', EGEN.slice(0, 8)]) {
+      const { db, lage } = lagring([...andras, ...turer(2)])
+      expect(await raderaPublikaBilder(db, id, vi.fn(), utanVantan)).toHaveLength(3)
+      expect(lage.kvar.size).toBe(andras.length + 2)
+    }
   })
 })

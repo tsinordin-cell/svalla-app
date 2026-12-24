@@ -39,7 +39,7 @@ export interface RaderingsDb {
     from(hink: string): {
       list(
         mapp: string,
-        opts?: { limit?: number; offset?: number },
+        opts?: { limit?: number; offset?: number; search?: string },
       ): PromiseLike<{
         data: { name: string }[] | null
         error: { message: string } | null
@@ -207,6 +207,64 @@ export async function raderaLagringsmapp(
     }
   }
   if (fel.length > 0) throw new Error(`${hink} bort: ${fel.join('; ')}`)
+}
+
+/**
+ * Tar bort användarens filer i en gemensam mapp, där filnamnet börjar med konto-id:t:
+ * profilbilden och turbilderna (lib/sparaProfilbild.ts, lib/turbildNamn.ts).
+ *
+ * Storage svarar med högst 100 filer om inget annat sägs, och ett nekat anrop kastar inte av
+ * sig självt. Därför listas mappen om tills den är tom, så att "borttaget" är kontrollerat.
+ */
+export async function taBortEgnaFiler(db: Pick<RaderingsDb, 'storage'>, hink: string, mapp: string, userId: string): Promise<void> {
+  // Ett tomt eller trasigt id skulle annars kunna träffa andras filer.
+  if (!UUID.test(userId)) throw new Error('ogiltigt användar-id')
+  const storage = db.storage.from(hink)
+  let forra = ''
+  for (let varv = 0; varv < MAX_SIDOR; varv++) {
+    const { data, error } = await storage.list(mapp, { limit: SIDA, search: userId })
+    if (error) throw new Error(`${hink} lista: ${error.message}`)
+    const egna = (data ?? []).map(f => f.name).filter(n => n.startsWith(userId))
+    if (egna.length === 0) return
+    if (egna[0] === forra) throw new Error(`${hink} bort: filer ligger kvar`)
+    forra = egna[0]!
+    const { error: fel } = await storage.remove(egna.map(n => (mapp ? `${mapp}/${n}` : n)))
+    if (fel) throw new Error(`${hink} bort: ${fel.message}`)
+  }
+  throw new Error(`${hink}: för många filer`)
+}
+
+/**
+ * Alla publika bilder personen har laddat upp. Körs innan något annat raderas: går en bild
+ * inte att ta bort finns kontot kvar och personen kan försöka igen (2026-12-24). Varje plats
+ * får tre försök och ett fel på en stoppar inte de andra. Svarar med platserna som inte gick.
+ */
+export async function raderaPublikaBilder(
+  db: RaderingsDb,
+  userId: string,
+  vidFel: (steg: string, fel: unknown) => void,
+  vanta: (ms: number) => Promise<void> = ms => new Promise(r => setTimeout(r, ms)),
+): Promise<string[]> {
+  const platser: [string, () => Promise<void>][] = [
+    ['profilbild', () => taBortEgnaFiler(db, 'images', 'avatars', userId)],
+    ['turbilder', () => taBortEgnaFiler(db, 'trips', '', userId)],
+    ['forumbilder', async () => {
+      if (!UUID.test(userId)) throw new Error('ogiltigt användar-id')
+      await raderaLagringsmapp(db, 'forum-images', userId)
+    }],
+  ]
+  const kvar: string[] = []
+  for (const [namn, kor] of platser) {
+    for (let forsok = 1; ; forsok++) {
+      try { await kor(); break } catch (fel) {
+        if (forsok < 3) { await vanta(forsok * 500); continue }
+        kvar.push(namn)
+        vidFel(namn, fel)
+        break
+      }
+    }
+  }
+  return kvar
 }
 
 /**
