@@ -15,6 +15,7 @@ import { TRIPS } from './resetips/trips-data'
 import { SEASON_GUIDES } from './guide/stockholm/season-data'
 import { islandsForActivity } from '@/app/aktivitet/activity-islands'
 import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
+import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
 
 
 // Jämförelsesidor — speglar PAIRS i jamfor/[pair]/page.tsx
@@ -423,7 +424,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       supabase.from('tours').select('id, created_at').order('id'),
       supabase.from('articles').select('slug, updated_at, published').eq('published', true),
       supabase.from('forum_categories').select('id'),
-      supabase.from('forum_threads').select('id, category_id, last_reply_at').eq('in_spam_queue', false).order('last_reply_at', { ascending: false }).limit(500),
+      supabase.from('forum_threads').select('id, category_id, last_reply_at').eq('in_spam_queue', false).neq('title', BORTTAGEN_TEXT).order('last_reply_at', { ascending: false }).limit(500),
     ])
 
     for (const [namn, err] of [

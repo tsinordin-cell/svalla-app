@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import Icon from '@/components/Icon'
 import { formatForumDate } from '@/lib/forum-utils'
+import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
 
 interface SubscribedThread {
@@ -41,6 +42,7 @@ export default function ProfileForumSubscriptions({ userId }: { userId: string }
         .select('id, title, category_id, reply_count, last_reply_at, is_solved')
         .in('id', ids)
         .eq('in_spam_queue', false)
+        .neq('title', BORTTAGEN_TEXT)
         .order('last_reply_at', { ascending: false })
         .limit(10)
       if (!cancelled) setThreads((rows ?? []) as SubscribedThread[])

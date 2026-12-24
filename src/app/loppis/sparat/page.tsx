@@ -10,6 +10,7 @@ import { redirect } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { formatForumDate } from '@/lib/forum-utils'
 import type { ListingData } from '@/lib/forum'
+import { arTomd } from '@/lib/forumBorttagen'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -57,7 +58,8 @@ export default async function SavedListingsPage() {
 
   const saves = (rows ?? []) as unknown as SavedRow[]
   // Filtrera bort eventuella raderade trådar (forum_threads kan vara null)
-  const valid = saves.filter(r => r.forum_threads)
+  // och annonser som säljaren har tagit bort men där andras svar står kvar.
+  const valid = saves.filter(r => r.forum_threads && !arTomd(r.forum_threads))
 
   return (
     <div style={{

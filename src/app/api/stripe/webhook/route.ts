@@ -108,8 +108,9 @@ export async function POST(req: Request) {
           .select('listing_data')
           .eq('id', meta.threadId)
           .single()
-        if (thread) {
-          const ld = (thread.listing_data ?? {}) as Record<string, unknown>
+        // En annons som tagits bort har inga uppgifter kvar. Då läggs inget tillbaka.
+        if (thread?.listing_data) {
+          const ld = thread.listing_data as Record<string, unknown>
           await supabaseAdmin
             .from('forum_threads')
             .update({ listing_data: { ...ld, boosted_until: boostedUntil } })

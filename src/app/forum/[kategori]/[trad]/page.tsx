@@ -21,6 +21,7 @@ import Icon from '@/components/Icon'
 import { renderForumBody } from '@/lib/forum-render'
 import LoppisListingCard from '@/components/LoppisListingCard'
 import LoppisSimilarAds from '@/components/LoppisSimilarAds'
+import { arTomd, tradrubrik } from '@/lib/forumBorttagen'
 import type { Metadata } from 'next'
 
 /**
@@ -83,6 +84,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Canonical + OG hero-bild + Product JSON-LD (renderas separat).
   const ld = thread.listing_data
   const canonicalUrl = `https://svalla.se/forum/${kategori}/${trad}`
+  // Tömd tråd: svaren går att läsa för den som har länken, men sidan ska inte ligga i Google.
+  if (arTomd(thread)) {
+    return {
+      title: tradrubrik(thread),
+      alternates: { canonical: canonicalUrl },
+      robots: { index: false, follow: true },
+    }
+  }
   if (kategori === 'loppis' && ld) {
     const priceStr = typeof ld.price === 'number' && Number.isFinite(ld.price)
       ? `${new Intl.NumberFormat('sv-SE').format(ld.price)} kr`
@@ -179,6 +188,8 @@ export default async function ForumTradPage({ params }: Props) {
       : Promise.resolve({ count: null }),
   ])
   const saveCount = (saveCountRow as { count: number | null }).count ?? 0
+  const tomd = arTomd(thread)
+  const stangd = thread.is_locked || tomd
   const viewCount = thread.view_count ?? 0
 
   // Loppis-extras: säljarens trovärdighet (medlem-sedan + trip-count) + liknande annonser
@@ -307,7 +318,9 @@ export default async function ForumTradPage({ params }: Props) {
       background: 'var(--bg)',
       paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 32px)',
     }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(jsonLd) }} />
+      {!tomd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(jsonLd) }} />
+      )}
       {productJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(productJsonLd) }} />
       )}
@@ -341,7 +354,7 @@ export default async function ForumTradPage({ params }: Props) {
         </div>
 
         <h1 style={{ fontSize: 19, fontWeight: 700, margin: '0 0 14px', lineHeight: 1.3, letterSpacing: '-0.2px', display: 'flex', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ flex: 1 }}>{thread.title}</span>
+          <span style={{ flex: 1 }}>{tradrubrik(thread)}</span>
           {thread.is_solved && (
             <span style={{
               display: 'inline-flex', alignItems: 'center', gap: 4,
@@ -361,7 +374,7 @@ export default async function ForumTradPage({ params }: Props) {
 
         {/* Thread meta — author + stats + subscribe */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          {thread.author?.username ? (
+          {tomd ? null : thread.author?.username ? (
             <Link
               href={`/u/${encodeURIComponent(thread.author.username)}`}
               style={{
@@ -419,7 +432,7 @@ export default async function ForumTradPage({ params }: Props) {
               <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.9)' }}>Okänd</span>
             </div>
           )}
-          <span style={{ opacity: 0.4, fontSize: 12 }}>·</span>
+          {!tomd && <span style={{ opacity: 0.4, fontSize: 12 }}>·</span>}
           <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)' }}>{formatForumDate(thread.created_at)}</span>
           {posts.length > 0 && (
             <>
@@ -433,7 +446,7 @@ export default async function ForumTradPage({ params }: Props) {
             </>
           )}
           {/* Spacer + dela + spara (loppis) + bevaka */}
-          <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
+          {!tomd && <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
             <ForumShareButton
               url={`https://svalla.se/forum/${kategori}/${trad}`}
               title={kategori === 'loppis' && thread.listing_data
@@ -445,7 +458,7 @@ export default async function ForumTradPage({ params }: Props) {
             />
             {kategori === 'loppis' && <LoppisSaveButton threadId={trad} />}
             <ForumSubscribeButton threadId={trad} />
-          </div>
+          </div>}
         </div>
       </div>
 
@@ -491,6 +504,19 @@ export default async function ForumTradPage({ params }: Props) {
               />
             </div>
           </>
+        ) : tomd ? (
+          <div style={{
+            padding: '16px 18px',
+            margin: '0 16px 16px',
+            background: 'var(--white)',
+            borderRadius: 14,
+            border: '1px solid var(--surface-3)',
+            fontSize: 14,
+            color: 'var(--txt3)',
+            lineHeight: 1.5,
+          }}>
+            {kategori === 'loppis' ? 'Annonsen' : 'Tråden'} är borttagen.{posts.length > 0 && ' Svaren finns kvar.'}
+          </div>
         ) : (
           <div style={{
             padding: '18px 18px 14px',
@@ -546,10 +572,11 @@ export default async function ForumTradPage({ params }: Props) {
           }))}
           threadId={trad}
           bestPostId={thread.best_post_id ?? null}
+          stangd={stangd}
         />
 
         {/* ── Empty state — inga svar än ── */}
-        {posts.length === 0 && !thread.is_locked && (
+        {posts.length === 0 && !stangd && (
           <div style={{
             textAlign: 'center',
             padding: '20px 16px 24px',
@@ -566,7 +593,7 @@ export default async function ForumTradPage({ params }: Props) {
         )}
 
         {/* ── Svarsformulär / låst / inte inloggad ── */}
-        {thread.is_locked ? (
+        {stangd ? (
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             padding: '16px',

@@ -7,7 +7,8 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { clearSupabaseAuthCookies } from '@/lib/authCookies'
 import { getAdminClient } from '@/lib/supabase-admin'
 import Stripe from 'stripe'
-import { BORTTAGEN_TEXT, taBortObesvaradeAnnonser } from '@/lib/loppisRadering'
+import { taBortObesvaradeAnnonser } from '@/lib/loppisRadering'
+import { BORTTAGEN_TEXT, TOMD_TRAD } from '@/lib/forumBorttagen'
 import { logger } from '@/lib/logger'
 import { arDmBildSokvag } from '@/lib/dmBilder'
 import { taBortDmBilder, rensaBilderForRaderadeSamtal } from '@/lib/dmBilderRensning'
@@ -142,14 +143,15 @@ export async function POST(req: NextRequest) {
   // ut försvinner de automatiskt. Inga user-identifierande metadata-fält
   // ligger kvar (last_reply_user_id var redan SET NULL).
   await s.from('forum_posts')
-    .update({ body: '[Borttaget av användare]' })
+    .update({ body: BORTTAGEN_TEXT })
     .eq('user_id', userId)
   // Loppisannonser (2026-12-24): en annons som ingen annan har svarat på tas bort helt, för där
   // finns inget sammanhang att bevara. Har någon svarat ligger tråden kvar som i forumet, men
-  // annonsens uppgifter (pris, plats, länk, skick, bildadresser) nollas.
+  // annonsens uppgifter (pris, plats, länk, skick, bildadresser) nollas. Samma tömning som när
+  // någon tar bort en enskild tråd (lib/forumBorttagen.ts).
   await taBortObesvaradeAnnonser(s, userId).catch((e: unknown) => rapporteraRaderingsfel('loppisannonser', e, userId))
   const { error: maskFel } = await s.from('forum_threads')
-    .update({ body: BORTTAGEN_TEXT, title: BORTTAGEN_TEXT, listing_data: null })
+    .update({ ...TOMD_TRAD })
     .eq('user_id', userId)
   if (maskFel) {
     // Som i steg 0: utan konto går det inte att försöka igen, så raderingen stannar här.

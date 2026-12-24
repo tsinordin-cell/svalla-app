@@ -2,9 +2,7 @@
  * Loppisannonser när ett konto raderas (2026-12-24). Används bara på servern med admin-klienten.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-
-/** Står i stället för text och rubrik i forumet när kontot är raderat. */
-export const BORTTAGEN_TEXT = '[Borttaget av användare]'
+import { raknaAndrasSvar } from './forumRadering'
 
 /** Så många id:n ryms i adressen till databasen. */
 const PER_FRAGA = 50
@@ -29,10 +27,7 @@ export async function taBortObesvaradeAnnonser(db: Pick<SupabaseClient, 'from'>,
     const del = annonser.slice(i, i + PER_FRAGA)
     const obesvarade: string[] = []
     for (const id of del) {
-      const { count, error } = await db.from('forum_posts').select('id', { count: 'exact', head: true })
-        .eq('thread_id', id).or(`user_id.is.null,user_id.neq.${userId}`)
-      if (error || count === null) throw new Error(`svar: ${error?.message ?? 'inget antal'}`)
-      if (count === 0) obesvarade.push(id)
+      if ((await raknaAndrasSvar(db, id, userId)) === 0) obesvarade.push(id)
     }
     if (obesvarade.length === 0) continue
     // Ägaren kontrolleras en gång till i själva raderingen.
