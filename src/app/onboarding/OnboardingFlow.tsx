@@ -7,6 +7,7 @@ import { track } from '@/lib/analytics-events'
 import { rangordnaForslag } from '@/lib/rangordnaForslag'
 import { validateUsername } from '@/lib/username'
 import { ritaOmBildUtanMetadata, AVATAR_MAX_PX } from '@/lib/komprimeraBild'
+import { laddaUppProfilbild, sparaProfilbild } from '@/lib/sparaProfilbild'
 import { GUIDE_VERSION } from '@/lib/guidenForst'
 import { GUIDE_OK_NYCKEL } from '@/components/GuideKontroll'
 import { normaliseraHamn, ortForHamn, hittaHamn } from '@/lib/hamnval'
@@ -483,22 +484,12 @@ export default function OnboardingFlow({ userId, halsning, befintligt = false, s
     }
     setLaserBild(false)
   }
-  /** Laddar upp den valda bilden. Ger adressen, eller undefined om ingen ny bild är vald. */
-  const laddaUppBild = async (): Promise<string | undefined> => {
-    if (!bildFil) return undefined
-    const sokvag = `avatars/${userId}.jpg`
-    const { error: upFel } = await supabase.storage.from('images').upload(sokvag, bildFil, { upsert: true, contentType: 'image/jpeg' })
-    if (upFel) throw new Error('Bilden gick inte att ladda upp. Kolla uppkopplingen och försök igen, eller hoppa över så länge.')
-    return supabase.storage.from('images').getPublicUrl(sokvag).data.publicUrl
-  }
   const handleSaveBild = async () => {
     if (!bildVisning) { bildRef.current?.click(); return }
     setSaving(true); setError('')
     try {
       if (spara && bildFil) {
-        const bildUrl = await laddaUppBild()
-        const { error: e } = await supabase.from('users').update({ avatar: bildUrl }).eq('id', userId)
-        if (e) throw new Error('Kunde inte spara bilden. Försök igen, eller hoppa över så länge.')
+        await sparaProfilbild(supabase, userId, bildFil)
         setBildFil(null)
       }
       setSaving(false)
@@ -528,7 +519,7 @@ export default function OnboardingFlow({ userId, halsning, befintligt = false, s
           const { data: upptaget } = await supabase.from('users').select('id').ilike('username', monster).neq('id', userId).limit(1)
           if (upptaget && upptaget.length > 0) throw new Error('Namnet är redan taget. Prova ett annat.')
         }
-        const bildUrl = await laddaUppBild()
+        const bildUrl = bildFil ? await laddaUppProfilbild(supabase, userId, bildFil) : undefined
         const { error: e } = await supabase.from('users').update({ username: namn, ...(bildUrl ? { avatar: bildUrl } : {}) }).eq('id', userId)
         if (e) throw new Error(e.code === '23505' ? 'Namnet är redan taget. Prova ett annat.' : 'Kunde inte spara. Försök igen.')
         setBildFil(null)
@@ -821,7 +812,7 @@ export default function OnboardingFlow({ userId, halsning, befintligt = false, s
           <Bild src="/kreativ/scen-fyr.webp" style={{ left: '34%', bottom: '2%', width: '32%' }} />
         </LitenScen>
       )}
-      <h2 className="ob-rubrik">{boatType === 'Charter' ? 'Var brukar du ge dig ut?' : 'Var ligger båten?'}</h2>
+      <h2 className="ob-rubrik" style={sokerHamn ? { marginBottom: 18 } : undefined}>{boatType === 'Charter' ? 'Var brukar du ge dig ut?' : 'Var ligger båten?'}</h2>
       {!sokerHamn && (
         <p className="ob-text" style={{ marginBottom: 20 }}>
           Hemmahamnen visas på din profil och hjälper oss att föreslå turer och seglare nära dig.

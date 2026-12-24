@@ -20,6 +20,9 @@ const RADER: HamnRad[] = [
   rad('Huvudskär', 'harbor', 'Huvudskär', 'stockholm_sodra'),
   rad('Fårösunds lanthamn', 'harbor', null, 'gotland'),
   rad('Väderöarnas gästhamn', 'harbor', 'Storö, Väderöarna', 'bohuslan'),
+  rad('Katthammarsviks gästhamn', 'harbor', 'Gotland', 'gotland'),
+  rad('Skärhamns gästhamn', 'harbor', 'Skärhamn', 'bohuslan'),
+  rad('Sand (Nämdö) brygga', 'harbor', 'Nämdö', 'stockholm'),
   rad('En krog', 'restaurant', 'Skärhamn', 'bohuslan'),
 ]
 const full = byggHamnval(RADER)
@@ -28,8 +31,8 @@ const namn = (q: string, lista = full) => sokHamn(lista, q).map(p => p.n)
 
 describe('hamnlistan', () => {
   it('har varje genväg i sökningen, även när databasen inte svarar', () => {
-    for (const k of KUSTER) for (const g of k.genvagar) {
-      expect(utanDatabas.some(p => p.n === g), g).toBe(true)
+    for (const lista of [full, utanDatabas]) for (const k of KUSTER) for (const g of k.genvagar) {
+      expect(lista.some(p => p.n === g), g).toBe(true)
     }
   })
   it('täcker hela kusten', () => {
@@ -57,6 +60,10 @@ describe('hamnlistan', () => {
       expect(new Set(nycklar).size).toBe(nycklar.length)
       expect(lista.every(p => p.n.length >= 2 && p.n.length <= 60)).toBe(true)
     }
+  })
+  it('har samma hamn en gång, även när den finns i databasen och på en stor ös sida', () => {
+    expect(full.filter(p => /^Skärhamns? gästhamn$/i.test(p.n)).length).toBe(1)
+    expect(full.map(p => p.n)).toEqual(expect.arrayContaining(['Visby Gästhamn', 'Katthammarsviks gästhamn', 'Sand brygga']))
   })
   it('ger varje kommun rätt län', () => {
     const lan = lanForKommun()

@@ -49,7 +49,22 @@ export function lanForKommun(): Map<string, string> {
 }
 
 /** Ankringsvikar, campingar och boenden är ingen hemmahamn. */
-const INTE_HEMMAHAMN = /naturhamn|naturreservat|ankring|klippf|bensin|uthamn|ställplats|bed & breakfast|^\S+ camping$|^fladen mellan|^maren vid|^långviksskär,|^(gummaskär|idskär|hallskär)$/i
+const INTE_HEMMAHAMN = /naturhamn|naturreservat|ankring|klippf|bensin|uthamn|ställplats|bed & breakfast|^\S+ camping$|^fladen mellan|^maren vid|^långviksskär,|^(gummaskär|idskär|hallskär)$| till /i
+/** Områden som inte är någon ö eller ort. */
+const INTE_ORT = /plantering|hallar$/i
+
+/**
+ * Så stora öar att databasen kan ha en hamn och ö-sidan en annan (Katthammarsvik och Visby).
+ * På övriga öar är ö-sidans hamn samma som databasens, ofta med ett annat namn.
+ */
+const STORA_OAR = new Set(['gotland', 'oland', 'orust', 'tjorn'])
+
+/** "Skärhamns Gästhamn" och "Skärhamn gästhamn" är samma hamn. */
+const hamnNyckel = (namn: string) => vik(namn).replace(/\bgasthamn(en)?\b|,/g, ' ').replace(/s\b/g, '').replace(/\s+/g, ' ').trim()
+
+/** Sidorna delar in Stockholms skärgård i norra, mellersta och södra. Utanför Stockholm säger det ingenting. */
+const omrade = (etikett: string | null | undefined) =>
+  etikett && /^(norra|mellersta|södra|inner|ytter).*skärgården$/i.test(etikett) ? 'Stockholms skärgård' : etikett ?? undefined
 
 /** "Flottvik (Märsta)" → namn och ort var för sig. */
 function delaParentes(namn: string): [string, string | undefined] {
@@ -72,14 +87,14 @@ export function byggHamnval(rader: readonly HamnRad[]): HamnPost[] {
   // "Agön och Kråkön" är en sida om två öar: de listas var för sig. En nationalpark är ingen hemmahamn.
   for (const o of ALL_ISLANDS) {
     if (o.slag === 'nationalpark' || /nationalpark/.test(o.name)) continue
-    for (const n of o.name.split(/, | och /)) lagg({ n, t: 'ort', u: o.regionLabel })
+    for (const n of o.name.split(/, | och /)) lagg({ n, t: 'ort', u: omrade(o.regionLabel) })
   }
 
   // Öar och orter som platser i databasen ligger på. "Badholmen, Fjällbacka" är ett läge, ingen ort.
   for (const r of rader) {
     const o = r.island?.trim()
-    if (!o || /[,(]/.test(o)) continue
-    lagg({ n: o, t: 'ort', u: regionEtikett(r.archipelago_region) ?? undefined })
+    if (!o || /[,(]/.test(o) || INTE_ORT.test(o)) continue
+    lagg({ n: o, t: 'ort', u: omrade(regionEtikett(r.archipelago_region)) })
   }
 
   // Namngivna hamnar ur databasen.
@@ -91,13 +106,16 @@ export function byggHamnval(rader: readonly HamnRad[]): HamnPost[] {
     const ort = r.island?.trim() || undefined
     if (ort) harHamn.add(vik(delaParentes(ort)[0]))
     if (ort && vik(ort) === vik(namn)) continue
-    lagg({ n: namn, t: 'hamn', u: ort ?? regionEtikett(r.archipelago_region) ?? undefined, o: ort })
+    // "Sand (Nämdö) brygga": ön står redan på raden under.
+    lagg({ n: ort ? namn.replace(` (${ort})`, '') : namn, t: 'hamn', u: ort ?? omrade(regionEtikett(r.archipelago_region)), o: ort })
   }
 
   // Ö-sidornas hamnar, bara där databasen inte redan har en hamn på ön (annars står samma hamn två gånger).
+  const hamnar = new Set(ut.filter(p => p.t === 'hamn').map(p => hamnNyckel(p.n)))
   for (const o of ALL_ISLANDS) {
-    if (harHamn.has(vik(o.name))) continue
+    if (o.slag === 'nationalpark' || (harHamn.has(vik(o.name)) && !STORA_OAR.has(vik(o.name)))) continue
     for (const h of o.harbors ?? []) {
+      if (hamnar.has(hamnNyckel(h.name))) continue
       if (INTE_HEMMAHAMN.test(h.name) || /^\S+ och /.test(h.name)) continue
       const [namn] = delaParentes(h.name)
       lagg({ n: namn.replace(/,.*$/, ''), t: 'hamn', u: o.name, o: o.name })
@@ -110,7 +128,7 @@ export function byggHamnval(rader: readonly HamnRad[]): HamnPost[] {
     const [namn, ort] = delaParentes(d.name)
     // Trosa och Norrtälje kommer med rätt län bland kommunerna nedan.
     if (namnSedda.has(vik(namn)) || KOMMUNLISTA.includes(namn) || / fyr$/.test(namn)) continue
-    lagg({ n: namn, t: 'ort', u: ort ?? (d.region === 'Mälaren' || d.region === 'Lidingö' ? d.region : 'Stockholms skärgård') })
+    lagg({ n: namn, t: 'ort', u: ort ?? (['Mälaren', 'Lidingö', 'Stockholm'].includes(d.region) ? d.region : d.region === 'Insjöar' ? 'Stockholms län' : 'Stockholms skärgård') })
   }
 
   // Kommunnamnen sist: Vaxholm och Lysekil finns redan som orter.

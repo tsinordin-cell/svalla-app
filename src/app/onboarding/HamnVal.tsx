@@ -81,7 +81,7 @@ export default function HamnVal({ lista, varde, onVarde, onSoker, onEnter }: Pro
     [lista.poster],
   )
   const q = varde.trim()
-  const traffar = useMemo(() => skriver ? sokHamn(poster, q) : [], [skriver, poster, q])
+  const traffar = useMemo(() => skriver ? sokHamn(poster, q, 6) : [], [skriver, poster, q])
   const vald = useMemo(() => hittaHamn(poster, q), [poster, q])
   // "Använd det jag skrev" visas när inget i listan heter exakt så.
   const egen = skriver && q.length >= 2 && !vald ? normaliseraHamn(q) : ''
@@ -90,6 +90,8 @@ export default function HamnVal({ lista, varde, onVarde, onSoker, onEnter }: Pro
 
   const valj = (namn: string) => {
     onVarde(namn)
+    // Är valet en genväg på en annan sträcka öppnas den, så att valet syns markerat.
+    if (KUSTER.some(k => k.genvagar.some(g => vik(g) === vik(namn)))) setKust(kustForHamn(namn))
     setSkriver(false)
     setAktiv(-1)
     onSoker(false)
