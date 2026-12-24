@@ -7,6 +7,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { clearSupabaseAuthCookies } from '@/lib/authCookies'
 import { getAdminClient } from '@/lib/supabase-admin'
 import Stripe from 'stripe'
+import { BORTTAGEN_TEXT, taBortObesvaradeAnnonser } from '@/lib/loppisRadering'
 import { logger } from '@/lib/logger'
 import { arDmBildSokvag } from '@/lib/dmBilder'
 import { taBortDmBilder, rensaBilderForRaderadeSamtal } from '@/lib/dmBilderRensning'
@@ -143,9 +144,21 @@ export async function POST(req: NextRequest) {
   await s.from('forum_posts')
     .update({ body: '[Borttaget av användare]' })
     .eq('user_id', userId)
-  await s.from('forum_threads')
-    .update({ body: '[Borttaget av användare]', title: '[Borttaget av användare]' })
+  // Loppisannonser (2026-12-24): en annons som ingen annan har svarat på tas bort helt, för där
+  // finns inget sammanhang att bevara. Har någon svarat ligger tråden kvar som i forumet, men
+  // annonsens uppgifter (pris, plats, länk, skick, bildadresser) nollas.
+  await taBortObesvaradeAnnonser(s, userId).catch((e: unknown) => rapporteraRaderingsfel('loppisannonser', e, userId))
+  const { error: maskFel } = await s.from('forum_threads')
+    .update({ body: BORTTAGEN_TEXT, title: BORTTAGEN_TEXT, listing_data: null })
     .eq('user_id', userId)
+  if (maskFel) {
+    // Som i steg 0: utan konto går det inte att försöka igen, så raderingen stannar här.
+    rapporteraRaderingsfel('forumtrådar', new Error(maskFel.message), userId)
+    return NextResponse.json(
+      { error: 'Kontot är inte raderat än. Dina annonser och forumtrådar gick inte att ta bort just nu. Försök igen om en stund.' },
+      { status: 503 },
+    )
+  }
 
   // Användarens bilder och röstmeddelanden i direktmeddelanden (privata hinken dm-bilder), lästa
   // ur messages innan raderna tas bort. Täcker även samtal hen redan lämnat.

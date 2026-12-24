@@ -15,6 +15,7 @@ const RADERAS = [
   'Profil, profilbild, båt och hemmahamn',
   'Loggade turer, med GPS och turbilder',
   'Forumbilder',
+  'Loppisannonser. Har någon svarat ligger svaren kvar, utan annonsens uppgifter',
   'Följningar, bokmärken, sparade platser och gillamarkeringar',
   'Privata meddelanden',
   'Mejllogg och nyhetsbrev',

@@ -29,7 +29,7 @@ export default function IntegritetspolicyPage() {
       }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <h1 style={{ fontSize: 28, fontWeight: 700, color: '#fff', margin: '0 0 6px' }}>Integritetspolicy</h1>
-          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-12-23</p>
+          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-12-24</p>
         </div>
       </div>
 
@@ -75,7 +75,7 @@ export default function IntegritetspolicyPage() {
           <h2 style={h2}>4. Hur länge vi sparar</h2>
           <p>Det som inte rensas av sig själv står här. Säkerhetskopior kan finnas kvar en tid efter en radering. Vi kan inte ange en fast tid för dem.</p>
           <ul>
-            <li><strong>Kontot och det som hör till det</strong> (profil, turer, profilbild, turbilder, forumbilder, storybilder, chattbilder, push, mejllogg och nyhetsbrevsraden): så länge kontot finns. Tas bort när du raderar kontot under inställningar, länken Radera mitt konto, eller när du ber oss. Forumtexten byts till [Borttaget av användare] och får ligga kvar, så att andras svar har ett sammanhang. En pågående betalning hos Stripe avbryts. Vi tar inte bort kunduppgiften hos Stripe.</li>
+            <li><strong>Kontot och det som hör till det</strong> (profil, turer, profilbild, turbilder, forumbilder, storybilder, chattbilder, push, mejllogg och nyhetsbrevsraden): så länge kontot finns. Tas bort när du raderar kontot under inställningar, länken Radera mitt konto, eller när du ber oss. Forumtexten byts till [Borttaget av användare] och får ligga kvar, så att andras svar har ett sammanhang. Loppisannonser tas bort, och har någon svarat ligger bara svaren kvar. En pågående betalning hos Stripe avbryts. Vi tar inte bort kunduppgiften hos Stripe.</li>
             <li><strong>En tur du själv tar bort</strong> försvinner direkt och raderas på riktigt efter 30 dagar.</li>
             <li><strong>Meddelanden</strong> ligger kvar tills du raderar dem. Raderar du ett meddelande försvinner det för alla i samtalet. De är inte krypterade från ände till ände. En anmäld kopia, även en bild, raderas sex månader efter att ärendet avslutats. Raderar den som anmälde sitt konto tas anmälan bort.</li>
             <li><strong>Avregistrering.</strong> Adressen sparas i en spärrlista, med tidpunkt, IP-adress och webbläsare, så att vi inte mejlar igen. Listan rensas inte av sig själv, och den tas inte bort när kontot raderas.</li>
