@@ -873,7 +873,7 @@ Här är gästhamnarna i Stockholms skärgård där hamnen själv eller Svenska 
 
 ## Norra skärgården
 
-### [Grisslehamn Gästhamn](/upptack/grisslehamn-gasthamn)
+### [Grisslehamns Marina](/upptack/grisslehamns-marina-och-camping), Väddö
 77 gästplatser bakom en vågbrytare i västra hamnen, förtöjning vid Y-bom eller boj på 1 till 5 meters djup. El och vatten på bryggorna, servicehus med wc och dusch, septiktömning och sjömack.
 
 ### [Elmsta Udde Gästhamn](/upptack/elmsta-udde-gasthamn), Väddö
@@ -1282,7 +1282,7 @@ På Blidö ligger [Blidö gästhamn](/upptack/blido-gasthamn) vid restaurang Bli
 ## [Väddö](/o/vaddo) och Grisslehamn
 Väddö är Roslagens största ö. Väddö kanal förbinder Bagghusfjärden i söder med Väddöviken i norr och är ett skyddat alternativ till öppna havet öster om ön. Arbetet med den nuvarande kanalen började 1819, den öppnades för trafik 1835 och invigdes 1840 av Karl XIV Johan. Omkring 22 000 båtar passerar varje år.
 
-Från Grisslehamn på Väddös norra del går Eckerölinjen till Eckerö på Åland. [Grisslehamns gästhamn](/upptack/grisslehamn-gasthamn) har 77 gästplatser på 1 till 5 meters djup. Söder om Grisslehamn ligger havsbadet [Kvarnsand](/upptack/kvarnsand) med cirka 190 meter strandlinje i österläge. SL-buss 637 går från Norrtälje via Älmsta och Grisslehamn.
+Från Grisslehamn på Väddös norra del går Eckerölinjen till Eckerö på Åland. [Grisslehamns gästhamn](/upptack/grisslehamns-marina-och-camping) har 77 gästplatser på 1 till 5 meters djup. Söder om Grisslehamn ligger havsbadet [Kvarnsand](/upptack/kvarnsand) med cirka 190 meter strandlinje i österläge. SL-buss 637 går från Norrtälje via Älmsta och Grisslehamn.
 
 ## [Singö](/o/singo)
 Singö nås med bro från Väddö via Fogdö, och bron invigdes 1955. Innan dess gick Waxholmsbolagets båtar från Strandvägen via Norrtälje, Väddö kanal och Singö till Östhammar eller Öregrund. I dag går SL-buss 637 hela vägen till Ellan, SL:s nordligaste hållplats.

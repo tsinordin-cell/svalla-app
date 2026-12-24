@@ -54,6 +54,8 @@ const DOLD_PLATS_REDIRECT: Record<string, string> = {
   'sandhamns-vardshus': '/upptack/sandhamn-sandhamns-vardshus',
   'marstrands-vardshus': '/upptack/marstrand-vardshus',
   'marstrand-gasthamn': '/upptack/marstrands-gasthamn',
+  'grisslehamn-gasthamn': '/upptack/grisslehamns-marina-och-camping',
+  'abd66ba7-0d3d-44ee-ba93-9f3103ddeee2': '/upptack/grisslehamns-marina-och-camping',
   'hono-klava-gasthamn': '/upptack/hono-gasthamn',
   'hamburgsund-gasthamn': '/upptack/hamburgsunds-gasthamn',
   'astol-hamnkrog': '/upptack/astols-rokeri-bohuslan',
