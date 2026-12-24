@@ -316,34 +316,37 @@ export default function PlaneraRouteSection({
 
   const qualityBanner = ((): { tone: 'success' | 'warning' | 'danger' | 'info'; label: string; desc: string } | null => {
     if (status !== 'ready' || !visadQuality) return null
-    // 2026-08-03 (em): precomputed ÅTERSTÄLLD till success. Alla 609 rutter
-    // är omgenererade mot riktig kustlinje (939 563 OSM-segment, 8/8 hand-
-    // kontrollerade sanity-punkter) och verifierade mot produktionens
-    // 20-sampelregel + tät 30 m-sampling — 0 underkända (verify-routes-v2).
-    // GRID förblir warning: den beräknas i runtime mot swedish-coastline.json
-    // som saknar fastlandet. Uppgradera INTE grid förrän prod-masken bytts ut.
-    // Orimlig omväg går FÖRE kvalitetsgrenarna. Rutten kan vara både verifierad
-    // och orimlig samtidigt — den håller sig i vatten hela vägen, men vägen är
-    // inte den en båt faktiskt tar. Att då skriva "Verifierad sjöled" är
-    // formellt sant och ändå vilseledande: användaren läser det som "det här
-    // är vägen", inte "det här är en väg som inte går i land".
+    // Orimlig omväg går FÖRE kvalitetsgrenen. En så lång väg är oftast inte
+    // den en båt faktiskt tar, och då ska sidan säga det i stället för att
+    // sätta en grön bock på den.
     if (orimligOmvag && (visadQuality === 'precomputed' || visadQuality === 'grid')) {
       const kvot = omvagsKvot!.toFixed(1).replace('.', ',')
       return {
         tone: 'warning' as const,
         label: 'Ovanligt lång omväg: stäm av mot sjökort',
-        desc: `Sjövägen vi hittat är ${kvot} gånger längre än fågelvägen${viaAktiv ? ' via stoppen' : ''} (${Math.round(visadKm)} km mot ${Math.round(fagelKm)} km). Rutten håller sig i vatten hela vägen, men en så stor omväg beror oftast på att vår kustlinjedata stängt en passage som i verkligheten är farbar. Använd den inte som planeringsunderlag utan att stämma av mot sjökort.`,
+        desc: `Sjövägen vi hittat är ${kvot} gånger längre än fågelvägen${viaAktiv ? ' via stoppen' : ''} (${Math.round(visadKm)} km mot ${Math.round(fagelKm)} km). En så stor omväg beror oftast på att vår kustlinjedata stängt en passage som i verkligheten är farbar. Använd den inte som planeringsunderlag utan att stämma av mot sjökort.`,
       }
     }
-    if (visadQuality === 'precomputed') {
-      return { tone: 'success' as const, label: 'Verifierad sjöled', desc: 'Rutten är verifierad mot OSM:s kustlinje och korsar inte land. Följ sjökort för djup och farled.' }
-    }
-    // 2026-08-04: grid uppgraderad till success — runtime-masken utbytt mot
-    // 50 m-rastret från riktiga kustlinjen (villkoret i kommentaren ovan är
-    // uppfyllt). Grid-sökningen går i verifierat vatten och vägrar helt
-    // utanför maskens täckning.
-    if (visadQuality === 'grid') {
-      return { tone: 'success' as const, label: 'Beräknad sjöled', desc: 'Beräknad i verifierat vatten (50 m-upplösning) och kontrollerad mot kustlinjen. Följ sjökort för djup och farled.' }
+    // 2026-12-24 (kort de47716f): en etikett och en text för båda slagen av
+    // räknad sjöväg, och inget löfte om att linjen aldrig går över land.
+    // Förut stod det "Verifierad sjöled" och "korsar inte land" på de
+    // färdigräknade rutterna, och "kontrollerad mot kustlinjen" på dem som
+    // räknas i stunden. Löftena skrevs in 2026-08-03 och 08-04: rutterna hade
+    // räknats om, och den tidens kontroll (20 prov per delsträcka och prov
+    // var 30:e meter) gav 0 underkända. MÄTT 2026-12-24 mot OpenStreetMaps
+    // vattenytor (scripts/kontrollera-rutter-mot-kustlinje.ts, prov var 5:e
+    // meter):
+    //   - av de 448 färdigräknade linjer som lämnas ut går 110 över land i
+    //     fyra trånga passager, som mest 222 m, och 118 har landbitar på 5
+    //     till 20 m utanför passagerna,
+    //   - av fem rutter räknade i stunden går tre över land i Baggensstäket
+    //     och Knapens hål, som mest 208 m.
+    // Skriv inte tillbaka ett löfte om land här förrän kontrollen ovan går
+    // igenom med --strikt och --min=5, och rutterna som räknas i stunden är
+    // provade på samma sätt. Ansvarsraden längst ner på sidan
+    // (RouteDisclaimer) säger redan att rutten är ett förslag.
+    if (visadQuality === 'precomputed' || visadQuality === 'grid') {
+      return { tone: 'success' as const, label: 'Beräknad sjöled', desc: 'Linjen visar vägen i stora drag. I trånga sund och nära land kan den ligga fel. Navigera efter sjökort.' }
     }
     if (visadQuality === 'waypoint') {
       return { tone: 'warning' as const, label: 'Approximerad rutt (streckad linje)', desc: 'Grov sjöled via huvudleder. Streckad linje signalerar att rutten är preliminär, verifiera mot sjökort innan avgång.' }
