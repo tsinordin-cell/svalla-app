@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ w?: string; h?: string; kb?: string; lage?: string; skroll?: string; prov?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ w?: string; h?: string; kb?: string; lage?: string; skroll?: string; prov?: string; bild?: string; bort?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const sp = await searchParams
   const w = Number(sp.w) || 390
@@ -24,6 +24,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
   if (kb) { q.set('fokus', 'bio'); if (lage === 'over') { q.set('kb', String(kb)); q.set('lage', 'over') } }
   if (sp.skroll === 'botten') q.set('skroll', 'botten')
   if (sp.prov === 'bild') q.set('prov', 'bild')
+  if (sp.bild === '1') q.set('bild', '1')
+  if (sp.bort) q.set('bort', sp.bort)
   const ramH = kb && lage === 'krymper' ? h - kb : h
   return (
     <div style={{ padding: 8, background: '#222', minHeight: '100vh', boxSizing: 'border-box' }}>

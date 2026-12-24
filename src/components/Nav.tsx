@@ -12,6 +12,7 @@ import { TOPPKNAPP_STIL } from '@/components/toppradStil'
 import { countUnreadMessages, MEDDELANDEN_LASTA_HANDELSE } from '@/lib/dm'
 import { prefetchFor as prefetchUtloggad } from '@/lib/inloggningsrutter'
 import { visaGlobalaKlockor } from '@/lib/klockor'
+import { PROFILBILD_BORTTAGEN } from '@/lib/profilbildHandelse'
 
 export default function Nav() {
   const path = usePathname()
@@ -64,8 +65,11 @@ export default function Nav() {
       setUserId(session.user.id)
       hamtaProfil(0)
     })
+    const bildenBorta = () => setAvatar(null)
+    window.addEventListener(PROFILBILD_BORTTAGEN, bildenBorta)
 
     return () => {
+      window.removeEventListener(PROFILBILD_BORTTAGEN, bildenBorta)
       subscription.unsubscribe()
       if (channelRef.current) { supabase.removeChannel(channelRef.current); channelRef.current = null }
     }

@@ -4,10 +4,11 @@
  * Anropas från POST /api/account/delete. Varje steg är eget: ett fel
  * rapporteras och nästa steg körs ändå, så att kontot fortfarande kan tas bort.
  *
- * PostHog anropas bara när POSTHOG_PERSONAL_API_KEY och POSTHOG_PROJECT_ID
- * båda finns. Saknas någon av dem hoppas steget över. Svalla anropar inte
- * identify(), så personen hos PostHog är i regel inte kopplad till kontot.
- * Texten till användaren lovar därför inte att PostHog-personen tas bort.
+ * PostHog har inget steg här (2026-12-24). Svalla anropar aldrig identify(), så PostHog
+ * känner bara ett slumpat nummer i webbläsaren och kan inte söka på kontot. Ett anrop med
+ * konto-id:t skulle inte hitta någon, bara lämna ut id:t. Numret byts i webbläsaren när
+ * kontot raderas (utloggningen i DeleteAccountForm och reset() i PostHogProvider).
+ * Börjar vi använda identify() måste ett raderingssteg byggas här.
  */
 import * as Sentry from '@sentry/nextjs'
 import { logger } from '@/lib/logger'
@@ -18,7 +19,6 @@ const SIDA = 1000
 const MAX_SIDOR = 50
 /** Mejlloggen används för dubblettkoll i några dagar, inte i åratal. */
 export const MEJLLOGG_MANADER = 12
-const POSTHOG_VARDSKAP = 'https://us.posthog.com'
 
 export interface RaderingsDb {
   from(tabell: string): {
@@ -58,7 +58,7 @@ export interface MejlloggRensning {
 }
 
 /** Tabellen eller kolumnen finns inte. Då är det inget att städa, inte ett fel. */
-function saknas(meddelande: string): boolean {
+export function saknas(meddelande: string): boolean {
   return /does not exist|schema cache|could not find the table/i.test(meddelande)
 }
 
@@ -267,42 +267,6 @@ export async function raderaPublikaBilder(
   return kvar
 }
 
-/**
- * Tar bort personen hos PostHog om en personlig nyckel och ett projekt-id
- * är satta. Annars gör den ingenting. Skickar bara konto-id, aldrig e-post.
- */
-type PostHogEnv = {
-  POSTHOG_PERSONAL_API_KEY?: string
-  POSTHOG_PROJECT_ID?: string
-  POSTHOG_API_HOST?: string
-  [nyckel: string]: string | undefined
-}
-
-export async function raderaPostHogPerson(
-  userId: string,
-  env: PostHogEnv = process.env,
-  hamta: (url: string, init?: RequestInit) => Promise<Response> = fetch,
-): Promise<'hoppad' | 'skickad'> {
-  const nyckel = env.POSTHOG_PERSONAL_API_KEY?.trim() ?? ''
-  const projekt = env.POSTHOG_PROJECT_ID?.trim() ?? ''
-  if (!nyckel || !projekt) return 'hoppad'
-  if (!UUID.test(userId)) throw new Error('ogiltigt användar-id')
-  if (!/^[\w-]+$/.test(projekt)) throw new Error('ogiltigt posthog-projekt')
-  const host = (env.POSTHOG_API_HOST?.trim() || POSTHOG_VARDSKAP).replace(/\/$/, '')
-  if (!host.startsWith('https://')) throw new Error('ogiltig posthog-adress')
-  const res = await hamta(`${host}/api/projects/${encodeURIComponent(projekt)}/persons/bulk_delete/`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${nyckel}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ distinct_ids: [userId] }),
-    signal: AbortSignal.timeout(8000),
-  })
-  if (!res.ok) throw new Error(`posthog svarade ${res.status}`)
-  return 'skickad'
-}
-
 /** Tidpunkt: rader i email_log äldre än så här får tas bort. */
 export function mejlloggAldreAn(nu: Date, manader = MEJLLOGG_MANADER): string {
   if (!Number.isFinite(nu.getTime())) throw new Error('ogiltigt datum')
@@ -440,10 +404,7 @@ export function personuppgiftssteg(
     })
     return steg
   }
-  steg.push(
-    { namn: 'forum-images', kor: () => raderaLagringsmapp(db, 'forum-images', userId) },
-    { namn: 'posthog', kor: async () => { await raderaPostHogPerson(userId) } },
-  )
+  steg.push({ namn: 'forum-images', kor: () => raderaLagringsmapp(db, 'forum-images', userId) })
   return steg
 }
 

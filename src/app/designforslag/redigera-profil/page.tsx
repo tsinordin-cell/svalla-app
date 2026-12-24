@@ -11,6 +11,8 @@ import Prov from './Prov'
  * ?fokus=bio          sätter markören i Kort om mig
  * ?skroll=botten      skrollar arket till sista raden
  * ?prov=bild          visar provfiler för Byt profilbild
+ * ?bild=1             kontot har en profilbild, så att Ta bort går att prova
+ * ?bort=ok|fil|nej    vad servern låtsas svara när bilden tas bort
  * Ramen /designforslag/redigera-profil/ram visar sidan i telefonstorlek.
  */
 export const metadata: Metadata = {
@@ -18,8 +20,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ kb?: string; lage?: string; fokus?: string; skroll?: string; prov?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ kb?: string; lage?: string; fokus?: string; skroll?: string; prov?: string; bild?: string; bort?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const sp = await searchParams
-  return <Prov kb={Number(sp.kb) || 0} lage={sp.lage === 'over' ? 'over' : 'krymper'} fokus={sp.fokus === 'bio'} skrollaTillBotten={sp.skroll === 'botten'} provbilder={sp.prov === 'bild'} />
+  return <Prov kb={Number(sp.kb) || 0} lage={sp.lage === 'over' ? 'over' : 'krymper'} fokus={sp.fokus === 'bio'} skrollaTillBotten={sp.skroll === 'botten'} provbilder={sp.prov === 'bild'} medBild={sp.bild === '1'} bort={sp.bort} />
 }

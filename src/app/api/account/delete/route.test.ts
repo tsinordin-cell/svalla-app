@@ -26,12 +26,14 @@ const s = vi.hoisted(() => ({
   andrasSvar: {} as Record<string, number>,
   svarFel: false,
   maskFel: false,
+  tabellFel: {} as Record<string, string>,
+  felrader: [] as string[],
 }))
 
 vi.mock('next/headers', () => ({ cookies: async () => ({ getAll: () => [] }) }))
 vi.mock('@/lib/logger', () => ({
   logger: {
-    error: () => {},
+    error: (_omrade: string, handelse: string) => { s.felrader.push(handelse) },
     info: (_omrade: string, _handelse: string, extra?: { userId?: string }) => {
       s.logg.push(`info:${extra?.userId ?? ''}`)
     },
@@ -78,6 +80,7 @@ vi.mock('@/lib/supabase-server', () => ({
 
 function svar(steg: Anrop) {
   if (steg.metod === 'update' && steg.tabell === 'forum_threads' && s.maskFel) return { data: null, error: { message: 'nere' } }
+  if (steg.metod === 'delete' && s.tabellFel[steg.tabell]) return { data: null, error: { message: s.tabellFel[steg.tabell] } }
   if (steg.metod !== 'select') return { data: null, error: null }
   if (steg.tabell === 'forum_threads') return { data: s.annonser, error: null }
   if (steg.tabell === 'forum_posts') {
@@ -201,6 +204,8 @@ beforeEach(() => {
   s.andrasSvar = {}
   s.svarFel = false
   s.maskFel = false
+  s.tabellFel = {}
+  s.felrader.length = 0
   vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x')
   vi.stubEnv('RESEND_API_KEY', '')
 })
@@ -255,6 +260,18 @@ describe('/api/account/delete: allt tas bort', () => {
     const info = s.logg.filter(r => r.startsWith('info:'))
     expect(info).toEqual([`info:${ID}`])
     expect(info.join(' ')).not.toContain('@')
+  })
+
+  it('tabeller som inte finns ger inga felrader, men riktiga fel syns', async () => {
+    const saknas = (t: string) => `Could not find the table 'public.${t}' in the schema cache`
+    const INTE_BYGGDA = ['trip_likes', 'trip_comments', 'stories', 'story_views', 'check_ins', 'place_reviews', 'invites', 'reposts', 'club_members', 'event_attendees', 'follow_prefs']
+    s.tabellFel = Object.fromEntries(INTE_BYGGDA.map(t => [t, saknas(t)]))
+    expect((await post({ confirm: 'RADERA' })).status).toBe(200)
+    expect(s.felrader).toEqual([])
+    // Ett annat fel på en sådan tabell, och en riktig tabell som inte hittas, ska larma.
+    s.tabellFel = { check_ins: 'permission denied', likes: saknas('likes'), comments: 'relation "comments" does not exist' }
+    await post({ confirm: 'RADERA' })
+    expect(s.felrader.sort()).toEqual(['clear check_ins failed', 'clear comments failed', 'clear likes failed'])
   })
 
   it('Loppis: obesvarade annonser tas bort, besvarade töms på uppgifter', async () => {
