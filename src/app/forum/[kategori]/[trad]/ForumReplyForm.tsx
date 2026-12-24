@@ -238,7 +238,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
             Tagga
           </button>
           <button type="button" className="fo-verktyg-knapp" onClick={() => setTripPickerOpen(true)}>
-            <Icon name="sailboat" size={17} stroke={1.9} />
+            <Icon name="route" size={17} stroke={1.9} />
             Bifoga rutt
           </button>
         </div>

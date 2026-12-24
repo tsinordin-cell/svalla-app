@@ -7,6 +7,7 @@ import '../../forum.css'
 
 /**
  * Trådens huvud i havet (Tom 2026-12-24, riktning B Havet): bara rubriken och vem som skrev.
+ * Ingen <header>: globals.css ger rubriker där 32 px, och då blir en vanlig rubrik tre rader på en telefon.
  * Själva frågan står på ljus botten under vågen, så att det första svaret kommer snabbt.
  */
 export default function TradHav({ kategori, titel, lost, vem, datum, knappar }: {
@@ -26,7 +27,7 @@ export default function TradHav({ kategori, titel, lost, vem, datum, knappar }: 
     </>
   )
   return (
-    <header className="fo-hav under-klockan under-klockan--mork">
+    <div className="fo-hav under-klockan under-klockan--mork">
       <svg className="fo-hav-stjarnor" viewBox="0 0 390 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
         {[[52, 18, .35], [118, 60, .2], [176, 12, .3], [228, 44, .22], [292, 74, .3], [340, 22, .25], [372, 96, .2]].map(([x, y, o], i) =>
           <circle key={i} cx={x} cy={y} r=".9" fill="white" fillOpacity={o} />)}
@@ -66,7 +67,7 @@ export default function TradHav({ kategori, titel, lost, vem, datum, knappar }: 
           <path d="M0 26C58 16 120 17 188 23S306 36 390 18V40H0Z" />
         </svg>
       </div>
-    </header>
+    </div>
   )
 }
 
