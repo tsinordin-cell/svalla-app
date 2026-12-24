@@ -180,7 +180,9 @@ export async function middleware(request: NextRequest) {
     if (!valid) {
       const url = request.nextUrl.clone()
       url.pathname = '/admin/login'
-      url.searchParams.set('returnTo', pathname)
+      // Hela adressen, annars försvinner till exempel ?tab=posts efter lösenordet (2026-12-24)
+      url.search = ''
+      url.searchParams.set('returnTo', pathname + request.nextUrl.search)
       return NextResponse.redirect(url)
     }
   }

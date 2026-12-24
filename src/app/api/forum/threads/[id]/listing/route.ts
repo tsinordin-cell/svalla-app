@@ -10,8 +10,8 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
-import { ANDRING_STOPPAD, andraEgen } from '@/lib/forumSkriv'
-import { arAllvarligtInnehall } from '@/lib/moderation'
+import { andraEgen } from '@/lib/forumSkriv'
+import { annonsInnehall, stoppadAndring } from '@/lib/forumRegel'
 
 const ALLOWED_CONDITIONS = ['Nyskick', 'Mycket bra', 'Bra', 'Acceptabelt', 'Renoveringsobjekt']
 const ALLOWED_CATEGORIES = ['Båt', 'Motor', 'Tillbehör', 'Säkerhet', 'Övrigt']
@@ -39,7 +39,7 @@ export async function PATCH(
 
   const { data: thread, error: fetchErr } = await supabase
     .from('forum_threads')
-    .select('id, user_id, category_id, listing_data')
+    .select('id, user_id, category_id, title, body, listing_data')
     .eq('id', id)
     .single()
   if (fetchErr || !thread) {
@@ -93,7 +93,8 @@ export async function PATCH(
     // images, status och boosted_until rörs INTE här
   }
 
-  if (arAllvarligtInnehall(title, bodyText)) return NextResponse.json({ error: ANDRING_STOPPAD }, { status: 400 })
+  const stopp = await stoppadAndring(supabase, user.id, annonsInnehall(title, bodyText, updatedListing), annonsInnehall(thread.title, thread.body, existing))
+  if (stopp) return NextResponse.json({ error: stopp }, { status: 400 })
 
   const { error: updateErr } = await andraEgen('forum_threads', id, user.id, {
     title,

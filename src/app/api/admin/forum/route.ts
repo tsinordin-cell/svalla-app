@@ -2,18 +2,22 @@ import { NextRequest, NextResponse, after } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { adminRad } from '@/lib/adminRad'
+import { arTomd } from '@/lib/forumBorttagen'
 import { raknaOmTrad, taBortSvar, taBortTrad, taBortTradnotiser } from '@/lib/forumRadering'
 import { notifieraOmSvar } from '@/lib/forumNotiser'
 import { fornyaForumsidor, rapporteraForumfel, svarVidStopp, tomBildcache } from '@/lib/forumSidor'
 
+const FINNS_INTE = 'Inlägget är redan borttaget. Ladda om sidan.'
 const UTE_UR_KON = 'Inlägget väntar inte längre på granskning. Ladda om sidan.'
 
 /**
- * PATCH /api/admin/forum: godkänn eller ta bort ett inlägg som väntar på granskning.
+ * PATCH /api/admin/forum: godkänn (approve) eller ta bort (delete) ett inlägg som väntar på granskning,
+ * eller ta bort ett publicerat inlägg (remove). Alltid bara den enda rad som id:t pekar ut.
  *
  * Admin kontrolleras med personens egen session. Sedan används admin-klienten, för databasens
  * regler låter även en admin bara läsa och ändra sina egna köade rader. Förut gav andras inlägg
- * 0 rader och svaret ok. Bara rader som fortfarande ligger i kön kan ändras härifrån.
+ * 0 rader och svaret ok. approve och delete tar bara rader som fortfarande ligger i kön, och remove
+ * bara publicerade, så ett gammalt klick kan aldrig träffa fel läge.
  */
 export async function PATCH(req: NextRequest) {
   let vad: 'Tråden' | 'Svaret' = 'Tråden'
@@ -27,23 +31,25 @@ export async function PATCH(req: NextRequest) {
     if (!userRow?.is_admin) return NextResponse.json({ error: 'Inte behörig.' }, { status: 403 })
 
     const { id, type, action } = (await req.json().catch(() => ({}))) as { id?: string; type?: string; action?: string }
-    if (!id || (type !== 'thread' && type !== 'post') || (action !== 'approve' && action !== 'delete')) {
+    if (!id || (type !== 'thread' && type !== 'post') || (action !== 'approve' && action !== 'delete' && action !== 'remove')) {
       return NextResponse.json({ error: 'Ogiltigt anrop.' }, { status: 400 })
     }
 
     const db = getAdminClient()
     const arTrad = type === 'thread'
     if (!arTrad) vad = 'Svaret'
+    const iKon = action !== 'remove'
 
     const lasning = arTrad
-      ? await db.from('forum_threads').select('id, user_id, body, listing_data').eq('id', id).eq('in_spam_queue', true).maybeSingle()
-      : await db.from('forum_posts').select('id, user_id, body, thread_id').eq('id', id).eq('in_spam_queue', true).eq('is_deleted', false).maybeSingle()
+      ? await db.from('forum_threads').select('id, title, user_id, body, listing_data').eq('id', id).eq('in_spam_queue', iKon).maybeSingle()
+      : await db.from('forum_posts').select('id, user_id, body, thread_id').eq('id', id).eq('in_spam_queue', iKon).eq('is_deleted', false).maybeSingle()
     if (lasning.error) {
       rapporteraForumfel('kön', new Error(lasning.error.message), { id })
-      return NextResponse.json({ error: 'Kön gick inte att läsa just nu. Inget är ändrat. Försök igen om en stund.' }, { status: 503 })
+      return NextResponse.json({ error: 'Inlägget gick inte att läsa just nu. Inget är ändrat. Försök igen om en stund.' }, { status: 503 })
     }
-    if (!lasning.data) return NextResponse.json({ error: UTE_UR_KON }, { status: 404 })
-    const rad = lasning.data as { id: string; user_id: string | null; body: string; listing_data?: unknown; thread_id?: string }
+    if (!lasning.data) return NextResponse.json({ error: iKon ? UTE_UR_KON : FINNS_INTE }, { status: 404 })
+    const rad = lasning.data as { id: string; title?: string; user_id: string | null; body: string; listing_data?: unknown; thread_id?: string }
+    if (arTrad && arTomd({ title: rad.title ?? '' })) return NextResponse.json({ error: FINNS_INTE }, { status: 404 })
     const tradId = arTrad ? id : rad.thread_id!
 
     // Lästs före ändringen: en borttagen tråd går inte att slå upp efteråt.

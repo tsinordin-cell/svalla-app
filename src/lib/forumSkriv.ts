@@ -15,6 +15,3 @@ export async function andraEgen(
   if (error) return { error }
   return { error: data?.length ? null : { message: 'ingen rad ändrades' } }
 }
-
-/** Samma ord som skickar ett nytt inlägg till granskning (lib/moderation.ts). */
-export const ANDRING_STOPPAD = 'Ändringen är inte sparad. Texten innehåller ord som vi granskar först. Formulera om den, eller skriv ett nytt inlägg så granskas det.'

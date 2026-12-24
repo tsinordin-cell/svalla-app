@@ -111,7 +111,7 @@ export default function ForumPostList({
                   <ForumLikeButton postId={post.id} initialCount={post.like_count ?? 0} />
                   {!stangd && <ForumQuoteButton username={namn ?? 'Okänd'} body={post.body} />}
                   {isThreadOwner && !isBest && <BestAnswerButton threadId={threadId} postId={post.id} isBest={false} />}
-                  <ForumPostActions postId={post.id} authorId={post.user_id} initialBody={post.body} />
+                  <ForumPostActions postId={post.id} authorId={post.user_id} authorName={namn} initialBody={post.body} />
                 </div>
               </div>
             </li>
