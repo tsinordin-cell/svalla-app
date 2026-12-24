@@ -1,5 +1,5 @@
 'use client'
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
 import Icon from '@/components/Icon'
@@ -36,6 +36,14 @@ export default function ForumSokPage() {
  setLoading(false)
  }
  }, [])
+
+ // Sökfältet på forumets startsida skickar hit med ?q=. Läses i klienten så att sidan förblir cachad (CLAUDE.md p27).
+ useEffect(() => {
+ const q = new URLSearchParams(window.location.search).get('q')?.slice(0, 100) ?? ''
+ if (!q.trim()) return
+ setQuery(q)
+ void search(q)
+ }, [search])
 
  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
  const v = e.target.value

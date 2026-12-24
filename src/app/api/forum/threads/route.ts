@@ -4,6 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { getUserForumPostCount } from '@/lib/forum'
 import { arAllvarligtInnehall } from '@/lib/moderation'
+import { fornyaForumsidor } from '@/lib/forumSidor'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
 // TODO: wrap handlers with withSentrySimple(handler, 'forum/threads') — se src/lib/api-handler.ts
 
@@ -122,6 +123,9 @@ export async function POST(req: NextRequest) {
       console.error('[forum/threads] insert error:', insertError)
       return NextResponse.json({ error: 'Kunde inte spara tråden.' }, { status: 500 })
     }
+
+    // Forumets startsida visar de senaste diskussionerna: den nya tråden ska synas direkt, inte om fem minuter.
+    if (!inSpamQueue) fornyaForumsidor({ id: thread.id, category_id: categoryId, island_slug: validatedIslandSlug })
 
     // Meddela IndexNow om annonsen är publik (icke-spam)
     if (categoryId === 'loppis' && !inSpamQueue) {
