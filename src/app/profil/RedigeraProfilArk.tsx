@@ -212,11 +212,11 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     if (provlage) { toast('Provläge: inget sparades'); onClose(); return }
     setSaving(true); setError(null)
 
-    let avatarUrl = user.avatar
+    let nyBild: string | null = null
     if (avatarFile) {
       // Redan liten och utan platsdata (valjBild).
       try {
-        avatarUrl = await laddaUppProfilbild(supabase, user.id, avatarFile)
+        nyBild = await laddaUppProfilbild(supabase, user.id, avatarFile)
       } catch {
         setError('Bilden gick inte att ladda upp. Kolla uppkopplingen och försök igen.'); setSaving(false); return
       }
@@ -231,7 +231,9 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
       if (existing && existing.length > 0) { setError('Användarnamnet är redan taget.'); setSaving(false); return }
     }
     const { error: upErr } = await supabase.from('users').update({
-      username: trimmed, avatar: avatarUrl,
+      username: trimmed,
+      // Bara när bilden byttes: ett ark som stått öppet skrev annars tillbaka den förra adressen.
+      ...(nyBild ? { avatar: nyBild } : {}),
       bio: bio.trim() || null, nationality: nationality.trim() || null,
       experience_years: expYears ? parseInt(expYears) : null,
       vessel_type: vesselType || null, vessel_model: vesselModel.trim() || null,

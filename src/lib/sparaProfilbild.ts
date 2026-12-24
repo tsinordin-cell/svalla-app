@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { AVATAR_MAX_PX, FEL_BILD, ritaOmBildUtanMetadata } from './komprimeraBild'
 
 /**
@@ -5,14 +6,7 @@ import { AVATAR_MAX_PX, FEL_BILD, ritaOmBildUtanMetadata } from './komprimeraBil
  * läs bilden när den väljs, ladda upp den när man sparar. Kastar ett fel med en text som går
  * att visa, så att guiden aldrig går vidare som om en bild som inte sparades är sparad.
  */
-type Fel = { message: string } | null
-type Klient = {
-  storage: { from: (hink: string) => {
-    upload: (sokvag: string, fil: File, val: { upsert: boolean; contentType: string }) => PromiseLike<{ error: Fel }>
-    getPublicUrl: (sokvag: string) => { data: { publicUrl: string } }
-  } }
-  from: (tabell: 'users') => { update: (rad: { avatar: string }) => { eq: (kolumn: 'id', id: string) => PromiseLike<{ error: Fel }> } }
-}
+type Klient = Pick<SupabaseClient, 'storage' | 'from'>
 
 export const FEL_LASA = FEL_BILD
 export const FEL_UPPLADDNING = 'Bilden gick inte att ladda upp. Kolla uppkopplingen och försök igen, eller hoppa över så länge.'
@@ -35,7 +29,7 @@ export async function lasProfilbild(fil: File): Promise<File> {
 export async function laddaUppProfilbild(supabase: Pick<Klient, 'storage'>, userId: string, fil: File): Promise<string> {
   const hink = supabase.storage.from('images')
   const sokvag = `avatars/${userId}.jpg`
-  let fel: Fel
+  let fel: { message: string } | null
   try {
     fel = (await hink.upload(sokvag, fil, { upsert: true, contentType: 'image/jpeg' })).error
   } catch {
@@ -51,4 +45,25 @@ export async function sparaProfilbild(supabase: Klient, userId: string, fil: Fil
   const avatar = await laddaUppProfilbild(supabase, userId, fil)
   const { error } = await supabase.from('users').update({ avatar }).eq('id', userId)
   if (error) throw new Error(FEL_SPARA)
+  void stadaGamlaProfilbilder(supabase, userId)
+}
+
+/**
+ * Tar bort användarens egna tidigare profilbilder (2026-12-24). Före 2026-12-24 fick filen
+ * originalets ändelse (.jpeg, .png), så efter ett byte låg den gamla kvar på sin adress.
+ *
+ * Kontot läses först: bara när det pekar på avatars/{id}.jpg tas filerna med andra ändelser
+ * bort. Nya bilder sparas alltid som .jpg, så varken den som visas eller en som just laddas
+ * upp från en annan enhet kan träffas. Kastar aldrig: går något fel ligger den gamla filen
+ * kvar till nästa gång den egna profilen öppnas (app/profil/page.tsx).
+ */
+export async function stadaGamlaProfilbilder(supabase: Klient, userId: string): Promise<void> {
+  try {
+    const { data: konto, error } = await supabase.from('users').select('avatar').eq('id', userId).maybeSingle()
+    if (error || !konto?.avatar?.split('?')[0]?.endsWith(`/images/avatars/${userId}.jpg`)) return
+    const hink = supabase.storage.from('images')
+    const { data: filer } = await hink.list('avatars', { search: userId })
+    const gamla = (filer ?? []).map(f => f.name).filter(n => n.startsWith(`${userId}.`) && n !== `${userId}.jpg`)
+    if (gamla.length > 0) await hink.remove(gamla.map(n => `avatars/${n}`))
+  } catch { /* bytet är redan sparat, städningen får vänta till nästa gång */ }
 }

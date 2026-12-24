@@ -17,6 +17,7 @@ import {
   rapporteraRaderingsfel,
   rensaGammalMejllogg,
   stadaPersonuppgifter,
+  taBortEgnaFiler,
   type RaderingsDb,
 } from './kontoRadering'
 
@@ -352,5 +353,37 @@ describe('rapporteraRaderingsfel', () => {
     if (!anrop) throw new Error('saknar sentry-anrop')
     const [err] = anrop
     expect((err as Error).message).toBe('strängfel')
+  })
+})
+
+describe('taBortEgnaFiler', () => {
+  const EGEN = '11111111-1111-4111-8111-111111111111'
+  function lagring(filer: string[], fel: { lista?: boolean; radera?: boolean } = {}) {
+    const kvar = new Set(filer)
+    const db = { storage: { from: () => ({
+      list: async (_mapp: string, val?: { limit?: number; search?: string }) => fel.lista
+        ? { data: null, error: { message: 'nej' } }
+        : { data: [...kvar].filter(n => n.includes(val?.search ?? '')).slice(0, val?.limit ?? 100).map(name => ({ name })), error: null },
+      remove: async (s: string[]) => {
+        if (fel.radera) return { error: { message: 'nej' } }
+        for (const p of s) kvar.delete(p.replace('avatars/', ''))
+        return { error: null }
+      },
+    }) } }
+    return { db, kvar }
+  }
+  it('tar bort profilbilder med alla ändelser men aldrig någon annans', async () => {
+    const { db, kvar } = lagring([`${EGEN}.jpeg`, `${EGEN}.png`, `${EGEN}.jpg`, 'annan.jpg', `x-${EGEN}.jpg`])
+    await taBortEgnaFiler(db, 'images', 'avatars', EGEN)
+    expect([...kvar]).toEqual(['annan.jpg', `x-${EGEN}.jpg`])
+  })
+  it('tar bort fler turbilder än de som ryms i ett svar', async () => {
+    const { db, kvar } = lagring(Array.from({ length: 2300 }, (_, i) => `${EGEN}-${i}.jpg`))
+    await taBortEgnaFiler(db, 'trips', '', EGEN)
+    expect(kvar.size).toBe(0)
+  })
+  it('säger till när filerna inte gick att läsa eller ta bort', async () => {
+    await expect(taBortEgnaFiler(lagring([], { lista: true }).db, 'images', 'avatars', EGEN)).rejects.toThrow('images lista')
+    await expect(taBortEgnaFiler(lagring([`${EGEN}.jpg`], { radera: true }).db, 'images', 'avatars', EGEN)).rejects.toThrow('images bort')
   })
 })
