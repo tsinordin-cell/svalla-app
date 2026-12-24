@@ -17,9 +17,9 @@ import {
   calculatePathDistance,
   type RouteQuality,
 } from './seaPathfinder'
-import { validatePathLand, vidAvskiltVatten, inMaskCoverage, ruttensAndpunkt } from './landMask'
+import { validatePathLand, vagIRastervatten, vidAvskiltVatten, inMaskCoverage, ruttensAndpunkt } from './landMask'
 import { passagerLangsRutt } from './farbaraPassager'
-import { DEPARTURES } from './planner-client'
+import { DEPARTURES, requiresLock, haversineKm } from './planner-client'
 
 // ── qualityToConfidence ─────────────────────────────────────────────────────
 
@@ -185,6 +185,73 @@ describe('findSeaPathWithQuality: ingen skarvad linje utanför rastrets täcknin
   it('den äldre funktionen ger fortfarande en linje att mäta stopp mot (ritas aldrig)', () => {
     const path = findSeaPath(57.886, 11.585, 58.354, 11.224)
     expect(path).toEqual([[57.886, 11.585], [58.354, 11.224]])
+  }, 60_000)
+})
+
+// ── En väg som rutnätet inte har byggt ska ligga i vatten cell för cell (2026-12-24) ──
+//
+// Uppmätt över hamnparen i ruttplaneraren: Riddarholmen → Saltsjöqvarn och
+// tillbaka gav quality 'waypoint' och en fyrpunktslinje förbi Slussen.
+// validatePathLand godkände den, för landremsan vid Slussen är smalare än de
+// cirka 175 m som den kontrollen kräver. Den direkta rutten stoppades av
+// slusskontrollen i /api/route/calculate, men /api/route/via har ingen sådan
+// och lämnade ut linjen.
+
+describe('vagIRastervatten: cellnivå för vägar som rutnätet inte har byggt', () => {
+  // Delsträckan förbi Slussen ur vägen som biblioteket lämnade ut. Båda
+  // ändarna ligger i vattenceller, en på var sida om slussen.
+  const FORBI_SLUSSEN: Array<[number, number]> = [[59.3219, 18.07], [59.3154199, 18.1075576]]
+
+  it('linjen förbi Slussen klarar grovkontrollen men inte cellnivån', () => {
+    expect(validatePathLand(FORBI_SLUSSEN)).toEqual({ ok: true, coverage: 'full' })
+    const v = vagIRastervatten(FORBI_SLUSSEN)
+    expect(v.ok).toBe(false)
+    expect(v.landVid).toContain('delsträcka 0-1')
+  })
+
+  it('en punkt på land underkänns, också när den är vägens första punkt', () => {
+    // Riddarholmens hamnpunkt i ruttplaneraren ligger i en landcell (kajen).
+    const v = vagIRastervatten([[59.3238, 18.0666], [59.3219, 18.07]])
+    expect(v.ok).toBe(false)
+    expect(v.landVid).toContain('punkt 0')
+  })
+
+  it('rak linje över öppet vatten godkänns (6,2 km, Nämdöfjärden)', () => {
+    expect(vagIRastervatten([[59.21125, 18.57467], [59.1706, 18.49967]])).toEqual({ ok: true })
+  })
+
+  it('rutnätets egna vägar håller samma mått (Öregrund → Gräsö)', () => {
+    const r = findSeaPathWithQuality(60.3406, 18.4444, 60.345, 18.47)
+    expect(r.quality).toBe('grid')
+    expect(vagIRastervatten(r.path!)).toEqual({ ok: true })
+  }, 60_000)
+
+  it('punkter utanför rastrets täckning kan inte bedömas och räknas inte som land', () => {
+    expect(inMaskCoverage(57.886, 11.585)).toBe(false)
+    expect(vagIRastervatten([[57.886, 11.585], [58.354, 11.224]])).toEqual({ ok: true })
+  })
+})
+
+describe('findSeaPathWithQuality: ingen väg förbi en sluss', () => {
+  // Alla hamnpar i ruttplaneraren med sluss emellan och högst 5 km fågelväg,
+  // åt båda håll. Det är de korta paren som en skarvad linje har lättast att
+  // klara. Riddarholmen → Saltsjöqvarn (2,5 km) är ett av dem.
+  const SLUSSPAR = DEPARTURES.flatMap(a =>
+    DEPARTURES
+      .filter(b => a !== b && requiresLock(a, b) && haversineKm(a.lat, a.lng, b.lat, b.lng) <= 5)
+      .map(b => [`${a.name} → ${b.name}`, a, b] as const),
+  )
+
+  it('listan har de par som mättes 2026-12-24', () => {
+    expect(SLUSSPAR.length).toBeGreaterThanOrEqual(22)
+    expect(SLUSSPAR.map(p => p[0])).toContain('Riddarholmen → Saltsjöqvarn')
+    expect(SLUSSPAR.map(p => p[0])).toContain('Saltsjöqvarn → Riddarholmen')
+  })
+
+  it.each(SLUSSPAR)('%s: ingen väg', (_namn, a, b) => {
+    const r = findSeaPathWithQuality(a.lat, a.lng, b.lat, b.lng)
+    expect(r.quality).toBe('unavailable')
+    expect(r.path).toBeNull()
   }, 60_000)
 })
 
