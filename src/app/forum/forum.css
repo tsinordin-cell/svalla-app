@@ -112,3 +112,131 @@
 /* Här når knappen inte längre in i kategoriernas text */
 @media (min-width: 1440px) { .fo-spalt-2 { --fo-fri: 24px; } }
 @media (prefers-reduced-motion: no-preference) { .fo-kort, .fo-ny { transition: filter .15s ease; } }
+
+/* ── Tråden: rubriken i havet, frågan och svaren på ljus botten ── */
+:root { --fo-gron: #15713a; --fo-gron-kant: rgba(21, 113, 58, 0.38); --fo-ava: #dbe7ee; }
+[data-theme="dark"] { --fo-gron: #5fd08a; --fo-gron-kant: rgba(95, 208, 138, 0.40); --fo-ava: #1c435c; }
+[data-theme="dark"] .fo-svar span.fo-ava { color: #d8eaf4; }
+
+.fo-hav { position: relative; background: linear-gradient(90deg, var(--fo-hav-1) 0%, var(--fo-hav-2) 45%, var(--fo-hav-3) 100%); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.fo-hav *, .fo-trad * { box-sizing: border-box; }
+.fo-hav a, .fo-trad a.fo-ny { text-decoration: none; }
+.fo-hav a:focus-visible, .fo-hav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.fo-hav-stjarnor { position: absolute; top: 0; right: 0; width: 100%; max-width: 560px; height: 120px; pointer-events: none; }
+.fo-hav-in { position: relative; max-width: 752px; margin: 0 auto; padding: 8px 16px 0; }
+.fo-hav-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.fo-stig { display: flex; align-items: center; min-width: 0; font-size: 16px; font-weight: 600; }
+.fo-stig a { color: #fff; display: flex; align-items: center; min-height: 44px; min-width: 0; }
+.fo-stig-kat { gap: 3px; margin-left: -6px; padding-right: 8px; }
+.fo-stig-kat svg { flex-shrink: 0; }
+.fo-stig-kat span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-stig a.fo-stig-forum { display: none; }
+.fo-hav-knappar { display: flex; flex-shrink: 0; gap: 8px; }
+.fo-hav-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 44px; min-width: 44px; padding: 0 16px 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.13); color: #fff; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.fo-hav-knapp--rund { padding: 0; }
+.fo-hav-knapp[data-pa="true"] { background: #fff; border-color: #fff; color: #13202f; }
+/* Inloggad finns även Bevaka: då räcker ikonen för Dela på en telefon */
+@media (max-width: 479px) {
+  .fo-hav-knappar:has(> :nth-child(2)) .fo-hav-ord { display: none; }
+  .fo-hav-knappar:has(> :nth-child(2)) .fo-hav-knapp:has(.fo-hav-ord) { padding: 0; }
+}
+.fo-lost { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; padding: 4px 11px 4px 9px; border-radius: 999px; background: rgba(120, 230, 165, 0.18); color: #b9f5d0; font-size: 14px; font-weight: 600; }
+.fo-hav-titel { margin: 14px 0 0; max-width: 22em; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere; color: #fff; }
+.fo-lost + .fo-hav-titel { margin-top: 10px; }
+.fo-hav-vem { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 14px; font-size: 14px; }
+.fo-hav-person { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; min-height: 44px; color: #fff; }
+.fo-hav-namn { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-hav-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; color: rgba(255, 255, 255, 0.86); }
+.fo-hav .fo-start { font-size: 14px; color: rgba(255, 255, 255, 0.92); }
+.fo-hav-vag { position: relative; height: 44px; margin-top: 2px; }
+.fo-hav-vag > svg { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 40px; fill: var(--bg); display: block; }
+.fo-hav-segel { position: absolute; right: max(32px, calc(50% - 344px)); bottom: 20px; line-height: 0; opacity: .92; }
+
+.fo-ava { flex-shrink: 0; width: 36px; height: 36px; border-radius: 999px; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; background: var(--fo-ava); color: #143f5c; }
+.fo-hav .fo-ava { border: 1.5px solid rgba(255, 255, 255, 0.45); }
+.fo-hav span.fo-ava { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+.fo-trad { max-width: 752px; margin: 0 auto; padding: 8px 16px 0; }
+.fo-hela-bredden { margin: 0 -16px; }
+.fo-text { font-size: 16px; line-height: 1.6; color: var(--txt); overflow-wrap: anywhere; }
+.fo-text--kort { max-height: 232px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.fo-fraga { padding: 16px 18px 6px; background: var(--white); border: 1px solid var(--fo-linje); border-radius: 20px; box-shadow: var(--fo-skugga); }
+
+/* Lugna textknappar: samma höjd som en tumme behöver, men ingen egen bakgrund */
+.fo-atgarder { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 4px; }
+.fo-knapp { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--txt3); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.fo-knapp:disabled { opacity: .6; cursor: default; }
+.fo-fraga a.fo-knapp, .fo-knapp--mer { color: var(--sea); }
+.fo-knapp--bort { color: var(--red-text); }
+/* Redigera och Ta bort följs alltid åt, så att Ta bort aldrig hamnar ensam på en rad */
+.fo-egna { display: inline-flex; gap: 18px; }
+.fo-gilla { min-width: 30px; }
+.fo-gilla--ja { color: var(--red-text); }
+.fo-trad a:focus-visible, .fo-trad button:focus-visible, .fo-trad select:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; border-radius: 8px; }
+@media (hover: hover) { .fo-knapp:hover { color: var(--sea); } .fo-knapp--bort:hover, .fo-gilla:hover { color: var(--red-text); } }
+
+/* Svaren hänger på en lina */
+.fo-h--trad { align-items: center; padding: 22px 0 6px; }
+.fo-h--trad h2 { font-variant-numeric: lining-nums; }
+.fo-sortera { position: relative; display: inline-flex; align-items: center; color: var(--sea); }
+.fo-h .fo-sortera select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 20px 0 8px; border: 0 !important; background: transparent !important; color: var(--sea) !important; font: inherit; font-size: 16px; font-weight: 600; text-align: right; text-align-last: right; cursor: pointer; }
+.fo-sortera option { color: #192830; background: #fff; }
+.fo-sortera svg { position: absolute; right: 0; pointer-events: none; }
+.fo-svar { list-style: none; margin: 0; padding: 8px 0 0; }
+.fo-svar > li { position: relative; display: flex; gap: 12px; padding-bottom: 14px; scroll-margin-top: 72px; }
+.fo-svar > li:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--fo-kant); }
+.fo-svar .fo-ava { position: relative; }
+.fo-svar-in { flex: 1; min-width: 0; padding-right: calc(var(--fo-fri) - 11px); }
+.fo-svar-huvud { min-height: 36px; margin-bottom: 6px; line-height: 1.3; }
+.fo-svar-namn { display: block; font-size: 16px; font-weight: 600; color: var(--txt); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-svar-meta { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 14px; color: var(--txt3); }
+.fo-svar-meta a { color: inherit; text-decoration: none; }
+.fo-svar-meta .fo-start { font-size: 14px; }
+.fo-bast { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--fo-gron); }
+.fo-bast .fo-knapp { margin: -13px 0 -13px 13px; }
+.fo-svar--bast .fo-svar-in { margin: -10px 0 10px -4px; padding: 12px calc(var(--fo-fri) - 11px) 4px 14px; border-radius: 20px; background: var(--white); border: 1.5px solid var(--fo-gron-kant); box-shadow: var(--fo-skugga); }
+
+/* Rutor: borttagen, låst, inga svar, inbjudan */
+.fo-ruta, .fo-svara { margin: 18px 0 0; background: var(--white); border: 1px solid var(--fo-linje); border-radius: 20px; box-shadow: var(--fo-skugga); color: var(--txt3); }
+.fo-ruta { padding: 18px; font-size: 16px; line-height: 1.5; }
+p.fo-ruta { display: flex; align-items: center; justify-content: center; gap: 9px; text-align: center; }
+.fo-trad > p.fo-ruta:first-child { margin-top: 0; }
+.fo-inbjudan { padding: 24px 20px; text-align: center; }
+.fo-inbjudan h2, .fo-svara h2, .fo-tomt h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--txt); }
+.fo-inbjudan p, .fo-tomt p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--txt3); }
+.fo-inbjudan > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.fo-inbjudan .fo-ny { padding: 0 22px; }
+.fo-ny--ljus { background: transparent; border: 1.5px solid var(--fo-kant); color: var(--sea); }
+.fo-tomt { padding: 30px 16px 12px; text-align: center; }
+#svara { scroll-margin-top: 72px; }
+
+/* Skriv ett svar */
+.fo-svara { padding: 18px; color: var(--txt); }
+.fo-svara h2 { margin-bottom: 12px; }
+.fo-falt { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--fo-kant); border-radius: 14px; background: var(--bg); color: var(--txt); font: inherit; font-size: 16px; line-height: 1.55; resize: vertical; outline: none; }
+.fo-falt:focus { border-color: var(--sea); box-shadow: 0 0 0 1px var(--sea); }
+.fo-trad .fo-falt::placeholder { color: var(--txt3) !important; opacity: 1; }
+.fo-falt--rubrik { margin-bottom: 8px; font-weight: 600; }
+.fo-verktyg { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
+.fo-verktyg-knapp { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--sea); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.fo-verktyg-knapp:disabled { opacity: .6; cursor: default; }
+.fo-svara-fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; margin-top: 8px; }
+.fo-antal { font-size: 14px; color: var(--txt3); }
+.fo-skicka { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--acc-knapp); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.fo-skicka:disabled { background: var(--fo-linje); color: var(--txt3); cursor: default; }
+.fo-svara .fo-skicka { flex: 1 0 100%; }
+.fo-fel { flex-basis: 100%; margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--red-text); }
+.fo-redigera { flex: 1 0 100%; padding: 6px 0 10px; }
+.fo-redigera-knappar { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+.fo-borttaget { padding: 12px 0; font-size: 14px; font-style: italic; color: var(--txt3); }
+
+@media (min-width: 640px) {
+  .fo-hav-in { padding-top: 14px; }
+  .fo-hav-titel { font-size: 32px; margin-top: 18px; }
+  .fo-stig a.fo-stig-forum { display: flex; }
+  .fo-stig-kat { margin-left: 6px; }
+  .fo-stig-kat svg { transform: rotate(180deg); width: 15px; opacity: .6; margin-right: 4px; }
+  .fo-svara .fo-skicka { flex: 0 0 auto; }
+}
+/* Spalten är smalare än sidan: från den här bredden når Tipsa oss aldrig in i svaren */
+@media (min-width: 1240px) { .fo-trad { --fo-fri: 11px; } }

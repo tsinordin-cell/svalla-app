@@ -172,29 +172,9 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
   const isReady = !loading && !uploading && body.trim().length >= 2
 
   return (
-    <div ref={wrapRef} style={{
-      background: 'var(--card-bg, #fff)',
-      borderRadius: 18,
-      border: '1px solid var(--border, rgba(10,123,140,0.12))',
-      boxShadow: '0 2px 14px rgba(10,123,140,0.08)',
-      overflow: 'hidden',
-    }}>
-      {/* Form header */}
-      <div style={{
-        padding: '13px 18px 12px',
-        background: 'linear-gradient(90deg, rgba(10,123,140,0.05) 0%, transparent 100%)',
-        borderBottom: '1px solid rgba(10,123,140,0.08)',
-        display: 'flex', alignItems: 'center', gap: 8,
-      }}>
-        <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11.5L7.5 19.8a.6.6 0 0 1-1-.5V16H6a2 2 0 0 1-2-2Z" />
-        </svg>
-        <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--sea)', letterSpacing: '0.01em' }}>
-          Skriv ett svar
-        </span>
-      </div>
-
-      <form onSubmit={handleSubmit} style={{ padding: '14px 16px 16px' }}>
+    <div ref={wrapRef} className="fo-svara">
+      <h2>Skriv ett svar</h2>
+      <form onSubmit={handleSubmit}>
         {/* Honeypot */}
         <input
           ref={honeypotRef}
@@ -212,25 +192,11 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
             onChange={e => { setBody(e.target.value); setTimeout(detectMention, 0) }}
             onKeyUp={detectMention}
             onClick={detectMention}
+            aria-label="Ditt svar"
             placeholder="Dela med dig av din kunskap eller erfarenhet… Använd @namn för att tagga"
             rows={5}
-            style={{
-              width: '100%',
-              boxSizing: 'border-box',
-              padding: '12px 14px',
-              borderRadius: 12,
-              border: '1.5px solid rgba(10,123,140,0.15)',
-              background: 'rgba(10,123,140,0.02)',
-              fontSize: 15,
-              color: 'var(--txt)',
-              resize: 'vertical',
-              fontFamily: 'inherit',
-              outline: 'none',
-              lineHeight: 1.65,
-              transition: 'border-color 0.15s, box-shadow 0.15s',
-            }}
-            onFocus={e => { e.target.style.borderColor = 'var(--sea)'; e.target.style.boxShadow = '0 0 0 3px rgba(10,123,140,0.10)' }}
-            onBlur={e => { e.target.style.borderColor = 'rgba(10,123,140,0.15)'; e.target.style.boxShadow = 'none'; setTimeout(() => setMentionState(s => s.open ? { ...s, open: false } : s), 200) }}
+            className="fo-falt"
+            onBlur={() => { setTimeout(() => setMentionState(s => s.open ? { ...s, open: false } : s), 200) }}
           />
           {mentionState.open && (
             <MentionAutocomplete
@@ -242,117 +208,49 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
           )}
         </div>
 
-        {err && (
-          <p style={{ fontSize: 13, color: 'var(--red, #ef4444)', margin: '8px 0 0', padding: '8px 12px', background: 'rgba(239,68,68,0.07)', borderRadius: 8 }}>{err}</p>
-        )}
+        {err && <p role="alert" className="fo-fel">{err}</p>}
 
-        {/* Toolbar + submit */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, gap: 8, flexWrap: 'wrap' }}>
-          {/* Vänster: actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={uploading || loading}
-              title="Lägg till bild"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                padding: '8px 12px', borderRadius: 10,
-                background: uploading ? 'rgba(10,123,140,0.05)' : 'rgba(10,123,140,0.08)',
-                color: 'var(--sea)',
-                border: 'none', fontSize: 12, fontWeight: 600,
-                cursor: uploading ? 'wait' : 'pointer',
-                transition: 'background 0.15s',
-                fontFamily: 'inherit',
-              }}
-            >
-              <Icon name="image" size={14} stroke={2} />
-              {uploading ? 'Laddar upp…' : 'Bild'}
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              style={{ display: 'none' }}
-              onChange={e => { const f = e.target.files?.[0]; if (f) handleImageUpload(f) }}
-            />
-            <button
-              type="button"
-              onClick={() => {
-                const ta = textareaRef.current
-                if (!ta) return
-                const pos = ta.selectionStart ?? body.length
-                const next = body.slice(0, pos) + '@' + body.slice(pos)
-                setBody(next)
-                setTimeout(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = pos + 1; detectMention() }, 0)
-              }}
-              title="Tagga någon"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                padding: '8px 12px', borderRadius: 10,
-                background: 'rgba(10,123,140,0.08)',
-                color: 'var(--sea)',
-                border: 'none', fontSize: 12, fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'background 0.15s',
-                fontFamily: 'inherit',
-              }}
-            >
-              <Icon name="atSign" size={14} stroke={2} />
-              Tagga
-            </button>
-            <button
-              type="button"
-              onClick={() => setTripPickerOpen(true)}
-              title="Bifoga en av dina turer"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                padding: '8px 12px', borderRadius: 10,
-                background: 'rgba(10,123,140,0.08)',
-                color: 'var(--sea)',
-                border: 'none', fontSize: 12, fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'background 0.15s',
-                fontFamily: 'inherit',
-              }}
-            >
-              <Icon name="sailboat" size={14} stroke={2} />
-              Bifoga rutt
-            </button>
-            <span style={{ fontSize: 11, color: body.length > 9500 ? 'var(--red, #ef4444)' : 'var(--txt3)', marginLeft: 4 }}>
-              {body.length} / {MAX_LEN.toLocaleString('sv-SE')}
-            </span>
-          </div>
-
-          {/* Höger: skicka */}
+        <div className="fo-verktyg">
+          <button type="button" className="fo-verktyg-knapp" onClick={() => fileInputRef.current?.click()} disabled={uploading || loading}>
+            <Icon name="image" size={17} stroke={1.9} />
+            {uploading ? 'Laddar upp…' : 'Bild'}
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={e => { const f = e.target.files?.[0]; if (f) handleImageUpload(f) }}
+          />
           <button
-            type="submit"
-            disabled={!isReady}
-            className={isReady ? 'press-feedback' : ''}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 7,
-              padding: '11px 24px',
-              background: isReady ? 'var(--grad-sea)' : 'rgba(10,123,140,0.10)',
-              color: isReady ? '#fff' : 'var(--txt3)',
-              borderRadius: 12,
-              border: 'none',
-              fontSize: 14,
-              fontWeight: 700,
-              cursor: isReady ? 'pointer' : 'default',
-              transition: 'all 0.15s',
-              boxShadow: isReady ? '0 3px 12px rgba(10,123,140,0.30)' : 'none',
-              letterSpacing: '0.01em',
-              fontFamily: 'inherit',
+            type="button"
+            className="fo-verktyg-knapp"
+            onClick={() => {
+              const ta = textareaRef.current
+              if (!ta) return
+              const pos = ta.selectionStart ?? body.length
+              const next = body.slice(0, pos) + '@' + body.slice(pos)
+              setBody(next)
+              setTimeout(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = pos + 1; detectMention() }, 0)
             }}
           >
-            {loading ? (
-              'Skickar…'
-            ) : (
-              <>
-                <Icon name="send" size={14} stroke={2.4} />
-                Svara
-              </>
-            )}
+            <Icon name="atSign" size={17} stroke={1.9} />
+            Tagga
+          </button>
+          <button type="button" className="fo-verktyg-knapp" onClick={() => setTripPickerOpen(true)}>
+            <Icon name="route" size={17} stroke={1.9} />
+            Bifoga rutt
+          </button>
+        </div>
+        <div className="fo-svara-fot">
+          {/* Räknaren behövs först när det börjar bli trångt */}
+          {body.length > MAX_LEN * 0.9 && (
+            <span className={body.length > MAX_LEN ? 'fo-fel' : 'fo-antal'}>
+              {body.length.toLocaleString('sv-SE')} av {MAX_LEN.toLocaleString('sv-SE')} tecken
+            </span>
+          )}
+          <button type="submit" disabled={!isReady} className="fo-skicka press-feedback">
+            {loading ? 'Skickar…' : <><Icon name="send" size={16} stroke={2.1} />Svara</>}
           </button>
         </div>
       </form>

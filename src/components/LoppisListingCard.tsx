@@ -5,7 +5,7 @@
  * Layout (mobile-first):
  *   1. Bildgalleri 4:3 (LoppisListingGallery — client)
  *   2. Pris-banner (stort, accent-färg)
- *   3. Titel
+ *   3. (Titeln står i sidans huvud, TradHav)
  *   4. Plats + datum
  *   5. Specs-grid (2-col)
  *   6. Beskrivning (renderForumBody)
@@ -159,13 +159,7 @@ export default function LoppisListingCard({
         )}
       </div>
 
-      {/* ── Titel ── */}
-      <h1 style={{
-        fontSize: 24, fontWeight: 700, color: 'var(--txt)',
-        margin: '0 0 8px', lineHeight: 1.25, letterSpacing: '-0.3px',
-      }}>
-        {title}
-      </h1>
+      {/* Titeln är sidans h1 och står i havet ovanför bilden (TradHav), så den upprepas inte här. */}
 
       {/* ── Plats + datum + skick ── */}
       <div style={{
