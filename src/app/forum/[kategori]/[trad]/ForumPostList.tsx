@@ -78,6 +78,8 @@ export default function ForumPostList({
   // hydreringsfel — samma princip som ProfileTabs.
   const [sort, setSort] = useState<ForumSort>('aldst')
   const sorterade = sortera(posts, sort, bestPostId)
+  // Numret följer svaret oavsett sortering, så att "svar #2" alltid är samma svar.
+  const nummer = new Map([...posts].sort((a, b) => a.created_at.localeCompare(b.created_at)).map((p, i) => [p.id, i + 1]))
 
   if (posts.length === 0) return null
 
@@ -89,7 +91,7 @@ export default function ForumPostList({
       </div>
 
       <ol className="fo-svar">
-        {sorterade.map((post, i) => {
+        {sorterade.map(post => {
           const isBest = bestPostId === post.id
           const namn = post.author?.username ?? null
           return (
@@ -102,7 +104,7 @@ export default function ForumPostList({
                     Bästa svar
                   </div>
                 )}
-                <SvarHuvud namn={namn} datum={post.created_at} startinlagg={arRedaktionellt(post.user_id)} nummer={i + 1} id={post.id} />
+                <SvarHuvud namn={namn} datum={post.created_at} startinlagg={arRedaktionellt(post.user_id)} nummer={nummer.get(post.id) ?? 0} id={post.id} />
                 <div className="fo-text">{renderForumBody(post.body)}</div>
                 <div className="fo-atgarder">
                   <ForumLikeButton postId={post.id} initialCount={post.like_count ?? 0} />

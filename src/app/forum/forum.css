@@ -202,7 +202,8 @@ p.fo-ruta { display: flex; align-items: center; justify-content: center; gap: 9p
 .fo-inbjudan h2, .fo-svara h2, .fo-tomt h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--txt); }
 .fo-inbjudan p, .fo-tomt p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--txt3); }
 .fo-inbjudan > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
-.fo-ny--ljus { padding: 0 18px; background: transparent; border: 1.5px solid var(--fo-kant); color: var(--sea); }
+.fo-inbjudan .fo-ny { padding: 0 22px; }
+.fo-ny--ljus { background: transparent; border: 1.5px solid var(--fo-kant); color: var(--sea); }
 .fo-tomt { padding: 30px 16px 12px; text-align: center; }
 #svara { scroll-margin-top: 72px; }
 
