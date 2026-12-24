@@ -84,8 +84,8 @@ export const HIKES: Hike[] = [
     durationMax: 2.5,
     difficulty: 'lätt',
     // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
-    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b, Husarö 14.55, Finnhamn 15.00" (läst 2026-12-21)
-    transport: 'Waxholmsbolaget linje 13 från Strömkajen (4h50 till 5h40) eller linje 10 från Åsättra (ca 55 min när det är isfritt), vintertabell 13 dec 2026–11 apr 2027',
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA", "GÄLLER ISFRI PERIOD"; uppmätt tur för tur Åsättra brygga till Finnhamn i 10A: 30 till 55 min (MÄTT) (läst 2026-12-24)
+    transport: 'Waxholmsbolaget linje 13 från Strömkajen (4h50 till 5h40) eller linje 10 från Åsättra (30 till 55 min när det är isfritt), vintertabell 13 dec 2026–11 apr 2027',
     carRequired: false,
     ferryRequired: true,
     hasBathing: true,

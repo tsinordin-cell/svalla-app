@@ -417,9 +417,9 @@ export const TRIPS: Trip[] = [
         name: 'Waxholmsbåten till Finnhamn',
         type: 'transport',
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
-        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b, Husarö 14.55, Finnhamn 15.00" (läst 2026-12-21)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA", "GÄLLER ISFRI PERIOD"; uppmätt tur för tur Åsättra brygga till Finnhamn i 10A: 30 till 55 min (MÄTT) (läst 2026-12-24)
         // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
-        desc: 'I vintertabellen 13 december 2026–11 april 2027 går linje 13 direkt från Strömkajen till Finnhamn på 4 tim 50 min till 5 tim 40 min, och stoppet vid Finnhamn måste beställas i förväg. Snabbare är linje 10 från Åsättra på Ljusterö, cirka 55 minuter när det är isfritt. Cinderellabåtarnas säsong 2027 är 30 april–26 september. Fantastisk utsikt längs hela rutten.',
+        desc: 'I vintertabellen 13 december 2026–11 april 2027 går linje 13 direkt från Strömkajen till Finnhamn på 4 tim 50 min till 5 tim 40 min, och stoppet vid Finnhamn måste beställas i förväg. Snabbare är linje 10 från Åsättra på Ljusterö, 30 till 55 minuter när det är isfritt. Cinderellabåtarnas säsong 2027 är 30 april–26 september. Fantastisk utsikt längs hela rutten.',
         tip: 'Kolla tidtabellen noga, begränsat med avgångar på vardagar.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
@@ -922,12 +922,12 @@ export const TRIPS: Trip[] = [
     transportTags: ['båt'] as TransportTag[],
     season: 'Maj till September',
     difficulty: 'lätt',
-    description: 'Svartsö är liten, vacker och känd för sin lokala ostproducent. Waxholmsbåten tar dig hit på drygt 2 timmar. En perfekt ö om du vill ha autentisk skärgård utan att ta dig för långt.',
+    description: 'Svartsö är liten, vacker och känd för sin lokala ostproducent. Waxholmsbåten tar dig hit från Strömkajen. En perfekt ö om du vill ha autentisk skärgård utan att ta dig för långt.',
     stops: [
       {
         name: 'Waxholmsbåten till Svartsö',
         type: 'transport',
-        desc: 'Drygt 2 timmar från Strömkajen. Begränsat antal avgångar.',
+        desc: 'Från Strömkajen med Waxholmsbolaget. Restiden skiljer sig mycket mellan turer och säsonger, så läs tidtabellen för den dag du reser. Begränsat antal avgångar.',
         tip: 'Ta morgonbåten, kvällsbåten kan vara tidig.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },

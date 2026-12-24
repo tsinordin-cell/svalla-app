@@ -33,8 +33,8 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
     body: 'Finnhamn i mellersta skärgården är den ö folk rekommenderar för vänner som aldrig vandrat i skärgården. De 4 km är välmarkerade, stigarna är tydliga och utsikten mot omgivande öar är svår att slå. Juni till augusti, när allt på Finnhamn har öppet, gör STF-vandrarhemskaféet att du kan ta det lugnt med lunch utan att behöva planera matsäck. Resten av året är öppethållningen begränsad, så ta med egen mat då. Stockholm Archipelago Trail går också över ön, i en längre etapp på 10,1 km.',
     tips: [
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
-      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "1005 ON,TO Åsättra brygga 14.05, Norra Svartsö 14.25b, Norra Ingmarsö 14.35b, Husarö 14.55, Finnhamn 15.00" (läst 2026-12-21)
-      'Waxholmsbolaget linje 13 från Strömkajen tar 4 tim 50 min till 5 tim 40 min i vintertabellen 13 december 2026–11 april 2027. Snabbare är linje 10 från Åsättra på Ljusterö, cirka 55 minuter när det är isfritt.',
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA", "GÄLLER ISFRI PERIOD"; uppmätt tur för tur Åsättra brygga till Finnhamn i 10A: 30 till 55 min (MÄTT) (läst 2026-12-24)
+      'Waxholmsbolaget linje 13 från Strömkajen tar 4 tim 50 min till 5 tim 40 min i vintertabellen 13 december 2026–11 april 2027. Snabbare är linje 10 från Åsättra på Ljusterö, 30 till 55 minuter när det är isfritt.',
       'Klippbadet på öns södra sida passar utmärkt som avslutning.',
       'Hundar är välkomna. Kolla STF:s regler för vandrarhemsområdet.',
     ],
