@@ -37,7 +37,7 @@
 .fo-sok { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; height: 48px; border-radius: 999px; background: var(--white); border: 1px solid var(--fo-kant); color: var(--txt3); }
 .fo-sok svg { position: absolute; left: 16px; pointer-events: none; }
 .fo-sok input { width: 100%; height: 100%; min-width: 0; padding: 0 14px 0 44px; border: 0; border-radius: 999px; background: transparent; color: var(--txt); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
-.fo-sok input::placeholder { color: var(--txt3); opacity: 1; }
+.fo-in .fo-sok input::placeholder { color: var(--txt3) !important; opacity: 1; }
 .fo-sok input::-webkit-search-cancel-button { display: none; }
 .fo-ny { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 15px; border-radius: 999px; background: var(--acc-knapp); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
 @media (max-width: 359px) { .fo-ny { padding: 0 14px 0 12px; font-size: 14px; } }
@@ -61,7 +61,7 @@
 
 /* "Startinlägg från Svalla": samma ord som förut, men som en rad i stället för en ruta */
 .fo-start { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.4; color: var(--txt3); white-space: nowrap; }
-.fo-kort .fo-start { display: flex; color: rgba(255, 255, 255, 0.84); }
+.fo-kort .fo-start { display: flex; color: rgba(255, 255, 255, 0.92); }
 
 /* Rubriker och listor */
 .fo-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 28px 2px 12px; }
@@ -73,7 +73,7 @@
 .fo-rad-text { flex: 1; min-width: 0; padding: 14px var(--fo-fri) 14px 0; border-bottom: 1px solid var(--fo-linje); }
 .fo-lista > li:last-child .fo-rad-text { border-bottom: 0; }
 .fo-rad-titel { font-size: 16px; line-height: 1.32; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.fo-rad-antal { margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--sea); white-space: nowrap; }
+.fo-rad-antal { margin-left: 4px; font-size: 14px; font-weight: 600; color: var(--sea); white-space: nowrap; }
 .fo-rad-under { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--txt3); }
 .fo-rad-under b { font-weight: 600; color: var(--sea); white-space: nowrap; }
 @media (hover: hover) { .fo-rad:hover { background: var(--sea-06); } .fo-ny:hover, .fo-kort:hover { filter: brightness(1.06); } }
