@@ -45,14 +45,14 @@
 /* Fästa trådar: kort av samma hav som toppraden. På telefon sveper man i sidled. */
 .fo-fasta { display: flex; gap: 12px; margin: 0 -16px; padding: 18px 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; list-style: none; }
 .fo-fasta::-webkit-scrollbar { display: none; }
-.fo-fasta > li { flex: 0 0 min(318px, 84%); scroll-snap-align: start; display: flex; }
+.fo-fasta > li { flex: 0 0 min(340px, 84vw); min-width: 0; scroll-snap-align: start; display: flex; }
 .fo-fasta > li:only-child { flex-basis: 100%; }
-.fo-kort { position: relative; overflow: hidden; flex: 1; min-width: 0; min-height: 184px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 18px 20px 17px; border-radius: 20px; background: linear-gradient(140deg, var(--fo-hav-1) 0%, var(--fo-hav-2) 48%, var(--fo-hav-3) 100%); color: #fff; }
+.fo-kort { position: relative; overflow: hidden; flex: 1; min-width: 0; min-height: 184px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 18px 18px 17px; border-radius: 20px; background: linear-gradient(140deg, var(--fo-hav-1) 0%, var(--fo-hav-2) 48%, var(--fo-hav-3) 100%); color: #fff; }
 .fo-in a.fo-kort:focus-visible { outline-color: var(--sea); }
 .fo-vag { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 64px; pointer-events: none; }
 .fo-stjarnor { position: absolute; right: 0; top: 0; width: 160px; height: 130px; pointer-events: none; }
 .fo-kort-kat { position: relative; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.82); }
-.fo-kort-titel { position: relative; margin: 10px 0 0; font-size: 24px; line-height: 1.18; font-weight: 700; color: #fff; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.fo-kort-titel { position: relative; margin: 10px 0 0; font-size: 24px; line-height: 1.18; font-weight: 700; letter-spacing: -0.015em; text-wrap: pretty; color: #fff; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .fo-kort-fot { position: relative; display: flex; align-items: center; gap: 9px; font-size: 14px; }
 .fo-kort-vem { flex: 1; min-width: 0; }
 .fo-kort-namn { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -73,6 +73,7 @@
 .fo-rad-text { flex: 1; min-width: 0; padding: 14px var(--fo-fri) 14px 0; border-bottom: 1px solid var(--fo-linje); }
 .fo-lista > li:last-child .fo-rad-text { border-bottom: 0; }
 .fo-rad-titel { font-size: 16px; line-height: 1.32; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fo-rad-antal { margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--sea); white-space: nowrap; }
 .fo-rad-under { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--txt3); }
 .fo-rad-under b { font-weight: 600; color: var(--sea); white-space: nowrap; }
 @media (hover: hover) { .fo-rad:hover { background: var(--sea-06); } .fo-ny:hover, .fo-kort:hover { filter: brightness(1.06); } }
@@ -103,7 +104,7 @@
 @media (min-width: 1200px) {
   .fo-in { max-width: 1132px; }
   .fo-fasta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 22px 0 4px; overflow: visible; }
-  .fo-kort { min-height: 196px; }
+  .fo-kort { min-height: 196px; padding: 20px 22px 19px; }
   .fo-spalter { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
   .fo-spalt-1 { --fo-fri: 24px; }
   .fo-oar { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }

@@ -107,10 +107,8 @@ export default function ForumStartsida({ categories, fasta, senaste }: {
          <Link href={`/forum/${cat.id}`} className="fo-rad">
           <span className="fo-rad-ikon" aria-hidden><Icon name={cat.iconName} size={25} malad /></span>
           <span className="fo-rad-text">
-           <span className="fo-rad-titel">{cat.name}</span>
-           <span className="fo-rad-under" style={{ display: 'block' }}>
-            {cat.description}{cat.description ? ' · ' : ''}<b>{antalTradar(cat.thread_count)}</b>
-           </span>
+           <span className="fo-rad-titel">{cat.name}<span className="fo-rad-antal">{antalTradar(cat.thread_count)}</span></span>
+           <span className="fo-rad-under" style={{ display: 'block' }}>{cat.description}</span>
           </span>
          </Link>
         </li>
