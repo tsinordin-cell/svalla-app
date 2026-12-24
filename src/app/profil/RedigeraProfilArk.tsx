@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState, useRef } from 'react'
-import { FEL_LASA, laddaUppProfilbild, lasProfilbild } from '@/lib/sparaProfilbild'
+import { FEL_LASA, laddaUppProfilbild, lasProfilbild, stadaGamlaProfilbilder } from '@/lib/sparaProfilbild'
 import { createClient } from '@/lib/supabase'
 import type { User } from '@/lib/supabase'
 import { toast } from '@/components/Toast'
@@ -212,11 +212,11 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     if (provlage) { toast('Provläge: inget sparades'); onClose(); return }
     setSaving(true); setError(null)
 
-    let avatarUrl = user.avatar
+    let nyBild: string | null = null
     if (avatarFile) {
       // Redan liten och utan platsdata (valjBild).
       try {
-        avatarUrl = await laddaUppProfilbild(supabase, user.id, avatarFile)
+        nyBild = await laddaUppProfilbild(supabase, user.id, avatarFile)
       } catch {
         setError('Bilden gick inte att ladda upp. Kolla uppkopplingen och försök igen.'); setSaving(false); return
       }
@@ -231,7 +231,9 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
       if (existing && existing.length > 0) { setError('Användarnamnet är redan taget.'); setSaving(false); return }
     }
     const { error: upErr } = await supabase.from('users').update({
-      username: trimmed, avatar: avatarUrl,
+      username: trimmed,
+      // Bara när bilden byttes: ett ark som stått öppet skrev annars tillbaka den förra adressen.
+      ...(nyBild ? { avatar: nyBild } : {}),
       bio: bio.trim() || null, nationality: nationality.trim() || null,
       experience_years: expYears ? parseInt(expYears) : null,
       vessel_type: vesselType || null, vessel_model: vesselModel.trim() || null,
@@ -245,6 +247,7 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     // kräver läsrätt på kolumnerna, och den har bara den egna funktionen (2026-11-20).
     const { data: updated } = upErr ? { data: null } : await supabase.rpc('min_profil').maybeSingle()
     if (upErr || !updated) { setError('Kunde inte spara. Försök igen.'); setSaving(false); return }
+    if (nyBild) void stadaGamlaProfilbilder(supabase, user.id)
     toast('Profil sparad ✓')
     onSaved({ ...updated, email: user.email } as User)
   }

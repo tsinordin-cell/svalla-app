@@ -7,12 +7,13 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { clearSupabaseAuthCookies } from '@/lib/authCookies'
 import { getAdminClient } from '@/lib/supabase-admin'
 import Stripe from 'stripe'
+import { BORTTAGEN_TEXT, taBortObesvaradeAnnonser } from '@/lib/loppisRadering'
 import { logger } from '@/lib/logger'
 import { arDmBildSokvag } from '@/lib/dmBilder'
 import { taBortDmBilder, rensaBilderForRaderadeSamtal } from '@/lib/dmBilderRensning'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { harLosenord, farskInloggning, raderingBekraftad } from '@/lib/kontoBekraftelse'
-import { rapporteraRaderingsfel, raderingsbekraftelse, stadaPersonuppgifter, type RaderingsDb } from '@/lib/kontoRadering'
+import { raderaPublikaBilder, rapporteraRaderingsfel, raderingsbekraftelse, stadaPersonuppgifter, type RaderingsDb } from '@/lib/kontoRadering'
 // TODO: wrap handlers with withSentrySimple(handler, 'account/delete') — se src/lib/api-handler.ts
 
 /**
@@ -27,6 +28,7 @@ import { rapporteraRaderingsfel, raderingsbekraftelse, stadaPersonuppgifter, typ
  *    minuter gammal, se lib/kontoBekraftelse.ts.
  *
  * Steg (i ordning):
+ *  0. Ta bort personens publika bilder. Går det inte raderas inget annat.
  *  1. Cancel Stripe-subscription om aktiv
  *  2. Anonymisera forum-content till "[Borttagen användare]"
  *  3. Cascade-delete användarspecifik data (likes, follows, bookmarks, etc.)
@@ -90,6 +92,20 @@ export async function POST(req: NextRequest) {
   const userEmail = user.email
   const s = getAdminClient()
 
+  // ─── Steg 0: Publika bilder ───────────────────────────────────────────
+  // Först av allt (2026-12-24). Förut togs de sist och ett fel syntes inte: personen fick
+  // "raderat" medan bilderna låg kvar öppet, utan konto att försöka igen med. Nu är inget
+  // annat raderat när det tar stopp här, och nästa försök tar vid där det slutade.
+  const kvar = await raderaPublikaBilder(s as unknown as RaderingsDb, userId, (steg, fel) => {
+    rapporteraRaderingsfel(steg, fel, userId)
+  })
+  if (kvar.length > 0) {
+    return NextResponse.json(
+      { error: 'Kontot är inte raderat än. Alla dina bilder gick inte att ta bort just nu. Försök igen om en stund.' },
+      { status: 503 },
+    )
+  }
+
   // ─── Steg 1: Cancel Stripe-subscription ────────────────────────────────
   try {
     const { data: subRow } = await s
@@ -128,9 +144,21 @@ export async function POST(req: NextRequest) {
   await s.from('forum_posts')
     .update({ body: '[Borttaget av användare]' })
     .eq('user_id', userId)
-  await s.from('forum_threads')
-    .update({ body: '[Borttaget av användare]', title: '[Borttaget av användare]' })
+  // Loppisannonser (2026-12-24): en annons som ingen annan har svarat på tas bort helt, för där
+  // finns inget sammanhang att bevara. Har någon svarat ligger tråden kvar som i forumet, men
+  // annonsens uppgifter (pris, plats, länk, skick, bildadresser) nollas.
+  await taBortObesvaradeAnnonser(s, userId).catch((e: unknown) => rapporteraRaderingsfel('loppisannonser', e, userId))
+  const { error: maskFel } = await s.from('forum_threads')
+    .update({ body: BORTTAGEN_TEXT, title: BORTTAGEN_TEXT, listing_data: null })
     .eq('user_id', userId)
+  if (maskFel) {
+    // Som i steg 0: utan konto går det inte att försöka igen, så raderingen stannar här.
+    rapporteraRaderingsfel('forumtrådar', new Error(maskFel.message), userId)
+    return NextResponse.json(
+      { error: 'Kontot är inte raderat än. Dina annonser och forumtrådar gick inte att ta bort just nu. Försök igen om en stund.' },
+      { status: 503 },
+    )
+  }
 
   // Användarens bilder och röstmeddelanden i direktmeddelanden (privata hinken dm-bilder), lästa
   // ur messages innan raderna tas bort. Täcker även samtal hen redan lämnat.
@@ -263,18 +291,7 @@ export async function POST(req: NextRequest) {
   await s.from('users').delete().eq('id', userId)
 
   // ─── Steg 3b: Rensa Storage-filer ─────────────────────────────────────
-  // Avatar: images-bucket, path avatars/{userId}.{ext}
-  try {
-    const { data: avatarFiles } = await s.storage.from('images').list('avatars', {
-      search: userId,
-    })
-    if (avatarFiles && avatarFiles.length > 0) {
-      const paths = avatarFiles.map(f => `avatars/${f.name}`)
-      await s.storage.from('images').remove(paths)
-    }
-  } catch (e) {
-    logger.error('account-delete', 'avatar storage cleanup failed', { e: String(e), userId })
-  }
+  // Profilbild, turbilder och forumbilder togs bort i steg 0.
 
   // Hinken trip-images finns inte i Storage (kontrollerat 2026-11-29), så
   // det finns inga incheckningsbilder att städa där. Steget är borttaget.
@@ -286,19 +303,6 @@ export async function POST(req: NextRequest) {
     await rensaBilderForRaderadeSamtal(s, dmSamtal)
   } catch (e) {
     logger.error('account-delete', 'dm-bilder storage cleanup failed', { e: String(e), userId })
-  }
-
-  // Trip-bilder: trips-bucket, prefix {userId}-
-  try {
-    const { data: tripFiles } = await s.storage.from('trips').list('', {
-      search: userId,
-    })
-    if (tripFiles && tripFiles.length > 0) {
-      const paths = tripFiles.map(f => f.name)
-      await s.storage.from('trips').remove(paths)
-    }
-  } catch (e) {
-    logger.error('account-delete', 'trips storage cleanup failed', { e: String(e), userId })
   }
 
   // ─── Steg 3c: Det som inte har user_id, plus bildmappar ──────────────
