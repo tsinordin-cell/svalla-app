@@ -4,6 +4,7 @@ import { getAdminClient } from '@/lib/supabase-admin'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { getUserForumPostCount } from '@/lib/forum'
 import { arAllvarligtInnehall } from '@/lib/moderation'
+import { fornyaForumsidor } from '@/lib/forumSidor'
 import { notifieraOmSvar } from '@/lib/forumNotiser'
 // TODO: wrap handlers with withSentrySimple(handler, 'forum/posts') — se src/lib/api-handler.ts
 
@@ -71,6 +72,9 @@ export async function POST(req: NextRequest) {
       console.error('[forum/posts] insert error:', insertError)
       return NextResponse.json({ error: 'Kunde inte spara svaret.' }, { status: 500 })
     }
+
+    // Tråden och forumets startsida är cachade: svaret ska synas direkt.
+    if (!inSpamQueue) fornyaForumsidor({ id: threadId, category_id: thread.category_id })
 
     // Auto-prenumerera den som svarar
     await supabase.from('forum_subscriptions')
