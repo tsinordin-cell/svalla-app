@@ -33,34 +33,18 @@ export default function ForumSubscribeButton({ threadId }: Props) {
     <button
       onClick={toggle}
       disabled={loading}
-      className="press-feedback"
-      aria-label={subscribed ? 'Sluta bevaka tråd' : 'Bevaka tråd'}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 6,
-        padding: '7px 14px',
-        borderRadius: 20,
-        border: subscribed
-          ? '1.5px solid rgba(255,255,255,0.85)'
-          : '1.5px solid rgba(255,255,255,0.45)',
-        background: subscribed
-          ? 'rgba(255,255,255,0.22)'
-          : 'rgba(255,255,255,0.12)',
-        color: '#fff',
-        fontSize: 13,
-        fontWeight: 600,
-        cursor: loading ? 'default' : 'pointer',
-        transition: 'all 0.15s',
-        flexShrink: 0,
-      }}
+      type="button"
+      className="fo-hav-knapp press-feedback"
+      data-pa={subscribed}
+      aria-pressed={subscribed}
+      aria-label={subscribed ? 'Sluta bevaka tråden' : 'Bevaka tråden'}
     >
       {/* Bell icon */}
       <svg
-        width={14} height={14}
+        width={17} height={17}
         viewBox="0 0 24 24"
-        fill={subscribed ? '#fff' : 'none'}
-        stroke="#fff"
+        fill={subscribed ? 'currentColor' : 'none'}
+        stroke="currentColor"
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

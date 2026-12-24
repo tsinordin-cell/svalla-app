@@ -17,3 +17,22 @@ export function formatForumDate(iso: string): string {
   if (diffD < 7)     return `${diffD} dag${diffD > 1 ? 'ar' : ''} sedan`
   return d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })
 }
+
+export function antalSvar(n: number): string {
+  return n === 0 ? 'Inga svar än' : `${n} svar`
+}
+
+export function antalTradar(n: number): string {
+  if (n === 0) return 'Inga trådar än'
+  return n === 1 ? '1 tråd' : `${n} trådar`
+}
+
+/**
+ * Är frågan så lång att den skulle skjuta ner det första svaret från skärmen? Bilder, bifogade turer
+ * och radbrytningar tar plats även om de är få tecken. 520 motsvarar ungefär fjorton rader på en telefon.
+ */
+export function arLangText(body: string): boolean {
+  const bilagor = body.match(/\[(?:img|trip):[^\]]+\]/g) ?? []
+  const text = body.replace(/\[(?:img|trip):[^\]]+\]/g, '')
+  return text.length + (text.match(/\n/g)?.length ?? 0) * 36 + bilagor.length * 300 > 520
+}

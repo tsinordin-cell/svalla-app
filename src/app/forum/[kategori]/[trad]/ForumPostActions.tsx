@@ -39,8 +39,8 @@ export default function ForumPostActions({
   if (!currentUserId || currentUserId !== authorId) return null
   if (deleted) {
     return (
-      <div style={{ marginTop: 10, fontSize: 12, color: 'var(--txt3)', fontStyle: 'italic' }}>
-        [Borttaget]
+      <div className="fo-borttaget">
+        Borttaget
       </div>
     )
   }
@@ -102,61 +102,38 @@ export default function ForumPostActions({
     }
   }
 
-  const btnBase: React.CSSProperties = {
-    padding: '4px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600,
-    border: 'none', cursor: saving ? 'default' : 'pointer',
-    background: 'none',
-  }
-
   if (mode === 'edit') {
     return (
-      <div style={{ marginTop: 12 }}>
+      <div className="fo-redigera">
         {isThread && (
           <input
             value={title}
             onChange={e => setTitle(e.target.value)}
             maxLength={200}
-            style={{
-              width: '100%', boxSizing: 'border-box',
-              padding: '10px 12px', borderRadius: 10,
-              border: '1.5px solid var(--sea)',
-              background: 'var(--card-bg, #fff)',
-              fontSize: 14, fontWeight: 600, color: 'var(--txt)',
-              marginBottom: 8, outline: 'none',
-            }}
+            aria-label="Rubrik"
+            className="fo-falt fo-falt--rubrik"
           />
         )}
         <textarea
           value={body}
           onChange={e => setBody(e.target.value)}
           rows={5}
-          style={{
-            width: '100%', boxSizing: 'border-box',
-            padding: '10px 12px', borderRadius: 10,
-            border: '1.5px solid var(--sea)',
-            background: 'var(--card-bg, #fff)',
-            fontSize: 14, color: 'var(--txt)',
-            resize: 'vertical', lineHeight: 1.6, outline: 'none',
-          }}
+          aria-label="Text"
+          className="fo-falt"
         />
-        {err && <p style={{ fontSize: 13, color: 'var(--red, #ef4444)', margin: '6px 0 0' }}>{err}</p>}
-        <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+        {err && <p role="alert" className="fo-fel">{err}</p>}
+        <div className="fo-redigera-knappar">
           <button
             onClick={save}
             disabled={saving}
-            style={{
-              ...btnBase,
-              padding: '7px 16px',
-              background: saving ? '#ccc' : 'var(--sea-knapp)',
-              color: '#fff',
-            }}
+            className="fo-skicka"
           >
-            {saving ? '…' : 'Spara'}
+            {saving ? 'Sparar …' : 'Spara'}
           </button>
           <button
             onClick={() => { setMode('idle'); setBody(initialBody); setTitle(initialTitle); setErr('') }}
             disabled={saving}
-            style={{ ...btnBase, padding: '7px 16px', background: 'rgba(10,123,140,0.07)', color: 'var(--txt2)' }}
+            className="fo-knapp"
           >
             Avbryt
           </button>
@@ -166,21 +143,21 @@ export default function ForumPostActions({
   }
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
+    <>
       <button
         onClick={() => { setErr(''); setMode('edit') }}
-        style={{ ...btnBase, color: 'var(--sea)', background: 'rgba(10,123,140,0.06)' }}
+        className="fo-knapp"
       >
         Redigera
       </button>
       <button
         onClick={del}
         disabled={saving}
-        style={{ ...btnBase, color: 'var(--red, #ef4444)', background: 'rgba(239,68,68,0.06)' }}
+        className="fo-knapp fo-knapp--bort"
       >
         {tarBort ? 'Tar bort …' : 'Ta bort'}
       </button>
-      {err && <p role="alert" style={{ flexBasis: '100%', fontSize: 14, lineHeight: 1.45, color: 'var(--red-text)', margin: '6px 0 0' }}>{err}</p>}
-    </div>
+      {err && <p role="alert" className="fo-fel">{err}</p>}
+    </>
   )
 }

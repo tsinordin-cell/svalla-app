@@ -17,33 +17,15 @@ interface Props {
  * Toggle: klick på markerad post → ta bort markering.
  *
  * "Är jag trådägaren?" kommer från ForumViewerProvider i stället för
- * server-props — servern renderar samma HTML för alla (badgen för icke-ägare
- * ingår, den är opersonlig) så att tråden kan cachas. Se ForumViewer.tsx.
+ * server-props — servern renderar samma HTML för alla så att tråden kan cachas. Se ForumViewer.tsx.
  */
 export default function BestAnswerButton({ threadId, postId, isBest }: Props) {
   const { isThreadOwner } = useForumViewer()
   const router = useRouter()
   const [saving, setSaving] = useState(false)
 
-  if (!isThreadOwner) {
-    // Om INTE OP men posten är markerad som bästa svar — visa bara badge
-    if (isBest) {
-      return (
-        <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 5,
-          padding: '4px 10px', borderRadius: 8,
-          background: 'rgba(34,197,94,0.10)',
-          color: '#16a34a',
-          fontSize: 11, fontWeight: 700,
-          letterSpacing: '0.02em',
-        }}>
-          <Icon name="check" size={12} stroke={2.5} />
-          Bästa svar
-        </span>
-      )
-    }
-    return null
-  }
+  // Märket "Bästa svar" som alla ser ligger i ForumPostList.
+  if (!isThreadOwner) return null
 
   async function toggle() {
     setSaving(true)
@@ -63,27 +45,11 @@ export default function BestAnswerButton({ threadId, postId, isBest }: Props) {
     <button
       onClick={toggle}
       disabled={saving}
-      title={isBest ? 'Ta bort markering' : 'Markera som bästa svar'}
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: 5,
-        padding: '4px 10px', borderRadius: 8, border: 'none',
-        background: isBest ? 'rgba(34,197,94,0.12)' : 'rgba(10,123,140,0.06)',
-        color: isBest ? '#16a34a' : 'var(--sea)',
-        fontSize: 11, fontWeight: 700,
-        cursor: saving ? 'wait' : 'pointer',
-        transition: 'background 0.15s',
-        fontFamily: 'inherit',
-        letterSpacing: '0.02em',
-      }}
-      onMouseEnter={e => {
-        if (!saving) e.currentTarget.style.background = isBest ? 'rgba(34,197,94,0.20)' : 'rgba(10,123,140,0.12)'
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.background = isBest ? 'rgba(34,197,94,0.12)' : 'rgba(10,123,140,0.06)'
-      }}
+      type="button"
+      className="fo-knapp"
     >
-      <Icon name="check" size={12} stroke={2.5} />
-      {isBest ? 'Bästa svar' : 'Markera som bäst'}
+      <Icon name="check" size={15} stroke={2.2} />
+      {isBest ? 'Ta bort bästa svar' : 'Välj som bästa svar'}
     </button>
   )
 }
