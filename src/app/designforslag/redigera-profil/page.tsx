@@ -10,6 +10,7 @@ import Prov from './Prov'
  * ?kb=336&lage=over   simulerar iPhone-tangentbordet som lägger sig över sidan (Safari)
  * ?fokus=bio          sätter markören i Kort om mig
  * ?skroll=botten      skrollar arket till sista raden
+ * ?prov=bild          visar provfiler för Byt profilbild
  * Ramen /designforslag/redigera-profil/ram visar sidan i telefonstorlek.
  */
 export const metadata: Metadata = {
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ kb?: string; lage?: string; fokus?: string; skroll?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ kb?: string; lage?: string; fokus?: string; skroll?: string; prov?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const sp = await searchParams
-  return <Prov kb={Number(sp.kb) || 0} lage={sp.lage === 'over' ? 'over' : 'krymper'} fokus={sp.fokus === 'bio'} skrollaTillBotten={sp.skroll === 'botten'} />
+  return <Prov kb={Number(sp.kb) || 0} lage={sp.lage === 'over' ? 'over' : 'krymper'} fokus={sp.fokus === 'bio'} skrollaTillBotten={sp.skroll === 'botten'} provbilder={sp.prov === 'bild'} />
 }

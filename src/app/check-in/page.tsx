@@ -1,7 +1,7 @@
 'use client'
 
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { komprimeraBild } from '@/lib/komprimeraBild'
+import { FEL_BILD, komprimeraBild } from '@/lib/komprimeraBild'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient, getViewer } from '@/lib/supabase'
@@ -53,19 +53,21 @@ function CheckInPage() {
     )
   }
 
-  function onPickImage(e: React.ChangeEvent<HTMLInputElement>) {
+  async function onPickImage(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
     if (!f) return
     if (f.size > 8 * 1024 * 1024) { setErr('Bilden är för stor (max 8 MB).'); return }
-    setImage(f)
-    setPreview(URL.createObjectURL(f))
-  }
-
-  async function uploadImage(rawFile: File): Promise<string | null> {
-    if (!me) return null
     // Komprimera i webbläsaren först — annars laddas telefonens original upp
     // (uppmätt upp till 2,7 MB), vilket är plågsamt på mobildata till sjöss.
-    const file = await komprimeraBild(rawFile)
+    const klar = await komprimeraBild(f).catch(() => null)
+    if (!klar) { e.target.value = ''; setErr(FEL_BILD); return }
+    setErr(null)
+    setImage(klar)
+    setPreview(URL.createObjectURL(klar))
+  }
+
+  async function uploadImage(file: File): Promise<string | null> {
+    if (!me) return null
     const ext = (file.name.split('.').pop() ?? 'jpg').toLowerCase()
     const path = `checkin/${me}/${Date.now()}.${ext}`
     const { error } = await supabase.storage.from('trip-images').upload(path, file, {

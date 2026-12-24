@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState, useRef } from 'react'
-import { komprimeraBild, AVATAR_MAX_PX } from '@/lib/komprimeraBild'
+import { FEL_LASA, laddaUppProfilbild, lasProfilbild } from '@/lib/sparaProfilbild'
 import { createClient } from '@/lib/supabase'
 import type { User } from '@/lib/supabase'
 import { toast } from '@/components/Toast'
@@ -49,6 +49,8 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
   const [username,     setUsername]     = useState(user.username)
   const [avatarPreview,setAvatarPreview]= useState<string | null>(user.avatar)
   const [avatarFile,   setAvatarFile]   = useState<File | null>(null)
+  const [laserBild,    setLaserBild]    = useState(false)
+  const [bildFel,      setBildFel]      = useState<string | null>(null)
   const [bio,          setBio]          = useState<string>(u.bio ?? '')
   const [nationality,  setNationality]  = useState<string>(u.nationality ?? '')
   const [expYears,     setExpYears]     = useState<string>(u.experience_years?.toString() ?? '')
@@ -174,6 +176,23 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     if (error && sc) sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' })
   }, [error])
 
+  // Bilden läses när den väljs (2026-12-24), som i guiden för nya konton: en fil som
+  // inte går att läsa ger ett fel direkt i stället för vid Spara, och platsdata från
+  // telefonen följer aldrig med. Den förra bilden står kvar om den nya inte gick.
+  async function valjBild(fil: File | undefined) {
+    if (fileRef.current) fileRef.current.value = '' // samma fil ska gå att välja igen
+    if (!fil || laserBild) return
+    setBildFel(null); setLaserBild(true)
+    try {
+      const klar = await lasProfilbild(fil)
+      setAvatarFile(klar)
+      setAvatarPreview(URL.createObjectURL(klar))
+    } catch {
+      setBildFel(FEL_LASA)
+    }
+    setLaserBild(false)
+  }
+
   function togglePublic(key: string) {
     setPublicFields(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key])
   }
@@ -195,15 +214,12 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
 
     let avatarUrl = user.avatar
     if (avatarFile) {
-      // Komprimera först. En avatar visas aldrig större än ~200 px, men
-      // laddades tidigare upp i telefonens fulla upplösning (upp till
-      // 3024x4032 / 2,7 MB uppmätt i produktionen).
-      const avatarKomprimerad = await komprimeraBild(avatarFile, AVATAR_MAX_PX)
-      const ext  = avatarKomprimerad.name.split('.').pop() ?? 'jpg'
-      const path = `avatars/${user.id}.${ext}`
-      const { error: upErr } = await supabase.storage.from('images').upload(path, avatarKomprimerad, { upsert: true })
-      if (upErr) { setError(`Kunde inte ladda upp bild: ${upErr.message}`); setSaving(false); return }
-      avatarUrl = supabase.storage.from('images').getPublicUrl(path).data.publicUrl
+      // Redan liten och utan platsdata (valjBild).
+      try {
+        avatarUrl = await laddaUppProfilbild(supabase, user.id, avatarFile)
+      } catch {
+        setError('Bilden gick inte att ladda upp. Kolla uppkopplingen och försök igen.'); setSaving(false); return
+      }
     }
     if (trimmed !== user.username) {
       // Revision 2026-10-09: jämför utan skiftläge. /u/elin och /u/Elin leder till
@@ -257,8 +273,9 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
               Byt profilbild
             </button>
             <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }}
-              onChange={e => { const f = e.target.files?.[0]; if (f) { setAvatarFile(f); setAvatarPreview(URL.createObjectURL(f)) } }} />
+              onChange={e => valjBild(e.target.files?.[0])} />
           </div>
+          {bildFel && <div role="alert" style={{ padding: '10px 14px', background: 'rgba(220,38,38,0.07)', borderRadius: 12, fontSize: 13, color: 'var(--red)', marginBottom: 12 }}>{bildFel}</div>}
 
           <div style={{ marginBottom: 12 }}>
             <label htmlFor="pf-username" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>ALIAS</label>
@@ -344,7 +361,7 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
             display: 'flex', gap: 10,
           }}>
             <button onClick={forsokStang} className="press-feedback" style={{ flex: 1, padding: '14px', borderRadius: 16, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Avbryt</button>
-            <button onClick={handleSave} disabled={saving} className="press-feedback" style={{ flex: 2, padding: '14px', borderRadius: 16, border: 'none', background: saving ? 'var(--txt3)' : 'var(--grad-sea)', fontSize: 14, fontWeight: 600, color: '#fff', cursor: saving ? 'not-allowed' : 'pointer', boxShadow: saving ? 'none' : '0 3px 12px rgba(30,92,130,0.35)' }}>
+            <button onClick={handleSave} disabled={saving || laserBild} className="press-feedback" style={{ flex: 2, padding: '14px', borderRadius: 16, border: 'none', background: saving ? 'var(--txt3)' : 'var(--grad-sea)', fontSize: 14, fontWeight: 600, color: '#fff', cursor: saving ? 'not-allowed' : 'pointer', boxShadow: saving ? 'none' : '0 3px 12px rgba(30,92,130,0.35)' }}>
               {saving ? 'Sparar…' : 'Spara'}
             </button>
           </div>
