@@ -524,6 +524,34 @@ export function findSeaPathWithQuality(
   endLat: number,
   endLng: number,
 ): { path: Array<[number, number]> | null; quality: RouteQuality } {
+  // 2026-12-24 (kort de47716f): landkontrollen sitter HÄR, i biblioteket, och
+  // gäller varje steg. Förut validerade bara waypoint-steget sin egen väg.
+  // Hamnskarvningen (steg 4) lämnade ut sin väg okontrollerad, och det var
+  // /api/route/calculate och /api/route/via som fångade den i efterhand.
+  // Uppmätt samma dag från Strömkajen: Flaten, Tullingesjön, Magelungen,
+  // Drevviken, Ältasjön, Albysjön, Ekerö, Sigtuna och Uppsala gav alla
+  // quality 'waypoint' med en fyrpunktslinje rakt över land. En ny anropare
+  // som glömde kontrollen hade ritat den. Nu lämnar ingen väg den här
+  // funktionen utan att ha klarat validatePathLand. Utfallet för de två
+  // API:erna är oförändrat: de underkände samma vägar med samma kontroll.
+  const funnen = sokSjovag(startLat, startLng, endLat, endLng)
+  if (funnen.path === null) return funnen
+  const kontroll = validatePathLand(funnen.path)
+  if (kontroll.ok) return funnen
+  logger.info(
+    'seaPathfinder',
+    `${funnen.quality}-väg underkänd av landkontrollen vid ${kontroll.crossesAt}, ingen rutt lämnas ut`,
+  )
+  return { path: null, quality: 'unavailable' }
+}
+
+/** Själva sökningen, steg för steg. Anropas bara av findSeaPathWithQuality, som kontrollerar svaret mot land. */
+function sokSjovag(
+  startLat: number,
+  startLng: number,
+  endLat: number,
+  endLng: number,
+): { path: Array<[number, number]> | null; quality: RouteQuality } {
   // 0. Inlandsspärr (återinförd 2026-08-19): en punkt >5 km från närmsta
   //    saltvattens-waypoint är genuint inland (insjö/fastland) — båtrutt är
   //    fysiskt omöjlig. isNearShore skrevs för detta 2026-05-23 men blev
@@ -573,6 +601,8 @@ export function findSeaPathWithQuality(
   // 2026-05-27: vi accepterar att rutter inåt fastland kommer att gå via
   // närmsta hamn + interpolerat segment till slutpunkten. Det är bättre att
   // visa NÅGOT än "kan inte beräkna" för 90 % av Sveriges destinationer.
+  // Skarven är inte kontrollerad mot land här: det gör findSeaPathWithQuality
+  // innan något lämnas ut (2026-12-24).
   const harborPath = findPathViaHarborSnap(startLat, startLng, endLat, endLng)
   if (harborPath) return { path: harborPath, quality: 'waypoint' }
 
