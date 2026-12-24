@@ -72,11 +72,14 @@ export async function komprimeraBild(
  * och spara den som ny JPEG tar bort all sådan metadata. Om det inte går
  * kastas ett fel, så att anroparen kan stoppa uppladdningen i stället för att
  * skicka originalet med platsdata.
+ *
+ * JPEG saknar genomskinlighet: utan `bakgrund` blir genomskinliga delar svarta.
  */
 export async function ritaOmBildUtanMetadata(
   file: File,
   maxPx = FOTO_MAX_PX,
   kvalitet = 0.82,
+  bakgrund?: string,
 ): Promise<File> {
   if (!file.type.startsWith('image/')) throw new Error('Inte en bild')
   return new Promise((resolve, reject) => {
@@ -94,6 +97,7 @@ export async function ritaOmBildUtanMetadata(
       canvas.width = width; canvas.height = height
       const ctx = canvas.getContext('2d')
       if (!ctx) { reject(new Error('Canvas saknas')); return }
+      if (bakgrund) { ctx.fillStyle = bakgrund; ctx.fillRect(0, 0, width, height) }
       ctx.drawImage(img, 0, 0, width, height)
       canvas.toBlob(
         (blob) => {
