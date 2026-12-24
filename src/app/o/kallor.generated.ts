@@ -1485,7 +1485,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w13.pdf",
       "org": "Waxholmsbolaget",
-      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 13A STOCKHOLM – VAXHOLM – BODA – SÖDRA INGMARSÖ – HUSARÖ, Strömkajen (Stockholm), Lillsved, Boda brygga avg., Finnhamn; uppmätt tur för tur Strömkajen → Finnhamn: måndag …, fredag …, lördag …, söndag … = 4 h 50 min till 5 h 40 min, Finnhamn märkt b på alla (MÄTT)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 13A STOCKHOLM – VAXHOLM – BODA – SÖDRA INGMARSÖ – HUSARÖ, Strömkajen (Stockholm), Lillsved, Boda brygga avg., Finnhamn, Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst; uppmätt tur för tur Strömkajen → Finnhamn: måndag …, fredag …, lördag …, söndag … = 4 h 50 min till 5 h 40 min, Finnhamn märkt b på alla (MÄTT)",
       "last": "2026-12-24",
       "myndighet": false
     },
@@ -1499,7 +1499,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w10.pdf",
       "org": "Waxholmsbolaget",
-      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, Uppdaterad 17 dec 2026, 10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA, GÄLLER ISFRI PERIOD, 10C ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ, GÄLLER ISPERIOD (VID LÄTTARE IS), 10E ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ, GÄLLER ISPERIOD (VID KRAFTIG IS), Avgången utförs av svävare., Beställ hos Svisch Air på telefon, senast … dag före resdag., Beställ resan i SL-appen; uppmätt tur för tur Åsättra brygga → Finnhamn: 10A 30 till 55 min (…), 10C 1 h 20 min till 1 h 45 min (…), flera turer markerade b (beställs) (MÄTT)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, Uppdaterad 17 dec 2026, 10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA, GÄLLER ISFRI PERIOD, 10C ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ, GÄLLER ISPERIOD (VID LÄTTARE IS), 10E ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ, GÄLLER ISPERIOD (VID KRAFTIG IS), Avgången utförs av svävare., Beställ hos Svisch Air på telefon, senast … dag före resdag., Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst; uppmätt tur för tur Åsättra brygga → Finnhamn: 10A 30 till 55 min (…), 10C 1 h 20 min till 1 h 45 min (…), flera turer markerade b (beställs) (MÄTT)",
       "last": "2026-12-24",
       "myndighet": false
     },
@@ -3451,7 +3451,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://kund.printhuset-sthlm.se/wa/w13.pdf",
       "org": "Waxholmsbolaget",
-      "vad": "13A STOCKHOLM – VAXHOLM – BODA – SÖDRA INGMARSÖ – HUSARÖ, Går under isfri period., Går under isperiod.; turerna 1301 (måndag), 1323 (fredag) och 1351 (lördag), som angör Gällnö i 11A, har anmärkning H i 13A, och samma avgångar från Strömkajen står där under turnumren 1341, 1395 och 1361 med anmärkning I; de turnumren finns inte i 11A, och 13A har ingen rad för Gällnö; söndagens tur 1371, som angör Gällnö före Boda brygga, har ingen anmärkning om is i 11A och finns inte i 13A (MÄTT)",
+      "vad": "13A STOCKHOLM – VAXHOLM – BODA – SÖDRA INGMARSÖ – HUSARÖ, Går under isfri period., Går under isperiod.; turerna 1301 (måndag), 1323 (fredag) och 1351 (lördag), som angör Gällnö i 11A, har anmärkning H i 13A, och samma avgångar från Strömkajen står där under turnumren 1341, 1395 och 1361 med anmärkning I; de turnumren finns inte i 11A, och 13A har ingen rad för Gällnö; söndagens tur 1371, som angör Gällnö före Boda brygga, har ingen anmärkning om is i 11A och finns inte i 13A, där samma avgång från Strömkajen står under turnumren 1374 med anmärkning H och 1384 med anmärkning I; 1384 finns inte i 11A (MÄTT)",
       "last": "2026-12-24",
       "myndighet": false
     }
