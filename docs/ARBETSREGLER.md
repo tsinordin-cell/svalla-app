@@ -55,6 +55,15 @@ Vad det betyder i praktiken:
    uppgiften inte klar — den är blockerad.
 8. Skriv på svenska.
 
+## Frågor ska komma med en rekommendation (Tom och Max 2026-12-24)
+
+Den som ställer en fråga till Tom eller Max säger samtidigt vad den själv
+tycker och varför, med det som talar för och det som talar emot.
+
+Varför: en fråga utan rekommendation lämnar hela bedömningen till den som ska
+svara, fast det är den som frågar som har läst koden och mätt. Regeln fick
+sägas tre gånger under samma arbetspass innan den skrevs ner här.
+
 ## Verifieringsordning
 
 Bevis kontrolleras i den ordning som gäller för sakens natur, tyngst sist:
