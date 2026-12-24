@@ -535,23 +535,45 @@ export function findSeaPathWithQuality(
   // funktionen utan att ha klarat validatePathLand. Utfallet för de två
   // API:erna är oförändrat: de underkände samma vägar med samma kontroll.
   const funnen = sokSjovag(startLat, startLng, endLat, endLng)
-  if (funnen.path === null) return funnen
+  if (funnen.path === null) return { path: null, quality: funnen.quality }
   const kontroll = validatePathLand(funnen.path)
-  if (kontroll.ok) return funnen
-  logger.info(
-    'seaPathfinder',
-    `${funnen.quality}-väg underkänd av landkontrollen vid ${kontroll.crossesAt}, ingen rutt lämnas ut`,
-  )
-  return { path: null, quality: 'unavailable' }
+  if (!kontroll.ok) {
+    logger.info(
+      'seaPathfinder',
+      `${funnen.quality}-väg underkänd av landkontrollen vid ${kontroll.crossesAt}, ingen rutt lämnas ut`,
+    )
+    return { path: null, quality: 'unavailable' }
+  }
+  // En skarvad väg (steg 4 och 5) är räta linjer mellan närmaste noder. Det
+  // enda som skiljer den från en gissning är landkontrollen, och utanför
+  // rastrets täckning kontrollerar den ingenting: "ok" är då tomt. Uppmätt
+  // 2026-12-24 på svalla.se: Göteborg → Marstrand gav en fyrpunktslinje rakt
+  // över Hisingen med quality 'waypoint', som ruttsidan ritar streckad och
+  // kallar "Grov sjöled via huvudleder". Samma sak för Marstrand → Smögen,
+  // Saltholmen → Styrsö, Strömstad → Sydkoster, Lysekil → Fiskebäckskil och
+  // Karlskrona → Aspö. Sidans egen text för läget säger det motsatta:
+  // "Utanför den ritar vi hellre ingen rutt än en vi inte kan stå för."
+  // Därför lämnas en skarvad väg bara ut när hela vägen är kontrollerad.
+  // Lyfts genom att bygga landraster för området (scripts/build-land-mask.mjs
+  // och scripts/build-land-raster.mjs): då blir täckningen full även där.
+  if (funnen.skarvad && kontroll.coverage !== 'full') {
+    logger.info('seaPathfinder', `skarvad väg utanför rastrets täckning (${kontroll.coverage}), ingen rutt lämnas ut`)
+    return { path: null, quality: 'unavailable' }
+  }
+  return { path: funnen.path, quality: funnen.quality }
 }
 
-/** Själva sökningen, steg för steg. Anropas bara av findSeaPathWithQuality, som kontrollerar svaret mot land. */
+/**
+ * Själva sökningen, steg för steg. Anropas bara av findSeaPathWithQuality, som
+ * kontrollerar svaret mot land. skarvad = vägen är räta linjer mellan närmaste
+ * noder (steg 4 och 5), inte en väg längs farledsgrafen eller rutnätet.
+ */
 function sokSjovag(
   startLat: number,
   startLng: number,
   endLat: number,
   endLng: number,
-): { path: Array<[number, number]> | null; quality: RouteQuality } {
+): { path: Array<[number, number]> | null; quality: RouteQuality; skarvad?: boolean } {
   // 0. Inlandsspärr (återinförd 2026-08-19): en punkt >5 km från närmsta
   //    saltvattens-waypoint är genuint inland (insjö/fastland) — båtrutt är
   //    fysiskt omöjlig. isNearShore skrevs för detta 2026-05-23 men blev
@@ -604,7 +626,7 @@ function sokSjovag(
   // Skarven är inte kontrollerad mot land här: det gör findSeaPathWithQuality
   // innan något lämnas ut (2026-12-24).
   const harborPath = findPathViaHarborSnap(startLat, startLng, endLat, endLng)
-  if (harborPath) return { path: harborPath, quality: 'waypoint' }
+  if (harborPath) return { path: harborPath, quality: 'waypoint', skarvad: true }
 
   // 5. Sista utväg — rak linje, men BARA om den inte korsar land
   //    (2026-08-19: tidigare returnerades linjen även när mittpunkter låg
@@ -613,7 +635,7 @@ function sokSjovag(
   //    linje över en ö.)
   const straight: Array<[number, number]> = [[startLat, startLng], [endLat, endLng]]
   if (validatePathLand(straight).ok) {
-    return { path: straight, quality: 'waypoint' }
+    return { path: straight, quality: 'waypoint', skarvad: true }
   }
   return { path: null, quality: 'unavailable' }
 }
