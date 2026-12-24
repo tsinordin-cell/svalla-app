@@ -11,6 +11,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import { bildUtanMetadata, FEL_BILD } from '@/lib/komprimeraBild'
 
 interface Props {
   threadId: string
@@ -66,7 +67,9 @@ export default function LoppisImageEditor({ threadId, initialImages, maxImages =
           continue
         }
         const fd = new FormData()
-        fd.append('file', file)
+        const klar = await bildUtanMetadata(file).catch(() => null)
+        if (!klar) { setErr(FEL_BILD); continue }
+        fd.append('file', klar)
         const res = await fetch('/api/forum/upload-image', { method: 'POST', body: fd })
         const data = await res.json()
         if (!res.ok) {

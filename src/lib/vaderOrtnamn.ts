@@ -302,6 +302,9 @@ const KOMMUNER: ReadonlySet<string> = new Set([
   'Kiruna',
 ])
 
+/** Alla 290 kommuner i kodnummerordning (samma lista, för hemmahamnen i guiden). */
+export const KOMMUNLISTA: readonly string[] = [...KOMMUNER]
+
 export function arKommun(namn: string): boolean {
   return KOMMUNER.has(namn)
 }
