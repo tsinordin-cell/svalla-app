@@ -34,7 +34,13 @@ export type Trip = {
   islandSlugs?: string[]
 }
 
-export const TRIPS: Trip[] = [
+// Dolda resetips: finns kvar i filen men visas inte, länkas inte och står inte i sajtkartan.
+// svartso-ost-och-lantliv dolt 2026-12-24 (Tom): posten saknar KÄLLA-rader helt, också för
+// ostproducenten som bär rubriken. Tas fram igen när uppgifterna är belagda.
+// Värdet är sidan som den gamla adressen tillfälligt leder till.
+export const DOLDA_RESETIPS = new Map<string, string>([['svartso-ost-och-lantliv', '/o/svartso']])
+
+const ALLA_RESETIPS: Trip[] = [
   // ─── FEATURED TURER ────────────────────────────────────────────────────────
 
   {
@@ -1571,6 +1577,8 @@ export const TRIPS: Trip[] = [
     islandSlugs: ['huvudskar'],
   },
 ]
+
+export const TRIPS: Trip[] = ALLA_RESETIPS.filter(t => !DOLDA_RESETIPS.has(t.slug))
 
 export function getTrip(slug: string): Trip | undefined {
   return TRIPS.find(t => t.slug === slug)

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import SidHuvud from '@/components/SidHuvud'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { TRIPS, getTrip, type TripDifficulty } from '../trips-data'
+import { notFound, redirect } from 'next/navigation'
+import { TRIPS, DOLDA_RESETIPS, getTrip, type TripDifficulty } from '../trips-data'
 import Icon, { type IconName } from '@/components/Icon'
 import { ogSida } from '@/lib/og-standard'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
@@ -72,6 +72,8 @@ const STOP_LABEL: Record<string, string> = {
 export default async function ResetipsDetailPage({ params }: Props) {
   const { slug: raw } = await params
   const slug = decodeURIComponent(raw)
+  const dold = DOLDA_RESETIPS.get(slug)
+  if (dold) redirect(dold)
   const trip = getTrip(slug)
   if (!trip) notFound()
 
