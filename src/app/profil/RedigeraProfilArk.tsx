@@ -59,7 +59,7 @@ const bildKnapp: React.CSSProperties = {
 }
 
 /** Frågerutan i arket: nej till vänster, det som inte går att ångra i rött till höger. */
-function Fraga({ id, rubrik, text, nej, ja, onNej, onJa }: { id: string; rubrik: string; text: string; nej: string; ja: string; onNej: () => void; onJa: () => void }) {
+function Fraga({ id, rubrik, text, nej, ja, jaFarg = 'var(--red)', onNej, onJa }: { jaFarg?: string; id: string; rubrik: string; text: string; nej: string; ja: string; onNej: () => void; onJa: () => void }) {
   return (
     <div onClick={onNej} style={{ position: 'absolute', inset: 0, background: 'rgba(0,20,35,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 2 }}>
       <div role="alertdialog" aria-modal="true" aria-labelledby={id} aria-describedby={`${id}-text`} onClick={e => e.stopPropagation()} style={{ background: 'var(--white)', borderRadius: 20, padding: '20px 18px 16px', width: '100%', maxWidth: 320, boxShadow: '0 12px 40px rgba(0,30,50,0.25)' }}>
@@ -68,7 +68,7 @@ function Fraga({ id, rubrik, text, nej, ja, onNej, onJa }: { id: string; rubrik:
         <div style={{ display: 'flex', gap: 10 }}>
           {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
           <button autoFocus onClick={onNej} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>{nej}</button>
-          <button onClick={onJa} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: 'none', background: 'rgba(220,38,38,0.09)', fontSize: 14, fontWeight: 700, color: 'var(--red)', cursor: 'pointer' }}>{ja}</button>
+          <button onClick={onJa} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: 'none', background: 'rgba(220,38,38,0.09)', fontSize: 14, fontWeight: 700, color: jaFarg, cursor: 'pointer' }}>{ja}</button>
         </div>
       </div>
     </div>
@@ -338,7 +338,7 @@ export default function EditSheet({ user, onClose, onSaved, onBildBorttagen, pro
               </button>
               {/* Döljs när en ny bild är vald: då är det oklart vilken av dem som skulle tas bort. */}
               {harBild && !avatarFile && (
-                <button onClick={() => setFragaBild(true)} disabled={tarBort || saving || laserBild} aria-label="Ta bort profilbilden" style={{ ...bildKnapp, border: '1.5px solid transparent', background: 'none', color: 'var(--red)', padding: '8px 10px' }}>
+                <button onClick={() => setFragaBild(true)} disabled={tarBort || saving || laserBild} aria-label="Ta bort profilbilden" style={{ ...bildKnapp, border: '1.5px solid transparent', background: 'none', color: 'var(--red-text)', padding: '8px 10px' }}>
                   {tarBort ? 'Tar bort…' : 'Ta bort'}
                 </button>
               )}
@@ -346,7 +346,7 @@ export default function EditSheet({ user, onClose, onSaved, onBildBorttagen, pro
             <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }}
               onChange={e => valjBild(e.target.files?.[0])} />
           </div>
-          {bildFel && <div role="alert" style={{ padding: '10px 14px', background: 'rgba(220,38,38,0.07)', borderRadius: 12, fontSize: 13, color: 'var(--red)', marginBottom: 12 }}>{bildFel}</div>}
+          {bildFel && <div role="alert" style={{ padding: '10px 14px', background: 'rgba(220,38,38,0.07)', borderRadius: 12, fontSize: 13, color: 'var(--red-text)', marginBottom: 12 }}>{bildFel}</div>}
 
           <div style={{ marginBottom: 12 }}>
             <label htmlFor="pf-username" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>ALIAS</label>
@@ -438,7 +438,7 @@ export default function EditSheet({ user, onClose, onSaved, onBildBorttagen, pro
           </div>
         </div>
         {fragaSlang && <Fraga id="pf-slang-rubrik" rubrik="Släng ändringar?" text="Det du har ändrat sparas inte." nej="Fortsätt" ja="Släng" onNej={() => setFragaSlang(false)} onJa={onClose} />}
-        {fragaBild && <Fraga id="pf-bild-rubrik" rubrik="Ta bort profilbilden?" text="Bilden raderas direkt och går inte att få tillbaka. I stället visas första bokstaven i ditt alias." nej="Avbryt" ja="Ta bort" onNej={() => setFragaBild(false)} onJa={taBortBild} />}
+        {fragaBild && <Fraga id="pf-bild-rubrik" rubrik="Ta bort profilbilden?" text="Bilden raderas direkt och går inte att få tillbaka. I stället visas första bokstaven i ditt alias." nej="Avbryt" ja="Ta bort" jaFarg="var(--red-text)" onNej={() => setFragaBild(false)} onJa={taBortBild} />}
       </div>
     </>
   )
