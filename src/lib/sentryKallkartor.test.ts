@@ -4,6 +4,7 @@ import {
   kallkartDevtool,
   kallkartLage,
   kallkartRad,
+  kartorForDel,
   kartorUtanforFunktionerna,
   rensaKallvag,
   sentryPluginInstallningar,
@@ -31,8 +32,18 @@ describe('kallkartLage', () => {
   })
 
   it('är på i produktion med nyckel och projekt, organisationen är frivillig', () => {
-    expect(kallkartLage(PA)).toEqual({ pa: true, projekt: 'provprojekt', org: undefined })
-    expect(kallkartLage({ ...PA, SENTRY_ORG: ' svalla ' })).toEqual({ pa: true, projekt: 'provprojekt', org: 'svalla' })
+    expect(kallkartLage(PA)).toEqual({ pa: true, projekt: 'provprojekt', org: undefined, server: false })
+    expect(kallkartLage({ ...PA, SENTRY_ORG: ' svalla ' })).toEqual({ pa: true, projekt: 'provprojekt', org: 'svalla', server: false })
+  })
+
+  it('serverdelen får kartor bara när den begärs uttryckligen', () => {
+    const utan = kallkartLage(PA)
+    const med = kallkartLage({ ...PA, SENTRY_KALLKARTOR_SERVER: '1' })
+    const fel = kallkartLage({ ...PA, SENTRY_KALLKARTOR_SERVER: 'ja' })
+    if (!utan.pa || !med.pa || !fel.pa) throw new Error('läget ska vara på')
+    expect([kartorForDel(utan, false), kartorForDel(utan, true)]).toEqual([true, false])
+    expect([kartorForDel(med, false), kartorForDel(med, true)]).toEqual([true, true])
+    expect(kartorForDel(fel, true)).toBe(false)
   })
 })
 
@@ -40,7 +51,8 @@ describe('kallkartRad', () => {
   it('nämner aldrig nyckelns värde', () => {
     const pa = kallkartRad(kallkartLage(PA))
     const av = kallkartRad(kallkartLage({ SENTRY_AUTH_TOKEN: NYCKEL }))
-    expect(pa).toBe('[källkartor] PÅ: kartorna laddas upp till Sentry-projektet provprojekt.')
+    expect(pa).toBe('[källkartor] PÅ (bara webbläsardelen): kartorna laddas upp till Sentry-projektet provprojekt.')
+    expect(kallkartRad(kallkartLage({ ...PA, SENTRY_KALLKARTOR_SERVER: '1' }))).toContain('webbläsardelen, serverdelen och middleware')
     expect(av).toBe('[källkartor] av, bygget är som vanligt. Saknas: SENTRY_PROJECT, VERCEL_ENV=production.')
     expect(pa + av).not.toContain(NYCKEL)
   })

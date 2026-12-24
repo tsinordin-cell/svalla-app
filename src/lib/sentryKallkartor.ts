@@ -44,12 +44,22 @@ import path from 'node:path'
 import type { SentryWebpackPluginOptions } from '@sentry/webpack-plugin'
 
 export type KallkartLage =
-  | { pa: true; projekt: string; org: string | undefined }
+  | { pa: true; projekt: string; org: string | undefined; server: boolean }
   | { pa: false; saknas: string[] }
 
 type Miljo = Readonly<Record<string, string | undefined>>
 
-/** Avgör om bygget ska ta fram och ladda upp källkartor. Läser bara om värdena finns. */
+/**
+ * Avgör om bygget ska ta fram och ladda upp källkartor. Läser bara om värdena finns.
+ *
+ * Webbläsardelen är standard. Serverdelen och middleware kräver SENTRY_KALLKARTOR_SERVER=1,
+ * för det är serverdelens kartor som kostar minne. MÄTT 2026-12-24, bara kompileringssteget,
+ * 4 kärnor, högsta sammanlagda minne för alla node-processer:
+ *   utan kartor                4,9 GB  110 s   (med tak 2 GB per process: 4,0 GB, går igenom)
+ *   bara webbläsardelen        (med tak 2 GB per process: 3,9 GB, går igenom, 109 s)
+ *   webbläsare och server      6,9 GB  137 s   (tak 2 GB: minnet tar slut; tak 4 GB: 6,5 GB, går igenom)
+ * Vercels byggmaskin har 8 GB. Slå inte på serverdelen utan att läsa bygget efteråt.
+ */
 export function kallkartLage(env: Miljo): KallkartLage {
   const saknas: string[] = []
   if (!env.SENTRY_AUTH_TOKEN?.trim()) saknas.push('SENTRY_AUTH_TOKEN')
@@ -57,13 +67,14 @@ export function kallkartLage(env: Miljo): KallkartLage {
   if (!projekt) saknas.push('SENTRY_PROJECT')
   if (env.VERCEL_ENV !== 'production') saknas.push('VERCEL_ENV=production')
   if (!projekt || saknas.length > 0) return { pa: false, saknas }
-  return { pa: true, projekt, org: env.SENTRY_ORG?.trim() || undefined }
+  return { pa: true, projekt, org: env.SENTRY_ORG?.trim() || undefined, server: env.SENTRY_KALLKARTOR_SERVER?.trim() === '1' }
 }
 
 /** Raden som skrivs en gång i byggloggen. Bara namn på variabler, aldrig värden. */
 export function kallkartRad(lage: KallkartLage): string {
   if (lage.pa) {
-    return `[källkartor] PÅ: kartorna laddas upp till Sentry-projektet ${lage.projekt}.`
+    const delar = lage.server ? 'webbläsardelen, serverdelen och middleware' : 'bara webbläsardelen'
+    return `[källkartor] PÅ (${delar}): kartorna laddas upp till Sentry-projektet ${lage.projekt}.`
   }
   return `[källkartor] av, bygget är som vanligt. Saknas: ${lage.saknas.join(', ')}.`
 }
@@ -84,6 +95,11 @@ export interface KallkartDel {
  * Webbläsardelen får en karta utan hänvisning i kodfilen, så att webbläsaren
  * inte letar efter kartor som har tagits bort.
  */
+/** Ska den här delen av bygget få kartor? Webbläsardelen alltid, serverdelarna bara på begäran. */
+export function kartorForDel(lage: Extract<KallkartLage, { pa: true }>, isServer: boolean): boolean {
+  return !isServer || lage.server
+}
+
 export function kallkartDevtool(isServer: boolean): 'source-map' | 'hidden-source-map' {
   return isServer ? 'source-map' : 'hidden-source-map'
 }

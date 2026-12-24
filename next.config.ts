@@ -4,7 +4,7 @@ import {
   kallkartDevtool,
   kallkartLage,
   kallkartRad,
-  sentryPluginInstallningar, kartorUtanforFunktionerna } from './src/lib/sentryKallkartor'
+  sentryPluginInstallningar, kartorUtanforFunktionerna, kartorForDel } from './src/lib/sentryKallkartor'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -449,7 +449,7 @@ function medKallkartor(
       '*': [...(grund.outputFileTracingExcludes?.['*'] ?? []), ...kartorUtanforFunktionerna(grund.distDir)],
     },
     webpack(config, { dev, isServer, nextRuntime, dir }) {
-      if (dev) return config
+      if (dev || !kartorForDel(lage, isServer)) return config
       if (!config.devtool) config.devtool = kallkartDevtool(isServer)
       // Läses in först här, så att varken next dev eller ett bygge utan nyckel laddar det.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
