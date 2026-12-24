@@ -1,0 +1,114 @@
+/*
+ * Forumet, riktning B Havet (Tom 2026-12-24: "Kör på B", "smidigt och enkelt, men premium").
+ * Startsidan först. Klasserna börjar på fo- så att inget krockar med resten av sajten.
+ *
+ * Tipsa oss-knappen (FeedbackWidget) ligger fast nere till höger. Raderna slutar därför före den:
+ * --fo-fri är avståndet från kortets högerkant till där texten slutar.
+ */
+:root {
+  --fo-hav-1: #13202f;
+  --fo-hav-2: #22384f;
+  --fo-hav-3: #1e5c82;
+  --fo-linje: rgba(22, 45, 58, 0.10);
+  --fo-kant: rgba(22, 45, 58, 0.16);
+  --fo-ikon: #f3ece0;
+  --fo-skugga: 0 1px 2px rgba(0, 45, 60, 0.05), 0 8px 24px rgba(0, 45, 60, 0.07);
+  --fo-fri: 48px;
+}
+/* Ljusare hav än toppradens i mörkt läge, annars smälter korten ihop med sidan. */
+[data-theme="dark"] {
+  --fo-hav-1: #0d2131;
+  --fo-hav-2: #123c57;
+  --fo-hav-3: #1c6088;
+  --fo-linje: rgba(74, 184, 212, 0.13);
+  --fo-kant: rgba(74, 184, 212, 0.24);
+  --fo-ikon: #d3dfe5; /* de målade ikonerna är mörkblå och behöver en ljus botten */
+  --fo-skugga: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.fo-sida { min-height: 100vh; background: var(--bg); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 32px); }
+.fo-in { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+.fo-in *, .fo-in *::before { box-sizing: border-box; }
+.fo-in a { text-decoration: none; }
+.fo-in a:focus-visible, .fo-in button:focus-visible, .fo-in summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+
+/* Sök och skriv */
+.fo-topp { display: flex; gap: 10px; padding-top: 16px; }
+.fo-sok { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; height: 48px; border-radius: 999px; background: var(--white); border: 1px solid var(--fo-kant); color: var(--txt3); }
+.fo-sok svg { position: absolute; left: 16px; pointer-events: none; }
+.fo-sok input { width: 100%; height: 100%; min-width: 0; padding: 0 14px 0 44px; border: 0; border-radius: 999px; background: transparent; color: var(--txt); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.fo-in .fo-sok input::placeholder { color: var(--txt3) !important; opacity: 1; }
+.fo-sok input::-webkit-search-cancel-button { display: none; }
+.fo-ny { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 15px; border-radius: 999px; background: var(--acc-knapp); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 359px) { .fo-ny { padding: 0 14px 0 12px; font-size: 14px; } }
+
+/* Fästa trådar: kort av samma hav som toppraden. På telefon sveper man i sidled. */
+.fo-fasta { display: flex; gap: 12px; margin: 0 -16px; padding: 18px 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; list-style: none; }
+.fo-fasta::-webkit-scrollbar { display: none; }
+.fo-fasta > li { flex: 0 0 min(340px, 84vw); min-width: 0; scroll-snap-align: start; display: flex; }
+.fo-fasta > li:only-child { flex-basis: 100%; }
+.fo-kort { position: relative; overflow: hidden; flex: 1; min-width: 0; min-height: 184px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 18px 18px 17px; border-radius: 20px; background: linear-gradient(140deg, var(--fo-hav-1) 0%, var(--fo-hav-2) 48%, var(--fo-hav-3) 100%); color: #fff; }
+.fo-in a.fo-kort:focus-visible { outline-color: var(--sea); }
+.fo-vag { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 64px; pointer-events: none; }
+.fo-stjarnor { position: absolute; right: 0; top: 0; width: 160px; height: 130px; pointer-events: none; }
+.fo-kort-kat { position: relative; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.82); }
+.fo-kort-titel { position: relative; margin: 10px 0 0; font-size: 24px; line-height: 1.18; font-weight: 700; letter-spacing: -0.015em; text-wrap: pretty; color: #fff; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.fo-kort-fot { position: relative; display: flex; align-items: center; gap: 9px; font-size: 14px; }
+.fo-kort-vem { flex: 1; min-width: 0; }
+.fo-kort-namn { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-kort-svar { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+.fo-bild { flex-shrink: 0; width: 28px; height: 28px; border-radius: 999px; object-fit: cover; border: 1.5px solid rgba(255, 255, 255, 0.4); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+/* "Startinlägg från Svalla": samma ord som förut, men som en rad i stället för en ruta */
+.fo-start { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.4; color: var(--txt3); white-space: nowrap; }
+.fo-kort .fo-start { display: flex; color: rgba(255, 255, 255, 0.92); }
+
+/* Rubriker och listor */
+.fo-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 28px 2px 12px; }
+.fo-h h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--txt); }
+.fo-lank { font-size: 14px; font-weight: 600; color: var(--sea); display: inline-flex; align-items: center; gap: 3px; min-height: 24px; }
+.fo-lista { margin: 0; padding: 0; list-style: none; background: var(--white); border: 1px solid var(--fo-linje); border-radius: 20px; box-shadow: var(--fo-skugga); overflow: hidden; }
+.fo-rad { display: flex; gap: 13px; padding-left: 16px; color: var(--txt); }
+.fo-rad-ikon { flex-shrink: 0; margin-top: 14px; width: 42px; height: 42px; border-radius: 14px; background: var(--fo-ikon); display: flex; align-items: center; justify-content: center; }
+.fo-rad-text { flex: 1; min-width: 0; padding: 14px var(--fo-fri) 14px 0; border-bottom: 1px solid var(--fo-linje); }
+.fo-lista > li:last-child .fo-rad-text { border-bottom: 0; }
+.fo-rad-titel { font-size: 16px; line-height: 1.32; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fo-rad-antal { margin-left: 4px; font-size: 14px; font-weight: 600; color: var(--sea); white-space: nowrap; }
+.fo-rad-under { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--txt3); }
+.fo-rad-under b { font-weight: 600; color: var(--sea); white-space: nowrap; }
+@media (hover: hover) { .fo-rad:hover { background: var(--sea-06); } .fo-ny:hover, .fo-kort:hover { filter: brightness(1.06); } }
+
+/* Öarna */
+.fo-oar { display: flex; gap: 8px; margin: 0 -16px; padding: 0 16px 2px; overflow-x: auto; scrollbar-width: none; }
+.fo-oar::-webkit-scrollbar { display: none; }
+.fo-o { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 11px; border-radius: 999px; background: var(--white); border: 1px solid var(--fo-linje); font-size: 14px; font-weight: 600; color: var(--txt); white-space: nowrap; }
+.fo-o > span { display: flex; align-items: center; justify-content: center; color: var(--sea-d); }
+[data-theme="dark"] .fo-o > span { width: 28px; height: 28px; margin-left: -4px; border-radius: 999px; background: var(--fo-ikon); color: #143f5c; }
+.fo-alla { margin-top: 6px; }
+.fo-alla summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 2px; font-size: 14px; font-weight: 600; color: var(--sea); }
+.fo-alla summary::-webkit-details-marker { display: none; }
+.fo-alla-lista { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 2px; max-height: 260px; overflow-y: auto; }
+.fo-alla-lista a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--fo-linje); font-size: 14px; color: var(--txt2); white-space: nowrap; }
+
+.fo-valkommen { padding: 30px 12px 0; text-align: center; color: var(--txt3); font-size: 14px; line-height: 1.55; }
+.fo-valkommen svg { margin: 0 auto 10px; }
+.fo-valkommen strong { display: block; margin-bottom: 4px; font-family: var(--font-display), var(--font-display-fallback); font-size: 18px; color: var(--txt); }
+
+/* Från 640 px är Tipsa oss en bredare knapp med text */
+@media (min-width: 640px) { :root { --fo-fri: 124px; } }
+@media (min-width: 720px) {
+  .fo-topp { padding-top: 24px; gap: 14px; }
+  .fo-sok, .fo-ny { height: 52px; }
+  .fo-ny { padding: 0 24px 0 20px; }
+}
+@media (min-width: 1200px) {
+  .fo-in { max-width: 1132px; }
+  .fo-fasta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 22px 0 4px; overflow: visible; }
+  .fo-kort { min-height: 196px; padding: 20px 22px 19px; }
+  .fo-spalter { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+  .fo-spalt-1 { --fo-fri: 24px; }
+  .fo-oar { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+}
+/* Här når knappen inte längre in i kategoriernas text */
+@media (min-width: 1440px) { .fo-spalt-2 { --fo-fri: 24px; } }
+@media (prefers-reduced-motion: no-preference) { .fo-kort, .fo-ny { transition: filter .15s ease; } }
