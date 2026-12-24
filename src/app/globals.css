@@ -191,6 +191,22 @@ body {
 }
 /* /u/[namn] har ett eget band i profilens toning (.u-statusrad). */
 body:has(.u-statusrad) .statusrad { display: none; }
+/* Utforska (Tom 2026-12-24: "kartan tar slut i en rak linje"): bandet låg ovanpå kartan och
+   kapade den under klockan. Där går kartan ända upp. Klockan är vit och kartan ljus, så en
+   mjuk mörk toning ligger överst på kartan. I en vanlig webbläsare är höjden 0. */
+body:has(.upptack-shell) .statusrad { display: none; }
+.upptack-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(env(safe-area-inset-top, 0px) * 1.7);
+  /* Över kartan, under sökfältet och knapparna (500). */
+  z-index: 450;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(13, 28, 42, 0.62) 0%, rgba(13, 28, 42, 0.34) 55%, rgba(13, 28, 42, 0) 100%);
+}
 /* Sidtoppar som själva lägger env(safe-area-inset-top) i sin padding: de flyttas upp bakom
    klockan, i stället för att få både bodyns och sin egen luft. */
 .under-klockan { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
