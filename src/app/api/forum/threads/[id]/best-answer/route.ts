@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { andraEgen } from '@/lib/forumSkriv'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { notifyWithRetry } from '@/lib/notifyWithRetry'
 
@@ -41,10 +42,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
       .single()
     if (postErr || !post) return NextResponse.json({ error: 'Inlägget tillhör inte denna tråd' }, { status: 400 })
 
-    const { error: upErr } = await supabase
-      .from('forum_threads')
-      .update({ best_post_id: postId, is_solved: true })
-      .eq('id', threadId)
+    const { error: upErr } = await andraEgen('forum_threads', threadId, user.id, { best_post_id: postId, is_solved: true })
     if (upErr) return NextResponse.json({ error: upErr.message }, { status: 500 })
 
     // Notifiera den som skrev svaret (om inte OP själv)
@@ -71,10 +69,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   }
 
   // Ta bort markering
-  const { error: clearErr } = await supabase
-    .from('forum_threads')
-    .update({ best_post_id: null, is_solved: false })
-    .eq('id', threadId)
+  const { error: clearErr } = await andraEgen('forum_threads', threadId, user.id, { best_post_id: null, is_solved: false })
   if (clearErr) return NextResponse.json({ error: clearErr.message }, { status: 500 })
 
   return NextResponse.json({ ok: true, bestPostId: null, isSolved: false })
