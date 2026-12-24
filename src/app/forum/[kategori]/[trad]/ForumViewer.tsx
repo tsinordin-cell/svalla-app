@@ -23,7 +23,7 @@ import { createClient } from '@/lib/supabase'
  * när svaret kommer — samma mönster som DmButton/ViewerGate på /u och /tur.
  */
 
-type ViewerState = {
+export type ViewerState = {
   /** undefined = svar ej klart än, null = utloggad */
   viewerId: string | null | undefined
   isThreadOwner: boolean
@@ -34,7 +34,8 @@ type ViewerState = {
   setIsSaved: (v: boolean) => void
 }
 
-const Ctx = createContext<ViewerState>({
+/** Exporteras bara för provsidan /designforslag/forum/trad, som visar hur det ser ut för en inloggad. */
+export const ForumViewerCtx = createContext<ViewerState>({
   viewerId: undefined,
   isThreadOwner: false,
   likedPostIds: new Set(),
@@ -45,7 +46,7 @@ const Ctx = createContext<ViewerState>({
 })
 
 export function useForumViewer() {
-  return useContext(Ctx)
+  return useContext(ForumViewerCtx)
 }
 
 export function ForumViewerProvider({
@@ -95,7 +96,7 @@ export function ForumViewerProvider({
   }, [threadId])
 
   return (
-    <Ctx.Provider value={{
+    <ForumViewerCtx.Provider value={{
       viewerId,
       // Utan ägare är ingen ägare: null === null gjorde annars varje utloggad till det.
       isThreadOwner: !!viewerId && viewerId === threadOwnerId,
@@ -106,6 +107,6 @@ export function ForumViewerProvider({
       setIsSaved,
     }}>
       {children}
-    </Ctx.Provider>
+    </ForumViewerCtx.Provider>
   )
 }

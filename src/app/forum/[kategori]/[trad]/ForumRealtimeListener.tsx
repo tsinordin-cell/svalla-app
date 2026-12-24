@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import Icon from '@/components/Icon'
+import { useForumViewer } from './ForumViewer'
 
 interface Props {
   threadId: string
@@ -23,6 +24,10 @@ export default function ForumRealtimeListener({ threadId, initialCount: _initial
   const router = useRouter()
   const [newCount, setNewCount] = useState(0)
   const seenIdsRef = useRef<Set<string>>(new Set())
+  // Det egna svaret visas redan av svarsformuläret och är ingen nyhet.
+  const { viewerId } = useForumViewer()
+  const viewerRef = useRef(viewerId)
+  useEffect(() => { viewerRef.current = viewerId }, [viewerId])
 
   useEffect(() => {
     const supabase = createClient()
@@ -34,8 +39,9 @@ export default function ForumRealtimeListener({ threadId, initialCount: _initial
         table: 'forum_posts',
         filter: `thread_id=eq.${threadId}`,
       }, (payload) => {
-        const id = (payload.new as { id?: string })?.id
+        const { id, user_id } = (payload.new ?? {}) as { id?: string; user_id?: string }
         if (!id || seenIdsRef.current.has(id)) return
+        if (user_id && user_id === viewerRef.current) return
         seenIdsRef.current.add(id)
         setNewCount(c => c + 1)
       })
@@ -66,15 +72,14 @@ export default function ForumRealtimeListener({ threadId, initialCount: _initial
         alignItems: 'center',
         gap: 8,
         padding: '10px 18px',
-        background: 'var(--grad-sea, linear-gradient(135deg, #0a7b8c 0%, #0d8fa3 100%))',
+        background: 'linear-gradient(100deg, var(--fo-hav-2), var(--fo-hav-3))',
         color: '#fff',
         border: 'none',
         borderRadius: 999,
-        fontSize: 13,
-        fontWeight: 700,
-        letterSpacing: '0.02em',
+        fontSize: 14,
+        fontWeight: 600,
         cursor: 'pointer',
-        boxShadow: '0 8px 24px rgba(10,123,140,0.40)',
+        boxShadow: '0 8px 24px rgba(0,30,50,0.32)',
         zIndex: 200,
         animation: 'svallaRealtimePillIn 280ms cubic-bezier(.2,.8,.2,1)',
         fontFamily: 'inherit',

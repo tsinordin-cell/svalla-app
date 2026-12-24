@@ -82,12 +82,5 @@ export async function getForumStart(): Promise<{ fasta: Starttrad[]; senaste: St
   }
 }
 
-/** "Inga svar än", "1 svar", "4 svar" */
-export function antalSvar(n: number): string {
-  return n === 0 ? 'Inga svar än' : `${n} svar`
-}
 
-export function antalTradar(n: number): string {
-  if (n === 0) return 'Inga trådar än'
-  return n === 1 ? '1 tråd' : `${n} trådar`
-}
+export { antalSvar, antalTradar } from '@/lib/forum-utils'

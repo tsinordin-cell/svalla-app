@@ -53,36 +53,25 @@ export default function ForumShareButton({ url, title, text }: Props) {
       onClick={handleShare}
       disabled={busy}
       aria-label="Dela"
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: 6,
-        padding: '6px 12px',
-        borderRadius: 999,
-        background: copied ? 'rgba(34,197,94,0.22)' : 'rgba(255,255,255,0.12)',
-        border: copied ? '1px solid rgba(187,247,208,0.4)' : '1px solid rgba(255,255,255,0.22)',
-        color: '#fff',
-        fontSize: 13, fontWeight: 600,
-        cursor: busy ? 'wait' : 'pointer',
-        transition: 'background 0.15s, border-color 0.15s',
-        whiteSpace: 'nowrap',
-      }}
+      className="fo-hav-knapp"
     >
       {copied ? (
         <>
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+          <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12" />
           </svg>
-          Kopierat
+          <span role="status">Kopierat</span>
         </>
       ) : (
         <>
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+          <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
             <circle cx="18" cy="5" r="3" />
             <circle cx="6" cy="12" r="3" />
             <circle cx="18" cy="19" r="3" />
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
           </svg>
-          Dela
+          <span className="fo-hav-ord">Dela</span>
         </>
       )}
     </button>

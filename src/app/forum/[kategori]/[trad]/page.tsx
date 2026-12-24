@@ -1,13 +1,14 @@
 import { serializeForScript } from '@/lib/serializeForScript'
 import { notFound } from 'next/navigation'
 import { forbyggUrval } from '@/lib/forbygge'
-import Link from 'next/link'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { ForumViewerProvider } from './ForumViewer'
-import ForumPostList, { PostHeader } from './ForumPostList'
+import ForumPostList from './ForumPostList'
+import TradHav from './TradHav'
+import TradFraga from './TradFraga'
+import TradInbjudan from './TradInbjudan'
 import { arRedaktionellt } from '@/lib/redaktionellt'
-import RedaktionellEtikett from '@/components/RedaktionellEtikett'
 import ViewerGate from '@/components/ViewerGate'
 import { getThreadById, getPostsByThread, getCategoryById, formatForumDate } from '@/lib/forum'
 import ForumReplyForm from './ForumReplyForm'
@@ -18,7 +19,6 @@ import LoppisSaveButton from '@/components/LoppisSaveButton'
 import ForumQuoteButton from './ForumQuoteButton'
 import ForumRealtimeListener from './ForumRealtimeListener'
 import Icon from '@/components/Icon'
-import { renderForumBody } from '@/lib/forum-render'
 import LoppisListingCard from '@/components/LoppisListingCard'
 import LoppisSimilarAds from '@/components/LoppisSimilarAds'
 import { arTomd, tradrubrik } from '@/lib/forumBorttagen'
@@ -313,11 +313,7 @@ export default async function ForumTradPage({ params }: Props) {
       postIds={posts.map(p => p.id)}
       isLoppis={kategori === 'loppis'}
     >
-    <div style={{
-      minHeight: '100vh',
-      background: 'var(--bg)',
-      paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 32px)',
-    }}>
+    <div className="fo-sida">
       {!tomd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(jsonLd) }} />
       )}
@@ -325,128 +321,19 @@ export default async function ForumTradPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(productJsonLd) }} />
       )}
 
-      {/* ── Header ── */}
-      <div className="under-klockan under-klockan--mork" style={{
-        background: 'linear-gradient(160deg, var(--sea) 0%, #0d8fa3 100%)',
-        padding: 'calc(env(safe-area-inset-top, 0px) + 14px) 16px 22px',
-        color: '#fff',
-      }}>
-        {/* Breadcrumb + back button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <Link href={`/forum/${cat.id}`} style={{
-            display: 'inline-flex', alignItems: 'center', gap: 5,
-            padding: '5px 12px 5px 8px',
-            borderRadius: 20,
-            background: 'rgba(255,255,255,0.15)',
-            border: '1px solid rgba(255,255,255,0.25)',
-            color: '#fff', textDecoration: 'none',
-            fontSize: 12, fontWeight: 600,
-          }}>
-            <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 5.5L8.5 12L15 18.5" />
-            </svg>
-            <Icon name={cat.iconName} size={14} stroke={2} />
-            {cat.name}
-          </Link>
-          <Link href="/forum" style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>
-            Forum
-          </Link>
-        </div>
-
-        <h1 style={{ fontSize: 19, fontWeight: 700, margin: '0 0 14px', lineHeight: 1.3, letterSpacing: '-0.2px', display: 'flex', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ flex: 1 }}>{tradrubrik(thread)}</span>
-          {thread.is_solved && (
-            <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: 4,
-              fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase',
-              padding: '4px 10px', borderRadius: 6,
-              background: 'rgba(34,197,94,0.18)',
-              color: '#bbf7d0',
-              border: '1px solid rgba(187,247,208,0.35)',
-              whiteSpace: 'nowrap',
-              flexShrink: 0,
-            }}>
-              <svg width={11} height={11} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Löst
-            </span>
-          )}
-        </h1>
-
-        {/* Thread meta — author + stats + subscribe */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          {tomd ? null : thread.author?.username ? (
-            <Link
-              href={`/u/${encodeURIComponent(thread.author.username)}`}
-              style={{
-                display: 'flex', alignItems: 'center', gap: 8,
-                textDecoration: 'none',
-                padding: '2px 8px 2px 2px', borderRadius: 999,
-                transition: 'background 0.12s',
-              }}
-              className="forum-thread-author-link"
-            >
-              {thread.author.avatar ? (
-                <img
-                  src={thread.author.avatar}
-                  alt=""
-                  width={26}
-                  height={26}
-                  style={{
-                    width: 26, height: 26,
-                    aspectRatio: '1 / 1',
-                    borderRadius: '50%',
-                    objectFit: 'cover',
-                    display: 'block',
-                    flexShrink: 0,
-                    border: '1.5px solid rgba(255,255,255,0.4)',
-                  }}
-                />
-              ) : (
-                <div style={{
-                  width: 26, height: 26,
-                  aspectRatio: '1 / 1',
-                  borderRadius: '50%',
-                  background: 'rgba(255,255,255,0.22)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 11, fontWeight: 700, color: '#fff',
-                  flexShrink: 0,
-                  border: '1.5px solid rgba(255,255,255,0.3)',
-                }}>
-                  {thread.author.username[0]?.toUpperCase()}
-                </div>
-              )}
-              <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.95)' }}>
-                {thread.author.username}
-              </span>
-              {arRedaktionellt(thread.user_id) && <RedaktionellEtikett ljus />}
-            </Link>
-          ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <div style={{
-                width: 26, height: 26, borderRadius: '50%',
-                background: 'rgba(255,255,255,0.22)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 11, fontWeight: 700, color: '#fff',
-                border: '1.5px solid rgba(255,255,255,0.3)',
-              }}>?</div>
-              <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.9)' }}>Okänd</span>
-            </div>
-          )}
-          {!tomd && <span style={{ opacity: 0.4, fontSize: 12 }}>·</span>}
-          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)' }}>{formatForumDate(thread.created_at)}</span>
-          {posts.length > 0 && (
-            <>
-              <span style={{ opacity: 0.4, fontSize: 12 }}>·</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'rgba(255,255,255,0.7)' }}>
-                <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11.5L7.5 19.8a.6.6 0 0 1-1-.5V16H6a2 2 0 0 1-2-2Z" />
-                </svg>
-                {posts.length} svar
-              </span>
-            </>
-          )}
-          {/* Spacer + dela + spara (loppis) + bevaka */}
-          {!tomd && <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
+      <TradHav
+        kategori={cat}
+        titel={tradrubrik(thread)}
+        lost={!!thread.is_solved}
+        vem={tomd ? null : {
+          namn: thread.author?.username ?? null,
+          bild: thread.author?.avatar ?? null,
+          startinlagg: arRedaktionellt(thread.user_id),
+        }}
+        datum={formatForumDate(thread.created_at)}
+        knappar={!tomd && (
+          <>
+            {kategori === 'loppis' && <LoppisSaveButton threadId={trad} />}
             <ForumShareButton
               url={`https://svalla.se/forum/${kategori}/${trad}`}
               title={kategori === 'loppis' && thread.listing_data
@@ -456,17 +343,17 @@ export default async function ForumTradPage({ params }: Props) {
                 ? `${new Intl.NumberFormat('sv-SE').format(thread.listing_data.price)} kr · ${thread.listing_data.location ?? 'Sverige'}`
                 : `${cat.name} på Svalla`}
             />
-            {kategori === 'loppis' && <LoppisSaveButton threadId={trad} />}
             <ForumSubscribeButton threadId={trad} />
-          </div>}
-        </div>
-      </div>
+          </>
+        )}
+      />
 
-      <div style={{ padding: '16px 0 0', maxWidth: 760, margin: '0 auto' }}>
+      <div className="fo-trad">
 
         {/* ── OP-kort: Loppis-annons eller vanlig forum-tråd ── */}
         {kategori === 'loppis' && thread.listing_data ? (
           <>
+            <div className="fo-hela-bredden">
             <LoppisListingCard
               threadId={thread.id}
               title={thread.title}
@@ -485,13 +372,10 @@ export default async function ForumTradPage({ params }: Props) {
               }}
               sellerTrust={sellerMeta ?? undefined}
             />
-            {similarAds.length > 0 && (
-              <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 16px' }}>
-                <LoppisSimilarAds ads={similarAds} />
-              </div>
-            )}
+            </div>
+            {similarAds.length > 0 && <LoppisSimilarAds ads={similarAds} />}
             {/* Ägar-actions för annonsen (redigera/radera) */}
-            <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 16px 16px', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div className="fo-atgarder">
               <ForumQuoteButton username={thread.author?.username ?? 'Okänd'} body={thread.body} />
               <ForumPostActions
                 postId={thread.id}
@@ -505,60 +389,24 @@ export default async function ForumTradPage({ params }: Props) {
             </div>
           </>
         ) : tomd ? (
-          <div style={{
-            padding: '16px 18px',
-            margin: '0 16px 16px',
-            background: 'var(--white)',
-            borderRadius: 14,
-            border: '1px solid var(--surface-3)',
-            fontSize: 14,
-            color: 'var(--txt3)',
-            lineHeight: 1.5,
-          }}>
+          <p className="fo-ruta">
             {kategori === 'loppis' ? 'Annonsen' : 'Tråden'} är borttagen.{posts.length > 0 && ' Svaren finns kvar.'}
-          </div>
+          </p>
         ) : (
-          <div style={{
-            padding: '18px 18px 14px',
-            margin: '0 16px 16px',
-            background: 'var(--card-bg, #fff)',
-            borderRadius: 16,
-            border: '1px solid var(--border, rgba(10,123,140,0.1))',
-            borderLeft: '3px solid var(--sea)',
-            boxShadow: '0 2px 12px rgba(10,123,140,0.07)',
-          }}>
-            <PostHeader
-              username={thread.author?.username ?? 'Okänd'}
-              avatar={thread.author?.avatar ?? null}
-              date={thread.created_at}
-              isOP
-              redaktionellt={arRedaktionellt(thread.user_id)}
+          <TradFraga body={thread.body}>
+            {!stangd && <a href="#svara" className="fo-knapp">Svara</a>}
+            {!stangd && <ForumQuoteButton username={thread.author?.username ?? 'Okänd'} body={thread.body} />}
+            <ForumPostActions
+              postId={thread.id}
+              threadId={thread.id}
+              authorId={thread.user_id}
+              initialBody={thread.body}
+              initialTitle={thread.title}
+              isThread
+              categoryId={kategori}
             />
-            <div style={{
-              fontSize: 15,
-              color: 'var(--txt)',
-              lineHeight: 1.65,
-              marginTop: 12,
-              wordBreak: 'break-word',
-            }}>
-              {renderForumBody(thread.body)}
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 8 }}>
-              <ForumQuoteButton username={thread.author?.username ?? 'Okänd'} body={thread.body} />
-              <ForumPostActions
-                postId={thread.id}
-                threadId={thread.id}
-                authorId={thread.user_id}
-                initialBody={thread.body}
-                initialTitle={thread.title}
-                isThread
-                categoryId={kategori}
-              />
-            </div>
-          </div>
+          </TradFraga>
         )}
-
-        <div style={{ padding: '0 16px' }}>
 
         {/* ── Svar — klientlista med lokal sortering, se ForumPostList.tsx ── */}
         <ForumPostList
@@ -575,98 +423,30 @@ export default async function ForumTradPage({ params }: Props) {
           stangd={stangd}
         />
 
-        {/* ── Empty state — inga svar än ── */}
         {posts.length === 0 && !stangd && (
-          <div style={{
-            textAlign: 'center',
-            padding: '20px 16px 24px',
-            color: 'var(--txt3)',
-            fontSize: 14,
-          }}>
-            <div style={{ marginBottom: 4 }}>
-              <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="rgba(10,123,140,0.3)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11.5L7.5 19.8a.6.6 0 0 1-1-.5V16H6a2 2 0 0 1-2-2Z" />
-              </svg>
-            </div>
-            Inga svar ännu. Var den första att svara!
+          <div className="fo-tomt">
+            <h2>Inga svar än</h2>
+            <p>Var den första att svara.</p>
           </div>
         )}
 
         {/* ── Svarsformulär / låst / inte inloggad ── */}
         {stangd ? (
-          <div style={{
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-            padding: '16px',
-            background: 'rgba(10,123,140,0.05)',
-            borderRadius: 14,
-            border: '1px solid rgba(10,123,140,0.1)',
-            fontSize: 14,
-            color: 'var(--txt3)',
-          }}>
-            <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="var(--txt3)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
+          <p className="fo-ruta">
+            <Icon name="lock" size={17} stroke={1.9} />
             Den här tråden är låst för nya svar.
-          </div>
+          </p>
         ) : (
           /* Vem som tittar avgörs i klienten (ViewerGate) så att HTML:en är
-             densamma för alla — login-CTA:n respektive svarsformuläret dyker
+             densamma för alla. Inloggningen respektive svarsformuläret dyker
              upp när svaret kommit. Formuläret är rent klient-UI ändå. */
-          <ViewerGate
-            utloggad={
-
-          <div style={{
-            padding: '20px 18px',
-            background: 'linear-gradient(180deg, rgba(10,123,140,0.06) 0%, rgba(201,110,42,0.08) 100%)',
-            borderRadius: 14,
-            border: '1px solid rgba(10,123,140,0.18)',
-            textAlign: 'center',
-          }}>
-            <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--txt)', marginBottom: 6 }}>
-              {kategori === 'loppis' ? 'Vill du kontakta säljaren?' : 'Vill du svara på tråden?'}
-            </div>
-            <div style={{ fontSize: 13, color: 'var(--txt2)', marginBottom: 14, lineHeight: 1.5 }}>
-              {kategori === 'loppis'
-                ? 'Skapa konto eller logga in för att skicka meddelande och kommentera annonser.'
-                : 'Du behöver vara inloggad för att svara och delta i diskussionerna.'}
-            </div>
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link
-                href={`/logga-in?returnTo=/forum/${kategori}/${thread.id}`}
-                style={{
-                  padding: '10px 20px',
-                  background: 'var(--acc, #c96e2a)',
-                  color: '#fff',
-                  borderRadius: 10,
-                  textDecoration: 'none',
-                  fontSize: 14, fontWeight: 700,
-                  boxShadow: '0 3px 10px rgba(201,110,42,0.25)',
-                }}
-              >
-                Logga in
-              </Link>
-              <Link
-                href={`/logga-in?mode=ny&returnTo=/forum/${kategori}/${thread.id}`}
-                style={{
-                  padding: '10px 20px',
-                  background: 'transparent',
-                  color: 'var(--sea)',
-                  borderRadius: 10,
-                  textDecoration: 'none',
-                  fontSize: 14, fontWeight: 700,
-                  border: '1.5px solid var(--sea)',
-                }}
-              >
-                Skapa konto
-              </Link>
-            </div>
+          <div id="svara">
+            <ViewerGate
+              utloggad={<TradInbjudan kategori={kategori} trad={thread.id} />}
+              inloggad={<ForumReplyForm threadId={thread.id} categoryId={kategori} />}
+            />
           </div>
-            }
-            inloggad={<ForumReplyForm threadId={thread.id} categoryId={kategori} />}
-          />
         )}
-        </div>
       </div>
 
       {/* Realtime: lyssnar på nya posts och visar pill om någon annan postar */}

@@ -2,10 +2,16 @@
 
 import Icon from '@/components/Icon'
 import { buildQuotePrefix } from '@/lib/forum-render'
+import { useForumViewer } from './ForumViewer'
 
 interface Props {
   username: string
   body: string
+}
+
+/** Utloggade har inget svarsformulär. Knapparna leder dem till inloggningen längst ner i stället för att inte göra något. */
+export function tillSvara() {
+  document.getElementById('svara')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
 /**
@@ -14,7 +20,9 @@ interface Props {
  * preflyller textareat med ett citatblock + scrollar dit.
  */
 export default function ForumQuoteButton({ username, body }: Props) {
+  const { viewerId } = useForumViewer()
   function handleClick() {
+    if (viewerId === null) { tillSvara(); return }
     const quote = buildQuotePrefix(username, body)
     window.dispatchEvent(new CustomEvent('forum-quote', { detail: { quote } }))
   }
@@ -22,26 +30,11 @@ export default function ForumQuoteButton({ username, body }: Props) {
   return (
     <button
       onClick={handleClick}
+      type="button"
       title={`Citera ${username}`}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 5,
-        padding: '4px 10px',
-        borderRadius: 8,
-        border: 'none',
-        background: 'rgba(10,123,140,0.06)',
-        color: 'var(--sea)',
-        fontSize: 12,
-        fontWeight: 600,
-        cursor: 'pointer',
-        transition: 'background 0.15s',
-        fontFamily: 'inherit',
-      }}
-      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(10,123,140,0.12)' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'rgba(10,123,140,0.06)' }}
+      className="fo-knapp"
     >
-      <Icon name="quote" size={12} stroke={2} />
+      <Icon name="quote" size={15} stroke={1.9} />
       Citera
     </button>
   )
