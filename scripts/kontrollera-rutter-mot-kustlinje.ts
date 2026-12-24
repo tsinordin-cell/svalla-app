@@ -3,7 +3,8 @@
  * (precomputed-routes.json) mot OpenStreetMaps kustlinje, och rättar på
  * begäran de bitar som går över land.
  *
- * VARFÖR (2026-12-24): /planera visar de här rutterna som "Verifierad sjöled".
+ * VARFÖR (2026-12-24): /planera visade de här rutterna som "Verifierad sjöled"
+ * (etiketten byttes samma dag till "Beräknad sjöled", se PlaneraRouteSection.tsx).
  * All kontroll hittills har gjorts mot vårt eget 25 m-raster, och det rastret
  * är konservativt: en cell är land om någon del av den är land. En rutt genom
  * ett smalt sund ser därför ut att gå över land på cellnivå fast den inte gör

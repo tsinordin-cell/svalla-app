@@ -20,12 +20,15 @@ type Stop = {
 /**
  * Routing-safety layer (2026-05-29):
  * Rutter renderas med olika linjestil baserat på beräkningskvalitet.
- *   precomputed → SOLID (verifierad sjöled, vi VET att den är validerad mot OSM coastline)
- *   grid        → SOLID (A* över 80 000 vattenpunkter, validerad mot landmask)
+ *   precomputed → SOLID (färdigräknad linje ur precomputed-routes.json)
+ *   grid        → SOLID (A* i vattenrastret, provad mot rastret av validatePathLand)
  *   waypoint    → STRECKAD (approximerad via huvudleder, kräver verifiering mot sjökort)
  *   unavailable → INGEN LINJE (path är null → ingen polyline ritas)
  *
- * Spec: "Solid = validerad. Streckad = preliminär. Ingen linje = ej beräkningsbar."
+ * Spec: "Solid = räknad sjöväg. Streckad = preliminär. Ingen linje = ej beräkningsbar."
+ * Solid betyder inte att linjen är kontrollerad mot kartan: MÄTT 2026-12-24
+ * går linjer av båda slagen över land i trånga passager, se kommentaren vid
+ * qualityBanner i PlaneraRouteSection.tsx.
  */
 type RouteQuality = 'precomputed' | 'grid' | 'waypoint' | 'unavailable'
 
