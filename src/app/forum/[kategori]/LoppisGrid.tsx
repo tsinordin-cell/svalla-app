@@ -134,8 +134,10 @@ export default function LoppisGrid({ threads }: { threads: ThreadWithListing[] }
                     {bild
                       ? <Image src={bild} alt="" fill sizes="(max-width: 639px) 50vw, 240px" style={{ objectFit: 'cover' }} loading="lazy" />
                       : <span className="fo-annons-utan"><SvallaSegel size={30} color="currentColor" />Ingen bild</span>}
-                    {status !== 'aktiv' && <span className="fo-annons-marke">{status === 'sald' ? 'Såld' : 'Reserverad'}</span>}
-                    {t.boostad && <span className="fo-annons-marke fo-annons-marke--boost">Boostad</span>}
+                    <div className="fo-annons-marken">
+                      {status !== 'aktiv' && <span className="fo-annons-marke">{status === 'sald' ? 'Såld' : 'Reserverad'}</span>}
+                      {t.boostad && <span className="fo-annons-marke fo-annons-marke--boost">Boostad</span>}
+                    </div>
                   </div>
                   <div className="fo-annons-text">
                     <div className="fo-annons-pris">{formatPrice(ld.price)}</div>

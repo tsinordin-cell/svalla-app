@@ -87,5 +87,5 @@ function snippet(text: string, query: string, maxLen = 120): string {
   if (idx === -1) return text.slice(0, maxLen) + (text.length > maxLen ? '…' : '')
   const start = Math.max(0, idx - 40)
   const end   = Math.min(text.length, idx + query.length + 80)
-  return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '')
+  return (start > 0 ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '')
 }
