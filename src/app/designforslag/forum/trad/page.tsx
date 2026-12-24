@@ -62,7 +62,7 @@ export default async function Prov({ searchParams }: { searchParams: Promise<{ m
             <ForumPostActions postId="prov" threadId="prov" authorId={JAG} initialBody="Testfall" initialTitle="Testfall" isThread categoryId="segling" />
           </TradFraga>
           <ForumPostList posts={v.svar} threadId="prov" bestPostId={v.bast} />
-          <div id="svara"><ForumReplyForm threadId="prov" categoryId="segling" /></div>
+          <div id="svara"><ForumReplyForm threadId="prov" categoryId="segling" visaVantar={vem === 'annan'} /></div>
         </div>
       </div>
     </Inloggad>

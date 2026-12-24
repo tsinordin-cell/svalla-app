@@ -41,7 +41,7 @@ export async function anmalIForumet(
   if (!rad) return { fel: arSvar ? 'Svaret finns inte längre.' : 'Tråden finns inte längre.', status: 404 }
   if (rad.user_id === vem) return { fel: arSvar ? 'Du kan inte anmäla ditt eget svar.' : 'Du kan inte anmäla din egen tråd.', status: 400 }
 
-  const trad = arSvar ? (rad as { thread_id: string }).thread_id : a.id
+  const trad = 'thread_id' in rad ? rad.thread_id as string : a.id
   const marke = arSvar ? `[svar:${a.id}]` : ''
   const text = (a.notering ?? '').replace(SVAR, '').replaceAll(HELA, '').trim()
   const id = await createReport(egen, vem, {
