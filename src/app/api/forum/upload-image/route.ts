@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { logger } from '@/lib/logger'
+import { bildFormat, utanMetadata } from '@/lib/bildMetadata'
 // TODO: wrap handlers with withSentrySimple(handler, 'forum/upload-image') — se src/lib/api-handler.ts
 
 /**
@@ -100,14 +101,22 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Filen är inte en giltig bildfil' }, { status: 400 })
   }
 
-  const ext = (file.name.split('.').pop() ?? 'jpg').toLowerCase().slice(0, 5)
+  // Dolda uppgifter i filen följer aldrig med, även om webbläsaren skickade originalet.
+  // Bilden är oförändrad. HEIC går inte att rensa: formulären gör om det till JPEG först.
+  const original = new Uint8Array(await file.arrayBuffer())
+  const ren = utanMetadata(original)
+  if (!ren) {
+    return NextResponse.json({ error: 'Den filen går inte att läsa som bild. Välj en annan, gärna JPG eller PNG.' }, { status: 400 })
+  }
+  const format = bildFormat(ren)!
+  const ext = format === 'jpeg' ? 'jpg' : format
   const filename = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
 
   const { data: upload, error: upErr } = await supabase.storage
     .from('forum-images')
-    .upload(filename, file, {
+    .upload(filename, ren, {
       upsert: false,
-      contentType: file.type,
+      contentType: `image/${format}`,
       cacheControl: '31536000',
     })
 
@@ -118,6 +127,6 @@ export async function POST(req: NextRequest) {
 
   const { data: { publicUrl } } = supabase.storage.from('forum-images').getPublicUrl(upload.path)
 
-  logger.info('forum-upload', 'uploaded', { userId: user.id, path: upload.path, size: file.size })
+  logger.info('forum-upload', 'uploaded', { userId: user.id, path: upload.path, size: ren.length })
   return NextResponse.json({ url: publicUrl })
 }

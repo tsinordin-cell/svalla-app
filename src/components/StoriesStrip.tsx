@@ -13,6 +13,7 @@ import {
 } from '@/lib/stories'
 import { avatarGradient, initialsOf, timeAgoShort } from '@/lib/utils'
 import Icon from '@/components/Icon'
+import { bildUtanMetadata, FEL_BILD } from '@/lib/komprimeraBild'
 
 type Group = {
   user_id: string
@@ -325,11 +326,14 @@ function UploadStory({
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
 
-  function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+  async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
     if (!f) return
     if (f.size > 8 * 1024 * 1024) { setErr('Max 8 MB.'); return }
-    setFile(f); setPreview(URL.createObjectURL(f))
+    const klar = await bildUtanMetadata(f).catch(() => null)
+    if (!klar) { e.target.value = ''; setErr(FEL_BILD); return }
+    setErr(null)
+    setFile(klar); setPreview(URL.createObjectURL(klar))
   }
 
   async function submit() {

@@ -1,7 +1,7 @@
 'use client'
 import SynlighetVaxel from '@/components/SynlighetVaxel'
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { komprimeraBild } from '@/lib/komprimeraBild'
+import { FEL_BILD, komprimeraBild } from '@/lib/komprimeraBild'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { createClient, BOAT_TYPES, getViewer } from '@/lib/supabase'
@@ -2163,7 +2163,8 @@ export default function SparaPage() {
                 return
               }
               // Image: compress → FileReader → stable base64 data-URL (fixes blank preview bug)
-              const compressed = await komprimeraBild(f)
+              const compressed = await komprimeraBild(f).catch(() => null)
+              if (!compressed) { setErr(FEL_BILD); return }
               const reader = new FileReader()
               reader.onload = () => {
                 setMediaFiles(prev => [...prev, compressed])

@@ -1,7 +1,7 @@
 'use client'
 export const dynamic = 'force-dynamic'
 import { useState, useRef, useEffect, Suspense } from 'react'
-import { komprimeraBild } from '@/lib/komprimeraBild'
+import { FEL_BILD, komprimeraBild } from '@/lib/komprimeraBild'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient, BOAT_TYPES, getViewer } from '@/lib/supabase'
 import { analytics } from '@/lib/analytics'
@@ -130,7 +130,8 @@ function ManuellForm() {
       setErr('Bilden är för stor (max 20 MB). Välj en annan bild.')
       return
     }
-    const compressed = await komprimeraBild(f)
+    const compressed = await komprimeraBild(f).catch(() => null)
+    if (!compressed) { e.target.value = ''; setErr(FEL_BILD); return }
     setRawFile(compressed)
     const reader = new FileReader()
     reader.onload = () => {
@@ -206,11 +207,13 @@ function ManuellForm() {
     setErr('')
     const remaining = 5 - extraFiles.length
     const toAdd = files.slice(0, remaining)
-    const compressed = await Promise.all(
+    const lasta = await Promise.all(
       toAdd
         .filter(f => f.size <= 20 * 1024 * 1024)
-        .map(f => komprimeraBild(f))
+        .map(f => komprimeraBild(f).catch(() => null))
     )
+    const compressed = lasta.filter(f => f !== null)
+    if (compressed.length < lasta.length) setErr(FEL_BILD)
     // Stable base64 previews via FileReader
     const newPreviews = await Promise.all(
       compressed.map(f => new Promise<string>(resolve => {
