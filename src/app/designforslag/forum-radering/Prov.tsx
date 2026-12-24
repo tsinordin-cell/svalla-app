@@ -20,7 +20,9 @@ export default function Prov() {
       await new Promise(r => setTimeout(r, 700))
       return gar
         ? Response.json({ ok: true, utfall: 'tomd' })
-        : Response.json({ error: 'Tråden gick inte att ta bort just nu. Den ligger kvar oförändrad. Försök igen om en stund.' }, { status: 503 })
+        : Response.json({ error: String(val?.body ?? '').includes('approve')
+            ? 'Tråden gick inte att godkänna just nu. Försök igen om en stund.'
+            : 'Tråden gick inte att ta bort just nu. Den ligger kvar oförändrad. Försök igen om en stund.' }, { status: 503 })
     }
     return () => { window.fetch = riktig }
   }, [gar])

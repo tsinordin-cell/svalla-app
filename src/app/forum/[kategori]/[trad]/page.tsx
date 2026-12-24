@@ -515,7 +515,7 @@ export default async function ForumTradPage({ params }: Props) {
             color: 'var(--txt3)',
             lineHeight: 1.5,
           }}>
-            {kategori === 'loppis' ? 'Annonsen' : 'Tråden'} är borttagen.{posts.length > 0 && ' Svaren från andra finns kvar.'}
+            {kategori === 'loppis' ? 'Annonsen' : 'Tråden'} är borttagen.{posts.length > 0 && ' Svaren finns kvar.'}
           </div>
         ) : (
           <div style={{

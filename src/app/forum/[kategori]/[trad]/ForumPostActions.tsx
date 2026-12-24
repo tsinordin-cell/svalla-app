@@ -74,8 +74,8 @@ export default function ForumPostActions({
     const fraga = !isThread
       ? 'Ta bort svaret? Det går inte att ångra.'
       : categoryId === 'loppis'
-        ? 'Ta bort annonsen? Text, uppgifter och bilder försvinner. Har andra svarat ligger deras svar kvar. Det går inte att ångra.'
-        : 'Ta bort tråden? Rubrik, text och bilder försvinner. Har andra svarat ligger deras svar kvar. Det går inte att ångra.'
+        ? 'Ta bort annonsen? Text, uppgifter och bilder försvinner. Har andra svarat ligger svaren kvar, även dina egna. Det går inte att ångra.'
+        : 'Ta bort tråden? Rubrik, text och bilder försvinner. Har andra svarat ligger svaren kvar, även dina egna. Det går inte att ångra.'
     if (!confirm(fraga)) return
     setSaving(true)
     setTarBort(true)
