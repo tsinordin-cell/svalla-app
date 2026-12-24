@@ -24,13 +24,29 @@
  * Efter rättningen: ingen landsträcka från 25 m utanför passagerna, och ingen
  * rutt med land inom 20 m vid känt land. De 139 i passagerna är kvar.
  *
+ * POSTER SOM ALDRIG LÄMNAS UT (MÄTT 2026-12-24). Talen ovan räknar poster i
+ * filen, inte linjer som någon får se. Uppslaget i src/lib/seaPathfinder.ts
+ * (lookupPrecomputed) tar den första posten vars ändpunkter stämmer, åt
+ * endera hållet. Finns en sträcka som två poster (A till B och B till A)
+ * lämnas bara den första ut, bakvänd när det behövs. 448 poster lämnas ut
+ * och 276 gör det aldrig. Alla 276 har en annan linje än posten som vinner.
+ * Räknat på de 448 som lämnas ut:
+ *   - före: 128 med landsträcka från 25 m. 18 utanför passagerna (längst
+ *     200 m, Kapellön) och 110 bara i passagerna.
+ *   - omlagda: 57, på 12 av de 16 platserna. De 18, och 39 som gick tätt
+ *     intill samma land. 29 fick ändrad längd, ingen med mer än 0,2 km.
+ *   - efter: 110, alla i passagerna (Stäketsundet 75, Baggensstäket västra
+ *     passagen 35, Knapens hål 28, Skurusundet 3).
+ * Rapporten skriver ut båda talen. De 276 rättas på samma sätt som de andra,
+ * så att filen håller måttet även om ordningen i den ändras.
+ *
  * En första kontroll som bara provade punkter som rastret kallar land hittade
  * ett trettiotal rutter. Den missade allt land som rastret saknar. Prova
  * därför alltid alla punkter mot kartan, utan förfilter.
  *
  * INTE RÄTTAT (MÄTT 2026-12-24, efter rättningen)
  *   - 406 landsträckor på 5 till 20 m utanför passagerna, i 238 rutter på
- *     198 platser. De räknas och skrivs ut som antal men fäller inte: var och
+ *     198 platser (215 i 118 av de poster som lämnas ut). De räknas och skrivs ut som antal men fäller inte: var och
  *     en ligger under vad underlaget kan avgöra (rutterna är lagda på ett
  *     25 m-raster och kustlinjen i OpenStreetMap är inte mätt på metern).
  *     Sänk --min för att se dem. PROVAT 2026-12-24 med --min=5 --ratta --torr:
@@ -38,10 +54,15 @@
  *     och sund. Det som löser dem är att räkna om alla rutter med marginal
  *     mot både kartan och rastret, inte att lappa en plats i taget.
  *   - Rutter som stryker tätt förbi land utan att röra det, på platser där
- *     ingen rutt har en landsträcka från 25 m. Exempel: landsort_to_sandhamn
- *     går 2,5 m från Boskärs sydostudde vid [58.8774, 18.0992].
- *   - Gamla hack i linjerna. Exempel: norrtälje_to_dalaroe går vid
- *     [59.3771, 18.7234] 71 m åt sydost och 50 m tillbaka.
+ *     ingen rutt har en landsträcka från 25 m. Exempel: åtta poster som
+ *     lämnas ut, bland dem dalaroe_to_kapellskar, går mellan kobbarna öster
+ *     om Stenkobben vid [59.5775, 19.0787] med landbitar på upp till 15 m.
+ *     Fristående mätning (prov var 10:e meter, 8 håll, utanför ändzoner och
+ *     passager): 180 av de 448 har inget land inom 10 m någonstans.
+ *   - Gamla hack i linjerna. Exempel: norrtälje_to_dalaroe (lämnas aldrig
+ *     ut) går vid [59.3771, 18.7234] 71 m åt sydost och 50 m tillbaka. Av de
+ *     448 som lämnas ut har 44 någon sväng på 90 grader eller mer utanför
+ *     ändzonerna. Vilka av dem som är hack är inte genomgånget.
  *
  * HUR
  *   1. Varje rutt provas var 5:e meter mot vattenytorna i OpenStreetMaps
@@ -127,6 +148,9 @@ const TILEJSON = 'https://tiles.openfreemap.org/planet'
 const KLIENT = 'route-land-check/1.0'
 const Z = 14
 const STEG_M = 5
+// Samma tolerans som COORD_TOLERANCE i src/lib/seaPathfinder.ts. Ändras den där
+// ska den ändras här, annars räknar rapporten fel poster som utlämnade.
+const UPPSLAG_TOLERANS = 0.0008
 
 const flagga = (namn: string): string | undefined =>
   process.argv.find(a => a.startsWith(`--${namn}=`))?.slice(namn.length + 3)
@@ -879,6 +903,20 @@ async function main(): Promise<void> {
   const data = JSON.parse(readFileSync(FIL, 'utf8')) as { routes: Route[]; _meta?: unknown }
   const rutter = data.routes.filter(r => r.waypoints && r.waypoints.length >= 2 && (!BARA || r.id === BARA))
 
+  // Vilka poster lämnas ut? Uppslaget i produktionen (lookupPrecomputed) tar
+  // den första posten vars ändpunkter stämmer, åt endera hållet. En post för
+  // samma sträcka åt andra hållet, längre ner i filen, lämnas därför aldrig ut.
+  const stammer = (a: Route['from'], b: Route['from']): boolean =>
+    Math.abs(a.lat - b.lat) < UPPSLAG_TOLERANS && Math.abs(a.lng - b.lng) < UPPSLAG_TOLERANS
+  const medVag = data.routes.filter(r => r.waypoints)
+  const lamnasUt = new Set<string>()
+  for (const q of medVag) {
+    const vinnare = medVag.find(r =>
+      (stammer(r.from, q.from) && stammer(r.to, q.to)) || (stammer(r.from, q.to) && stammer(r.to, q.from)))
+    if (vinnare) lamnasUt.add(vinnare.id)
+  }
+  const ut = (ids: Iterable<string>): number => [...ids].filter(id => lamnasUt.has(id)).length
+
   // Rutorna som proven ligger i. Närhetsprovet tittar upp till NARA_M åt sidan,
   // så ligger ett prov intill en rutkant behövs grannrutorna också.
   const behov = new Set<string>()
@@ -921,17 +959,20 @@ async function main(): Promise<void> {
   // Först nu, när alla kända landsträckor är samlade, går det att säga vad som ska rättas.
   const medFel = matningar.filter(({ m }) => fel(m).length > 0)
   const utanfor = matningar.map(x => ({ ...x, att: rattbara(x.l, x.m) })).filter(x => x.att.length > 0)
-  const medSaker = matningar.filter(({ m }) => fel(m).some(x => passageFor(x) === null)).length
-  const iNagonPassage = new Set([...iPassage.values()].flatMap(p => [...p.rutter])).size
+  const sakra = matningar.filter(({ m }) => fel(m).some(x => passageFor(x) === null)).map(({ r }) => r.id)
+  const medSaker = sakra.length
+  const passageIds = new Set([...iPassage.values()].flatMap(p => [...p.rutter]))
+  const iNagonPassage = passageIds.size
   console.log(`rutter: ${rutter.length} | prov var ${STEG_M}:e meter: ${prov} | på land enligt OpenStreetMap: ${landprov}`)
+  console.log(`  lämnas ut: ${ut(rutter.map(r => r.id))} | lämnas aldrig ut: ${rutter.length - ut(rutter.map(r => r.id))} (samma sträcka åt andra hållet står före i filen)`)
   console.log(`landsträckor under ${MIN_M} m (räknas inte som fel): ${korta}`)
-  console.log(`rutter med landsträcka från ${MIN_M} m: ${medFel.length}`)
-  console.log(`  utanför passagerna: ${medSaker}`)
-  console.log(`  i en trång passage (rättas i passagens mittlinje, inte här): ${iNagonPassage}`)
-  for (const [namn, p] of iPassage) console.log(`    ${namn}: ${p.rutter.size} rutter, längst ${p.langst} m`)
+  console.log(`rutter med landsträcka från ${MIN_M} m: ${medFel.length} (${ut(medFel.map(({ r }) => r.id))} av dem lämnas ut)`)
+  console.log(`  utanför passagerna: ${medSaker} (${ut(sakra)})`)
+  console.log(`  i en trång passage (rättas i passagens mittlinje, inte här): ${iNagonPassage} (${ut(passageIds)})`)
+  for (const [namn, p] of iPassage) console.log(`    ${namn}: ${p.rutter.size} rutter (${ut(p.rutter)}), längst ${p.langst} m`)
   console.log(`kända landsträckor utanför passagerna: ${KANDA.length} (${kandaForut} ur ${KANDA_FIL}, ${KANDA.length - kandaForut} nya)`)
   console.log(`rutter med land inom ${NARA_M} m, inom ${SAMMA_LAND_M} m från en känd landsträcka, utan egen landsträcka från ${MIN_M} m: ${utanfor.length - medSaker}`)
-  console.log(`rättas med --ratta: ${utanfor.length} rutter`)
+  console.log(`rättas med --ratta: ${utanfor.length} rutter (${ut(utanfor.map(({ r }) => r.id))} av dem lämnas ut)`)
   for (const { r, m, att } of utanfor) {
     for (const x of att) {
       const land = fel(m).some(f => f.s0 >= x.s0 - 0.01 && f.s1 <= x.s1 + 0.01)
