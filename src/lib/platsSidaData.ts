@@ -20,6 +20,7 @@ import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { kastaVidDatabasfel } from '@/lib/databasfel'
 import { hamtaMedOmforsok, PLATSFRAGA_TIMEOUT_MS } from '@/lib/hamtaMedOmforsok'
 import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
+import { forhandsvisaLista, forhandsvisaRad } from '@/lib/forhandsvisaGrisslehamn'
 
 /** HTML-ISR: en crawlrunda var tredje–fjärde dag ska träffa färsk cache. */
 export const PLATS_SIDA_REVALIDATE_S = 604800
@@ -153,7 +154,7 @@ function cachaPlatsRad(idOrSlug: string): Promise<PlatsRad | null> {
 export const hamtaPlatsRad = cache(async (rawIdOrSlug: string): Promise<PlatsRad | null> => {
   const idOrSlug = avkodaPlatsId(rawIdOrSlug)
   const cached = await cachaPlatsRad(idOrSlug)
-  if (cached) return cached
+  if (cached) return forhandsvisaRad(cached)
   return hamtaPlatsRadLive(idOrSlug)
 })
 
@@ -372,5 +373,5 @@ export const hamtaPlatsSidaBundle = cache(async (rawIdOrSlug: string): Promise<P
 
   const turer = turerTillPlatsen(turerRaw, rad.island, rad.name)
 
-  return { rad, foton, turer, rutter, betyg, naraUnderlag }
+  return { rad, foton, turer, rutter, betyg, naraUnderlag: forhandsvisaLista(naraUnderlag) }
 })
