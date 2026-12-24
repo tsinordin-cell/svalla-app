@@ -38,9 +38,47 @@ const inputStyle: React.CSSProperties = {
   outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit',
 }
 
+/** dold: bilden visas inte längre. fel: texten som visas när något inte gick. */
+export type BortSvar = { dold: boolean; fel?: string }
+
+async function begarBorttagning(): Promise<BortSvar> {
+  try {
+    const res = await fetch('/api/profil/bild', { method: 'DELETE' })
+    if (res.ok) return { dold: true }
+    const svar = await res.json().catch(() => ({})) as { error?: string; doltPaProfilen?: boolean }
+    return { dold: !!svar.doltPaProfilen, fel: svar.error ?? 'Profilbilden gick inte att ta bort. Försök igen om en stund.' }
+  } catch {
+    return { dold: false, fel: 'Det gick inte att nå Svalla. Kolla uppkopplingen och försök igen.' }
+  }
+}
+
+// "Byt profilbild" och "Ta bort" bredvid den ska alltid vara lika stora.
+const bildKnapp: React.CSSProperties = {
+  padding: '8px 16px', borderRadius: 12, border: '1.5px solid rgba(10,123,140,0.2)',
+  background: 'var(--white)', fontSize: 13, fontWeight: 700, color: 'var(--sea)', cursor: 'pointer',
+}
+
+/** Frågerutan i arket: nej till vänster, det som inte går att ångra i rött till höger. */
+function Fraga({ id, rubrik, text, nej, ja, jaFarg = 'var(--red)', onNej, onJa }: { jaFarg?: string; id: string; rubrik: string; text: string; nej: string; ja: string; onNej: () => void; onJa: () => void }) {
+  return (
+    <div onClick={onNej} style={{ position: 'absolute', inset: 0, background: 'rgba(0,20,35,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 2 }}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby={id} aria-describedby={`${id}-text`} onClick={e => e.stopPropagation()} style={{ background: 'var(--white)', borderRadius: 20, padding: '20px 18px 16px', width: '100%', maxWidth: 320, boxShadow: '0 12px 40px rgba(0,30,50,0.25)' }}>
+        <div id={id} style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', marginBottom: 6 }}>{rubrik}</div>
+        <div id={`${id}-text`} style={{ fontSize: 13, color: 'var(--txt2)', marginBottom: 16 }}>{text}</div>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
+          <button autoFocus onClick={onNej} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>{nej}</button>
+          <button onClick={onJa} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: 'none', background: 'rgba(220,38,38,0.09)', fontSize: 14, fontWeight: 700, color: jaFarg, cursor: 'pointer' }}>{ja}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // provlage: kontrollsidan i förhandsversioner (/designforslag/redigera-profil) visar
-// samma ark men sparar aldrig något.
-export default function EditSheet({ user, onClose, onSaved, provlage = false }: { user: User; onClose: () => void; onSaved: (u: User) => void; provlage?: boolean }) {
+// samma ark men sparar aldrig något. provBortSvar är svaret den låtsas få när bilden tas bort.
+// onBildBorttagen: bilden tas bort direkt, inte vid Spara, så sidan bakom måste få veta det.
+export default function EditSheet({ user, onClose, onSaved, onBildBorttagen, provlage = false, provBortSvar }: { user: User; onClose: () => void; onSaved: (u: User) => void; onBildBorttagen?: () => void; provlage?: boolean; provBortSvar?: () => Promise<BortSvar> }) {
   const supabase  = createClient()
   const fileRef   = useRef<HTMLInputElement>(null)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -51,6 +89,10 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
   const [avatarFile,   setAvatarFile]   = useState<File | null>(null)
   const [laserBild,    setLaserBild]    = useState(false)
   const [bildFel,      setBildFel]      = useState<string | null>(null)
+  // Har kontot en sparad bild att ta bort? Står kvar när filen inte gick att radera, så att det går att försöka igen.
+  const [harBild,      setHarBild]      = useState(!!user.avatar)
+  const [fragaBild,    setFragaBild]    = useState(false)
+  const [tarBort,      setTarBort]      = useState(false)
   const [bio,          setBio]          = useState<string>(u.bio ?? '')
   const [nationality,  setNationality]  = useState<string>(u.nationality ?? '')
   const [expYears,     setExpYears]     = useState<string>(u.experience_years?.toString() ?? '')
@@ -141,7 +183,10 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
   const [vardenFran] = useState(vardenNu)
   const andrat = avatarFile !== null || vardenNu !== vardenFran
   const [fragaSlang, setFragaSlang] = useState(false)
-  const forsokStang = () => { if (andrat && !saving) setFragaSlang(true); else onClose() }
+  const forsokStang = () => {
+    if (fragaBild) { setFragaBild(false); return } // Escape svarar nej på frågan, stänger inte arket
+    if (andrat && !saving) setFragaSlang(true); else onClose()
+  }
   const forsokStangRef = useRef(forsokStang)
   forsokStangRef.current = forsokStang
 
@@ -191,6 +236,21 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
       setBildFel(FEL_LASA)
     }
     setLaserBild(false)
+  }
+
+  // Bilden tas bort på servern direkt efter frågan (api/profil/bild). Kontot slutar peka på
+  // bilden innan filen raderas, så ett stopp på vägen ger aldrig en trasig bild.
+  async function taBortBild() {
+    setFragaBild(false); setBildFel(null); setTarBort(true)
+    const svar = await (provlage && provBortSvar ? provBortSvar() : begarBorttagning())
+    setTarBort(false)
+    if (svar.dold) {
+      setAvatarPreview(null)
+      onBildBorttagen?.()
+    }
+    if (svar.fel) { setBildFel(svar.fel); return }
+    setHarBild(false)
+    toast('Profilbilden är borttagen')
   }
 
   function togglePublic(key: string) {
@@ -263,7 +323,7 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
         <div ref={skrollRef} onFocus={e => { const el = e.target; setTimeout(() => visaFalt(el), 60) }} style={{ overflowY: 'auto', flex: 1, padding: '0 20px', overscrollBehavior: 'contain' }}>
           {/* Avatar */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, margin: '12px 0' }}>
-            <button onClick={() => fileRef.current?.click()} aria-label="Byt profilbild" style={{ width: 72, height: 72, borderRadius: '50%', cursor: 'pointer', background: 'var(--grad-sea)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 600, color: '#fff', overflow: 'hidden', border: '2.5px dashed rgba(10,123,140,0.3)', position: 'relative', padding: 0, flexShrink: 0 }}>
+            <button onClick={() => fileRef.current?.click()} disabled={tarBort} aria-label="Byt profilbild" style={{ width: 72, height: 72, borderRadius: '50%', cursor: 'pointer', background: 'var(--grad-sea)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 600, color: '#fff', overflow: 'hidden', border: '2.5px dashed rgba(10,123,140,0.3)', position: 'relative', padding: 0, flexShrink: 0 }}>
               {avatarPreview
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img loading="lazy" decoding="async" src={avatarPreview} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -272,13 +332,21 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
                 <Camera size={18} color="#fff" />
               </div>
             </button>
-            <button onClick={() => fileRef.current?.click()} style={{ padding: '8px 16px', borderRadius: 12, border: '1.5px solid rgba(10,123,140,0.2)', background: 'var(--white)', fontSize: 13, fontWeight: 700, color: 'var(--sea)', cursor: 'pointer' }}>
-              Byt profilbild
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+              <button onClick={() => fileRef.current?.click()} disabled={tarBort} style={bildKnapp}>
+                Byt profilbild
+              </button>
+              {/* Döljs när en ny bild är vald: då är det oklart vilken av dem som skulle tas bort. */}
+              {harBild && !avatarFile && (
+                <button onClick={() => setFragaBild(true)} disabled={tarBort || saving || laserBild} aria-label="Ta bort profilbilden" style={{ ...bildKnapp, border: '1.5px solid transparent', background: 'none', color: 'var(--red-text)', padding: '8px 10px' }}>
+                  {tarBort ? 'Tar bort…' : 'Ta bort'}
+                </button>
+              )}
+            </div>
             <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }}
               onChange={e => valjBild(e.target.files?.[0])} />
           </div>
-          {bildFel && <div role="alert" style={{ padding: '10px 14px', background: 'rgba(220,38,38,0.07)', borderRadius: 12, fontSize: 13, color: 'var(--red)', marginBottom: 12 }}>{bildFel}</div>}
+          {bildFel && <div role="alert" style={{ padding: '10px 14px', background: 'rgba(220,38,38,0.07)', borderRadius: 12, fontSize: 13, color: 'var(--red-text)', marginBottom: 12 }}>{bildFel}</div>}
 
           <div style={{ marginBottom: 12 }}>
             <label htmlFor="pf-username" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--txt2)', marginBottom: 5 }}>ALIAS</label>
@@ -364,24 +432,13 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
             display: 'flex', gap: 10,
           }}>
             <button onClick={forsokStang} className="press-feedback" style={{ flex: 1, padding: '14px', borderRadius: 16, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Avbryt</button>
-            <button onClick={handleSave} disabled={saving || laserBild} className="press-feedback" style={{ flex: 2, padding: '14px', borderRadius: 16, border: 'none', background: saving ? 'var(--txt3)' : 'var(--grad-sea)', fontSize: 14, fontWeight: 600, color: '#fff', cursor: saving ? 'not-allowed' : 'pointer', boxShadow: saving ? 'none' : '0 3px 12px rgba(30,92,130,0.35)' }}>
+            <button onClick={handleSave} disabled={saving || laserBild || tarBort} className="press-feedback" style={{ flex: 2, padding: '14px', borderRadius: 16, border: 'none', background: saving ? 'var(--txt3)' : 'var(--grad-sea)', fontSize: 14, fontWeight: 600, color: '#fff', cursor: saving ? 'not-allowed' : 'pointer', boxShadow: saving ? 'none' : '0 3px 12px rgba(30,92,130,0.35)' }}>
               {saving ? 'Sparar…' : 'Spara'}
             </button>
           </div>
         </div>
-        {fragaSlang && (
-          <div onClick={() => setFragaSlang(false)} style={{ position: 'absolute', inset: 0, background: 'rgba(0,20,35,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, zIndex: 2 }}>
-            <div role="alertdialog" aria-modal="true" aria-labelledby="pf-slang-rubrik" onClick={e => e.stopPropagation()} style={{ background: 'var(--white)', borderRadius: 20, padding: '20px 18px 16px', width: '100%', maxWidth: 320, boxShadow: '0 12px 40px rgba(0,30,50,0.25)' }}>
-              <div id="pf-slang-rubrik" style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', marginBottom: 6 }}>Släng ändringar?</div>
-              <div style={{ fontSize: 13, color: 'var(--txt2)', marginBottom: 16 }}>Det du har ändrat sparas inte.</div>
-              <div style={{ display: 'flex', gap: 10 }}>
-                {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
-                <button autoFocus onClick={() => setFragaSlang(false)} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: '1.5px solid rgba(10,123,140,0.15)', background: 'var(--white)', fontSize: 14, fontWeight: 700, color: 'var(--txt2)', cursor: 'pointer' }}>Fortsätt</button>
-                <button onClick={onClose} className="press-feedback" style={{ flex: 1, padding: '12px', borderRadius: 14, border: 'none', background: 'rgba(220,38,38,0.09)', fontSize: 14, fontWeight: 700, color: 'var(--red)', cursor: 'pointer' }}>Släng</button>
-              </div>
-            </div>
-          </div>
-        )}
+        {fragaSlang && <Fraga id="pf-slang-rubrik" rubrik="Släng ändringar?" text="Det du har ändrat sparas inte." nej="Fortsätt" ja="Släng" onNej={() => setFragaSlang(false)} onJa={onClose} />}
+        {fragaBild && <Fraga id="pf-bild-rubrik" rubrik="Ta bort profilbilden?" text="Bilden raderas direkt och går inte att få tillbaka. I stället visas första bokstaven i ditt alias." nej="Avbryt" ja="Ta bort" jaFarg="var(--red-text)" onNej={() => setFragaBild(false)} onJa={taBortBild} />}
       </div>
     </>
   )

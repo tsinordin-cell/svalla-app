@@ -54,6 +54,7 @@
   --white: #fffdf8;   /* förhandsvisning 2026-11-19: varmvitt (var #fafeff) */
   --green: #22c55e;
   --red:   #ef4444;
+  --red-text: #b91c1c;   /* röd text på ljus botten, 6,3:1. --red klarar bara 3,7:1 i liten text */
   /* Bottenmenyns plats: glaskapseln 64 px + 8 px luft under (2026-12-16). Med hemindikator
      (safe area) står kapseln 12 px ned i den, därför dras upp till 14 px av. */
   --nav-h: calc(72px - min(14px, env(safe-area-inset-bottom, 0px)));
@@ -305,6 +306,7 @@ img {
   --white:      #0f1e2c;
   --green:      #22c55e;
   --red:        #f87171;
+  --red-text:   #f87171;
   --card-bg:    #0f1e2c;
   --card-bg2:   #132130;
   --subtle-bg:  rgba(74,184,212,0.07);

@@ -15,6 +15,7 @@ import { Pencil, Flame, Eye, Globe, Award, Sparkles, FolderOpen, MessageCircle, 
 import { IconAnchor, IconSailboat } from '@/components/icons/SvallaIcons'
 import Icon from '@/components/Icon'
 import EditSheet from './RedigeraProfilArk'
+import { PROFILBILD_BORTTAGEN } from '@/lib/profilbildHandelse'
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function ProfilPage() {
@@ -85,7 +86,12 @@ export default function ProfilPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingBottom: 'calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 24px)' }}>
 
       {editing && user && (
-        <EditSheet user={user} onClose={() => setEditing(false)} onSaved={updated => { setUser(updated); setEditing(false) }} />
+        <EditSheet user={user} onClose={() => setEditing(false)} onSaved={updated => { setUser(updated); setEditing(false) }}
+          onBildBorttagen={() => {
+            setUser(u => (u ? { ...u, avatar: null } : u))
+            // Menyn har hämtat sin egen kopia av bildens adress.
+            window.dispatchEvent(new Event(PROFILBILD_BORTTAGEN))
+          }} />
       )}
 
       {/* ── Sticky header ── 2026-11-23 (menyförslaget): gemensam topprad. Kugghjulet

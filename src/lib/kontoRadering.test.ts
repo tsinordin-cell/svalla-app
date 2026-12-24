@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 vi.mock('@sentry/nextjs', () => ({
@@ -13,7 +15,6 @@ import {
   epostAdresser,
   mejlloggAldreAn,
   raderaPublikaBilder,
-  raderaPostHogPerson,
   raderingsbekraftelse,
   rapporteraRaderingsfel,
   rensaGammalMejllogg,
@@ -119,8 +120,6 @@ function db(opts: {
 beforeEach(() => {
   vi.mocked(Sentry.captureException).mockClear()
   vi.mocked(logger.error).mockClear()
-  vi.stubEnv('POSTHOG_PERSONAL_API_KEY', '')
-  vi.stubEnv('POSTHOG_PROJECT_ID', '')
 })
 
 describe('epostAdresser', () => {
@@ -267,42 +266,13 @@ describe('det som inte har user_id', () => {
 })
 
 describe('PostHog', () => {
-  it('hoppar över när nyckel eller projekt saknas, och skickar aldrig e-post', async () => {
-    vi.stubEnv('POSTHOG_PERSONAL_API_KEY', '')
-    vi.stubEnv('POSTHOG_PROJECT_ID', '')
-    const hamta = vi.fn(async (_url: string, _init?: RequestInit) => new Response('{}', { status: 200 }))
-    await expect(raderaPostHogPerson(ID, process.env, hamta)).resolves.toBe('hoppad')
-    const k = db()
-    const fel: string[] = []
-    await stadaPersonuppgifter(k.klient, ID, 'a@b.se', steg => fel.push(steg))
-    expect(fel).not.toContain('posthog')
-    expect(hamta).not.toHaveBeenCalled()
-  })
-
-  it('anropar PostHog med konto-id när nyckeln finns', async () => {
-    const hamta = vi.fn(async (_url: string, _init?: RequestInit) => new Response('{}', { status: 200 }))
-    const utfall = await raderaPostHogPerson(ID, {
-      POSTHOG_PERSONAL_API_KEY: 'phx_test',
-      POSTHOG_PROJECT_ID: '42',
-    }, hamta)
-    expect(utfall).toBe('skickad')
-    expect(hamta).toHaveBeenCalledTimes(1)
-    const anrop = hamta.mock.calls[0]
-    if (!anrop) throw new Error('saknar posthog-anrop')
-    const [url, init] = anrop
-    if (!init?.headers) throw new Error('saknar posthog-anrop')
-    expect(url).toBe('https://us.posthog.com/api/projects/42/persons/bulk_delete/')
-    expect((init.headers as Record<string, string>).Authorization).toBe('Bearer phx_test')
-    expect(JSON.parse(String(init.body))).toEqual({ distinct_ids: [ID] })
-    expect(String(init.body)).not.toContain('@')
-  })
-
-  it('kastar utan att ta med nyckeln när PostHog svarar fel', async () => {
-    const hamta = vi.fn(async () => new Response('hemligt', { status: 401 }))
-    await expect(raderaPostHogPerson(ID, {
-      POSTHOG_PERSONAL_API_KEY: 'phx_test',
-      POSTHOG_PROJECT_ID: '42',
-    }, hamta)).rejects.toThrow('posthog svarade 401')
+  // Personen hos PostHog är ett slumpat nummer i webbläsaren. Kopplas den till kontot med
+  // identify() måste kontoraderingen också ta bort den, och policyns "anonym" stämmer inte.
+  it('kontot kopplas aldrig till PostHog: identify, alias och group används inte i koden', () => {
+    const traffar = (readdirSync('src', { recursive: true }) as string[])
+      .filter(f => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f))
+      .filter(f => /(?:posthog|\bph)\??\.(?:identify|alias|group|setPersonProperties)\s*\(/i.test(readFileSync(join('src', f), 'utf8')))
+    expect(traffar).toEqual([])
   })
 })
 

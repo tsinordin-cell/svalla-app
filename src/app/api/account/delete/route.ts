@@ -13,7 +13,7 @@ import { arDmBildSokvag } from '@/lib/dmBilder'
 import { taBortDmBilder, rensaBilderForRaderadeSamtal } from '@/lib/dmBilderRensning'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { harLosenord, farskInloggning, raderingBekraftad } from '@/lib/kontoBekraftelse'
-import { raderaPublikaBilder, rapporteraRaderingsfel, raderingsbekraftelse, stadaPersonuppgifter, type RaderingsDb } from '@/lib/kontoRadering'
+import { raderaPublikaBilder, rapporteraRaderingsfel, raderingsbekraftelse, saknas, stadaPersonuppgifter, type RaderingsDb } from '@/lib/kontoRadering'
 // TODO: wrap handlers with withSentrySimple(handler, 'account/delete') — se src/lib/api-handler.ts
 
 /**
@@ -237,12 +237,21 @@ export async function POST(req: NextRequest) {
     'julkalender_paminnelser',
   ]
 
+  // Funktioner som är gömda eller inte byggda: tabellerna finns inte i databasen, och varje
+  // radering skrev elva falska fel som dolde de riktiga (mätt i körloggen 2026-12-24). Namnen
+  // står kvar ovan så att raderna töms om en funktion kommer tillbaka. För alla andra tabeller
+  // är "finns inte" ett riktigt fel och ska synas.
+  const finnsInteAn = new Set([
+    'trip_likes', 'trip_comments', 'stories', 'story_views', 'check_ins', 'place_reviews',
+    'invites', 'reposts', 'club_members', 'event_attendees', 'follow_prefs',
+  ])
+
   // user_blocks har blocker_id/blocked_id, inte user_id (tabellen finns sedan 2026-10-11).
   await s.from('user_blocks').delete().or(`blocker_id.eq.${userId},blocked_id.eq.${userId}`)
 
   for (const table of tablesToClear) {
     const { error } = await s.from(table).delete().eq('user_id', userId)
-    if (error && !error.message.includes('does not exist')) {
+    if (error && !(finnsInteAn.has(table) && saknas(error.message))) {
       logger.error('account-delete', `clear ${table} failed`, { e: error.message, userId })
     }
   }
@@ -308,8 +317,7 @@ export async function POST(req: NextRequest) {
   // ─── Steg 3c: Det som inte har user_id, plus bildmappar ──────────────
   // Mejllogg och nyhetsbrev (även rader utan user_id), partnerförfrågan,
   // ägarbidrag, anmälningar, taggar, push-logg, statistik, platsfoton,
-  // feedback och forum-images/{id}. PostHog bara om en personlig nyckel
-  // är satt. Ett steg som fallerar stoppar inte raderingen.
+  // feedback och forum-images/{id}. Ett steg som fallerar stoppar inte raderingen.
   await stadaPersonuppgifter(s as unknown as RaderingsDb, userId, userEmail ?? null, (steg, fel) => {
     rapporteraRaderingsfel(steg, fel, userId)
   })
