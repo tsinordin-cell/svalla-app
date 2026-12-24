@@ -184,6 +184,38 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
   return { ok: true, coverage }
 }
 
+/**
+ * Går hela vägen i rastervatten? Cellnivå: varje punkt i vägen ska ligga i en
+ * vattencell, och varje delsträcka ska klara samma kontroll som rutnätets
+ * egna genvägar (rasterSegmentClear, två prov per cell).
+ *
+ * Finns för vägar som rutnätet inte har byggt. validatePathLand räcker inte
+ * för dem: den underkänner bara land som är minst cirka 175 m brett åt alla
+ * håll, och släpper därför igenom en linje över en smal landremsa. Uppmätt
+ * 2026-12-24 (kort de47716f): Riddarholmen → Saltsjöqvarn gav en
+ * fyrpunktslinje förbi Slussen med 212 m land i rad, och validatePathLand
+ * godkände den.
+ *
+ * Punkter utanför rastrets täckning kan inte bedömas och räknas inte som land.
+ */
+export function vagIRastervatten(path: Array<[number, number]>): { ok: boolean; landVid?: string } {
+  for (let i = 0; i < path.length; i++) {
+    const [lat, lng] = path[i]!
+    if (pointOnLand(lat, lng)) {
+      return { ok: false, landVid: `punkt ${i} [${lat.toFixed(4)},${lng.toFixed(4)}]` }
+    }
+    if (i === path.length - 1) break
+    const [lat2, lng2] = path[i + 1]!
+    if (!rasterSegmentClear(lat, lng, lat2, lng2)) {
+      return {
+        ok: false,
+        landVid: `delsträcka ${i}-${i + 1} [${lat.toFixed(4)},${lng.toFixed(4)}→${lat2.toFixed(4)},${lng2.toFixed(4)}]`,
+      }
+    }
+  }
+  return { ok: true }
+}
+
 /** Legacy-wrapper för bakåtkompatibilitet */
 export function isLineCrossingLand(p1: [number, number], p2: [number, number]): boolean {
   return segmentCrossesLand(p1[0], p1[1], p2[0], p2[1])

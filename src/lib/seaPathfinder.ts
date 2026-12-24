@@ -10,7 +10,7 @@
  */
 
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
-import { pointOnLand, validatePathLand, findRasterPath, vidAvskiltVatten } from './landMask'
+import { pointOnLand, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './landMask'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
@@ -559,6 +559,24 @@ export function findSeaPathWithQuality(
   if (funnen.skarvad && kontroll.coverage !== 'full') {
     logger.info('seaPathfinder', `skarvad väg utanför rastrets täckning (${kontroll.coverage}), ingen rutt lämnas ut`)
     return { path: null, quality: 'unavailable' }
+  }
+  // En väg som rutnätet inte har byggt (farledsgrafen, hamnskarvningen, rak
+  // linje) har bara klarat grovkontrollen ovan, och den släpper igenom land
+  // som är smalare än cirka 175 m. Uppmätt 2026-12-24 över alla hamnpar i
+  // ruttplaneraren: Riddarholmen → Saltsjöqvarn gav en fyrpunktslinje förbi
+  // Slussen, 212 m land i rad, med quality 'waypoint'. Den direkta rutten
+  // stoppas av slusskontrollen i /api/route/calculate, men /api/route/via har
+  // ingen sådan och lämnade ut linjen. Därför ska en väg som inte kommer från
+  // rutnätet eller de förberäknade rutterna ligga i rastervatten cell för
+  // cell, samma mått som rutnätets egna vägar håller. Slussar är stängda i
+  // rastret, så ingen linje förbi en sluss klarar det. Punkter utanför
+  // rastrets täckning kan inte bedömas och berörs inte.
+  if (funnen.quality === 'waypoint') {
+    const vatten = vagIRastervatten(funnen.path)
+    if (!vatten.ok) {
+      logger.info('seaPathfinder', `waypoint-väg går över land på cellnivå vid ${vatten.landVid}, ingen rutt lämnas ut`)
+      return { path: null, quality: 'unavailable' }
+    }
   }
   return { path: funnen.path, quality: funnen.quality }
 }
