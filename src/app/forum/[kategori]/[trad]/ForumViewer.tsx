@@ -34,7 +34,7 @@ type ViewerState = {
   setIsSaved: (v: boolean) => void
 }
 
-const Ctx = createContext<ViewerState>({
+export const Ctx = createContext<ViewerState>({
   viewerId: undefined,
   isThreadOwner: false,
   likedPostIds: new Set(),
