@@ -417,9 +417,9 @@ export const TRIPS: Trip[] = [
         name: 'Waxholmsbåten till Finnhamn',
         type: 'transport',
         // KÄLLA: https://kund.printhuset-sthlm.se/wa/w13.pdf — "1301 MÅNDAG (Dalarö HG): Strömkajen 07.30 … Boda brygga 10.10/10.15 … Södra Ingmarsö 12.00b … Finnhamn 12.25b, Husarö 12.40" (läst 2026-12-21)
-        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA", "GÄLLER ISFRI PERIOD"; uppmätt tur för tur Åsättra brygga till Finnhamn i 10A: 30 till 55 min (MÄTT) (läst 2026-12-24)
+        // KÄLLA: https://kund.printhuset-sthlm.se/wa/w10.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", "10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA", "GÄLLER ISFRI PERIOD"; uppmätt tur för tur Åsättra brygga till Finnhamn i 10A: 30 till 55 min (MÄTT), "Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst", flera av turerna är märkta b vid Finnhamn eller går som beställningstur B eller C (läst 2026-12-24)
         // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027" (läst 2026-12-21)
-        desc: 'I vintertabellen 13 december 2026–11 april 2027 går linje 13 direkt från Strömkajen till Finnhamn på 4 tim 50 min till 5 tim 40 min, och stoppet vid Finnhamn måste beställas i förväg. Snabbare är linje 10 från Åsättra på Ljusterö, 30 till 55 minuter när det är isfritt. Cinderellabåtarnas säsong 2027 är 30 april–26 september. Fantastisk utsikt längs hela rutten.',
+        desc: 'I vintertabellen 13 december 2026–11 april 2027 går linje 13 direkt från Strömkajen till Finnhamn på 4 tim 50 min till 5 tim 40 min, och stoppet vid Finnhamn måste beställas i förväg. Snabbare är linje 10 från Åsättra på Ljusterö, 30 till 55 minuter när det är isfritt. Flera av turerna måste beställas i förväg. Cinderellabåtarnas säsong 2027 är 30 april–26 september. Fantastisk utsikt längs hela rutten.',
         tip: 'Kolla tidtabellen noga, begränsat med avgångar på vardagar.',
         bookingUrl: 'https://waxholmsbolaget.se/tidtabeller',
       },
