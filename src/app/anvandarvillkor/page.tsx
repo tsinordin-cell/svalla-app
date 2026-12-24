@@ -48,7 +48,7 @@ export default function AnvandarvillkorPage() {
             <li>Du måste vara minst 13 år för att skapa ett konto.</li>
             <li>Kontot är personligt. Du ansvarar för det som görs från det och för att hålla ditt lösenord för dig själv.</li>
             <li>Användarnamnet får inte utge sig för att vara någon annan, och får inte vara stötande.</li>
-            <li>Du kan radera ditt konto när du vill under Profil, Inställningar, Radera konto. Då tas dina turer, bilder, sparade platser och profil bort. Texten i dina foruminlägg ersätts med ”[Borttaget av användare]” så att andras svar finns kvar.</li>
+            <li>Du kan radera ditt konto när du vill under Profil, Inställningar, Radera konto. Då tas dina turer, bilder, sparade platser och profil bort. Texten i dina foruminlägg ersätts med ”[Borttaget av användare]” så att andras svar finns kvar. Dina Loppisannonser tas bort. Har någon svarat på en annons ligger svaren kvar, utan annonsens uppgifter.</li>
           </ul>
 
           <h2 style={h2}>3. Det du publicerar</h2>

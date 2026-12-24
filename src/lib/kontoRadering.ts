@@ -328,7 +328,7 @@ export function raderingsbekraftelse(): { subject: string; text: string } {
       '',
       'Ditt Svallakonto är raderat. Det går inte att ångra.',
       '',
-      'Vi har tagit bort profilen, turerna med GPS och turbilder, profilbilden, forumbilderna, meddelandena, mejlloggen och nyhetsbrevet.',
+      'Vi har tagit bort profilen, turerna med GPS och turbilder, profilbilden, forumbilderna, Loppisannonserna, meddelandena, mejlloggen och nyhetsbrevet.',
       '',
       'Det här kan ligga kvar, utan ditt namn:',
       'Forumtexter visas som [Borttaget av användare], så att andras svar fortfarande hör ihop.',

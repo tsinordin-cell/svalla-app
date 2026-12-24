@@ -22,6 +22,10 @@ const s = vi.hoisted(() => ({
   turer: [] as { id: string }[],
   filer: {} as Record<string, { name: string }[]>,
   lagringFel: '',
+  annonser: [] as { id: string }[],
+  andrasSvar: {} as Record<string, number>,
+  svarFel: false,
+  maskFel: false,
 }))
 
 vi.mock('next/headers', () => ({ cookies: async () => ({ getAll: () => [] }) }))
@@ -73,7 +77,14 @@ vi.mock('@/lib/supabase-server', () => ({
 }))
 
 function svar(steg: Anrop) {
+  if (steg.metod === 'update' && steg.tabell === 'forum_threads' && s.maskFel) return { data: null, error: { message: 'nere' } }
   if (steg.metod !== 'select') return { data: null, error: null }
+  if (steg.tabell === 'forum_threads') return { data: s.annonser, error: null }
+  if (steg.tabell === 'forum_posts') {
+    if (s.svarFel) return { count: null, error: { message: 'nere' } }
+    const trad = (steg.filter as unknown[][]).find(f => f[1] === 'thread_id')?.[2] as string
+    return { count: s.andrasSvar[trad] ?? 0, error: null }
+  }
   if (steg.tabell === 'subscriptions') return { data: s.prenumeration, error: null }
   if (steg.tabell === 'messages') return { data: s.meddelanden, error: null }
   if (steg.tabell === 'conversation_participants') return { data: s.samtal, error: null }
@@ -90,6 +101,8 @@ interface Byggare {
   or: (q: string) => Byggare
   in: (k: string, v: unknown) => Byggare
   range: () => Byggare
+  not: (k: string, op: string, v: unknown) => Byggare
+  order: () => Byggare
   maybeSingle: () => Byggare
   then: (ok: (v: unknown) => unknown, fel?: (e: unknown) => unknown) => Promise<unknown>
 }
@@ -105,6 +118,8 @@ function byggare(tabell: string): Byggare {
     or: (q: string) => { steg.filter.push(['or', q]); return b },
     in: (k: string, v: unknown) => { steg.filter.push(['in', k, v]); return b },
     range: () => b,
+    not: (k: string, op: string, v: unknown) => { steg.filter.push(['not', k, op, v]); return b },
+    order: () => b,
     maybeSingle: () => b,
     then: (ok: (v: unknown) => unknown, fel?: (e: unknown) => unknown) => {
       s.anrop.push(steg)
@@ -182,6 +197,10 @@ beforeEach(() => {
   s.turer = []
   s.filer = {}
   s.lagringFel = ''
+  s.annonser = []
+  s.andrasSvar = {}
+  s.svarFel = false
+  s.maskFel = false
   vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x')
   vi.stubEnv('RESEND_API_KEY', '')
 })
@@ -236,6 +255,36 @@ describe('/api/account/delete: allt tas bort', () => {
     const info = s.logg.filter(r => r.startsWith('info:'))
     expect(info).toEqual([`info:${ID}`])
     expect(info.join(' ')).not.toContain('@')
+  })
+
+  it('Loppis: obesvarade annonser tas bort, besvarade töms på uppgifter', async () => {
+    s.annonser = [{ id: 'a1' }, { id: 'a2' }, { id: 'a3' }]
+    s.andrasSvar = { a2: 1 }
+    expect((await post({ confirm: 'RADERA' })).status).toBe(200)
+    const bort = raderingar().filter(a => a.tabell === 'forum_threads')
+    expect(bort.map(a => a.filter)).toEqual([[['eq', 'user_id', ID], ['in', 'id', ['a1', 'a3']]]])
+    const mask = s.anrop.find(a => a.metod === 'update' && a.tabell === 'forum_threads')
+    expect(mask?.rad).toEqual({ body: '[Borttaget av användare]', title: '[Borttaget av användare]', listing_data: null })
+    const fraga = s.anrop.find(a => a.metod === 'select' && a.tabell === 'forum_posts')
+    expect(fraga?.filter).toContainEqual(['or', `user_id.is.null,user_id.neq.${ID}`])
+  })
+
+  it('Loppis: går svaren inte att läsa raderas ingen tråd, men uppgifterna nollas', async () => {
+    s.annonser = [{ id: 'a1' }]
+    s.svarFel = true
+    expect((await post({ confirm: 'RADERA' })).status).toBe(200)
+    expect(raderingar().filter(a => a.tabell === 'forum_threads')).toHaveLength(0)
+    expect(s.logg).toContain('rapport:loppisannonser')
+    expect(s.anrop.find(a => a.metod === 'update' && a.tabell === 'forum_threads')?.rad).toMatchObject({ listing_data: null })
+  })
+
+  it('går trådarna inte att tömma stannar raderingen och kontot finns kvar', async () => {
+    s.maskFel = true
+    expect((await post({ confirm: 'RADERA' })).status).toBe(503)
+    expect(s.logg.some(r => r.startsWith('deleteUser'))).toBe(false)
+    expect(raderingar().filter(a => a.tabell === 'users' || a.tabell === 'trips')).toHaveLength(0)
+    s.maskFel = false
+    expect((await post({ confirm: 'RADERA' })).status).toBe(200)
   })
 
   it('maskerar forumtexterna i stället för att radera trådarna', async () => {

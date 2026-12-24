@@ -1,3 +1,4 @@
+import { BORTTAGEN_TEXT } from '@/lib/loppisRadering'
 import { serializeForScript } from '@/lib/serializeForScript'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -78,7 +79,8 @@ export default async function ForumKategoriPage({ params }: Props) {
  // klientkomponenten aldrig behöver klockan (se LoppisGrid.tsx).
  const nu = Date.now()
  const annonser: ThreadWithListing[] = cat.id === 'loppis'
- ? threads.map(t => ({
+ // En annons vars ägare har raderat kontot säljer inget: tråden nås med länk men listas inte.
+ ? threads.filter(t => t.title !== BORTTAGEN_TEXT).map(t => ({
  id: t.id, title: t.title, body: t.body, created_at: t.created_at,
  skapadText: formatForumDate(t.created_at),
  boostad: typeof t.listing_data?.boosted_until === 'string' && new Date(t.listing_data.boosted_until).getTime() > nu,
@@ -182,7 +184,7 @@ export default async function ForumKategoriPage({ params }: Props) {
 
  {/* Trådlista — Loppis får annons-grid, övriga vanlig lista */}
  <div style={{ padding: '16px 16px 0' }}>
- {threads.length === 0 ? (
+ {(cat.id === 'loppis' ? annonser : threads).length === 0 ? (
  <EmptyThreads categoryName={cat.name} categoryId={cat.id} />
  ) : cat.id === 'loppis' ? (
  <LoppisGrid threads={annonser} />
