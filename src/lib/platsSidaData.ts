@@ -20,7 +20,6 @@ import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { kastaVidDatabasfel } from '@/lib/databasfel'
 import { hamtaMedOmforsok, PLATSFRAGA_TIMEOUT_MS } from '@/lib/hamtaMedOmforsok'
 import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
-import { forhandsvisaLista, forhandsvisaRad } from '@/lib/forhandsvisaGrisslehamn'
 
 /** HTML-ISR: en crawlrunda var tredje–fjärde dag ska träffa färsk cache. */
 export const PLATS_SIDA_REVALIDATE_S = 604800
@@ -135,13 +134,24 @@ async function hamtaPlatsRadLive(idOrSlug: string): Promise<PlatsRad | null> {
   return (data as PlatsRad | null) ?? null
 }
 
+/**
+ * Rader som har rättats direkt i databasen. Datacachen överlever en driftsättning, så utan ny
+ * nyckel visas den gamla texten i upp till sju dagar. Höj siffran, eller lägg till platsens slug
+ * och id, när en rad rättas utanför appen.
+ */
+const RAD_VERSION: Record<string, string> = {
+  // Grisslehamns två poster för samma gästhamn blev en, 2026-12-24.
+  'grisslehamns-marina-och-camping': '2',
+  '74f9eed2-c442-4950-8ae9-dfa37fe5762f': '2',
+}
+
 function cachaPlatsRad(idOrSlug: string): Promise<PlatsRad | null> {
   const taggar = UUID_RE.test(idOrSlug)
     ? [platsIdTag(idOrSlug), PLATS_LISTA_TAG]
     : [platsSlugTag(idOrSlug), PLATS_LISTA_TAG]
   return unstable_cache(
     () => hamtaPlatsRadLive(idOrSlug),
-    ['plats-rad-v1', idOrSlug],
+    [`plats-rad-v${RAD_VERSION[idOrSlug] ?? '1'}`, idOrSlug],
     { revalidate: PLATS_DATA_REVALIDATE_S, tags: taggar },
   )()
 }
@@ -154,7 +164,7 @@ function cachaPlatsRad(idOrSlug: string): Promise<PlatsRad | null> {
 export const hamtaPlatsRad = cache(async (rawIdOrSlug: string): Promise<PlatsRad | null> => {
   const idOrSlug = avkodaPlatsId(rawIdOrSlug)
   const cached = await cachaPlatsRad(idOrSlug)
-  if (cached) return forhandsvisaRad(cached)
+  if (cached) return cached
   return hamtaPlatsRadLive(idOrSlug)
 })
 
@@ -262,7 +272,7 @@ const hamtaRutterCachat = unstable_cache(hamtaRutterLive, ['plats-rutter-v1'], {
   tags: [PLATS_RUTTER_TAG],
 })
 
-const hamtaNaraUnderlagCachat = unstable_cache(hamtaNaraUnderlagLive, ['plats-nara-v1'], {
+const hamtaNaraUnderlagCachat = unstable_cache(hamtaNaraUnderlagLive, ['plats-nara-v2'], {
   revalidate: PLATS_DATA_REVALIDATE_S,
   tags: [PLATS_LISTA_TAG],
 })
@@ -373,5 +383,5 @@ export const hamtaPlatsSidaBundle = cache(async (rawIdOrSlug: string): Promise<P
 
   const turer = turerTillPlatsen(turerRaw, rad.island, rad.name)
 
-  return { rad, foton, turer, rutter, betyg, naraUnderlag: forhandsvisaLista(naraUnderlag) }
+  return { rad, foton, turer, rutter, betyg, naraUnderlag }
 })
