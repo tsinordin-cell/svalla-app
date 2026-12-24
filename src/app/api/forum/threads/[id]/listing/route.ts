@@ -10,6 +10,8 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { ANDRING_STOPPAD, andraEgen } from '@/lib/forumSkriv'
+import { arAllvarligtInnehall } from '@/lib/moderation'
 
 const ALLOWED_CONDITIONS = ['Nyskick', 'Mycket bra', 'Bra', 'Acceptabelt', 'Renoveringsobjekt']
 const ALLOWED_CATEGORIES = ['Båt', 'Motor', 'Tillbehör', 'Säkerhet', 'Övrigt']
@@ -91,14 +93,13 @@ export async function PATCH(
     // images, status och boosted_until rörs INTE här
   }
 
-  const { error: updateErr } = await supabase
-    .from('forum_threads')
-    .update({
-      title,
-      body: bodyText || ' ',
-      listing_data: updatedListing,
-    })
-    .eq('id', id)
+  if (arAllvarligtInnehall(title, bodyText)) return NextResponse.json({ error: ANDRING_STOPPAD }, { status: 400 })
+
+  const { error: updateErr } = await andraEgen('forum_threads', id, user.id, {
+    title,
+    body: bodyText || ' ',
+    listing_data: updatedListing,
+  })
 
   if (updateErr) {
     console.error('[listing] update failed:', updateErr)

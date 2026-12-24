@@ -20,6 +20,7 @@ vi.mock('next/server', async orig => ({
 vi.mock('@vercel/functions', () => ({ dangerouslyDeleteBySrcImage: async (u: string) => { s.bildcache.push(u) } }))
 vi.mock('@sentry/nextjs', () => ({ captureException: (_e: unknown, o: { tags: { steg: string } }) => { s.rapport.push(o.tags.steg) } }))
 vi.mock('@/lib/logger', () => ({ logger: { error: () => {}, info: () => {}, warn: () => {}, debug: () => {} } }))
+vi.mock('@/lib/push-server', () => ({ sendPushToUsers: async () => {} }))
 vi.mock('@/lib/supabase-server', () => ({ createServerSupabaseClient: async () => s.db.klient(s.vem) }))
 vi.mock('@/lib/supabase-admin', () => ({ getAdminClient: () => s.db.klient('tjanst') }))
 

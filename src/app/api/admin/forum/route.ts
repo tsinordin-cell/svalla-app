@@ -3,6 +3,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { adminRad } from '@/lib/adminRad'
 import { raknaOmTrad, taBortSvar, taBortTrad, taBortTradnotiser } from '@/lib/forumRadering'
+import { notifieraOmSvar } from '@/lib/forumNotiser'
 import { fornyaForumsidor, rapporteraForumfel, svarVidStopp, tomBildcache } from '@/lib/forumSidor'
 
 const UTE_UR_KON = 'Inlägget väntar inte längre på granskning. Ladda om sidan.'
@@ -46,7 +47,7 @@ export async function PATCH(req: NextRequest) {
     const tradId = arTrad ? id : rad.thread_id!
 
     // Lästs före ändringen: en borttagen tråd går inte att slå upp efteråt.
-    const { data: trad } = await db.from('forum_threads').select('id, category_id, island_slug').eq('id', tradId).maybeSingle()
+    const { data: trad } = await db.from('forum_threads').select('id, title, user_id, category_id, island_slug').eq('id', tradId).maybeSingle()
 
     if (action === 'approve') {
       const { data, error } = await db.from(arTrad ? 'forum_threads' : 'forum_posts')
@@ -56,6 +57,10 @@ export async function PATCH(req: NextRequest) {
         return NextResponse.json({ error: `${vad} gick inte att godkänna just nu. Försök igen om en stund.` }, { status: 503 })
       }
       if (!data?.length) return NextResponse.json({ error: UTE_UR_KON }, { status: 404 })
+      // Svaret syns först nu, så nu får trådens ägare och de som följer den veta det. Raden lämnar
+      // kön en enda gång, så notisen skickas också en enda gång.
+      const skribent = rad.user_id
+      if (!arTrad && trad && skribent) after(() => notifieraOmSvar({ skribent, text: rad.body, trad }))
     } else if (arTrad) {
       const { bilder } = await taBortTrad(db, rad)
       await taBortTradnotiser(db, id).catch(fel => rapporteraForumfel('notiser', fel, { trad: id }))

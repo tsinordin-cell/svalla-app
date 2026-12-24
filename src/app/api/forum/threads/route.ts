@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { pingaIndexNow } from '@/lib/indexnow'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { getAdminClient } from '@/lib/supabase-admin'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { getUserForumPostCount } from '@/lib/forum'
 import { arAllvarligtInnehall } from '@/lib/moderation'
@@ -112,7 +113,8 @@ export async function POST(req: NextRequest) {
     if (validatedListing) insertPayload.listing_data = validatedListing
     if (validatedIslandSlug) insertPayload.island_slug = validatedIslandSlug
 
-    const { data: thread, error: insertError } = await supabase
+    // Allt är kontrollerat ovan, så servern skriver raden (CLAUDE.md p46).
+    const { data: thread, error: insertError } = await getAdminClient()
       .from('forum_threads')
       .insert(insertPayload)
       .select('id')

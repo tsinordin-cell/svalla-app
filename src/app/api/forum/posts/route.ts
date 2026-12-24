@@ -4,9 +4,7 @@ import { getAdminClient } from '@/lib/supabase-admin'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { getUserForumPostCount } from '@/lib/forum'
 import { arAllvarligtInnehall } from '@/lib/moderation'
-import { sendPushToUsers } from '@/lib/push-server'
-import { extractMentions } from '@/lib/forum-mentions'
-import { hittaOmnamnda } from '@/lib/omnamnanden'
+import { notifieraOmSvar } from '@/lib/forumNotiser'
 // TODO: wrap handlers with withSentrySimple(handler, 'forum/posts') — se src/lib/api-handler.ts
 
 
@@ -57,7 +55,8 @@ export async function POST(req: NextRequest) {
     // Allvarligt innehåll (hatord, uppmaning till självskada eller våld) granskas alltid först
     const inSpamQueue   = approvedCount < 3 || arAllvarligtInnehall(trimBody)
 
-    const { data: post, error: insertError } = await supabase
+    // Allt som avgör vad som får skrivas är kontrollerat ovan, så servern skriver raden (CLAUDE.md p46).
+    const { data: post, error: insertError } = await getAdminClient()
       .from('forum_posts')
       .insert({
         thread_id:     threadId,
@@ -77,20 +76,10 @@ export async function POST(req: NextRequest) {
     await supabase.from('forum_subscriptions')
       .upsert({ user_id: user.id, thread_id: threadId }, { onConflict: 'user_id,thread_id', ignoreDuplicates: true })
 
-    // Notifiera thread-ägare + prenumeranter + tidigare deltagare + mentions (fire-and-forget)
+    // Köade svar notiseras när de godkänns (api/admin/forum).
+    // after(): körs klart efter svaret. Ett löst löfte (void) kan avbrytas när funktionen fryses.
     if (!inSpamQueue) {
-      // Extrahera mentions först — dessa får specifik mention-notis (prio över reply-notis)
-      const mentionedUsernames = extractMentions(trimBody)
-      // after(): körs klart efter svaret. Ett löst löfte (void) kan avbrytas när funktionen fryses.
-      after(() => notifyForumParticipants({
-        threadId,
-        threadTitle:    thread.title,
-        threadOwnerId:  thread.user_id,
-        categoryId:     thread.category_id,
-        posterId:       user.id,
-        mentionedUsernames,
-        supabase,
-      }))
+      after(() => notifieraOmSvar({ skribent: user.id, text: trimBody, trad: thread }))
     }
 
     return NextResponse.json({
@@ -100,119 +89,5 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error('[forum/posts] unexpected error:', err)
     return NextResponse.json({ error: 'Serverfel.' }, { status: 500 })
-  }
-}
-
-// ── Push notifications ──────────────────────────────────────────────────────
-
-interface NotifyParams {
-  threadId:           string
-  threadTitle:        string
-  /** null när den som startade tråden har raderat sitt konto */
-  threadOwnerId:      string | null
-  categoryId:         string
-  posterId:           string
-  mentionedUsernames: string[]
-  supabase:           Awaited<ReturnType<typeof createServerSupabaseClient>>
-}
-
-async function notifyForumParticipants({
-  threadId, threadTitle, threadOwnerId, categoryId, posterId, mentionedUsernames, supabase,
-}: NotifyParams): Promise<void> {
-  try {
-    const svc = getAdminClient()
-
-    // Poster's username for notification text
-    const { data: posterRow } = await supabase
-      .from('users')
-      .select('username')
-      .eq('id', posterId)
-      .maybeSingle()
-    const posterName = (posterRow?.username as string | undefined) ?? 'Någon'
-
-    // Omnämnda användare, skiftlägesokänsligt (tidigare .in() – "@elin" hittade aldrig "Elin")
-    const mentionedIds = new Set<string>()
-    if (mentionedUsernames.length > 0) {
-      const mentionRows = await hittaOmnamnda(svc, mentionedUsernames)
-      for (const u of mentionRows) {
-        if (u.id === posterId) continue
-        // Blockerade får inte pingas via forumet heller (2026-10-11).
-        const { data: blockerad } = await svc.rpc('ar_blockerad', { a: posterId, b: u.id })
-        if (blockerad === true) continue
-        mentionedIds.add(u.id)
-      }
-
-      // Skapa mention-notis för varje + skicka specifik push
-      if (mentionedIds.size > 0) {
-        const shortTitleM = threadTitle.length > 55 ? threadTitle.slice(0, 55) + '…' : threadTitle
-        const notifRows = [...mentionedIds].map(uid => ({
-          user_id: uid,
-          actor_id: posterId,
-          type: 'forum_mention',
-          reference_id: threadId,
-        }))
-        const { error: mErr } = await svc.from('notifications').insert(notifRows)
-        if (mErr) console.error('[forum/posts] mention-notis-fel:', mErr)
-
-        await sendPushToUsers([...mentionedIds], {
-          title: `${posterName} taggade dig`,
-          body:  `i "${shortTitleM}"`,
-          url:   `/forum/${categoryId}/${threadId}`,
-        })
-      }
-    }
-
-    // Previous participants who replied + prenumeranter
-    const [{ data: prevPosts }, { data: subscribers }] = await Promise.all([
-      supabase
-        .from('forum_posts')
-        .select('user_id')
-        .eq('thread_id', threadId)
-        .eq('in_spam_queue', false)
-        .neq('user_id', posterId),
-      supabase
-        .from('forum_subscriptions')
-        .select('user_id')
-        .eq('thread_id', threadId)
-        .neq('user_id', posterId),
-    ])
-
-    const prevParticipants = [...new Set((prevPosts ?? []).map((p: { user_id: string | null }) => p.user_id))]
-      .filter((id): id is string => !!id)
-    const subscriberIds    = (subscribers ?? []).map((s: { user_id: string }) => s.user_id)
-
-    // Collect recipients: thread owner + subscribers + past participants, excluding poster + mentioned
-    const recipientSet = new Set<string>()
-    if (threadOwnerId && threadOwnerId !== posterId && !mentionedIds.has(threadOwnerId)) recipientSet.add(threadOwnerId)
-    subscriberIds.forEach(uid => { if (!mentionedIds.has(uid)) recipientSet.add(uid) })
-    prevParticipants
-      .filter(uid => uid !== threadOwnerId && !mentionedIds.has(uid))
-      .slice(0, 19)
-      .forEach(uid => recipientSet.add(uid))
-
-    if (recipientSet.size === 0) return
-
-    // Insert DB notification for thread owner (only if not already mentioned)
-    if (threadOwnerId && threadOwnerId !== posterId && !mentionedIds.has(threadOwnerId)) {
-      const { error: notifErr } = await svc.from('notifications').insert({
-        user_id:      threadOwnerId,
-        actor_id:     posterId,
-        type:         'forum_reply',
-        reference_id: threadId,
-      })
-      if (notifErr) console.error('[forum/posts] notis-fel:', notifErr)
-    }
-
-    const shortTitle = threadTitle.length > 55
-      ? threadTitle.slice(0, 55) + '…'
-      : threadTitle
-
-    await sendPushToUsers([...recipientSet], {
-      title: 'Nytt svar i forumet',
-      body:  `${posterName} svarade i "${shortTitle}"`,
-      url:   `/forum/${categoryId}/${threadId}`,
-    })
-  } catch (err) {
-    console.error('[forum/posts] notifyForumParticipants error:', err)
   }
 }

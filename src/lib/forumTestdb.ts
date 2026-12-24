@@ -2,17 +2,21 @@
  * Påhittad databas för forumets tester, med samma regler som produktionens (pg_policies avläst
  * 2026-12-24): en användare ser publika rader och sina egna, ändrar bara sina egna och får aldrig
  * radera. Nekade rader ger inget fel, bara färre rader. Det var så felet kunde ligga dolt.
+ * Med baraServernSkriver ger varje skrivning med användarens klient ett fel, så att testerna visar att
+ * rutterna skriver med serverns.
  * Används bara av tester.
  */
 type Rad = Record<string, unknown>
 type Svar = { data: unknown; error: { message: string; code?: string } | null; count: number | null }
 
-export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []) {
+export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = [], o: { baraServernSkriver?: boolean } = {}) {
   const tabeller: Record<string, Rad[]> = structuredClone(start)
   /** 'tabell.metod' som ska svara med fel, hur många gånger. */
   const fel: Record<string, number> = {}
   const lagring = { filer: new Set<string>(), fel: 0, anrop: [] as string[][] }
   const forum = new Set(['forum_threads', 'forum_posts'])
+  const blockerade = new Set<string>()
+  let lopnr = 0
 
   function klient(vem: string | null | 'tjanst') {
     const tjanst = vem === 'tjanst'
@@ -25,6 +29,7 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
     const from = (tabell: string) => {
       let metod = 'select'
       let varden: Rad = {}
+      let nytt: Rad[] = []
       let raknat = false, bara = false, en = false, grans = Infinity
       let ordning: [string, boolean] | null = null
       const villkor: ((r: Rad) => boolean)[] = []
@@ -33,6 +38,16 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
       const kor = (): Svar => {
         const nyckel = `${tabell}.${metod}`
         if (fel[nyckel]) { fel[nyckel]--; return { data: null, error: { message: `${nyckel} nere`, code: '57014' }, count: null } }
+        if (o.baraServernSkriver && !tjanst && forum.has(tabell) && metod !== 'select') {
+          return { data: null, error: { message: `permission denied for table ${tabell}`, code: '42501' }, count: null }
+        }
+        if (metod === 'insert') {
+          const nya = nytt.map(n => ({
+            id: `eeeeeeee-0000-4000-8000-${String(++lopnr).padStart(12, '0')}`, created_at: new Date().toISOString(), ...structuredClone(n),
+          }))
+          tabeller[tabell] = [...(tabeller[tabell] ?? []), ...nya]
+          return { data: en ? nya[0] : nya, error: null, count: null }
+        }
         const alla = tabeller[tabell] ?? []
         let traff = alla.filter(r => villkor.every(v => v(r)) && far(tabell, metod, r))
         if (metod === 'update') for (const r of traff) Object.assign(r, structuredClone(varden))
@@ -51,6 +66,10 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
         select: (_k?: string, val?: { count?: string; head?: boolean }) => { raknat = !!val?.count; bara = !!val?.head; return b },
         update: (r: Rad) => { metod = 'update'; varden = r; return b },
         delete: () => { metod = 'delete'; return b },
+        insert: (n: Rad | Rad[]) => { metod = 'insert'; nytt = Array.isArray(n) ? n : [n]; return b },
+        upsert: (n: Rad) => { metod = 'insert'; nytt = [n]; return b },
+        gte: (k: string, v: string) => { villkor.push(r => String(r[k]) >= v); return b },
+        ilike: (k: string, v: string) => { villkor.push(r => String(r[k]).toLowerCase() === v.replace(/\\/g, '').toLowerCase()); return b },
         eq: (k: string, v: unknown) => { villkor.push(r => r[k] === v); return b },
         neq: (k: string, v: unknown) => { villkor.push(r => r[k] != null && r[k] !== v); return b },
         in: (k: string, v: unknown[]) => { villkor.push(r => v.includes(r[k])); return b },
@@ -63,6 +82,7 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
         order: (k: string, o?: { ascending?: boolean }) => { ordning = [k, o?.ascending !== false]; return b },
         limit: (n: number) => { grans = n; return b },
         maybeSingle: () => { en = true; return b },
+        single: () => { en = true; return b },
         then: (ok: (s: Svar) => unknown, nej?: (e: unknown) => unknown) => Promise.resolve().then(kor).then(ok, nej),
       }
       return b
@@ -70,7 +90,9 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
     return {
       from,
       auth: { getUser: async () => ({ data: { user: vem && !tjanst ? { id: vem } : null } }) },
-      rpc: async () => ({ data: !!vem && admins.includes(vem), error: null }),
+      rpc: async (namn: string, arg?: { a: string; b: string }) => ({
+        data: namn === 'ar_blockerad' ? blockerade.has(`${arg?.a} ${arg?.b}`) : !!vem && admins.includes(vem), error: null,
+      }),
       storage: {
         from: () => ({
           remove: async (filer: string[]) => {
@@ -79,13 +101,13 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
             const borta = filer.filter(f => lagring.filer.delete(f))
             return { data: borta.map(name => ({ name })), error: null }
           },
-          list: async (mapp: string, o: { search: string }) => ({
-            data: [...lagring.filer].filter(f => f.startsWith(`${mapp}/`) && f.includes(o.search)).map(f => ({ name: f.slice(mapp.length + 1) })),
+          list: async (mapp: string, sok: { search: string }) => ({
+            data: [...lagring.filer].filter(f => f.startsWith(`${mapp}/`) && f.includes(sok.search)).map(f => ({ name: f.slice(mapp.length + 1) })),
             error: null,
           }),
         }),
       },
     }
   }
-  return { klient, fel, lagring, rader: (tabell: string): Rad[] => structuredClone(tabeller[tabell] ?? []) }
+  return { klient, fel, lagring, blockerade, rader: (tabell: string): Rad[] => structuredClone(tabeller[tabell] ?? []) }
 }
