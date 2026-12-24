@@ -1,0 +1,136 @@
+/*
+ * Forumets övriga sidor i B Havet (Tom 2026-12-24): kategori, ö, sök, Loppis, ny diskussion och annons.
+ * Bygger på forum.css. Tråden och startsidan har sina klasser där.
+ */
+.fo-stig a.fo-stig-en { margin-left: -6px; }
+.fo-stig a.fo-stig-en svg { transform: none; width: 20px; opacity: 1; margin-right: 0; }
+.fo-hav-in .fo-ny { height: 44px; padding: 0 18px 0 14px; font-size: 16px; }
+.fo-hav-kat { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.fo-hav-kat .fo-rad-ikon { margin: 0; width: 52px; height: 52px; }
+.fo-hav-kat .fo-hav-titel { margin: 0; }
+.fo-hav-om { margin: 4px 0 0; font-size: 16px; line-height: 1.4; color: rgba(255, 255, 255, 0.86); }
+.fo-hav-sok { margin-top: 14px; }
+.fo-hav-sok .fo-sok { background: #fff; border-color: #fff; color: #4a6472; }
+.fo-hav-sok .fo-sok input, [data-theme="dark"] .fo-hav-sok .fo-sok input { color: #192830 !important; background: transparent !important; border: 0 !important; padding-right: 52px; }
+.fo-hav-sok .fo-sok input::placeholder, [data-theme="dark"] .fo-hav-sok .fo-sok input::placeholder { color: #4a6472 !important; opacity: 1; }
+.fo-sok-rensa { position: absolute; right: 2px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: none; color: #4a6472; cursor: pointer; }
+.fo-sok .fo-sok-rensa svg { position: static; }
+
+/* Innehållet under vågen */
+.fo-sidan { max-width: 752px; margin: 0 auto; padding: 8px 16px 0; }
+.fo-sidan *, .fo-sidan *::before { box-sizing: border-box; }
+.fo-sidan a { text-decoration: none; }
+.fo-sidan a:focus-visible, .fo-sidan button:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; border-radius: 8px; }
+.fo-sidan .fo-h { padding: 24px 2px 12px; }
+.fo-sidan > .fo-h:first-child, .fo-sidan > section:first-child > .fo-h { padding-top: 6px; }
+
+/* Raderna i listan: den som skrev i stället för en ikon, och början av texten */
+.fo-rad-vem { flex-shrink: 0; margin-top: 14px; width: 42px; height: 42px; border-radius: 999px; overflow: hidden; background: var(--fo-ava); color: #143f5c; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; }
+[data-theme="dark"] .fo-rad-vem { color: #d8eaf4; }
+.fo-rad-vem img { width: 100%; height: 100%; object-fit: cover; }
+.fo-rad-marken { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-bottom: 3px; font-size: 14px; font-weight: 600; color: var(--sea); }
+.fo-rad-marken > span { display: inline-flex; align-items: center; gap: 5px; }
+.fo-rad-marken > .fo-rad-lost { color: var(--fo-gron); }
+.fo-rad-utdrag { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--txt2); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.fo-rad-rad { display: block; overflow-wrap: anywhere; }
+
+/* Tomma lägen */
+.fo-tom { padding: 30px 20px 28px; text-align: center; background: var(--white); border: 1px solid var(--fo-linje); border-radius: 20px; box-shadow: var(--fo-skugga); }
+.fo-tom .fo-rad-ikon { margin: 0 auto 14px; width: 56px; height: 56px; }
+.fo-tom h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--txt); text-wrap: balance; }
+.fo-tom p { max-width: 34em; margin: 6px auto 0; font-size: 16px; line-height: 1.5; color: var(--txt3); text-wrap: pretty; }
+.fo-tom-knappar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.fo-tom-knappar .fo-ny { padding: 0 22px; }
+
+/* Rader som bara är en länk: förslag och vidare */
+.fo-lank-rad { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px; font-size: 16px; line-height: 1.35; color: var(--txt); }
+.fo-lista > li + li > .fo-lank-rad { border-top: 1px solid var(--fo-linje); }
+.fo-lank-rad > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fo-lank-rad > svg { flex-shrink: 0; color: var(--sea); }
+.fo-vidare { margin-top: 20px; }
+@media (hover: hover) { .fo-lank-rad:hover { background: var(--sea-06); } }
+
+/* Loppis */
+.fo-val { display: flex; gap: 8px; margin: 0 -16px; padding: 0 16px 2px; overflow-x: auto; scrollbar-width: none; }
+.fo-val::-webkit-scrollbar { display: none; }
+.fo-chip { flex-shrink: 0; height: 44px; padding: 0 17px; border-radius: 999px; border: 1px solid var(--fo-kant); background: var(--white); color: var(--txt); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.fo-chip[aria-pressed="true"] { background: var(--fo-hav-3); border-color: var(--fo-hav-3); color: #fff; }
+.fo-filter-rad { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin: 8px 2px 4px; font-size: 14px; color: var(--txt3); }
+.fo-filter-rad > div { display: flex; gap: 18px; }
+.fo-filter-knapp { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--sea); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.fo-filter-knapp svg { transition: transform .15s ease; }
+.fo-filter-knapp[aria-expanded="true"] svg { transform: rotate(180deg); }
+.fo-filter-falt { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.fo-filter-falt[data-oppen="true"] { display: grid; }
+.fo-filter-falt > :last-child { grid-column: 1 / -1; }
+.fo-annonser { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.fo-annons { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--white); border: 1px solid var(--fo-linje); border-radius: 20px; box-shadow: var(--fo-skugga); color: var(--txt); }
+.fo-annons--sald { opacity: .7; }
+.fo-annons-bild { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(140deg, var(--fo-hav-1), var(--fo-hav-2) 48%, var(--fo-hav-3)); }
+.fo-annons-utan { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.86); }
+.fo-annons-marke { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(19, 32, 47, 0.84); color: #fff; font-size: 12px; line-height: 1.5; font-weight: 600; }
+.fo-annons-marke--boost { left: auto; right: 10px; background: var(--acc-knapp); }
+.fo-annons-text { padding: 12px 14px 14px; }
+.fo-annons-pris { font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--acc-text); overflow-wrap: anywhere; }
+.fo-annons-titel { margin-top: 3px; font-size: 14px; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fo-annons-plats { margin-top: 5px; font-size: 14px; color: var(--txt3); overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .fo-annonser { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fo-val { margin: 0; padding: 0; flex-wrap: wrap; overflow: visible; }
+  .fo-filter-falt, .fo-filter-falt[data-oppen="true"] { display: grid; grid-template-columns: 1fr 1fr 1.6fr; }
+  .fo-filter-falt > :last-child { grid-column: auto; }
+  .fo-filter-knapp--visa { display: none; }
+}
+
+/* Formulär: ny diskussion och annons */
+.fo-form { display: flex; flex-direction: column; gap: 16px; }
+.fo-del { padding: 18px; background: var(--white); border: 1px solid var(--fo-linje); border-radius: 20px; box-shadow: var(--fo-skugga); }
+.fo-del > * + .fo-etikett, .fo-del > div + div { margin-top: 18px; }
+.fo-etikett { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 7px; font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--txt); }
+.fo-etikett > span { flex-shrink: 0; font-size: 14px; font-weight: 400; color: var(--txt3); }
+.fo-hjalp { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--txt3); }
+.fo-falt + .fo-hjalp { margin: 7px 0 0; }
+.fo-sidan .fo-falt::placeholder { color: var(--txt3) !important; opacity: 1; }
+.fo-valj { position: relative; }
+.fo-valj select { -webkit-appearance: none; appearance: none; height: 50px; padding-right: 44px; cursor: pointer; }
+.fo-valj option { color: #192830; background: #fff; }
+.fo-valj svg { position: absolute; right: 15px; top: 17px; pointer-events: none; color: var(--sea); }
+.fo-chippar { display: flex; flex-wrap: wrap; gap: 8px; }
+.fo-notis { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 0 4px; font-size: 14px; line-height: 1.5; color: var(--txt3); }
+.fo-notis svg { flex-shrink: 0; margin-top: 2px; color: var(--sea); }
+.fo-form .fo-fel { margin: 0; padding: 12px 16px; border-radius: 14px; border: 1px solid currentColor; font-size: 16px; }
+.fo-form > .fo-skicka { height: 52px; }
+.fo-form-knappar { display: flex; gap: 10px; }
+.fo-form-knappar .fo-skicka { flex: 1; height: 52px; }
+.fo-form-knappar .fo-ny { height: 52px; padding: 0 22px; }
+.fo-konto { padding: 18px; background: var(--white); border: 1px solid var(--fo-linje); border-radius: 20px; box-shadow: var(--fo-skugga); }
+.fo-konto h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--txt); }
+.fo-konto p { margin: 4px 0 14px; font-size: 16px; line-height: 1.5; color: var(--txt3); }
+.fo-konto > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.fo-konto .fo-ny { padding: 0 20px; }
+.fo-bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.fo-bilder > div { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--fo-hav-2); }
+.fo-bilder .fo-annons-marke { top: 8px; left: 8px; }
+.fo-bild-knapp { position: absolute; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px; background: rgba(19, 32, 47, 0.74); color: #fff; cursor: pointer; }
+.fo-bild-knapp:disabled { opacity: .35; cursor: default; }
+.fo-lagg-till { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 56px; padding: 0 16px; border: 1.5px dashed var(--fo-kant); border-radius: 14px; background: var(--bg); color: var(--sea); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.fo-lagg-till:disabled { opacity: .6; cursor: wait; }
+.fo-spec { display: flex; gap: 8px; }
+.fo-spec + .fo-spec { margin-top: 8px; }
+.fo-spec .fo-falt { min-width: 0; padding: 10px 12px; }
+.fo-spec .fo-falt:first-child { flex: 0 0 36%; }
+.fo-spec button { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 46px; padding: 0; border: 0; background: none; color: var(--red-text); cursor: pointer; }
+
+@media (min-width: 640px) {
+  .fo-hav-in .fo-ny { padding: 0 20px 0 16px; }
+  .fo-hav-kat { margin-top: 18px; gap: 16px; }
+  .fo-hav-kat .fo-rad-ikon { width: 60px; height: 60px; }
+  .fo-hav-sok { margin-top: 18px; }
+}
+@media (min-width: 1240px) { .fo-sidan { --fo-fri: 24px; } }
+
+/* Medan sidan hämtas */
+.fo-sk { background: rgba(30, 92, 130, 0.09); border-radius: 999px; animation: fo-sk 1.6s ease-in-out infinite; }
+.fo-hav .fo-sk { background: rgba(255, 255, 255, 0.16); }
+@keyframes fo-sk { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
+@media (prefers-reduced-motion: reduce) { .fo-sk { animation: none; } }

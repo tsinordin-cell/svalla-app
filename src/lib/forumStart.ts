@@ -6,6 +6,7 @@
  */
 import { kastaVidDatabasfel } from '@/lib/databasfel'
 import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
+import { raknaSvar } from '@/lib/forumAntal'
 import { arRedaktionellt } from '@/lib/redaktionellt'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 
@@ -52,33 +53,26 @@ export async function getForumStart(): Promise<{ fasta: Starttrad[]; senaste: St
     skribenter.length > 0
       ? supabase.from('users').select('id, username, avatar').in('id', skribenter)
       : Promise.resolve({ data: [], error: null }),
-    // Räknas ur svaren, inte ur trådens räknare: den går inte ner när ett svar tas bort.
-    Promise.all(alla.map(t => supabase
-      .from('forum_posts')
-      .select('id', { count: 'exact', head: true })
-      .eq('thread_id', t.id)
-      .eq('in_spam_queue', false)
-      .eq('is_deleted', false))),
+    raknaSvar(supabase, alla.map(t => t.id)),
   ])
   kastaVidDatabasfel(anvandare.error, 'users')
-  for (const a of antal) kastaVidDatabasfel(a.error, 'forum_posts')
 
   const vem = new Map((anvandare.data ?? []).map((u: { id: string; username: string; avatar: string | null }) => [u.id, u]))
-  const tillStart = (t: Rad, i: number): Starttrad => {
+  const tillStart = (t: Rad): Starttrad => {
     const u = t.user_id ? vem.get(t.user_id) : undefined
     return {
       id: t.id,
       kategori: t.category_id,
       titel: t.title,
-      svar: antal[i]?.count ?? 0,
+      svar: antal.get(t.id) ?? 0,
       namn: u?.username ?? null,
       bild: u?.avatar ?? null,
       startinlagg: arRedaktionellt(t.user_id),
     }
   }
   return {
-    fasta: fasta.map((t, i) => tillStart(t, i)),
-    senaste: senaste.map((t, i) => tillStart(t, fasta.length + i)),
+    fasta: fasta.map(tillStart),
+    senaste: senaste.map(tillStart),
   }
 }
 
