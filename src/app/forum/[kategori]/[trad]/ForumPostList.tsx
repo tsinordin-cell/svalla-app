@@ -102,6 +102,7 @@ export default function ForumPostList({
                   <div className="fo-bast">
                     <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12" /></svg>
                     Bästa svar
+                    {isThreadOwner && <BestAnswerButton threadId={threadId} postId={post.id} isBest />}
                   </div>
                 )}
                 <SvarHuvud namn={namn} datum={post.created_at} startinlagg={arRedaktionellt(post.user_id)} nummer={nummer.get(post.id) ?? 0} id={post.id} />
@@ -109,7 +110,7 @@ export default function ForumPostList({
                 <div className="fo-atgarder">
                   <ForumLikeButton postId={post.id} initialCount={post.like_count ?? 0} />
                   {!stangd && <ForumQuoteButton username={namn ?? 'Okänd'} body={post.body} />}
-                  {isThreadOwner && <BestAnswerButton threadId={threadId} postId={post.id} isBest={isBest} />}
+                  {isThreadOwner && !isBest && <BestAnswerButton threadId={threadId} postId={post.id} isBest={false} />}
                   <ForumPostActions postId={post.id} authorId={post.user_id} initialBody={post.body} />
                 </div>
               </div>

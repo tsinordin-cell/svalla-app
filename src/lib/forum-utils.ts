@@ -36,3 +36,8 @@ export function arLangText(body: string): boolean {
   const text = body.replace(/\[(?:img|trip):[^\]]+\]/g, '')
   return text.length + (text.match(/\n/g)?.length ?? 0) * 36 + bilagor.length * 300 > 520
 }
+
+/** Pilen och tankstrecket hör till ordet före, så att en rubrikrad aldrig börjar med dem. */
+export function radbrytRubrik(titel: string): string {
+  return titel.replace(/ (?=[→–—] )/g, '\u00A0')
+}

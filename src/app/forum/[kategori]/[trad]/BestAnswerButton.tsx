@@ -24,7 +24,7 @@ export default function BestAnswerButton({ threadId, postId, isBest }: Props) {
   const router = useRouter()
   const [saving, setSaving] = useState(false)
 
-  // Märket "Bästa svar" som alla ser ligger i ForumPostList.
+  // Märket "Bästa svar" som alla ser ligger i ForumPostList. På det valda svaret står "Ångra" bredvid märket.
   if (!isThreadOwner) return null
 
   async function toggle() {
@@ -47,9 +47,10 @@ export default function BestAnswerButton({ threadId, postId, isBest }: Props) {
       disabled={saving}
       type="button"
       className="fo-knapp"
+      aria-label={isBest ? 'Ångra bästa svar' : 'Välj som bästa svar'}
     >
-      <Icon name="check" size={15} stroke={2.2} />
-      {isBest ? 'Ta bort bästa svar' : 'Välj som bästa svar'}
+      {!isBest && <Icon name="check" size={15} stroke={2.2} />}
+      {isBest ? 'Ångra' : 'Välj som bästa'}
     </button>
   )
 }

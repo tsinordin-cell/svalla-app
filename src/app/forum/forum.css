@@ -168,6 +168,8 @@
 .fo-knapp:disabled { opacity: .6; cursor: default; }
 .fo-fraga a.fo-knapp, .fo-knapp--mer { color: var(--sea); }
 .fo-knapp--bort { color: var(--red-text); }
+/* Redigera och Ta bort följs alltid åt, så att Ta bort aldrig hamnar ensam på en rad */
+.fo-egna { display: inline-flex; gap: 18px; }
 .fo-gilla { min-width: 30px; }
 .fo-gilla--ja { color: var(--red-text); }
 .fo-trad a:focus-visible, .fo-trad button:focus-visible, .fo-trad select:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; border-radius: 8px; }
@@ -190,7 +192,8 @@
 .fo-svar-meta { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 14px; color: var(--txt3); }
 .fo-svar-meta a { color: inherit; text-decoration: none; }
 .fo-svar-meta .fo-start { font-size: 14px; }
-.fo-bast { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--fo-gron); }
+.fo-bast { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--fo-gron); }
+.fo-bast .fo-knapp { margin: -13px 0 -13px 13px; }
 .fo-svar--bast .fo-svar-in { margin: -10px 0 10px -4px; padding: 12px calc(var(--fo-fri) - 11px) 4px 14px; border-radius: 20px; background: var(--white); border: 1.5px solid var(--fo-gron-kant); box-shadow: var(--fo-skugga); }
 
 /* Rutor: borttagen, låst, inga svar, inbjudan */

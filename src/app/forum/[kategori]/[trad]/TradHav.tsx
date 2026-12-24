@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Startinlagg from '@/components/Startinlagg'
 import { SvallaSegel } from '@/components/SvallaLogo'
-import { formatForumDate } from '@/lib/forum-utils'
+import { formatForumDate, radbrytRubrik } from '@/lib/forum-utils'
 import type { ReactNode } from 'react'
 import '../../forum.css'
 
@@ -49,7 +49,7 @@ export default function TradHav({ kategori, titel, lost, vem, datum, knappar }: 
             Löst
           </span>
         )}
-        <h1 className="fo-hav-titel">{titel}</h1>
+        <h1 className="fo-hav-titel">{radbrytRubrik(titel)}</h1>
         <div className="fo-hav-vem">
           {vem?.namn ? <Link href={`/u/${encodeURIComponent(vem.namn)}`} className="fo-hav-person">{person}</Link>
             : person && <span className="fo-hav-person">{person}</span>}

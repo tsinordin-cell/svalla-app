@@ -144,19 +144,21 @@ export default function ForumPostActions({
 
   return (
     <>
-      <button
-        onClick={() => { setErr(''); setMode('edit') }}
-        className="fo-knapp"
-      >
-        Redigera
-      </button>
-      <button
-        onClick={del}
-        disabled={saving}
-        className="fo-knapp fo-knapp--bort"
-      >
-        {tarBort ? 'Tar bort …' : 'Ta bort'}
-      </button>
+      <span className="fo-egna">
+        <button
+          onClick={() => { setErr(''); setMode('edit') }}
+          className="fo-knapp"
+        >
+          Redigera
+        </button>
+        <button
+          onClick={del}
+          disabled={saving}
+          className="fo-knapp fo-knapp--bort"
+        >
+          {tarBort ? 'Tar bort …' : 'Ta bort'}
+        </button>
+      </span>
       {err && <p role="alert" className="fo-fel">{err}</p>}
     </>
   )
