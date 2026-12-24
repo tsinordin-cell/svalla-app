@@ -20,4 +20,9 @@ describe('rangordnaForslag', () => {
     const lista = [f('a', null, 'Charter'), f('b', null), f('c', null)]
     expect(rangordnaForslag(lista, '', 'Charter').map(x => x.id)).toEqual(['a', 'b', 'c'])
   })
+  it('räknar hamnar på samma ort som samma hamn, men exakt samma hamn först', () => {
+    const ortAv = (h: string) => /vaxholm/i.test(h) ? 'vaxholm' : h.toLowerCase()
+    const ut = rangordnaForslag([f('a', 'Sandhamn', 'Segelbåt'), f('b', 'Vaxholm'), f('c', 'Vaxholms Gästhamn')], 'Vaxholms Gästhamn', 'Segelbåt', ortAv)
+    expect(ut.map(x => x.id)).toEqual(['c', 'b', 'a'])
+  })
 })
