@@ -17,8 +17,8 @@
  * SENTRY_ORG behövs bara när nyckeln inte är en organisationsnyckel. En
  * organisationsnyckel (börjar på sntrys_) bär organisationen och adressen, och
  * sentry-cli 2.58.5 använder dem framför det som ställts in för hand (läst som
- * text i binären: "embedded in token rather than manually-configured"; inte
- * prövat mot Sentry). Saknas organisationen laddar insticksprogrammet inte upp
+ * text i binären: "Using ... (embedded in token) rather than manually-configured
+ * URL"; inte prövat mot Sentry). Saknas organisationen laddar insticksprogrammet inte upp
  * något, därför räknas det som att läget är av.
  *
  * Bara produktion. Förhandsbyggen laddar inte upp, även om variablerna skulle
@@ -90,7 +90,7 @@ export function kallkartLage(env: Miljo): KallkartLage {
   // något. Då ska raden i byggloggen inte säga PÅ.
   if (nyckel && !nyckel.startsWith('sntrys_') && !org) saknas.push('SENTRY_ORG (nyckeln är ingen organisationsnyckel)')
   // Insticksprogrammet läser själv SENTRY_ORG när vi inte anger någon, även om den bara är blanksteg.
-  if (env.SENTRY_ORG && !org) saknas.push('SENTRY_ORG (satt men tom)')
+  else if (env.SENTRY_ORG && !org) saknas.push('SENTRY_ORG (satt men tom)')
   if (env.VERCEL_ENV !== 'production') saknas.push('VERCEL_ENV=production')
   if (!projekt || saknas.length > 0) return { pa: false, saknas }
   return { pa: true, projekt, org, server: env.SENTRY_KALLKARTOR_SERVER?.trim() === '1' }
@@ -151,12 +151,20 @@ export function kartorUtanforFunktionerna(distDir?: string): string[] {
  * (rad 1901). Båda gäller alla tre delar, även dem vi inte rör.
  *
  * En del utan kartor byggs exakt som när läget är av. Den får därför samma version och
- * inget byggberoende, och delar då cache med förhandsbyggena. En del med kartor får ett
- * eget tillägg i versionen, så att cachen byggs om när kartorna slås på eller av för den
- * delen. Utan tillägget återanvänder webpack det gamla resultatet och skapar inga kartor
- * (granskningen 2026-12-24, prövat med Nexts webpack 5.98.0).
+ * samma byggberoenden som då (rad 1909 till 1914), och delar cache med förhandsbyggena.
+ * Prövat i den andra granskningen 2026-12-24: åtta byggen växelvis av och på gav samma
+ * servermapp varje gång. En del med kartor får ett eget tillägg i versionen, så att cachen
+ * byggs om när kartorna slås på eller av för den delen. Utan tillägget återanvänder webpack
+ * det gamla resultatet och skapar inga kartor (prövat med Nexts webpack 5.98.0).
  *
- * Känner funktionen inte igen cachen gör den ingenting. Följden är då bara ett långsammare bygge.
+ * VIKTIGT: medKartor ska vara sant bara när delen verkligen byggs med kartor. Sparas ett
+ * bygge utan kartor under versionen med tillägget saknas kartorna i senare byggen, utan
+ * varning. Och delarna utan kartor har inte längre next.config som byggberoende: den som
+ * låter webpack-funktionen ändra dem, eller ger nextConfig en egen webpack-funktion, måste
+ * ändra här också. Annars återanvänds gammal cache tyst.
+ *
+ * Känner funktionen inte igen cachen gör den ingenting. Då delas ingen cache (långsammare
+ * bygge), och en växling av serverläget kan ge en serverdel utan kartor tills cachen rensas.
  */
 export function anpassaCache(cache: unknown, medKartor: boolean): void {
   if (!cache || typeof cache !== 'object') return
@@ -167,7 +175,7 @@ export function anpassaCache(cache: unknown, medKartor: boolean): void {
     return
   }
   c.version = c.version.replace('"webpack":true', '"webpack":false')
-  delete c.buildDependencies
+  c.buildDependencies = { defaultWebpack: [] }
 }
 
 /**
@@ -175,6 +183,8 @@ export function anpassaCache(cache: unknown, medKartor: boolean): void {
  * (@sentry/cli 2.58.5, js/helper.js: bara 'exit'), så en binär som saknas eller inte får
  * köras avslutar arbetsprocessen och fäller hela bygget. Kontrolleras därför innan
  * insticksprogrammet läggs till. Slut på minne i startögonblicket fångas inte av detta.
+ * Är SENTRY_BINARY_PATH ett bart kommandonamn i stället för en sökväg blir svaret nej,
+ * och delen byggs då utan kartor.
  */
 export function cliGarAttKora(sokvag: string): boolean {
   try {

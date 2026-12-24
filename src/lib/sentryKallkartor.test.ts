@@ -55,6 +55,11 @@ describe('kallkartLage', () => {
   it('är av när SENTRY_ORG är satt men bara blanksteg', () => {
     expect(kallkartLage({ ...PA, SENTRY_ORG: '   ' })).toEqual({ pa: false, saknas: ['SENTRY_ORG (satt men tom)'] })
     expect(kallkartLage({ ...PA, SENTRY_ORG: '' }).pa).toBe(true)
+    // Båda felen samtidigt ska stå en gång, inte två.
+    expect(kallkartLage({ ...PA, SENTRY_AUTH_TOKEN: 'lats-personlig-nyckel', SENTRY_ORG: '  ' })).toEqual({
+      pa: false,
+      saknas: ['SENTRY_ORG (nyckeln är ingen organisationsnyckel)'],
+    })
   })
 
   it('serverdelen får kartor bara när den begärs uttryckligen', () => {
@@ -190,7 +195,8 @@ describe('anpassaCache', () => {
     const cache = { type: 'filesystem', version: VERSION, buildDependencies: { config: ['/vercel/path0/next.config.ts'] } }
     anpassaCache(cache, false)
     expect(cache.version).toBe(VERSION.replace('"webpack":true', '"webpack":false'))
-    expect('buildDependencies' in cache).toBe(false)
+    // Samma värde som Next själv sätter när ingen webpack-funktion finns.
+    expect(cache.buildDependencies).toEqual({ defaultWebpack: [] })
   })
 
   it('en del med kartor får en egen version och behåller sitt byggberoende', () => {
@@ -212,6 +218,8 @@ describe('anpassaCache', () => {
     const kalla = fs.readFileSync(path.join(process.cwd(), 'node_modules/next/dist/build/webpack-config.js'), 'utf8')
     expect(kalla).toContain('webpack: !!config.webpack,')
     expect(kalla).toContain('if (config.webpack && config.configFile) {')
+    // En gång med next.config som byggberoende, en gång utan. Det senare är värdet anpassaCache sätter.
+    expect(kalla.split('defaultWebpack: []').length - 1).toBe(2)
     expect(kalla).toMatch(/const configVars = JSON\.stringify\(\{/)
   })
 })
@@ -253,8 +261,8 @@ describe('cliGarAttKora', () => {
     expect(cliGarAttKora(os.tmpdir())).toBe(false)
     const fil = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kallkartor-cli-')), 'sentry-cli')
     fs.writeFileSync(fil, '#!/bin/sh\n', { mode: 0o644 })
-    // Som root går allt att köra enligt access(), därför prövas bara riktningen som går att lita på.
-    if (process.getuid?.() !== 0) expect(cliGarAttKora(fil)).toBe(false)
+    // Gäller även root: utan någon körrätt alls säger access() nej (prövat i granskningen 2026-12-24).
+    expect(cliGarAttKora(fil)).toBe(false)
     fs.chmodSync(fil, 0o755)
     expect(cliGarAttKora(fil)).toBe(true)
     fs.rmSync(path.dirname(fil), { recursive: true, force: true })

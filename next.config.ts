@@ -471,7 +471,10 @@ function skapaInsticksprogram(
  * Bygget med källkartor till Sentry. Används bara när kallkartLage säger PÅ.
  * Skälen till att det inte är withSentryConfig står i src/lib/sentryKallkartor.ts.
  * nextConfig ovan har ingen egen webpack-funktion och ingen egen krok efter
- * kompileringen. Får den det ska de anropas härifrån.
+ * kompileringen. Får den det ska de anropas härifrån, och anpassaCache i
+ * src/lib/sentryKallkartor.ts ska läsas om: den räknar med att server och
+ * middleware byggs som om ingen webpack-funktion fanns. Testet
+ * src/lib/nextConfigKallkartor.test.ts blir rött om nextConfig får en.
  */
 function medKallkartor(
   grund: NextConfig,
@@ -499,11 +502,13 @@ function medKallkartor(
     },
     webpack(config, { dev, isServer, nextRuntime, dir }) {
       if (dev) return config
-      const medKartor = kartorForDel(lage, isServer)
-      anpassaCache(config.cache, medKartor)
-      if (!medKartor) return config
       // Kartor skapas bara om det också finns något som tar hand om dem.
-      const insticksprogram = skapaInsticksprogram(lage, { isServer, nextRuntime, dir, distDir: grund.distDir }, nyckel)
+      const insticksprogram = kartorForDel(lage, isServer)
+        ? skapaInsticksprogram(lage, { isServer, nextRuntime, dir, distDir: grund.distDir }, nyckel)
+        : null
+      // Först nu är det känt om delen byggs med kartor. Cachen ska märkas efter det som
+      // verkligen byggs, annars sparas ett bygge utan kartor som om det hade dem.
+      anpassaCache(config.cache, !!insticksprogram)
       if (!insticksprogram) return config
       if (!config.devtool) config.devtool = kallkartDevtool(isServer)
       config.plugins = [...(config.plugins ?? []), insticksprogram]
