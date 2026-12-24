@@ -39,7 +39,7 @@ export interface RaderingsDb {
     from(hink: string): {
       list(
         mapp: string,
-        opts?: { limit?: number; offset?: number; search?: string },
+        opts?: { limit?: number; offset?: number },
       ): PromiseLike<{
         data: { name: string }[] | null
         error: { message: string } | null
@@ -207,28 +207,6 @@ export async function raderaLagringsmapp(
     }
   }
   if (fel.length > 0) throw new Error(`${hink} bort: ${fel.join('; ')}`)
-}
-
-/**
- * Tar bort användarens filer i en gemensam mapp, där filnamnet börjar med konto-id:t
- * (profilbilder oavsett ändelse, turbilder). Storage svarar med högst 100 filer om inget
- * annat sägs, och ett nekat anrop kastar inte av sig självt. Båda lämnade publika bilder
- * kvar utan att det syntes (2026-12-24).
- */
-export async function taBortEgnaFiler(db: Pick<RaderingsDb, 'storage'>, hink: string, mapp: string, userId: string): Promise<void> {
-  const storage = db.storage.from(hink)
-  for (let varv = 0; varv < MAX_SIDOR; varv++) {
-    // Alltid från början: det som listades förra varvet är borttaget.
-    const { data, error } = await storage.list(mapp, { limit: SIDA, search: userId })
-    if (error) throw new Error(`${hink} lista: ${error.message}`)
-    const egna = (data ?? []).map(f => f.name).filter(n => n.startsWith(userId))
-    if (egna.length > 0) {
-      const { error: fel } = await storage.remove(egna.map(n => (mapp ? `${mapp}/${n}` : n)))
-      if (fel) throw new Error(`${hink} bort: ${fel.message}`)
-    }
-    if (!data || data.length < SIDA) return
-  }
-  throw new Error(`${hink}: för många filer`)
 }
 
 /**

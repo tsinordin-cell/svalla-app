@@ -15,7 +15,6 @@ import { Pencil, Flame, Eye, Globe, Award, Sparkles, FolderOpen, MessageCircle, 
 import { IconAnchor, IconSailboat } from '@/components/icons/SvallaIcons'
 import Icon from '@/components/Icon'
 import EditSheet from './RedigeraProfilArk'
-import { stadaGamlaProfilbilder } from '@/lib/sparaProfilbild'
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function ProfilPage() {
@@ -51,14 +50,6 @@ export default function ProfilPage() {
     }
     load()
   }, []) // eslint-disable-line
-
-  // Profilbilder från före 2026-12-24 hade originalets ändelse och låg kvar efter ett byte. De tas
-  // bort här, både direkt efter ett byte och nästa gång profilen öppnas om det inte gick då. Konton
-  // som är nyare än så har aldrig haft en sådan fil.
-  const gammaltKonto = !!user && user.created_at < '2026-12-25'
-  useEffect(() => {
-    if (gammaltKonto && user?.id && user.avatar) void stadaGamlaProfilbilder(supabase, user.id)
-  }, [supabase, gammaltKonto, user?.id, user?.avatar])
 
   if (loading) {
     return (

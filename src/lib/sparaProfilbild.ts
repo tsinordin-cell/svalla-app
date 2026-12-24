@@ -55,7 +55,7 @@ export async function sparaProfilbild(supabase: Klient, userId: string, fil: Fil
  * Kontot läses först: bara när det pekar på avatars/{id}.jpg tas filerna med andra ändelser
  * bort. Nya bilder sparas alltid som .jpg, så varken den som visas eller en som just laddas
  * upp från en annan enhet kan träffas. Kastar aldrig: går något fel ligger den gamla filen
- * kvar till nästa gång den egna profilen öppnas (app/profil/page.tsx).
+ * kvar till nästa gång bilden byts.
  */
 export async function stadaGamlaProfilbilder(supabase: Klient, userId: string): Promise<void> {
   try {

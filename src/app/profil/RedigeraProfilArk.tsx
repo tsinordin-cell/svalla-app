@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState, useRef } from 'react'
-import { FEL_LASA, laddaUppProfilbild, lasProfilbild } from '@/lib/sparaProfilbild'
+import { FEL_LASA, laddaUppProfilbild, lasProfilbild, stadaGamlaProfilbilder } from '@/lib/sparaProfilbild'
 import { createClient } from '@/lib/supabase'
 import type { User } from '@/lib/supabase'
 import { toast } from '@/components/Toast'
@@ -247,6 +247,7 @@ export default function EditSheet({ user, onClose, onSaved, provlage = false }: 
     // kräver läsrätt på kolumnerna, och den har bara den egna funktionen (2026-11-20).
     const { data: updated } = upErr ? { data: null } : await supabase.rpc('min_profil').maybeSingle()
     if (upErr || !updated) { setError('Kunde inte spara. Försök igen.'); setSaving(false); return }
+    if (nyBild) void stadaGamlaProfilbilder(supabase, user.id)
     toast('Profil sparad ✓')
     onSaved({ ...updated, email: user.email } as User)
   }

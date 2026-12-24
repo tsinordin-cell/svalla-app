@@ -12,7 +12,7 @@ import { arDmBildSokvag } from '@/lib/dmBilder'
 import { taBortDmBilder, rensaBilderForRaderadeSamtal } from '@/lib/dmBilderRensning'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { harLosenord, farskInloggning, raderingBekraftad } from '@/lib/kontoBekraftelse'
-import { rapporteraRaderingsfel, raderingsbekraftelse, stadaPersonuppgifter, taBortEgnaFiler, type RaderingsDb } from '@/lib/kontoRadering'
+import { rapporteraRaderingsfel, raderingsbekraftelse, stadaPersonuppgifter, type RaderingsDb } from '@/lib/kontoRadering'
 // TODO: wrap handlers with withSentrySimple(handler, 'account/delete') — se src/lib/api-handler.ts
 
 /**
@@ -265,9 +265,15 @@ export async function POST(req: NextRequest) {
   // ─── Steg 3b: Rensa Storage-filer ─────────────────────────────────────
   // Avatar: images-bucket, path avatars/{userId}.{ext}
   try {
-    await taBortEgnaFiler(s as unknown as RaderingsDb, 'images', 'avatars', userId)
+    const { data: avatarFiles } = await s.storage.from('images').list('avatars', {
+      search: userId,
+    })
+    if (avatarFiles && avatarFiles.length > 0) {
+      const paths = avatarFiles.map(f => `avatars/${f.name}`)
+      await s.storage.from('images').remove(paths)
+    }
   } catch (e) {
-    rapporteraRaderingsfel('storage avatars', e, userId)
+    logger.error('account-delete', 'avatar storage cleanup failed', { e: String(e), userId })
   }
 
   // Hinken trip-images finns inte i Storage (kontrollerat 2026-11-29), så
@@ -284,9 +290,15 @@ export async function POST(req: NextRequest) {
 
   // Trip-bilder: trips-bucket, prefix {userId}-
   try {
-    await taBortEgnaFiler(s as unknown as RaderingsDb, 'trips', '', userId)
+    const { data: tripFiles } = await s.storage.from('trips').list('', {
+      search: userId,
+    })
+    if (tripFiles && tripFiles.length > 0) {
+      const paths = tripFiles.map(f => f.name)
+      await s.storage.from('trips').remove(paths)
+    }
   } catch (e) {
-    rapporteraRaderingsfel('storage trips', e, userId)
+    logger.error('account-delete', 'trips storage cleanup failed', { e: String(e), userId })
   }
 
   // ─── Steg 3c: Det som inte har user_id, plus bildmappar ──────────────

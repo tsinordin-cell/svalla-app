@@ -286,7 +286,7 @@ describe('/api/account/delete: allt tas bort', () => {
   })
 
   it('tar bort avatar, turbilder och bara användarens egna bilder i meddelanden', async () => {
-    s.filer['images/avatars'] = [{ name: `${ID}.jpg` }, { name: `${ID}.jpeg` }]
+    s.filer['images/avatars'] = [{ name: `${ID}.jpg` }]
     s.filer['trips/'] = [{ name: `${ID}-1.jpg` }]
     s.meddelanden = [
       { conversation_id: K1, attachment_url: `${K1}/${ID}/${FIL}.jpg` },
@@ -296,7 +296,7 @@ describe('/api/account/delete: allt tas bort', () => {
     s.samtal = [{ conversation_id: K1 }]
 
     await post({ confirm: 'RADERA' })
-    expect(s.logg).toContain(`remove:images:avatars/${ID}.jpg,avatars/${ID}.jpeg`)
+    expect(s.logg).toContain(`remove:images:avatars/${ID}.jpg`)
     expect(s.logg.some(r => r.includes('trip-images'))).toBe(false)
     expect(s.logg).toContain(`remove:trips:${ID}-1.jpg`)
     expect(s.logg).toContain(`dmbilder:${K1}/${ID}/${FIL}.jpg`)

@@ -100,7 +100,7 @@ describe('stadaGamlaProfilbilder', () => {
       expect(lage.avatar).toContain(`/avatars/${ID}.jpg?v=`)
       expect(lage.filer.has(`${ID}.jpeg`)).toBe(true)
     })
-  it('en gammal fil som blivit kvar tas bort senare, utan nytt bildbyte', async () => {
+  it('en gammal fil som blivit kvar tas bort nästa gång städningen körs', async () => {
     const { lage, supabase } = server({ filer: [`${ID}.jpeg`, `${ID}.jpg`], avatar: adress(`${ID}.jpg?v=1`) })
     await stadaGamlaProfilbilder(supabase, ID)
     expect(lage.raderat).toEqual([`avatars/${ID}.jpeg`])
