@@ -169,7 +169,7 @@
 .fo-fraga a.fo-knapp, .fo-knapp--mer { color: var(--sea); }
 .fo-knapp--bort { color: var(--red-text); }
 /* Anmäl ligger längst till höger, för sig, så att den inte trycks på i stället för Gilla */
-.fo-knapp--anmal { margin-left: auto; font-weight: 500; }
+.fo-knapp--anmal, .fo-fraga a.fo-knapp--anmal { margin-left: auto; font-weight: 500; color: var(--txt3); }
 /* Redigera och Ta bort följs alltid åt, så att Ta bort aldrig hamnar ensam på en rad */
 .fo-egna { display: inline-flex; gap: 18px; }
 .fo-gilla { min-width: 30px; }

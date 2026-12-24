@@ -20,7 +20,7 @@ export default function InlaggVantar({ rubrik, children, href, knapp }: {
         border: '1px solid var(--fo-linje)', boxShadow: 'var(--shadow-card)',
         maxWidth: 380,
       }}>
-        <div style={{ marginBottom: 16 }} aria-hidden><Icon name="star" size={48} /></div>
+        <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'center' }} aria-hidden><Icon name="star" size={48} /></div>
         <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '0 0 10px' }}>{rubrik}</h2>
         <p style={{ fontSize: 14, color: 'var(--txt3)', lineHeight: 1.6, margin: '0 0 20px' }}>{children}</p>
         <Link href={href} className="fo-vantar-knapp">
