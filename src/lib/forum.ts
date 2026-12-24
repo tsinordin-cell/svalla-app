@@ -7,7 +7,6 @@
 
 import { kastaVidDatabasfel } from '@/lib/databasfel'
 import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
-import { antalProv, arProv, somBorttagen } from '@/lib/forhandsvisaForum'
 import { createPublicSupabaseClient, createServerSupabaseClient } from '@/lib/supabase-server'
 
 // Re-exportera typer + statisk data från den client-säkra filen
@@ -119,7 +118,7 @@ export async function getForumCategories(publik = false): Promise<ForumCategory[
         .eq('category_id', r.id)
         .eq('in_spam_queue', false)
         .neq('title', BORTTAGEN_TEXT)
-      return raknaFel || count === null ? r.thread_count : count - antalProv(r.id)
+      return raknaFel || count === null ? r.thread_count : count
     }))
     const merged = rader
       .map((r, i) => mergeWithStatic({ ...r, thread_count: antal[i] }))
@@ -158,7 +157,7 @@ export async function getThreadsByCategory(categoryId: string, page = 0, publik 
     // utloggade alla trådar utom spamkön, och spamkön filtreras bort här
     // ändå — resultatet blir detsamma som med auth-klienten.
     const supabase = publik ? createPublicSupabaseClient() : await createServerSupabaseClient()
-    const { data: radata } = await supabase
+    const { data } = await supabase
       .from('forum_threads')
       .select('id, category_id, user_id, title, body, is_pinned, is_locked, view_count, reply_count, last_reply_at, last_reply_user_id, in_spam_queue, created_at, listing_data')
       .eq('category_id', categoryId)
@@ -168,7 +167,6 @@ export async function getThreadsByCategory(categoryId: string, page = 0, publik 
       .order('last_reply_at', { ascending: false })
       .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
 
-    const data = radata?.filter(t => !arProv(t.id))
     if (!data || data.length === 0) return []
 
     // Enrich with author names + last reply authors
@@ -268,15 +266,14 @@ export async function getThreadById(id: string, publik = false): Promise<ForumTh
   // Databasfel kastas vidare (2026-11-08). Förut fångades allt och gav null, så trådsidan
   // blev 404 under ett avbrott och ersatte den cachade sidan. Saknad tråd ger fortfarande null.
   const supabase = publik ? createPublicSupabaseClient() : await createServerSupabaseClient()
-  const { data: trad, error } = await supabase
+  const { data: thread, error } = await supabase
     .from('forum_threads')
     .select('*')
     .eq('id', id)
     .eq('in_spam_queue', false)
     .single()
   kastaVidDatabasfel(error, 'forum_threads')
-  if (!trad) return null
-  const thread = somBorttagen(trad)
+  if (!thread) return null
 
   const { data: author } = await supabase
     .from('users')
