@@ -135,6 +135,9 @@ export type PathLandValidation = {
   coverage: 'full' | 'partial' | 'none'
 }
 
+/** Största avstånd mellan två prov längs en delsträcka i validatePathLand: en rastercell. */
+const PROVSTEG_M = 25
+
 /**
  * Defense-in-depth-validering av en komplett väg (djupnivå).
  * ok=false ⇒ ett VERKLIGT landfel (>50 m in i land) hittades.
@@ -148,8 +151,20 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
     const [lat1, lng1] = path[i]!
     const [lat2, lng2] = path[i + 1]!
 
-    for (let k = 1; k < SAMPLES_PER_SEGMENT; k++) {
-      const t = k / SAMPLES_PER_SEGMENT
+    // 2026-12-24 (kort de47716f): prov var 25:e meter, inte 19 prov per
+    // delsträcka oavsett längd. På en delsträcka på 2,8 km låg proven 147 m
+    // isär, och den raka linjen Riddarholmen → Saltsjöqvarn, tvärs över
+    // Slussen, godkändes fast 99 m av den ligger djupt i land. Hamnskarvning,
+    // waypoint-vägar och rak linje har inget annat landskydd än den här
+    // funktionen, och det är de som har långa delsträckor. Uppmätt samma dag:
+    // alla 724 handgjorda rutter inom täckningen klarar även den täta
+    // kontrollen. Rutnätsvägens egna delsträckor kan inte falla på den:
+    // rasterSegmentClear har redan provat dem med två prov per cell på
+    // cellnivå, och djupt i land kräver land 75 m åt alla håll. Anslutningen
+    // från anroparens punkt till första vattencell kan däremot falla.
+    const prov = Math.max(SAMPLES_PER_SEGMENT, Math.ceil(avstandM(lat1, lng1, lat2, lng2) / PROVSTEG_M))
+    for (let k = 1; k < prov; k++) {
+      const t = k / prov
       const lat = lat1 + (lat2 - lat1) * t
       const lng = lng1 + (lng2 - lng1) * t
       totalt++
@@ -167,6 +182,38 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
 
   const coverage = totalt === 0 || inne === 0 ? 'none' : inne === totalt ? 'full' : 'partial'
   return { ok: true, coverage }
+}
+
+/**
+ * Går hela vägen i rastervatten? Cellnivå: varje punkt i vägen ska ligga i en
+ * vattencell, och varje delsträcka ska klara samma kontroll som rutnätets
+ * egna genvägar (rasterSegmentClear, två prov per cell).
+ *
+ * Finns för vägar som rutnätet inte har byggt. validatePathLand räcker inte
+ * för dem: den underkänner bara land som är minst cirka 175 m brett åt alla
+ * håll, och släpper därför igenom en linje över en smal landremsa. Uppmätt
+ * 2026-12-24 (kort de47716f): Riddarholmen → Saltsjöqvarn gav en
+ * fyrpunktslinje förbi Slussen med 212 m land i rad, och validatePathLand
+ * godkände den.
+ *
+ * Punkter utanför rastrets täckning kan inte bedömas och räknas inte som land.
+ */
+export function vagIRastervatten(path: Array<[number, number]>): { ok: boolean; landVid?: string } {
+  for (let i = 0; i < path.length; i++) {
+    const [lat, lng] = path[i]!
+    if (pointOnLand(lat, lng)) {
+      return { ok: false, landVid: `punkt ${i} [${lat.toFixed(4)},${lng.toFixed(4)}]` }
+    }
+    if (i === path.length - 1) break
+    const [lat2, lng2] = path[i + 1]!
+    if (!rasterSegmentClear(lat, lng, lat2, lng2)) {
+      return {
+        ok: false,
+        landVid: `delsträcka ${i}-${i + 1} [${lat.toFixed(4)},${lng.toFixed(4)}→${lat2.toFixed(4)},${lng2.toFixed(4)}]`,
+      }
+    }
+  }
+  return { ok: true }
 }
 
 /** Legacy-wrapper för bakåtkompatibilitet */
@@ -417,9 +464,11 @@ function snapToWaterCell(lat: number, lng: number): [number, number] | null {
 
 /**
  * Genvägskontroll: hela linjen mellan två punkter måste vara rastervatten.
- * Samplas var ~15 m (under en halv cell) plus på produktionens exakta
- * 20-sampelpositioner, så validatePathLand aldrig kan underkänna något vi
- * har godkänt.
+ * Samplas var ~15 m (under en halv cell) plus på de 20 jämnt fördelade
+ * positionerna, så validatePathLand aldrig kan underkänna något vi har
+ * godkänt. Det gäller också sedan validatePathLand började prova var 25:e
+ * meter (2026-12-24): den underkänner bara punkter med land 75 m åt alla
+ * håll, och här har varje punkt en provad vattencell inom en halv cell.
  */
 function rasterSegmentClear(la1: number, ln1: number, la2: number, ln2: number): boolean {
   for (let k = 1; k < SAMPLES_PER_SEGMENT; k++) {

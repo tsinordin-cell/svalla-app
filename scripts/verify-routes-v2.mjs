@@ -12,6 +12,11 @@
  *   - ändpunkter räknas inte, eftersom hamnar ligger på kustlinjen
  *   - en enda mellanpunkt på land underkänner rutten
  *
+ * 2026-12-24: produktionens validatePathLand provar numera var 25:e meter
+ * (minst 19 prov per delsträcka). Det här skriptet provar fortfarande 19
+ * punkter per delsträcka och är alltså glesare än produktionen på långa
+ * delsträckor.
+ *
  * KÖR
  *   node scripts/verify-routes-v2.mjs
  *   node scripts/verify-routes-v2.mjs --mask=src/lib/data/land-mask.json

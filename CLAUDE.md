@@ -114,3 +114,11 @@ numren. Punkter som saknas här var statusanteckningar utan kvarstående regel.
 - **p47** Notiser skapas bara för händelser som finns (`notisRegler.ts`). Push
   till andra byggs av servern. Omnämnanden går via `omnamnanden.ts`.
   Bakgrundsarbete använder `after()`. `posthog-js` importeras aldrig statiskt.
+
+## Synk mellan Claude och Thorkel
+
+Innan arbete startas i `tsinordin-cell/svalla-app`: läs alltid de senaste kommentarerna i GitHub Issue #1066 (`https://github.com/tsinordin-cell/svalla-app/issues/1066`, "Pågående arbete: Claude och Thorkel") samt öppna PR:er för att undvika krockar med Thorkel.
+
+Kommentera kort i #1066 vilket område, vilka filer och vilken branch eller PR som tas, och uppdatera kommentaren eller lägg till en rad när PR:en öppnas eller mergas.
+
+Ändra inte filer som den andra agenten redan har markerat som pågående i #1066.

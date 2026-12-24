@@ -140,15 +140,36 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://battaxi.se/sandhamnslinjen-2/",
       "org": "battaxi.se",
-      "vad": "Sandhamnslinjen är en direkt reguljär tur som tar dig mellan Stavsnäs och Sandhamn på endast 30 minuter!, Bokade biljetter har alltid förtur, men det går även bra att köpa biljett direkt på båten., Höst 2 2026 (21/9-20/12) (Stavsnäs Båttaxi)",
-      "last": "2026-11-09",
+      "vad": "Sandhamnslinjen är en direkt reguljär tur som tar dig mellan Stavsnäs och Sandhamn på endast 30 minuter!, Bokade biljetter har alltid förtur, men det går även bra att köpa biljett direkt på båten., Jul 2026 v.52, Nyår 2026/2027 v.53, Trettonhelgen 2027 v1, Vinter 2027 (Stavsnäs Båttaxi)",
+      "last": "2026-12-24",
       "myndighet": false
     },
     {
-      "url": "https://battaxi.se/ws/media-library/064f8aced20361f244b2b24e67733021/sandhamn-host-2--26.pdf",
+      "url": "https://battaxi.se/ws/media-library/f22a6abae02b4dcee81d08559f93b8f4/sh-from-11-jan.pdf",
       "org": "battaxi.se",
-      "vad": "Höst 2, 2026, 21/9- 20/12, Måndag - Torsdag; uppmätt i tabellen: från Stavsnäs två turer måndag–torsdag, fyra fredag, tre lördag och fyra söndag",
-      "last": "2026-11-09",
+      "vad": "Vinter 2027, 11/1- 21/3, Avgångar från Stavsnäs Vinterhamn; uppmätt i tabellen: från Stavsnäs en tur måndag till torsdag, tre fredag, tre lördag och fyra söndag",
+      "last": "2026-12-24",
+      "myndighet": false
+    },
+    {
+      "url": "https://battaxi.se/ws/media-library/4d8292e0f15d8afa4e8a65f549ccecef/sh-v.52.pdf",
+      "org": "battaxi.se",
+      "vad": "Vecka 52, 21 - 27/12 2026, Avgångar från Stavsnäs Vinterhamn",
+      "last": "2026-12-24",
+      "myndighet": false
+    },
+    {
+      "url": "https://battaxi.se/ws/media-library/713c83d50be760ccb862856b4f2ce858/sh-v.53.pdf",
+      "org": "battaxi.se",
+      "vad": "Vecka 53, 28/12-3/1 2026, Avgångar från Stavsnäs Vinterhamn",
+      "last": "2026-12-24",
+      "myndighet": false
+    },
+    {
+      "url": "https://battaxi.se/ws/media-library/79010b2bf59e7414b3f8a138174f7768/sh-v.1.pdf",
+      "org": "battaxi.se",
+      "vad": "Vecka 1, 4-10/1 2027, Avgångar från Stavsnäs Vinterhamn",
+      "last": "2026-12-24",
       "myndighet": false
     },
     {
