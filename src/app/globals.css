@@ -197,6 +197,22 @@ body:has(.u-statusrad) .statusrad { display: none; }
    klockan svart över den ljusa kartan och iOS lägger sin egen oskärpa, så en mörk toning
    gjorde bara ytan grumlig (skärmbild 2026-12-24). */
 body:has(.upptack-shell) .statusrad { display: none; }
+/* ── Hemskärmsappen: klockans färg (Tom 2026-12-24, provsidan /designforslag/klockan) ──
+   På Toms iPhone var klockan svart och telefonen lade en ljus toning över bandet ovan: grått.
+   Provat på hans telefon: telefonen väljer klockans färg och sin toning efter bodyns
+   background-color, inte efter bandet. Variant A (mörk färg på body) gav vit klocka på mörk yta.
+   Sidan ska se ut som förut, så den ljusa ytan ligger kvar som en bild ovanpå färgen: en bild
+   räknas inte när telefonen läser färgen. Bara i hemskärmsappen, en vanlig webbläsare rörs inte.
+   Utforska undantas i ljust läge: där går den ljusa kartan ända upp och klockan ska vara svart.
+   Mörkt läge hade bara en toning och ingen färg alls; det får bandets mörka färg. */
+@media (display-mode: standalone) {
+  html:not([data-theme="dark"]) body:not(:has(.upptack-shell)) {
+    background: #13202f linear-gradient(var(--bg), var(--bg));
+  }
+  html[data-theme="dark"] body {
+    background-color: #0b1a28;
+  }
+}
 /* Sidtoppar som själva lägger env(safe-area-inset-top) i sin padding: de flyttas upp bakom
    klockan, i stället för att få både bodyns och sin egen luft. */
 .under-klockan { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
