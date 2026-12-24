@@ -15358,12 +15358,14 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Viktigast först: vilka båtar går i höst</h2>
 <!-- KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/ — "Från Handelshamnen finns båtpendel året runt till Hasslö, Sturkö och Trummenäs."; "Från Fisktorget börjar säsongen i maj och sträcker sig hela vägen till slutet av september."; "Från maj till september reser du ut till öar som Tjärö, Tärnö och Kastellet." (Karlshamn); "I Ronneby pågår skärgårdssäsongen mellan juni och början av september."; "Mellan Nogersund och Hanö finns skärgårdstrafik året runt."; "Gå ombord på M/F Vitaskär i Nogersund och 25 minuter senare befinner du dig på sköna Hanö." (sidan uppdaterad 2026-10-08, läst 2026-10-18) -->
 <!-- KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/ — "Mellan Handelshamnen och Hasslö finns det skärgårdstrafik året runt"; "Mellan Handelshamnen och Sturkö finns det skärgårdstrafik året runt"; Fisktorget–Kastellet: "Nu vilar båten upp sig. Välkommen tillbaka sommaren 2027!"; "För Trummenäs, Hasslö- och Sturköpendeln och linjen Yttre Park–Stenshamn gäller samma biljetter, priser och rabatter" (läst 2026-10-18) -->
-<!-- KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "Aspöleden går mellan Karlskrona och Aspö i Karlskrona skärgård."; "överfartstiden är cirka 25 minuter"; "Resan med vägfärjan är avgiftsfri."; "Vi har nu inlett arbetet med att ta fram en ny tidtabell för Aspöleden" (läst 2026-10-18) -->
+<!-- KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "Aspöleden går mellan Karlskrona och Aspö i Karlskrona skärgård."; "överfartstiden är cirka 25 minuter"; "Resan med vägfärjan är avgiftsfri." (läst 2026-10-18) -->
 <!-- KÄLLA: https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/tjaro.html — "Dit kan du ta dig med båt från Järnavik, som går till Tjärö under sommaren och tar ungefär en kvart."; "Skärgårdsbåtar från Karlshamn trafikerar också ön under sommaren" (läst 2026-10-18) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
 <li><strong>Handelshamnen i Karlskrona, året runt:</strong> Blekingetrafikens pendelbåtar går till Hasslö, <a href="/o/sturko">Sturkö</a> och Trummenäs hela året. Samma biljetter gäller på alla tre och på linjen Yttre Park till Stenshamn.</li>
 <li><strong>Fisktorget i Karlskrona, stängt:</strong> båtarna till Kastellet, Nättraby och Stenshamn från Fisktorget går från maj till slutet av september. Blekingetrafiken skriver "välkommen tillbaka sommaren 2027".</li>
-<li><strong>Vägfärjan till <a href="/o/aspo-blekinge">Aspö</a>, året runt:</strong> Trafikverkets Aspöleden går mellan Karlskrona och Aspö, tar cirka 25 minuter och är avgiftsfri. Trafikverket arbetar med en ny tidtabell för leden, så sök aktuella tider i appen Trafikinfo Färjerederiet innan du åker.</li>
+<!-- Rättad 2026-12-24: texten sa att Trafikverket arbetade med en ny tidtabell för Aspöleden ("Vi har nu inlett arbetet med att ta fram en ny tidtabell för Aspöleden", läst 2026-10-18). Enligt läsningen 2026-12-21 börjar den nya tidtabellen gälla 1 januari 2027. -->
+<!-- KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "Den nya tidtabellen börjar gälla den 1 januari 2027." (läst 2026-12-21) -->
+<li><strong>Vägfärjan till <a href="/o/aspo-blekinge">Aspö</a>, året runt:</strong> Trafikverkets Aspöleden går mellan Karlskrona och Aspö, tar cirka 25 minuter och är avgiftsfri. Leden har en ny tidtabell som gäller från 1 januari 2027, så sök aktuella tider i appen Trafikinfo Färjerederiet innan du åker.</li>
 <li><strong>Nogersund till <a href="/o/hano">Hanö</a>, året runt:</strong> M/F Vitaskär går från Nogersund i Sölvesborgs kommun och är framme på Hanö efter 25 minuter.</li>
 <li><strong>Karlshamn och Ronneby, stängt:</strong> båtarna från Karlshamn till <a href="/o/tjaro">Tjärö</a>, Tärnö och Kastellet går maj till september, och Ronnebys skärgårdssäsong är juni till början av september. Enligt Länsstyrelsen går båten från Järnavik till Tjärö bara under sommaren, så Tjärö når du inte med reguljär båt i höst.</li>
 </ul>
@@ -15393,7 +15395,9 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Innan du åker</h2>
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong>Sök resan samma dag:</strong> Aspöledens tidtabell är under omarbetning, och pendelbåtarna går glesare på helger. Blekingetrafikens app och Trafikverkets Trafikinfo Färjerederiet visar dagens turer.</li>
+<!-- Rättad 2026-12-24: texten sa att Aspöledens tidtabell var under omarbetning ("Vi har nu inlett arbetet med att ta fram en ny tidtabell för Aspöleden", läst 2026-10-18). Enligt läsningen 2026-12-21 börjar den nya tidtabellen gälla 1 januari 2027. -->
+<!-- KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "Den nya tidtabellen börjar gälla den 1 januari 2027." (läst 2026-12-21) -->
+<li><strong>Sök resan samma dag:</strong> Aspöleden har en ny tidtabell som gäller från 1 januari 2027, och pendelbåtarna går glesare på helger. Blekingetrafikens app och Trafikverkets Trafikinfo Färjerederiet visar dagens turer.</li>
 <li><strong>Ta med mat:</strong> caféerna på Sturkö och Aspö är sommaröppna. Räkna med att inget är öppet på öarna.</li>
 <li><strong>Hund och eld:</strong> på Hanö och Tjärö gäller reservatsregler. Kopplad hund, eld bara på anvisade platser.</li>
 </ul>
@@ -15482,13 +15486,14 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://www.waxholmsbolaget.se/tidtabeller — "Fartygen kan ändras med kort varsel." (läst 2026-09-29) -->
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/h30.pdf — Simpnäs–Arholma till "12 DECEMBER 2026", anmärkning C: förbokas "senast kl. 19.00 dag före resdag" (läst 2026-09-30) -->
 <!-- KÄLLA: /farjor FAQ (waxholmsbolaget.se och sl.se, läst 2026-09-19): SL:s periodbiljetter på 30 dagar eller mer gäller i hela Waxholmsbolagets trafik 14 september till 29 april -->
-<!-- KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "Vi har nu inlett arbetet med att ta fram en ny tidtabell för Aspöleden" (läst 2026-10-18) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/h27.pdf — "27A STOCKHOLM – VAXHOLM – NORRSUND – ARHOLMA"; "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026" (läst 2026-12-13) -->
 <!-- KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "Gäller: 2026-12-13till2027-04-11" (läst 2026-12-13) -->
 <li><strong>Sök hemresan först.</strong> På hösten är sista båten ofta tidig. Flera tabeller byttes 1 november och 13 december 2026, och Waxholmsbolagets vintertabeller gäller till 11 april 2027. Boka inte boendet förrän du sett att det finns en båt hem.</li>
 <li><strong>Kontrollera om turen måste förbokas.</strong> Passbåten Simpnäs till Arholma har turer som ska beställas senast klockan 19 dagen före. Liknande regler finns på andra små linjer.</li>
-<li><strong>Räkna med ändringar.</strong> Waxholmsbolaget skriver att fartygen kan ändras med kort varsel, och Trafikverket arbetar med en ny tidtabell för Aspöleden i Blekinge. Titta i reseplaneraren samma morgon.</li>
+<!-- Rättad 2026-12-24: texten sa att Trafikverket arbetade med en ny tidtabell för Aspöleden ("Vi har nu inlett arbetet med att ta fram en ny tidtabell för Aspöleden", läst 2026-10-18). Enligt läsningen 2026-12-21 börjar den nya tidtabellen gälla 1 januari 2027. -->
+<!-- KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/aspoleden/ — "Den nya tidtabellen börjar gälla den 1 januari 2027." (läst 2026-12-21) -->
+<li><strong>Räkna med ändringar.</strong> Waxholmsbolaget skriver att fartygen kan ändras med kort varsel, och Aspöleden i Blekinge har en ny tidtabell som gäller från 1 januari 2027. Titta i reseplaneraren samma morgon.</li>
 <li><strong>Rätt biljett.</strong> I Stockholm gäller SL:s periodbiljetter på 30 dagar eller mer i hela Waxholmsbolagets trafik från 14 september till 29 april. I Blekinge gäller samma biljetter på pendelbåtarna från Handelshamnen till Hasslö, Sturkö och Trummenäs.</li>
 </ul>
 
