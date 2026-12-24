@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase'
 import { track } from '@/lib/analytics-events'
 import { rangordnaForslag } from '@/lib/rangordnaForslag'
 import { validateUsername } from '@/lib/username'
-import { FEL_LASA, lasProfilbild, laddaUppProfilbild, sparaProfilbild } from '@/lib/sparaProfilbild'
+import { FEL_LASA, lasProfilbild, laddaUppProfilbild, sparaProfilbild, stadaGamlaProfilbilder } from '@/lib/sparaProfilbild'
 import { GUIDE_VERSION } from '@/lib/guidenForst'
 import { GUIDE_OK_NYCKEL } from '@/components/GuideKontroll'
 import { normaliseraHamn, ortForHamn, hittaHamn } from '@/lib/hamnval'
@@ -521,6 +521,7 @@ export default function OnboardingFlow({ userId, halsning, befintligt = false, s
         const bildUrl = bildFil ? await laddaUppProfilbild(supabase, userId, bildFil) : undefined
         const { error: e } = await supabase.from('users').update({ username: namn, ...(bildUrl ? { avatar: bildUrl } : {}) }).eq('id', userId)
         if (e) throw new Error(e.code === '23505' ? 'Namnet är redan taget. Prova ett annat.' : 'Kunde inte spara. Försök igen.')
+        if (bildUrl) void stadaGamlaProfilbilder(supabase, userId)
         setBildFil(null)
       }
       setSaving(false)
