@@ -122,7 +122,7 @@
 .fo-hav *, .fo-trad * { box-sizing: border-box; }
 .fo-hav a, .fo-trad a.fo-ny { text-decoration: none; }
 .fo-hav a:focus-visible, .fo-hav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.fo-hav-stjarnor { position: absolute; inset: 0; width: 100%; height: 120px; pointer-events: none; }
+.fo-hav-stjarnor { position: absolute; top: 0; right: 0; width: 100%; max-width: 560px; height: 120px; pointer-events: none; }
 .fo-hav-in { position: relative; max-width: 752px; margin: 0 auto; padding: 8px 16px 0; }
 .fo-hav-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .fo-stig { display: flex; align-items: center; min-width: 0; font-size: 16px; font-weight: 600; }
@@ -141,7 +141,7 @@
   .fo-hav-knappar:has(> :nth-child(2)) .fo-hav-knapp:has(.fo-hav-ord) { padding: 0; }
 }
 .fo-lost { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; padding: 4px 11px 4px 9px; border-radius: 999px; background: rgba(120, 230, 165, 0.18); color: #b9f5d0; font-size: 14px; font-weight: 600; }
-.fo-hav-titel { margin: 14px 0 0; max-width: 22em; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; text-wrap: pretty; overflow-wrap: anywhere; color: #fff; }
+.fo-hav-titel { margin: 14px 0 0; max-width: 22em; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere; color: #fff; }
 .fo-lost + .fo-hav-titel { margin-top: 10px; }
 .fo-hav-vem { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 14px; font-size: 14px; }
 .fo-hav-person { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; min-height: 44px; color: #fff; }
@@ -177,7 +177,7 @@
 .fo-h--trad { align-items: center; padding: 22px 0 6px; }
 .fo-h--trad h2 { font-variant-numeric: lining-nums; }
 .fo-sortera { position: relative; display: inline-flex; align-items: center; color: var(--sea); }
-.fo-sortera select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 20px 0 8px; border: 0; background: transparent; color: var(--sea); font: inherit; font-size: 16px; font-weight: 600; text-align: right; text-align-last: right; cursor: pointer; }
+.fo-h .fo-sortera select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 20px 0 8px; border: 0 !important; background: transparent !important; color: var(--sea) !important; font: inherit; font-size: 16px; font-weight: 600; text-align: right; text-align-last: right; cursor: pointer; }
 .fo-sortera option { color: #192830; background: #fff; }
 .fo-sortera svg { position: absolute; right: 0; pointer-events: none; }
 .fo-svar { list-style: none; margin: 0; padding: 8px 0 0; }
