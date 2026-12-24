@@ -1,10 +1,20 @@
+import path from 'node:path'
 import type { NextConfig } from 'next'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import {
+  anpassaCache,
+  cliGarAttKora,
+  delNamn,
   kallkartDevtool,
   kallkartLage,
   kallkartRad,
-  sentryPluginInstallningar, kartorUtanforFunktionerna, kartorForDel } from './src/lib/sentryKallkartor'
+  kartorForDel,
+  kartorUtanforFunktionerna,
+  sentryPluginInstallningar,
+  stadRad,
+  taBortKartor,
+  utanNyckel,
+} from './src/lib/sentryKallkartor'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -429,8 +439,39 @@ const nextConfig: NextConfig = {
 }
 
 /**
+ * Skapar insticksprogrammet för en del av bygget, eller ger null om det inte går. Då byggs
+ * den delen utan källkartor och bygget fortsätter.
+ */
+function skapaInsticksprogram(
+  lage: Extract<typeof kallkartor, { pa: true }>,
+  del: { isServer: boolean; nextRuntime?: string; dir: string; distDir?: string },
+  nyckel: string,
+) {
+  try {
+    // Läses in först här, så att varken next dev eller ett bygge utan nyckel laddar det.
+    // sentry-cli slås upp från insticksprogrammets egen plats, som det själv gör.
+    const karnan = require.resolve('@sentry/bundler-plugin-core')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const cli = require(require.resolve('@sentry/cli', { paths: [karnan] })) as { getPath(): string }
+    if (!cliGarAttKora(cli.getPath())) throw new Error('sentry-cli finns inte eller går inte att köra.')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { sentryWebpackPlugin } = require('@sentry/webpack-plugin') as typeof import('@sentry/webpack-plugin')
+    return sentryWebpackPlugin(sentryPluginInstallningar(lage, del, nyckel))
+  } catch (fel) {
+    const text = fel instanceof Error ? fel.message : String(fel)
+    console.warn(
+      `[källkartor] VARNING: ${delNamn(del)} byggs utan källkartor, insticksprogrammet gick inte att starta. ` +
+        utanNyckel(text, nyckel),
+    )
+    return null
+  }
+}
+
+/**
  * Bygget med källkartor till Sentry. Används bara när kallkartLage säger PÅ.
  * Skälen till att det inte är withSentryConfig står i src/lib/sentryKallkartor.ts.
+ * nextConfig ovan har ingen egen webpack-funktion och ingen egen krok efter
+ * kompileringen. Får den det ska de anropas härifrån.
  */
 function medKallkartor(
   grund: NextConfig,
@@ -448,18 +489,24 @@ function medKallkartor(
       ...grund.outputFileTracingExcludes,
       '*': [...(grund.outputFileTracingExcludes?.['*'] ?? []), ...kartorUtanforFunktionerna(grund.distDir)],
     },
+    compiler: {
+      ...grund.compiler,
+      // Körs i huvudprocessen när alla tre delarna är kompilerade. Här tas de kartor bort
+      // som insticksprogrammet inte hann med, och antalet skrivs i byggloggen.
+      async runAfterProductionCompile({ projectDir, distDir }) {
+        console.log(stadRad(taBortKartor(path.join(path.resolve(projectDir, distDir), 'static'))))
+      },
+    },
     webpack(config, { dev, isServer, nextRuntime, dir }) {
-      if (dev || !kartorForDel(lage, isServer)) return config
+      if (dev) return config
+      const medKartor = kartorForDel(lage, isServer)
+      anpassaCache(config.cache, medKartor)
+      if (!medKartor) return config
+      // Kartor skapas bara om det också finns något som tar hand om dem.
+      const insticksprogram = skapaInsticksprogram(lage, { isServer, nextRuntime, dir, distDir: grund.distDir }, nyckel)
+      if (!insticksprogram) return config
       if (!config.devtool) config.devtool = kallkartDevtool(isServer)
-      // Läses in först här, så att varken next dev eller ett bygge utan nyckel laddar det.
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const { sentryWebpackPlugin } = require('@sentry/webpack-plugin') as typeof import('@sentry/webpack-plugin')
-      config.plugins = config.plugins ?? []
-      config.plugins.push(
-        sentryWebpackPlugin(
-          sentryPluginInstallningar(lage, { isServer, nextRuntime, dir, distDir: grund.distDir }, nyckel),
-        ),
-      )
+      config.plugins = [...(config.plugins ?? []), insticksprogram]
       return config
     },
   }

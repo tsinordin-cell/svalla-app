@@ -1,6 +1,11 @@
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSentryBuildPluginManager } from '@sentry/bundler-plugin-core'
 import {
+  anpassaCache,
+  cliGarAttKora,
   kallkartDevtool,
   kallkartLage,
   kallkartRad,
@@ -8,6 +13,8 @@ import {
   kartorUtanforFunktionerna,
   rensaKallvag,
   sentryPluginInstallningar,
+  stadRad,
+  taBortKartor,
   utanNyckel,
 } from './sentryKallkartor'
 
@@ -34,6 +41,20 @@ describe('kallkartLage', () => {
   it('är på i produktion med nyckel och projekt, organisationen är frivillig', () => {
     expect(kallkartLage(PA)).toEqual({ pa: true, projekt: 'provprojekt', org: undefined, server: false })
     expect(kallkartLage({ ...PA, SENTRY_ORG: ' svalla ' })).toEqual({ pa: true, projekt: 'provprojekt', org: 'svalla', server: false })
+  })
+
+  it('är av när nyckeln inte bär organisationen och SENTRY_ORG saknas', () => {
+    // En sådan nyckel laddar inte upp något utan organisation. Raden ska då inte säga PÅ.
+    const utan = kallkartLage({ ...PA, SENTRY_AUTH_TOKEN: 'lats-personlig-nyckel' })
+    expect(utan).toEqual({ pa: false, saknas: ['SENTRY_ORG (nyckeln är ingen organisationsnyckel)'] })
+    const med = kallkartLage({ ...PA, SENTRY_AUTH_TOKEN: 'lats-personlig-nyckel', SENTRY_ORG: 'svalla' })
+    expect(med).toEqual({ pa: true, projekt: 'provprojekt', org: 'svalla', server: false })
+    expect(kallkartRad(utan)).not.toContain('lats-personlig-nyckel')
+  })
+
+  it('är av när SENTRY_ORG är satt men bara blanksteg', () => {
+    expect(kallkartLage({ ...PA, SENTRY_ORG: '   ' })).toEqual({ pa: false, saknas: ['SENTRY_ORG (satt men tom)'] })
+    expect(kallkartLage({ ...PA, SENTRY_ORG: '' }).pa).toBe(true)
   })
 
   it('serverdelen får kartor bara när den begärs uttryckligen', () => {
@@ -123,7 +144,7 @@ describe('sentryPluginInstallningar', () => {
     expect(() => o.errorHandler?.(new Error(`401 Unauthorized, token ${NYCKEL}`))).not.toThrow()
     expect(varning).toHaveBeenCalledTimes(1)
     const rad = String(varning.mock.calls[0]?.[0])
-    expect(rad).toContain('middleware kunde inte laddas upp')
+    expect(rad).toContain('middleware: uppladdningen till Sentry eller städningen efteråt misslyckades. Bygget fortsätter.')
     expect(rad).toContain('Bygget fortsätter')
     expect(rad).not.toContain(NYCKEL)
   })
@@ -159,5 +180,83 @@ describe('kartorUtanforFunktionerna', () => {
   it('pekar på serverns kartor i byggmappen', () => {
     expect(kartorUtanforFunktionerna()).toEqual(['.next/server/**/*.map'])
     expect(kartorUtanforFunktionerna('ut\\bygg')).toEqual(['ut/bygg/server/**/*.map'])
+  })
+})
+
+describe('anpassaCache', () => {
+  const VERSION = '/vercel/path0/node_modules/next/dist/build|15.5.29|{"crossOrigin":null,"webpack":true,"serverSourceMaps":false}'
+
+  it('en del utan kartor får samma cache som när läget är av', () => {
+    const cache = { type: 'filesystem', version: VERSION, buildDependencies: { config: ['/vercel/path0/next.config.ts'] } }
+    anpassaCache(cache, false)
+    expect(cache.version).toBe(VERSION.replace('"webpack":true', '"webpack":false'))
+    expect('buildDependencies' in cache).toBe(false)
+  })
+
+  it('en del med kartor får en egen version och behåller sitt byggberoende', () => {
+    const cache = { type: 'filesystem', version: VERSION, buildDependencies: { config: ['/vercel/path0/next.config.ts'] } }
+    anpassaCache(cache, true)
+    expect(cache.version).toBe(`${VERSION}|kallkartor`)
+    expect(cache.buildDependencies).toEqual({ config: ['/vercel/path0/next.config.ts'] })
+  })
+
+  it('gör ingenting med en cache den inte känner igen', () => {
+    for (const c of [undefined, false, true, { type: 'memory' }]) expect(() => anpassaCache(c, false)).not.toThrow()
+    const utanVersion = { type: 'memory' }
+    anpassaCache(utanVersion, true)
+    expect(utanVersion).toEqual({ type: 'memory' })
+  })
+
+  it('Next bygger fortfarande versionen på det sätt som anpassaCache räknar med', () => {
+    // Snubbeltråd: ändrar en uppgradering av Next de här raderna ska anpassaCache läsas om.
+    const kalla = fs.readFileSync(path.join(process.cwd(), 'node_modules/next/dist/build/webpack-config.js'), 'utf8')
+    expect(kalla).toContain('webpack: !!config.webpack,')
+    expect(kalla).toContain('if (config.webpack && config.configFile) {')
+    expect(kalla).toMatch(/const configVars = JSON\.stringify\(\{/)
+  })
+})
+
+describe('taBortKartor och stadRad', () => {
+  let mapp = ''
+  afterEach(() => {
+    if (mapp) fs.rmSync(mapp, { recursive: true, force: true })
+    mapp = ''
+  })
+
+  it('tar bort alla kartor i alla undermappar, räknar dem och lämnar allt annat', () => {
+    mapp = fs.mkdtempSync(path.join(os.tmpdir(), 'kallkartor-test-'))
+    const filer = ['chunks/a.js', 'chunks/a.js.map', 'chunks/app/sida/page.js', 'chunks/app/sida/page.js.map', 'css/stil.css', 'css/stil.css.map', 'abc123/_buildManifest.js', 'media/karta.map.png']
+    for (const f of filer) {
+      fs.mkdirSync(path.dirname(path.join(mapp, f)), { recursive: true })
+      fs.writeFileSync(path.join(mapp, f), 'x')
+    }
+    expect(taBortKartor(mapp)).toEqual({ borttagna: 3, kvar: 0 })
+    const kvar = filer.filter(f => fs.existsSync(path.join(mapp, f)))
+    expect(kvar).toEqual(['chunks/a.js', 'chunks/app/sida/page.js', 'css/stil.css', 'abc123/_buildManifest.js', 'media/karta.map.png'])
+    expect(taBortKartor(mapp)).toEqual({ borttagna: 0, kvar: 0 })
+  })
+
+  it('en mapp som inte finns ger noll och kastar inte', () => {
+    expect(taBortKartor(path.join(os.tmpdir(), 'kallkartor-finns-inte-xyz'))).toEqual({ borttagna: 0, kvar: 0 })
+  })
+
+  it('raden säger hur många som togs bort, och varnar när något ligger kvar', () => {
+    expect(stadRad({ borttagna: 418, kvar: 0 })).toBe('[källkartor] Städat efter kompileringen: 418 källkartor låg kvar under static och togs bort. 0 ligger kvar.')
+    expect(stadRad({ borttagna: 3, kvar: 2 })).toContain('VARNING: 2 källkartor under static gick inte att ta bort')
+  })
+})
+
+describe('cliGarAttKora', () => {
+  it('ja för en körbar fil, nej för en fil som saknas, en mapp och en fil utan körrätt', () => {
+    expect(cliGarAttKora(process.execPath)).toBe(true)
+    expect(cliGarAttKora(path.join(os.tmpdir(), 'finns-inte-sentry-cli'))).toBe(false)
+    expect(cliGarAttKora(os.tmpdir())).toBe(false)
+    const fil = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kallkartor-cli-')), 'sentry-cli')
+    fs.writeFileSync(fil, '#!/bin/sh\n', { mode: 0o644 })
+    // Som root går allt att köra enligt access(), därför prövas bara riktningen som går att lita på.
+    if (process.getuid?.() !== 0) expect(cliGarAttKora(fil)).toBe(false)
+    fs.chmodSync(fil, 0o755)
+    expect(cliGarAttKora(fil)).toBe(true)
+    fs.rmSync(path.dirname(fil), { recursive: true, force: true })
   })
 })
