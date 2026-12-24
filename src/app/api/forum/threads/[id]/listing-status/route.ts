@@ -6,6 +6,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { andraEgen } from '@/lib/forumSkriv'
 
 const ALLOWED_STATUSES = ['aktiv', 'reserverad', 'sald'] as const
 type Status = typeof ALLOWED_STATUSES[number]
@@ -55,10 +56,7 @@ export async function PATCH(
   const currentListing = (thread.listing_data ?? {}) as Record<string, unknown>
   const updatedListing = { ...currentListing, status }
 
-  const { error: updateErr } = await supabase
-    .from('forum_threads')
-    .update({ listing_data: updatedListing })
-    .eq('id', id)
+  const { error: updateErr } = await andraEgen('forum_threads', id, user.id, { listing_data: updatedListing })
 
   if (updateErr) {
     console.error('[listing-status] update failed:', updateErr)

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { ANDRING_STOPPAD, andraEgen } from '@/lib/forumSkriv'
+import { arAllvarligtInnehall } from '@/lib/moderation'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { arDatabasfel } from '@/lib/databasfel'
 import { raknaOmTrad, taBortSvar } from '@/lib/forumRadering'
@@ -37,10 +39,9 @@ export async function PATCH(
       return NextResponse.json({ error: 'Inte behörig.' }, { status: 403 })
     }
 
-    const { error } = await supabase
-      .from('forum_posts')
-      .update({ body: trimBody })
-      .eq('id', id)
+    if (arAllvarligtInnehall(trimBody)) return NextResponse.json({ error: ANDRING_STOPPAD }, { status: 400 })
+
+    const { error } = await andraEgen('forum_posts', id, user.id, { body: trimBody })
 
     if (error) {
       console.error('[forum/posts/[id]] patch error:', error)

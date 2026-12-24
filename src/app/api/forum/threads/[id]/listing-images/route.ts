@@ -7,6 +7,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { andraEgen } from '@/lib/forumSkriv'
 
 const ALLOWED_HOST_SUFFIX = '.supabase.co'
 const MAX_IMAGES = 8
@@ -71,10 +72,7 @@ export async function PATCH(
   const currentListing = (thread.listing_data ?? {}) as Record<string, unknown>
   const updatedListing = { ...currentListing, images }
 
-  const { error: updateErr } = await supabase
-    .from('forum_threads')
-    .update({ listing_data: updatedListing })
-    .eq('id', id)
+  const { error: updateErr } = await andraEgen('forum_threads', id, user.id, { listing_data: updatedListing })
 
   if (updateErr) {
     console.error('[listing-images] update failed:', updateErr)
