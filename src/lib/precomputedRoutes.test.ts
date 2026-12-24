@@ -7,6 +7,7 @@
 // (sjövägen genom Baggensstäket är 42) i en månad. Det här testet gör att
 // en sådan glidning mellan raster och precompute syns i CI nästa gång.
 import { describe, expect, it } from 'vitest'
+import kanda from './data/kanda-landtraffar.json'
 import data from './data/precomputed-routes.json'
 import { inMaskCoverage, validatePathLand } from './landMask'
 
@@ -20,6 +21,24 @@ const gcKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) 
   return 2 * R * Math.asin(Math.sqrt(h))
 }
 
+type P = [number, number]
+const KANDA = (kanda as unknown as { strackor: Array<[P, P, number]> }).strackor
+
+/** Kortaste avståndet i meter mellan delsträckorna p-q och a-b. Plan räkning kring a, duger på hundra meters håll. */
+function avstandMellan(p: P, q: P, a: P, b: P): number {
+  const k = Math.cos((a[0] * Math.PI) / 180) * 111320
+  const plan = (v: P): P => [(v[1] - a[1]) * k, (v[0] - a[0]) * 111320]
+  const p1 = plan(p), q1 = plan(q), a1: P = [0, 0], b1 = plan(b)
+  const sida = (u: P, v: P, w: P): number => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0])
+  if (sida(p1, q1, a1) * sida(p1, q1, b1) < 0 && sida(a1, b1, p1) * sida(a1, b1, q1) < 0) return 0 // de korsar varandra
+  const tillStracka = (u: P, v: P, w: P): number => {
+    const dx = w[0] - v[0], dy = w[1] - v[1], l2 = dx * dx + dy * dy
+    const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((u[0] - v[0]) * dx + (u[1] - v[1]) * dy) / l2))
+    return Math.hypot(u[0] - v[0] - t * dx, u[1] - v[1] - t * dy)
+  }
+  return Math.min(tillStracka(p1, a1, b1), tillStracka(q1, a1, b1), tillStracka(a1, p1, q1), tillStracka(b1, p1, q1))
+}
+
 describe('precomputed-routes', () => {
   it('varje rutt inom rastrets täckning klarar produktionens landkontroll', () => {
     const fel: string[] = []
@@ -28,6 +47,39 @@ describe('precomputed-routes', () => {
       if (!inMaskCoverage(r.from.lat, r.from.lng) || !inMaskCoverage(r.to.lat, r.to.lng)) continue
       const v = validatePathLand(r.waypoints as Array<[number, number]>)
       if (!v.ok) fel.push(`${r.id} korsar land vid ${v.crossesAt}`)
+    }
+    expect(fel).toEqual([])
+  })
+
+  it('ingen rutt går närmare än 20 m från en känd landsträcka', () => {
+    // kanda-landtraffar.json listar sträckor där en färdigräknad rutt har gått
+    // över land enligt OpenStreetMaps kustlinje. MÄTT 2026-12-24 med
+    // scripts/kontrollera-rutter-mot-kustlinje.ts, som också lade om de 103
+    // rutter som gick över eller tätt intill det landet. Kartan går inte att
+    // läsa i CI, men listan gör det: en rutt som läggs tillbaka över samma
+    // udde fälls här. Före rättningen låg 86 rutter närmare än 20 m från någon
+    // av sträckorna, efter den ligger den närmaste 24 m ifrån.
+    //
+    // Testet ser bara känt land. Nytt land hittar bara skriptet, som behöver
+    // nätet och därför körs för hand. Listan ska bara växa: skriptet lägger
+    // till rader och tar aldrig bort någon.
+    expect(KANDA.length).toBeGreaterThanOrEqual(31)
+    const fel: string[] = []
+    for (const r of ROUTES) {
+      const w = r.waypoints as P[] | undefined
+      if (!w || w.length < 2) continue
+      let narmast = Infinity, vid: P | null = null
+      for (const [a, b] of KANDA) {
+        for (let i = 0; i < w.length - 1; i++) {
+          const p = w[i]!, q = w[i + 1]!
+          // Grovt först: delsträckor drygt 200 m bort eller mer räknas inte.
+          if (Math.min(p[0], q[0]) - 0.002 > Math.max(a[0], b[0]) || Math.max(p[0], q[0]) + 0.002 < Math.min(a[0], b[0])) continue
+          if (Math.min(p[1], q[1]) - 0.004 > Math.max(a[1], b[1]) || Math.max(p[1], q[1]) + 0.004 < Math.min(a[1], b[1])) continue
+          const m = avstandMellan(p, q, a, b)
+          if (m < narmast) { narmast = m; vid = a }
+        }
+      }
+      if (narmast < 20) fel.push(`${r.id}: ${Math.round(narmast)} m från landsträckan vid [${vid}]`)
     }
     expect(fel).toEqual([])
   })
