@@ -1,6 +1,16 @@
 import type { NextConfig } from 'next'
+import { PHASE_PRODUCTION_BUILD } from 'next/constants'
+import {
+  kallkartDevtool,
+  kallkartLage,
+  kallkartRad,
+  sentryPluginInstallningar,
+} from './src/lib/sentryKallkartor'
 
 const isDev = process.env.NODE_ENV === 'development'
+
+// Källkartor till Sentry. Avslaget tills nyckeln finns, se src/lib/sentryKallkartor.ts.
+const kallkartor = kallkartLage(process.env)
 
 // I dev behövs unsafe-eval för Next.js HMR/fast refresh.
 // I produktion tas det bort för att stärka XSS-skyddet.
@@ -419,7 +429,46 @@ const nextConfig: NextConfig = {
   },
 }
 
-// withSentryConfig kräver SENTRY_AUTH_TOKEN för source map-upload.
-// Lägg till den i Vercel env vars när Sentry-kontot är skapat.
-// Sentry runtime (error capturing) fungerar ändå via sentry.client.config.ts.
-export default nextConfig
+/**
+ * Bygget med källkartor till Sentry. Används bara när kallkartLage säger PÅ.
+ * Skälen till att det inte är withSentryConfig står i src/lib/sentryKallkartor.ts.
+ */
+function medKallkartor(
+  grund: NextConfig,
+  lage: Extract<typeof kallkartor, { pa: true }>,
+  nyckel: string,
+): NextConfig {
+  return {
+    ...grund,
+    // En egen webpack-funktion stänger annars av Nexts arbetsprocesser för
+    // kompileringen (next/dist/build/index.js, useBuildWorker). De behövs för
+    // minnet: byggmaskinen har 8 GB.
+    experimental: { ...grund.experimental, webpackBuildWorker: true },
+    webpack(config, { dev, isServer, nextRuntime, dir }) {
+      if (dev) return config
+      if (!config.devtool) config.devtool = kallkartDevtool(isServer)
+      // Läses in först här, så att varken next dev eller ett bygge utan nyckel laddar det.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { sentryWebpackPlugin } = require('@sentry/webpack-plugin') as typeof import('@sentry/webpack-plugin')
+      config.plugins = config.plugins ?? []
+      config.plugins.push(
+        sentryWebpackPlugin(
+          sentryPluginInstallningar(lage, { isServer, nextRuntime, dir, distDir: grund.distDir }, nyckel),
+        ),
+      )
+      return config
+    },
+  }
+}
+
+export default function svallaConfig(phase: string): NextConfig {
+  // En rad per bygge om läget, så att det går att läsa i Vercels bygglogg om
+  // variablerna har kommit på plats. Next läser den här filen i flera
+  // processer under ett bygge, därför flaggan: raden skrivs en gång.
+  if (phase === PHASE_PRODUCTION_BUILD && !process.env.SVALLA_KALLKARTRAD_SKRIVEN) {
+    process.env.SVALLA_KALLKARTRAD_SKRIVEN = '1'
+    console.log(kallkartRad(kallkartor))
+  }
+  if (!kallkartor.pa) return nextConfig
+  return medKallkartor(nextConfig, kallkartor, (process.env.SENTRY_AUTH_TOKEN ?? '').trim())
+}
