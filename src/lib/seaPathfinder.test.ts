@@ -151,6 +151,43 @@ describe('validatePathLand: långa delsträckor provas lika tätt som korta', ()
   }, 60_000)
 })
 
+// ── Utanför rastrets täckning lämnas ingen skarvad linje ut (2026-12-24) ────
+//
+// Landrastret täcker Stockholms skärgård och Mälaren. Utanför det kontrollerar
+// validatePathLand ingenting, och det enda biblioteket hade att ge var en rät
+// linje mellan närmaste noder. Uppmätt före rättningen: alla sex paren nedan
+// gav quality 'waypoint' och fyra punkter, Göteborg → Marstrand rakt över
+// Hisingen.
+
+describe('findSeaPathWithQuality: ingen skarvad linje utanför rastrets täckning', () => {
+  const UTANFOR: Array<[string, number, number, number, number]> = [
+    ['Göteborg Lilla Bommen → Marstrand', 57.7108, 11.9668, 57.886, 11.585],
+    ['Marstrand → Smögen', 57.886, 11.585, 58.354, 11.224],
+    ['Saltholmen → Styrsö', 57.6605, 11.8405, 57.617, 11.795],
+    ['Strömstad → Sydkoster', 58.938, 11.171, 58.892, 11.022],
+    ['Lysekil → Fiskebäckskil', 58.274, 11.435, 58.246, 11.461],
+    ['Karlskrona → Aspö', 56.160, 15.59, 56.12, 15.52],
+  ]
+
+  it.each(UTANFOR)('%s: ingen väg', (_namn, a, b, c, d) => {
+    expect(inMaskCoverage(a, b)).toBe(false)
+    expect(inMaskCoverage(c, d)).toBe(false)
+    const r = findSeaPathWithQuality(a, b, c, d)
+    expect(r.quality).toBe('unavailable')
+    expect(r.path).toBeNull()
+  }, 60_000)
+
+  it('svaret har bara path och quality, ingen intern märkning läcker ut', () => {
+    const r = findSeaPathWithQuality(59.3289, 18.0761, 59.4024, 18.3512)
+    expect(Object.keys(r).sort()).toEqual(['path', 'quality'])
+  }, 120_000)
+
+  it('den äldre funktionen ger fortfarande en linje att mäta stopp mot (ritas aldrig)', () => {
+    const path = findSeaPath(57.886, 11.585, 58.354, 11.224)
+    expect(path).toEqual([[57.886, 11.585], [58.354, 11.224]])
+  }, 60_000)
+})
+
 // ── findSeaPath legacy — backwards compat for planner.ts ────────────────────
 
 describe('findSeaPath (legacy): backwards compat', () => {
