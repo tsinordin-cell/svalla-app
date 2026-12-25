@@ -327,6 +327,17 @@ const AVVISADE = {
 }
 
 /**
+ * Originalfil till miniatyr på 1280 px. När originalet är litet svarar Commons API med
+ * originalets egen adress (upload.wikimedia.org/…/Fil.jpg). Wikimedia nekar direktlänkar till
+ * originalen (429, se src/lib/commonsTumme.ts), och commonsThumb kan inte byta storlek på dem:
+ * 21 öar låg så till 2026-12-25. Miniatyren finns även för små original (alla 21 provade).
+ */
+function miniatyr(url) {
+  const m = url.match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/([0-9a-f])\/([0-9a-f]{2})\/([^/]+)$/)
+  return m ? `https://thumb.wikimedia.org/wikipedia/commons/thumb/${m[1]}/${m[2]}/${m[3]}/1280px-${m[3]}` : url
+}
+
+/**
  * Kör spärrarna mot ett färdigt urval. Samma funktion används både efter en
  * hämtning och av --stada, så regeln finns på ett ställe.
  *
@@ -346,7 +357,7 @@ function sallaBort(urval) {
      * spårningsparametrar från våra sidor.
      */
     // Fotografen städas också i ett färdigt urval (--stada), inte bara vid hämtning (mallarnas runda 5).
-    kvar[slug] = { ...b, fotograf: stadaFotograf(b.fotograf), licensUrl: stadaLicensUrl(b.licensUrl), url: (b.url || '').split('?')[0] }
+    kvar[slug] = { ...b, fotograf: stadaFotograf(b.fotograf), licensUrl: stadaLicensUrl(b.licensUrl), url: miniatyr((b.url || '').split('?')[0]) }
   }
 
   const perUrl = {}

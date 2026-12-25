@@ -205,7 +205,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Ingsmars%C3%B62.jpg"
   },
   "namdo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Wikipedia_namdobote.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Wikipedia_namdobote.jpg/1280px-Wikipedia_namdobote.jpg",
     "bredd": 1200,
     "hojd": 900,
     "ar": 2006,
@@ -225,7 +225,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Svarts%C3%B6_Alsvik.jpg"
   },
   "runmaro": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Runmar%C3%B6_-_KMB_-_16001000453864.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Runmar%C3%B6_-_KMB_-_16001000453864.jpg/1280px-Runmar%C3%B6_-_KMB_-_16001000453864.jpg",
     "bredd": 1200,
     "hojd": 801,
     "ar": 2010,
@@ -255,7 +255,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Husar%C3%B6_harbour_01.jpg"
   },
   "fejan": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Kongohuset.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kongohuset.JPG/1280px-Kongohuset.JPG",
     "bredd": 1200,
     "hojd": 1600,
     "ar": 2008,
@@ -315,7 +315,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Tor%C3%B6_kyrka_2015b.jpg"
   },
   "fjardlang": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Fjardlang_P9230090_%2852103910%29.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Fjardlang_P9230090_%2852103910%29.jpg/1280px-Fjardlang_P9230090_%2852103910%29.jpg",
     "bredd": 1200,
     "hojd": 900,
     "ar": 2000,
@@ -425,7 +425,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Svenska_H%C3%B6garna_June_2014_03.jpg"
   },
   "huvudskar": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Huvudskar_fyr.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Huvudskar_fyr.JPG/1280px-Huvudskar_fyr.JPG",
     "bredd": 1200,
     "hojd": 900,
     "ar": 2003,
@@ -535,7 +535,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:The_Island_Styrs%C3%B6.jpg"
   },
   "vrango": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Vrango.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Vrango.JPG/1280px-Vrango.JPG",
     "bredd": 1200,
     "hojd": 797,
     "ar": 2005,
@@ -565,7 +565,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Cable_ferry_Linea_on_Tynning%C3%B6leden_by_Tynning%C3%B6_ferry_slip_01.jpg"
   },
   "birka": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/BirkaExcavation1.png",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/BirkaExcavation1.png/1280px-BirkaExcavation1.png",
     "bredd": 1200,
     "hojd": 788,
     "ar": 2004,
@@ -605,7 +605,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Rauks_(3881539849).jpg"
   },
   "trysunda": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Trysunda1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Trysunda1.jpg/1280px-Trysunda1.jpg",
     "bredd": 1200,
     "hojd": 875,
     "ar": 2006,
@@ -735,7 +735,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Gangar.jpg"
   },
   "grebbestad": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Grebbestad_2007_feb_24.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Grebbestad_2007_feb_24.jpg/1280px-Grebbestad_2007_feb_24.jpg",
     "bredd": 1200,
     "hojd": 900,
     "ar": 2007,
@@ -765,7 +765,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Grundsund_2015,_4.JPG"
   },
   "hamburgsund": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Hamburgsund_sundet.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Hamburgsund_sundet.jpg/1280px-Hamburgsund_sundet.jpg",
     "bredd": 1200,
     "hojd": 900,
     "ar": 2007,
@@ -805,7 +805,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Berga_Strand_marina_on_Tj%C3%B6rn.jpg"
   },
   "kungshamn": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Kungshamn_sm%C3%B6gen.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Kungshamn_sm%C3%B6gen.jpg/1280px-Kungshamn_sm%C3%B6gen.jpg",
     "bredd": 1200,
     "hojd": 808,
     "ar": 2005,
@@ -825,7 +825,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:150810-1_Pater_Noster_Marstrand.JPG"
   },
   "vinga": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Vinga.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Vinga.jpg/1280px-Vinga.jpg",
     "bredd": 1200,
     "hojd": 800,
     "ar": 2007,
@@ -835,7 +835,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Vinga.jpg"
   },
   "hono": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/H%C3%B6n%C3%B6_kyrka.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/H%C3%B6n%C3%B6_kyrka.jpg/1280px-H%C3%B6n%C3%B6_kyrka.jpg",
     "bredd": 1200,
     "hojd": 900,
     "ar": 2006,
@@ -855,7 +855,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Gullholmen.JPG"
   },
   "kladesholmen": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Kl%C3%A4desholmen1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Kl%C3%A4desholmen1.jpg/1280px-Kl%C3%A4desholmen1.jpg",
     "bredd": 1200,
     "hojd": 678,
     "ar": 2011,
@@ -865,7 +865,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Kl%C3%A4desholmen1.jpg"
   },
   "astol": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/%C3%85stol_-_KMB_-_16001000041804.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/%C3%85stol_-_KMB_-_16001000041804.jpg/1280px-%C3%85stol_-_KMB_-_16001000041804.jpg",
     "bredd": 1200,
     "hojd": 794,
     "ar": null,
@@ -1005,7 +1005,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Uppland_%C3%96rsk%C3%A4r_Lighthouse_(14164387552).jpg"
   },
   "harstena": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Harstena_-_KMB_-_16000300022260.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Harstena_-_KMB_-_16000300022260.jpg/1280px-Harstena_-_KMB_-_16000300022260.jpg",
     "bredd": 1200,
     "hojd": 805,
     "ar": 1991,
@@ -1015,7 +1015,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Harstena_-_KMB_-_16000300022260.jpg"
   },
   "ringso": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Rings%C3%B6_-_KMB_-_16000700011323.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Rings%C3%B6_-_KMB_-_16000700011323.jpg/1280px-Rings%C3%B6_-_KMB_-_16000700011323.jpg",
     "bredd": 1200,
     "hojd": 780,
     "ar": 1997,
@@ -1045,7 +1045,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Gr%C3%A4ns%C3%B6_-_panoramio.jpg"
   },
   "smaskar": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Sm%C3%A5sk%C3%A4ren_-_KMB_-_16000300023835.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Sm%C3%A5sk%C3%A4ren_-_KMB_-_16000300023835.jpg/1280px-Sm%C3%A5sk%C3%A4ren_-_KMB_-_16000300023835.jpg",
     "bredd": 1200,
     "hojd": 765,
     "ar": 1994,
@@ -1055,7 +1055,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Sm%C3%A5sk%C3%A4ren_-_KMB_-_16000300023835.jpg"
   },
   "sandskar": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Sandsk%C3%A4r_-_KMB_-_16000300023797.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Sandsk%C3%A4r_-_KMB_-_16000300023797.jpg/1280px-Sandsk%C3%A4r_-_KMB_-_16000300023797.jpg",
     "bredd": 1200,
     "hojd": 767,
     "ar": 1994,
@@ -1065,7 +1065,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Sandsk%C3%A4r_-_KMB_-_16000300023797.jpg"
   },
   "maloren": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Mal%C3%B6ren_-_KMB_-_16000300023810.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Mal%C3%B6ren_-_KMB_-_16000300023810.jpg/1280px-Mal%C3%B6ren_-_KMB_-_16000300023810.jpg",
     "bredd": 1200,
     "hojd": 759,
     "ar": 1994,
@@ -1485,7 +1485,7 @@ export const OBILDER: Record<string, Obild> = {
     "kalla": "https://commons.wikimedia.org/wiki/File:Tors%C3%B6bron.JPG"
   },
   "fango": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/F%C3%A5ng%C3%B6_-_KMB_-_16000300022257.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/F%C3%A5ng%C3%B6_-_KMB_-_16000300022257.jpg/1280px-F%C3%A5ng%C3%B6_-_KMB_-_16000300022257.jpg",
     "bredd": 720,
     "hojd": 484,
     "ar": 1991,
