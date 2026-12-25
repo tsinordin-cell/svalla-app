@@ -151,9 +151,32 @@ describe('innehållet', () => {
     expect(kortSvar('![bild](https://x.se/a.jpg)')).toContain('en bild eller en tur')
     expect(kortSvar('> gammalt citat\nNytt svar')).toBe('Nytt svar')
     const lang = kortSvar('ankarplats '.repeat(60))
-    expect(lang.length).toBeLessThanOrEqual(280)
+    expect(lang.length).toBeLessThanOrEqual(130)
     expect(lang.endsWith('ankarplats…')).toBe(true)
     expect(mejlsaker('a & b')).toBe('a &#38; b')
+  })
+
+  it('visar de första meningarna och slutar före en lista', () => {
+    const lista = '- **Sjökortet:** ha den senaste versionen ombord.\n- **Ankarlinan:** släpp ut mer.'
+    expect(kortSvar(`Vi låg bra vid Utö i juli. Botten är lera.\n\nDet här ska du ha med:\n\n${lista}\n\nLycka till!`)).toBe('Vi låg bra vid Utö i juli. Botten är lera.')
+    expect(kortSvar(lista)).toBe('Sjökortet: ha den senaste versionen ombord…')
+    expect(kortSvar('Ta med:\n1. Flytväst\n2. Sjökort')).toBe('Ta med: Flytväst…')
+    expect(kortSvar('Ta med:\n- Flytväst')).toBe('Ta med: Flytväst')
+    expect(kortSvar('Ja!')).toBe('Ja!')
+  })
+
+  it('kapar bara mitt i en mening när de hela meningarna säger för lite', () => {
+    const lang = 'Vi har inte hittat någon källa från en myndighet eller hamn som anger djup, botten och vindskydd vik för vik, och ett fel råd kan bli farligt.'
+    expect(kortSvar(`Vi pekar inte ut någon vik. ${lang}`)).toBe('Vi pekar inte ut någon vik. Vi har inte hittat någon källa från en myndighet eller hamn som anger djup…')
+    expect(kortSvar(`Vi ankrade norr om Möja två nätter i somras och låg helt lugnt. ${lang}`)).toBe('Vi ankrade norr om Möja två nätter i somras och låg helt lugnt.')
+    // Förkortningen är ingen meningsslut: utdraget slutar aldrig med "t.ex."
+    expect(kortSvar(`Prova en annan hamn i närheten när det blåser mer än väntat från söder, t.ex. Utö eller Nåttarö eller någon av bryggorna vid Ornö som ligger i lä.`)).toBe('Prova en annan hamn i närheten när det blåser mer än väntat från söder, t.ex. Utö eller Nåttarö eller någon av bryggorna vid…')
+  })
+
+  it('säger vad svaret är när det inte har någon egen text', () => {
+    expect(kortSvar('https://svalla.se/o/uto')).toBe('Svaret är en länk. Öppna det för att se.')
+    expect(kortSvar('![bild](https://x.se/a.jpg)\nSå här såg det ut.')).toBe('Så här såg det ut.')
+    expect(kortSvar('> bara ett citat')).toContain('Öppna det för att se')
   })
 })
 
