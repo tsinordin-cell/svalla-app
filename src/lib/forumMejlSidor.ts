@@ -1,5 +1,5 @@
 /** Texterna på sidan där mejlen om svar i forumet stängs av (src/app/api/forum/mejl/route.ts). */
-type Sida = { title: string; heading: string; body: string }
+type Sida = { title: string; heading: string; body: string; lugnLank?: boolean }
 
 // Tomt action: formuläret skickas till samma adress, med koden kvar.
 const knapp = (val: string, text: string, klass: 'lugn' | 'ljus') =>
@@ -7,7 +7,7 @@ const knapp = (val: string, text: string, klass: 'lugn' | 'ljus') =>
 
 export function valsida(): Sida {
   return {
-    title: 'Mejl om svar',
+    title: 'Mejl om svar', lugnLank: true,
     heading: 'Vilka mejl vill du slippa?',
     body: `<p>Du får fortfarande notisen när du är inne på Svalla.</p>
     ${knapp('diskussion', 'Bara den här diskussionen', 'lugn')}
@@ -23,7 +23,7 @@ export function avstangt(bara: boolean, pa: boolean): Sida {
     }
   }
   return {
-    title: 'Avstängt', heading: 'Klart, du slipper mejlen',
+    title: 'Avstängt', lugnLank: true, heading: 'Klart, du slipper mejlen',
     body: `<p>${bara ? 'Vi mejlar inte mer om den här diskussionen.' : 'Vi mejlar inte mer om svar i forumet. Du kan slå på det igen under Inställningar.'}</p>
     ${knapp(bara ? 'pa-diskussion' : 'pa-alla', 'Ångra', 'ljus')}`,
   }

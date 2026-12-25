@@ -360,8 +360,9 @@ export function utanNamnOmDetSaknas(mall: string, namn: string | number | undefi
 export type Stang = { lank: string; skal: string }
 
 function svarssidfot({ lank, skal }: Stang): string {
-  return `Du får mejlet för att ${skal}. Högst ett mejl per diskussion tills du har varit inne och läst.
-            <br><a href="${lank.replace(/&/g, '&amp;')}" style="color:${MUTE};text-decoration:underline">Stäng av de här mejlen</a>`
+  // Större och mörkare än den vanliga sidfoten: den som vill slippa mejlen ska hitta länken direkt.
+  return `<span style="font-size:13px;color:#4f6b78">Du får mejlet för att ${skal}. Högst ett mejl per diskussion tills du har varit inne och läst.</span>
+            <br><a href="${lank.replace(/&/g, '&amp;')}" style="display:inline-block;padding:8px 0 0;font-size:13px;font-weight:600;color:${SEA};text-decoration:underline">Stäng av de här mejlen</a>`
 }
 
 /** Bygg subject + html för en mall (utan att skicka) */
