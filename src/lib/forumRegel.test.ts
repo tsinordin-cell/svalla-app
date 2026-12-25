@@ -199,8 +199,19 @@ describe('anmäla i forumet', () => {
     expect(a).toMatchObject({ target_type: 'forum_thread', target_id: TRAD, reporter_id: NY, note: `[svar:${VANS_SVAR}] Ser ut som reklam` })
     expect([s.mejl.length, s.mejl[0]?.html.includes('Forumsvar'), s.mejl[0]?.html.includes('Ser ut som reklam')]).toEqual([1, true, true])
     expect((await visa()).get(a!.id as string)).toEqual({
-      text: 'Ser ut som reklam', inlagg: [{ id: VANS_SVAR, vad: 'Svar', namn: 'van', utdrag: 'Ett svar', href: `/forum/segling/${TRAD}#post-${VANS_SVAR}` }],
+      text: 'Ser ut som reklam', etikett: 'Forumsvar', inlagg: [{ id: VANS_SVAR, vad: 'Svar', namn: 'van', utdrag: 'Ett svar', href: `/forum/segling/${TRAD}#post-${VANS_SVAR}` }],
     })
+  })
+  it('mejlet och kortet i moderationen säger samma sak: tråd, svar eller annons', async () => {
+    const typ = (n: number) => s.mejl[n]?.html.match(/Typ:<\/td><td><strong>(.*?)<\/strong>/)?.[1]
+    await skicka(NY, 'forum_post', VANS_SVAR)
+    await klart()
+    expect([typ(0), [...(await visa()).values()][0]?.etikett]).toEqual(['Forumsvar', 'Forumsvar'])
+    await skicka(VAN, 'forum_thread', TRAD)
+    await klart()
+    expect([typ(1), [...(await visa()).values()][1]?.etikett]).toEqual(['Forumtråd', 'Forumtråd'])
+    await skicka(NY, 'forum_thread', TRAD)
+    expect([...(await visa()).values()][0]?.etikett).toBe('Forumtråd och forumsvar')
   })
   it('flera svar i samma tråd, och tråden själv, ryms i samma anmälan', async () => {
     await skicka(NY, 'forum_thread', TRAD, 'Tråden först')
@@ -237,5 +248,6 @@ describe('anmäla i forumet', () => {
     expect(await (await anmalAnnons(anrop('POST', { reason: 'spam' }), med(NYS_ANNONS))).json()).toMatchObject({ alreadyReported: true })
     await klart()
     expect([s.db.rader('reports').length, s.mejl.length]).toEqual([1, 1])
+    expect([s.mejl[0]?.html.includes('Loppisannons'), [...(await visa()).values()][0]?.etikett]).toEqual([true, 'Loppisannons'])
   })
 })
