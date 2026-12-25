@@ -20,6 +20,7 @@ import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { kastaVidDatabasfel } from '@/lib/databasfel'
 import { hamtaMedOmforsok, PLATSFRAGA_TIMEOUT_MS } from '@/lib/hamtaMedOmforsok'
 import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
+import { turTitel } from '@/lib/turTitel'
 
 /** HTML-ISR: en crawlrunda var tredje–fjärde dag ska träffa färsk cache. */
 export const PLATS_SIDA_REVALIDATE_S = 604800
@@ -89,7 +90,6 @@ export type PlatsTurRad = {
 export type PlatsRuttRad = {
   id: string
   title?: string | null
-  usp?: string | null
   start_location?: string | null
   destination?: string | null
   duration_label?: string | null
@@ -225,11 +225,11 @@ async function hamtaRutterLive(): Promise<PlatsRuttRad[]> {
   const supabase = createPublicSupabaseClient()
   const { data, error } = await supabase
     .from('tours')
-    .select('id, title, usp, duration_label, start_location, destination, waypoints, best_for, cover_image')
+    .select('id, title, duration_label, start_location, destination, waypoints, best_for, cover_image')
     .order('title', { ascending: true })
     .limit(200)
   kastaVidDatabasfel(error, 'upptack/[id] rutter')
-  return (data ?? []) as PlatsRuttRad[]
+  return ((data ?? []) as PlatsRuttRad[]).map((t) => (t.title ? { ...t, title: turTitel(t.title) } : t))
 }
 
 async function hamtaNaraUnderlagLive(): Promise<NaraPlatsRad[]> {

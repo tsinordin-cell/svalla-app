@@ -1,6 +1,7 @@
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import type { Punkt } from '@/lib/dela-klistermarken'
 import { ritaOgKort, OgRutt } from '../../_mall/kort'
+import { turTitel } from '@/lib/turTitel'
 
 export const runtime = 'nodejs'
 export const revalidate = 3600
@@ -19,7 +20,7 @@ export async function GET(
   const supabase = createPublicSupabaseClient()
   const { data } = await supabase
     .from('tours')
-    .select('title, usp, start_location, destination, duration_label, waypoints')
+    .select('title, start_location, destination, duration_label, waypoints')
     .eq('id', id)
     .maybeSingle()
 
@@ -35,9 +36,8 @@ export async function GET(
 
   return ritaOgKort({
     etikett: 'Rutt',
-    rubrik: data.title,
+    rubrik: turTitel(data.title),
     under: [data.start_location && data.destination ? `${data.start_location} → ${data.destination}` : null, data.duration_label],
-    ingress: data.usp,
     hoger: pts.length >= 2 ? <OgRutt pts={pts} /> : null,
     adress: 'svalla.se/rutter',
   })

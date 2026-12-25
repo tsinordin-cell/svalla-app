@@ -12,6 +12,8 @@ import BookmarkButton from '@/components/BookmarkButton'
 import type { Metadata } from 'next'
 import { emojiToIcon } from '@/lib/iconMap'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
+import { turTitel } from '@/lib/turTitel'
+import { turIngress, turMal, visaTur } from '@/lib/turVisning'
 
 // CACHEBAR (rester efter revisionen, 2026-10-07): sidan läser bara publik
 // data (tours och restaurants har publik läspolicy) och behöver inte veta vem
@@ -44,10 +46,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   const supabase = createPublicSupabaseClient()
-  const { data, error } = await supabase.from('tours').select('title, usp, start_location, destination, best_for, cover_image').eq('id', id).single()
+  const { data, error } = await supabase.from('tours').select('slug, title, start_location, destination, best_for').eq('id', id).single()
   kastaVidDatabasfel(error, 'rutter/[id] metadata')
   if (!data) return { title: { absolute: 'Rutt | Svalla' } }
-  const desc = data.usp ?? `Segelrutt ${data.start_location} → ${data.destination}.`
+  const titel = turTitel(data.title)
+  const desc = `${data.start_location} till ${data.destination}. ${turIngress(data)}`
   const keywords = [
     `segelrutt ${data.start_location?.toLowerCase() ?? ''}`,
     `segla ${data.destination?.toLowerCase() ?? ''}`,
@@ -56,22 +59,22 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     ...(Array.isArray(data.best_for) ? data.best_for : []),
   ].filter(Boolean) as string[]
   return {
-    title: data.title,
+    title: titel,
     description: metaBeskrivning(desc),
     keywords,
     alternates: { canonical: `https://svalla.se/rutter/${id}` },
     openGraph: {
-      title: `${data.title} | Svalla`,
+      title: `${titel} | Svalla`,
       description: metaBeskrivning(desc),
       url: `https://svalla.se/rutter/${id}`,
       type: 'website',
       locale: 'sv_SE',
       // Egen bild med rutten (2026-11-19): omslagen är stockbilder, inte platsen.
-      images: [{ url: `https://svalla.se/api/og/rutt/${id}`, width: 1200, height: 630, alt: data.title }],
+      images: [{ url: `https://svalla.se/api/og/rutt/${id}`, width: 1200, height: 630, alt: titel }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${data.title} | Svalla`,
+      title: `${titel} | Svalla`,
       description: metaBeskrivning(desc),
       images: [`https://svalla.se/api/og/rutt/${id}`],
     },
@@ -83,19 +86,19 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
   const supabase = createPublicSupabaseClient()
 
   const { data, error } = await supabase.from('tours').select(
-    'id, title, start_location, destination, transport_types, duration_label, best_for, highlights, food_stops, season, usp, hamn_profil, bad_profil, log_suggestions, insider_tip, waypoints'
+    'id, slug, title, start_location, destination, transport_types, duration_label, best_for, season, waypoints'
   ).eq('id', id).single()
   // Databasfel kastas, så att den cachade sidan står kvar vid ett avbrott (src/lib/databasfel.ts).
   kastaVidDatabasfel(error, 'rutter/[id]')
   if (!data) notFound()
-  const t = data as Tour
-
-  const foodStops = Array.isArray(t.food_stops) ? t.food_stops : []
+  // Fritexten i tabellen är okällad och visas inte, se src/lib/turVisning.ts.
+  const t = visaTur(data as unknown as Tour)
+  const mal = turMal(t.slug)
 
   // Fetch restaurants near this route's waypoints
   const { data: allRests } = await supabase
     .from('restaurants')
-    .select('id, name, latitude, longitude, tags, core_experience, booking_url')
+    .select('id, name, latitude, longitude, tags, booking_url')
     .limit(1000)
 
   function haversineNM(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -118,19 +121,9 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     name: t.title,
-    description: t.usp ?? `${t.start_location} → ${t.destination}`,
+    description: t.usp,
     url: `https://svalla.se/rutter/${id}`,
     touristType: Array.isArray(t.best_for) ? t.best_for : ['Segling', 'Skärgård'],
-    itinerary: {
-      '@type': 'ItemList',
-      itemListElement: Array.isArray(t.highlights)
-        ? t.highlights.map((h: string, i: number) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            name: h,
-          }))
-        : [],
-    },
     provider: {
       '@type': 'Organization',
       name: 'Svalla',
@@ -228,24 +221,6 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
           ))}
         </div>
 
-        {/* Highlights */}
-        {t.highlights.length > 0 && (
-          <Section title="Höjdpunkter">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {t.highlights.map((h) => (
-                <div key={h} style={{
-                  display: 'flex', alignItems: 'center', gap: 10,
-                  padding: '10px 13px', borderRadius: 12,
-                  background: 'var(--white)', border: '1px solid rgba(10,123,140,0.09)',
-                }}>
-                  <span style={{ fontSize: 16 }}>✦</span>
-                  <span style={{ fontSize: 13, color: 'var(--txt2)', fontWeight: 500 }}>{h}</span>
-                </div>
-              ))}
-            </div>
-          </Section>
-        )}
-
         {/* Passar för */}
         {t.best_for.length > 0 && (
           <Section title={<><Icon name="users" size={13} stroke={2} />Passar för</>}>
@@ -263,114 +238,26 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
           </Section>
         )}
 
-        {/* Hamnprofil */}
-        {t.hamn_profil.length > 0 && (
-          <Section title="Hamnprofil">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {t.hamn_profil.map((h) => (
-                <span key={h} style={{
-                  padding: '6px 12px', borderRadius: 20,
-                  background: 'rgba(10,123,140,0.06)', color: 'var(--sea)',
-                  fontSize: 12, fontWeight: 600, border: '1px solid rgba(10,123,140,0.12)',
-                }}>
-                  {h}
-                </span>
-              ))}
-            </div>
-          </Section>
-        )}
-
-        {/* Bad */}
-        {t.bad_profil.length > 0 && (
-          <Section title="Bad">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {t.bad_profil.map((b) => (
-                <span key={b} style={{
-                  padding: '6px 12px', borderRadius: 20,
-                  background: 'rgba(0,150,180,0.07)', color: 'var(--sea)',
-                  fontSize: 12, fontWeight: 600, border: '1px solid rgba(0,150,180,0.15)',
-                }}>
-                  {b}
-                </span>
-              ))}
-            </div>
-          </Section>
-        )}
-
-        {/* Matstopp */}
-        {foodStops.length > 0 && (
-          <Section title="Matstopp">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {foodStops.map((f, i) => (
-                <div key={i} style={{
-                  display: 'flex', alignItems: 'center', gap: 12,
-                  padding: '11px 13px', borderRadius: 12,
-                  background: 'var(--white)', border: '1px solid rgba(10,123,140,0.09)',
-                }}>
-                  <div style={{ position: 'relative', flexShrink: 0 }}>
-                    <div style={{width: 36, height: 36, borderRadius: '50%',
-                      background: 'var(--grad-acc)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center'}} aria-hidden><Icon name="utensils" size={16} /></div>
-                    <div style={{
-                      position: 'absolute', top: -4, right: -4,
-                      width: 16, height: 16, borderRadius: '50%',
-                      background: 'var(--sea-knapp)', color: '#fff',
-                      fontSize: 8, fontWeight: 700,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>{i + 1}</div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--txt)' }}>{f.namn}</div>
-                    <div style={{ fontSize: 11, color: 'var(--txt3)', marginTop: 1 }}>
-                      {f.typ} {f.nara_bryggan ? '· Nära bryggan' : ''}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Section>
-        )}
-
-        {/* Insider-tip */}
-        {t.insider_tip && (
-          <div style={{
-            margin: '16px 0',
-            padding: '14px 16px',
-            borderRadius: 14,
-            background: 'linear-gradient(135deg, rgba(201,110,42,0.08), rgba(201,110,42,0.04))',
-            border: '1.5px solid rgba(201,110,42,0.2)',
+        {/* Målet: ösidans källbelagda innehåll i stället för egna påståenden här. */}
+        {mal && (
+          <Link href={`/o/${mal.slug}`} style={{
+            display: 'flex', alignItems: 'center', gap: 12, margin: '16px 0', padding: '14px 16px',
+            borderRadius: 14, background: 'var(--white)', border: '1px solid rgba(10,123,140,0.12)',
+            boxShadow: '0 1px 6px rgba(0,45,60,0.07)', textDecoration: 'none',
           }}>
-            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--acc)', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Icon name="star" size={14} stroke={2} />Insidertips
-              </span>
-            </div>
-            <p style={{ fontSize: 13, color: 'var(--txt2)', margin: 0, lineHeight: 1.5 }}>{t.insider_tip}</p>
-          </div>
-        )}
-
-        {/* Log suggestions */}
-        {t.log_suggestions.length > 0 && (
-          <Section title={<><Icon name="edit" size={13} stroke={2} />Turlogg: tänk på det här</>}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {t.log_suggestions.map((s) => (
-                <div key={s} style={{
-                  padding: '9px 13px', borderRadius: 10,
-                  background: 'rgba(10,123,140,0.04)', border: '1px solid rgba(10,123,140,0.08)',
-                  fontSize: 12, color: 'var(--txt3)',
-                }}>
-                  {s}
-                </div>
-              ))}
-            </div>
-          </Section>
+            <span style={{ flex: 1, minWidth: 0 }}>
+              <span style={{ display: 'block', fontSize: 15, fontWeight: 700, color: 'var(--txt)' }}>Allt om {mal.namn}</span>
+              <span style={{ display: 'block', fontSize: 13, color: 'var(--txt2)', marginTop: 2 }}>Ta dig dit, mat, bad och hamnar, med källor</span>
+            </span>
+            <span style={{ color: 'var(--sea)', display: 'flex' }} aria-hidden><Icon name="chevronRight" size={20} stroke={2} /></span>
+          </Link>
         )}
 
         {/* Platser längs rutten (Phase 4: connected data) */}
         {nearbyRests.length > 0 && (
           <Section title="Platser längs rutten">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {nearbyRests.map((r: { id: string; name: string; tags?: string[]; core_experience?: string | null; booking_url?: string | null }) => (
+              {nearbyRests.map((r: { id: string; name: string; tags?: string[]; booking_url?: string | null }) => (
                 <Link key={r.id} href={`/upptack/${r.id}`} style={{ textDecoration: 'none' }}>
                   <div style={{
                     background: 'var(--white)', borderRadius: 14, padding: '12px 14px',
@@ -389,11 +276,6 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
                         }}>Bokning</span>
                       )}
                     </div>
-                    {r.core_experience && (
-                      <div style={{ fontSize: 12, color: 'var(--txt3)', lineHeight: 1.4, marginBottom: 4 }}>
-                        {r.core_experience}
-                      </div>
-                    )}
                     {r.tags && r.tags.length > 0 && (
                       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                         {r.tags.slice(0, 3).map((tag: string) => (
