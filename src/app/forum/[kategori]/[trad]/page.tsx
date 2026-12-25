@@ -8,6 +8,8 @@ import ForumPostList from './ForumPostList'
 import TradHav from './TradHav'
 import TradFraga from './TradFraga'
 import TradInbjudan from './TradInbjudan'
+import LasVidare from './LasVidare'
+import NyPublicerad from './NyPublicerad'
 import { arRedaktionellt } from '@/lib/redaktionellt'
 import ViewerGate from '@/components/ViewerGate'
 import { getThreadById, getPostsByThread, getCategoryById, formatForumDate } from '@/lib/forum'
@@ -20,6 +22,9 @@ import ForumQuoteButton from './ForumQuoteButton'
 import ForumRealtimeListener from './ForumRealtimeListener'
 import SeddMarkor from './SeddMarkor'
 import { flodePa } from '@/lib/mailfloden'
+import { hamtaIndex, lasVidare } from '@/lib/forumIndex'
+import { oarForTrad } from '@/lib/forumO'
+import { listtext } from '@/lib/forum-utils'
 import Icon from '@/components/Icon'
 import LoppisListingCard from '@/components/LoppisListingCard'
 import LoppisSimilarAds from '@/components/LoppisSimilarAds'
@@ -147,7 +152,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  const description = thread.body.slice(0, 160)
+  const description = listtext(thread.body).slice(0, 160)
   const ogImage = `/api/og/forum/${trad}`
   return {
     title: { absolute: `${thread.title} | Svalla Forum` },
@@ -179,7 +184,7 @@ export default async function ForumTradPage({ params }: Props) {
   if (!thread || !cat) notFound()
 
   // Servern renderar alltid äldst-först — samma HTML för alla.
-  const [posts, saveCountRow] = await Promise.all([
+  const [posts, saveCountRow, index] = await Promise.all([
     getPostsByThread(trad, null, { sort: 'aldst', bestPostId: thread.best_post_id ?? null }, true),
     // Ägarstatistiken (antal som sparat annonsen) är en opersonlig aggregat.
     // Den hämtas med admin-klienten eftersom loppis_saves-rader inte är
@@ -188,7 +193,12 @@ export default async function ForumTradPage({ params }: Props) {
     kategori === 'loppis'
       ? getAdminClient().from('loppis_saves').select('user_id', { count: 'exact', head: true }).eq('thread_id', trad)
       : Promise.resolve({ count: null }),
+    // Fel här får inte ta bort själva diskussionen: då visas den utan Läs vidare
+    kategori === 'loppis' ? Promise.resolve([]) : hamtaIndex(supabase).catch(() => []),
   ])
+  const oar = oarForTrad(thread)
+  const nara = lasVidare(index, thread)
+  const vart = arRedaktionellt(thread.user_id)
   const saveCount = (saveCountRow as { count: number | null }).count ?? 0
   const tomd = arTomd(thread)
   const stangd = thread.is_locked || tomd
@@ -239,31 +249,52 @@ export default async function ForumTradPage({ params }: Props) {
     }))
   }
 
-  const jsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'DiscussionForumPosting',
-    headline: thread.title,
-    text: thread.body.slice(0, 500),
-    datePublished: thread.created_at,
-    url: `https://svalla.se/forum/${kategori}/${trad}`,
-    inLanguage: 'sv',
-    // Startinlägg (lib/redaktionellt.ts) anges som skrivna av Svalla, inte av en person.
-    author: arRedaktionellt(thread.user_id)
-      ? { '@type': 'Organization', name: 'Svalla', url: 'https://svalla.se' }
-      : thread.author?.username
-        ? { '@type': 'Person', name: thread.author.username }
-        : undefined,
-    interactionStatistic: {
-      '@type': 'InteractionCounter',
-      interactionType: 'https://schema.org/ReplyAction',
-      userInteractionCount: posts.length,
-    },
-    isPartOf: {
-      '@type': 'DiscussionForum',
-      name: `${cat.name} | Svalla Forum`,
-      url: `https://svalla.se/forum/${kategori}`,
-    },
-  }
+  const adress = `https://svalla.se/forum/${kategori}/${trad}`
+  const skribent = (user_id: string, namn: string | null | undefined) => arRedaktionellt(user_id)
+    ? { '@type': 'Organization', name: 'Svalla', url: 'https://svalla.se' }
+    : namn ? { '@type': 'Person', name: namn, url: `https://svalla.se/u/${encodeURIComponent(namn)}` } : undefined
+  // Google vill ha DiscussionForumPosting bara på det användare har skrivit, inte på sajtens egna texter
+  // (Search Central, Discussion forum, läst 2026-12-25). Våra egna frågor och svar är därför en artikel av Svalla.
+  const jsonLd: Record<string, unknown> = vart
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: thread.title,
+        description: listtext(thread.body).slice(0, 300),
+        datePublished: thread.created_at,
+        dateModified: posts.reduce((senast, p) => p.created_at > senast ? p.created_at : senast, thread.created_at),
+        url: adress,
+        inLanguage: 'sv',
+        author: skribent(thread.user_id, null),
+        publisher: skribent(thread.user_id, null),
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'DiscussionForumPosting',
+        headline: thread.title,
+        text: thread.body.slice(0, 500),
+        datePublished: thread.created_at,
+        url: adress,
+        inLanguage: 'sv',
+        author: skribent(thread.user_id, thread.author?.username),
+        interactionStatistic: {
+          '@type': 'InteractionCounter',
+          interactionType: 'https://schema.org/ReplyAction',
+          userInteractionCount: posts.length,
+        },
+        comment: posts.slice(0, 20).map(p => ({
+          '@type': 'Comment',
+          text: p.body.slice(0, 500),
+          datePublished: p.created_at,
+          url: `${adress}#post-${p.id}`,
+          author: skribent(p.user_id, p.author?.username),
+        })),
+        isPartOf: {
+          '@type': 'DiscussionForum',
+          name: `${cat.name} | Svalla Forum`,
+          url: `https://svalla.se/forum/${kategori}`,
+        },
+      }
 
   // Loppis-annonser får dessutom Product-schema → indexeras som varor
   // av Google Shopping/Search, dyker upp i rich-result-cards med pris.
@@ -308,6 +339,9 @@ export default async function ForumTradPage({ params }: Props) {
     }
   }
 
+  // Vi har svarat med källor. Det vi saknar är den som själv har varit där.
+  const svarsingress = vart && posts.length > 0 ? 'Har du varit där eller gjort det själv? Berätta hur det var, det hjälper nästa person.' : undefined
+
   return (
     <ForumViewerProvider
       threadId={trad}
@@ -334,6 +368,7 @@ export default async function ForumTradPage({ params }: Props) {
           startinlagg: arRedaktionellt(thread.user_id),
         }}
         datum={formatForumDate(thread.created_at)}
+        oar={tomd ? [] : oar}
         knappar={!tomd && (
           <>
             {kategori === 'loppis' && <LoppisSaveButton threadId={trad} />}
@@ -352,6 +387,7 @@ export default async function ForumTradPage({ params }: Props) {
       />
 
       <div className="fo-trad">
+        <NyPublicerad url={adress} titel={thread.title} />
 
         {/* ── OP-kort: Loppis-annons eller vanlig forum-tråd ── */}
         {kategori === 'loppis' && thread.listing_data ? (
@@ -431,8 +467,8 @@ export default async function ForumTradPage({ params }: Props) {
 
         {posts.length === 0 && !stangd && (
           <div className="fo-tomt">
-            <h2>Inga svar än</h2>
-            <p>Var den första att svara.</p>
+            <h2>Ingen har svarat än</h2>
+            <p>Vet du svaret, eller har du varit med om något liknande? Några rader räcker långt.</p>
           </div>
         )}
 
@@ -448,11 +484,13 @@ export default async function ForumTradPage({ params }: Props) {
              upp när svaret kommit. Formuläret är rent klient-UI ändå. */
           <div id="svara">
             <ViewerGate
-              utloggad={<TradInbjudan kategori={kategori} trad={thread.id} />}
-              inloggad={<ForumReplyForm threadId={thread.id} categoryId={kategori} />}
+              utloggad={kategori === 'loppis' ? <TradInbjudan kategori={kategori} trad={thread.id} /> : <ForumReplyForm threadId={thread.id} categoryId={kategori} utloggad ingress={svarsingress} />}
+              inloggad={<ForumReplyForm threadId={thread.id} categoryId={kategori} ingress={svarsingress} />}
             />
           </div>
         )}
+
+        {!tomd && kategori !== 'loppis' && <LasVidare tradar={nara} oar={oar} kategori={cat} />}
       </div>
 
       {/* Realtime: lyssnar på nya posts och visar pill om någon annan postar */}

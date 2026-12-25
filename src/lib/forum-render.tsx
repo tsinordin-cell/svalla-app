@@ -12,6 +12,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
+import { KALLOR_RE } from './forum-utils'
 import { MENTION_RE, extractMentions as _extractMentions } from './forum-mentions'
 import ForumTripAttachment from '@/components/ForumTripAttachment'
 
@@ -218,7 +219,10 @@ function splitBlocks(body: string): Block[] {
 export function renderForumBody(body: string): ReactNode {
   if (!body) return null
 
-  const blocks = splitBlocks(body)
+  // Källorna sist i svaret blir en kort rad i stället för en hög med långa adresser
+  const kallor = KALLOR_RE.exec(body)
+  const adresser = kallor ? kallor[2]!.match(/https?:\/\/\S+/g) ?? [] : []
+  const blocks = splitBlocks(kallor ? body.slice(0, kallor.index).trimEnd() : body)
   return (
     <>
       {blocks.map((block, i) => {
@@ -252,7 +256,30 @@ export function renderForumBody(body: string): ReactNode {
         }
         return null
       })}
+      {kallor && <Kallor rubrik={kallor[1]!.replace(/[:\s]+$/, '')} adresser={adresser} />}
     </>
+  )
+}
+
+/** Varje källa med sin webbplats. Hela adressen står i länkens titel och läses upp. */
+function Kallor({ rubrik, adresser }: { rubrik: string; adresser: string[] }) {
+  return (
+    <div className="fo-kallor">
+      <p>{rubrik}</p>
+      <ol>
+        {adresser.map((a, i) => {
+          let vard = a, vag = ''
+          try { const u = new URL(a); vard = u.hostname.replace(/^www\./, ''); vag = u.pathname } catch { /* visas som den är */ }
+          return (
+            <li key={i}>
+              <a href={a} title={a} target="_blank" rel="noopener noreferrer nofollow ugc" aria-label={`Källa ${i + 1}: ${vard}${vag}`}>
+                <span>{i + 1}</span>{vard}{/\.pdf$/i.test(vag) && ' (pdf)'}
+              </a>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
   )
 }
 
@@ -305,7 +332,7 @@ function renderTextBlock(text: string, keyPrefix: string): ReactNode {
               {lines.map((line, li) => {
                 const item = line.replace(LIST_RE, '')
                 return (
-                  <li key={li} style={{ margin: '2px 0', lineHeight: 1.5 }}>
+                  <li key={li} style={{ margin: '7px 0', lineHeight: 1.55 }}>
                     {renderInline(item, `${keyPrefix}-p${pi}-li${li}`)}
                   </li>
                 )

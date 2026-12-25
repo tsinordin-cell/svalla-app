@@ -14,3 +14,11 @@ export const REDAKTIONELL_FORKLARING = 'Skrivet av Svalla för att starta forume
 export function arRedaktionellt(userId: string | null | undefined): boolean {
   return typeof userId === 'string' && userId.toLowerCase().startsWith(REDAKTIONELLT_ID_PREFIX)
 }
+
+/** Både frågan och det enda svaret är skrivna av oss. Så fort någon annan svarar gäller det inte längre. */
+export function svarFranOss(t: { user_id: string | null; last_reply_user_id?: string | null; svar: number }): boolean {
+  return t.svar === 1 && arRedaktionellt(t.user_id) && arRedaktionellt(t.last_reply_user_id)
+}
+
+/** Raden som märker frågan i en lista. Säger både vem som skrev och om det finns ett svar. */
+export const FRAGA_OCH_SVAR = 'Fråga och svar från Svalla'

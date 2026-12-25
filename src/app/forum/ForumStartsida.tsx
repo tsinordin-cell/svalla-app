@@ -4,9 +4,12 @@ import Startinlagg from '@/components/Startinlagg'
 import { SvallaSegel } from '@/components/SvallaLogo'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import type { ForumCategory } from '@/lib/forum-categories'
-import { antalSvar, antalTradar, type Starttrad } from '@/lib/forumStart'
+import { antalSvar, type Starttrad } from '@/lib/forumStart'
 import { emojiToIcon } from '@/lib/iconMap'
+import { FRAGA_OCH_SVAR } from '@/lib/redaktionellt'
+import BerattaKnapp from './BerattaKnapp'
 import { Nal, Penna, Pil } from './Ikoner'
+import { RadUnder } from './TradLista'
 import './forum.css'
 
 // Populära öar som visas direkt i ö-navigeringen (resten nås via "Sök ö")
@@ -14,18 +17,25 @@ const PINNED_ISLANDS = [
   'sandhamn', 'grinda', 'vaxholm', 'fjaderholmarna', 'uto',
   'finnhamn', 'moja', 'marstrand', 'gotland', 'arholma',
 ]
+const MAX_OAR = 12
 
 /**
  * Forumets startsida (Tom 2026-12-24, riktning B Havet): sök och skriv överst, sedan diskussionerna,
  * öarna och kategorierna. Inga datum i listorna, de står inne i tråden.
+ * 2026-12-25: raden under sökningen säger vad forumet är och vem som har skrivit det första.
  */
-export default function ForumStartsida({ categories, fasta, senaste }: {
+export default function ForumStartsida({ categories, fasta, senaste, oar = [], vantar = false }: {
  categories: ForumCategory[]
  fasta: Starttrad[]
  senaste: Starttrad[]
+ /** Öar som det redan finns frågor om. De visas först. */
+ oar?: string[]
+ /** Det finns frågor som ingen har svarat på */
+ vantar?: boolean
 }) {
  const kategori = new Map(categories.map(c => [c.id, c]))
- const pinnedIslands = PINNED_ISLANDS.flatMap(slug => ALL_ISLANDS.find(i => i.slug === slug) ?? [])
+ const medFragor = new Set(oar)
+ const visadeOar = [...new Set([...oar, ...PINNED_ISLANDS])].flatMap(slug => ALL_ISLANDS.find(i => i.slug === slug) ?? []).slice(0, MAX_OAR)
  return (
    <div className="fo-in">
     <div className="fo-topp">
@@ -35,9 +45,12 @@ export default function ForumStartsida({ categories, fasta, senaste }: {
      </form>
      <Link href="/forum/ny-trad" className="fo-ny press-feedback">
       <Penna />
-      Ny diskussion
+      Ställ en fråga
      </Link>
     </div>
+    <p className="fo-om">
+     Fråga om båt, hamnar och öar, eller svara den som undrar. De första frågorna har vi på Svalla skrivit och svarat på, med källor.
+    </p>
 
     {fasta.length > 0 && (
      <>
@@ -52,7 +65,10 @@ export default function ForumStartsida({ categories, fasta, senaste }: {
      <div className="fo-spalt-1">
       {senaste.length > 0 && (
        <section aria-labelledby="fo-senaste">
-        <div className="fo-h"><h2 id="fo-senaste">Senaste diskussionerna</h2></div>
+        <div className="fo-h">
+         <h2 id="fo-senaste">Senaste diskussionerna</h2>
+         <Link href="/forum/alla" className="fo-lank">Visa alla <Pil /></Link>
+        </div>
         <ul className="fo-lista">
          {senaste.map(t => {
           const k = kategori.get(t.kategori)
@@ -62,13 +78,21 @@ export default function ForumStartsida({ categories, fasta, senaste }: {
              <span className="fo-rad-ikon" aria-hidden><Icon name={k?.iconName ?? 'compass'} size={25} malad /></span>
              <span className="fo-rad-text">
               <span className="fo-rad-titel">{t.titel}</span>
-              <span className="fo-rad-under" style={{ display: 'block' }}>{k?.name ?? 'Forum'} · <b>{antalSvar(t.svar)}</b></span>
-              {t.startinlagg && <Startinlagg />}
+              <RadUnder rad={{ ...t, om: k?.name ?? 'Forum', ikon: k?.iconName ?? 'compass' }} />
              </span>
             </Link>
            </li>
           )
          })}
+         {vantar && (
+          <li>
+           <Link href="/forum/alla?visa=behover-svar" className="fo-lank-rad fo-lank-rad--fetare">
+            <Icon name="messageCircle" size={20} stroke={1.9} />
+            <span>Kan du svara? Se frågorna som väntar</span>
+            <Pil />
+           </Link>
+          </li>
+         )}
         </ul>
        </section>
       )}
@@ -79,8 +103,8 @@ export default function ForumStartsida({ categories, fasta, senaste }: {
         <Link href="/oar" className="fo-lank">Alla öar <Pil /></Link>
        </div>
        <div className="fo-oar">
-        {pinnedIslands.map(island => (
-         <Link key={island.slug} href={`/forum/o/${island.slug}`} className="fo-o">
+        {visadeOar.map(island => (
+         <Link key={island.slug} href={`/forum/o/${island.slug}`} className={`fo-o${medFragor.has(island.slug) ? ' fo-o--fragor' : ''}`}>
           <span aria-hidden><Icon name={emojiToIcon(island.emoji)} size={21} /></span>
           {island.name}
          </Link>
@@ -108,7 +132,7 @@ export default function ForumStartsida({ categories, fasta, senaste }: {
          <Link href={`/forum/${cat.id}`} className="fo-rad">
           <span className="fo-rad-ikon" aria-hidden><Icon name={cat.iconName} size={25} malad /></span>
           <span className="fo-rad-text">
-           <span className="fo-rad-titel">{cat.name}{' '}<span className="fo-rad-antal">{antalTradar(cat.thread_count)}</span></span>
+           <span className="fo-rad-titel">{cat.name}</span>
            <span className="fo-rad-under" style={{ display: 'block' }}>{cat.description}</span>
           </span>
          </Link>
@@ -121,7 +145,8 @@ export default function ForumStartsida({ categories, fasta, senaste }: {
     <div className="fo-valkommen">
      <SvallaSegel size={24} color="var(--sea)" />
      <strong>Välkommen till Svalla Forum!</strong>
-     Diskutera skärgårdsliv med andra båtentusiaster. Håll en trevlig ton. Vi är alla ute för att njuta av havet.
+     Håll en trevlig ton. Vi är alla ute för att njuta av havet.
+     <br />Ser du något som är fel, eller saknar du något? <BerattaKnapp />
     </div>
    </div>
  )
@@ -148,17 +173,20 @@ function FastKort({ trad, kategori }: { trad: Starttrad; kategori: string }) {
     <h3 className="fo-kort-titel">{trad.titel}</h3>
    </div>
    <div className="fo-kort-fot">
-    {trad.bild ? (
-     // eslint-disable-next-line @next/next/no-img-element
-     <img src={trad.bild} alt="" width={28} height={28} className="fo-bild" />
-    ) : (
-     <span className="fo-bild" aria-hidden>{namn.charAt(0).toUpperCase()}</span>
+    {trad.svarFranOss ? <Startinlagg text={FRAGA_OCH_SVAR} /> : (
+     <>
+      {trad.bild ? (
+       // eslint-disable-next-line @next/next/no-img-element
+       <img src={trad.bild} alt="" width={28} height={28} className="fo-bild" />
+      ) : (
+       <span className="fo-bild" aria-hidden>{trad.startinlagg ? <SvallaSegel size={15} color="white" /> : namn.charAt(0).toUpperCase()}</span>
+      )}
+      <div className="fo-kort-vem">
+       <div className="fo-kort-namn">{trad.startinlagg ? 'Fråga från Svalla' : namn}</div>
+      </div>
+      <span className="fo-kort-svar"><Icon name="messageCircle" size={15} stroke={1.8} />{antalSvar(trad.svar)}</span>
+     </>
     )}
-    <div className="fo-kort-vem">
-     <div className="fo-kort-namn">{namn}</div>
-     {trad.startinlagg && <Startinlagg />}
-    </div>
-    <span className="fo-kort-svar"><Icon name="messageCircle" size={15} stroke={1.8} />{antalSvar(trad.svar)}</span>
    </div>
   </Link>
  )

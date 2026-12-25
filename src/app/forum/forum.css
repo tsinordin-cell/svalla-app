@@ -2,8 +2,8 @@
  * Forumet, riktning B Havet (Tom 2026-12-24: "Kör på B", "smidigt och enkelt, men premium").
  * Startsidan först. Klasserna börjar på fo- så att inget krockar med resten av sajten.
  *
- * Tipsa oss-knappen (FeedbackWidget) ligger fast nere till höger. Raderna slutar därför före den:
- * --fo-fri är avståndet från kortets högerkant till där texten slutar.
+ * --fo-fri är avståndet från kortets högerkant till där texten slutar. Den var bredare så länge Tipsa oss
+ * (FeedbackWidget) låg fast nere till höger. Knappen visas inte i forumet sedan 2026-12-25.
  */
 :root {
   --fo-hav-1: #13202f;
@@ -13,7 +13,7 @@
   --fo-kant: rgba(22, 45, 58, 0.16);
   --fo-ikon: #f3ece0;
   --fo-skugga: 0 1px 2px rgba(0, 45, 60, 0.05), 0 8px 24px rgba(0, 45, 60, 0.07);
-  --fo-fri: 48px;
+  --fo-fri: 16px;
 }
 /* Ljusare hav än toppradens i mörkt läge, annars smälter korten ihop med sidan. */
 [data-theme="dark"] {
@@ -42,6 +42,11 @@
 .fo-ny { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 15px; border-radius: 999px; background: var(--acc-knapp); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
 @media (max-width: 359px) { .fo-ny { padding: 0 14px 0 12px; font-size: 14px; } }
 
+/* Vad forumet är och vem som har skrivit det första */
+.fo-om { margin: 12px 2px 0; max-width: 46em; font-size: 14px; line-height: 1.5; color: var(--txt2); text-wrap: pretty; }
+.fo-textlank { display: inline; padding: 0; border: 0; background: none; color: var(--sea); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fo-in .fo-textlank, .fo-sidan .fo-textlank { text-decoration: underline; }
+
 /* Fästa trådar: kort av samma hav som toppraden. På telefon sveper man i sidled. */
 .fo-fasta { display: flex; gap: 12px; margin: 0 -16px; padding: 18px 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; list-style: none; }
 .fo-fasta::-webkit-scrollbar { display: none; }
@@ -61,7 +66,9 @@
 
 /* "Startinlägg från Svalla": samma ord som förut, men som en rad i stället för en ruta */
 .fo-start { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.4; color: var(--txt3); white-space: nowrap; }
-.fo-kort .fo-start { display: flex; color: rgba(255, 255, 255, 0.92); }
+.fo-kort .fo-start { display: flex; gap: 7px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+.fo-rad-under .fo-start { font-size: 14px; white-space: normal; vertical-align: top; }
+.fo-start svg { flex-shrink: 0; }
 
 /* Rubriker och listor */
 .fo-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 28px 2px 12px; }
@@ -73,7 +80,6 @@
 .fo-rad-text { flex: 1; min-width: 0; padding: 14px var(--fo-fri) 14px 0; border-bottom: 1px solid var(--fo-linje); }
 .fo-lista > li:last-child .fo-rad-text { border-bottom: 0; }
 .fo-rad-titel { font-size: 16px; line-height: 1.32; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.fo-rad-antal { margin-left: 4px; font-size: 14px; font-weight: 600; color: var(--sea); white-space: nowrap; }
 .fo-rad-under { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--txt3); }
 .fo-rad-under b { font-weight: 600; color: var(--sea); white-space: nowrap; }
 @media (hover: hover) { .fo-rad:hover { background: var(--sea-06); } .fo-ny:hover, .fo-kort:hover { filter: brightness(1.06); } }
@@ -94,8 +100,7 @@
 .fo-valkommen svg { margin: 0 auto 10px; }
 .fo-valkommen strong { display: block; margin-bottom: 4px; font-family: var(--font-display), var(--font-display-fallback); font-size: 18px; color: var(--txt); }
 
-/* Från 640 px är Tipsa oss en bredare knapp med text */
-@media (min-width: 640px) { :root { --fo-fri: 124px; } }
+@media (min-width: 640px) { :root { --fo-fri: 24px; } }
 @media (min-width: 720px) {
   .fo-topp { padding-top: 24px; gap: 14px; }
   .fo-sok, .fo-ny { height: 52px; }
@@ -106,11 +111,8 @@
   .fo-fasta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 22px 0 4px; overflow: visible; }
   .fo-kort { min-height: 196px; padding: 20px 22px 19px; }
   .fo-spalter { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
-  .fo-spalt-1 { --fo-fri: 24px; }
   .fo-oar { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
 }
-/* Här når knappen inte längre in i kategoriernas text */
-@media (min-width: 1440px) { .fo-spalt-2 { --fo-fri: 24px; } }
 @media (prefers-reduced-motion: no-preference) { .fo-kort, .fo-ny { transition: filter .15s ease; } }
 
 /* ── Tråden: rubriken i havet, frågan och svaren på ljus botten ── */
@@ -244,5 +246,39 @@ p.fo-ruta { display: flex; align-items: center; justify-content: center; gap: 9p
   .fo-stig-kat svg { transform: rotate(180deg); width: 15px; opacity: .6; margin-right: 4px; }
   .fo-svara .fo-skicka { flex: 0 0 auto; }
 }
-/* Spalten är smalare än sidan: från den här bredden når Tipsa oss aldrig in i svaren */
-@media (min-width: 1240px) { .fo-trad { --fo-fri: 11px; } }
+@media (min-width: 640px) { .fo-trad { --fo-fri: 11px; } }
+
+
+/* ── 2026-12-25: hitta svar, våga fråga, komma vidare ── */
+.fo-o--fragor { border-color: var(--sea); }
+.fo-hav span.fo-ava--svalla, .fo-svar span.fo-ava--svalla, .fo-rad .fo-rad-vem--svalla { background: linear-gradient(140deg, var(--fo-hav-2), var(--fo-hav-3)); }
+.fo-hav-oar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.fo-hav-o { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.13); font-size: 14px; font-weight: 600; }
+.fo-hav a.fo-hav-o { color: #fff; }
+
+/* Källorna i ett svar */
+.fo-kallor { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--fo-linje); }
+.fo-kallor p { margin: 0; font-size: 14px; font-weight: 600; color: var(--txt2); }
+.fo-kallor ol { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 2px 0 0; padding: 0; list-style: none; }
+.fo-kallor a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; font-size: 14px; color: var(--sea); text-decoration: underline; text-decoration-color: var(--fo-kant); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.fo-kallor a span { flex-shrink: 0; min-width: 20px; height: 20px; border-radius: 999px; background: var(--fo-ava); color: #143f5c; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+[data-theme="dark"] .fo-kallor a span { color: #d8eaf4; }
+
+/* Läs vidare efter det sista svaret */
+.fo-las-vidare { margin-top: 12px; }
+.fo-trad .fo-las-vidare a { text-decoration: none; }
+
+/* Kvittot när diskussionen är publicerad */
+.fo-kvitto { display: flex; gap: 14px; margin-bottom: 18px; padding: 18px; background: var(--white); border: 1.5px solid var(--fo-gron-kant); border-radius: 20px; box-shadow: var(--fo-skugga); }
+.fo-kvitto-bock { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: var(--fo-gron); color: var(--white); }
+.fo-kvitto h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--txt); }
+.fo-kvitto p { margin: 4px 0 14px; font-size: 16px; line-height: 1.5; color: var(--txt3); }
+.fo-kvitto .fo-ny { height: 44px; padding: 0 20px; }
+button.fo-ny { border: 0; font-family: inherit; cursor: pointer; }
+button.fo-ny--ljus { border: 1.5px solid var(--fo-kant); }
+
+/* Svarsrutan utan konto */
+.fo-svara .fo-hjalp { margin: -6px 0 12px; font-size: 14px; line-height: 1.5; color: var(--txt3); }
+.fo-klart--ovan { margin: 0 0 12px; font-weight: 600; }
+.fo-svara-fot .fo-notis { flex: 1 0 100%; margin: 0; font-size: 14px; line-height: 1.5; color: var(--txt3); }
+@media (min-width: 640px) { .fo-svara-fot .fo-notis { flex: 1 1 14em; } }

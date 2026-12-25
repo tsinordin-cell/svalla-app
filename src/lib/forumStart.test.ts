@@ -15,7 +15,7 @@ vi.mock('@/lib/supabase-server', () => ({
   }),
 }))
 
-import { antalSvar, antalTradar, getForumStart } from './forumStart'
+import { antalSvar, getForumStart } from './forumStart'
 
 const START = '00000000-c0c0-4a00-b000-000000000001'
 const har = (f: { filter: unknown[][] }, ...a: unknown[]) => f.filter.some(x => JSON.stringify(x) === JSON.stringify(a))
@@ -32,7 +32,7 @@ describe('forumets startsida', () => {
         : { data: [{ id: 'b', category_id: 'fiske', title: 'Ny', user_id: START }, { id: 'c', category_id: 'fiske', title: 'Raderat konto', user_id: null }], error: null }
     }
     const { fasta, senaste } = await getForumStart()
-    expect(fasta).toEqual([{ id: 'a', kategori: 'segling', titel: 'Fäst', svar: 3, namn: 'tom', bild: 'x.jpg', startinlagg: false }])
+    expect(fasta).toEqual([{ id: 'a', kategori: 'segling', titel: 'Fäst', svar: 3, namn: 'tom', bild: 'x.jpg', startinlagg: false, svarFranOss: false }])
     expect(senaste.map(t => [t.id, t.svar, t.namn, t.startinlagg])).toEqual([['b', 0, 'andersw', true], ['c', 0, null, false]])
     // null i .in() fäller hela frågan
     expect(s.fragor.find(f => f.tabell === 'users')?.filter).toContainEqual(['in', 'id', ['u1', START]])
@@ -58,6 +58,5 @@ describe('forumets startsida', () => {
 
   it('skriver antal på svenska', () => {
     expect([0, 1, 4].map(antalSvar)).toEqual(['Inga svar än', '1 svar', '4 svar'])
-    expect([0, 1, 9].map(antalTradar)).toEqual(['Inga trådar än', '1 tråd', '9 trådar'])
   })
 })

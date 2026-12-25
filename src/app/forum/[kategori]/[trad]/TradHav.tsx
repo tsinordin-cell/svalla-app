@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import Startinlagg from '@/components/Startinlagg'
 import { SvallaSegel } from '@/components/SvallaLogo'
+import Icon from '@/components/Icon'
 import { formatForumDate, radbrytRubrik } from '@/lib/forum-utils'
+import { O_NAMN } from '@/lib/oNamn'
 import type { ReactNode } from 'react'
 import '../../forum.css'
 
@@ -10,19 +12,21 @@ import '../../forum.css'
  * Ingen <header>: globals.css ger rubriker där 32 px, och då blir en vanlig rubrik tre rader på en telefon.
  * Själva frågan står på ljus botten under vågen, så att det första svaret kommer snabbt.
  */
-export default function TradHav({ kategori, titel, lost, vem, datum, knappar }: {
+export default function TradHav({ kategori, titel, lost, vem, datum, oar = [], knappar }: {
   kategori: { id: string; name: string }
   titel: string
   lost: boolean
   /** null när tråden är borttagen: då visas inget namn alls. */
   vem: { namn: string | null; bild: string | null; startinlagg: boolean } | null
   datum: string
+  /** Öarna frågan handlar om, som vägar till öns forum */
+  oar?: string[]
   /** Dela, spara och bevaka */
   knappar?: ReactNode
 }) {
   const person = vem && (
     <>
-      <Avatar namn={vem.namn} bild={vem.bild} />
+      <Avatar namn={vem.namn} bild={vem.bild} svalla={vem.startinlagg} />
       <span className="fo-hav-namn">{vem.namn ?? 'Borttagen användare'}</span>
     </>
   )
@@ -55,9 +59,16 @@ export default function TradHav({ kategori, titel, lost, vem, datum, knappar }: 
             : person && <span className="fo-hav-person">{person}</span>}
           <span className="fo-hav-meta">
             <span>{datum}</span>
-            {vem?.startinlagg && <Startinlagg />}
+            {vem?.startinlagg && <Startinlagg text="Skrivet av oss för att starta forumet" />}
           </span>
         </div>
+        {oar.length > 0 && (
+          <div className="fo-hav-oar">
+            {oar.map(o => (
+              <Link key={o} href={`/forum/o/${o}`} className="fo-hav-o"><Icon name="pin" size={15} stroke={2} />{O_NAMN[o]}</Link>
+            ))}
+          </div>
+        )}
       </div>
       {/* Sidans egen botten som våg, så att den passar vilken bredd som helst */}
       <div className="fo-hav-vag" aria-hidden="true">
@@ -71,8 +82,9 @@ export default function TradHav({ kategori, titel, lost, vem, datum, knappar }: 
   )
 }
 
-/** Bilden eller första bokstaven. Används i huvudet och på varje svar. */
-export function Avatar({ namn, bild }: { namn: string | null; bild: string | null }) {
+/** Bilden, första bokstaven eller seglet när det är vi själva. Används i huvudet och på varje svar. */
+export function Avatar({ namn, bild, svalla = false }: { namn: string | null; bild: string | null; svalla?: boolean }) {
+  if (svalla) return <span className="fo-ava fo-ava--svalla" aria-hidden><SvallaSegel size={21} color="white" /></span>
   if (!bild) return <span className="fo-ava" aria-hidden>{(namn ?? '?').charAt(0).toUpperCase()}</span>
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={bild} alt="" width={36} height={36} className="fo-ava" />
@@ -88,7 +100,8 @@ export function SvarHuvud({ namn, datum, startinlagg, nummer, id }: {
       <span className="fo-svar-meta">
         <span>{formatForumDate(datum)}</span>
         <a href={`#post-${id}`} title="Länk till det här svaret">#{nummer}</a>
-        {startinlagg && <Startinlagg />}
+        {/* Heter kontot Svalla och har seglet är det redan sagt vem som skrev */}
+        {startinlagg && namn !== 'Svalla' && <Startinlagg />}
       </span>
     </div>
   )

@@ -2,14 +2,13 @@
 
 import Icon from '@/components/Icon'
 import { buildQuotePrefix } from '@/lib/forum-render'
-import { useForumViewer } from './ForumViewer'
 
 interface Props {
   username: string
   body: string
 }
 
-/** Utloggade har inget svarsformulär. Knapparna leder dem till inloggningen längst ner i stället för att inte göra något. */
+/** Gilla kräver ett konto: utloggade leds till svarsrutan, där det går att skapa ett. */
 export function tillSvara() {
   document.getElementById('svara')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
@@ -20,9 +19,7 @@ export function tillSvara() {
  * preflyller textareat med ett citatblock + scrollar dit.
  */
 export default function ForumQuoteButton({ username, body }: Props) {
-  const { viewerId } = useForumViewer()
   function handleClick() {
-    if (viewerId === null) { tillSvara(); return }
     const quote = buildQuotePrefix(username, body)
     window.dispatchEvent(new CustomEvent('forum-quote', { detail: { quote } }))
   }

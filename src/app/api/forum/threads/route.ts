@@ -6,6 +6,7 @@ import { checkRateLimit } from '@/lib/rateLimit'
 import { annonsInnehall, skaGranskas } from '@/lib/forumRegel'
 import { fornyaForumsidor } from '@/lib/forumSidor'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
+import { O_NAMN } from '@/lib/oNamn'
 // TODO: wrap handlers with withSentrySimple(handler, 'forum/threads') — se src/lib/api-handler.ts
 
 /** POST /api/forum/threads — skapa ny tråd */
@@ -94,11 +95,9 @@ export async function POST(req: NextRequest) {
 
     const inSpamQueue = await skaGranskas(supabase, user.id, annonsInnehall(trimTitle, trimBody, validatedListing))
 
-    // Validera island_slug om det skickades med (max 80 tecken, bara slug-tecken)
-    const validatedIslandSlug =
-      typeof islandSlug === 'string' && /^[a-z0-9-]{1,80}$/.test(islandSlug.trim())
-        ? islandSlug.trim()
-        : null
+    // Ön frågan handlar om. '' betyder att skribenten har sagt nej till den som föreslogs, se forumO.ts.
+    const o = typeof islandSlug === 'string' ? islandSlug.trim() : null
+    const validatedIslandSlug = o !== null && (o === '' || Object.hasOwn(O_NAMN, o)) ? o : null
 
     const insertPayload: Record<string, unknown> = {
       category_id:   categoryId,
@@ -108,7 +107,7 @@ export async function POST(req: NextRequest) {
       in_spam_queue: inSpamQueue,
     }
     if (validatedListing) insertPayload.listing_data = validatedListing
-    if (validatedIslandSlug) insertPayload.island_slug = validatedIslandSlug
+    if (validatedIslandSlug !== null) insertPayload.island_slug = validatedIslandSlug
 
     // Allt är kontrollerat ovan, så servern skriver raden (CLAUDE.md p46).
     const { data: thread, error: insertError } = await getAdminClient()
@@ -127,7 +126,7 @@ export async function POST(req: NextRequest) {
       .upsert({ user_id: user.id, thread_id: thread.id }, { onConflict: 'user_id,thread_id', ignoreDuplicates: true })
 
     // Forumets startsida visar de senaste diskussionerna: den nya tråden ska synas direkt, inte om fem minuter.
-    if (!inSpamQueue) fornyaForumsidor({ id: thread.id, category_id: categoryId, island_slug: validatedIslandSlug })
+    if (!inSpamQueue) fornyaForumsidor({ id: thread.id, category_id: categoryId, title: trimTitle, island_slug: validatedIslandSlug })
 
     // Meddela IndexNow om annonsen är publik (icke-spam)
     if (categoryId === 'loppis' && !inSpamQueue) {

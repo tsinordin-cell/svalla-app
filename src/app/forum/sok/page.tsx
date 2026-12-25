@@ -5,9 +5,10 @@ import { STATIC_CATEGORIES } from '@/lib/forum-categories'
 import Icon from '@/components/Icon'
 import Hav from '../Hav'
 import ListaLaddar from '../ListaLaddar'
-import SokTraffar, { type SearchResult } from './SokTraffar'
+import type { Forumsvar } from '@/lib/forumHitta'
+import SokTraffar from './SokTraffar'
 
-type Lage = { typ: 'start' } | { typ: 'soker' } | { typ: 'klar'; q: string; traffar: SearchResult[] } | { typ: 'fel'; text: string }
+type Lage = { typ: 'start' } | { typ: 'soker' } | { typ: 'klar'; q: string; svar: Forumsvar } | { typ: 'fel'; text: string }
 const FEL = 'Sökningen gick inte att göra just nu. Försök igen om en stund.'
 
 export default function ForumSokPage() {
@@ -21,13 +22,15 @@ export default function ForumSokPage() {
   const search = useCallback(async (text: string) => {
     const q = text.trim()
     const denna = ++nummer.current
+    // Sökningen följer med i adressen, så att den står kvar när man går tillbaka från en träff
+    window.history.replaceState(window.history.state, '', q ? `/forum/sok?q=${encodeURIComponent(q)}` : '/forum/sok')
     if (q.length < 2) { setLage({ typ: 'start' }); return }
     setLage({ typ: 'soker' })
     let nytt: Lage
     try {
       const res = await fetch(`/api/forum/search?q=${encodeURIComponent(q)}`)
       const data = await res.json()
-      nytt = res.ok ? { typ: 'klar', q, traffar: data.results ?? [] } : { typ: 'fel', text: data.error ?? FEL }
+      nytt = res.ok ? { typ: 'klar', q, svar: data as Forumsvar } : { typ: 'fel', text: data.error ?? FEL }
     } catch {
       nytt = { typ: 'fel', text: FEL }
     }
@@ -85,7 +88,7 @@ export default function ForumSokPage() {
       <div className="fo-sidan" aria-live="polite" aria-busy={lage.typ === 'soker'}>
         {lage.typ === 'soker' && <><span className="sr-only">Söker</span><ListaLaddar /></>}
         {lage.typ === 'fel' && <p role="alert" className="fo-tom">{lage.text}</p>}
-        {lage.typ === 'klar' && <SokTraffar q={lage.q} traffar={lage.traffar} />}
+        {lage.typ === 'klar' && <SokTraffar q={lage.q} svar={lage.svar} />}
         {lage.typ === 'start' && (
           <>
             <p className="fo-hjalp">Skriv minst två tecken, till exempel ett önamn eller vad du undrar över. Eller välj en kategori:</p>

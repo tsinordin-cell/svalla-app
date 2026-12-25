@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { arLangText, radbrytRubrik, utdrag } from './forum-utils'
+import { arLangText, formatForumDate, KALLOR_RE, listtext, radbrytRubrik, utdrag } from './forum-utils'
 
 const bild = '[img:https://exempel.supabase.co/a.jpg]'
 
@@ -28,5 +28,24 @@ describe('utdrag', () => {
     expect(utdrag('**Senast utfört (2025):**\n- Ny dyna\n- Nytt segel')).toBe('Senast utfört (2025): Ny dyna Nytt segel')
     expect(utdrag('Se här ![bild](https://svalla.se/a.jpg) [trip:123]\n> @test skrev:\n> citat\n[kartan](https://svalla.se)')).toBe('Se här kartan')
     expect(utdrag('Vaxholm-Grinda, 3 * 4 = 12')).toBe('Vaxholm-Grinda, 3 * 4 = 12')
+  })
+})
+
+describe('listtext', () => {
+  it('visar varken källförteckningen, adresser eller bildkoder', () => {
+    expect(listtext('Ja, där finns en gästhamn.\n\n**Källor, lästa 25 december 2026:**\nhttps://www.a.se/b/\nhttps://b.se/c.pdf')).toBe('Ja, där finns en gästhamn.')
+    expect(listtext(`Se bilden ${bild} och https://svalla.se/guider`)).toBe('Se bilden och')
+  })
+  it('känner bara igen en källförteckning som står sist', () => {
+    expect(KALLOR_RE.test('**Källa:**\nhttps://a.se\nmer text')).toBe(false)
+    expect(KALLOR_RE.test('Källornas krog\nhttps://a.se')).toBe(false)
+  })
+})
+
+describe('formatForumDate', () => {
+  it('skriver året när det inte är i år', () => {
+    expect(formatForumDate('2020-04-29T10:00:00Z')).toContain('2020')
+    const manader = new Date(); manader.setDate(manader.getDate() - 1)
+    expect(formatForumDate(manader.toISOString())).toBe('1 dag sedan')
   })
 })

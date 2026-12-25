@@ -104,7 +104,7 @@ export default async function ForumKategoriPage({ params }: Props) {
     till={{ href: '/forum', namn: 'Forum' }}
     knappar={loppis
      ? <Link href="/forum/loppis/ny-annons" className="fo-ny press-feedback"><Icon name="image" size={18} stroke={2} />Lägg upp annons</Link>
-     : <Link href={`/forum/ny-trad?kategori=${cat.id}`} className="fo-ny press-feedback"><Penna />Ny diskussion</Link>}
+     : <Link href={`/forum/ny-trad?kategori=${cat.id}`} className="fo-ny press-feedback"><Penna />Ställ en fråga</Link>}
    >
     <div className="fo-hav-kat">
      <span className="fo-rad-ikon" aria-hidden><Icon name={cat.iconName} size={32} malad /></span>

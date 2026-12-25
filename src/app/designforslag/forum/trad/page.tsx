@@ -9,6 +9,9 @@ import ForumSubscribeButton from '@/app/forum/[kategori]/[trad]/ForumSubscribeBu
 import TradFraga from '@/app/forum/[kategori]/[trad]/TradFraga'
 import TradHav from '@/app/forum/[kategori]/[trad]/TradHav'
 import { getPostsByThread, getThreadById, formatForumDate } from '@/lib/forum'
+import LasVidare from '@/app/forum/[kategori]/[trad]/LasVidare'
+import { hamtaIndex, lasVidare } from '@/lib/forumIndex'
+import { oarForTrad } from '@/lib/forumO'
 import { arRedaktionellt } from '@/lib/redaktionellt'
 import Mork from '../Mork'
 import Inloggad from './Inloggad'
@@ -38,6 +41,8 @@ export default async function Prov({ searchParams }: { searchParams: Promise<{ m
   if (process.env.VERCEL_ENV === 'production') notFound()
   const { mork, trad, vem } = await searchParams
   const t = trad ? await getThreadById(trad, true) : null
+  const oar = t ? oarForTrad(t) : ['stora-karlso', 'vaxholm', 'moja']
+  const nara = t ? lasVidare(await hamtaIndex(), t) : [{ id: 'x', category_id: 'segling', title: PROV.titel, island_slug: null, is_solved: false, is_locked: false, reply_count: 0, last_reply_user_id: null }]
   const v = t ? {
     titel: t.title, namn: t.author?.username ?? null, bild: t.author?.avatar ?? null, startinlagg: arRedaktionellt(t.user_id),
     datum: t.created_at, lost: !!t.is_solved, bast: t.best_post_id ?? null, body: t.body,
@@ -53,6 +58,7 @@ export default async function Prov({ searchParams }: { searchParams: Promise<{ m
           lost={v.lost}
           vem={{ namn: v.namn, bild: v.bild, startinlagg: v.startinlagg }}
           datum={formatForumDate(v.datum)}
+          oar={oar}
           knappar={<><ForumShareButton url="https://svalla.se/forum" title="Testfall" /><ForumSubscribeButton threadId="prov" /></>}
         />
         <div className="fo-trad">
@@ -62,7 +68,8 @@ export default async function Prov({ searchParams }: { searchParams: Promise<{ m
             <ForumPostActions postId="prov" threadId="prov" authorId={JAG} initialBody="Testfall" initialTitle="Testfall" isThread categoryId="segling" />
           </TradFraga>
           <ForumPostList posts={v.svar} threadId="prov" bestPostId={v.bast} />
-          <div id="svara"><ForumReplyForm threadId="prov" categoryId="segling" /></div>
+          <div id="svara"><ForumReplyForm threadId="prov" categoryId="segling" utloggad={vem === 'utloggad'} /></div>
+          <LasVidare tradar={nara} oar={oar} kategori={{ id: 'segling', name: 'Segling' }} />
         </div>
       </div>
     </Inloggad>

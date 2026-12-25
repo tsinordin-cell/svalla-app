@@ -96,7 +96,7 @@ export default function ForumPostList({
           const namn = post.author?.username ?? null
           return (
             <li key={post.id} id={`post-${post.id}`} className={isBest ? 'fo-svar--bast' : undefined}>
-              <Avatar namn={namn} bild={post.author?.avatar ?? null} />
+              <Avatar namn={namn} bild={post.author?.avatar ?? null} svalla={arRedaktionellt(post.user_id)} />
               <div className="fo-svar-in">
                 {isBest && (
                   <div className="fo-bast">
