@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prov: ["testRullaA", "testRullaB", "testRullaC", "testRullaD"]
+        prov: ["testRutaA", "testRutaB"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }
@@ -28,6 +28,7 @@ jobs:
         working-directory: tools/iphone-prov
         run: |
           nohup node proxy.mjs > /tmp/proxy.log 2>&1 &
+          nohup node karta.mjs > /tmp/karta.log 2>&1 &
           sleep 3
           for p in 4001 4002 4003; do curl -s -m 30 -o /dev/null -w "mellanserver $p %{http_code} %{time_total}s\n" http://localhost:$p/; done
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if k.endswith('iOS-27-2') for x in v if x['name']=='iPhone 18 Pro'][0])")
@@ -49,6 +50,7 @@ jobs:
         working-directory: /tmp/prov
         run: |
           grep -E "BEGAR|MATT|FEL|SIDA|VARM|HANGER|BILD_T" /tmp/proxy.log | grep -v apple-touch | head -170 | sed 's/^/PROXY /'
+          grep RUTA /tmp/karta.log | grep -v ' sjo ' | head -80 | sed 's/^/PROXY /'
           echo "PROXY krascher: $(ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -iE 'web|safari' | tail -8 | tr '\n' ' ')"
           for f in *.txt; do echo "TRAD $f"; grep -E "label:|identifier:" "$f" | cut -c1-230; echo "SLUT"; done
           mkdir -p små topp

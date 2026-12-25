@@ -172,6 +172,18 @@ final class ToppProv: XCTestCase {
     func testRullaB() { rulla("/forum", [(4001, "DAGB"), (4009, "NYB")]) }
     func testRullaC() { rulla("/forum", [(4010, "MORK"), (4009, "NYC")]) }
     func testRullaD() { rulla("/topplista", [(4009, "TOPPLISTA"), (4010, "TOPPMORK")]) }
+    /// Gammal och ny karta i Safari, med tre stoppade rutor. Bilder tidigt och efter det andra försöket.
+    func ruta(_ namn: String) {
+        for n in 1...3 {
+            XCUIDevice.shared.system.open(URL(string: "http://localhost:4020/karta?n=\(namn)\(n)")!)
+            _ = safari.wait(for: .runningForeground, timeout: 30)
+            if let k = hitta(safari, ["Continue", "Not Now", "Skip", "Maybe Later"], 1) { k.tap() }
+            _ = safari.webViews.firstMatch.staticTexts["Ny"].waitForExistence(timeout: 60)
+            sleep(1); bild("R-\(namn)-\(n)-tidigt"); sleep(12); bild("R-\(namn)-\(n)-sen")
+        }
+    }
+    func testRutaA() { ruta("RUTAA") }
+    func testRutaB() { ruta("RUTAB") }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
