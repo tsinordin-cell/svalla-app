@@ -75,6 +75,8 @@ function starta(port, remsa, lage, mork, stil = css) {
         t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT}})()</script></body>`)
         console.log('SIDA', kl(), port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
       }
+      // 4008: publicerade svalla.se utan blocket TOPPLUFT (villkoret i @supports blir falskt).
+      if (port === 4008 && /css/.test(s.headers.get('content-type') || '')) { const f = s.kropp.toString(), n = f.replace(/anchor-name: ?--a/g, 'finns-inte:1'); console.log('UTAN', kl(), u.pathname.slice(-24), n !== f); res.writeHead(s.status, ut); return res.end(n) }
       res.writeHead(s.status, ut); res.end(s.kropp)
     } catch (e) { console.log(port, 'FEL', req.url.slice(0, 60), String(e).slice(0, 120)); res.writeHead(502); res.end(String(e)) }
   }).listen(port, () => console.log('proxy', port))
@@ -82,4 +84,5 @@ function starta(port, remsa, lage, mork, stil = css) {
 starta(4001, false, 'black-translucent'); starta(4002, true, 'default'); starta(4003, true, 'black-translucent'); starta(4004, true, 'default', true)
 starta(4005, true, 'black-translucent', false, LUFT(20)); starta(4006, true, 'black-translucent', false, LUFT(32)); starta(4007, true, 'black-translucent', true, LUFT(32))
 
+starta(4008, false, 'black-translucent')
 varm().catch(e => console.log('FEL varm', String(e).slice(0, 120)))
