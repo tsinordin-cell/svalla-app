@@ -204,6 +204,21 @@ export const SEED_FERRY_ROUTES: FerryRoute[] = [
 const RESROBOT_MAX_RESOR = 6
 
 /**
+ * Listorna frågar om tidtabellen från hel timme och återanvänder svaret i en timme (2026-12-25).
+ * Förut byttes klockslaget i frågan var femte minut, så varje ombyggd sida ställde sex nya
+ * frågor. MÄTT 2026-12-25: 72 ombyggnader av /farjor och /rutter på ett dygn, ungefär 13 000
+ * frågor i månaden av Bronze-nivåns 25 000, och det växer med besöken. Nu blir det ungefär
+ * 24 frågor per linje och dygn oavsett besök. Priset: en inställd båt kan stå kvar i upp till
+ * en timme. Ösidornas rutor går inte den här vägen och har kvar sina 10 minuter.
+ */
+const LISTA_CACHE_S = 60 * 60
+
+/** Nu i Stockholm som "ÅÅÅÅ-MM-DDTHH:MM", samma form som avgångstiderna. */
+function nuMinut(): string {
+  return new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Stockholm' }).slice(0, 16).replace(' ', 'T')
+}
+
+/**
  * revision 2026-10-02: hållplats-id per rutt, LÅSTA. Förut slogs bryggnamnet
  * upp med location.name och första träffen användes. "Strandvägen" gav då
  * Strandvägen i Botkyrka (740069094) och "Sollenkroka" gav Sollenkroka by
@@ -297,9 +312,16 @@ export async function fetchDeparturesResult(route: FerryRoute, count = 4): Promi
   }
 
   try {
-    const svar = await fetchTripsResult(
-      id.fran, id.till, RESROBOT_MAX_RESOR, undefined, { products: RESROBOT_PRODUKT_FARJA },
+    const nu = nuMinut()
+    const opts = { products: RESROBOT_PRODUKT_FARJA }
+    let svar = await fetchTripsResult(
+      id.fran, id.till, RESROBOT_MAX_RESOR, { date: nu.slice(0, 10), time: `${nu.slice(11, 13)}:00` }, { ...opts, cacheS: LISTA_CACHE_S },
     )
+    // Har allt i timmens svar redan gått vet vi inget om resten av dagen: fråga från nu.
+    if (svar.trips.length > 0 && svar.trips.every(t => harGatt(t, nu))) {
+      svar = await fetchTripsResult(id.fran, id.till, RESROBOT_MAX_RESOR, undefined, opts)
+    }
+    svar = { ...svar, trips: svar.trips.filter(t => !harGatt(t, nu)) }
     const fel = felFranResRobot(svar.fel, svar.errorCode)
     // revision 2026-10-02: errorCode loggas alltid när den finns, även när den
     // ger fel: null (SVC_NO_RESULT). Då syns det i preview-loggen vilken kod
@@ -328,6 +350,11 @@ export async function fetchDeparturesResult(route: FerryRoute, count = 4): Promi
     logger.warn('ferries', 'live departures failed', { routeId: route.id, error: err })
     return { departures: [], fel: 'api_fel' }
   }
+}
+
+/** Sant om båten redan har gått. Utan datum eller tid vet vi inte, och då avgör valjFarjeavgangar. */
+export function harGatt(t: Pick<TripSummary, 'startDate' | 'startTime'>, nu: string): boolean {
+  return Boolean(t.startDate && t.startTime) && `${t.startDate}T${t.startTime.slice(0, 5)}` < nu
 }
 
 /**
