@@ -100,7 +100,8 @@ describe('skriva i forumet', () => {
     s.vem = VAN
     expect(await (await nyttSvar(anrop('POST', { threadId: TRAD, body: 'Hej' }))).json()).toMatchObject({ in_spam_queue: false })
     await klart()
-    expect(notiser()).toEqual([[AGARE, VAN, 'forum_reply', TRAD], [FOLJER, VAN, 'forum_reply', TRAD]])
+    // NY följer diskussionen sedan sitt eget svar, även om det fortfarande väntar i kön.
+    expect(notiser()).toEqual([AGARE, FOLJER, NY].map(id => [id, VAN, 'forum_reply', TRAD]))
   })
 
   it('utloggad och låst tråd stoppas', async () => {
