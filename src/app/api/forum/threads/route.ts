@@ -3,8 +3,7 @@ import { pingaIndexNow } from '@/lib/indexnow'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { checkRateLimit } from '@/lib/rateLimit'
-import { getUserForumPostCount } from '@/lib/forum'
-import { arAllvarligtInnehall } from '@/lib/moderation'
+import { annonsInnehall, skaGranskas } from '@/lib/forumRegel'
 import { fornyaForumsidor } from '@/lib/forumSidor'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
 // TODO: wrap handlers with withSentrySimple(handler, 'forum/threads') — se src/lib/api-handler.ts
@@ -93,10 +92,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Spam-kö: om användaren har färre än 3 godkända inlägg totalt
-    const approvedCount = await getUserForumPostCount(user.id)
-    // Allvarligt innehåll (hatord, uppmaning till självskada eller våld) granskas alltid först
-    const inSpamQueue   = approvedCount < 3 || arAllvarligtInnehall(trimTitle, trimBody)
+    const inSpamQueue = await skaGranskas(supabase, user.id, annonsInnehall(trimTitle, trimBody, validatedListing))
 
     // Validera island_slug om det skickades med (max 80 tecken, bara slug-tecken)
     const validatedIslandSlug =

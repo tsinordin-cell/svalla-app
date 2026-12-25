@@ -80,21 +80,21 @@ const godkann = () => { s.vem = CHEF; return granska(anrop('PATCH', { id: KOAT, 
 beforeEach(() => { Object.assign(s, { vem: AGARE, push: [], efter: [] }); starta() })
 
 describe('skriva i forumet', () => {
-  it('ny tråd: nykomlingen hamnar i kön, den vane syns direkt', async () => {
+  it('ny tråd syns direkt, också för den som är ny (köreglerna: forumRegel.test.ts)', async () => {
     const kropp = { categoryId: 'segling', title: 'En ny fråga', body: 'En tillräckligt lång text', in_spam_queue: false, is_pinned: true }
-    for (const [vem, kad] of [[NY, true], [VAN, false]] as const) {
+    for (const vem of [NY, VAN]) {
       s.vem = vem
       const r = await nyTrad(anrop('POST', kropp))
       const { id, in_spam_queue } = await r.json()
-      expect([r.status, in_spam_queue]).toEqual([200, kad])
-      expect(rad('forum_threads', id)).toMatchObject({ user_id: vem, in_spam_queue: kad })
+      expect([r.status, in_spam_queue]).toEqual([200, false])
+      expect(rad('forum_threads', id)).toMatchObject({ user_id: vem, in_spam_queue: false })
       expect(rad('forum_threads', id)?.is_pinned).not.toBe(true) // det klienten hittar på följer inte med
     }
   })
 
-  it('nytt svar: nykomlingen hamnar i kön utan notis, den vane syns direkt', async () => {
+  it('nytt svar: det som ska granskas hamnar i kön utan notis, det andra syns direkt', async () => {
     s.vem = NY
-    expect(await (await nyttSvar(anrop('POST', { threadId: TRAD, body: 'Hej', in_spam_queue: false }))).json()).toMatchObject({ in_spam_queue: true })
+    expect(await (await nyttSvar(anrop('POST', { threadId: TRAD, body: 'Se https://spam.example', in_spam_queue: false }))).json()).toMatchObject({ in_spam_queue: true })
     await klart()
     expect([notiser(), s.push]).toEqual([[], []])
     s.vem = VAN
@@ -118,8 +118,8 @@ describe('skriva i forumet', () => {
     expect(rad('forum_threads', TRAD)).toMatchObject({ title: 'Ny rubrik', best_post_id: VANS_SVAR, is_solved: true })
     expect((await andraAnnons(anrop('PATCH', { title: 'Säljer ankare', body: 'Ett ankare i gott skick', listingData: { price: 50 } }), med(ANNONS))).status).toBe(200)
     expect((await andraStatus(anrop('PATCH', { status: 'sald' }), med(ANNONS))).status).toBe(200)
-    expect((await andraBilder(anrop('PATCH', { images: ['https://x.supabase.co/a.jpg'] }), med(ANNONS))).status).toBe(200)
-    expect(rad('forum_threads', ANNONS)).toMatchObject({ title: 'Säljer ankare', listing_data: { price: 50, status: 'sald', images: ['https://x.supabase.co/a.jpg'] } })
+    expect((await andraBilder(anrop('PATCH', { images: [] }), med(ANNONS))).status).toBe(200)
+    expect(rad('forum_threads', ANNONS)).toMatchObject({ title: 'Säljer ankare', listing_data: { price: 50, status: 'sald', images: [] } })
     s.vem = VAN
     expect((await andraSvar(anrop('PATCH', { body: 'Rättat svar' }), med(VANS_SVAR))).status).toBe(200)
     expect(rad('forum_posts', VANS_SVAR)?.body).toBe('Rättat svar')

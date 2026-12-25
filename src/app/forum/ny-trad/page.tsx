@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import { analytics } from '@/lib/analytics'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
-import Icon from '@/components/Icon'
+import InlaggVantar from '../InlaggVantar'
 
 function NyTradForm() {
   const router       = useRouter()
@@ -51,12 +51,9 @@ function NyTradForm() {
       if (!res.ok) { setErr(data.error ?? 'Något gick fel.'); setLoading(false); return }
       analytics.forumPostCreated({ category: kategori })
       if (data.in_spam_queue) {
-        // Ny användare: tråden granskas innan den publiceras.
-        // Navigera INTE till tråd-sidan (den är osynlig och ger 404).
-        // Visa ett bekräftelsemeddelande och skicka sedan till kategorisidan.
+        // Tråden granskas innan den syns (lib/forumRegel.ts). Navigera INTE till trådsidan, den ger 404.
         setPendingKategori(kategori)
         setLoading(false)
-        setTimeout(() => router.push(`/forum/${kategori}`), 3500)
       } else {
         router.push(`/forum/${kategori}/${data.id}`)
       }
@@ -66,37 +63,13 @@ function NyTradForm() {
     }
   }
 
-  // ── Bekräftelseskärm för spam-köade trådar ──────────────────────────────
+  // ── Kvittot när tråden väntar på granskning ──────────────────────────────
   if (pendingKategori) {
     const catName = STATIC_CATEGORIES.find(c => c.id === pendingKategori)?.name ?? pendingKategori
     return (
-      <div style={{
-        minHeight: '100vh', background: 'var(--bg)',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-        padding: '40px 24px', textAlign: 'center',
-      }}>
-        <div style={{
-          background: 'var(--card-bg, #fff)', borderRadius: 20, padding: '36px 28px',
-          border: '1px solid rgba(10,123,140,0.12)', boxShadow: '0 4px 24px rgba(10,123,140,0.10)',
-          maxWidth: 380,
-        }}>
-          <div style={{marginBottom: 16}} aria-hidden><Icon name="star" size={48} /></div>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: '0 0 10px' }}>
-            Tråden är inskickad!
-          </h2>
-          <p style={{ fontSize: 14, color: 'var(--txt3)', lineHeight: 1.6, margin: '0 0 20px' }}>
-            Den granskas kort av en moderator innan den visas i <strong>{catName}</strong>. Det brukar gå snabbt, tack för ditt tålamod!
-          </p>
-          <Link href={`/forum/${pendingKategori}`} style={{
-            display: 'inline-block', padding: '12px 24px',
-            background: 'var(--grad-sea)', color: '#fff',
-            borderRadius: 12, textDecoration: 'none',
-            fontSize: 14, fontWeight: 600,
-          }}>
-            Tillbaka till {catName}
-          </Link>
-        </div>
-      </div>
+      <InlaggVantar rubrik="Tråden är inskickad!" href={`/forum/${pendingKategori}`} knapp={`Tillbaka till ${catName}`}>
+        Den innehåller en länk, en bild eller ett ord som vi kontrollerar först. När vi har läst den visas den i <strong>{catName}</strong>.
+      </InlaggVantar>
     )
   }
 
@@ -260,7 +233,7 @@ function NyTradForm() {
           <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }}>
             <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11.5L7.5 19.8a.6.6 0 0 1-1-.5V16H6a2 2 0 0 1-2-2Z" />
           </svg>
-          Håll en trevlig ton. Nya användares inlägg granskas kort innan publicering.
+          Håll en trevlig ton. Länkar och bilder från nya användare granskas innan de syns.
         </div>
 
         {/* Error */}

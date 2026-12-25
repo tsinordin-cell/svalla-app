@@ -381,6 +381,8 @@ export default async function ForumTradPage({ params }: Props) {
                 postId={thread.id}
                 threadId={thread.id}
                 authorId={thread.user_id}
+                authorName={thread.author?.username}
+                utanAnmal
                 initialBody={thread.body}
                 initialTitle={thread.title}
                 isThread
@@ -400,6 +402,7 @@ export default async function ForumTradPage({ params }: Props) {
               postId={thread.id}
               threadId={thread.id}
               authorId={thread.user_id}
+              authorName={thread.author?.username}
               initialBody={thread.body}
               initialTitle={thread.title}
               isThread
