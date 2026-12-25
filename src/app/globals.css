@@ -162,7 +162,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, Helvetica, Arial, sans-serif;
   min-height: 100dvh;
   text-rendering: optimizeLegibility;
-  /* Telefonens klocka i hemskärmsappen (black-translucent): sidan börjar under den.
+  /* Telefonens klocka i hemskärmsappen (ikoner från före 2026-12-25, black-translucent): sidan börjar under den.
      Låg på html till 2026-12-17. På body i stället, så att en sticky rad med top: 0 alltid
      fastnar i fönstrets överkant i både Safari och Chrome; raderna som ska stanna under
      klockan har top: env(safe-area-inset-top). I en vanlig webbläsare är värdet 0. */
@@ -170,7 +170,7 @@ body {
 }
 
 /* ── Hemskärmsappen: bandet bakom telefonens klocka (Tom 2026-12-17) ──
-   Klockan är vit (black-translucent), så ytan bakom den ska vara mörk. Statusrad.tsx lägger
+   Klockan är vit på ikoner från före 2026-12-25 (black-translucent), så ytan bakom den ska vara mörk. Statusrad.tsx lägger
    ett fast band lika högt som klockans yta, i toppradens djupblå toning. I en vanlig
    webbläsare är höjden 0.
    iOS 26 och senare lägger en egen suddig toning över klockans yta i hemskärmsappen. Färgen
@@ -1149,7 +1149,7 @@ img {
   pointer-events: none;
 }
 /* Planera, Rutter, Öar och Färjor utan topprad (Tom 2026-12-15): flikraden ligger överst. I appen och på hemskärmen
-   är telefonens klocka vit (statusBarStyle black-translucent, StatusBar Dark), så ytan bakom
+   är telefonens klocka vit (ikoner från före 2026-12-25: black-translucent, StatusBar Dark), så ytan bakom
    klockan får samma djupblå band som toppraden har på övriga sidor. I en vanlig webbläsare
    är höjden 0. */
 .planera-flikar { position: relative; }
