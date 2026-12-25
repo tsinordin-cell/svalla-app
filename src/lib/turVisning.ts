@@ -39,6 +39,12 @@ export function turIngress(t: Pick<Tour, 'slug' | 'start_location' | 'destinatio
   return turMal(t.slug)?.rad ?? `Tur från ${t.start_location} till ${t.destination}.`
 }
 
+/** Beskrivningen i Google och vid delning. Utan ö-mål säger ingressen redan från och till. */
+export function turMeta(t: Pick<Tour, 'slug' | 'start_location' | 'destination'>): string {
+  const mal = turMal(t.slug)
+  return mal ? `${t.start_location} till ${t.destination}. ${mal.rad}` : turIngress(t)
+}
+
 /** Turen som besökaren ska se den. Används av både listan och tursidan. */
 export function visaTur<T extends Tour>(t: T): T {
   return {
