@@ -7,10 +7,10 @@ const css = fs.readFileSync(new URL('./klockfarg.css', import.meta.url), 'utf8')
 const PROFIL = fs.readFileSync(new URL('./profil.html', import.meta.url), 'utf8')
 const BORT = new Set(['content-encoding', 'content-length', 'transfer-encoding', 'connection', 'strict-transport-security', 'content-security-policy'])
 const MATT = `const m=document.createElement('div');m.style.cssText='position:absolute;height:env(safe-area-inset-top,0px);width:1px;visibility:hidden';document.body.append(m);
-const v=document.createElement('div');v.style.cssText='position:fixed;left:16px;right:16px;top:52%;z-index:99999;background:#ff0;color:#000;font:12px/1.4 monospace;padding:6px;pointer-events:none';document.body.append(v);
-setInterval(()=>{const k=document.querySelector('.klockfarg'),s=k&&getComputedStyle(k),h=document.elementsFromPoint(innerWidth/2,4).slice(0,3).map(e=>e.tagName+'.'+String(e.className).slice(0,18));
-v.textContent='ENTRE '+(navigator.userAgent.match(/OS [\\d_]+|Version.[\\d.]+/g)||[]).join(' ')+' standalone='+matchMedia('(display-mode: standalone)').matches+' nav='+navigator.standalone+' yta='+innerWidth+'x'+innerHeight+' inset='+m.offsetHeight+' remsa='+(s?s.display+' '+s.backgroundColor+' '+k.offsetHeight+' '+s.webkitBackgroundClip:'nej')+' body='+getComputedStyle(document.body).backgroundColor+' tema='+(document.documentElement.dataset.theme||'-')+' topp='+h.join(',')},1000)`
-function starta(port, remsa, lage) {
+addEventListener('error',e=>navigator.sendBeacon('/matt','FEL '+e.message));
+let n=0;setInterval(()=>{const nej=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Endast nödvändiga');if(nej)nej.click();
+const k=document.querySelector('.klockfarg'),s=k&&getComputedStyle(k);if(n++%10===1)navigator.sendBeacon('/matt',location.pathname+' app='+navigator.standalone+' '+innerWidth+'x'+innerHeight+' inset='+m.offsetHeight+' remsa='+(s?s.display+' '+s.backgroundColor:'nej')+' y='+Math.round(scrollY)+' bredd='+document.documentElement.scrollWidth+' tema='+document.documentElement.dataset.theme)},1000)`
+function starta(port, remsa, lage, mork) {
   http.createServer(async (req, res) => {
     try {
       const u = new URL(req.url, 'http://x')
@@ -21,6 +21,7 @@ function starta(port, remsa, lage) {
       }
       if (u.pathname.startsWith('/sw')) { res.writeHead(404); return res.end() }
       const kropp = []; for await (const d of req) kropp.push(d)
+      if (u.pathname === '/matt') { console.log('MATT', port, Buffer.concat(kropp).toString().slice(0, 200)); res.writeHead(204); return res.end() }
       const h = { ...req.headers }; for (const n of ['host', 'connection', 'accept-encoding', 'origin', 'referer', 'content-length']) delete h[n]
       const s = await fetch('https://svalla.se' + (u.pathname === '/prov-profil' ? '/rutter' : req.url), { method: req.method, headers: h, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(kropp), redirect: 'manual' })
       const ut = {}; s.headers.forEach((v, n) => { if (!BORT.has(n)) ut[n] = n === 'location' ? v.replace('https://svalla.se', '') : v })
@@ -31,12 +32,13 @@ function starta(port, remsa, lage) {
           const i = t.indexOf('<body'), j = t.indexOf('>', i) + 1
           t = t.slice(0, i).replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<link[^>]*as="script"[^>]*>/g, '') + t.slice(i, j) + PROFIL + '</body></html>'
         }
+        if (mork) t = t.replace('<html', '<html data-theme="dark"').replace('<head>', `<head><script>try{localStorage.setItem('svalla-theme','dark')}catch{}</script>`)
         const ny = remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.append(s);const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
-        t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT.replace('ENTRE', String(port))}})()</script></body>`)
+        t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT}})()</script></body>`)
         console.log(port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
       }
       res.writeHead(s.status, ut); res.end(Buffer.from(await s.arrayBuffer()))
     } catch (e) { console.log(port, 'FEL', req.url.slice(0, 60), String(e).slice(0, 120)); res.writeHead(502); res.end(String(e)) }
   }).listen(port, () => console.log('proxy', port))
 }
-starta(4001, false, 'black-translucent'); starta(4002, true, 'default'); starta(4003, true, 'black-translucent')
+starta(4001, false, 'black-translucent'); starta(4002, true, 'default'); starta(4003, true, 'black-translucent'); starta(4004, true, 'default', true)

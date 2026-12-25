@@ -66,12 +66,13 @@ final class ToppProv: XCTestCase {
     }
 
     func oppna(_ ikon: String) -> Bool {
-        XCUIDevice.shared.press(.home); sleep(2); XCUIDevice.shared.press(.home); sleep(2)
         let i = hem.icons.matching(identifier: ikon).firstMatch
-        for _ in 0..<3 where !(i.exists && i.isHittable) { hem.swipeLeft(); sleep(1) }
-        guard i.exists && i.isHittable else { bild(ikon + "-fel-ikon"); trad(ikon + "-fel-ikon", hem); return false }
-        i.tap(); sleep(35)
-        return true
+        for forsok in 0..<4 {
+            XCUIDevice.shared.press(.home); sleep(2); XCUIDevice.shared.press(.home); sleep(2)
+            for _ in 0..<(forsok % 2) { hem.swipeLeft(); sleep(2) }
+            for _ in 0..<5 { if i.exists && i.isHittable { i.tap(); sleep(30); return true }; sleep(1) }
+        }
+        bild(ikon + "-fel-ikon"); trad(ikon + "-fel-ikon", hem); return false
     }
     func punkt(_ x: Double, _ y: Double) -> XCUICoordinate { hem.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
     func skrolla(_ fran: Double, _ till: Double) { punkt(0.5, fran).press(forDuration: 0.05, thenDragTo: punkt(0.5, till)); sleep(3) }
@@ -88,14 +89,28 @@ final class ToppProv: XCTestCase {
         skrolla(0.7, 0.35); bild("R-" + namn + "-2-ner")
         skrolla(0.45, 0.62); bild("R-" + namn + "-3-upp")
     }
+    /// Kartan öppnas två gånger, för simulatorn har visat en vit skärm ibland.
     func karta(_ port: Int, _ namn: String) {
         guard sida("http://localhost:\(port)/upptack", namn) else { return }
-        sleep(30); bild("R-" + namn + "-2-senare"); trad("R-" + namn, hem)
+        XCUIApplication(bundleIdentifier: "com.apple.webapp").terminate(); sleep(2)
+        guard oppna(namn) else { return XCTFail("andra öppningen: " + namn) }
+        bild("R-" + namn + "-2-igen")
     }
     func testProfilFore() { profil(4001, "ProfilFore") }
     func testProfilEfter() { profil(4002, "ProfilEfter") }
     func testProfilGammal() { profil(4003, "ProfilGammal") }
+    func testProfilMork() { profil(4004, "ProfilMork") }
     func testKartaFore() { karta(4001, "KartaFore") }
     func testKartaEfter() { karta(4002, "KartaEfter") }
     func testKartaGammal() { karta(4003, "KartaGammal") }
+    func testKartaMork() { karta(4004, "KartaMork") }
+    /// En runda genom de vanliga sidorna, via menyn längst ner.
+    func testTur() {
+        guard sida("http://localhost:4002/", "Tur") else { return }
+        skrolla(0.7, 0.3); bild("R-Tur-2-start-ner")
+        punkt(0.32, 0.935).tap(); sleep(10); bild("R-Tur-3-planera")
+        skrolla(0.7, 0.3); bild("R-Tur-4-planera-ner")
+        punkt(0.68, 0.935).tap(); sleep(10); bild("R-Tur-5-flode")
+        skrolla(0.7, 0.3); bild("R-Tur-6-flode-ner")
+    }
 }

@@ -1,11 +1,10 @@
 /* KLOCKFÄRG START ── Hemskärmsappen: ytan bakom klockan (2026-12-25) ──
    Tom: loggan och ikonerna på Profil var suddiga. Suddet är telefonens eget och når cirka
-   105 px ner. LÄST i WebKit (WKWebViewIOS.mm, _shouldHideTopScrollPocket): det göms bara när
-   en enfärgad fyllning ritas bakom klockan, och det kräver att sidan börjar under klockan,
-   alltså statusBarStyle 'default' i layout.tsx. Då tar telefonen färgen från det fasta
-   element som ligger 4 px ner: den här remsan (Statusrad.tsx). background-clip: text gör att
-   remsan själv inte ritas. 11 px, för WebKit läser färgen ur stilen först över 10 px.
-   Ikoner som lades till före ändringen behåller sitt gamla läge (env() > 0) och ser ut som förut. */
+   105 px ner. MÄTT i Apples simulator, iOS 27.2: suddigt med 'black-translucent', skarpt med
+   'default' (layout.tsx) och en fast remsa överst (Statusrad.tsx) som telefonen läser klockans
+   färg från. LÄST i WebKit (WKWebViewIOS.mm, _shouldHideTopScrollPocket): suddet göms bara när
+   en enfärgad fyllning ritas bakom klockan. background-clip: text gör att remsan själv inte
+   syns. 11 px, för WebKit läser färgen ur stilen först över 10 px. */
 .klockfarg { display: none; }
 @media (display-mode: standalone) {
   :root { --klockfarg: #1a2f45; --klocktoning: max(0px, 40px - env(safe-area-inset-top, 0px)); }
@@ -13,6 +12,7 @@
   :root:has(.profil-hero, .u-profil-hero) { --klockfarg: #0d2240; }
   /* Utforska: kartans vattenfärg, så att kartan ser ut att fortsätta upp (LUGNA_FARGER). */
   :root:not([data-theme="dark"]):has(.upptack-shell) { --klockfarg: #bcdde8; }
+  :root[data-theme="dark"]:has(.upptack-shell) { --klockfarg: #0c1f2c; } /* water i svalla-mork.json */
   .klockfarg {
     display: block;
     position: fixed;
@@ -33,6 +33,25 @@
   }
   [data-theme="dark"] .app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
     background: linear-gradient(180deg, var(--klockfarg) 0, transparent var(--klocktoning)), linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%) !important;
+  }
+  /* Samma sak för profilens mörka yta och kartan: ingen hård kant där klockans yta slutar. */
+  :is(.profil-hero, .u-profil-hero, .upx-map-wrap)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--klocktoning);
+    z-index: 450; /* över kartans rutor (400), under sökrutan (640) */
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--klockfarg), transparent);
+  }
+  /* Skrollat läge: frostningen är till för klockans yta. Är den 0 px blev det en ljus strimma. */
+  :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig))::before {
+    background: linear-gradient(to bottom,
+      var(--topp-frost) 0,
+      var(--topp-frost) calc(env(safe-area-inset-top, 0px) - 4px),
+      transparent calc(env(safe-area-inset-top, 0px) + min(10px, env(safe-area-inset-top, 0px)))) !important;
   }
 }
 /* KLOCKFÄRG SLUT */
