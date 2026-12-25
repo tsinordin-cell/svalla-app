@@ -4,6 +4,7 @@ import { STATIC_CATEGORIES } from '@/lib/forum-categories'
 import type { IndexTrad } from '@/lib/forumIndex'
 import { O_NAMN } from '@/lib/oNamn'
 import { Pil } from '../../Ikoner'
+import '../../forum-sidor.css'
 
 /** Vägen vidare när man har läst klart (Tom 2026-12-25). Förut tog sidan slut efter svaret. */
 export default function LasVidare({ tradar, oar, kategori }: { tradar: IndexTrad[]; oar: string[]; kategori: { id: string; name: string } }) {

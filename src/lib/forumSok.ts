@@ -16,7 +16,7 @@ export interface SokDok {
   taggar?: string[]
 }
 
-export interface Traff { id: string; poang: number; /** Alla sökta ord finns med */ alla: boolean; antalOrd: number }
+export interface Traff { id: string; poang: number; /** Alla sökta ord finns med */ alla: boolean; antalOrd: number; /** Så många av orden står i rubriken */ iRubrik: number }
 
 /** Små bokstäver utan prickar och ringar: Möja och moja blir samma ord. Lika lång som originalet. */
 export function platt(s: string): string {
@@ -33,38 +33,43 @@ export function platt(s: string): string {
 const STOPP = new Set(('och att det som en ett den de dom i pa av for med till om vid fran kan ska skall man jag vi du ni han hon '
   + 'ar var vad hur nar vem vilken vilket vilka varfor far fa finns nagon nagot nagra har hade blir bli eller men sa inte dar har '
   + 'dit hit min mitt mina din ditt dina sin er ens mer mest bra basta bast tips fraga hej tack gar ga gor gora vill behover '
-  + 'under over efter innan mellan utan sig sitt man mig dig oss sen sedan nu ocksa bara galler galla skiljer').split(/\s+/))
+  + 'under over efter innan mellan utan sig sitt man mig dig oss sen sedan nu ocksa bara galler galla skiljer mot '
+  + 'kontrollera kontrolleras kontrollerar').split(/\s+/))
 
 const ANDELSER = ['ningarna', 'ningar', 'ningen', 'ingarna', 'ingar', 'ingen', 'ning', 'ing', 'arna', 'erna', 'orna', 'ande', 'ende', 'ade', 'are', 'aste',
-  'ar', 'er', 'or', 'en', 'et', 'an', 'na', 'at', 'ad', 'as', 'a', 'e', 'n', 's', 't', 'r']
+  'ar', 'er', 'or', 'en', 'et', 'an', 'na', 'at', 'ad', 'as', 'a', 'e', 'n', 't', 'r']
 
 /** Ordet utan böjning, grovt: ankra, ankrar och ankring blir ankr. Aldrig kortare än tre bokstäver. */
 export function stam(plattOrd: string): string {
   let o = plattOrd
-  if (o.length > 5 && o.endsWith('s') && !o.endsWith('ss')) o = o.slice(0, -1) // Sandhamns
+  if (o.length > 5 && /[^stiou]s$/.test(o)) o = o.slice(0, -1) // Sandhamns, men inte badplats och prognos
   for (const a of ANDELSER) {
     const kvar = o.length - a.length
-    if (o.endsWith(a) && kvar >= (a.length > 2 ? 4 : 3)) return o.slice(0, kvar)
+    if (!o.endsWith(a) || kvar < (a.length > 2 ? 4 : 3)) continue
+    // Motorn och flottan har en ändelse, barn och gästhamn har det inte
+    if (/^[nrt]$/.test(a) && (kvar < 4 || !(a === 'n' ? /[aeiouyrl]$/ : /[aeiouy]$/).test(o.slice(0, kvar)))) continue
+    return o.slice(0, kvar)
   }
   return o
 }
 
-/** Ord som en besökare byter mellan. */
+/** Ord som en besökare byter mellan, som början av orden i platt form: ankra och ankring börjar inte som ankar. */
 const LIKA: string[][] = [
-  ['ankr', 'ankar', 'naturhamn', 'svaj', 'ankarplats'],
+  ['ankra', 'ankri', 'ankar', 'naturhamn', 'svaj'],
   ['gasthamn', 'batplats', 'gastplats', 'hamnplats', 'bryggplats'],
   ['farj', 'waxholmsbat', 'skargardsbat', 'turbat'],
   ['krog', 'restaurang', 'cafe'],
-  ['pris', 'kost', 'avgift', 'taxa', 'hamnavgift', 'hamnpris'],
-  ['bad', 'badplats', 'strand'],
-  ['boend', 'overnatt', 'vandrarhem', 'hotell', 'stug'],
-  ['prognos', 'vader', 'vind'],
-  ['tank', 'sjomack', 'bensin', 'diesel', 'bransl'],
-  ['fisk', 'fiskeplats', 'fiskekort'],
+  ['pris', 'kosta', 'kostn', 'avgift', 'hamnavgift', 'taxa'],
+  ['bada', 'badplats', 'strand'],
+  ['boende', 'overnatt', 'vandrarhem', 'hotell', 'stug'],
+  ['prognos', 'vader', 'vadr'],
+  ['vind', 'blas'],
+  ['tanka', 'tankst', 'sjomack', 'bensin', 'diesel', 'bransl'],
   ['kajak', 'kanot', 'paddl'],
-  ['vinterforvar', 'upplagg', 'vinter'],
-  ['familj', 'barn', 'barnfamilj', 'barnvanlig'],
-].map(g => g.map(stam))
+  ['vinterforvar', 'upplagg', 'vinterupplagg'],
+  ['familj', 'barn'],
+]
+const grupp = (ord: string) => LIKA.find(g => g.some(x => ord.startsWith(x)))
 
 const ORD = /[\p{L}\p{N}]+/gu
 
@@ -107,7 +112,8 @@ export function ordtraff(sokt: string, ord: string): number {
   if (s.length >= 4 && ord.length > s.length + 2 && ord.includes(s)) return 0.6
   // "Hamnavgift" får hitta "hamnar", men "Sandhamn" får det inte
   if (o.length >= 4 && sokt.length > o.length + 2 && sokt.startsWith(o)) return 0.4
-  if (LIKA.some(g => g.includes(s) && g.includes(o))) return 0.5
+  const g = grupp(sokt)
+  if (g && g === grupp(ord)) return 0.5
   // Stavfel: samma första bokstav, annars blir korta önamn varandra
   if (sokt.length >= 5 && ord.length >= 4 && sokt[0] === ord[0] && !/\d/.test(sokt)) {
     if (avstandHogst(sokt, ord, sokt.length >= 8 ? 2 : 1)) return 0.45
@@ -134,14 +140,14 @@ export function rangordna(q: string, dok: SokDok[]): Traff[] {
     const falt: Array<[Set<string>, number]> = [
       [ordmangd(d.titel), 5], [ordmangd((d.taggar ?? []).join(' ')), 3.5], [ordmangd(d.text), 2], [ordmangd(d.svar.join(' ')), 1.6],
     ]
-    return { d, per: ord.map(o => Math.max(...falt.map(([m, vikt]) => bastaTraff(o, m) * vikt))) }
+    return { d, iRubrik: ord.filter(o => bastaTraff(o, falt[0]![0]) > 0).length, per: ord.map(o => Math.max(...falt.map(([m, vikt]) => bastaTraff(o, m) * vikt))) }
   })
   // Ett ord som finns i nästan varje fråga skiljer inte frågorna åt
   const vikt = ord.map((_, i) => Math.log(1 + dok.length / (1 + varje.filter(v => v.per[i]! > 0).length)) + 0.3)
   return varje
-    .map(({ d, per }) => {
+    .map(({ d, per, iRubrik }) => {
       const antalOrd = per.filter(p => p > 0).length
-      return { id: d.id, poang: per.reduce((s, p, i) => s + p * vikt[i]!, 0) * (antalOrd / ord.length), alla: antalOrd === ord.length, antalOrd }
+      return { id: d.id, poang: per.reduce((s, p, i) => s + p * vikt[i]!, 0) * (antalOrd / ord.length), alla: antalOrd === ord.length, antalOrd, iRubrik }
     })
     .filter(t => t.antalOrd > 0)
     .sort((a, b) => Number(b.alla) - Number(a.alla) || b.poang - a.poang)
@@ -175,7 +181,7 @@ export function utdragMedTraff(texter: string[], q: string, langd = 150): Utdrag
   }
   if (!bast.text) return { text: '', mark: [] }
   // Börja vid ett helt ord strax före träffen
-  let start = Math.max(0, bast.start - 30)
+  let start = bast.start < 60 ? 0 : bast.start - 30
   if (start > 0) { const mellan = bast.text.indexOf(' ', start); if (mellan >= 0 && mellan < bast.start) start = mellan + 1 }
   let slut = Math.min(bast.text.length, start + langd)
   if (slut < bast.text.length) { const mellan = bast.text.lastIndexOf(' ', slut); if (mellan > start + 40) slut = mellan }
@@ -189,6 +195,6 @@ export function utdragMedTraff(texter: string[], q: string, langd = 150): Utdrag
  */
 export function monster(ord: string): string[] {
   const s = stam(ord)
-  const stammar = [s, ...(LIKA.find(g => g.includes(s)) ?? []).filter(x => x !== s)]
+  const stammar = [s, ...(grupp(ord) ?? []).filter(x => !x.startsWith(s))]
   return stammar.slice(0, 6).map(x => `%${x.replace(/[^\p{L}\p{N}]/gu, '').replace(/[aoeu]/g, '_')}%`)
 }

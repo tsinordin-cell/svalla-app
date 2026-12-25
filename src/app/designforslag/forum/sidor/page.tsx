@@ -38,7 +38,7 @@ const RADER = [
   t('6', { user_id: '00000000-c0c0-4a00-b000-000000000001', last_reply_user_id: 'x', reply_count: 2, author: { username: 'Svalla', avatar: null }, last_reply_author: { username: NAMN } }),
 ]
 const TRAFFAR: Forumtraff[] = RADER.map((r, i) => ({
-  id: r.id, category_id: i === 1 ? 'teknik-underhall' : 'segling', title: r.title, excerpt: { text: `…${LANG}${LANG}`, mark: [[1, 9], [15, 19]] }, reply_count: r.reply_count,
+  id: r.id, category_id: i === 1 ? 'teknik-underhall' : 'segling', title: r.title, excerpt: { text: `…${LANG}${LANG}`, mark: [[1, 9], [14, 18]] }, reply_count: r.reply_count,
   author: r.author?.username ?? null, startinlagg: i > 3, svarFranOss: i === 4, lost: i === 0,
 }))
 const a = (id: string, d: Partial<ThreadWithListing>): ThreadWithListing => ({ id, title: 'Testfall: annons', body: LANG, created_at: '', boostad: false, svar: 0, startinlagg: false, author: { username: 'test', avatar: null }, listing_data: { price: 150000, category: 'Båt', location: 'Halmstad' }, ...d })

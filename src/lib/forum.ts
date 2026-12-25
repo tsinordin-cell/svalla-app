@@ -92,6 +92,8 @@ function mergeWithStatic(dbRow: Partial<ForumCategory> & { id: string }): ForumC
   return {
     ...staticCat,
     ...dbRow,
+    // Texterna skrivs i koden. Databasens är äldre och har tankstreck kvar.
+    description: staticCat.description,
     // Säkerställ att icon-fälten alltid kommer från STATIC (DB:n har dem ej).
     iconName: staticCat.iconName,
     iconColor: staticCat.iconColor,

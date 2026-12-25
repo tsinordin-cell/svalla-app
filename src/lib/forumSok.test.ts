@@ -21,6 +21,11 @@ describe('forumets sökning', () => {
     expect(forst('hamn smögen')).toBe('smogen')
     expect(forst('granholmen')).toBe('ankra')
     expect(forst('båtplats smögen')).toBe('smogen')
+    for (const [a, b] of [['ankring', 'ankar'], ['kostar', 'pris'], ['overnattning', 'hotell'], ['paddling', 'kajak'], ['barnen', 'familj'], ['farja', 'waxholmsbat']]) {
+      expect(ordtraff(a!, b!), `${a} ${b}`).toBe(0.5)
+    }
+    expect(ordtraff('motor', 'mot')).toBe(0)
+    expect(ordtraff('barn', 'bar')).toBe(0)
   })
   it('klarar små stavfel men gissar inte på korta ord', () => {
     expect(forst('sandhamm')).toBe('avgift')

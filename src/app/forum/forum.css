@@ -251,7 +251,7 @@ p.fo-ruta { display: flex; align-items: center; justify-content: center; gap: 9p
 
 /* ── 2026-12-25: hitta svar, våga fråga, komma vidare ── */
 .fo-o--fragor { border-color: var(--sea); }
-.fo-hav span.fo-ava--svalla, .fo-svar span.fo-ava--svalla, .fo-rad-vem--svalla { background: linear-gradient(140deg, var(--fo-hav-2), var(--fo-hav-3)); }
+.fo-hav span.fo-ava--svalla, .fo-svar span.fo-ava--svalla, .fo-rad .fo-rad-vem--svalla { background: linear-gradient(140deg, var(--fo-hav-2), var(--fo-hav-3)); }
 .fo-hav-oar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .fo-hav-o { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.13); font-size: 14px; font-weight: 600; }
 .fo-hav a.fo-hav-o { color: #fff; }

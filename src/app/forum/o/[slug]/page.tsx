@@ -80,7 +80,7 @@ export default async function IslandForumPage({ params }: Props) {
         knappar={<Link href={`/forum/ny-trad?island=${slug}`} className="fo-ny press-feedback"><Penna />Ställ en fråga</Link>}
       >
         <h1 className="fo-hav-titel">Forum om {island.name}</h1>
-        <p className="fo-hav-om">Frågor, svar och tips från andra</p>
+        <p className="fo-hav-om">Frågor, svar och tips om ön</p>
       </Hav>
       <div className="fo-sidan">
         <OForum o={{ slug, namn: island.name }} tradar={threads} />

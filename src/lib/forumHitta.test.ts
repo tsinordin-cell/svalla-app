@@ -79,9 +79,19 @@ describe('hittaIForumet', () => {
     expect(r.narmast).toBe(true)
     expect(r.results[0]?.id).toBe('ankra')
   })
+  it('ett ord i rubriken räcker för att visa det som ligger närmast', async () => {
+    const r = await sok('gästhamn göteborg elstolpe')
+    expect(r.narmast).toBe(true)
+    expect(r.results.map(t => t.id)).toEqual(['hamn'])
+  })
   it('liknande frågor: aldrig annonser och aldrig en annan ö', async () => {
     expect((await sok('Var kan man ankra vid Möja?', true)).results.map(t => t.id)).toEqual(['ankra'])
     expect((await sok('Vad kostar gästhamnen på Utö?', true)).results).toEqual([])
+  })
+  it('liknande frågor: orden ska stå i rubriken, inte bara nämnas i ett svar', async () => {
+    s.tabeller.forum_posts!.push(svar('hamn', 'Ta med ankare och lina när det blåser.'))
+    expect((await sok('Vilket ankare och vilken lina?', true)).results.map(t => t.id)).not.toContain('hamn')
+    expect((await sok('ankare lina')).results.map(t => t.id)).toContain('hamn')
   })
   it('databasfel kastas och blir aldrig "inga träffar"', async () => {
     s.fel = true

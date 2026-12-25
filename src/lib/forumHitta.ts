@@ -88,9 +88,10 @@ export async function hittaIForumet(supabase: Klient, q: string, liknande = fals
   }
 
   const narmast = !traffar.some(t => t.alla)
-  let visas = narmast ? traffar.filter(t => t.antalOrd * 2 >= ord.length).slice(0, MAX_NARMAST) : traffar.filter(t => t.alla).slice(0, MAX)
+  // Ett enda ord räcker när det står i rubriken: "vinterförvaring kostnad göteborg" ska visa frågan om vinterförvaring
+  let visas = narmast ? traffar.filter(t => (t.antalOrd * 2 >= ord.length || t.iRubrik > 0) && t.poang * 2 >= traffar[0]!.poang).slice(0, MAX_NARMAST) : traffar.filter(t => t.alla).slice(0, MAX)
   if (liknande) {
-    visas = traffar.filter(t => (t.alla || t.antalOrd >= 2) && sammaO(oar, oarForTrad(rader.get(t.id)!))).slice(0, MAX_LIKNANDE)
+    visas = traffar.filter(t => t.iRubrik > 0 && (t.alla || t.antalOrd >= 2) && sammaO(oar, oarForTrad(rader.get(t.id)!))).slice(0, MAX_LIKNANDE)
   }
   const valda = visas.map(t => rader.get(t.id)!)
   if (valda.length === 0) return { results: [], narmast: false, oar }

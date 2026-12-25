@@ -56,5 +56,5 @@ export function utdrag(body: string): string {
 
 /** Som utdrag, men för listor och sökning: där säger källförteckningen och långa adresser ingenting. */
 export function listtext(body: string): string {
-  return utdrag(body.replace(KALLOR_RE, ' ').replace(/\[img:[^\]]*\]/g, ' ').replace(/https?:\/\/\S+/g, ' '))
+  return utdrag(body.replace(KALLOR_RE, ' ').replace(/\[img:[^\]]*\]/g, ' ').replace(/:\s*https?:\/\/\S+/g, '.').replace(/https?:\/\/\S+/g, ' '))
 }
