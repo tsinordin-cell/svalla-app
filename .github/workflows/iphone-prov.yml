@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prov: ["testLiveA", "testLiveB", "testLiveC", "testLiveD"]
+        prov: ["testLiveA", "testLiveB", "testLiveE", "testLiveF"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }

@@ -147,6 +147,8 @@ final class ToppProv: XCTestCase {
     func testLiveB() { par("/forum", (4001, "LIVEFORUM"), (4001, "LIVEFORUMB"), 2) }
     func testLiveC() { par("/farjor", (4001, "LIVEFARJ"), (4001, "LIVEFARJB"), 2) }
     func testLiveD() { par("/upptack", (4001, "LIVEUPP"), (4001, "LIVEUPPB"), 2) }
+    func testLiveE() { par("/planera", (4001, "LIVEPLANC"), (4001, "LIVEPLAND"), 2) }
+    func testLiveF() { par("/forum", (4001, "LIVEFORUMC"), (4001, "LIVEFORUMD"), 2) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
