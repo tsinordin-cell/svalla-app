@@ -26,10 +26,54 @@ export function kapa(text: string, max: number): string {
   return `${(ord > max * 0.6 ? del.slice(0, ord) : del).replace(/[\s.,:;!?-]+$/, '')}…`
 }
 
-/** Första raderna i svaret. Citat, bilder och turer följer inte med, och en adress skrivs aldrig ut. */
+/** Så långt att det ryms på fyra rader, så att knappen syns utan att skrolla (mätt mot Gmail på en stor iPhone 2026-12-25). */
+const UTDRAG_MAX = 130
+
+const LISTRAD = /^\s*(?:[-*•]|\d{1,2}[.)])\s+/
+// "t.ex. Utö" och "S. Anna" är inte slutet på en mening.
+const MENINGSSLUT = /(?<!(?:^|[\s(])(?:t\.ex|bl\.a|m\.fl|f\.d|s\.k|ca|kl|nr|resp|tel|St|S:t|\p{L})\.)(?<=[.!?…]["”)]?)\s+(?=["”(]?\p{Lu})/u
+
+/** Kapar hellre vid ett kommatecken än mitt i en tanke. */
+function kapaVidKomma(text: string): string {
+  const kort = kapa(text, UTDRAG_MAX)
+  const komma = kort.lastIndexOf(', ')
+  return komma > UTDRAG_MAX * 0.6 ? `${kort.slice(0, komma)}…` : kort
+}
+
+/** Hela meningar så länge de ryms. Blir det för lite att gå på fylls det på med början av nästa. */
+function forstaMeningarna(text: string): string {
+  let ut = ''
+  for (const mening of text.split(MENINGSSLUT)) {
+    const med = ut ? `${ut} ${mening}` : mening
+    if ([...med].length > UTDRAG_MAX) return ut.length >= 60 ? ut : kapaVidKomma(med)
+    ut = med
+  }
+  return ut
+}
+
+/**
+ * Början av svaret, i hela meningar när det går. Slutar före en lista, så att punkterna aldrig trycks
+ * ihop till löptext. Är svaret bara en lista visas första punkten. Citat, bilder och turer följer inte
+ * med, och en adress skrivs aldrig ut.
+ */
 export function kortSvar(body: string): string {
-  const text = utdrag(body).replace(/\b(?:https?:\/\/|www\.)\S+/gi, '(länk)').replace(/\s+/g, ' ').trim()
-  return text ? kapa(text, 280) : 'Svaret är en bild eller en tur. Öppna det för att se.'
+  const stad = (t: string) => utdrag(t.replace(LISTRAD, '')).replace(/\b(?:https?:\/\/|www\.)\S+/gi, '(länk)').replace(/\s+/g, ' ').trim()
+  // Rad för rad, utan citat, rena bildrader och tomrader. En rubrik visas bara om det inte finns annat.
+  const alla = body.split('\n').map(r => ({ text: stad(r), lista: LISTRAD.test(r), rubrik: /^\s*#{1,6}\s/.test(r) })).filter(r => r.text)
+  const rader = alla.some(r => !r.rubrik) ? alla.filter(r => !r.rubrik) : alla
+  const punkt = rader.findIndex(r => r.lista)
+  const fore = punkt < 0 ? rader : rader.slice(0, punkt)
+  // "Det här går att luta sig mot:" säger inget utan listan den pekar på.
+  if (punkt > 0 && fore.length > 1 && fore.at(-1)!.text.endsWith(':')) fore.pop()
+
+  const text = fore.map(r => r.text).join(' ')
+  if (text && !(punkt > 0 && text.endsWith(':'))) {
+    return /^(?:\(länk\)[\s.,]*)+$/.test(text) ? 'Svaret är en länk. Öppna det för att se.' : forstaMeningarna(text)
+  }
+  if (punkt < 0) return 'Svaret är en bild eller en tur. Öppna det för att se.'
+  const forsta = [text, rader[punkt]!.text].filter(Boolean).join(' ')
+  const kort = forstaMeningarna(forsta)
+  return rader.length > punkt + 1 && !kort.endsWith('…') ? `${kort.replace(/[\s.,:;-]+$/, '')}…` : kort
 }
 
 export type Roll = 'fraga' | 'annons' | 'foljer'
