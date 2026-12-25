@@ -153,6 +153,25 @@ final class ToppProv: XCTestCase {
     func testMedB() { par("/planera", (4008, "UTAN"), (4001, "MED"), 3) }
     func testMedC() { par("/planera", (4001, "MED"), (4008, "UTAN"), 3) }
     func testMedD() { par("/planera", (4008, "UTAN"), (4001, "MED"), 3) }
+    /// Överst, skrollad ner, lite upp igen (raden kommer tillbaka) och tillbaka till toppen. Två öppningar var.
+    func rulla(_ start: String, _ alla: [(Int, String)]) {
+        continueAfterFailure = true
+        var klara: [String] = []
+        for (port, namn) in alla { if laggTill("http://localhost:\(port)/lagg?start=" + start + "&namn=" + namn, namn) { klara.append(namn) } else { XCTFail("kunde inte lägga till " + namn) } }
+        for n in 1...2 { for namn in (n == 1 ? klara : Array(klara.reversed())) {
+            let app = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+            if app.state != .notRunning { app.terminate(); sleep(3) }
+            guard oppna(namn) else { XCTFail("ikonen saknas: " + namn); continue }
+            sleep(5); let b = "R-\(namn)-oppning\(n)"; bild(b)
+            skrolla(0.75, 0.25); skrolla(0.75, 0.45); bild(b + "-ner")
+            skrolla(0.45, 0.56); bild(b + "-upp")
+            skrolla(0.3, 0.85); skrolla(0.3, 0.85); bild(b + "-topp")
+        } }
+    }
+    func testRullaA() { rulla("/forum", [(4009, "NY"), (4001, "DAG")]) }
+    func testRullaB() { rulla("/forum", [(4001, "DAGB"), (4009, "NYB")]) }
+    func testRullaC() { rulla("/forum", [(4010, "MORK"), (4009, "NYC")]) }
+    func testRullaD() { rulla("/topplista", [(4009, "TOPPLISTA"), (4010, "TOPPMORK")]) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
