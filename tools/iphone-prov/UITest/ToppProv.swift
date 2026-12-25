@@ -111,6 +111,21 @@ final class ToppProv: XCTestCase {
         guard sida(4002, start, namn) else { return }
         skrolla(0.7, 0.3); bild("R-" + namn + "-2-ner"); skrolla(0.4, 0.6); bild("R-" + namn + "-3-upp")
     }
+    /// Samma sida öppnas fyra gånger, för att räkna vita skärmar med och utan ändringen.
+    func fyra(_ port: Int, _ start: String, _ namn: String) {
+        guard sida(port, start, namn) else { return }
+        sleep(20); bild("R-" + namn + "-oppning1")
+        for n in 2...4 {
+            XCUIApplication(bundleIdentifier: "com.apple.webapp").terminate(); sleep(2)
+            guard oppna(namn) else { return XCTFail("öppning \(n): " + namn) }
+            sleep(20); bild("R-" + namn + "-oppning\(n)")
+        }
+    }
+    func testFyraPlaneraFore() { fyra(4001, "/planera", "PlanFore") }
+    func testFyraPlaneraEfter() { fyra(4002, "/planera", "PlanEfter") }
+    func testFyraKartaFore() { fyra(4001, "/upptack", "KartFore") }
+    func testFyraKartaEfter() { fyra(4002, "/upptack", "KartEfter") }
+    func testFyraKartaMork() { fyra(4004, "/upptack", "KartMork") }
     func testPlanera() { vanlig("/planera", "Planera") }
     func testFlode() { vanlig("/feed", "Flode") }
     /// En runda genom de vanliga sidorna, via menyn längst ner.
