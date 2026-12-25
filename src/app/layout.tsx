@@ -76,9 +76,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    // 'default' och inte 'black-translucent': bara så går telefonens sudd över toppen att få bort
-    // (globals.css, KLOCKFÄRG). Taggen läses när ikonen läggs till på hemskärmen.
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent',
     title: 'Svalla',
   },
   // Next 15 skriver bara mobile-web-app-capable för appleWebApp.capable. Äldre iOS läser den

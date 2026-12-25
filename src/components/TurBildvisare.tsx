@@ -80,7 +80,7 @@ export default function TurBildvisare({
       role="dialog"
       aria-modal="true"
       aria-label={`Bild ${i + 1} av ${bilder.length} ${vad}`}
-      className="tbv"
+      className="tbv helskarm-mork"
       style={{ position: 'fixed', inset: 0, zIndex: 2000, background: `rgba(5,11,18,${0.96 * tona})`, overflow: 'hidden', touchAction: 'pinch-zoom' }}
       // Klick i en portal bubblar ändå upp genom React-trädet till turkortet, som då
       // öppnar tursidan. Uppmätt live 2026-11-24: tryck utanför bilden stängde visaren
