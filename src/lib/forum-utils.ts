@@ -41,3 +41,16 @@ export function arLangText(body: string): boolean {
 export function radbrytRubrik(titel: string): string {
   return titel.replace(/ (?=[→–—] )/g, '\u00A0')
 }
+
+/** Trådens text som löpande text i en lista: utan bilder, bifogade turer, citat och Markdown-tecken. */
+export function utdrag(body: string): string {
+  return body
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[trip:[^\]]*\]/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^\s*>.*$/gm, ' ')
+    .replace(/^\s*(?:#{1,6}|[-*•])\s+/gm, '')
+    .replace(/\*\*|__|`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}

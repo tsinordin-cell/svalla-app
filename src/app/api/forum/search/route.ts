@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
+import { kastaVidDatabasfel } from '@/lib/databasfel'
+import { raknaSvar } from '@/lib/forumAntal'
+import { utdrag } from '@/lib/forum-utils'
 
 // PostgREST .or() använder ',' '(' ')' som syntaxseparatorer och '*' som ILIKE-wildcard.
 // Användarinput måste sanitas så att en sökterm inte kan bryta ut ur ilike-värdet
@@ -36,14 +39,15 @@ export async function GET(req: NextRequest) {
     const supabase = await createServerSupabaseClient()
     const pattern = `%${q}%`
 
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('forum_threads')
-      .select('id, category_id, title, body, created_at, user_id, reply_count')
+      .select('id, category_id, title, body, created_at, user_id')
       .eq('in_spam_queue', false)
       .neq('title', BORTTAGEN_TEXT)
       .or(`title.ilike.${pattern},body.ilike.${pattern}`)
       .order('last_reply_at', { ascending: false })
       .limit(20)
+    kastaVidDatabasfel(error, 'forum_threads')
 
     if (!data || data.length === 0) {
       return NextResponse.json({ results: [] })
@@ -51,10 +55,10 @@ export async function GET(req: NextRequest) {
 
     // Enrich with author usernames
     const userIds = [...new Set(data.map(t => t.user_id))].filter((id): id is string => !!id)
-    const { data: users } = await supabase
-      .from('users')
-      .select('id, username')
-      .in('id', userIds)
+    const [{ data: users }, svar] = await Promise.all([
+      userIds.length > 0 ? supabase.from('users').select('id, username').in('id', userIds) : Promise.resolve({ data: [] }),
+      raknaSvar(supabase, data.map(t => t.id)),
+    ])
     const umap = new Map((users ?? []).map((u: { id: string; username: string }) => [u.id, u.username]))
 
     const results = data.map(t => ({
@@ -62,16 +66,17 @@ export async function GET(req: NextRequest) {
       category_id: t.category_id,
       title:       t.title,
       // Snippat utdrag runt sökordet
-      excerpt: snippet(t.body, q),
-      reply_count: t.reply_count,
+      excerpt: snippet(utdrag(t.body), q),
+      reply_count: svar.get(t.id) ?? 0,
       created_at:  t.created_at,
       author:      umap.get(t.user_id) ?? null,
     }))
 
     return NextResponse.json({ results })
   } catch (err) {
+    // Ett fel är inte "inga träffar": sidan ska kunna säga att sökningen inte gick (CLAUDE.md p34).
     console.error('[forum/search] error:', err)
-    return NextResponse.json({ results: [] })
+    return NextResponse.json({ error: 'Sökningen gick inte att göra just nu. Försök igen om en stund.' }, { status: 503 })
   }
 }
 
@@ -82,5 +87,5 @@ function snippet(text: string, query: string, maxLen = 120): string {
   if (idx === -1) return text.slice(0, maxLen) + (text.length > maxLen ? '…' : '')
   const start = Math.max(0, idx - 40)
   const end   = Math.min(text.length, idx + query.length + 80)
-  return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '')
+  return (start > 0 ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '')
 }
