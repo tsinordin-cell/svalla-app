@@ -58,8 +58,7 @@ final class ToppProv: XCTestCase {
         for _ in 0..<4 where lagg == nil { safari.swipeUp(); lagg = hitta(safari, ["Add to Home Screen"], 2) }
         guard let l = lagg else { bild(kort + "-fel-lagg"); trad(kort + "-fel-lagg", safari); return false }
         l.tap(); sleep(3); bild(kort + "-3-lagg-till"); trad(kort + "-3-lagg-till", safari)
-        if let r = hitta(safari, ["Clear text"], 3) { r.tap(); sleep(1); safari.typeText(kort); sleep(1) }
-        bild(kort + "-4-namn")
+                bild(kort + "-4-namn")
         guard let a = hitta(safari, ["Add"], 5) else { return false }
         a.tap(); sleep(3)
         return true
@@ -77,21 +76,22 @@ final class ToppProv: XCTestCase {
     func punkt(_ x: Double, _ y: Double) -> XCUICoordinate { hem.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
     func skrolla(_ fran: Double, _ till: Double) { punkt(0.5, fran).press(forDuration: 0.05, thenDragTo: punkt(0.5, till)); sleep(3) }
 
-    /// Lägger till sidan, öppnar den som app och tar bilder.
-    func sida(_ adress: String, _ namn: String) -> Bool {
-        guard laggTill(adress, namn) else { XCTFail("kunde inte lägga till " + namn); return false }
+    /// Lägger till via en lätt sida med samma taggar och öppnar den riktiga sidan som app.
+    func sida(_ port: Int, _ start: String, _ namn: String) -> Bool {
+        guard laggTill("http://localhost:\(port)/lagg?start=" + start + "&namn=" + namn, namn) else { XCTFail("kunde inte lägga till " + namn); return false }
         guard oppna(namn) else { XCTFail("ikonen saknas: " + namn); return false }
         bild("R-" + namn + "-1-topp"); return true
     }
     /// Överst, skrollad förbi den mörka ytan, och lite tillbaka upp.
     func profil(_ port: Int, _ namn: String) {
-        guard sida("http://localhost:\(port)/prov-profil", namn) else { return }
+        guard sida(port, "/prov-profil", namn) else { return }
         skrolla(0.7, 0.35); bild("R-" + namn + "-2-ner")
         skrolla(0.45, 0.62); bild("R-" + namn + "-3-upp")
     }
     /// Kartan öppnas två gånger, för simulatorn har visat en vit skärm ibland.
     func karta(_ port: Int, _ namn: String) {
-        guard sida("http://localhost:\(port)/upptack", namn) else { return }
+        guard sida(port, "/upptack", namn) else { return }
+        sleep(40); bild("R-" + namn + "-1b-senare")
         XCUIApplication(bundleIdentifier: "com.apple.webapp").terminate(); sleep(2)
         guard oppna(namn) else { return XCTFail("andra öppningen: " + namn) }
         bild("R-" + namn + "-2-igen")
@@ -106,7 +106,7 @@ final class ToppProv: XCTestCase {
     func testKartaMork() { karta(4004, "KartaMork") }
     /// En runda genom de vanliga sidorna, via menyn längst ner.
     func testTur() {
-        guard sida("http://localhost:4002/", "Tur") else { return }
+        guard sida(4002, "/", "Tur") else { return }
         skrolla(0.7, 0.3); bild("R-Tur-2-start-ner")
         punkt(0.32, 0.935).tap(); sleep(10); bild("R-Tur-3-planera")
         skrolla(0.7, 0.3); bild("R-Tur-4-planera-ner")

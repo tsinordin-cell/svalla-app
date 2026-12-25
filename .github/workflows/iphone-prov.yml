@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prov: ["testProfilFore testProfilGammal", "testProfilEfter testKartaEfter", "testKartaFore testKartaGammal", "testProfilMork testKartaMork", "testTur"]
+        prov: ["testProfilEfter testProfilMork", "testKartaEfter", "testKartaFore", "testKartaMork", "testTur"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }
@@ -48,7 +48,7 @@ jobs:
         if: always()
         working-directory: /tmp/prov
         run: |
-          grep -E "MATT|FEL" /tmp/proxy.log | sort | uniq -c | sort -rn | head -40 | sed 's/^/PROXY /'
+          grep -E "MATT|FEL|SIDA|TROG|HANGER" /tmp/proxy.log | sort | uniq -c | sort -rn | head -40 | sed 's/^/PROXY /'
           echo "PROXY krascher: $(ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -iE 'web|safari' | tail -8 | tr '\n' ' ')"
           for f in *.txt; do echo "TRAD $f"; grep -E "label:|identifier:" "$f" | cut -c1-230; echo "SLUT"; done
           mkdir -p små topp

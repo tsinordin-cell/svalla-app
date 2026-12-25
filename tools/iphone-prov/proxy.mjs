@@ -10,14 +10,24 @@ const MATT = `const m=document.createElement('div');m.style.cssText='position:ab
 addEventListener('error',e=>navigator.sendBeacon('/matt','FEL '+e.message));
 let n=0;setInterval(()=>{const nej=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Endast nödvändiga');if(nej)nej.click();
 const k=document.querySelector('.klockfarg'),s=k&&getComputedStyle(k);if(n++%10===1)navigator.sendBeacon('/matt',location.pathname+' app='+navigator.standalone+' '+innerWidth+'x'+innerHeight+' inset='+m.offsetHeight+' remsa='+(s?s.display+' '+s.backgroundColor:'nej')+' y='+Math.round(scrollY)+' bredd='+document.documentElement.scrollWidth+' tema='+document.documentElement.dataset.theme)},1000)`
+const vantar = new Map(); let raknare = 0
+setInterval(() => { for (const [p, s, v] of vantar.values()) if (Date.now() - s > 10000) console.log('HANGER', p, v) }, 15000)
 function starta(port, remsa, lage, mork) {
   http.createServer(async (req, res) => {
+    const t0 = Date.now(), nr = ++raknare; vantar.set(nr, [port, t0, req.url.slice(0, 90)])
+    res.on('close', () => { vantar.delete(nr); const ms = Date.now() - t0; if (ms > 4000 || !res.writableFinished) console.log('TROG', port, res.statusCode, ms + 'ms', res.writableFinished ? 'klar' : 'avbruten', req.url.slice(0, 90)) })
     try {
       const u = new URL(req.url, 'http://x')
       if (u.pathname === '/m.json') {
         const m = await (await fetch('https://svalla.se/manifest.json')).json()
         const start = u.searchParams.get('start') || '/'
-        res.writeHead(200, { 'content-type': 'application/manifest+json' }); return res.end(JSON.stringify({ ...m, start_url: start, id: start }))
+        res.writeHead(200, { 'content-type': 'application/manifest+json' }); return res.end(JSON.stringify({ ...m, start_url: start, id: start, ...(u.searchParams.get('namn') ? { name: u.searchParams.get('namn'), short_name: u.searchParams.get('namn') } : {}) }))
+      }
+      // Lätt sida att lägga till från: Safari är för trög på de riktiga. Samma taggar, ikonen öppnar den riktiga sidan.
+      if (u.pathname === '/lagg') {
+        const q = u.search.replace(/[<>"]/g, '')
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+        return res.end(`<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>${(u.searchParams.get('namn') || '').replace(/[^A-Za-z]/g, '')}</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="${lage}"><link rel="manifest" href="/m.json${q}"></head><body><p>Ett</p><p>Två</p><p>Tre</p><p>Fyra</p></body></html>`)
       }
       if (u.pathname.startsWith('/sw')) { res.writeHead(404); return res.end() }
       const kropp = []; for await (const d of req) kropp.push(d)
@@ -35,7 +45,7 @@ function starta(port, remsa, lage, mork) {
         if (mork) t = t.replace('<html', '<html data-theme="dark"').replace('<head>', `<head><script>try{localStorage.setItem('svalla-theme','dark')}catch{}</script>`)
         const ny = remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.append(s);const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
         t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT}})()</script></body>`)
-        console.log(port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
+        console.log('SIDA', port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
       }
       res.writeHead(s.status, ut); res.end(Buffer.from(await s.arrayBuffer()))
     } catch (e) { console.log(port, 'FEL', req.url.slice(0, 60), String(e).slice(0, 120)); res.writeHead(502); res.end(String(e)) }
