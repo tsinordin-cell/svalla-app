@@ -21,8 +21,8 @@ export default function KategoriInnehall({ kategori, tradar, annonser }: {
   }
   if (tradar.length === 0) {
     return (
-      <Tomt ikon={kategori.iconName} rubrik="Inga diskussioner än" text={`Ställ den första frågan i ${kategori.name}, eller berätta något du själv har lärt dig.`}>
-        <Link href={`/forum/ny-trad?kategori=${kategori.id}`} className="fo-ny">Starta den första</Link>
+      <Tomt ikon={kategori.iconName} rubrik="Inga diskussioner än" text={`Undrar du något om ${kategori.name.toLowerCase()}? Fråga här, eller berätta något du själv har lärt dig.`}>
+        <Link href={`/forum/ny-trad?kategori=${kategori.id}`} className="fo-ny">Ställ den första frågan</Link>
       </Tomt>
     )
   }

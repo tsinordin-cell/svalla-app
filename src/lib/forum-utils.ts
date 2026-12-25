@@ -15,16 +15,12 @@ export function formatForumDate(iso: string): string {
   if (diffH < 24)    return `${diffH} tim sedan`
   const diffD = Math.floor(diffH / 24)
   if (diffD < 7)     return `${diffD} dag${diffD > 1 ? 'ar' : ''} sedan`
-  return d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })
+  // Året behövs när det inte är i år: "29 apr." säger inget om hur gammalt ett svar är
+  return d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', ...(d.getFullYear() !== now.getFullYear() && { year: 'numeric' }) })
 }
 
 export function antalSvar(n: number): string {
   return n === 0 ? 'Inga svar än' : `${n} svar`
-}
-
-export function antalTradar(n: number): string {
-  if (n === 0) return 'Inga trådar än'
-  return n === 1 ? '1 tråd' : `${n} trådar`
 }
 
 /**
@@ -42,6 +38,9 @@ export function radbrytRubrik(titel: string): string {
   return titel.replace(/ (?=[→–—] )/g, '\u00A0')
 }
 
+/** Källorna sist i ett svar: en rubrikrad i fetstil som börjar med Källor, sedan en adress per rad. */
+export const KALLOR_RE = /(?:^|\n)[ \t]*\*\*(Källor?\b[^*\n]*)\*\*:?[ \t]*\n((?:\s*(?:[-*]\s+)?https?:\/\/\S+[ \t]*(?:\n|$))+)\s*$/
+
 /** Trådens text som löpande text i en lista: utan bilder, bifogade turer, citat och Markdown-tecken. */
 export function utdrag(body: string): string {
   return body
@@ -53,4 +52,9 @@ export function utdrag(body: string): string {
     .replace(/\*\*|__|`/g, '')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+/** Som utdrag, men för listor och sökning: där säger källförteckningen och långa adresser ingenting. */
+export function listtext(body: string): string {
+  return utdrag(body.replace(KALLOR_RE, ' ').replace(/\[img:[^\]]*\]/g, ' ').replace(/https?:\/\/\S+/g, ' '))
 }

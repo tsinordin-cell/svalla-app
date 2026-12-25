@@ -6,15 +6,22 @@ import Icon from '@/components/Icon'
 import MentionAutocomplete, { type MentionUser } from './MentionAutocomplete'
 import TripPickerModal from './TripPickerModal'
 import { bildUtanMetadata, FEL_BILD } from '@/lib/komprimeraBild'
+import { lasUtkast, rensaUtkast, sparaUtkast } from '@/lib/forumUtkast'
 
 interface Props {
   threadId: string
   categoryId: string
+  /**
+   * Utan konto går det att skriva klart och skapa kontot sist (Tom 2026-12-25). Förut stod bara två knappar
+   * här, så ingen fick börja. Texten sparas i webbläsaren och ligger kvar när man kommer tillbaka.
+   */
+  utloggad?: boolean
+  ingress?: string
 }
 
 const MAX_LEN = 10000
 
-export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Props) {
+export default function ForumReplyForm({ threadId, categoryId, utloggad = false, ingress }: Props) {
   const router = useRouter()
   const [body, setBody]       = useState('')
   const [loading, setLoading] = useState(false)
@@ -22,6 +29,9 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
   const [vantar, setVantar]   = useState(false)
   const [uploading, setUploading] = useState(false)
   const [tripPickerOpen, setTripPickerOpen] = useState(false)
+  const [tillbaka, setTillbaka] = useState(false)
+  const lagtTillbaka          = useRef(false)
+  const utkast                = `svar:${threadId}`
   const honeypotRef           = useRef<HTMLInputElement>(null)
   const textareaRef           = useRef<HTMLTextAreaElement>(null)
   const fileInputRef          = useRef<HTMLInputElement>(null)
@@ -35,6 +45,30 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
     /** Index i body där @ börjar */
     atIndex: number
   }>({ open: false, query: '', anchor: null, atIndex: -1 })
+
+  // Lägg tillbaka det som skrevs, och visa det för den som just har skapat konto för att kunna svara
+  useEffect(() => {
+    const u = lasUtkast(utkast)
+    if (u?.text) {
+      setBody(u.text)
+      if (u.vantar && !utloggad) {
+        setTillbaka(true)
+        sparaUtkast(utkast, { text: u.text })
+        setTimeout(() => wrapRef.current?.scrollIntoView({ block: 'center' }), 100)
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- bara när formuläret öppnas
+  }, [])
+
+  useEffect(() => {
+    if (!lagtTillbaka.current) { lagtTillbaka.current = true; return } // första gången är fältet tomt
+    sparaUtkast(utkast, { text: body })
+  }, [body, utkast])
+
+  function tillKonto(ny: boolean) {
+    sparaUtkast(utkast, { text: body, vantar: true })
+    window.location.href = `/logga-in?${ny ? 'mode=ny&' : ''}returnTo=${encodeURIComponent(`/forum/${categoryId}/${threadId}`)}`
+  }
 
   // Lyssna på Citera-events från andra inlägg
   useEffect(() => {
@@ -140,6 +174,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
     setVantar(false)
 
     if (honeypotRef.current?.value) return
+    if (utloggad) { tillKonto(true); return }
 
     const trimmed = body.trim()
     if (trimmed.length < 2)  { setErr('Svaret är för kort.'); return }
@@ -149,10 +184,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
     try {
       const supabase = createClient()
       const { data: { user } } = await supabase.auth.getUser()
-      if (!user) {
-        window.location.href = '/logga-in?returnTo=' + encodeURIComponent(window.location.pathname)
-        return
-      }
+      if (!user) { tillKonto(false); return }
 
       const res = await fetch('/api/forum/posts', {
         method: 'POST',
@@ -163,6 +195,8 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
       if (!res.ok) { setErr(data.error ?? 'Något gick fel.'); setLoading(false); return }
 
       setBody('')
+      setTillbaka(false)
+      rensaUtkast(utkast)
       if (data.in_spam_queue) { setVantar(true); return } // syns inte förrän det är godkänt
       router.refresh()
     } catch {
@@ -177,6 +211,8 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
   return (
     <div ref={wrapRef} className="fo-svara">
       <h2>Skriv ett svar</h2>
+      {ingress && <p className="fo-hjalp">{ingress}</p>}
+      {tillbaka && <p role="status" className="fo-klart fo-klart--ovan">Ditt svar ligger kvar här. Tryck på Svara för att publicera det.</p>}
       <form onSubmit={handleSubmit}>
         {/* Honeypot */}
         <input
@@ -196,8 +232,8 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
             onKeyUp={detectMention}
             onClick={detectMention}
             aria-label="Ditt svar"
-            placeholder="Dela med dig av din kunskap eller erfarenhet… Använd @namn för att tagga"
-            rows={5}
+            placeholder="Dela med dig av din kunskap eller erfarenhet"
+            rows={utloggad ? 3 : 5}
             className="fo-falt"
             onBlur={() => { setTimeout(() => setMentionState(s => s.open ? { ...s, open: false } : s), 200) }}
           />
@@ -218,7 +254,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
           </p>
         )}
 
-        <div className="fo-verktyg">
+        {!utloggad && <div className="fo-verktyg">
           <button type="button" className="fo-verktyg-knapp" onClick={() => fileInputRef.current?.click()} disabled={uploading || loading}>
             <Icon name="image" size={17} stroke={1.9} />
             {uploading ? 'Laddar upp…' : 'Bild'}
@@ -249,7 +285,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
             <Icon name="route" size={17} stroke={1.9} />
             Bifoga rutt
           </button>
-        </div>
+        </div>}
         <div className="fo-svara-fot">
           {/* Räknaren behövs först när det börjar bli trångt */}
           {body.length > MAX_LEN * 0.9 && (
@@ -257,9 +293,17 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
               {body.length.toLocaleString('sv-SE')} av {MAX_LEN.toLocaleString('sv-SE')} tecken
             </span>
           )}
-          <button type="submit" disabled={!isReady} className="fo-skicka press-feedback">
-            {loading ? 'Skickar…' : <><Icon name="send" size={16} stroke={2.1} />Svara</>}
-          </button>
+          {utloggad ? (
+            <>
+              <p className="fo-notis">Kontot är gratis, och det du har skrivit ligger kvar. Med ett konto kan du också gilla och bevaka.</p>
+              <button type="submit" className="fo-skicka press-feedback">{body.trim() ? 'Skapa konto och svara' : 'Skapa konto'}</button>
+              <button type="button" className="fo-knapp fo-knapp--mer" onClick={() => tillKonto(false)}>Har du redan ett konto? Logga in</button>
+            </>
+          ) : (
+            <button type="submit" disabled={!isReady} className="fo-skicka press-feedback">
+              {loading ? 'Skickar…' : <><Icon name="send" size={16} stroke={2.1} />Svara</>}
+            </button>
+          )}
         </div>
       </form>
 

@@ -15,6 +15,8 @@ export { STATIC_CATEGORIES } from '@/lib/forum-categories'
 import type { ForumCategory } from '@/lib/forum-categories'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
 import { raknaSvar } from '@/lib/forumAntal'
+import { oarForTrad } from '@/lib/forumO'
+import { O_NAMN } from '@/lib/oNamn'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -43,6 +45,7 @@ export interface ForumThread {
   view_count: number
   reply_count: number
   last_reply_at: string
+  last_reply_user_id?: string | null
   in_spam_queue: boolean
   created_at: string
   best_post_id?: string | null
@@ -152,6 +155,7 @@ export async function getCategoryById(id: string, publik = false): Promise<Forum
 
 const TRADFALT = 'id, category_id, user_id, title, body, is_pinned, is_locked, is_solved, view_count, reply_count, last_reply_at, last_reply_user_id, in_spam_queue, created_at'
 const TRADAR_PER_SIDA = 30
+const MAX_FLODE = 40
 
 /**
  * Namn, bild och rätt antal svar på en lista med trådar. Databasfel kastas (CLAUDE.md p42): då behåller Next
@@ -201,6 +205,26 @@ export async function getThreadsByCategory(categoryId: string, page = 0, publik 
   return medNamnOchSvar(supabase, data ?? [])
 }
 
+/** Alla diskussioner i ett flöde, och de som ingen har svarat på. Annonserna i Loppis är inte diskussioner. */
+export async function getAllaDiskussioner(): Promise<{ senaste: ForumThread[]; obesvarade: ForumThread[] }> {
+  const supabase = createPublicSupabaseClient()
+  const flode = () => supabase
+    .from('forum_threads')
+    .select(TRADFALT)
+    .eq('in_spam_queue', false)
+    .neq('category_id', 'loppis')
+    .neq('title', BORTTAGEN_TEXT)
+    .order('last_reply_at', { ascending: false })
+  const [senaste, obesvarade] = await Promise.all([
+    flode().limit(MAX_FLODE),
+    // Räknaren går bara uppåt (forumAntal.ts), så noll betyder att ingen någonsin har svarat
+    flode().eq('reply_count', 0).limit(TRADAR_PER_SIDA),
+  ])
+  kastaVidDatabasfel(senaste.error ?? obesvarade.error, 'forum_threads')
+  const [a, b] = await Promise.all([medNamnOchSvar(supabase, senaste.data ?? []), medNamnOchSvar(supabase, obesvarade.data ?? [])])
+  return { senaste: a, obesvarade: b }
+}
+
 /**
  * @param publik  Läs med den cookie-fria klienten i stället för auth-klienten.
  *
@@ -215,6 +239,9 @@ export async function getThreadsByCategory(categoryId: string, page = 0, publik 
  * migrationsfilerna (de beskriver inte databasen, se CLAUDE.md punkt 21).
  * Resultatet blir därför identiskt; det enda som skiljer är att cookies inte
  * läses. Default är oförändrat beteende för alla befintliga anropare.
+ *
+ * 2026-12-25: en fråga utan vald ö räknas till ön som står i rubriken, se forumO.ts. Öns forum var tomt
+ * fast frågan "Ankra vid Möja" fanns.
  */
 export async function getThreadsByIsland(
   islandSlug: string,
@@ -225,13 +252,18 @@ export async function getThreadsByIsland(
   const { data, error } = await supabase
     .from('forum_threads')
     .select(`${TRADFALT}, island_slug`)
-    .eq('island_slug', islandSlug)
+    .or([`island_slug.eq.${islandSlug}`, ...oDelar(islandSlug).map(n => `and(island_slug.is.null,title.ilike."%${n}%")`)].join(','))
     .eq('in_spam_queue', false)
     .neq('title', BORTTAGEN_TEXT)
     .order('last_reply_at', { ascending: false })
     .range(page * TRADAR_PER_SIDA, (page + 1) * TRADAR_PER_SIDA - 1)
   kastaVidDatabasfel(error, 'forum_threads')
-  return medNamnOchSvar(supabase, data ?? [])
+  return medNamnOchSvar(supabase, (data ?? []).filter(t => t.island_slug === islandSlug || oarForTrad(t).includes(islandSlug)))
+}
+
+/** Namnen att leta efter i rubriken. Bara bokstäver, mellanslag och bindestreck, så att de är ofarliga i or(). */
+function oDelar(slug: string): string[] {
+  return (O_NAMN[slug] ?? '').split(/ och |, /).filter(n => /^[\p{L} -]{2,}$/u.test(n))
 }
 
 export async function getThreadById(id: string, publik = false): Promise<ForumThread | null> {
