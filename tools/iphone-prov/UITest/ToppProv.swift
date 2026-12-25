@@ -47,11 +47,13 @@ final class ToppProv: XCTestCase {
         if let d = hitta(safari, ["ShareButton", "Share"], 2) { d.tap() } else {
             guard let m = hitta(safari, ["MoreMenuButton", "PageFormatMenuButton", "More", "Page Menu", "More Options"], 4) else { trad(kort + "-fel-meny", safari); return false }
             m.tap(); sleep(1); bild(kort + "-1-meny"); trad(kort + "-1-meny", safari)
-            guard let d = hitta(safari, ["ShareButton", "Share"], 4) else { return false }
-            d.tap()
+            if hitta(safari, ["Add to Home Screen"], 1) == nil {
+                guard let d = hitta(safari, ["ShareButton", "Share", "Share…"], 4) else { return false }
+                d.tap()
+            }
         }
         sleep(3); bild(kort + "-2-dela"); trad(kort + "-2-dela", safari)
-        if let v = hitta(safari, ["View More"], 4) { v.tap(); sleep(2); bild(kort + "-2b-mer"); trad(kort + "-2b-mer", safari) }
+        if hitta(safari, ["Add to Home Screen"], 1) == nil, let v = hitta(safari, ["View More", "More"], 4) { v.tap(); sleep(2); bild(kort + "-2b-mer"); trad(kort + "-2b-mer", safari) }
         var lagg = hitta(safari, ["Add to Home Screen"], 3)
         for _ in 0..<4 where lagg == nil { safari.swipeUp(); lagg = hitta(safari, ["Add to Home Screen"], 2) }
         guard let l = lagg else { bild(kort + "-fel-lagg"); trad(kort + "-fel-lagg", safari); return false }
@@ -74,24 +76,26 @@ final class ToppProv: XCTestCase {
     func punkt(_ x: Double, _ y: Double) -> XCUICoordinate { hem.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
     func skrolla(_ fran: Double, _ till: Double) { punkt(0.5, fran).press(forDuration: 0.05, thenDragTo: punkt(0.5, till)); sleep(3) }
 
-    /// Lägger till sidan, öppnar den som app och tar bilder: överst, skrollad ner och lite tillbaka upp.
-    func sida(_ adress: String, _ namn: String, skroll: Bool = true) {
-        guard laggTill(adress, namn) else { return XCTFail("kunde inte lägga till " + namn) }
-        guard oppna(namn) else { return XCTFail("ikonen saknas: " + namn) }
-        bild("R-" + namn + "-1-topp")
-        guard skroll else { return }
-        skrolla(0.7, 0.35); skrolla(0.7, 0.35); bild("R-" + namn + "-2-ner")
+    /// Lägger till sidan, öppnar den som app och tar bilder.
+    func sida(_ adress: String, _ namn: String) -> Bool {
+        guard laggTill(adress, namn) else { XCTFail("kunde inte lägga till " + namn); return false }
+        guard oppna(namn) else { XCTFail("ikonen saknas: " + namn); return false }
+        bild("R-" + namn + "-1-topp"); return true
+    }
+    /// Överst, skrollad förbi den mörka ytan, och lite tillbaka upp.
+    func profil(_ port: Int, _ namn: String) {
+        guard sida("http://localhost:\(port)/prov-profil", namn) else { return }
+        skrolla(0.7, 0.35); bild("R-" + namn + "-2-ner")
         skrolla(0.45, 0.62); bild("R-" + namn + "-3-upp")
     }
-
-    func testRutterFore() { sida("http://localhost:4001/rutter", "RutterFore") }
-    func testRutterEfter() { sida("http://localhost:4002/rutter", "RutterEfter") }
-    func testRutterSynlig() { sida("http://localhost:4003/rutter", "RutterSynlig") }
-    func testKartaEfter() { sida("http://localhost:4002/upptack", "KartaEfter", skroll: false) }
-    func testStartEfter() { sida("http://localhost:4002/", "StartEfter") }
-    func testLagen() {
-        sida("http://localhost:4002/designforslag/toppen", "Lagen", skroll: false)
-        punkt(0.5, 0.493).tap(); sleep(20); bild("R-Lagen-2-karta")
-        punkt(0.8, 0.493).tap(); sleep(5); bild("R-Lagen-3-lista")
+    func karta(_ port: Int, _ namn: String) {
+        guard sida("http://localhost:\(port)/upptack", namn) else { return }
+        sleep(30); bild("R-" + namn + "-2-senare"); trad("R-" + namn, hem)
     }
+    func testProfilFore() { profil(4001, "ProfilFore") }
+    func testProfilEfter() { profil(4002, "ProfilEfter") }
+    func testProfilGammal() { profil(4003, "ProfilGammal") }
+    func testKartaFore() { karta(4001, "KartaFore") }
+    func testKartaEfter() { karta(4002, "KartaEfter") }
+    func testKartaGammal() { karta(4003, "KartaGammal") }
 }

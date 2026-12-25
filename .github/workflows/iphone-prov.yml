@@ -7,35 +7,37 @@ permissions:
   contents: read
 jobs:
   prov:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        prov: ["testRutterFore testLagen", "testRutterEfter testKartaEfter", "testRutterSynlig testStartEfter"]
+        prov: ["testProfilFore", "testProfilEfter", "testProfilGammal", "testKartaFore testKartaGammal", "testKartaEfter"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }
       - name: Bygg projektet
         working-directory: tools/iphone-prov
         run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app; xcodebuild -version | tr '\n' ' '
           command -v xcodegen || brew install xcodegen
           xcodegen generate
           mkdir -p /tmp/prov
-          xcrun simctl list devices available | grep -A14 "iOS 26" | head -40
+          xcrun simctl list devices available | grep -A14 "iOS 27.2" | head -40
       - name: Starta mellanservern och värm upp telefonen
         working-directory: tools/iphone-prov
         run: |
           nohup node proxy.mjs > /tmp/proxy.log 2>&1 &
           sleep 3
           for p in 4001 4002 4003; do curl -s -m 30 -o /dev/null -w "mellanserver $p %{http_code} %{time_total}s\n" http://localhost:$p/; done
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if k.endswith('iOS-26-5') for x in v if x['name']=='iPhone 17 Pro Max'][0])")
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if k.endswith('iOS-27-2') for x in v if x['name']=='iPhone 18 Pro'][0])")
           echo "UDID=$UDID" >> $GITHUB_ENV
           xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b | tail -1
           xcrun simctl openurl $UDID http://localhost:4001/robots.txt || true
           sleep 45
           mkdir -p /tmp/prov; xcrun simctl io $UDID screenshot /tmp/prov/uppvarmd.png || true
       - name: Kör provet
+        timeout-minutes: 15
         working-directory: tools/iphone-prov
         run: |
           set -o pipefail
@@ -55,6 +57,6 @@ jobs:
           done
           for f in R-*.png; do
             [ -f "$f" ] || continue
-            sips -c 560 1320 --cropOffset 0 0 -s format jpeg -s formatOptions 90 "$f" --out "topp/${f%.png}.jpg" >/dev/null
+            W=$(sips -g pixelWidth "$f" | tail -1 | grep -oE "[0-9]+$"); sips -c 520 $W --cropOffset 1 1 -s format jpeg -s formatOptions 90 "$f" --out "topp/${f%.png}.jpg" >/dev/null
             echo "BILD topp-${f%.png}.jpg $(base64 -i "topp/${f%.png}.jpg" | tr -d '\n')"
           done
