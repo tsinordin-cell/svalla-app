@@ -4,16 +4,19 @@ import { lasNotering } from './anmalan'
 import { BORTTAGEN_TEXT, arTomd } from './forumBorttagen'
 
 export interface AnmaltInlagg { id: string; vad: string; namn: string | null; utdrag: string; href: string | null }
+/** etikett: ordet på kortet. Anmälan hör alltid till tråden i databasen, så ordet tas från vad som faktiskt pekas ut. */
+export interface Anmalt { text: string; etikett: string; inlagg: AnmaltInlagg[] }
 type Trad = { id: string; title: string; body: string; category_id: string; user_id: string | null }
 type Svar = { id: string; thread_id: string; body: string; user_id: string | null; is_deleted: boolean }
 
+const ORD: Record<string, string> = { Svar: 'Forumsvar', Annons: 'Loppisannons', Tråd: 'Forumtråd' }
 const kort = (t: string) => (t.length > 300 ? `${t.slice(0, 300).trimEnd()} …` : t)
 
 export async function hamtaAnmaltIForumet(
   db: Pick<SupabaseClient, 'from'>,
   anmalningar: { id: string; target_id: string; note: string | null }[],
-): Promise<Map<string, { text: string; inlagg: AnmaltInlagg[] }>> {
-  const ut = new Map<string, { text: string; inlagg: AnmaltInlagg[] }>()
+): Promise<Map<string, Anmalt>> {
+  const ut = new Map<string, Anmalt>()
   if (!anmalningar.length) return ut
   const lasta = anmalningar.map(a => ({ ...a, ...lasNotering(a.note), hela: !a.note?.includes('[svar:') || a.note.includes('[tråden]') }))
   const svarsid = [...new Set(lasta.flatMap(a => a.svar))]
@@ -45,7 +48,8 @@ export async function hamtaAnmaltIForumet(
         id, vad: 'Svar', namn: namn.get(r.user_id ?? '') ?? null, utdrag: kort(r.body), href: `/forum/${trad.category_id}/${trad.id}#post-${id}`,
       })
     }
-    ut.set(a.id, { text: a.text, inlagg })
+    const ord = [...new Set(inlagg.map(i => ORD[i.vad]!))]
+    ut.set(a.id, { text: a.text, etikett: ord.join(' och ').replace(' och Forumsvar', ' och forumsvar') || ORD.Tråd!, inlagg })
   }
   return ut
 }
