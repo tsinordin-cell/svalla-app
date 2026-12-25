@@ -11,9 +11,10 @@ describe('kartrutor', () => {
     expect(las('meddelanden/Delar.tsx')).toContain('<KartrutaImg')
     expect(las('meddelanden/Delar.tsx')).not.toMatch(/<img[^>]*(openstreetmap|openseamap)/)
   })
-  it('en ruta är osynlig tills den laddats och provas bara en gång till', () => {
+  it('en ruta göms bara vid fel, så att kartan aldrig blir tom, och provas bara en gång till', () => {
     const kod = las('Kartruta.tsx')
-    expect(kod).toContain('opacity: klar ? 1 : 0')
+    expect(kod).toContain('fel ? { opacity: 0 } : undefined')
+    expect(kod).not.toContain('onLoad')
     expect(kod).toMatch(/if \(forsok === 0\)/)
   })
 })
