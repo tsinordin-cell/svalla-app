@@ -112,17 +112,22 @@ final class ToppProv: XCTestCase {
         skrolla(0.7, 0.3); bild("R-" + namn + "-2-ner"); skrolla(0.4, 0.6); bild("R-" + namn + "-3-upp")
     }
     /// Före och efter läggs till på samma telefon och öppnas varannan gång, tre gånger var.
-    func par(_ start: String, _ a: (Int, String), _ b: (Int, String)) {
+    func par(_ start: String, _ a: (Int, String), _ b: (Int, String), _ varv: Int = 3) {
         continueAfterFailure = true
         var klara: [String] = []
         for (port, namn) in [a, b] { if laggTill("http://localhost:\(port)/lagg?start=" + start + "&namn=" + namn, namn) { klara.append(namn) } else { XCTFail("kunde inte lägga till " + namn) } }
-        for n in 1...3 { for namn in klara {
+        for n in 1...varv { for namn in (n % 2 == 1 ? klara : Array(klara.reversed())) {
             let app = XCUIApplication(bundleIdentifier: "com.apple.webapp")
             if app.state != .notRunning { app.terminate(); sleep(3) }
             guard oppna(namn) else { XCTFail("ikonen saknas: " + namn); continue }
-            sleep(10); bild("R-" + namn + "-oppning\(n)")
+            sleep(5); let jobb = String(self.name.filter { $0.isLetter }.suffix(5)); bild("R-\(jobb)-\(namn)-oppning\(n)")
         } }
     }
+    func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
+    func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
+    func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
+    func testStorD() { par("/upptack", (4002, "EFTER"), (4001, "FORE"), 5) }
+    func testStorE() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testParPlanera() { par("/planera", (4001, "PlanFore"), (4002, "PlanEfter")) }
     func testParKarta() { par("/upptack", (4001, "KartFore"), (4002, "KartEfter")) }
     func testParMork() { par("/upptack", (4004, "KartMork"), (4002, "KartLjus")) }

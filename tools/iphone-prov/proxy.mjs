@@ -12,7 +12,7 @@ let n=0;setInterval(()=>{const nej=[...document.querySelectorAll('button')].find
 const k=document.querySelector('.klockfarg'),s=k&&getComputedStyle(k);if(n++%10===1)navigator.sendBeacon('/matt',location.pathname+' app='+navigator.standalone+' '+innerWidth+'x'+innerHeight+' inset='+m.offsetHeight+' remsa='+(s?s.display+' '+s.backgroundColor:'nej')+' y='+Math.round(scrollY)+' bredd='+document.documentElement.scrollWidth+' tema='+document.documentElement.dataset.theme)},1000)`
 const vantar = new Map(); let raknare = 0
 // Filer från svalla.se sparas i minnet, så att provet inte blir trögt och sajten slipper samma fråga flera gånger.
-const lager = new Map(); const FAST = /^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
+const lager = new Map(); const FAST = /^\/(planera|upptack)$|^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
 const T0 = Date.now(); const kl = () => 't=' + String(Math.round((Date.now() - T0) / 1000)).padStart(4, '0')
 async function hamta(url, val) {
   const spar = (val.method || 'GET') === 'GET' && FAST.test(url)
@@ -61,7 +61,8 @@ function starta(port, remsa, lage, mork) {
           t = t.slice(0, i).replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<link[^>]*as="script"[^>]*>/g, '') + t.slice(i, j) + PROFIL + '</body></html>'
         }
         if (mork) t = t.replace('<html', '<html data-theme="dark"').replace('<head>', `<head><script>try{localStorage.setItem('svalla-theme','dark')}catch{}</script>`)
-        const ny = remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.append(s);const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
+        if (remsa) t = t.replace('</head>', () => '<style>' + css + '</style></head>')
+        const ny = remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
         t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT}})()</script></body>`)
         console.log('SIDA', kl(), port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
       }
