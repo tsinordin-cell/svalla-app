@@ -1,0 +1,38 @@
+/* KLOCKFÄRG START ── Hemskärmsappen: ytan bakom klockan (2026-12-25) ──
+   Tom: loggan och ikonerna på Profil var suddiga. Suddet är telefonens eget och når cirka
+   105 px ner. LÄST i WebKit (WKWebViewIOS.mm, _shouldHideTopScrollPocket): det göms bara när
+   en enfärgad fyllning ritas bakom klockan, och det kräver att sidan börjar under klockan,
+   alltså statusBarStyle 'default' i layout.tsx. Då tar telefonen färgen från det fasta
+   element som ligger 4 px ner: den här remsan (Statusrad.tsx). background-clip: text gör att
+   remsan själv inte ritas. 11 px, för WebKit läser färgen ur stilen först över 10 px.
+   Ikoner som lades till före ändringen behåller sitt gamla läge (env() > 0) och ser ut som förut. */
+.klockfarg { display: none; }
+@media (display-mode: standalone) {
+  :root { --klockfarg: #1a2f45; --klocktoning: max(0px, 40px - env(safe-area-inset-top, 0px)); }
+  :root[data-theme="dark"] { --klockfarg: #0b1a28; }
+  :root:has(.profil-hero, .u-profil-hero) { --klockfarg: #0d2240; }
+  /* Utforska: kartans vattenfärg, så att kartan ser ut att fortsätta upp (LUGNA_FARGER). */
+  :root:not([data-theme="dark"]):has(.upptack-shell) { --klockfarg: #bcdde8; }
+  .klockfarg {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 11px;
+    z-index: 2147483647;
+    pointer-events: none;
+    background-color: var(--klockfarg);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  /* Havsbandet är tonat i sidled men klockans yta har en enda färg: bandet börjar i den färgen
+     och tonar ut nedåt, så att det inte blir en skarv. 0 px för ikoner i det gamla läget. */
+  .app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
+    background: linear-gradient(180deg, var(--klockfarg) 0, transparent var(--klocktoning)), linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+  }
+  [data-theme="dark"] .app-topbar--hav.app-topbar--overst:not(.app-topbar--genomskinlig) {
+    background: linear-gradient(180deg, var(--klockfarg) 0, transparent var(--klocktoning)), linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%) !important;
+  }
+}
+/* KLOCKFÄRG SLUT */

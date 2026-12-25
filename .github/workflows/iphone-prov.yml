@@ -8,7 +8,11 @@ permissions:
 jobs:
   prov:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        prov: ["testStartFore testKartaFore", "testStartEfter testKartaEfter", "testLagen testRutterEfter"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }
@@ -23,8 +27,10 @@ jobs:
         working-directory: tools/iphone-prov
         run: |
           set -o pipefail
+          node proxy.mjs > /tmp/proxy.log 2>&1 &
+          VAL=""; for t in ${{ matrix.prov }}; do VAL="$VAL -only-testing:UITest/ToppProv/$t"; done
           xcodebuild test -project Prov.xcodeproj -scheme Prov -derivedDataPath /tmp/dd \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.5' 2>&1 | grep -E "error:|Test Case|Test Suite|\*\*|Executed|failed" | tail -60
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.5' $VAL 2>&1 | grep -E "error:|Test Case|Test Suite|\*\*|Executed|failed" | tail -60
       - name: Skriv ut knappar och bilder i loggen
         if: always()
         working-directory: /tmp/prov
@@ -35,7 +41,7 @@ jobs:
             sips -Z 900 -s format jpeg -s formatOptions 60 "$f" --out "små/${f%.png}.jpg" >/dev/null
             echo "BILD ${f%.png}.jpg $(base64 -i "små/${f%.png}.jpg" | tr -d '\n')"
           done
-          for f in A*.png B*.png; do
+          for f in R-*.png; do
             [ -f "$f" ] || continue
             sips -c 560 1320 --cropOffset 0 0 -s format jpeg -s formatOptions 90 "$f" --out "topp/${f%.png}.jpg" >/dev/null
             echo "BILD topp-${f%.png}.jpg $(base64 -i "topp/${f%.png}.jpg" | tr -d '\n')"

@@ -50,36 +50,42 @@ final class ToppProv: XCTestCase {
         for _ in 0..<4 where lagg == nil { safari.swipeUp(); lagg = hitta(safari, ["Add to Home Screen"], 2) }
         guard let l = lagg else { bild(kort + "-fel-lagg"); trad(kort + "-fel-lagg", safari); return false }
         l.tap(); sleep(3); bild(kort + "-3-lagg-till"); trad(kort + "-3-lagg-till", safari)
+        if let r = hitta(safari, ["Clear text"], 3) { r.tap(); sleep(1); safari.typeText(kort); sleep(1) }
+        bild(kort + "-4-namn")
         guard let a = hitta(safari, ["Add"], 5) else { return false }
         a.tap(); sleep(3)
         return true
     }
 
-    func oppna(_ ikon: String, _ kort: String) -> Bool {
-        XCUIDevice.shared.press(.home); sleep(2)
-        let i = hem.icons[ikon]
+    func oppna(_ ikon: String) -> Bool {
+        XCUIDevice.shared.press(.home); sleep(2); XCUIDevice.shared.press(.home); sleep(2)
+        let i = hem.icons.matching(identifier: ikon).firstMatch
         for _ in 0..<3 where !(i.exists && i.isHittable) { hem.swipeLeft(); sleep(1) }
-        guard i.exists else { bild(kort + "-fel-ikon"); trad(kort + "-fel-ikon", hem); return false }
-        i.tap(); sleep(40)
+        guard i.exists && i.isHittable else { bild(ikon + "-fel-ikon"); trad(ikon + "-fel-ikon", hem); return false }
+        i.tap(); sleep(35)
         return true
     }
-    func tryck(_ x: Double, _ y: Double) { hem.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap() }
+    func punkt(_ x: Double, _ y: Double) -> XCUICoordinate { hem.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+    func skrolla(_ fran: Double, _ till: Double) { punkt(0.5, fran).press(forDuration: 0.05, thenDragTo: punkt(0.5, till)); sleep(3) }
 
-    /// Jämförelsen: dagens app, med black-translucent. Här ska suddet synas.
-    func testA_dagensApp() {
-        XCTAssertTrue(laggTill("https://svalla.se/", "a"), "kunde inte lägga till Svalla")
-        XCTAssertTrue(oppna("Svalla", "a"), "ikonen Svalla saknas")
-        bild("A1-dagens-app-topp")
-        hem.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).press(forDuration: 0.05, thenDragTo: hem.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)))
-        sleep(2); bild("A2-dagens-app-skrollad")
+    /// Lägger till sidan, öppnar den som app och tar bilder: överst, skrollad ner och lite tillbaka upp.
+    func sida(_ adress: String, _ namn: String, skroll: Bool = true) {
+        guard laggTill(adress, namn) else { return XCTFail("kunde inte lägga till " + namn) }
+        guard oppna(namn) else { return XCTFail("ikonen saknas: " + namn) }
+        bild("R-" + namn + "-1-topp")
+        guard skroll else { return }
+        skrolla(0.7, 0.35); skrolla(0.7, 0.35); bild("R-" + namn + "-2-ner")
+        skrolla(0.45, 0.62); bild("R-" + namn + "-3-upp")
     }
 
-    /// Provet: default plus osynlig färgremsa, tre lägen.
-    func testB_provsidan() {
-        XCTAssertTrue(laggTill("https://svalla.se/designforslag/toppen", "b"), "kunde inte lägga till Prov toppen")
-        XCTAssertTrue(oppna("Prov toppen", "b"), "ikonen Prov toppen saknas")
-        bild("B1-profil")
-        tryck(0.5, 0.493); sleep(25); bild("B2-karta")
-        tryck(0.8, 0.493); sleep(6); bild("B3-lista")
+    func testStartFore() { sida("http://localhost:4001/", "StartFore") }
+    func testStartEfter() { sida("http://localhost:4002/", "StartEfter") }
+    func testKartaFore() { sida("http://localhost:4001/upptack", "KartaFore", skroll: false) }
+    func testKartaEfter() { sida("http://localhost:4002/upptack", "KartaEfter", skroll: false) }
+    func testRutterEfter() { sida("http://localhost:4002/rutter", "RutterEfter") }
+    func testLagen() {
+        sida("http://localhost:4002/designforslag/toppen", "Lagen", skroll: false)
+        punkt(0.5, 0.493).tap(); sleep(20); bild("R-Lagen-2-karta")
+        punkt(0.8, 0.493).tap(); sleep(5); bild("R-Lagen-3-lista")
     }
 }
