@@ -9,6 +9,7 @@ import { OBILDER } from '@/app/o/obilder.generated'
 import { commonsThumb } from '@/lib/commonsBild'
 import IslandThumb from '@/components/IslandThumb'
 import Bildkallor from '@/components/Bildkallor'
+import { TUR_MALO, visaTur } from '@/lib/turVisning'
 import { ogSida } from '@/lib/og-standard'
 
 // ── Öar-sektioner (matchar /oar) ──────────────────────────────────────────
@@ -139,20 +140,6 @@ export const revalidate = 600
 // obilder.generated.ts, samma licensierade bilder som Öar-fliken och /oar.
 // Fotograf och licens står på kortet och i Bildkällor längst ner.
 // Turer utan ö-mål (Björkviken, Nacka strand) får ingen bild.
-const TUR_MALO: Record<string, string> = {
-  'dalarö-ornö': 'orno',
-  'furusund-singö-weekend': 'singo',
-  'ingarö-kajak-rundtur': 'runmaro',
-  'norrtälje-arholma': 'arholma',
-  'nynäshamn-utö': 'uto',
-  'stavsnäs-bullerö': 'bullero',
-  'stavsnäs-grinda': 'grinda',
-  'stavsnäs-möja-rundtur': 'moja',
-  'stockholm-fjaderholmarna': 'fjaderholmarna',
-  'stockholm-sandhamn': 'sandhamn',
-  'stockholm-vaxholm': 'vaxholm',
-}
-
 export type TurBild = { url: string; url2x: string; ort: string; fotograf: string; licens: string }
 
 function turBilder(tours: Tour[]): Record<string, TurBild> {
@@ -176,7 +163,7 @@ export default async function RutterPage() {
   const supabase = createPublicSupabaseClient()
   const { data: tours, error } = await supabase
     .from('tours')
-    .select('id, slug, title, start_location, destination, transport_types, duration_label, best_for, highlights, usp, category, food_stops, tone_tags, hamn_profil, bad_profil')
+    .select('id, slug, title, start_location, destination, transport_types, duration_label, best_for, category, tone_tags')
     .order('title', { ascending: true })
     .limit(200)
   // Kasta i stället för att rendera en tom sida: en förnyelse som misslyckas
@@ -185,7 +172,7 @@ export default async function RutterPage() {
 
   return (
     <RutterVyer
-      tours={(tours ?? []) as Tour[]}
+      tours={((tours ?? []) as Tour[]).map(visaTur)}
       bilder={turBilder((tours ?? []) as Tour[])}
       bildkallor={
         <Bildkallor
