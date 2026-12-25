@@ -107,6 +107,12 @@ final class ToppProv: XCTestCase {
     func testKartaEfter() { karta(4002, "KartaEfter") }
     func testKartaGammal() { karta(4003, "KartaGammal") }
     func testKartaMork() { karta(4004, "KartaMork") }
+    func vanlig(_ start: String, _ namn: String) {
+        guard sida(4002, start, namn) else { return }
+        skrolla(0.7, 0.3); bild("R-" + namn + "-2-ner"); skrolla(0.4, 0.6); bild("R-" + namn + "-3-upp")
+    }
+    func testPlanera() { vanlig("/planera", "Planera") }
+    func testFlode() { vanlig("/feed", "Flode") }
     /// En runda genom de vanliga sidorna, via menyn längst ner.
     func testTur() {
         guard sida(4002, "/", "Tur") else { return }
