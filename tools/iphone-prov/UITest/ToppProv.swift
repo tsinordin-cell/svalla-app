@@ -143,6 +143,10 @@ final class ToppProv: XCTestCase {
     func testVitC() { par("/prov-profil", (4001, "DAG"), (4006, "NY"), 4) }
     func testVitD() { par("/farjor", (4006, "NY"), (4001, "DAG"), 3, true) }
     func testVitE() { par("/farjor", (4001, "DAG"), (4006, "NY"), 3, true) }
+    func testLiveA() { par("/planera", (4001, "LIVEPLAN"), (4001, "LIVEKART"), 2) }
+    func testLiveB() { par("/forum", (4001, "LIVEFORUM"), (4001, "LIVEFORUMB"), 2) }
+    func testLiveC() { par("/farjor", (4001, "LIVEFARJ"), (4001, "LIVEFARJB"), 2) }
+    func testLiveD() { par("/upptack", (4001, "LIVEUPP"), (4001, "LIVEUPPB"), 2) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
