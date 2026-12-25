@@ -33,7 +33,10 @@ final class ToppProv: XCTestCase {
         XCUIDevice.shared.system.open(URL(string: adress)!)
         _ = safari.wait(for: .runningForeground, timeout: 20)
         for _ in 0..<3 { if let k = hitta(safari, ["Continue", "Not Now", "Skip", "Maybe Later", "Close"], 2) { k.tap() } }
-        sleep(7)
+        // Simulatorn är långsam: vänta tills sidan har innehåll, högst 90 sekunder.
+        let slut = Date().addingTimeInterval(90)
+        while Date() < slut && safari.webViews.firstMatch.descendants(matching: .staticText).count < 3 { sleep(2) }
+        sleep(4)
         bild(kort + "-0-safari"); trad(kort + "-0-safari", safari)
         if let d = hitta(safari, ["ShareButton", "Share"], 2) { d.tap() } else {
             guard let m = hitta(safari, ["MoreMenuButton", "PageFormatMenuButton", "More", "Page Menu", "More Options"], 4) else { trad(kort + "-fel-meny", safari); return false }
@@ -57,7 +60,7 @@ final class ToppProv: XCTestCase {
         let i = hem.icons[ikon]
         for _ in 0..<3 where !(i.exists && i.isHittable) { hem.swipeLeft(); sleep(1) }
         guard i.exists else { bild(kort + "-fel-ikon"); trad(kort + "-fel-ikon", hem); return false }
-        i.tap(); sleep(9)
+        i.tap(); sleep(40)
         return true
     }
     func tryck(_ x: Double, _ y: Double) { hem.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap() }
@@ -76,7 +79,7 @@ final class ToppProv: XCTestCase {
         XCTAssertTrue(laggTill("https://svalla.se/designforslag/toppen", "b"), "kunde inte lägga till Prov toppen")
         XCTAssertTrue(oppna("Prov toppen", "b"), "ikonen Prov toppen saknas")
         bild("B1-profil")
-        tryck(0.5, 0.493); sleep(7); bild("B2-karta")
-        tryck(0.8, 0.493); sleep(3); bild("B3-lista")
+        tryck(0.5, 0.493); sleep(25); bild("B2-karta")
+        tryck(0.8, 0.493); sleep(6); bild("B3-lista")
     }
 }
