@@ -70,7 +70,7 @@ export default function AnvandarvillkorPage() {
           <ul>
             <li>Du kan anmäla innehåll och användare med Anmäl-knappen. Anmälningar går till oss och vi går igenom dem så snart vi kan, normalt inom 24 timmar.</li>
             <li>Du kan blockera en användare. Då kan ni inte skicka meddelanden till varandra, kommentera, gilla eller följa varandra.</li>
-            <li>Nya användares första foruminlägg granskas innan de syns för andra.</li>
+            <li>Foruminlägg publiceras direkt. Länkar och bilder från nya användare granskas innan de syns för andra, och det gäller också texter med hatord eller uppmaningar till våld.</li>
             <li>Bryter innehåll mot villkoren tar vi bort det. Användare som bryter mot villkoren kan stängas av, tillfälligt eller för gott.</li>
           </ul>
 

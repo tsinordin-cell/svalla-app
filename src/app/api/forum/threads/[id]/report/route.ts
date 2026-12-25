@@ -5,9 +5,12 @@
  * trakasserier, opassande, fake eller annat. Skapar entry i reports
  * som dyker upp på /admin/moderation.
  */
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, after } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { getAdminClient } from '@/lib/supabase-admin'
 import { checkRateLimit } from '@/lib/rateLimit'
+import { anmalIForumet, mejlaOmAnmalan } from '@/lib/anmalan'
+import type { ReportReason } from '@/lib/moderation'
 
 const ALLOWED_REASONS = ['spam', 'harassment', 'inappropriate', 'misinformation', 'other'] as const
 
@@ -21,8 +24,8 @@ export async function POST(
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Inte inloggad.' }, { status: 401 })
 
-  // Rate limit: 10 rapporter per timme per användare
-  if (!(await checkRateLimit(`report:${user.id}`, 10, 60 * 60_000))) {
+  // Högst 10 anmälningar per dygn, som i /api/report (samma räknare): varje anmälan blir ett mejl.
+  if (!(await checkRateLimit(`report:${user.id}`, 10, 24 * 60 * 60_000))) {
     return NextResponse.json({ error: 'För många rapporter. Försök igen senare.' }, { status: 429 })
   }
 
@@ -39,38 +42,13 @@ export async function POST(
   }
   const note = typeof body.note === 'string' ? body.note.trim().slice(0, 500) : ''
 
-  // Verifiera att tråden finns och inte är min egen
-  const { data: thread } = await supabase
-    .from('forum_threads')
-    .select('id, user_id')
-    .eq('id', id)
-    .single()
-  if (!thread) return NextResponse.json({ error: 'Tråden hittades inte.' }, { status: 404 })
-  if (thread.user_id === user.id) {
-    return NextResponse.json({ error: 'Du kan inte rapportera din egen tråd.' }, { status: 400 })
-  }
+  const utfall = await anmalIForumet(supabase, getAdminClient(), user.id, {
+    typ: 'forum_thread', id, anledning: reason as ReportReason, notering: note,
+  })
+  if ('fel' in utfall) return NextResponse.json({ error: utfall.fel }, { status: utfall.status })
+  if ('redan' in utfall) return NextResponse.json({ ok: true, alreadyReported: true })
 
-  const { error } = await supabase
-    .from('reports')
-    .insert({
-      reporter_id: user.id,
-      target_type: 'forum_thread',
-      target_id:   id,
-      reason,
-      note: note || null,
-      // 'pending' finns inte bland tillåtna statusar, så alla foruminsatser
-      // avvisades tidigare. Databasen sätter ändå 'open' på nya anmälningar.
-      status: 'open',
-    })
-
-  if (error) {
-    // Unique constraint = redan rapporterad av samma user
-    if (error.code === '23505') {
-      return NextResponse.json({ ok: true, alreadyReported: true })
-    }
-    console.error('[forum/report] insert failed:', error)
-    return NextResponse.json({ error: 'Kunde inte spara rapporten.' }, { status: 500 })
-  }
-
+  // Samma mejl till admin som för andra anmälningar. Förut skickades inget härifrån (2026-12-24).
+  after(() => mejlaOmAnmalan({ typ: 'Loppisannons', anledning: reason as ReportReason, notering: note, id: utfall.id }))
   return NextResponse.json({ ok: true })
 }

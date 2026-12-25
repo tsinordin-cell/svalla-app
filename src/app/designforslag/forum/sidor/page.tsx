@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import KategoriInnehall from '@/app/forum/[kategori]/KategoriInnehall'
 import type { ThreadWithListing } from '@/app/forum/[kategori]/LoppisGrid'
 import Hav from '@/app/forum/Hav'
+import InlaggVantar from '@/app/forum/InlaggVantar'
+import NyAnnonsForm from '@/app/forum/loppis/ny-annons/NyAnnonsForm'
 import LoppisEditForm from '@/app/forum/loppis/[id]/redigera/LoppisEditForm'
 import KategoriLaddar from '@/app/forum/[kategori]/loading'
 import OForum from '@/app/forum/o/[slug]/OForum'
@@ -14,7 +16,7 @@ import Mork from '../Mork'
 
 /**
  * Provsida för forumets listor i B Havet (2026-12-24): svåra fall och tomma lägen som inte finns på sajten.
- * ?visa=rader|tom|loppis|loppis-tom|o|o-tom|sok-tom|redigera|laddar, ?mork=1. Bara förhandsversioner, aldrig på svalla.se.
+ * ?visa=rader|tom|loppis|loppis-tom|o|o-tom|sok-tom|redigera|ny-annons|vantar|laddar, ?mork=1. Bara förhandsversioner, aldrig på svalla.se.
  */
 export const metadata: Metadata = { title: 'Provsida: forumets listor', robots: { index: false, follow: false } }
 
@@ -53,6 +55,8 @@ export default async function Prov({ searchParams }: { searchParams: Promise<{ m
     'sok-tom': <SokTraffar q="ettväldigtlångtsökordsomingenharskrivit" traffar={[]} />,
   }
   if (visa === 'laddar') return <KategoriLaddar />
+  if (visa === 'vantar') return <>{mork && <Mork />}<InlaggVantar rubrik="Tråden är inskickad!" href="/forum/segling" knapp="Tillbaka till Segling">Den innehåller en länk, en bild eller ett ord som vi kontrollerar först. När vi har läst den visas den i <strong>Segling</strong>.</InlaggVantar></>
+  if (visa === 'ny-annons') return <>{mork && <Mork />}<NyAnnonsForm /></>
   if (visa === 'redigera') {
     return (
       <>

@@ -170,7 +170,7 @@ const ADMIN_TOOLS: AdminTool[] = [
     href:  '/admin/forum',
     icon:  <IcoChatBubbles color="#0a7b8c" />,
     title: 'Forum: spam-kö',
-    desc:  'Granska och godkänn nya användares trådar och svar',
+    desc:  'Godkänn eller ta bort trådar och svar som väntar',
     badge: null,
     color: '#0a7b8c',
   },

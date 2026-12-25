@@ -9,6 +9,8 @@ import Image from 'next/image'
 import { redirect } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { formatForumDate } from '@/lib/forum-utils'
+import VantandeAnnonser from './VantandeAnnonser'
+import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
 import type { ListingData } from '@/lib/forum'
 import type { Metadata } from 'next'
 
@@ -35,6 +37,7 @@ type ThreadRow = {
   view_count: number
   reply_count: number
   listing_data: ListingData | null
+  in_spam_queue: boolean
 }
 
 function formatPrice(price?: number): string {
@@ -58,10 +61,10 @@ export default async function MyListingsPage() {
 
   const { data: rawThreads } = await supabase
     .from('forum_threads')
-    .select('id, title, body, created_at, view_count, reply_count, listing_data')
+    .select('id, title, body, created_at, view_count, reply_count, listing_data, in_spam_queue')
     .eq('user_id', user.id)
     .eq('category_id', 'loppis')
-    .eq('in_spam_queue', false)
+    .neq('title', BORTTAGEN_TEXT)
     .order('created_at', { ascending: false })
 
   const threads = (rawThreads ?? []) as ThreadRow[]
@@ -80,8 +83,10 @@ export default async function MyListingsPage() {
   }
 
   // Gruppera: Aktiva + Reserverade överst, Sålda nedanför
-  const liveThreads = threads.filter(t => (t.listing_data?.status ?? 'aktiv') !== 'sald')
-  const soldThreads = threads.filter(t => t.listing_data?.status === 'sald')
+  // Annonser som väntar på granskning ligger för sig: databasen visar dem bara för den som äger dem.
+  const vantar = threads.filter(t => t.in_spam_queue)
+  const liveThreads = threads.filter(t => !t.in_spam_queue && (t.listing_data?.status ?? 'aktiv') !== 'sald')
+  const soldThreads = threads.filter(t => !t.in_spam_queue && t.listing_data?.status === 'sald')
 
   return (
     <div style={{
@@ -135,6 +140,7 @@ export default async function MyListingsPage() {
           <EmptyState />
         ) : (
           <>
+            <VantandeAnnonser annonser={vantar.map(t => ({ id: t.id, titel: t.title, pris: formatPrice(t.listing_data?.price), bild: t.listing_data?.images?.[0] ?? null, datum: formatForumDate(t.created_at) }))} />
             {liveThreads.length > 0 && (
               <Section heading="Aktiva och reserverade">
                 {liveThreads.map(t => (

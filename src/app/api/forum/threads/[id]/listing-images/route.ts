@@ -8,6 +8,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { andraEgen } from '@/lib/forumSkriv'
+import { annonsInnehall, stoppadAndring } from '@/lib/forumRegel'
 
 const ALLOWED_HOST_SUFFIX = '.supabase.co'
 const MAX_IMAGES = 8
@@ -71,6 +72,8 @@ export async function PATCH(
 
   const currentListing = (thread.listing_data ?? {}) as Record<string, unknown>
   const updatedListing = { ...currentListing, images }
+  const stopp = await stoppadAndring(supabase, user.id, { texter: [], bilder: images }, annonsInnehall('', '', currentListing))
+  if (stopp) return NextResponse.json({ error: stopp }, { status: 400 })
 
   const { error: updateErr } = await andraEgen('forum_threads', id, user.id, { listing_data: updatedListing })
 

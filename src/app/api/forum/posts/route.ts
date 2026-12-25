@@ -2,8 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { checkRateLimit } from '@/lib/rateLimit'
-import { getUserForumPostCount } from '@/lib/forum'
-import { arAllvarligtInnehall } from '@/lib/moderation'
+import { skaGranskas } from '@/lib/forumRegel'
 import { fornyaForumsidor } from '@/lib/forumSidor'
 import { notifieraOmSvar } from '@/lib/forumNotiser'
 // TODO: wrap handlers with withSentrySimple(handler, 'forum/posts') — se src/lib/api-handler.ts
@@ -51,10 +50,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Tråden är låst.' }, { status: 403 })
     }
 
-    // Spam-kö: om användaren har färre än 3 godkända inlägg totalt
-    const approvedCount = await getUserForumPostCount(user.id)
-    // Allvarligt innehåll (hatord, uppmaning till självskada eller våld) granskas alltid först
-    const inSpamQueue   = approvedCount < 3 || arAllvarligtInnehall(trimBody)
+    const inSpamQueue = await skaGranskas(supabase, user.id, { texter: [trimBody] })
 
     // Allt som avgör vad som får skrivas är kontrollerat ovan, så servern skriver raden (CLAUDE.md p46).
     const { data: post, error: insertError } = await getAdminClient()
