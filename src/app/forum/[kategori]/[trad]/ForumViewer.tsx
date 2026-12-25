@@ -1,6 +1,7 @@
 'use client'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createClient } from '@/lib/supabase'
+import { adminRad } from '@/lib/adminRad'
 
 /**
  * Besökarens tillstånd i en forumtråd — hämtat i klienten, i EN batch.
@@ -27,6 +28,8 @@ export type ViewerState = {
   /** undefined = svar ej klart än, null = utloggad */
   viewerId: string | null | undefined
   isThreadOwner: boolean
+  /** Får ta bort andras inlägg. Styr bara vad som visas: servern kontrollerar själv. */
+  isAdmin?: boolean
   likedPostIds: Set<string>
   isSubscribed: boolean
   isSaved: boolean
@@ -68,6 +71,7 @@ export function ForumViewerProvider({
   const [likedPostIds, setLiked] = useState<Set<string>>(new Set())
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [isSaved, setIsSaved] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false)
 
   useEffect(() => {
     let avbruten = false
@@ -76,7 +80,7 @@ export function ForumViewerProvider({
       if (avbruten) return
       if (!user) { setViewerId(null); return }
       setViewerId(user.id)
-      const [likesRes, subRes, saveRes] = await Promise.all([
+      const [likesRes, subRes, saveRes, admin] = await Promise.all([
         postIds.length
           ? supabase.from('forum_post_likes').select('post_id').eq('user_id', user.id).in('post_id', postIds)
           : Promise.resolve({ data: [] as { post_id: string }[] }),
@@ -84,11 +88,13 @@ export function ForumViewerProvider({
         isLoppis
           ? supabase.from('loppis_saves').select('user_id').eq('user_id', user.id).eq('thread_id', threadId).maybeSingle()
           : Promise.resolve({ data: null }),
+        adminRad(supabase),
       ])
       if (avbruten) return
       setLiked(new Set((likesRes.data ?? []).map((r: { post_id: string }) => r.post_id)))
       setIsSubscribed(!!subRes.data)
       setIsSaved(!!saveRes.data)
+      setIsAdmin(!!admin.data?.is_admin)
     })()
     return () => { avbruten = true }
     // postIds är stabil per server-rendering av tråden
@@ -100,6 +106,7 @@ export function ForumViewerProvider({
       viewerId,
       // Utan ägare är ingen ägare: null === null gjorde annars varje utloggad till det.
       isThreadOwner: !!viewerId && viewerId === threadOwnerId,
+      isAdmin,
       likedPostIds,
       isSubscribed,
       isSaved,

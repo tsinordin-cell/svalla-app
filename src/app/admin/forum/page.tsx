@@ -2,6 +2,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { redirect } from 'next/navigation'
 import ForumQueueActions from './ForumQueueActions'
+import TomKo from './TomKo'
 import { adminRad } from '@/lib/adminRad'
 import { kastaVidDatabasfel } from '@/lib/databasfel'
 
@@ -16,18 +17,28 @@ export default async function AdminForumPage({
 
   // Auth guard
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/logga-in?next=/admin/forum')
+  const sp = await searchParams
+  if (!user) redirect(`/logga-in?next=${encodeURIComponent(`/admin/forum${sp.tab ? `?tab=${sp.tab}` : ''}`)}`)
   const { data: userRow } = await adminRad(supabase)
   if (!userRow?.is_admin) redirect('/feed')
 
-  const sp = await searchParams
-  const tab   = sp.tab === 'posts' ? 'posts' : 'threads'
   const page  = Math.max(0, parseInt(sp.page ?? '0', 10))
   const LIMIT = 25
 
   // Hämta spam-kö. Med admin-klienten: databasens regler visar bara ens egna köade rader, även för
   // en admin, så andras inlägg syntes aldrig här (2026-12-24). Admin-kontrollen ovan är redan gjord.
   const db = getAdminClient()
+
+  const [antalTradar, antalSvar] = await Promise.all([
+    db.from('forum_threads').select('id', { count: 'exact', head: true }).eq('in_spam_queue', true),
+    db.from('forum_posts').select('id', { count: 'exact', head: true }).eq('in_spam_queue', true).eq('is_deleted', false),
+  ])
+  kastaVidDatabasfel(antalTradar.error ?? antalSvar.error, 'forumkön')
+  const threadCount = antalTradar.count ?? 0
+  const postCount = antalSvar.count ?? 0
+  // Utan vald flik öppnas den där något väntar. Förut öppnades alltid Trådar, och köade svar såg
+  // ut som en tom kö (2026-12-24).
+  const tab = sp.tab === 'posts' || sp.tab === 'threads' ? sp.tab : !threadCount && postCount ? 'posts' : 'threads'
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let items: Array<Record<string, any>> = []
 
@@ -65,12 +76,6 @@ export default async function AdminForumPage({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const enriched = items.map(i => ({ ...i, author: umap.get(i.user_id) })) as Array<Record<string, any>>
 
-  // Räkna totalt i kön
-  const [{ count: threadCount }, { count: postCount }] = await Promise.all([
-    db.from('forum_threads').select('id', { count: 'exact', head: true }).eq('in_spam_queue', true),
-    db.from('forum_posts').select('id', { count: 'exact', head: true }).eq('in_spam_queue', true).eq('is_deleted', false),
-  ])
-
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingBottom: 80 }}>
 
@@ -89,14 +94,14 @@ export default async function AdminForumPage({
             </div>
             <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--txt)', margin: 0 }}>
               Forum: spam-kö
-              {((threadCount ?? 0) + (postCount ?? 0)) > 0 && (
+              {threadCount + postCount > 0 && (
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   marginLeft: 10, minWidth: 22, height: 22, borderRadius: 11,
                   background: 'var(--acc-knapp)', color: '#fff', fontSize: 11, fontWeight: 700,
                   padding: '0 6px',
                 }}>
-                  {(threadCount ?? 0) + (postCount ?? 0)}
+                  {threadCount + postCount}
                 </span>
               )}
             </h1>
@@ -112,8 +117,8 @@ export default async function AdminForumPage({
         {/* Flikar */}
         <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
           {([
-            { key: 'threads', label: 'Trådar', count: threadCount ?? 0 },
-            { key: 'posts',   label: 'Svar',   count: postCount ?? 0 },
+            { key: 'threads', label: 'Trådar', count: threadCount },
+            { key: 'posts',   label: 'Svar',   count: postCount },
           ] as const).map(({ key, label, count }) => (
             <a
               key={key}
@@ -133,24 +138,7 @@ export default async function AdminForumPage({
 
         {/* Tom kö */}
         {enriched.length === 0 ? (
-          <div style={{
-            textAlign: 'center', padding: '60px 20px',
-            background: 'var(--white)', borderRadius: 18,
-            border: '1px solid rgba(10,123,140,0.10)',
-          }}>
-            <div style={{ marginBottom: 14, display: 'flex', justifyContent: 'center' }}>
-              <svg width={48} height={48} viewBox="0 0 24 24" fill="none" stroke="var(--sea)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M8 12l3 3 5-6" />
-              </svg>
-            </div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--txt)', marginBottom: 6 }}>
-              Kön är tom
-            </div>
-            <div style={{ fontSize: 13, color: 'var(--txt3)' }}>
-              Inga {tab === 'threads' ? 'trådar' : 'svar'} väntar på granskning.
-            </div>
-          </div>
+          <TomKo flik={tab} iAndraFliken={tab === 'threads' ? postCount : threadCount} />
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {enriched.map(item => (

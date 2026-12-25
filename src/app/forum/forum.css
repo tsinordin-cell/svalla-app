@@ -168,6 +168,8 @@
 .fo-knapp:disabled { opacity: .6; cursor: default; }
 .fo-fraga a.fo-knapp, .fo-knapp--mer { color: var(--sea); }
 .fo-knapp--bort { color: var(--red-text); }
+/* Anmäl ligger längst till höger, för sig, så att den inte trycks på i stället för Gilla */
+.fo-knapp--anmal, .fo-fraga a.fo-knapp--anmal { margin-left: auto; font-weight: 500; color: var(--txt3); }
 /* Redigera och Ta bort följs alltid åt, så att Ta bort aldrig hamnar ensam på en rad */
 .fo-egna { display: inline-flex; gap: 18px; }
 .fo-gilla { min-width: 30px; }
@@ -210,6 +212,9 @@ p.fo-ruta { display: flex; align-items: center; justify-content: center; gap: 9p
 .fo-tomt { padding: 30px 16px 12px; text-align: center; }
 #svara { scroll-margin-top: 72px; }
 
+/* Knappen i kvittot när ett inlägg väntar på granskning */
+.fo-vantar-knapp { display: inline-block; padding: 12px 24px; border-radius: 14px; background: var(--grad-sea); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+
 /* Skriv ett svar */
 .fo-svara { padding: 18px; color: var(--txt); }
 .fo-svara h2 { margin-bottom: 12px; }
@@ -226,6 +231,7 @@ p.fo-ruta { display: flex; align-items: center; justify-content: center; gap: 9p
 .fo-skicka:disabled { background: var(--fo-linje); color: var(--txt3); cursor: default; }
 .fo-svara .fo-skicka { flex: 1 0 100%; }
 .fo-fel { flex-basis: 100%; margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--red-text); }
+.fo-klart { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--txt); }
 .fo-redigera { flex: 1 0 100%; padding: 6px 0 10px; }
 .fo-redigera-knappar { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
 .fo-borttaget { padding: 12px 0; font-size: 14px; font-style: italic; color: var(--txt3); }

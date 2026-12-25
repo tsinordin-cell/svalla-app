@@ -15,7 +15,7 @@ import Inloggad from './Inloggad'
 
 /**
  * Provsida för tråden i B Havet (2026-12-24), sedd som inloggad: svåra fall, ?mork=1 mörkt läge,
- * ?trad=<id> en riktig tråd. Bara förhandsversioner, aldrig på svalla.se.
+ * ?trad=<id> en riktig tråd, ?vem=annan, admin eller utloggad visar knapparna som de ser dem. Bara förhandsversioner, aldrig på svalla.se.
  */
 export const metadata: Metadata = { title: 'Provsida: forumtråd', robots: { index: false, follow: false } }
 
@@ -34,9 +34,9 @@ const PROV = {
   ],
 }
 
-export default async function Prov({ searchParams }: { searchParams: Promise<{ mork?: string; trad?: string }> }) {
+export default async function Prov({ searchParams }: { searchParams: Promise<{ mork?: string; trad?: string; vem?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
-  const { mork, trad } = await searchParams
+  const { mork, trad, vem } = await searchParams
   const t = trad ? await getThreadById(trad, true) : null
   const v = t ? {
     titel: t.title, namn: t.author?.username ?? null, bild: t.author?.avatar ?? null, startinlagg: arRedaktionellt(t.user_id),
@@ -44,7 +44,7 @@ export default async function Prov({ searchParams }: { searchParams: Promise<{ m
     svar: (await getPostsByThread(t.id, null, { sort: 'aldst', bestPostId: null }, true)).map(s => p(s.id, { user_id: s.user_id, body: s.body, created_at: s.created_at, like_count: s.like_count ?? 0, author: s.author ?? null })),
   } : PROV
   return (
-    <Inloggad id={JAG} gillat={['b']}>
+    <Inloggad id={vem === 'utloggad' ? null : vem ? 'prov-annan' : JAG} admin={vem === 'admin'} gillat={['b']}>
       <div className="fo-sida">
         {mork && <Mork />}
         <TradHav
