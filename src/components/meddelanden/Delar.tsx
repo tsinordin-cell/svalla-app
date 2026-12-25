@@ -15,6 +15,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { decimal } from '@/lib/gps'
 import { avatarGradient, initialsOf, absoluteDate } from '@/lib/utils'
 import { rostTid, type RostInspelning } from '@/lib/useRostInspelning'
+import { KartrutaImg } from '@/components/Kartruta'
 
 // ─── Ikoner ──────────────────────────────────────────────────────────────────
 
@@ -376,14 +377,12 @@ export function Sjokort({ meta, href, onKopiera }: { meta: GeoMeta; href: string
         <div className="md-mosaik" style={{ left: vanster, top: topp }}>
           <div className="md-bas">
             {rutor.map(t => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={`b${t.x}-${t.y}`} src={`https://tile.openstreetmap.org/${Z}/${t.x}/${t.y}.png`} alt=""
+              <KartrutaImg key={`b${t.x}-${t.y}`} src={`https://tile.openstreetmap.org/${Z}/${t.x}/${t.y}.png`} alt=""
                 width={256} height={256} loading="lazy" decoding="async" style={{ left: t.dx * 256, top: t.dy * 256 }} />
             ))}
           </div>
           {rutor.map(t => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={`s${t.x}-${t.y}`} src={`https://tiles.openseamap.org/seamark/${Z}/${t.x}/${t.y}.png`} alt=""
+            <KartrutaImg key={`s${t.x}-${t.y}`} src={`https://tiles.openseamap.org/seamark/${Z}/${t.x}/${t.y}.png`} alt=""
               width={256} height={256} loading="lazy" decoding="async" style={{ left: t.dx * 256, top: t.dy * 256 }} />
           ))}
         </div>
