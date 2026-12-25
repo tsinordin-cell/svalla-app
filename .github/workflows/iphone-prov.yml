@@ -1,0 +1,33 @@
+name: iPhone-prov (tillfälligt)
+# Körs bara på provgrenen. Inga hemligheter, läser bara repot. Grenen mergas inte.
+on:
+  push:
+    branches: [claude/iphone-simulator-prov]
+permissions:
+  contents: read
+jobs:
+  prov:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/iphone-prov }
+      - name: Bygg projektet
+        working-directory: tools/iphone-prov
+        run: |
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+          mkdir -p /tmp/prov
+          xcrun simctl list devices available | grep -A14 "iOS 26" | head -40
+      - name: Kör provet
+        working-directory: tools/iphone-prov
+        run: |
+          set -o pipefail
+          xcodebuild test -project Prov.xcodeproj -scheme Prov -derivedDataPath /tmp/dd \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.5' 2>&1 | grep -E "error:|Test Case|Test Suite|\*\*|Executed|failed" | tail -60
+      - name: Visa vad som kom ut
+        if: always()
+        run: ls -la /tmp/prov
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: iphone-prov, path: /tmp/prov, retention-days: 7 }
