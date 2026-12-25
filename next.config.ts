@@ -1,6 +1,25 @@
+import path from 'node:path'
 import type { NextConfig } from 'next'
+import { PHASE_PRODUCTION_BUILD } from 'next/constants'
+import {
+  anpassaCache,
+  cliGarAttKora,
+  delNamn,
+  kallkartDevtool,
+  kallkartLage,
+  kallkartRad,
+  kartorForDel,
+  kartorUtanforFunktionerna,
+  sentryPluginInstallningar,
+  stadRad,
+  taBortKartor,
+  utanNyckel,
+} from './src/lib/sentryKallkartor'
 
 const isDev = process.env.NODE_ENV === 'development'
+
+// Källkartor till Sentry. Avslaget tills nyckeln finns, se src/lib/sentryKallkartor.ts.
+const kallkartor = kallkartLage(process.env)
 
 // I dev behövs unsafe-eval för Next.js HMR/fast refresh.
 // I produktion tas det bort för att stärka XSS-skyddet.
@@ -419,7 +438,93 @@ const nextConfig: NextConfig = {
   },
 }
 
-// withSentryConfig kräver SENTRY_AUTH_TOKEN för source map-upload.
-// Lägg till den i Vercel env vars när Sentry-kontot är skapat.
-// Sentry runtime (error capturing) fungerar ändå via sentry.client.config.ts.
-export default nextConfig
+/**
+ * Skapar insticksprogrammet för en del av bygget, eller ger null om det inte går. Då byggs
+ * den delen utan källkartor och bygget fortsätter.
+ */
+function skapaInsticksprogram(
+  lage: Extract<typeof kallkartor, { pa: true }>,
+  del: { isServer: boolean; nextRuntime?: string; dir: string; distDir?: string },
+  nyckel: string,
+) {
+  try {
+    // Läses in först här, så att varken next dev eller ett bygge utan nyckel laddar det.
+    // sentry-cli slås upp från insticksprogrammets egen plats, som det själv gör.
+    const karnan = require.resolve('@sentry/bundler-plugin-core')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const cli = require(require.resolve('@sentry/cli', { paths: [karnan] })) as { getPath(): string }
+    if (!cliGarAttKora(cli.getPath())) throw new Error('sentry-cli finns inte eller går inte att köra.')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { sentryWebpackPlugin } = require('@sentry/webpack-plugin') as typeof import('@sentry/webpack-plugin')
+    return sentryWebpackPlugin(sentryPluginInstallningar(lage, del, nyckel))
+  } catch (fel) {
+    const text = fel instanceof Error ? fel.message : String(fel)
+    console.warn(
+      `[källkartor] VARNING: ${delNamn(del)} byggs utan källkartor, insticksprogrammet gick inte att starta. ` +
+        utanNyckel(text, nyckel),
+    )
+    return null
+  }
+}
+
+/**
+ * Bygget med källkartor till Sentry. Används bara när kallkartLage säger PÅ.
+ * Skälen till att det inte är withSentryConfig står i src/lib/sentryKallkartor.ts.
+ * nextConfig ovan har ingen egen webpack-funktion och ingen egen krok efter
+ * kompileringen. Får den det ska de anropas härifrån, och anpassaCache i
+ * src/lib/sentryKallkartor.ts ska läsas om: den räknar med att server och
+ * middleware byggs som om ingen webpack-funktion fanns. Testet
+ * src/lib/nextConfigKallkartor.test.ts blir rött om nextConfig får en.
+ */
+function medKallkartor(
+  grund: NextConfig,
+  lage: Extract<typeof kallkartor, { pa: true }>,
+  nyckel: string,
+): NextConfig {
+  return {
+    ...grund,
+    // En egen webpack-funktion stänger annars av Nexts arbetsprocesser för
+    // kompileringen (next/dist/build/index.js, useBuildWorker). De behövs för
+    // minnet: byggmaskinen har 8 GB.
+    experimental: { ...grund.experimental, webpackBuildWorker: true },
+    // Serverns kartor laddas upp men ska inte in i serverfunktionerna.
+    outputFileTracingExcludes: {
+      ...grund.outputFileTracingExcludes,
+      '*': [...(grund.outputFileTracingExcludes?.['*'] ?? []), ...kartorUtanforFunktionerna(grund.distDir)],
+    },
+    compiler: {
+      ...grund.compiler,
+      // Körs i huvudprocessen när alla tre delarna är kompilerade. Här tas de kartor bort
+      // som insticksprogrammet inte hann med, och antalet skrivs i byggloggen.
+      async runAfterProductionCompile({ projectDir, distDir }) {
+        console.log(stadRad(taBortKartor(path.join(path.resolve(projectDir, distDir), 'static'))))
+      },
+    },
+    webpack(config, { dev, isServer, nextRuntime, dir }) {
+      if (dev) return config
+      // Kartor skapas bara om det också finns något som tar hand om dem.
+      const insticksprogram = kartorForDel(lage, isServer)
+        ? skapaInsticksprogram(lage, { isServer, nextRuntime, dir, distDir: grund.distDir }, nyckel)
+        : null
+      // Först nu är det känt om delen byggs med kartor. Cachen ska märkas efter det som
+      // verkligen byggs, annars sparas ett bygge utan kartor som om det hade dem.
+      anpassaCache(config.cache, !!insticksprogram)
+      if (!insticksprogram) return config
+      if (!config.devtool) config.devtool = kallkartDevtool(isServer)
+      config.plugins = [...(config.plugins ?? []), insticksprogram]
+      return config
+    },
+  }
+}
+
+export default function svallaConfig(phase: string): NextConfig {
+  // En rad per bygge om läget, så att det går att läsa i Vercels bygglogg om
+  // variablerna har kommit på plats. Next läser den här filen i flera
+  // processer under ett bygge, därför flaggan: raden skrivs en gång.
+  if (phase === PHASE_PRODUCTION_BUILD && !process.env.SVALLA_KALLKARTRAD_SKRIVEN) {
+    process.env.SVALLA_KALLKARTRAD_SKRIVEN = '1'
+    console.log(kallkartRad(kallkartor))
+  }
+  if (!kallkartor.pa) return nextConfig
+  return medKallkartor(nextConfig, kallkartor, (process.env.SENTRY_AUTH_TOKEN ?? '').trim())
+}
