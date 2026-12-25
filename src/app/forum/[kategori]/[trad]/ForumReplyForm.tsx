@@ -67,7 +67,7 @@ export default function ForumReplyForm({ threadId, categoryId, utloggad = false,
 
   function tillKonto(ny: boolean) {
     sparaUtkast(utkast, { text: body, vantar: true })
-    window.location.href = `/logga-in?${ny ? 'mode=ny&' : ''}returnTo=${encodeURIComponent(`/forum/${categoryId}/${threadId}`)}`
+    window.location.href = `/logga-in?mode=${ny ? 'ny' : 'login'}&returnTo=${encodeURIComponent(`/forum/${categoryId}/${threadId}`)}`
   }
 
   // Lyssna på Citera-events från andra inlägg

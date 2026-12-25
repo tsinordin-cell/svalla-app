@@ -9,7 +9,7 @@ export default function TradInbjudan({ kategori, trad }: { kategori: string; tra
       <p>Skapa konto eller logga in för att skicka meddelande och kommentera annonser.</p>
       <div>
         <Link href={`/logga-in?mode=ny&${tillbaka}`} className="fo-ny">Skapa konto</Link>
-        <Link href={`/logga-in?${tillbaka}`} className="fo-ny fo-ny--ljus">Logga in</Link>
+        <Link href={`/logga-in?mode=login&${tillbaka}`} className="fo-ny fo-ny--ljus">Logga in</Link>
       </div>
     </div>
   )

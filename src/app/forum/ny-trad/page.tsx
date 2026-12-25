@@ -77,7 +77,7 @@ function NyTradForm() {
 
   function tillKonto(ny: boolean) {
     sparaUtkast(UTKAST, { titel: title, text: body, kategori: valdKategori, o, vantar: true })
-    window.location.href = `/logga-in?${ny ? 'mode=ny&' : ''}returnTo=${encodeURIComponent('/forum/ny-trad')}`
+    window.location.href = `/logga-in?mode=${ny ? 'ny' : 'login'}&returnTo=${encodeURIComponent('/forum/ny-trad')}`
   }
 
   async function laggTillBild(fil: File) {
