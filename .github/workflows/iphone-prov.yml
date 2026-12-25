@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prov: ["testStartFore testKartaFore", "testStartEfter testKartaEfter", "testLagen testRutterEfter"]
+        prov: ["testRutterFore testLagen", "testRutterEfter testKartaEfter", "testRutterSynlig testStartEfter"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }
@@ -28,7 +28,7 @@ jobs:
         run: |
           nohup node proxy.mjs > /tmp/proxy.log 2>&1 &
           sleep 3
-          for p in 4001 4002; do curl -s -m 30 -o /dev/null -w "mellanserver $p %{http_code} %{time_total}s\n" http://localhost:$p/; done
+          for p in 4001 4002 4003; do curl -s -m 30 -o /dev/null -w "mellanserver $p %{http_code} %{time_total}s\n" http://localhost:$p/; done
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if k.endswith('iOS-26-5') for x in v if x['name']=='iPhone 17 Pro Max'][0])")
           echo "UDID=$UDID" >> $GITHUB_ENV
           xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b | tail -1

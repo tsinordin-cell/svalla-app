@@ -84,11 +84,11 @@ final class ToppProv: XCTestCase {
         skrolla(0.45, 0.62); bild("R-" + namn + "-3-upp")
     }
 
-    func testStartFore() { sida("http://localhost:4001/", "StartFore") }
-    func testStartEfter() { sida("http://localhost:4002/", "StartEfter") }
-    func testKartaFore() { sida("http://localhost:4001/upptack", "KartaFore", skroll: false) }
-    func testKartaEfter() { sida("http://localhost:4002/upptack", "KartaEfter", skroll: false) }
+    func testRutterFore() { sida("http://localhost:4001/rutter", "RutterFore") }
     func testRutterEfter() { sida("http://localhost:4002/rutter", "RutterEfter") }
+    func testRutterSynlig() { sida("http://localhost:4003/rutter", "RutterSynlig") }
+    func testKartaEfter() { sida("http://localhost:4002/upptack", "KartaEfter", skroll: false) }
+    func testStartEfter() { sida("http://localhost:4002/", "StartEfter") }
     func testLagen() {
         sida("http://localhost:4002/designforslag/toppen", "Lagen", skroll: false)
         punkt(0.5, 0.493).tap(); sleep(20); bild("R-Lagen-2-karta")
