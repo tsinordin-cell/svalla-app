@@ -1,6 +1,6 @@
 /**
  * Notiser om ett nytt svar i forumet: samma notiser när svaret syns direkt (api/forum/posts) och
- * när en admin godkänner ett köat svar (api/admin/forum). Förut skickades inget i det andra fallet,
+ * när en admin godkänner ett köat svar (api/admin/forum). Mejlen: src/lib/forumMejl.ts. Förut skickades inget i det andra fallet,
  * så trådens ägare fick aldrig veta att någon hade svarat (2026-12-24).
  *
  * Läser med admin-klienten: en användares egen klient ser bara sina egna bevakningar, så de som
@@ -11,15 +11,18 @@ import { sendPushToUsers } from '@/lib/push-server'
 import { extractMentions } from '@/lib/forum-mentions'
 import { hittaOmnamnda } from '@/lib/omnamnanden'
 import { arTomd } from '@/lib/forumBorttagen'
+import { blockeradeMed, mejlaOmSvar } from '@/lib/forumMejl'
 
 export interface NyttSvar {
   /** Den som skrev svaret. */
   skribent: string
   text: string
+  /** Svarets id, för länken i mejlet. */
+  svarId: string
   trad: { id: string; title: string; category_id: string; /** null: kontot är raderat */ user_id: string | null }
 }
 
-export async function notifieraOmSvar({ skribent, text, trad }: NyttSvar): Promise<void> {
+export async function notifieraOmSvar({ skribent, text, svarId, trad }: NyttSvar): Promise<void> {
   // En borttagen tråd är stängd, och rubriken finns inte kvar att visa i notisen.
   if (arTomd(trad)) return
   try {
@@ -53,24 +56,34 @@ export async function notifieraOmSvar({ skribent, text, trad }: NyttSvar): Promi
       db.from('forum_posts').select('user_id').eq('thread_id', trad.id).eq('in_spam_queue', false).neq('user_id', skribent),
       db.from('forum_subscriptions').select('user_id').eq('thread_id', trad.id).neq('user_id', skribent),
     ])
-    const med = (id: string | null): id is string => !!id && id !== skribent && !omnamnda.has(id)
+    const foljare = (bevakar ?? []).map(b => b.user_id as string | null)
+    const berorda = [trad.user_id, ...foljare, ...(svar ?? []).map(p => p.user_id as string | null)]
+      .filter((id): id is string => !!id && id !== skribent)
+    // Den som har blockerat skribenten, eller tvärtom, får varken notis, push eller mejl.
+    const blockerade = await blockeradeMed(db, skribent, [...new Set(berorda)])
+    const far = (id: string | null): id is string => !!id && id !== skribent && !blockerade?.has(id)
+    const med = (id: string | null): id is string => far(id) && !omnamnda.has(id)
     const agare = med(trad.user_id) ? trad.user_id : null
     const deltagare = [...new Set((svar ?? []).map(p => p.user_id as string | null))]
       .filter(med).filter(id => id !== agare).slice(0, 19)
     const mottagare = new Set<string>([
       ...(agare ? [agare] : []),
-      ...(bevakar ?? []).map(b => b.user_id as string | null).filter(med),
+      ...foljare.filter(med),
       ...deltagare,
     ])
-    if (mottagare.size === 0) return
-
-    if (agare) {
-      const { error } = await db.from('notifications').insert({
-        user_id: agare, actor_id: skribent, type: 'forum_reply', reference_id: trad.id,
-      })
+    // Notisen på Svalla: ägaren och de som följer. Förut fick bara ägaren den (2026-12-25).
+    const iKlockan = [...new Set([...(agare ? [agare] : []), ...foljare.filter(med)])]
+    if (iKlockan.length > 0) {
+      const { error } = await db.from('notifications').insert(iKlockan.map(id => ({
+        user_id: id, actor_id: skribent, type: 'forum_reply', reference_id: trad.id,
+      })))
       if (error) console.error('[forumNotiser] nytt svar:', error)
     }
-    await sendPushToUsers([...mottagare], { title: 'Nytt svar i forumet', body: `${namn} svarade i "${rubrik}"`, url })
+    if (mottagare.size > 0) await sendPushToUsers([...mottagare], { title: 'Nytt svar i forumet', body: `${namn} svarade i "${rubrik}"`, url })
+
+    // Mejlet går till ägaren först, sedan till dem som följer, också den som nämns i svaret.
+    // Gick blockeringarna inte att läsa skickas inget mejl.
+    if (blockerade) await mejlaOmSvar(db, [trad.user_id, ...foljare].filter(far), { svarId, text, namn, trad })
   } catch (fel) {
     console.error('[forumNotiser] fel:', fel)
   }

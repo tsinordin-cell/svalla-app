@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase'
 import { useTheme, type Theme, type Lang } from '@/components/ThemeProvider'
 import LogoutConfirm from '@/components/LogoutConfirm'
 import { INST_CSS, Havsbalk, Ikon, MiniSkarm, RadInnehall } from './InstallningarDelar'
+import MejlVaxel from './MejlVaxel'
 import { FlaggaSverige, FlaggaStorbritannien } from './Flaggor'
 
 /**
@@ -22,8 +23,12 @@ import { FlaggaSverige, FlaggaStorbritannien } from './Flaggor'
  * Auto ger i dag ljust läge hela dygnet (ThemeProvider, beslut 2026-11-19), så
  * bilden för Auto visar ljust och inte ett delat ljust/mörkt läge.
  */
-export default function InstallningarInnehall({ namn, epost, avatar }: {
+export default function InstallningarInnehall({ namn, epost, avatar, forummejl = null, sparaMejl }: {
   namn: string; epost: string | null; avatar: string | null
+  /** Mejl om nya svar i forumet: på eller av. null döljer raden. */
+  forummejl?: boolean | null
+  /** Bara för förhandsvisningen, som inte sparar något. */
+  sparaMejl?: (pa: boolean) => Promise<void>
 }) {
   const { theme, setTheme, lang, setLang } = useTheme()
   const router = useRouter()
@@ -104,6 +109,8 @@ export default function InstallningarInnehall({ namn, epost, avatar }: {
               )
             })}
           </div>
+
+          {forummejl !== null && <MejlVaxel start={forummejl} spara={sparaMejl} />}
 
           <div className="inst-kort">
             <button type="button" className="inst-rad" onClick={() => setSignOutOpen(true)}>

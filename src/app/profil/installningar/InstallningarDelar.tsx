@@ -60,6 +60,13 @@ export const INST_CSS = `
 .inst-rad-text{flex:1;min-width:0}
 .inst-rad-titel{font-size:16px;font-weight:550}
 .inst-rad-under{font-size:12.5px;color:var(--i-txt3);margin-top:1px}
+.inst-vaxel{flex:none;width:48px;height:28px;border-radius:14px;position:relative;background:var(--i-txt3);transition:background .15s}
+.inst-vaxel::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+[aria-checked="true"]>.inst-vaxel{background:var(--i-sea)}
+[aria-checked="true"]>.inst-vaxel::after{transform:translateX(20px)}
+.inst-mejl{margin-bottom:22px}
+.inst-mejl .inst-rad{padding-top:12px;padding-bottom:12px}
+.inst-mejl .inst-rad-under{color:var(--i-txt2);line-height:1.4;margin-top:3px}
 .inst-fara{color:var(--i-fara)}
 .inst-dampad{color:var(--i-txt2)}
 .inst-not{margin:10px 6px 0;font-size:13px;line-height:1.45;color:var(--i-txt2)}
@@ -68,6 +75,7 @@ export const INST_CSS = `
 const IK = {
   bak: '<path d="m15 18-6-6 6-6"/>',
   hoger: '<path d="m9 18 6-6-6-6"/>',
+  brev: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   bock: '<path d="M20 6 9 17l-5-5"/>',
   ladda: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   ut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',

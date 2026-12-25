@@ -100,7 +100,8 @@ describe('skriva i forumet', () => {
     s.vem = VAN
     expect(await (await nyttSvar(anrop('POST', { threadId: TRAD, body: 'Hej' }))).json()).toMatchObject({ in_spam_queue: false })
     await klart()
-    expect(notiser()).toEqual([[AGARE, VAN, 'forum_reply', TRAD]])
+    // NY följer diskussionen sedan sitt eget svar, även om det fortfarande väntar i kön.
+    expect(notiser()).toEqual([AGARE, FOLJER, NY].map(id => [id, VAN, 'forum_reply', TRAD]))
   })
 
   it('utloggad och låst tråd stoppas', async () => {
@@ -164,11 +165,11 @@ describe('det som ska granskas', () => {
 })
 
 describe('notiser när ett köat svar godkänns', () => {
-  it('trådens ägare får notisen, och ägaren, deltagarna och de som följer får pushen', async () => {
+  it('trådens ägare och de som följer får notisen, och ägaren, deltagarna och de som följer får pushen', async () => {
     expect((await godkann()).status).toBe(200)
     await klart()
     expect(rad('forum_posts', KOAT)?.in_spam_queue).toBe(false)
-    expect(notiser()).toEqual([[AGARE, NY, 'forum_reply', TRAD]])
+    expect(notiser()).toEqual([[AGARE, NY, 'forum_reply', TRAD], [FOLJER, NY, 'forum_reply', TRAD]])
     expect(s.push).toEqual([{ till: [AGARE, VAN, FOLJER].sort(), title: 'Nytt svar i forumet', body: 'nykomling svarade i "Var ankrar ni?"', url: `/forum/segling/${TRAD}` }])
   })
 
@@ -176,15 +177,16 @@ describe('notiser när ett köat svar godkänns', () => {
     await godkann()
     expect((await godkann()).status).toBe(404)
     await klart()
-    expect(notiser().length).toBe(1)
+    expect(notiser().length).toBe(2) // ägaren och den som följer, en var
   })
 
   it('den som omnämns får den notisen i stället, men aldrig den som är blockerad', async () => {
     starta({}, { body: 'Hej @Agaren och @foljer' })
     s.db.blockerade.add(`${NY} ${FOLJER}`)
+    s.db.laggTill('user_blocks', { blocker_id: FOLJER, blocked_id: NY })
     await godkann(); await klart()
     expect(notiser()).toEqual([[AGARE, NY, 'forum_mention', TRAD]])
-    expect(s.push.map(p => [p.title, p.till])).toEqual([['nykomling taggade dig', [AGARE]], ['Nytt svar i forumet', [VAN, FOLJER].sort()]])
+    expect(s.push.map(p => [p.title, p.till])).toEqual([['nykomling taggade dig', [AGARE]], ['Nytt svar i forumet', [VAN]]])
   })
 
   it.each([
@@ -195,7 +197,7 @@ describe('notiser när ett köat svar godkänns', () => {
     starta(trad, koat)
     expect((await godkann()).status).toBe(200)
     await klart()
-    expect(notiser()).toEqual(vantat)
+    expect(notiser().filter(n => n[0] === AGARE)).toEqual(vantat)
     if ('title' in trad) expect(s.push).toEqual([])
   })
 

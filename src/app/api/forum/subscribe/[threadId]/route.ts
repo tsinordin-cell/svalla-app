@@ -1,5 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { getAdminClient } from '@/lib/supabase-admin'
+import { flodePa } from '@/lib/mailfloden'
+
+/** Bevaka styr också mejlen: av är av även för den som startade diskussionen. */
+async function mejlval(user: string, trad: string, pa: boolean) {
+  if (!flodePa('forum_svar')) return
+  const { error } = await getAdminClient().rpc('forummejl_val', { p_user: user, p_thread: trad, p_pa: pa })
+  if (error) console.error('[forum/subscribe] mejlval:', error)
+}
 
 /**
  * POST /api/forum/subscribe/[threadId]
@@ -33,11 +42,13 @@ export async function POST(
         .delete()
         .eq('user_id', user.id)
         .eq('thread_id', threadId)
+      await mejlval(user.id, threadId, false)
       return NextResponse.json({ subscribed: false })
     } else {
       await supabase
         .from('forum_subscriptions')
         .insert({ user_id: user.id, thread_id: threadId })
+      await mejlval(user.id, threadId, true)
       return NextResponse.json({ subscribed: true })
     }
   } catch (err) {
