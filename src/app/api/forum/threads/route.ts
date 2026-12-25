@@ -122,6 +122,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Kunde inte spara tråden.' }, { status: 500 })
     }
 
+    // Den som startar en diskussion följer den, så att Bevaka visar rätt och går att stänga av.
+    await supabase.from('forum_subscriptions')
+      .upsert({ user_id: user.id, thread_id: thread.id }, { onConflict: 'user_id,thread_id', ignoreDuplicates: true })
+
     // Forumets startsida visar de senaste diskussionerna: den nya tråden ska synas direkt, inte om fem minuter.
     if (!inSpamQueue) fornyaForumsidor({ id: thread.id, category_id: categoryId, island_slug: validatedIslandSlug })
 

@@ -18,6 +18,8 @@ import ForumShareButton from './ForumShareButton'
 import LoppisSaveButton from '@/components/LoppisSaveButton'
 import ForumQuoteButton from './ForumQuoteButton'
 import ForumRealtimeListener from './ForumRealtimeListener'
+import SeddMarkor from './SeddMarkor'
+import { flodePa } from '@/lib/mailfloden'
 import Icon from '@/components/Icon'
 import LoppisListingCard from '@/components/LoppisListingCard'
 import LoppisSimilarAds from '@/components/LoppisSimilarAds'
@@ -313,6 +315,7 @@ export default async function ForumTradPage({ params }: Props) {
       postIds={posts.map(p => p.id)}
       isLoppis={kategori === 'loppis'}
     >
+    {flodePa('forum_svar') && <SeddMarkor threadId={trad} />}
     <div className="fo-sida">
       {!tomd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeForScript(jsonLd) }} />

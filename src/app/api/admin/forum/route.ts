@@ -66,7 +66,7 @@ export async function PATCH(req: NextRequest) {
       // Svaret syns först nu, så nu får trådens ägare och de som följer den veta det. Raden lämnar
       // kön en enda gång, så notisen skickas också en enda gång.
       const skribent = rad.user_id
-      if (!arTrad && trad && skribent) after(() => notifieraOmSvar({ skribent, text: rad.body, trad }))
+      if (!arTrad && trad && skribent) after(() => notifieraOmSvar({ skribent, text: rad.body, svarId: id, trad }))
     } else if (arTrad) {
       const { bilder } = await taBortTrad(db, rad)
       await taBortTradnotiser(db, id).catch(fel => rapporteraForumfel('notiser', fel, { trad: id }))

@@ -43,6 +43,8 @@ const MALLAR = {
   prenumeration_bekrafta: '16_prenumeration_bekrafta.md',
   // Uppgift på /team given till någon annan i teamet, 2026-11-28 (Toms ja). Skickas av /api/team/delegera.
   uppgift_delegerad: '17_uppgift_delegerad.md',
+  // Svar i forumet 2026-12-25, avstängt tills forum_svar står i EMAIL_AUTOMATIK. Skickas av src/lib/forumMejl.ts.
+  forum_svar: '18_forum_svar.md',
 }
 
 const saknade = []
