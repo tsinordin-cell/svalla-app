@@ -29,7 +29,7 @@ function mejl(roll: Roll) {
 /** Mejlets egen HTML i en egen ram, så att sajtens stilar inte påverkar det. */
 function Ram({ html, w, h, namn, mork = false }: { html: string; w: number; h: number; namn: string; mork?: boolean }) {
   return (
-    <iframe title={namn} srcDoc={html.replace('<head>', '<head><base target="_blank">')} sandbox="allow-popups"
+    <iframe title={namn} srcDoc={html.replace('<head>', '<head><base target="_blank"><style>html{scrollbar-width:none}</style>')} sandbox="allow-popups"
       style={{ width: w, maxWidth: '100%', height: h, border: 0, borderRadius: 18, display: 'block', background: '#e8eef2', boxShadow: '0 4px 24px rgba(0,30,50,.14)', filter: mork ? 'invert(1) hue-rotate(180deg)' : undefined }} />
   )
 }
@@ -51,9 +51,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const val = await sida(200, valsida()).text()
   const klart = await sida(200, avstangt(false, false)).text()
   const enskild: Record<string, ReactNode> = {
-    mobil: <Ram namn="Mejlet i mobil" html={m.html} w={390} h={844} />,
-    foljer: <Ram namn="Till den som följer" html={mejl('foljer').html} w={390} h={844} />,
-    mork: <Ram namn="Mejlet i mörkt läge" html={m.html} w={390} h={844} mork />,
+    mobil: <Ram namn="Mejlet i mobil" html={m.html} w={390} h={930} />,
+    foljer: <Ram namn="Till den som följer" html={mejl('foljer').html} w={390} h={930} />,
+    mork: <Ram namn="Mejlet i mörkt läge" html={m.html} w={390} h={930} mork />,
     dator: <Ram namn="Mejlet på dator" html={m.html} w={760} h={820} />,
     val: <Ram namn="Stäng av" html={val} w={390} h={620} />,
     klart: <Ram namn="Avstängt" html={klart} w={390} h={620} />,
