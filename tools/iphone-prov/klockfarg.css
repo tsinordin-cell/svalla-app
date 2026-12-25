@@ -42,10 +42,12 @@
     left: 0;
     right: 0;
     height: var(--klocktoning);
-    z-index: 450; /* över kartans rutor (400), under sökrutan (640) */
     pointer-events: none;
     background: linear-gradient(180deg, var(--klockfarg), transparent);
   }
+  /* Bara på kartan: över kartans rutor (400), under sökrutan (640). På Profil måste toningen
+     ligga under toppraden, annars blir loggan och ikonerna grå. */
+  .upx-map-wrap::after { z-index: 450; }
   /* Skrollat läge: frostningen är till för klockans yta. Är den 0 px blev det en ljus strimma. */
   :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig))::before {
     background: linear-gradient(to bottom,
@@ -55,3 +57,4 @@
   }
 }
 /* KLOCKFÄRG SLUT */
+@media (max-width: 1023px) { [data-theme="dark"] .app-topbar--genomskinlig { background: transparent !important; border-bottom-color: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }

@@ -59,8 +59,11 @@ final class ToppProv: XCTestCase {
         guard let l = lagg else { bild(kort + "-fel-lagg"); trad(kort + "-fel-lagg", safari); return false }
         l.tap(); sleep(3); bild(kort + "-3-lagg-till"); trad(kort + "-3-lagg-till", safari)
                 bild(kort + "-4-namn")
-        guard let a = hitta(safari, ["Add"], 5) else { return false }
-        a.tap(); sleep(3)
+        // Rutan fylls i efter en stund, och "Add" är grå tills dess.
+        let add = safari.buttons["Add"].firstMatch
+        for _ in 0..<60 { if add.exists && add.isEnabled && add.isHittable { break }; sleep(1) }
+        guard add.exists && add.isEnabled else { bild(kort + "-fel-add"); return false }
+        bild(kort + "-5-add"); add.tap(); sleep(4)
         return true
     }
 
