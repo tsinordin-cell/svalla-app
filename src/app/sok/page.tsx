@@ -15,6 +15,7 @@ import { commonsThumb } from '@/lib/commonsBild'
 import { ACTIVITY_LIST } from '../aktivitet/activity-data'
 import { valjOar, aktivitetMatchar, hashtagMatchar, delaOrd, ordFilter } from '@/lib/sok-traff'
 import { utf8TillBas64url } from '@/lib/bas64url'
+import { turTitel } from '@/lib/turTitel'
 
 /** Lägger ett or-filter per sökord på frågan, så att alla ord måste träffa (2026-11-23). */
 function medOrd<Q extends { or: (filters: string) => Q }>(q: Q, kolumner: readonly string[], ord: readonly string[]): Q {
@@ -194,11 +195,11 @@ function SokPageInner() {
  .limit(20) as unknown as Promise<AnyRes<{ id: string; location_name: string | null; caption: string | null; boat_type: string | null; image: string | null; created_at: string }>>
 
  const toursPromise = isHashtagQuery
- ? empty<{ id: string; title: string; usp: string | null; start_location: string; destination: string }>()
+ ? empty<{ id: string; title: string; start_location: string; destination: string }>()
  : (medOrd(supabase
  .from('tours')
- .select('id, title, usp, start_location, destination'), ['title', 'start_location', 'destination'], ord)
- .limit(8) as unknown as Promise<AnyRes<{ id: string; title: string; usp: string | null; start_location: string; destination: string }>>)
+ .select('id, title, start_location, destination'), ['title', 'start_location', 'destination'], ord)
+ .limit(8) as unknown as Promise<AnyRes<{ id: string; title: string; start_location: string; destination: string }>>)
 
  const placesPromise = isHashtagQuery
  ? empty<{ id: string; name: string; island: string | null; image_url: string | null; google_photo_refs: { reference: string }[] | null }>()
@@ -297,7 +298,7 @@ function SokPageInner() {
  ...(toursRes.data ?? []).map(t => ({
  type: 'rutt' as const,
  id: t.id,
- title: t.title,
+ title: turTitel(t.title),
  subtitle: `${t.start_location} → ${t.destination}`,
  href: `/rutter/${t.id}`,
  })),

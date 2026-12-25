@@ -202,7 +202,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  // visas trasigt for besokaren. fixMojibake ar idempotent — korrekt text
  // passerar orord. Se src/lib/mojibake.ts.
  const raden = data as unknown as Record<string, unknown>
- for (const nyckel of ['name', 'description', 'core_experience', 'island', 'formatted_address', 'city'] as const) {
+ for (const nyckel of ['name', 'description', 'island', 'formatted_address', 'city'] as const) {
    const v = raden[nyckel]
    if (typeof v === 'string') raden[nyckel] = fixMojibake(v)
  }
@@ -354,11 +354,11 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
 
  /**
   * One-liner-genering — säger på 2 sek vad platsen är.
-  * Prio: core_experience (specifikt skrivet för det), annars första meningen
-  * av description (kapad till ~140 tecken). Tom plats → undefined.
+  * Första meningen av description (kapad till ~140 tecken). Tom plats → null.
+  * core_experience visas inte längre (2026-12-25): 169 gamla slagord utan källa,
+  * som låg ovanpå beskrivningar som är källbelagda. Kolumnen står kvar i databasen.
   */
  const oneLiner: string | null = (() => {
-   if (r.core_experience) return r.core_experience
    if (!r.description) return null
    const firstSentence = r.description.split(/(?<=[.!?])\s+/)[0]?.trim() ?? ''
    if (firstSentence.length <= 160) return firstSentence
@@ -372,7 +372,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
   */
  const beskrivningResten: string | null = (() => {
    if (!r.description) return null
-   if (r.core_experience || !oneLiner || oneLiner.endsWith('…')) return r.description
+   if (!oneLiner || oneLiner.endsWith('…')) return r.description
    const rest = r.description.slice(r.description.indexOf(oneLiner) + oneLiner.length).trim()
    return rest.length > 0 ? rest : null
  })()
@@ -411,7 +411,7 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
  // poängsättning av vad som "saknas".
  const agarDelar = [
    { text: 'Era egna bilder', finns: placePhotos.length > 0 },
-   { text: 'Några rader om stället', finns: !!r.description || !!r.core_experience },
+   { text: 'Några rader om stället', finns: !!r.description },
    { text: 'Säsong och öppettider', finns: !!(r as Restaurant & { verified_at?: string | null }).verified_at && !!(r as Restaurant & { opening_hours?: string | null }).opening_hours },
    { text: 'Telefon eller hemsida', finns: !!((r as Restaurant & { phone?: string | null }).phone ?? r.contact_phone) || !!r.website },
    { text: 'Läget på sjökortet', finns: !!r.latitude && !!r.longitude },
