@@ -10,18 +10,16 @@ import { bildUtanMetadata, FEL_BILD } from '@/lib/komprimeraBild'
 interface Props {
   threadId: string
   categoryId: string
-  /** Bara för provsidan /designforslag/forum/trad: raden som visas när svaret väntar på granskning. */
-  visaVantar?: boolean
 }
 
 const MAX_LEN = 10000
 
-export default function ForumReplyForm({ threadId, categoryId: _categoryId, visaVantar = false }: Props) {
+export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Props) {
   const router = useRouter()
   const [body, setBody]       = useState('')
   const [loading, setLoading] = useState(false)
   const [err, setErr]         = useState('')
-  const [vantar, setVantar]   = useState(visaVantar)
+  const [vantar, setVantar]   = useState(false)
   const [uploading, setUploading] = useState(false)
   const [tripPickerOpen, setTripPickerOpen] = useState(false)
   const honeypotRef           = useRef<HTMLInputElement>(null)
