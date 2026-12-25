@@ -73,116 +73,68 @@ export default function LoppisFilters({ filter, onChange, totalCount, filteredCo
 
   const hasFilters = currentCat !== 'Alla' || currentMinStr || currentMaxStr || currentLocation
 
-  const fieldStyle: React.CSSProperties = {
-    width: '100%', boxSizing: 'border-box',
-    padding: '8px 11px',
-    borderRadius: 9,
-    border: '1px solid rgba(10,123,140,0.18)',
-    background: 'var(--card-bg, #fff)',
-    fontSize: 13, color: 'var(--txt)',
-    fontFamily: 'inherit', outline: 'none',
-  }
+  const faltFilter = !!(currentMinStr || currentMaxStr || currentLocation)
+  const [oppen, setOppen] = useState(false)
+  // Ett delat filter på pris eller plats ska synas, inte ligga gömt bakom knappen.
+  useEffect(() => { if (faltFilter) setOppen(true) }, [faltFilter])
 
   return (
-    <div style={{
-      background: 'var(--card-bg, #fff)',
-      border: '1px solid var(--border, rgba(10,123,140,0.10))',
-      borderRadius: 14,
-      padding: 14,
-      marginBottom: 14,
-      display: 'flex', flexDirection: 'column', gap: 12,
-    }}>
-      {/* Kategori-chips */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-        {CATEGORIES.map(c => {
-          const isActive = currentCat === c
-          return (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setCategory(c)}
-              aria-pressed={isActive}
-              style={{
-                padding: '7px 13px',
-                borderRadius: 999,
-                border: 'none',
-                background: isActive ? 'var(--sea-knapp, var(--sea))' : 'rgba(10,123,140,0.08)',
-                color: isActive ? '#fff' : 'var(--txt)',
-                fontSize: 12.5, fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'background 0.12s, color 0.12s',
-              }}
-            >{c}</button>
-          )
-        })}
+    <div>
+      <div className="fo-val">
+        {CATEGORIES.map(c => (
+          <button key={c} type="button" className="fo-chip" onClick={() => setCategory(c)} aria-pressed={currentCat === c}>{c}</button>
+        ))}
       </div>
 
-      {/* Pris (sida vid sida) + plats (full bredd) — staplade på mobil */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          <input
-            type="text"
-            inputMode="numeric"
-            value={minStr}
-            onChange={(e) => setMinStr(e.target.value.replace(/[^0-9 ]/g, ''))}
-            onBlur={applyPriceRange}
-            onKeyDown={(e) => { if (e.key === 'Enter') applyPriceRange() }}
-            placeholder="Min kr"
-            aria-label="Lägsta pris i kronor"
-            style={fieldStyle}
-          />
-          <input
-            type="text"
-            inputMode="numeric"
-            value={maxStr}
-            onChange={(e) => setMaxStr(e.target.value.replace(/[^0-9 ]/g, ''))}
-            onBlur={applyPriceRange}
-            onKeyDown={(e) => { if (e.key === 'Enter') applyPriceRange() }}
-            placeholder="Max kr"
-            aria-label="Högsta pris i kronor"
-            style={fieldStyle}
-          />
+      <div className="fo-filter-rad">
+        <span aria-live="polite">
+          {filteredCount === totalCount
+            ? `${totalCount} ${totalCount === 1 ? 'annons' : 'annonser'}`
+            : `${filteredCount} av ${totalCount} annonser`}
+        </span>
+        <div>
+          {hasFilters && <button type="button" className="fo-filter-knapp" onClick={clearAll}>Rensa</button>}
+          <button type="button" className="fo-filter-knapp fo-filter-knapp--visa" aria-expanded={oppen} aria-controls="loppis-falt" onClick={() => setOppen(o => !o)}>
+            Pris och plats
+            <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
         </div>
+      </div>
+
+      <div className="fo-filter-falt" id="loppis-falt" data-oppen={oppen}>
+        <input
+          type="text"
+          inputMode="numeric"
+          value={minStr}
+          onChange={(e) => setMinStr(e.target.value.replace(/[^0-9 ]/g, ''))}
+          onBlur={applyPriceRange}
+          onKeyDown={(e) => { if (e.key === 'Enter') applyPriceRange() }}
+          placeholder="Lägst kr"
+          aria-label="Lägsta pris i kronor"
+          className="fo-falt"
+        />
+        <input
+          type="text"
+          inputMode="numeric"
+          value={maxStr}
+          onChange={(e) => setMaxStr(e.target.value.replace(/[^0-9 ]/g, ''))}
+          onBlur={applyPriceRange}
+          onKeyDown={(e) => { if (e.key === 'Enter') applyPriceRange() }}
+          placeholder="Högst kr"
+          aria-label="Högsta pris i kronor"
+          className="fo-falt"
+        />
         <input
           type="text"
           value={locStr}
           onChange={(e) => setLocStr(e.target.value)}
           onBlur={applyLocation}
           onKeyDown={(e) => { if (e.key === 'Enter') applyLocation() }}
-          placeholder="Plats (t.ex. Halmstad)"
+          placeholder="Plats, till exempel Halmstad"
           aria-label="Plats"
           maxLength={80}
-          style={fieldStyle}
+          className="fo-falt"
         />
-      </div>
-
-      {/* Resultat-rad */}
-      <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-        fontSize: 12, color: 'var(--txt3)',
-      }}>
-        <span aria-live="polite">
-          {filteredCount === totalCount
-            ? `${totalCount} annonser`
-            : `${filteredCount} av ${totalCount} annonser`}
-        </span>
-        {hasFilters && (
-          <button
-            type="button"
-            onClick={clearAll}
-            style={{
-              padding: '5px 11px',
-              borderRadius: 999,
-              border: '1px solid rgba(10,123,140,0.18)',
-              background: 'transparent',
-              color: 'var(--sea)',
-              fontSize: 12, fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            Rensa filter
-          </button>
-        )}
       </div>
     </div>
   )

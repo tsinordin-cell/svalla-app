@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  title: 'Lägg upp annons',
   robots: { index: false, follow: false },
 }
 
