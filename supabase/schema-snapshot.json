@@ -1,6 +1,6 @@
 {
  "_om": "Ögonblicksbild av public-schemat i Supabase (tabell → kolumner), använd av scripts/schemakontroll.mjs. Uppdatera efter varje migration: kör SQL:en i _sql i Supabase SQL Editor och klistra in resultatet i tabeller.",
- "_hamtad": "2026-09-29 (+ passerade_oar 2026-10-26 ur migrationen) (+ email_log.last_event,event_at ur migrationen 20261108000000, körs av Tom) (+ visited_islands.fran_tur, finns i produktion, kontrollerat 2026-11-20) (+ vyn users_publik ur migrationen 20261120000001) (+ anmalan_underlag ur migrationen 20261126000002, körs av Tom) (+ messages.reply_to_id och message_reactions ur migrationen 20261126000004, körs av Tom) (+ team_kpi_mal ur migrationen 20261128000003, körd 2026-11-28) (+ team_notisadress ur migrationen 20261128000005, körd 2026-11-28) (+ agar_bidrag och agar_handelser ur migrationen 20261208000001, körd 2026-12-14)",
+ "_hamtad": "2026-09-29 (+ passerade_oar 2026-10-26 ur migrationen) (+ email_log.last_event,event_at ur migrationen 20261108000000, körs av Tom) (+ visited_islands.fran_tur, finns i produktion, kontrollerat 2026-11-20) (+ vyn users_publik ur migrationen 20261120000001) (+ anmalan_underlag ur migrationen 20261126000002, körs av Tom) (+ messages.reply_to_id och message_reactions ur migrationen 20261126000004, körs av Tom) (+ team_kpi_mal ur migrationen 20261128000003, körd 2026-11-28) (+ team_notisadress ur migrationen 20261128000005, körd 2026-11-28) (+ agar_bidrag och agar_handelser ur migrationen 20261208000001, körd 2026-12-14) (+ mejlval och forum_mejl ur migrationen 20261225132451, körd 2026-12-25)",
  "_sql": "select json_object_agg(table_name, cols) from (select table_name, string_agg(column_name, ',' order by ordinal_position) as cols from information_schema.columns where table_schema='public' group by table_name) t;",
  "tabeller": {
   "account_deletions": "id,user_id_hash,deleted_at",
@@ -67,6 +67,8 @@
   "visited_islands": "id,user_id,island_slug,trip_id,visited_at,fran_tur",
   "user_blocks": "blocker_id,blocked_id,created_at",
   "agar_bidrag": "id,place_id,status,namn,epost,text,bilder,fotograf,created_at,skickad_at,hanterad_at,hanterad_av",
-  "agar_handelser": "id,place_id,handelse,created_at"
+  "agar_handelser": "id,place_id,handelse,created_at",
+  "mejlval": "user_id,forumsvar,andrad_at",
+  "forum_mejl": "user_id,thread_id,mejlad_at,sedd_at,avstangd_at,vantar_post,vantar_sedan"
  }
 }
