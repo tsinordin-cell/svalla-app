@@ -11,6 +11,23 @@ addEventListener('error',e=>navigator.sendBeacon('/matt','FEL '+e.message));
 let n=0;setInterval(()=>{const nej=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Endast nödvändiga');if(nej)nej.click();
 const k=document.querySelector('.klockfarg'),s=k&&getComputedStyle(k);if(n++%10===1)navigator.sendBeacon('/matt',location.pathname+' app='+navigator.standalone+' '+innerWidth+'x'+innerHeight+' inset='+m.offsetHeight+' remsa='+(s?s.display+' '+s.backgroundColor:'nej')+' y='+Math.round(scrollY)+' bredd='+document.documentElement.scrollWidth+' tema='+document.documentElement.dataset.theme)},1000)`
 const vantar = new Map(); let raknare = 0
+// Filer från svalla.se sparas i minnet, så att provet inte blir trögt och sajten slipper samma fråga flera gånger.
+const lager = new Map(); const FAST = /^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
+const T0 = Date.now(); const kl = () => 't=' + String(Math.round((Date.now() - T0) / 1000)).padStart(4, '0')
+async function hamta(url, val) {
+  const spar = (val.method || 'GET') === 'GET' && FAST.test(url)
+  if (spar && lager.has(url)) return lager.get(url)
+  const jobb = (async () => { const s = await fetch('https://svalla.se' + url, val); const kropp = Buffer.from(await s.arrayBuffer()); return { status: s.status, headers: s.headers, kropp } })()
+  if (spar) { lager.set(url, jobb); jobb.then(s => { if (s.status !== 200) lager.delete(url) }, () => lager.delete(url)) }
+  return jobb
+}
+async function varm() {
+  for (const sida of ['/planera', '/upptack']) {
+    const html = (await hamta(sida, {})).kropp.toString(); const filer = [...new Set(html.match(/\/_next\/static\/[^"'\\ )]+/g) || [])]
+    let ok = 0; for (const f of filer) { try { if ((await hamta(f.replaceAll('&amp;', '&'), {})).status === 200) ok++ } catch {} }
+    console.log('VARM', kl(), sida, ok + ' av ' + filer.length)
+  }
+}
 setInterval(() => { for (const [p, s, v] of vantar.values()) if (Date.now() - s > 10000) console.log('HANGER', p, v) }, 15000)
 function starta(port, remsa, lage, mork) {
   http.createServer(async (req, res) => {
@@ -31,12 +48,13 @@ function starta(port, remsa, lage, mork) {
       }
       if (u.pathname.startsWith('/sw')) { res.writeHead(404); return res.end() }
       const kropp = []; for await (const d of req) kropp.push(d)
-      if (u.pathname === '/matt') { console.log('MATT', port, Buffer.concat(kropp).toString().slice(0, 200)); res.writeHead(204); return res.end() }
+      if (u.pathname === '/matt') { console.log('MATT', kl(), port, Buffer.concat(kropp).toString().slice(0, 200)); res.writeHead(204); return res.end() }
       const h = { ...req.headers }; for (const n of ['host', 'connection', 'accept-encoding', 'origin', 'referer', 'content-length']) delete h[n]
-      const s = await fetch('https://svalla.se' + (u.pathname === '/prov-profil' ? '/rutter' : req.url), { method: req.method, headers: h, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(kropp), redirect: 'manual' })
+      if (/text\/html/.test(req.headers.accept || '') && u.pathname !== '/lagg') console.log('BEGAR', kl(), port, u.pathname)
+      const s = await hamta(u.pathname === '/prov-profil' ? '/rutter' : req.url, { method: req.method, headers: h, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(kropp), redirect: 'manual' })
       const ut = {}; s.headers.forEach((v, n) => { if (!BORT.has(n)) ut[n] = n === 'location' ? v.replace('https://svalla.se', '') : v })
       if ((s.headers.get('content-type') || '').includes('text/html')) {
-        let t = (await s.text()).replaceAll('/manifest.json', '/m.json?start=' + encodeURIComponent(u.pathname))
+        let t = s.kropp.toString().replaceAll('/manifest.json', '/m.json?start=' + encodeURIComponent(u.pathname))
         t = t.replaceAll('black-translucent', lage)
         if (u.pathname === '/prov-profil') {
           const i = t.indexOf('<body'), j = t.indexOf('>', i) + 1
@@ -45,10 +63,12 @@ function starta(port, remsa, lage, mork) {
         if (mork) t = t.replace('<html', '<html data-theme="dark"').replace('<head>', `<head><script>try{localStorage.setItem('svalla-theme','dark')}catch{}</script>`)
         const ny = remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.append(s);const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
         t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT}})()</script></body>`)
-        console.log('SIDA', port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
+        console.log('SIDA', kl(), port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
       }
-      res.writeHead(s.status, ut); res.end(Buffer.from(await s.arrayBuffer()))
+      res.writeHead(s.status, ut); res.end(s.kropp)
     } catch (e) { console.log(port, 'FEL', req.url.slice(0, 60), String(e).slice(0, 120)); res.writeHead(502); res.end(String(e)) }
   }).listen(port, () => console.log('proxy', port))
 }
 starta(4001, false, 'black-translucent'); starta(4002, true, 'default'); starta(4003, true, 'black-translucent'); starta(4004, true, 'default', true)
+
+varm().catch(e => console.log('FEL varm', String(e).slice(0, 120)))
