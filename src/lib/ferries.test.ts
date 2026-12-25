@@ -150,6 +150,44 @@ describe('frågan till ResRobot', () => {
   })
 })
 
+describe('listorna frågar högst en gång i timmen per linje', () => {
+  afterEach(() => { vi.useRealTimers() })
+  const kl = (tid: string) => vi.setSystemTime(new Date(`2026-12-28T${tid}:00+01:00`))
+  const bat = (tid: string) => ({ LegList: { Leg: [{
+    type: 'JNY', Origin: { name: STROMKAJEN, time: `${tid}:00`, date: '2026-12-28' },
+    Destination: { name: GRINDA_S, time: '23:00:00', date: '2026-12-28' }, Product: [wxbFarja('12')],
+  }] } })
+
+  it('sidan byggs om var tionde minut i två timmar: två frågor, från hel timme', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); kl('10:00')
+    const f = stubba(() => ({ body: { Trip: [bat('20:30')] } }))
+    const { fetchDeparturesResult, rutt } = await ladda()
+    for (let m = 0; m < 120; m += 10) {
+      kl(`${10 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`)
+      expect((await fetchDeparturesResult(rutt('wxb-grinda'), 3)).departures).toHaveLength(1)
+    }
+    expect(f.anrop.map(u => u.searchParams.get('time'))).toEqual(['10:00', '11:00'])
+    expect((f.fn.mock.calls as unknown as [string, { next: { revalidate: number } }][])[0]![1].next.revalidate).toBe(3600)
+  })
+
+  it('en båt som har gått visas inte, en som går nu visas', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); kl('10:40')
+    stubba(() => ({ body: { Trip: [bat('10:05'), bat('10:40'), bat('12:00')] } }))
+    const { fetchDeparturesResult, rutt } = await ladda()
+    const svar = await fetchDeparturesResult(rutt('wxb-grinda'), 3)
+    expect(svar.departures.map(d => d.time)).toEqual(['2026-12-28T10:40', '2026-12-28T12:00'])
+  })
+
+  it('har alla båtar i svaret gått frågar vi från nu i stället för att säga att det inte går några', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); kl('10:40')
+    const f = stubba(u => ({ body: { Trip: [bat(u.searchParams.get('time') === '10:00' ? '10:05' : '14:00')] } }))
+    const { fetchDeparturesResult, rutt } = await ladda()
+    const svar = await fetchDeparturesResult(rutt('wxb-grinda'), 3)
+    expect(svar.departures.map(d => d.time)).toEqual(['2026-12-28T14:00'])
+    expect(f.anrop.map(u => u.searchParams.get('time'))).toEqual(['10:00', '10:40'])
+  })
+})
+
 // ── Tolkningen ─────────────────────────────────────────────────────────────
 
 describe('tolkning av svaret', () => {
