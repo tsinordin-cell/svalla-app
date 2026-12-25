@@ -1273,7 +1273,7 @@ img {
        gör klockan mörk, och den gömda raden flyttas förbi klockans yta, annars syns den där. */
     .statusrad { transition: transform 0.22s ease; }
     html:has(.app-topbar--forbi) .statusrad { transform: translateY(-100%); }
-    html:not([data-theme="dark"]):has(.app-topbar--forbi) body { background: var(--bg); }
+    html:not([data-theme="dark"]):has(.app-topbar--forbi):not(:has(.helskarm-mork)) body { background: var(--bg); }
     .app-topbar--gomd { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); }
   }
 }

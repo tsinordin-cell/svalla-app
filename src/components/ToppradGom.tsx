@@ -35,7 +35,8 @@ export default function ToppradGom() {
       const yta = document.querySelector<HTMLElement>('[data-topprad-mork-yta], .app-topbar-vag')
       const bage = Number(yta?.dataset.toppradMorkYta) || 0
       // 24 px: ovanför siffrorna i klockan.
-      const borta = !!yta && yta.getBoundingClientRect().bottom - bage <= 24
+      // scrollY: på dator är vågen dold och mäter 0, och en vriden surfplatta stod kvar i skrollat läge överst.
+      const borta = !!yta && window.scrollY >= 24 && yta.getBoundingClientRect().bottom - bage <= 24
       rad.classList.toggle('app-topbar--forbi', borta && (ljusSkrollad || rad.classList.contains('app-topbar--gomd')))
     }
     forbi()

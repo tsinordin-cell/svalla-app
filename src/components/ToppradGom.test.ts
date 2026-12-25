@@ -13,7 +13,7 @@ const kod = readFileSync('src/components/ToppradGom.tsx', 'utf8')
 describe('bandet bakom klockan när sidan är skrollad', () => {
   it('bandet, klockans färg och den gömda raden byts tillsammans', () => {
     expect(block).toMatch(/:has\(\.app-topbar--forbi\) \.statusrad \{ transform: translateY\(-100%\); \}/)
-    expect(block).toMatch(/:not\(\[data-theme="dark"\]\):has\(\.app-topbar--forbi\) body \{ background: var\(--bg\); \}/)
+    expect(block).toMatch(/:not\(\[data-theme="dark"\]\):has\(\.app-topbar--forbi\):not\(:has\(\.helskarm-mork\)\) body \{ background: var\(--bg\); \}/)
     expect(block).toMatch(/\.app-topbar--gomd \{ transform: translateY\(calc\(-100% - env\(safe-area-inset-top, 0px\)\)\); \}/)
   })
   it('gäller bara i hemskärmsappen på iOS 26 och senare: äldre iOS har alltid vit klocka', () => {
