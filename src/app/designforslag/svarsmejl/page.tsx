@@ -20,10 +20,19 @@ const EXEMPEL = {
   svar: 'Vi gör allt klart i hamn och värmer det bara ute. Kastrullen står kvar i diskhon när vi seglar, så hamnar ingenting på durken. Har ni termos är soppa det enklaste som finns, och alla blir varma om händerna. Har du provat att ställa brödet i ugnen innan ni lägger ut? Då räcker det till kvällen.',
 }
 
-function mejl(roll: Roll) {
-  const v = svarsmejlVariabler({ ...EXEMPEL, roll, lank: 'https://svalla.se/forum' })
+/** Samma innehåll som provmejlet 2026-12-25: ett riktigt svar från forumet. */
+const PROV = {
+  namn: 'Svalla',
+  rubrik: 'Ankra vid Möja: vad gäller, och vad ska man kontrollera?',
+  svar: 'Vi pekar inte ut någon vik. Vi har inte hittat någon källa från en myndighet eller hamn som anger djup, botten och vindskydd vik för vik, och ett fel råd om det kan bli farligt.\n\nDet här går att luta sig mot:\n\n- **Sjökortet:** ha den senaste versionen ombord. Sjöfartsverket kallar sjökort en färskvara.',
+}
+/** Utdraget som det såg ut i provmejlet, innan det kortades. */
+const FORE = 'Vi pekar inte ut någon vik. Vi har inte hittat någon källa från en myndighet eller hamn som anger djup, botten och vindskydd vik för vik, och ett fel råd om det kan bli farligt. Det här går att luta sig mot: Sjökortet: ha den senaste versionen ombord. Sjöfartsverket kallar…'
+
+function mejl(roll: Roll, exempel = EXEMPEL, fore?: string) {
+  const v = { ...svarsmejlVariabler({ ...exempel, roll, lank: 'https://svalla.se/forum' }), ...(fore && { utdrag: fore }) }
   const r = renderEmail('forum_svar', v, { lank: 'https://svalla.se/forum', skal: v.skal })
-  return { amne: r.subject ?? '', utdrag: EXEMPEL.svar, html: r.html ?? r.error ?? '' }
+  return { amne: r.subject ?? '', utdrag: v.utdrag, html: r.html ?? r.error ?? '' }
 }
 
 /** Mejlets egen HTML i en egen ram, så att sajtens stilar inte påverkar det. */
@@ -51,6 +60,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const val = await sida(200, valsida()).text()
   const klart = await sida(200, avstangt(false, false)).text()
   const enskild: Record<string, ReactNode> = {
+    // 392 x 554: så mycket av mejlet syns i Gmail på en stor iPhone innan man skrollar (mätt i en skärmbild av provmejlet).
+    fore: <Ram namn="Före" html={mejl('foljer', PROV, FORE).html} w={392} h={554} />,
+    efter: <Ram namn="Efter" html={mejl('foljer', PROV).html} w={392} h={554} />,
     mobil: <Ram namn="Mejlet i mobil" html={m.html} w={390} h={930} />,
     foljer: <Ram namn="Till den som följer" html={mejl('foljer').html} w={390} h={930} />,
     mork: <Ram namn="Mejlet i mörkt läge" html={m.html} w={390} h={930} mork />,
@@ -66,6 +78,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
       <p style={{ fontSize: 16, lineHeight: 1.6, margin: '0 0 32px', color: 'var(--txt2)', maxWidth: 620 }}>
         Förhandsvisning med påhittade exempel. Inget mejl skickas och inget sparas härifrån.
       </p>
+      <Del rubrik="Kortare utdrag: före och efter" text="Samma innehåll som provmejlet. Rutorna är så höga som mejlet syns i Gmail på din telefon innan du skrollar.">
+        <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+          <div style={{ maxWidth: '100%' }}><h3 style={{ fontSize: 16, margin: '0 0 8px', color: 'var(--txt)' }}>Före</h3>{enskild.fore}</div>
+          <div style={{ maxWidth: '100%' }}><h3 style={{ fontSize: 16, margin: '0 0 8px', color: 'var(--txt)' }}>Efter</h3>{enskild.efter}</div>
+        </div>
+      </Del>
       <Del rubrik="I inkorgen">
         <div style={{ background: '#fff', borderRadius: 16, padding: '14px 16px', maxWidth: 390, boxShadow: '0 2px 12px rgba(0,30,50,.1)', color: '#192830' }}>
           <div style={{ fontWeight: 700, fontSize: 16 }}>Svallas forum</div>
