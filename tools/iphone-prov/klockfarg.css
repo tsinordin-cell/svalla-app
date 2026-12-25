@@ -10,13 +10,14 @@
   :root { --klockfarg: #1a2f45; --klocktoning: max(0px, 40px - env(safe-area-inset-top, 0px)); }
   :root[data-theme="dark"] { --klockfarg: #0b1a28; }
   :root:has(.profil-hero, .u-profil-hero) { --klockfarg: #0d2240; }
-  /* Utforska: kartans vattenfärg, så att kartan ser ut att fortsätta upp (LUGNA_FARGER). */
-  :root:not([data-theme="dark"]):has(.upptack-shell) { --klockfarg: #bcdde8; }
-  :root[data-theme="dark"]:has(.upptack-shell) { --klockfarg: #0c1f2c; } /* water i svalla-mork.json */
+  /* Tom 2026-12-25: samma sand bakom klockan som i toppraden (.mm) på Planera, Rutter, Öar, Färjor
+     och alla sidor med toppraden. */
+  :root:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)) { --klockfarg: #efe7d6; }
+  :root:not([data-theme="dark"]) .planera-flikar { background: #efe7d6 !important; }
   .klockfarg {
     display: block;
     position: fixed;
-    top: 0;
+    top: calc(env(safe-area-inset-top, 0px) * -20); /* gamla ikoner: utanför skärmen, de har bandet .statusrad */
     left: 0;
     right: 0;
     height: 11px;
@@ -35,7 +36,7 @@
     background: linear-gradient(180deg, var(--klockfarg) 0, transparent var(--klocktoning)), linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%) !important;
   }
   /* Samma sak för profilens mörka yta och kartan: ingen hård kant där klockans yta slutar. */
-  :is(.profil-hero, .u-profil-hero, .upx-map-wrap)::after {
+  :is(.profil-hero, .u-profil-hero)::after {
     content: '';
     position: absolute;
     top: 0;
@@ -45,9 +46,14 @@
     pointer-events: none;
     background: linear-gradient(180deg, var(--klockfarg), transparent);
   }
-  /* Bara på kartan: över kartans rutor (400), under sökrutan (640). På Profil måste toningen
-     ligga under toppraden, annars blir loggan och ikonerna grå. */
-  .upx-map-wrap::after { z-index: 450; }
+  /* Utforska: ingen färg bakom klockan. Tom 2026-12-24 och 2026-12-25: kartan ska gå ända upp.
+     Sidan börjar under klockan i nya ikoner, så kartan dras upp förbi sidans överkant.
+     0 px för gamla ikoner, där sidan redan börjar överst. */
+  .upptack-shell { --upx-upp: max(0px, 70px - env(safe-area-inset-top, 0px) * 2); }
+  :root:has(.upptack-shell) .klockfarg { display: none; }
+  .upptack-shell, .upx-shell { overflow-x: clip !important; overflow-y: visible !important; }
+  .upx-map-wrap { top: calc(-1 * var(--upx-upp)) !important; }
+  .upx-map .maplibregl-ctrl-top-right, .upx-map-wrap .upx-locate { margin-top: var(--upx-upp); }
   /* Skrollat läge: frostningen är till för klockans yta. Är den 0 px blev det en ljus strimma. */
   :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig))::before {
     background: linear-gradient(to bottom,

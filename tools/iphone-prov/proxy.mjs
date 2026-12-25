@@ -11,8 +11,16 @@ addEventListener('error',e=>navigator.sendBeacon('/matt','FEL '+e.message));
 let n=0;setInterval(()=>{const nej=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Endast nödvändiga');if(nej)nej.click();
 const k=document.querySelector('.klockfarg'),s=k&&getComputedStyle(k);if(n++%10===1)navigator.sendBeacon('/matt',location.pathname+' app='+navigator.standalone+' '+innerWidth+'x'+innerHeight+' inset='+m.offsetHeight+' remsa='+(s?s.display+' '+s.backgroundColor:'nej')+' y='+Math.round(scrollY)+' bredd='+document.documentElement.scrollWidth+' tema='+document.documentElement.dataset.theme)},1000)`
 const vantar = new Map(); let raknare = 0
+// Fem sätt att rita ovanför sidans överkant, en spalt var. Rutorna är 10 px höga, så höjden går att räkna.
+const RAND = f => `background:repeating-linear-gradient(180deg,${f} 0 10px,#fff 10px 20px)`
+const TOPP = `<div class="upptack-shell-x"></div><style>:root .klockfarg{display:none!important}body{margin:0;min-height:2400px;background:#bcdde8;font:600 16px system-ui}.k{width:72px;height:360px}p{margin:420px 12px 0}</style>
+<div class="k" style="position:fixed;left:0;top:-70px;${RAND('#d33')}"></div>
+<div class="k" style="position:absolute;left:80px;top:-70px;${RAND('#282')}"></div>
+<div style="position:fixed;left:160px;top:0;width:72px;bottom:0"><div class="k" style="position:absolute;top:-70px;${RAND('#22c')}"></div></div>
+<div class="k" style="position:fixed;left:240px;top:-70px;will-change:transform;${RAND('#a2a')}"></div>
+<div class="k" style="position:fixed;left:320px;top:0;${RAND('#000')}"></div><p>Rad ett</p><p>Rad tva</p>`
 // Filer från svalla.se sparas i minnet, så att provet inte blir trögt och sajten slipper samma fråga flera gånger.
-const lager = new Map(); const FAST = /^\/(planera|upptack)$|^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
+const lager = new Map(); const FAST = /^\/(planera|upptack|farjor)$|^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
 const T0 = Date.now(); const kl = () => 't=' + String(Math.round((Date.now() - T0) / 1000)).padStart(4, '0')
 async function hamta(url, val) {
   const spar = (val.method || 'GET') === 'GET' && FAST.test(url)
@@ -22,7 +30,7 @@ async function hamta(url, val) {
   return jobb
 }
 async function varm() {
-  for (const sida of ['/planera', '/upptack']) {
+  for (const sida of ['/planera', '/upptack', '/farjor']) {
     const html = (await hamta(sida, {})).kropp.toString(); const filer = [...new Set(html.match(/\/_next\/static\/[^"'\\ )]+/g) || [])]
     let ok = 0; for (const f of filer) { try { if ((await hamta(f.replaceAll('&amp;', '&'), {})).status === 200) ok++ } catch {} }
     console.log('VARM', kl(), sida, ok + ' av ' + filer.length)
@@ -51,14 +59,14 @@ function starta(port, remsa, lage, mork) {
       if (u.pathname === '/matt') { console.log('MATT', kl(), port, Buffer.concat(kropp).toString().slice(0, 200)); res.writeHead(204); return res.end() }
       const h = { ...req.headers }; for (const n of ['host', 'connection', 'accept-encoding', 'origin', 'referer', 'content-length']) delete h[n]
       if (/text\/html/.test(req.headers.accept || '') && u.pathname !== '/lagg') console.log('BEGAR', kl(), port, u.pathname)
-      const s = await hamta(u.pathname === '/prov-profil' ? '/rutter' : req.url, { method: req.method, headers: h, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(kropp), redirect: 'manual' })
+      const s = await hamta(/^\/prov-/.test(u.pathname) ? '/rutter' : req.url, { method: req.method, headers: h, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(kropp), redirect: 'manual' })
       const ut = {}; s.headers.forEach((v, n) => { if (!BORT.has(n)) ut[n] = n === 'location' ? v.replace('https://svalla.se', '') : v })
       if ((s.headers.get('content-type') || '').includes('text/html')) {
         let t = s.kropp.toString().replaceAll('/manifest.json', '/m.json?start=' + encodeURIComponent(u.pathname))
         t = t.replaceAll('black-translucent', lage)
-        if (u.pathname === '/prov-profil') {
+        if (/^\/prov-/.test(u.pathname)) {
           const i = t.indexOf('<body'), j = t.indexOf('>', i) + 1
-          t = t.slice(0, i).replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<link[^>]*as="script"[^>]*>/g, '') + t.slice(i, j) + PROFIL + '</body></html>'
+          t = t.slice(0, i).replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<link[^>]*as="script"[^>]*>/g, '') + t.slice(i, j) + (u.pathname === '/prov-topp' ? TOPP : PROFIL) + '</body></html>'
         }
         if (mork) t = t.replace('<html', '<html data-theme="dark"').replace('<head>', `<head><script>try{localStorage.setItem('svalla-theme','dark')}catch{}</script>`)
         if (remsa) t = t.replace('</head>', () => '<style>' + css + '</style></head>')
