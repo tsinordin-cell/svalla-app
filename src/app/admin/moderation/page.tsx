@@ -203,7 +203,7 @@ export default async function ModerationPage({
                         background: 'rgba(10,123,140,0.08)', color: 'var(--sea)',
                         fontSize: 10, fontWeight: 700, textTransform: 'uppercase',
                       }}>
-                        {TARGET_TYPE_LABELS[item.target_type]}
+                        {iForumet.get(item.id)?.etikett ?? TARGET_TYPE_LABELS[item.target_type]}
                       </span>
                       {/* Reason */}
                       <span style={{
