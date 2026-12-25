@@ -4,6 +4,7 @@
 import http from 'node:http'
 import fs from 'node:fs'
 const css = fs.readFileSync(new URL('./klockfarg.css', import.meta.url), 'utf8')
+const LUFT = n => fs.readFileSync(new URL('./luft.css', import.meta.url), 'utf8').replace('LUFT', n)
 const PROFIL = fs.readFileSync(new URL('./profil.html', import.meta.url), 'utf8')
 const BORT = new Set(['content-encoding', 'content-length', 'transfer-encoding', 'connection', 'strict-transport-security', 'content-security-policy'])
 const MATT = `const m=document.createElement('div');m.style.cssText='position:absolute;height:env(safe-area-inset-top,0px);width:1px;visibility:hidden';document.body.append(m);
@@ -37,7 +38,7 @@ async function varm() {
   }
 }
 setInterval(() => { for (const [p, s, v] of vantar.values()) if (Date.now() - s > 10000) console.log('HANGER', p, v) }, 15000)
-function starta(port, remsa, lage, mork) {
+function starta(port, remsa, lage, mork, stil = css) {
   http.createServer(async (req, res) => {
     const t0 = Date.now(), nr = ++raknare; vantar.set(nr, [port, t0, req.url.slice(0, 90)])
     res.on('close', () => { vantar.delete(nr); const ms = Date.now() - t0; if (ms > 4000 || !res.writableFinished) console.log('TROG', port, res.statusCode, ms + 'ms', res.writableFinished ? 'klar' : 'avbruten', req.url.slice(0, 90)) })
@@ -69,7 +70,7 @@ function starta(port, remsa, lage, mork) {
           t = t.slice(0, i).replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<link[^>]*as="script"[^>]*>/g, '') + t.slice(i, j) + (u.pathname === '/prov-topp' ? TOPP : PROFIL) + '</body></html>'
         }
         if (mork) t = t.replace('<html', '<html data-theme="dark"').replace('<head>', `<head><script>try{localStorage.setItem('svalla-theme','dark')}catch{}</script>`)
-        if (remsa) t = t.replace('</head>', () => '<style>' + css + '</style></head>')
+        if (remsa) t = t.replace('</head>', () => '<style>' + stil + '</style></head>')
         const ny = remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
         t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT}})()</script></body>`)
         console.log('SIDA', kl(), port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
@@ -79,5 +80,6 @@ function starta(port, remsa, lage, mork) {
   }).listen(port, () => console.log('proxy', port))
 }
 starta(4001, false, 'black-translucent'); starta(4002, true, 'default'); starta(4003, true, 'black-translucent'); starta(4004, true, 'default', true)
+starta(4005, true, 'black-translucent', false, LUFT(20)); starta(4006, true, 'black-translucent', false, LUFT(32)); starta(4007, true, 'black-translucent', true, LUFT(32))
 
 varm().catch(e => console.log('FEL varm', String(e).slice(0, 120)))

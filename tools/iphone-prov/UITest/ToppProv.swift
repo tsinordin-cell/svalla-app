@@ -128,6 +128,11 @@ final class ToppProv: XCTestCase {
     func testNyCPlan() { par("/planera", (4002, "PLAN"), (4003, "PLANGAMMAL"), 3) }
     func testNyDFarj() { par("/farjor", (4002, "FARJ"), (4004, "FARJMORK"), 3, true) }
     func testNyEGaml() { par("/upptack", (4003, "KARTAGAMMAL"), (4004, "PLANMORK"), 2) }
+    func testLuftAPlan() { par("/planera", (4005, "PLAN20"), (4006, "PLAN32"), 2) }
+    func testLuftBProf() { par("/prov-profil", (4005, "PROF20"), (4006, "PROF32"), 2) }
+    func testLuftCFarj() { par("/farjor", (4006, "FARJ32"), (4007, "FARJMORK"), 2, true) }
+    func testLuftDMork() { par("/prov-profil", (4007, "PROFMORK"), (4001, "PROFIDAG"), 2) }
+    func testLuftEKart() { par("/upptack", (4006, "KART"), (4007, "KARTMORK"), 2) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }

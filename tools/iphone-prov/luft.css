@@ -1,0 +1,13 @@
+.klockfarg { display: none; }
+@media (display-mode: standalone) {
+  :root { --topp-luft: min(LUFTpx, env(safe-area-inset-top, 0px)); }
+  html:not([data-theme="dark"]) body:has(.planera-flikar, .mm:not(.mm-start)) { background: #efe7d6 linear-gradient(var(--bg), var(--bg)); }
+  html:not([data-theme="dark"]) body:has(.planera-flikar, .mm:not(.mm-start)) .statusrad,
+  html:not([data-theme="dark"]) .planera-flikar::before { background: #efe7d6; }
+  html:not([data-theme="dark"]) .planera-flikar { background: #efe7d6 !important; --txt3: var(--txt2); }
+  .planera-flikar { padding-top: var(--topp-luft) !important; }
+  .mm:not(.mm-start) { padding-top: var(--topp-luft); }
+  .app-topbar--profil > * { transform: translateY(var(--topp-luft)); }
+}
+@media (max-width: 1023px) { [data-theme="dark"] .app-topbar--genomskinlig { background: transparent !important; border-bottom-color: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+[data-theme="dark"] .upx-header { background: transparent !important; }
