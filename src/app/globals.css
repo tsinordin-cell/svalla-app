@@ -1268,7 +1268,17 @@ img {
     :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) {
       padding-top: calc(6px + var(--topp-luft)) !important;
     }
+    /* Skrollat förbi den mörka toppen (ToppradGom.tsx): sidan går ända upp bakom klockan (Tom
+       2026-12-25, Flöde). De tre hör ihop: bandet åker undan, bodyns färg byts så att telefonen
+       gör klockan mörk, och den gömda raden flyttas förbi klockans yta, annars syns den där. */
+    .statusrad { transition: transform 0.22s ease; }
+    html:has(.app-topbar--forbi) .statusrad { transform: translateY(-100%); }
+    html:not([data-theme="dark"]):has(.app-topbar--forbi):not(:has(.helskarm-mork)) body { background: var(--bg); }
+    .app-topbar--gomd { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); }
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .statusrad { transition: none !important; }
 }
 /* TOPPLUFT SLUT */
 
