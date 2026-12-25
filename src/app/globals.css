@@ -910,7 +910,8 @@ img {
   /* Genomskinlig rad över en mörk yta (ToppradGenomskinlig.tsx, Profil 2026-11-25).
      !important eftersom raden har sin bakgrund inline. Loggan och knapparna blir
      vita genom att --sea byts bara på dem, inte på notispanelen bredvid. */
-  .app-topbar--genomskinlig {
+  .app-topbar--genomskinlig,
+  [data-theme="dark"] .app-topbar--genomskinlig { /* annars vinner [data-theme="dark"] header: mörk platta med hård kant */
     background: transparent !important;
     border-bottom-color: transparent !important;
     backdrop-filter: none !important;
@@ -1223,6 +1224,53 @@ img {
   :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) .toppknapp > span { box-shadow: 0 0 0 2px var(--topp-ring) !important; top: -1px !important; right: -2px !important; }
 }
 
+
+/* TOPPLUFT START ── Hemskärmsappen på iOS 26 och senare: under telefonens sudd (2026-12-25) ──
+   Tom: loggan och ikonerna på Profil var suddiga. Suddet är telefonens eget, ligger ovanpå sidan
+   och når cirka 40 px nedanför klockans yta. MÄTT i Apples simulator, iOS 27.2: raderna blir
+   skarpa när innehållet börjar under det. Alternativet, statusBarStyle 'default', tar bort suddet
+   men klipper kartan på Utforska under klockan (Tom samma dag: "Såg mycket bättre ut innan").
+   Sanden bakom klockan: Tom samma dag, "samma färg som top baren".
+   @supports: äldre iOS har inget sudd och alltid vit klocka, som inte syns mot sand. CSS-ankare kom
+   i Safari 26. env() är 0 i en vanlig webbläsare, och där gäller inte blocket. */
+:root { --topp-luft: 0px; }
+@media (display-mode: standalone) {
+  @supports (anchor-name: --a) {
+    :root { --topp-luft: min(28px, env(safe-area-inset-top, 0px)); --topp-sand: #efe7d6; }
+    /* Sand bakom klockan där toppen är sand. Inte på sidor med egen mörk topp, och inte när en
+       mörk helskärmsbild ligger över sidan: telefonen väljer klockans färg efter bodyns färg. */
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) body {
+      background: var(--topp-sand) linear-gradient(var(--bg), var(--bg));
+    }
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) .statusrad,
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) .planera-flikar::before {
+      background: var(--topp-sand);
+    }
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) .mm-mob {
+      border-top-color: var(--bg); /* menyns egen yta */
+    }
+    /* --txt3 ger 4,24:1 mot sanden, --txt2 6,14:1 */
+    html:not([data-theme="dark"]) .planera-flikar { background: var(--topp-sand) !important; --txt3: var(--txt2); }
+
+    /* Flikarna har 12 px egen luft och behöver mindre. */
+    .planera-flikar { padding-top: max(0px, var(--topp-luft) - 8px) !important; }
+    .mm:not(.mm-start) { padding-top: var(--topp-luft); }
+    .mm-mob .mm-mob-topp { height: calc(64px + var(--topp-luft)); padding-top: var(--topp-luft); }
+    /* padding och inte transform: notispanelen i raden är position: fixed. */
+    .app-topbar { padding-top: calc(2px + var(--topp-luft)) !important; }
+    :is(.flytande-tillbaka, .u-profil-hero-knappar) { top: calc(env(safe-area-inset-top, 0px) + max(12px, var(--topp-luft))); }
+  }
+}
+@media (display-mode: standalone) and (max-width: 1023px) {
+  @supports (anchor-name: --a) {
+    /* Profilens mörka yta går lika långt upp som förut, fast raden är högre. */
+    .profil-hero { margin-top: calc(-45px - var(--topp-luft) - env(safe-area-inset-top, 0px)); }
+    :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) {
+      padding-top: calc(6px + var(--topp-luft)) !important;
+    }
+  }
+}
+/* TOPPLUFT SLUT */
 
 /* ── Focus visible (keyboard nav) ── */
 :focus-visible {

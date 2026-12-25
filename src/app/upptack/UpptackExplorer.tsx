@@ -1738,6 +1738,8 @@ export default function UpptackExplorer() {
           padding: 16px 76px 0 16px;
           pointer-events: none;
         }
+        /* [data-theme="dark"] header i globals.css målar annars en mörk platta med hård kant över kartan. */
+        [data-theme="dark"] .upx-header { background: transparent !important; }
         .upx-header > * { pointer-events: auto; }
         .upx-search {
           position: relative;
