@@ -31,7 +31,6 @@ type Plats = {
  image_url: string | null
  google_photo_refs: { reference: string }[] | null
  tags: string[] | null
- core_experience: string | null
  type: string | null
  slug: string
  archipelago_region: string | null
@@ -112,14 +111,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  const supabase = await createServerSupabaseClient()
  const { data, error } = await supabase
  .from('restaurants')
- .select('name, core_experience, description, image_url')
+ .select('name, description, image_url')
  .eq('slug', slug)
  .single()
 
  kastaVidDatabasfel(error, 'plats/[slug] metadata')
  if (!data) return { title: { absolute: 'Plats | Svalla' } }
 
- const desc = data.core_experience || (data.description?.slice(0, 155) ?? '')
+ const desc = data.description?.slice(0, 155) ?? ''
  return {
  title: `${data.name}`,
  description: metaBeskrivning(desc),
@@ -229,16 +228,6 @@ export default async function PlatsPage({ params }: { params: Promise<{ slug: st
 
  {/* Senast här — peer-närvaro från trip_highlights */}
  <PlaceRecentVisitors placeSlug={p.slug} placeName={p.name} />
-
- {/* Core experience */}
- {p.core_experience && (
- <p style={{
- fontSize: 15, fontStyle: 'italic', color: 'var(--txt2)', lineHeight: 1.65,
- margin: '0 0 22px', paddingLeft: 14, borderLeft: '3px solid var(--teal)',
- }}>
- &ldquo;{p.core_experience}&rdquo;
- </p>
- )}
 
  {/* Facilities */}
  {facilities.length > 0 && (

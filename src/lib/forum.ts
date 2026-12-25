@@ -14,6 +14,7 @@ export type { ForumCategory } from '@/lib/forum-categories'
 export { STATIC_CATEGORIES } from '@/lib/forum-categories'
 import type { ForumCategory } from '@/lib/forum-categories'
 import { STATIC_CATEGORIES } from '@/lib/forum-categories'
+import { raknaSvar } from '@/lib/forumAntal'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -149,53 +150,55 @@ export async function getCategoryById(id: string, publik = false): Promise<Forum
   }
 }
 
-export async function getThreadsByCategory(categoryId: string, page = 0, publik = false): Promise<ForumThread[]> {
-  const PAGE_SIZE = 30
-  try {
-    // publik: cookie-fri klient så kategorisidan kan cachas (rester efter
-    // revisionen, 2026-10-07). Policyn forum_threads_public_read ger
-    // utloggade alla trådar utom spamkön, och spamkön filtreras bort här
-    // ändå — resultatet blir detsamma som med auth-klienten.
-    const supabase = publik ? createPublicSupabaseClient() : await createServerSupabaseClient()
-    const { data } = await supabase
-      .from('forum_threads')
-      .select('id, category_id, user_id, title, body, is_pinned, is_locked, view_count, reply_count, last_reply_at, last_reply_user_id, in_spam_queue, created_at, listing_data')
-      .eq('category_id', categoryId)
-      .eq('in_spam_queue', false)
-      .neq('title', BORTTAGEN_TEXT) // tömda trådar nås med länk men listas inte
-      .order('is_pinned', { ascending: false })
-      .order('last_reply_at', { ascending: false })
-      .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
+const TRADFALT = 'id, category_id, user_id, title, body, is_pinned, is_locked, is_solved, view_count, reply_count, last_reply_at, last_reply_user_id, in_spam_queue, created_at'
+const TRADAR_PER_SIDA = 30
 
-    if (!data || data.length === 0) return []
-
-    // Enrich with author names + last reply authors
-    // Raderade konton har user_id null, och null i .in() fäller hela frågan: då saknade alla namn.
-    const authorIds = [...new Set(data.map(t => t.user_id))].filter((id): id is string => !!id)
-    const lastReplyIds = data
-      .map(t => t.last_reply_user_id)
-      .filter((id): id is string => !!id && !authorIds.includes(id))
-    const allUserIds = [...new Set([...authorIds, ...lastReplyIds])]
-
-    // Undvik .in('id', []) med tom array — PostgREST-beteende är odefinierat
-    if (allUserIds.length === 0) return data as ForumThread[]
-
-    const { data: users } = await supabase
-      .from('users')
-      .select('id, username, avatar')
-      .in('id', allUserIds)
-
-    const userMap = new Map((users ?? []).map((u: { id: string; username: string; avatar: string | null }) => [u.id, u]))
-    return data.map(t => ({
+/**
+ * Namn, bild och rätt antal svar på en lista med trådar. Databasfel kastas (CLAUDE.md p42): då behåller Next
+ * den senaste fungerande sidan. Förut blev ett avbrott "Inga trådar ännu", och det cachades.
+ */
+async function medNamnOchSvar(
+  supabase: ReturnType<typeof createPublicSupabaseClient>,
+  data: Array<{ id: string; user_id: string | null; last_reply_user_id: string | null }>,
+): Promise<ForumThread[]> {
+  if (data.length === 0) return []
+  // Raderade konton har user_id null, och null i .in() fäller hela frågan: då saknade alla namn.
+  const personer = [...new Set(data.flatMap(t => [t.user_id, t.last_reply_user_id]))].filter((id): id is string => !!id)
+  const [anvandare, svar] = await Promise.all([
+    // Undvik .in('id', []) med tom array: PostgREST-beteendet är odefinierat.
+    personer.length > 0
+      ? supabase.from('users').select('id, username, avatar').in('id', personer)
+      : Promise.resolve({ data: [], error: null }),
+    raknaSvar(supabase, data.map(t => t.id)),
+  ])
+  kastaVidDatabasfel(anvandare.error, 'users')
+  const vem = new Map((anvandare.data ?? []).map((u: { id: string; username: string; avatar: string | null }) => [u.id, u]))
+  return data.map(t => {
+    const senast = t.last_reply_user_id ? vem.get(t.last_reply_user_id) : undefined
+    return {
       ...t,
-      author: userMap.get(t.user_id) ?? null,
-      last_reply_author: t.last_reply_user_id
-        ? (userMap.get(t.last_reply_user_id) ? { username: userMap.get(t.last_reply_user_id)!.username } : null)
-        : null,
-    })) as ForumThread[]
-  } catch {
-    return []
-  }
+      reply_count: svar.get(t.id) ?? 0,
+      author: (t.user_id && vem.get(t.user_id)) || null,
+      last_reply_author: senast ? { username: senast.username } : null,
+    }
+  }) as unknown as ForumThread[]
+}
+
+export async function getThreadsByCategory(categoryId: string, page = 0, publik = false): Promise<ForumThread[]> {
+  // publik: cookie-fri klient så kategorisidan kan cachas (rester efter revisionen, 2026-10-07). Policyn
+  // forum_threads_public_read ger utloggade alla trådar utom spamkön, och spamkön filtreras bort här ändå.
+  const supabase = publik ? createPublicSupabaseClient() : await createServerSupabaseClient()
+  const { data, error } = await supabase
+    .from('forum_threads')
+    .select(`${TRADFALT}, listing_data`)
+    .eq('category_id', categoryId)
+    .eq('in_spam_queue', false)
+    .neq('title', BORTTAGEN_TEXT) // tömda trådar nås med länk men listas inte
+    .order('is_pinned', { ascending: false })
+    .order('last_reply_at', { ascending: false })
+    .range(page * TRADAR_PER_SIDA, (page + 1) * TRADAR_PER_SIDA - 1)
+  kastaVidDatabasfel(error, 'forum_threads')
+  return medNamnOchSvar(supabase, data ?? [])
 }
 
 /**
@@ -218,48 +221,17 @@ export async function getThreadsByIsland(
   page = 0,
   publik = false,
 ): Promise<ForumThread[]> {
-  const PAGE_SIZE = 30
-  try {
-    const supabase = publik
-      ? createPublicSupabaseClient()
-      : await createServerSupabaseClient()
-    const { data } = await supabase
-      .from('forum_threads')
-      .select('id, category_id, user_id, title, body, is_pinned, is_locked, view_count, reply_count, last_reply_at, last_reply_user_id, in_spam_queue, created_at, island_slug')
-      .eq('island_slug', islandSlug)
-      .eq('in_spam_queue', false)
-      .neq('title', BORTTAGEN_TEXT)
-      .order('last_reply_at', { ascending: false })
-      .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
-
-    if (!data || data.length === 0) return []
-
-    // Raderade konton har user_id null, och null i .in() fäller hela frågan: då saknade alla namn.
-    const authorIds = [...new Set(data.map(t => t.user_id))].filter((id): id is string => !!id)
-    const lastReplyIds = data
-      .map(t => t.last_reply_user_id)
-      .filter((id): id is string => !!id && !authorIds.includes(id))
-    const allUserIds = [...new Set([...authorIds, ...lastReplyIds])]
-
-    // Undvik .in('id', []) med tom array — PostgREST-beteende är odefinierat
-    if (allUserIds.length === 0) return data as ForumThread[]
-
-    const { data: users } = await supabase
-      .from('users')
-      .select('id, username, avatar')
-      .in('id', allUserIds)
-
-    const userMap = new Map((users ?? []).map((u: { id: string; username: string; avatar: string | null }) => [u.id, u]))
-    return data.map(t => ({
-      ...t,
-      author: userMap.get(t.user_id) ?? null,
-      last_reply_author: t.last_reply_user_id
-        ? (userMap.get(t.last_reply_user_id) ? { username: userMap.get(t.last_reply_user_id)!.username } : null)
-        : null,
-    })) as ForumThread[]
-  } catch {
-    return []
-  }
+  const supabase = publik ? createPublicSupabaseClient() : await createServerSupabaseClient()
+  const { data, error } = await supabase
+    .from('forum_threads')
+    .select(`${TRADFALT}, island_slug`)
+    .eq('island_slug', islandSlug)
+    .eq('in_spam_queue', false)
+    .neq('title', BORTTAGEN_TEXT)
+    .order('last_reply_at', { ascending: false })
+    .range(page * TRADAR_PER_SIDA, (page + 1) * TRADAR_PER_SIDA - 1)
+  kastaVidDatabasfel(error, 'forum_threads')
+  return medNamnOchSvar(supabase, data ?? [])
 }
 
 export async function getThreadById(id: string, publik = false): Promise<ForumThread | null> {
@@ -353,29 +325,6 @@ export async function getPostsByThread(
     return posts
   } catch {
     return []
-  }
-}
-
-/**
- * Antal godkända (ej spam-köade) forum_posts + forum_threads av en användare
- * under de senaste 30 dagarna.
- *
- * Rullande 30-dagarsfönster istället för all-time count — förhindrar att
- * gamla inlägg permanent whitelistar ett konto som sedan beter sig dåligt.
- */
-export async function getUserForumPostCount(userId: string): Promise<number> {
-  try {
-    const supabase = await createServerSupabaseClient()
-    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
-    const [{ count: tc }, { count: pc }] = await Promise.all([
-      supabase.from('forum_threads').select('id', { count: 'exact', head: true })
-        .eq('user_id', userId).eq('in_spam_queue', false).gte('created_at', since),
-      supabase.from('forum_posts').select('id', { count: 'exact', head: true })
-        .eq('user_id', userId).eq('in_spam_queue', false).gte('created_at', since),
-    ])
-    return (tc ?? 0) + (pc ?? 0)
-  } catch {
-    return 0
   }
 }
 

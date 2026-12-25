@@ -2,23 +2,21 @@ export const dynamic = 'force-dynamic'
 
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
-import { NextResponse } from 'next/server'
-import { createReport, REASON_LABELS, TARGET_TYPE_LABELS } from '@/lib/moderation'
+import { NextResponse, after } from 'next/server'
+import { createReport, TARGET_TYPE_LABELS } from '@/lib/moderation'
 import type { ReportReason, ReportTargetType } from '@/lib/moderation'
 import { checkRateLimit } from '@/lib/rateLimit'
-import { sendAdminEmail } from '@/lib/email'
+import { getAdminClient } from '@/lib/supabase-admin'
+import { anmalIForumet, mejlaOmAnmalan } from '@/lib/anmalan'
 
 const VALID_TARGET_TYPES: ReportTargetType[] = [
-  'trip', 'comment', 'user', 'message', 'review', 'story', 'checkin',
+  'trip', 'comment', 'user', 'message', 'review', 'story', 'checkin', 'forum_thread',
 ]
 // 'conversation' är ingen egen typ i databasen: den anmäler den andra
-// personen i tråden, med de senaste meddelandena som underlag.
-type InkommandeTyp = ReportTargetType | 'conversation'
+// personen i tråden, med de senaste meddelandena som underlag. 'forum_post' är
+// inte heller det: anmälan hör till tråden och pekar ut svaret (lib/anmalan.ts).
+type InkommandeTyp = ReportTargetType | 'conversation' | 'forum_post'
 
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
-}
 const VALID_REASONS: ReportReason[] = [
   'spam', 'harassment', 'inappropriate', 'misinformation', 'underage', 'other',
 ]
@@ -58,7 +56,7 @@ export async function POST(req: Request) {
     note?: string
   }
 
-  if (!targetType || !(VALID_TARGET_TYPES as string[]).concat('conversation').includes(targetType)) {
+  if (!targetType || !(VALID_TARGET_TYPES as string[]).concat('conversation', 'forum_post').includes(targetType)) {
     return NextResponse.json({ error: 'Ogiltig måltyp' }, { status: 400 })
   }
   if (!targetId || typeof targetId !== 'string'
@@ -102,6 +100,10 @@ export async function POST(req: Request) {
     const svar = (data ?? {}) as { status?: string; id?: string }
     if (svar.status === 'redan') return NextResponse.json({ ok: true, already: true })
     result = svar.id ?? null
+  } else if (typ === 'forum_thread' || typ === 'forum_post') {
+    const utfall = await anmalIForumet(supabase, getAdminClient(), user.id, { typ, id: targetId, anledning: reason as ReportReason, notering })
+    if ('fel' in utfall) return NextResponse.json({ error: utfall.fel }, { status: utfall.status })
+    result = 'redan' in utfall ? 'already_reported' : utfall.id
   } else {
     result = await createReport(supabase, user.id, {
       targetType: typ,
@@ -118,28 +120,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Kunde inte spara anmälan' }, { status: 500 })
   }
 
-  // Skicka admin-notis (fire-and-forget)
-  const targetLabel = typ === 'conversation'
-    ? 'Användare (från meddelanden)'
-    : (TARGET_TYPE_LABELS[typ] ?? typ)
-  const reasonLabel = REASON_LABELS[reason as ReportReason] ?? reason
-  sendAdminEmail({
-    subject: `🚨 Ny anmälan på Svalla | ${reasonLabel}`,
-    html: `
-      <h2 style="margin:0 0 16px;font-family:sans-serif">Ny anmälan</h2>
-      <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
-        <tr><td style="padding:4px 12px 4px 0;color:#666">Typ:</td><td><strong>${targetLabel}</strong></td></tr>
-        <tr><td style="padding:4px 12px 4px 0;color:#666">Anledning:</td><td><strong>${reasonLabel}</strong></td></tr>
-        ${notering ? `<tr><td style="padding:4px 12px 4px 0;color:#666">Notering:</td><td>${escapeHtml(notering)}</td></tr>` : ''}
-        <tr><td style="padding:4px 12px 4px 0;color:#666">Rapport-ID:</td><td><code>${result}</code></td></tr>
-      </table>
-      <p style="margin-top:20px">
-        <a href="https://svalla.se/admin/moderation" style="display:inline-block;background:#0a4a5e;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-family:sans-serif;font-size:14px">
-          Öppna moderationskön →
-        </a>
-      </p>
-    `,
-  }).catch(() => {}) // Tyst fel — påverkar inte svaret till användaren
+  const id = result
+  const typnamn = typ === 'conversation' ? 'Användare (från meddelanden)' : typ === 'forum_post' ? 'Forumsvar' : (TARGET_TYPE_LABELS[typ] ?? typ)
+  // after(): ett löst löfte kan avbrytas när funktionen fryses, och då kommer mejlet aldrig fram.
+  after(() => mejlaOmAnmalan({ typ: typnamn, anledning: reason as ReportReason, notering, id }))
 
-  return NextResponse.json({ ok: true, id: result })
+  return NextResponse.json({ ok: true, id })
 }

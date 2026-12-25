@@ -16,6 +16,10 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { ListingData } from '@/lib/forum'
+import { SvallaSegel } from '@/components/SvallaLogo'
+import { radbrytRubrik, utdrag } from '@/lib/forum-utils'
+import TradLista from '../TradLista'
+import Tomt from '../Tomt'
 import LoppisFilters, { TOMT_FILTER, type LoppisFilter } from '@/components/LoppisFilters'
 
 export type ThreadWithListing = {
@@ -23,9 +27,9 @@ export type ThreadWithListing = {
   title: string
   body: string
   created_at: string
-  /** "3 dagar sedan" m.m., formaterat på servern så att klienten aldrig
-   *  behöver klockan under renderingen (ingen hydreringsskillnad). */
-  skapadText: string
+  /** Antal svar, och om tråden är ett startinlägg. Visas bara för trådar utan annons. */
+  svar: number
+  startinlagg: boolean
   /** Boostad vid sidans generering (servern jämför boosted_until med klockan). */
   boostad: boolean
   listing_data?: ListingData | null
@@ -112,141 +116,54 @@ export default function LoppisGrid({ threads }: { threads: ThreadWithListing[] }
 
       {/* Inga matchande efter filter */}
       {allAds.length > 0 && ads.length === 0 && (
-        <div style={{
-          textAlign: 'center', padding: '40px 20px',
-          background: 'var(--card-bg, #fff)', borderRadius: 14,
-          border: '1px solid var(--border, rgba(10,123,140,0.10))',
-          marginBottom: legacyThreads.length > 0 ? 24 : 0,
-        }}>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--txt)', marginBottom: 4 }}>
-            Inga annonser matchar filtret
-          </div>
-          <div style={{ fontSize: 12, color: 'var(--txt3)' }}>
-            Prova att rensa filtren eller bredda priset.
-          </div>
-        </div>
+        <Tomt ikon="tag" rubrik="Inga annonser matchar" text="Prova ett annat pris, en annan plats eller en annan kategori.">
+          <button type="button" className="fo-ny fo-ny--ljus" onClick={() => byt(TOMT_FILTER)}>Visa alla annonser</button>
+        </Tomt>
       )}
 
       {ads.length > 0 && (
-        <div style={{
-          display: 'grid',
-          // 2 kolumner på mobil (≥320px), responsivt fler på större skärmar
-          gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
-          gap: 12,
-          marginBottom: legacyThreads.length > 0 ? 24 : 0,
-        }}>
+        <ul className="fo-annonser">
           {ads.map(t => {
             const ld = t.listing_data!
             const status = ld.status ?? 'aktiv'
-            const isSold = status === 'sald'
-            const boosted = t.boostad
-            const heroImg = (ld.images && ld.images.length > 0) ? ld.images[0] : null
+            const bild = ld.images?.[0]
             return (
-              <Link
-                key={t.id}
-                href={`/forum/loppis/${t.id}`}
-                style={{
-                  display: 'block',
-                  borderRadius: 14,
-                  overflow: 'hidden',
-                  background: 'var(--card-bg, #fff)',
-                  border: '1px solid var(--border, rgba(10,123,140,0.10))',
-                  boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
-                  textDecoration: 'none',
-                  color: 'inherit',
-                  opacity: isSold ? 0.6 : 1,
-                }}
-              >
-                <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 3', background: '#0a1e2c' }}>
-                  {heroImg ? (
-                    <Image src={heroImg} alt={t.title} fill sizes="(max-width: 480px) 50vw, (max-width: 760px) 33vw, 180px" style={{ objectFit: 'cover' }} loading="lazy" />
-                  ) : (
-                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9fb3bf', fontSize: 12 }}>
-                      Ingen bild
+              <li key={t.id}>
+                <Link href={`/forum/loppis/${t.id}`} className={status === 'sald' ? 'fo-annons fo-annons--sald' : 'fo-annons'}>
+                  <div className="fo-annons-bild">
+                    {bild
+                      ? <Image src={bild} alt="" fill sizes="(max-width: 639px) 50vw, 240px" style={{ objectFit: 'cover' }} loading="lazy" />
+                      : <span className="fo-annons-utan"><SvallaSegel size={30} color="currentColor" />Ingen bild</span>}
+                    <div className="fo-annons-marken">
+                      {status !== 'aktiv' && <span className="fo-annons-marke">{status === 'sald' ? 'Såld' : 'Reserverad'}</span>}
+                      {t.boostad && <span className="fo-annons-marke fo-annons-marke--boost">Boostad</span>}
                     </div>
-                  )}
-                  {boosted && (
-                    <div style={{
-                      position: 'absolute', top: 8, left: 8,
-                      background: 'linear-gradient(135deg, #c96e2a, #e08742)',
-                      color: '#fff',
-                      padding: '3px 9px', borderRadius: 12,
-                      fontSize: 9, fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase',
-                      boxShadow: '0 2px 6px rgba(201,110,42,0.35)',
-                      display: 'inline-flex', alignItems: 'center', gap: 3,
-                    }}>
-                      <svg width={9} height={9} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
-                      Boostad
-                    </div>
-                  )}
-                  {status !== 'aktiv' && (
-                    <div style={{
-                      position: 'absolute', top: 8, right: 8,
-                      background: status === 'sald' ? 'rgba(0,0,0,0.78)' : 'rgba(40,40,40,0.72)',
-                      color: '#fff',
-                      padding: '3px 8px', borderRadius: 12,
-                      fontSize: 10, fontWeight: 700, letterSpacing: '0.4px', textTransform: 'uppercase',
-                      backdropFilter: 'blur(6px)',
-                    }}>
-                      {status === 'sald' ? 'Såld' : 'Reserverad'}
-                    </div>
-                  )}
-                </div>
-                <div style={{ padding: '10px 12px 12px' }}>
-                  <div style={{
-                    fontSize: 16, fontWeight: 800, color: 'var(--acc-text, #a8501a)',
-                    letterSpacing: '-0.2px', marginBottom: 2,
-                  }}>
-                    {formatPrice(ld.price)}
                   </div>
-                  <div style={{
-                    fontSize: 13, fontWeight: 600, color: 'var(--txt)',
-                    lineHeight: 1.3, marginBottom: 4,
-                    overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
-                  }}>
-                    {t.title}
+                  <div className="fo-annons-text">
+                    <div className="fo-annons-pris">{formatPrice(ld.price)}</div>
+                    <h3 className="fo-annons-titel">{radbrytRubrik(t.title)}</h3>
+                    {ld.location && <div className="fo-annons-plats">{ld.location}</div>}
                   </div>
-                  <div style={{
-                    fontSize: 11, color: 'var(--txt3)',
-                    display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap',
-                  }}>
-                    {ld.location && <span>{ld.location}</span>}
-                    {ld.location && <span aria-hidden="true">·</span>}
-                    <span>{t.skapadText}</span>
-                  </div>
-                </div>
-              </Link>
+                </Link>
+              </li>
             )
           })}
-        </div>
+        </ul>
       )}
       {legacyThreads.length > 0 && (
-        <>
-          <div style={{
-            fontSize: 11, fontWeight: 700, color: 'var(--txt3)', letterSpacing: '0.6px',
-            textTransform: 'uppercase', margin: '4px 0 10px',
-          }}>
-            Diskussionstrådar
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {legacyThreads.map(t => (
-              <Link key={t.id} href={`/forum/loppis/${t.id}`} style={{
-                display: 'block', padding: '14px 16px',
-                background: 'var(--card-bg, #fff)', borderRadius: 14,
-                border: '1px solid var(--border, rgba(10,123,140,0.1))',
-                textDecoration: 'none', color: 'inherit',
-                boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
-              }}>
-                <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--txt)', marginBottom: 4 }}>
-                  {t.title}
-                </div>
-                <div style={{ fontSize: 12, color: 'var(--txt3)' }}>
-                  {t.author?.username ?? 'Okänd'} · {t.skapadText}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </>
+        <section aria-labelledby="fo-loppistradar">
+          {allAds.length > 0 && <div className="fo-h"><h2 id="fo-loppistradar">Diskussioner</h2></div>}
+          <TradLista rader={legacyThreads.map(t => ({
+            id: t.id,
+            kategori: 'loppis',
+            titel: t.title,
+            utdrag: utdrag(t.body),
+            om: t.author?.username ?? 'Borttagen användare',
+            bild: t.author?.avatar ?? null,
+            svar: t.svar,
+            startinlagg: t.startinlagg,
+          }))} />
+        </section>
       )}
     </>
   )
