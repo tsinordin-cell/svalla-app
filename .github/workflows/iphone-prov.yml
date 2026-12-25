@@ -25,9 +25,18 @@ jobs:
           set -o pipefail
           xcodebuild test -project Prov.xcodeproj -scheme Prov -derivedDataPath /tmp/dd \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.5' 2>&1 | grep -E "error:|Test Case|Test Suite|\*\*|Executed|failed" | tail -60
-      - name: Visa vad som kom ut
+      - name: Skriv ut knappar och bilder i loggen
         if: always()
-        run: ls -la /tmp/prov
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: iphone-prov, path: /tmp/prov, retention-days: 7 }
+        working-directory: /tmp/prov
+        run: |
+          for f in *.txt; do echo "TRAD $f"; grep -E "label:|identifier:" "$f" | cut -c1-230; echo "SLUT"; done
+          mkdir -p små topp
+          for f in *.png; do
+            sips -Z 900 -s format jpeg -s formatOptions 60 "$f" --out "små/${f%.png}.jpg" >/dev/null
+            echo "BILD ${f%.png}.jpg $(base64 -i "små/${f%.png}.jpg" | tr -d '\n')"
+          done
+          for f in A*.png B*.png; do
+            [ -f "$f" ] || continue
+            sips -c 560 1320 --cropOffset 0 0 -s format jpeg -s formatOptions 90 "$f" --out "topp/${f%.png}.jpg" >/dev/null
+            echo "BILD topp-${f%.png}.jpg $(base64 -i "topp/${f%.png}.jpg" | tr -d '\n')"
+          done
