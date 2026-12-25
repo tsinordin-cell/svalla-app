@@ -133,6 +133,11 @@ final class ToppProv: XCTestCase {
     func testLuftCFarj() { par("/farjor", (4006, "FARJ32"), (4007, "FARJMORK"), 2, true) }
     func testLuftDMork() { par("/prov-profil", (4007, "PROFMORK"), (4001, "PROFIDAG"), 2) }
     func testLuftEKart() { par("/upptack", (4006, "KART"), (4007, "KARTMORK"), 2) }
+    func testSlutAPlan() { par("/planera", (4006, "PLAN"), (4001, "PLANDAG"), 2) }
+    func testSlutBProf() { profil(4006, "PROFNY") }
+    func testSlutCFarj() { par("/farjor", (4006, "FARJ"), (4007, "FARJMORK"), 2, true) }
+    func testSlutDForu() { par("/forum", (4006, "FORUM"), (4001, "FORUMDAG"), 2, true) }
+    func testSlutEKart() { par("/upptack", (4007, "KARTMORK"), (4006, "KART"), 2) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
