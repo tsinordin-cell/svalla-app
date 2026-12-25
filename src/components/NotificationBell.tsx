@@ -25,7 +25,7 @@ const TYPE_LABEL: Record<string, string> = {
  follow: 'började följa dig',
  tag: 'taggade dig i en tur',
  mention: 'nämnde dig',
- forum_reply: 'svarade i din forumtråd',
+ forum_reply: 'svarade i en forumtråd du följer',
  forum_like: 'gillade ditt foruminlägg',
  forum_mention: 'taggade dig i forumet',
  forum_best_answer: 'markerade ditt svar som bäst',

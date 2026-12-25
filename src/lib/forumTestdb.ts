@@ -9,7 +9,7 @@
 type Rad = Record<string, unknown>
 type Svar = { data: unknown; error: { message: string; code?: string } | null; count: number | null }
 
-export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = [], o: { baraServernSkriver?: boolean } = {}) {
+export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = [], o: { baraServernSkriver?: boolean; rpc?: (namn: string, arg: Record<string, unknown>) => unknown } = {}) {
   const tabeller: Record<string, Rad[]> = structuredClone(start)
   /** 'tabell.metod' som ska svara med fel, hur många gånger. */
   const fel: Record<string, number> = {}
@@ -95,7 +95,7 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
       from,
       auth: { getUser: async () => ({ data: { user: vem && !tjanst ? { id: vem } : null } }) },
       rpc: async (namn: string, arg?: { a: string; b: string }) => ({
-        data: namn === 'ar_blockerad' ? blockerade.has(`${arg?.a} ${arg?.b}`) : !!vem && admins.includes(vem), error: null,
+        data: namn.startsWith('forummejl_') ? o.rpc?.(namn, (arg ?? {}) as Record<string, unknown>) ?? null : namn === 'ar_blockerad' ? blockerade.has(`${arg?.a} ${arg?.b}`) : !!vem && admins.includes(vem), error: null,
       }),
       storage: {
         from: () => ({
@@ -113,5 +113,6 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
       },
     }
   }
-  return { klient, fel, lagring, blockerade, rader: (tabell: string): Rad[] => structuredClone(tabeller[tabell] ?? []) }
+  const laggTill = (tabell: string, r: Rad) => { tabeller[tabell] = [...(tabeller[tabell] ?? []), r] }
+  return { klient, fel, lagring, blockerade, laggTill, rader: (tabell: string): Rad[] => structuredClone(tabeller[tabell] ?? []) }
 }

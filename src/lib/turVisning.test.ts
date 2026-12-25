@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import type { Tour } from './supabase'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { turTitel } from './turTitel'
-import { TUR_MALO, turIngress, turMal, visaTur } from './turVisning'
+import { TUR_MALO, turIngress, turMal, turMeta, visaTur } from './turVisning'
 
 const ORNO = {
   id: '1', slug: 'dalarö-ornö', title: 'Dalarö → Ornö', start_location: 'Dalarö hamn', destination: 'Ornö',
@@ -34,6 +34,11 @@ describe('vad som visas av en tur', () => {
     expect(turTitel('Ekerö → Björkviken – barnens favorit')).toBe('Ekerö → Björkviken')
     expect(turTitel('Ingarö kajaktur – kustlinjens pärlor')).toBe('Ingarö kajaktur')
     expect(turTitel('Stockholms kvällstur – Nacka strand')).toBe('Stockholms kvällstur – Nacka strand')
+  })
+
+  it('beskrivningen till Google säger från och till en gång', () => {
+    expect(turMeta({ slug: 'ekerö-björkviken', start_location: 'Ekerö hamn', destination: 'Björkviken' })).toBe('Tur från Ekerö hamn till Björkviken.')
+    expect(turMeta({ slug: 'dalarö-ornö', start_location: 'Dalarö', destination: 'Ornö' })).toMatch(/^Dalarö till Ornö\. \S/)
   })
 
   it('varje mål finns som ösida', () => {

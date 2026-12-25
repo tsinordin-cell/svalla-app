@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     // Köade svar notiseras när de godkänns (api/admin/forum).
     // after(): körs klart efter svaret. Ett löst löfte (void) kan avbrytas när funktionen fryses.
     if (!inSpamQueue) {
-      after(() => notifieraOmSvar({ skribent: user.id, text: trimBody, trad: thread }))
+      after(() => notifieraOmSvar({ skribent: user.id, text: trimBody, svarId: post.id, trad: thread }))
     }
 
     return NextResponse.json({

@@ -158,6 +158,8 @@ export async function GET() {
   await hamta('forumtradar', () => egna('forum_threads', '*', ['created_at', 'id']))
   await hamta('foruminlagg', () => egna('forum_posts', '*', ['created_at', 'id']))
   await hamta('forumgillningar', () => egna('forum_post_likes', '*', ['created_at', 'post_id']))
+  await hamta('forummejl', () => egna('forum_mejl', '*', ['thread_id'], admin))
+  await hamta('mejlval', () => egna('mejlval', '*', ['user_id'], admin))
   await hamta('forumbevakningar', () => egna('forum_subscriptions', '*', ['created_at', 'thread_id']))
 
   // ─── Kommentarer, gillningar och omdömen ───────────────────────────────

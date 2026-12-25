@@ -13,7 +13,7 @@ import type { Metadata } from 'next'
 import { emojiToIcon } from '@/lib/iconMap'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 import { turTitel } from '@/lib/turTitel'
-import { turIngress, turMal, visaTur } from '@/lib/turVisning'
+import { turMal, turMeta, visaTur } from '@/lib/turVisning'
 
 // CACHEBAR (rester efter revisionen, 2026-10-07): sidan läser bara publik
 // data (tours och restaurants har publik läspolicy) och behöver inte veta vem
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   kastaVidDatabasfel(error, 'rutter/[id] metadata')
   if (!data) return { title: { absolute: 'Rutt | Svalla' } }
   const titel = turTitel(data.title)
-  const desc = `${data.start_location} till ${data.destination}. ${turIngress(data)}`
+  const desc = turMeta(data)
   const keywords = [
     `segelrutt ${data.start_location?.toLowerCase() ?? ''}`,
     `segla ${data.destination?.toLowerCase() ?? ''}`,

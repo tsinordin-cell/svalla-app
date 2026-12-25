@@ -31,7 +31,7 @@ const TYPE_LABEL: Record<string, string> = {
  mention: 'nämnde dig i en kommentar',
  message: 'skickade ett meddelande',
  friend_visit: 'besökte en ö',
- forum_reply: 'svarade i din forumtråd',
+ forum_reply: 'svarade i en forumtråd du följer',
  forum_like: 'gillade ditt foruminlägg',
  forum_mention: 'taggade dig i forumet',
  forum_best_answer: 'markerade ditt svar som bäst',

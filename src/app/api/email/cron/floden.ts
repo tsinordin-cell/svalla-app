@@ -24,6 +24,7 @@ import { getGuidesForIsland } from '@/app/guider/guide-island-map'
 import { PUBLICERADE_GUIDER } from '@/app/guider/guides-data'
 import { SCB_OAR, SCB_OAR_KALLA } from '@/app/o/scb-oar.generated'
 import { veckansOFor, hamtaGodkannande } from '@/lib/veckans-o'
+import { skickaVantande, skickadeIDag } from '@/lib/forumMejl'
 import { paminnelseFor, AR as JULKALENDER_AR } from '@/lib/julkalender'
 
 const MAX_PER_KORNING = 80
@@ -140,6 +141,12 @@ export async function korAvstangdaFloden(
   const ut: Record<string, Resultat> = {}
   const budget = { kvar: MAX_PER_KORNING }
   const dag = 24 * 60 * 60 * 1000
+
+  // ── Svar i forumet som fick vänta när gårdagens tak var nått ─────────
+  // Först, och det forumet skickat i dag räknas av från utskickens tak, så att de tillsammans aldrig
+  // tar mer av mejltjänstens gräns än utskicken gjorde ensamma.
+  ut.forum_svar = await skickaVantande(service)
+  if (!ut.forum_svar.skipped) budget.kvar = Math.max(0, budget.kvar - await skickadeIDag(service, today))
 
   // ── Månadsbrev (okt–mars) ────────────────────────────────────────────
   if (!flodePa('manadsbrev')) ut.manadsbrev = { sent: 0, errors: 0, skipped: 'avstängt' }

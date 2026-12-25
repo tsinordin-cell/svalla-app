@@ -744,4 +744,25 @@ from: "Team Svalla <hej@mail.svalla.se>"
 Det här mejlet går bara till teamet på svalla.se/team. Du får det när någon annan ger dig en uppgift, inte när du tar en själv.
 :::
 `,
+  forum_svar: `---
+trigger: någon svarar i en diskussion som mottagaren startat eller följer (2026-12-25). Avstängt tills forum_svar står i EMAIL_AUTOMATIK
+layout: fullt
+subject_options:
+  - "{{amne}}"
+preheader: "{{utdrag}}"
+from: "Svallas forum <hej@mail.svalla.se>"
+---
+
+:::svar
+{{initial}}
+{{namn}}
+{{vad}}
+{{rubrik}}
+{{utdrag}}
+:::
+
+:::knapp
+[Läs svaret]({{lank}})
+:::
+`,
 }
