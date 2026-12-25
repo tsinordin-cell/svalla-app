@@ -29,6 +29,7 @@ final class ToppProv: XCTestCase {
     }
 
     func laggTill(_ adress: String, _ kort: String) -> Bool {
+        safari.terminate(); sleep(1)
         XCUIDevice.shared.system.open(URL(string: adress)!)
         _ = safari.wait(for: .runningForeground, timeout: 20)
         for _ in 0..<3 { if let k = hitta(safari, ["Continue", "Not Now", "Skip", "Maybe Later", "Close"], 2) { k.tap() } }
@@ -41,7 +42,7 @@ final class ToppProv: XCTestCase {
             d.tap()
         }
         sleep(3); bild(kort + "-2-dela"); trad(kort + "-2-dela", safari)
-        if let v = hitta(safari, ["View More", "More"], 2) { v.tap(); sleep(2) }
+        if let v = hitta(safari, ["View More"], 4) { v.tap(); sleep(2); bild(kort + "-2b-mer"); trad(kort + "-2b-mer", safari) }
         var lagg = hitta(safari, ["Add to Home Screen"], 3)
         for _ in 0..<4 where lagg == nil { safari.swipeUp(); lagg = hitta(safari, ["Add to Home Screen"], 2) }
         guard let l = lagg else { bild(kort + "-fel-lagg"); trad(kort + "-fel-lagg", safari); return false }
