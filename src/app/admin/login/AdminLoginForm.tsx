@@ -1,11 +1,12 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { sakerReturvag } from '@/lib/sakerRetur'
 
 export default function AdminLoginForm() {
   const router = useRouter()
   const search = useSearchParams()
-  const returnTo = search.get('returnTo') || '/admin'
+  const returnTo = sakerReturvag(search.get('returnTo'), '/admin')
 
   const [password, setPassword] = useState('')
   const [csrfToken, setCsrfToken] = useState<string | null>(null)

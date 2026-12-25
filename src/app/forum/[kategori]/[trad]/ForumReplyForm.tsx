@@ -19,6 +19,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
   const [body, setBody]       = useState('')
   const [loading, setLoading] = useState(false)
   const [err, setErr]         = useState('')
+  const [vantar, setVantar]   = useState(false)
   const [uploading, setUploading] = useState(false)
   const [tripPickerOpen, setTripPickerOpen] = useState(false)
   const honeypotRef           = useRef<HTMLInputElement>(null)
@@ -136,6 +137,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setErr('')
+    setVantar(false)
 
     if (honeypotRef.current?.value) return
 
@@ -161,6 +163,7 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
       if (!res.ok) { setErr(data.error ?? 'Något gick fel.'); setLoading(false); return }
 
       setBody('')
+      if (data.in_spam_queue) { setVantar(true); return } // syns inte förrän det är godkänt
       router.refresh()
     } catch {
       setErr('Nätverksfel. Försök igen.')
@@ -209,6 +212,11 @@ export default function ForumReplyForm({ threadId, categoryId: _categoryId }: Pr
         </div>
 
         {err && <p role="alert" className="fo-fel">{err}</p>}
+        {vantar && (
+          <p role="status" className="fo-klart">
+            Svaret är skickat. Det innehåller en länk, en bild eller ett ord som vi kontrollerar först, och syns när vi har läst det.
+          </p>
+        )}
 
         <div className="fo-verktyg">
           <button type="button" className="fo-verktyg-knapp" onClick={() => fileInputRef.current?.click()} disabled={uploading || loading}>

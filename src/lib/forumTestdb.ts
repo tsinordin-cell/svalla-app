@@ -42,6 +42,9 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
           return { data: null, error: { message: `permission denied for table ${tabell}`, code: '42501' }, count: null }
         }
         if (metod === 'insert') {
+          if (tabell === 'reports' && (tabeller.reports ?? []).some(r => ['reporter_id', 'target_type', 'target_id'].every(k => r[k] === nytt[0]?.[k]))) {
+            return { data: null, error: { message: 'duplicate key', code: '23505' }, count: null }
+          }
           const nya = nytt.map(n => ({
             id: `eeeeeeee-0000-4000-8000-${String(++lopnr).padStart(12, '0')}`, created_at: new Date().toISOString(), ...structuredClone(n),
           }))
@@ -68,6 +71,7 @@ export function skapaForumdb(start: Record<string, Rad[]>, admins: string[] = []
         delete: () => { metod = 'delete'; return b },
         insert: (n: Rad | Rad[]) => { metod = 'insert'; nytt = Array.isArray(n) ? n : [n]; return b },
         upsert: (n: Rad) => { metod = 'insert'; nytt = [n]; return b },
+        lte: (k: string, v: string) => { villkor.push(r => String(r[k]) <= v); return b },
         gte: (k: string, v: string) => { villkor.push(r => String(r[k]) >= v); return b },
         ilike: (k: string, v: string) => { villkor.push(r => String(r[k]).toLowerCase() === v.replace(/\\/g, '').toLowerCase()); return b },
         eq: (k: string, v: unknown) => { villkor.push(r => r[k] === v); return b },

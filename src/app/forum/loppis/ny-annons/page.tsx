@@ -8,6 +8,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import InlaggVantar from '../../InlaggVantar'
 import Image from 'next/image'
 import { createClient, getViewer } from '@/lib/supabase'
 import { analytics } from '@/lib/analytics'
@@ -46,8 +47,17 @@ export default function NyAnnonsPage() {
   ])
   const [uploading, setUploading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [vantar, setVantar]       = useState(false)
   const [err, setErr]             = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  if (vantar) {
+    return (
+      <InlaggVantar rubrik="Annonsen är inskickad!" href="/loppis/mina-annonser" knapp="Till Mina annonser">
+        Bilder och länkar från nya säljare granskas först. När vi har godkänt annonsen visas den i <strong>Loppis</strong>. Du ser den redan nu under Mina annonser.
+      </InlaggVantar>
+    )
+  }
 
   if (!authReady) {
     return <div style={{ minHeight: '60vh' }} />
@@ -163,6 +173,8 @@ export default function NyAnnonsPage() {
       const data = await res.json()
       if (!res.ok) { setErr(data.error ?? 'Kunde inte spara annonsen.'); setSubmitting(false); return }
       analytics.forumPostCreated({ category: 'loppis' })
+      // Väntar annonsen på granskning finns ingen sida att visa ännu: den gav förut 404.
+      if (data.in_spam_queue) { setVantar(true); window.scrollTo(0, 0); return }
       router.push(`/forum/loppis/${data.id}`)
     } catch {
       setErr('Nätverksfel. Försök igen.')

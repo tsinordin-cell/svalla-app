@@ -4,7 +4,10 @@ import { getModerationQueue } from '@/lib/moderation'
 import { REASON_LABELS, TARGET_TYPE_LABELS, STATUS_LABELS } from '@/lib/moderation'
 import type { ReportStatus } from '@/lib/moderation'
 import ModerationActions from './ModerationActions'
+import AnmaltInlagg from './AnmaltInlagg'
 import { adminRad } from '@/lib/adminRad'
+import { getAdminClient } from '@/lib/supabase-admin'
+import { hamtaAnmaltIForumet } from '@/lib/anmaltIForumet'
 
 export const revalidate = 0
 export const dynamic = 'force-dynamic'
@@ -63,6 +66,9 @@ export default async function ModerationPage({
     lista.push(u)
     underlagPerAnmalan.set(u.report_id, lista)
   }
+
+  // Trådar och svar i forumet som anmälts: vad som står där nu, och länken till det.
+  const iForumet = await hamtaAnmaltIForumet(getAdminClient(), queue.filter(q => q.target_type === 'forum_thread'))
 
   // Användarnamn för avsändare i underlaget och för anmälda användare.
   const anvandarIds = [...new Set([
@@ -241,14 +247,14 @@ export default async function ModerationPage({
                     </div>
 
                     {/* Note */}
-                    {item.note && (
+                    {iForumet.get(item.id)?.text !== '' && item.note && (
                       <div style={{
                         marginTop: 8, padding: '8px 12px', borderRadius: 10,
                         background: 'rgba(10,123,140,0.04)',
                         border: '1px solid rgba(10,123,140,0.10)',
                         fontSize: 12, color: 'var(--txt2)', lineHeight: 1.5,
                       }}>
-                        &ldquo;{item.note}&rdquo;
+                        &ldquo;<span style={{ whiteSpace: 'pre-line' }}>{iForumet.get(item.id)?.text ?? item.note}</span>&rdquo;
                       </div>
                     )}
                   </div>
@@ -285,6 +291,9 @@ export default async function ModerationPage({
                     )}
                   </div>
                 </div>
+
+                {/* Anmält i forumet: texten som den ser ut nu, och länken till exakt det inlägget */}
+                <AnmaltInlagg inlagg={iForumet.get(item.id)?.inlagg ?? []} />
 
                 {/* Underlag från meddelanden */}
                 {(underlagPerAnmalan.get(item.id)?.length ?? 0) > 0 && (

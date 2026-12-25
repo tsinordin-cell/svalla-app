@@ -7,7 +7,7 @@ import Icon from '@/components/Icon'
 
 interface Props {
   /** 'conversation' anmäler den andra personen i en meddelandetråd */
-  targetType: ReportTargetType | 'conversation'
+  targetType: ReportTargetType | 'conversation' | 'forum_post'
   targetId: string
   /** Rubrik i dialogen — default "Anmäl innehåll" */
   rubrik?: string

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
-import { ANDRING_STOPPAD, andraEgen } from '@/lib/forumSkriv'
-import { arAllvarligtInnehall } from '@/lib/moderation'
+import { andraEgen } from '@/lib/forumSkriv'
+import { stoppadAndring } from '@/lib/forumRegel'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { arDatabasfel } from '@/lib/databasfel'
 import { raknaOmTrad, taBortSvar } from '@/lib/forumRadering'
@@ -28,7 +28,7 @@ export async function PATCH(
     // Verifiera att posten tillhör inloggad användare
     const { data: post } = await supabase
       .from('forum_posts')
-      .select('user_id, is_deleted')
+      .select('user_id, is_deleted, body')
       .eq('id', id)
       .single()
 
@@ -39,7 +39,8 @@ export async function PATCH(
       return NextResponse.json({ error: 'Inte behörig.' }, { status: 403 })
     }
 
-    if (arAllvarligtInnehall(trimBody)) return NextResponse.json({ error: ANDRING_STOPPAD }, { status: 400 })
+    const stopp = await stoppadAndring(supabase, user.id, { texter: [trimBody] }, { texter: [post.body] })
+    if (stopp) return NextResponse.json({ error: stopp }, { status: 400 })
 
     const { error } = await andraEgen('forum_posts', id, user.id, { body: trimBody })
 
