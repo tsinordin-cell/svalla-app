@@ -29,15 +29,21 @@ final class ToppProv: XCTestCase {
     }
 
     func laggTill(_ adress: String, _ kort: String) -> Bool {
-        safari.terminate(); sleep(1)
-        XCUIDevice.shared.system.open(URL(string: adress)!)
-        _ = safari.wait(for: .runningForeground, timeout: 20)
-        for _ in 0..<3 { if let k = hitta(safari, ["Continue", "Not Now", "Skip", "Maybe Later", "Close"], 2) { k.tap() } }
-        // Simulatorn är långsam: vänta tills sidan har innehåll, högst 90 sekunder.
-        let slut = Date().addingTimeInterval(90)
-        while Date() < slut && safari.webViews.firstMatch.descendants(matching: .staticText).count < 3 { sleep(2) }
+        // Simulatorn är långsam och tappar ibland adressen: försök tre gånger, vänta 60 s på innehåll.
+        var laddad = false
+        for _ in 0..<3 where !laddad {
+            XCUIDevice.shared.system.open(URL(string: adress)!)
+            _ = safari.wait(for: .runningForeground, timeout: 30)
+            if let k = hitta(safari, ["Continue", "Not Now", "Skip", "Maybe Later"], 1) { k.tap() }
+            let slut = Date().addingTimeInterval(60)
+            while Date() < slut {
+                if safari.webViews.firstMatch.exists && safari.webViews.firstMatch.descendants(matching: .staticText).count >= 3 { laddad = true; break }
+                sleep(2)
+            }
+        }
         sleep(4)
         bild(kort + "-0-safari"); trad(kort + "-0-safari", safari)
+        guard laddad else { return false }
         if let d = hitta(safari, ["ShareButton", "Share"], 2) { d.tap() } else {
             guard let m = hitta(safari, ["MoreMenuButton", "PageFormatMenuButton", "More", "Page Menu", "More Options"], 4) else { trad(kort + "-fel-meny", safari); return false }
             m.tap(); sleep(1); bild(kort + "-1-meny"); trad(kort + "-1-meny", safari)

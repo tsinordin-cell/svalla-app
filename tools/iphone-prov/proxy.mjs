@@ -16,10 +16,11 @@ function starta(port, efter) {
         let t = (await s.text()).replaceAll('/manifest.json', '/borta.json')
         t = efter ? t.replaceAll('black-translucent', 'default') : t
         if (efter) t = t.replace('</body>', `<script>(()=>{const f=()=>{if(document.querySelector('.klockfarg'))return;const s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.append(s);const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000)})()</script></body>`)
-        res.writeHead(s.status, ut); return res.end(t)
+        console.log(port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
       }
       res.writeHead(s.status, ut); res.end(Buffer.from(await s.arrayBuffer()))
-    } catch (e) { res.writeHead(502); res.end(String(e)) }
+      if (!/_next|\.(png|svg|jpg|webp|woff2)/.test(req.url)) console.log(port, s.status, req.url.slice(0, 60))
+    } catch (e) { console.log(port, 'FEL', req.url.slice(0, 60), String(e).slice(0, 120)); res.writeHead(502); res.end(String(e)) }
   }).listen(port, () => console.log('proxy', port, efter ? 'efter' : 'före'))
 }
 starta(4001, false); starta(4002, true)

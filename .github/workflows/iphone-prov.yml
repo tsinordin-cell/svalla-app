@@ -23,18 +23,30 @@ jobs:
           xcodegen generate
           mkdir -p /tmp/prov
           xcrun simctl list devices available | grep -A14 "iOS 26" | head -40
+      - name: Starta mellanservern och värm upp telefonen
+        working-directory: tools/iphone-prov
+        run: |
+          nohup node proxy.mjs > /tmp/proxy.log 2>&1 &
+          sleep 3
+          for p in 4001 4002; do curl -s -m 30 -o /dev/null -w "mellanserver $p %{http_code} %{time_total}s\n" http://localhost:$p/; done
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if k.endswith('iOS-26-5') for x in v if x['name']=='iPhone 17 Pro Max'][0])")
+          echo "UDID=$UDID" >> $GITHUB_ENV
+          xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b | tail -1
+          xcrun simctl openurl $UDID http://localhost:4001/robots.txt || true
+          sleep 45
+          mkdir -p /tmp/prov; xcrun simctl io $UDID screenshot /tmp/prov/uppvarmd.png || true
       - name: Kör provet
         working-directory: tools/iphone-prov
         run: |
           set -o pipefail
-          node proxy.mjs > /tmp/proxy.log 2>&1 &
           VAL=""; for t in ${{ matrix.prov }}; do VAL="$VAL -only-testing:UITest/ToppProv/$t"; done
-          xcodebuild test -project Prov.xcodeproj -scheme Prov -derivedDataPath /tmp/dd \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.5' $VAL 2>&1 | grep -E "error:|Test Case|Test Suite|\*\*|Executed|failed" | tail -60
+          xcodebuild test -project Prov.xcodeproj -scheme Prov -derivedDataPath /tmp/dd -parallel-testing-enabled NO \
+            -destination "platform=iOS Simulator,id=$UDID" $VAL 2>&1 | grep -E "error:|Test Case|Test Suite|\*\*|Executed|failed" | tail -60
       - name: Skriv ut knappar och bilder i loggen
         if: always()
         working-directory: /tmp/prov
         run: |
+          echo "PROXY $(tail -c 1500 /tmp/proxy.log | tr '\n' ' ')"
           for f in *.txt; do echo "TRAD $f"; grep -E "label:|identifier:" "$f" | cut -c1-230; echo "SLUT"; done
           mkdir -p små topp
           for f in *.png; do
