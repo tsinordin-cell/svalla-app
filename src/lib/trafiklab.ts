@@ -388,7 +388,8 @@ export async function fetchTripsResult(
   departAfter?: { date: string; time: string }, // YYYY-MM-DD + HH:MM
   // revision 2026-10-02: valfritt trafikslagsfilter (bitmask). Utelämnat =
   // alla trafikslag, precis som förut, så befintliga anropare påverkas inte.
-  opts?: { products?: number },
+  // cacheS: egen cachetid i sekunder, för listor som inte ska hämta om var tionde minut.
+  opts?: { products?: number; cacheS?: number },
 ): Promise<TripResult> {
   if (!KEY) {
     if (process.env.NODE_ENV !== 'production') {
@@ -401,6 +402,7 @@ export async function fetchTripsResult(
   // Se nuIStockholm för varför det inte får utelämnas.
   const fran = departAfter ?? nuIStockholm()
   const products = opts?.products
+  const cacheS = opts?.cacheS ?? cacheSekunder(fran.date)
   // revision 2026-10-02: filtret ingår i cachenyckeln, annars kunde en
   // båtsökning få en allt-trafik-sökning ur cachen (och tvärtom).
   const pos = typeof originId === 'string' ? null : avrundaPosition(originId)
@@ -415,7 +417,7 @@ export async function fetchTripsResult(
   const pagaende = pagaendeTrip.get(cacheKey)
   if (pagaende) return pagaende
 
-  const jobb = hamtaTripsFranResRobot(originId, destId, numTrips, fran, products, pos, cacheKey)
+  const jobb = hamtaTripsFranResRobot(originId, destId, numTrips, fran, products, pos, cacheKey, cacheS)
   pagaendeTrip.set(cacheKey, jobb)
   try {
     return await jobb
@@ -432,6 +434,7 @@ async function hamtaTripsFranResRobot(
   products: number | undefined,
   pos: TripPosition | null,
   cacheKey: string,
+  cacheS: number,
 ): Promise<TripResult> {
   const url = new URL(`${RESROBOT_BASE}/trip`)
   if (pos) {
@@ -455,7 +458,7 @@ async function hamtaTripsFranResRobot(
       // Delad cache. Var 'no-store', vilket TYST gjorde varje sida som rör färjedata
       // dynamisk (uppmätt 2026-08-12: /farjor x-vercel-cache: MISS på varje anrop).
       // Tiderna: se cacheSekunder.
-      next: { revalidate: cacheSekunder(fran.date) },
+      next: { revalidate: cacheS },
     })
     if (!res.ok) {
       // revision 2026-10-02: errorCode läses ur kroppen. 2026-12-23: API_QUOTA
@@ -501,7 +504,7 @@ async function hamtaTripsFranResRobot(
       .filter((t) => t.legs.length > 0)
       // Hängslen till livremmen ovan: en resa som startade i går är aldrig "nästa avgång".
       .filter((t) => !arGammalResa(t.startDate, fran.date))
-    cacheSet(cacheKey, trips, cacheSekunder(fran.date) * 1000)
+    cacheSet(cacheKey, trips, cacheS * 1000)
     return { trips, fel: null, errorCode: typeof data.errorCode === 'string' ? data.errorCode : null }
   } catch {
     // AbortError (8 s timeout) eller nätverksfel.
