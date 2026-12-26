@@ -20,7 +20,7 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 // 150 täcker det uppmätta med marginal men halverar taket för skenande anrop.
 
 import { NextRequest, NextResponse, after } from 'next/server'
-import { DEPARTURES, requiresLock, isLandlocked } from '@/lib/planner-client'
+import { DEPARTURES, requiresLock, isLandlocked, slussMellanHamnar } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
 import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, vagIRastervatten } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
@@ -96,18 +96,11 @@ export type UnavailableReason =
   | 'outside_coverage' | 'harbour_not_in_water' | 'lock_required' | 'no_sea_route'
   | 'landlocked' | 'same_harbour' | 'disconnected_water'
 
-/** Samma tolerans som lookupPrecomputed använder: 0,0008° ≈ 80 m. */
-const HAMN_TOL = 0.0008
-function hamnVid(lat: number, lng: number) {
-  return DEPARTURES.find(d =>
-    Math.abs(d.lat - lat) < HAMN_TOL && Math.abs(d.lng - lng) < HAMN_TOL) ?? null
-}
-
 /**
  * Närmaste hamn inom ~600 m — används BARA för att klassificera VARFÖR en
  * rutt är unavailable, aldrig för själva ruttberäkningen.
  *
- * Varför inte hamnVid (80 m): sparade rutter fryser sina koordinater vid
+ * Varför inte 80 m, som slussMellanHamnar i planner-client.ts: sparade rutter fryser sina koordinater vid
  * skapandet, och hamnlistan har korrigerats efteråt (bc1103e4 flyttade 52
  * hamnar). En rutt sparad före korrigeringen missar då 80 m-matchningen och
  * ett slussfall klassas som no_sea_route — den röda rutan "ingen vattenväg
@@ -433,9 +426,17 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 3. Compute — precomputed JSON hit är O(n); grid är 30-120 s
+    // 3. Räkna. En färdigräknad rutt slås upp på millisekunder, en sökning tar
+    //    från några millisekunder till cirka tio sekunder.
+    //
+    //    2026-12-26: två hamnar ur listan med en sluss emellan söks inte alls.
+    //    Sökningen letade igenom hela skärgården innan den gav upp, upp till
+    //    31,7 s uppmätt på svalla.se, och svaret var alltid detsamma. Se
+    //    slussMellanHamnar. Skälet (lock_required) avgörs som förut i avgorSkal.
     const t0 = Date.now()
-    const { path, quality } = findSeaPathWithQuality(startLat, startLng, endLat, endLng)
+    const { path, quality } = slussMellanHamnar(startLat, startLng, endLat, endLng)
+      ? { path: null, quality: 'unavailable' as RouteQuality }
+      : findSeaPathWithQuality(startLat, startLng, endLat, endLng)
     const ms = Date.now() - t0
 
     // Defense in depth: re-validera output mot land-mask innan vi cachar
