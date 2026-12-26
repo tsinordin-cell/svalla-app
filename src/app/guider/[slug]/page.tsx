@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { GUIDES } from '../guides-data'
 import { getGuideContent } from './guide-content'
+import { losDatumbyten } from '@/lib/datumbyte'
 import { utanHtmlKommentarer } from '@/lib/htmlKommentarer'
 import GuideUppskattning from '@/components/GuideUppskattning'
 import { getIsland } from '../../o/island-data'
@@ -36,13 +37,6 @@ type Props = {
 // i routern, före skalet. Gäller INTE db-backade rutter (upptack, tur,
 // u) — nya rader där måste kunna renderas utan ny deploy.
 export const dynamicParams = false
-
-// Guidesidorna byggs om minst en gång i timmen (2026-12-26). Då byter
-// daterade meningar skrivna med fran() (src/lib/datumbyte.ts) till dåtid
-// strax efter midnatt på bytesdagen, utan ny deploy. Sidan läser varken
-// cookies eller searchParams, så den förblir statisk och cachad mellan
-// ombyggnaderna (CLAUDE.md p18, p27).
-export const revalidate = 3600
 
 export async function generateStaticParams() {
   // Regionsidorna (/guider/stockholm m.fl.) delar denna route — de låg
@@ -347,7 +341,7 @@ export default async function GuidePage({ params }: Props) {
       {guide.faqs && guide.faqs.length > 0 && (
         <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 20px 60px' }}>
           <FAQSection
-            items={guide.faqs}
+            items={guide.faqs.map(f => ({ ...f, q: losDatumbyten(f.q), a: losDatumbyten(f.a) }))}
             schemaUrl={`https://svalla.se/guider/${guide.slug}`}
           />
         </div>

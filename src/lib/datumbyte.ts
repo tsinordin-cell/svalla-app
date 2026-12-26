@@ -4,9 +4,10 @@
  * Bakgrund: daterade meningar i guiderna ("Parken har öppet 2 till 6 januari")
  * blev fel dagen efter och fick rättas för hand, ofta flera dagar sent.
  * Med fran() står båda formuleringarna i källfilen, och sidan visar dåtidsformen
- * från och med bytesdagen i svensk tid. Guidesidorna byggs om minst en gång i
- * timmen (revalidate i src/app/guider/[slug]/page.tsx), så bytet syns senast
- * ungefär en timme efter midnatt.
+ * från och med bytesdagen i svensk tid. Guidesidorna är statiska, så ett
+ * nattjobb (/api/cron/datumbyte, 23.05 UTC = 00.05 svensk vintertid) bygger om
+ * just de guider som har en rad med dagens bytesdag. De står i DATUMBYTEN
+ * nedan, och ett test kontrollerar att listan stämmer med källfilerna.
  *
  * Använd bara för tempusbyten av samma belagda uppgift. Inga nya sakuppgifter.
  */
@@ -30,4 +31,41 @@ export function fran(bytesdag: string, fore: string, efter: string, nu: Date = n
     throw new Error(`datumbyte: ogiltig bytesdag "${bytesdag}", skriv ÅÅÅÅ-MM-DD`)
   }
   return svenskDag(nu) >= bytesdag ? efter : fore
+}
+
+/**
+ * Samma byte i en vanlig sträng (t.ex. frågor och svar i guides-data.ts, som
+ * läses in en gång per server och därför inte kan anropa fran() själv):
+ *   {{fran:2027-01-01|framtid|dåtid}}
+ * löses upp när sidan renderas.
+ */
+export function losDatumbyten(text: string, nu: Date = new Date()): string {
+  return text.replace(/\{\{fran:(\d{4}-\d{2}-\d{2})\|([^|}]*)\|([^|}]*)\}\}/g,
+    (_m, dag: string, fore: string, efter: string) => fran(dag, fore, efter, nu))
+}
+
+/** Sidor med datumbyten och deras bytesdagar. Nattjobbet bygger om dem på dagen. */
+export const DATUMBYTEN: ReadonlyArray<{ sokvag: string; dagar: readonly string[] }> = [
+  { sokvag: '/guider/nyar-skargarden', dagar: ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-07'] },
+  { sokvag: '/guider/aspo-sturko-guide', dagar: ['2027-01-02'] },
+  { sokvag: '/guider/host-blekinge-skargard', dagar: ['2027-01-02'] },
+  { sokvag: '/guider/vinter-bohuslan', dagar: ['2027-01-07'] },
+  { sokvag: '/guider/weekendresa-host-havet', dagar: ['2027-01-07'] },
+]
+
+/** Dagen före, som "ÅÅÅÅ-MM-DD". */
+function dagenFore(dag: string): string {
+  const d = new Date(`${dag}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() - 1)
+  return d.toISOString().slice(0, 10)
+}
+
+/**
+ * Sidor som ska byggas om nu: de med bytesdag i dag eller i går (svensk tid),
+ * så att en missad nattkörning tas igen nästa natt.
+ */
+export function sidorAttForny(nu: Date = new Date()): string[] {
+  const idag = svenskDag(nu)
+  const igar = dagenFore(idag)
+  return DATUMBYTEN.filter(s => s.dagar.some(d => d === idag || d === igar)).map(s => s.sokvag)
 }
