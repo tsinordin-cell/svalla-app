@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { DEPARTURES } from './planner-client'
 import { calculatePathDistance, findSeaPathWithQuality } from './seaPathfinder'
-import { findRasterPath, vagIRastervatten } from './landMask'
+import { findRasterPath, vagIRastervatten, sparadForeVagsokningen, VAGSOKNING_FRAN } from './landMask'
 
 /**
  * SAMMA STRÄCKA, SAMMA VÄG, OCH DEN KORTASTE.
@@ -66,4 +66,20 @@ describe('linjen dras åt över öppet vatten', () => {
     expect(vagIRastervatten(r.path!).ok).toBe(true)
     expect(calculatePathDistance(r.path!)).toBeLessThan(86.7)
   }, 60_000)
+})
+
+describe('sparade vägar från före dagens vägsökning räknas om', () => {
+  it('en väg sparad före brytpunkten är inaktuell, en senare är det inte', () => {
+    const fran = Date.parse(VAGSOKNING_FRAN)
+    expect(sparadForeVagsokningen(new Date(fran - 1000).toISOString())).toBe(true)
+    expect(sparadForeVagsokningen('2026-08-21T10:00:00+00:00')).toBe(true)
+    expect(sparadForeVagsokningen(new Date(fran).toISOString())).toBe(false)
+    expect(sparadForeVagsokningen(new Date(fran + 1000).toISOString())).toBe(false)
+  })
+  it('utan tidpunkt, eller med en som inte går att läsa, döms vägen inte ut', () => {
+    expect(sparadForeVagsokningen(null)).toBe(false)
+    expect(sparadForeVagsokningen(undefined)).toBe(false)
+    expect(sparadForeVagsokningen('')).toBe(false)
+    expect(sparadForeVagsokningen('inget datum')).toBe(false)
+  })
 })

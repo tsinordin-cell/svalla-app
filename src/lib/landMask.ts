@@ -622,6 +622,21 @@ export function vagIRastervatten(
  * land. /api/route/calculate prövar den fullt och räknar om den nästa gång
  * rutten öppnas, men tills dess visas den hellre än ingen väg alls.
  */
+/**
+ * Från den här tidpunkten räknas vägarna med sökningen som tar den kortaste
+ * vägen och ger samma linje åt båda håll (se HEURISTIC_WEIGHT och draAt). En
+ * väg som sparades före den håller mot land men kan vara längre, och gå en
+ * annan väg, än samma sträcka räknad i dag.
+ */
+export const VAGSOKNING_FRAN = '2026-12-27T00:00:00Z'
+
+/** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
+export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
+  if (!sparadVid) return false
+  const t = Date.parse(sparadVid)
+  return Number.isFinite(t) && t < Date.parse(VAGSOKNING_FRAN)
+}
+
 export function sparadVagHaller(path: Array<[number, number]>): boolean {
   return vagIRastervatten(path, { baraSunden: true }).ok
 }
@@ -764,7 +779,11 @@ for (let k = 0; k < 8; k++) {
 }
 /**
  * Sökningens vikt på det beräknade avståndet till målet. 1,0 betyder att
- * sökningen tar den billigaste vägen i rutnätet och inte chansar.
+ * sökningen inte chansar: i öppet vatten tar den då den billigaste vägen i
+ * rutnätet. Längs en mittlinje i ett sund är ett steg billigare än
+ * uppskattningen räknar med (RALSSTEG), och där kan vägen bli några meter
+ * längre än den billigaste. Att vägen dit och hem är densamma vilar därför
+ * inte på vikten utan på att findRasterPath alltid söker åt samma håll.
  *
  * 2026-12-26: var 1,3. Då gick sökningen fortare mot målet men tog inte alltid
  * den billigaste vägen, och samma sträcka blev olika åt de två hållen. MÄTT
@@ -774,7 +793,7 @@ for (let k = 0; k < 8; k++) {
  *
  * MÄTT samma dag med vikt 1,0, en riktning per sträcka (findRasterPath) och
  * åtdragen linje (draAt), mot den kortaste av de två hållen med vikt 1,3:
- * kortare med mer än 0,2 km i 844 par, längre i 17, och ingen mer än 1 km
+ * kortare med mer än 0,2 km i 843 par, längre i 17, och ingen mer än 1 km
  * längre (störst 0,97 km, Saltsjöbaden till Fejan). Summan över alla par blev
  * 1,3 procent kortare än den kortaste av de två hållen, och 1,7 respektive
  * 2,4 procent kortare än vart håll för sig.
@@ -783,8 +802,9 @@ for (let k = 0; k < 8; k++) {
  * led som går snett mot dem upp till 8 procent för långt. Sökningen kan då
  * välja en annan sida om en ö än den som är kortast i verkligheten.
  *
- * Kostar tid: median 128 till 371 ms, var tjugonde sökning över 2,9 s (förut
- * 1,2 s). Den längsta gick från 14,0 till 8,6 s.
+ * Kostar tid: median 128 till cirka 350 ms, var tjugonde sökning över cirka
+ * 2,7 s (förut 1,2 s). Den längsta gick från 14,0 till cirka 9 s. (Två
+ * mätningar: 371 och 346 ms, 2,9 och 2,7 s, 8,6 och 9,7 s.)
  *
  * Ett steg längs en mittlinje kostar RALSSTEG (0,8) och är alltså billigare
  * än avståndet, så precis i ett sund kan uppskattningen ligga något för högt.
@@ -1331,7 +1351,7 @@ function knutarGenomRutor(rutor: number[]): Knut[] | null {
 }
 
 /**
- * Förenklar linjen i tre steg.
+ * Förenklar linjen i tre steg (forenklaLinjen) och drar sedan åt den (draAt).
  *
  * 1. Från varje knut dras linjen så långt fram som genvägskontrollen (fri)
  *    tillåter. En fast knut hoppas aldrig över, så mittlinjen står kvar punkt
@@ -1374,13 +1394,20 @@ const DRA_KAP = [0.9, 0.75, 0.5]
 /**
  * Åtdragningens kontroll av en ny sträcka från a till b, som ersätter de två
  * benen a till q och q till b: genvägskontrollen (fri), och dessutom DRA_LUFT
- * rutor till varje landruta.
+ * rutor till varje landruta och till varje spärrad delruta i finmasken.
  *
  * En spänd lina lägger sig mot uddarna. MÄTT 2026-12-26 över 1 396 hamnpar:
  * drogs linjen åt med bara genvägskontrollens halva ruta gick 5 322 km av
  * vägarna inom 25 m från en landruta, mot 4 288 km utan åtdragning. Här får
  * en ny sträcka därför aldrig gå närmare land än DRA_LUFT. Med den regeln:
- * 3 977 km (med vikt 1,3 och utan åtdragning 4 725 km).
+ * 3 975 km (med vikt 1,3 och utan åtdragning 4 725 km).
+ *
+ * Land är här både filens landrutor och finmaskens spärrade delrutor. En
+ * oberoende granskning 2026-12-26 visade att regeln först bara såg
+ * landrutorna: kobbar som kartan har men filen saknar skyddades då bara av
+ * genvägskontrollens meter. MÄTT samma dag, vägar som går inom 5 m från en
+ * spärrad delruta utan landruta inom två rutor: 40 av 1 396 när regeln bara
+ * såg landrutor, 11 nu, 14 utan åtdragning.
  *
  * Undantaget är land som benen redan går nära, till exempel i inloppet till
  * en hamn. Förbi en sådan landruta får den nya sträckan gå lika nära som
@@ -1388,23 +1415,44 @@ const DRA_KAP = [0.9, 0.75, 0.5]
  */
 function friMedLuft(a: Knut, b: Knut, q: Knut): boolean {
   if (!fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)) return false
-  const n = Math.ceil(DRA_LUFT)
+  const n = Math.ceil(DRA_LUFT), D = FIN_DEL
+  // Håller den nya sträckan luften till rutan (kol, rad) med sidan 1/skala
+  // ruta, eller går den åtminstone inte närmare än benen gör?
+  const haller = (kol: number, rad: number, skala: number): boolean => {
+    const ny = strackaRuta(a.x * skala, a.y * skala, b.x * skala, b.y * skala, kol, rad)
+    if (ny >= DRA_LUFT * skala) return true
+    const forut = Math.min(
+      strackaRuta(a.x * skala, a.y * skala, q.x * skala, q.y * skala, kol, rad),
+      strackaRuta(q.x * skala, q.y * skala, b.x * skala, b.y * skala, kol, rad),
+    )
+    return ny >= forut - 1e-9
+  }
   return gaRutor(a.x, a.y, b.x, b.y, (r, c) => {
     for (let dr = -n; dr <= n; dr++)
       for (let dc = -n; dc <= n; dc++) {
         const lr = r + dr, lc = c + dc
-        if (!filLand(lr, lc)) continue
-        const ny = strackaRuta(a.x, a.y, b.x, b.y, lc, lr)
-        if (ny >= DRA_LUFT) continue
-        const forut = Math.min(strackaRuta(a.x, a.y, q.x, q.y, lc, lr), strackaRuta(q.x, q.y, b.x, b.y, lc, lr))
-        if (ny < forut - 1e-9) return false
+        if (lr < 0 || lr >= R.rows || lc < 0 || lc >= R.cols) continue
+        if (filLand(lr, lc)) {
+          if (!haller(lc, lr, 1)) return false
+          continue
+        }
+        // Land som bara finmasken känner: kobbar och strandkanter i rutor
+        // som filen kallar vatten.
+        const mask = finMask(lr * R.cols + lc)
+        if (mask === 0) continue
+        for (let bit = 0; bit < D * D; bit++) {
+          if ((mask & (1 << bit)) === 0) continue
+          if (!haller(lc * D + (bit % D), lr * D + ((bit / D) | 0), D)) return false
+        }
       }
     return true
   })
 }
 
 /**
- * Drar åt linjen till den kortaste som går samma väg förbi öar och uddar.
+ * Drar åt linjen: hörn som inte behövs tas bort eller flyttas, så att linjen
+ * blir kortare. Linjen kan då gå på andra sidan om en ö än rutvägen gjorde,
+ * om vattnet där är så brett att varje ny sträcka klarar kontrollen nedan.
  *
  * Förenklingen kan bara välja brytpunkter bland rutorna som sökningen gick
  * igenom. Sökningen räknar i åtta riktningar, och över öppet vatten har många
@@ -1421,9 +1469,10 @@ function friMedLuft(a: Knut, b: Knut, q: Knut): boolean {
  * grannarna kapas hörnet i stället mellan en punkt på vart ben.
  *
  * Varje ny sträcka prövas med friMedLuft: genvägskontrollen som i
- * förenklingen, och dessutom cirka 50 m till land. Linjen dras alltså åt över
- * öppet vatten men aldrig in mot en strand. Den flyttade punkten ligger på en
- * sträcka som redan är godkänd, och en del av en godkänd sträcka är godkänd.
+ * förenklingen, och dessutom cirka 50 m till land, eller så långt som benen
+ * den ersätter redan håller. Linjen dras alltså åt över öppet vatten men inte
+ * in mot en strand. Den flyttade punkten ligger på en sträcka som redan är
+ * godkänd, och en del av en godkänd sträcka är godkänd.
  * Fasta knutar och ankare rörs inte, så mittlinjen i ett trångt sund står
  * kvar. Ett hörn flyttas bara när linjen blir kortare, så det tar slut.
  */
@@ -1629,8 +1678,8 @@ const FAS_KORT = 2.5
  * Båda stegen prövas med genvägskontrollen, men med marginalen FAS_MARGINAL i
  * stället för en halv ruta. Ett kap i en trappa går snett genom den ruta som
  * svängen låg i och kommer som närmast 0,35 rutor från landrutan i innerhörnet.
- * Den snävare marginalen gäller bara här, för korta linjer intill den väg
- * sökningen tog: ett kap är högst 2,5 rutor långt och ett uträtat ben högst
+ * Den snävare marginalen gäller bara här, för korta linjer intill den linje
+ * förenklingen och åtdragningen lämnar: ett kap är högst 2,5 rutor långt och ett uträtat ben högst
  * 5. Linjen kan då gå genom en ruta som vägen inte gick i, men aldrig genom
  * en landruta och aldrig närmare en än FAS_MARGINAL. Finmasken gäller som
  * vanligt, och fasta knutar (mittlinjen i ett trångt sund) rörs inte.
