@@ -26,8 +26,8 @@ Skrivet 2026-11-02 efter att databasen varit nere i tre dygn utan att någon mä
 - Den hade inte sparat något före 2026-11-03: hemligheterna `SUPABASE_URL` och `SUPABASE_SERVICE_ROLE_KEY` saknades i GitHub, och körningen blev ändå grön. Nu blir den röd när de saknas. Den försökte också läsa tabellen `events`, som inte finns; den är borttagen ur listan. Kontrollera efter varje körning att det finns en fil under körningens Artifacts.
 - `SUPABASE_SERVICE_ROLE_KEY` är en hemlig nyckel (`sb_secret_…`, helst en egen som heter `github-backup` så att den kan spärras utan att röra sajten). Repot är publikt, så filen kan laddas ner av alla som är inloggade på GitHub. Den innehåller det som syns på sajten plus de dolda platserna och anteckningarna om varför de är dolda.
 
-## Kartrutorna (delningskorten)
-Kartkortet hämtar rutor från tile.openstreetmap.org i servern. OSM:s regler (operations.osmfoundation.org/policies/tiles) följs: eget User-Agent med kontaktadress, rutorna cachas minst 7 dagar, högst 6 samtidiga hämtningar, erkännandet "Karta © OpenStreetMap-bidragsgivare" syns på kortet. Saknade rutor loggas som `[kartkort] … kartrutor saknas (status …)`. Status 403 eller 429 där betyder att OSM begränsar oss: byt då till en kartleverantör med egen nyckel (sajtens övriga kartor använder också OSM:s rutor).
+## Kartbilderna (turkort, platskort, ruttens miniatyr och delningskortet)
+Servern ritar dem själv ur OpenFreeMaps kartdata (`src/app/api/kartbild/rita.tsx`). Kartdatat sparas i 30 dagar och en färdig bild i ett år, så ett avbrott hos OpenFreeMap märks bara på nya kartor. Fel loggas som `kartbild …` eller `[kartkort] …`. Då syns en lugn yta med rutten på kortet, och delningskortet blir Bild-kortet; inget av det sparas. OpenMapTiles och OpenStreetMap ska alltid stå på bilden.
 
 ## Efter ett avbrott
 1. Kontrollera `https://svalla.se/api/health` (200), att /api/stats visar användare över noll, inloggning och en tursida.

@@ -1,18 +1,18 @@
 /**
- * Svallas egen kartbild till turkort och platskort (Tom 2026-12-25).
+ * Svallas egen kartbild (Tom 2026-12-25): turkort, platskort, rutternas miniatyrer och
+ * delningsbilden. En ritare för alla.
  *
- * Förut byggdes kortens karta av nio rutor från tile.openstreetmap.org och nio sjömärkesrutor.
- * OSM:s server ger ingen garanti, kartan hade andra färger än Utforska, och turens läge skickades
- * till en utomstående server. Nu ritar vår egen server en färdig bild ur OpenFreeMaps kartdata i
- * samma färger som public/kartstil. Här står måtten och adressen; bilden ritas i
- * src/app/api/kartbild/rita.tsx.
+ * Förut byggdes varje karta av rutor från tile.openstreetmap.org: nio på ett kort, upp till 40 på en
+ * delningsbild. OSM:s server ger ingen garanti, kartan hade andra färger än Utforska, och turens läge
+ * skickades till en utomstående server. Nu ritar vår egen server en färdig bild ur OpenFreeMaps
+ * kartdata. Här står måtten och adressen; bilden ritas i src/app/api/kartbild/rita.tsx.
  */
 
 /** Höj när utseendet ändras: bilderna ligger annars kvar i cachen i ett år. */
 export const KARTBILD_VERSION = 1
 
-/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek. */
-export const KARTBILD_STORLEKAR = { '300x300': 19, '600x262': 19, '600x300': 19, '720x540': 20, '640x156': 13 } as const
+/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek; 0 = miniatyr med bara vatten och land. */
+export const KARTBILD_STORLEKAR = { '78x78': 0, '300x300': 19, '600x262': 19, '600x300': 19, '720x540': 20, '640x156': 13 } as const
 export type KartbildStorlek = keyof typeof KARTBILD_STORLEKAR
 export type KartbildTema = 'ljus' | 'mork'
 export type Utsnitt = { lat: number; lng: number; z: number }
@@ -33,10 +33,10 @@ export const latVidY = (y: number, z: number) => (Math.atan(Math.sinh(Math.PI * 
 const rund = (n: number) => Math.round(n * 1e5) / 1e5
 
 /** Utsnitt där hela rutten syns med luft omkring. */
-export function utsnittForRutt(punkter: { lat: number; lng: number }[], w: number, h: number): Utsnitt {
+export function utsnittForRutt(punkter: { lat: number; lng: number }[], w: number, h: number, maxZ = MAX_Z): Utsnitt {
   let s = 90, n = -90, v = 180, o = -180
   for (const p of punkter) { s = Math.min(s, p.lat); n = Math.max(n, p.lat); v = Math.min(v, p.lng); o = Math.max(o, p.lng) }
-  let z = MAX_Z
+  let z = maxZ
   while (z > MIN_Z && (varldX(o, z) - varldX(v, z) > w * 0.74 || varldY(s, z) - varldY(n, z) > h * 0.66)) z -= STEG
   // Mitten räknas i kartans projektion, annars hamnar långa rutter snett i höjdled.
   const lat = latVidY((varldY(s, 0) + varldY(n, 0)) / 2, 0)

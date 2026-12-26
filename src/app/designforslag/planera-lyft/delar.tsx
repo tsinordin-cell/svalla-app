@@ -104,7 +104,7 @@ export function Karta({ rutt, storlek, radie }: { rutt: PlannedRoute; storlek: n
     </div>
   )
   if (!rutt.karta) return reserv
-  return <RuttMiniatyr id={rutt.id} punkter={rutt.punkter ?? []} reserv={reserv} storlek={storlek} radie={radie} />
+  return <RuttMiniatyr punkter={rutt.punkter ?? []} reserv={reserv} storlek={storlek} radie={radie} />
 }
 
 export function VaderRad({ vader, ljus }: { vader: Vader; ljus: boolean }) {

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { kartbildUrl, lasKartbild, latVidY, projektion, utsnittForRutt, varldY } from './kartbild'
 
@@ -44,8 +44,20 @@ describe('kartbilden till turkort och platskort', () => {
       }
     }
   })
+  it('miniatyren: hela rutten syns i 78 px och går inte närmare än zoom 13', () => {
+    const u = utsnittForRutt(korta, 78, 78, 13), till = projektion(u, 78, 78)
+    expect(u.z).toBe(13)
+    for (const [x, y] of lang.map(p => projektion(utsnittForRutt(lang, 78, 78, 13), 78, 78)(p.lat, p.lng)).concat(korta.map(p => till(p.lat, p.lng)))) {
+      expect(Math.min(x, y)).toBeGreaterThan(6); expect(Math.max(x, y)).toBeLessThan(72)
+    }
+  })
+  it('gamla kartservern finns bara kvar som reserv i den stora kartan, där WebGL saknas', () => {
+    const filer = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter(f => /\.tsx?$/.test(f) && !/designforslag|\.test\./.test(f))
+    const kvar = filer.filter(f => readFileSync(`src/${f}`, 'utf8').split('\n').some(r => /(https:\/\/tile\.openstreetmap\.org|(CARTO|OSM)_TILE_)/.test(r)))
+    expect(kvar.sort()).toEqual(['app/upptack/maplibre.ts', 'lib/baskarta.ts', 'lib/map-tiles.ts'])
+  })
   it('ingen karta på korten hämtas längre från OpenStreetMaps server, och källorna syns', () => {
-    for (const fil of ['src/components/RouteMapSVG.tsx', 'src/components/meddelanden/Delar.tsx']) {
+    for (const fil of ['src/components/RouteMapSVG.tsx', 'src/components/meddelanden/Delar.tsx', 'src/app/api/og/share/tur/[id]/rita.tsx']) {
       const kod = readFileSync(fil, 'utf8')
       expect(kod).not.toContain('tile.openstreetmap.org')
       expect(kod).toContain('© OpenMapTiles © OpenStreetMap')

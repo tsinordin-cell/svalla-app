@@ -173,7 +173,6 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
                     och om den inte går att rita, den ritade formen som förut. */}
                 {route.karta ? (
                   <RuttMiniatyr
-                    id={route.id}
                     punkter={route.punkter ?? []}
                     storlek={78}
                     radie={16}

@@ -8,7 +8,7 @@
 import { VectorTile, type VectorTileLayer } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { ImageResponse } from 'next/og'
-import sharp from 'sharp'
+import sharp, { type Sharp } from 'sharp'
 import { ogTypsnitt } from '../og/_typsnitt/typsnitt'
 import { KARTBILD_STORLEKAR, varldX, varldY, type KartbildStorlek, type KartbildTema, type Utsnitt } from '@/lib/kartbild'
 
@@ -18,7 +18,10 @@ export const FARG = {
   mork: { land: '#2a333b', park: '#2a3a2f', skog: '#28382d', vatten: '#0c1f2c', kust: '#3f6f88', hus: '#384148', brygga: '#46505a', stig: '#3c464e', vag: '#3a444c', vagkant: '#30383f', rals: '#46505a', namn: '#d5dde2', vattennamn: '#8cbcd4', gloria: '#141c22' },
 } as const
 
-const SKALA = 2
+/** Delningsbilden: nattmörk, så att den orange rutten och den vita texten bär bilden. */
+export const NATT = { land: '#0d1721', park: '#0e1b1f', skog: '#0f1d20', vatten: '#12344d', kust: '#3b7592', hus: '#15212c', brygga: '#2a3b49', stig: '#17232e', vag: '#1e2c39', vagkant: '#0d1721', rals: '#22313e', namn: '#b9c7d1', vattennamn: '#7fb0cb', gloria: '#0b1620' }
+type Farger = Record<keyof typeof NATT, string>
+
 const DYGN = 24 * 3600
 
 /** Rutornas adress innehåller kartdatats datum och byts när OpenFreeMap släpper nytt. */
@@ -40,12 +43,13 @@ async function hamtaRuta(mall: string, z: number, x: number, y: number): Promise
 type Namn = { text: string; x: number; y: number; vatten: boolean; vikt: number }
 const VIKT: Record<string, number> = { city: 0, town: 1, island: 2, village: 3, suburb: 4, islet: 5, hamlet: 6 }
 
-/** Ortnamn utan krockar: viktigast först, hela namnet inom bilden och ovanför källraden, högst åtta. */
-function valjNamn(alla: Namn[], w: number, h: number, storlek: number): Namn[] {
+/** Ortnamn utan krockar: viktigast först, hela namnet inom bilden och ovanför källraden, inte på rutten, högst åtta. */
+function valjNamn(alla: Namn[], { w, h, namn: storlek, namnyta: [topp, botten] = [storlek, h - storlek * 2.4], undvik = [] }: Karta): Namn[] {
   const tagna: (Namn & { b: number })[] = []
   for (const n of [...alla].sort((a, b) => a.vikt - b.vikt)) {
     const b = n.text.length * storlek * 0.56 + 8
-    if (n.x - b / 2 < 4 || n.x + b / 2 > w - 4 || n.y < storlek || n.y > h - storlek * 2.4) continue
+    if (n.x - b / 2 < 4 || n.x + b / 2 > w - 4 || n.y < topp || n.y > botten) continue
+    if (undvik.some(([x, y]) => Math.abs(x - n.x) < b / 2 + 14 && Math.abs(y - n.y) < storlek + 14)) continue
     if (tagna.some(t => t.text === n.text || (Math.abs(t.x - n.x) < (t.b + b) / 2 + 12 && Math.abs(t.y - n.y) < storlek * 2))) continue
     tagna.push({ ...n, b })
     if (tagna.length === 8) break
@@ -53,9 +57,27 @@ function valjNamn(alla: Namn[], w: number, h: number, storlek: number): Namn[] {
   return tagna
 }
 
+type Karta = {
+  w: number; h: number; farg: Farger
+  /** Bildpunkter per punkt: 2 är skarpt på en telefon. */
+  skala: number
+  /** Ortnamnens storlek. 0 = bara vatten och land. */
+  namn: number
+  /** Överst och nederst för ortnamnen, om något annat ligger ovanpå kartan. */
+  namnyta?: [number, number]
+  /** Punkter (ruttens) som ortnamnen inte får täcka. */
+  undvik?: [number, number][]
+}
+
+/** Kortens bild. Servern vet inte var rutten går, bara vilket utsnitt kortet vill ha. */
 export async function ritaKartbild(u: Utsnitt, storlek: KartbildStorlek, tema: KartbildTema): Promise<Buffer> {
   const [w, h] = storlek.split('x').map(Number) as [number, number]
-  const f = FARG[tema]
+  const namn = KARTBILD_STORLEKAR[storlek]
+  return (await ritaKarta(u, { w, h, namn, farg: FARG[tema], skala: namn ? 2 : 3 })).webp({ quality: 82 }).toBuffer()
+}
+
+export async function ritaKarta(u: Utsnitt, karta: Karta): Promise<Sharp> {
+  const { w, h, farg: f, skala } = karta
   // Vektorrutorna är ritade för 512 px, alltså ett steg grövre än zoomen. Finast är 14.
   const tz = Math.max(0, Math.min(14, Math.floor(u.z - 1)))
   const px = 256 * 2 ** (u.z - tz), antal = 2 ** tz
@@ -93,6 +115,7 @@ export async function ritaKartbild(u: Utsnitt, storlek: KartbildStorlek, tema: K
     }
     const linje = (farg: string, bredd: number) => `fill="none" stroke="${farg}" stroke-width="${bredd.toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"`
     const L = ruta.layers, vag = L.transportation
+    if (!karta.namn) { lagg('vatten', bana(L.water, 3, () => true), `fill="${f.vatten}"`); continue }
     lagg('park', bana(L.park, 3, () => true), `fill="${f.park}"`)
     lagg('skog', bana(L.landcover, 3, k => k === 'wood'), `fill="${f.skog}"`)
     lagg('vatten', bana(L.water, 3, () => true), `fill="${f.vatten}" stroke="${f.kust}" stroke-width="0.9"`)
@@ -117,26 +140,24 @@ export async function ritaKartbild(u: Utsnitt, storlek: KartbildStorlek, tema: K
     }
   }
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * SKALA}" height="${h * SKALA}" viewBox="0 0 ${w} ${h}"><defs>${klipp.join('')}</defs><rect width="${w}" height="${h}" fill="${f.land}"/>${Object.values(niva).flat().join('')}</svg>`
-  const valda = valjNamn(namn, w, h, KARTBILD_STORLEKAR[storlek])
-  const lager = valda.length ? [{ input: Buffer.from(await namnlager(valda, w, h, storlek, f).arrayBuffer()) }] : []
-  return sharp(Buffer.from(svg)).composite(lager).webp({ quality: 82 }).toBuffer()
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * skala}" height="${h * skala}" viewBox="0 0 ${w} ${h}"><defs>${klipp.join('')}</defs><rect width="${w}" height="${h}" fill="${f.land}"/>${Object.values(niva).flat().join('')}</svg>`
+  const valda = valjNamn(namn, karta)
+  return sharp(Buffer.from(svg)).composite(valda.length ? [{ input: await namnlager(valda, karta) }] : [])
 }
 
 /** Namnen ritas med Svallas inbakade typsnitt: servern har inga egna. */
-function namnlager(valda: Namn[], w: number, h: number, storlek: KartbildStorlek, f: (typeof FARG)[KartbildTema]): { arrayBuffer: () => Promise<ArrayBuffer> } {
-  const px = KARTBILD_STORLEKAR[storlek] * SKALA, g = f.gloria
-  const gloria = [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, -2], [-2, 2], [2, 2]].map(([x, y]) => `${x}px ${y}px 1px ${g}`).join(', ')
-  return {
-    arrayBuffer: async () => new ImageResponse(
-      (
-        <div style={{ display: 'flex', position: 'relative', width: '100%', height: '100%' }}>
-          {valda.map((n, i) => (
-            <div key={i} style={{ position: 'absolute', display: 'flex', justifyContent: 'center', left: n.x * SKALA - 400, top: n.y * SKALA - px * 0.6, width: 800, fontFamily: 'Inter', fontWeight: 700, fontSize: px, lineHeight: 1.2, color: n.vatten ? f.vattennamn : f.namn, textShadow: gloria }}>{n.text}</div>
-          ))}
-        </div>
-      ),
-      { width: w * SKALA, height: h * SKALA, fonts: await ogTypsnitt() },
-    ).arrayBuffer(),
-  }
+async function namnlager(valda: Namn[], { w, h, farg: f, skala, namn }: Karta): Promise<Buffer> {
+  const px = namn * skala, r = 1.5 * skala
+  const gloria = [[-r, 0], [r, 0], [0, -r], [0, r], [-r * 0.7, -r * 0.7], [r * 0.7, -r * 0.7], [-r * 0.7, r * 0.7], [r * 0.7, r * 0.7]].map(([x, y]) => `${x}px ${y}px 1px ${f.gloria}`).join(', ')
+  const bild = new ImageResponse(
+    (
+      <div style={{ display: 'flex', position: 'relative', width: '100%', height: '100%' }}>
+        {valda.map((n, i) => (
+          <div key={i} style={{ position: 'absolute', display: 'flex', justifyContent: 'center', left: n.x * skala - 400, top: n.y * skala - px * 0.6, width: 800, fontFamily: 'Inter', fontWeight: 700, fontSize: px, lineHeight: 1.2, color: n.vatten ? f.vattennamn : f.namn, textShadow: gloria }}>{n.text}</div>
+        ))}
+      </div>
+    ),
+    { width: w * skala, height: h * skala, fonts: await ogTypsnitt() },
+  )
+  return Buffer.from(await bild.arrayBuffer())
 }
