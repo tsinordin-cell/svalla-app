@@ -93,6 +93,18 @@
         [59.3091922, 18.1010882], [59.3096021, 18.1009601], [59.312226, 18.1024134],
         [59.3140621, 18.1053017], [59.3154199, 18.1075576], [59.3164724, 18.1075694]
       ]
+    },
+    {
+      "namn": "Stegesund",
+      "kalla": "Farbarhet: VÄNTAR PÅ TOMS BEKRÄFTELSE. Förberedd 2026-12-26 och får inte gå till main före den. Belägg ur kartan (OpenStreetMap via OpenFreeMap, kartdatum 20261220), avläst 2026-12-26: färjebryggorna Stegesund [59.41318, 18.36779] och Skarpöborg [59.41400, 18.37145] ligger i sundet, en färjeled (route=ferry) går genom det och följer mittlinjen, och ingen bro i kartans väglager korsar mittlinjen. Djupgående, segelfri höjd och fartbegränsning är inte källbelagda och står därför tomma. Inte kontrollerat mot sjökort. BAKGRUND: rastret har sundet stängt (som trängst 24 m från mittlinjen till ett skär mitt i sundet). MÄTT 2026-12-26: utan passagen går 267 av planerarens rutter söder om Skarpö, under Skarpöbron, vars segelfria höjd Svalla inte känner, bland dem turförslaget Stockholm till Sandhamn. MITTLINJEN ÄR RÄKNAD UR KARTANS VATTENYTA 2026-12-26 (OpenStreetMap via OpenFreeMap, kartdatum 20261220, scripts/mittlinje-ur-kartan.mjs --fran=59.4085,18.3625 --till=59.4215,18.3790 --oppet=80 --utstick=40 --marginal=250): den går mitt i vattnet genom hela sundet, 1 268 m lång, 0 prov på land av 2 543 (var halv meter), som närmast 24,2 m från land enligt kartan vid [59.41592, 18.37190], ändarna 97 m och 110 m från land. Närmast land är ett skär mitt i sundets trånga del: linjen går väster om det, som färjeleden. PROVAT 2026-12-26: tre kortare linjer (330, 285 och 721 m) gav en krok eller fler svängar där rutten går in på linjen, den här gav jämnast väg.",
+      "maxDjupM": null,
+      "segelfriHojdM": null,
+      "mittlinje": [
+        [59.408905, 18.362479], [59.410154, 18.362426], [59.410522, 18.362717],
+        [59.412902, 18.368508], [59.413814, 18.370017], [59.415027, 18.371465],
+        [59.41597, 18.371924], [59.416406, 18.372418], [59.416909, 18.37263],
+        [59.41802, 18.374173]
+      ]
     }
   ]
 }

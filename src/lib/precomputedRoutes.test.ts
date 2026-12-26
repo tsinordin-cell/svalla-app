@@ -117,13 +117,14 @@ describe('precomputed-routes', () => {
     // Öppet vatten, orörda — sidorna citerar dem som källa (KÄLLA-kommentarer).
     // 2026-12-26: alla rutter räknades om med vägsökningen, som håller en halv
     // ruta till land (Vaxholm 20,3 → 20,2 km, Sandhamn 58,9 → 59,8, Möja 55,5 →
-    // 55,4). Sandhamn går nu söder om Rindö i stället för norr om, och låg före
-    // omräkningen 1,7 m från land som närmast. Ändras ett tal här ska
-    // kommentarerna på sidorna som citerar det ändras med.
+    // 55,4). Sandhamn gick då söder om Rindö, och låg före omräkningen 1,7 m
+    // från land som närmast. Samma dag öppnades Stegesund som passage: Sandhamn
+    // 59,8 → 58,9 km och Möja 55,4 → 54,5, båda genom sundet. Ändras ett tal här
+    // ska kommentarerna på sidorna som citerar det ändras med.
     expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.2)
-    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(59.8)
+    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.9)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
-    expect(by['stromkajen_to_moja']!.distanceKm).toBe(55.4)
+    expect(by['stromkajen_to_moja']!.distanceKm).toBe(54.5)
   })
 
   it('kända omvägar > 2,5× fågelvägen: listan ska bara krympa', () => {

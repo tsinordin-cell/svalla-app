@@ -43,7 +43,7 @@ const ITEMS: LandingItem[] = [
  icon: '⛵',
  title: 'Sandhamn',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se/images/pdf/distanstabeller.pdf, läst 2026-08-16): Stockholm–Sandhamn 31 nm. Egen ruttmotor mäter 33,7 nm — 31 är tabellvärdet längs utprickad led.
- description: 'KSSS:s hemmahamn och ytterskärgårdens kronjuvel. Ca 32 sjömil (60 km) från Stockholm, 5 till 8 timmars segling. Sandhamns Värdshus, flera gästhamnar och ett livligt sommarliv. Cinderella trafikerar linjen dagligen under säsong.',
+ description: 'KSSS:s hemmahamn och ytterskärgårdens kronjuvel. Ca 32 sjömil (59 km) från Stockholm, 5 till 8 timmars segling. Sandhamns Värdshus, flera gästhamnar och ett livligt sommarliv. Cinderella trafikerar linjen dagligen under säsong.',
  href: '/o/sandhamn',
  meta: 'Yttre skärgården · 32 sjömil · Cinderella',
  },
@@ -78,11 +78,11 @@ const ITEMS: LandingItem[] = [
  icon: '🍦',
  title: 'Möja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
- description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Cirka 30 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
+ description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Cirka 29 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
  href: '/o/moja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
-    // UPPMÄTT: precomputed-routes stromkajen_to_moja 55,4 km = 29,9 NM till Möjaström brygga, validated (omräknad 2026-12-26, var 55,5 km; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
-    meta: 'Mellanskärgården · 30 sjömil',
+    // UPPMÄTT: precomputed-routes stromkajen_to_moja 54,5 km = 29,4 NM till Möjaström brygga, validated (omräknad 2026-12-26 genom Stegesund, var 55,5 km; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
+    meta: 'Mellanskärgården · 29 sjömil',
  },
  {
  icon: '🌊',
@@ -162,7 +162,7 @@ export default function StockholmsSkargardPage() {
  </>
  }
  itemsTitle="Populära destinationer i Stockholms skärgård"
- // UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 59,8 km = 32,3 NM (omräknad 2026-12-26 med en halv rutas marginal till land; var 58,9 km = 31,8 NM). Texten säger 32 sjömil.
+ // UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 58,9 km = 31,8 NM (omräknad 2026-12-26 med en halv rutas marginal till land, genom Stegesund). Texten säger 32 sjömil.
  itemsDescription="Sex klassiska öar, från Fjäderholmarna 25 minuter från Skeppsbron i Gamla stan till Sandhamn 32 sjömil ut i ytterskärgården."
  items={ITEMS}
  deeperContent={
@@ -233,7 +233,7 @@ export default function StockholmsSkargardPage() {
  Hur långt är det att segla från Stockholm till Sandhamn?
  </h3>
  <p>
- {/* UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 59,8 km = 32,3 NM (omräknad 2026-12-26 med en halv rutas marginal till land; var 58,9 km = 31,8 NM). Texten säger ungefär 32 sjömil. */}
+ {/* UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 58,9 km = 31,8 NM (omräknad 2026-12-26 med en halv rutas marginal till land, genom Stegesund). Texten säger ungefär 32 sjömil. */}
  Det är ungefär 32 sjömil från Stockholms inlopp till Sandhamn, motsvarar knappt 60 kilometer. Med god vind och rätt segeltrim tar det mellan 5 och 8 timmar. Många seglare delar resan på två dagar och gör ett mellanstop i Vaxholm eller vid en ö i mellanskärgården.
  </p>
 

@@ -159,6 +159,8 @@ describe('ruttmotorn i de trånga sunden', () => {
     { namn: 'Skurusundet', a: [59.29996, 18.22584], b: [59.3341, 18.21608], passager: ['Skurusundet'] },
     { namn: 'Farstaviken', a: [59.31905, 18.34744], b: [59.32646, 18.36786], passager: ['Farstaviken, inloppet'] },
     { namn: 'Danvikskanalen', a: [59.31905, 18.11489], b: [59.30692, 18.0998], passager: ['Danvikskanalen'] },
+    // Från Vaxholmsfjärden söder om sundet till Trälhavet norr om det.
+    { namn: 'Stegesund', a: [59.4066, 18.359], b: [59.4228, 18.379], passager: ['Stegesund'] },
   ]
 
   it('provrutterna täcker alla passager', () => {
@@ -184,9 +186,15 @@ describe('ruttmotorn i de trånga sunden', () => {
         for (const namn of g.passager) {
           const p = PASSAGER.find(q => q.namn === namn)!
           // Genom hela sundet: ingen punkt på mittlinjen ligger långt från rutten.
-          for (const m of p.mittlinje) expect(meterTillVag(m, vag!), `${namn} ${JSON.stringify(m)}`).toBeLessThan(100)
+          // Stegesunds två första punkter ligger i den breda infarten, se nedan.
+          for (const m of namn === 'Stegesund' ? p.mittlinje.slice(2) : p.mittlinje) expect(meterTillVag(m, vag!), `${namn} ${JSON.stringify(m)}`).toBeLessThan(100)
           // Precis på linjen där det är trångt.
-          const foljer = p.varningspunkter ?? (namn === 'Skurusundet' ? [] : p.mittlinje.slice(1, -1))
+          // Stegesund: mittlinjens fem första punkter ligger i sundets breda
+          // södra del (över 200 m vatten), där rutten får gena. Den trånga delen
+          // är punkt 5 till 8. MÄTT 2026-12-26 på fem rutter åt båda håll: 0,0 m
+          // från var och en av dem.
+          const foljer = p.varningspunkter
+            ?? (namn === 'Skurusundet' ? [] : namn === 'Stegesund' ? p.mittlinje.slice(5, -1) : p.mittlinje.slice(1, -1))
           for (const m of foljer) expect(meterTillVag(m, vag!), `${namn} ${JSON.stringify(m)}`).toBeLessThan(2)
         }
       })

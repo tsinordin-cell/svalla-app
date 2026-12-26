@@ -28,12 +28,16 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * går den 12,5 m (förut 1,7 m). Fjäderholmarna och Vaxholm är provade om
  * samma dag och är oförändrade. 0 m över land på alla tre.
  *
+ * Sandhamn är provad en gång till samma dag, med Stegesund öppet som
+ * passage: 59,7 km blev 58,9, fortfarande 40 punkter, linjen går genom
+ * Stegesund, och som närmast land går den 13,1 m. 0 m över land.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
   'stockholm-fjaderholmarna': { km: 6.5, punkter: 9 },
-  'stockholm-sandhamn': { km: 59.7, punkter: 40 },
+  'stockholm-sandhamn': { km: 58.9, punkter: 40 },
   'stockholm-vaxholm': { km: 19.8, punkter: 15 },
 }
 
