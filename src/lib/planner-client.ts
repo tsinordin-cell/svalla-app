@@ -67,6 +67,30 @@ export function isLandlocked(d: Departure): boolean {
   return waterOf(d) === 'insjo'
 }
 
+/** Hamnen ur listan som ligger i punkten. Samma tolerans som de färdigräknade rutterna slås upp med: 0,0008°, cirka 80 m. */
+const HAMN_TOL = 0.0008
+function hamnIPunkten(lat: number, lng: number): Departure | null {
+  return DEPARTURES.find(d => Math.abs(d.lat - lat) < HAMN_TOL && Math.abs(d.lng - lng) < HAMN_TOL) ?? null
+}
+
+/**
+ * Sant när båda punkterna är hamnar ur listan och sträckan mellan dem kräver
+ * slussning. Då finns ingen väg att söka efter, och svaret kan ges direkt.
+ *
+ * VARFÖR (MÄTT 2026-12-26 på svalla.se): sökningen letade igenom hela
+ * skärgården innan den gav upp. Vaxholm till Stadshuskajen tog 5,1 s och
+ * Sandhamn till Sigtuna 31,7 s, för ett besked som hamnlistan redan har.
+ * Samma dag, över alla 3 160 hamnpar: vartenda ett av de 1 160 paren mellan
+ * Mälaren och Saltsjön slutade utan väg, så genvägen ändrar inget svar.
+ *
+ * Bara exakta hamnpunkter (80 m). En punkt som inte är en hamn ur listan
+ * får sökningen avgöra, som förut.
+ */
+export function slussMellanHamnar(startLat: number, startLng: number, endLat: number, endLng: number): boolean {
+  const a = hamnIPunkten(startLat, startLng), b = hamnIPunkten(endLat, endLng)
+  return a !== null && b !== null && requiresLock(a, b)
+}
+
 const DEG_TO_RAD = Math.PI / 180
 const EARTH_R_KM = 6371
 
