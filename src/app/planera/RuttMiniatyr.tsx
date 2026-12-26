@@ -18,7 +18,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CARTO_TILE_LIGHT } from '@/lib/map-tiles'
 
 const STORLEK = 60
-const VERSION = 'v2'
+const VERSION = 'v3'
 const MAX_VANTAN_MS = 9000
 const RUTA = 256
 const MAX_ZOOM = 13
@@ -46,18 +46,52 @@ function forhoje(): number {
   return Math.min(Math.max(window.devicePixelRatio || 1, 2), 3)
 }
 
-function nyckel(id: string, tema: Tema, n: number, storlek: number): string {
-  // Storleken ingår bara när den inte är standard, så sparade bilder på 60 px gäller som förut.
-  const s = storlek === STORLEK ? '' : `:${storlek}`
-  return `svalla:ruttbild:${VERSION}:${tema}:${id}:${n}${s}`
+/**
+ * Kort kontrollsumma av vägen. Förut ingick bara antalet punkter i nyckeln, så
+ * en rutt som räknats om med samma antal punkter hade visat sin gamla bild för
+ * alltid (2026-12-26).
+ */
+function fingeravtryck(punkter: Punkt[]): string {
+  let h = 2166136261
+  for (const [lat, lng] of punkter) {
+    h = Math.imul(h ^ Math.round(lat * 1e5), 16777619)
+    h = Math.imul(h ^ Math.round(lng * 1e5), 16777619)
+  }
+  return (h >>> 0).toString(36)
+}
+
+/** Allt som är sparat för en rutt i ett tema börjar så här. */
+function ruttPrefix(id: string, tema: Tema): string {
+  return `svalla:ruttbild:${VERSION}:${tema}:${id}:`
+}
+
+/** Nyckeln för just den här vägen. Storleken läggs till bara när den inte är standard. */
+function nyckel(vagPrefix: string, storlek: number): string {
+  return storlek === STORLEK ? vagPrefix : `${vagPrefix}:${storlek}`
 }
 
 function lasSparad(k: string): string | null {
   try { return window.localStorage.getItem(k) } catch { return null }
 }
 
-function spara(k: string, url: string): void {
-  try { window.localStorage.setItem(k, url) } catch { /* fullt eller avstängt: bilden ritas igen nästa gång */ }
+/**
+ * Sparar bilden och tar bort det som inte längre gäller: ruttens bilder av en
+ * äldre väg (rutten har räknats om) och bilder från äldre versioner av filen.
+ * Samma väg i en annan storlek får ligga kvar.
+ */
+function spara(k: string, url: string, ruttensPrefix: string, vagPrefix: string): void {
+  try {
+    const bort: string[] = []
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const n = window.localStorage.key(i)
+      if (!n || !n.startsWith('svalla:ruttbild:')) continue
+      const gammalVersion = !n.startsWith(`svalla:ruttbild:${VERSION}:`)
+      const gammalVag = n.startsWith(ruttensPrefix) && n !== vagPrefix && !n.startsWith(`${vagPrefix}:`)
+      if (gammalVersion || gammalVag) bort.push(n)
+    }
+    bort.forEach(n => window.localStorage.removeItem(n))
+    window.localStorage.setItem(k, url)
+  } catch { /* fullt eller avstängt: bilden ritas igen nästa gång */ }
 }
 
 /** Linjen och prickarna, samma lager som ruttsidan (PlaneraMap.tsx). */
@@ -233,7 +267,9 @@ export default function RuttMiniatyr({ id, punkter, reserv, storlek = STORLEK, r
   useEffect(() => {
     if (punkter.length < 2) return
     const tema = aktuelltTema()
-    const k = nyckel(id, tema, punkter.length, storlek)
+    const ruttensPrefix = ruttPrefix(id, tema)
+    const vagPrefix = ruttensPrefix + fingeravtryck(punkter)
+    const k = nyckel(vagPrefix, storlek)
     const sparad = lasSparad(k)
     if (sparad) { setUrl(sparad); return }
     if (!ref.current) return
@@ -246,7 +282,7 @@ export default function RuttMiniatyr({ id, punkter, reserv, storlek = STORLEK, r
         punkter, tema, storlek,
         klar: (u) => {
           if (!u) return
-          spara(k, u)
+          spara(k, u, ruttensPrefix, vagPrefix)
           if (!avbruten) setUrl(u)
         },
       })
