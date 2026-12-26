@@ -11,7 +11,7 @@
  * och land pixel för pixel i telefonen. Tills bilden är klar, och om den inte går att hämta, syns
  * den ritade formen (reserv).
  */
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { KartrutaImg } from '@/components/Kartruta'
 import { kartbildUrl, projektion, utsnittForRutt } from '@/lib/kartbild'
 import { useMorktTema } from '@/lib/useMorktTema'
@@ -42,6 +42,11 @@ export default function RuttMiniatyr({ punkter, reserv, storlek = RUTA, radie = 
       start: xy[0]!, mal: xy[xy.length - 1]!,
     }
   }, [punkter, morkt])
+
+  // Till 2026-12-26 sparades färdiga miniatyrer i telefonen. De används inte längre och tar bara plats.
+  useEffect(() => {
+    try { for (const k of Object.keys(localStorage)) if (k.startsWith('svalla:ruttbild:')) localStorage.removeItem(k) } catch { /* privat läge */ }
+  }, [])
 
   const synlig = karta !== null && klar === karta
   const linje = { d, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const

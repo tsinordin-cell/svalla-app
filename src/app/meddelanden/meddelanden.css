@@ -345,7 +345,7 @@ a.md-sam-vem:active .md-sam-namn { transform: scale(0.97); }
 .md-karta { position: relative; overflow: hidden; height: 156px; background: #aad3df; display: block; }
 .md-mosaik { position: absolute; width: 768px; height: 768px; }
 .md-mosaik img { position: absolute; width: 256px; height: 256px; max-width: none; user-select: none; -webkit-user-drag: none; display: block; }
-.md-bas { position: absolute; left: 50%; top: 0; width: 640px; height: 156px; max-width: none; margin-left: -320px; display: block; }
+.md-bas { position: absolute; width: 640px; height: 188px; max-width: none; display: block; }
 /* Mörkt tema: bara grundkartan inverteras, sjömärkena behåller sina färger */
 [data-theme="dark"] .md-karta { background: #1b2c38; }
 .md-nal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25)); pointer-events: none; }

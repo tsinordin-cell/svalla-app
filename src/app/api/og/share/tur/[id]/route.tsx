@@ -84,7 +84,7 @@ export async function GET(
  )().catch((e: unknown) => {
  // Kartdatat gick inte att hämta. Bild-kortet duger att dela, men sparas inte: nästa försök får kartan.
  if (style !== 'map') throw e
- console.error('[kartkort]', e instanceof Error ? e.message.replace(/ruta \d+\/\d+\/\d+/, 'ruta') : 'okänt fel')
+ console.error('[kartkort]', e instanceof Error ? e.message : 'okänt fel')
  cache = 'no-store'
  return rita('photo')
  })

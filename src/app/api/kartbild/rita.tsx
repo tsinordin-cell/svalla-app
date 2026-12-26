@@ -32,12 +32,19 @@ async function rutadress(): Promise<string> {
   return mall
 }
 
-async function hamtaRuta(mall: string, z: number, x: number, y: number): Promise<VectorTile> {
+/** Ett nytt försök: en enda ruta som hakar upp sig ska inte fälla hela kartan. */
+async function hamtaRuta(mall: string, z: number, x: number, y: number, sista = false): Promise<VectorTile> {
   const url = mall.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))
-  const r = await fetch(url, { next: { revalidate: 30 * DYGN }, signal: AbortSignal.timeout(5000) })
-  // En saknad ruta skulle bli land mitt i havet. Hellre ingen bild alls.
-  if (r.status !== 200) throw new Error(`kartbild: ruta ${z}/${x}/${y} gav ${r.status}`)
-  return new VectorTile(new Pbf(new Uint8Array(await r.arrayBuffer())))
+  try {
+    const r = await fetch(url, { next: { revalidate: 30 * DYGN }, signal: AbortSignal.timeout(4000) })
+    // En saknad ruta skulle bli land mitt i havet. Hellre ingen bild alls.
+    if (r.status !== 200) throw new Error(String(r.status))
+    return new VectorTile(new Pbf(new Uint8Array(await r.arrayBuffer())))
+  } catch (e) {
+    if (!sista) return hamtaRuta(mall, z, x, y, true)
+    // Inte vilken ruta: felet loggas, och rutan säger var någon varit.
+    throw new Error(`kartbild: en kartruta gick inte att hämta (${e instanceof Error ? e.message.slice(0, 40) : 'okänt'})`)
+  }
 }
 
 type Namn = { text: string; x: number; y: number; vatten: boolean; vikt: number }
@@ -73,7 +80,9 @@ type Karta = {
 export async function ritaKartbild(u: Utsnitt, storlek: KartbildStorlek, tema: KartbildTema): Promise<Buffer> {
   const [w, h] = storlek.split('x').map(Number) as [number, number]
   const namn = KARTBILD_STORLEKAR[storlek]
-  return (await ritaKarta(u, { w, h, namn, farg: FARG[tema], skala: namn ? 2 : 3 })).webp({ quality: 82 }).toBuffer()
+  // Den breda kartan visas i två tredjedelars storlek: skala 1 är 1,5 bildpunkter per punkt på en dator.
+  const skala = w > 1000 ? 1 : namn ? 2 : 3
+  return (await ritaKarta(u, { w, h, namn, farg: FARG[tema], skala })).webp({ quality: 82 }).toBuffer()
 }
 
 export async function ritaKarta(u: Utsnitt, karta: Karta): Promise<Sharp> {
@@ -134,7 +143,8 @@ export async function ritaKarta(u: Utsnitt, karta: Karta): Promise<Sharp> {
       for (let i = 0; i < (lager?.length ?? 0); i++) {
         const v = lager!.feature(i), text = v.properties['name:sv'] ?? v.properties.name, klass = String(v.properties.class ?? '')
         const p = v.type === 1 ? v.loadGeometry()[0]?.[0] : undefined
-        if (!p || typeof text !== 'string' || text.length > 28 || (!vatten && !(klass in VIKT))) continue
+        // Bara tecken som typsnittet har: annars hämtar next/og ett typsnitt från Google.
+        if (!p || typeof text !== 'string' || !/^[ -~\u00a0-\u00ff’–]{1,28}$/.test(text) || (!vatten && !(klass in VIKT))) continue
         namn.push({ text, vatten, x: ox + (p.x / lager!.extent) * px, y: oy + (p.y / lager!.extent) * px, vikt: (vatten ? 3.5 : VIKT[klass]!) + Number(v.properties.rank ?? 50) / 1000 })
       }
     }

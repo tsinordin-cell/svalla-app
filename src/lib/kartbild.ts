@@ -11,8 +11,8 @@
 /** Höj när utseendet ändras: bilderna ligger annars kvar i cachen i ett år. */
 export const KARTBILD_VERSION = 1
 
-/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek; 0 = miniatyr med bara vatten och land. */
-export const KARTBILD_STORLEKAR = { '78x78': 0, '300x300': 19, '600x262': 19, '600x300': 19, '720x540': 20, '640x156': 13 } as const
+/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek; 0 = miniatyr med bara vatten och land. 2560x540 är turens stora karta på dator. */
+export const KARTBILD_STORLEKAR = { '78x78': 0, '300x300': 19, '600x262': 19, '600x300': 19, '720x540': 20, '2560x540': 20, '640x188': 13 } as const
 export type KartbildStorlek = keyof typeof KARTBILD_STORLEKAR
 export type KartbildTema = 'ljus' | 'mork'
 export type Utsnitt = { lat: number; lng: number; z: number }
@@ -29,18 +29,26 @@ export const varldY = (lat: number, z: number) => {
 /** Latituden vid en bildpunkt i höjdled, varldY baklänges. */
 export const latVidY = (y: number, z: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / (256 * 2 ** z)))) * 180) / Math.PI
 
-/** Mitten avrundad till cirka en meter, så att samma tur alltid ger samma adress. */
-const rund = (n: number) => Math.round(n * 1e5) / 1e5
+/**
+ * Mitten flyttad till närmaste punkt i ett rutnät, på platskortet 32 bildpunkter (cirka 150 meter).
+ * Adressen till bilden hamnar i loggar, och där ska det inte stå exakt var någon varit eller delat
+ * sin position. Rutten och nålen ritas av telefonen och ligger ändå rätt. Närliggande kartor delar bild.
+ */
+export function grovMitt(lat: number, lng: number, z: number, steg: number): Utsnitt {
+  const nat = (n: number) => Math.round(n / steg) * steg, rund = (n: number) => Math.round(n * 1e5) / 1e5
+  return { lat: rund(latVidY(nat(varldY(lat, z)), z)), lng: rund((nat(varldX(lng, z)) / (256 * 2 ** z)) * 360 - 180), z }
+}
 
 /** Utsnitt där hela rutten syns med luft omkring. */
 export function utsnittForRutt(punkter: { lat: number; lng: number }[], w: number, h: number, maxZ = MAX_Z): Utsnitt {
   let s = 90, n = -90, v = 180, o = -180
   for (const p of punkter) { s = Math.min(s, p.lat); n = Math.max(n, p.lat); v = Math.min(v, p.lng); o = Math.max(o, p.lng) }
+  const steg = Math.min(w, h) < 100 ? 4 : 16 // rutnätet i grovMitt; rutten ska få plats även när mitten flyttas
   let z = maxZ
-  while (z > MIN_Z && (varldX(o, z) - varldX(v, z) > w * 0.74 || varldY(s, z) - varldY(n, z) > h * 0.66)) z -= STEG
+  while (z > MIN_Z && (varldX(o, z) - varldX(v, z) > w * 0.74 - steg || varldY(s, z) - varldY(n, z) > h * 0.66 - steg)) z -= STEG
   // Mitten räknas i kartans projektion, annars hamnar långa rutter snett i höjdled.
   const lat = latVidY((varldY(s, 0) + varldY(n, 0)) / 2, 0)
-  return { lat: rund(lat), lng: rund((v + o) / 2), z }
+  return grovMitt(lat, (v + o) / 2, z, steg)
 }
 
 /** Från lat/lng till bildpunkt i kartbilden. Samma räkning som när servern ritar. */

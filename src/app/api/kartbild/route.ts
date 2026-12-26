@@ -17,15 +17,18 @@ export async function GET(req: NextRequest) {
   const k = lasKartbild(new URL(req.url).searchParams)
   if (!k) return new Response('Ogiltig karta', { status: 400, headers: FEL })
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? req.headers.get('x-real-ip') ?? 'unknown'
-  if (!(await checkRateLimit(`kartbild:${ip}`, 60, 60_000))) return new Response('För många kartor', { status: 429, headers: FEL })
+  // Bara nya kartor kommer hit, färdiga ligger i cachen. Det andra taket skyddar servern om många hjälps åt.
+  if (!(await checkRateLimit(`kartbild:${ip}`, 60, 60_000)) || !(await checkRateLimit('kartbild:alla', 600, 60_000))) {
+    return new Response('För många kartor', { status: 429, headers: FEL })
+  }
   try {
     const bild = await ritaKartbild(k, k.storlek, k.tema)
     return new Response(new Uint8Array(bild), {
       headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable' },
     })
   } catch (e) {
-    // Bara feltexten: adressen innehåller var någon varit.
-    console.error('kartbild', e instanceof Error ? e.message.replace(/ruta \d+\/\d+\/\d+/, 'ruta') : 'okänt fel')
+    // Bara feltexten: adressen innehåller ungefär var någon varit.
+    console.error(e instanceof Error ? e.message : 'kartbild: okänt fel')
     return new Response('Kartan gick inte att rita', { status: 502, headers: FEL })
   }
 }

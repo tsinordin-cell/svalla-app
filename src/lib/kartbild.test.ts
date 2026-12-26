@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { kartbildUrl, lasKartbild, latVidY, projektion, utsnittForRutt, varldY } from './kartbild'
+import { grovMitt, kartbildUrl, lasKartbild, latVidY, projektion, utsnittForRutt, varldY } from './kartbild'
 
 const las = (url: string) => lasKartbild(new URL(url, 'https://svalla.se').searchParams)
 
@@ -17,6 +17,26 @@ describe('kartbilden till turkort och platskort', () => {
           expect(x).toBeGreaterThan(w * 0.12); expect(x).toBeLessThan(w * 0.88)
           expect(y).toBeGreaterThan(h * 0.16); expect(y).toBeLessThan(h * 0.84)
         }
+      }
+    }
+  })
+  it('platskortet: adressen säger bara ungefär var, och bilden täcker alltid rutan med platsen under nålen', () => {
+    for (let i = 0; i < 400; i++) {
+      const lat = 57 + (i * 0.01237) % 4, lng = 11 + (i * 0.03171) % 9
+      const mitt = grovMitt(latVidY(varldY(lat, 14) - 10, 14), lng, 14, 32), [px, py] = projektion(mitt, 640, 188)(lat, lng)
+      for (const W of [220, 300, 520]) { expect(W / 2 - px).toBeLessThanOrEqual(0); expect(W / 2 - px + 640).toBeGreaterThanOrEqual(W) }
+      expect(88 - py).toBeLessThanOrEqual(0.2); expect(88 - py + 188).toBeGreaterThanOrEqual(155.8)
+      expect(las(kartbildUrl(mitt, '640x188', 'ljus'))).not.toBeNull()
+    }
+    // Två platser inom samma ruta i nätet ger samma adress.
+    expect(grovMitt(59.3201, 18.0701, 14, 32)).toEqual(grovMitt(59.3202, 18.0702, 14, 32))
+  })
+  it('på dator: rutten syns hel i en ram som är 360 px hög, från 481 till 2300 px bred', () => {
+    for (const p of [korta, lang]) {
+      const u = utsnittForRutt(p, 720, 540), till = projektion(u, 2560, 540)
+      for (const bredd of [481, 768, 1060, 1700, 2300]) {
+        const skala = Math.max(bredd / 2560, 360 / 540), halvB = bredd / skala / 2, halvH = 360 / skala / 2
+        for (const q of p) { const [x, y] = till(q.lat, q.lng); expect(Math.abs(x - 1280)).toBeLessThan(halvB - 10); expect(Math.abs(y - 270)).toBeLessThan(halvH - 10) }
       }
     }
   })

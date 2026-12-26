@@ -1,9 +1,13 @@
 'use client'
-import { useId } from 'react'
+import { useId, useSyncExternalStore } from 'react'
 import { buildSvgPath } from '@/lib/routeSmooth'
 import { kartbildUrl, projektion, utsnittForRutt, type KartbildStorlek } from '@/lib/kartbild'
 import { useMorktTema } from '@/lib/useMorktTema'
 import { KartrutaSvg } from './Kartruta'
+
+/** Från 480 px når turens stora ram sin högsta höjd (360 px) och blir bredare än kortets 4:3. */
+const BRED = '(min-width: 481px)'
+const lyssna = (fn: () => void) => { const m = window.matchMedia(BRED); m.addEventListener('change', fn); return () => m.removeEventListener('change', fn) }
 
 /**
  * Turens rutt på Svallas egen kartbild (src/lib/kartbild.ts), samma färger som den stora kartan.
@@ -14,18 +18,25 @@ export default function RouteMapSVG({
   points,
   w = 600,
   h = 262,
+  helBredd = false,
 }: {
   points: { lat: number; lng: number }[]
   w?: 300 | 600 | 720
   h?: 262 | 300 | 540
+  /** Ramen går från kant till kant (tursidan). På en bred skärm hämtas då en bredare karta. */
+  helBredd?: boolean
 }) {
   const uid = useId().replace(/:/g, '')
   const morkt = useMorktTema()
+  const bred = useSyncExternalStore(lyssna, () => window.matchMedia(BRED).matches, () => false) && helBredd
   if (!points || points.length < 2) return null
 
   const utsnitt = utsnittForRutt(points, w, h)
-  const project = projektion(utsnitt, w, h)
-  const karta = kartbildUrl(utsnitt, `${w}x${h}` as KartbildStorlek, morkt ? 'mork' : 'ljus')
+  // Rutten är anpassad efter w x h. Den breda kartan har samma höjd och skala, med mer karta på sidorna:
+  // en bred ram skär då bara av sidorna och aldrig rutten.
+  const kw = bred ? 2560 : w
+  const project = projektion(utsnitt, kw, h)
+  const karta = kartbildUrl(utsnitt, `${kw}x${h}` as KartbildStorlek, morkt ? 'mork' : 'ljus')
 
   const fullPath = buildSvgPath(
     points,
@@ -42,7 +53,7 @@ export default function RouteMapSVG({
   return (
     <>
     <svg
-      viewBox={`0 0 ${w} ${h}`}
+      viewBox={`0 0 ${kw} ${h}`}
       xmlns="http://www.w3.org/2000/svg"
       // En punkt utanför ramen åt alla håll: annars kan bakgrunden synas som en tunn linje i kanten.
       style={{ position: 'absolute', top: -1, left: -1, width: 'calc(100% + 2px)', height: 'calc(100% + 2px)' }}
@@ -59,9 +70,9 @@ export default function RouteMapSVG({
       </defs>
 
       {/* Fallback-bakgrund */}
-      <rect x={0} y={0} width={w} height={h} style={{ fill: 'var(--map-preview-bg)' }} />
+      <rect x={0} y={0} width={kw} height={h} style={{ fill: 'var(--map-preview-bg)' }} />
 
-      <KartrutaSvg key={karta} href={karta} x={0} y={0} width={w} height={h} preserveAspectRatio="none" />
+      <KartrutaSvg key={karta} href={karta} x={0} y={0} width={kw} height={h} preserveAspectRatio="none" />
 
       {/* Skugga under rutten */}
       <path d={fullPath} fill="none" stroke="rgba(0,0,0,0.35)" strokeWidth={strokeW + 2.5} strokeLinecap="round" strokeLinejoin="round" />

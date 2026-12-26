@@ -27,7 +27,7 @@ Skrivet 2026-11-02 efter att databasen varit nere i tre dygn utan att någon mä
 - `SUPABASE_SERVICE_ROLE_KEY` är en hemlig nyckel (`sb_secret_…`, helst en egen som heter `github-backup` så att den kan spärras utan att röra sajten). Repot är publikt, så filen kan laddas ner av alla som är inloggade på GitHub. Den innehåller det som syns på sajten plus de dolda platserna och anteckningarna om varför de är dolda.
 
 ## Kartbilderna (turkort, platskort, ruttens miniatyr och delningskortet)
-Servern ritar dem själv ur OpenFreeMaps kartdata (`src/app/api/kartbild/rita.tsx`). Kartdatat sparas i 30 dagar och en färdig bild i ett år, så ett avbrott hos OpenFreeMap märks bara på nya kartor. Fel loggas som `kartbild …` eller `[kartkort] …`. Då syns en lugn yta med rutten på kortet, och delningskortet blir Bild-kortet; inget av det sparas. OpenMapTiles och OpenStreetMap ska alltid stå på bilden.
+Servern ritar dem själv ur OpenFreeMaps kartdata (`src/app/api/kartbild/rita.tsx`). Kartdatat till korten sparas i 30 dagar och en färdig bild i ett år, så ett avbrott hos OpenFreeMap märks bara på nya kartor. Delningskortet hämtar kartdatat på nytt varje gång det ritas (Next sparar inget inuti `unstable_cache`) och sparas sedan i ett dygn. Fel loggas som `kartbild: …` eller `[kartkort] kartbild: …`, aldrig med plats. Tak: 60 nya kartor i minuten per besökare och 600 totalt. Då syns en lugn yta med rutten på kortet, och delningskortet blir Bild-kortet; inget av det sparas. OpenMapTiles och OpenStreetMap ska alltid stå på bilden.
 
 ## Efter ett avbrott
 1. Kontrollera `https://svalla.se/api/health` (200), att /api/stats visar användare över noll, inloggning och en tursida.
