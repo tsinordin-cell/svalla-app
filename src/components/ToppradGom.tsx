@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { arNyaHemskarmsappen } from '@/lib/klockstyrning'
 
 /**
  * Toppraden glider undan när man skrollar ner och kommer tillbaka när man
@@ -23,9 +24,10 @@ export default function ToppradGom() {
     // B2 (2026-12-14): överst på sidan är loggan stor (app-topbar--overst), annars smal rad.
     const stor = rad.classList.contains('app-topbar--stor')
     // I hemskärmsappen behåller raden havsbandets utseende tills vågen har passerat telefonens klocka,
-    // annars låg den ljusa frostningen ovanpå det blå. I en webbläsare är klockans yta 0 px: bara 24 px.
+    // annars låg den ljusa frostningen ovanpå det blå. I en webbläsare och på äldre iOS: bara 24 px.
+    const nyApp = arNyaHemskarmsappen()
     const havKvar = () => {
-      const klocka = document.querySelector<HTMLElement>('.statusrad')?.offsetHeight ?? 0
+      const klocka = nyApp ? document.querySelector<HTMLElement>('.statusrad')?.offsetHeight ?? 0 : 0
       const vag = klocka ? document.querySelector('.app-topbar-vag')?.getBoundingClientRect() : undefined
       return !!vag && vag.height > 0 && vag.bottom - 16 > klocka * 0.35
     }

@@ -13,16 +13,21 @@ import { lasFarger, ljushet, MORK_GRANS } from './klockyta'
  * simulator, iOS 27.2). Sidans egen bakgrund ligger som en bild ovanpå, och den läser telefonen inte.
  *
  * Koden läser av sidan själv, så en ny sida behöver inte märkas. Reglerna i globals.css
- * (TOPPLUFT) gäller bara tills koden startat.
+ * (TOPPLUFT) gäller tills koden startat.
  *
  * Äldre iOS än 26 har alltid vit klocka och ingen oskärpa: där gäller det mörkblå bandet i
  * globals.css hela tiden. I en vanlig webbläsare är bandet 0 px högt och koden startar inte.
  */
 const HAV = '#13202f'
 const HAV_MORKT_TEMA = '#0b1a28'
+/** Startsidan, nyhetsbrevet och julkalendern är ljusa även i mörkt läge, där var(--bg) är mörk. */
+const LJUST_MORKT_TEMA = '#efe7d6'
 const VANTA = 100
 
-type Yta = { el: HTMLElement; ljus: number; ritarBakomKlockan: boolean; foto: boolean }
+type Yta = { el: HTMLElement; ljus: number; ritarBakomKlockan: boolean; foto: boolean; fast?: boolean }
+
+/** Hemskärmsappen på iOS 26 och senare. CSS-ankare kom i samma version; samma villkor som i globals.css. */
+export const arNyaHemskarmsappen = () => window.matchMedia('(display-mode: standalone)').matches && CSS.supports('anchor-name: --a')
 
 /** Den översta ytan i punkten, eller null. minstBredd: hoppa över smalare ytor. */
 function ytaVid(x: number, y: number, minstBredd = 0): Yta | null {
@@ -41,7 +46,7 @@ function ytaVid(x: number, y: number, minstBredd = 0): Yta | null {
     const k = getComputedStyle(el)
     if (Number(k.opacity) < 0.6) continue
     // Ett foto kan vara ljust eller mörkt. Vit klocka med telefonens mörka toning går att läsa på båda.
-    if (el.tagName === 'IMG' || el.tagName === 'VIDEO') return { el, ljus: 0, ritarBakomKlockan: false, foto: true }
+    if (el.tagName === 'IMG' || el.tagName === 'VIDEO' || k.backgroundImage.includes('url(')) return { el, ljus: 0, ritarBakomKlockan: false, foto: true }
     // Toppraden målar själv bakom klockan, med ett ::before. Skrollad är den genomskinlig med en ljus frostning.
     const fore = el.classList.contains('app-topbar') ? getComputedStyle(el, '::before') : null
     const ritarBakomKlockan = !!fore && fore.content !== 'none' && fore.position === 'absolute'
@@ -61,7 +66,7 @@ function radUnder(hojd: number): Yta | null {
   const { top } = yta.el.getBoundingClientRect()
   if (top <= 0 || top > hojd + 1) return null
   const fast = /sticky|fixed/.test(getComputedStyle(yta.el).position)
-  return fast || top + window.scrollY <= hojd + 1 ? yta : null
+  return fast || top + window.scrollY <= hojd + 1 ? { ...yta, fast } : null
 }
 
 /** Ytans färg i överkanten, utan genomskinlighet så att inget syns genom bandet. */
@@ -76,13 +81,15 @@ function fargUpptill(el: HTMLElement): string {
 /** Startar avläsningen. Svarar med en funktion som stänger av den och återställer allt, eller undefined. */
 export function styrKlockan(band: HTMLElement): (() => void) | undefined {
   const body = document.body
-  if (!window.matchMedia('(display-mode: standalone)').matches || !CSS.supports('anchor-name: --a')) return undefined
+  if (!arNyaHemskarmsappen()) return undefined
   let bild = 0, mork = false, senast = '', forsta = true, bytSedan = 0, stoppad = false
-  const satt = (bandet: string, klocka: string) => {
-    if (senast === bandet + klocka) return
-    senast = bandet + klocka
+  const satt = (bandet: string, klocka: string, foljerSidan = false) => {
+    const nytt = `${bandet} ${klocka} ${foljerSidan}`
+    if (senast === nytt) return
+    senast = nytt
     band.style.background = bandet
-    body.style.backgroundColor = klocka
+    band.style.position = foljerSidan ? 'absolute' : '' // skrollar bort med ytan den hör till
+    body.style.setProperty('background-color', klocka, 'important') // startsidan har en egen !important i mörkt läge
   }
   const uppdatera = () => {
     bild = 0
@@ -90,44 +97,45 @@ export function styrKlockan(band: HTMLElement): (() => void) | undefined {
     const hojd = band.offsetHeight
     if (!hojd) return // Utforska: kartan går ända upp (globals.css)
     const tema = document.documentElement.getAttribute('data-theme') === 'dark'
-    const hav = tema ? HAV_MORKT_TEMA : HAV
+    const hav = tema ? HAV_MORKT_TEMA : HAV, ljust = tema ? LJUST_MORKT_TEMA : 'var(--bg)'
     const rad = radUnder(hojd)
     if (rad) {
       mork = rad.ljus < MORK_GRANS; forsta = false; bytSedan = 0
       const farg = fargUpptill(rad.el)
-      satt(rad.ritarBakomKlockan ? 'transparent' : farg, mork ? hav : rad.ritarBakomKlockan ? 'var(--bg)' : farg)
+      satt(rad.ritarBakomKlockan ? 'transparent' : farg, mork ? hav : rad.ritarBakomKlockan ? ljust : farg, !rad.fast)
       return
     }
     // Sex punkter på siffrorna och batteriet: flertalet avgör. Svaret måste stå sig i VANTA ms, så
     // att klockan inte blinkar när luften mellan två kort far förbi.
     const bredd = window.innerWidth
-    const morka = [0.2, 0.84].flatMap(x => [0.42, 0.53, 0.64].map(y => (ytaVid(bredd * x, hojd * y)?.ljus ?? 1) < MORK_GRANS)).filter(Boolean).length
-    const svar = tema || (morka === 3 ? mork : morka > 3)
+    const morka = [0.2, 0.84].flatMap(x => [0.42, 0.53, 0.64].map(y => (ytaVid(bredd * x, hojd * y)?.ljus ?? (tema ? 0 : 1)) < MORK_GRANS)).filter(Boolean).length
+    const svar = morka === 3 ? mork : morka > 3
     if (svar === mork || forsta) { mork = svar; bytSedan = 0 }
     else if (!bytSedan) { bytSedan = performance.now(); setTimeout(snart, VANTA) }
     else if (performance.now() - bytSedan >= VANTA - 5) { mork = svar; bytSedan = 0 }
     forsta = false
-    satt('transparent', mork ? hav : 'var(--bg)')
+    satt('transparent', mork ? hav : ljust)
   }
   const snart = () => { bild ||= window.setTimeout(uppdatera, 50) } // högst 20 gånger i sekunden
   // Efter ett tryck eller en svepning kan en meny eller en helskärmsbild ha öppnats eller stängts.
   const efterTryck = () => { snart(); setTimeout(snart, 350) }
-  const tema = new MutationObserver(snart)
-  tema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  const storlek = new ResizeObserver(snart) // innehåll som laddas in efter hand
+  const andrat = new MutationObserver(snart) // temat byts, eller innehåll kommer in sent
+  andrat.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  andrat.observe(body, { childList: true, subtree: true })
+  const storlek = new ResizeObserver(snart)
   storlek.observe(body)
   uppdatera()
-  const omkoll = [100, 600].map(ms => setTimeout(snart, ms))
+  const rorelse = ['transitionend', 'animationend']
   const tryck = ['click', 'touchend', 'keyup', 'popstate']
   window.addEventListener('scroll', snart, { passive: true, capture: true })
-  document.addEventListener('transitionend', snart)
+  rorelse.forEach(t => document.addEventListener(t, snart))
   tryck.forEach(t => window.addEventListener(t, efterTryck, { passive: true, capture: true }))
   return () => {
     stoppad = true
-    clearTimeout(bild); omkoll.forEach(clearTimeout); tema.disconnect(); storlek.disconnect()
+    clearTimeout(bild); andrat.disconnect(); storlek.disconnect()
     window.removeEventListener('scroll', snart, { capture: true })
-    document.removeEventListener('transitionend', snart)
+    rorelse.forEach(t => document.removeEventListener(t, snart))
     tryck.forEach(t => window.removeEventListener(t, efterTryck, { capture: true }))
-    band.style.background = ''; body.style.backgroundColor = ''
+    band.style.background = ''; band.style.position = ''; body.style.removeProperty('background-color')
   }
 }

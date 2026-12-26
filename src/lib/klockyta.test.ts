@@ -35,8 +35,9 @@ describe('ytan bakom telefonens klocka', () => {
     expect(css).not.toMatch(/statusrad--undan|app-topbar--forbi|u-statusrad|helskarm-mork/)
   })
   it('gäller bara hemskärmsappen på iOS 26 och senare: äldre iOS har alltid vit klocka', () => {
-    expect(styrning).toContain("matchMedia('(display-mode: standalone)')")
-    expect(styrning).toContain("CSS.supports('anchor-name: --a')")
+    expect(styrning).toMatch(/arNyaHemskarmsappen = \(\) => window\.matchMedia\('\(display-mode: standalone\)'\)\.matches && CSS\.supports\('anchor-name: --a'\)/)
+    expect(styrning).toContain('if (!arNyaHemskarmsappen()) return undefined')
+    expect(readFileSync('src/components/ToppradGom.tsx', 'utf8')).toContain('const klocka = nyApp ?')
     const fore = block.slice(0, block.indexOf('.statusrad { background: transparent; }'))
     expect(fore).toContain('@supports (anchor-name: --a)')
     expect(css.replace(block, '')).toMatch(/\.statusrad \{[^}]*background: #1a2f45 linear-gradient/)
@@ -45,7 +46,7 @@ describe('ytan bakom telefonens klocka', () => {
     expect(block).toMatch(/\.app-topbar--gomd \{ transform: translateY\(calc\(-100% - env\(safe-area-inset-top, 0px\)\)\); \}/)
   })
   it('allt återställs vid sidbyte', () => {
-    expect(styrning).toContain("band.style.background = ''; body.style.backgroundColor = ''")
+    expect(styrning).toContain("band.style.background = ''; band.style.position = ''; body.style.removeProperty('background-color')")
     expect(readFileSync('src/components/Statusrad.tsx', 'utf8')).toMatch(/useEffect\(\(\) => \(ref\.current \? styrKlockan\(ref\.current\) : undefined\), \[path\]\)/)
   })
 })

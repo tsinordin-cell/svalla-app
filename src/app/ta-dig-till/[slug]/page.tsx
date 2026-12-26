@@ -128,7 +128,7 @@ export default async function TaDigTillPage({ params }: Props) {
       ))}
 
       {/* Header */}
-      <div className="under-klockan under-klockan--mork" style={{ background: 'var(--grad-sea-hero)', padding: '0 20px 44px', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)' }}>
+      <div className="under-klockan" style={{ background: 'var(--grad-sea-hero)', padding: '0 20px 44px', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <Link href={`/o/${island.slug}`} style={{ color: 'var(--white)', opacity: 0.8, fontSize: 14, textDecoration: 'none', display: 'inline-block', marginBottom: 16 }}>
             ← {island.name}
