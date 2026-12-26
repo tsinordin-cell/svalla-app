@@ -317,6 +317,12 @@ export type RalsLage = {
   landrutor: number
   /** Landrutor som delas med en annan mittlinje och därför är stängda. Ska vara 0. */
   krockar: number
+  /**
+   * Landrutor som kedjan går igenom mer än en gång. Ska vara 0: annars slutar
+   * ett stycke och börjar nästa i samma landruta, med en sträcka mellan två
+   * punkter på mittlinjen som ingen kontroll prövar.
+   */
+  dubblaLandrutor: number
   /** Ligger kedjans första och sista ruta i vatten? Annars når rälsen inte ut. */
   borjarIVatten: boolean
   slutarIVatten: boolean
@@ -326,13 +332,21 @@ export type RalsLage = {
 export function ralsLage(): RalsLage[] {
   return (passageData as unknown as { passager: Array<{ namn: string }> }).passager.map(p => {
     const rals = RALSAR.find(q => q.namn === p.namn)
-    if (!rals) return { namn: p.namn, rutor: 0, landrutor: 0, krockar: 0, borjarIVatten: false, slutarIVatten: false }
+    if (!rals) return { namn: p.namn, rutor: 0, landrutor: 0, krockar: 0, dubblaLandrutor: 0, borjarIVatten: false, slutarIVatten: false }
     const rutor = [...new Set(rals.kedja.map(l => l.ruta))]
+    // Två länkar i följd kan ligga i samma ruta. En ruta räknas som dubbel först när kedjan lämnat den och kommit tillbaka.
+    const sedda = new Set<number>(), dubbla = new Set<number>()
+    rals.kedja.forEach((l, i) => {
+      if (i > 0 && rals.kedja[i - 1]!.ruta === l.ruta) return
+      if (sedda.has(l.ruta) && landNr(l.ruta)) dubbla.add(l.ruta)
+      sedda.add(l.ruta)
+    })
     return {
       namn: p.namn,
       rutor: rutor.length,
       landrutor: rutor.filter(landNr).length,
       krockar: rutor.filter(i => RALSKROCK.has(i)).length,
+      dubblaLandrutor: dubbla.size,
       borjarIVatten: !landNr(rals.kedja[0]!.ruta),
       slutarIVatten: !landNr(rals.kedja[rals.kedja.length - 1]!.ruta),
     }
@@ -435,8 +449,8 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
     // funktionen, och det är de som har långa delsträckor. Uppmätt samma dag:
     // alla 724 handgjorda rutter inom täckningen klarar även den täta
     // kontrollen. Rutnätsvägens egna delsträckor kan inte falla på den:
-    // rasterSegmentClear har redan provat dem med två prov per cell på
-    // cellnivå, och djupt i land kräver land 75 m åt alla håll. Anslutningen
+    // genvägskontrollen (fri) har redan prövat dem ruta för ruta, och djupt
+    // i land kräver land 75 m åt alla håll. Anslutningen
     // från anroparens punkt till första vattencell kan däremot falla.
     const prov = Math.max(SAMPLES_PER_SEGMENT, Math.ceil(avstandM(lat1, lng1, lat2, lng2) / PROVSTEG_M))
     for (let k = 1; k < prov; k++) {
@@ -482,8 +496,19 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
  * färdigräknade rutterna och på sparade vägar: i zonerna är filen satt efter
  * kartan, och där ska ingen väg gå över en landruta. Utanför zonerna klarar
  * de flesta färdigräknade rutter inte den fulla kontrollen (MÄTT 2026-12-26:
- * 48 av 724), eftersom de är dragna nära stränder där en ruta med lite land
- * räknas som land. Det tas om hand när hela filen hålls mot kartan.
+ * 82 av 724 klarar den), eftersom de är dragna nära stränder där en
+ * ruta med lite land räknas som land. Det tas om hand när hela filen hålls
+ * mot kartan.
+ *
+ * KÄNDA GRÄNSFALL, hittade av en oberoende granskning 2026-12-26. Båda kräver
+ * koordinater som träffar rutnätets linjer exakt, och vägsökningens egna
+ * vägar gör inte det:
+ *   - en sträcka exakt genom hörnet mellan två landrutor godkänns, för
+ *     gaRutor besöker inte rutorna som bara nuddas i hörnet.
+ *   - en sträcka som börjar exakt i ett ruthörn intill land kan fällas fast
+ *     ingen del av den går i landrutan. /api/route/calculate svarar då att
+ *     ingen rutt finns. 8 av 35 680 konstruerade fall, 0 av 84 000 med
+ *     ändpunkten 0,1 mm till 1 m från en landrutas kant.
  */
 export function vagIRastervatten(
   path: Array<[number, number]>,
@@ -813,10 +838,20 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
 }
 
 /**
- * Var en beräknad rutt börjar eller slutar för punkten: punkten själv om den
- * ligger i vatten, annars mitten av den farbara vattencell den snappar till.
- * Snappar den till en ruta i ett trångt sund är det mittlinjens punkt i rutan.
- * Samma regel som findPathViaGrid använder. null om inget farbart vatten finns.
+ * Var en beräknad rutt börjar eller slutar för punkten. Samma regel som
+ * findPathViaGrid i seaPathfinder.ts använder:
+ *   - punkten själv, om den ligger i vatten och sträckan till det farbara
+ *     vatten den snappar till går i vatten hela vägen,
+ *   - annars mitten av den farbara vattenruta den snappar till, eller
+ *     mittlinjens punkt i rutan om den ligger i ett trångt sund.
+ * null om inget farbart vatten finns.
+ *
+ * 2026-12-26: förut svarade funktionen med punkten själv så fort den inte låg
+ * på land. Sedan findPathViaGrid slutade dra linjen över land till en punkt i
+ * en vik som rutnätet inte når, börjar vägen där i den snappade rutan. Då
+ * skilde sig svaren åt med mer än INAKTUELL_M i /api/route/calculate, och den
+ * nyräknade vägen dömdes ut som inaktuell vid varje anrop. MÄTT av en
+ * oberoende granskning: 22 av 60 slumpade punkter i avskilda vikar.
  *
  * Används för att känna igen sparade vägar som räknats mot ett äldre raster
  * (2026-12-16: Hammarby Sjöstad fick en ny slutpunkt när Danvikskanalen
@@ -824,11 +859,12 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
  */
 export function ruttensAndpunkt(lat: number, lng: number): [number, number] | null {
   if (!inMaskCoverage(lat, lng)) return null
-  if (!pointOnLand(lat, lng)) return [lat, lng]
   const cell = snapToWaterCell(lat, lng)
   if (!cell) return null
   const k = rutansKnut(cell[0] * R.cols + cell[1])
-  return k ? [k.lat, k.lng] : null
+  if (!k) return null
+  if (!pointOnLand(lat, lng) && vagIRastervatten([[lat, lng], [k.lat, k.lng]]).ok) return [lat, lng]
+  return [k.lat, k.lng]
 }
 
 function snapToWaterCell(lat: number, lng: number): [number, number] | null {
@@ -1231,14 +1267,26 @@ function exaktAnde(knutar: Knut[], slut: boolean, lat: number, lng: number, ruta
  *    infarten till sundets trängsta stycken (TULL): rutorna inom TULL_RUTOR
  *    rutor från en landruta på kedjan. Varje steg från en ruta utanför in i
  *    en sådan ruta kostar avgiften, längs kedjan eller bredvid den. Summan
- *    genom hela sundet är NEAR_LAND_PENALTY för varje ruta på kedjan som är
- *    land eller ligger intill land, alltså vad vanliga steg genom samma rutor
- *    hade kostat extra.
+ *    genom hela sundet är TULL_ANDEL av vad vanliga steg hade kostat extra:
+ *    NEAR_LAND_PENALTY för varje ruta på kedjan som är land eller ligger
+ *    intill land.
  *
  * Avgiften tas ut vid infarten och inte per steg, för att inget ska gå att
  * vinna på att lämna mittlinjen inne i sundet. Den som vill undgå den måste
  * hålla sig mer än TULL_RUTOR rutor från sundets trängsta ställe, och finns
  * det vatten där är det en annan väg.
+ *
+ * TULL_ANDEL är uppmätt, inte uträknad. Sökningen är girig (HEURISTIC_WEIGHT)
+ * och hittar inte alltid den billigaste vägen, så valet mellan ett sund och
+ * öppet vatten går inte att räkna fram ur kostnaderna. MÄTT 2026-12-26 på nio
+ * hamnpar där valet står mellan Baggensstäket och leden runt Värmdö:
+ *   - 0,35 till 0,50: alla nio får den kortaste vägen.
+ *   - 0,30 och lägre: Fjäderholmarna till Sandhamn går genom Baggensstäket,
+ *     1,3 km längre än öppna leden.
+ *   - 0,55 och högre: Saltsjöbaden till Norrtälje går runt Värmdö, 4,1 km
+ *     längre än genom Baggensstäket. Vid 1,0 gör tre hamnpar det.
+ * Fönstret är smalt. Paren står i passagezoner.test.ts, från båda håll, och
+ * den som ändrar en kostnad här ska mäta om alla hamnpar.
  *
  * MÄTT 2026-12-26, på de 165 färdigräknade rutterna genom sunden och på alla
  * 3 160 hamnpar. Fyra enklare sätt provades och föll:
@@ -1261,6 +1309,7 @@ function exaktAnde(knutar: Knut[], slut: boolean, lat: number, lng: number, ruta
  */
 const RALSSTEG = 0.8
 const TULL_RUTOR = 2
+const TULL_ANDEL = 0.42
 /** En bit per ruta: ligger rutan i ett av sundens trängsta stycken? */
 const TULLBIT = new Uint8Array(BITS.length)
 /** Avgiften för att gå in i rutan från en ruta utanför. */
@@ -1302,7 +1351,7 @@ for (const rals of RALSAR) {
     inne = nu
   }
   const tranga = rutor.filter(i => landNr(i) || cellNearLand((i / R.cols) | 0, i % R.cols)).length
-  const avgift = (NEAR_LAND_PENALTY * tranga) / Math.max(1, infarter)
+  const avgift = (TULL_ANDEL * NEAR_LAND_PENALTY * tranga) / Math.max(1, infarter)
   for (const i of stycke) {
     TULLBIT[i >> 3]! |= 1 << (i & 7)
     TULL.set(i, Math.max(TULL.get(i) ?? 0, avgift))

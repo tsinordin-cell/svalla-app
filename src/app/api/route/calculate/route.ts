@@ -208,17 +208,21 @@ function avskildCacheVag(
  * 2026-12-26: en sparad väg som går över land i ett av de trånga sunden är
  * också inaktuell, vilken kvalitet den än har (sparadVagHaller i landMask.ts).
  * Den räknas om, och den nya vägen skrivs över den gamla i steg 3. En väg som
- * räknas nu klarar alltid den kontrollen: de färdigräknade rutterna prövas
- * mot den i lookupPrecomputed, och rutnätets och farledsgrafens vägar prövas
- * ruta för ruta i hela rastret. Därför kan omräkningen inte gå i ring.
+ * räknas nu klarar den kontrollen: de färdigräknade rutterna prövas mot den
+ * i lookupPrecomputed, farledsgrafens vägar prövas ruta för ruta i hela
+ * rastret, och rutnätets vägar dras med en genvägskontroll som är strängare
+ * (fri i landMask.ts). Ändpunkterna jämförs med ruttensAndpunkt, som följer
+ * samma regel som findPathViaGrid. Därför räknas en väg inte om varje gång.
+ * Skulle en nyräknad väg ändå falla, säger spärren efter beräkningen att
+ * ingen rutt finns och loggar det.
  *
  * En väg från rutnätet ('grid') prövas dessutom ruta för ruta i hela rastret,
  * inte bara i sunden. Fram till 2026-12-26 provades genvägarna var halva
  * ruta, och en sparad väg kan därför skära hörnet av en landruta var som
  * helst. MÄTT samma dag: alla 1 396 hamnpar som rutnätet räknar klarar
  * kontrollen med dagens kod, så en omräknad väg döms inte ut igen. De
- * färdigräknade rutterna prövas inte så: 380 av dem klarar inte kontrollen
- * utanför sunden, och de rättas i filen, inte här.
+ * färdigräknade rutterna prövas inte så: 642 av 724 klarar inte
+ * kontrollen utanför sunden, och de rättas i filen, inte här.
  */
 const INAKTUELL_M = 150
 function inaktuellCacheVag(
@@ -310,17 +314,26 @@ export async function POST(req: NextRequest) {
       // 2026-12-10: en varm lambda svarade ur minnet utan att spara vägen på
       // rutten. Spara den nu om rutten saknar sparad väg och anropets
       // koordinater är ruttens egna (samma villkor som steg 2 och 3).
+      //
+      // 2026-12-26: också när ruttens sparade väg är inaktuell, till exempel
+      // går över land i ett sund. Annars stod rutten kvar utan längd och
+      // karta på kortet tills en kall lambda råkade ta anropet.
       if (FAR_SPARA_I_DB && routeId && typeof routeId === 'string' && UUID_RE.test(routeId)) {
         const sparaId = routeId
         after(async () => {
           try {
             const admin = getAdminClient()
             const { data: rad } = await admin.from('planned_routes')
-              .select('start_lat, start_lng, end_lat, end_lng, cached_at')
+              .select('start_lat, start_lng, end_lat, end_lng, cached_at, cached_path, cached_quality')
               .eq('id', sparaId)
               .maybeSingle()
-            if (!rad || rad.cached_at || !dbCacheGaller(key, rad)) return
-            const { error } = await admin.from('planned_routes')
+            if (!rad || !dbCacheGaller(key, rad)) return
+            const sparad = (rad.cached_path ?? null) as Array<[number, number]> | null
+            const inaktuell = !!rad.cached_at && inaktuellCacheVag(
+              sparad, rad.cached_quality as RouteQuality, startLat, startLng, endLat, endLng,
+            )
+            if (rad.cached_at && !inaktuell) return
+            const andring = admin.from('planned_routes')
               .update({
                 cached_path: cached.path,
                 cached_quality: cached.quality,
@@ -328,7 +341,8 @@ export async function POST(req: NextRequest) {
                 cached_at: new Date().toISOString(),
               })
               .eq('id', sparaId)
-              .is('cached_at', null)
+            // En rutt utan sparad väg skrivs bara om ingen annan hann före.
+            const { error } = await (inaktuell ? andring : andring.is('cached_at', null))
             if (error) logger.error('route-calculate', 'db-cache write failed', { routeId: sparaId, error: error.message })
           } catch (e) {
             logger.error('route-calculate', 'db-cache write threw', { error: String(e) })

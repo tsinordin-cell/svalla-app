@@ -27,7 +27,7 @@ import { describe, it, expect } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { findRasterPath, iPassagezon, pointOnLand, ralsLage, sparadVagHaller, validatePathLand, vagIRastervatten } from './landMask'
+import { findRasterPath, iPassagezon, pointOnLand, ralsLage, ruttensAndpunkt, sparadVagHaller, validatePathLand, vagIRastervatten } from './landMask'
 import { calculatePathDistance, findSeaPathWithQuality } from './seaPathfinder'
 import { passagerLangsRutt } from './farbaraPassager'
 import { sjoledFor } from './islandsAlongRoute'
@@ -135,6 +135,8 @@ describe('ruttmotorn i de trånga sunden', () => {
     for (const l of ralsLage()) {
       expect(l.rutor, l.namn).toBeGreaterThan(0)
       expect(l.krockar, l.namn).toBe(0)
+      // En mittlinje som går genom samma landruta två gånger (en hårnål) ger en sträcka som ingen kontroll prövar.
+      expect(l.dubblaLandrutor, l.namn).toBe(0)
       expect(l.borjarIVatten, l.namn).toBe(true)
       expect(l.slutarIVatten, l.namn).toBe(true)
     }
@@ -289,35 +291,45 @@ describe('de färdigräknade rutterna i sunden', () => {
 
 describe('valet mellan ett sund och öppet vatten', () => {
   /**
-   * Mittlinjen ska vara billig nog att följa men sundet får inte bli en
-   * genväg som inte finns. MÄTT 2026-12-26 över alla 3 160 hamnpar: när steg
-   * längs mittlinjen kostade 0,8 utan avgift fick sex hamnpar rutten genom
-   * Skurusundet, Baggensstäket och Knapens hål, 1,2 till 2,5 km längre än
-   * farleden norr om Värmdö och genom en passage med gräns för djupgående.
-   * Se RALSSTEG i landMask.ts.
+   * Mittlinjen ska vara billig nog att följa, men sundet får varken bli en
+   * genväg som inte finns eller en väg som undviks. Avgiften som styr det
+   * (TULL_ANDEL i landMask.ts) har ett smalt fönster, så valet prövas här
+   * från båda sidor av fönstret och åt båda håll, på sex av de nio hamnpar
+   * som fönstret mättes på. MÄTT 2026-12-26 över alla 3 160 hamnpar:
+   *   - utan avgift fick sex hamnpar rutten genom Skurusundet, Baggensstäket
+   *     och Knapens hål, 1,2 till 2,5 km längre än farleden norr om Värmdö
+   *     och genom en passage med gräns för djupgående.
+   *   - med full avgift fick tre hamnpar rutten runt Värmdö, 3,2 till 4,5 km
+   *     längre än genom Baggensstäket.
    */
-  const OPPET: Array<{ namn: string; a: Punkt; b: Punkt; maxKm: number }> = [
-    { namn: 'Frihamnen till Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], maxKm: 57.2 },
-    { namn: 'Fjäderholmarna till Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], maxKm: 44.4 },
+  const GENOM_BAGGENSSTAKET = ['Skurusundet', 'Baggensstäket, västra passagen', 'Knapens hål']
+  // Hamnarnas lägen ur planner-client.ts.
+  const RESARO: Punkt = [59.4288, 18.3356], FJARDLANG: Punkt = [59.0371, 18.5233], NORRTALJE: Punkt = [59.7579, 18.7077]
+  // maxKm gäller den längsta av de två riktningarna, med cirka 1 % marginal.
+  // Sökningen är girig och ger inte samma längd åt båda håll (MÄTT: Sandhamn
+  // till Frihamnen 54,96 km, andra hållet 56,56).
+  const VAL: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[]; maxKm: number }> = [
+    // Öppna leden är kortast. MÄTT 56,56, 53,08 och 43,73 km. Genom sunden 58,5, 54,4 och 45,9.
+    { namn: 'Frihamnen och Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], passager: [], maxKm: 57.2 },
+    { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], maxKm: 53.7 },
+    { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], maxKm: 44.4 },
+    // Baggensstäket är kortast. MÄTT 59,47 och 106,68 km (108,28 åt andra hållet). Runt Värmdö 63,7 och 110,8.
+    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, maxKm: 60.5 },
+    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, maxKm: 109.4 },
+    // Klart kortast genom sunden, och enda vägen som inte går runt hela Värmdö.
+    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, maxKm: 17 },
   ]
-  for (const o of OPPET) {
-    it(`${o.namn} går öppna leden, inte genom Baggensstäket`, () => {
-      const r = findSeaPathWithQuality(o.a[0], o.a[1], o.b[0], o.b[1])
-      expect(r.path).not.toBeNull()
-      expect(passagerLangsRutt(r.path!).map(p => p.namn)).toEqual([])
-      // MÄTT 56,56 respektive 43,73 km. Genom sunden var det 57,9 och 45,7.
-      expect(calculatePathDistance(r.path!)).toBeLessThan(o.maxKm)
-    }, 20_000)
+  for (const v of VAL) {
+    for (const [fran, till, hall] of [[v.a, v.b, 'fram'], [v.b, v.a, 'åter']] as const) {
+      it(`${v.namn}, ${hall}: ${v.passager.length > 0 ? 'genom Baggensstäket' : 'öppna leden'}`, () => {
+        const r = findSeaPathWithQuality(fran[0], fran[1], till[0], till[1])
+        expect(r.path).not.toBeNull()
+        expect(passagerLangsRutt(r.path!).map(p => p.namn).sort()).toEqual([...v.passager].sort())
+        expect(calculatePathDistance(r.path!)).toBeLessThan(v.maxKm)
+        expect(vagIRastervatten(r.path!).ok).toBe(true)
+      }, 30_000)
+    }
   }
-
-  it('Värtahamnen till Boo går genom sunden, där det är klart kortare', () => {
-    const r = findSeaPathWithQuality(59.352, 18.118, 59.3307, 18.2867)
-    expect(r.path).not.toBeNull()
-    expect(passagerLangsRutt(r.path!).map(p => p.namn)).toEqual([
-      'Skurusundet', 'Baggensstäket, västra passagen', 'Knapens hål',
-    ])
-    expect(vagIRastervatten(r.path!).ok).toBe(true)
-  }, 20_000)
 })
 
 describe('sparade vägar genom sunden', () => {
@@ -364,4 +376,30 @@ describe('sparade vägar genom sunden', () => {
     expect(sparadVagHaller(fri)).toBe(true)
     expect(sjoledFor({ start_lat: 59.35, start_lng: 18.75, end_lat: 59.36, end_lng: 18.78, cached_path: fri }, { rakna: false })).toEqual(fri)
   })
+
+  it('en nyräknad väg börjar och slutar där ruttensAndpunkt säger', () => {
+    // /api/route/calculate dömer ut en sparad väg vars ände ligger mer än
+    // 150 m från ruttensAndpunkt. Säger den något annat än vägsökningen
+    // räknas vägen om vid varje anrop. FICKA ligger i en vik som rutnätet inte
+    // når: vägen börjar då i närmaste farbara vatten, 214 m därifrån (MÄTT
+    // 2026-12-26 av en oberoende granskning, som hittade felet).
+    const FICKA: Punkt = [59.35201, 18.52419]
+    const par: Array<[Punkt, Punkt]> = [
+      [FICKA, [59.34, 18.65]],
+      [[59.29749, 18.26978], [59.30602, 18.30484]], // genom Baggensstäket
+      [[59.3434, 18.119], [59.2912, 18.6905]], // Frihamnen till Stavsnäs
+    ]
+    for (const [a, b] of par) {
+      const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1])
+      expect(r.quality).toBe('grid')
+      const s = ruttensAndpunkt(a[0], a[1]), e = ruttensAndpunkt(b[0], b[1])
+      expect(s).not.toBeNull()
+      expect(e).not.toBeNull()
+      expect(meter(r.path![0]!, s!)).toBeLessThan(1)
+      expect(meter(r.path![r.path!.length - 1]!, e!)).toBeLessThan(1)
+    }
+    // Och felet fanns: punkten själv ligger långt från där vägen börjar.
+    const forst = findSeaPathWithQuality(FICKA[0], FICKA[1], 59.34, 18.65).path![0]!
+    expect(meter(forst, FICKA)).toBeGreaterThan(150)
+  }, 30_000)
 })

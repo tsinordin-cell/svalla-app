@@ -74,8 +74,10 @@ export type Passage = {
    * och går från öppet vatten till öppet vatten, så att rutten följer dem
    * genom allt trångt vatten. Ändarna ligger alltså ute i fjärden. Utan
    * varningspunkter skulle en rutt som bara passerar mynningen få beskedet om
-   * 2 m djupgående eller om bron. Punkterna ligger på mittlinjen i det trånga
-   * stycket: testet src/lib/passagezoner.test.ts kräver det.
+   * 2 m djupgående eller om bron. Punkterna ska ligga på mittlinjen i det
+   * trånga stycket. Testet src/lib/passagezoner.test.ts kräver att de ligger
+   * inom 5 m från mittlinjen och att en rutt förbi mynningen inte får
+   * beskedet. Att stycket är det trånga är valt för hand, mot kartan.
    */
   varningspunkter?: Array<[number, number]>
   mittlinje: Array<[number, number]>

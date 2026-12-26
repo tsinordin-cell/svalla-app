@@ -164,6 +164,9 @@ function laggOm(w: Punkt[]): Omlagd | string {
       // farbart vatten, utan hack in till rutans mitt.
       const mitt = findRasterPath(A[0], A[1], B[0], B[1], undefined, { exaktaAndar: true })
       if (!mitt || mitt.length < 2) return `ingen väg i rastret mellan skarvarna vid ${Math.round(a)} m och ${Math.round(b)} m`
+      // Den nya biten prövas ruta för ruta i hela rastret, inte bara i zonerna.
+      const hel = vagIRastervatten(mitt)
+      if (!hel.ok) return `motorns väg mellan skarvarna går över en landruta vid ${hel.landVid}`
       // Vid ruttens egen ände gäller motorns regel: hamnens punkt tas med om den
       // ligger i vatten och går att nå i vatten, annars börjar rutten i närmaste
       // farbara vatten. En skarv mitt på rutten måste däremot gå att foga.

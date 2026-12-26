@@ -145,7 +145,9 @@ for (const p of passager) {
   }
   console.log(`  zonen: ${iZon} rutor, ${land} med land enligt kartan. ${stangda} var vatten i rastret och stängs, ${oppnade} var land fast hela rutan är vatten och öppnas`)
 }
-// En ruta i två zoner bedöms i båda mot samma karta och får samma svar.
+// En ruta i två zoner bedöms i båda mot samma karta. Zonerna ritas i var sitt
+// enmetersnät, så svaren kan skilja sig för en ruta precis på gränsen. Gör de
+// det avbryts skriptet här, innan något skrivs.
 for (const i of medLand) if (helVatten.has(i)) throw new Error(`ruta ${i} är både land och vatten: två zoner säger emot varandra`)
 
 /** En mask där linjens rutor är "land" (0) och allt annat "vatten" (1), så att avstandTillLand ger avståndet till linjen. */
