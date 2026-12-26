@@ -37,6 +37,13 @@ type Props = {
 // u) — nya rader där måste kunna renderas utan ny deploy.
 export const dynamicParams = false
 
+// Guidesidorna byggs om minst en gång i timmen (2026-12-26). Då byter
+// daterade meningar skrivna med fran() (src/lib/datumbyte.ts) till dåtid
+// strax efter midnatt på bytesdagen, utan ny deploy. Sidan läser varken
+// cookies eller searchParams, så den förblir statisk och cachad mellan
+// ombyggnaderna (CLAUDE.md p18, p27).
+export const revalidate = 3600
+
 export async function generateStaticParams() {
   // Regionsidorna (/guider/stockholm m.fl.) delar denna route — de låg
   // tidigare i guider/[region]/ vilket kolliderade med [slug] och sänkte
