@@ -185,10 +185,10 @@ final class ToppProv: XCTestCase {
     }
     func testRutaA() { ruta("RUTAA") }
     func testRutaB() { ruta("RUTAB") }
-    func testBandA() { rulla("/forum/hamnar-bryggor/2802e502-02c4-4586-a54a-765923c7675b", [(4009, "TRAD"), (4001, "TRADDAG")]) }
-    func testBandB() { rulla("/upptack/molle-hamn-krog", [(4009, "PLATS"), (4010, "PLATSMORK")]) }
-    func testBandC() { rulla("/o/moja", [(4011, "SANDO"), (4001, "SANDODAG")]) }
-    func testBandD() { rulla("/planera", [(4011, "SANDPLAN"), (4001, "SANDPLANDAG")]) }
+    func testBandA() { rulla("/forum/hamnar-bryggor/2802e502-02c4-4586-a54a-765923c7675b", [(4009, "TRAD"), (4010, "TRADMORK")]) }
+    func testBandB() { rulla("/forum/hamnar-bryggor/2802e502-02c4-4586-a54a-765923c7675b", [(4010, "TRADMORK"), (4009, "TRAD")]) }
+    func testBandC() { rulla("/forum/o/sandhamn", [(4009, "OFORUM"), (4010, "OFORUMMORK")]) }
+    func testBandD() { rulla("/forum/o/sandhamn", [(4001, "OFORUMDAG"), (4009, "OFORUM")]) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }

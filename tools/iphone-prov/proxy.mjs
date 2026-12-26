@@ -27,7 +27,7 @@ const TOPP = `<div class="upptack-shell-x"></div><style>:root .klockfarg{display
 <div class="k" style="position:fixed;left:240px;top:-70px;will-change:transform;${RAND('#a2a')}"></div>
 <div class="k" style="position:fixed;left:320px;top:0;${RAND('#000')}"></div><p>Rad ett</p><p>Rad tva</p>`
 // Filer från svalla.se sparas i minnet, så att provet inte blir trögt och sajten slipper samma fråga flera gånger.
-const lager = new Map(); const FAST = /^\/(planera|upptack|farjor|forum|topplista|o\/moja|upptack\/molle-hamn-krog)$|^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
+const lager = new Map(); const FAST = /^\/(planera|upptack|farjor|forum|topplista|o\/moja|upptack\/molle-hamn-krog|forum\/hamnar-bryggor\/2802e502-02c4-4586-a54a-765923c7675b|forum\/o\/sandhamn)$|^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
 const T0 = Date.now(); const kl = () => 't=' + String(Math.round((Date.now() - T0) / 1000)).padStart(4, '0')
 async function hamta(url, val) {
   const spar = (val.method || 'GET') === 'GET' && FAST.test(url)
@@ -37,7 +37,7 @@ async function hamta(url, val) {
   return jobb
 }
 async function varm() {
-  for (const sida of ['/planera', '/o/moja', '/upptack/molle-hamn-krog']) {
+  for (const sida of ['/forum/hamnar-bryggor/2802e502-02c4-4586-a54a-765923c7675b', '/forum/o/sandhamn']) {
     const html = (await hamta(sida, {})).kropp.toString(); const filer = [...new Set(html.match(/\/_next\/static\/[^"'\\ )]+/g) || [])]
     let ok = 0; for (const f of filer) { try { if ((await hamta(f.replaceAll('&amp;', '&'), {})).status === 200) ok++ } catch {} }
     console.log('VARM', kl(), sida, ok + ' av ' + filer.length)
