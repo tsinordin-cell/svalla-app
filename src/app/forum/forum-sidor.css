@@ -140,6 +140,9 @@
 .fo-liknande ul { margin: 0; padding: 0; list-style: none; }
 .fo-liknande .fo-lank-rad { padding: 10px 14px; min-height: 48px; }
 .fo-liknande li + li .fo-lank-rad { border-top: 1px solid var(--fo-linje); }
+.fo-o-lista { margin-top: 8px; }
+.fo-o-lista .fo-lank-rad { cursor: pointer; }
+.fo-o-lista li[aria-selected="true"] .fo-lank-rad { background: var(--sea-06); }
 .fo-chip--lang { height: auto; min-height: 44px; padding: 9px 16px; line-height: 1.35; text-align: left; white-space: normal; }
 .fo-bilder--fraga { margin: 12px 0 0; }
 .fo-bilder--fraga > div { max-width: 220px; }
