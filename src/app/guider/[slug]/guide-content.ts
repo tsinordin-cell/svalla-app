@@ -10744,7 +10744,7 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Julafton i skärgården</h2>
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Fira Julafton med oss"; "24 december 2026"; "Och dagen därpå fortsätter firandet med vår traditionella kalkonmiddag" (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Julbordet dukas fram från kl. 17.00." (läst 2026-12-21) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Vill du fira själva julafton i skärgården har Sandhamn Seglarhotell julbord från klockan 17 på julafton, 24 december 2026, och kalkonmiddag på juldagen. Nyårsfirandet har en egen guide: <a href="/guider/nyar-skargarden">Nyår i skärgården 2026</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">På julafton, 24 december 2026, hade Sandhamn Seglarhotell julbord från klockan 17, och på juldagen kalkonmiddag. Nyårsfirandet har en egen guide: <a href="/guider/nyar-skargarden">Nyår i skärgården 2026</a>.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Vilka öar kan man åka till i december?</h2>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/sandhamn — "Du kan åka till Sandhamn med båt från Stavsnäs och då tar resan drygt en timme." (läst 2026-09-28) -->
@@ -20150,7 +20150,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Fira Julafton med oss"; "24 DECEMBER 2026"; "Och dagen därpå fortsätter firandet med vår traditionella kalkonmiddag" (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Julbordet dukas fram från kl. 17.00." (läst 2026-12-21) -->
 <!-- KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "16 Stavsnäs - Sandhamn - Hagede; Gäller: 2026-12-13 till 2027-04-11" (läst 2026-12-21) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Sandhamn:</strong> Sandhamn Seglarhotell serverar julbord på kvällar mellan 26 november och 24 december 2026. På julafton, 24 december 2026, dukar hotellet fram julbordet från klockan 17, och på juldagen serveras frukostbuffé och en traditionell kalkonmiddag. Båten till Sandhamn går i vintertabellen bara från Stavsnäs, med Waxholmsbolagets linje 16. Läs mer om ön i <a href="/guider/sandhamn-komplett-guide">guiden till Sandhamn</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Sandhamn:</strong> Sandhamn Seglarhotell serverade julbord på kvällar mellan 26 november och 24 december 2026. På julafton, 24 december 2026, dukade hotellet fram julbordet från klockan 17, och på juldagen serverades frukostbuffé och en traditionell kalkonmiddag. Båten till Sandhamn går i vintertabellen bara från Stavsnäs, med Waxholmsbolagets linje 16. Läs mer om ön i <a href="/guider/sandhamn-komplett-guide">guiden till Sandhamn</a>.</p>
 <!-- KÄLLA: https://www.rokeriet-fjaderholmarna.se/julbord — "Julbordet hålls från 20 november till 20 december 2026" (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.rokeriet-fjaderholmarna.se/hitta-hit — "Båtresa Tur & Retur bokas separat via Strömma."; "Avgår från Strandvägen & Nacka Strand." (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.rokeriet-fjaderholmarna.se/ — "från 20 november till 20 december 2026" (läst 2026-12-21) -->
