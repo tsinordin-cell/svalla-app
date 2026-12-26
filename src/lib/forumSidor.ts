@@ -9,6 +9,7 @@ import { dangerouslyDeleteBySrcImage } from '@vercel/functions'
 import * as Sentry from '@sentry/nextjs'
 import { logger } from '@/lib/logger'
 import { RaderingStoppad } from '@/lib/forumRadering'
+import { oarForTrad } from '@/lib/forumO'
 
 export function rapporteraForumfel(steg: string, fel: unknown, extra: Record<string, unknown> = {}) {
   const err = fel instanceof Error ? fel : new Error(String(fel))
@@ -16,9 +17,11 @@ export function rapporteraForumfel(steg: string, fel: unknown, extra: Record<str
   Sentry.captureException(err, { tags: { scope: 'forum-radering', steg }, extra })
 }
 
-export function fornyaForumsidor(trad: { id: string; category_id: string; island_slug?: string | null }, anvandarnamn?: string | null) {
-  const sidor = ['/forum', `/forum/${trad.category_id}`, `/forum/${trad.category_id}/${trad.id}`, `/api/og/forum/${trad.id}`]
-  if (trad.island_slug) sidor.push(`/forum/o/${trad.island_slug}`, `/o/${trad.island_slug}`)
+export function fornyaForumsidor(trad: { id: string; category_id: string; title?: string; island_slug?: string | null }, anvandarnamn?: string | null) {
+  const sidor = ['/forum', '/forum/alla', `/forum/${trad.category_id}`, `/forum/${trad.category_id}/${trad.id}`, `/api/og/forum/${trad.id}`]
+  // Vald ö, eller öarna som står i rubriken
+  const oar = trad.title ? oarForTrad({ ...trad, title: trad.title }) : trad.island_slug ? [trad.island_slug] : []
+  for (const o of oar) sidor.push(`/forum/o/${o}`, `/o/${o}`)
   if (anvandarnamn) sidor.push(`/u/${encodeURIComponent(anvandarnamn)}`)
   try { for (const sida of sidor) revalidatePath(sida) } catch (fel) { rapporteraForumfel('sidcache', fel, { trad: trad.id }) }
 }

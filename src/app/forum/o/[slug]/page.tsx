@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // enda stället som kan sätta riktig 404-status.
   if (!island) notFound()
   const canonicalUrl = `https://svalla.se/forum/o/${slug}`
-  const description = `Diskussioner, tips och frågor om ${island.name}. Dela erfarenheter, hitta lokala tjänster och knyt kontakter.`
+  const description = `Frågor, svar och tips om ${island.name}. Fråga om hamnen, resan dit eller vad som finns att göra, eller svara den som undrar.`
   return {
     title: `Forum om ${island.name}`,
     description,
@@ -77,10 +77,10 @@ export default async function IslandForumPage({ params }: Props) {
     <div className="fo-sida">
       <Hav
         till={{ href: '/forum', namn: 'Forum' }}
-        knappar={<Link href={`/forum/ny-trad?island=${slug}`} className="fo-ny press-feedback"><Penna />Ny diskussion</Link>}
+        knappar={<Link href={`/forum/ny-trad?island=${slug}`} className="fo-ny press-feedback"><Penna />Ställ en fråga</Link>}
       >
         <h1 className="fo-hav-titel">Forum om {island.name}</h1>
-        <p className="fo-hav-om">Diskussioner, tips och lokala tjänster</p>
+        <p className="fo-hav-om">Frågor, svar och tips om ön</p>
       </Hav>
       <div className="fo-sidan">
         <OForum o={{ slug, namn: island.name }} tradar={threads} />

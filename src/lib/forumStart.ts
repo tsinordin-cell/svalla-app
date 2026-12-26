@@ -7,7 +7,7 @@
 import { kastaVidDatabasfel } from '@/lib/databasfel'
 import { BORTTAGEN_TEXT } from '@/lib/forumBorttagen'
 import { raknaSvar } from '@/lib/forumAntal'
-import { arRedaktionellt } from '@/lib/redaktionellt'
+import { arRedaktionellt, svarFranOss } from '@/lib/redaktionellt'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 
 export const MAX_FASTA = 6
@@ -23,15 +23,17 @@ export interface Starttrad {
   namn: string | null
   bild: string | null
   startinlagg: boolean
+  /** Både frågan och det enda svaret är våra */
+  svarFranOss: boolean
 }
 
-type Rad = { id: string; category_id: string; title: string; user_id: string | null }
+type Rad = { id: string; category_id: string; title: string; user_id: string | null; last_reply_user_id?: string | null }
 
 export async function getForumStart(): Promise<{ fasta: Starttrad[]; senaste: Starttrad[] }> {
   const supabase = createPublicSupabaseClient()
   const tradar = (fasta: boolean, max: number) => supabase
     .from('forum_threads')
-    .select('id, category_id, title, user_id')
+    .select('id, category_id, title, user_id, last_reply_user_id')
     .eq('is_pinned', fasta)
     .eq('in_spam_queue', false)
     .neq('category_id', 'loppis')
@@ -68,6 +70,7 @@ export async function getForumStart(): Promise<{ fasta: Starttrad[]; senaste: St
       namn: u?.username ?? null,
       bild: u?.avatar ?? null,
       startinlagg: arRedaktionellt(t.user_id),
+      svarFranOss: svarFranOss({ ...t, svar: antal.get(t.id) ?? 0 }),
     }
   }
   return {
@@ -76,5 +79,4 @@ export async function getForumStart(): Promise<{ fasta: Starttrad[]; senaste: St
   }
 }
 
-
-export { antalSvar, antalTradar } from '@/lib/forum-utils'
+export { antalSvar } from '@/lib/forum-utils'
