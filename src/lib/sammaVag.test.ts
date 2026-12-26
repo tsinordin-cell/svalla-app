@@ -1,0 +1,69 @@
+import { describe, it, expect } from 'vitest'
+import { DEPARTURES } from './planner-client'
+import { calculatePathDistance, findSeaPathWithQuality } from './seaPathfinder'
+import { findRasterPath, vagIRastervatten } from './landMask'
+
+/**
+ * SAMMA STRÄCKA, SAMMA VÄG, OCH DEN KORTASTE.
+ *
+ * Före 2026-12-26 tog sökningen inte alltid den billigaste vägen (vikt 1,3 på
+ * avståndet till målet), och samma sträcka blev olika åt de två hållen. MÄTT
+ * över de 1 354 hamnpar som räknas fram: 388 par skilde mer än 1 km mellan dit
+ * och hem, som mest 10,2 km (Nåttarö till Grisslehamn 162,8 km, åter 173,1).
+ *
+ * Nu: vikt 1,0, en riktning per sträcka, och linjen dras åt (draAt i
+ * landMask.ts). Längderna nedan är mätta samma dag. Gränsen ligger cirka en
+ * halv procent över den nya längden och under båda de gamla (för Smådalarö,
+ * där hållen skilde 40 m, strax över).
+ */
+const hamn = (id: string): [number, number] => {
+  const d = DEPARTURES.find(x => x.id === id)
+  if (!d) throw new Error(`hamnen ${id} finns inte i planner-client.ts`)
+  return [d.lat, d.lng]
+}
+
+// [från, till, gräns i km]. Gamla längder, dit och hem: 65,4 och 60,3. 42,5 och 39,0. 34,0 och 33,7. 5,56 och 5,52.
+const PAR: Array<[string, string, number]> = [
+  ['ingmarso', 'orno', 59.5],     // ny 59,25
+  ['finnhamn', 'namdo', 38.7],    // ny 38,45
+  ['loka', 'namdo', 30.7],        // ny 30,51
+  ['smadalaroe', 'dalaroe', 5.6], // ny 5,52
+]
+
+describe('samma sträcka ger samma väg åt båda håll', () => {
+  for (const [fran, till, maxKm] of PAR) {
+    it(`${fran} och ${till}: vägen hem är vägen dit, baklänges`, () => {
+      const a = hamn(fran), b = hamn(till)
+      const dit = findSeaPathWithQuality(a[0], a[1], b[0], b[1])
+      const hem = findSeaPathWithQuality(b[0], b[1], a[0], a[1])
+      expect(dit.path).not.toBeNull()
+      expect(hem.path).toEqual([...dit.path!].reverse())
+      expect(hem.quality).toBe(dit.quality)
+      expect(vagIRastervatten(dit.path!).ok).toBe(true)
+      expect(calculatePathDistance(dit.path!)).toBeLessThan(maxKm)
+    }, 30_000)
+  }
+
+  it('gäller också sökningen själv, utan hamnarnas egna punkter', () => {
+    const a = hamn('grinda'), b = hamn('husaro')
+    const dit = findRasterPath(a[0], a[1], b[0], b[1])
+    const hem = findRasterPath(b[0], b[1], a[0], a[1])
+    expect(dit).not.toBeNull()
+    expect(hem).toEqual([...dit!].reverse())
+  }, 30_000)
+})
+
+describe('linjen dras åt över öppet vatten', () => {
+  /**
+   * MÄTT 2026-12-26: utan åtdragningen gick Möja till Grisslehamn 13,7 km rakt
+   * norrut över öppet hav och svängde sedan 45 grader mot målet, 88,56 km. Det
+   * var rutnätets åtta riktningar som syntes. Åtdragen är linjen 86,25 km.
+   */
+  it('Möja till Grisslehamn går inte i rutnätets riktningar över havet', () => {
+    const a = hamn('möja'), b = hamn('grisslehamn')
+    const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1])
+    expect(r.path).not.toBeNull()
+    expect(vagIRastervatten(r.path!).ok).toBe(true)
+    expect(calculatePathDistance(r.path!)).toBeLessThan(86.7)
+  }, 60_000)
+})
