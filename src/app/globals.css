@@ -190,8 +190,10 @@ body {
 [data-theme="dark"] .statusrad {
   background: #0b1a28 linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%);
 }
-/* /u/[namn] har ett eget band i profilens toning (.u-statusrad). */
-body:has(.u-statusrad) .statusrad { display: none; }
+/* /u/[namn]: bandet i profilens toning och storlek, så att det inte syns som en egen rand överst. */
+body:has(.u-profil-hero) .statusrad {
+  background: #0f2a45 linear-gradient(160deg, #0d2240 0%, #1a4a5e 50%, #0a7b8c 100%) top left / 100% calc(140px + env(safe-area-inset-top, 0px)) no-repeat;
+}
 /* Utforska (Tom 2026-12-24: "kartan tar slut i en rak linje"): bandet låg ovanpå kartan och
    kapade den under klockan. Där går kartan ända upp. Ingen egen toning: på Toms iPhone är
    klockan svart över den ljusa kartan och iOS lägger sin egen oskärpa, så en mörk toning
@@ -972,22 +974,6 @@ img {
     left: calc(220px + 16px);
   }
 }
-/* Profilsidan /u/[namn]: utan rad överst täcker inget statusraden, så i appen
-   skulle innehållet synas under klockan vid skroll. Ett mörkt band lika högt som
-   statusraden ligger fast överst; i en vanlig webbläsare är höjden 0. */
-.u-statusrad {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: env(safe-area-inset-top, 0px);
-  /* Samma toning och storlek som den mörka ytan, så att bandet inte syns som en
-     egen rand när sidan ligger överst. */
-  /* Hel färg under toningen: iOS tonar klockans yta efter background-color (se .statusrad). */
-  background: #0f2a45 linear-gradient(160deg, #0d2240 0%, #1a4a5e 50%, #0a7b8c 100%) top left / 100% calc(140px + env(safe-area-inset-top, 0px)) no-repeat;
-  z-index: 59;
-  pointer-events: none;
-}
 /* Profilsidan /u/[namn] (2026-11-25, Tom): notisval, meddelande, Följ och mer-menyn
    ligger uppe till höger i den mörka ytan, runda som tillbaka-knappen.
    De följer med sidan när man skrollar. 44 px är minsta tryckyta enligt Apple. */
@@ -1121,6 +1107,18 @@ img {
   margin-bottom: -12px;
   pointer-events: none;
 }
+/* Havet ovanför vågen, bakom toppraden (44 + 1 px) och telefonens klocka. Raden ligger ovanpå och
+   glider undan när man skrollar: utan havet syntes sidans ljusa bakgrund i dess ställe. */
+.app-topbar-vag::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: calc(46px + env(safe-area-inset-top, 0px));
+  background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
+}
+[data-theme="dark"] .app-topbar-vag::before { background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%); }
 .app-topbar-vag-1 { stop-color: #13202f; }
 .app-topbar-vag-2 { stop-color: #22384f; }
 .app-topbar-vag-3 { stop-color: #1e5c82; }
@@ -1237,16 +1235,19 @@ img {
 @media (display-mode: standalone) {
   @supports (anchor-name: --a) {
     :root { --topp-luft: min(28px, env(safe-area-inset-top, 0px)); --topp-sand: #efe7d6; }
-    /* Sand bakom klockan där toppen är sand. Inte på sidor med egen mörk topp, och inte när en
-       mörk helskärmsbild ligger över sidan: telefonen väljer klockans färg efter bodyns färg. */
-    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) body {
-      background: var(--topp-sand) linear-gradient(var(--bg), var(--bg));
+    /* Bakom klockan. klockstyrning.ts läser av sidan och styr bandet och klockans färg. Reglerna här
+       gäller den första bilden, innan koden startat: inget band, mörk färg på body där sidan har
+       mörk topp (vit klocka), sand där toppen är sand. */
+    body:not(:has(.upptack-shell)) .statusrad { background: transparent; }
+    html:not([data-theme="dark"]) body:not(:has(.upptack-shell, .under-klockan--mork, .app-topbar--hav, .profil-hero, .u-profil-hero)) {
+      background-color: var(--bg);
     }
-    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) .statusrad,
-    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) .planera-flikar::before {
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan)) body { background-color: var(--topp-sand); }
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan)) .statusrad,
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan)) .planera-flikar::before {
       background: var(--topp-sand);
     }
-    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan, .helskarm-mork)) .mm-mob {
+    html:not([data-theme="dark"]):has(.planera-flikar, .mm:not(.mm-start)):not(:has(.under-klockan)) .mm-mob {
       border-top-color: var(--bg); /* menyns egen yta */
     }
     /* --txt3 ger 4,24:1 mot sanden, --txt2 6,14:1 */
@@ -1268,18 +1269,9 @@ img {
     :is(.app-topbar--hav.app-topbar--stor:not(.app-topbar--overst):not(.app-topbar--genomskinlig), .app-topbar--profil:not(.app-topbar--genomskinlig)) {
       padding-top: calc(6px + var(--topp-luft)) !important;
     }
-    /* Skrollat förbi den mörka toppen (ToppradGom.tsx): sidan går ända upp bakom klockan (Tom
-       2026-12-25, Flöde). De tre hör ihop: bandet åker undan, bodyns färg byts så att telefonen
-       gör klockan mörk, och den gömda raden flyttas förbi klockans yta, annars syns den där. */
-    .statusrad { transition: transform 0.22s ease; }
-    html:has(.app-topbar--forbi) .statusrad,
-    .statusrad--undan { transform: translateY(-100%); } /* Statusrad.tsx: sidor med egen mörk topp */
-    html:not([data-theme="dark"]):has(.app-topbar--forbi, .statusrad--undan):not(:has(.helskarm-mork)) body { background: var(--bg); }
+    /* Den gömda raden flyttas förbi klockans yta, annars syns den där när bandet är borta. */
     .app-topbar--gomd { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); }
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .statusrad { transition: none !important; }
 }
 /* TOPPLUFT SLUT */
 

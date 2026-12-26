@@ -96,7 +96,6 @@ export default function LoppisListingLightbox({
     <div
       role="dialog"
       aria-modal="true"
-      className="helskarm-mork"
       aria-label={`Bild ${activeIdx + 1} av ${images.length}`}
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
       style={{
