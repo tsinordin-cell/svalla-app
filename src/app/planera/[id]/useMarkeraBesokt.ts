@@ -51,9 +51,9 @@ export function useMarkeraBesokt(routeId: string, slugs: string[], names: string
         .from('visited_islands').select('island_slug')
         .eq('user_id', user.id).in('island_slug', slugs.flatMap(slugVarianter))
       const have = new Set((data ?? []).map(r => { const s = r.island_slug as string; return GAMLA_SLUGS[s] ?? s }))
-      if (slugs.every(s => have.has(s))) { setState('done'); takePendingAction('mark_route_visited', routeId); return }
+      if (slugs.every(s => have.has(s))) { setState('done'); takePendingAction('mark_route_visited', routeId, { user, supabase }); return }
       // Kom hon tillbaka från registreringen? Då gör vi det hon tryckte på.
-      if (takePendingAction('mark_route_visited', routeId)) await markAll(user.id)
+      if (takePendingAction('mark_route_visited', routeId, { user, supabase })) await markAll(user.id)
     }
     load()
     return () => { cancelled = true }

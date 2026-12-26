@@ -14,6 +14,7 @@ import { VILLKOR_VERSION, VILLKOR_SOKVAG } from '@/lib/villkor'
 import { track } from '@/lib/analytics-events'
 import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { sattHarKontoKaka } from '@/lib/kontoLage'
+import { vantandeTillKonto } from '@/lib/pendingAction'
 
 /* ─────────────────────────────────────────────────────────────────────────────
  /kom-igang — Premium onboarding flow
@@ -221,7 +222,7 @@ function KomIgangInner() {
  email: email.trim(),
  password,
  // Länken i bekräftelsemejlet leder hit efteråt, se lib/epostbekraftelse.ts
- options: { data: { username: derivedUsername, full_name: name.trim(), villkor_version: VILLKOR_VERSION, villkor_godkanda: new Date().toISOString() }, emailRedirectTo: bekraftelseMal(efterBekraftelse) },
+ options: { data: { username: derivedUsername, full_name: name.trim(), villkor_version: VILLKOR_VERSION, villkor_godkanda: new Date().toISOString(), ...vantandeTillKonto() }, emailRedirectTo: bekraftelseMal(efterBekraftelse) },
  })
 
  if (error) { setErr(arLacktLosenord(error) ? LACKT_LOSENORD_TEXT : swErr(error.message)); setLoading(false); return }
