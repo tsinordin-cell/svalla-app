@@ -1,0 +1,140 @@
+/**
+ * Ritar en kartbild ur OpenFreeMaps vektorrutor: vatten, skog, vägar, bryggor och ortnamn i
+ * Svallas färger. Ingen webbläsare och ingen karttjänst med nyckel. Se src/lib/kartbild.ts.
+ *
+ * OpenFreeMap är gratis även kommersiellt och kräver källrad (openfreemap.org, läst 2026-11-29).
+ * Raden står i komponenterna som visar bilden.
+ */
+import { VectorTile, type VectorTileLayer } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
+import { ImageResponse } from 'next/og'
+import sharp from 'sharp'
+import { ogTypsnitt } from '../og/_typsnitt/typsnitt'
+import { KARTBILD_STORLEKAR, varldX, varldY, type KartbildStorlek, type KartbildTema, type Utsnitt } from '@/lib/kartbild'
+
+/** Samma färger som public/kartstil/svalla.json och svalla-mork.json (kartbild.test.ts jämför). */
+export const FARG = {
+  ljus: { land: '#f4efe6', park: '#dce8d0', skog: '#d3e2c4', vatten: '#aad3df', kust: '#6fa6bd', hus: '#e7dfd2', brygga: '#d6cbb9', stig: '#e6dccb', vag: '#ffffff', vagkant: '#e9e1d3', namn: '#2b3f4c', vattennamn: '#2f6680', gloria: '#f4efe6' },
+  mork: { land: '#2a333b', park: '#2a3a2f', skog: '#28382d', vatten: '#0c1f2c', kust: '#3f6f88', hus: '#384148', brygga: '#46505a', stig: '#3c464e', vag: '#3a444c', vagkant: '#30383f', namn: '#d5dde2', vattennamn: '#8cbcd4', gloria: '#141c22' },
+} as const
+
+const SKALA = 2
+const DYGN = 24 * 3600
+
+/** Rutornas adress innehåller kartdatats datum och byts när OpenFreeMap släpper nytt. */
+async function rutadress(): Promise<string> {
+  const r = await fetch('https://tiles.openfreemap.org/planet', { next: { revalidate: DYGN }, signal: AbortSignal.timeout(4000) })
+  const mall = r.ok ? (await r.json() as { tiles?: string[] }).tiles?.[0] : undefined
+  if (!mall?.startsWith('https://tiles.openfreemap.org/')) throw new Error(`kartbild: ingen rutadress (${r.status})`)
+  return mall
+}
+
+async function hamtaRuta(mall: string, z: number, x: number, y: number): Promise<VectorTile> {
+  const url = mall.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))
+  const r = await fetch(url, { next: { revalidate: 30 * DYGN }, signal: AbortSignal.timeout(5000) })
+  // En saknad ruta skulle bli land mitt i havet. Hellre ingen bild alls.
+  if (r.status !== 200) throw new Error(`kartbild: ruta ${z}/${x}/${y} gav ${r.status}`)
+  return new VectorTile(new Pbf(new Uint8Array(await r.arrayBuffer())))
+}
+
+type Namn = { text: string; x: number; y: number; vatten: boolean; vikt: number }
+const VIKT: Record<string, number> = { city: 0, town: 1, island: 2, village: 3, suburb: 4, islet: 5, hamlet: 6 }
+
+/** Ortnamn utan krockar: viktigast först, hela namnet inom bilden, högst åtta. */
+function valjNamn(alla: Namn[], w: number, h: number, storlek: number): Namn[] {
+  const tagna: (Namn & { b: number })[] = []
+  for (const n of [...alla].sort((a, b) => a.vikt - b.vikt)) {
+    const b = n.text.length * storlek * 0.56 + 8
+    if (n.x - b / 2 < 4 || n.x + b / 2 > w - 4 || n.y < storlek || n.y > h - storlek * 1.8) continue
+    if (tagna.some(t => t.text === n.text || (Math.abs(t.x - n.x) < (t.b + b) / 2 + 12 && Math.abs(t.y - n.y) < storlek * 2))) continue
+    tagna.push({ ...n, b })
+    if (tagna.length === 8) break
+  }
+  return tagna
+}
+
+export async function ritaKartbild(u: Utsnitt, storlek: KartbildStorlek, tema: KartbildTema): Promise<Buffer> {
+  const [w, h] = storlek.split('x').map(Number) as [number, number]
+  const f = FARG[tema]
+  // Vektorrutorna är ritade för 512 px, alltså ett steg grövre än zoomen. Finast är 14.
+  const tz = Math.max(0, Math.min(14, Math.floor(u.z - 1)))
+  const px = 256 * 2 ** (u.z - tz), antal = 2 ** tz
+  const x0 = varldX(u.lng, u.z) - w / 2, y0 = varldY(u.lat, u.z) - h / 2
+  const mall = await rutadress()
+
+  const jobb: Promise<{ x: number; y: number; ruta: VectorTile }>[] = []
+  for (let x = Math.floor(x0 / px); x <= Math.floor((x0 + w) / px); x++) {
+    for (let y = Math.max(0, Math.floor(y0 / px)); y <= Math.min(antal - 1, Math.floor((y0 + h) / px)); y++) {
+      jobb.push(hamtaRuta(mall, tz, ((x % antal) + antal) % antal, y).then(ruta => ({ x, y, ruta })))
+    }
+  }
+  const rutor = await Promise.all(jobb)
+
+  const klipp: string[] = [], namn: Namn[] = []
+  const niva: Record<'park' | 'skog' | 'vatten' | 'hus' | 'stig' | 'vagkant' | 'vag' | 'brygga', string[]> =
+    { park: [], skog: [], vatten: [], hus: [], stig: [], vagkant: [], vag: [], brygga: [] }
+  const grov = 1.45 ** Math.max(0, u.z - 14)
+
+  for (const { x, y, ruta } of rutor) {
+    const ox = x * px - x0, oy = y * px - y0, id = `k${x}_${y}`
+    klipp.push(`<clipPath id="${id}"><rect x="${ox - 0.4}" y="${oy - 0.4}" width="${px + 0.8}" height="${px + 0.8}"/></clipPath>`)
+    const lagg = (n: keyof typeof niva, d: string, stil: string) => { if (d) niva[n].push(`<path clip-path="url(#${id})" d="${d}" ${stil}/>`) }
+    const bana = (lager: VectorTileLayer | undefined, typ: 2 | 3, med: (klass: string) => boolean) => {
+      let d = ''
+      if (!lager) return d
+      for (let i = 0; i < lager.length; i++) {
+        const v = lager.feature(i)
+        if (v.type !== typ || !med(String(v.properties.class ?? ''))) continue
+        for (const del of v.loadGeometry()) {
+          d += 'M' + del.map(p => `${(ox + (p.x / lager.extent) * px).toFixed(1)} ${(oy + (p.y / lager.extent) * px).toFixed(1)}`).join('L') + (typ === 3 ? 'Z' : '')
+        }
+      }
+      return d
+    }
+    const linje = (farg: string, bredd: number) => `fill="none" stroke="${farg}" stroke-width="${bredd.toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"`
+    const L = ruta.layers, vag = L.transportation
+    lagg('park', bana(L.park, 3, () => true), `fill="${f.park}"`)
+    lagg('skog', bana(L.landcover, 3, k => k === 'wood'), `fill="${f.skog}"`)
+    lagg('vatten', bana(L.water, 3, () => true), `fill="${f.vatten}" stroke="${f.kust}" stroke-width="0.9"`)
+    if (u.z >= 14) lagg('hus', bana(L.building, 3, () => true), `fill="${f.hus}"`)
+    if (u.z >= 13.5) lagg('stig', bana(vag, 2, k => k === 'path' || k === 'track'), linje(f.stig, 1.2 * grov))
+    const stor = bana(vag, 2, k => /^(motorway|trunk|primary|secondary|tertiary)$/.test(k))
+    const liten = u.z >= 12.5 ? bana(vag, 2, k => k === 'minor' || k === 'service') : ''
+    lagg('vagkant', liten, linje(f.vagkant, 1.8 * grov + 1.4)); lagg('vagkant', stor, linje(f.vagkant, 3.2 * grov + 1.6))
+    lagg('vag', liten, linje(f.vag, 1.8 * grov)); lagg('vag', stor, linje(f.vag, 3.2 * grov))
+    lagg('brygga', bana(vag, 3, k => k === 'pier'), `fill="${f.brygga}"`)
+    if (u.z >= 13) lagg('brygga', bana(vag, 2, k => k === 'pier'), linje(f.brygga, 1.3 * grov))
+
+    for (const [lager, vatten] of [[L.place, false], [L.water_name, true]] as const) {
+      for (let i = 0; i < (lager?.length ?? 0); i++) {
+        const v = lager!.feature(i), text = v.properties['name:sv'] ?? v.properties.name, klass = String(v.properties.class ?? '')
+        const p = v.type === 1 ? v.loadGeometry()[0]?.[0] : undefined
+        if (!p || typeof text !== 'string' || text.length > 28 || (!vatten && !(klass in VIKT))) continue
+        namn.push({ text, vatten, x: ox + (p.x / lager!.extent) * px, y: oy + (p.y / lager!.extent) * px, vikt: (vatten ? 3.5 : VIKT[klass]!) + Number(v.properties.rank ?? 50) / 1000 })
+      }
+    }
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * SKALA}" height="${h * SKALA}" viewBox="0 0 ${w} ${h}"><defs>${klipp.join('')}</defs><rect width="${w}" height="${h}" fill="${f.land}"/>${Object.values(niva).flat().join('')}</svg>`
+  const valda = valjNamn(namn, w, h, KARTBILD_STORLEKAR[storlek])
+  const lager = valda.length ? [{ input: Buffer.from(await namnlager(valda, w, h, storlek, f).arrayBuffer()) }] : []
+  return sharp(Buffer.from(svg)).composite(lager).webp({ quality: 82 }).toBuffer()
+}
+
+/** Namnen ritas med Svallas inbakade typsnitt: servern har inga egna. */
+function namnlager(valda: Namn[], w: number, h: number, storlek: KartbildStorlek, f: (typeof FARG)[KartbildTema]): { arrayBuffer: () => Promise<ArrayBuffer> } {
+  const px = KARTBILD_STORLEKAR[storlek] * SKALA, g = f.gloria
+  const gloria = [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, -2], [-2, 2], [2, 2]].map(([x, y]) => `${x}px ${y}px 1px ${g}`).join(', ')
+  return {
+    arrayBuffer: async () => new ImageResponse(
+      (
+        <div style={{ display: 'flex', position: 'relative', width: '100%', height: '100%' }}>
+          {valda.map((n, i) => (
+            <div key={i} style={{ position: 'absolute', display: 'flex', justifyContent: 'center', left: n.x * SKALA - 400, top: n.y * SKALA - px * 0.6, width: 800, fontFamily: 'Inter', fontWeight: 700, fontSize: px, lineHeight: 1.2, color: n.vatten ? f.vattennamn : f.namn, textShadow: gloria }}>{n.text}</div>
+          ))}
+        </div>
+      ),
+      { width: w * SKALA, height: h * SKALA, fonts: await ogTypsnitt() },
+    ).arrayBuffer(),
+  }
+}

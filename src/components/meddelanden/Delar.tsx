@@ -16,6 +16,8 @@ import { decimal } from '@/lib/gps'
 import { avatarGradient, initialsOf, absoluteDate } from '@/lib/utils'
 import { rostTid, type RostInspelning } from '@/lib/useRostInspelning'
 import { KartrutaImg } from '@/components/Kartruta'
+import { kartbildUrl, latVidY, varldY } from '@/lib/kartbild'
+import { useMorktTema } from '@/lib/useMorktTema'
 
 // ─── Ikoner ──────────────────────────────────────────────────────────────────
 
@@ -328,14 +330,15 @@ export function BildBubbla({ src, onFel, onTryck }: { src: string | undefined; o
 export type GeoMeta = { lat?: number; lng?: number; accuracy?: number; location_name?: string }
 
 /**
- * Statisk mosaik av riktiga kartrutor: OpenStreetMap som grund och OpenSeaMaps
- * sjömärken (fyrar, prickar, grynnor) ovanpå. Nålen hamnar i mitten oavsett bredd.
- * OpenStreetMaps licens kräver att källan anges, därav raden nere till höger.
+ * Svallas egen kartbild som grund (src/lib/kartbild.ts) och OpenSeaMaps sjömärken
+ * (fyrar, prickar, grynnor) ovanpå. Nålen hamnar i mitten oavsett bredd.
+ * Kartkällornas licenser kräver att de anges, därav raden nere till höger.
  */
 export function Sjokort({ meta, href, onKopiera }: { meta: GeoMeta; href: string | null; onKopiera: (text: string) => void }) {
   const lat = typeof meta.lat === 'number' ? meta.lat : null
   const lng = typeof meta.lng === 'number' ? meta.lng : null
   const boxRef = useRef<HTMLAnchorElement>(null)
+  const morkt = useMorktTema()
   const [W, setW] = useState(300)
   const H = 156
   const Z = 14
@@ -367,6 +370,10 @@ export function Sjokort({ meta, href, onKopiera }: { meta: GeoMeta; href: string
   const rutor: { x: number; y: number; dx: number; dy: number }[] = []
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) rutor.push({ x: xi + dx, y: yi + dy, dx: dx + 1, dy: dy + 1 })
 
+  // Grundkartan är 640 px bred och ligger centrerad, med mitten 10 px ovanför nålens spets.
+  const mitt = { lat: Number(latVidY(varldY(lat, Z) - 10, Z).toFixed(5)), lng: Number(lng.toFixed(5)), z: Z }
+  const karta = kartbildUrl(mitt, '640x156', morkt ? 'mork' : 'ljus')
+
   const sjokortHref = `https://map.openseamap.org/?zoom=14&mlat=${lat}&mlon=${lng}&lat=${lat}&lon=${lng}`
   const koord = `${lat.toFixed(5)}, ${lng.toFixed(5)}`
 
@@ -374,13 +381,8 @@ export function Sjokort({ meta, href, onKopiera }: { meta: GeoMeta; href: string
     <div className="md-kort">
       <a ref={boxRef} href={href ?? sjokortHref} target="_blank" rel="noopener noreferrer" className="md-karta"
         aria-label={`Karta över ${meta.location_name ?? 'delad position'}`}>
+        <KartrutaImg key={karta} src={karta} alt="" width={640} height={H} loading="lazy" decoding="async" className="md-bas" />
         <div className="md-mosaik" style={{ left: vanster, top: topp }}>
-          <div className="md-bas">
-            {rutor.map(t => (
-              <KartrutaImg key={`b${t.x}-${t.y}`} src={`https://tile.openstreetmap.org/${Z}/${t.x}/${t.y}.png`} alt=""
-                width={256} height={256} loading="lazy" decoding="async" style={{ left: t.dx * 256, top: t.dy * 256 }} />
-            ))}
-          </div>
           {rutor.map(t => (
             <KartrutaImg key={`s${t.x}-${t.y}`} src={`https://tiles.openseamap.org/seamark/${Z}/${t.x}/${t.y}.png`} alt=""
               width={256} height={256} loading="lazy" decoding="async" style={{ left: t.dx * 256, top: t.dy * 256 }} />
@@ -396,7 +398,7 @@ export function Sjokort({ meta, href, onKopiera }: { meta: GeoMeta; href: string
         {typeof meta.accuracy === 'number' && meta.accuracy > 0 && (
           <span className="md-noggrannhet">±{Math.round(meta.accuracy)} m</span>
         )}
-        <span className="md-attr">© OpenStreetMap · OpenSeaMap</span>
+        <span className="md-attr">OpenFreeMap © OpenMapTiles © OpenStreetMap · OpenSeaMap</span>
       </a>
       <div className="md-kort-fot">
         <div className="md-kort-ikon"><Ikon d={IKON.nal} s={18} /></div>

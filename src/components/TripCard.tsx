@@ -459,7 +459,7 @@ export default function TripCard({ trip, priority = false, variant = 'kort' }: {
                 style={{ position: 'relative', width: '100%', aspectRatio: band ? '16/8' : '16/7', borderRadius: band ? 0 : 14, overflow: 'hidden', background: 'var(--map-preview-bg)', cursor: 'zoom-in' }}
                 onClick={e => { e.stopPropagation(); setLightbox('map') }}
               >
-                <RouteMapSVG points={routePoints!} w={600} h={262} />
+                <RouteMapSVG points={routePoints!} w={600} h={band ? 300 : 262} />
               </div>
             </div>
           )}
