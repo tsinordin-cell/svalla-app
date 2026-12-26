@@ -10,7 +10,7 @@
  */
 
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
-import { pointOnLand, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './landMask'
+import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './landMask'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
@@ -42,10 +42,13 @@ function coordsMatch(a: { lat: number; lng: number }, lat: number, lng: number):
  * Slå upp en pre-computed rutt om start/end-koordinater matchar.
  * Returnerar null om ingen exakt matchning finns.
  *
- * 2026-12-26: en färdigräknad rutt som går över en landruta i ett av de trånga
- * sunden lämnas inte ut. Där är rastret satt efter kartan, så där går det att
- * kräva. Testet src/lib/passagezoner.test.ts håller alla rutter mot samma krav
- * i varje bygge, så i drift ska det här aldrig slå till: det är en sista spärr.
+ * 2026-12-26: en färdigräknad rutt lämnas bara ut om den klarar samma
+ * kontroll som vägsökningens egna vägar: varje ruta den går genom är vatten i
+ * rastret, och den går inte genom en delruta som kartan har land i
+ * (vagIRastervatten i landMask.ts). Samma dag byttes alla rutter i filen mot
+ * vägsökningens vägar. Testet src/lib/precomputedRoutes.test.ts håller dem mot
+ * kravet i varje bygge, så i drift ska det här aldrig slå till: det är en
+ * sista spärr.
  */
 function lookupPrecomputed(
   startLat: number,
@@ -60,7 +63,7 @@ function lookupPrecomputed(
     const bak = !fram && coordsMatch(r.from, endLat, endLng) && coordsMatch(r.to, startLat, startLng)
     if (!fram && !bak) continue
     const vag = r.waypoints.map(p => [p[0]!, p[1]!] as [number, number])
-    if (!vagIRastervatten(vag, { baraSunden: true }).ok) return null
+    if (!vagIRastervatten(vag).ok) return null
     return bak ? vag.reverse() : vag
   }
   return null
@@ -125,11 +128,11 @@ function findPathViaGrid(
   const forst = raster[0]!, sist = raster[raster.length - 1]!
   const borjarDar = forst[0] === startLat && forst[1] === startLng
   const slutarDar = sist[0] === endLat && sist[1] === endLng
-  if (!borjarDar && !pointOnLand(startLat, startLng) && vagIRastervatten([[startLat, startLng], forst]).ok) {
+  if (!borjarDar && andeIVatten(startLat, startLng, forst[0], forst[1])) {
     result.push([startLat, startLng])
   }
   result.push(...raster)
-  if (!slutarDar && !pointOnLand(endLat, endLng) && vagIRastervatten([sist, [endLat, endLng]]).ok) {
+  if (!slutarDar && andeIVatten(endLat, endLng, sist[0], sist[1])) {
     result.push([endLat, endLng])
   }
   return result.length >= 2 ? result : null

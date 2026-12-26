@@ -220,9 +220,15 @@ function avskildCacheVag(
  * inte bara i sunden. Fram till 2026-12-26 provades genvägarna var halva
  * ruta, och en sparad väg kan därför skära hörnet av en landruta var som
  * helst. MÄTT samma dag: alla 1 396 hamnpar som rutnätet räknar klarar
- * kontrollen med dagens kod, så en omräknad väg döms inte ut igen. De
- * färdigräknade rutterna prövas inte så: 642 av 724 klarar inte
- * kontrollen utanför sunden, och de rättas i filen, inte här.
+ * kontrollen med dagens kod, så en omräknad väg döms inte ut igen.
+ *
+ * En färdigräknad väg ('precomputed') prövas likadant sedan 2026-12-26. Då
+ * byttes alla 724 färdigräknade rutter mot vägsökningens egna vägar, och
+ * testet i src/lib/precomputedRoutes.test.ts håller dem mot samma kontroll.
+ * Före dess klarade 82 av 724 den: de var dragna längs stränder, och en väg
+ * som sparats då räknas om nästa gång rutten öppnas. Ändpunkterna jämförs
+ * inte för dem: en färdigräknad rutt börjar och slutar där filens linje gör
+ * det, och det är i vattnet utanför hamnen, inte i hamnens koordinat.
  */
 const INAKTUELL_M = 150
 function inaktuellCacheVag(
@@ -231,8 +237,9 @@ function inaktuellCacheVag(
 ): boolean {
   if (!path || path.length < 2) return false
   if (!sparadVagHaller(path)) return true
-  if (quality !== 'grid') return false
+  if (quality !== 'grid' && quality !== 'precomputed') return false
   if (!vagIRastervatten(path).ok) return true
+  if (quality !== 'grid') return false
   const ar = (a: [number, number], b: [number, number]) => {
     const dLat = (b[0] - a[0]) * 111_320
     const dLng = (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180)

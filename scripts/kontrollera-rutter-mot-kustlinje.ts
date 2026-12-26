@@ -53,6 +53,14 @@
  * ett trettiotal rutter. Den missade allt land som rastret saknar. Prova
  * därför alltid alla punkter mot kartan, utan förfilter.
  *
+ * RÄTTAT 2026-12-26: det som stod som INTE RÄTTAT här nedan är löst på det
+ * sätt som texten pekar ut. Alla 724 rutter räknades om med vägsökningen
+ * (scripts/regenerera-precompute-mot-raster.ts), som håller en halv ruta till
+ * land i rastret och inte går genom en delruta som kartan har land i
+ * (land-finmask.json). MÄTT efteråt med --min=5: 0 prov på land av 7,74
+ * miljoner, 0 rutter med landsträcka från 5 m. Före: 843 prov på land.
+ * Listan står kvar som den var, för att det ska gå att se vad som mättes.
+ *
  * INTE RÄTTAT (MÄTT 2026-12-24, efter rättningen)
  *   - 406 landsträckor på 5 till 20 m utanför passagerna, i 238 rutter på
  *     198 platser (215 i 118 av de poster som lämnas ut). De räknas och skrivs ut som antal men fäller inte: var och
