@@ -48,7 +48,7 @@ describe('kartbilden till turkort och platskort', () => {
     for (const fil of ['src/components/RouteMapSVG.tsx', 'src/components/meddelanden/Delar.tsx']) {
       const kod = readFileSync(fil, 'utf8')
       expect(kod).not.toContain('tile.openstreetmap.org')
-      expect(kod).toContain('OpenFreeMap © OpenMapTiles © OpenStreetMap')
+      expect(kod).toContain('© OpenMapTiles © OpenStreetMap')
     }
   })
 })

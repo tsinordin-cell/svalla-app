@@ -44,8 +44,9 @@ export default function RouteMapSVG({
     <svg
       viewBox={`0 0 ${w} ${h}`}
       xmlns="http://www.w3.org/2000/svg"
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-      preserveAspectRatio="xMidYMid meet"
+      // En punkt utanför ramen åt alla håll: annars kan bakgrunden synas som en tunn linje i kanten.
+      style={{ position: 'absolute', top: -1, left: -1, width: 'calc(100% + 2px)', height: 'calc(100% + 2px)' }}
+      preserveAspectRatio="xMidYMid slice"
     >
       <defs>
         <filter id={`glow-${uid}`} x="-10%" y="-10%" width="120%" height="120%">
@@ -72,8 +73,9 @@ export default function RouteMapSVG({
       {/* Slut-prick (orange) */}
       <circle cx={ex} cy={ey} r={Math.max(5, strokeW + 1.5)} fill="#e8520a" stroke="white" strokeWidth="2" />
     </svg>
-    {/* Källorna måste synas på kartan (openfreemap.org, osm.org/copyright). */}
-    <span className="route-map-attr" aria-hidden="true">OpenFreeMap © OpenMapTiles © OpenStreetMap</span>
+    {/* Båda krävs av sina licenser. OpenFreeMap är frivilligt på små bilder (OpenFreeMaps README, läst 2026-12-26)
+        och står på den stora kartan. */}
+    <span className="route-map-attr" aria-hidden="true">© OpenMapTiles © OpenStreetMap</span>
     </>
   )
 }

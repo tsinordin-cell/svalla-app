@@ -398,7 +398,7 @@ export function Sjokort({ meta, href, onKopiera }: { meta: GeoMeta; href: string
         {typeof meta.accuracy === 'number' && meta.accuracy > 0 && (
           <span className="md-noggrannhet">±{Math.round(meta.accuracy)} m</span>
         )}
-        <span className="md-attr">OpenFreeMap © OpenMapTiles © OpenStreetMap · OpenSeaMap</span>
+        <span className="md-attr">© OpenMapTiles © OpenStreetMap · OpenSeaMap</span>
       </a>
       <div className="md-kort-fot">
         <div className="md-kort-ikon"><Ikon d={IKON.nal} s={18} /></div>

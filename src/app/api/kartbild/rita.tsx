@@ -2,8 +2,8 @@
  * Ritar en kartbild ur OpenFreeMaps vektorrutor: vatten, skog, vägar, bryggor och ortnamn i
  * Svallas färger. Ingen webbläsare och ingen karttjänst med nyckel. Se src/lib/kartbild.ts.
  *
- * OpenFreeMap är gratis även kommersiellt och kräver källrad (openfreemap.org, läst 2026-11-29).
- * Raden står i komponenterna som visar bilden.
+ * OpenFreeMap är gratis även kommersiellt (openfreemap.org, läst 2026-11-29). OpenMapTiles och
+ * OpenStreetMap måste anges; raden står i komponenterna som visar bilden.
  */
 import { VectorTile, type VectorTileLayer } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
@@ -14,8 +14,8 @@ import { KARTBILD_STORLEKAR, varldX, varldY, type KartbildStorlek, type Kartbild
 
 /** Samma färger som public/kartstil/svalla.json och svalla-mork.json (kartbild.test.ts jämför). */
 export const FARG = {
-  ljus: { land: '#f4efe6', park: '#dce8d0', skog: '#d3e2c4', vatten: '#aad3df', kust: '#6fa6bd', hus: '#e7dfd2', brygga: '#d6cbb9', stig: '#e6dccb', vag: '#ffffff', vagkant: '#e9e1d3', namn: '#2b3f4c', vattennamn: '#2f6680', gloria: '#f4efe6' },
-  mork: { land: '#2a333b', park: '#2a3a2f', skog: '#28382d', vatten: '#0c1f2c', kust: '#3f6f88', hus: '#384148', brygga: '#46505a', stig: '#3c464e', vag: '#3a444c', vagkant: '#30383f', namn: '#d5dde2', vattennamn: '#8cbcd4', gloria: '#141c22' },
+  ljus: { land: '#f4efe6', park: '#dce8d0', skog: '#d3e2c4', vatten: '#aad3df', kust: '#6fa6bd', hus: '#e7dfd2', brygga: '#d6cbb9', stig: '#e6dccb', vag: '#ffffff', vagkant: '#e9e1d3', rals: '#cfc8bc', namn: '#2b3f4c', vattennamn: '#2f6680', gloria: '#f4efe6' },
+  mork: { land: '#2a333b', park: '#2a3a2f', skog: '#28382d', vatten: '#0c1f2c', kust: '#3f6f88', hus: '#384148', brygga: '#46505a', stig: '#3c464e', vag: '#3a444c', vagkant: '#30383f', rals: '#46505a', namn: '#d5dde2', vattennamn: '#8cbcd4', gloria: '#141c22' },
 } as const
 
 const SKALA = 2
@@ -40,12 +40,12 @@ async function hamtaRuta(mall: string, z: number, x: number, y: number): Promise
 type Namn = { text: string; x: number; y: number; vatten: boolean; vikt: number }
 const VIKT: Record<string, number> = { city: 0, town: 1, island: 2, village: 3, suburb: 4, islet: 5, hamlet: 6 }
 
-/** Ortnamn utan krockar: viktigast först, hela namnet inom bilden, högst åtta. */
+/** Ortnamn utan krockar: viktigast först, hela namnet inom bilden och ovanför källraden, högst åtta. */
 function valjNamn(alla: Namn[], w: number, h: number, storlek: number): Namn[] {
   const tagna: (Namn & { b: number })[] = []
   for (const n of [...alla].sort((a, b) => a.vikt - b.vikt)) {
     const b = n.text.length * storlek * 0.56 + 8
-    if (n.x - b / 2 < 4 || n.x + b / 2 > w - 4 || n.y < storlek || n.y > h - storlek * 1.8) continue
+    if (n.x - b / 2 < 4 || n.x + b / 2 > w - 4 || n.y < storlek || n.y > h - storlek * 2.4) continue
     if (tagna.some(t => t.text === n.text || (Math.abs(t.x - n.x) < (t.b + b) / 2 + 12 && Math.abs(t.y - n.y) < storlek * 2))) continue
     tagna.push({ ...n, b })
     if (tagna.length === 8) break
@@ -71,8 +71,8 @@ export async function ritaKartbild(u: Utsnitt, storlek: KartbildStorlek, tema: K
   const rutor = await Promise.all(jobb)
 
   const klipp: string[] = [], namn: Namn[] = []
-  const niva: Record<'park' | 'skog' | 'vatten' | 'hus' | 'stig' | 'vagkant' | 'vag' | 'brygga', string[]> =
-    { park: [], skog: [], vatten: [], hus: [], stig: [], vagkant: [], vag: [], brygga: [] }
+  const niva: Record<'park' | 'skog' | 'vatten' | 'hus' | 'stig' | 'rals' | 'vagkant' | 'vag' | 'brygga', string[]> =
+    { park: [], skog: [], vatten: [], hus: [], stig: [], rals: [], vagkant: [], vag: [], brygga: [] }
   const grov = 1.45 ** Math.max(0, u.z - 14)
 
   for (const { x, y, ruta } of rutor) {
@@ -98,6 +98,8 @@ export async function ritaKartbild(u: Utsnitt, storlek: KartbildStorlek, tema: K
     lagg('vatten', bana(L.water, 3, () => true), `fill="${f.vatten}" stroke="${f.kust}" stroke-width="0.9"`)
     if (u.z >= 14) lagg('hus', bana(L.building, 3, () => true), `fill="${f.hus}"`)
     if (u.z >= 13.5) lagg('stig', bana(vag, 2, k => k === 'path' || k === 'track'), linje(f.stig, 1.2 * grov))
+    // Rälsen behövs: annars ser en tur över en järnvägsbro ut att gå på öppet vatten.
+    if (u.z >= 13) lagg('rals', bana(vag, 2, k => k === 'rail' || k === 'transit'), linje(f.rals, 1.2 * grov))
     const stor = bana(vag, 2, k => /^(motorway|trunk|primary|secondary|tertiary)$/.test(k))
     const liten = u.z >= 12.5 ? bana(vag, 2, k => k === 'minor' || k === 'service') : ''
     lagg('vagkant', liten, linje(f.vagkant, 1.8 * grov + 1.4)); lagg('vagkant', stor, linje(f.vagkant, 3.2 * grov + 1.6))
