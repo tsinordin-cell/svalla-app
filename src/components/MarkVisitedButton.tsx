@@ -36,10 +36,10 @@ export default function MarkVisitedButton({ islandSlug, islandName, variant = 'h
         .in('island_slug', slugVarianter(islandSlug))
         .limit(1)
         .maybeSingle()
-      if (data) { setVisited(true); takePendingAction('mark_visited', islandSlug); return }
+      if (data) { setVisited(true); takePendingAction('mark_visited', islandSlug, { user, supabase }); return }
       // Klickade hon "Jag har varit här" som utloggad och kom tillbaka inloggad?
       // Då markerar vi nu (se lib/pendingAction.ts).
-      if (takePendingAction('mark_visited', islandSlug)) {
+      if (takePendingAction('mark_visited', islandSlug, { user, supabase })) {
         const { error } = await supabase.from('visited_islands').upsert(
           { user_id: user.id, island_slug: islandSlug, visited_at: new Date().toISOString() },
           { onConflict: 'user_id,island_slug', ignoreDuplicates: true },
