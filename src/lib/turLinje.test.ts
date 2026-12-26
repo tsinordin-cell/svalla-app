@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { turLinje } from './turLinje'
 import { TUR_HAMNAR, turStopp, type TurAnde } from './turVisning'
@@ -143,3 +143,26 @@ describe('turens karta och delningsbild ritar bara den kontrollerade linjen', ()
     expect(bild).not.toMatch(/waypoints/)
   })
 })
+
+describe('turLinje körs bara på servern', () => {
+  // turLinje drar in landrastret (6,6 MB) och de färdigräknade rutterna. En
+  // klientkomponent som importerar filen skickar allt det till besökarens
+  // webbläsare. Ny importör: kontrollera att filen körs på servern och lägg
+  // till den här.
+  const FAR_IMPORTERA = ['src/app/api/og/rutt/[id]/route.tsx', 'src/app/rutter/[id]/page.tsx']
+
+  function filer(mapp: string): string[] {
+    return readdirSync(join(process.cwd(), mapp), { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? filer(`${mapp}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${mapp}/${e.name}`] : [])
+  }
+
+  it('bara tursidan och turens delningsbild importerar filen, och ingen av dem är en klientkomponent', () => {
+    const importorer = filer('src')
+      .filter(f => !/\.test\.tsx?$/.test(f) && f !== 'src/lib/turLinje.ts')
+      .filter(f => /from ['"](?:@\/lib|\.|\.\.\/lib)\/turLinje['"]/.test(kalla(f)))
+      .sort()
+    expect(importorer).toEqual(FAR_IMPORTERA)
+    for (const f of importorer) expect(kalla(f)).not.toMatch(/^\s*['"]use client['"]/m)
+  })
+})
+
