@@ -24,6 +24,7 @@ import { Buffer } from 'buffer'
 import sharp from 'sharp'
 import { stil, delstrackStaplar, talRutor, formatTid, ruttArAnvandbar, datumLang, platsRubrik, BILD_VERSION, type StilId, type Punkt } from '@/lib/dela-klistermarken'
 import { computeSplits } from '@/lib/tripSplits'
+import { svgBana } from '@/lib/forenklaLinje'
 import { klisterRutt, klisterTal, klisterRuttTal, klisterDelstrackor, Logga, type KlisterData } from './klistermarken'
 import type { GpsPoint } from '@/lib/gps'
 
@@ -204,10 +205,10 @@ export async function hamtaFoto(url: string, bredd = W, hojd = H): Promise<strin
 }
 
 /** SVG-path genom rutten med kortets projektion. */
-function ruttPathPa(pts: Punkt[], punkt: (p: Punkt) => [number, number], maxPunkter = 300): string {
-  const steg = Math.max(1, Math.floor(pts.length / maxPunkter))
-  const urval = pts.filter((_, i) => i % steg === 0 || i === pts.length - 1)
-  return urval.map((p, i) => { const [x, y] = punkt(p); return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}` }).join(' ')
+function ruttPathPa(pts: Punkt[], punkt: (p: Punkt) => [number, number], maxPunkter = 600): string {
+  // Förenklas i kortets bildpunkter med behållen form, aldrig var n:te punkt (lib/forenklaLinje.ts).
+  const xy = pts.map(punkt)
+  return svgBana(xy.map(p => p[0]), xy.map(p => p[1]), maxPunkter)
 }
 
 // ── Byggstenar ───────────────────────────────────────────────────────────────
@@ -395,12 +396,11 @@ function ruttPathFri(pts: Punkt[], RW: number, RH: number): string {
   const pad = 0.10
   const skala = Math.min(RW * (1 - 2 * pad) / spanX, RH * (1 - 2 * pad) / spanY)
   const ox = (RW - spanX * skala) / 2, oy = (RH - spanY * skala) / 2
-  const steg = Math.max(1, Math.floor(pts.length / 300))
-  return pts.filter((_, i) => i % steg === 0 || i === pts.length - 1).map((p, i) => {
-    const x = ox + (p.lng * kx - minX) * skala
-    const y = RH - (oy + (p.lat - minY) * skala)
-    return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`
-  }).join(' ')
+  return svgBana(
+    pts.map(p => ox + (p.lng * kx - minX) * skala),
+    pts.map(p => RH - (oy + (p.lat - minY) * skala)),
+    600,
+  )
 }
 
 // ── Ingång ───────────────────────────────────────────────────────────────────

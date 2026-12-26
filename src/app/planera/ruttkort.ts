@@ -9,6 +9,7 @@ import { haversineKm, INTEREST_LABELS, type Interest, type ScoredStop } from '@/
 import { naraLeden } from '@/lib/stoppNara'
 import { islandsAlongRoute, sjoledFor } from '@/lib/islandsAlongRoute'
 import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
+import { BILDTOLERANS, forenklaVag, vagensUtstrackningM } from '@/lib/forenklaLinje'
 import type { BoatProfile } from '@/lib/routeTime'
 
 export type PlannedRoute = {
@@ -23,7 +24,7 @@ export type PlannedRoute = {
   /** Sjövägens form för minikartan på kortet, i en ruta på KARTRUTA px. null när längden är okänd. */
   karta: { d: string; start: [number, number]; slut: [number, number] } | null
   /**
-   * Vägen förenklad till högst 80 punkter [lat, lng], för kartbilden på kortet
+   * Vägen [lat, lng] för kartbilden på kortet, högst 200 punkter (se kartpunkter)
    * (RuttMiniatyr). null när kortet inte visar längd, samma villkor som karta.
    */
   punkter: [number, number][] | null
@@ -113,17 +114,34 @@ function minikarta(r: RuttRad, km: number | null): PlannedRoute['karta'] {
   return { d, start: ss.start, slut: ss.slut }
 }
 
-const MAX_KARTPUNKTER = 80
+/**
+ * Vägen till kartbilden på kortet (RuttMiniatyr): hela vägen, punkt för punkt,
+ * så länge den har högst MAX_KARTPUNKTER punkter. Kartbilden visar då exakt
+ * samma linje som ruttsidan.
+ *
+ * 2026-12-26: förut behölls var n:te punkt när vägen hade fler än 80. MÄTT
+ * samma dag mot kartans vattenytor, på alla 724 färdigräknade rutter: de 60
+ * rutterna med fler än 80 punkter fick tillsammans 272 km land som rutten själv
+ * inte har, som värst 9 km (Gustavsberg till Svartsö). Nu: 0 m, för ingen av
+ * dem har fler än 131 punkter.
+ *
+ * En väg med fler punkter än taket förenklas med behållen form, så att linjen
+ * flyttas högst en fjärdedels bildpunkt i en ruta på KARTBILD_PX bildpunkter
+ * (lib/forenklaLinje.ts). Aldrig var n:te punkt.
+ */
+const MAX_KARTPUNKTER = 200
+/** Den största ruta som ruttens längsta sida ritas i, i bildpunkter (RuttMiniatyr, tre per enhet). */
+export const KARTBILD_PX = 600
 
-function kartpunkter(r: RuttRad, km: number | null): [number, number][] | null {
+export function kartpunkter(r: Pick<RuttRad, 'cached_path'>, km: number | null): [number, number][] | null {
   if (km === null || !Array.isArray(r.cached_path)) return null
   const pts = r.cached_path.filter((p): p is [number, number] =>
     Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))
   if (pts.length < 2) return null
-  const steg = Math.max(1, Math.ceil(pts.length / MAX_KARTPUNKTER))
-  const ut = pts.filter((_, i) => i % steg === 0)
-  if (ut[ut.length - 1] !== pts[pts.length - 1]) ut.push(pts[pts.length - 1]!)
   const avrunda = (x: number) => Math.round(x * 1e5) / 1e5
+  const ut = pts.length <= MAX_KARTPUNKTER
+    ? pts
+    : forenklaVag(pts, (vagensUtstrackningM(pts) / KARTBILD_PX) * BILDTOLERANS, MAX_KARTPUNKTER)
   return ut.map(([lat, lng]) => [avrunda(lat), avrunda(lng)])
 }
 

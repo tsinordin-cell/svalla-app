@@ -1,5 +1,6 @@
 import { serializeForScript } from '@/lib/serializeForScript'
 import { kastaVidDatabasfel } from '@/lib/databasfel'
+import { hamtaAllaSidor } from '@/lib/hamtaAllaSidor'
 import { forbyggUrval } from '@/lib/forbygge'
 import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import type { Tour } from '@/lib/supabase'
@@ -13,7 +14,8 @@ import type { Metadata } from 'next'
 import { emojiToIcon } from '@/lib/iconMap'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 import { turTitel } from '@/lib/turTitel'
-import { turMal, turMeta, visaTur } from '@/lib/turVisning'
+import { platserLangsTuren, turMal, turMeta, turStopp, visaTur } from '@/lib/turVisning'
+import { turLinje } from '@/lib/turLinje'
 
 // CACHEBAR (rester efter revisionen, 2026-10-07): sidan läser bara publik
 // data (tours och restaurants har publik läspolicy) och behöver inte veta vem
@@ -94,28 +96,28 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
   // Fritexten i tabellen är okällad och visas inte, se src/lib/turVisning.ts.
   const t = visaTur(data as unknown as Tour)
   const mal = turMal(t.slug)
+  const stopp = turStopp(t.waypoints)
+  const linje = turLinje(t.slug)
 
-  // Fetch restaurants near this route's waypoints
-  const { data: allRests } = await supabase
-    .from('restaurants')
-    .select('id, name, latitude, longitude, tags, booking_url')
-    .limit(1000)
-
-  function haversineNM(lat1: number, lon1: number, lat2: number, lon2: number): number {
-    const R = 3440.065
-    const dLat = (lat2 - lat1) * Math.PI / 180
-    const dLon = (lon2 - lon1) * Math.PI / 180
-    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))
+  // Platser längs turen: högst 2 km från den ritade linjen, utspridda längs
+  // vägen (platserLangsTuren). Bara platserna i rutan runt turen hämtas, sida
+  // för sida: tabellen har fler än 1 000 platser, och förut hämtades de 1 000
+  // första utan ordning, så resten kom aldrig med.
+  const vag: [number, number][] = linje ?? stopp.map(s => [s.lat, s.lng])
+  let nearbyRests: { id: string; name: string; tags?: string[]; booking_url?: string | null }[] = []
+  if (vag.length > 0) {
+    const lat = vag.map(p => p[0]), lng = vag.map(p => p[1])
+    const { data: iRutan, error: platsfel } = await hamtaAllaSidor((fran, till) => supabase
+      .from('restaurants')
+      .select('id, name, latitude, longitude, tags, booking_url')
+      .is('hidden_at', null)
+      .gte('latitude', Math.min(...lat) - 0.03).lte('latitude', Math.max(...lat) + 0.03)
+      .gte('longitude', Math.min(...lng) - 0.06).lte('longitude', Math.max(...lng) + 0.06)
+      .order('id')
+      .range(fran, till))
+    kastaVidDatabasfel(platsfel, 'rutter/[id] platser')
+    nearbyRests = platserLangsTuren(iRutan ?? [], linje, stopp)
   }
-
-  const nearbyRests = (allRests ?? []).filter(r =>
-    r.latitude && r.longitude &&
-    Array.isArray(t.waypoints) &&
-    (t.waypoints as { lat: number; lng: number }[]).some(wp =>
-      haversineNM(wp.lat, wp.lng, r.latitude!, r.longitude!) <= 5
-    )
-  ).slice(0, 5)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -189,10 +191,11 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
       </div>
 
       <div style={{ maxWidth: 600, margin: '0 auto', padding: '0 14px' }}>
-        {/* Route map */}
-        {Array.isArray(t.waypoints) && t.waypoints.length >= 2 && (
+        {/* Kartan: stoppen, och sjövägen bara när ruttmotorn har räknat fram
+            den och landkontrollen godkänt den (src/lib/turLinje.ts). */}
+        {stopp.length >= 2 && (
           <div style={{ margin: '16px 0' }}>
-            <RouteMap waypoints={t.waypoints} height="280px" />
+            <RouteMap stopp={stopp} linje={linje} height="280px" />
           </div>
         )}
 

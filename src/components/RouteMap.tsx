@@ -1,20 +1,38 @@
 'use client'
+// Kartbibliotekets stilmall. Utan den staplas kartans lager under varandra och
+// kartan blir en tom ruta: MÄTT 2026-12-26 på svalla.se vid direktbesök på en
+// tur (0 regler för .leaflet-pane, linjen låg 1 500 bildpunkter under rutan).
+import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef } from 'react'
 import type { TourWaypoint } from '@/lib/supabase'
-import type { Map as LeafletMap, Polyline } from 'leaflet'
+import type { Map as LeafletMap } from 'leaflet'
 import { ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
 import { giltigtCentrum, kartanSitterKvar } from '@/lib/kartskydd'
 
 interface Props {
- waypoints: TourWaypoint[]
+ /** Turens namngivna stopp i turordning: första är start, sista är mål. */
+ stopp: TourWaypoint[]
+ /**
+  * Sjövägen som [lat, lng], räknad på servern av ruttmotorn och godkänd av
+  * landkontrollen (src/lib/turLinje.ts). null: ingen linje ritas, bara stoppen.
+  * Kartan ritar aldrig egna streck mellan stoppen (2026-12-26).
+  */
+ linje: [number, number][] | null
  height?: string
 }
 
-export default function RouteMap({ waypoints, height = '320px' }: Props) {
+export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
+ // Start och mål står där linjen börjar och slutar, så att prick och linje
+ // alltid hänger ihop. Utan linje står de på turens egna stopp.
+ const waypoints: TourWaypoint[] = linje && linje.length >= 2
+  ? stopp.map((w, i) => {
+    const p = i === 0 ? linje[0]! : i === stopp.length - 1 ? linje[linje.length - 1]! : null
+    return p ? { ...w, lat: p[0], lng: p[1] } : w
+   })
+  : stopp
  const containerRef = useRef<HTMLDivElement>(null)
  const mapRef = useRef<LeafletMap | null>(null)
- const polylineRef = useRef<Polyline | null>(null)
  const initializedRef = useRef(false)
 
  useEffect(() => {
@@ -24,8 +42,12 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
  async function init() {
  const L = (await import('leaflet')).default
 
- const lats = waypoints.map(w => w.lat)
- const lngs = waypoints.map(w => w.lng)
+ const allaPunkter: [number, number][] = [
+ ...waypoints.map(w => [w.lat, w.lng] as [number, number]),
+ ...(linje ?? []),
+ ]
+ const lats = allaPunkter.map(p => p[0])
+ const lngs = allaPunkter.map(p => p[1])
  const bounds = L.latLngBounds(
  [Math.min(...lats) - 0.01, Math.min(...lngs) - 0.01],
  [Math.max(...lats) + 0.01, Math.max(...lngs) + 0.01],
@@ -47,48 +69,36 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
  maxZoom: 18, opacity: 0.85, crossOrigin: '',
  }).addTo(map)
 
- // ── Validate waypoints — skip outliers outside Stockholm archipelago ──
- const ARCHIPELAGO_BOUNDS = { minLat: 58.5, maxLat: 60.5, minLng: 17.0, maxLng: 20.5 }
- const validLatlngs = waypoints
- .filter(w =>
- w.lat >= ARCHIPELAGO_BOUNDS.minLat && w.lat <= ARCHIPELAGO_BOUNDS.maxLat &&
- w.lng >= ARCHIPELAGO_BOUNDS.minLng && w.lng <= ARCHIPELAGO_BOUNDS.maxLng
- )
- .map(w => [w.lat, w.lng] as [number, number])
-
- const latlngs = validLatlngs.length >= 2 ? validLatlngs : waypoints.map(w => [w.lat, w.lng] as [number, number])
-
- // ── Route line — TYDLIG skiss-styling (2026-05-23 routing safety layer) ──
- // Vi vet inte att den här polylinen är validerad mot land. Användaren MÅSTE
- // förstå att detta är en översiktlig markering, inte en navigationsrutt.
- // Mer prickat + lägre opacity + sub-banner signalerar "skiss".
- const polyline = L.polyline(latlngs, {
- color: 'var(--sea)',
- weight: 2.5,
- opacity: 0.55,
+ // ── Sjövägen ─────────────────────────────────────────────────────────
+ // Bara den linje servern har räknat fram och kontrollerat mot land.
+ // Förut ritades raka streck mellan turens handsatta punkter: MÄTT
+ // 2026-12-26 gick Stockholm till Sandhamn 34 av 49 km över land.
+ //
+ // Smal linje med vit kant: på en karta som visar hela turen är en
+ // bildpunkt ett par hundra meter, och en bred linje täcker då sunden
+ // och ser ut att gå över land fast den ligger i vattnet.
+ if (linje && linje.length >= 2) {
+ // Färgerna sätts i stilmallen längst ner (temats variabler), så att
+ // linjen följer ljust och mörkt läge precis som kartan under.
+ L.polyline(linje, {
+ className: 'turkarta-kant',
+ weight: 6,
+ opacity: 0.9,
  lineJoin: 'round',
  lineCap: 'round',
- dashArray: '4, 8',
+ interactive: false,
  }).addTo(map)
- polylineRef.current = polyline
-
- // Shadow line — också reducerad så det inte ser solid ut
- L.polyline(latlngs, {
- color: 'rgba(30,92,130,0.08)',
- weight: 5,
+ L.polyline(linje, {
+ className: 'turkarta-linje',
+ weight: 3,
+ opacity: 1,
  lineJoin: 'round',
  lineCap: 'round',
+ interactive: false,
  }).addTo(map)
+ }
 
- // Click route → highlight + fitBounds
- polyline.on('click', () => {
- if (!kartanSitterKvar(map)) return
- polyline.setStyle({ color: 'var(--acc)', weight: 3.5, opacity: 0.85, dashArray: '4, 8' })
- map.fitBounds(bounds, { padding: [24, 24], animate: true, duration: 0.5 })
- setTimeout(() => {
- polyline.setStyle({ color: 'var(--sea)', weight: 2.5, opacity: 0.55, dashArray: '4, 8' })
- }, 1800)
- })
+ const latlngs = waypoints.map(w => [w.lat, w.lng] as [number, number])
 
  // ── Start marker (grön) ───────────────────────────────────────────────
  const startIcon = L.divIcon({
@@ -208,27 +218,12 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
  }}
  />
 
- {/* Skiss-banner (2026-05-23): tydlig signal att polylinen INTE är validerad
-     mot sjökort. Användaren ska veta att de ska planera den faktiska rutten
-     i /planera där grid-A* + land-validering körs. */}
- <div style={{
- position: 'absolute', bottom: 12, left: 12, right: 12, zIndex: 500,
- background: 'rgba(232,146,74,0.12)',
- border: '1px solid rgba(232,146,74,0.32)',
- backdropFilter: 'blur(8px)',
- borderRadius: 10, padding: '6px 12px',
- fontSize: 11, fontWeight: 600, color: '#a4561e',
- boxShadow: '0 1px 6px rgba(0,45,60,0.10)',
- display: 'flex', alignItems: 'center', gap: 8,
- pointerEvents: 'none',
- }}>
- <svg viewBox="0 0 24 24" width={13} height={13} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
- <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"/>
- <line x1="12" y1="9" x2="12" y2="13"/>
- <line x1="12" y1="17" x2="12.01" y2="17"/>
- </svg>
- <span>Skiss längs vägpunkter, inte navigationsrutt. Verifiera mot sjökort.</span>
- </div>
+ {/* Samma ord som ruttsidan i Planera använder om en beräknad linje. */}
+ {linje && linje.length >= 2 && (
+ <p style={{ margin: '8px 2px 0', fontSize: 12, lineHeight: 1.45, color: 'var(--txt3)' }}>
+ Beräknad sjöled. Linjen visar vägen i stora drag. I trånga sund och nära land kan den ligga fel. Navigera efter sjökort.
+ </p>
+ )}
 
  {/* Stop-lista (klickbar legend) */}
  {namedStops.length > 0 && (
@@ -288,6 +283,8 @@ export default function RouteMap({ waypoints, height = '320px' }: Props) {
  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
  }
  .svalla-tooltip::before { display: none; }
+ .turkarta-kant { stroke: var(--white); }
+ .turkarta-linje { stroke: var(--sea); }
  `}</style>
  </div>
  )
