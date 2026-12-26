@@ -10,6 +10,7 @@ import { naraLeden } from '@/lib/stoppNara'
 import { islandsAlongRoute, sjoledFor } from '@/lib/islandsAlongRoute'
 import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
 import { BILDTOLERANS, forenklaVag, vagensUtstrackningM } from '@/lib/forenklaLinje'
+import { sparadVagHaller } from '@/lib/landMask'
 import type { BoatProfile } from '@/lib/routeTime'
 
 export type PlannedRoute = {
@@ -56,11 +57,17 @@ function vagKm(path: [number, number][]): number {
  * Ingen längd när vägen saknas, när ingen vattenväg finns, eller när vägen är
  * mer än 2,5 gånger fågelvägen: då varnar ruttsidan för orimlig omväg, och
  * kortet ska inte visa en siffra utan den varningen (OMVAG_TROSKEL där).
+ *
+ * 2026-12-26: inte heller när den sparade vägen går över land i ett av de
+ * trånga sunden (sparadVagHaller i landMask.ts). Då visas varken längd eller
+ * karta, för kartan ritas bara när längden finns. Vägen räknas om och sparas
+ * på nytt nästa gång rutten öppnas.
  */
-function sjovagKm(r: RuttRad): number | null {
+export function sjovagKm(r: Pick<RuttRad, 'cached_path' | 'cached_quality' | 'start_lat' | 'start_lng' | 'end_lat' | 'end_lng'>): number | null {
   const path = Array.isArray(r.cached_path) ? r.cached_path : null
   if (!path || path.length < 2) return null
   if (!r.cached_quality || r.cached_quality === 'unavailable') return null
+  if (!sparadVagHaller(path)) return null
   const km = Math.round(vagKm(path))
   if (km <= 0) return null
   const fagel = Math.round(haversineKm(r.start_lat, r.start_lng, r.end_lat, r.end_lng))

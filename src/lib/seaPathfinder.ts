@@ -41,6 +41,11 @@ function coordsMatch(a: { lat: number; lng: number }, lat: number, lng: number):
 /**
  * Slå upp en pre-computed rutt om start/end-koordinater matchar.
  * Returnerar null om ingen exakt matchning finns.
+ *
+ * 2026-12-26: en färdigräknad rutt som går över en landruta i ett av de trånga
+ * sunden lämnas inte ut. Där är rastret satt efter kartan, så där går det att
+ * kräva. Testet src/lib/passagezoner.test.ts håller alla rutter mot samma krav
+ * i varje bygge, så i drift ska det här aldrig slå till: det är en sista spärr.
  */
 function lookupPrecomputed(
   startLat: number,
@@ -50,13 +55,13 @@ function lookupPrecomputed(
 ): Array<[number, number]> | null {
   for (const r of PRECOMPUTED_ROUTES) {
     if (!r.waypoints) continue
-    if (coordsMatch(r.from, startLat, startLng) && coordsMatch(r.to, endLat, endLng)) {
-      return r.waypoints.map(p => [p[0]!, p[1]!] as [number, number])
-    }
+    const fram = coordsMatch(r.from, startLat, startLng) && coordsMatch(r.to, endLat, endLng)
     // Reverse-direction (om någon planerar tillbaka)
-    if (coordsMatch(r.from, endLat, endLng) && coordsMatch(r.to, startLat, startLng)) {
-      return [...r.waypoints].reverse().map(p => [p[0]!, p[1]!] as [number, number])
-    }
+    const bak = !fram && coordsMatch(r.from, endLat, endLng) && coordsMatch(r.to, startLat, startLng)
+    if (!fram && !bak) continue
+    const vag = r.waypoints.map(p => [p[0]!, p[1]!] as [number, number])
+    if (!vagIRastervatten(vag, { baraSunden: true }).ok) return null
+    return bak ? vag.reverse() : vag
   }
   return null
 }
@@ -99,7 +104,7 @@ function findPathViaGrid(
   // ersattes av A* direkt på 50 m-rastret. Gridet byggde aldrig en enda kant
   // (parseFloat-nycklar matchade aldrig toFixed-nycklar) och var för grovt
   // för skärgårdens sund (~300 m).
-  const raster = findRasterPath(startLat, startLng, endLat, endLng)
+  const raster = findRasterPath(startLat, startLng, endLat, endLng, undefined, { exaktaAndar: true })
   if (!raster || raster.length < 2) return null
 
   // Anroparens punkter läggs till som ändpunkter BARA om de ligger i vatten.
@@ -108,10 +113,25 @@ function findPathViaGrid(
   // linjen ända in till koordinaten ger ett landsegment som valideringen
   // underkänner — hela rutten blir "unavailable" fast en farbar väg finns.
   // Ligger punkten på land är den snappade vattenpunkten den ärliga starten.
+  //
+  // 2026-12-26: sträckan mellan anroparens punkt och rutnätets väg ska också
+  // gå i vatten. En punkt i en damm eller vik som rutnätet inte når snappar
+  // till farbart vatten på andra sidan land, och förut drogs linjen rakt dit.
+  // validatePathLand såg det bara om landremsan var bredare än cirka 175 m.
+  //
+  // Ligger punkten i vägens första eller sista ruta börjar respektive slutar
+  // rutnätets väg redan i den (exaktaAndar). Då finns inget att lägga till.
   const result: Array<[number, number]> = []
-  if (!pointOnLand(startLat, startLng)) result.push([startLat, startLng])
+  const forst = raster[0]!, sist = raster[raster.length - 1]!
+  const borjarDar = forst[0] === startLat && forst[1] === startLng
+  const slutarDar = sist[0] === endLat && sist[1] === endLng
+  if (!borjarDar && !pointOnLand(startLat, startLng) && vagIRastervatten([[startLat, startLng], forst]).ok) {
+    result.push([startLat, startLng])
+  }
   result.push(...raster)
-  if (!pointOnLand(endLat, endLng)) result.push([endLat, endLng])
+  if (!slutarDar && !pointOnLand(endLat, endLng) && vagIRastervatten([sist, [endLat, endLng]]).ok) {
+    result.push([endLat, endLng])
+  }
   return result.length >= 2 ? result : null
 }
 

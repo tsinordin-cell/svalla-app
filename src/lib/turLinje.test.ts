@@ -13,16 +13,22 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
 
 /**
  * Turernas linjer så som de såg ut när de provades mot kartans vattenytor
- * (OpenFreeMap, zoom 14, karta 2026-12-20) var femte meter, ändarna inräknade:
- * 0 m över land på båda. MÄTT 2026-12-26.
+ * (OpenFreeMap, zoom 14, karta 2026-12-20) var halv meter, ändarna inräknade:
+ * 0 m över land på alla tre. MÄTT 2026-12-26.
+ *
+ * Fjäderholmarna och Vaxholm är provade om samma dag, efter att ruttmotorns
+ * förenkling fick ett tredje steg som spänner linjen (spannLinjen i
+ * landMask.ts). Linjerna blev kortare och fick färre punkter: 6,6 km och 15
+ * punkter blev 6,5 och 9, och 19,9 km och 20 punkter blev 19,8 och 15. Som
+ * närmast land går de 17,5 och 17,3 m. Sandhamn är oförändrad.
  *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
-  'stockholm-fjaderholmarna': { km: 6.6, punkter: 15 },
+  'stockholm-fjaderholmarna': { km: 6.5, punkter: 9 },
   'stockholm-sandhamn': { km: 58.9, punkter: 36 },
-  'stockholm-vaxholm': { km: 19.9, punkter: 20 },
+  'stockholm-vaxholm': { km: 19.8, punkter: 15 },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */
@@ -67,8 +73,12 @@ describe('turLinje: turförslagens sjöväg', () => {
       })
 
       it('går inte genom något av de trånga sunden', () => {
-        // MÄTT 2026-12-26: tre av sundens mittlinjer ligger delvis på land. En
-        // turlinje genom ett sund ska provas mot kartan innan den släpps fram.
+        // Sundens mittlinjer är sedan 2026-12-26 räknade ur kartan och provade
+        // mot den (src/lib/passagezoner.test.ts), så linjen i sig håller. Men
+        // ett sund har begränsningar (djupgående, bro), och tursidan visar dem
+        // inte: LÄST I KODEN samma dag, passagerLangsRutt anropas bara av
+        // ruttplanerarens två API:er. En tur genom ett sund ska alltså vänta
+        // tills tursidan kan visa passagens begränsning.
         expect(passagerLangsRutt(linje!).map(p => p.namn)).toEqual([])
       })
 

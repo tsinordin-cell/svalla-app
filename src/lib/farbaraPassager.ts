@@ -1,10 +1,11 @@
 /**
- * Verifierade farbara passager — smala sund som öppnats punktvis i
- * kustlinjemasken därför att de är smalare än rastrets upplösning.
+ * Verifierade farbara passager: smala sund som rutten går igenom längs sin
+ * mittlinje därför att de är smalare än rastrets rutor.
  *
- * Datat ligger i src/lib/data/farbara-passager.json och läses av TVÅ håll:
- *   scripts/build-land-raster.mjs  öppnar dem i rastret
- *   den här filen                  visar begränsningarna för användaren
+ * Datat ligger i src/lib/data/farbara-passager.json och läses av TRE håll:
+ *   src/lib/landMask.ts                   rutten följer mittlinjen genom sundet
+ *   scripts/oppna-passager-i-raster.mjs   provar mittlinjen mot kartan
+ *   den här filen                         visar begränsningarna för användaren
  *
  * VARFÖR DET HÄR BEHÖVS: rasteriseringen kan bara säga vatten eller land. Den
  * kan inte säga "farbar men bara till 2 meters djupgående". När vi öppnade
@@ -39,7 +40,6 @@ export type OppningsbarBro = {
 export type Passage = {
   namn: string
   kalla: string
-  breddM: number
   /**
    * Största tillåtna DJUPGÅENDE i meter. null = ingen känd begränsning.
    *
@@ -69,6 +69,15 @@ export type Passage = {
    * som slutar vid kanalmynningen men aldrig går in, en varning om Danviksbron.
    * Avståndet mäts här mot ruttens SEGMENT, inte bara dess punkter, eftersom
    * en förenklad rutt kan gå rakt igenom kanalen utan en enda punkt i den.
+   *
+   * SEDAN 2026-12-26 har fyra passager fältet. Mittlinjerna räknas ur kartan
+   * och går från öppet vatten till öppet vatten, så att rutten följer dem
+   * genom allt trångt vatten. Ändarna ligger alltså ute i fjärden. Utan
+   * varningspunkter skulle en rutt som bara passerar mynningen få beskedet om
+   * 2 m djupgående eller om bron. Punkterna ska ligga på mittlinjen i det
+   * trånga stycket. Testet src/lib/passagezoner.test.ts kräver att de ligger
+   * inom 5 m från mittlinjen och att en rutt förbi mynningen inte får
+   * beskedet. Att stycket är det trånga är valt för hand, mot kartan.
    */
   varningspunkter?: Array<[number, number]>
   mittlinje: Array<[number, number]>

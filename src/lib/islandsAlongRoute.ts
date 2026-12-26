@@ -3,6 +3,7 @@ import { ISLAND_COORD_MAP } from './islandCoords'
 import { crossTrack, haversineKm } from './planner'
 import { crossTrackDistanceToPath, findSeaPath } from './seaPathfinder'
 import { MAX_STOPP_KM } from './stoppNara'
+import { sparadVagHaller } from './landMask'
 import oarnasStrand from './data/oarnas-strand.json'
 import { chipsFor, type IslandChip } from './islandChips'
 
@@ -175,6 +176,9 @@ export function islandsAlongRoute(
  * med `rakna: false`, den räta linjen start→mål. Rutt-listan (ruttkort.ts)
  * räknar inte om leder för varje kort, så där gäller den räta linjen när
  * ingen led är sparad (4 av 39 publicerade rutter 2026-12-13).
+ *
+ * 2026-12-26: en sparad led som går över land i ett av de trånga sunden
+ * räknas som om ingen vore sparad (sparadVagHaller i landMask.ts).
  */
 export function sjoledFor(
   r: { start_lat: number; start_lng: number; end_lat: number; end_lng: number; cached_path?: unknown },
@@ -184,7 +188,7 @@ export function sjoledFor(
     const pts = (r.cached_path as unknown[]).filter(
       (p): p is [number, number] => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]),
     )
-    if (pts.length >= 2) return pts
+    if (pts.length >= 2 && sparadVagHaller(pts)) return pts
   }
   if (opts.rakna === false) return [[r.start_lat, r.start_lng], [r.end_lat, r.end_lng]]
   return findSeaPath(r.start_lat, r.start_lng, r.end_lat, r.end_lng)
