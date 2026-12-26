@@ -57,6 +57,7 @@ describe('förslagen i fältet "Handlar det om en ö?"', () => {
     }
     expect(namn('moja')[0]).toBe('Möja')
     expect(namn('MÖ')).toContain('Möja')
+    expect([namn('Ä')[0], namn('å')[0], namn('Ö')[0]]).toEqual(['Älgön', 'Åstol', 'Öckerö'])
   })
   it('följer med för varje bokstav, framåt och bakåt', () => {
     const ord = 'Vendelsö'
