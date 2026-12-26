@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { buildSvgPath } from '@/lib/routeSmooth'
+import { KartrutaSvg } from './Kartruta'
 
 /**
  * Rutt-preview med riktig OSM-karta i bakgrunden + OpenSeaMap-overlay.
@@ -94,15 +95,15 @@ export default function RouteMapSVG({
 
       {/* 3×3 OSM + OpenSeaMap tiles — samma koordinatsystem som rutten */}
       {[0, 1, 2].map(dy => [0, 1, 2].map(dx => (
-        <g key={`${dx}_${dy}`}>
-          <image
+        <g key={`${Z}_${tx0 + dx}_${ty0 + dy}`}>
+          <KartrutaSvg
             href={`https://tile.openstreetmap.org/${Z}/${tx0 + dx}/${ty0 + dy}.png`}
             x={gridLeft + dx * 256} y={gridTop + dy * 256}
             width={256} height={256}
             preserveAspectRatio="none"
             className="route-map-tile"
           />
-          <image
+          <KartrutaSvg
             href={`https://tiles.openseamap.org/seamark/${Z}/${tx0 + dx}/${ty0 + dy}.png`}
             x={gridLeft + dx * 256} y={gridTop + dy * 256}
             width={256} height={256}
