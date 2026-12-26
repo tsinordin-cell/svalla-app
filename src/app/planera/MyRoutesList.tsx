@@ -173,7 +173,6 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
                     och om den inte går att rita, den ritade formen som förut. */}
                 {route.karta ? (
                   <RuttMiniatyr
-                    id={route.id}
                     punkter={route.punkter ?? []}
                     storlek={78}
                     radie={16}
@@ -299,10 +298,10 @@ export default function MyRoutesList({ initialRoutes, batt = 'segel' }: {
           )
         })}
       </div>
-      {/* OpenStreetMap ska anges där deras kartdata visas (kartbilderna byggs av OSM-rutor). */}
+      {/* Båda krävs av sina licenser. Miniatyrerna är för små för en egen rad. */}
       {routes.some(r => r.karta) && (
         <div style={{ fontSize: 10, color: 'var(--txt3)', marginTop: 8, textAlign: 'right' }}>
-          Kartbilder © OpenStreetMap
+          Kartbilder © OpenMapTiles © OpenStreetMap
         </div>
       )}
     </section>

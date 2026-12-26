@@ -6,9 +6,9 @@
  *
  * Storykorten gjordes om 2026-10-26 efter Thomas första riktiga story
  * ("Detta kan du göra mycket snyggare och mer premium"):
- * - Kartan är OSM:s rutor tonade mörka (negativ + 180° färgton + navyton i
- *   sharp), så vattnet blir djupblått och land nästan svart; rutten glöder
- *   orange ovanpå. CARTO:s mörka kartor kräver nyckel (map-tiles.ts).
+ * - Kartan är Svallas egen (src/app/api/kartbild/rita.tsx) i nattfärger: djupblått
+ *   vatten och nästan svart land; rutten glöder orange ovanpå. Till 2026-12-26 var
+ *   den upp till 40 rutor från OpenStreetMaps server, tonade i efterhand.
  * - Allt viktigt ligger inom Instagrams säkra zon (ca 270 px från toppen och
  *   380 px från botten täcks av deras eget gränssnitt): loggan vid y 290,
  *   panelen med plats, datum och tal slutar vid y 1520.
@@ -26,6 +26,8 @@ import { stil, delstrackStaplar, talRutor, formatTid, ruttArAnvandbar, datumLang
 import { computeSplits } from '@/lib/tripSplits'
 import { klisterRutt, klisterTal, klisterRuttTal, klisterDelstrackor, Logga, type KlisterData } from './klistermarken'
 import type { GpsPoint } from '@/lib/gps'
+import { latVidY, projektion, utsnittForRutt, varldY } from '@/lib/kartbild'
+import { NATT as NATTFARGER, ritaKarta } from '../../../../kartbild/rita'
 
 export type TripRad = {
   user_id: string; location_name: string | null; start_location: string | null
@@ -54,49 +56,6 @@ const ORANGE = '#ff5c2e'
 const BARNSTEN = '#f6b26b'
 const NATT = '#060e18'
 
-// ── Mercator ─────────────────────────────────────────────────────────────────
-
-const lngToTX = (lng: number, z: number) => ((lng + 180) / 360) * 2 ** z
-const latToTY = (lat: number, z: number) => {
-  const r = lat * Math.PI / 180
-  return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z
-}
-
-/**
- * En kartruta från OpenStreetMap. Följer OSM:s regler för tile.openstreetmap.org
- * (operations.osmfoundation.org/policies/tiles, läst 2026-11-02): eget
- * User-Agent med kontaktadress, och rutor som inte cachas enligt serverns egna
- * huvuden ska cachas i minst 7 dagar (förut 1 dag). Antalet samtidiga
- * hämtningar begränsas i morkKarta. Svaret null = rutan saknas (kortet ritas ändå).
- */
-async function hamtaRuta(tx: number, ty: number, z: number): Promise<{ buf: Buffer | null; status: number }> {
-  const max = 2 ** z
-  if (ty < 0 || ty >= max) return { buf: null, status: 0 }
-  const ntx = ((tx % max) + max) % max
-  try {
-    const ctrl = new AbortController()
-    const t = setTimeout(() => ctrl.abort(), 4000)
-    const res = await fetch(`https://tile.openstreetmap.org/${z}/${ntx}/${ty}.png`, {
-      headers: { 'User-Agent': 'Svalla/1.0 (+https://svalla.se)' },
-      next: { revalidate: 7 * 24 * 3600 },
-      signal: ctrl.signal,
-    })
-    clearTimeout(t)
-    if (!res.ok) return { buf: null, status: res.status }
-    return { buf: Buffer.from(await res.arrayBuffer()), status: res.status }
-  } catch { return { buf: null, status: -1 } }
-}
-
-/** Kör jobben med högst n samtidigt, resultaten i samma ordning. */
-async function medHogst<T>(n: number, jobb: (() => Promise<T>)[]): Promise<T[]> {
-  const ut = new Array<T>(jobb.length)
-  let nasta = 0
-  await Promise.all(Array.from({ length: Math.min(n, jobb.length) }, async () => {
-    while (nasta < jobb.length) { const k = nasta++; ut[k] = await jobb[k]!() }
-  }))
-  return ut
-}
-
 /** Var på kortet rutten ska ligga: bandet mellan loggan och panelen. */
 const RUTT_TOPP = 440
 const RUTT_BOTTEN = 1120
@@ -109,64 +68,19 @@ export type MorkKarta = {
 }
 
 /**
- * Hämtar OSM-rutor runt rutten, lägger ihop dem till en enda bild i kortets
- * storlek och tonar den mörk. Zoomen väljs så att rutten fyller bandet
- * RUTT_TOPP–RUTT_BOTTEN, högst zoom 15 (kvartersnivå ser aldrig bra ut).
+ * Svallas egen karta i nattfärger (src/app/api/kartbild/rita.tsx), i hela kortets storlek. Rutten
+ * fyller bandet RUTT_TOPP till RUTT_BOTTEN, högst zoom 15 (kvartersnivå ser aldrig bra ut).
+ * Kastar ett fel om kartdatat inte går att hämta: route.tsx visar då Bild-kortet utan att spara det.
  */
 export async function morkKarta(pts: Punkt[]): Promise<MorkKarta> {
-  const lats = pts.map(p => p.lat), lngs = pts.map(p => p.lng)
-  const minLat = Math.min(...lats), maxLat = Math.max(...lats)
-  const minLng = Math.min(...lngs), maxLng = Math.max(...lngs)
-  const bandH = RUTT_BOTTEN - RUTT_TOPP
-  let Z = 15
-  for (; Z > 6; Z--) {
-    const spanX = (lngToTX(maxLng, Z) - lngToTX(minLng, Z)) * 256
-    const spanY = (latToTY(minLat, Z) - latToTY(maxLat, Z)) * 256
-    if (spanX <= W * 0.74 && spanY <= bandH * 0.80) break
-  }
-  const cx = (lngToTX(minLng, Z) + lngToTX(maxLng, Z)) / 2
-  const cy = (latToTY(minLat, Z) + latToTY(maxLat, Z)) / 2
-  const px0 = Math.round(cx * 256 - W / 2)
-  const py0 = Math.round(cy * 256 - (RUTT_TOPP + RUTT_BOTTEN) / 2)
-  const txStart = Math.floor(px0 / 256), tyStart = Math.floor(py0 / 256)
-  const cols = Math.ceil((px0 + W) / 256) - txStart
-  const rows = Math.ceil((py0 + H) / 256) - tyStart
-
-  // Högst 6 samtidiga hämtningar, som en webbläsare mot en värd (inte ~40 på en gång).
-  const jobb: (() => Promise<{ dx: number; dy: number; buf: Buffer | null; status: number }>)[] = []
-  for (let dy = 0; dy < rows; dy++) for (let dx = 0; dx < cols; dx++) {
-    jobb.push(() => hamtaRuta(txStart + dx, tyStart + dy, Z).then(r => ({ dx, dy, ...r })))
-  }
-  const rutor = await medHogst(6, jobb)
-  const saknade = rutor.filter(r => !r.buf && r.status !== 0)
-  if (saknade.length > 0) {
-    // Syns i Vercels logg: spärr från OSM (403/429) syns här först. Då är det dags för en egen kartleverantör.
-    console.warn(`[kartkort] ${saknade.length} av ${rutor.length} kartrutor saknas (status ${[...new Set(saknade.map(r => r.status))].join(', ')})`)
-  }
-
-  // Tre steg med buffert emellan: sharp kör composite sist i en kedja oavsett
-  // anropsordning, och ett andra composite() ersätter det första.
-  const lagda = await sharp({ create: { width: cols * 256, height: rows * 256, channels: 3, background: '#aad3df' } })
-    .composite(rutor.filter(r => r.buf).map(r => ({ input: r.buf!, left: r.dx * 256, top: r.dy * 256 })))
-    .png().toBuffer()
-  const tonad = await sharp(lagda)
-    .extract({ left: px0 - txStart * 256, top: py0 - tyStart * 256, width: W, height: H })
-    .negate({ alpha: false })
-    // Dämpad ton (vald 2026-10-26 av tre varianter): lite mättnad så att OSM:s
-    // röda vägar inte blir rosa, lätt kontrast, navyton över alltihop.
-    .modulate({ hue: 180, saturation: 0.32, brightness: 0.95 })
-    .linear(1.12, -8)
-    .png().toBuffer()
-  const navy = Buffer.from(`<svg width="${W}" height="${H}"><rect width="100%" height="100%" fill="rgb(9,21,34)" fill-opacity="0.40"/></svg>`)
-  const bild = await sharp(tonad)
-    .composite([{ input: navy }])
-    .jpeg({ quality: 84, mozjpeg: true })
-    .toBuffer()
-
-  return {
-    bild: `data:image/jpeg;base64,${bild.toString('base64')}`,
-    punkt: (p) => [lngToTX(p.lng, Z) * 256 - px0, latToTY(p.lat, Z) * 256 - py0],
-  }
+  const band = utsnittForRutt(pts, W, RUTT_BOTTEN - RUTT_TOPP, 15)
+  const mittenAvBandet = varldY(band.lat, band.z) - (RUTT_TOPP + RUTT_BOTTEN) / 2
+  const utsnitt = { ...band, lat: latVidY(mittenAvBandet + H / 2, band.z) }
+  const till = projektion(utsnitt, W, H)
+  const undvik = pts.filter((_, i) => i % Math.max(1, Math.floor(pts.length / 300)) === 0).map(p => till(p.lat, p.lng))
+  const karta = await ritaKarta(utsnitt, { w: W, h: H, farg: NATTFARGER, skala: 1, namn: 30, namnyta: [RUTT_TOPP - 40, RUTT_BOTTEN - 60], undvik })
+  const bild = await karta.jpeg({ quality: 88, mozjpeg: true }).toBuffer()
+  return { bild: `data:image/jpeg;base64,${bild.toString('base64')}`, punkt: p => till(p.lat, p.lng) }
 }
 
 /**
@@ -297,9 +211,9 @@ function Panel({ trip, username, kartkalla = false }: { trip: TripRad; username:
         </div>
         <div style={{ fontFamily: FONT, fontSize: 22, fontWeight: 700, letterSpacing: 1, color: 'rgba(246,178,107,0.85)', display: 'flex' }}>svalla.se</div>
       </div>
-      {/* OpenStreetMaps licens kräver erkännande på kartbilden (osm.org/copyright). */}
+      {/* Båda kräver erkännande på kartbilden (osm.org/copyright, openmaptiles.org). */}
       {kartkalla ? (
-        <div style={{ fontFamily: FONT, fontSize: 17, fontWeight: 500, color: 'rgba(255,255,255,0.58)', marginTop: 14, display: 'flex' }}>Karta © OpenStreetMap-bidragsgivare</div>
+        <div style={{ fontFamily: FONT, fontSize: 17, fontWeight: 500, color: 'rgba(255,255,255,0.58)', marginTop: 14, display: 'flex' }}>© OpenMapTiles © OpenStreetMap</div>
       ) : null}
     </div>
   )
