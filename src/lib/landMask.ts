@@ -622,6 +622,21 @@ export function vagIRastervatten(
  * land. /api/route/calculate prövar den fullt och räknar om den nästa gång
  * rutten öppnas, men tills dess visas den hellre än ingen väg alls.
  */
+/**
+ * Från den här tidpunkten räknas vägarna med sökningen som tar den kortaste
+ * vägen och ger samma linje åt båda håll (se HEURISTIC_WEIGHT och draAt). En
+ * väg som sparades före den håller mot land men kan vara längre, och gå en
+ * annan väg, än samma sträcka räknad i dag.
+ */
+export const VAGSOKNING_FRAN = '2026-12-27T00:15:00Z'
+
+/** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
+export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
+  if (!sparadVid) return false
+  const t = Date.parse(sparadVid)
+  return Number.isFinite(t) && t < Date.parse(VAGSOKNING_FRAN)
+}
+
 export function sparadVagHaller(path: Array<[number, number]>): boolean {
   return vagIRastervatten(path, { baraSunden: true }).ok
 }
@@ -762,7 +777,39 @@ for (let k = 0; k < 8; k++) {
   FIN_HORN_R.push(k >= 4 ? bit(2 - 2 * dr, 2 + 2 * dc) : 0)
   FIN_HORN_K.push(k >= 4 ? bit(2 + 2 * dr, 2 - 2 * dc) : 0)
 }
-const HEURISTIC_WEIGHT = 1.3
+/**
+ * Sökningens vikt på det beräknade avståndet till målet. 1,0 betyder att
+ * sökningen inte chansar: i öppet vatten tar den då den billigaste vägen i
+ * rutnätet. Längs en mittlinje i ett sund är ett steg billigare än
+ * uppskattningen räknar med (RALSSTEG), och där kan vägen bli några meter
+ * längre än den billigaste. Att vägen dit och hem är densamma vilar därför
+ * inte på vikten utan på att findRasterPath alltid söker åt samma håll.
+ *
+ * 2026-12-26: var 1,3. Då gick sökningen fortare mot målet men tog inte alltid
+ * den billigaste vägen, och samma sträcka blev olika åt de två hållen. MÄTT
+ * över de 1 354 hamnpar som räknas fram, åt båda håll: hälften skilde mer än
+ * 0,39 km, 388 par mer än 1 km och som mest 10,2 km (Nåttarö till Grisslehamn
+ * 162,8 km, åter 173,1).
+ *
+ * MÄTT samma dag med vikt 1,0, en riktning per sträcka (findRasterPath) och
+ * åtdragen linje (draAt), mot den kortaste av de två hållen med vikt 1,3:
+ * kortare med mer än 0,2 km i 843 par, längre i 17, och ingen mer än 1 km
+ * längre (störst 0,97 km, Saltsjöbaden till Fejan). Summan över alla par blev
+ * 1,3 procent kortare än den kortaste av de två hållen, och 1,7 respektive
+ * 2,4 procent kortare än vart håll för sig.
+ *
+ * RESONERAT om de 17: rutnätet räknar avstånd i åtta riktningar och mäter en
+ * led som går snett mot dem upp till 8 procent för långt. Sökningen kan då
+ * välja en annan sida om en ö än den som är kortast i verkligheten.
+ *
+ * Kostar tid: median 128 till cirka 350 ms, var tjugonde sökning över cirka
+ * 2,7 s (förut 1,2 s). Den längsta gick från 14,0 till cirka 9 s. (Två
+ * mätningar: 371 och 346 ms, 2,9 och 2,7 s, 8,6 och 9,7 s.)
+ *
+ * Ett steg längs en mittlinje kostar RALSSTEG (0,8) och är alltså billigare
+ * än avståndet, så precis i ett sund kan uppskattningen ligga något för högt.
+ */
+const HEURISTIC_WEIGHT = 1.0
 const NEAR_LAND_PENALTY = 2.0
 const MAX_EXPANSIONS = 20_000_000
 const SUBGRID_MARGIN = 0.3
@@ -1304,7 +1351,7 @@ function knutarGenomRutor(rutor: number[]): Knut[] | null {
 }
 
 /**
- * Förenklar linjen i tre steg.
+ * Förenklar linjen i tre steg (forenklaLinjen) och drar sedan åt den (draAt).
  *
  * 1. Från varje knut dras linjen så långt fram som genvägskontrollen (fri)
  *    tillåter. En fast knut hoppas aldrig över, så mittlinjen står kvar punkt
@@ -1324,9 +1371,201 @@ function knutarGenomRutor(rutor: number[]): Knut[] | null {
  * tredje steget kan välja bland knutarna som de två första hoppade över.
  */
 function forenklaKnutar(knutar: Knut[]): Knut[] {
+  return draAt(forenklaLinjen(knutar))
+}
+
+function forenklaLinjen(knutar: Knut[]): Knut[] {
   const fram = forenklaEttVarv(knutar, knutar.map((_, i) => i))
   const bak = forenklaEttVarv(knutar, fram.reverse()).reverse()
   return spannLinjen(knutar, bak).map(i => knutar[i]!)
+}
+
+/** Så många varv som mest dras linjen åt. */
+const DRA_VARV = 40
+/** Ett hörn flyttas bara när linjen blir minst så här mycket kortare, i rutor (cirka en halv meter). */
+const DRA_MINST = 0.02
+/** Kortaste biten av ett ben som prövas, i rutor. */
+const DRA_KORTAST = 0.5
+/** Så långt från land håller åtdragningens nya sträckor, i rutor (cirka 50 m). */
+const DRA_LUFT = 2
+/** Var på ett ben, räknat från hörnet, som ett kap med två punkter prövas. */
+const DRA_KAP = [0.9, 0.75, 0.5]
+
+/**
+ * Åtdragningens kontroll av en ny sträcka från a till b, som ersätter de två
+ * benen a till q och q till b: genvägskontrollen (fri), och dessutom DRA_LUFT
+ * rutor till varje landruta och till varje spärrad delruta i finmasken.
+ *
+ * En spänd lina lägger sig mot uddarna. MÄTT 2026-12-26 över 1 396 hamnpar:
+ * drogs linjen åt med bara genvägskontrollens halva ruta gick 5 322 km av
+ * vägarna inom 25 m från en landruta, mot 4 288 km utan åtdragning. Här får
+ * en ny sträcka därför aldrig gå närmare land än DRA_LUFT. Med den regeln:
+ * 3 975 km (med vikt 1,3 och utan åtdragning 4 725 km).
+ *
+ * Land är här både filens landrutor och finmaskens spärrade delrutor. En
+ * oberoende granskning 2026-12-26 visade att regeln först bara såg
+ * landrutorna: kobbar som kartan har men filen saknar skyddades då bara av
+ * genvägskontrollens meter. MÄTT samma dag, vägar som går inom 5 m från en
+ * spärrad delruta utan landruta inom två rutor: 40 av 1 396 när regeln bara
+ * såg landrutor, 11 nu, 14 utan åtdragning.
+ *
+ * Undantaget är land som benen redan går nära, till exempel i inloppet till
+ * en hamn. Förbi en sådan landruta får den nya sträckan gå lika nära som
+ * benen gör, men inte närmare: åtdragningen flyttar aldrig linjen mot land.
+ */
+function friMedLuft(a: Knut, b: Knut, q: Knut): boolean {
+  if (!fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)) return false
+  const n = Math.ceil(DRA_LUFT), D = FIN_DEL
+  // Håller den nya sträckan luften till rutan (kol, rad) med sidan 1/skala
+  // ruta, eller går den åtminstone inte närmare än benen gör?
+  const haller = (kol: number, rad: number, skala: number): boolean => {
+    const ny = strackaRuta(a.x * skala, a.y * skala, b.x * skala, b.y * skala, kol, rad)
+    if (ny >= DRA_LUFT * skala) return true
+    const forut = Math.min(
+      strackaRuta(a.x * skala, a.y * skala, q.x * skala, q.y * skala, kol, rad),
+      strackaRuta(q.x * skala, q.y * skala, b.x * skala, b.y * skala, kol, rad),
+    )
+    return ny >= forut - 1e-9
+  }
+  return gaRutor(a.x, a.y, b.x, b.y, (r, c) => {
+    for (let dr = -n; dr <= n; dr++)
+      for (let dc = -n; dc <= n; dc++) {
+        const lr = r + dr, lc = c + dc
+        if (lr < 0 || lr >= R.rows || lc < 0 || lc >= R.cols) continue
+        if (filLand(lr, lc)) {
+          if (!haller(lc, lr, 1)) return false
+          continue
+        }
+        // Land som bara finmasken känner: kobbar och strandkanter i rutor
+        // som filen kallar vatten.
+        const mask = finMask(lr * R.cols + lc)
+        if (mask === 0) continue
+        for (let bit = 0; bit < D * D; bit++) {
+          if ((mask & (1 << bit)) === 0) continue
+          if (!haller(lc * D + (bit % D), lr * D + ((bit / D) | 0), D)) return false
+        }
+      }
+    return true
+  })
+}
+
+/**
+ * Drar åt linjen: hörn som inte behövs tas bort eller flyttas, så att linjen
+ * blir kortare. Linjen kan då gå på andra sidan om en ö än rutvägen gjorde,
+ * om vattnet där är så brett att varje ny sträcka klarar kontrollen nedan.
+ *
+ * Förenklingen kan bara välja brytpunkter bland rutorna som sökningen gick
+ * igenom. Sökningen räknar i åtta riktningar, och över öppet vatten har många
+ * rutvägar samma längd: rakt norrut och sedan snett är lika långt i rutnätet
+ * som en rät linje, men upp till 8 procent längre i verkligheten. Ligger
+ * rutvägens hörn långt från närmaste udde står linjen kvar som ett L.
+ * MÄTT 2026-12-26: Möja till Grisslehamn gick 13,7 km rakt norrut över öppet
+ * hav och svängde sedan 45 grader, 88,56 km. Åtdragen är linjen 86,25 km.
+ *
+ * Här flyttas varje hörn längs ett av sina egna ben, så långt mot grannen att
+ * linjen därifrån går fritt till grannen på andra sidan. Hörnet hamnar då där
+ * sikten börjar, och efter några varv ligger brytpunkterna utanför uddarna. Går
+ * det rakt mellan grannarna tas hörnet bort. Står något i vägen vid en av
+ * grannarna kapas hörnet i stället mellan en punkt på vart ben.
+ *
+ * Varje ny sträcka prövas med friMedLuft: genvägskontrollen som i
+ * förenklingen, och dessutom cirka 50 m till land, eller så långt som benen
+ * den ersätter redan håller. Linjen dras alltså åt över öppet vatten men inte
+ * in mot en strand. Den flyttade punkten ligger på en sträcka som redan är
+ * godkänd, och en del av en godkänd sträcka är godkänd.
+ * Fasta knutar och ankare rörs inte, så mittlinjen i ett trångt sund står
+ * kvar. Ett hörn flyttas bara när linjen blir kortare, så det tar slut.
+ */
+function draAt(linje: Knut[]): Knut[] {
+  if (linje.length < 3) return linje
+  const punkt = (x: number, y: number): Knut => ({
+    x, y,
+    lat: Number((R.bbox.s + y * R.cellLat).toFixed(6)), lng: Number((R.bbox.w + x * R.cellLng).toFixed(6)),
+    fast: false, ankare: false,
+  })
+  const avst = (a: Knut, b: Knut): number => Math.hypot(a.x - b.x, a.y - b.y)
+  // Punkten på benet från q mot grannen `mot`, så långt bort från q som möjligt
+  // och ändå med fri linje till grannen på andra sidan.
+  const flytta = (q: Knut, mot: Knut, andra: Knut, motForst: boolean): Knut | null => {
+    const ben = avst(q, mot)
+    const pa = (s: number): Knut => punkt(q.x + (mot.x - q.x) * s, q.y + (mot.y - q.y) * s)
+    const ser = (k: Knut): boolean => (motForst ? friMedLuft(k, andra, q) : friMedLuft(andra, k, q))
+    let bra = 0, daligt = 1
+    for (let s = 0.5; s * ben >= DRA_KORTAST; s /= 2) {
+      if (ser(pa(s))) { bra = s; break }
+      daligt = s
+    }
+    if (bra === 0) return null
+    for (let i = 0; i < 6 && (daligt - bra) * ben > DRA_KORTAST; i++) {
+      const mitt = (bra + daligt) / 2
+      if (ser(pa(mitt))) bra = mitt
+      else daligt = mitt
+    }
+    return pa(bra)
+  }
+  const l = linje.slice()
+  // Ett hörn prövas om bara när det självt eller en granne har ändrats.
+  const rord = l.map(() => true)
+  for (let varv = 0; varv < DRA_VARV; varv++) {
+    let andrat = false
+    for (let k = 1; k + 1 < l.length; k++) {
+      if (!rord[k]) continue
+      rord[k] = false
+      const p = l[k - 1]!, q = l[k]!, n = l[k + 1]!
+      if (q.fast || q.ankare) continue
+      const nu = avst(p, q) + avst(q, n)
+      // Så mycket kortare kan det som mest bli: rakt mellan grannarna.
+      const utrymme = nu - avst(p, n)
+      if (utrymme < DRA_MINST) continue
+      if (friMedLuft(p, n, q)) {
+        l.splice(k, 1)
+        rord.splice(k, 1)
+        rord[k - 1] = true
+        rord[k] = true
+        k--
+        andrat = true
+        continue
+      }
+      // Det som ersätter hörnet: en punkt, eller två när hörnet kapas.
+      let bast: Knut[] | null = null, bastLangd = nu - DRA_MINST
+      const prova = (nya: Knut[]): void => {
+        let s = avst(p, nya[0]!) + avst(nya[nya.length - 1]!, n)
+        for (let i = 1; i < nya.length; i++) s += avst(nya[i - 1]!, nya[i]!)
+        if (s < bastLangd) { bast = nya; bastLangd = s }
+      }
+      const a = flytta(q, p, n, true), b = flytta(q, n, p, false)
+      if (a) prova([a])
+      if (b) prova([b])
+      // Gav det mindre än hälften av utrymmet står något i vägen vid en av
+      // grannarna, oftast land i inloppet till en hamn: ett långt ben som
+      // vrids kring sin ände kommer närmare stranden där. Då kapas hörnet
+      // mellan en punkt på vart ben, och biten närmast grannen ligger kvar.
+      if (nu - bastLangd < utrymme / 2) {
+        for (const u of DRA_KAP) {
+          const pn = punkt(q.x + (n.x - q.x) * u, q.y + (n.y - q.y) * u)
+          const pp = punkt(q.x + (p.x - q.x) * u, q.y + (p.y - q.y) * u)
+          if (avst(q, pn) >= 2 * DRA_KORTAST) {
+            const a2 = flytta(q, p, pn, true)
+            if (a2) prova([a2, pn])
+          }
+          if (avst(q, pp) >= 2 * DRA_KORTAST) {
+            const b2 = flytta(q, n, pp, false)
+            if (b2) prova([pp, b2])
+          }
+        }
+      }
+      if (!bast) continue
+      const nya: Knut[] = bast
+      l.splice(k, 1, ...nya)
+      rord.splice(k, 1, ...nya.map(() => true))
+      rord[k - 1] = true
+      rord[k + nya.length] = true
+      k += nya.length - 1
+      andrat = true
+    }
+    if (!andrat) break
+  }
+  return l
 }
 
 function forenklaEttVarv(knutar: Knut[], val: number[]): number[] {
@@ -1439,8 +1678,8 @@ const FAS_KORT = 2.5
  * Båda stegen prövas med genvägskontrollen, men med marginalen FAS_MARGINAL i
  * stället för en halv ruta. Ett kap i en trappa går snett genom den ruta som
  * svängen låg i och kommer som närmast 0,35 rutor från landrutan i innerhörnet.
- * Den snävare marginalen gäller bara här, för korta linjer intill den väg
- * sökningen tog: ett kap är högst 2,5 rutor långt och ett uträtat ben högst
+ * Den snävare marginalen gäller bara här, för korta linjer intill den linje
+ * förenklingen och åtdragningen lämnar: ett kap är högst 2,5 rutor långt och ett uträtat ben högst
  * 5. Linjen kan då gå genom en ruta som vägen inte gick i, men aldrig genom
  * en landruta och aldrig närmare en än FAS_MARGINAL. Finmasken gäller som
  * vanligt, och fasta knutar (mittlinjen i ett trångt sund) rörs inte.
@@ -1557,17 +1796,15 @@ function exaktAnde(knutar: Knut[], slut: boolean, lat: number, lng: number, ruta
  * hålla sig mer än TULL_RUTOR rutor från sundets trängsta ställe, och finns
  * det vatten där är det en annan väg.
  *
- * TULL_ANDEL är uppmätt, inte uträknad. Sökningen är girig (HEURISTIC_WEIGHT)
- * och hittar inte alltid den billigaste vägen, så valet mellan ett sund och
- * öppet vatten går inte att räkna fram ur kostnaderna. MÄTT 2026-12-26 på nio
- * hamnpar där valet står mellan Baggensstäket och leden runt Värmdö:
- *   - 0,35 till 0,50: alla nio får den kortaste vägen.
- *   - 0,30 och lägre: Fjäderholmarna till Sandhamn går genom Baggensstäket,
- *     1,3 km längre än öppna leden.
- *   - 0,55 och högre: Saltsjöbaden till Norrtälje går runt Värmdö, 4,1 km
- *     längre än genom Baggensstäket. Vid 1,0 gör tre hamnpar det.
- * Fönstret är smalt. Paren står i passagezoner.test.ts, från båda håll, och
- * den som ändrar en kostnad här ska mäta om alla hamnpar.
+ * TULL_ANDEL är uppmätt, inte uträknad: valet mellan ett sund och öppet vatten
+ * beror på hur rutnätet räknar avstånd och går inte att räkna fram ur
+ * kostnaderna. MÄTT 2026-12-26, med sökningens vikt 1,0, på nio hamnpar där
+ * valet står mellan Baggensstäket och leden runt Värmdö:
+ *   - 0,1 till 0,6: alla nio får den kortaste vägen.
+ *   - 0,7: Saltsjöbaden till Norrtälje går runt Värmdö, 3,9 km längre än
+ *     genom Baggensstäket. Vid 1,0 gör Resarö till Fjärdlång det också.
+ * Med vikt 1,3 var fönstret 0,35 till 0,50. Paren står i passagezoner.test.ts,
+ * från båda håll, och den som ändrar en kostnad här ska mäta om alla hamnpar.
  *
  * MÄTT 2026-12-26, på de 165 färdigräknade rutterna genom sunden och på alla
  * 3 160 hamnpar. Fyra enklare sätt provades och föll:
@@ -1658,6 +1895,22 @@ export function findRasterPath(
   endLat: number, endLng: number,
   marginMultiplier: number = SUBGRID_MARGIN,
   val: { exaktaAndar?: boolean } = {},
+): Array<[number, number]> | null {
+  // EN VÄG PER STRÄCKA. Sökningen körs alltid från den sydligaste punkten (vid
+  // lika latitud den västligaste), och vägen vänds om anroparen frågade åt
+  // andra hållet. Vägen dit och vägen hem är då samma linje. Utan det kan två
+  // rutvägar som kostar lika mycket väljas olika åt de två hållen.
+  const omvant = startLat > endLat || (startLat === endLat && startLng > endLng)
+  if (!omvant) return sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val)
+  const vag = sokVag(endLat, endLng, startLat, startLng, marginMultiplier, val)
+  return vag ? vag.reverse() : null
+}
+
+function sokVag(
+  startLat: number, startLng: number,
+  endLat: number, endLng: number,
+  marginMultiplier: number,
+  val: { exaktaAndar?: boolean },
 ): Array<[number, number]> | null {
   if (!inMaskCoverage(startLat, startLng) || !inMaskCoverage(endLat, endLng)) return null
 

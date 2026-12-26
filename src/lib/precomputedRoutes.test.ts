@@ -120,10 +120,12 @@ describe('precomputed-routes', () => {
     // 55,4). Sandhamn går nu söder om Rindö i stället för norr om, och låg före
     // omräkningen 1,7 m från land som närmast. Ändras ett tal här ska
     // kommentarerna på sidorna som citerar det ändras med.
-    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.2)
-    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(59.8)
+    // Samma dag: sökningen tar den billigaste vägen (vikt 1,0) och linjen dras
+    // åt (Vaxholm 20,2 → 20,1 km, Sandhamn 59,8 → 58,2, Möja 55,4 → 54,9).
+    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.1)
+    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.2)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
-    expect(by['stromkajen_to_moja']!.distanceKm).toBe(55.4)
+    expect(by['stromkajen_to_moja']!.distanceKm).toBe(54.9)
   })
 
   it('kända omvägar > 2,5× fågelvägen: listan ska bara krympa', () => {

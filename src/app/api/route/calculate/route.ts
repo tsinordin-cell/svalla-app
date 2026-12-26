@@ -22,7 +22,7 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 import { NextRequest, NextResponse, after } from 'next/server'
 import { DEPARTURES, requiresLock, isLandlocked, slussMellanHamnar } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
-import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, vagIRastervatten } from '@/lib/landMask'
+import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, sparadForeVagsokningen, vagIRastervatten } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
@@ -222,15 +222,24 @@ function avskildCacheVag(
  * som sparats då räknas om nästa gång rutten öppnas. Ändpunkterna jämförs
  * inte för dem: en färdigräknad rutt börjar och slutar där filens linje gör
  * det, och det är i vattnet utanför hamnen, inte i hamnens koordinat.
+ *
+ * 2026-12-26: en väg från rutnätet eller de färdigräknade rutterna som
+ * sparades på en rutt före dagens vägsökning räknas också om
+ * (sparadForeVagsokningen i landMask.ts). Den håller mot land, men samma
+ * sträcka räknad i dag kan vara kortare och gå en annan väg, och rutten ska
+ * inte visa en annan linje än planeraren gör. MÄTT samma dag: 33 rutter har
+ * en sparad väg, 16 från rutnätet och 17 färdigräknade.
  */
 const INAKTUELL_M = 150
 function inaktuellCacheVag(
   path: Array<[number, number]> | null, quality: RouteQuality,
   startLat: number, startLng: number, endLat: number, endLng: number,
+  sparadVid: string | null = null,
 ): boolean {
   if (!path || path.length < 2) return false
   if (!sparadVagHaller(path)) return true
   if (quality !== 'grid' && quality !== 'precomputed') return false
+  if (sparadForeVagsokningen(sparadVid)) return true
   if (!vagIRastervatten(path).ok) return true
   if (quality !== 'grid') return false
   const ar = (a: [number, number], b: [number, number]) => {
@@ -331,6 +340,7 @@ export async function POST(req: NextRequest) {
             const sparad = (rad.cached_path ?? null) as Array<[number, number]> | null
             const inaktuell = !!rad.cached_at && inaktuellCacheVag(
               sparad, rad.cached_quality as RouteQuality, startLat, startLng, endLat, endLng,
+              rad.cached_at as string,
             )
             if (rad.cached_at && !inaktuell) return
             const andring = admin.from('planned_routes')
@@ -395,8 +405,8 @@ export async function POST(req: NextRequest) {
             if (avskildCacheVag(dbQuality, startLat, startLng, endLat, endLng)) {
               return avskildSvar('db-cache')
             }
-            if (inaktuellCacheVag(dbPath, dbQuality, startLat, startLng, endLat, endLng)) {
-              logger.info('route-calculate', `db-cache inaktuell mot rastret, räknar om: ${routeId}`)
+            if (inaktuellCacheVag(dbPath, dbQuality, startLat, startLng, endLat, endLng, dbCached.cached_at as string)) {
+              logger.info('route-calculate', `db-cache inaktuell, räknar om: ${routeId}`)
             } else {
               // Värm in-memory cache också
               _routeCache.set(key, {

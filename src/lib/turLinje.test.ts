@@ -28,13 +28,19 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * går den 12,5 m (förut 1,7 m). Fjäderholmarna och Vaxholm är provade om
  * samma dag och är oförändrade. 0 m över land på alla tre.
  *
+ * Alla tre är provade om en gång till 2026-12-26, efter att sökningen började
+ * ta den billigaste vägen och linjen dras åt (vikt 1,0 och draAt i
+ * landMask.ts): 6,5 km och 9 punkter blev 6,5 och 11, 59,7 km och 40 punkter
+ * blev 58,2 och 53, och 19,8 km och 15 punkter blev 19,7 och 15. 0 prov på
+ * land på alla tre. Som närmast land går de 17,5, 13,4 och 16,5 m.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
-  'stockholm-fjaderholmarna': { km: 6.5, punkter: 9 },
-  'stockholm-sandhamn': { km: 59.7, punkter: 40 },
-  'stockholm-vaxholm': { km: 19.8, punkter: 15 },
+  'stockholm-fjaderholmarna': { km: 6.5, punkter: 11 },
+  'stockholm-sandhamn': { km: 58.2, punkter: 53 },
+  'stockholm-vaxholm': { km: 19.7, punkter: 15 },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */

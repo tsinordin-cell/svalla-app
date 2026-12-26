@@ -293,31 +293,34 @@ describe('valet mellan ett sund och öppet vatten', () => {
   /**
    * Mittlinjen ska vara billig nog att följa, men sundet får varken bli en
    * genväg som inte finns eller en väg som undviks. Avgiften som styr det
-   * (TULL_ANDEL i landMask.ts) har ett smalt fönster, så valet prövas här
-   * från båda sidor av fönstret och åt båda håll, på sex av de nio hamnpar
-   * som fönstret mättes på. MÄTT 2026-12-26 över alla 3 160 hamnpar:
+   * (TULL_ANDEL i landMask.ts) har ett fönster, så valet prövas här från
+   * båda sidor av fönstret och åt båda håll, på sex av de nio hamnpar som
+   * fönstret mättes på. MÄTT 2026-12-26 över alla 3 160 hamnpar, när
+   * sökningen hade vikt 1,3:
    *   - utan avgift fick sex hamnpar rutten genom Skurusundet, Baggensstäket
    *     och Knapens hål, 1,2 till 2,5 km längre än farleden norr om Värmdö
    *     och genom en passage med gräns för djupgående.
    *   - med full avgift fick tre hamnpar rutten runt Värmdö, 3,2 till 4,5 km
    *     längre än genom Baggensstäket.
+   * Med vikt 1,0 (samma dag) är fönstret bredare: 0,1 till 0,6 ger alla nio
+   * den kortaste vägen. Vid 0,7 går Saltsjöbaden till Norrtälje runt Värmdö.
    */
   const GENOM_BAGGENSSTAKET = ['Skurusundet', 'Baggensstäket, västra passagen', 'Knapens hål']
   // Hamnarnas lägen ur planner-client.ts.
   const RESARO: Punkt = [59.4288, 18.3356], FJARDLANG: Punkt = [59.0371, 18.5233], NORRTALJE: Punkt = [59.7579, 18.7077]
-  // maxKm gäller den längsta av de två riktningarna, med cirka 1 % marginal.
-  // Sökningen är girig och ger inte samma längd åt båda håll (MÄTT: Sandhamn
-  // till Frihamnen 54,96 km, andra hållet 56,56).
+  // maxKm är den mätta längden med cirka 1 % marginal. Längden är densamma åt
+  // båda håll sedan 2026-12-26 (se sammaVag.test.ts). Förut skilde hållen:
+  // Sandhamn till Frihamnen 54,96 km, andra hållet 56,56.
   const VAL: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[]; maxKm: number }> = [
-    // Öppna leden är kortast. MÄTT 56,56, 53,08 och 43,73 km. Genom sunden 58,5, 54,4 och 45,9.
-    { namn: 'Frihamnen och Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], passager: [], maxKm: 57.2 },
-    { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], maxKm: 53.7 },
-    { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], maxKm: 44.4 },
-    // Baggensstäket är kortast. MÄTT 59,47 och 106,68 km (108,28 åt andra hållet). Runt Värmdö 63,7 och 110,8.
-    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, maxKm: 60.5 },
-    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, maxKm: 109.4 },
-    // Klart kortast genom sunden, och enda vägen som inte går runt hela Värmdö.
-    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, maxKm: 17 },
+    // Öppna leden är kortast. MÄTT 55,03, 51,88 och 43,21 km (med vikt 1,3: 56,56, 53,08 och 43,73. Genom sunden 58,5, 54,4 och 45,9).
+    { namn: 'Frihamnen och Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], passager: [], maxKm: 55.5 },
+    { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], maxKm: 52.3 },
+    { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], maxKm: 43.6 },
+    // Baggensstäket är kortast. MÄTT 58,28 och 105,85 km (med vikt 1,3: 59,47 och 106,68. Runt Värmdö 63,7 och 110,8).
+    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, maxKm: 58.8 },
+    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, maxKm: 107.0 },
+    // Klart kortast genom sunden, och enda vägen som inte går runt hela Värmdö. MÄTT 15,85 km.
+    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, maxKm: 16.0 },
   ]
   for (const v of VAL) {
     for (const [fran, till, hall] of [[v.a, v.b, 'fram'], [v.b, v.a, 'åter']] as const) {
