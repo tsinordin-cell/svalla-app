@@ -1,8 +1,12 @@
-/**
- * Bandet bakom telefonens klocka i hemskärmsappen (Tom 2026-12-17: "ser väldigt konstigt ut
- * i toppen"). Färgen står i globals.css (.statusrad). Bandet är alltid synligt med en hel
- * färg, eftersom iOS tonar klockans yta efter det. I en vanlig webbläsare är bandet 0 px högt.
- */
+'use client'
+import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
+import { styrKlockan } from '@/lib/klockstyrning'
+
+/** Bandet bakom telefonens klocka i hemskärmsappen. Regeln och skälen står i klockstyrning.ts. */
 export default function Statusrad() {
-  return <div className="statusrad" aria-hidden="true" />
+  const ref = useRef<HTMLDivElement>(null)
+  const path = usePathname()
+  useEffect(() => (ref.current ? styrKlockan(ref.current) : undefined), [path])
+  return <div ref={ref} className="statusrad" aria-hidden="true" />
 }
