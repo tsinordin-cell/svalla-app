@@ -22,7 +22,7 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 import { NextRequest, NextResponse, after } from 'next/server'
 import { DEPARTURES, requiresLock, isLandlocked } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
-import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt } from '@/lib/landMask'
+import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, vagIRastervatten } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
@@ -202,15 +202,33 @@ function avskildCacheVag(
  * 2026-12-16: när Danvikskanalen öppnades fick Hammarby Sjöstad en ny
  * slutpunkt i Hammarby sjö, men fyra sparade rutter låg kvar med vägen in i
  * Svindersviken. Utan den här kontrollen hade de visats tills någon tömde
- * cachen för hand. Bara 'grid' kontrolleras: det är den enda kvaliteten vars
- * ändpunkter följer rastret.
+ * cachen för hand. Ändpunkterna kontrolleras bara för 'grid': det är den enda
+ * kvaliteten vars ändpunkter följer rastret.
+ *
+ * 2026-12-26: en sparad väg som går över land i ett av de trånga sunden är
+ * också inaktuell, vilken kvalitet den än har (sparadVagHaller i landMask.ts).
+ * Den räknas om, och den nya vägen skrivs över den gamla i steg 3. En väg som
+ * räknas nu klarar alltid den kontrollen: de färdigräknade rutterna prövas
+ * mot den i lookupPrecomputed, och rutnätets och farledsgrafens vägar prövas
+ * ruta för ruta i hela rastret. Därför kan omräkningen inte gå i ring.
+ *
+ * En väg från rutnätet ('grid') prövas dessutom ruta för ruta i hela rastret,
+ * inte bara i sunden. Fram till 2026-12-26 provades genvägarna var halva
+ * ruta, och en sparad väg kan därför skära hörnet av en landruta var som
+ * helst. MÄTT samma dag: alla 1 396 hamnpar som rutnätet räknar klarar
+ * kontrollen med dagens kod, så en omräknad väg döms inte ut igen. De
+ * färdigräknade rutterna prövas inte så: 380 av dem klarar inte kontrollen
+ * utanför sunden, och de rättas i filen, inte här.
  */
 const INAKTUELL_M = 150
 function inaktuellCacheVag(
   path: Array<[number, number]> | null, quality: RouteQuality,
   startLat: number, startLng: number, endLat: number, endLng: number,
 ): boolean {
-  if (quality !== 'grid' || !path || path.length < 2) return false
+  if (!path || path.length < 2) return false
+  if (!sparadVagHaller(path)) return true
+  if (quality !== 'grid') return false
+  if (!vagIRastervatten(path).ok) return true
   const ar = (a: [number, number], b: [number, number]) => {
     const dLat = (b[0] - a[0]) * 111_320
     const dLng = (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180)
@@ -421,6 +439,18 @@ export async function POST(req: NextRequest) {
           quality, crossesAt: v.crossesAt,
         })
       }
+    }
+
+    // 2026-12-26: samma krav på en nyräknad väg som på en sparad. Biblioteket
+    // prövar redan varje väg mot sunden, så det här ska aldrig slå till. Men
+    // en väg som faller här skulle annars sparas, dömas ut som inaktuell vid
+    // nästa anrop och räknas om varje gång. Hellre ingen rutt, och en felrad
+    // i loggen som säger var.
+    if (finalPath !== null && !sparadVagHaller(finalPath)) {
+      logger.error('route-calculate', `nyräknad väg går över land i ett sund: ${key}, ingen rutt lämnas ut`, { quality })
+      finalPath = null
+      finalQuality = 'unavailable'
+      validated = false
     }
 
     // 2026-08-05: sluss-spärren måste gälla ÄVEN när en path producerats.

@@ -25,6 +25,14 @@
  * Efter rättningen: ingen landsträcka från 25 m utanför passagerna, och ingen
  * rutt med land inom 20 m vid känt land. De 139 i passagerna är kvar.
  *
+ * PASSAGERNA RÄTTADE (MÄTT 2026-12-26, samma karta, med --strikt). Sundens
+ * mittlinjer räknades ur kartan (scripts/mittlinje-ur-kartan.mjs), rutorna
+ * runt dem sattes efter kartan (scripts/oppna-passager-i-raster.mjs) och 165
+ * rutter lades om genom sunden (scripts/lagg-om-rutter-genom-sunden.ts).
+ * Efter det: ingen rutt har en landsträcka från 25 m, varken i passagerna
+ * eller utanför, och --strikt ger felkod 0. Kvar är 405 rutter med
+ * landsträckor under 25 m, se INTE RÄTTAT nedan.
+ *
  * POSTER SOM ALDRIG LÄMNAS UT (MÄTT 2026-12-24). Talen ovan räknar poster i
  * filen, inte linjer som någon får se. Uppslaget i src/lib/seaPathfinder.ts
  * (lookupPrecomputed) tar den första posten vars ändpunkter stämmer, åt
@@ -90,8 +98,8 @@
  *   0  inget att rätta utanför passagerna: ingen landsträcka från --min
  *      meter, och ingen rutt med land inom 20 m vid känt land
  *   1  minst en sådan, eller en rättning som inte gick
- *   Med --strikt ger även landsträckor i passagerna felkod 1. Använd det när
- *   passagernas mittlinjer är rättade.
+ *   Med --strikt ger även landsträckor i passagerna felkod 1. Passagerna är
+ *   rättade sedan 2026-12-26: kör med --strikt.
  *
  * REGLER FÖR --ratta
  *   - Bytet görs mellan två punkter som ligger på den gamla linjen, före och

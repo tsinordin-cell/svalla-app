@@ -2,6 +2,7 @@ import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { naraLeden } from '@/lib/stoppNara'
 import { haversineKm } from '@/lib/planner'
 import type { Punkt } from '@/lib/dela-klistermarken'
+import { sparadVagHaller } from '@/lib/landMask'
 import { ritaOgKort, OgRutt, OgStartMal, type OgTal } from '../../_mall/kort'
 
 export const runtime = 'nodejs'
@@ -39,10 +40,15 @@ export async function GET(
     return ritaOgKort({ etikett: 'Planerad rutt', rubrik: 'Planera en tur', adress: 'svalla.se/planera' }, { status: 404 })
   }
 
-  const led: Punkt[] = Array.isArray(route.cached_path)
+  // 2026-12-26: en sparad led som går över land i ett av de trånga sunden
+  // ritas inte (sparadVagHaller i landMask.ts). Bilden visar då fågelvägen i
+  // siffror och ingen linje, tills rutten öppnats och leden räknats om.
+  const sparad = Array.isArray(route.cached_path)
     ? (route.cached_path as unknown[])
-        .filter((p): p is [number, number] => Array.isArray(p) && typeof p[0] === 'number' && typeof p[1] === 'number')
-        .map(([lat, lng]) => ({ lat, lng }))
+        .filter((p): p is [number, number] => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))
+    : []
+  const led: Punkt[] = sparad.length >= 2 && sparadVagHaller(sparad)
+    ? sparad.map(([lat, lng]) => ({ lat, lng }))
     : []
 
   const tal: OgTal[] = []
