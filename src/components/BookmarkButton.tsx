@@ -36,8 +36,8 @@ export default function BookmarkButton({ restaurantId, routeId, variant = 'stand
       if (!restaurantId) return
       // Besökaren tryckte Spara utloggad, skapade konto och kom tillbaka hit:
       // då sparas platsen nu, så klicket blir gjort (samma mönster som Spara ön, lib/pendingAction.ts).
-      if (data) { takePendingAction('save_place', restaurantId); return }
-      if (takePendingAction('save_place', restaurantId)) {
+      if (data) { takePendingAction('save_place', restaurantId, { user, supabase }); return }
+      if (takePendingAction('save_place', restaurantId, { user, supabase })) {
         const { error } = await supabase.from('bookmarks').insert({ user_id: user.id, restaurant_id: restaurantId, route_id: null })
         if (!error) {
           setSaved(true)

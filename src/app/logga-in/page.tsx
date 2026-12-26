@@ -13,6 +13,7 @@ import { track } from '@/lib/analytics-events'
 import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { startlage, harHaftKonto, kaknamnIWebblasaren, skapaKontoRad, franSokvag, sattHarKontoKaka } from '@/lib/kontoLage'
 import { inloggningsMal } from '@/lib/sakerRetur'
+import { vantandeTillKonto } from '@/lib/pendingAction'
 
 const inputStyle: React.CSSProperties = {
   width: '100%', padding: '14px 16px', borderRadius: 14, boxSizing: 'border-box',
@@ -131,7 +132,7 @@ function LoginContent() {
           email, password,
           // Länken i bekräftelsemejlet leder hit efteråt, se lib/epostbekraftelse.ts
           options: {
-            data: { username: newUsername, villkor_version: VILLKOR_VERSION, villkor_godkanda: new Date().toISOString() },
+            data: { username: newUsername, villkor_version: VILLKOR_VERSION, villkor_godkanda: new Date().toISOString(), ...vantandeTillKonto() },
             emailRedirectTo: mal,
           },
         })

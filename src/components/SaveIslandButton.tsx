@@ -45,13 +45,13 @@ export default function SaveIslandButton({ islandSlug, islandName, variant = 'pi
         .in('island_slug', slugVarianter(islandSlug))
         .limit(1)
         .maybeSingle()
-      if (data) { setSaved(true); takePendingAction('save_island', islandSlug); return }
+      if (data) { setSaved(true); takePendingAction('save_island', islandSlug, { user, supabase }); return }
       // Kom hon hit från "Spara ön" → skapa konto → tillbaka? Då sparar vi nu,
       // så klicket hon gjorde som utloggad blir gjort (se lib/pendingAction.ts).
       // En knapp som inte syns (ösidans gamla topp är dold i den nya ösidan) lämnar
       // avsikten åt den synliga, så att det är den som visar "Sparad" (2026-12-21).
       if (knapp.current && knapp.current.offsetParent === null) return
-      if (takePendingAction('save_island', islandSlug)) {
+      if (takePendingAction('save_island', islandSlug, { user, supabase })) {
         const { error } = await supabase.from('saved_islands').insert({ user_id: user.id, island_slug: islandSlug })
         if (!error) {
           setSaved(true)
