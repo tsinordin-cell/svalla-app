@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest'
 import kanda from './data/kanda-landtraffar.json'
 import data from './data/precomputed-routes.json'
-import { inMaskCoverage, validatePathLand } from './landMask'
+import { inMaskCoverage, validatePathLand, vagIRastervatten } from './landMask'
 
 type Route = { id: string; from: { lat: number; lng: number }; to: { lat: number; lng: number }; distanceKm: number; waypoints?: number[][] }
 const ROUTES = (data as { routes: Route[] }).routes
@@ -47,6 +47,28 @@ describe('precomputed-routes', () => {
       if (!inMaskCoverage(r.from.lat, r.from.lng) || !inMaskCoverage(r.to.lat, r.to.lng)) continue
       const v = validatePathLand(r.waypoints as Array<[number, number]>)
       if (!v.ok) fel.push(`${r.id} korsar land vid ${v.crossesAt}`)
+    }
+    expect(fel).toEqual([])
+  })
+
+  it('varje rutt klarar vägsökningens fulla kontroll, ruta för ruta', () => {
+    // Fram till 2026-12-26 var rutterna räknade i augusti på ett 50 m-raster
+    // och drogs längs stränderna. MÄTT den dagen: 82 av 724 klarade den här
+    // kontrollen, och mot kartan låg 405 korta landsträckor kvar. Då byttes
+    // alla mot vägsökningens egna vägar (scripts/regenerera-precompute-mot-
+    // raster.ts). Kontrollen kräver att varje ruta vägen går genom är vatten
+    // i rastret, och att den inte går genom en delruta som kartan har land i
+    // (finmasken). seaPathfinder lämnar inte ut en rutt som faller här, så ett
+    // fel i filen ger annars en rutt som tyst räknas om vid varje anrop.
+    const fel: string[] = []
+    for (const r of ROUTES) {
+      if (!r.waypoints || r.waypoints.length < 2) continue
+      // Åt båda håll: uppslaget lämnar ut rutten bakvänd när någon frågar åt andra hållet.
+      const fram = r.waypoints as Array<[number, number]>
+      for (const vag of [fram, [...fram].reverse()]) {
+        const v = vagIRastervatten(vag)
+        if (!v.ok) { fel.push(`${r.id}: ${v.landVid}`); break }
+      }
     }
     expect(fel).toEqual([])
   })
@@ -93,10 +115,15 @@ describe('precomputed-routes', () => {
     expect(by['stromkajen_to_nynashamn']!.distanceKm).toBeLessThan(85)    // var 116,8
     expect(by['stromkajen_to_gustavsberg']!.distanceKm).toBeLessThan(25)  // var 87,1 → 56,5 → 22,6 (Farstaviken öppnad)
     // Öppet vatten, orörda — sidorna citerar dem som källa (KÄLLA-kommentarer).
-    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.3)
-    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.9)
+    // 2026-12-26: alla rutter räknades om med vägsökningen, som håller en halv
+    // ruta till land (Vaxholm 20,3 → 20,2 km, Sandhamn 58,9 → 59,8, Möja 55,5 →
+    // 55,4). Sandhamn går nu söder om Rindö i stället för norr om, och låg före
+    // omräkningen 1,7 m från land som närmast. Ändras ett tal här ska
+    // kommentarerna på sidorna som citerar det ändras med.
+    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.2)
+    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(59.8)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
-    expect(by['stromkajen_to_moja']!.distanceKm).toBe(55.5)
+    expect(by['stromkajen_to_moja']!.distanceKm).toBe(55.4)
   })
 
   it('kända omvägar > 2,5× fågelvägen: listan ska bara krympa', () => {

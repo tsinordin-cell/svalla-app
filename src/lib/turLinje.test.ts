@@ -20,14 +20,20 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * förenkling fick ett tredje steg som spänner linjen (spannLinjen i
  * landMask.ts). Linjerna blev kortare och fick färre punkter: 6,6 km och 15
  * punkter blev 6,5 och 9, och 19,9 km och 20 punkter blev 19,8 och 15. Som
- * närmast land går de 17,5 och 17,3 m. Sandhamn är oförändrad.
+ * närmast land går de 17,5 och 17,3 m.
+ *
+ * Sandhamn är provad om 2026-12-26, efter att alla färdigräknade rutter
+ * byttes mot vägsökningens egna vägar: 58,9 km och 36 punkter blev 59,7 och
+ * 40, linjen går söder om Rindö i stället för norr om, och som närmast land
+ * går den 12,5 m (förut 1,7 m). Fjäderholmarna och Vaxholm är provade om
+ * samma dag och är oförändrade. 0 m över land på alla tre.
  *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
   'stockholm-fjaderholmarna': { km: 6.5, punkter: 9 },
-  'stockholm-sandhamn': { km: 58.9, punkter: 36 },
+  'stockholm-sandhamn': { km: 59.7, punkter: 40 },
   'stockholm-vaxholm': { km: 19.8, punkter: 15 },
 }
 
