@@ -58,15 +58,28 @@ jobs:
           echo "PROXY krascher: $(ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -iE 'web|safari' | tail -8 | tr '\n' ' ')"
           for f in *.txt; do echo "TRAD $f"; grep -E "label:|identifier:" "$f" | cut -c1-230; echo "SLUT"; done
           mkdir -p små topp
-          for f in *.png; do
-            echo "STEG bild $f"
-            vakt 40 sips -Z 900 -s format jpeg -s formatOptions 60 "$f" --out "små/${f%.png}.jpg" >/dev/null || { echo "STEG sips gick inte: $f"; continue; }
-            echo "BILD ${f%.png}.jpg $(base64 -i "små/${f%.png}.jpg" | tr -d '\n')"
-          done
+          UT=0; TAK=2500000
+          skriv() { local n="$1" fil="$2" b; b=$(base64 -i "$fil" | tr -d '\n'); UT=$((UT + ${#b})); if [ $UT -gt $TAK ]; then echo "STEG tak nått, hoppar över $n"; return; fi; echo "BILD $n $b"; }
           for f in R-*.png; do
             [ -f "$f" ] || continue
             echo "STEG topp $f"
             W=$(vakt 40 sips -g pixelWidth "$f" | tail -1 | grep -oE "[0-9]+$"); [ -n "$W" ] || { echo "STEG ingen bredd: $f"; continue; }
-            vakt 40 sips -c 520 $W --cropOffset 1 1 -s format jpeg -s formatOptions 90 "$f" --out "topp/${f%.png}.jpg" >/dev/null || { echo "STEG beskärning gick inte: $f"; continue; }
-            echo "BILD topp-${f%.png}.jpg $(base64 -i "topp/${f%.png}.jpg" | tr -d '\n')"
+            vakt 40 sips -c 520 $W --cropOffset 1 1 -s format jpeg -s formatOptions 80 "$f" --out "topp/${f%.png}.jpg" >/dev/null || { echo "STEG beskärning gick inte: $f"; continue; }
+            skriv "topp-${f%.png}.jpg" "topp/${f%.png}.jpg"
           done
+          echo "STEG toppar klara, $UT tecken"
+          for f in *.png; do
+            echo "STEG bild $f"
+            vakt 40 sips -Z 560 -s format jpeg -s formatOptions 45 "$f" --out "små/${f%.png}.jpg" >/dev/null || { echo "STEG sips gick inte: $f"; continue; }
+            skriv "${f%.png}.jpg" "små/${f%.png}.jpg"
+          done
+          echo "STEG klart, $UT tecken"
+      - name: Stäng ner
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec < /dev/null
+          pkill -f proxy.mjs || true
+          pkill -f karta.mjs || true
+          xcrun simctl shutdown all || true
+          echo "STEG nedstängt"
