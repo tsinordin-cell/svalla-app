@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: calc(100% - 1px);
-  height: calc(46px + env(safe-area-inset-top, 0px));
+  height: calc(46px + var(--topp-luft) + env(safe-area-inset-top, 0px));
   background: linear-gradient(90deg, #13202f 0%, #22384f 45%, #1e5c82 100%);
 }
 [data-theme="dark"] .app-topbar-vag::before { background: linear-gradient(90deg, #060d16 0%, #0e2233 45%, #164a6a 100%); }
@@ -58,3 +58,4 @@
     .app-topbar--gomd { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); }
   }
 }
+/* TOPPLUFT SLUT */

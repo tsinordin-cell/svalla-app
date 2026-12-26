@@ -189,10 +189,10 @@ final class ToppProv: XCTestCase {
     func testBandB() { rulla("/forum/hamnar-bryggor/2802e502-02c4-4586-a54a-765923c7675b", [(4010, "TRADMORK"), (4009, "TRAD")]) }
     func testBandC() { rulla("/forum/o/sandhamn", [(4009, "OFORUM"), (4010, "OFORUMMORK")]) }
     func testBandD() { rulla("/forum/o/sandhamn", [(4001, "OFORUMDAG"), (4009, "OFORUM")]) }
-    func testKlockaA() { rulla("/o/moja", [(4012, "KMOJA"), (4013, "KMOJAMORK")]) }
+    func testKlockaA() { rulla("/", [(4013, "KSTARTMORK"), (4012, "KSTART")]) }
     func testKlockaB() { rulla("/forum", [(4012, "KFORUM"), (4013, "KFORUMMORK")]) }
-    func testKlockaC() { rulla("/upptack/huvudskar-gasthamn", [(4012, "KPLATS")]); rulla("/rutter", [(4012, "KRUTT")]) }
-    func testKlockaD() { rulla("/planera", [(4012, "KPLAN")]); rulla("/sok", [(4012, "KSOK")]) }
+    func testKlockaC() { rulla("/o/moja", [(4012, "KMOJA")]); rulla("/rutter", [(4012, "KRUTT")]) }
+    func testKlockaD() { rulla("/planera", [(4012, "KPLAN")]); rulla("/upptack/huvudskar-gasthamn", [(4012, "KPLATS")]) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }
