@@ -23,26 +23,28 @@ export default function ToppradGom() {
     const visa = () => rad.classList.remove('app-topbar--gomd')
     // B2 (2026-12-14): överst på sidan är loggan stor (app-topbar--overst), annars smal rad.
     const stor = rad.classList.contains('app-topbar--stor')
-    // I hemskärmsappen behåller raden havsbandets utseende tills vågen har passerat telefonens klocka,
-    // annars låg den ljusa frostningen ovanpå det blå. I en webbläsare och på äldre iOS: bara 24 px.
+    // I hemskärmsappen når havet upp bakom telefonens klocka. Så länge vågen syns nedanför den håller
+    // sig raden undan, så att havet följer fingret hela vägen: annars låg den ljusa frostningen ovanpå
+    // det blå. I en webbläsare och på äldre iOS gäller bara 24 px.
     const nyApp = arNyaHemskarmsappen()
     const havKvar = () => {
-      const klocka = nyApp ? document.querySelector<HTMLElement>('.statusrad')?.offsetHeight ?? 0 : 0
+      const klocka = nyApp && stor ? document.querySelector<HTMLElement>('.statusrad')?.offsetHeight ?? 0 : 0
       const vag = klocka ? document.querySelector('.app-topbar-vag')?.getBoundingClientRect() : undefined
       return !!vag && vag.height > 0 && vag.bottom - 16 > klocka * 0.35
     }
-    const overst = (y: number) => { if (stor) rad.classList.toggle('app-topbar--overst', y < 24 || havKvar()) }
-    overst(window.scrollY)
+    const gom = () => { if (!rad.querySelector('[aria-expanded="true"]')) rad.classList.add('app-topbar--gomd') }
     const onScroll = () => {
       const y = window.scrollY, d = y - senast
       senast = y
-      overst(y)
+      // Utseendet byts inte medan raden glider undan: då hade den blinkat till.
+      if (y >= 24 && havKvar()) { ack = 0; gom(); return }
+      if (stor) rad.classList.toggle('app-topbar--overst', y < 24)
       if (y < 24) { ack = 0; visa(); return }
       ack = (ack > 0) === (d > 0) ? ack + d : d
-      if (ack > 24) {
-        if (!rad.querySelector('[aria-expanded="true"]')) rad.classList.add('app-topbar--gomd')
-      } else if (ack < -12) visa()
+      if (ack > 24) gom()
+      else if (ack < -12) visa()
     }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     rad.addEventListener('focusin', visa)
     return () => {
