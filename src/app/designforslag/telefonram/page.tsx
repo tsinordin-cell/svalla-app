@@ -1,19 +1,21 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Skroll from './Skroll'
+import Tangentbord from './Tangentbord'
 
 /**
  * Visar en förhandsvisningssida i en telefonram (t.ex. 390 x 844), eftersom
  * testwebbläsaren inte kan bli smalare än 500 px. Sidor under /designforslag/ och
  * appsidorna med bottenmenyn (2026-12-16, för att testa glaskapseln). `ned` och `upp`
- * skrollar sidan i ramen (px). Bara förhandsversioner, aldrig på svalla.se (2026-12-15).
+ * skrollar sidan i ramen (px). `tangentbord` (px) krymper ramen när man trycker i ett skrivfält, så som
+ * telefonens tangentbord gör (2026-12-26). Bara förhandsversioner, aldrig på svalla.se (2026-12-15).
  */
 export const metadata: Metadata = {
   title: 'Förhandsvisning i telefonram',
   robots: { index: false, follow: false },
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ sida?: string; w?: string; h?: string; ned?: string; upp?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ sida?: string; w?: string; h?: string; ned?: string; upp?: string; tangentbord?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const sp = await searchParams
   const sida = sp.sida ?? ''
@@ -24,12 +26,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   const h = Math.min(Math.max(Number(sp.h) || 844, 500), 1000)
   const ned = Math.min(Math.max(Number(sp.ned) || 0, 0), 20000)
   const upp = Math.min(Math.max(Number(sp.upp) || 0, 0), 20000)
+  const tangentbord = Math.min(Math.max(Number(sp.tangentbord) || 0, 0), 450)
   return (
     <div style={{ padding: 8, background: '#222', minHeight: '100vh', boxSizing: 'border-box' }}>
       <div style={{ width: w, height: h, background: '#000', overflow: 'hidden', borderRadius: 18 }}>
         <iframe data-ram title="Förhandsvisning" src={sida} style={{ width: w, height: h, border: 0, display: 'block' }} />
       </div>
       <Skroll ned={ned} upp={upp} />
+      {tangentbord > 0 && <Tangentbord px={tangentbord} h={h} />}
     </div>
   )
 }
