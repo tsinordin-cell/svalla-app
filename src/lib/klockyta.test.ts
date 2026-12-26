@@ -37,7 +37,7 @@ describe('ytan bakom telefonens klocka', () => {
   it('gäller bara hemskärmsappen på iOS 26 och senare: äldre iOS har alltid vit klocka', () => {
     expect(styrning).toMatch(/arNyaHemskarmsappen = \(\) => window\.matchMedia\('\(display-mode: standalone\)'\)\.matches && CSS\.supports\('anchor-name: --a'\)/)
     expect(styrning).toContain('if (!arNyaHemskarmsappen()) return undefined')
-    expect(readFileSync('src/components/ToppradGom.tsx', 'utf8')).toContain('const klocka = nyApp ?')
+    expect(readFileSync('src/components/ToppradGom.tsx', 'utf8')).toContain('const klocka = nyApp && stor ?')
     const fore = block.slice(0, block.indexOf('.statusrad { background: transparent; }'))
     expect(fore).toContain('@supports (anchor-name: --a)')
     expect(css.replace(block, '')).toMatch(/\.statusrad \{[^}]*background: #1a2f45 linear-gradient/)
