@@ -45,8 +45,9 @@
        2026-12-25, Flöde). De tre hör ihop: bandet åker undan, bodyns färg byts så att telefonen
        gör klockan mörk, och den gömda raden flyttas förbi klockans yta, annars syns den där. */
     .statusrad { transition: transform 0.22s ease; }
-    html:has(.app-topbar--forbi) .statusrad { transform: translateY(-100%); }
-    html:not([data-theme="dark"]):has(.app-topbar--forbi) body { background: var(--bg); }
+    html:has(.app-topbar--forbi) .statusrad,
+    .statusrad--undan { transform: translateY(-100%); } /* Statusrad.tsx: sidor med egen mörk topp */
+    html:not([data-theme="dark"]):has(.app-topbar--forbi, .statusrad--undan):not(:has(.helskarm-mork)) body { background: var(--bg); }
     .app-topbar--gomd { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); }
   }
 }

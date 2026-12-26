@@ -163,6 +163,7 @@ final class ToppProv: XCTestCase {
             if app.state != .notRunning { app.terminate(); sleep(3) }
             guard oppna(namn) else { XCTFail("ikonen saknas: " + namn); continue }
             sleep(5); let b = "R-\(namn)-oppning\(n)"; bild(b)
+            skrolla(0.6, 0.42); bild(b + "-lite")
             skrolla(0.75, 0.25); skrolla(0.75, 0.45); bild(b + "-ner")
             skrolla(0.45, 0.56); bild(b + "-upp")
             skrolla(0.3, 0.85); skrolla(0.3, 0.85); bild(b + "-topp")
@@ -184,6 +185,10 @@ final class ToppProv: XCTestCase {
     }
     func testRutaA() { ruta("RUTAA") }
     func testRutaB() { ruta("RUTAB") }
+    func testBandA() { rulla("/forum/hamnar-bryggor/2802e502-02c4-4586-a54a-765923c7675b", [(4009, "TRAD"), (4001, "TRADDAG")]) }
+    func testBandB() { rulla("/upptack/molle-hamn-krog", [(4009, "PLATS"), (4010, "PLATSMORK")]) }
+    func testBandC() { rulla("/o/moja", [(4011, "SANDO"), (4001, "SANDODAG")]) }
+    func testBandD() { rulla("/planera", [(4011, "SANDPLAN"), (4001, "SANDPLANDAG")]) }
     func testStorA() { par("/planera", (4001, "FORE"), (4002, "EFTER"), 5) }
     func testStorB() { par("/planera", (4002, "EFTER"), (4001, "FORE"), 5) }
     func testStorC() { par("/upptack", (4001, "FORE"), (4002, "EFTER"), 5) }

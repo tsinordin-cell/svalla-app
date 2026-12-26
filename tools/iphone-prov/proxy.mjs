@@ -8,6 +8,9 @@ const LUFT = n => fs.readFileSync(new URL('./luft.css', import.meta.url), 'utf8'
 const SKROLL = fs.readFileSync(new URL('./skroll.css', import.meta.url), 'utf8')
 // Samma villkor som ToppradGom.tsx i ändringen.
 const FORBI = `addEventListener('scroll',()=>{const r=document.querySelector('header.app-topbar'),y=document.querySelector('[data-topprad-mork-yta], .app-topbar-vag');if(r&&y)r.classList.toggle('app-topbar--forbi',y.getBoundingClientRect().bottom-(Number(y.dataset.toppradMorkYta)||0)<=24)},{passive:true});`
+// Samma villkor som Statusrad.tsx. SAND är ett försök: bandet undan även när den sandfärgade menyn skrollat förbi.
+const BAND = v => `addEventListener('scroll',()=>{const b=document.querySelector('.statusrad'),t=document.querySelector('${v}');if(b)b.classList.toggle('statusrad--undan',!!t&&scrollY>=24&&t.getBoundingClientRect().bottom<=24)},{passive:true});`
+const SAND = SKROLL + '/* sand */'
 const PROFIL = fs.readFileSync(new URL('./profil.html', import.meta.url), 'utf8')
 const BORT = new Set(['content-encoding', 'content-length', 'transfer-encoding', 'connection', 'strict-transport-security', 'content-security-policy'])
 const MATT = `const m=document.createElement('div');m.style.cssText='position:absolute;height:env(safe-area-inset-top,0px);width:1px;visibility:hidden';document.body.append(m);
@@ -24,7 +27,7 @@ const TOPP = `<div class="upptack-shell-x"></div><style>:root .klockfarg{display
 <div class="k" style="position:fixed;left:240px;top:-70px;will-change:transform;${RAND('#a2a')}"></div>
 <div class="k" style="position:fixed;left:320px;top:0;${RAND('#000')}"></div><p>Rad ett</p><p>Rad tva</p>`
 // Filer från svalla.se sparas i minnet, så att provet inte blir trögt och sajten slipper samma fråga flera gånger.
-const lager = new Map(); const FAST = /^\/(planera|upptack|farjor|forum|topplista)$|^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
+const lager = new Map(); const FAST = /^\/(planera|upptack|farjor|forum|topplista|o\/moja|upptack\/molle-hamn-krog)$|^\/(_next\/static|kartstil|ikoner|fonts|api\/(discovery|vader))|\.(png|webp|jpg|svg|ico|woff2)(\?|$)/
 const T0 = Date.now(); const kl = () => 't=' + String(Math.round((Date.now() - T0) / 1000)).padStart(4, '0')
 async function hamta(url, val) {
   const spar = (val.method || 'GET') === 'GET' && FAST.test(url)
@@ -34,7 +37,7 @@ async function hamta(url, val) {
   return jobb
 }
 async function varm() {
-  for (const sida of ['/forum', '/topplista']) {
+  for (const sida of ['/planera', '/o/moja', '/upptack/molle-hamn-krog']) {
     const html = (await hamta(sida, {})).kropp.toString(); const filer = [...new Set(html.match(/\/_next\/static\/[^"'\\ )]+/g) || [])]
     let ok = 0; for (const f of filer) { try { if ((await hamta(f.replaceAll('&amp;', '&'), {})).status === 200) ok++ } catch {} }
     console.log('VARM', kl(), sida, ok + ' av ' + filer.length)
@@ -74,7 +77,7 @@ function starta(port, remsa, lage, mork, stil = css) {
         }
         if (mork) t = t.replace('<html', '<html data-theme="dark"').replace('<head>', `<head><script>try{localStorage.setItem('svalla-theme','dark')}catch{}</script>`)
         if (remsa) t = t.replace('</head>', () => '<style>' + stil + '</style></head>')
-        const ny = stil === SKROLL ? FORBI : remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
+        const ny = stil === SKROLL ? FORBI + BAND('.under-klockan--mork') : stil === SAND ? BAND('.mm:not(.mm-start), .planera-flikar') : remsa ? `const f=()=>{if(document.querySelector('.klockfarg'))return;const d=document.createElement('div');d.className='klockfarg';document.body.append(d)};f();setInterval(f,1000);` : ''
         t = t.replace('</body>', () => `<script>(()=>{${ny}${MATT}})()</script></body>`)
         console.log('SIDA', kl(), port, s.status, req.url.slice(0, 60)); res.writeHead(s.status, ut); return res.end(t)
       }
@@ -88,5 +91,5 @@ starta(4001, false, 'black-translucent'); starta(4002, true, 'default'); starta(
 starta(4005, true, 'black-translucent', false, LUFT(20)); starta(4006, true, 'black-translucent', false, LUFT(32)); starta(4007, true, 'black-translucent', true, LUFT(32))
 
 starta(4008, false, 'black-translucent')
-starta(4009, true, 'black-translucent', false, SKROLL); starta(4010, true, 'black-translucent', true, SKROLL)
+starta(4011, true, 'black-translucent', false, SAND); starta(4009, true, 'black-translucent', false, SKROLL); starta(4010, true, 'black-translucent', true, SKROLL)
 varm().catch(e => console.log('FEL varm', String(e).slice(0, 120)))
