@@ -628,7 +628,7 @@ export function vagIRastervatten(
  * väg som sparades före den håller mot land men kan vara längre, och gå en
  * annan väg, än samma sträcka räknad i dag.
  */
-export const VAGSOKNING_FRAN = '2026-12-27T00:00:00Z'
+export const VAGSOKNING_FRAN = '2026-12-27T00:15:00Z'
 
 /** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
 export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
