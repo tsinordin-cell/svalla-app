@@ -4,13 +4,16 @@
  * Pipeline for saved route_points:
  *  0. filterByAccuracy     — drop points with poor GPS fix (accuracy > threshold)
  *  1. removeSpeedOutliers  — drop points implying impossible vessel speed
- *  2. douglasPeucker       — simplify shape, remove micro-jitter
- *  3. dynamic cap          — clamp to maxPoints scaled by trip length
+ *  2. forenklaLatLng       — förenkla med behållen form: spåret flyttas högst
+ *                            SPARTOLERANS_M meter, och taket på antalet punkter
+ *                            nås genom att stryka de punkter som betyder minst
+ *                            (lib/forenklaLinje.ts). Aldrig var n:te punkt.
  *
  * Used in /spara/page.tsx before persisting route_points to the DB.
  * Used in RouteMapSVG for display-time segment break detection.
  */
 import { SPEED_CEILING_KNOTS } from './tracking'
+import { behallIndex, forenklaLatLng } from './forenklaLinje'
 
 // ── Haversine distance in nautical miles ──────────────────────────────────────
 function distNM(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
@@ -21,22 +24,6 @@ function distNM(a: { lat: number; lng: number }, b: { lat: number; lng: number }
   const la2  = b.lat * Math.PI / 180
   const h    = Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) ** 2
   return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h))
-}
-
-// ── Euclidean distance in degrees (for D-P comparisons — cheap, no trig) ──────
-function degDist(
-  p: { lat: number; lng: number },
-  a: { lat: number; lng: number },
-  b: { lat: number; lng: number },
-): number {
-  const dx = b.lng - a.lng
-  const dy = b.lat - a.lat
-  if (dx === 0 && dy === 0) {
-    return Math.sqrt((p.lng - a.lng) ** 2 + (p.lat - a.lat) ** 2)
-  }
-  const t  = ((p.lng - a.lng) * dx + (p.lat - a.lat) * dy) / (dx * dx + dy * dy)
-  const tc = Math.max(0, Math.min(1, t))
-  return Math.sqrt((p.lng - a.lng - tc * dx) ** 2 + (p.lat - a.lat - tc * dy) ** 2)
 }
 
 // ── 0. Accuracy filter ───────────────────────────────────────────────────────
@@ -87,29 +74,16 @@ export function removeSpeedOutliers<T extends { lat: number; lng: number; record
 /**
  * Reduces point count while preserving route shape.
  * epsilon: max perpendicular deviation tolerated, in degrees (~22 m at lat 60°)
+ *
+ * Räknar i grader och är kvar för den som behöver just det. Sparade spår
+ * förenklas i meter med forenklaLatLng (se buildRoutePoints).
  */
 export function douglasPeucker<T extends { lat: number; lng: number }>(
   points: T[],
   epsilon = 0.0002,
 ): T[] {
   if (points.length <= 2) return points
-
-  let maxDist = 0
-  let maxIdx  = 0
-  const first = points[0]!
-  const last  = points[points.length - 1]!
-
-  for (let i = 1; i < points.length - 1; i++) {
-    const d = degDist(points[i]!, first, last)
-    if (d > maxDist) { maxDist = d; maxIdx = i }
-  }
-
-  if (maxDist > epsilon) {
-    const left  = douglasPeucker(points.slice(0, maxIdx + 1), epsilon)
-    const right = douglasPeucker(points.slice(maxIdx), epsilon)
-    return [...left.slice(0, -1), ...right]
-  }
-  return [first, last]
+  return behallIndex(points.map(p => p.lng), points.map(p => p.lat), epsilon).map(i => points[i]!)
 }
 
 // ── Dynamic point cap ─────────────────────────────────────────────────────────
@@ -131,10 +105,20 @@ function dynamicMaxPoints(rawCount: number): number {
 
 // ── 3. Full build pipeline ────────────────────────────────────────────────────
 /**
+ * Så långt får det sparade spåret ligga från GPS-spåret, i meter. Ungefär vad
+ * en telefons GPS själv klarar till sjöss.
+ *
+ * Förut 0,0002 grader, alltså upp till 22 m i nord–syd, och över taket ströks
+ * dessutom var n:te punkt. I ett sund som är 40 m brett kunde linjen då hamna
+ * på stranden fast båten gick mitt i (2026-12-26).
+ */
+export const SPARTOLERANS_M = 5
+
+/**
  * Converts a raw GpsPoint array (full tracking data) into a clean,
  * compact route_points array ready for DB storage.
  *
- * Steps: accuracy filter → speed-outlier removal → Douglas-Peucker → dynamic cap
+ * Steps: accuracy filter → speed-outlier removal → förenkling med behållen form
  */
 export function buildRoutePoints(
   raw: Array<{ lat: number; lng: number; recordedAt: string; accuracy?: number }>,
@@ -150,29 +134,16 @@ export function buildRoutePoints(
   const cleaned = removeSpeedOutliers(accurate, SPEED_CEILING_KNOTS)
   if (cleaned.length < 2) return null
 
-  // 2. Douglas-Peucker — thin the route while preserving shape
-  const simplified = douglasPeucker(cleaned, 0.0002)
+  // 2. Förenkla. Räcker inte taket höjs toleransen till det minsta värde som
+  //    ryms: de punkter som betyder minst för formen stryks först.
+  const cap = maxPoints ?? dynamicMaxPoints(raw.length)
+  const simplified = forenklaLatLng(cleaned, SPARTOLERANS_M, cap)
   if (simplified.length < 2) return null
 
-  const cap = maxPoints ?? dynamicMaxPoints(raw.length)
-
-  const toFixed = (p: { lat: number; lng: number }) => ({
+  return simplified.map(p => ({
     lat: parseFloat(p.lat.toFixed(6)),
     lng: parseFloat(p.lng.toFixed(6)),
-  })
-
-  // 3. If within cap, return as-is
-  if (simplified.length <= cap) {
-    return simplified.map(toFixed)
-  }
-
-  // 4. Uniform down-sample to cap
-  const step    = Math.floor(simplified.length / cap)
-  const sampled = simplified.filter((_, i) => i % step === 0).map(toFixed)
-  const last    = toFixed(simplified[simplified.length - 1]!)
-  if (sampled[sampled.length - 1]?.lat !== last.lat) sampled.push(last)
-
-  return sampled
+  }))
 }
 
 // ── Display: split polyline at anomalous segments ─────────────────────────────

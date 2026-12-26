@@ -1,0 +1,168 @@
+import { describe, it, expect } from 'vitest'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { turLinje } from './turLinje'
+import { TUR_HAMNAR, turStopp, type TurAnde } from './turVisning'
+import { hamnMedId } from './planner-client'
+import { validatePathLand } from './landMask'
+import { passagerLangsRutt } from './farbaraPassager'
+import { haversineKm } from './viaRutt'
+
+const kalla = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
+const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + haversineKm(v[i]!, p), 0)
+
+/**
+ * Turernas linjer så som de såg ut när de provades mot kartans vattenytor
+ * (OpenFreeMap, zoom 14, karta 2026-12-20) var femte meter, ändarna inräknade:
+ * 0 m över land på båda. MÄTT 2026-12-26.
+ *
+ * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
+ * Prova den nya linjen mot kartan innan talet skrivs om.
+ */
+const PROVADE: Record<string, { km: number; punkter: number }> = {
+  'stockholm-fjaderholmarna': { km: 6.6, punkter: 15 },
+  'stockholm-sandhamn': { km: 58.9, punkter: 36 },
+  'stockholm-vaxholm': { km: 19.9, punkter: 20 },
+}
+
+/** Lägets koordinat, så som turLinje läser den. */
+function lage(ande: TurAnde): [number, number] {
+  if (typeof ande !== 'string') return [ande[0], ande[1]]
+  const hamn = hamnMedId(ande)!
+  return [hamn.lat, hamn.lng]
+}
+
+describe('turLinje: turförslagens sjöväg', () => {
+  it('varje tur med hamnar har en provad linje, och tvärtom', () => {
+    expect(Object.keys(TUR_HAMNAR).sort()).toEqual(Object.keys(PROVADE).sort())
+  })
+
+  for (const [slug, ids] of Object.entries(TUR_HAMNAR)) {
+    describe(slug, () => {
+      const linje = turLinje(slug)
+
+      it('hamnarna finns i ruttplaneraren, och egna lägen ligger i Stockholms skärgård', () => {
+        expect(ids.length).toBeGreaterThanOrEqual(2)
+        for (const id of ids) {
+          if (typeof id === 'string') { expect(hamnMedId(id), id).not.toBeNull(); continue }
+          expect(id[0]).toBeGreaterThan(58.6); expect(id[0]).toBeLessThan(60.3)
+          expect(id[1]).toBeGreaterThan(17.5); expect(id[1]).toBeLessThan(19.7)
+        }
+      })
+
+      it('har en linje som landkontrollen godkänner, helt inom rastrets täckning', () => {
+        expect(linje).not.toBeNull()
+        const k = validatePathLand(linje!)
+        expect(k.ok).toBe(true)
+        expect(k.coverage).toBe('full')
+      })
+
+      it('börjar och slutar vid turens hamnar', () => {
+        expect(haversineKm(linje![0]!, lage(ids[0]!))).toBeLessThan(0.4)
+        expect(haversineKm(linje![linje!.length - 1]!, lage(ids[ids.length - 1]!))).toBeLessThan(0.4)
+      })
+
+      it('är samma linje som provades mot kartan', () => {
+        expect({ km: Math.round(langdKm(linje!) * 10) / 10, punkter: linje!.length }).toEqual(PROVADE[slug])
+      })
+
+      it('går inte genom något av de trånga sunden', () => {
+        // MÄTT 2026-12-26: tre av sundens mittlinjer ligger delvis på land. En
+        // turlinje genom ett sund ska provas mot kartan innan den släpps fram.
+        expect(passagerLangsRutt(linje!).map(p => p.namn)).toEqual([])
+      })
+
+      it('ingen delsträcka är ett långt rakt streck', () => {
+        // Det längsta öppna vattnet på vägen till Sandhamn är Kanholmsfjärden.
+        // Ett streck på flera mil vore en genväg över land, inte en sjöväg.
+        for (let i = 1; i < linje!.length; i++) expect(haversineKm(linje![i - 1]!, linje![i]!)).toBeLessThan(9)
+      })
+    })
+  }
+
+  it('Vaxholm går till gästhamnen i staden, inte till stranden på öns andra sida', () => {
+    // Planerarens hamn Vaxholm ger en rutt som slutar 1,5 km väster om staden.
+    const slut = turLinje('stockholm-vaxholm')!.at(-1)!
+    expect(haversineKm(slut, [59.40059, 18.35032])).toBeLessThan(0.15)
+    expect(TUR_HAMNAR['stockholm-vaxholm']).not.toContain('vaxholm')
+  })
+
+  it('en tur utan väg i tabellen får ingen linje', () => {
+    expect(turLinje('uto-runt')).toBeNull()
+    expect(turLinje('finns-inte')).toBeNull()
+    expect(turLinje('')).toBeNull()
+  })
+})
+
+describe('turStopp: vad kartan visar som stopp', () => {
+  it('behåller bara namngivna punkter med giltigt läge', () => {
+    const ut = turStopp([
+      { lat: 59.3285, lng: 18.0726, name: 'Strömkajen' },
+      { lat: 59.338, lng: 18.3 },
+      { lat: 59.3, lng: 18.5, name: '  ' },
+      { lat: Number.NaN, lng: 18.6, name: 'Trasig' },
+      { lat: '59.3', lng: 18.6, name: 'Text i stället för tal' },
+      null,
+      { lat: 59.2878, lng: 18.9178, name: 'Sandhamn' },
+    ])
+    expect(ut.map(w => w.name)).toEqual(['Strömkajen', 'Sandhamn'])
+  })
+
+  it('tål att kolumnen saknas eller inte är en lista', () => {
+    expect(turStopp(null)).toEqual([])
+    expect(turStopp(undefined)).toEqual([])
+    expect(turStopp('x')).toEqual([])
+    expect(turStopp({})).toEqual([])
+  })
+})
+
+describe('turens karta och delningsbild ritar bara den kontrollerade linjen', () => {
+  const karta = kalla('src/components/RouteMap.tsx')
+  const sida = kalla('src/app/rutter/[id]/page.tsx')
+  const bild = kalla('src/app/api/og/rutt/[id]/route.tsx')
+
+  it('kartan ritar varje linje ur egenskapen linje, aldrig ur stoppen', () => {
+    const anrop = karta.match(/L\.polyline\(\s*(\w+)/g) ?? []
+    expect(anrop.length).toBeGreaterThanOrEqual(1)
+    for (const a of anrop) expect(a.replace(/\s+/g, '')).toBe('L.polyline(linje')
+  })
+
+  it('kartan har ingen streckad skiss kvar', () => {
+    expect(karta).not.toMatch(/dashArray/)
+    expect(karta).not.toMatch(/Skiss längs vägpunkter/)
+  })
+
+  it('sidan räknar linjen med turLinje och skickar den till kartan', () => {
+    expect(sida).toMatch(/const linje = turLinje\(t\.slug\)/)
+    expect(sida).toMatch(/<RouteMap stopp=\{stopp\} linje=\{linje\}/)
+    expect(sida).not.toMatch(/<RouteMap waypoints=/)
+  })
+
+  it('delningsbilden hämtar linjen från turLinje och läser inte turens handsatta punkter', () => {
+    expect(bild).toMatch(/turLinje\(data\.slug\)/)
+    expect(bild).not.toMatch(/waypoints/)
+  })
+})
+
+describe('turLinje körs bara på servern', () => {
+  // turLinje drar in landrastret (6,6 MB) och de färdigräknade rutterna. En
+  // klientkomponent som importerar filen skickar allt det till besökarens
+  // webbläsare. Ny importör: kontrollera att filen körs på servern och lägg
+  // till den här.
+  const FAR_IMPORTERA = ['src/app/api/og/rutt/[id]/route.tsx', 'src/app/rutter/[id]/page.tsx']
+
+  function filer(mapp: string): string[] {
+    return readdirSync(join(process.cwd(), mapp), { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? filer(`${mapp}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${mapp}/${e.name}`] : [])
+  }
+
+  it('bara tursidan och turens delningsbild importerar filen, och ingen av dem är en klientkomponent', () => {
+    const importorer = filer('src')
+      .filter(f => !/\.test\.tsx?$/.test(f) && f !== 'src/lib/turLinje.ts')
+      .filter(f => /from ['"](?:@\/lib|\.|\.\.\/lib)\/turLinje['"]/.test(kalla(f)))
+      .sort()
+    expect(importorer).toEqual(FAR_IMPORTERA)
+    for (const f of importorer) expect(kalla(f)).not.toMatch(/^\s*['"]use client['"]/m)
+  })
+})
+

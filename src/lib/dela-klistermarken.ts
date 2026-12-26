@@ -9,6 +9,7 @@
  * Ren logik utan React, så att den går att testa och delas av API-rutten och
  * delningsrutan (TripShareModal).
  */
+import { svgBana } from '@/lib/forenklaLinje'
 
 export type StilId = 'photo' | 'map' | 'rutt' | 'tal' | 'rutt-tal' | 'delstrackor'
 
@@ -17,8 +18,9 @@ export type StilId = 'photo' | 'map' | 'rutt' | 'tal' | 'rutt-tal' | 'delstracko
  * (route.tsx) och i bildernas URL från delningsrutan, så att varken Vercels
  * datacache eller webbläsarens cache (max-age 3600) visar ett gammalt kort.
  * 2026-10-26: efter #500 visade Thomas Chrome det gamla kartkortet i en timme.
+ * 2026-12-26: rutten förenklas med behållen form i stället för var n:te punkt.
  */
-export const BILD_VERSION = '2026-11-08a'
+export const BILD_VERSION = '2026-12-26a'
 
 export type Stil = {
   id: StilId
@@ -137,12 +139,11 @@ export function turRubrik(boatType: string | null | undefined): string {
 }
 
 /**
- * SVG-path för rutten inom en ruta W×H med marginalen pad (andel av sidan).
- * Proportionerna behålls: en lång smal rutt blir inte uttänjd. Latitud
- * korrigeras med cos(lat) så att nord–syd och öst–väst får samma skala.
+ * Rutten i en ruta W×H med marginalen pad (andel av sidan), som bildens egna
+ * koordinater. Proportionerna behålls: en lång smal rutt blir inte uttänjd.
+ * Latitud korrigeras med cos(lat) så att nord–syd och öst–väst får samma skala.
  */
-export function ruttPath(pts: Punkt[], W: number, H: number, pad = 0.12, maxPunkter = 200): string {
-  if (pts.length < 2) return ''
+export function ruttProjektion(pts: Punkt[], W: number, H: number, pad = 0.12): { x: number[]; y: number[] } {
   const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length
   const kx = Math.cos(lat0 * Math.PI / 180)
   const xs = pts.map(p => p.lng * kx), ys = pts.map(p => p.lat)
@@ -152,23 +153,31 @@ export function ruttPath(pts: Punkt[], W: number, H: number, pad = 0.12, maxPunk
   const iw = W * (1 - 2 * pad), ih = H * (1 - 2 * pad)
   const skala = Math.min(iw / spanX, ih / spanY)
   const ox = (W - spanX * skala) / 2, oy = (H - spanY * skala) / 2
-  const steg = Math.max(1, Math.floor(pts.length / maxPunkter))
-  const urval = pts.filter((_, i) => i % steg === 0 || i === pts.length - 1)
-  return urval.map((p, i) => {
-    const x = ox + (p.lng * kx - minX) * skala
-    const y = H - (oy + (p.lat - minY) * skala)
-    return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`
-  }).join(' ')
+  return {
+    x: xs.map(x => ox + (x - minX) * skala),
+    y: ys.map(y => H - (oy + (y - minY) * skala)),
+  }
+}
+
+/**
+ * SVG-path för rutten inom en ruta W×H med marginalen pad (andel av sidan).
+ *
+ * Linjen förenklas i bildens egna koordinater: den flyttas högst en fjärdedels
+ * bildpunkt, och maxPunkter är ett tak, inte ett steg (lib/forenklaLinje.ts).
+ * Förut behölls var n:te punkt, och då gick linjen rakt över uddarna.
+ */
+export function ruttPath(pts: Punkt[], W: number, H: number, pad = 0.12, maxPunkter = 200): string {
+  if (pts.length < 2) return ''
+  const { x, y } = ruttProjektion(pts, W, H, pad)
+  return svgBana(x, y, maxPunkter)
 }
 
 export function ruttStartSlut(pts: Punkt[], W: number, H: number, pad = 0.12): { start: [number, number]; slut: [number, number] } | null {
   if (pts.length < 2) return null
-  const d = ruttPath([pts[0]!, ...pts.slice(1)], W, H, pad, pts.length)
-  const delar = d.split(' ')
-  // "M x y L x y ... L x y"
-  const start: [number, number] = [parseFloat(delar[1]!), parseFloat(delar[2]!)]
-  const slut: [number, number] = [parseFloat(delar[delar.length - 2]!), parseFloat(delar[delar.length - 1]!)]
-  return { start, slut }
+  const { x, y } = ruttProjektion(pts, W, H, pad)
+  const en = (v: number) => parseFloat(v.toFixed(1))
+  const n = pts.length - 1
+  return { start: [en(x[0]!), en(y[0]!)], slut: [en(x[n]!), en(y[n]!)] }
 }
 
 /** "12 min", "1 h 5 min", "47 s" */
