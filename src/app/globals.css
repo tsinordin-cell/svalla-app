@@ -1553,13 +1553,14 @@ img {
   .svalla-nav--kompakt .nav-fab-wrap { gap: 0 !important; }
   .svalla-nav--kompakt .nav-tab-link[aria-current="page"]::before { inset: 4px 3px; }
   .svalla-nav--kompakt .nav-fab-mobile { transform: scale(0.8); }
-  /* Tangentbordet är uppe (Nav.tsx): menyn tonas bort så att fältet man skriver i får platsen. */
-  nav.svalla-nav.svalla-nav--skriver { opacity: 0; visibility: hidden; }
+  /* Tangentbordet är uppe (Nav.tsx): menyn och Thorkels ruta tonas bort så att fältet man skriver i får platsen. */
+  body.skriver-i-telefon nav.svalla-nav, body.skriver-i-telefon .fb-ruta { opacity: 0; visibility: hidden; }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
   nav.svalla-nav {
     transition: height 0.26s cubic-bezier(0.32, 0.72, 0, 1), max-width 0.26s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.16s ease, visibility 0.16s;
   }
+  .fb-ruta { transition: opacity 0.16s ease, visibility 0.16s; }
   .nav-etikett { transition: opacity 0.16s ease, max-height 0.26s cubic-bezier(0.32, 0.72, 0, 1); }
   .nav-fab-mobile { transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.16s ease; }
   .svalla-nav .nav-tab-link[aria-current="page"]::before { transition: inset 0.26s cubic-bezier(0.32, 0.72, 0, 1); }

@@ -211,15 +211,15 @@ export default function Nav() {
   }, [showNav, path])
 
   // 2026-12-26: medan man skriver på telefon ligger menyn bakom raden ovanför tangentbordet och tar plats från
-  // det man skriver i. Den tonas bort när tangentbordet är uppe och kommer tillbaka när det stängs.
-  const [skriver, setSkriver] = useState(false)
+  // det man skriver i. Den tonas bort när tangentbordet är uppe och kommer tillbaka när det stängs. Klassen ligger
+  // på body, så att Thorkels ruta (ForstaBesok) inte heller lägger sig över fältet. Reglerna finns i globals.css.
   useEffect(() => {
     const vv = window.visualViewport
     if (!showNav || !vv) return
     let yta: Yta | null = null, vantar = 0
     const kolla = () => {
       yta = lasYta(yta, { bredd: window.innerWidth, hojd: vv.height, zoom: vv.scale })
-      setSkriver(yta.uppe && arSkrivfalt(document.activeElement as HTMLElement | null))
+      document.body.classList.toggle('skriver-i-telefon', yta.uppe && arSkrivfalt(document.activeElement as HTMLElement | null))
     }
     // Väntar ett ögonblick: mellan två fält är inget fält aktivt, och menyn ska inte blinka till.
     const strax = () => { window.clearTimeout(vantar); vantar = window.setTimeout(kolla, 150) }
@@ -232,6 +232,7 @@ export default function Nav() {
       vv.removeEventListener('resize', kolla)
       document.removeEventListener('focusin', strax)
       document.removeEventListener('focusout', strax)
+      document.body.classList.remove('skriver-i-telefon')
     }
   }, [showNav])
   if (!showNav) return null
@@ -352,7 +353,7 @@ export default function Nav() {
           <NotificationBell />
         </div>
       )}
-    <nav aria-label="Navigering" className={['svalla-nav', iChattrum && 'svalla-nav--doljmobil', kompakt && 'svalla-nav--kompakt', skriver && 'svalla-nav--skriver'].filter(Boolean).join(' ')} style={{
+    <nav aria-label="Navigering" className={['svalla-nav', iChattrum && 'svalla-nav--doljmobil', kompakt && 'svalla-nav--kompakt'].filter(Boolean).join(' ')} style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       height: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px))',
       background: 'var(--nav-bg)',
