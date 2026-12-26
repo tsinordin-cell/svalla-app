@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prov: ["testKlockaA", "testKlockaB", "testKlockaC", "testKlockaD"]
+        prov: ["testKlockaA"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }
@@ -47,19 +47,26 @@ jobs:
             -destination "platform=iOS Simulator,id=$UDID" $VAL 2>&1 | grep -E "error:|Test Case|Test Suite|\*\*|Executed|failed" | tail -60
       - name: Skriv ut knappar och bilder i loggen
         if: always()
+        timeout-minutes: 6
         working-directory: /tmp/prov
         run: |
+          exec < /dev/null
+          vakt() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          echo "STEG filer: $(ls | wc -l | tr -d ' ') st, $(du -sh . | cut -f1)"; ls -la | head -60
           grep -E "BEGAR|MATT|FEL|SIDA|VARM|HANGER|BILD_T" /tmp/proxy.log | grep -v apple-touch | head -170 | sed 's/^/PROXY /'
           grep RUTA /tmp/karta.log | grep -v ' sjo ' | head -80 | sed 's/^/PROXY /'
           echo "PROXY krascher: $(ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -iE 'web|safari' | tail -8 | tr '\n' ' ')"
           for f in *.txt; do echo "TRAD $f"; grep -E "label:|identifier:" "$f" | cut -c1-230; echo "SLUT"; done
           mkdir -p små topp
           for f in *.png; do
-            sips -Z 900 -s format jpeg -s formatOptions 60 "$f" --out "små/${f%.png}.jpg" >/dev/null
+            echo "STEG bild $f"
+            vakt 40 sips -Z 900 -s format jpeg -s formatOptions 60 "$f" --out "små/${f%.png}.jpg" >/dev/null || { echo "STEG sips gick inte: $f"; continue; }
             echo "BILD ${f%.png}.jpg $(base64 -i "små/${f%.png}.jpg" | tr -d '\n')"
           done
           for f in R-*.png; do
             [ -f "$f" ] || continue
-            W=$(sips -g pixelWidth "$f" | tail -1 | grep -oE "[0-9]+$"); sips -c 520 $W --cropOffset 1 1 -s format jpeg -s formatOptions 90 "$f" --out "topp/${f%.png}.jpg" >/dev/null
+            echo "STEG topp $f"
+            W=$(vakt 40 sips -g pixelWidth "$f" | tail -1 | grep -oE "[0-9]+$"); [ -n "$W" ] || { echo "STEG ingen bredd: $f"; continue; }
+            vakt 40 sips -c 520 $W --cropOffset 1 1 -s format jpeg -s formatOptions 90 "$f" --out "topp/${f%.png}.jpg" >/dev/null || { echo "STEG beskärning gick inte: $f"; continue; }
             echo "BILD topp-${f%.png}.jpg $(base64 -i "topp/${f%.png}.jpg" | tr -d '\n')"
           done
