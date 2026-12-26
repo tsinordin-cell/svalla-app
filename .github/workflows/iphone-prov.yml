@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prov: ["testBandA", "testBandB", "testBandC", "testBandD"]
+        prov: ["testKlockaA", "testKlockaB", "testKlockaC", "testKlockaD"]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/iphone-prov }
@@ -27,7 +27,7 @@ jobs:
       - name: Starta mellanservern och värm upp telefonen
         working-directory: tools/iphone-prov
         run: |
-          nohup node proxy.mjs > /tmp/proxy.log 2>&1 &
+          SIDOR=/o/moja,/forum,/upptack/huvudskar-gasthamn,/rutter,/planera,/sok nohup node proxy.mjs > /tmp/proxy.log 2>&1 &
           nohup node karta.mjs > /tmp/karta.log 2>&1 &
           sleep 3
           for p in 4001 4002 4003; do curl -s -m 30 -o /dev/null -w "mellanserver $p %{http_code} %{time_total}s\n" http://localhost:$p/; done
