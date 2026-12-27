@@ -284,7 +284,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'arholma',        name: 'Arholma',           lat: 59.85435, lng: 19.11055, region: 'Norra', emoji: '' },
   { id: 'singo',          name: 'Singö',             lat: 60.15695, lng: 18.72112, region: 'Norra', emoji: '' },
   { id: 'grisslehamn',    name: 'Grisslehamn',       lat: 60.09856, lng: 18.81299, region: 'Norra', emoji: '' },
-  { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.7527, lng: 19.1274, region: 'Norra', emoji: '' },
+  { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.75091, lng: 19.40458, region: 'Norra', emoji: '' },
 ]
 
 const normNamn = (s: string) =>

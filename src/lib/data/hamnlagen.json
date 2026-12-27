@@ -86,6 +86,6 @@
   "arholma": {"kalla": "Kartans gästhamn Ahlmansvikens gästhamn", "vid": [59.85435, 19.11055], "lage": [59.85435, 19.11055]},
   "singo": {"kalla": "Kartans gästhamn Singö Brygga", "vid": [60.1572, 18.72143], "lage": [60.15695, 18.72112]},
   "grisslehamn": {"kalla": "Kartans gästhamn Grisslehamn Östra", "vid": [60.09979, 18.81177], "lage": [60.09856, 18.81299], "not": "Östra hamnen mot Ålands hav. Västra hamnen (Grisslehamns Marina) ligger innanför Väddö och ger 13 km längre väg från skärgården."},
-  "soderarm": {"lage": [59.7527, 19.1274], "vantar": "Fyren Söderarm ligger på 19,406° O, utanför rastrets östra kant (19,400). Punkten ligger på Tjockö, 15,7 km från fyren."}
+  "soderarm": {"kalla": "Söderarms gästbrygga på Torskär: den västligaste av kartans tre bryggor på öns sydsida. Fyrplatsen (roslagensytterskargard.se, läst 2026-12-27 via webbsökning): \"Vi har en gästbrygga som är den första bryggan du möter när du kommer väster ifrån\"", "vid": [59.75122, 19.40506], "lage": [59.75091, 19.40458], "not": "Övriga kajer är enligt fyrplatsen reserverade för yrkestrafik. Rastret utökades österut till 19,46° O för att nå hit (scripts/utoka-raster-osterut.mjs)."}
  }
 }
