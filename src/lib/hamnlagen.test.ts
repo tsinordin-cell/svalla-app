@@ -45,8 +45,8 @@ const VANTAR: string[] = []
  * Läget är den närmaste punkten med minst 10 m till land där en rak sträcka
  * går ut till farbart vatten och rutten inte börjar med en krok.
  *
- * Samma dag, med bryggorna som hinder: 45 av 80 hamnar ligger inom 10 m,
- * 18 på 11 till 15 m och 17 längre bort (LANGRE_FRAN_OBJEKT_M).
+ * Samma dag, med bryggorna som hinder: 44 av 80 hamnar ligger inom 10 m,
+ * 19 på 11 till 15 m och 17 längre bort (LANGRE_FRAN_OBJEKT_M).
  */
 const MAX_FRAN_OBJEKT_M = 15
 /**
@@ -54,8 +54,10 @@ const MAX_FRAN_OBJEKT_M = 15
  * varje hamns "not" i data/hamnlagen.json. Listan ska bara krympa.
  *
  * 2026-12-27, sedan bryggorna i kartan lades in som hinder: 17 hamnar mot 2.
- * En rutt börjar minst 6 m från en brygga och 10 m från land, och så att den
- * inte korsar en brygga. Hamnens punkt i kartan ligger ofta inne bland
+ * En rutt börjar inte på en brygga och korsar ingen. De hamnar som flyttades
+ * fick den närmaste punkten med minst 6 m till en brygga och 10 m till land i
+ * väljarens mått (i ett nät på en meter ligger tre hamnar 4,9 till 5,5 m
+ * från en brygga, se _meta.bryggor i data/hamnlagen.json). Hamnens punkt i kartan ligger ofta inne bland
  * bryggorna, och förut började rutten där och gick tvärs över dem. Gränsen
  * per hamn är det mätta avståndet plus 3 m.
  */

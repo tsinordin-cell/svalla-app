@@ -24,16 +24,23 @@
  *
  * VAD SOM INTE PRÖVAS
  *
- * Bara kartans bryggor (class pier). Maskerna räknar också en väg över
- * vatten utan brotagg som byggd, för att fånga vågbrytare med en gångväg på
- * (se VÄGAR ÖVER VATTEN i scripts/lib/kartvatten.mjs). Den regeln har två
- * undantag och prövas inte här: en rutt som korsar en sådan väg hittas bara
- * av maskerna själva (src/lib/finmask.test.ts, "bryggor är hinder"). En
- * vågbrytare utan väg på finns inte i kartrutorna alls.
+ * I grundutförandet bara kartans bryggor (class pier), också de med brotagg.
+ * Maskerna räknar dessutom en väg eller gångyta över vatten utan brotagg som
+ * byggd, för att fånga vågbrytare med en gångväg på (se VÄGAR ÖVER VATTEN i
+ * scripts/lib/kartvatten.mjs). Den regeln har två undantag som kräver
+ * rutnätet. Med --vagar prövas rutterna mot alla sådana vägar utan
+ * undantagen. En vågbrytare utan väg på finns inte i kartrutorna alls.
+ *
+ * Kontrollen körs för hand, som kustlinjekontrollen: den behöver kartan.
+ * Inget bygge och inget test kör den. Kör den efter varje omräkning av
+ * rutterna och varje flyttad hamn.
  *
  * KÖR
  *   node scripts/kontrollera-rutter-mot-bryggor.mjs --cache=<mapp>
  *   Tillval: --fil=<ruttfil.json>  --lista=<ut.json>
+ *            --vagar  prövar också mot varje väg utan brotagg, utan undantagen
+ *                     vid land och brofästen. Grovt: en väg längs en kaj kan ge
+ *                     falskt larm. Ger den 0 korsar ingen rutt någon sådan väg.
  * Felkod 1 om någon rutt korsar en brygga.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -60,7 +67,7 @@ for (const r of rutter) {
     }
   }
 }
-const { karta, bryggor } = await bryggorIRutor([...behov], CACHE)
+const { karta, bryggor } = await bryggorIRutor([...behov], CACHE, { vagar: process.argv.includes('--vagar') })
 
 // Rutnät för uppslag, 0,002 grader per fack.
 const FACK = 0.002
@@ -89,9 +96,22 @@ for (const b of bryggor) {
   }
 }
 const sida = (ax, ay, bx, by, cx, cy) => (cy - ay) * (bx - ax) - (by - ay) * (cx - ax)
-const skar = (a, b, s) =>
-  sida(a[1], a[0], b[1], b[0], s[1], s[0]) * sida(a[1], a[0], b[1], b[0], s[3], s[2]) < 0
-  && sida(s[1], s[0], s[3], s[2], a[1], a[0]) * sida(s[1], s[0], s[3], s[2], b[1], b[0]) < 0
+/** Ligger c inom den ruta som a och b spänner upp? Används bara när c ligger på linjen genom a och b. */
+const inom = (a, b, c) => Math.min(a[0], b[0]) <= c[0] && c[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= c[1] && c[1] <= Math.max(a[1], b[1])
+/**
+ * Skär eller nuddar sträckan a–b kanten s? Att nudda räknas som att korsa:
+ * en rutt rakt genom ett hörn på en brygga, eller längs en bryggkant, är
+ * lika fel som en som går tvärs över. (Förut räknades bara äkta korsningar,
+ * och en rutt exakt genom en hörnpunkt gick fri. Hittat av en oberoende
+ * granskning 2026-12-27.)
+ */
+const skar = (a, b, s) => {
+  const p = [s[0], s[1]], q = [s[2], s[3]]
+  const d1 = sida(a[1], a[0], b[1], b[0], p[1], p[0]), d2 = sida(a[1], a[0], b[1], b[0], q[1], q[0])
+  const d3 = sida(p[1], p[0], q[1], q[0], a[1], a[0]), d4 = sida(p[1], p[0], q[1], q[0], b[1], b[0])
+  if (d1 * d2 < 0 && d3 * d4 < 0) return true
+  return (d1 === 0 && inom(a, b, p)) || (d2 === 0 && inom(a, b, q)) || (d3 === 0 && inom(p, q, a)) || (d4 === 0 && inom(p, q, b))
+}
 /** Jämn-udda över ytans alla ringar. */
 const iYta = (ringar, lat, lng) => {
   let inne = false

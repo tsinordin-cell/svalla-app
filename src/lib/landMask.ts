@@ -114,7 +114,7 @@ const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 // delruta är spärrad också när en brygga ligger i den eller inom 2 m (mot 5 m
 // för strand). Samma sak i strandmasken. Reglerna ovan är oförändrade, och
 // därför gäller regel 1 också här: en brygga genom en rutas mitt gör hela
-// rutan på 25 m till land. MÄTT samma dag: 7 192 rutor har spärrad mitt mot
+// rutan på 25 m till land. MÄTT samma dag: 7 195 rutor har spärrad mitt mot
 // 3 227 förut. Det är för grovt i en korridor som är en enda ruta bred:
 // sundet under Singöbron stängdes så (se precomputedRoutes.test.ts).
 //

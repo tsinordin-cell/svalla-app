@@ -100,7 +100,8 @@ async function fonster(r0, c0) {
     let radsumma = 0, radsummaB = 0
     for (let k = 0; k < B; k++) {
       const c = kol[k]
-      if (!m.vatten[y * B + k] && inomR && c >= 0 && c < R.cols && !land(r * R.cols + c)) {
+      // vatten är kartans vattenyta, också under en brygga. Bryggorna står i ett eget rutnät.
+      if ((!m.vatten[y * B + k] || m.brygga[y * B + k]) && inomR && c >= 0 && c < R.cols && !land(r * R.cols + c)) {
         if (m.brygga[y * B + k]) radsummaB++
         else radsumma++
       }
@@ -188,6 +189,7 @@ try {
   const MITT = 1 << (2 * DEL + 2)
   const data = new Uint32Array(rader.length * 2)
   rader.forEach(([i, mask], n) => { data[n * 2] = i; data[n * 2 + 1] = mask })
+  // medLand: rutor med land eller brygga i sig (namnet rutorMedLand är kvar sedan bryggorna kom till).
   const medLand = rader.filter(r => r[2]).length, medBrygga = rader.filter(r => r[3]).length, stangda = rader.filter(r => r[1] & MITT).length
   const iZoner = rader.filter(r => r[4]).length, stangdaIZoner = rader.filter(r => r[4] && r[1] & MITT).length
   const fil = {

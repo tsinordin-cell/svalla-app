@@ -224,8 +224,8 @@ describe('precomputed-routes', () => {
     // 2026-12-27, sedan bryggorna lades in som hinder: ett par till.
     //   - Singö–Grisslehamn, 11,6 km → 25,6. MÄTT: rastret har en korridor
     //     på en enda ruta under Singöbron, och rutan där korridoren svänger
-    //     har en brygga genom mitten och räknas därför som land. Kartan har
-    //     19 m till land och 8 m till bryggan där rutten gick. 58 rutter
+    //     har en brygga genom mitten och räknas därför som land. I kartan har
+    //     linjen som låg där 16,5 m till land och 7,3 m till bryggan. 56 rutter
     //     till och från Singö går nu norr om ön och är 14 km längre.
     //     Sundet under bron har ingen källa i farbara-passager.json och
     //     brons segelfria höjd är inte känd. Frågan är ställd till Tom.

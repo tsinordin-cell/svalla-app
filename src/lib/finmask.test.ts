@@ -42,7 +42,7 @@ const meterMellan = (a: readonly [number, number], b: readonly [number, number])
  * Ligger punkten i en spärrad delruta? En ruta med spärrad mitt räknas som
  * land i vägsökningen. Där får en väg bara gå nära sin egen ände, intill
  * hamnens brygga, och bara i en delruta som både finmasken och strandmasken
- * har fri. MÄTT 2026-12-27, sedan bryggorna lades in som hinder: 7 192 rutor
+ * har fri. MÄTT 2026-12-27, sedan bryggorna lades in som hinder: 7 195 rutor
  * har spärrad mitt mot 3 227 förut, och hamnarna ligger intill bryggor, så en
  * rutt börjar ofta i en sådan ruta. Förut räknades hela rutan som spärrad här.
  */
@@ -111,8 +111,8 @@ describe('land-finmask.json hör ihop med land-raster.json', () => {
     expect(mitt).toBe(F._meta.rutorMedSparradMitt)
     expect(finmaskLage()).toEqual({ rutor: MASK.size - mitt, stangda: mitt })
     // MÄTT 2026-12-26 mot kartan 20261220: 52 713 rutor, 3 230 med spärrad mitt.
-    // 2026-12-27, med bryggorna som hinder: 64 974 rutor, 7 192 med spärrad mitt,
-    // 12 365 med en brygga i sig. 104 av rutorna ligger i passagezonerna.
+    // 2026-12-27, med bryggorna som hinder: 64 987 rutor, 7 195 med spärrad mitt,
+    // 12 379 med en brygga i sig. 104 av rutorna ligger i passagezonerna.
     expect(MASK.size).toBeGreaterThan(40_000)
     expect(F._meta.marginalM).toBe(5)
   })
@@ -287,7 +287,7 @@ describe('bryggor är hinder', () => {
   // kartan. Här hålls det som går att räkna utan den.
   it('finmasken är byggd med bryggorna', () => {
     expect(F._meta.bryggaMarginalM).toBe(2)
-    // MÄTT samma dag: 12 365 rutor har en brygga i sig.
+    // MÄTT samma dag: 12 379 rutor har en brygga i sig.
     expect(F._meta.rutorMedBrygga).toBeGreaterThan(10_000)
   })
 

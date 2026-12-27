@@ -238,7 +238,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'svartso',        name: 'Svartsö',           lat: 59.4379, lng: 18.65597, region: 'Innerskärgård', emoji: '' },
   { id: 'ingmarso',       name: 'Ingmarsö',          lat: 59.46601, lng: 18.75432, region: 'Innerskärgård', emoji: '' },
   { id: 'grinda',         name: 'Grinda',            lat: 59.41418, lng: 18.55576, region: 'Innerskärgård', emoji: '' },
-  { id: 'finnhamn',       name: 'Finnhamn',          lat: 59.48286, lng: 18.82684, region: 'Innerskärgård', emoji: '' },
+  { id: 'finnhamn',       name: 'Finnhamn',          lat: 59.48286, lng: 18.82693, region: 'Innerskärgård', emoji: '' },
   { id: 'loka',           name: 'Löka',              lat: 59.41032, lng: 18.89643, region: 'Innerskärgård', emoji: '' },   // OSM n5860551264, tillagd 2026-08-14
 
   // ── Mellanskärgård (Möja, Sandhamn-bältet) ────────────────────────────────

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import raster from './data/land-raster.json'
 import strandmask from './data/land-strandmask.json'
+import finmask from './data/land-finmask.json'
 import zoner from './data/passagezoner.json'
 import hamnlagen from './data/hamnlagen.json'
 import fardiga from './data/precomputed-routes.json'
@@ -53,6 +54,26 @@ function krok(w: ReadonlyArray<readonly number[]>): boolean {
 }
 
 describe('land-strandmask.json hör ihop med land-raster.json och hamnarna', () => {
+  it('spärrar allt som finmasken spärrar i en vattenruta med spärrad mitt', () => {
+    // I en sådan ruta läser vägsökningen bara strandmasken. De två maskerna
+    // räknas i var sitt meternät. MÄTT av en oberoende granskning 2026-12-27:
+    // i 60 av 324 rutor var 75 delrutor spärrade i finmasken men fria här.
+    // scripts/bygg-strandmask.mjs lägger därför till finmaskens delrutor.
+    const fb = Buffer.from((finmask as { data: string }).data, 'base64')
+    const MITT = 1 << 12
+    let rutor = 0
+    const fel: number[] = []
+    for (let o = 0; o + 8 <= fb.length; o += 8) {
+      const i = fb.readUInt32LE(o), fin = fb.readUInt32LE(o + 4)
+      const strand = MASK.get(i)
+      if ((fin & MITT) === 0 || strand === undefined) continue
+      rutor++
+      if ((fin & ~strand) !== 0) fel.push(i)
+    }
+    expect(rutor).toBeGreaterThan(100)
+    expect(fel).toEqual([])
+  })
+
   it('har samma rutnät', () => {
     expect([F.rows, F.cols]).toEqual([R.rows, R.cols])
   })

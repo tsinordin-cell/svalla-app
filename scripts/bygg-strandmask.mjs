@@ -30,7 +30,15 @@
  * rutten ändå, för utfarten hoppar aldrig över mittlinjens punkter.
  *
  * Till skillnad från finmasken räknas allt land enligt kartan, i vilken ruta
- * det än ligger.
+ * det än ligger. Bryggor räknas som i finmasken: en delruta är spärrad om en
+ * brygga ligger i den eller inom BRYGGA_MARGINAL_M meter (scripts/lib/kartvatten.mjs).
+ *
+ * FINMASKEN OCH STRANDMASKEN I SAMMA RUTA. I en vattenruta med spärrad mitt
+ * läser vägsökningen bara den här filen. De två maskerna räknas i var sitt
+ * meternät och kan skilja sig någon meter. MÄTT av en oberoende granskning
+ * 2026-12-27: i 60 av 324 sådana rutor var 75 delrutor spärrade i finmasken
+ * men fria här. Därför läggs finmaskens spärrade delrutor till i de rutorna:
+ * det som finmasken spärrar är spärrat också här.
  *
  * ORDNING: build-land-raster.mjs, oppna-passager-i-raster.mjs,
  * bygg-finmask.mjs, sedan det här skriptet. Filens huvud bär fingeravtryck av
@@ -65,12 +73,20 @@ const R = JSON.parse(readFileSync(join(ROT, 'src/lib/data/land-raster.json'), 'u
 const BITS = Buffer.from(R.bits, 'base64')
 const land = i => (BITS[i >> 3] & (1 << (i & 7))) !== 0
 const hamnar = JSON.parse(readFileSync(join(ROT, 'src/lib/data/hamnlagen.json'), 'utf8')).hamnar
+// Finmasken, för vattenrutorna med spärrad mitt: se FINMASKEN OCH STRANDMASKEN I SAMMA RUTA i filhuvudet.
+const finfil = JSON.parse(readFileSync(join(ROT, 'src/lib/data/land-finmask.json'), 'utf8'))
+const FIN = new Map()
+{
+  const b = Buffer.from(finfil.data, 'base64')
+  for (let o = 0; o + 8 <= b.length; o += 8) FIN.set(b.readUInt32LE(o), b.readUInt32LE(o + 4))
+}
 const { s: S, w: W } = R.bbox
 
 /** Hamnarnas lägen som en text, för fingeravtrycket. Samma uträkning står i src/lib/strandmask.test.ts. */
 const lagen = Object.keys(hamnar).sort().map(id => `${id}:${hamnar[id].lage[0]},${hamnar[id].lage[1]}`).join('|')
 
 const masker = new Map()
+let medFinmask = 0
 const kartor = new Set()
 for (const id of Object.keys(hamnar).sort()) {
   const [lat, lng] = hamnar[id].lage
@@ -125,6 +141,9 @@ for (const id of Object.keys(hamnar).sort()) {
       if (sparrad(xa, ja, xb, jb)) mask |= 1 << (dr * DEL + dk)
     }
     // Landrutor, och vattenrutor vars mitt är spärrad: dem gör finmasken till land (regel 1 där).
+    // I en sådan vattenruta läggs finmaskens spärrade delrutor till, så att de två maskerna aldrig säger emot varandra.
+    const fin = land(i) ? 0 : FIN.get(i) ?? 0
+    if ((fin & MITT) !== 0) { mask |= fin; medFinmask++ }
     if (land(i) || (mask & MITT) !== 0) masker.set(i, mask)
   }
 }
@@ -136,12 +155,14 @@ rader.forEach(([i, mask], n) => { data[n * 2] = i; data[n * 2 + 1] = mask })
 const fil = {
   _meta: {
     vad: 'Delrutor (5 × 5 per ruta, 5 m) i landrutor nära en hamn, där kartan har vatten. Byggs av scripts/bygg-strandmask.mjs. Redigera inte för hand.',
-    format: 'data är base64 av 32-bitars tal, lägsta byten först, i par: rutans nummer (rad * kolumner + kolumn) och en mask. Bit dr * 5 + dk i masken är delrutan i rad dr räknat från söder och kolumn dk räknat från väster. En satt bit betyder att kartan har land i delrutan eller inom marginalM meter från den. En landruta som inte står här är spärrad i sin helhet.',
+    format: 'data är base64 av 32-bitars tal, lägsta byten först, i par: rutans nummer (rad * kolumner + kolumn) och en mask. Bit dr * 5 + dk i masken är delrutan i rad dr räknat från söder och kolumn dk räknat från väster. En satt bit betyder att kartan har land i delrutan eller inom marginalM meter från den, eller en brygga i den eller inom bryggaMarginalM meter. En landruta som inte står här är spärrad i sin helhet.',
     karta: [...kartor][0],
     raster: createHash('sha256').update(R.bits).digest('hex').slice(0, 16),
     hamnar: createHash('sha256').update(lagen).digest('hex').slice(0, 16),
     marginalM: MARGINAL_M,
     bryggaMarginalM: BRYGGA_MARGINAL_M,
+    finmask: finfil._meta.rutor + ':' + finfil._meta.rutorMedSparradMitt,
+    vattenrutorMedFinmaskensDelrutor: medFinmask,
     radieRutor: RADIE_RUTOR,
     landrutorProvade: masker.size,
     rutor: rader.length,
