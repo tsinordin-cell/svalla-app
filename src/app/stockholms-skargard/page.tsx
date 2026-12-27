@@ -62,7 +62,7 @@ const ITEMS: LandingItem[] = [
  {
  icon: '🏰',
  title: 'Vaxholm',
-  // KÄLLA: src/lib/data/precomputed-routes.json (validated=true) stromkajen_to_vaxholm 19,9 km = 10,7 sjömil (omräknad 2026-12-27 till Vaxholms gästhamn, var 20,1 km); går i öppet vatten (Lilla Värtan) och berörs inte av vattenmask-buggen i Skurusundet. Tidigare stod 20 sjömil — km lästa som sjömil.
+  // KÄLLA: src/lib/data/precomputed-routes.json (validated=true) stromkajen_to_vaxholm 19,8 km = 10,7 sjömil (omräknad 2026-12-27 till Vaxholms gästhamn, var 20,1 km); går i öppet vatten (Lilla Värtan) och berörs inte av vattenmask-buggen i Skurusundet. Tidigare stod 20 sjömil — km lästa som sjömil.
  description: 'Skärgårdens infartsport: ungefär en timme från Strömkajen med Waxholmsbolaget, 50 min med buss 670, eller ca 11 sjömil med segelbåt. Vaxholms kastell (nuvarande byggnad 1833 till 1863; platsen befästes redan i början av 1500-talet och Gustav Vasas kraftigare fästning kom 1548), charmig trästad, gästhamn och restauranger. Perfekt för en dagsutflykt eller stopphav på väg ut.',
  href: '/o/vaxholm',
  meta: 'Innerskärgården · ca 1 tim med båt',
@@ -81,7 +81,7 @@ const ITEMS: LandingItem[] = [
  description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Cirka 30 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
  href: '/o/moja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
-    // UPPMÄTT: precomputed-routes stromkajen_to_möja 55,0 km = 29,7 NM till Möjaström brygga, validated (omräknad 2026-12-27, var 54,9 km; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
+    // UPPMÄTT: precomputed-routes stromkajen_to_möja 54,9 km = 29,7 NM till Möjaström brygga, validated (omräknad 2026-12-27; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
     meta: 'Mellanskärgården · 30 sjömil',
  },
  {

@@ -46,13 +46,19 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * planerarens hamn Vaxholm (85 m därifrån, samma gästhamn): 19,7 km blev 19,9,
  * 16 punkter. 0 prov på land, som närmast land 9,4 m vid Strömkajens kaj.
  *
+ * Fjäderholmarna och Vaxholm är provade om 2026-12-27 en gång till, sedan
+ * ruttens första och sista ben dras rakt från bryggan (UTFARTEN i landMask.ts).
+ * Fjäderholmarna: 6,5 km, 12 punkter blev 11. Vaxholm: 19,9 km blev 19,8, 16
+ * punkter. Sandhamn är oförändrad. 0 prov på land på alla tre, provade var
+ * halv meter. Som närmast land går de 10,1 m, vid Strömkajens kaj.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
-  'stockholm-fjaderholmarna': { km: 6.5, punkter: 12 },
+  'stockholm-fjaderholmarna': { km: 6.5, punkter: 11 },
   'stockholm-sandhamn': { km: 58.4, punkter: 50 },
-  'stockholm-vaxholm': { km: 19.9, punkter: 16 },
+  'stockholm-vaxholm': { km: 19.8, punkter: 16 },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */
