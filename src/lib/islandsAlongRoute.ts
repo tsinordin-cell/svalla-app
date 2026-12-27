@@ -2,6 +2,7 @@ import { ALL_ISLANDS, type Island } from '../app/o/island-data'
 import { ISLAND_COORD_MAP } from './islandCoords'
 import { crossTrack, haversineKm } from './planner'
 import { crossTrackDistanceToPath, findSeaPath } from './seaPathfinder'
+import { hamnIPunkten, planeraHamnForO } from './planner-client'
 import { MAX_STOPP_KM } from './stoppNara'
 import { sparadVagHaller } from './landMask'
 import oarnasStrand from './data/oarnas-strand.json'
@@ -90,6 +91,14 @@ function tillStrand(strand: Strand, led: Array<[number, number]>): { distKm: num
   return { distKm, t }
 }
 
+/** Öns hamn i planeraren (id), eller null. Räknas en gång per ö: namnträffen går igenom hela hamnlistan. */
+const ONS_HAMN = new Map<string, string | null>()
+function onsHamnId(island: Island, c: { lat: number; lng: number }): string | null {
+  let id = ONS_HAMN.get(island.slug)
+  if (id === undefined) { id = planeraHamnForO(island.name, c.lat, c.lng)?.id ?? null; ONS_HAMN.set(island.slug, id) }
+  return id
+}
+
 /** Ligger punkten vid öns strand (högst 300 m från en strandpunkt)? */
 function vidStrand(lat: number, lng: number, strand: Strand): boolean {
   return strand.punkter.some(([a, b]) => haversineKm(lat, lng, a, b) <= 0.3)
@@ -121,6 +130,15 @@ export function islandsAlongRoute(
   const maxKm = opts.maxKm ?? (led ? MAX_STOPP_KM : 5)
   const limit = opts.limit ?? 8
   const out: IslandAlongRoute[] = []
+  // Börjar eller slutar rutten i en hamn ur planerarens lista, och hör hamnen
+  // till en ö med ösida (samma namnträff som länken "Planera en rutt hit"), är
+  // den ön start- eller målö. Strandlinjen räcker inte för det: den är klippt
+  // vid öns radie från nålen, och på stora öar ligger hamnen utanför klippet.
+  // MÄTT 2026-12-27, sedan hamnarna flyttats till sina bryggor: Linanäs ligger
+  // 4,6 km från närmaste strandpunkt i filen för Ljusterö, och Ljusterö föll
+  // bort ur listan på 42 av 56 rutter dit.
+  const startHamn = led ? hamnIPunkten(startLat, startLng) : null
+  const malHamn = led ? hamnIPunkten(endLat, endLng) : null
   for (const island of ALL_ISLANDS) {
     const c = coordFor(island)
     if (!c) continue
@@ -128,7 +146,10 @@ export function islandsAlongRoute(
     let t: number
     if (led) {
       const strand = STRAND[island.slug]
-      if (strand) {
+      const onsHamn = startHamn || malHamn ? onsHamnId(island, c) : null
+      if (onsHamn && onsHamn === startHamn?.id) { distKm = 0; t = 0 }
+      else if (onsHamn && onsHamn === malHamn?.id) { distKm = 0; t = 1 }
+      else if (strand) {
         // Snabbt bortval: nålen ligger så långt från leden att ingen strand kan nå 2 km.
         const grov = crossTrackDistanceToPath(c.lat, c.lng, led)
         if (grov.distKm - strand.maxKm > maxKm) continue

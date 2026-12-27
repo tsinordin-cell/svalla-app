@@ -5,6 +5,8 @@
  * Import from here in 'use client' components.
  */
 
+import tidigareLagen from './data/hamnar-tidigare-lagen.json'
+
 export type Interest = 'krog' | 'bastu' | 'bad' | 'brygga' | 'natur' | 'bensin'
 
 /**
@@ -67,10 +69,30 @@ export function isLandlocked(d: Departure): boolean {
   return waterOf(d) === 'insjo'
 }
 
-/** Hamnen ur listan som ligger i punkten. Samma tolerans som de färdigräknade rutterna slås upp med: 0,0008°, cirka 80 m. */
+/**
+ * Hamnarnas lägen före 2026-12-27, per hamn-id. Sparade rutter fryser sina
+ * koordinater när de skapas, och gamla länkar och öppna flikar bär dem också.
+ * En hamn ska kännas igen även på sitt tidigare läge, annars tappar en sparad
+ * rutt mellan Mälaren och Saltsjön slussbeskedet och söks igenom i onödan.
+ */
+const TIDIGARE_LAGEN = (tidigareLagen as unknown as { hamnar: Record<string, Array<[number, number]>> }).hamnar
+
+/** Hamnens läge i dag och de lägen den har haft. */
+export function hamnensLagen(d: Departure): Array<[number, number]> {
+  return [[d.lat, d.lng], ...(TIDIGARE_LAGEN[d.id] ?? [])]
+}
+
+/**
+ * Hamnen ur listan som ligger i punkten. Samma tolerans som de färdigräknade
+ * rutterna slås upp med: 0,0008°, cirka 80 m. Dagens läge prövas först, sedan
+ * hamnarnas tidigare lägen.
+ */
 const HAMN_TOL = 0.0008
-function hamnIPunkten(lat: number, lng: number): Departure | null {
-  return DEPARTURES.find(d => Math.abs(d.lat - lat) < HAMN_TOL && Math.abs(d.lng - lng) < HAMN_TOL) ?? null
+export function hamnIPunkten(lat: number, lng: number): Departure | null {
+  const nara = (p: [number, number]) => Math.abs(p[0] - lat) < HAMN_TOL && Math.abs(p[1] - lng) < HAMN_TOL
+  return DEPARTURES.find(d => nara([d.lat, d.lng]))
+    ?? DEPARTURES.find(d => (TIDIGARE_LAGEN[d.id] ?? []).some(nara))
+    ?? null
 }
 
 /**
@@ -239,7 +261,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'nattaro',        name: 'Nåttarö',           lat: 58.880901, lng: 18.108723, region: 'Södra', emoji: '' },
   { id: 'haringe',        name: 'Häringe (Sorunda)', lat: 59.03730, lng: 18.00983, region: 'Södra', emoji: '' },
   { id: 'ankarudden',     name: 'Ankarudden (Torö)', lat: 58.80095, lng: 17.83530, region: 'Södra', emoji: '' },
-  { id: 'landsort',       name: 'Landsort',          lat: 58.74480, lng: 17.86326, region: 'Södra', emoji: '' },
+  { id: 'landsort',       name: 'Landsort',          lat: 58.76940, lng: 17.85863, region: 'Södra', emoji: '' },
   { id: 'morko',          name: 'Mörkö',             lat: 59.04776, lng: 17.69062, region: 'Södra', emoji: '' },
   // Hamnen, inte en gata i stan (2026-12-13). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Trosa hamn", 740025406
   { id: 'trosa',          name: 'Trosa',             lat: 58.88966, lng: 17.55304, region: 'Södra', emoji: '' },
@@ -256,7 +278,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'fejan',          name: 'Fejan',             lat: 59.74395, lng: 19.16714, region: 'Norra', emoji: '' },   // OSM n2379190344, tillagd 2026-08-14
   { id: 'rodloga',        name: 'Rödlöga',           lat: 59.59416, lng: 19.17203, region: 'Norra', emoji: '' },
   { id: 'kapellskar',     name: 'Kapellskär',        lat: 59.72037, lng: 19.06684, region: 'Norra', emoji: '' },
-  { id: 'arholma',        name: 'Arholma',           lat: 59.86253, lng: 19.12454, region: 'Norra', emoji: '' },
+  { id: 'arholma',        name: 'Arholma',           lat: 59.85435, lng: 19.11055, region: 'Norra', emoji: '' },
   { id: 'singo',          name: 'Singö',             lat: 60.15695, lng: 18.72112, region: 'Norra', emoji: '' },
   { id: 'grisslehamn',    name: 'Grisslehamn',       lat: 60.09856, lng: 18.81299, region: 'Norra', emoji: '' },
   { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.7527, lng: 19.1274, region: 'Norra', emoji: '' },

@@ -315,10 +315,11 @@ describe('hamn till hamn svarar ur filen', () => {
   //      sekunder att räkna, därför är de få),
   //   3. den kortaste rutten för varje hamn som ännu inte är ände i urvalet,
   //      så att ingen hamn står utanför.
-  // Poster, inte hamnpar: 276 av filens rutter är samma sträcka åt andra
-  // hållet och lämnas aldrig ut (första träffen vinner). De räknas med här.
-  // MÄTT 2026-12-27: 70 rutter (50 + 3 + 3 + 14), 0,9 till 137 km, 54 av dem
-  // tillagda med --alla. Hela testfilen tar cirka 21 s.
+  // MÄTT 2026-12-27, sedan hamnarna flyttats till sina bryggor och filen
+  // räknats om: 1 784 hamnrutter, inget par ligger dubbelt längre (förut 276).
+  // Urvalet är 65 rutter (45 + 3 + 2 + 15), 0 till 117 km. Den kortaste är
+  // Tappström till Ekerö, 25 m: Ekerö väntar på flytt (data/hamnlagen.json).
+  // Över 100 km finns 217 rutter, och urvalet tar två av dem.
   const arHamn = (p: Punkt) => DEPARTURES.some(d => samma(d, p))
   const hamnrutter = medVag.filter(r => arHamn(r.from) && arHamn(r.to))
   const URVAL = (() => {
