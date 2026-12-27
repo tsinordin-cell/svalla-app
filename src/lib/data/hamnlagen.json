@@ -11,12 +11,12 @@
   "riddarholmen": {"kalla": "Kartans färjebrygga Riddarholmen", "vid": [59.32443, 18.06154], "lage": [59.32421, 18.06119]},
   "malarhojden": {"kalla": "Kartans färjebrygga Fridhemsbryggan", "vid": [59.30361, 17.95006], "lage": [59.30355, 17.9498], "osaker": true},
   "grondal": {"kalla": "Kartans gästhamn Gröndals båtklubb", "vid": [59.31674, 18.01577], "lage": [59.31674, 18.01577]},
-  "lambaro": {"lage": [59.3645, 17.8056], "vantar": "Kartan har ingen namngiven hamn eller färjebrygga på Lambarö. Punkten ligger 130 m upp på land och rutten börjar 150 m därifrån."},
-  "lovo": {"lage": [59.3308, 17.85], "vantar": "Kartan har ingen hamn med namnet Lovö. Punkten ligger 1 000 m från vattnet och rutten börjar 1,2 km därifrån."},
+  "lambaro": {"kalla": "Öns nordöstra udde mot Sjöbacken i Hässelby, där kartans väg över ön slutar vid vattnet", "vid": [59.36603, 17.80602], "lage": [59.36599, 17.80645], "osaker": true, "not": "Kartan har ingen brygga på Lambarö och ingen gästbrygga är känd. Ön har varken bro eller färja; de boende tar sig över det 130 m breda sundet med egen båt."},
+  "lovo": {"kalla": "Kartans färjebrygga Drottningholm", "vid": [59.32318, 17.89091], "lage": [59.32318, 17.89091], "not": "Lovön har ingen gästhamn i Ekerö kommuns förteckning (upplevekero.se, Båtar & gästhamnar, läst 2026-12-27). Punkten är öns färjebrygga vid Drottningholms slott."},
   "tappstrom": {"kalla": "Kartans färjebrygga Tappström", "vid": [59.29259, 17.81163], "lage": [59.29277, 17.81133]},
   "ekero": {"lage": [59.292121, 17.814238], "vantar": "Gästbryggan vid Ekerö centrum ligger i Tappströmskanalen väster om bron, som är stängd i rastret. Rutten börjar 157 m därifrån, intill Tappström."},
   "slagsta": {"kalla": "Kartans gästhamn Slagsta Marina", "vid": [59.26002, 17.85934], "lage": [59.26002, 17.85934]},
-  "maelaren-skarven": {"lage": [59.3933, 17.6624], "vantar": "Skarven är en fjärd, inte en hamn. Punkten ligger på en åker och rutten börjar 2,0 km därifrån."},
+  "maelaren-skarven": {"kalla": "Ekerö kommuns gästbrygga i Karlskär på Färingsö (10 platser, hamnvärd Karlskärs Båtklubb, läge 5925N 1740E enligt upplevekero.se, läst 2026-12-27): kartans bryggor vid båtklubben i Karlskärsviken", "vid": [59.41735, 17.6668], "lage": [59.41735, 17.6668], "not": "Kommunen anger inte vilken av båtklubbens bryggor som är gästbryggan. Punkten ligger i bassängen mellan dem."},
   "kungsangen": {"kalla": "Kartans gästhamn Kungsängens Båtsällskap", "vid": [59.4763, 17.7578], "lage": [59.4763, 17.7578]},
   "hasselby-strand": {"kalla": "Kartans gästhamn Hässelby strands båtklubb", "vid": [59.3573, 17.8331], "lage": [59.3573, 17.8331]},
   "jungfrusund": {"kalla": "Kartans gästhamn Jungfrusunds marina", "vid": [59.27463, 17.84878], "lage": [59.27458, 17.84906]},
@@ -86,6 +86,6 @@
   "arholma": {"kalla": "Kartans gästhamn Ahlmansvikens gästhamn", "vid": [59.85435, 19.11055], "lage": [59.85435, 19.11055]},
   "singo": {"kalla": "Kartans gästhamn Singö Brygga", "vid": [60.1572, 18.72143], "lage": [60.15695, 18.72112]},
   "grisslehamn": {"kalla": "Kartans gästhamn Grisslehamn Östra", "vid": [60.09979, 18.81177], "lage": [60.09856, 18.81299], "not": "Östra hamnen mot Ålands hav. Västra hamnen (Grisslehamns Marina) ligger innanför Väddö och ger 13 km längre väg från skärgården."},
-  "soderarm": {"lage": [59.7527, 19.1274], "vantar": "Fyren Söderarm ligger på 19,406° O, utanför rastrets östra kant (19,400). Punkten ligger på Tjockö, 15,7 km från fyren."}
+  "soderarm": {"kalla": "Söderarms gästbrygga på Torskär: den västligaste av kartans tre bryggor på öns sydsida. Fyrplatsen (roslagensytterskargard.se, läst 2026-12-27 via webbsökning): \"Vi har en gästbrygga som är den första bryggan du möter när du kommer väster ifrån\"", "vid": [59.75122, 19.40506], "lage": [59.75091, 19.40458], "not": "Övriga kajer är enligt fyrplatsen reserverade för yrkestrafik. Rastret utökades österut till 19,46° O för att nå hit (scripts/utoka-raster-osterut.mjs)."}
  }
 }

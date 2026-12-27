@@ -159,15 +159,18 @@ export const DEPARTURES: Departure[] = [
   { id: 'riddarholmen',   name: 'Riddarholmen',      lat: 59.32421, lng: 18.06119, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'malarhojden',    name: 'Mälarhöjden',       lat: 59.30355, lng: 17.94980, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'grondal',        name: 'Gröndal',           lat: 59.31674, lng: 18.01577, region: 'Mälaren', emoji: '', water: 'malaren' },
-  { id: 'lambaro',        name: 'Lambarö',           lat: 59.3645, lng: 17.8056, region: 'Mälaren', emoji: '', water: 'malaren' },
-  { id: 'lovo',           name: 'Lovö',              lat: 59.3308, lng: 17.8500, region: 'Mälaren', emoji: '', water: 'malaren' },
+  { id: 'lambaro',        name: 'Lambarö',           lat: 59.36599, lng: 17.80645, region: 'Mälaren', emoji: '', water: 'malaren' },
+  // Lovön har ingen gästhamn i Ekerö kommuns förteckning. Hamnen är öns färjebrygga vid Drottningholms slott (data/hamnlagen.json).
+  { id: 'lovo',           name: 'Lovö (Drottningholm)', lat: 59.32318, lng: 17.89091, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'tappstrom',      name: 'Tappström',         lat: 59.29277, lng: 17.81133, region: 'Mälaren', emoji: '', water: 'malaren' },
   // Gästbryggan vid Ekerö centrum i Tappströmskanalen (2026-12-13). Förut 59.2798, 17.7902, på land.
   // KÄLLA: https://www.upplevekero.se/se--gora/natur--friluftsliv/batar--gasthamnar/tappstrom-ekero — "Här lägger du till vid Ekerö centrum. Glasskiosk och café finns vid gästbryggan." och "Läge: 5917N 1749E" (Ekerö kommun, läst 2026-12-13).
   // Läget avläst i Lantmäteriets Min karta (hamnsymbolen vid Ekerö centrum i Tappström): SWEREF 99 TM N 6575966, E 660282 (läst 2026-12-13), omräknat till WGS84. Stämmer med kommunens 59°17′ N, 17°49′ E.
   { id: 'ekero',          name: 'Ekerö',             lat: 59.292121, lng: 17.814238, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'slagsta',        name: 'Slagsta',           lat: 59.26002, lng: 17.85934, region: 'Mälaren', emoji: '', water: 'malaren' },
-  { id: 'maelaren-skarven', name: 'Färentuna (Skarven)', lat: 59.3933, lng: 17.6624, region: 'Mälaren', emoji: '', water: 'malaren' },
+  // KÄLLA: https://www.upplevekero.se/se--gora/natur--friluftsliv/batar--gasthamnar/karlskar-faringso — gästbrygga med 10 platser, hamnvärd Karlskärs Båtklubb, läge 5925N 1740E (Ekerö kommun, läst 2026-12-27 via webbsökning).
+  // Hette "Färentuna (Skarven)" och låg på en åker: Skarven är en fjärd, inte en hamn.
+  { id: 'maelaren-skarven', name: 'Färentuna (Karlskär)', lat: 59.41735, lng: 17.66680, region: 'Mälaren', emoji: '', water: 'malaren' },
   // Tillagda 2026-08-14. Koordinaterna kommer från OSM (id i kommentaren),
   // inte från en sökning på ortsnamnet — se kartläggningen
   // Svalla/04_Rapporter/hamnutokning-20260814.md. Varje hamn är körd mot
@@ -281,7 +284,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'arholma',        name: 'Arholma',           lat: 59.85435, lng: 19.11055, region: 'Norra', emoji: '' },
   { id: 'singo',          name: 'Singö',             lat: 60.15695, lng: 18.72112, region: 'Norra', emoji: '' },
   { id: 'grisslehamn',    name: 'Grisslehamn',       lat: 60.09856, lng: 18.81299, region: 'Norra', emoji: '' },
-  { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.7527, lng: 19.1274, region: 'Norra', emoji: '' },
+  { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.75091, lng: 19.40458, region: 'Norra', emoji: '' },
 ]
 
 const normNamn = (s: string) =>

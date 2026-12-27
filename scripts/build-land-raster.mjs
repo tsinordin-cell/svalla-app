@@ -56,7 +56,11 @@ if (fs.existsSync(CACHE)) {
   console.log('Mälaren:', malar.length, 'segment (' + rel.members.length + ' members) — cachad')
 }
 
-const S = 58.70, W = 17.20, N = 60.50, E = 19.40  // N höjd från 60.10 2026-08-13, se build-land-mask.mjs
+// N höjd från 60.10 2026-08-13, se build-land-mask.mjs.
+// E flyttad från 19.40 till 19.46 2026-12-27: Söderarms fyrplats (19,406° O) låg utanför.
+// Den levande filen byggdes inte om för det: scripts/utoka-raster-osterut.mjs lade till
+// kolumnerna och satte dem efter kartan. Samma gräns står här så att en full ombyggnad ger samma täckning.
+const S = 58.70, W = 17.20, N = 60.50, E = 19.46
 const CELL_LAT = 25 / 111320
 const M_PER_LNG = 111320 * Math.cos(((S + N) / 2) * Math.PI / 180)
 const CELL_LNG = 25 / M_PER_LNG

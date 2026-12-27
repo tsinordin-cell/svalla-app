@@ -196,6 +196,13 @@ describe('precomputed-routes', () => {
     //     Vägen är densamma runt Landsort.
     //   - Ny, Kungsängen till Stäket, 6,5 km mot 2,6: samma väg som förut
     //     (6,5 km). Stäkets punkt flyttades 77 m och fågelvägen krympte.
+    // 2026-12-27, senare samma dag: Lovö, Färentuna och Lambarö flyttade från
+    // land till belagda lägen (data/hamnlagen.json).
+    //   - Borta: Färentuna–Birka. Hamnen ligger nu vid gästbryggan i Karlskär
+    //     på Färingsös nordsida, 23,1 km mot 12,0 fågelvägen.
+    //   - Kvar: Lovö–Ekerö och Lovö–Tappström, 14,7 km mot 5,6. Lovö är nu
+    //     färjebryggan vid Drottningholm. Vägen går runt Ekerön eftersom
+    //     Tappströmskanalens östra del är stängd för sökningen.
     // INTE UNDERSÖKT för något av paren: om en kortare väg finns genom ett
     // sund som rastret har stängt. Inget sund får öppnas utan att någon som
     // känner vattnen har bekräftat det (CLAUDE.md p38).
@@ -204,7 +211,7 @@ describe('precomputed-routes', () => {
       'frihamnen_to_morko', 'gashaga_to_morko',
       'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
       'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket', 'lovo_to_ekero', 'lovo_to_tappstrom',
-      'maelaren-skarven_to_birka', 'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
+      'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
       'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_vartahamnen',
       'tappstrom_to_slagsta', 'vartahamnen_to_morko',
     ])
