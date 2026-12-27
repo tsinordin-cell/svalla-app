@@ -108,8 +108,9 @@ export const SKARGARDSDATUM: Skargardsdatum[] = [
   {
     iso: '2027-01-01', slut: '2027-03-31', nar: '1 januari till 31 mars 2027', vad: 'Fiske efter torsk, lyrtorsk och kolja är förbjudet innanför trålgränsen i Skagerrak och Kattegatt',
     kort: 'Torskfredning på västkusten börjar',
-    regel: 'Återkommande fredningstid enligt HaV:s nuvarande regler.',
-    lank: { href: '/blogg/fiske-skargard-guide', text: 'Fiske i skärgården' },
+    regel: 'Återkommande fredningstid enligt HaV:s nuvarande regler. I Kattegatt är fritidsfiske efter torsk förbjudet hela året.',
+    // KÄLLA: https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/arter-regler-for-fiske-och-rapportering/torsk---regler-for-fritidsfiskare.html — "Fritidsfiske efter torsk i Kattegatt är förbjudet under hela året." (läst 2026-12-27, sidan uppdaterad 2026-12-18). Länken går hit eftersom Svalla saknar egen text om torskfisket (Max 2026-12-27).
+    lank: { href: 'https://www.havochvatten.se/fiske-och-handel/regler-och-lagar/arter-regler-for-fiske-och-rapportering/torsk---regler-for-fritidsfiskare.html', text: 'Torskregler för fritidsfiskare hos HaV' },
   },
   // KÄLLA: https://www.lulea.se/boende--gator/gator-och-trafik/isvagar.html — "I regel öppnas vägarna i slutet av januari eller i början av februari.", "För att vägarna ska öppnas måste de tåla en belastning på minst 2 ton." (läst 2026-11-27). Inget fast datum, därför ingen plats i startsidans remsa. iso och slut används bara för sortering och för hur länge raden visas.
   {
