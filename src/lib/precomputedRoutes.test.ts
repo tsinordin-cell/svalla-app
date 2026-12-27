@@ -221,20 +221,20 @@ describe('precomputed-routes', () => {
     // sund som rastret har stängt. Inget sund får öppnas utan att någon som
     // känner vattnen har bekräftat det (CLAUDE.md p38).
     //
-    // 2026-12-27, sedan bryggorna lades in som hinder: ett par till.
-    //   - Singö–Grisslehamn, 11,6 km → 25,6. MÄTT: rastret har en korridor
-    //     på en enda ruta under Singöbron, och rutan där korridoren svänger
-    //     har en brygga genom mitten och räknas därför som land. I kartan har
-    //     linjen som låg där 16,5 m till land och 7,3 m till bryggan. 56 rutter
-    //     till och från Singö går nu norr om ön och är 14 km längre.
-    //     Sundet under bron har ingen källa i farbara-passager.json och
-    //     brons segelfria höjd är inte känd. Frågan är ställd till Tom.
+    // 2026-12-27, sedan bryggorna lades in som hinder: Singö–Grisslehamn
+    // kom in i listan och gick ur den igen samma dag. MÄTT: rastret hade en
+    // korridor på en enda ruta under Singöbron, och rutan där korridoren
+    // svängde har en brygga genom mitten och räknas därför som land. 56
+    // rutter till och från Singö gick då norr om ön, 14 km längre (11,6 km →
+    // 25,6). Sundet ligger nu i farbara-passager.json med en mittlinje mitt
+    // emellan land och bryggor (Toms ja samma dag), och vägen är 11,5 km.
+    // Brons segelfria höjd är inte känd, och planeraren säger det.
     expect(kvar).toEqual([
       'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',
       'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
       'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket',
-      'nacka-strand_to_morko', 'saltsjoqvarn_to_morko', 'singo_to_grisslehamn',
+      'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
       'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_vartahamnen',
       'vartahamnen_to_morko',
     ])

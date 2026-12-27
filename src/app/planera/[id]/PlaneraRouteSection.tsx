@@ -121,6 +121,7 @@ export default function PlaneraRouteSection({
     namn: string; maxDjupM: number | null; segelfriHojdM: number | null
     skyltad?: boolean
     oppningsbarBro?: { namn: string; oppettider: string; kontakt: string } | null
+    broMedOkandHojd?: string | null
   }>>([])
   // Den gröna raden visar bara rubriken tills man trycker på den (2026-12-10,
   // Tom valde punkt 6). Varningar och felbesked visas alltid i sin helhet.
@@ -449,6 +450,9 @@ export default function PlaneraRouteSection({
   const passageSammanfattning = [
     minDjup.length ? `max ${komma(Math.min(...minDjup))} m djupgående` : null,
     minHojd.length ? `${komma(Math.min(...minHojd))} m segelfri höjd` : null,
+    // En bro utan känd höjd ska synas utan att man trycker: för en segelbåt
+    // är det den viktigaste raden.
+    visadPassager.some(p => p.broMedOkandHojd) ? 'bro med okänd höjd' : null,
   ].filter(Boolean).join(' · ')
 
   const senast = status === 'ready' ? dagsljus?.senast[batt] : undefined
@@ -641,6 +645,9 @@ export default function PlaneraRouteSection({
                         {bitar.length > 0 && <>: {bitar.join(', ')}.</>}
                         {p.oppningsbarBro && (
                           <> {p.oppningsbarBro.namn} öppnas {p.oppningsbarBro.oppettider} ({p.oppningsbarBro.kontakt}).</>
+                        )}
+                        {p.broMedOkandHojd && (
+                          <>: vi känner inte {p.namn.includes(p.broMedOkandHojd) ? 'brons' : `${p.broMedOkandHojd}s`} segelfria höjd. Läs av den i sjökortet innan du går under med mast.</>
                         )}
                       </div>
                     )

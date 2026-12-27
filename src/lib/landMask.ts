@@ -114,14 +114,14 @@ const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 // delruta är spärrad också när en brygga ligger i den eller inom 2 m (mot 5 m
 // för strand). Samma sak i strandmasken. Reglerna ovan är oförändrade, och
 // därför gäller regel 1 också här: en brygga genom en rutas mitt gör hela
-// rutan på 25 m till land. MÄTT samma dag: 7 195 rutor har spärrad mitt mot
+// rutan på 25 m till land. MÄTT samma dag: 7 194 rutor har spärrad mitt mot
 // 3 227 förut. Det är för grovt i en korridor som är en enda ruta bred:
 // sundet under Singöbron stängdes så (se precomputedRoutes.test.ts).
 //
 // Också i passagezonerna: zonerna är satta efter kartans vattenyta, som går
 // obruten under en brygga. MÄTT samma dag på 1 758 vägar från slumpade
 // startpunkter: två gick över ledverket i Danvikskanalens södra mynning, på
-// väg in till mittlinjen. 104 rutor i zonerna har en brygga i sig eller inom
+// väg in till mittlinjen. 105 rutor i zonerna har en brygga i sig eller inom
 // 2 m, och 32 av dem har spärrad mitt. Ingen mittlinje korsar en brygga, och
 // ingen färdigräknad rutt tappade sin väg.
 const FIN_DEL = 5

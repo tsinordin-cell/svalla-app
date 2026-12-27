@@ -29,12 +29,12 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { findRasterPath, iPassagezon, pointOnLand, ralsLage, ruttensAndpunkt, sparadVagHaller, validatePathLand, vagIRastervatten } from './landMask'
 import { calculatePathDistance, findSeaPathWithQuality } from './seaPathfinder'
-import { passagerLangsRutt } from './farbaraPassager'
+import { passagerLangsRutt, tillKlient } from './farbaraPassager'
 import { sjoledFor } from './islandsAlongRoute'
 import { sjovagKm } from '@/app/planera/ruttkort'
 
 type Punkt = [number, number]
-type PassageRad = { namn: string; mittlinje: Punkt[]; varningspunkter?: Punkt[]; maxDjupM: number | null; segelfriHojdM: number | null }
+type PassageRad = { namn: string; mittlinje: Punkt[]; varningspunkter?: Punkt[]; maxDjupM: number | null; segelfriHojdM: number | null; broMedOkandHojd?: string }
 type Facit = {
   karta: string; zonM: number; frittMinM: number; kantM: number
   passager: Array<{ namn: string; avtryck: string; langdM: number; frittM: number }>
@@ -161,6 +161,8 @@ describe('ruttmotorn i de trånga sunden', () => {
     { namn: 'Danvikskanalen', a: [59.31905, 18.11489], b: [59.30692, 18.0998], passager: ['Danvikskanalen'] },
     // 2026-12-27: från Tappströmsfjärden i väster till Fiskarfjärden i öster, under Tappströmsbron.
     { namn: 'Tappströmskanalen', a: [59.2948, 17.803], b: [59.2904, 17.8275], passager: ['Tappströmskanalen'] },
+    // 2026-12-27: under Singöbron, mellan Singö och Fogdö. Punkterna ligger 47 m från land på var sida.
+    { namn: 'Singöbron', a: [60.14864, 18.78193], b: [60.14617, 18.78814], passager: ['Sundet under Singöbron'] },
   ]
 
   it('provrutterna täcker alla passager', () => {
@@ -201,7 +203,7 @@ describe('ruttmotorn i de trånga sunden', () => {
       it('säger vilka begränsningar sundet har', () => {
         const medGrans = g.passager.filter(namn => {
           const p = PASSAGER.find(q => q.namn === namn)!
-          return p.maxDjupM != null || p.segelfriHojdM != null
+          return p.maxDjupM != null || p.segelfriHojdM != null || !!p.broMedOkandHojd
         })
         expect(passagerLangsRutt(vag!).map(p => p.namn).sort()).toEqual(medGrans.sort())
       })
@@ -215,6 +217,28 @@ describe('ruttmotorn i de trånga sunden', () => {
     expect(vagIRastervatten(r.path!)).toEqual({ ok: true })
     expect(storstaSvang(r.path!)).toBeLessThan(STORSTA_SVANG)
     expect(passagerLangsRutt(r.path!).map(p => p.namn).sort()).toEqual(['Baggensstäket, västra passagen', 'Knapens hål'])
+  })
+})
+
+describe('en bro utan känd höjd sägs rakt ut', () => {
+  // Tom 2026-12-27, Singöbron: utan beskedet får en segelbåt en rutt under
+  // bron utan ett ord, för null i segelfriHojdM betyder "ingen känd gräns".
+  it('en rutt under Singöbron får beskedet, med brons namn', () => {
+    const vag = findRasterPath(60.14864, 18.78193, 60.14617, 18.78814, undefined, { exaktaAndar: true })
+    expect(vag).not.toBeNull()
+    const p = passagerLangsRutt(vag!)
+    expect(p.map(x => x.namn)).toEqual(['Sundet under Singöbron'])
+    expect(tillKlient(p[0]!)).toMatchObject({ segelfriHojdM: null, broMedOkandHojd: 'Singöbron' })
+  })
+
+  it('ingen passage har både en höjd och en bro med okänd höjd', () => {
+    for (const p of PASSAGER) if (p.broMedOkandHojd) expect(p.segelfriHojdM, p.namn).toBeNull()
+  })
+
+  it('en rutt som går norr om Singö får inte beskedet', () => {
+    const vag = findRasterPath(60.2, 18.72, 60.2, 18.85, undefined, { exaktaAndar: true })
+    expect(vag).not.toBeNull()
+    expect(passagerLangsRutt(vag!).map(x => x.namn)).toEqual([])
   })
 })
 
