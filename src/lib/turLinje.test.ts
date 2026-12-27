@@ -59,13 +59,21 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * land på alla tre, provade var halv meter. Som närmast land går de 12,9 m,
  * vid Strömkajens kaj.
  *
+ * Och en fjärde gång samma dag, sedan bryggorna i kartan lades in som hinder
+ * (scripts/lib/kartvatten.mjs). Vaxholm gick rakt över gästhamnens tre
+ * bryggor i Västerhamnen och rundar nu yttersta pontonen: 19,8 km blev 20,0
+ * och 15 punkter 20. Fjäderholmarna 6,5 blev 6,6 km, Sandhamn 58,4 blev 58,3
+ * och 49 punkter 47. 0 prov på land på alla tre, provade var halv meter, och
+ * ingen av dem korsar en brygga (scripts/kontrollera-rutter-mot-bryggor.mjs).
+ * Som närmast land går de 5,5 m, inne i Vaxholms gästhamn.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
-  'stockholm-fjaderholmarna': { km: 6.5, punkter: 10 },
-  'stockholm-sandhamn': { km: 58.4, punkter: 49 },
-  'stockholm-vaxholm': { km: 19.8, punkter: 15 },
+  'stockholm-fjaderholmarna': { km: 6.6, punkter: 10 },
+  'stockholm-sandhamn': { km: 58.3, punkter: 47 },
+  'stockholm-vaxholm': { km: 20, punkter: 20 },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */

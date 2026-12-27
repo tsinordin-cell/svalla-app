@@ -139,8 +139,14 @@ describe('precomputed-routes', () => {
     // Samma dag: hamnarna flyttade intill sina bryggor (STRANDMASKEN i
     // landMask.ts). Möja slutar 4 m från Möjaström brygga i stället för 28 m
     // (54,9 → 55,0 km). Vaxholm och Sandhamn är oförändrade.
-    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(19.8)
-    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.4)
+    // Samma dag: bryggorna i kartan är hinder (scripts/lib/kartvatten.mjs).
+    // Rutten till Vaxholm gick rakt över gästhamnens tre bryggor i
+    // Västerhamnen. Nu rundar den yttersta pontonen och går in i hamnen
+    // österifrån (19,8 → 20,0 km). Strömkajen ligger 8 m från kajen i
+    // stället för 3 och rutten lämnar den rakt (Sandhamn 58,42 → 58,39 km,
+    // som avrundas 58,4 → 58,3). Möja är oförändrad.
+    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20)
+    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.3)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
     expect(by['stromkajen_to_möja']!.distanceKm).toBe(55)
   })
@@ -214,12 +220,21 @@ describe('precomputed-routes', () => {
     // INTE UNDERSÖKT för något av paren: om en kortare väg finns genom ett
     // sund som rastret har stängt. Inget sund får öppnas utan att någon som
     // känner vattnen har bekräftat det (CLAUDE.md p38).
+    //
+    // 2026-12-27, sedan bryggorna lades in som hinder: ett par till.
+    //   - Singö–Grisslehamn, 11,6 km → 25,6. MÄTT: rastret har en korridor
+    //     på en enda ruta under Singöbron, och rutan där korridoren svänger
+    //     har en brygga genom mitten och räknas därför som land. Kartan har
+    //     19 m till land och 8 m till bryggan där rutten gick. 58 rutter
+    //     till och från Singö går nu norr om ön och är 14 km längre.
+    //     Sundet under bron har ingen källa i farbara-passager.json och
+    //     brons segelfria höjd är inte känd. Frågan är ställd till Tom.
     expect(kvar).toEqual([
       'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',
       'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
       'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket',
-      'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
+      'nacka-strand_to_morko', 'saltsjoqvarn_to_morko', 'singo_to_grisslehamn',
       'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_vartahamnen',
       'vartahamnen_to_morko',
     ])

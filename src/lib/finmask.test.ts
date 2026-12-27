@@ -2,9 +2,10 @@ import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import raster from './data/land-raster.json'
 import finmask from './data/land-finmask.json'
+import strandmask from './data/land-strandmask.json'
 import zoner from './data/passagezoner.json'
 import fardiga from './data/precomputed-routes.json'
-import { findRasterPath, finmaskLage, ruttensAndpunkt, vagIRastervatten } from './landMask'
+import { findRasterPath, finmaskLage, pointOnLand, ruttensAndpunkt, vagIRastervatten } from './landMask'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { DEPARTURES } from './planner-client'
 
@@ -17,7 +18,7 @@ import { DEPARTURES } from './planner-client'
  */
 
 const R = raster as { bbox: { s: number; w: number }; cellLat: number; cellLng: number; rows: number; cols: number; bits: string }
-const F = finmask as { _meta: { marginalM: number; rutor: number; rutorMedSparradMitt: number; raster: string; zoner: string }; rows: number; cols: number; data: string }
+const F = finmask as { _meta: { marginalM: number; bryggaMarginalM: number; rutorMedBrygga: number; rutorIPassagezoner: number; rutorIPassagezonerMedSparradMitt: number; rutor: number; rutorMedSparradMitt: number; raster: string; zoner: string }; rows: number; cols: number; data: string }
 const BITS = Buffer.from(R.bits, 'base64')
 const filLand = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 const MASK = new Map<number, number>()
@@ -26,26 +27,50 @@ const MASK = new Map<number, number>()
   for (let o = 0; o + 8 <= b.length; o += 8) MASK.set(b.readUInt32LE(o), b.readUInt32LE(o + 4))
 }
 const MITT = 1 << 12
+/** Strandmasken, läst ur filen: delrutorna i land nära hamnarna. Se strandmask.test.ts. */
+const STRAND = new Map<number, number>()
+{
+  const b = Buffer.from((strandmask as { data: string }).data, 'base64')
+  for (let o = 0; o + 8 <= b.length; o += 8) STRAND.set(b.readUInt32LE(o), b.readUInt32LE(o + 4))
+}
+/** Så långt från ruttens ände får den gå i en ruta som räknas som land, samma gräns som i strandmask.test.ts. */
+const NARA_ANDEN_M = 175
+const meterMellan = (a: readonly [number, number], b: readonly [number, number]): number =>
+  Math.hypot((b[0] - a[0]) * 111_320, (b[1] - a[1]) * 111_320 * Math.cos((a[0] * Math.PI) / 180))
 
-/** Ligger punkten i en spärrad delruta, eller i en ruta som finmasken gör till land? */
-function sparrad(lat: number, lng: number): boolean {
+/**
+ * Ligger punkten i en spärrad delruta? En ruta med spärrad mitt räknas som
+ * land i vägsökningen. Där får en väg bara gå nära sin egen ände, intill
+ * hamnens brygga, och bara i en delruta som både finmasken och strandmasken
+ * har fri. MÄTT 2026-12-27, sedan bryggorna lades in som hinder: 7 192 rutor
+ * har spärrad mitt mot 3 227 förut, och hamnarna ligger intill bryggor, så en
+ * rutt börjar ofta i en sådan ruta. Förut räknades hela rutan som spärrad här.
+ */
+function sparrad(lat: number, lng: number, naraAnden: boolean): boolean {
   const y = (lat - R.bbox.s) / R.cellLat, x = (lng - R.bbox.w) / R.cellLng
   const r = Math.floor(y), c = Math.floor(x)
   const mask = MASK.get(r * R.cols + c)
   if (mask === undefined) return false
-  if (mask & MITT) return true
   const dr = Math.min(4, Math.floor((y - r) * 5)), dk = Math.min(4, Math.floor((x - c) * 5))
-  return (mask & (1 << (dr * 5 + dk))) !== 0
+  const bit = 1 << (dr * 5 + dk)
+  if ((mask & bit) !== 0) return true
+  if ((mask & MITT) === 0) return false
+  const strand = STRAND.get(r * R.cols + c)
+  return !(naraAnden && strand !== undefined && (strand & bit) === 0)
 }
 
 /** Antal prov längs vägen, ett per meter om inget annat sägs, som ligger i en spärrad delruta. */
 function sparradeProv(vag: Array<[number, number]>, mellanM = 1): number {
   let n = 0
+  const start = vag[0]!, slut = vag[vag.length - 1]!
   for (let i = 0; i + 1 < vag.length; i++) {
     const [a1, o1] = vag[i]!, [a2, o2] = vag[i + 1]!
-    const m = Math.hypot((a2 - a1) * 111_320, (o2 - o1) * 111_320 * Math.cos((a1 * Math.PI) / 180))
+    const m = meterMellan(vag[i]!, vag[i + 1]!)
     const steg = Math.max(1, Math.ceil(m / mellanM))
-    for (let j = 0; j <= steg; j++) if (sparrad(a1 + ((a2 - a1) * j) / steg, o1 + ((o2 - o1) * j) / steg)) n++
+    for (let j = 0; j <= steg; j++) {
+      const p: [number, number] = [a1 + ((a2 - a1) * j) / steg, o1 + ((o2 - o1) * j) / steg]
+      if (sparrad(p[0], p[1], Math.min(meterMellan(p, start), meterMellan(p, slut)) <= NARA_ANDEN_M)) n++
+    }
   }
   return n
 }
@@ -62,11 +87,21 @@ describe('land-finmask.json hör ihop med land-raster.json', () => {
     expect(land).toBe(0)
   })
 
-  it('har inga rutor i passagezonerna', () => {
+  it('har bara bryggor i passagezonerna, inte strand', () => {
+    // I zonerna är filen satt efter kartan ruta för ruta och rutten följer en
+    // mittlinje, så stranden räknas inte där. Bryggorna räknas sedan
+    // 2026-12-27: zonerna är satta efter kartans vattenyta, som går obruten
+    // under en brygga. MÄTT den dagen: 104 rutor i zonerna har en brygga i
+    // sig eller inom 2 m, och 32 av dem har spärrad mitt. Att det är bryggor
+    // och inte strand går inte att se utan kartan. Här hålls antalet mot
+    // filens huvud, som scripts/bygg-finmask.mjs skriver.
     const zon = new Set<number>([...(zoner as { land: number[]; vatten: number[] }).land, ...(zoner as { land: number[]; vatten: number[] }).vatten])
-    let n = 0
-    for (const i of MASK.keys()) if (zon.has(i)) n++
-    expect(n).toBe(0)
+    let n = 0, mitt = 0
+    for (const [i, mask] of MASK) if (zon.has(i)) { n++; if (mask & MITT) mitt++ }
+    expect(n).toBe(F._meta.rutorIPassagezoner)
+    expect(mitt).toBe(F._meta.rutorIPassagezonerMedSparradMitt)
+    expect(n).toBeGreaterThan(50)
+    expect(n).toBeLessThan(300)
   })
 
   it('stämmer med sitt eget huvud och med det vägsökningen läst in', () => {
@@ -76,6 +111,8 @@ describe('land-finmask.json hör ihop med land-raster.json', () => {
     expect(mitt).toBe(F._meta.rutorMedSparradMitt)
     expect(finmaskLage()).toEqual({ rutor: MASK.size - mitt, stangda: mitt })
     // MÄTT 2026-12-26 mot kartan 20261220: 52 713 rutor, 3 230 med spärrad mitt.
+    // 2026-12-27, med bryggorna som hinder: 64 974 rutor, 7 192 med spärrad mitt,
+    // 12 365 med en brygga i sig. 104 av rutorna ligger i passagezonerna.
     expect(MASK.size).toBeGreaterThan(40_000)
     expect(F._meta.marginalM).toBe(5)
   })
@@ -238,4 +275,38 @@ describe('den fulla kontrollen ser land enligt kartan', () => {
     }
     expect(hittad).toBe(true)
   })
+})
+
+describe('bryggor är hinder', () => {
+  // MÄTT 2026-12-27 på svalla.se: 1 122 av 1 789 färdigräknade rutter gick
+  // tvärs över en brygga i kartan, på 85 platser. Underlaget läste bara
+  // kartans vattenyta, och en brygga på pålar ligger över vatten. Nu är
+  // bryggorna ett eget lager i scripts/lib/kartvatten.mjs, och en delruta
+  // inom 2 m från en brygga är spärrad. Hela ruttfilen prövas mot kartans
+  // brygggeometri av scripts/kontrollera-rutter-mot-bryggor.mjs, som behöver
+  // kartan. Här hålls det som går att räkna utan den.
+  it('finmasken är byggd med bryggorna', () => {
+    expect(F._meta.bryggaMarginalM).toBe(2)
+    // MÄTT samma dag: 12 365 rutor har en brygga i sig.
+    expect(F._meta.rutorMedBrygga).toBeGreaterThan(10_000)
+  })
+
+  // Fyra sträckor tvärs över var sin brygga. Båda ändarna ligger i öppet
+  // vatten, så det är bryggan mellan dem som fäller sträckan.
+  const TVARS: Array<[string, [number, number], [number, number]]> = [
+    ['Hamnpiren i Nynäshamns gästhamn', [58.9015, 17.9556], [58.9022, 17.957]],
+    ['vågbrytaren vid Nacka strand', [59.31925, 18.1612], [59.31862, 18.1612]],
+    ['bryggnocken vid Stäket', [59.4901, 17.79548], [59.4898, 17.79556]],
+    // I en passagezon. MÄTT 2026-12-27: två av 1 758 vägar från slumpade
+    // startpunkter gick här, rakt in mot Danvikskanalens mittlinje.
+    ['ledverket i Danvikskanalens södra mynning', [59.3085, 18.10107], [59.3093, 18.10107]],
+  ]
+  for (const [namn, a, b] of TVARS) {
+    it(`en sträcka tvärs över ${namn} är inte farbar`, () => {
+      expect(pointOnLand(a[0], a[1])).toBe(false)
+      expect(pointOnLand(b[0], b[1])).toBe(false)
+      expect(vagIRastervatten([a, b]).ok).toBe(false)
+      expect(vagIRastervatten([b, a]).ok).toBe(false)
+    })
+  }
 })

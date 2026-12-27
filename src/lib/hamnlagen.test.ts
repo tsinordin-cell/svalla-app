@@ -44,14 +44,40 @@ const VANTAR: string[] = []
  *
  * Läget är den närmaste punkten med minst 10 m till land där en rak sträcka
  * går ut till farbart vatten och rutten inte börjar med en krok.
+ *
+ * Samma dag, med bryggorna som hinder: 45 av 80 hamnar ligger inom 10 m,
+ * 18 på 11 till 15 m och 17 längre bort (LANGRE_FRAN_OBJEKT_M).
  */
 const MAX_FRAN_OBJEKT_M = 15
 /**
- * Hamnar där rutten börjar längre från objektet än så, med skäl. Listan ska bara krympa.
- *   boson, loka: gästhamnens punkt i kartan ligger inne bland bryggorna, och
- *     närmaste punkt med fri väg ut ligger 32 respektive 37 m därifrån.
+ * Hamnar där rutten börjar längre från objektet än så. Skälet står mätt i
+ * varje hamns "not" i data/hamnlagen.json. Listan ska bara krympa.
+ *
+ * 2026-12-27, sedan bryggorna i kartan lades in som hinder: 17 hamnar mot 2.
+ * En rutt börjar minst 6 m från en brygga och 10 m från land, och så att den
+ * inte korsar en brygga. Hamnens punkt i kartan ligger ofta inne bland
+ * bryggorna, och förut började rutten där och gick tvärs över dem. Gränsen
+ * per hamn är det mätta avståndet plus 3 m.
  */
-const LANGRE_FRAN_OBJEKT_M: Record<string, number> = { boson: 35, loka: 40 }
+const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
+  birka: 19,
+  boson: 32,
+  haringe: 29,
+  'hasselby-strand': 59,
+  ingaro: 23,
+  ingmarso: 23,
+  kungsangen: 20,
+  ljustero: 20,
+  loka: 35,
+  'nacka-strand': 31,
+  resaroe: 41,
+  runmaro: 19,
+  saltsjobaden: 19,
+  sigtuna: 40,
+  slagsta: 27,
+  smadalaroe: 22,
+  trosa: 56,
+}
 
 describe('hamnarnas lägen', () => {
   it('varje hamn har en källa, och varje källa hör till en hamn', () => {

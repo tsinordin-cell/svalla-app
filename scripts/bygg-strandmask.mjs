@@ -45,7 +45,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { vattenraster, FORVALD_CACHE } from './lib/kartvatten.mjs'
+import { vattenraster, FORVALD_CACHE, BRYGGA_MARGINAL_M } from './lib/kartvatten.mjs'
 
 const ROT = fileURLToPath(new URL('..', import.meta.url))
 const UT = join(ROT, 'src/lib/data/land-strandmask.json')
@@ -88,20 +88,27 @@ for (const id of Object.keys(hamnar).sort()) {
   const kol = new Int32Array(B), rad = new Int32Array(H)
   for (let k = 0; k < B; k++) kol[k] = Math.floor((m.tillLatLng(k + 0.5, 0)[1] - W) / R.cellLng)
   for (let y = 0; y < H; y++) rad[y] = Math.floor((m.tillLatLng(0, y + 0.5)[0] - S) / R.cellLat)
-  // Summatabell över land enligt kartan. Allt land räknas, i vilken ruta det än ligger.
-  const sum = new Int32Array((B + 1) * (H + 1))
+  // Summatabeller över land enligt kartan, en för strand och en för bryggor:
+  // de har olika marginal (se kartvatten.mjs). Allt räknas, i vilken ruta det än ligger.
+  const sum = new Int32Array((B + 1) * (H + 1)), sumB = new Int32Array((B + 1) * (H + 1))
   for (let y = 0; y < H; y++) {
-    let radsumma = 0
+    let radsumma = 0, radsummaB = 0
     for (let k = 0; k < B; k++) {
-      if (!m.vatten[y * B + k]) radsumma++
+      if (m.brygga[y * B + k]) radsummaB++
+      else if (!m.vatten[y * B + k]) radsumma++
       sum[(y + 1) * (B + 1) + k + 1] = sum[y * (B + 1) + k + 1] + radsumma
+      sumB[(y + 1) * (B + 1) + k + 1] = sumB[y * (B + 1) + k + 1] + radsummaB
     }
   }
-  const landI = (ka, ya, kb, yb) => { // antal i [ka, kb) × [ya, yb)
+  const antalI = (tab, ka, ya, kb, yb) => { // antal i [ka, kb) × [ya, yb)
     ka = Math.max(0, ka); ya = Math.max(0, ya); kb = Math.min(B, kb); yb = Math.min(H, yb)
     if (ka >= kb || ya >= yb) return 0
-    return sum[yb * (B + 1) + kb] - sum[ya * (B + 1) + kb] - sum[yb * (B + 1) + ka] + sum[ya * (B + 1) + ka]
+    return tab[yb * (B + 1) + kb] - tab[ya * (B + 1) + kb] - tab[yb * (B + 1) + ka] + tab[ya * (B + 1) + ka]
   }
+  /** Strand inom MARGINAL_M från rutan, eller brygga inom BRYGGA_MARGINAL_M. */
+  const sparrad = (ka, ya, kb, yb) =>
+    antalI(sum, ka - MARGINAL_M, ya - MARGINAL_M, kb + MARGINAL_M, yb + MARGINAL_M) > 0
+    || antalI(sumB, ka - BRYGGA_MARGINAL_M, ya - BRYGGA_MARGINAL_M, kb + BRYGGA_MARGINAL_M, yb + BRYGGA_MARGINAL_M) > 0
   const kFran = new Map(), kTill = new Map(), yFran = new Map(), yTill = new Map()
   for (let k = 0; k < B; k++) { if (!kFran.has(kol[k])) kFran.set(kol[k], k); kTill.set(kol[k], k + 1) }
   for (let y = 0; y < H; y++) { if (!yFran.has(rad[y])) yFran.set(rad[y], y); yTill.set(rad[y], y + 1) }
@@ -115,7 +122,7 @@ for (const id of Object.keys(hamnar).sort()) {
       // Delruta dr räknas från söder, och rad 0 i kartfönstret är längst i norr.
       const xa = Math.floor(ka + (dk * (kb - ka)) / DEL), xb = Math.ceil(ka + ((dk + 1) * (kb - ka)) / DEL)
       const ja = Math.floor(yb - ((dr + 1) * (yb - ya)) / DEL), jb = Math.ceil(yb - (dr * (yb - ya)) / DEL)
-      if (landI(xa - MARGINAL_M, ja - MARGINAL_M, xb + MARGINAL_M, jb + MARGINAL_M) > 0) mask |= 1 << (dr * DEL + dk)
+      if (sparrad(xa, ja, xb, jb)) mask |= 1 << (dr * DEL + dk)
     }
     // Landrutor, och vattenrutor vars mitt är spärrad: dem gör finmasken till land (regel 1 där).
     if (land(i) || (mask & MITT) !== 0) masker.set(i, mask)
@@ -134,6 +141,7 @@ const fil = {
     raster: createHash('sha256').update(R.bits).digest('hex').slice(0, 16),
     hamnar: createHash('sha256').update(lagen).digest('hex').slice(0, 16),
     marginalM: MARGINAL_M,
+    bryggaMarginalM: BRYGGA_MARGINAL_M,
     radieRutor: RADIE_RUTOR,
     landrutorProvade: masker.size,
     rutor: rader.length,

@@ -178,6 +178,12 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
     // Samma dag, sedan hamnarna flyttades intill sina bryggor till en punkt
     // med fri väg ut: 10 i sex hamnar (Bosön 4, Jungfrusund 2, Ingarö 1,
     // Stadshuskajen 1, Skokloster 1, Lambarö 1).
+    // Samma dag, sedan bryggorna lades in som hinder och hamnarna valdes om:
+    // 21 i tre hamnar (Nacka strand 17, Arholma 3, Ingarö 1). Vid Nacka strand
+    // börjar rutten utanför vågbrytaren och rundar pirhuvudet i två svängar:
+    // svängen finns i verkligheten, för hamnen öppnar sig åt väster och de
+    // flesta rutter går österut. Ingen av dem går över en brygga, vilket
+    // 1 122 rutter gjorde före.
     const perHamn = new Map<string, number>()
     for (const r of (fardiga as unknown as { routes: Array<{ id: string; waypoints?: Array<[number, number]> }> }).routes) {
       const w = r.waypoints
@@ -192,5 +198,5 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
   })
 })
 
-/** Ruttändar med krok i precomputed-routes.json, mätt 2026-12-27 efter utfarten och hamnflytten. Ska bara krympa. */
-const KROKAR_KVAR = 10
+/** Ruttändar med krok i precomputed-routes.json, mätt 2026-12-27 med bryggorna som hinder. Ska bara krympa. */
+const KROKAR_KVAR = 21
