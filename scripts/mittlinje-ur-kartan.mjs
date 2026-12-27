@@ -47,6 +47,7 @@
  *            --oppet=25 --utstick=40 (meter, se punkt 5; --utstick=0 kapar inte)
  *            --bild=<fil.ppm> (ritar vatten, land och linjen, två bildpunkter per meter)
  *            --jfr=lat,lng;lat,lng;… (en äldre linje att rita in i bilden)
+ *            --bryggor (kartans bryggor räknas som land när linjen läggs)
  *
  * Skriver ingenting i repot. Den färdiga linjen skrivs ut som JSON och läggs
  * för hand i farbara-passager.json. Kör sedan scripts/oppna-passager-i-raster.mjs.
@@ -295,7 +296,13 @@ async function mat(vilken) {
 
 async function rakna() {
   const FRAN = punkt(flagga('fran'), 'fran'), TILL = punkt(flagga('till'), 'till')
-  const nat = await vattenraster(rutaRunt([FRAN, TILL], MARGINAL_M), CACHE)
+  const nat0 = await vattenraster(rutaRunt([FRAN, TILL], MARGINAL_M), CACHE)
+  // --bryggor: kartans bryggor räknas som land, så att linjen läggs mitt
+  // emellan dem också. Utan tillvalet räknas bara kartans vattenyta, som för
+  // de mittlinjer som räknades 2026-12-26.
+  const nat = process.argv.includes('--bryggor')
+    ? { ...nat0, vatten: nat0.vatten.map((x, i) => (x && !nat0.brygga[i] ? 1 : 0)) }
+    : nat0
   const d = avstandTillLand(nat)
   const { B, H } = nat
   const cell = p => {

@@ -1,12 +1,61 @@
 /**
  * kartvatten.mjs: kartans vattenytor som ett rutnät med en meter per ruta.
  *
- * Delas av scripts/mittlinje-ur-kartan.mjs och scripts/oppna-passager-i-raster.mjs.
+ * Delas av scripts/mittlinje-ur-kartan.mjs, scripts/oppna-passager-i-raster.mjs
+ * och scripts/utoka-raster-osterut.mjs, som läser vattenytan (vatten), och av
+ * scripts/bygg-finmask.mjs, scripts/bygg-strandmask.mjs och
+ * scripts/kontrollera-rutter-mot-bryggor.mjs, som också läser bryggorna.
  *
  * Källan är samma kartrutor som Svallas karta ritas av: OpenStreetMaps
  * vattenytor via OpenFreeMap, zoom 14, lagret "water". En ruta som inte
  * ligger i någon vattenyta är land. Kartan säger var det är land och vatten.
  * Den säger ingenting om djup, grund eller farled.
+ *
+ * BRYGGOR (2026-12-27). En brygga eller pir (man_made=pier, lagret
+ * "transportation" med class "pier") ligger över vatten i kartan: vattenytan
+ * går obruten under den. Fram till den dagen lästes bara vattenytan, och en
+ * brygga var vatten här. MÄTT samma dag: 1 122 av 1 789 färdigräknade rutter
+ * korsade en brygga på 85 platser, bland annat Hamnpiren i Nynäshamns
+ * gästhamn. Nu står bryggorna i ett eget rutnät (brygga): en yta fylls, och
+ * en linje får bredden BRYGGA_BREDD_M. Kartan har ingen bredd för en brygga som är ritad
+ * som en linje, och 3 m är en vanlig flytbrygga.
+ *
+ * Bryggans rutor står dessutom i ett eget rutnät (brygga). En båt ska inte
+ * köra över en brygga, men den ska kunna ligga intill den, så maskerna
+ * håller en mindre marginal till en brygga (BRYGGA_MARGINAL_M) än till
+ * strand. Provat samma dag med strandens 5 m också mot bryggor: då fick sex
+ * hamnar ingen startpunkt alls, för de ligger bland sina egna bryggor.
+ *
+ * VÄGAR ÖVER VATTEN. Vågbrytare (man_made=breakwater) finns inte i
+ * kartrutorna. MÄTT samma dag vid Nacka strand: vågbrytaren kring gästhamnen
+ * saknas helt, men gångvägen ovanpå den finns. En gång- eller körväg som
+ * ligger över kartans vattenyta utan att vara bro eller tunnel ligger på
+ * något byggt, och räknas därför som en brygga. MÄTT kring de 80 hamnarna:
+ * 131 km brygga och 5,4 km sådan väg över vatten. En vågbrytare eller pir
+ * utan väg på syns fortfarande inte här.
+ *
+ * Detsamma gäller en gångyta (en väg ritad som yta) över vatten utan brotagg.
+ * Hittat av en oberoende granskning samma dag: en 70 m lång brygga vid
+ * 59.3812, 18.7058 är ritad så och var helt öppen. Ett brodäck som är ritat
+ * som gångyta utan brotagg blir då också ett hinder. Det är det säkra felet.
+ *
+ * En brygga med brotagg (en landgång) är en brygga, ingen bro: den prövas
+ * före brotaggen och ger inga brofästen.
+ *
+ * Två undantag, för en väg är inte ritad lika noga som en strand:
+ *   - Inom VAG_FRAN_LAND_M (5 m) från land räknas vägen inte. En väg längs
+ *     en kaj ligger ofta någon meter ut över kartans vattenyta.
+ *   - Inom BROFASTE_M (25 m) från änden på en bro räknas den inte heller.
+ *     Vägen fram till en bro saknar brotagg ända till brofästet. En ände
+ *     som ligger på kartrutans klippkant räknas inte: där fortsätter bron
+ *     i grannrutan.
+ * Undantagen är en försiktighet och gör liten skillnad. MÄTT samma dag,
+ * innan bryggorna i passagezonerna räknades med: finmasken har 64 870 rutor
+ * med spärrade delrutor med undantagen mot 64 877 utan, och 7 160 rutor med
+ * spärrad mitt mot 7 161. De öppnade inte sundet
+ * under Singöbron, som jag först trodde: det stängs av en brygga intill bron
+ * (se BRYGGOR i src/lib/landMask.ts).
+ * Bryggor (class pier) har inga undantag.
  *
  * Kartrutorna sparas per kartdatum i cachemappen (förvalt
  * node_modules/.cache/kustlinje, samma som kontrollera-rutter-mot-kustlinje.ts).
@@ -22,6 +71,20 @@ const KLIENT = 'route-land-check/1.0'
 const Z = 14
 const N = 2 ** Z
 export const FORVALD_CACHE = 'node_modules/.cache/kustlinje'
+/** Bredden på en brygga som kartan har ritat som en linje, i meter. */
+export const BRYGGA_BREDD_M = 3
+/** Så nära en brygga får en linje gå, i meter. Mot strand gäller maskernas egen marginal (5 m). */
+export const BRYGGA_MARGINAL_M = 2
+/** Vägklasser i lagret "transportation" som räknas som byggda över vatten när de inte är bro eller tunnel. Färjor och spår räknas inte. */
+const VAGAR = new Set(['path', 'track', 'service', 'minor', 'tertiary', 'secondary', 'primary', 'trunk', 'motorway', 'raceway', 'busway'])
+/** Är kartans objekt en brygga, eller en väg som ligger på något byggt? Avgörs här; att den ligger över vatten avgörs av rutnätet. */
+const arPir = f => f.properties.class === 'pier' && (f.type === 2 || f.type === 3)
+const arVagUtanBro = f => (f.type === 2 || f.type === 3) && VAGAR.has(f.properties.class) && f.properties.brunnel === undefined
+const arBrygga = f => arPir(f) || arVagUtanBro(f)
+/** Så nära land räknas en väg över vatten inte som byggd: vägen är inte ritad lika noga som stranden. */
+export const VAG_FRAN_LAND_M = 5
+/** Så nära änden på en bro räknas en väg över vatten inte som byggd: det är vägen fram till brofästet. */
+export const BROFASTE_M = 25
 
 const rutaX = lng => ((lng + 180) / 360) * N
 const rutaY = lat => ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * N
@@ -55,8 +118,11 @@ async function hamtaRutor(behov, cache) {
 /**
  * Vattenytorna inom en ruta på kartan, som rutnät med en meter per ruta.
  *
- * Svaret: { B, H, vatten, karta, tillRuta(lat, lng), tillLatLng(k, r) }.
- * vatten[r * B + k] är 1 för vatten. Rad 0 är längst i norr. tillRuta ger
+ * Svaret: { B, H, vatten, brygga, karta, tillRuta(lat, lng), tillLatLng(k, r) }.
+ * vatten[r * B + k] är 1 för kartans vattenyta, också under en brygga.
+ * brygga[r * B + k] är 1 där en brygga ligger över vattenytan. Den som vill
+ * ha bryggorna som hinder läser båda: fritt vatten är vatten utan brygga.
+ * Rad 0 är längst i norr. tillRuta ger
  * läget i rutnätet som decimaltal: rutan är Math.floor av dem.
  */
 export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
@@ -76,9 +142,34 @@ export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
 
   const vatten = new Uint8Array(B * H)
   const fyllt = new Uint8Array(B)
+  /** Bryggor i rutnätets koordinater: [typ, delar, vag], där delar är [xs, ys] per ring eller linje och vag säger att det är en väg över vatten och ingen brygga. Läggs på sist, över alla kartrutors vatten. */
+  const bryggor = []
+  /** Broarnas ändar i rutnätets koordinater, se BROFASTE_M. */
+  const brofasten = []
   for (const nyckel of behov) {
     const [tx, ty] = nyckel.split('_').map(Number)
-    const lager = new VectorTile(new Pbf(readFileSync(join(mapp, `${Z}_${nyckel}.pbf`)))).layers['water']
+    const kartruta = new VectorTile(new Pbf(readFileSync(join(mapp, `${Z}_${nyckel}.pbf`))))
+    const vagar = kartruta.layers['transportation']
+    for (let i = 0; vagar && i < vagar.length; i++) {
+      const f = vagar.feature(i)
+      // En brygga är alltid ett hinder, också när den bär en brotagg (en landgång).
+      const bro = !arPir(f) && f.type === 2 && f.properties.brunnel === 'bridge'
+      if (!bro && !arBrygga(f)) continue
+      const delar = []
+      for (const ring of f.loadGeometry()) {
+        const xs = [], ys = []
+        for (const p of ring) {
+          xs.push(kol((lngAv(tx + p.x / f.extent) - LNG0) * KX))
+          ys.push(rad((latAv(ty + p.y / f.extent) - LAT0) * KY))
+        }
+        if (!bro) { delar.push([xs, ys]); continue }
+        // Brons ändar. En ände på kartrutans klippkant är ingen ände: bron fortsätter i grannrutan.
+        for (const [q, p] of [[0, ring[0]], [xs.length - 1, ring[ring.length - 1]]])
+          if (p && p.x > 0 && p.x < f.extent && p.y > 0 && p.y < f.extent) brofasten.push(xs[q], ys[q])
+      }
+      if (!bro) bryggor.push([f.type, delar, !arPir(f)])
+    }
+    const lager = kartruta.layers['water']
     if (!lager) continue // ingen vattenyta i kartrutan: allt är land
     // Bara kartrutans egen yta: ytorna är klippta en bit utanför rutan, och
     // det som ligger där hör till grannrutan.
@@ -125,8 +216,111 @@ export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
       }
     }
   }
-  return { B, H, vatten, karta, tillRuta, tillLatLng }
+  // Bryggorna, sist: en brygga i en kartrutas kant når in i grannrutan, och
+  // grannens vattenyta ska inte fylla igen den.
+  let bryggrutor = 0
+  const brygga = new Uint8Array(B * H)
+  const HALV = BRYGGA_BREDD_M / 2
+  // Kartans vattenyta lämnas orörd i svaret. kvar är vattnet som ännu inte har något byggt över sig.
+  const vatten0 = vatten
+  const kvar = Uint8Array.from(vatten)
+  const vagMinne = new Map()
+  /** Räknas vägen som byggd i den här punkten på sin mittlinje? Se VAG_FRAN_LAND_M och BROFASTE_M. */
+  const vagByggd = (cx, cy) => {
+    const nyckel = Math.round(cy) * 100_003 + Math.round(cx)
+    let svar = vagMinne.get(nyckel)
+    if (svar !== undefined) return svar
+    svar = true
+    for (let q = 0; svar && q < brofasten.length; q += 2) {
+      const ex = brofasten[q] - cx, ey = brofasten[q + 1] - cy
+      if (ex * ex + ey * ey <= BROFASTE_M * BROFASTE_M) svar = false
+    }
+    const R0 = VAG_FRAN_LAND_M
+    for (let r = Math.floor(cy - R0); svar && r <= Math.ceil(cy + R0); r++)
+      for (let k = Math.floor(cx - R0); k <= Math.ceil(cx + R0); k++) {
+        if (r < 0 || r >= H || k < 0 || k >= B || vatten0[r * B + k]) continue
+        const ex = k + 0.5 - cx, ey = r + 0.5 - cy
+        if (ex * ex + ey * ey <= R0 * R0) { svar = false; break }
+      }
+    vagMinne.set(nyckel, svar)
+    return svar
+  }
+  for (const [typ, delar, vag] of bryggor) {
+    if (typ === 3) {
+      // En yta: jämn-udda över ytans alla ringar, provat i rutans mitt.
+      let minR = Infinity, maxR = -Infinity
+      for (const [, ys] of delar) for (const y of ys) { if (y < minR) minR = y; if (y > maxR) maxR = y }
+      for (let r = Math.max(0, Math.floor(minR)); r <= Math.min(H - 1, Math.ceil(maxR)); r++) {
+        const yc = r + 0.5
+        const skar = []
+        for (const [xs, ys] of delar)
+          for (let a = 0, b = xs.length - 1; a < xs.length; b = a++) {
+            if ((ys[b] > yc) === (ys[a] > yc)) continue
+            skar.push(xs[b] + ((yc - ys[b]) * (xs[a] - xs[b])) / (ys[a] - ys[b]))
+          }
+        skar.sort((p, q) => p - q)
+        for (let q = 0; q + 1 < skar.length; q += 2) {
+          const ka = Math.max(0, Math.ceil(skar[q] - 0.5)), kb = Math.min(B - 1, Math.ceil(skar[q + 1] - 0.5) - 1)
+          for (let k = ka; k <= kb; k++) {
+            if (!kvar[r * B + k]) continue
+            if (vag && !vagByggd(k + 0.5, r + 0.5)) continue
+            kvar[r * B + k] = 0; brygga[r * B + k] = 1; bryggrutor++
+          }
+        }
+      }
+    }
+    // En linje, och en ytas kant: varje ruta vars mitt ligger inom halva bredden från sträckan.
+    // Kanten tas med så att en yta som är smalare än en ruta inte faller mellan rutornas mittpunkter.
+    for (const [xs, ys] of delar)
+      for (let a = 0; a + 1 < xs.length; a++) {
+        const x0 = xs[a], y0 = ys[a], x1 = xs[a + 1], y1 = ys[a + 1]
+        const h = typ === 3 ? 0.5 : HALV
+        const ka = Math.max(0, Math.floor(Math.min(x0, x1) - h)), kb = Math.min(B - 1, Math.ceil(Math.max(x0, x1) + h))
+        const ra = Math.max(0, Math.floor(Math.min(y0, y1) - h)), rb = Math.min(H - 1, Math.ceil(Math.max(y0, y1) + h))
+        const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy
+        for (let r = ra; r <= rb; r++)
+          for (let k = ka; k <= kb; k++) {
+            if (!kvar[r * B + k]) continue
+            const px = k + 0.5 - x0, py = r + 0.5 - y0
+            const u = l2 === 0 ? 0 : Math.max(0, Math.min(1, (px * dx + py * dy) / l2))
+            const ex = px - u * dx, ey = py - u * dy
+            if (ex * ex + ey * ey > h * h) continue
+            if (vag && !vagByggd(x0 + u * dx, y0 + u * dy)) continue
+            kvar[r * B + k] = 0; brygga[r * B + k] = 1; bryggrutor++
+          }
+      }
+  }
+  return { B, H, vatten, brygga, karta, tillRuta, tillLatLng, bryggrutor }
 }
+
+/**
+ * Bryggorna i de angivna kartrutorna ("x_y" på zoom 14), med kartans egen
+ * geometri i latitud och longitud och utan rutnät: [{ typ, delar }], där typ
+ * är 2 för en linje och 3 för en yta och delar är linjer eller ringar av
+ * [lat, lng]. Till för kontroller som ska vara oberoende av rutnätet ovan.
+ * En brygga som når över en kartrutas kant kommer med en gång per kartruta.
+ * Bara bryggor (class pier). Vägarna över vatten har undantag som kräver
+ * rutnätet (se VÄGAR ÖVER VATTEN) och kommer bara med när vagar är satt.
+ */
+export async function bryggorIRutor(nycklar, cache = FORVALD_CACHE, { vagar = false } = {}) {
+  const { mapp, karta } = await hamtaRutor(nycklar, cache)
+  const bryggor = []
+  for (const nyckel of nycklar) {
+    const [tx, ty] = nyckel.split('_').map(Number)
+    const lager = new VectorTile(new Pbf(readFileSync(join(mapp, `${Z}_${nyckel}.pbf`)))).layers['transportation']
+    for (let i = 0; lager && i < lager.length; i++) {
+      const f = lager.feature(i)
+      if (!(vagar ? arBrygga(f) : arPir(f))) continue
+      bryggor.push({
+        typ: f.type,
+        delar: f.loadGeometry().map(ring => ring.map(p => [latAv(ty + p.y / f.extent), lngAv(tx + p.x / f.extent)])),
+      })
+    }
+  }
+  return { karta, bryggor }
+}
+/** Kartrutan ("x_y" på zoom 14) som en punkt ligger i. */
+export const kartrutaFor = (lat, lng) => `${Math.floor(rutaX(lng))}_${Math.floor(rutaY(lat))}`
 
 /**
  * Avståndet i meter från varje vattenruta till närmaste land (Felzenszwalb och

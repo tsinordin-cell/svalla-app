@@ -60,6 +60,16 @@ export type Passage = {
   /** Finns bron? Då gäller segelfriHojdM bara vid stängd bro. */
   oppningsbarBro?: OppningsbarBro | null
   /**
+   * Namnet på en fast bro över passagen vars segelfria höjd vi inte har någon
+   * läst källa för. segelfriHojdM är då null, och null betyder annars "ingen
+   * känd begränsning": utan det här fältet skulle planeraren tiga om bron och
+   * en segelbåt skulle få en rutt under den utan ett ord. Med fältet säger
+   * planeraren rakt ut att höjden inte är känd (Tom 2026-12-27, Singöbron).
+   * Ta bort fältet och sätt segelfriHojdM när höjden är läst i sjökort eller
+   * hos Sjöfartsverket.
+   */
+  broMedOkandHojd?: string
+  /**
    * Punkter INNE i passagen som avgör om rutten går igenom den. Saknas fältet
    * används mittlinjens punkter, som förut.
    *
@@ -100,7 +110,8 @@ function meter(aLat: number, aLng: number, bLat: number, bLng: number): number {
  * Tröskeln 250 m är generös med flit: hellre visa en varning för en rutt som
  * går strax förbi, än att tiga om en som går rakt igenom. Passager utan
  * NÅGON känd begränsning (maxDjupM och segelfriHojdM båda null) rapporteras
- * inte — det finns inget att varna för. OBS: Skurusundet HAR segelfri höjd
+ * inte — det finns inget att varna för. En passage med en bro vars höjd
+ * inte är känd (broMedOkandHojd) rapporteras: där är det okända varningen. OBS: Skurusundet HAR segelfri höjd
  * satt och rapporteras alltså; en äldre version av den här kommentaren
  * påstod motsatsen (hittat av haverikommissionen 2026-08-16).
  */
@@ -111,7 +122,7 @@ export function passagerLangsRutt(
   const TROSKEL_M = 250
   const traffar: Passage[] = []
   for (const p of PASSAGER) {
-    if (p.maxDjupM == null && p.segelfriHojdM == null) continue
+    if (p.maxDjupM == null && p.segelfriHojdM == null && !p.broMedOkandHojd) continue
     const nara = p.varningspunkter
       ? p.varningspunkter.some(([mLat, mLng]) => meterTillVag(mLat, mLng, path) < VARNING_INNE_M)
       : p.mittlinje.some(([mLat, mLng]) =>
@@ -157,6 +168,8 @@ export type PassageForKlient = {
   skyltad: boolean
   segelfriHojdM: number | null
   oppningsbarBro: OppningsbarBro | null
+  /** Namnet på en bro vars segelfria höjd inte är känd, annars null. */
+  broMedOkandHojd: string | null
 }
 
 export function tillKlient(p: Passage): PassageForKlient {
@@ -166,5 +179,6 @@ export function tillKlient(p: Passage): PassageForKlient {
     skyltad: p.skyltad ?? false,
     segelfriHojdM: p.segelfriHojdM,
     oppningsbarBro: p.oppningsbarBro ?? null,
+    broMedOkandHojd: p.broMedOkandHojd ?? null,
   }
 }

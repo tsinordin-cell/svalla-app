@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 import { turLinje } from './turLinje'
 import { TUR_HAMNAR, turStopp, type TurAnde } from './turVisning'
 import { hamnMedId } from './planner-client'
@@ -59,13 +60,22 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * land på alla tre, provade var halv meter. Som närmast land går de 12,9 m,
  * vid Strömkajens kaj.
  *
+ * Och en fjärde gång samma dag, sedan bryggorna i kartan lades in som hinder
+ * (scripts/lib/kartvatten.mjs). Vaxholm gick rakt över gästhamnens tre
+ * bryggor i Västerhamnen och rundar nu yttersta pontonen: 19,8 km blev 20,0
+ * och 15 punkter 20. Fjäderholmarna 6,5 blev 6,6 km, Sandhamn 58,4 blev 58,3
+ * och 49 punkter 46. 0 prov på land på alla tre, provade var halv meter, och
+ * ingen av dem korsar en brygga (scripts/kontrollera-rutter-mot-bryggor.mjs).
+ * Som närmast land går de 13,4 m, vid Strömkajens kaj. Närmast en brygga går
+ * linjen till Vaxholm, 5,5 m inne i gästhamnen.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
-const PROVADE: Record<string, { km: number; punkter: number }> = {
-  'stockholm-fjaderholmarna': { km: 6.5, punkter: 10 },
-  'stockholm-sandhamn': { km: 58.4, punkter: 49 },
-  'stockholm-vaxholm': { km: 19.8, punkter: 15 },
+const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> = {
+  'stockholm-fjaderholmarna': { km: 6.6, punkter: 10, avtryck: '5cc041aed3fb5219' },
+  'stockholm-sandhamn': { km: 58.3, punkter: 46, avtryck: 'a4a867f346e7340f' },
+  'stockholm-vaxholm': { km: 20, punkter: 20, avtryck: 'dd42055c43c38eeb' },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */
@@ -106,7 +116,11 @@ describe('turLinje: turförslagens sjöväg', () => {
       })
 
       it('är samma linje som provades mot kartan', () => {
-        expect({ km: Math.round(langdKm(linje!) * 10) / 10, punkter: linje!.length }).toEqual(PROVADE[slug])
+        // Längd och antal punkter säger vad som ändrats. Avtrycket är det som
+        // håller linjen: en flyttad linje med samma längd och lika många
+        // punkter syntes inte förut (hittat av en oberoende granskning 2026-12-27).
+        const avtryck = createHash('sha256').update(JSON.stringify(linje)).digest('hex').slice(0, 16)
+        expect({ km: Math.round(langdKm(linje!) * 10) / 10, punkter: linje!.length, avtryck }).toEqual(PROVADE[slug])
       })
 
       it('går inte genom något av de trånga sunden', () => {

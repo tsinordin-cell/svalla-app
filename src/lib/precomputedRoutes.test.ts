@@ -139,8 +139,14 @@ describe('precomputed-routes', () => {
     // Samma dag: hamnarna flyttade intill sina bryggor (STRANDMASKEN i
     // landMask.ts). Möja slutar 4 m från Möjaström brygga i stället för 28 m
     // (54,9 → 55,0 km). Vaxholm och Sandhamn är oförändrade.
-    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(19.8)
-    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.4)
+    // Samma dag: bryggorna i kartan är hinder (scripts/lib/kartvatten.mjs).
+    // Rutten till Vaxholm gick rakt över gästhamnens tre bryggor i
+    // Västerhamnen. Nu rundar den yttersta pontonen och går in i hamnen
+    // österifrån (19,8 → 20,0 km). Strömkajen ligger 8 m från kajen i
+    // stället för 3 och rutten lämnar den rakt (Sandhamn 58,42 → 58,39 km,
+    // som avrundas 58,4 → 58,3). Möja är oförändrad.
+    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20)
+    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.3)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
     expect(by['stromkajen_to_möja']!.distanceKm).toBe(55)
   })
@@ -214,6 +220,15 @@ describe('precomputed-routes', () => {
     // INTE UNDERSÖKT för något av paren: om en kortare väg finns genom ett
     // sund som rastret har stängt. Inget sund får öppnas utan att någon som
     // känner vattnen har bekräftat det (CLAUDE.md p38).
+    //
+    // 2026-12-27, sedan bryggorna lades in som hinder: Singö–Grisslehamn
+    // kom in i listan och gick ur den igen samma dag. MÄTT: rastret hade en
+    // korridor på en enda ruta under Singöbron, och rutan där korridoren
+    // svängde har en brygga genom mitten och räknas därför som land. 56
+    // rutter till och från Singö gick då norr om ön, 14 km längre (11,6 km →
+    // 25,6). Sundet ligger nu i farbara-passager.json med en mittlinje mitt
+    // emellan land och bryggor (Toms ja samma dag), och vägen är 11,5 km.
+    // Brons segelfria höjd är inte känd, och planeraren säger det.
     expect(kvar).toEqual([
       'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',

@@ -116,6 +116,18 @@
         [59.291401, 17.821416], [59.291194, 17.822067], [59.291077, 17.823105],
         [59.290904, 17.824238]
       ]
+    },
+    {
+      "namn": "Sundet under Singöbron",
+      "kalla": "Farbarhet: Tom Nordin 2026-12-27 (\"Låter bra\" till att lägga in sundet under Singöbron som passage, med brons höjd angiven som okänd). BAKGRUND: sundet var öppet i rastret, som en korridor på en enda ruta, och rutter gick där på svalla.se fram till 2026-12-27. Då blev bryggorna i kartan hinder, en brygga går genom mitten på den rutan, och 56 rutter till och från Singö gick i stället norr om ön och blev 14 km längre. MÄTT i kartan: linjen som låg där hade 16,5 m till land och 7,3 m till bryggan. BRON: OpenStreetMap way 376836368, name=Singöbron, bridge=yes, layer=1, avläst 2026-12-27 via Nominatim. Vägen har ingen sjökortstagg för segelfri höjd (seamark:bridge:clearance_height) bland sina taggar, och ingen annan källa för höjden är läst. Därför är segelfriHojdM null, och broMedOkandHojd gör att planeraren säger rakt ut att höjden inte är känd. Sätt aldrig en höjd här utan läst källa (sjökort eller Sjöfartsverket). MITTLINJEN ÄR RÄKNAD UR KARTANS VATTENYTA 2026-12-27 med bryggorna som land (OpenStreetMap via OpenFreeMap, kartdatum 20261220, scripts/mittlinje-ur-kartan.mjs --fran=60.14864,18.78193 --till=60.14617,18.78814 --oppet=30 --utstick=30 --marginal=250 --bryggor): 129 m lång, som närmast 23,7 m från land eller brygga. Den är inte hämtad ur sjökort och är ingen farled. Djupet är inte känt och inte kontrollerat mot sjökort.",
+      "maxDjupM": null,
+      "segelfriHojdM": null,
+      "broMedOkandHojd": "Singöbron",
+      "varningspunkter": [[60.14807, 18.783826], [60.147872, 18.784719]],
+      "mittlinje": [
+        [60.148183, 18.783454], [60.14807, 18.783826], [60.147872, 18.784719],
+        [60.147522, 18.785304]
+      ]
     }
   ]
 }

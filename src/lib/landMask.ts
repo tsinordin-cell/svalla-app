@@ -103,8 +103,27 @@ const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 // tappar 58 hamnpar sin rutt, 57 av dem till Smådalarö, vars inlopp är 40 till
 // 60 m brett med strandkant i nästan varje ruta.
 //
-// Rutorna i passagezonerna finns inte i finmasken: där är filen satt efter
+// I passagezonerna räknar finmasken inte stranden: där är filen satt efter
 // kartan och rutten följer en mittlinje som är provad meter för meter.
+// Bryggorna räknas däremot också där, se nedan.
+//
+// BRYGGOR, 2026-12-27. En brygga på pålar ligger över vatten i kartan, och
+// underlaget läste bara vattenytan. MÄTT den dagen på svalla.se: 1 122 av
+// 1 789 färdigräknade rutter gick tvärs över en brygga, på 85 platser. Nu
+// läser scripts/lib/kartvatten.mjs kartans bryggor som ett eget lager, och en
+// delruta är spärrad också när en brygga ligger i den eller inom 2 m (mot 5 m
+// för strand). Samma sak i strandmasken. Reglerna ovan är oförändrade, och
+// därför gäller regel 1 också här: en brygga genom en rutas mitt gör hela
+// rutan på 25 m till land. MÄTT samma dag: 7 194 rutor har spärrad mitt mot
+// 3 227 förut. Det är för grovt i en korridor som är en enda ruta bred:
+// sundet under Singöbron stängdes så (se precomputedRoutes.test.ts).
+//
+// Också i passagezonerna: zonerna är satta efter kartans vattenyta, som går
+// obruten under en brygga. MÄTT samma dag på 1 758 vägar från slumpade
+// startpunkter: två gick över ledverket i Danvikskanalens södra mynning, på
+// väg in till mittlinjen. 105 rutor i zonerna har en brygga i sig eller inom
+// 2 m, och 32 av dem har spärrad mitt. Ingen mittlinje korsar en brygga, och
+// ingen färdigräknad rutt tappade sin väg.
 const FIN_DEL = 5
 const FIN_MITT = 1 << (2 * FIN_DEL + 2)
 const FIN = new Map<number, number>()
@@ -718,8 +737,12 @@ export function vagIRastervatten(
  * intill sina bryggor (se STRANDMASKEN). En väg som sparades före det kan
  * börja med en krok, eller 13 till 153 m från bryggan, som planeraren inte
  * längre visar.
+ *
+ * Flyttad igen till 2026-12-28 23:00 UTC: bryggorna i kartan är hinder (se
+ * BRYGGOR ovan). En väg som sparades före det kan gå tvärs över en brygga.
+ * Publiceras ändringen senare än så ska tidpunkten flyttas fram med den.
  */
-export const VAGSOKNING_FRAN = '2026-12-27T23:00:00Z'
+export const VAGSOKNING_FRAN = '2026-12-28T23:00:00Z'
 
 /** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
 export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
@@ -1887,6 +1910,15 @@ function fasaAv(knutar: Knut[]): Knut[] {
 //     linje som stryker längs en kaj faller på det: kajen längre fram ligger
 //     längre från bryggan än marginalen.
 //
+// Samma dag, sedan bryggorna lades in i maskerna (scripts/lib/kartvatten.mjs):
+// en rutt som börjar intill en brygga har spärrade delrutor på några meters
+// håll längs hela bryggan, och 10 m luft går då inte att hålla åt något håll.
+// MÄTT: 163 ruttändar i tio hamnar började med en krok fast det gick att dra
+// rakt. Därför prövas utfarten i tre steg (UTFART_LUFTER): först med 10 m
+// luft, sedan med 5 m, sist med samma luft som resten av rutten håller
+// (FIN_LUFT). Ett snävare steg prövas bara när det vidare inte ger någon
+// utfart alls, så en linje som kan hålla 10 m gör det.
+//
 // Av de mål som håller väljs det som ger minst sammanlagd sväng (se
 // utfartFran). Fasta knutar (mittlinjen i ett sund) hoppas aldrig över, och
 // en rutt som börjar på en mittlinje lämnas som den är.
@@ -1895,6 +1927,8 @@ function fasaAv(knutar: Knut[]): Knut[] {
 const UTFART_RUTOR = 6
 /** Så långt från en spärrad delruta håller utfarten, i delrutor (10 m). */
 const UTFART_LUFT = 2
+/** Luften som prövas i tur och ordning, i delrutor: 10 m, 5 m och sist den som resten av rutten håller. */
+const UTFART_LUFTER = [UTFART_LUFT, 1, FIN_LUFT]
 /**
  * Hur nära ett hinder intill ruttens ände linjen får gå, som andel av ändens
  * eget avstånd till hindret. 0,7 är sinus för 45 grader: linjen får inte styra
@@ -1919,7 +1953,7 @@ const UTFART_VINST = 10
 const UTFART_REST = 1
 
 /** Får utfarten dras rakt från a (ruttens ände) till b (en punkt längre fram på vägen)? */
-function friUtfart(a: Knut, b: Knut): boolean {
+function friUtfart(a: Knut, b: Knut, luft: number = UTFART_LUFT): boolean {
   // Samma koordinater som skrivs ut: då prövar kontrollen efteråt exakt den här sträckan.
   const x0 = tillX(a.lng), y0 = tillY(a.lat), x1 = tillX(b.lng), y1 = tillY(b.lat)
   const langd = Math.hypot(x1 - x0, y1 - y0)
@@ -1947,11 +1981,11 @@ function friUtfart(a: Knut, b: Knut): boolean {
           const kol = nc * D + (bit % D), rad = nr * D + ((bit / D) | 0)
           const d = strackaRuta(x0 * D, y0 * D, x1 * D, y1 * D, kol, rad)
           if (d === 0) return false
-          // Ett hinder som ligger närmare ruttens ände än UTFART_LUFT: linjen får
+          // Ett hinder som ligger närmare ruttens ände än luften: linjen får
           // inte styra närmare än 45 grader mot det (avståndet gånger UTFART_SIDA).
           const da = punktRuta(x0 * D, y0 * D, kol, rad)
           const grans = nara
-            ? Math.max(FIN_LUFT, Math.min(da < UTFART_LUFT ? da * UTFART_SIDA : UTFART_LUFT, punktRuta(x1 * D, y1 * D, kol, rad)))
+            ? Math.max(FIN_LUFT, Math.min(da < luft ? da * UTFART_SIDA : luft, punktRuta(x1 * D, y1 * D, kol, rad)))
             : FIN_LUFT
           if (d < grans - 1e-9) return false
         }
@@ -1999,29 +2033,32 @@ function utfartFran(k: Knut[]): { lage: number; punkt: Knut } | null {
   const resten = (fran: number): number => { let s = 0; for (let i = fran; i <= sista; i++) s += svang[i]!; return s }
   const skarpast = (till: number): number => { let s = 0; for (let i = 1; i <= till; i++) s = Math.max(s, svang[i]!); return s }
   let bast: { lage: number; punkt: Knut; summa: number } | null = null
-  for (let m = sista - 1; m >= 1; m--) {
-    const p = k[m]!, q = k[m + 1]!
-    // På ett långt ben ligger andelarna hundratals meter isär, och den bästa
-    // linjen möter ofta benet strax efter dess början.
-    const langd = Math.hypot(q.x - p.x, q.y - p.y)
-    const andelar = [...UTFART_ANDELAR]
-    for (let s = UTFART_STEG_RUTOR; s >= 1; s--) if (s < langd * 0.25) andelar.push(s / langd)
-    for (const andel of andelar) {
-      const hel = andel === 1
-      if (!hel && (1 - andel) * langd < UTFART_REST) continue
-      const punkt: Knut = hel ? q : (() => {
-        const lat = Number((p.lat + (q.lat - p.lat) * andel).toFixed(6)), lng = Number((p.lng + (q.lng - p.lng) * andel).toFixed(6))
-        return { x: tillX(lng), y: tillY(lat), lat, lng, fast: false, ankare: false }
-      })()
-      // Svängen i målet, och knutarna som utfarten ersätter (i en hel knut ändras dess egen sväng).
-      const efter = hel ? k[m + 2] : q
-      const iMalet = efter ? svangGrader(a, punkt, efter) : 0
-      const ersatta = hel ? m + 1 : m
-      const summa = iMalet + resten(ersatta + 1)
-      if (summa > resten(1) - UTFART_VINST) continue
-      if (iMalet > Math.max(UTFART_SVANG, skarpast(ersatta))) continue
-      if (bast && summa >= bast.summa - 1e-6) continue
-      if (friUtfart(a, punkt)) bast = { lage: m + andel, punkt, summa }
+  for (const luft of UTFART_LUFTER) {
+    if (bast) break
+    for (let m = sista - 1; m >= 1; m--) {
+      const p = k[m]!, q = k[m + 1]!
+      // På ett långt ben ligger andelarna hundratals meter isär, och den bästa
+      // linjen möter ofta benet strax efter dess början.
+      const langd = Math.hypot(q.x - p.x, q.y - p.y)
+      const andelar = [...UTFART_ANDELAR]
+      for (let s = UTFART_STEG_RUTOR; s >= 1; s--) if (s < langd * 0.25) andelar.push(s / langd)
+      for (const andel of andelar) {
+        const hel = andel === 1
+        if (!hel && (1 - andel) * langd < UTFART_REST) continue
+        const punkt: Knut = hel ? q : (() => {
+          const lat = Number((p.lat + (q.lat - p.lat) * andel).toFixed(6)), lng = Number((p.lng + (q.lng - p.lng) * andel).toFixed(6))
+          return { x: tillX(lng), y: tillY(lat), lat, lng, fast: false, ankare: false }
+        })()
+        // Svängen i målet, och knutarna som utfarten ersätter (i en hel knut ändras dess egen sväng).
+        const efter = hel ? k[m + 2] : q
+        const iMalet = efter ? svangGrader(a, punkt, efter) : 0
+        const ersatta = hel ? m + 1 : m
+        const summa = iMalet + resten(ersatta + 1)
+        if (summa > resten(1) - UTFART_VINST) continue
+        if (iMalet > Math.max(UTFART_SVANG, skarpast(ersatta))) continue
+        if (bast && summa >= bast.summa - 1e-6) continue
+        if (friUtfart(a, punkt, luft)) bast = { lage: m + andel, punkt, summa }
+      }
     }
   }
   return bast
