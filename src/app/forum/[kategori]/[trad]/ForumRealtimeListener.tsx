@@ -62,6 +62,7 @@ export default function ForumRealtimeListener({ threadId, initialCount: _initial
 
   return (
     <button
+      className="fo-nya-svar"
       onClick={reload}
       style={{
         position: 'fixed',
