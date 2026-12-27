@@ -22,7 +22,7 @@ import { useState, useEffect, useRef, type CSSProperties, type ReactNode } from 
 import Link from 'next/link'
 import PlaneraMap from './PlaneraMapDynamic'
 import LangsVagen, { type LangsPost } from './LangsVagen'
-import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
+import { estimateTravelTime, marginalFor, MARGINAL, type BoatProfile } from '@/lib/routeTime'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
@@ -576,7 +576,7 @@ export default function PlaneraRouteSection({
               <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', marginTop: 18, color: 'var(--txt)' }}>
                 <div style={tidStil}>
                   <Tid p={batt} km={visadKm} />
-                  <div style={ETIKETT}>Restid · ~{KNOP[batt]} kn</div>
+                  <div style={ETIKETT}>Restid i {KNOP[batt]} knop</div>
                 </div>
                 <div style={{ paddingLeft: 14, borderLeft: '1px solid rgba(0,30,50,0.08)' }}>
                   {senast && !senast.ok ? (
@@ -591,6 +591,13 @@ export default function PlaneraRouteSection({
                   <div style={ETIKETT}>Solnedgång{dagsljus?.imorgon ? ' i morgon' : ''}</div>
                 </div>
               </div>
+              {/* Marginalen som egen rad (2026-12-27). Förut låg den dold i
+                  restiden, som då inte stämde med farten bredvid. */}
+              {senast?.ok && visadKm > 0 && (
+                <div style={{ ...ETIKETT, marginTop: 12, lineHeight: 1.45 }}>
+                  Avgå senast har {Math.round(MARGINAL * 100)} % marginal för väder, trafik och paus: {marginalFor(visadKm, batt).label} på den här rutten.
+                </div>
+              )}
             </>
           )}
 
