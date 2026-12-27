@@ -89,6 +89,8 @@ Filnamnen och innehållet är krypterade med rclone crypt. Lösenfrasen finns so
 
 Kopian läggs i den delade enheten Svalla, mappen `svalla-backup`. Saknas `GDRIVE_SA_JSON` eller `GDRIVE_SHARED_DRIVE_ID` stoppar körningen med fel och ingen kopia tas. Kopian får aldrig läggas som GitHub-artifact, för repot är publikt (ändrat 2026-12-26). Körningen skriver en kort sammanfattning till step summary: storlek på databasfilen, antal tabeller i dumpen, antal Storage-objekt och deras sammanlagda storlek.
 
+Prova en kopia som ligger som GitHub-artifact: starta arbetsflödet för hand med `jobb=restore`, `run_id` och `artifact`. Jobbet återställer databasen till en tillfällig Postgres, jämför med produktionen i en transaktion som bara får läsa, dekrypterar alla filer i Storage och jämför dem med databasens egen lista. Loggen är öppen för alla, så den visar aldrig filnamn eller innehåll. Skillnader mot i dag är väntade när kopian är äldre.
+
 Återställa från Drive:
 
 1. Installera rclone och ställ in en drive-remote mot den delade enheten och en crypt-remote med samma lösenfras (`rclone config`).
