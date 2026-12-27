@@ -35,7 +35,8 @@ const PAR: Array<[string, string, number]> = [
   ['ingmarso', 'orno', 59.5],     // ny 59,25
   ['finnhamn', 'namdo', 38.7],    // ny 38,45
   ['loka', 'namdo', 30.7],        // ny 30,51
-  ['smadalaroe', 'dalaroe', 5.6], // ny 5,52
+  // 2026-12-27: båda hamnarna flyttade till sina bryggor (data/hamnlagen.json), 5,52 blev 6,19.
+  ['smadalaroe', 'dalaroe', 6.3], // ny 6,19
 ]
 
 describe('samma sträcka ger samma väg åt båda håll', () => {
