@@ -23,11 +23,13 @@ export default function OVal({ valda, onValj }: { valda: string[]; onValj: (slug
   const forslag = foreslaOar(text)
   const oppen = valda.length === 0 && !stangd && forslag.length > 0
 
-  // Listan ska synas ovanför tangentbordet och bottenmenyn när den öppnas eller växer, men fältet får inte åka upp under toppraden.
+  // Listan ska synas ovanför tangentbordet när den öppnas eller växer, men fältet får inte åka upp under toppraden.
+  // Bottenmenyn räknas bara när den syns: på telefon göms den medan man skriver.
   useEffect(() => {
     if (!oppen || !listan.current || !faltet.current) return
     const v = window.visualViewport
-    const under = listan.current.getBoundingClientRect().bottom + (window.innerWidth < 1024 ? 88 : 16) - (v ? v.offsetTop + v.height : window.innerHeight)
+    const meny = window.innerWidth < 1024 && !document.body.classList.contains('skriver-i-telefon') ? 88 : 16
+    const under = listan.current.getBoundingClientRect().bottom + meny - (v ? v.offsetTop + v.height : window.innerHeight)
     const plats = faltet.current.getBoundingClientRect().top - (v?.offsetTop ?? 0) - 110
     if (under > 0 && plats > 0) window.scrollBy({ top: Math.min(under, plats) })
   }, [oppen, forslag.length])

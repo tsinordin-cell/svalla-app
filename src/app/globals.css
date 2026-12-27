@@ -1553,8 +1553,9 @@ img {
   .svalla-nav--kompakt .nav-fab-wrap { gap: 0 !important; }
   .svalla-nav--kompakt .nav-tab-link[aria-current="page"]::before { inset: 4px 3px; }
   .svalla-nav--kompakt .nav-fab-mobile { transform: scale(0.8); }
-  /* Tangentbordet är uppe (Nav.tsx): menyn och Thorkels ruta tonas bort så att fältet man skriver i får platsen. */
-  body.skriver-i-telefon nav.svalla-nav, body.skriver-i-telefon .fb-ruta { opacity: 0; visibility: hidden; }
+  /* Någon skriver på telefonen (Nav.tsx, tangentbord.ts): allt som flyter längst ner göms, så att fältet får platsen.
+     Kvar är Toast och OfflineToast: korta besked om det man just gjorde, som inte går att trycka på. */
+  body.skriver-i-telefon :is(nav.svalla-nav, .fb-ruta, .fb-flytande, .install-prompt, .push-prompt, .kakruta, .fo-nya-svar) { opacity: 0; visibility: hidden; }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
   nav.svalla-nav {

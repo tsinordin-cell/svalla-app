@@ -63,6 +63,7 @@ export default function CookieConsent() {
   return (
     <div
       role="dialog"
+      className="kakruta"
       aria-label="Cookie-inställningar"
       style={{
         /* 2026-09-28 (Toms beslut, förslag 1 i appgenomgången): en låg remsa i

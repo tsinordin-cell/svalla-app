@@ -7,8 +7,8 @@ import Tangentbord from './Tangentbord'
  * Visar en förhandsvisningssida i en telefonram (t.ex. 390 x 844), eftersom
  * testwebbläsaren inte kan bli smalare än 500 px. Sidor under /designforslag/ och
  * appsidorna med bottenmenyn (2026-12-16, för att testa glaskapseln). `ned` och `upp`
- * skrollar sidan i ramen (px). `tangentbord` (px) krymper ramen när man trycker i ett skrivfält, så som
- * telefonens tangentbord gör (2026-12-26). Bara förhandsversioner, aldrig på svalla.se (2026-12-15).
+ * skrollar sidan i ramen (px). `tangentbord` (px) gör ramen till en pekskärm och krymper den när man trycker
+ * i ett skrivfält, så som telefonens tangentbord gör (2026-12-26). `tangentbord=0` är pekskärm utan krympning. Bara förhandsversioner, aldrig på svalla.se (2026-12-15).
  */
 export const metadata: Metadata = {
   title: 'Förhandsvisning i telefonram',
@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
         <iframe data-ram title="Förhandsvisning" src={sida} style={{ width: w, height: h, border: 0, display: 'block' }} />
       </div>
       <Skroll ned={ned} upp={upp} />
-      {tangentbord > 0 && <Tangentbord px={tangentbord} h={h} />}
+      {sp.tangentbord !== undefined && <Tangentbord px={tangentbord} h={h} />}
     </div>
   )
 }
