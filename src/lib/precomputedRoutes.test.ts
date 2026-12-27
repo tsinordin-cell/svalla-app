@@ -206,10 +206,12 @@ describe('precomputed-routes', () => {
  */
 describe('hamn till hamn svarar ur filen', () => {
   const TOL = 0.0008 // samma som lookupPrecomputed i seaPathfinder.ts
-  const nara = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) =>
-    Math.abs(a.lat - b.lat) < TOL && Math.abs(a.lng - b.lng) < TOL
+  type Punkt = { lat: number; lng: number }
+  const nara = (a: Punkt, b: Punkt) => Math.abs(a.lat - b.lat) < TOL && Math.abs(a.lng - b.lng) < TOL
+  const samma = (a: Punkt, b: Punkt) => a.lat === b.lat && a.lng === b.lng
   const medVag = ROUTES.filter(r => r.waypoints && r.waypoints.length >= 2)
-  const iFilen = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) =>
+  /** Rutten uppslaget lämnar ut för paret: den första i filen inom toleransen, åt endera hållet. */
+  const iFilen = (a: Punkt, b: Punkt) =>
     medVag.find(r => (nara(r.from, a) && nara(r.to, b)) || (nara(r.from, b) && nara(r.to, a)))
 
   /**
@@ -230,21 +232,50 @@ describe('hamn till hamn svarar ur filen', () => {
   it('varje hamnpar utan sluss finns i filen, utom de som står här med skäl', () => {
     const saknas: string[] = []
     const overflodiga: string[] = []
+    const flyttade: string[] = []
     for (let i = 0; i < DEPARTURES.length; i++) {
       for (let j = i + 1; j < DEPARTURES.length; j++) {
         const a = DEPARTURES[i]!, b = DEPARTURES[j]!
         if (requiresLock(a, b)) continue
         const nyckel = [a.id, b.id].sort().join('|')
         const undantag = UTAN_FIL.has(a.id) || UTAN_FIL.has(b.id) || INGEN_VAG.has(nyckel)
-        const finns = iFilen(a, b) !== undefined
-        if (!finns && !undantag) saknas.push(nyckel)
-        if (finns && INGEN_VAG.has(nyckel)) overflodiga.push(nyckel)
+        const r = iFilen(a, b)
+        if (!r && !undantag) saknas.push(nyckel)
+        if (r && INGEN_VAG.has(nyckel)) overflodiga.push(nyckel)
+        // Uppslaget har 80 m tolerans. Flyttas en hamn kortare än så träffar
+        // det fortfarande den gamla rutten, som slutar där hamnen låg förut
+        // (granskningen 2026-12-27: en punkt 65 m från hamnen fick en väg som
+        // började upp till 4 km från den räknade). Rutten ska därför ha
+        // hamnarnas koordinater på siffran.
+        if (r && !((samma(r.from, a) && samma(r.to, b)) || (samma(r.from, b) && samma(r.to, a)))) flyttade.push(`${nyckel}: ${r.id}`)
       }
     }
     // Saknas ett par: kör  npx tsx scripts/lagg-till-precompute.ts --alla
     expect(saknas).toEqual([])
     // Har ett par i INGEN_VAG fått en väg ska det strykas ur listan.
     expect(overflodiga).toEqual([])
+    // Har en hamn flyttats: ta bort hamnens gamla rutter ur filen och kör --alla.
+    expect(flyttade).toEqual([])
+  })
+
+  it('par som inte ska ha en färdig rutt har ingen', () => {
+    // /api/route/calculate stoppar slusspar före uppslaget, men /api/route/via
+    // och turLinje.ts gör det inte: de hade lämnat ut filens rutt. Detsamma
+    // gäller hamnarna i UTAN_FIL.
+    const fel: string[] = []
+    for (let i = 0; i < DEPARTURES.length; i++) {
+      for (let j = i + 1; j < DEPARTURES.length; j++) {
+        const a = DEPARTURES[i]!, b = DEPARTURES[j]!
+        if (!(requiresLock(a, b) || UTAN_FIL.has(a.id) || UTAN_FIL.has(b.id))) continue
+        const r = iFilen(a, b)
+        if (r) fel.push(`${a.id}|${b.id}: ${r.id}`)
+      }
+    }
+    expect(fel).toEqual([])
+  })
+
+  it('varje rutt har ett eget id', () => {
+    expect(new Set(ROUTES.map(r => r.id)).size).toBe(ROUTES.length)
   })
 
   it('filen är räknad på dagens underlag (raster, strandkanter, passager, zoner)', () => {
@@ -255,16 +286,41 @@ describe('hamn till hamn svarar ur filen', () => {
     expect(meta?.underlag).toEqual(ruttunderlag())
   })
 
-  // Var 25:e hamnrutt upp till 60 km, och var 400:e hur lång den än är, i
-  // filens ordning. Urvalet är fast, så testet ger samma svar varje gång.
-  // Långa rutter tar sekunder att räkna, därför är de få. MÄTT 2026-12-27:
-  // 51 rutter, 4,5 till 79 km, hälften över 37 km. Hela testet tar cirka 10 s.
-  const hamnrutter = medVag.filter(r => DEPARTURES.some(d => nara(d, r.from)) && DEPARTURES.some(d => nara(d, r.to)))
-  const URVAL = hamnrutter.filter((r, i) => (i % 25 === 7 && r.distanceKm <= 60) || i % 400 === 7)
+  // Urvalet som räknas om i varje bygge. Fast, så testet ger samma svar varje
+  // gång. Tre delar, i filens ordning:
+  //   1. var 25:e hamnrutt upp till 60 km,
+  //   2. var 150:e mellan 60 och 100 km och var 100:e över 100 km (de tar
+  //      sekunder att räkna, därför är de få),
+  //   3. den kortaste rutten för varje hamn som ännu inte är ände i urvalet,
+  //      så att ingen hamn står utanför.
+  // Poster, inte hamnpar: 276 av filens rutter är samma sträcka åt andra
+  // hållet och lämnas aldrig ut (första träffen vinner). De räknas med här.
+  // MÄTT 2026-12-27: 70 rutter (50 + 3 + 3 + 14), 0,9 till 137 km, 54 av dem
+  // tillagda med --alla. Hela testfilen tar cirka 21 s.
+  const arHamn = (p: Punkt) => DEPARTURES.some(d => samma(d, p))
+  const hamnrutter = medVag.filter(r => arHamn(r.from) && arHamn(r.to))
+  const URVAL = (() => {
+    const ut = new Set(hamnrutter.filter((r, i) => i % 25 === 7 && r.distanceKm <= 60))
+    hamnrutter.filter(r => r.distanceKm > 60 && r.distanceKm <= 100).forEach((r, i) => { if (i % 150 === 75) ut.add(r) })
+    hamnrutter.filter(r => r.distanceKm > 100).forEach((r, i) => { if (i % 100 === 50) ut.add(r) })
+    const ande = (d: Punkt) => [...ut].some(r => samma(r.from, d) || samma(r.to, d))
+    for (const d of DEPARTURES) {
+      if (ande(d)) continue
+      const kortast = hamnrutter.filter(r => samma(r.from, d) || samma(r.to, d))
+        .sort((x, y) => x.distanceKm - y.distanceKm || x.id.localeCompare(y.id))[0]
+      if (kortast) ut.add(kortast)
+    }
+    return [...ut]
+  })()
 
-  it('urvalet är stort nog för att betyda något', () => {
+  it('urvalet täcker varje hamn och alla längder', () => {
     expect(hamnrutter.length).toBeGreaterThan(2000)
-    expect(URVAL.length).toBeGreaterThan(45)
+    expect(URVAL.length).toBeGreaterThan(55)
+    expect(URVAL.filter(r => r.distanceKm > 60 && r.distanceKm <= 100).length).toBeGreaterThanOrEqual(3)
+    expect(URVAL.filter(r => r.distanceKm > 100).length).toBeGreaterThanOrEqual(2)
+    const utan = DEPARTURES.filter(d => hamnrutter.some(r => samma(r.from, d) || samma(r.to, d))
+      && !URVAL.some(r => samma(r.from, d) || samma(r.to, d))).map(d => d.id)
+    expect(utan).toEqual([])
   })
 
   it('filens väg är den väg vägsökningen räknar i dag (urval)', () => {
@@ -277,10 +333,13 @@ describe('hamn till hamn svarar ur filen', () => {
       if (svar.quality !== 'grid' || JSON.stringify(svar.path) !== JSON.stringify(r.waypoints)) olika.push(r.id)
     }
     expect(olika).toEqual([])
-  }, 180_000)
+  }, 240_000)
 
-  it('produktionen svarar ur filen, och med samma linje åt båda håll', () => {
-    for (const r of URVAL.slice(0, 12)) {
+  it('produktionen svarar ur filen åt båda håll', () => {
+    // Att hemvägen är samma linje baklänges följer här av att uppslaget
+    // vänder filens väg. Att RÄKNINGEN ger samma väg åt båda håll prövas i
+    // sammaVag.test.ts.
+    for (const r of URVAL.filter((_, i) => i % 4 === 0)) {
       const dit = findSeaPathWithQuality(r.from.lat, r.from.lng, r.to.lat, r.to.lng)
       const hem = findSeaPathWithQuality(r.to.lat, r.to.lng, r.from.lat, r.from.lng)
       expect(dit.quality, r.id).toBe('precomputed')

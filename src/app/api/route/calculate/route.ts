@@ -179,7 +179,7 @@ function avgorSkal(
  * spärren i findSeaPathWithQuality. En sådan väg till eller från en hamn vid
  * avskilt vatten slutar i fel vik och får inte visas, oavsett när den räknades.
  * Cachen ändras inte här: svaret filtreras, raden står kvar som den var.
- * Handvaliderade rutter (precomputed) berörs inte.
+ * Färdigräknade rutter (precomputed) berörs inte.
  */
 function avskildCacheVag(
   quality: RouteQuality, startLat: number, startLng: number, endLat: number, endLng: number,
@@ -294,8 +294,9 @@ export async function POST(req: NextRequest) {
     // Start och mal ar samma hamn. Utan sparren svarade API:t med en
     // "rutt" pa tre waypoint-punkter (uppmatt 2026-08-16: Sigtuna->Sigtuna
     // gav waypoint 3p) - nonsens som dessutom gick att dela via URL.
-    // 200 m ar val under minsta hamnavstand (Steninge->Flottvik ar 740 m),
-    // sa ingen riktig rutt kan falla pa den. Grov plan approximation racker
+    // Ett hamnpar ligger narmare an sa (MATT 2026-12-27: Tappstrom och
+    // Ekero, 161 m) och far alltsa det har svaret. Narmast darefter ar
+    // Tullinges tva hamnar, cirka 470 m. Grov plan approximation racker
     // pa de har avstanden.
     {
       const dLatM = (endLat - startLat) * 111320

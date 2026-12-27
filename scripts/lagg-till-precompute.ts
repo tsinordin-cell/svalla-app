@@ -40,7 +40,7 @@
  *
  * Filen ska sedan hållas i takt med vägsökningen: ändras rastret, zonerna
  * eller sökningen körs regenerera-precompute-mot-raster.ts, som räknar om
- * varje rutt i filen med samma regel och skriver fingeravtrycket av underlaget
+ * varje rutt i filen med vägsökningen (samma anrop som --alla här) och skriver fingeravtrycket av underlaget
  * i _meta. Det här skriptet rör inte _meta: det intygar bara de rutter det
  * själv lägger till. Kör därför regenerera efteråt om underlaget har ändrats
  * sedan filen senast räknades om (testet i precomputedRoutes.test.ts säger till).
@@ -57,11 +57,11 @@
  *   --till  hamn-id:n, eller ett vattensystem ('malaren' | 'saltsjon') = alla
  *           hamnar i det systemet. Par som kräver sluss hoppas över.
  */
-import { readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { findRasterPath, pointOnLand, validatePathLand, vagIRastervatten } from '../src/lib/landMask'
 import { calculatePathDistanceKm, findSeaPathWithQuality } from '../src/lib/seaPathfinder'
 import { DEPARTURES, requiresLock, waterOf, type Departure } from '../src/lib/planner-client'
-import { delfil, forGammal } from './ruttunderlag'
+import { delfil, forGammal, ruttunderlag } from './ruttunderlag'
 
 type Route = {
   id: string
@@ -93,6 +93,7 @@ const ALLA = process.argv.includes('--alla')
 const VANTAR = new Set(['hammarby-sjostad'])
 const DEL = arg('del') // "k/n": bara var n:te par, för att köra flera processer
 const SAMLA = Number(arg('samla') || 0)
+if (DEL && !ALLA) { console.error('--del gäller bara tillsammans med --alla'); process.exit(1) }
 
 const byId = new Map(DEPARTURES.map(d => [d.id, d]))
 const fran = ALLA || SAMLA ? [...DEPARTURES] : arg('fran').split(',').filter(Boolean).map(id => {
@@ -120,7 +121,23 @@ type Punkt = { lat: number; lng: number }
 function finnsRutt(a: Punkt, b: Punkt): boolean {
   return data.routes.some(r => (nara(r.from, a) && nara(r.to, b)) || (nara(r.from, b) && nara(r.to, a)))
 }
-const finns = (a: Departure, b: Departure) => finnsRutt(a, b)
+const samma = (a: Punkt, b: Punkt) => a.lat === b.lat && a.lng === b.lng
+/**
+ * Rutten som uppslaget lämnar ut för paret: den första i filen inom
+ * toleransen, åt endera hållet. Den ska ha hamnarnas exakta koordinater.
+ * Har en hamn flyttats mindre än 80 m träffar uppslaget fortfarande den gamla
+ * rutten, som slutar där hamnen låg förut (granskningen 2026-12-27). Då
+ * avbryts körningen: den gamla rutten ska bort ur filen först.
+ */
+const forsta = (a: Punkt, b: Punkt) => data.routes.find(r => (nara(r.from, a) && nara(r.to, b)) || (nara(r.from, b) && nara(r.to, a)))
+const flyttade: string[] = []
+const finns = (a: Departure, b: Departure): boolean => {
+  const r = forsta(a, b)
+  if (!r) return false
+  const exakt = (samma(r.from, a) && samma(r.to, b)) || (samma(r.from, b) && samma(r.to, a))
+  if (!exakt) flyttade.push(`${r.id} (för ${a.id} och ${b.id})`)
+  return true
+}
 
 const gcKm = (a: Departure, b: Departure) => {
   const R = 6371.0088, toR = (x: number) => x * Math.PI / 180
@@ -142,11 +159,19 @@ const ordning: number[] = []
  * träffas inte av en hamnsökning och står kvar orörda.
  */
 const tagnaId = new Set(data.routes.map(r => r.id))
-const ledigtId = (id: string): string => (tagnaId.has(id) ? `${id}_hamnpar` : id)
+const ledigtId = (id: string): string => {
+  let ny = id
+  for (let n = 1; tagnaId.has(ny); n++) ny = n === 1 ? `${id}_hamnpar` : `${id}_hamnpar${n}`
+  tagnaId.add(ny)
+  return ny
+}
 if (SAMLA) {
   for (let k = 0; k < SAMLA; k++) {
-    const del = JSON.parse(readFileSync(delfil('ny', k), 'utf8')) as { nya: Route[]; ordning: number[]; ogiltiga: number; skapad?: number }
-    if (forGammal(del.skapad)) { console.error(`AVBRYTER: del ${k} är från en äldre körning, inget skrivet. Kör delarna igen.`); process.exit(1) }
+    if (!existsSync(delfil('ny', k))) { console.error(`AVBRYTER: del ${k} saknas, inget skrivet. Kör alla delar 0 till ${SAMLA - 1} av ${SAMLA}.`); process.exit(1) }
+    const del = JSON.parse(readFileSync(delfil('ny', k), 'utf8')) as { nya: Route[]; ordning: number[]; ogiltiga: number; skapad?: number; delar?: number; underlag?: Record<string, string> }
+    if (forGammal(del.skapad) || del.delar !== SAMLA || JSON.stringify(del.underlag) !== JSON.stringify(ruttunderlag())) {
+      console.error(`AVBRYTER: del ${k} är från en äldre körning, från en körning med annat antal delar eller räknad på annat underlag, inget skrivet. Kör delarna igen.`); process.exit(1)
+    }
     if (del.ogiltiga > 0) { console.error(`AVBRYTER: del ${k} hade ${del.ogiltiga} ogiltiga vägar, inget skrivet.`); process.exit(1) }
     del.nya.forEach((r, i) => { nya.push(r); ordningAv.set(r.id, del.ordning[i]!) })
   }
@@ -229,9 +254,14 @@ for (const a of fran) {
 }
 
 console.log(`\npar: ${klara.size}  nya: ${tillagda}  fanns redan: ${fannsRedan}  sluss (hoppade): ${sluss}  saknas väg: ${saknas}  annan kvalitet än rutnät: ${annanKvalitet}  väntar (VANTAR): ${vantar}  ogiltiga: ${ogiltiga}`)
+if (flyttade.length) {
+  console.error(`AVBRYTER: ${flyttade.length} hamnpar träffar en rutt i filen som inte har hamnarnas koordinater. En hamn har flyttats: ta bort de gamla rutterna ur filen först. Inget skrivet.`)
+  for (const f of flyttade.slice(0, 20)) console.error(`  ${f}`)
+  process.exit(1)
+}
 if (ALLA && DEL) {
   const k = Number(DEL.split('/')[0])
-  writeFileSync(delfil('ny', k), JSON.stringify({ nya, ordning, ogiltiga, skapad: Date.now() }))
+  writeFileSync(delfil('ny', k), JSON.stringify({ nya, ordning, ogiltiga, skapad: Date.now(), delar: Number(DEL.split('/')[1]), underlag: ruttunderlag() }))
   console.log(`del ${DEL} skriven: ${nya.length} rutter`)
   process.exit(ogiltiga > 0 ? 1 : 0)
 }

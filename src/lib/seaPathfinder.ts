@@ -16,8 +16,9 @@ import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
 
 // ─── Pre-computed routes lookup ────────────────────────────────────────────
-// 33 verifierade rutter mot OSM coastline (500 polygoner). Validerade 2026-04-29.
-// Matchas via deterministisk lookup på lat/lng (tolerans ~50 m).
+// Färdigräknade rutter ur src/lib/data/precomputed-routes.json: vägsökningens egna
+// vägar, räknade i förväg (se scripts/lagg-till-precompute.ts). Slås upp på
+// koordinat med toleransen COORD_TOLERANCE, och första träffen i filen vinner.
 
 type PrecomputedRoute = {
   id: string
@@ -462,7 +463,7 @@ export function findSeaPath(
 /**
  * Sjölednings-kvalitet — vilken tier som faktiskt levererade rutten.
  *
- * - precomputed: hand-validerad rutt från PRECOMPUTED_ROUTES, confidence 5
+ * - precomputed: färdigräknad rutt ur filen (samma väg som grid ger, räknad i förväg), confidence 5
  * - grid: A* över land-validerat grid, confidence 4
  * - waypoint: Dijkstra över farledsgraf med land-check, confidence 3
  * - unavailable: ingen säker rutt kunde beräknas — RITA INGEN LINJE, confidence 0
@@ -641,7 +642,7 @@ function sokSjovag(
   //    produktion: varenda rutt till eller från de två svarade
   //    "no_sea_route" sedan de lades till, trots att rastret hittar väg
   //    (Stadshuskajen → Stallarholmen 74 km). Därför (a) kontrolleras
-  //    precompute FÖRE spärren — en handvaliderad rutt i filen är i sig
+  //    precompute FÖRE spärren — en färdigräknad rutt i filen är i sig
   //    bevis på vatten — och (b) undantas hamnar ur vår egen lista som är
   //    märkta malaren/saltsjon. Insjöhamnar (water: 'insjo', Tullinge) är
   //    inte undantagna: spärren är skriven för dem.

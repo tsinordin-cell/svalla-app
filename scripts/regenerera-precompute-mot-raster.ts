@@ -26,9 +26,13 @@
  * längs strandkanten får ligga kvar.
  *
  * REGLER
- *   - Samma sökning som produktionen: findRasterPath med exakta ändar och
- *     samma regel för anroparens punkter som findPathViaGrid i
- *     seaPathfinder.ts. Ingen egen matematik.
+ *   - Samma sökning som produktionen: findSeaPathWithQuality med
+ *     utanFardiga, alltså precis det API:t hade svarat om filen inte fanns.
+ *     Ingen egen regel här. Förut räknade skriptet med findRasterPath och en
+ *     egen kopia av regeln för ändpunkterna. MÄTT 2026-12-27: kopian gav
+ *     samma svar för alla ändar i filen, men den hade inte följt med om
+ *     vägsökningen ändrats. Svarar vägsökningen annat än 'grid' räknas
+ *     rutten som SAKNAS och inget skrivs.
  *   - Varje rutt byts mot vägsökningens väg. Blir den mer än 2 % och 0,2 km
  *     längre skrivs det ut som LÄNGRE: den gamla gick då genom ett sund som
  *     rastret har stängt.
@@ -56,9 +60,9 @@
  *   for k in 0 1 2 3; do npx tsx scripts/regenerera-precompute-mot-raster.ts --del=$k/4 & done; wait
  *   npx tsx scripts/regenerera-precompute-mot-raster.ts --samla=4          # eller --samla=4 --torr
  */
-import { readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { findRasterPath, pointOnLand, validatePathLand, vagIRastervatten } from '../src/lib/landMask'
-import { calculatePathDistanceKm } from '../src/lib/seaPathfinder'
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { validatePathLand, vagIRastervatten } from '../src/lib/landMask'
+import { calculatePathDistanceKm, findSeaPathWithQuality } from '../src/lib/seaPathfinder'
 import { delfil, forGammal, ruttmeta, ruttunderlag } from './ruttunderlag'
 
 type Route = {
@@ -78,7 +82,7 @@ const DEL = process.argv.find(a => a.startsWith('--del='))?.slice(6) // "k/n"
 const SAMLA = Number(process.argv.find(a => a.startsWith('--samla='))?.slice(8) ?? 0)
 if ([BARA, DEL, SAMLA || undefined].filter(Boolean).length > 1) { console.error('ange högst ett av --bara, --del och --samla'); process.exit(1) }
 const [DEL_K, DEL_N] = DEL ? DEL.split('/').map(Number) as [number, number] : [0, 1]
-type Delfil = { rutter: Record<string, Route>; rader: string[]; bytta: number; langre: number; saknas: number; oforandrade: number; ogiltiga: number; skapad: number; underlag: Record<string, string> }
+type Delfil = { rutter: Record<string, Route>; rader: string[]; bytta: number; langre: number; saknas: number; oforandrade: number; ogiltiga: number; skapad: number; underlag: Record<string, string>; delar: number }
 
 const data = JSON.parse(readFileSync(FIL, 'utf8')) as { routes: Route[]; _meta?: unknown }
 let bytta = 0, langre = 0, saknas = 0, oforandrade = 0, ogiltiga = 0
@@ -94,10 +98,11 @@ if (SAMLA) {
   // Slå ihop delarna. Varje rutt med väg ska ha räknats av exakt en process.
   const allaRaknade: Record<string, Route> = {}
   for (let k = 0; k < SAMLA; k++) {
+    if (!existsSync(delfil('omr', k))) { console.error(`AVBRYTER: del ${k} saknas, inget skrivet. Kör alla delar 0 till ${SAMLA - 1} av ${SAMLA}.`); process.exit(1) }
     const d = JSON.parse(readFileSync(delfil('omr', k), 'utf8')) as Delfil
     // En del från en äldre körning, eller räknad på andra datafiler än dagens, får inte intyga något.
-    if (forGammal(d.skapad) || JSON.stringify(d.underlag) !== JSON.stringify(ruttunderlag())) {
-      console.error(`AVBRYTER: del ${k} är från en äldre körning eller räknad på annat underlag, inget skrivet. Kör delarna igen.`); process.exit(1)
+    if (forGammal(d.skapad) || d.delar !== SAMLA || JSON.stringify(d.underlag) !== JSON.stringify(ruttunderlag())) {
+      console.error(`AVBRYTER: del ${k} är från en äldre körning, från en körning med annat antal delar eller räknad på annat underlag, inget skrivet. Kör delarna igen.`); process.exit(1)
     }
     Object.assign(allaRaknade, d.rutter)
     rader.push(...d.rader)
@@ -117,16 +122,10 @@ for (const r of SAMLA ? [] : data.routes) {
   if (DEL && plats % DEL_N !== DEL_K) continue
   const gammal = r.waypoints.map(q => [q[0]!, q[1]!] as [number, number])
   const kmGammal = km3(gammal)
-  const p = findRasterPath(r.from.lat, r.from.lng, r.to.lat, r.to.lng, undefined, { exaktaAndar: true })
-  if (!p || p.length < 2) { saknas++; rader.push(`  SAKNAS  ${r.id}: ingen väg i rastret, gammal behålls (${kmGammal} km)`); nya.push(r); continue }
-  // Anroparens punkter, samma regel som findPathViaGrid.
-  const path: Array<[number, number]> = []
-  const forst = p[0]!, sist = p[p.length - 1]!
-  if (!(forst[0] === r.from.lat && forst[1] === r.from.lng) && !pointOnLand(r.from.lat, r.from.lng)
-    && vagIRastervatten([[r.from.lat, r.from.lng], forst]).ok) path.push([r.from.lat, r.from.lng])
-  path.push(...p)
-  if (!(sist[0] === r.to.lat && sist[1] === r.to.lng) && !pointOnLand(r.to.lat, r.to.lng)
-    && vagIRastervatten([sist, [r.to.lat, r.to.lng]]).ok) path.push([r.to.lat, r.to.lng])
+  // Precis det produktionen hade svarat utan filen.
+  const svar = findSeaPathWithQuality(r.from.lat, r.from.lng, r.to.lat, r.to.lng, { utanFardiga: true })
+  if (svar.quality !== 'grid' || !svar.path || svar.path.length < 2) { saknas++; rader.push(`  SAKNAS  ${r.id}: vägsökningen svarar '${svar.quality}', gammal behålls (${kmGammal} km)`); nya.push(r); continue }
+  const path: Array<[number, number]> = svar.path.map(([a, b]) => [a, b])
   const v = validatePathLand(path), full = vagIRastervatten(path)
   if (!v.ok || !full.ok) { ogiltiga++; rader.push(`  OGILTIG ${r.id}: ny väg faller kontrollen vid ${v.ok ? full.landVid : v.crossesAt}`); nya.push(r); continue }
   const km = km3(path)
@@ -146,7 +145,7 @@ for (const r of SAMLA ? [] : data.routes) {
 if (DEL) {
   // En rutt som saknar väg eller föll kontrollen står kvar som den var, och räknas i summan.
   for (const r of nya) if (r.validated && r.waypoints && r.waypoints.length >= 2 && !raknade[r.id]) raknade[r.id] = r
-  const del: Delfil = { rutter: raknade, rader, bytta, langre, saknas, oforandrade, ogiltiga, skapad: Date.now(), underlag: ruttunderlag() }
+  const del: Delfil = { rutter: raknade, rader, bytta, langre, saknas, oforandrade, ogiltiga, skapad: Date.now(), underlag: ruttunderlag(), delar: DEL_N }
   writeFileSync(delfil('omr', DEL_K), JSON.stringify(del))
   console.log(`del ${DEL}: ${Object.keys(raknade).length} rutter räknade, bytta ${bytta}, ogiltiga ${ogiltiga}, saknas ${saknas}`)
   process.exit(0)
