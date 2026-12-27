@@ -200,20 +200,22 @@ describe('precomputed-routes', () => {
     // land till belagda lägen (data/hamnlagen.json).
     //   - Borta: Färentuna–Birka. Hamnen ligger nu vid gästbryggan i Karlskär
     //     på Färingsös nordsida, 23,1 km mot 12,0 fågelvägen.
-    //   - Kvar: Lovö–Ekerö och Lovö–Tappström, 14,7 km mot 5,6. Lovö är nu
-    //     färjebryggan vid Drottningholm. Vägen går runt Ekerön eftersom
-    //     Tappströmskanalens östra del är stängd för sökningen.
+    // 2026-12-27, kvällen: Tappströmskanalen öppnad (Toms ja, Trafikverket:
+    // allmän farled). Fem par borta ur listan:
+    //   - Lovö–Ekerö och Lovö–Tappström, 14,7 km → 6,9 och 7,0.
+    //   - Ekerö–Slagsta och Tappström–Slagsta, 22,2 km → 5,2 och 5,4.
+    //   - Ekerö–Birka, 42,1 km → 25,1.
     // INTE UNDERSÖKT för något av paren: om en kortare väg finns genom ett
     // sund som rastret har stängt. Inget sund får öppnas utan att någon som
     // känner vattnen har bekräftat det (CLAUDE.md p38).
     expect(kvar).toEqual([
-      'boson_to_morko', 'ekero_to_birka', 'ekero_to_slagsta', 'fjaderholmarna_to_morko',
+      'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',
       'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
-      'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket', 'lovo_to_ekero', 'lovo_to_tappstrom',
+      'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket',
       'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
       'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_vartahamnen',
-      'tappstrom_to_slagsta', 'vartahamnen_to_morko',
+      'vartahamnen_to_morko',
     ])
   })
 })
@@ -253,10 +255,11 @@ describe('hamn till hamn svarar ur filen', () => {
   const UTAN_FIL = new Set(['tullinge-batsallskap', 'tullinge-segelsallskap', 'hammarby-sjostad'])
   /**
    * Hamnpar utan sluss emellan där vägsökningen ändå inte ger någon väg.
-   * MÄTT 2026-12-27. Fågelvägen mellan Ekerö och Jungfrusund är 2,7 km. Orsaken
-   * är inte undersökt. Listan ska bara krympa.
+   * Tom sedan 2026-12-27: Ekerö–Jungfrusund och Jungfrusund–Tappström saknade
+   * väg för att Tappströmskanalens östra del var stängd. Nu 3,9 och 4,0 km.
+   * Listan ska förbli tom.
    */
-  const INGEN_VAG = new Set(['ekero|jungfrusund', 'jungfrusund|tappstrom'])
+  const INGEN_VAG = new Set<string>([])
 
   it('varje hamnpar utan sluss finns i filen, utom de som står här med skäl', () => {
     const saknas: string[] = []

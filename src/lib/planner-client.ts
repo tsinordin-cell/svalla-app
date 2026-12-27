@@ -162,11 +162,13 @@ export const DEPARTURES: Departure[] = [
   { id: 'lambaro',        name: 'Lambarö',           lat: 59.36599, lng: 17.80645, region: 'Mälaren', emoji: '', water: 'malaren' },
   // Lovön har ingen gästhamn i Ekerö kommuns förteckning. Hamnen är öns färjebrygga vid Drottningholms slott (data/hamnlagen.json).
   { id: 'lovo',           name: 'Lovö (Drottningholm)', lat: 59.32318, lng: 17.89091, region: 'Mälaren', emoji: '', water: 'malaren' },
-  { id: 'tappstrom',      name: 'Tappström',         lat: 59.29277, lng: 17.81133, region: 'Mälaren', emoji: '', water: 'malaren' },
+  // 2026-12-27: punkten flyttad 20 m, från 59.29277, 17.81133 till kanalens mittlinje närmast färjebryggan, när Tappströmskanalen fick sin mittlinje.
+  { id: 'tappstrom',      name: 'Tappström',         lat: 59.292739, lng: 17.811679, region: 'Mälaren', emoji: '', water: 'malaren' },
   // Gästbryggan vid Ekerö centrum i Tappströmskanalen (2026-12-13). Förut 59.2798, 17.7902, på land.
   // KÄLLA: https://www.upplevekero.se/se--gora/natur--friluftsliv/batar--gasthamnar/tappstrom-ekero — "Här lägger du till vid Ekerö centrum. Glasskiosk och café finns vid gästbryggan." och "Läge: 5917N 1749E" (Ekerö kommun, läst 2026-12-13).
   // Läget avläst i Lantmäteriets Min karta (hamnsymbolen vid Ekerö centrum i Tappström): SWEREF 99 TM N 6575966, E 660282 (läst 2026-12-13), omräknat till WGS84. Stämmer med kommunens 59°17′ N, 17°49′ E.
-  { id: 'ekero',          name: 'Ekerö',             lat: 59.292121, lng: 17.814238, region: 'Mälaren', emoji: '', water: 'malaren' },
+  // 2026-12-27: punkten flyttad 5 m norrut, från hamnsymbolen (59.292121, 17.814238) till kanalens mittlinje, när Tappströmskanalen öppnades för ruttsökningen. Rutten gjorde annars en krok på 10 m.
+  { id: 'ekero',          name: 'Ekerö',             lat: 59.292164, lng: 17.814282, region: 'Mälaren', emoji: '', water: 'malaren' },
   { id: 'slagsta',        name: 'Slagsta',           lat: 59.26002, lng: 17.85934, region: 'Mälaren', emoji: '', water: 'malaren' },
   // KÄLLA: https://www.upplevekero.se/se--gora/natur--friluftsliv/batar--gasthamnar/karlskar-faringso — gästbrygga med 10 platser, hamnvärd Karlskärs Båtklubb, läge 5925N 1740E (Ekerö kommun, läst 2026-12-27 via webbsökning).
   // Hette "Färentuna (Skarven)" och låg på en åker: Skarven är en fjärd, inte en hamn.
