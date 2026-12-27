@@ -81,7 +81,7 @@ const ITEMS: LandingItem[] = [
  description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Cirka 30 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
  href: '/o/moja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
-    // UPPMÄTT: precomputed-routes stromkajen_to_möja 54,9 km = 29,7 NM till Möjaström brygga, validated (omräknad 2026-12-27; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
+    // UPPMÄTT: precomputed-routes stromkajen_to_möja 55,0 km = 29,7 NM till Möjaström brygga, validated (omräknad 2026-12-27; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
     meta: 'Mellanskärgården · 30 sjömil',
  },
  {

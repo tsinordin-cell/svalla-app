@@ -44,7 +44,7 @@ const ITEMS: LandingItem[] = [
     description: 'Mellanskärgårdens klassiska seglarö med gästhamn i Berg. Lanthandel och restauranger gör det enkelt att stanna flera dagar.',
     href: '/o/moja',
     // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
-    // UPPMÄTT: precomputed-routes stromkajen_to_möja 54,9 km = 29,7 NM till Möjaström brygga, validated (omräknad 2026-12-27)
+    // UPPMÄTT: precomputed-routes stromkajen_to_möja 55,0 km = 29,7 NM till Möjaström brygga, validated (omräknad 2026-12-27)
     meta: 'Mellanskärgården · 30 sjömil från Stockholm',
   },
   {

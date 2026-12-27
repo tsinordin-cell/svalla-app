@@ -152,6 +152,10 @@ export function finmaskLage(): { rutor: number; stangda: number } {
 //      UTFARTEN). Vägsökningen i övrigt går aldrig i en landruta.
 //   2. Kontrollen (vagIRastervatten) godkänner en sträcka genom en sådan ruta
 //      om den inte rör en spärrad delruta.
+//   3. En rutt får börja och sluta i en fri delruta (pointOnLand, andeIVatten).
+//      Därför kan en hamn ligga intill sin brygga i stället för i första rutan
+//      som är vatten i sin helhet, 25 till 75 m ut. MÄTT 2026-12-27: 61 av 80
+//      hamnar låg 20 m eller mer från land.
 //
 // En landruta som inte står i filen är spärrad i sin helhet. Saknas filen
 // eller en ruta i den blir svaret alltså alltid "land".
@@ -174,6 +178,16 @@ const STRAND = new Map<number, number>()
     // Bara landrutor: en ruta som är vatten har sina delrutor i finmasken.
     if (landNr(i)) STRAND.set(i, tal.getUint32(o + 4, true))
   }
+}
+
+/** Ligger punkten (i rutenheter) i en landruta nära en hamn, i en delruta där kartan har vatten och inget land inom 5 m? */
+function strandFri(x: number, y: number): boolean {
+  const c = Math.floor(x), r = Math.floor(y)
+  if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
+  const mask = STRAND.get(r * R.cols + c)
+  if (mask === undefined) return false
+  const bit = Math.min(FIN_DEL - 1, Math.floor((y - r) * FIN_DEL)) * FIN_DEL + Math.min(FIN_DEL - 1, Math.floor((x - c) * FIN_DEL))
+  return (mask & (1 << bit)) === 0
 }
 
 /** Läget för testerna: hur många landrutor strandmasken har fria delrutor i. */
@@ -498,12 +512,15 @@ export function inMaskCoverage(lat: number, lng: number): boolean {
 
 /**
  * Är punkten på land? En punkt i en landruta är land, utom på mittlinjen
- * genom en farbar passage (se RÄLSEN ovan).
+ * genom en farbar passage (se RÄLSEN ovan) och i en delruta som strandmasken
+ * har fri (se STRANDMASKEN ovan).
  * false utanför täckning = OKÄNT, inte "vatten". Se inMaskCoverage.
  */
 export function pointOnLand(lat: number, lng: number): boolean {
   if (!inMaskCoverage(lat, lng)) return false
   if (!filLand(Math.floor(tillY(lat)), Math.floor(tillX(lng)))) return false
+  // Vatten enligt kartan inne i en landruta nära en hamn (se STRANDMASKEN).
+  if (strandFri(tillX(lng), tillY(lat))) return false
   return !paMittlinje(lat, lng)
 }
 
@@ -696,11 +713,13 @@ export function vagIRastervatten(
  * väg som sparades före den håller mot land men kan vara längre, och gå en
  * annan väg, än samma sträcka räknad i dag.
  *
- * Flyttad 2026-12-27 från 00:15 till 14:30 UTC: sedan dess dras ruttens
- * första och sista ben rakt från bryggan (se UTFARTEN), och en väg som
- * sparades före det kan börja med en krok som planeraren inte längre visar.
+ * Flyttad 2026-12-27 från 00:15 till 23:00 UTC: sedan dess dras ruttens
+ * första och sista ben rakt från bryggan (se UTFARTEN) och hamnarna ligger
+ * intill sina bryggor (se STRANDMASKEN). En väg som sparades före det kan
+ * börja med en krok, eller 13 till 153 m från bryggan, som planeraren inte
+ * längre visar.
  */
-export const VAGSOKNING_FRAN = '2026-12-27T14:30:00Z'
+export const VAGSOKNING_FRAN = '2026-12-27T23:00:00Z'
 
 /** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
 export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
@@ -1107,7 +1126,8 @@ export function ruttensAndpunkt(lat: number, lng: number): [number, number] | nu
 
 /**
  * Får en rutt börja eller sluta i anroparens egen punkt, med en rak sträcka
- * till punkten där rutnätets väg tar vid? Punkten ska ligga i vatten, och
+ * till punkten där rutnätets väg tar vid? Punkten ska ligga i vatten (en fri
+ * delruta intill en brygga räknas, se STRANDMASKEN), och
  * sträckan ska klara den fulla kontrollen och dessutom hålla FIN_LUFT till
  * spärrade delrutor: från den punkten dras sedan genvägar, och de prövas med
  * samma luft.
@@ -1124,7 +1144,8 @@ export function andeIVatten(lat: number, lng: number, tillLat: number, tillLng: 
   if (!inom) return true
   const ax = x0 + (x1 - x0) * inom[0], ay = y0 + (y1 - y0) * inom[0]
   const bx = x0 + (x1 - x0) * inom[1], by = y0 + (y1 - y0) * inom[1]
-  return gaRutor(ax, ay, bx, by, (r, c) => finLuftKring(ax, ay, bx, by, r, c))
+  // Med strandmaskens delrutor: en punkt intill en brygga ligger i en landruta.
+  return gaRutor(ax, ay, bx, by, (r, c) => finLuftKring(ax, ay, bx, by, r, c, true))
 }
 
 function snapToWaterCell(lat: number, lng: number): [number, number] | null {
@@ -1209,12 +1230,12 @@ function finFriIRuta(
 const FIN_LUFT = 0.2
 
 /** Håller sträckan (i rutenheter) FIN_LUFT till alla spärrade delrutor i rutan (r, c) och dess åtta grannar? */
-function finLuftKring(x0: number, y0: number, x1: number, y1: number, r: number, c: number): boolean {
+function finLuftKring(x0: number, y0: number, x1: number, y1: number, r: number, c: number, medStrand = false): boolean {
   for (let dr = -1; dr <= 1; dr++)
     for (let dc = -1; dc <= 1; dc++) {
       const nr = r + dr, nc = c + dc
       if (nr < 0 || nr >= R.rows || nc < 0 || nc >= R.cols) continue
-      const mask = finMask(nr * R.cols + nc)
+      const mask = medStrand && filLand(nr, nc) ? STRAND.get(nr * R.cols + nc) ?? 0 : finMask(nr * R.cols + nc)
       if (mask !== 0 && !finFriIRuta(x0, y0, x1, y1, nr, nc, mask, FIN_LUFT)) return false
     }
   return true
@@ -1859,11 +1880,12 @@ function fasaAv(knutar: Knut[]): Knut[] {
 //     spärrad delruta har land inom 5 m. En landruta utan strandmask är land
 //     i sin helhet och hålls som vanligt på en halv rutas avstånd.
 //   - Längre ut gäller genvägskontrollens vanliga regler (se fri).
-//   - Undantaget är detsamma som för ett ankare: ligger en av sträckans två
-//     ändpunkter närmare ett hinder än marginalen får sträckan gå lika nära
-//     det hindret som ändpunkten gör, men inte närmare. Båda ändpunkterna
-//     ligger redan på vägen. En linje som stryker längs en kaj faller på det:
-//     kajen längre fram ligger längre från bryggan än marginalen.
+//   - Ligger målet närmare ett hinder än marginalen får sträckan gå lika nära
+//     det hindret som målet gör, men inte närmare: målet ligger redan på
+//     vägen. Ligger ruttens ände närmare ett hinder än marginalen får
+//     sträckan inte styra närmare än 45 grader mot det (UTFART_SIDA). En
+//     linje som stryker längs en kaj faller på det: kajen längre fram ligger
+//     längre från bryggan än marginalen.
 //
 // Av de mål som håller väljs det som ger minst sammanlagd sväng (se
 // utfartFran). Fasta knutar (mittlinjen i ett sund) hoppas aldrig över, och
@@ -1873,6 +1895,17 @@ function fasaAv(knutar: Knut[]): Knut[] {
 const UTFART_RUTOR = 6
 /** Så långt från en spärrad delruta håller utfarten, i delrutor (10 m). */
 const UTFART_LUFT = 2
+/**
+ * Hur nära ett hinder intill ruttens ände linjen får gå, som andel av ändens
+ * eget avstånd till hindret. 0,7 är sinus för 45 grader: linjen får inte styra
+ * närmare än 45 grader mot ett hinder som ligger inom UTFART_LUFT från änden.
+ * En rutt som börjar intill en brygga har kajen inom den gränsen åt flera
+ * håll, och med kravet "aldrig närmare än änden själv" håller bara linjen
+ * vinkelrätt ut från kajen.
+ */
+const UTFART_SIDA = 0.7
+/** Alla 25 delrutor spärrade. */
+const FIN_ALLA = (1 << (FIN_DEL * FIN_DEL)) - 1
 /** Så många knutar framåt prövas som mål för det första benet. */
 const UTFART_KNUTAR = 12
 /** Var på ett ben, räknat från dess början, som ett mål prövas: andelar av benet, och på långa ben även var 25:e meter den första biten. */
@@ -1900,7 +1933,8 @@ function friUtfart(a: Knut, b: Knut): boolean {
         const nr = r + dr, nc = c + dc
         if (nr < 0 || nr >= R.rows || nc < 0 || nc >= R.cols) continue
         const land = filLand(nr, nc)
-        const mask = land ? (nara ? STRAND.get(nr * R.cols + nc) : undefined) : finMask(nr * R.cols + nc)
+        // Nära änden räknas en landruta utan strandmask som spärrad i alla sina delrutor.
+        const mask = land ? (nara ? STRAND.get(nr * R.cols + nc) ?? FIN_ALLA : undefined) : finMask(nr * R.cols + nc)
         if (land && mask === undefined) {
           // Land i sin helhet: en halv ruta, eller så nära som ändpunkterna själva ligger.
           const grans = Math.min(GENVAG_MARGINAL, punktRuta(x0, y0, nc, nr), punktRuta(x1, y1, nc, nr))
@@ -1913,8 +1947,11 @@ function friUtfart(a: Knut, b: Knut): boolean {
           const kol = nc * D + (bit % D), rad = nr * D + ((bit / D) | 0)
           const d = strackaRuta(x0 * D, y0 * D, x1 * D, y1 * D, kol, rad)
           if (d === 0) return false
+          // Ett hinder som ligger närmare ruttens ände än UTFART_LUFT: linjen får
+          // inte styra närmare än 45 grader mot det (avståndet gånger UTFART_SIDA).
+          const da = punktRuta(x0 * D, y0 * D, kol, rad)
           const grans = nara
-            ? Math.max(FIN_LUFT, Math.min(UTFART_LUFT, punktRuta(x0 * D, y0 * D, kol, rad), punktRuta(x1 * D, y1 * D, kol, rad)))
+            ? Math.max(FIN_LUFT, Math.min(da < UTFART_LUFT ? da * UTFART_SIDA : UTFART_LUFT, punktRuta(x1 * D, y1 * D, kol, rad)))
             : FIN_LUFT
           if (d < grans - 1e-9) return false
         }
@@ -1950,7 +1987,9 @@ function svangGrader(a: Knut, b: Knut, c: Knut): number {
  */
 function utfartFran(k: Knut[]): { lage: number; punkt: Knut } | null {
   const a = k[0]!
-  if (k.length < 3 || landNr(Math.floor(tillY(a.lat)) * R.cols + Math.floor(tillX(a.lng)))) return null
+  // En rutt som börjar på en mittlinje lämnas. En som börjar i en fri delruta intill en brygga rätas.
+  if (k.length < 3) return null
+  if (landNr(Math.floor(tillY(a.lat)) * R.cols + Math.floor(tillX(a.lng))) && !strandFri(tillX(a.lng), tillY(a.lat))) return null
   // Benen fram till första fasta knuten, den får vara mål men aldrig hoppas över.
   let sista = Math.min(k.length - 1, UTFART_KNUTAR)
   for (let i = 1; i <= sista; i++) if (k[i]!.fast) { sista = i; break }
@@ -2015,11 +2054,18 @@ function utfarter(knutar: Knut[]): Knut[] {
  *
  * Punkten räknas som ankare i genvägskontrollen: linjen får lämna den lika
  * nära land som punkten själv ligger, men inte närmare.
+ *
+ * 2026-12-27: detsamma gäller en punkt i en fri delruta intill en brygga (se
+ * STRANDMASKEN). Den rutan är land i filen och ligger bredvid vägens första
+ * ruta, så linjen börjar med en sträcka därifrån till rutans mitt. Sträckan
+ * prövas av andeIVatten, och UTFARTEN rätar sedan ut den.
  */
 function exaktAnde(knutar: Knut[], slut: boolean, lat: number, lng: number, ruta: number): void {
   if (landNr(ruta)) return
   const x = tillX(lng), y = tillY(lat)
-  if (Math.floor(y) * R.cols + Math.floor(x) !== ruta) return
+  // Punkten ligger i vägens första ruta, eller i en fri delruta intill en
+  // brygga (se STRANDMASKEN): den rutan är land i filen och ligger bredvid.
+  if (Math.floor(y) * R.cols + Math.floor(x) !== ruta && !strandFri(x, y)) return
   const k = knutar[slut ? knutar.length - 1 : 0]
   // Bara när änden är rutans mitt. Börjar vägen på en mittlinje ligger änden redan rätt.
   if (!k || k.fast || k.ankare) return

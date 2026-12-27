@@ -52,13 +52,20 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * punkter. Sandhamn är oförändrad. 0 prov på land på alla tre, provade var
  * halv meter. Som närmast land går de 10,1 m, vid Strömkajens kaj.
  *
+ * Alla tre är provade om samma dag en tredje gång, sedan hamnarna flyttades
+ * intill sina bryggor (STRANDMASKEN i landMask.ts): Strömkajen 4 m, till en
+ * punkt med fri väg ut, och Fjäderholmarna från 18 till 12 m från bryggan.
+ * 11, 50 och 16 punkter blev 10, 49 och 15, längderna är desamma. 0 prov på
+ * land på alla tre, provade var halv meter. Som närmast land går de 12,9 m,
+ * vid Strömkajens kaj.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
-  'stockholm-fjaderholmarna': { km: 6.5, punkter: 11 },
-  'stockholm-sandhamn': { km: 58.4, punkter: 50 },
-  'stockholm-vaxholm': { km: 19.8, punkter: 16 },
+  'stockholm-fjaderholmarna': { km: 6.5, punkter: 10 },
+  'stockholm-sandhamn': { km: 58.4, punkter: 49 },
+  'stockholm-vaxholm': { km: 19.8, punkter: 15 },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */

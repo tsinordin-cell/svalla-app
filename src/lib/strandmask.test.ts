@@ -141,8 +141,9 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
     const w = findRasterPath(a[0], a[1], b[0], b[1], undefined, { exaktaAndar: true })
     expect(w).not.toBeNull()
     expect(w![0]).toEqual(a)
-    expect(meter(w![0]!, w![1]!)).toBeGreaterThan(80)
-    expect(svang(w![0]!, w![1]!, w![2]!)).toBeLessThan(20)
+    // Sedan hamnen flyttades intill färjebryggan (38 m österut) är första benet 66 m och svängen 25 grader.
+    expect(meter(w![0]!, w![1]!)).toBeGreaterThan(50)
+    expect(svang(w![0]!, w![1]!, w![2]!)).toBeLessThan(30)
     expect(krok(w!)).toBe(false)
     expect(vagIRastervatten(w!).ok).toBe(true)
   }, 30_000)
@@ -174,6 +175,9 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
     // Efter: 97 i sex hamnar (Landsort 56, Flottvik 17, Fjäderholmarna 13,
     // Svartsö 8, Jungfrusund 2, Ingarö 1). Där ligger bryggan i en vik eller
     // ett trångt inlopp, och rutten måste svänga runt land direkt.
+    // Samma dag, sedan hamnarna flyttades intill sina bryggor till en punkt
+    // med fri väg ut: 10 i sex hamnar (Bosön 4, Jungfrusund 2, Ingarö 1,
+    // Stadshuskajen 1, Skokloster 1, Lambarö 1).
     const perHamn = new Map<string, number>()
     for (const r of (fardiga as unknown as { routes: Array<{ id: string; waypoints?: Array<[number, number]> }> }).routes) {
       const w = r.waypoints
@@ -188,5 +192,5 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
   })
 })
 
-/** Ruttändar med krok i precomputed-routes.json, mätt 2026-12-27 efter utfarten. Ska bara krympa. */
-const KROKAR_KVAR = 97
+/** Ruttändar med krok i precomputed-routes.json, mätt 2026-12-27 efter utfarten och hamnflytten. Ska bara krympa. */
+const KROKAR_KVAR = 10
