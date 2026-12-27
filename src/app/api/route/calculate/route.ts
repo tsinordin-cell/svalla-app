@@ -20,7 +20,7 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 // 150 täcker det uppmätta med marginal men halverar taket för skenande anrop.
 
 import { NextRequest, NextResponse, after } from 'next/server'
-import { DEPARTURES, requiresLock, isLandlocked, slussMellanHamnar } from '@/lib/planner-client'
+import { DEPARTURES, requiresLock, isLandlocked, slussMellanHamnar, hamnensLagen } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
 import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, sparadForeVagsokningen, vagIRastervatten } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
@@ -107,13 +107,20 @@ export type UnavailableReason =
  * hittad" i stället för den lugna slussförklaringen. Uppmätt 2026-08-11:
  * medvetet skeva koordinater (~1 km) gav no_sea_route där exakta gav
  * lock_required. 600 m fångar driften utan att para ihop grannhamnar.
+ *
+ * 2026-12-27: 71 hamnar flyttades till sina bryggor, 23 av dem mer än 600 m.
+ * Avståndet mäts därför till hamnens läge i dag och till de lägen den har
+ * haft (hamnensLagen), och det närmaste vinner. Utan det tas en rutt sparad
+ * vid gamla Tjockö för Söderarm, och gamla Vaxholm känns inte igen alls.
  */
 function hamnNara(lat: number, lng: number) {
   let bast: (typeof DEPARTURES)[number] | null = null
   let bastKm = 0.6
   for (const d of DEPARTURES) {
-    const km = haversineKmLokal(lat, lng, d.lat, d.lng)
-    if (km < bastKm) { bast = d; bastKm = km }
+    for (const [hLat, hLng] of hamnensLagen(d)) {
+      const km = haversineKmLokal(lat, lng, hLat, hLng)
+      if (km < bastKm) { bast = d; bastKm = km }
+    }
   }
   return bast
 }

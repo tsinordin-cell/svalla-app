@@ -112,8 +112,10 @@ describe('precomputed-routes', () => {
   it('rutterna genom Skurusundet/Baggensstäket är omräknade (2026-09-13)', () => {
     // MÄTT med findRasterPath på rastret byggt 2026-08-14 med passagerna öppna.
     expect(by['stromkajen_to_dalaroe']!.distanceKm).toBeLessThan(45)      // var 77,4
-    expect(by['nacka-strand_to_ingaro']!.distanceKm).toBeLessThan(28)     // var 67,3
-    expect(by['stromkajen_to_ingaro']!.distanceKm).toBeLessThan(33)       // var 72,1
+    // 2026-12-27: Ingarös mål flyttat från öns mitt till Björkviks brygga,
+    // 5,2 km längre ut. Samma led genom Baggensstäket: 25,0 → 30,9 och 30,1 → 36,0.
+    expect(by['nacka-strand_to_ingaro']!.distanceKm).toBeLessThan(33)     // var 67,3
+    expect(by['stromkajen_to_ingaro']!.distanceKm).toBeLessThan(38)       // var 72,1
     expect(by['stromkajen_to_uto']!.distanceKm).toBeLessThan(70)          // var 101,0
     expect(by['stromkajen_to_nynashamn']!.distanceKm).toBeLessThan(85)    // var 116,8
     expect(by['stromkajen_to_gustavsberg']!.distanceKm).toBeLessThan(25)  // var 87,1 → 56,5 → 22,6 (Farstaviken öppnad)
@@ -125,10 +127,16 @@ describe('precomputed-routes', () => {
     // kommentarerna på sidorna som citerar det ändras med.
     // Samma dag: sökningen tar den billigaste vägen (vikt 1,0) och linjen dras
     // åt (Vaxholm 20,2 → 20,1 km, Sandhamn 59,8 → 58,2, Möja 55,4 → 54,9).
-    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.1)
-    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.2)
+    // 2026-12-27: hamnarna flyttade till sina bryggor (data/hamnlagen.json).
+    // Vaxholm slutar i gästhamnen i stället för 1,4 km väster om kajen
+    // (20,1 → 19,9 km). Sandhamn slutar i vattnet vid Kvarnberget, väster om
+    // Sandhamnssundet som är stängt i rastret (58,2 → 58,4 km). Möja slutar
+    // 41 m längre ut vid samma brygga (54,9 → 55,0 km), och rutten heter nu
+    // efter hamnens id.
+    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(19.9)
+    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.4)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
-    expect(by['stromkajen_to_moja']!.distanceKm).toBe(54.9)
+    expect(by['stromkajen_to_möja']!.distanceKm).toBe(55)
   })
 
   it('kända omvägar > 2,5× fågelvägen: listan ska bara krympa', () => {
@@ -173,18 +181,32 @@ describe('precomputed-routes', () => {
     //     runt Blidös nordspets. Varför inte genom Blidösund är inte undersökt.
     //   - Tjockö till Söderarm fyr, 5,2 km mot 0,5: båda punkterna ligger på
     //     samma ö i rastret. Söderarms punkt är med stor sannolikhet fel.
+    //
+    // 2026-12-27, senare samma dag: hamnarna flyttade till sina bryggor
+    // (data/hamnlagen.json). Sju par föll bort och fem kom till:
+    //   - Borta: Boo (3 par). Boo ligger vid Boo brygga i Baggensstäket i
+    //     stället för 1,8 km in på land. Grinda och Vaxholm till Gustavsberg
+    //     stod åt båda håll (spegelrutter) och står nu en gång var, åt det
+    //     håll filen har. Blidö till Yxlan är
+    //     3,7 km mot 18,0: båda ligger nu vid sina bryggor i Blidösund.
+    //     Tjockö till Söderarm fyr: Tjockö ligger vid ångbåtsbryggan.
+    //     Söderarms punkt är fortfarande fel, se "vantar" i hamnlagen.json.
+    //   - Nya, Mörkö (4 par, 2,6 till 2,8 gånger): Mörkös punkt ligger vid
+    //     Skansholmen på öns nordspets, 5,6 km närmare Stockholm fågelvägen.
+    //     Vägen är densamma runt Landsort.
+    //   - Ny, Kungsängen till Stäket, 6,5 km mot 2,6: samma väg som förut
+    //     (6,5 km). Stäkets punkt flyttades 77 m och fågelvägen krympte.
     // INTE UNDERSÖKT för något av paren: om en kortare väg finns genom ett
     // sund som rastret har stängt. Inget sund får öppnas utan att någon som
     // känner vattnen har bekräftat det (CLAUDE.md p38).
     expect(kvar).toEqual([
-      'blido_to_yxlan', 'boo_to_vaxholm', 'ekero_to_birka', 'ekero_to_slagsta',
-      'frihamnen_to_morko', 'gashaga_to_boo',
-      'grinda_to_gustavsberg', 'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
-      'haringe_to_morko', 'kappala_to_boo', 'lovo_to_ekero', 'lovo_to_tappstrom',
+      'boson_to_morko', 'ekero_to_birka', 'ekero_to_slagsta', 'fjaderholmarna_to_morko',
+      'frihamnen_to_morko', 'gashaga_to_morko',
+      'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
+      'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket', 'lovo_to_ekero', 'lovo_to_tappstrom',
       'maelaren-skarven_to_birka', 'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
       'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_vartahamnen',
-      'tappstrom_to_slagsta', 'tjocko_to_soderarm',
-      'vartahamnen_to_morko', 'vaxholm_to_gustavsberg',
+      'tappstrom_to_slagsta', 'vartahamnen_to_morko',
     ])
   })
 })
@@ -293,10 +315,11 @@ describe('hamn till hamn svarar ur filen', () => {
   //      sekunder att räkna, därför är de få),
   //   3. den kortaste rutten för varje hamn som ännu inte är ände i urvalet,
   //      så att ingen hamn står utanför.
-  // Poster, inte hamnpar: 276 av filens rutter är samma sträcka åt andra
-  // hållet och lämnas aldrig ut (första träffen vinner). De räknas med här.
-  // MÄTT 2026-12-27: 70 rutter (50 + 3 + 3 + 14), 0,9 till 137 km, 54 av dem
-  // tillagda med --alla. Hela testfilen tar cirka 21 s.
+  // MÄTT 2026-12-27, sedan hamnarna flyttats till sina bryggor och filen
+  // räknats om: 1 784 hamnrutter, inget par ligger dubbelt längre (förut 276).
+  // Urvalet är 65 rutter (45 + 3 + 2 + 15), 0 till 117 km. Den kortaste är
+  // Tappström till Ekerö, 25 m: Ekerö väntar på flytt (data/hamnlagen.json).
+  // Över 100 km finns 217 rutter, och urvalet tar två av dem.
   const arHamn = (p: Punkt) => DEPARTURES.some(d => samma(d, p))
   const hamnrutter = medVag.filter(r => arHamn(r.from) && arHamn(r.to))
   const URVAL = (() => {
@@ -314,7 +337,8 @@ describe('hamn till hamn svarar ur filen', () => {
   })()
 
   it('urvalet täcker varje hamn och alla längder', () => {
-    expect(hamnrutter.length).toBeGreaterThan(2000)
+    // 1 784 hamnpar har en väg. Före 2026-12-27 låg 276 av dem dubbelt i filen, en gång åt varje håll.
+    expect(hamnrutter.length).toBeGreaterThan(1700)
     expect(URVAL.length).toBeGreaterThan(55)
     expect(URVAL.filter(r => r.distanceKm > 60 && r.distanceKm <= 100).length).toBeGreaterThanOrEqual(3)
     expect(URVAL.filter(r => r.distanceKm > 100).length).toBeGreaterThanOrEqual(2)

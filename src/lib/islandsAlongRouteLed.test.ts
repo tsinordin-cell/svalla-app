@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { islandsAlongRoute, sjoledFor } from './islandsAlongRoute'
 import { findSeaPath } from './seaPathfinder'
+import { DEPARTURES, hamnMedId } from './planner-client'
+import tidigare from './data/hamnar-tidigare-lagen.json'
+import fardiga from './data/precomputed-routes.json'
 
 // Öar mätta mot sjöleden med 2 km-gränsen (2026-12-13).
 describe('islandsAlongRoute med sjöled', () => {
@@ -24,6 +27,50 @@ describe('islandsAlongRoute med sjöled', () => {
     const oar = islandsAlongRoute(59.3289, 18.0761, 59.2879, 18.9108, { path })
     expect(oar.length).toBeLessThanOrEqual(8)
     expect(oar.map(o => o.name)).toContain('Sandhamn')
+  })
+
+  // 2026-12-27: hamnarna flyttades till sina bryggor. På stora öar ligger
+  // bryggan utanför den klippta strandlinjen (Linanäs 4,6 km från närmaste
+  // strandpunkt för Ljusterö), och målön föll bort: Ljusterö saknades på 42 av
+  // 56 rutter dit, och Singö, Ingarö och Mörkö stod kvar utan att räknas som
+  // mål. Testerna ovan har egna koordinater och såg det inte. Här prövas
+  // planerarens egna hamnar, alla som har en ösida.
+  it('målhamnens ö är alltid målö, från Strömkajen till varje hamn med ösida', () => {
+    // Vägarna läses ur de färdigräknade rutterna: en sökning till en hamn i
+    // Mälaren letar igenom hela skärgården innan den ger upp.
+    type Rutt = { from: { name: string }; to: { name: string }; waypoints: Array<[number, number]> }
+    const rutter = (fardiga as unknown as { routes: Rutt[] }).routes
+    const start = hamnMedId('stromkajen')!
+    const fel: string[] = []
+    let provade = 0
+    for (const mal of DEPARTURES) {
+      if (mal.id === start.id) continue
+      const dit = rutter.find(r => r.from.name === start.name && r.to.name === mal.name)?.waypoints
+      const hem = dit ? null : rutter.find(r => r.from.name === mal.name && r.to.name === start.name)?.waypoints
+      const path = dit ?? (hem ? [...hem].reverse() : null)
+      if (!path || path.length < 2) continue
+      const egen = islandsAlongRoute(mal.lat + 0.01, mal.lng, mal.lat, mal.lng, { path: [[mal.lat + 0.01, mal.lng], [mal.lat, mal.lng]], limit: 99 })
+        .some(o => o.name === mal.name)
+      if (!egen) continue // hamnen har ingen ösida med samma namn
+      provade++
+      const o = islandsAlongRoute(start.lat, start.lng, mal.lat, mal.lng, { path }).find(x => x.name === mal.name)
+      if (!o) fel.push(`${mal.id}: ön saknas`)
+      else if (o.distKm !== 0 || o.t !== 1) fel.push(`${mal.id}: med, men inte som mål`)
+    }
+    expect(provade).toBeGreaterThanOrEqual(30)
+    expect(fel).toEqual([])
+  })
+
+  it('en sparad rutt med hamnens gamla koordinat får också sin målö (Ljusterö, Vaxholm)', () => {
+    const gamla = (tidigare as unknown as { hamnar: Record<string, Array<[number, number]>> }).hamnar
+    const start = hamnMedId('stromkajen')!
+    for (const id of ['ljustero', 'vaxholm']) {
+      const [lat, lng] = gamla[id]![0]!
+      const path = findSeaPath(start.lat, start.lng, lat, lng)
+      const o = islandsAlongRoute(start.lat, start.lng, lat, lng, { path }).find(x => x.name === hamnMedId(id)!.name)
+      expect(o, id).toBeDefined()
+      expect(o!.t, id).toBe(1)
+    }
   })
 
   it('utan sjöled gäller det gamla sättet (rät linje, 5 km)', () => {

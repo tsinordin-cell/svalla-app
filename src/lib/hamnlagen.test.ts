@@ -1,0 +1,170 @@
+// Lås på hamnarnas lägen i planeraren.
+//
+// Bakgrund 2026-12-27: 54 av 80 hamnar låg mer än 30 m från vattnet, 15 mer än
+// 300 m (ofta öns mitt, Vaxholm 1,4 km från kajen, "Söderarm fyr" på Tjockö).
+// Rutten slutade då vid närmaste strand, ibland flera kilometer från hamnen.
+// MÄTT mot OpenStreetMap, se _meta i data/hamnlagen.json.
+//
+// Kartan finns inte i repot, så testet kan inte mäta mot strandlinjen. Det
+// håller i stället fast det som går att räkna här:
+//   1. hamnens koordinat är den som står i datafilen ("lage"), så att en hamn
+//      inte flyttas på ett ställe utan att någon tar ställning till det,
+//   2. hamnen ligger kvar vid den punkt som mättes mot kartan ("vid"),
+//   3. vägsökningen börjar rutten i hamnens egen punkt, inte en bit därifrån,
+//   4. en hamn känns igen även på det läge den hade före flytten, för sparade
+//      rutter bär de gamla koordinaterna (data/hamnar-tidigare-lagen.json).
+import { describe, expect, it } from 'vitest'
+import lagen from './data/hamnlagen.json'
+import tidigare from './data/hamnar-tidigare-lagen.json'
+import { pointOnLand, ruttensAndpunkt } from './landMask'
+import { DEPARTURES, hamnIPunkten, hamnensLagen, isLandlocked, planeraHamnForO, requiresLock, slussMellanHamnar } from './planner-client'
+import { ALL_ISLANDS } from '../app/o/island-data'
+import { ISLAND_COORD_MAP } from './islandCoords'
+
+type Lage = { kalla?: string; vid?: number[]; lage?: number[]; osaker?: boolean; not?: string; vantar?: string }
+const LAGEN = (lagen as unknown as { hamnar: Record<string, Lage> }).hamnar
+const TIDIGARE = (tidigare as unknown as { hamnar: Record<string, Array<[number, number]>> }).hamnar
+
+const meter = (aLat: number, aLng: number, bLat: number, bLng: number) =>
+  Math.hypot((aLat - bLat) * 111320, (aLng - bLng) * 111320 * Math.cos((aLat * Math.PI) / 180))
+
+/**
+ * Hamnar som inte är flyttade, med skälet i datafilen. Listan ska bara krympa:
+ * varje hamn här har en rutt som börjar en bit från hamnens punkt.
+ */
+const VANTAR = ['ekero', 'lambaro', 'lovo', 'maelaren-skarven', 'soderarm']
+
+/**
+ * Längsta mätta avståndet mellan objektet och där rutten börjar är 72 m
+ * (Landsort: gästhamnen i Norrhamn ligger i en bassäng vars inlopp är stängt i
+ * rastret, så rutten slutar i inloppet i Skravleviken). Därefter 63 m (Yxlan).
+ */
+const MAX_FRAN_OBJEKT_M = 80
+/**
+ * Hamnar där rutten börjar längre från objektet än så, med skäl. Listan ska bara krympa.
+ *   grisslehamn: östra hamnens bassäng ligger bakom en pir som rastret (25 m)
+ *     inte har öppen. Rutten börjar 153 m utanför, i hamninloppet.
+ */
+const LANGRE_FRAN_OBJEKT_M: Record<string, number> = { grisslehamn: 160 }
+
+describe('hamnarnas lägen', () => {
+  it('varje hamn har en källa, och varje källa hör till en hamn', () => {
+    const iListan = DEPARTURES.map(d => d.id).sort()
+    expect(Object.keys(LAGEN).sort()).toEqual(iListan)
+    const utanKalla = DEPARTURES.filter(d => !LAGEN[d.id]!.vantar && !(LAGEN[d.id]!.kalla && LAGEN[d.id]!.vid?.length === 2)).map(d => d.id)
+    expect(utanKalla).toEqual([])
+  })
+
+  it('listan över hamnar som väntar är den i datafilen', () => {
+    expect(Object.keys(LAGEN).filter(id => LAGEN[id]!.vantar).sort()).toEqual([...VANTAR].sort())
+  })
+
+  it('hamnens koordinat är den som står i datafilen, även för hamnar som väntar', () => {
+    // Flyttas en hamn: mät det nya läget mot kartan, skriv in "lage", "vid" och källa i
+    // data/hamnlagen.json och lägg det gamla läget i data/hamnar-tidigare-lagen.json.
+    const olika = DEPARTURES.filter(d => LAGEN[d.id]!.lage?.[0] !== d.lat || LAGEN[d.id]!.lage?.[1] !== d.lng).map(d => d.id)
+    expect(olika).toEqual([])
+  })
+
+  it('en bedömning eller ett undantag har en förklaring', () => {
+    const utan = Object.keys(LANGRE_FRAN_OBJEKT_M).filter(id => !LAGEN[id]!.not)
+    expect(utan).toEqual([])
+  })
+
+  it('hamnen ligger vid sitt objekt i kartan', () => {
+    const forLangt: string[] = []
+    for (const d of DEPARTURES) {
+      const l = LAGEN[d.id]!
+      if (l.vantar) continue
+      const m = meter(d.lat, d.lng, l.vid![0]!, l.vid![1]!)
+      if (m > (LANGRE_FRAN_OBJEKT_M[d.id] ?? MAX_FRAN_OBJEKT_M)) forLangt.push(`${d.id}: ${Math.round(m)} m`)
+    }
+    // Har en hamn flyttats med flit: mät det nya läget mot kartan och skriv in källa och "vid" i data/hamnlagen.json.
+    expect(forLangt).toEqual([])
+  })
+
+  it('rutten börjar i hamnens egen punkt', () => {
+    const fel: string[] = []
+    for (const d of DEPARTURES) {
+      if (LAGEN[d.id]!.vantar || isLandlocked(d)) continue
+      if (pointOnLand(d.lat, d.lng)) { fel.push(`${d.id}: på land i rastret`); continue }
+      const e = ruttensAndpunkt(d.lat, d.lng)
+      if (!e) { fel.push(`${d.id}: inget farbart vatten`); continue }
+      if (e[0] !== d.lat || e[1] !== d.lng) fel.push(`${d.id}: rutten börjar ${Math.round(meter(d.lat, d.lng, e[0], e[1]))} m från hamnen`)
+    }
+    expect(fel).toEqual([])
+  })
+
+  it('en hamn som väntar har fortfarande felet, annars ska den strykas ur listan', () => {
+    const lagade: string[] = []
+    for (const id of VANTAR) {
+      const d = DEPARTURES.find(x => x.id === id)!
+      const e = ruttensAndpunkt(d.lat, d.lng)
+      if (e && e[0] === d.lat && e[1] === d.lng) lagade.push(id)
+    }
+    expect(lagade).toEqual([])
+  })
+})
+
+/**
+ * Sparade rutter fryser sina koordinater. MÄTT 2026-12-27, före den här
+ * spärren: av hamnarnas gamla lägen kändes 54 inte igen inom 80 m och 23 inte
+ * inom 600 m, gamla Tjockö togs för Söderarm, och 494 av 1 160 slusspar
+ * tappade slussbeskedet och söktes igenom i upp till 15 sekunder.
+ */
+describe('hamnarnas tidigare lägen', () => {
+  it('filen hör till hamnar som finns, och ett tidigare läge är inte dagens', () => {
+    const okanda = Object.keys(TIDIGARE).filter(id => !DEPARTURES.some(d => d.id === id))
+    expect(okanda).toEqual([])
+    const samma = DEPARTURES.filter(d => (TIDIGARE[d.id] ?? []).some(p => p[0] === d.lat && p[1] === d.lng)).map(d => d.id)
+    expect(samma).toEqual([])
+    expect(Object.keys(TIDIGARE).length).toBeGreaterThanOrEqual(71)
+  })
+
+  it('varje hamn känns igen på sitt läge i dag och på varje läge den har haft', () => {
+    const fel: string[] = []
+    for (const d of DEPARTURES) {
+      for (const [lat, lng] of hamnensLagen(d)) {
+        const h = hamnIPunkten(lat, lng)
+        if (h?.id !== d.id) fel.push(`${d.id} (${lat}, ${lng}) → ${h?.id ?? 'ingen'}`)
+      }
+    }
+    expect(fel).toEqual([])
+  })
+
+  it('en rutt mellan Mälaren och Saltsjön får slussbeskedet direkt, också på gamla koordinater', () => {
+    let par = 0
+    const utan: string[] = []
+    for (const a of DEPARTURES) for (const b of DEPARTURES) {
+      if (a.id === b.id || !requiresLock(a, b)) continue
+      par++
+      const ga = hamnensLagen(a).at(-1)!, gb = hamnensLagen(b).at(-1)!
+      if (!slussMellanHamnar(ga[0], ga[1], gb[0], gb[1])) utan.push(`${a.id}→${b.id}`)
+    }
+    expect(par).toBe(2320)
+    expect(utan).toEqual([])
+  })
+})
+
+/**
+ * Länken "Planera en rutt hit" på ösidan (planeraHamnForO) kräver att hamnen
+ * ligger inom en gräns från öns mittpunkt. En flytt får inte tyst ta bort
+ * länken. Listan är de öar som hade länken 2026-12-27, MÄTT över alla ösidor.
+ */
+describe('ösidans länk till planeraren', () => {
+  const MED_LANK = [
+    'arholma', 'birka', 'blido', 'dalaroe', 'fejan', 'finnhamn', 'fjaderholmarna', 'fjardlang', 'furusund', 'galo',
+    'graddo', 'grinda', 'husaro', 'ingaro', 'ingmarso', 'landsort', 'lido', 'ljustero', 'morko', 'möja', 'namdo',
+    'nattaro', 'orno', 'resaroe', 'rindo', 'rodloga', 'runmaro', 'sandhamn', 'singo', 'smadalaroe', 'svartso', 'uto',
+    'vaxholm', 'yxlan',
+  ]
+  it('ingen ö har tappat sin hamn', () => {
+    const lankar = new Set<string>()
+    for (const o of ALL_ISLANDS) {
+      const c = o.lat != null && o.lng != null ? { lat: o.lat, lng: o.lng } : ISLAND_COORD_MAP[o.slug] ?? null
+      const h = planeraHamnForO(o.name, c?.lat, c?.lng)
+      if (h) lankar.add(h.id)
+    }
+    expect(MED_LANK.filter(id => !lankar.has(id))).toEqual([])
+  })
+})

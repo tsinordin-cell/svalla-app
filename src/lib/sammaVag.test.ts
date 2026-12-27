@@ -32,10 +32,13 @@ const hamn = (id: string): [number, number] => {
 
 // [från, till, gräns i km]. Gamla längder, dit och hem: 65,4 och 60,3. 42,5 och 39,0. 34,0 och 33,7. 5,56 och 5,52.
 const PAR: Array<[string, string, number]> = [
-  ['ingmarso', 'orno', 59.5],     // ny 59,25
-  ['finnhamn', 'namdo', 38.7],    // ny 38,45
-  ['loka', 'namdo', 30.7],        // ny 30,51
-  ['smadalaroe', 'dalaroe', 5.6], // ny 5,52
+  // 2026-12-27: hamnarna flyttade till sina bryggor (data/hamnlagen.json), och
+  // gränserna är satta om efter de nya längderna, cirka en halv procent över.
+  // Förut, med hamnarna på sina gamla lägen: 59,25, 38,45, 30,51 och 5,52.
+  ['ingmarso', 'orno', 53.9],     // ny 53,57
+  ['finnhamn', 'namdo', 36.9],    // ny 36,65
+  ['loka', 'namdo', 29.55],       // ny 29,36
+  ['smadalaroe', 'dalaroe', 6.3], // ny 6,19
 ]
 
 describe('samma sträcka ger samma väg åt båda håll', () => {
