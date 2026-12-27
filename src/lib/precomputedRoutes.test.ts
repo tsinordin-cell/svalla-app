@@ -133,7 +133,13 @@ describe('precomputed-routes', () => {
     // Sandhamnssundet som är stängt i rastret (58,2 → 58,4 km). Möja slutar
     // 41 m längre ut vid samma brygga (54,9 → 55,0 km), och rutten heter nu
     // efter hamnens id.
-    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(19.9)
+    // Samma dag: ruttens första och sista ben dras rakt från bryggan (UTFARTEN
+    // i landMask.ts). Vaxholm 19,87 → 19,84 km och Möja 54,96 → 54,93, så båda
+    // avrundas nu nedåt (19,9 → 19,8 och 55,0 → 54,9). Sandhamn är oförändrad.
+    // Samma dag: hamnarna flyttade intill sina bryggor (STRANDMASKEN i
+    // landMask.ts). Möja slutar 4 m från Möjaström brygga i stället för 28 m
+    // (54,9 → 55,0 km). Vaxholm och Sandhamn är oförändrade.
+    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(19.8)
     expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.4)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
     expect(by['stromkajen_to_möja']!.distanceKm).toBe(55)

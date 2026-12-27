@@ -35,17 +35,23 @@ const meter = (aLat: number, aLng: number, bLat: number, bLng: number) =>
 const VANTAR: string[] = []
 
 /**
- * Längsta mätta avståndet mellan objektet och där rutten börjar är 72 m
- * (Landsort: gästhamnen i Norrhamn ligger i en bassäng vars inlopp är stängt i
- * rastret, så rutten slutar i inloppet i Skravleviken). Därefter 63 m (Yxlan).
+ * Så långt från sitt objekt i kartan får en hamn ligga. MÄTT 2026-12-27, sedan
+ * en rutt får börja i en fri delruta på 5 m intill bryggan (STRANDMASKEN i
+ * landMask.ts): 71 av 78 hamnar ligger inom 10 m och längst bort ligger Ingarö
+ * och Landsort med 14 m. Före det låg 50 hamnar 13 till 153 m från sitt objekt,
+ * för rutten fick bara börja i en ruta på 25 m som är vatten i sin helhet, och
+ * gränsen här var 80 m.
+ *
+ * Läget är den närmaste punkten med minst 10 m till land där en rak sträcka
+ * går ut till farbart vatten och rutten inte börjar med en krok.
  */
-const MAX_FRAN_OBJEKT_M = 80
+const MAX_FRAN_OBJEKT_M = 15
 /**
  * Hamnar där rutten börjar längre från objektet än så, med skäl. Listan ska bara krympa.
- *   grisslehamn: östra hamnens bassäng ligger bakom en pir som rastret (25 m)
- *     inte har öppen. Rutten börjar 153 m utanför, i hamninloppet.
+ *   boson, loka: gästhamnens punkt i kartan ligger inne bland bryggorna, och
+ *     närmaste punkt med fri väg ut ligger 32 respektive 37 m därifrån.
  */
-const LANGRE_FRAN_OBJEKT_M: Record<string, number> = { grisslehamn: 160 }
+const LANGRE_FRAN_OBJEKT_M: Record<string, number> = { boson: 35, loka: 40 }
 
 describe('hamnarnas lägen', () => {
   it('varje hamn har en källa, och varje källa hör till en hamn', () => {
