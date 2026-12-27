@@ -279,7 +279,10 @@ jobs:
           rm -f "$RUNNER_TEMP/plain/svalla-$dag.sql.gz"
           echo "Dumpfil: $(wc -c < "$RUNNER_TEMP/dump.sql") byte okomprimerad"
 
-          psql_local() { /usr/lib/postgresql/17/bin/psql -v ON_ERROR_STOP=1 "$@"; }
+          # Loggen är öppen för alla. Felmeddelanden från Postgres kan citera rader
+          # ur tabellerna, så bara felkoden får synas, både här och i databasens logg.
+          psql_local() { /usr/lib/postgresql/17/bin/psql -v ON_ERROR_STOP=1 -v VERBOSITY=sqlstate "$@"; }
+          psql_local -c "ALTER SYSTEM SET log_min_messages = 'panic'" -c "ALTER SYSTEM SET log_min_error_statement = 'panic'" -c "SELECT pg_reload_conf()" > /dev/null
           psql_local <<'SQL'
           DROP SCHEMA IF EXISTS public CASCADE;
           DROP SCHEMA IF EXISTS auth CASCADE;
@@ -315,146 +318,114 @@ jobs:
           fi
           rm -f "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err"
 
-          psql_local -At -F "$(printf '\t')" -c "
-            WITH sizes AS (
-              SELECT c.relname AS tabell,
-                     (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from public.%I', c.relname), false, true, '')))[1]::text::bigint AS n
-              FROM pg_class c
-              JOIN pg_namespace n ON n.oid = c.relnamespace
-              WHERE n.nspname = 'public' AND c.relkind = 'r'
-            )
-            SELECT tabell, n FROM sizes ORDER BY n DESC, tabell ASC LIMIT 15;
-          " > "$RUNNER_TEMP/kopia.tsv"
+          # Samma fråga körs mot kopian och, i en transaktion som bara får läsa,
+          # mot produktionen.
+          cat > "$RUNNER_TEMP/antal.sql" <<'SQL'
+          BEGIN READ ONLY;
+          SET LOCAL row_security = off;
+          SET LOCAL statement_timeout = '120s';
+          SELECT c.relname,
+                 (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from public.%I', c.relname), false, true, '')))[1]::text::bigint AS n
+          FROM pg_class c
+          JOIN pg_namespace n ON n.oid = c.relnamespace
+          WHERE n.nspname = 'public' AND c.relkind = 'r'
+          ORDER BY n DESC, c.relname;
+          COMMIT;
+          SQL
+          psql_local -At -F "$(printf '\t')" -f "$RUNNER_TEMP/antal.sql" > "$RUNNER_TEMP/kopia.tsv"
 
-          # Bygg läsfrågor från kopians tabellnamn. Den lokala databasen citerar dem.
-          python3 - "$RUNNER_TEMP/kopia.tsv" "$RUNNER_TEMP/names.sql" <<'PY'
-          import sys
-          from pathlib import Path
-          src, dst = sys.argv[1:]
-          names = []
-          for line in Path(src).read_text().splitlines():
-              if not line.strip():
-                  continue
-              names.append(line.split("\t", 1)[0])
-          # Namnen citeras av psql via en VALUES-lista med dollar-quoting per rad.
-          lines = ["SELECT format('SELECT %L AS tabell, count(*)::bigint AS n FROM public.%I;', tabell, tabell)"]
-          lines.append("FROM (VALUES")
-          vals = []
-          for name in names:
-              safe = name.replace("'", "''")
-              vals.append(f"  ('{safe}')")
-          lines.append(",\n".join(vals))
-          lines.append(") AS t(tabell);")
-          Path(dst).write_text("\n".join(lines) + "\n")
-          PY
-          psql_local -At -f "$RUNNER_TEMP/names.sql" -o "$RUNNER_TEMP/kalla.sql"
-
-          {
-            echo "BEGIN READ ONLY;"
-            echo "SET LOCAL row_security = off;"
-            echo "SET LOCAL statement_timeout = '120s';"
-            cat "$RUNNER_TEMP/kalla.sql"
-            echo "COMMIT;"
-          } > "$RUNNER_TEMP/kalla-run.sql"
-
-          if ! /usr/lib/postgresql/17/bin/psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -F "$(printf '\t')" -f "$RUNNER_TEMP/kalla-run.sql" > "$RUNNER_TEMP/kalla.tsv" 2> "$RUNNER_TEMP/kalla.err"; then
+          if ! /usr/lib/postgresql/17/bin/psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -v VERBOSITY=sqlstate -At -F "$(printf '\t')" -f "$RUNNER_TEMP/antal.sql" > "$RUNNER_TEMP/kalla.tsv" 2> "$RUNNER_TEMP/kalla.err"; then
             echo "::error::Jämförelsen mot källan misslyckades"
             sed -E 's#[a-zA-Z][a-zA-Z0-9+.-]*://[^[:space:]]*#<borttaget>#g' "$RUNNER_TEMP/kalla.err" | tail -40
             exit 1
           fi
 
-          # Fem Storage-objekt: storlek och filtyp, inte innehållet.
-          rclone lsf "krypt:storage" --recursive --files-only > "$RUNNER_TEMP/storage.list"
-          python3 - <<'PY'
-          import os, subprocess, sys
-          from pathlib import Path
-          lines = [ln.strip() for ln in Path(os.environ["RUNNER_TEMP"] + "/storage.list").read_text().splitlines() if ln.strip()]
-          sample = lines[:5]
-          if len(sample) < 5:
-              print(f"::error::Arkivet har bara {len(sample)} Storage-objekt, behöver 5")
-              sys.exit(1)
-          out = Path(os.environ["RUNNER_TEMP"] + "/storage.tsv")
-          rows = []
-          for rel in sample:
-              remote = "krypt:storage/" + rel
-              size = subprocess.check_output(["rclone", "size", "--json", remote], text=True)
-              import json
-              nbytes = json.loads(size)["bytes"]
-              proc = subprocess.Popen(["rclone", "cat", remote], stdout=subprocess.PIPE)
-              head = proc.stdout.read(16)
-              proc.kill()
-              proc.wait()
-              kind = "okänd"
-              if head.startswith(b"\xff\xd8\xff"):
-                  kind = "jpeg"
-              elif head.startswith(b"\x89PNG"):
-                  kind = "png"
-              elif head.startswith(b"GIF8"):
-                  kind = "gif"
-              elif head.startswith(b"RIFF") and b"WEBP" in head:
-                  kind = "webp"
-              elif head.startswith(b"%PDF"):
-                  kind = "pdf"
-              elif head[4:8] == b"ftyp":
-                  kind = "mp4"
-              elif nbytes > 0:
-                  kind = "binär"
-              if nbytes <= 0 or not head:
-                  print("::error::Ett Storage-objekt i urvalet är tomt")
-                  sys.exit(1)
-              rows.append(f"{nbytes}\t{kind}\t{rel}")
-          out.write_text("\n".join(rows) + "\n")
-          print(f"Storage-urval: {len(rows)} objekt")
-          PY
+          # Alla filer i Storage dekrypteras och jämförs med databasens egen lista
+          # (storage.objects i samma kopia): finns filen, och stämmer storleken?
+          # rclone crypt kontrollerar varje block, så en skadad fil ger fel här.
+          psql_local -At -F "$(printf '\t')" -c "
+            SELECT (metadata->>'size')::bigint, bucket_id || '/' || name FROM storage.objects;
+          " > "$RUNNER_TEMP/vantat.tsv"
+          mkdir -p "$RUNNER_TEMP/filer"
+          if ! rclone copy -q --transfers 8 "krypt:storage" "$RUNNER_TEMP/filer" 2> "$RUNNER_TEMP/rclone.err"; then
+            echo "::error::Minst en fil i Storage-kopian gick inte att dekryptera ($(wc -l < "$RUNNER_TEMP/rclone.err") felrader, visas inte)"
+            exit 1
+          fi
 
+          # Skriv aldrig ut filnamn, innehåll eller antal rader i en tabell.
           python3 - <<'PY'
           import os, sys
+          from collections import Counter
           from pathlib import Path
           tmp = Path(os.environ["RUNNER_TEMP"])
-          kopia = {}
-          order = []
-          for line in (tmp / "kopia.tsv").read_text().splitlines():
-              if not line.strip():
-                  continue
-              name, n = line.split("\t")
-              kopia[name] = int(n)
-              order.append(name)
-          kalla = {}
-          for line in (tmp / "kalla.tsv").read_text().splitlines():
-              if not line.strip() or "\t" not in line:
-                  continue
-              name, n = line.split("\t", 1)
-              if name in ("BEGIN", "COMMIT", "SET"):
-                  continue
-              kalla[name] = int(n)
-          mismatch = 0
-          lines = [
-              "## Återställningstest",
-              "",
-              "| Tabell | Kopia | Källa |",
-              "| --- | ---: | ---: |",
+          fel = []
+          rader = ["## Återställningstest", ""]
+
+          def las(namn):
+              ut = {}
+              for rad in (tmp / namn).read_text().splitlines():
+                  if "\t" in rad:
+                      tabell, n = rad.split("\t", 1)
+                      ut[tabell] = int(n)
+              return ut
+
+          kopia, kalla = las("kopia.tsv"), las("kalla.tsv")
+          lika = [t for t in kopia if kalla.get(t) == kopia[t]]
+          olika = [t for t in kopia if kalla.get(t) != kopia[t]]
+          rader.append(f"Databasen: {len(kopia)} tabeller återställda, {len(lika)} har samma antal rader som i dag.")
+          if olika:
+              # Väntat när kopian är äldre än i dag. Bara skillnaden visas.
+              rader += ["", "| Tabell | Skillnad mot i dag |", "| --- | ---: |"]
+              rader += [f"| {t} | {kopia[t] - kalla[t]:+d} |" for t in olika if t in kalla]
+          for t in ("users", "restaurants", "trips", "routes", "forum_threads"):
+              if not kopia.get(t):
+                  fel.append(f"Tabellen {t} saknas eller är tom i kopian")
+
+          vantat = {}
+          for rad in (tmp / "vantat.tsv").read_text().splitlines():
+              storlek, namn = rad.split("\t", 1)
+              vantat[namn] = int(storlek)
+          rot = tmp / "filer"
+          filer = {p.relative_to(rot).as_posix(): p for p in rot.rglob("*") if p.is_file()}
+          signaturer = [
+              ("jpeg", 0, b"\xff\xd8\xff"), ("png", 0, b"\x89PNG"), ("gif", 0, b"GIF8"),
+              ("webp", 8, b"WEBP"), ("pdf", 0, b"%PDF"), ("mp4/heic/avif", 4, b"ftyp"),
           ]
-          for name in order:
-              src = kalla.get(name)
-              lines.append(f"| {name} | {kopia[name]} | {src if src is not None else 'saknas'} |")
-              if src != kopia[name]:
-                  mismatch += 1
-          lines.append("")
-          lines.append("| Storage-objekt | Byte | Typ |")
-          lines.append("| --- | ---: | --- |")
-          for line in (tmp / "storage.tsv").read_text().splitlines():
-              nbytes, kind, rel = line.split("\t", 2)
-              lines.append(f"| {rel} | {nbytes} | {kind} |")
-          text = "\n".join(lines) + "\n"
+          typer, per_hink, byte = Counter(), Counter(), 0
+          for namn, p in filer.items():
+              byte += p.stat().st_size
+              per_hink[namn.split("/", 1)[0]] += 1
+              with open(p, "rb") as fh:
+                  huvud = fh.read(16)
+              typer[next((t for t, i, s in signaturer if huvud[i:i + len(s)] == s), "annan")] += 1
+          saknas = [n for n in vantat if n not in filer]
+          fel_storlek = [n for n in vantat if n in filer and filer[n].stat().st_size != vantat[n]]
+          extra = [n for n in filer if n not in vantat]
+          rader += [
+              "", "| Storage | Antal |", "| --- | ---: |",
+              f"| Dekrypterade filer | {len(filer)} |",
+              f"| Byte | {byte} |",
+              f"| Finns i databasens lista | {len(vantat)} |",
+              f"| Saknas i kopian | {len(saknas)} |",
+              f"| Fel storlek | {len(fel_storlek)} |",
+              f"| Utanför databasens lista | {len(extra)} |",
+          ]
+          rader += [f"| Mapp {h} | {n} |" for h, n in sorted(per_hink.items())]
+          rader += [f"| Filtyp {t} | {n} |" for t, n in typer.most_common()]
+          if not filer:
+              fel.append("Inga filer i Storage-kopian")
+          if saknas or fel_storlek:
+              fel.append(f"{len(saknas)} filer saknas och {len(fel_storlek)} har fel storlek")
+
+          text = "\n".join(rader) + "\n"
           print(text)
-          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
-          summary.write_text(summary.read_text() + text if summary.exists() else text)
-          if mismatch:
-              print(f"::error::{mismatch} tabeller skiljer sig mellan kopia och källa")
-              sys.exit(1)
-          print(f"Alla {len(order)} tabeller stämmer")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(text)
+          for f in fel:
+              print(f"::error::{f}")
+          sys.exit(1 if fel else 0)
           PY
 
       - name: Städa
         if: always()
-        run: rm -f "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err" "$RUNNER_TEMP/kalla-run.sql" "$RUNNER_TEMP/kalla.sql"
+        run: rm -rf "$RUNNER_TEMP/filer" "$RUNNER_TEMP/vantat.tsv" "$RUNNER_TEMP/rclone.err" "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err" "$RUNNER_TEMP/kalla.err"
