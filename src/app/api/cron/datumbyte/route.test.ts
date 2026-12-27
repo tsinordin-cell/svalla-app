@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const revalidatePath = vi.fn()
+const revalidatePath = vi.hoisted(() => vi.fn())
 vi.mock('next/cache', () => ({ revalidatePath: (p: string) => revalidatePath(p) }))
+const logg = vi.hoisted(() => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }))
+vi.mock('@/lib/logger', () => ({ logger: logg }))
 
 import { GET } from './route'
 
@@ -9,7 +11,7 @@ const anrop = (auth?: string) => new Request('https://svalla.se/api/cron/datumby
   headers: auth ? { authorization: auth } : {},
 })
 
-beforeEach(() => { revalidatePath.mockClear(); process.env.CRON_SECRET = 'provhemlighet' })
+beforeEach(() => { revalidatePath.mockClear(); Object.values(logg).forEach(f => f.mockClear()); process.env.CRON_SECRET = 'provhemlighet' })
 afterEach(() => { vi.useRealTimers(); delete process.env.CRON_SECRET })
 
 describe('/api/cron/datumbyte', () => {
@@ -46,5 +48,21 @@ describe('/api/cron/datumbyte', () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2027-02-10T23:05:00Z'))
     await GET(anrop('Bearer provhemlighet'))
     expect(revalidatePath).not.toHaveBeenCalled()
+  })
+
+  it('skriver en loggrad varje körning, utan nyckeln', async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-30T23:05:00Z'))
+    await GET(anrop('Bearer provhemlighet'))
+    expect(logg.info).toHaveBeenCalledWith('datumbyte', 'Körd', { dag: '2026-12-31', antal: 1, sidor: ['/guider/nyar-skargarden'] })
+
+    await GET(anrop('Bearer fel'))
+    expect(logg.warn).toHaveBeenCalledWith('datumbyte', expect.stringContaining('Nekad'), { dag: '2026-12-31', antal: 0, sidor: [] })
+
+    delete process.env.CRON_SECRET
+    await GET(anrop())
+    expect(logg.error).toHaveBeenCalledWith('datumbyte', expect.stringContaining('CRON_SECRET saknas'), { dag: '2026-12-31', antal: 0, sidor: [] })
+
+    const allt = JSON.stringify([logg.info.mock.calls, logg.warn.mock.calls, logg.error.mock.calls])
+    expect(allt).not.toContain('provhemlighet')
   })
 })
