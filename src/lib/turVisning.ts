@@ -48,18 +48,16 @@ export type TurAnde = string | readonly [number, number]
  * Fjäderholmarna 3,8 av 5,8 km. Linjerna nedan är provade på samma sätt,
  * ändarna inräknade: 0 m över land. Talen är låsta i turLinje.test.ts.
  *
- * Vaxholm går till gästhamnen med eget läge, inte till planerarens hamn
- * Vaxholm. Den ligger mitt på Vaxön, 280 m från vattnet, och rutten dit slutar
- * vid öns sydvästra strand 1,5 km från staden (MÄTT 2026-12-26). Byt till
- * hamnens id när planerarens läge är rättat.
+ * 2026-12-27: Vaxholm går till planerarens hamn Vaxholm, som alla andra.
+ * Fram till dess hade turen ett eget läge vid gästhamnen, eftersom planerarens
+ * hamn låg mitt på Vaxön och rutten dit slutade 1,5 km från staden. Hamnen
+ * ligger nu vid gästhamnen i Västerhamnen (data/hamnlagen.json), 85 m från
+ * turens gamla punkt, och turen och planeraren visar samma väg.
  */
 export const TUR_HAMNAR: Record<string, readonly TurAnde[]> = {
   'stockholm-fjaderholmarna': ['stromkajen', 'fjaderholmarna'],
   'stockholm-sandhamn': ['stromkajen', 'sandhamn'],
-  // KÄLLA: OpenStreetMap n282186126, "Waxholms Gästhamn Café", Västerhamnsplan
-  // i Vaxholm, läst 2026-12-26. Kaféet ligger vid gästhamnen i Västerhamnen;
-  // ruttmotorn går till närmaste vatten, 81 m därifrån.
-  'stockholm-vaxholm': ['stromkajen', [59.40059, 18.35032]],
+  'stockholm-vaxholm': ['stromkajen', 'vaxholm'],
 }
 
 /** Avståndet i km från en punkt till en sträcka, och hur långt in på sträckan (0 till 1) den närmaste punkten ligger. */

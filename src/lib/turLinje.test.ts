@@ -13,16 +13,46 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
 
 /**
  * Turernas linjer så som de såg ut när de provades mot kartans vattenytor
- * (OpenFreeMap, zoom 14, karta 2026-12-20) var femte meter, ändarna inräknade:
- * 0 m över land på båda. MÄTT 2026-12-26.
+ * (OpenFreeMap, zoom 14, karta 2026-12-20) var halv meter, ändarna inräknade:
+ * 0 m över land på alla tre. MÄTT 2026-12-26.
+ *
+ * Fjäderholmarna och Vaxholm är provade om samma dag, efter att ruttmotorns
+ * förenkling fick ett tredje steg som spänner linjen (spannLinjen i
+ * landMask.ts). Linjerna blev kortare och fick färre punkter: 6,6 km och 15
+ * punkter blev 6,5 och 9, och 19,9 km och 20 punkter blev 19,8 och 15. Som
+ * närmast land går de 17,5 och 17,3 m.
+ *
+ * Sandhamn är provad om 2026-12-26, efter att alla färdigräknade rutter
+ * byttes mot vägsökningens egna vägar: 58,9 km och 36 punkter blev 59,7 och
+ * 40, linjen går söder om Rindö i stället för norr om, och som närmast land
+ * går den 12,5 m (förut 1,7 m). Fjäderholmarna och Vaxholm är provade om
+ * samma dag och är oförändrade. 0 m över land på alla tre.
+ *
+ * Alla tre är provade om en gång till 2026-12-26, efter att sökningen började
+ * ta den billigaste vägen och linjen dras åt (vikt 1,0 och draAt i
+ * landMask.ts): 6,5 km och 9 punkter blev 6,5 och 11, 59,7 km och 40 punkter
+ * blev 58,2 och 53, och 19,8 km och 15 punkter blev 19,7 och 15. 0 prov på
+ * land på alla tre. Som närmast land går de 17,5, 13,4 och 16,5 m.
+ *
+ * Alla tre är provade om 2026-12-27, efter att hamnarna flyttades till sina
+ * bryggor (data/hamnlagen.json): linjerna börjar vid Strömkajens kaj och
+ * slutar vid Fjäderholmarnas brygga, i Vaxholms gästhamn och i vattnet vid
+ * Kvarnberget på Sandhamn. 6,5 km och 11 punkter blev 6,5 och 12, 58,2 km och
+ * 53 punkter blev 58,4 och 50, och 19,7 km och 15 punkter blev 19,7 och 16.
+ * 0 prov på land på alla tre. Som närmast land går de 9,4, 9,4 och 9,8 m, alla
+ * tre vid Strömkajens kaj där de börjar.
+ *
+ * Vaxholm är provad om samma dag, sedan turen bytte sitt eget läge mot
+ * planerarens hamn Vaxholm (85 m därifrån, samma gästhamn): 19,7 km blev 19,9,
+ * 16 punkter. 0 prov på land, som närmast land 9,4 m vid Strömkajens kaj.
  *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number }> = {
-  'stockholm-fjaderholmarna': { km: 6.6, punkter: 15 },
-  'stockholm-sandhamn': { km: 58.9, punkter: 36 },
-  'stockholm-vaxholm': { km: 19.9, punkter: 20 },
+  'stockholm-fjaderholmarna': { km: 6.5, punkter: 12 },
+  'stockholm-sandhamn': { km: 58.4, punkter: 50 },
+  'stockholm-vaxholm': { km: 19.9, punkter: 16 },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */
@@ -67,8 +97,12 @@ describe('turLinje: turförslagens sjöväg', () => {
       })
 
       it('går inte genom något av de trånga sunden', () => {
-        // MÄTT 2026-12-26: tre av sundens mittlinjer ligger delvis på land. En
-        // turlinje genom ett sund ska provas mot kartan innan den släpps fram.
+        // Sundens mittlinjer är sedan 2026-12-26 räknade ur kartan och provade
+        // mot den (src/lib/passagezoner.test.ts), så linjen i sig håller. Men
+        // ett sund har begränsningar (djupgående, bro), och tursidan visar dem
+        // inte: LÄST I KODEN samma dag, passagerLangsRutt anropas bara av
+        // ruttplanerarens två API:er. En tur genom ett sund ska alltså vänta
+        // tills tursidan kan visa passagens begränsning.
         expect(passagerLangsRutt(linje!).map(p => p.namn)).toEqual([])
       })
 
@@ -81,10 +115,13 @@ describe('turLinje: turförslagens sjöväg', () => {
   }
 
   it('Vaxholm går till gästhamnen i staden, inte till stranden på öns andra sida', () => {
-    // Planerarens hamn Vaxholm ger en rutt som slutar 1,5 km väster om staden.
+    // Fram till 2026-12-27 gav planerarens hamn Vaxholm en rutt som slutade
+    // 1,5 km väster om staden, och turen hade ett eget läge. Nu ligger hamnen
+    // vid gästhamnen i Västerhamnen och turen använder den. Punkten är
+    // gästhamnskaféet (OpenStreetMap n282186126, läst 2026-12-26).
     const slut = turLinje('stockholm-vaxholm')!.at(-1)!
     expect(haversineKm(slut, [59.40059, 18.35032])).toBeLessThan(0.15)
-    expect(TUR_HAMNAR['stockholm-vaxholm']).not.toContain('vaxholm')
+    expect(TUR_HAMNAR['stockholm-vaxholm']).toEqual(['stromkajen', 'vaxholm'])
   })
 
   it('en tur utan väg i tabellen får ingen linje', () => {

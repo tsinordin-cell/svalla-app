@@ -12,18 +12,23 @@
  * mot 8 handkontrollerade sanity-punkter vid bygget. Even-odd-paritet
  * förankrad i östkanten (öppet hav).
  *
- * TVÅ STRÄNGHETSNIVÅER — medvetet olika användning:
+ * TRE NIVÅER, med olika uppgift (omskrivet 2026-12-26):
  *
- *  pointOnLand (cellnivå, KONSERVATIV): en cell räknas som land om dess
- *  centrum ligger på land. Kustnära "blandceller" klassas ofta som land.
- *  Rätt nivå för VÄGSÖKNING — hellre en omväg än en genväg över en udde.
+ *  RUTAN (rasterfilen). En ruta är land om någon del av den är land. Det
+ *  gäller säkert inom 200 m från de farbara passagerna, där filen hålls mot
+ *  kartan av scripts/oppna-passager-i-raster.mjs. I övrigt är det byggets
+ *  avsikt, men smala landformer kan saknas. Vägsökningen går bara mellan
+ *  rutor som är vatten i filen, och en genväg måste hålla en halv ruta till
+ *  varje landruta.
  *
- *  validatePathLand (djupnivå, defense-in-depth): en sampelpunkt underkänner
- *  bara om cellen OCH alla 8 grannceller är land, dvs punkten ligger >50 m
- *  in i land. Fångar varje verklig katastrof (rutnätsmarsch över en ö går
- *  hundratals meter in i land) utan att falskt underkänna korrekta kustnära
- *  rutter som redan segment-verifierats vid bygget — cellnivån underkände
- *  464 av 609 sådana pga kvantisering. Uppmätt 2026-08-04.
+ *  PUNKTEN (pointOnLand, vagIRastervatten). En punkt i en landruta är land.
+ *  Enda undantaget är mittlinjen genom en farbar passage: se RÄLSEN nedan.
+ *
+ *  DJUPT I LAND (validatePathLand, defense-in-depth). En provpunkt underkänner
+ *  bara om allt inom 75 m är land. Fångar varje grov katastrof (rutnätsmarsch
+ *  över en ö, rak linje över fastlandet) utan att underkänna handgjorda rutter
+ *  nära kusten: rutnivån underkände 464 av 609 sådana på grund av
+ *  kvantisering. Uppmätt 2026-08-04.
  *
  * ÄRLIGA BEGRÄNSNINGAR:
  *  - Täckning: Stockholms skärgård (bbox i land-raster.json). Utanför bboxen
@@ -36,6 +41,9 @@
  */
 
 import landRaster from './data/land-raster.json'
+import passageData from './data/farbara-passager.json'
+import zonData from './data/passagezoner.json'
+import finData from './data/land-finmask.json'
 
 const R = landRaster as {
   format: string
@@ -56,10 +64,364 @@ const BITS: Uint8Array = typeof Buffer !== 'undefined'
   ? new Uint8Array(Buffer.from(R.bits, 'base64'))
   : Uint8Array.from(atob(R.bits), c => c.charCodeAt(0))
 
+/** Är rutan land i rasterfilen? Utanför rastret: obekräftat, alltså inte land. */
+function filLand(r: number, c: number): boolean {
+  if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
+  const i = r * R.cols + c
+  return (BITS[i >> 3]! & (1 << (i & 7))) !== 0
+}
+
+/** Samma fråga med rutans nummer (rad * kolumner + kolumn). Numret ska ligga i rastret. */
+const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
+
+// ── FINMASKEN: land enligt kartan inne i rutor som filen kallar vatten ────
+//
+// Rasterfilen byggs ur OpenStreetMaps kustlinje, kartan som visas ritas ur
+// OpenFreeMaps vattenytor, och de två stämmer inte överens överallt. MÄTT
+// 2026-12-26 över hela rastret: 46 722 av 17,2 miljoner vattenrutor har land
+// enligt kartan, oftast en strandkant på några meter. En linje genom en sådan
+// ruta kunde ritas över land. Uppmätt samma dag på vägsökningens egna vägar
+// mellan alla hamnpar: 91 av 1 396 gick genom en delruta med land, som längst
+// 97 m i rad.
+//
+// land-finmask.json (scripts/bygg-finmask.mjs) delar varje sådan ruta i 5 × 5
+// delrutor på 5 m och säger vilka som har land enligt kartan i sig eller
+// inom 5 m. Reglerna här:
+//
+//   1. En ruta vars mittersta delruta är spärrad räknas som land. Vägen dras
+//      mellan rutornas mittpunkter, och där går det inte att stå.
+//   2. Ett steg mellan två rutors mittpunkter är bara tillåtet om delrutorna
+//      längs steget är fria i båda rutorna (FIN_UT och FIN_IN i vägsökningen).
+//   3. En genväg och en ände som dras till en exakt punkt får inte gå genom
+//      en spärrad delruta (finFriIRuta).
+//
+// Att stänga hela rutorna vore enklare men för grovt. Provat 2026-12-26: då
+// tappar 58 hamnpar sin rutt, 57 av dem till Smådalarö, vars inlopp är 40 till
+// 60 m brett med strandkant i nästan varje ruta.
+//
+// Rutorna i passagezonerna finns inte i finmasken: där är filen satt efter
+// kartan och rutten följer en mittlinje som är provad meter för meter.
+const FIN_DEL = 5
+const FIN_MITT = 1 << (2 * FIN_DEL + 2)
+const FIN = new Map<number, number>()
+const FINBIT = new Uint8Array(BITS.length)
+/** Rutor som finmasken gör till land (regel 1), för läget i testerna. */
+let FIN_STANGDA = 0
+{
+  const f = finData as { rows: number; cols: number; data: string }
+  if (f.rows !== R.rows || f.cols !== R.cols) {
+    throw new Error('landMask: land-finmask.json hör till ett annat raster, kör scripts/bygg-finmask.mjs')
+  }
+  const bytes: Uint8Array = typeof Buffer !== 'undefined'
+    ? new Uint8Array(Buffer.from(f.data, 'base64'))
+    : Uint8Array.from(atob(f.data), c => c.charCodeAt(0))
+  const tal = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  for (let o = 0; o + 8 <= bytes.length; o += 8) {
+    const i = tal.getUint32(o, true), mask = tal.getUint32(o + 4, true)
+    if (landNr(i)) continue // filen har ändrats sedan finmasken byggdes: land är redan land
+    if (mask & FIN_MITT) {
+      BITS[i >> 3] = BITS[i >> 3]! | (1 << (i & 7))
+      FIN_STANGDA++
+    } else {
+      FIN.set(i, mask)
+      FINBIT[i >> 3] = FINBIT[i >> 3]! | (1 << (i & 7))
+    }
+  }
+}
+/** Rutans spärrade delrutor: bit dr * 5 + dk, dr från söder och dk från väster. 0 för en ruta utan land enligt kartan. */
+const finMask = (i: number): number => ((FINBIT[i >> 3] ?? 0) & (1 << (i & 7))) !== 0 ? FIN.get(i)! : 0
+
+/** Läget för testerna: hur många rutor finmasken har delrutor i, och hur många den gör till land. */
+export function finmaskLage(): { rutor: number; stangda: number } {
+  return { rutor: FIN.size, stangda: FIN_STANGDA }
+}
+
+// ── RÄLSEN: mittlinjen bär rutten genom de trånga sunden ──────────────────
+//
+// 2026-12-26 (Tom: ingen rutt får gå över land). Ett sund som är trängre än
+// rutorna har ingen ruta som är helt vatten. Förut löstes det genom att öppna
+// ett band av rutor längs sundet. Bandet målade vatten över stränderna och
+// rutterna gick i det som i öppet vatten. MÄTT samma dag: 139 färdigräknade
+// rutter hade landsträckor på upp till 222 m i fyra sund.
+//
+// Nu är rutorna i sundet land i filen, som de ska. I stället finns en räls:
+// kedjan av rutor som passagens mittlinje går igenom. Reglerna är tre.
+//
+//   1. Vägsökningen får gå mellan två rutor i följd på kedjan även när de är
+//      land i filen. Från en sådan ruta får den bara fortsätta längs kedjan.
+//   2. Där vägen går genom landrutor på kedjan ritas mittlinjen själv, punkt
+//      för punkt, inte rutornas mittpunkter. Den biten förenklas aldrig.
+//   3. En punkt i en landruta räknas som vatten bara om den ligger på en
+//      mittlinje (inom RALS_TOL_M).
+//
+// Mittlinjen är därmed det enda som bär en rutt genom sundet, och den provas
+// mot kartan var halv meter av scripts/oppna-passager-i-raster.mjs. Testet
+// src/lib/passagezoner.test.ts håller filerna mot varandra i varje bygge.
+// Kartan säger var det är vatten. Den säger ingenting om djup eller farled:
+// det står i farbara-passager.json och visas av farbaraPassager.ts.
+
+/** En ruta på kedjan och var mittlinjen går in i och ut ur den (sträckans nummer plus andel). */
+type Lank = { ruta: number; in: number; ut: number }
+
+type Rals = {
+  namn: string
+  /** Mittlinjen som den står i farbara-passager.json: [lat, lng]. */
+  linje: Array<[number, number]>
+  /** Samma punkter i rutenheter: x är kolumn och y rad, med decimaler. */
+  x: Float64Array
+  y: Float64Array
+  /** Rutorna linjen går igenom, i ordning. Två i följd delar alltid en sida. */
+  kedja: Lank[]
+}
+
+/** Så långt från mittlinjen räknas en punkt som liggande på den. Rymmer avrundning till fem decimaler. */
+const RALS_TOL_M = 2
+
+const tillX = (lng: number): number => (lng - R.bbox.w) / R.cellLng
+const tillY = (lat: number): number => (lat - R.bbox.s) / R.cellLat
+const M_PER_RAD = R.cellLat * 111_320
+const mPerKolumn = (lat: number): number => R.cellLng * 111_320 * Math.cos((lat * Math.PI) / 180)
+
+/** Lägger till var sträckan a→b korsar rutnätets linjer, som andel av sträckan. */
+function korsningar(a: number, b: number, t: number[]): void {
+  if (a === b) return
+  for (let g = Math.ceil(Math.min(a, b)); g <= Math.floor(Math.max(a, b)); g++) {
+    const v = (g - a) / (b - a)
+    if (v > 0 && v < 1) t.push(v)
+  }
+}
+
+/** Kedjan av rutor som linjen går igenom. null om linjen lämnar rastret. */
+function byggKedja(x: Float64Array, y: Float64Array): Lank[] | null {
+  const kedja: Lank[] = []
+  for (let k = 0; k + 1 < x.length; k++) {
+    const x0 = x[k]!, y0 = y[k]!, x1 = x[k + 1]!, y1 = y[k + 1]!
+    const t = [0, 1]
+    korsningar(x0, x1, t)
+    korsningar(y0, y1, t)
+    t.sort((p, q) => p - q)
+    for (let i = 0; i + 1 < t.length; i++) {
+      const a = t[i]!, b = t[i + 1]!
+      if (b - a < 1e-12) continue
+      const m = (a + b) / 2
+      const c = Math.floor(x0 + (x1 - x0) * m), r = Math.floor(y0 + (y1 - y0) * m)
+      if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return null
+      const ruta = r * R.cols + c
+      const sist = kedja[kedja.length - 1]
+      if (sist && sist.ruta === ruta) sist.ut = k + b
+      else kedja.push({ ruta, in: k + a, ut: k + b })
+    }
+  }
+  // En linje som går exakt genom ett hörn hoppar snett mellan två rutor. Rutan
+  // emellan läggs in, så att två rutor i följd alltid delar en sida.
+  for (let i = 0; i + 1 < kedja.length; i++) {
+    const a = kedja[i]!.ruta, b = kedja[i + 1]!.ruta
+    const dr = Math.abs(((b / R.cols) | 0) - ((a / R.cols) | 0))
+    const dc = (b % R.cols) - (a % R.cols)
+    if (dr + Math.abs(dc) === 1) continue
+    if (dr !== 1 || Math.abs(dc) !== 1) return null
+    kedja.splice(i + 1, 0, { ruta: a + dc, in: kedja[i]!.ut, ut: kedja[i]!.ut })
+  }
+  return kedja.length > 0 ? kedja : null
+}
+
+const RALSAR: Rals[] = []
+/** En bit per ruta: ligger rutan på en kedja? */
+const RALSBIT = new Uint8Array(BITS.length)
+/** Rutans grannar längs kedjorna. */
+const RALSGRANNE = new Map<number, number[]>()
+/**
+ * Hur långt mittlinjen går mellan två grannar på en kedja, i rutor. Nyckeln
+ * är ralsNyckel(från, till). Fylls i när kedjorna är byggda.
+ */
+const RALSLANGD = new Map<number, number>()
+/** Två grannar på en kedja delar alltid en sida, så riktningen är en av fyra. */
+const ralsNyckel = (fran: number, till: number): number =>
+  fran * 4 + (till === fran + 1 ? 0 : till === fran - 1 ? 1 : till > fran ? 2 : 3)
+/** Var på kedjorna rutan ligger: [räls, länk, räls, länk, ...]. */
+const RALSPLATS = new Map<number, number[]>()
+/** Landrutor som två olika mittlinjer går igenom. Ingen av dem får bära en rutt där. */
+const RALSKROCK = new Set<number>()
+
+for (const p of (passageData as unknown as { passager: Array<{ namn: string; mittlinje: number[][] }> }).passager) {
+  const linje = p.mittlinje.map(q => [q[0]!, q[1]!] as [number, number])
+  const x = Float64Array.from(linje, q => tillX(q[1]))
+  const y = Float64Array.from(linje, q => tillY(q[0]))
+  const kedja = linje.length >= 2 ? byggKedja(x, y) : null
+  // En mittlinje utanför rastret ger ingen räls, och passagen förblir stängd.
+  // ralsLage visar det, och testet kräver att varje passage har sin räls.
+  if (kedja) RALSAR.push({ namn: p.namn, linje, x, y, kedja })
+}
+RALSAR.forEach((rals, nr) => {
+  rals.kedja.forEach((lank, i) => {
+    const plats = RALSPLATS.get(lank.ruta)
+    if (plats) plats.push(nr, i)
+    else RALSPLATS.set(lank.ruta, [nr, i])
+  })
+})
+for (const [ruta, plats] of RALSPLATS) {
+  if (!landNr(ruta)) continue
+  for (let i = 2; i < plats.length; i += 2) if (plats[i] !== plats[0]) RALSKROCK.add(ruta)
+}
+for (const rals of RALSAR) {
+  for (let i = 0; i < rals.kedja.length; i++) {
+    const a = rals.kedja[i]!.ruta
+    if (RALSKROCK.has(a)) continue
+    RALSBIT[a >> 3]! |= 1 << (a & 7)
+    const b = rals.kedja[i + 1]?.ruta
+    if (b === undefined || b === a || RALSKROCK.has(b)) continue
+    for (const [u, v] of [[a, b], [b, a]] as const) {
+      const g = RALSGRANNE.get(u)
+      if (!g) RALSGRANNE.set(u, [v])
+      else if (!g.includes(v)) g.push(v)
+    }
+  }
+}
+
+const paRals = (i: number): boolean => (RALSBIT[i >> 3]! & (1 << (i & 7))) !== 0
+
+/**
+ * Rutorna i passagezonerna, alltså inom zonM meter från en mittlinje. Där är
+ * filen satt efter kartan ruta för ruta (scripts/oppna-passager-i-raster.mjs),
+ * så där går det att kräva att en väg håller sig i vattenrutor. Utanför
+ * zonerna är filen inte kontrollerad på det sättet än.
+ */
+const ZONRUTOR = new Set<number>([...zonData.land, ...zonData.vatten])
+
+/** Ligger punkten i en passagezon, alltså inom zonM meter från en mittlinje? */
+export function iPassagezon(lat: number, lng: number): boolean {
+  if (!inMaskCoverage(lat, lng)) return false
+  return ZONRUTOR.has(Math.floor(tillY(lat)) * R.cols + Math.floor(tillX(lng)))
+}
+
+/**
+ * Land på rutnivå: land i filen och inte på en kedja. Används där frågan är
+ * om det finns vatten i trakten (djupt i land, närmaste vatten), aldrig för
+ * att avgöra var en linje får gå.
+ */
 function cellLand(r: number, c: number): boolean {
   if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false // utanför = obekräftat
   const i = r * R.cols + c
-  return (BITS[i >> 3]! & (1 << (i & 7))) !== 0
+  return landNr(i) && !paRals(i)
+}
+
+/**
+ * Får vägen gå mellan två rutor som delar en sida? Samma regel som
+ * vägsökningen följer. k är stegets riktning (0 till 3, se RASTER_DR).
+ *
+ * Finmasken räknas med (2026-12-26, hittat av en oberoende granskning): utan
+ * den kunde en punkt snappa till en ficka som sökningen inte tar sig ur,
+ * eftersom delrutorna längs vartenda steg ut är spärrade. MÄTT på 6 000
+ * slumpade par nära en strandkant: 5 tappade sin väg av det skälet.
+ */
+function stegFarbart(a: number, b: number, k: number): boolean {
+  if (!landNr(a) && !landNr(b)) return (finMask(a) & FIN_UT[k]!) === 0 && (finMask(b) & FIN_IN[k]!) === 0
+  return RALSGRANNE.get(a)?.includes(b) ?? false
+}
+
+/** Mittlinjens punkt vid ett läge (sträckans nummer plus andel), i rutenheter. */
+function ralsXY(rals: Rals, u: number): [number, number] {
+  const k = Math.max(0, Math.min(rals.x.length - 2, Math.floor(u)))
+  const t = u - k
+  return [rals.x[k]! + (rals.x[k + 1]! - rals.x[k]!) * t, rals.y[k]! + (rals.y[k + 1]! - rals.y[k]!) * t]
+}
+
+/** Läget på mittlinjen inom en länk som ligger närmast rutans mitt, en bit in från rutans kant. */
+function ankarlage(rals: Rals, lank: number): number {
+  const L = rals.kedja[lank]!
+  const cx = (L.ruta % R.cols) + 0.5, cy = ((L.ruta / R.cols) | 0) + 0.5
+  const kant = (L.ut - L.in) * 0.05
+  const fran = L.in + kant, till = L.ut - kant
+  let bast = fran, bastD = Infinity
+  const sista = rals.x.length - 2
+  for (let k = Math.min(sista, Math.floor(fran)); k <= Math.min(sista, Math.floor(till)); k++) {
+    const ta = Math.max(fran, k) - k, tb = Math.min(till, k + 1) - k
+    const x0 = rals.x[k]!, y0 = rals.y[k]!
+    const dx = rals.x[k + 1]! - x0, dy = rals.y[k + 1]! - y0
+    const l2 = dx * dx + dy * dy
+    const t = Math.max(ta, Math.min(tb, l2 > 0 ? ((cx - x0) * dx + (cy - y0) * dy) / l2 : ta))
+    const d = Math.hypot(x0 + dx * t - cx, y0 + dy * t - cy)
+    if (d < bastD) { bastD = d; bast = k + t }
+  }
+  return bast
+}
+
+/** Ligger punkten på en mittlinje (inom RALS_TOL_M)? */
+function paMittlinje(lat: number, lng: number): boolean {
+  const x = tillX(lng), y = tillY(lat)
+  const c = Math.floor(x), r = Math.floor(y)
+  const matta: number[] = [] // rälsar som redan är mätta
+  for (let dr = -1; dr <= 1; dr++)
+    for (let dc = -1; dc <= 1; dc++) {
+      const rr = r + dr, cc = c + dc
+      if (rr < 0 || rr >= R.rows || cc < 0 || cc >= R.cols) continue
+      const plats = RALSPLATS.get(rr * R.cols + cc)
+      if (!plats) continue
+      for (let i = 0; i < plats.length; i += 2) {
+        const nr = plats[i]!
+        if (matta.includes(nr)) continue
+        matta.push(nr)
+        if (meterTillRals(RALSAR[nr]!, x, y, lat) <= RALS_TOL_M) return true
+      }
+    }
+  return false
+}
+
+/** Kortaste avstånd i meter från en punkt (i rutenheter) till mittlinjen. */
+function meterTillRals(rals: Rals, x: number, y: number, lat: number): number {
+  const mx = mPerKolumn(lat), my = M_PER_RAD
+  let bast = Infinity
+  for (let k = 0; k + 1 < rals.x.length; k++) {
+    const ax = (rals.x[k]! - x) * mx, ay = (rals.y[k]! - y) * my
+    const dx = (rals.x[k + 1]! - rals.x[k]!) * mx, dy = (rals.y[k + 1]! - rals.y[k]!) * my
+    const l2 = dx * dx + dy * dy
+    const t = l2 > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0
+    bast = Math.min(bast, Math.hypot(ax + dx * t, ay + dy * t))
+  }
+  return bast
+}
+
+export type RalsLage = {
+  namn: string
+  /** Antal rutor på kedjan, och hur många av dem som är land i filen. */
+  rutor: number
+  landrutor: number
+  /** Landrutor som delas med en annan mittlinje och därför är stängda. Ska vara 0. */
+  krockar: number
+  /**
+   * Landrutor som kedjan går igenom mer än en gång. Ska vara 0: annars slutar
+   * ett stycke och börjar nästa i samma landruta, med en sträcka mellan två
+   * punkter på mittlinjen som ingen kontroll prövar.
+   */
+  dubblaLandrutor: number
+  /** Ligger kedjans första och sista ruta i vatten? Annars når rälsen inte ut. */
+  borjarIVatten: boolean
+  slutarIVatten: boolean
+}
+
+/** Läget för varje passage i farbara-passager.json. En passage utan räls har rutor 0. */
+export function ralsLage(): RalsLage[] {
+  return (passageData as unknown as { passager: Array<{ namn: string }> }).passager.map(p => {
+    const rals = RALSAR.find(q => q.namn === p.namn)
+    if (!rals) return { namn: p.namn, rutor: 0, landrutor: 0, krockar: 0, dubblaLandrutor: 0, borjarIVatten: false, slutarIVatten: false }
+    const rutor = [...new Set(rals.kedja.map(l => l.ruta))]
+    // Två länkar i följd kan ligga i samma ruta. En ruta räknas som dubbel först när kedjan lämnat den och kommit tillbaka.
+    const sedda = new Set<number>(), dubbla = new Set<number>()
+    rals.kedja.forEach((l, i) => {
+      if (i > 0 && rals.kedja[i - 1]!.ruta === l.ruta) return
+      if (sedda.has(l.ruta) && landNr(l.ruta)) dubbla.add(l.ruta)
+      sedda.add(l.ruta)
+    })
+    return {
+      namn: p.namn,
+      rutor: rutor.length,
+      landrutor: rutor.filter(landNr).length,
+      krockar: rutor.filter(i => RALSKROCK.has(i)).length,
+      dubblaLandrutor: dubbla.size,
+      borjarIVatten: !landNr(rals.kedja[0]!.ruta),
+      slutarIVatten: !landNr(rals.kedja[rals.kedja.length - 1]!.ruta),
+    }
+  })
 }
 
 /** Ligger punkten inom rastrets täckningsområde? */
@@ -68,15 +430,14 @@ export function inMaskCoverage(lat: number, lng: number): boolean {
 }
 
 /**
- * Är punkten på land? (cellnivå — KONSERVATIV, för vägsökning)
- * false utanför täckning = OKÄNT, inte "vatten" — se inMaskCoverage.
+ * Är punkten på land? En punkt i en landruta är land, utom på mittlinjen
+ * genom en farbar passage (se RÄLSEN ovan).
+ * false utanför täckning = OKÄNT, inte "vatten". Se inMaskCoverage.
  */
 export function pointOnLand(lat: number, lng: number): boolean {
   if (!inMaskCoverage(lat, lng)) return false
-  return cellLand(
-    Math.floor((lat - R.bbox.s) / R.cellLat),
-    Math.floor((lng - R.bbox.w) / R.cellLng),
-  )
+  if (!filLand(Math.floor(tillY(lat)), Math.floor(tillX(lng)))) return false
+  return !paMittlinje(lat, lng)
 }
 
 /**
@@ -159,8 +520,8 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
     // funktionen, och det är de som har långa delsträckor. Uppmätt samma dag:
     // alla 724 handgjorda rutter inom täckningen klarar även den täta
     // kontrollen. Rutnätsvägens egna delsträckor kan inte falla på den:
-    // rasterSegmentClear har redan provat dem med två prov per cell på
-    // cellnivå, och djupt i land kräver land 75 m åt alla håll. Anslutningen
+    // genvägskontrollen (fri) har redan prövat dem ruta för ruta, och djupt
+    // i land kräver land 75 m åt alla håll. Anslutningen
     // från anroparens punkt till första vattencell kan däremot falla.
     const prov = Math.max(SAMPLES_PER_SEGMENT, Math.ceil(avstandM(lat1, lng1, lat2, lng2) / PROVSTEG_M))
     for (let k = 1; k < prov; k++) {
@@ -185,9 +546,13 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
 }
 
 /**
- * Går hela vägen i rastervatten? Cellnivå: varje punkt i vägen ska ligga i en
- * vattencell, och varje delsträcka ska klara samma kontroll som rutnätets
- * egna genvägar (rasterSegmentClear, två prov per cell).
+ * Går hela vägen i rastervatten? Varje ruta som vägen passerar ska vara vatten
+ * i filen. Genom en landruta godkänns bara mittlinjen i en farbar passage,
+ * provad meter för meter (se RÄLSEN ovan).
+ *
+ * Kontrollen är exakt sedan 2026-12-26: rutorna längs varje delsträcka räknas
+ * ut, de provas inte med stickprov. Förut låg proven en halv ruta isär, och en
+ * linje kunde skära ett hörn av en landruta mellan två prov.
  *
  * Finns för vägar som rutnätet inte har byggt. validatePathLand räcker inte
  * för dem: den underkänner bara land som är minst cirka 175 m brett åt alla
@@ -197,16 +562,40 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
  * godkände den.
  *
  * Punkter utanför rastrets täckning kan inte bedömas och räknas inte som land.
+ *
+ * En ruta som är vatten i filen kan ha land enligt kartan i en del av sig.
+ * Då får vägen inte gå genom den delen (se FINMASKEN).
+ *
+ * Med baraSunden prövas bara rutorna i passagezonerna. Det är kravet på
+ * vägar som sparats på en rutt innan hela filen hölls mot kartan (se
+ * sparadVagHaller). De färdigräknade rutterna klarar sedan 2026-12-26 den
+ * fulla kontrollen, alla 724: då byttes de mot vägsökningens egna vägar.
+ * Före dess klarade 82 av 724 den.
+ *
+ * KÄNDA GRÄNSFALL, hittade av en oberoende granskning 2026-12-26. Båda kräver
+ * koordinater som träffar rutnätets linjer exakt, och vägsökningens egna
+ * vägar gör inte det:
+ *   - en sträcka exakt genom hörnet mellan två landrutor godkänns, för
+ *     gaRutor besöker inte rutorna som bara nuddas i hörnet.
+ *   - en sträcka som börjar exakt i ett ruthörn intill land kan fällas fast
+ *     ingen del av den går i landrutan. /api/route/calculate svarar då att
+ *     ingen rutt finns. 8 av 35 680 konstruerade fall, 0 av 84 000 med
+ *     ändpunkten 0,1 mm till 1 m från en landrutas kant.
  */
-export function vagIRastervatten(path: Array<[number, number]>): { ok: boolean; landVid?: string } {
+export function vagIRastervatten(
+  path: Array<[number, number]>,
+  val: { baraSunden?: boolean } = {},
+): { ok: boolean; landVid?: string } {
+  const zon = val.baraSunden ? ZONRUTOR : null
   for (let i = 0; i < path.length; i++) {
     const [lat, lng] = path[i]!
-    if (pointOnLand(lat, lng)) {
+    const iZon = !zon || zon.has(Math.floor(tillY(lat)) * R.cols + Math.floor(tillX(lng)))
+    if (iZon && pointOnLand(lat, lng)) {
       return { ok: false, landVid: `punkt ${i} [${lat.toFixed(4)},${lng.toFixed(4)}]` }
     }
     if (i === path.length - 1) break
     const [lat2, lng2] = path[i + 1]!
-    if (!rasterSegmentClear(lat, lng, lat2, lng2)) {
+    if (!strackaIVatten(lat, lng, lat2, lng2, zon)) {
       return {
         ok: false,
         landVid: `delsträcka ${i}-${i + 1} [${lat.toFixed(4)},${lng.toFixed(4)}→${lat2.toFixed(4)},${lng2.toFixed(4)}]`,
@@ -214,6 +603,117 @@ export function vagIRastervatten(path: Array<[number, number]>): { ok: boolean; 
     }
   }
   return { ok: true }
+}
+
+/**
+ * Får en sparad väg fortfarande visas?
+ *
+ * En väg som sparats på en rutt (planned_routes.cached_path) räknades med det
+ * raster och de mittlinjer som gällde då. När sunden sattes efter kartan
+ * 2026-12-26 låg vatten kvar över stränderna i den gamla filen, och en väg
+ * som sparats före dess kan gå över land i ett sund. MÄTT samma dag: 6 av 50
+ * sparade vägar gör det. En sådan väg visas inte: ruttkortet, ruttsidan och
+ * delningsbilden behandlar den som om ingen väg vore sparad, och
+ * /api/route/calculate räknar om den och skriver över den nästa gång rutten
+ * öppnas.
+ *
+ * Bara sunden prövas här. En väg som sparats före 2026-12-26 kan gå nära en
+ * strand utanför sunden och faller då den fulla kontrollen utan att gå över
+ * land. /api/route/calculate prövar den fullt och räknar om den nästa gång
+ * rutten öppnas, men tills dess visas den hellre än ingen väg alls.
+ */
+/**
+ * Från den här tidpunkten räknas vägarna med sökningen som tar den kortaste
+ * vägen och ger samma linje åt båda håll (se HEURISTIC_WEIGHT och draAt). En
+ * väg som sparades före den håller mot land men kan vara längre, och gå en
+ * annan väg, än samma sträcka räknad i dag.
+ */
+export const VAGSOKNING_FRAN = '2026-12-27T00:15:00Z'
+
+/** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
+export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
+  if (!sparadVid) return false
+  const t = Date.parse(sparadVid)
+  return Number.isFinite(t) && t < Date.parse(VAGSOKNING_FRAN)
+}
+
+export function sparadVagHaller(path: Array<[number, number]>): boolean {
+  return vagIRastervatten(path, { baraSunden: true }).ok
+}
+
+/**
+ * Går igenom rutorna som den räta sträckan mellan två punkter (i rutenheter)
+ * passerar, i ordning. besok får rutans rad och kolumn och var på sträckan den
+ * börjar och slutar (0 till 1), och svarar false för att avbryta. Går sträckan
+ * exakt genom ett hörn besöks rutorna längs sträckan: de två som bara nuddas
+ * vid hörnet får den som frågar ta hand om.
+ */
+function gaRutor(
+  x0: number, y0: number, x1: number, y1: number,
+  besok: (r: number, c: number, tIn: number, tUt: number) => boolean,
+): boolean {
+  let c = Math.floor(x0), r = Math.floor(y0)
+  const cMal = Math.floor(x1), rMal = Math.floor(y1)
+  const dx = x1 - x0, dy = y1 - y0
+  const stegC = dx > 0 ? 1 : -1, stegR = dy > 0 ? 1 : -1
+  const tPerC = dx !== 0 ? Math.abs(1 / dx) : Infinity
+  const tPerR = dy !== 0 ? Math.abs(1 / dy) : Infinity
+  let tC = dx > 0 ? (c + 1 - x0) * tPerC : dx < 0 ? (x0 - c) * tPerC : Infinity
+  let tR = dy > 0 ? (r + 1 - y0) * tPerR : dy < 0 ? (y0 - r) * tPerR : Infinity
+  let tIn = 0
+  for (let kvar = Math.abs(cMal - c) + Math.abs(rMal - r) + 2; kvar >= 0; kvar--) {
+    const tUt = Math.min(1, tC, tR)
+    if (!besok(r, c, tIn, tUt)) return false
+    if (tUt >= 1 || (r === rMal && c === cMal)) return true
+    tIn = tUt
+    if (tC < tR) { tC += tPerC; c += stegC }
+    else if (tR < tC) { tR += tPerR; r += stegR }
+    else { tC += tPerC; tR += tPerR; c += stegC; r += stegR }
+  }
+  return false // nödbroms: räknaren ska aldrig ta slut, och gör den det är svaret "inte fritt"
+}
+
+/** Den del av sträckan som ligger inom rastret, som andelar av sträckan. null om ingen del gör det. */
+function inomRastret(x0: number, y0: number, x1: number, y1: number): [number, number] | null {
+  let t0 = 0, t1 = 1
+  for (const [p, q] of [[x0 - x1, x0], [x1 - x0, R.cols - x0], [y0 - y1, y0], [y1 - y0, R.rows - y0]] as const) {
+    if (p === 0) { if (q < 0) return null; continue }
+    const v = q / p
+    if (p < 0) { if (v > t1) return null; if (v > t0) t0 = v }
+    else { if (v < t0) return null; if (v < t1) t1 = v }
+  }
+  return [t0, t1]
+}
+
+/**
+ * Går den räta sträckan mellan två punkter i vatten, ruta för ruta? Delar
+ * utanför rastret bedöms inte. Med zon bedöms bara rutorna i den.
+ */
+function strackaIVatten(la1: number, ln1: number, la2: number, ln2: number, zon: Set<number> | null = null): boolean {
+  const ax = tillX(ln1), ay = tillY(la1), bx = tillX(ln2), by = tillY(la2)
+  const inom = inomRastret(ax, ay, bx, by)
+  if (!inom) return true
+  const x0 = ax + (bx - ax) * inom[0], y0 = ay + (by - ay) * inom[0]
+  const x1 = ax + (bx - ax) * inom[1], y1 = ay + (by - ay) * inom[1]
+  const langdM = Math.hypot((x1 - x0) * mPerKolumn(la1), (y1 - y0) * M_PER_RAD)
+  return gaRutor(x0, y0, x1, y1, (r, c, tIn, tUt) => {
+    if (!filLand(r, c)) {
+      // Vatten i filen. Kartan kan ändå ha land i rutan (se FINMASKEN), utom i zonerna.
+      if (zon) return true
+      const mask = finMask(r * R.cols + c)
+      return mask === 0 || finFriIRuta(x0, y0, x1, y1, r, c, mask)
+    }
+    if (zon && !zon.has(r * R.cols + c)) return true
+    // Landruta: biten av sträckan som ligger i den ska följa en mittlinje. Prov var meter.
+    const prov = Math.max(1, Math.ceil((tUt - tIn) * langdM))
+    for (let i = 0; i <= prov; i++) {
+      const t = tIn + ((tUt - tIn) * i) / prov
+      const lat = R.bbox.s + (y0 + (y1 - y0) * t) * R.cellLat
+      const lng = R.bbox.w + (x0 + (x1 - x0) * t) * R.cellLng
+      if (!paMittlinje(lat, lng)) return false
+    }
+    return true
+  })
 }
 
 /** Legacy-wrapper för bakåtkompatibilitet */
@@ -244,10 +744,77 @@ export function isLineCrossingLand(p1: [number, number], p2: [number, number]): 
 const RASTER_DR = [-1, 1, 0, 0, -1, -1, 1, 1]
 const RASTER_DC = [0, 0, -1, 1, -1, 1, -1, 1]
 const RASTER_DW = [1, 1, 1, 1, Math.SQRT2, Math.SQRT2, Math.SQRT2, Math.SQRT2]
-const HEURISTIC_WEIGHT = 1.3
+/**
+ * Delrutorna som ett steg går genom, per riktning: FIN_UT från rutans mitt ut
+ * till kanten, FIN_IN från kanten in till grannens mitt.
+ *
+ * Ett snett steg går längs delrutornas diagonal, genom hörnen. Då ska också
+ * delrutorna som möts i varje hörn vara fria: de fyra bredvid diagonalen i
+ * var och en av de två rutorna, och hörndelrutan i de två rutor som steget
+ * passerar mellan (FIN_HORN_R i rutan en rad bort, FIN_HORN_K i rutan en
+ * kolumn bort). Land ligger aldrig närmare en fri delruta än 5 m, så linjen
+ * genom hörnet går inte över land. Men knutarna avrundas till fem decimaler,
+ * upp till 0,6 m, och då hamnar linjen en aning in i delrutan bredvid. Är den
+ * spärrad faller vägen kontrollen (vagIRastervatten), som räknar nudd som
+ * träff. MÄTT av en oberoende granskning 2026-12-26: 10 av 67 157 slumpade
+ * vägar föll så, innan sidorutorna krävdes.
+ */
+const FIN_UT: number[] = [], FIN_IN: number[] = [], FIN_HORN_R: number[] = [], FIN_HORN_K: number[] = []
+for (let k = 0; k < 8; k++) {
+  const dr = RASTER_DR[k]!, dc = RASTER_DC[k]!
+  const bit = (rad: number, kol: number): number => 1 << (rad * FIN_DEL + kol)
+  let ut = 0, inn = 0
+  for (let t = 0; t <= 2; t++) {
+    ut |= bit(2 + dr * t, 2 + dc * t)
+    inn |= bit(2 - dr * t, 2 - dc * t)
+    if (k >= 4 && t < 2) {
+      ut |= bit(2 + dr * (t + 1), 2 + dc * t) | bit(2 + dr * t, 2 + dc * (t + 1))
+      inn |= bit(2 - dr * (t + 1), 2 - dc * t) | bit(2 - dr * t, 2 - dc * (t + 1))
+    }
+  }
+  FIN_UT.push(ut)
+  FIN_IN.push(inn)
+  FIN_HORN_R.push(k >= 4 ? bit(2 - 2 * dr, 2 + 2 * dc) : 0)
+  FIN_HORN_K.push(k >= 4 ? bit(2 + 2 * dr, 2 - 2 * dc) : 0)
+}
+/**
+ * Sökningens vikt på det beräknade avståndet till målet. 1,0 betyder att
+ * sökningen inte chansar: i öppet vatten tar den då den billigaste vägen i
+ * rutnätet. Längs en mittlinje i ett sund är ett steg billigare än
+ * uppskattningen räknar med (RALSSTEG), och där kan vägen bli några meter
+ * längre än den billigaste. Att vägen dit och hem är densamma vilar därför
+ * inte på vikten utan på att findRasterPath alltid söker åt samma håll.
+ *
+ * 2026-12-26: var 1,3. Då gick sökningen fortare mot målet men tog inte alltid
+ * den billigaste vägen, och samma sträcka blev olika åt de två hållen. MÄTT
+ * över de 1 354 hamnpar som räknas fram, åt båda håll: hälften skilde mer än
+ * 0,39 km, 388 par mer än 1 km och som mest 10,2 km (Nåttarö till Grisslehamn
+ * 162,8 km, åter 173,1).
+ *
+ * MÄTT samma dag med vikt 1,0, en riktning per sträcka (findRasterPath) och
+ * åtdragen linje (draAt), mot den kortaste av de två hållen med vikt 1,3:
+ * kortare med mer än 0,2 km i 843 par, längre i 17, och ingen mer än 1 km
+ * längre (störst 0,97 km, Saltsjöbaden till Fejan). Summan över alla par blev
+ * 1,3 procent kortare än den kortaste av de två hållen, och 1,7 respektive
+ * 2,4 procent kortare än vart håll för sig.
+ *
+ * RESONERAT om de 17: rutnätet räknar avstånd i åtta riktningar och mäter en
+ * led som går snett mot dem upp till 8 procent för långt. Sökningen kan då
+ * välja en annan sida om en ö än den som är kortast i verkligheten.
+ *
+ * Kostar tid: median 128 till cirka 350 ms, var tjugonde sökning över cirka
+ * 2,7 s (förut 1,2 s). Den längsta gick från 14,0 till cirka 9 s. (Två
+ * mätningar: 371 och 346 ms, 2,9 och 2,7 s, 8,6 och 9,7 s.)
+ *
+ * Ett steg längs en mittlinje kostar RALSSTEG (0,8) och är alltså billigare
+ * än avståndet, så precis i ett sund kan uppskattningen ligga något för högt.
+ */
+const HEURISTIC_WEIGHT = 1.0
 const NEAR_LAND_PENALTY = 2.0
 const MAX_EXPANSIONS = 20_000_000
 const SUBGRID_MARGIN = 0.3
+/** Minsta marginalen kring start och mål i sökningen, i rutor (4 km). Se findRasterPath. */
+const MIN_MARGINAL_RUTOR = 160
 
 // Återanvändbara buffertar (växer vid behov, krymper aldrig)
 let _bufCells = 0
@@ -299,11 +866,13 @@ function heapPop(): number {
 const cellCenterLat = (r: number): number => R.bbox.s + (r + 0.5) * R.cellLat
 const cellCenterLng = (c: number): number => R.bbox.w + (c + 0.5) * R.cellLng
 
-/** Kustnära cell (någon av 8 grannar är land)? Straffas i A* — inte spärrad. */
+/** Kustnära ruta (någon av 8 grannar är land i filen, eller kartan har land i rutan)? Straffas i A*, men är inte spärrad. */
 function cellNearLand(r: number, c: number): boolean {
+  // Land enligt kartan i själva rutan eller inom 5 m från den (se FINMASKEN).
+  if (finMask(r * R.cols + c) !== 0) return true
   for (let dr = -1; dr <= 1; dr++)
     for (let dc = -1; dc <= 1; dc++)
-      if ((dr !== 0 || dc !== 0) && cellLand(r + dr, c + dc)) return true
+      if ((dr !== 0 || dc !== 0) && filLand(r + dr, c + dc)) return true
   return false
 }
 
@@ -316,6 +885,9 @@ const MIN_NAVIGABLE_CELLS = 2000
 const _floodQueue = new Int32Array(MIN_NAVIGABLE_CELLS + 8)
 const _floodSeen = new Set<number>()
 
+// 2026-12-26: fyllningen tar samma steg som vägsökningen (stegFarbart), så att
+// "farbart vatten" betyder vatten som en rutt faktiskt kan nå. Genom ett trångt
+// sund går den längs mittlinjens kedja och ingen annanstans.
 function isNavigableWater(r: number, c: number): boolean {
   _floodSeen.clear()
   let qh = 0, qt = 0
@@ -329,7 +901,7 @@ function isNavigableWater(r: number, c: number): boolean {
       const nr = rr + RASTER_DR[k]!, nc = cc + RASTER_DC[k]!
       if (nr < 0 || nr >= R.rows || nc < 0 || nc >= R.cols) continue
       const nid = nr * R.cols + nc
-      if (_floodSeen.has(nid) || cellLand(nr, nc)) continue
+      if (_floodSeen.has(nid) || !stegFarbart(id, nid, k)) continue
       _floodSeen.add(nid)
       if (qt < _floodQueue.length) _floodQueue[qt++] = nid
     }
@@ -390,7 +962,7 @@ function vattenytaCeller(r: number, c: number, tak: number): number {
       const nr = rr + RASTER_DR[k]!, nc = cc + RASTER_DC[k]!
       if (nr < 0 || nr >= R.rows || nc < 0 || nc >= R.cols) continue
       const nid = nr * R.cols + nc
-      if (sedda.has(nid) || cellLand(nr, nc)) continue
+      if (sedda.has(nid) || !stegFarbart(id, nid, k)) continue
       sedda.add(nid)
       ko.push(nid)
     }
@@ -407,7 +979,8 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
   if (!inMaskCoverage(lat, lng)) return false
   const farbar = snapToWaterCell(lat, lng)
   if (!farbar) return false // hanteras som harbour_not_in_water
-  if (avstandM(lat, lng, cellCenterLat(farbar[0]), cellCenterLng(farbar[1])) <= AVSKILT_MIN_SNAP_M) {
+  const snapp = rutansKnut(farbar[0] * R.cols + farbar[1])
+  if (!snapp || avstandM(lat, lng, snapp.lat, snapp.lng) <= AVSKILT_MIN_SNAP_M) {
     return false
   }
   const r = Math.floor((lat - R.bbox.s) / R.cellLat)
@@ -428,9 +1001,20 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
 }
 
 /**
- * Var en beräknad rutt börjar eller slutar för punkten: punkten själv om den
- * ligger i vatten, annars mitten av den farbara vattencell den snappar till.
- * Samma regel som findPathViaGrid använder. null om inget farbart vatten finns.
+ * Var en beräknad rutt börjar eller slutar för punkten. Samma regel som
+ * findPathViaGrid i seaPathfinder.ts använder:
+ *   - punkten själv, om den ligger i vatten och sträckan till det farbara
+ *     vatten den snappar till går i vatten hela vägen,
+ *   - annars mitten av den farbara vattenruta den snappar till, eller
+ *     mittlinjens punkt i rutan om den ligger i ett trångt sund.
+ * null om inget farbart vatten finns.
+ *
+ * 2026-12-26: förut svarade funktionen med punkten själv så fort den inte låg
+ * på land. Sedan findPathViaGrid slutade dra linjen över land till en punkt i
+ * en vik som rutnätet inte når, börjar vägen där i den snappade rutan. Då
+ * skilde sig svaren åt med mer än INAKTUELL_M i /api/route/calculate, och den
+ * nyräknade vägen dömdes ut som inaktuell vid varje anrop. MÄTT av en
+ * oberoende granskning: 22 av 60 slumpade punkter i avskilda vikar.
  *
  * Används för att känna igen sparade vägar som räknats mot ett äldre raster
  * (2026-12-16: Hammarby Sjöstad fick en ny slutpunkt när Danvikskanalen
@@ -438,9 +1022,34 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
  */
 export function ruttensAndpunkt(lat: number, lng: number): [number, number] | null {
   if (!inMaskCoverage(lat, lng)) return null
-  if (!pointOnLand(lat, lng)) return [lat, lng]
   const cell = snapToWaterCell(lat, lng)
-  return cell ? [cellCenterLat(cell[0]), cellCenterLng(cell[1])] : null
+  if (!cell) return null
+  const k = rutansKnut(cell[0] * R.cols + cell[1])
+  if (!k) return null
+  if (andeIVatten(lat, lng, k.lat, k.lng)) return [lat, lng]
+  return [k.lat, k.lng]
+}
+
+/**
+ * Får en rutt börja eller sluta i anroparens egen punkt, med en rak sträcka
+ * till punkten där rutnätets väg tar vid? Punkten ska ligga i vatten, och
+ * sträckan ska klara den fulla kontrollen och dessutom hålla FIN_LUFT till
+ * spärrade delrutor: från den punkten dras sedan genvägar, och de prövas med
+ * samma luft.
+ *
+ * EN regel på tre ställen: exaktAnde här, findPathViaGrid i seaPathfinder.ts
+ * och ruttensAndpunkt. Svarar de olika räknas en sparad väg om varje gång
+ * den öppnas (se inaktuellCacheVag i /api/route/calculate).
+ */
+export function andeIVatten(lat: number, lng: number, tillLat: number, tillLng: number): boolean {
+  if (pointOnLand(lat, lng)) return false
+  if (!vagIRastervatten([[lat, lng], [tillLat, tillLng]]).ok) return false
+  const x0 = tillX(lng), y0 = tillY(lat), x1 = tillX(tillLng), y1 = tillY(tillLat)
+  const inom = inomRastret(x0, y0, x1, y1)
+  if (!inom) return true
+  const ax = x0 + (x1 - x0) * inom[0], ay = y0 + (y1 - y0) * inom[0]
+  const bx = x0 + (x1 - x0) * inom[1], by = y0 + (y1 - y0) * inom[1]
+  return gaRutor(ax, ay, bx, by, (r, c) => finLuftKring(ax, ay, bx, by, r, c))
 }
 
 function snapToWaterCell(lat: number, lng: number): [number, number] | null {
@@ -462,26 +1071,809 @@ function snapToWaterCell(lat: number, lng: number): [number, number] | null {
   return null
 }
 
-/**
- * Genvägskontroll: hela linjen mellan två punkter måste vara rastervatten.
- * Samplas var ~15 m (under en halv cell) plus på de 20 jämnt fördelade
- * positionerna, så validatePathLand aldrig kan underkänna något vi har
- * godkänt. Det gäller också sedan validatePathLand började prova var 25:e
- * meter (2026-12-24): den underkänner bara punkter med land 75 m åt alla
- * håll, och här har varje punkt en provad vattencell inom en halv cell.
- */
-function rasterSegmentClear(la1: number, ln1: number, la2: number, ln2: number): boolean {
-  for (let k = 1; k < SAMPLES_PER_SEGMENT; k++) {
-    const t = k / SAMPLES_PER_SEGMENT
-    if (pointOnLand(la1 + (la2 - la1) * t, ln1 + (ln2 - ln1) * t)) return false
+/** Avståndet i rutor från en punkt till rutan i kolumn cx, rad cy. 0 om punkten ligger i den. */
+function punktRuta(px: number, py: number, cx: number, cy: number): number {
+  return Math.hypot(Math.max(cx - px, 0, px - cx - 1), Math.max(cy - py, 0, py - cy - 1))
+}
+
+/** Avståndet i rutor från en punkt till sträckan (x0,y0)→(x1,y1). */
+function punktStracka(px: number, py: number, x0: number, y0: number, x1: number, y1: number): number {
+  const dx = x1 - x0, dy = y1 - y0
+  const l2 = dx * dx + dy * dy
+  const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - x0) * dx + (py - y0) * dy) / l2)) : 0
+  return Math.hypot(x0 + dx * t - px, y0 + dy * t - py)
+}
+
+/** Avståndet i rutor från sträckan till rutan i kolumn cx, rad cy. 0 om sträckan når in i den. */
+function strackaRuta(x0: number, y0: number, x1: number, y1: number, cx: number, cy: number): number {
+  // Når sträckan in i rutan? Klipp den mot rutans fyra sidor.
+  let t0 = 0, t1 = 1, utanfor = false
+  for (const [p, q] of [[x0 - x1, x0 - cx], [x1 - x0, cx + 1 - x0], [y0 - y1, y0 - cy], [y1 - y0, cy + 1 - y0]] as const) {
+    if (p === 0) { if (q < 0) { utanfor = true; break } continue }
+    const v = q / p
+    if (p < 0) { if (v > t1) { utanfor = true; break } if (v > t0) t0 = v }
+    else { if (v < t0) { utanfor = true; break } if (v < t1) t1 = v }
   }
-  const cellsAway = Math.hypot((la2 - la1) / R.cellLat, (ln2 - ln1) / R.cellLng)
-  const n = Math.max(SAMPLES_PER_SEGMENT, Math.ceil(cellsAway * 2))
-  for (let i = 1; i < n; i++) {
-    const t = i / n
-    if (pointOnLand(la1 + (la2 - la1) * t, ln1 + (ln2 - ln1) * t)) return false
+  if (!utanfor) return 0
+  // Annars är det närmast vid en ändpunkt eller vid ett av rutans hörn.
+  return Math.min(
+    punktRuta(x0, y0, cx, cy), punktRuta(x1, y1, cx, cy),
+    punktStracka(cx, cy, x0, y0, x1, y1), punktStracka(cx + 1, cy, x0, y0, x1, y1),
+    punktStracka(cx, cy + 1, x0, y0, x1, y1), punktStracka(cx + 1, cy + 1, x0, y0, x1, y1),
+  )
+}
+
+/**
+ * Går sträckan (i rutenheter) fri från rutans spärrade delrutor? mask är
+ * rutans finmask. En sträcka som bara nuddar en spärrad delruta räknas som
+ * att den går in i den. Med luft (i delrutor) ska sträckan dessutom hålla
+ * det avståndet till var och en av dem.
+ */
+function finFriIRuta(
+  x0: number, y0: number, x1: number, y1: number,
+  r: number, c: number, mask: number, luft: number = 0,
+): boolean {
+  for (let bit = 0; bit < FIN_DEL * FIN_DEL; bit++) {
+    if ((mask & (1 << bit)) === 0) continue
+    const dr = (bit / FIN_DEL) | 0, dk = bit % FIN_DEL
+    const d = strackaRuta(x0 * FIN_DEL, y0 * FIN_DEL, x1 * FIN_DEL, y1 * FIN_DEL, c * FIN_DEL + dk, r * FIN_DEL + dr)
+    if (d === 0 || d < luft) return false
   }
   return true
+}
+
+/**
+ * Så långt från en spärrad delruta ska en linje som vägsökningen själv drar
+ * gå, i delrutor (1 m). Kontrollen efteråt (vagIRastervatten) kräver bara att
+ * linjen inte rör delrutan. Skillnaden är till för avrundningen: knutarna
+ * skrivs med fem eller sex decimaler och flyttas då upp till 0,6 m, och en
+ * linje som låg kant i kant med en spärrad delruta hamnade i den. MÄTT av en
+ * oberoende granskning 2026-12-26: 6 av 67 157 slumpade vägar föll så.
+ * Sökningen ska vara strängare än kontrollen, aldrig tvärtom.
+ */
+const FIN_LUFT = 0.2
+
+/** Håller sträckan (i rutenheter) FIN_LUFT till alla spärrade delrutor i rutan (r, c) och dess åtta grannar? */
+function finLuftKring(x0: number, y0: number, x1: number, y1: number, r: number, c: number): boolean {
+  for (let dr = -1; dr <= 1; dr++)
+    for (let dc = -1; dc <= 1; dc++) {
+      const nr = r + dr, nc = c + dc
+      if (nr < 0 || nr >= R.rows || nc < 0 || nc >= R.cols) continue
+      const mask = finMask(nr * R.cols + nc)
+      if (mask !== 0 && !finFriIRuta(x0, y0, x1, y1, nr, nc, mask, FIN_LUFT)) return false
+    }
+  return true
+}
+
+/** Så nära en landruta får en genväg gå, i rutor. Ett vanligt steg mellan två rutors mittpunkter håller precis det. */
+const GENVAG_MARGINAL = 0.5
+
+/**
+ * Genvägskontroll: får linjen dras rakt mellan två punkter (i rutenheter)?
+ *
+ *   1. Varje ruta den går igenom ska vara vatten i filen. Rutorna räknas ut
+ *      exakt, de provas inte med stickprov. Har kartan land i en del av
+ *      rutan eller i en ruta intill håller linjen en meter till den delen
+ *      (se FINMASKEN och FIN_LUFT).
+ *   2. Ingen landruta får ligga närmare linjen än en halv ruta (cirka 12 m).
+ *
+ * 2026-12-26: förut provades linjen var halva ruta och fick gå kant i kant
+ * med land. Den kunde skära ett hörn av en landruta mellan två prov, och
+ * rutter strök längs stränder. Nu håller varje genväg samma avstånd till land
+ * som vägsökningens egna steg, så regeln gäller hela den beräknade linjen.
+ *
+ * Undantaget i punkt 2 är en ändpunkt som är mittlinjens egen punkt i ett sund
+ * (ankare). Den ligger där sundet är som trängst och har ofta land närmare än
+ * en halv ruta. Då får linjen komma lika nära den landrutan som ankaret själv
+ * gör, men inte närmare. Punkt 1 gäller alltid.
+ */
+function fri(
+  x0: number, y0: number, x1: number, y1: number,
+  ankare0: boolean, ankare1: boolean,
+  marginal: number = GENVAG_MARGINAL,
+): boolean {
+  return gaRutor(x0, y0, x1, y1, (r, c) => {
+    if (filLand(r, c)) return false
+    if (!finLuftKring(x0, y0, x1, y1, r, c)) return false
+    for (let dr = -1; dr <= 1; dr++)
+      for (let dc = -1; dc <= 1; dc++) {
+        if ((dr === 0 && dc === 0) || !filLand(r + dr, c + dc)) continue
+        let grans = marginal
+        if (ankare0) grans = Math.min(grans, punktRuta(x0, y0, c + dc, r + dr))
+        if (ankare1) grans = Math.min(grans, punktRuta(x1, y1, c + dc, r + dr))
+        if (strackaRuta(x0, y0, x1, y1, c + dc, r + dr) < grans - 1e-9) return false
+      }
+    return true
+  })
+}
+
+/** En punkt som linjen dras genom: en rutas mitt (fri) eller mittlinjens egen punkt i ett sund (fast). */
+type Knut = {
+  x: number; y: number
+  lat: number; lng: number
+  /** Fast: får aldrig hoppas över när linjen förenklas. Mittlinjens punkter i trångt vatten. */
+  fast: boolean
+  /** Änden av en bit mittlinje, där linjen går mellan räls och fritt vatten. */
+  ankare: boolean
+}
+
+function mittKnut(ruta: number): Knut {
+  const r = (ruta / R.cols) | 0, c = ruta % R.cols
+  return {
+    x: c + 0.5, y: r + 0.5,
+    lat: Number(cellCenterLat(r).toFixed(5)), lng: Number(cellCenterLng(c).toFixed(5)),
+    fast: false, ankare: false,
+  }
+}
+
+/** Finns land i filen inom två rutor från punkten? Där är vattnet trångt. */
+function trangt(x: number, y: number): boolean {
+  const r = Math.floor(y), c = Math.floor(x)
+  for (let dr = -2; dr <= 2; dr++)
+    for (let dc = -2; dc <= 2; dc++) if (filLand(r + dr, c + dc)) return true
+  return false
+}
+
+/**
+ * En punkt på mittlinjen. Den är fast där vattnet är trångt: där ska linjen
+ * ligga kvar mitt i sundet. I öppet vatten får förenklingen räta ut linjen
+ * förbi den, annars blir det en krok där vägen går in i eller ut ur sundet.
+ */
+function ralsKnut(rals: Rals, u: number, ankare: boolean): Knut {
+  const hel = Math.round(u)
+  if (Math.abs(u - hel) < 1e-9) {
+    // Mittlinjens egen punkt, precis som den står i farbara-passager.json.
+    const x = rals.x[hel]!, y = rals.y[hel]!
+    return { x, y, lat: rals.linje[hel]![0], lng: rals.linje[hel]![1], fast: trangt(x, y), ankare }
+  }
+  const [x, y] = ralsXY(rals, u)
+  return {
+    x, y,
+    lat: Number((R.bbox.s + y * R.cellLat).toFixed(6)), lng: Number((R.bbox.w + x * R.cellLng).toFixed(6)),
+    fast: trangt(x, y), ankare,
+  }
+}
+
+/** Där en rutt börjar eller slutar i rutan: rutans mitt, eller mittlinjens punkt om rutan är land i filen. */
+function rutansKnut(ruta: number): Knut | null {
+  if (!landNr(ruta)) return mittKnut(ruta)
+  const plats = RALSPLATS.get(ruta)
+  if (!plats || !paRals(ruta)) return null
+  const rals = RALSAR[plats[0]!]!
+  return ralsKnut(rals, ankarlage(rals, plats[1]!), true)
+}
+
+/** Så många rutor i följd längs en kedja, alla i vatten, som krävs för att linjen ska byta till mittlinjen. */
+const RALSLOPP_MIN = 3
+
+/**
+ * Det längsta stycket av vägen, med början i ruta nummer i, som följer en
+ * kedja ruta för ruta. Svarar med rälsen, länkarna i var ände och antalet
+ * rutor. null om vägen inte följer någon kedja där.
+ *
+ * Ett stycke som innehåller en landruta räknas alltid: där är mittlinjen det
+ * enda som bär. Ett stycke i bara vattenrutor räknas när det är minst
+ * RALSLOPP_MIN rutor långt. Kortare än så har vägen bara korsat kedjan.
+ */
+function ralslopp(rutor: number[], i: number): { nr: number; fran: number; till: number; langd: number } | null {
+  const plats = RALSPLATS.get(rutor[i]!)
+  if (!plats || i + 1 >= rutor.length) return null
+  let bast: { nr: number; fran: number; till: number; langd: number } | null = null
+  for (let q = 0; q < plats.length; q += 2) {
+    const nr = plats[q]!, l = plats[q + 1]!
+    const kedja = RALSAR[nr]!.kedja
+    for (const d of [1, -1]) {
+      let k = 0
+      while (i + k + 1 < rutor.length && kedja[l + d * (k + 1)]?.ruta === rutor[i + k + 1]) k++
+      if (k > 0 && (!bast || k + 1 > bast.langd)) bast = { nr, fran: l, till: l + d * k, langd: k + 1 }
+    }
+  }
+  if (!bast) return null
+  if (bast.langd >= RALSLOPP_MIN) return bast
+  for (let k = 0; k < bast.langd; k++) if (landNr(rutor[i + k]!)) return bast
+  return null
+}
+
+/**
+ * Linjen genom en följd av rutor från vägsökningen.
+ *
+ * Där vägen följer en passages kedja ritas mittlinjen själv: från mittlinjens
+ * punkt i styckets första ruta, punkt för punkt, till mittlinjens punkt i den
+ * sista. Det gäller hela sundet, inte bara rutorna som är land i filen, så
+ * att linjen går mitt i vattnet genom sundet i stället för i trappsteg mellan
+ * rutornas mittpunkter. Övriga rutor ger sin mittpunkt.
+ *
+ * Steget mellan en rutas mitt och mittlinjens punkt i grannrutan ligger helt i
+ * vattenrutor: båda rutorna är vatten i filen, och sökningen kräver vatten på
+ * båda sidor om ett snedsteg. En landruta ligger alltid inne i ett stycke
+ * längs kedjan, aldrig i dess ände, utom där vägen själv börjar eller slutar.
+ *
+ * null om följden inte går att lägga så. Då lämnas ingen väg ut.
+ */
+function knutarGenomRutor(rutor: number[]): Knut[] | null {
+  const n = rutor.length
+  const knutar: Knut[] = []
+  // Punkten där vägen kliver på eller av en kedja är mittlinjens punkt närmast
+  // rutans mitt. Kliver vägen på mitt i ett sund ligger den punkten ofta
+  // bakom färdriktningen, och står den fast får linjen en krok: först bakåt
+  // till den, sedan framåt. MÄTT 2026-12-26 i Farstavikens inlopp, 20
+  // färdigräknade rutter. Därför är den aldrig fast, och förenklingen drar
+  // linjen rakt till nästa punkt på mittlinjen när genvägskontrollen
+  // tillåter det. Punkten mellan två kedjor (Baggensstäkets västra passage
+  // och Knapens hål) rörs inte.
+  const lossa = (k: Knut | undefined): void => { if (k?.ankare) k.fast = false }
+  const lagg = (k: Knut): void => {
+    const sist = knutar[knutar.length - 1]
+    if (sist && Math.abs(sist.x - k.x) < 1e-9 && Math.abs(sist.y - k.y) < 1e-9) {
+      if (k.fast) knutar[knutar.length - 1] = k
+      return
+    }
+    knutar.push(k)
+  }
+  let i = 0
+  let ankrad = false // ruta nummer i har redan fått mittlinjens punkt från stycket före
+  while (i < n) {
+    const lopp = ralslopp(rutor, i)
+    if (!lopp) {
+      // En landruta bärs bara av en kedja. Står den här utan stycke är vägen fel.
+      if (landNr(rutor[i]!)) return null
+      // Vägen lämnar kedjan här: punkten där den kliver av är inte fast, se nedan.
+      if (ankrad) lossa(knutar[knutar.length - 1])
+      else lagg(mittKnut(rutor[i]!))
+      i++
+      ankrad = false
+      continue
+    }
+    const rals = RALSAR[lopp.nr]!
+    const sist = i + lopp.langd - 1
+    // Vägen börjar i sin första rutas mitt, också när den genast följer kedjan.
+    if (i === 0 && !landNr(rutor[0]!)) lagg(mittKnut(rutor[0]!))
+    const ua = ankarlage(rals, lopp.fran), ub = ankarlage(rals, lopp.till)
+    const in0 = ralsKnut(rals, ua, true)
+    // Kommer vägen från fritt vatten är punkten där den kliver på inte fast.
+    if (!ankrad) lossa(in0)
+    lagg(in0)
+    if (ua <= ub) for (let v = Math.floor(ua) + 1; v <= Math.ceil(ub) - 1; v++) lagg(ralsKnut(rals, v, false))
+    else for (let v = Math.ceil(ua) - 1; v >= Math.floor(ub) + 1; v--) lagg(ralsKnut(rals, v, false))
+    lagg(ralsKnut(rals, ub, true))
+    if (sist === n - 1) {
+      if (!landNr(rutor[sist]!)) {
+        lossa(knutar[knutar.length - 1])
+        lagg(mittKnut(rutor[sist]!)) // och slutar i sin sista rutas mitt
+      }
+      break
+    }
+    // Styckets sista ruta kan vara början på nästa stycke, på en annan kedja.
+    i = sist
+    ankrad = true
+  }
+  return knutar
+}
+
+/**
+ * Förenklar linjen i tre steg (forenklaLinjen) och drar sedan åt den (draAt).
+ *
+ * 1. Från varje knut dras linjen så långt fram som genvägskontrollen (fri)
+ *    tillåter. En fast knut hoppas aldrig över, så mittlinjen står kvar punkt
+ *    för punkt där sundet är trångt. Ett hopp mellan två knutar i följd prövas
+ *    inte: det är ett steg som redan är godkänt, och på mittlinjen genom
+ *    landrutor skulle genvägskontrollen fälla det.
+ *
+ *    Hur långt fram: först prövas hela vägen till nästa fasta knut, sedan
+ *    halva, en fjärdedel och så vidare. När ett hopp går söks gränsen mellan
+ *    det och det närmast längre som inte gick, så att hoppet blir så långt som
+ *    möjligt där.
+ * 2. Samma sak från andra hållet, vilket tar bort brytpunkter som det första
+ *    varvet lämnade strax före ett hinder.
+ * 3. Linjen spänns, se spannLinjen.
+ *
+ * Stegen arbetar med knutarnas nummer i den ursprungliga följden, så att det
+ * tredje steget kan välja bland knutarna som de två första hoppade över.
+ */
+function forenklaKnutar(knutar: Knut[]): Knut[] {
+  return draAt(forenklaLinjen(knutar))
+}
+
+function forenklaLinjen(knutar: Knut[]): Knut[] {
+  const fram = forenklaEttVarv(knutar, knutar.map((_, i) => i))
+  const bak = forenklaEttVarv(knutar, fram.reverse()).reverse()
+  return spannLinjen(knutar, bak).map(i => knutar[i]!)
+}
+
+/** Så många varv som mest dras linjen åt. */
+const DRA_VARV = 40
+/** Ett hörn flyttas bara när linjen blir minst så här mycket kortare, i rutor (cirka en halv meter). */
+const DRA_MINST = 0.02
+/** Kortaste biten av ett ben som prövas, i rutor. */
+const DRA_KORTAST = 0.5
+/** Så långt från land håller åtdragningens nya sträckor, i rutor (cirka 50 m). */
+const DRA_LUFT = 2
+/** Var på ett ben, räknat från hörnet, som ett kap med två punkter prövas. */
+const DRA_KAP = [0.9, 0.75, 0.5]
+
+/**
+ * Åtdragningens kontroll av en ny sträcka från a till b, som ersätter de två
+ * benen a till q och q till b: genvägskontrollen (fri), och dessutom DRA_LUFT
+ * rutor till varje landruta och till varje spärrad delruta i finmasken.
+ *
+ * En spänd lina lägger sig mot uddarna. MÄTT 2026-12-26 över 1 396 hamnpar:
+ * drogs linjen åt med bara genvägskontrollens halva ruta gick 5 322 km av
+ * vägarna inom 25 m från en landruta, mot 4 288 km utan åtdragning. Här får
+ * en ny sträcka därför aldrig gå närmare land än DRA_LUFT. Med den regeln:
+ * 3 975 km (med vikt 1,3 och utan åtdragning 4 725 km).
+ *
+ * Land är här både filens landrutor och finmaskens spärrade delrutor. En
+ * oberoende granskning 2026-12-26 visade att regeln först bara såg
+ * landrutorna: kobbar som kartan har men filen saknar skyddades då bara av
+ * genvägskontrollens meter. MÄTT samma dag, vägar som går inom 5 m från en
+ * spärrad delruta utan landruta inom två rutor: 40 av 1 396 när regeln bara
+ * såg landrutor, 11 nu, 14 utan åtdragning.
+ *
+ * Undantaget är land som benen redan går nära, till exempel i inloppet till
+ * en hamn. Förbi en sådan landruta får den nya sträckan gå lika nära som
+ * benen gör, men inte närmare: åtdragningen flyttar aldrig linjen mot land.
+ */
+function friMedLuft(a: Knut, b: Knut, q: Knut): boolean {
+  if (!fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)) return false
+  const n = Math.ceil(DRA_LUFT), D = FIN_DEL
+  // Håller den nya sträckan luften till rutan (kol, rad) med sidan 1/skala
+  // ruta, eller går den åtminstone inte närmare än benen gör?
+  const haller = (kol: number, rad: number, skala: number): boolean => {
+    const ny = strackaRuta(a.x * skala, a.y * skala, b.x * skala, b.y * skala, kol, rad)
+    if (ny >= DRA_LUFT * skala) return true
+    const forut = Math.min(
+      strackaRuta(a.x * skala, a.y * skala, q.x * skala, q.y * skala, kol, rad),
+      strackaRuta(q.x * skala, q.y * skala, b.x * skala, b.y * skala, kol, rad),
+    )
+    return ny >= forut - 1e-9
+  }
+  return gaRutor(a.x, a.y, b.x, b.y, (r, c) => {
+    for (let dr = -n; dr <= n; dr++)
+      for (let dc = -n; dc <= n; dc++) {
+        const lr = r + dr, lc = c + dc
+        if (lr < 0 || lr >= R.rows || lc < 0 || lc >= R.cols) continue
+        if (filLand(lr, lc)) {
+          if (!haller(lc, lr, 1)) return false
+          continue
+        }
+        // Land som bara finmasken känner: kobbar och strandkanter i rutor
+        // som filen kallar vatten.
+        const mask = finMask(lr * R.cols + lc)
+        if (mask === 0) continue
+        for (let bit = 0; bit < D * D; bit++) {
+          if ((mask & (1 << bit)) === 0) continue
+          if (!haller(lc * D + (bit % D), lr * D + ((bit / D) | 0), D)) return false
+        }
+      }
+    return true
+  })
+}
+
+/**
+ * Drar åt linjen: hörn som inte behövs tas bort eller flyttas, så att linjen
+ * blir kortare. Linjen kan då gå på andra sidan om en ö än rutvägen gjorde,
+ * om vattnet där är så brett att varje ny sträcka klarar kontrollen nedan.
+ *
+ * Förenklingen kan bara välja brytpunkter bland rutorna som sökningen gick
+ * igenom. Sökningen räknar i åtta riktningar, och över öppet vatten har många
+ * rutvägar samma längd: rakt norrut och sedan snett är lika långt i rutnätet
+ * som en rät linje, men upp till 8 procent längre i verkligheten. Ligger
+ * rutvägens hörn långt från närmaste udde står linjen kvar som ett L.
+ * MÄTT 2026-12-26: Möja till Grisslehamn gick 13,7 km rakt norrut över öppet
+ * hav och svängde sedan 45 grader, 88,56 km. Åtdragen är linjen 86,25 km.
+ *
+ * Här flyttas varje hörn längs ett av sina egna ben, så långt mot grannen att
+ * linjen därifrån går fritt till grannen på andra sidan. Hörnet hamnar då där
+ * sikten börjar, och efter några varv ligger brytpunkterna utanför uddarna. Går
+ * det rakt mellan grannarna tas hörnet bort. Står något i vägen vid en av
+ * grannarna kapas hörnet i stället mellan en punkt på vart ben.
+ *
+ * Varje ny sträcka prövas med friMedLuft: genvägskontrollen som i
+ * förenklingen, och dessutom cirka 50 m till land, eller så långt som benen
+ * den ersätter redan håller. Linjen dras alltså åt över öppet vatten men inte
+ * in mot en strand. Den flyttade punkten ligger på en sträcka som redan är
+ * godkänd, och en del av en godkänd sträcka är godkänd.
+ * Fasta knutar och ankare rörs inte, så mittlinjen i ett trångt sund står
+ * kvar. Ett hörn flyttas bara när linjen blir kortare, så det tar slut.
+ */
+function draAt(linje: Knut[]): Knut[] {
+  if (linje.length < 3) return linje
+  const punkt = (x: number, y: number): Knut => ({
+    x, y,
+    lat: Number((R.bbox.s + y * R.cellLat).toFixed(6)), lng: Number((R.bbox.w + x * R.cellLng).toFixed(6)),
+    fast: false, ankare: false,
+  })
+  const avst = (a: Knut, b: Knut): number => Math.hypot(a.x - b.x, a.y - b.y)
+  // Punkten på benet från q mot grannen `mot`, så långt bort från q som möjligt
+  // och ändå med fri linje till grannen på andra sidan.
+  const flytta = (q: Knut, mot: Knut, andra: Knut, motForst: boolean): Knut | null => {
+    const ben = avst(q, mot)
+    const pa = (s: number): Knut => punkt(q.x + (mot.x - q.x) * s, q.y + (mot.y - q.y) * s)
+    const ser = (k: Knut): boolean => (motForst ? friMedLuft(k, andra, q) : friMedLuft(andra, k, q))
+    let bra = 0, daligt = 1
+    for (let s = 0.5; s * ben >= DRA_KORTAST; s /= 2) {
+      if (ser(pa(s))) { bra = s; break }
+      daligt = s
+    }
+    if (bra === 0) return null
+    for (let i = 0; i < 6 && (daligt - bra) * ben > DRA_KORTAST; i++) {
+      const mitt = (bra + daligt) / 2
+      if (ser(pa(mitt))) bra = mitt
+      else daligt = mitt
+    }
+    return pa(bra)
+  }
+  const l = linje.slice()
+  // Ett hörn prövas om bara när det självt eller en granne har ändrats.
+  const rord = l.map(() => true)
+  for (let varv = 0; varv < DRA_VARV; varv++) {
+    let andrat = false
+    for (let k = 1; k + 1 < l.length; k++) {
+      if (!rord[k]) continue
+      rord[k] = false
+      const p = l[k - 1]!, q = l[k]!, n = l[k + 1]!
+      if (q.fast || q.ankare) continue
+      const nu = avst(p, q) + avst(q, n)
+      // Så mycket kortare kan det som mest bli: rakt mellan grannarna.
+      const utrymme = nu - avst(p, n)
+      if (utrymme < DRA_MINST) continue
+      if (friMedLuft(p, n, q)) {
+        l.splice(k, 1)
+        rord.splice(k, 1)
+        rord[k - 1] = true
+        rord[k] = true
+        k--
+        andrat = true
+        continue
+      }
+      // Det som ersätter hörnet: en punkt, eller två när hörnet kapas.
+      let bast: Knut[] | null = null, bastLangd = nu - DRA_MINST
+      const prova = (nya: Knut[]): void => {
+        let s = avst(p, nya[0]!) + avst(nya[nya.length - 1]!, n)
+        for (let i = 1; i < nya.length; i++) s += avst(nya[i - 1]!, nya[i]!)
+        if (s < bastLangd) { bast = nya; bastLangd = s }
+      }
+      const a = flytta(q, p, n, true), b = flytta(q, n, p, false)
+      if (a) prova([a])
+      if (b) prova([b])
+      // Gav det mindre än hälften av utrymmet står något i vägen vid en av
+      // grannarna, oftast land i inloppet till en hamn: ett långt ben som
+      // vrids kring sin ände kommer närmare stranden där. Då kapas hörnet
+      // mellan en punkt på vart ben, och biten närmast grannen ligger kvar.
+      if (nu - bastLangd < utrymme / 2) {
+        for (const u of DRA_KAP) {
+          const pn = punkt(q.x + (n.x - q.x) * u, q.y + (n.y - q.y) * u)
+          const pp = punkt(q.x + (p.x - q.x) * u, q.y + (p.y - q.y) * u)
+          if (avst(q, pn) >= 2 * DRA_KORTAST) {
+            const a2 = flytta(q, p, pn, true)
+            if (a2) prova([a2, pn])
+          }
+          if (avst(q, pp) >= 2 * DRA_KORTAST) {
+            const b2 = flytta(q, n, pp, false)
+            if (b2) prova([pp, b2])
+          }
+        }
+      }
+      if (!bast) continue
+      const nya: Knut[] = bast
+      l.splice(k, 1, ...nya)
+      rord.splice(k, 1, ...nya.map(() => true))
+      rord[k - 1] = true
+      rord[k + nya.length] = true
+      k += nya.length - 1
+      andrat = true
+    }
+    if (!andrat) break
+  }
+  return l
+}
+
+function forenklaEttVarv(knutar: Knut[], val: number[]): number[] {
+  const ut: number[] = val.length > 0 ? [val[0]!] : []
+  let i = 0
+  while (i < val.length - 1) {
+    const a = knutar[val[i]!]!
+    const gar = (j: number): boolean => {
+      const b = knutar[val[j]!]!
+      return fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)
+    }
+    let tak = i + 1
+    while (tak < val.length - 1 && !knutar[val[tak]!]!.fast) tak++
+    // Grannen går alltid: det är ett steg som sökningen själv har tagit.
+    let j = tak
+    let gickInte = tak + 1
+    while (j > i + 1 && !gar(j)) {
+      gickInte = j
+      j = i + Math.max(1, Math.floor((j - i) / 2))
+    }
+    while (gickInte - j > 1) {
+      const mitt = (j + gickInte) >> 1
+      if (gar(mitt)) j = mitt
+      else gickInte = mitt
+    }
+    ut.push(val[j]!)
+    i = j
+  }
+  return ut
+}
+
+/** Så många knutar som mest prövas som ny brytpunkt, och så många varv linjen spänns. */
+const SPANN_PROV = 48, SPANN_VARV = 6
+
+/**
+ * Spänner linjen, som ett snöre som dras åt.
+ *
+ * De två första stegen drar linjen så långt de ser från varje knut. Runt en
+ * udde hamnar brytpunkten då förbi udden, och linjen får ett hack: först för
+ * långt, sedan tillbaka. Här flyttas varje brytpunkt som inte är fast till den
+ * knut mellan grannarna som ger den kortaste vägen, så att svängen hamnar vid
+ * udden. Går det rakt mellan grannarna tas brytpunkten bort.
+ *
+ * Varje ny sträcka prövas med genvägskontrollen, samma som i stegen före. En
+ * brytpunkt flyttas bara när vägen blir kortare, så det tar slut.
+ */
+function spannLinjen(knutar: Knut[], val: number[]): number[] {
+  const langd = (a: Knut, b: Knut): number => Math.hypot(a.x - b.x, a.y - b.y)
+  const gar = (a: Knut, b: Knut): boolean => fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)
+  for (let varv = 0; varv < SPANN_VARV; varv++) {
+    let andrat = false
+    for (let k = 1; k + 1 < val.length; k++) {
+      const p = knutar[val[k - 1]!]!, q = knutar[val[k]!]!, n = knutar[val[k + 1]!]!
+      if (q.fast) continue
+      if (gar(p, n)) {
+        val.splice(k, 1)
+        k--
+        andrat = true
+        continue
+      }
+      const nu = langd(p, q) + langd(q, n)
+      // Knutarna mellan grannarna, kortaste vägen först. Ingen av dem är fast:
+      // en fast knut hoppas aldrig över och står därför redan i val.
+      const kandidater: Array<[number, number]> = []
+      for (let j = val[k - 1]! + 1; j < val[k + 1]!; j++) {
+        if (j === val[k]) continue
+        const l = langd(p, knutar[j]!) + langd(knutar[j]!, n)
+        if (l < nu - 1e-6) kandidater.push([l, j])
+      }
+      kandidater.sort((a, b) => a[0] - b[0])
+      for (let i = 0; i < kandidater.length && i < SPANN_PROV; i++) {
+        const c = knutar[kandidater[i]![1]]!
+        if (gar(p, c) && gar(c, n)) {
+          val[k] = kandidater[i]![1]
+          andrat = true
+          break
+        }
+      }
+    }
+    if (!andrat) break
+  }
+  return val
+}
+
+/** Så nära en landruta får en avfasad sväng gå, i rutor (cirka 8 m). Se fasaAv. */
+const FAS_MARGINAL = 0.33
+/** Svängar under så många grader lämnas som de är. */
+const FAS_MIN_GRADER = 30
+/** Två ben som båda är kortare än så här, i rutor, får rätas ut med den snävare marginalen. */
+const FAS_KORT = 2.5
+
+/**
+ * Fasar av trappsteg.
+ *
+ * Där vattnet är trångt kommer förenklingen inte åt: varje genväg hamnar
+ * närmare en landruta än en halv ruta, och linjen står kvar som sökningen tog
+ * den, ruta för ruta i räta vinklar. MÄTT 2026-12-26 över alla hamnpar: 406 av
+ * 1 396 beräknade vägar hade sådana trappsteg, 1 024 stycken på 36 platser,
+ * nästan alla i inloppet till en hamn (Mörkö, Hammarby sjöstad, Smådalarö,
+ * Tjockö, Ankarudden).
+ *
+ * 1. Varje skarp sväng i en fri knut, där minst ett av benen är kortare än
+ *    FAS_KORT, kapas: linjen lämnar benet före svängen och går snett över
+ *    till benet efter. Kapet tas halvvägs ut på det kortaste av de två
+ *    benen, och går inte det en fjärdedel ut. I en trappa med lika långa
+ *    steg hamnar kapen då mitt på varje steg, och hela trappan blir en rät
+ *    linje.
+ * 2. Korta ben som blev kvar rätas ut där det går.
+ *
+ * Båda stegen prövas med genvägskontrollen, men med marginalen FAS_MARGINAL i
+ * stället för en halv ruta. Ett kap i en trappa går snett genom den ruta som
+ * svängen låg i och kommer som närmast 0,35 rutor från landrutan i innerhörnet.
+ * Den snävare marginalen gäller bara här, för korta linjer intill den linje
+ * förenklingen och åtdragningen lämnar: ett kap är högst 2,5 rutor långt och ett uträtat ben högst
+ * 5. Linjen kan då gå genom en ruta som vägen inte gick i, men aldrig genom
+ * en landruta och aldrig närmare en än FAS_MARGINAL. Finmasken gäller som
+ * vanligt, och fasta knutar (mittlinjen i ett trångt sund) rörs inte.
+ */
+function fasaAv(knutar: Knut[]): Knut[] {
+  if (knutar.length < 3) return knutar
+  const punkt = (x: number, y: number): Knut => ({
+    x, y,
+    lat: Number((R.bbox.s + y * R.cellLat).toFixed(6)), lng: Number((R.bbox.w + x * R.cellLng).toFixed(6)),
+    fast: false, ankare: false,
+  })
+  const langd = (a: Knut, b: Knut): number => Math.hypot(a.x - b.x, a.y - b.y)
+  const nara = (a: Knut, b: Knut): boolean => fri(a.x, a.y, b.x, b.y, false, false, FAS_MARGINAL)
+  const svang = (a: Knut, b: Knut, c: Knut): number => {
+    const ux = b.x - a.x, uy = b.y - a.y, vx = c.x - b.x, vy = c.y - b.y
+    return Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)) * 180 / Math.PI
+  }
+  const samma = (a: Knut, b: Knut): boolean => Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9
+
+  // 1. Kapa svängarna.
+  const ut: Knut[] = [knutar[0]!]
+  const lagg = (k: Knut): void => { if (!samma(ut[ut.length - 1]!, k)) ut.push(k) }
+  for (let i = 1; i + 1 < knutar.length; i++) {
+    const a = knutar[i - 1]!, b = knutar[i]!, c = knutar[i + 1]!
+    const la = langd(a, b), lc = langd(b, c)
+    let kapad = false
+    // Bara där ett av benen är kort. En sväng i öppet vatten ligger där den ska.
+    if (!b.fast && !b.ankare && la > 1e-9 && lc > 1e-9 && Math.min(la, lc) <= FAS_KORT
+      && svang(a, b, c) >= FAS_MIN_GRADER) {
+      for (const d of [Math.min(la, lc) / 2, Math.min(la, lc) / 4]) {
+        const p = punkt(b.x + ((a.x - b.x) * d) / la, b.y + ((a.y - b.y) * d) / la)
+        const q = punkt(b.x + ((c.x - b.x) * d) / lc, b.y + ((c.y - b.y) * d) / lc)
+        if (!nara(p, q)) continue
+        // Kapet tar högst halva benet, så två kap på samma ben kan mötas på
+        // mitten men aldrig gå om varandra. Möts de lägger lagg bara en punkt.
+        lagg(p)
+        lagg(q)
+        kapad = true
+        break
+      }
+    }
+    if (!kapad) lagg(b)
+  }
+  lagg(knutar[knutar.length - 1]!)
+
+  // 2. Räta ut korta ben.
+  for (let varv = 0; varv < SPANN_VARV; varv++) {
+    let andrat = false
+    for (let k = 1; k + 1 < ut.length; k++) {
+      const w = ut[k - 1]!, x = ut[k]!, y = ut[k + 1]!
+      if (x.fast || x.ankare) continue
+      if (langd(w, x) > FAS_KORT || langd(x, y) > FAS_KORT || !nara(w, y)) continue
+      ut.splice(k, 1)
+      k--
+      andrat = true
+    }
+    if (!andrat) break
+  }
+  return ut
+}
+
+/**
+ * Låter linjen börja (eller sluta) i anroparens egen punkt i stället för i
+ * rutans mitt, när punkten ligger i vägens första (sista) ruta och den rutan
+ * är vatten i filen. Rutans mitt står kvar som nästa knut och hoppas över när
+ * genvägskontrollen tillåter det. Utan det här gör linjen ett hack på upp till
+ * en halv ruta i änden: först till rutans mitt, ibland bakåt, och sedan vidare.
+ *
+ * Punkten räknas som ankare i genvägskontrollen: linjen får lämna den lika
+ * nära land som punkten själv ligger, men inte närmare.
+ */
+function exaktAnde(knutar: Knut[], slut: boolean, lat: number, lng: number, ruta: number): void {
+  if (landNr(ruta)) return
+  const x = tillX(lng), y = tillY(lat)
+  if (Math.floor(y) * R.cols + Math.floor(x) !== ruta) return
+  const k = knutar[slut ? knutar.length - 1 : 0]
+  // Bara när änden är rutans mitt. Börjar vägen på en mittlinje ligger änden redan rätt.
+  if (!k || k.fast || k.ankare) return
+  if (Math.abs(k.x - x) < 1e-6 && Math.abs(k.y - y) < 1e-6) return
+  // Kartan kan ha land mellan punkten och rutans mitt (se FINMASKEN). Samma
+  // prövning som ruttensAndpunkt gör, se andeIVatten.
+  if (!andeIVatten(lat, lng, k.lat, k.lng)) return
+  const exakt: Knut = { x, y, lat, lng, fast: true, ankare: true }
+  if (slut) knutar.push(exakt)
+  else knutar.unshift(exakt)
+}
+
+/**
+ * VAD ETT STEG LÄNGS EN KEDJA KOSTAR I SÖKNINGEN
+ *
+ * Två saker ska hålla samtidigt.
+ *
+ * 1. KEDJAN ÄR ALLTID BILLIGAST. Den kostar RALSSTEG per ruta mittlinje, mot
+ *    1 för ett vanligt steg, och har inget påslag för rutor intill land.
+ *    Mittlinjen är provad mot kartan och går mitt i sundet. Är rutorna
+ *    bredvid lika billiga eller billigare kliver vägen av mittlinjen och går
+ *    i trappsteg bredvid den. Längden räknas längs mittlinjen och inte per
+ *    ruta: två grannar på en kedja delar alltid en sida, så en mittlinje som
+ *    går snett tar två steg där ett vanligt steg tar ett.
+ *
+ * 2. SUNDET ÄR INTE BILLIGT. Ett vanligt steg in i en ruta intill land
+ *    kostar NEAR_LAND_PENALTY extra, och det är det som gör att sökningen
+ *    väljer öppet vatten framför ett trångt sund när sundet inte är klart
+ *    kortare. Kedjan har inget sådant påslag. I stället tas en avgift ut vid
+ *    infarten till sundets trängsta stycken (TULL): rutorna inom TULL_RUTOR
+ *    rutor från en landruta på kedjan. Varje steg från en ruta utanför in i
+ *    en sådan ruta kostar avgiften, längs kedjan eller bredvid den. Summan
+ *    genom hela sundet är TULL_ANDEL av vad vanliga steg hade kostat extra:
+ *    NEAR_LAND_PENALTY för varje ruta på kedjan som är land eller ligger
+ *    intill land.
+ *
+ * Avgiften tas ut vid infarten och inte per steg, för att inget ska gå att
+ * vinna på att lämna mittlinjen inne i sundet. Den som vill undgå den måste
+ * hålla sig mer än TULL_RUTOR rutor från sundets trängsta ställe, och finns
+ * det vatten där är det en annan väg.
+ *
+ * TULL_ANDEL är uppmätt, inte uträknad: valet mellan ett sund och öppet vatten
+ * beror på hur rutnätet räknar avstånd och går inte att räkna fram ur
+ * kostnaderna. MÄTT 2026-12-26, med sökningens vikt 1,0, på nio hamnpar där
+ * valet står mellan Baggensstäket och leden runt Värmdö:
+ *   - 0,1 till 0,6: alla nio får den kortaste vägen.
+ *   - 0,7: Saltsjöbaden till Norrtälje går runt Värmdö, 3,9 km längre än
+ *     genom Baggensstäket. Vid 1,0 gör Resarö till Fjärdlång det också.
+ * Med vikt 1,3 var fönstret 0,35 till 0,50. Paren står i passagezoner.test.ts,
+ * från båda håll, och den som ändrar en kostnad här ska mäta om alla hamnpar.
+ *
+ * MÄTT 2026-12-26, på de 165 färdigräknade rutterna genom sunden och på alla
+ * 3 160 hamnpar. Fyra enklare sätt provades och föll:
+ *   - RALSSTEG utan avgift: inga knyckar utöver svängen in i sundet (31
+ *     rutter), men Frihamnen, Värtahamnen och Fjäderholmarna fick rutten till
+ *     Stavsnäs och Sandhamn genom Baggensstäket, 1,2 till 2,5 km längre än
+ *     farleden norr om Värmdö som de fick förut, och genom en passage med
+ *     gräns för djupgående.
+ *   - påslag per steg på kedjans rutor intill land: vägen klev av i Knapens
+ *     håls östra del, där mittlinjen går snett. 130 knyckar.
+ *   - hela påslaget samlat i kedjans landrutor: vägen klev runt dem genom
+ *     vattenrutan bredvid. 323 knyckar, 64 av dem vändningar.
+ *   - påslag per ruta mittlinje i hela det trånga stycket och ett högre för
+ *     rutorna bredvid: vägen gick i öppet vatten längs Farstavikens inlopp
+ *     och klev på mittlinjen först där det blev trångt, med en krok. 20 rutter.
+ *
+ * En kedja utan landrutor (Skurusundet) går i vatten som rastret klarar
+ * självt. Den har ingen avgift, och påslaget för rutor intill land tas ut
+ * per steg som för vanliga steg.
+ */
+const RALSSTEG = 0.8
+const TULL_RUTOR = 2
+const TULL_ANDEL = 0.42
+/** En bit per ruta: ligger rutan i ett av sundens trängsta stycken? */
+const TULLBIT = new Uint8Array(BITS.length)
+/** Avgiften för att gå in i rutan från en ruta utanför. */
+const TULL = new Map<number, number>()
+/** Rutorna på kedjor som har avgift. Steg längs dem har inget påslag för rutor intill land. */
+const RALSMEDTULL = new Set<number>()
+const iTull = (i: number): boolean => (TULLBIT[i >> 3]! & (1 << (i & 7))) !== 0
+for (const rals of RALSAR) {
+  const ankare = rals.kedja.map((_, i) => ralsXY(rals, ankarlage(rals, i)))
+  for (let i = 0; i + 1 < rals.kedja.length; i++) {
+    const a = rals.kedja[i]!.ruta, b = rals.kedja[i + 1]!.ruta
+    if (a === b) continue
+    // Aldrig noll: en länk som bara nuddar ett ruthörn har ingen längd, och ett gratis steg får sökningen att gå i ring.
+    const langd = Math.max(0.05, Math.hypot(ankare[i + 1]![0] - ankare[i]![0], ankare[i + 1]![1] - ankare[i]![1]))
+    for (const nyckel of [ralsNyckel(a, b), ralsNyckel(b, a)]) {
+      RALSLANGD.set(nyckel, Math.min(RALSLANGD.get(nyckel) ?? Infinity, langd))
+    }
+  }
+  const rutor = [...new Set(rals.kedja.map(l => l.ruta))].filter(paRals)
+  const land = rutor.filter(landNr)
+  if (land.length === 0) continue
+  for (const i of rutor) RALSMEDTULL.add(i)
+  // Styckena: rutorna inom TULL_RUTOR från en landruta på kedjan.
+  const stycke = new Set<number>()
+  for (const ruta of land) {
+    const r = (ruta / R.cols) | 0, c = ruta % R.cols
+    for (let dr = -TULL_RUTOR; dr <= TULL_RUTOR; dr++) {
+      for (let dc = -TULL_RUTOR; dc <= TULL_RUTOR; dc++) {
+        const nr = r + dr, nc = c + dc
+        if (nr >= 0 && nr < R.rows && nc >= 0 && nc < R.cols) stycke.add(nr * R.cols + nc)
+      }
+    }
+  }
+  // Så många gånger går kedjan in i ett stycke, från ena änden till den andra.
+  let infarter = 0, inne = false
+  for (const { ruta } of rals.kedja) {
+    const nu = stycke.has(ruta)
+    if (nu && !inne) infarter++
+    inne = nu
+  }
+  const tranga = rutor.filter(i => landNr(i) || cellNearLand((i / R.cols) | 0, i % R.cols)).length
+  const avgift = (TULL_ANDEL * NEAR_LAND_PENALTY * tranga) / Math.max(1, infarter)
+  for (const i of stycke) {
+    TULLBIT[i >> 3]! |= 1 << (i & 7)
+    TULL.set(i, Math.max(TULL.get(i) ?? 0, avgift))
+  }
 }
 
 /**
@@ -489,11 +1881,36 @@ function rasterSegmentClear(la1: number, ln1: number, la2: number, ln2: number):
  * Returnerar förenklad väg av [lat, lng] (start/mål är snappade vattenceller,
  * INTE anroparens exakta punkter) — eller null om täckning saknas, om
  * punkterna inte har farbart vatten inom 3 km, eller om ingen väg finns.
+ *
+ * Med exaktaAndar börjar och slutar vägen i anroparens egna punkter när de
+ * ligger i vägens första och sista ruta, se exaktAnde. Ligger en punkt på
+ * land eller i vatten som sökningen inte når är änden den snappade rutan,
+ * som utan tillvalet.
+ *
+ * Vanliga steg går bara mellan rutor som är vatten i filen. Genom ett trångt
+ * sund går sökningen längs mittlinjens kedja (se RÄLSEN ovan).
  */
 export function findRasterPath(
   startLat: number, startLng: number,
   endLat: number, endLng: number,
   marginMultiplier: number = SUBGRID_MARGIN,
+  val: { exaktaAndar?: boolean } = {},
+): Array<[number, number]> | null {
+  // EN VÄG PER STRÄCKA. Sökningen körs alltid från den sydligaste punkten (vid
+  // lika latitud den västligaste), och vägen vänds om anroparen frågade åt
+  // andra hållet. Vägen dit och vägen hem är då samma linje. Utan det kan två
+  // rutvägar som kostar lika mycket väljas olika åt de två hållen.
+  const omvant = startLat > endLat || (startLat === endLat && startLng > endLng)
+  if (!omvant) return sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val)
+  const vag = sokVag(endLat, endLng, startLat, startLng, marginMultiplier, val)
+  return vag ? vag.reverse() : null
+}
+
+function sokVag(
+  startLat: number, startLng: number,
+  endLat: number, endLng: number,
+  marginMultiplier: number,
+  val: { exaktaAndar?: boolean },
 ): Array<[number, number]> | null {
   if (!inMaskCoverage(startLat, startLng) || !inMaskCoverage(endLat, endLng)) return null
 
@@ -507,8 +1924,15 @@ export function findRasterPath(
   // ett smalt band där A* inte kan gå runt öar — uppmätt: ingen väg.
   const [ar, ac] = a, [br, bc] = b
   const span = Math.max(Math.abs(ar - br), Math.abs(ac - bc))
-  const padR = Math.max(40, Math.ceil(span * marginMultiplier))
-  const padC = Math.max(40, Math.ceil(span * marginMultiplier))
+  //
+  // 2026-12-26: minsta marginalen är 4 km, förut 1 km. Sedan kartans strandkanter
+  // räknas (se FINMASKEN) är en del rännor mellan kobbar stängda, och vägen runt
+  // är längre än en kilometer. MÄTT på 14 000 slumpade par intill strandkanter:
+  // tre par 250 till 450 m från varandra fick "ingen väg" med 1 km marginal och
+  // en väg på cirka 4 km med större. En större ruta kostar bara när sökningen
+  // misslyckas: hittas en väg tidigare söker den inte vidare.
+  const padR = Math.max(MIN_MARGINAL_RUTOR, Math.ceil(span * marginMultiplier))
+  const padC = Math.max(MIN_MARGINAL_RUTOR, Math.ceil(span * marginMultiplier))
   const r0 = Math.max(0, Math.min(ar, br) - padR)
   const r1 = Math.min(R.rows - 1, Math.max(ar, br) + padR)
   const c0 = Math.max(0, Math.min(ac, bc) - padC)
@@ -547,14 +1971,42 @@ export function findRasterPath(
     if (++expanded > MAX_EXPANSIONS) return null
     const r = r0 + ((id / Wd) | 0), c = c0 + (id % Wd)
     const g0 = g[id]!
-    for (let k = 0; k < 8; k++) {
+    const ruta = r * R.cols + c
+    const harLand = landNr(ruta)
+    const finUt = finMask(ruta)
+    // Vanliga steg: bara från vatten till vatten. Från en landruta på en kedja
+    // går vägen bara vidare längs kedjan.
+    if (!harLand) for (let k = 0; k < 8; k++) {
       const nr = r + RASTER_DR[k]!, nc = c + RASTER_DC[k]!
       if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
-      if (cellLand(nr, nc)) continue
-      if (k >= 4 && (cellLand(nr, c) || cellLand(r, nc))) continue // hörnregel
+      if (filLand(nr, nc)) continue
+      if (k >= 4 && (filLand(nr, c) || filLand(r, nc))) continue // hörnregel
       const nid = idx(nr, nc)
       if (closed[nid] === 1) continue
+      const till = nr * R.cols + nc
+      // Kartan har land längs steget i någon av de två rutorna (se FINMASKEN).
+      if ((finUt & FIN_UT[k]!) !== 0 || (finMask(till) & FIN_IN[k]!) !== 0) continue
+      if (k >= 4 && ((finMask(nr * R.cols + c) & FIN_HORN_R[k]!) !== 0 || (finMask(r * R.cols + nc) & FIN_HORN_K[k]!) !== 0)) continue
       const ng = g0 + RASTER_DW[k]! + (cellNearLand(nr, nc) ? NEAR_LAND_PENALTY : 0)
+        + (iTull(till) && !iTull(ruta) ? TULL.get(till)! : 0)
+      if (ng < g[nid]!) {
+        g[nid] = ng
+        from[nid] = id
+        heapPush(nid, ng + h(nr, nc))
+      }
+    }
+    // Steg längs en kedja. Mellan två vattenrutor finns det vanliga steget
+    // också, men det här är billigare, och då håller sig vägen till kedjan
+    // genom hela sundet. Se RALSSTEG.
+    if (paRals(ruta)) for (const granne of RALSGRANNE.get(ruta) ?? []) {
+      const nr = (granne / R.cols) | 0, nc = granne % R.cols
+      if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
+      const nid = idx(nr, nc)
+      if (closed[nid] === 1) continue
+      // En kedja med avgift har inget påslag per steg, se RALSSTEG.
+      const ng = g0 + (RALSLANGD.get(ralsNyckel(ruta, granne)) ?? 1) * RALSSTEG
+        + (RALSMEDTULL.has(granne) ? 0 : cellNearLand(nr, nc) ? NEAR_LAND_PENALTY : 0)
+        + (iTull(granne) && !iTull(ruta) ? TULL.get(granne)! : 0)
       if (ng < g[nid]!) {
         g[nid] = ng
         from[nid] = id
@@ -566,27 +2018,18 @@ export function findRasterPath(
   // upp — omvägen kan ligga utanför den första rutan.
   if (!found) {
     return marginMultiplier < 1.2
-      ? findRasterPath(startLat, startLng, endLat, endLng, marginMultiplier * 3)
+      ? findRasterPath(startLat, startLng, endLat, endLng, marginMultiplier * 3, val)
       : null
   }
 
-  const path: number[] = []
-  for (let cur = targetId; cur !== -1; cur = from[cur]!) path.push(cur)
-  path.reverse()
-  const pts: Array<[number, number]> = path.map(id => [
-    Number(cellCenterLat(r0 + ((id / Wd) | 0)).toFixed(5)),
-    Number(cellCenterLng(c0 + (id % Wd)).toFixed(5)),
-  ])
-
-  // Girig genvägs-förenkling — varje genväg valideras mot rastret
-  const ut: Array<[number, number]> = [pts[0]!]
-  let i = 0
-  while (i < pts.length - 1) {
-    let j = pts.length - 1
-    while (j > i + 1 && !rasterSegmentClear(pts[i]![0], pts[i]![1], pts[j]![0], pts[j]![1]))
-      j = i + Math.max(1, Math.floor((j - i) / 2))
-    ut.push(pts[j]!)
-    i = j
+  const rutor: number[] = []
+  for (let cur = targetId; cur !== -1; cur = from[cur]!) rutor.push((r0 + ((cur / Wd) | 0)) * R.cols + c0 + (cur % Wd))
+  rutor.reverse()
+  const knutar = knutarGenomRutor(rutor)
+  if (!knutar) return null
+  if (val.exaktaAndar) {
+    exaktAnde(knutar, false, startLat, startLng, rutor[0]!)
+    exaktAnde(knutar, true, endLat, endLng, rutor[rutor.length - 1]!)
   }
-  return ut
+  return fasaAv(forenklaKnutar(knutar)).map(k => [k.lat, k.lng] as [number, number])
 }

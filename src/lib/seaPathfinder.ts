@@ -10,14 +10,15 @@
  */
 
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
-import { pointOnLand, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './landMask'
+import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './landMask'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
 
 // ─── Pre-computed routes lookup ────────────────────────────────────────────
-// 33 verifierade rutter mot OSM coastline (500 polygoner). Validerade 2026-04-29.
-// Matchas via deterministisk lookup på lat/lng (tolerans ~50 m).
+// Färdigräknade rutter ur src/lib/data/precomputed-routes.json: vägsökningens egna
+// vägar, räknade i förväg (se scripts/lagg-till-precompute.ts). Slås upp på
+// koordinat med toleransen COORD_TOLERANCE, och första träffen i filen vinner.
 
 type PrecomputedRoute = {
   id: string
@@ -41,6 +42,14 @@ function coordsMatch(a: { lat: number; lng: number }, lat: number, lng: number):
 /**
  * Slå upp en pre-computed rutt om start/end-koordinater matchar.
  * Returnerar null om ingen exakt matchning finns.
+ *
+ * 2026-12-26: en färdigräknad rutt lämnas bara ut om den klarar samma
+ * kontroll som vägsökningens egna vägar: varje ruta den går genom är vatten i
+ * rastret, och den går inte genom en delruta som kartan har land i
+ * (vagIRastervatten i landMask.ts). Samma dag byttes alla rutter i filen mot
+ * vägsökningens vägar. Testet src/lib/precomputedRoutes.test.ts håller dem mot
+ * kravet i varje bygge, så i drift ska det här aldrig slå till: det är en
+ * sista spärr.
  */
 function lookupPrecomputed(
   startLat: number,
@@ -50,13 +59,13 @@ function lookupPrecomputed(
 ): Array<[number, number]> | null {
   for (const r of PRECOMPUTED_ROUTES) {
     if (!r.waypoints) continue
-    if (coordsMatch(r.from, startLat, startLng) && coordsMatch(r.to, endLat, endLng)) {
-      return r.waypoints.map(p => [p[0]!, p[1]!] as [number, number])
-    }
+    const fram = coordsMatch(r.from, startLat, startLng) && coordsMatch(r.to, endLat, endLng)
     // Reverse-direction (om någon planerar tillbaka)
-    if (coordsMatch(r.from, endLat, endLng) && coordsMatch(r.to, startLat, startLng)) {
-      return [...r.waypoints].reverse().map(p => [p[0]!, p[1]!] as [number, number])
-    }
+    const bak = !fram && coordsMatch(r.from, endLat, endLng) && coordsMatch(r.to, startLat, startLng)
+    if (!fram && !bak) continue
+    const vag = r.waypoints.map(p => [p[0]!, p[1]!] as [number, number])
+    if (!vagIRastervatten(vag).ok) return null
+    return bak ? vag.reverse() : vag
   }
   return null
 }
@@ -99,7 +108,7 @@ function findPathViaGrid(
   // ersattes av A* direkt på 50 m-rastret. Gridet byggde aldrig en enda kant
   // (parseFloat-nycklar matchade aldrig toFixed-nycklar) och var för grovt
   // för skärgårdens sund (~300 m).
-  const raster = findRasterPath(startLat, startLng, endLat, endLng)
+  const raster = findRasterPath(startLat, startLng, endLat, endLng, undefined, { exaktaAndar: true })
   if (!raster || raster.length < 2) return null
 
   // Anroparens punkter läggs till som ändpunkter BARA om de ligger i vatten.
@@ -108,10 +117,25 @@ function findPathViaGrid(
   // linjen ända in till koordinaten ger ett landsegment som valideringen
   // underkänner — hela rutten blir "unavailable" fast en farbar väg finns.
   // Ligger punkten på land är den snappade vattenpunkten den ärliga starten.
+  //
+  // 2026-12-26: sträckan mellan anroparens punkt och rutnätets väg ska också
+  // gå i vatten. En punkt i en damm eller vik som rutnätet inte når snappar
+  // till farbart vatten på andra sidan land, och förut drogs linjen rakt dit.
+  // validatePathLand såg det bara om landremsan var bredare än cirka 175 m.
+  //
+  // Ligger punkten i vägens första eller sista ruta börjar respektive slutar
+  // rutnätets väg redan i den (exaktaAndar). Då finns inget att lägga till.
   const result: Array<[number, number]> = []
-  if (!pointOnLand(startLat, startLng)) result.push([startLat, startLng])
+  const forst = raster[0]!, sist = raster[raster.length - 1]!
+  const borjarDar = forst[0] === startLat && forst[1] === startLng
+  const slutarDar = sist[0] === endLat && sist[1] === endLng
+  if (!borjarDar && andeIVatten(startLat, startLng, forst[0], forst[1])) {
+    result.push([startLat, startLng])
+  }
   result.push(...raster)
-  if (!pointOnLand(endLat, endLng)) result.push([endLat, endLng])
+  if (!slutarDar && andeIVatten(endLat, endLng, sist[0], sist[1])) {
+    result.push([endLat, endLng])
+  }
   return result.length >= 2 ? result : null
 }
 
@@ -439,7 +463,7 @@ export function findSeaPath(
 /**
  * Sjölednings-kvalitet — vilken tier som faktiskt levererade rutten.
  *
- * - precomputed: hand-validerad rutt från PRECOMPUTED_ROUTES, confidence 5
+ * - precomputed: färdigräknad rutt ur filen (samma väg som grid ger, räknad i förväg), confidence 5
  * - grid: A* över land-validerat grid, confidence 4
  * - waypoint: Dijkstra över farledsgraf med land-check, confidence 3
  * - unavailable: ingen säker rutt kunde beräknas — RITA INGEN LINJE, confidence 0
@@ -455,6 +479,16 @@ export function qualityToConfidence(q: RouteQuality): number {
     case 'unavailable': return 0
   }
 }
+
+/**
+ * utanFardiga: gå förbi de färdigräknade rutterna och räkna vägen på nytt.
+ *
+ * Sedan 2026-12-27 ligger nästan varje hamnpar i precomputed-routes.json. Ett
+ * test som frågar efter vägen mellan två hamnar får då filens svar och prövar
+ * inte längre räkningen. Tester av vägsökningen och skripten som fyller filen
+ * sätter därför utanFardiga. Produktionen gör det aldrig.
+ */
+export type SokVal = { utanFardiga?: boolean }
 
 /**
  * Som findSeaPath men returnerar även vilken algoritm-tier som producerade rutten.
@@ -523,6 +557,7 @@ export function findSeaPathWithQuality(
   startLng: number,
   endLat: number,
   endLng: number,
+  val: SokVal = {},
 ): { path: Array<[number, number]> | null; quality: RouteQuality } {
   // 2026-12-24 (kort de47716f): landkontrollen sitter HÄR, i biblioteket, och
   // gäller varje steg. Förut validerade bara waypoint-steget sin egen väg.
@@ -534,7 +569,7 @@ export function findSeaPathWithQuality(
   // som glömde kontrollen hade ritat den. Nu lämnar ingen väg den här
   // funktionen utan att ha klarat validatePathLand. Utfallet för de två
   // API:erna är oförändrat: de underkände samma vägar med samma kontroll.
-  const funnen = sokSjovag(startLat, startLng, endLat, endLng)
+  const funnen = sokSjovag(startLat, startLng, endLat, endLng, val)
   if (funnen.path === null) return { path: null, quality: funnen.quality }
   const kontroll = validatePathLand(funnen.path)
   if (!kontroll.ok) {
@@ -591,6 +626,7 @@ function sokSjovag(
   startLng: number,
   endLat: number,
   endLng: number,
+  val: SokVal,
 ): { path: Array<[number, number]> | null; quality: RouteQuality; skarvad?: boolean } {
   // 0. Inlandsspärr (återinförd 2026-08-19): en punkt >5 km från närmsta
   //    saltvattens-waypoint är genuint inland (insjö/fastland) — båtrutt är
@@ -606,11 +642,11 @@ function sokSjovag(
   //    produktion: varenda rutt till eller från de två svarade
   //    "no_sea_route" sedan de lades till, trots att rastret hittar väg
   //    (Stadshuskajen → Stallarholmen 74 km). Därför (a) kontrolleras
-  //    precompute FÖRE spärren — en handvaliderad rutt i filen är i sig
+  //    precompute FÖRE spärren — en färdigräknad rutt i filen är i sig
   //    bevis på vatten — och (b) undantas hamnar ur vår egen lista som är
   //    märkta malaren/saltsjon. Insjöhamnar (water: 'insjo', Tullinge) är
   //    inte undantagna: spärren är skriven för dem.
-  const precompFirst = lookupPrecomputed(startLat, startLng, endLat, endLng)
+  const precompFirst = val.utanFardiga ? null : lookupPrecomputed(startLat, startLng, endLat, endLng)
   if (precompFirst) return { path: precompFirst, quality: 'precomputed' }
 
   // 0b. Hamn vid vatten som masken inte förbinder med havet (2026-12-16,

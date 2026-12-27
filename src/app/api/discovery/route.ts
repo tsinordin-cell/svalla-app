@@ -1,6 +1,5 @@
 export const dynamic = 'force-dynamic'
 
-import { getAdminClient } from '@/lib/supabase-admin'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
@@ -29,38 +28,12 @@ export async function GET(req: Request) {
     },
   )
 
-  // Auth krävs BARA för heatmapen. Den bygger på användarnas GPS-spår och är
-  // känslig data. `poi` och `routes` returnerar samma publika platsdata som
-  // redan visas på /upptack/*-sidorna — där finns inget att skydda, och
-  // auth-kravet hindrade dessutom all delad cachning (se nedan).
+  // Ingen inloggning krävs: allt här är publika platsdata som redan visas på
+  // /upptack/*-sidorna, och ett auth-anrop hade hindrat den delade cachen.
   //
-  // PRESTANDA (2026-08-02): `auth.getUser()` är ett nätverksanrop mot Supabase.
-  // Att hoppa över det för poi/routes tar bort ett helt led från svarstiden.
-  if (type === 'heat') {
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-
-  if (type === 'heat') {
-    const minLat = parseFloat(searchParams.get('min_lat') ?? '55')
-    const minLng = parseFloat(searchParams.get('min_lng') ?? '14')
-    const maxLat = parseFloat(searchParams.get('max_lat') ?? '60')
-    const maxLng = parseFloat(searchParams.get('max_lng') ?? '20')
-    const zoom   = parseInt(searchParams.get('zoom') ?? '10', 10)
-
-    const admin = getAdminClient()
-    const { data, error } = await admin.rpc('gps_heat', {
-      min_lat: minLat,
-      min_lng: minLng,
-      max_lat: maxLat,
-      max_lng: maxLng,
-      zoom,
-    })
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-    return NextResponse.json(data, {
-      headers: { 'Cache-Control': 'private, s-maxage=3600, stale-while-revalidate=300' },
-    })
-  }
+  // `type=heat` (värmekartan över användarnas GPS-spår) togs bort 2026-12-26.
+  // Den räknade med privata turer och ingen sida använde den. Bygg inte upp den
+  // igen utan att bara räkna publika turer.
 
   // Sökrutan på startsidan: bara namn, så att svaret är litet. Hämtas först när någon börjar skriva.
   if (type === 'namn') {
