@@ -381,6 +381,28 @@ function meterTillRals(rals: Rals, x: number, y: number, lat: number): number {
   return bast
 }
 
+/**
+ * Läget på mittlinjen (sträckans nummer plus andel) närmast punkten, inom en
+ * länk. null om punkten ligger längre från mittlinjen där än RALS_TOL_M.
+ */
+function lagePaRals(rals: Rals, lank: number, x: number, y: number, lat: number): number | null {
+  const L = rals.kedja[lank]!
+  const mx = mPerKolumn(lat), my = M_PER_RAD
+  const sista = rals.x.length - 2
+  let bast = -1, bastD = Infinity
+  for (let k = Math.min(sista, Math.floor(L.in)); k <= Math.min(sista, Math.floor(L.ut)); k++) {
+    const ta = Math.max(L.in, k) - k, tb = Math.min(L.ut, k + 1) - k
+    if (tb < ta) continue
+    const ax = (rals.x[k]! - x) * mx, ay = (rals.y[k]! - y) * my
+    const dx = (rals.x[k + 1]! - rals.x[k]!) * mx, dy = (rals.y[k + 1]! - rals.y[k]!) * my
+    const l2 = dx * dx + dy * dy
+    const s = Math.max(ta, Math.min(tb, l2 > 0 ? -(ax * dx + ay * dy) / l2 : ta))
+    const d = Math.hypot(ax + dx * s, ay + dy * s)
+    if (d < bastD) { bastD = d; bast = k + s }
+  }
+  return bastD <= RALS_TOL_M ? bast : null
+}
+
 export type RalsLage = {
   namn: string
   /** Antal rutor på kedjan, och hur många av dem som är land i filen. */
@@ -1290,9 +1312,27 @@ function ralslopp(rutor: number[], i: number): { nr: number; fran: number; till:
  *
  * null om följden inte går att lägga så. Då lämnas ingen väg ut.
  */
-function knutarGenomRutor(rutor: number[]): Knut[] | null {
+function knutarGenomRutor(rutor: number[], ander: { start?: [number, number]; slut?: [number, number] } = {}): Knut[] | null {
   const n = rutor.length
   const knutar: Knut[] = []
+  // EN VÄG SOM BÖRJAR ELLER SLUTAR PÅ MITTLINJEN INNE I ETT SUND (2026-12-27,
+  // gästbryggan i Tappströmskanalen). Rutan är land i filen och bärs av
+  // kedjan. Förut började stycket i rutans ankarpunkt, och anroparens egen
+  // punkt lades till utanför. Låg ankarpunkten bakom färdriktningen gick
+  // linjen först bakåt till den och sedan framåt. MÄTT samma dag: 19 rutter
+  // till Ekerö och 9 till Tappström vände så. Nu börjar stycket i anroparens
+  // egen punkt, och mittlinjens punkter läggs bara på den sida dit vägen går.
+  const andknut = (rals: Rals, lank: number, p: [number, number] | undefined): { u: number; knut: Knut } | null => {
+    if (!p) return null
+    const x = tillX(p[1]), y = tillY(p[0])
+    if (Math.floor(y) * R.cols + Math.floor(x) !== rals.kedja[lank]!.ruta) return null
+    const u = lagePaRals(rals, lank, x, y, p[0])
+    return u === null ? null : { u, knut: { x, y, lat: p[0], lng: p[1], fast: true, ankare: true } }
+  }
+  // En punkt på mittlinjen som ligger närmare vägens egen ände än så här
+  // läggs inte: benet dit vore kortare än mittlinjens egen tolerans.
+  const intill = (k: Knut, a: Knut | undefined): boolean =>
+    !!a && Math.hypot((k.x - a.x) * mPerKolumn(a.lat), (k.y - a.y) * M_PER_RAD) < RALS_TOL_M * 2
   // Punkten där vägen kliver på eller av en kedja är mittlinjens punkt närmast
   // rutans mitt. Kliver vägen på mitt i ett sund ligger den punkten ofta
   // bakom färdriktningen, och står den fast får linjen en krok: först bakåt
@@ -1326,18 +1366,25 @@ function knutarGenomRutor(rutor: number[]): Knut[] | null {
     }
     const rals = RALSAR[lopp.nr]!
     const sist = i + lopp.langd - 1
-    // Vägen börjar i sin första rutas mitt, också när den genast följer kedjan.
-    if (i === 0 && !landNr(rutor[0]!)) lagg(mittKnut(rutor[0]!))
-    const ua = ankarlage(rals, lopp.fran), ub = ankarlage(rals, lopp.till)
-    const in0 = ralsKnut(rals, ua, true)
+    // Ligger vägens egen ände på mittlinjen börjar (slutar) stycket där, se ovan.
+    const borjan = i === 0 ? andknut(rals, lopp.fran, ander.start) : null
+    const anden = sist === n - 1 ? andknut(rals, lopp.till, ander.slut) : null
+    // Annars börjar vägen i sin första rutas mitt, också när den genast följer kedjan.
+    if (i === 0 && !landNr(rutor[0]!) && !borjan) lagg(mittKnut(rutor[0]!))
+    const ua = borjan ? borjan.u : ankarlage(rals, lopp.fran), ub = anden ? anden.u : ankarlage(rals, lopp.till)
+    const in0 = borjan ? borjan.knut : ralsKnut(rals, ua, true)
     // Kommer vägen från fritt vatten är punkten där den kliver på inte fast.
-    if (!ankrad) lossa(in0)
+    if (!ankrad && !borjan) lossa(in0)
     lagg(in0)
-    if (ua <= ub) for (let v = Math.floor(ua) + 1; v <= Math.ceil(ub) - 1; v++) lagg(ralsKnut(rals, v, false))
-    else for (let v = Math.ceil(ua) - 1; v >= Math.floor(ub) + 1; v--) lagg(ralsKnut(rals, v, false))
-    lagg(ralsKnut(rals, ub, true))
+    const mellan = (v: number): void => {
+      const k = ralsKnut(rals, v, false)
+      if (!intill(k, borjan?.knut) && !intill(k, anden?.knut)) lagg(k)
+    }
+    if (ua <= ub) for (let v = Math.floor(ua) + 1; v <= Math.ceil(ub) - 1; v++) mellan(v)
+    else for (let v = Math.ceil(ua) - 1; v >= Math.floor(ub) + 1; v--) mellan(v)
+    lagg(anden ? anden.knut : ralsKnut(rals, ub, true))
     if (sist === n - 1) {
-      if (!landNr(rutor[sist]!)) {
+      if (!landNr(rutor[sist]!) && !anden) {
         lossa(knutar[knutar.length - 1])
         lagg(mittKnut(rutor[sist]!)) // och slutar i sin sista rutas mitt
       }
@@ -2025,7 +2072,7 @@ function sokVag(
   const rutor: number[] = []
   for (let cur = targetId; cur !== -1; cur = from[cur]!) rutor.push((r0 + ((cur / Wd) | 0)) * R.cols + c0 + (cur % Wd))
   rutor.reverse()
-  const knutar = knutarGenomRutor(rutor)
+  const knutar = knutarGenomRutor(rutor, val.exaktaAndar ? { start: [startLat, startLng], slut: [endLat, endLng] } : {})
   if (!knutar) return null
   if (val.exaktaAndar) {
     exaktAnde(knutar, false, startLat, startLng, rutor[0]!)

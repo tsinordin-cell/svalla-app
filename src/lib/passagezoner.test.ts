@@ -159,6 +159,8 @@ describe('ruttmotorn i de trånga sunden', () => {
     { namn: 'Skurusundet', a: [59.29996, 18.22584], b: [59.3341, 18.21608], passager: ['Skurusundet'] },
     { namn: 'Farstaviken', a: [59.31905, 18.34744], b: [59.32646, 18.36786], passager: ['Farstaviken, inloppet'] },
     { namn: 'Danvikskanalen', a: [59.31905, 18.11489], b: [59.30692, 18.0998], passager: ['Danvikskanalen'] },
+    // 2026-12-27: från Tappströmsfjärden i väster till Fiskarfjärden i öster, under Tappströmsbron.
+    { namn: 'Tappströmskanalen', a: [59.2948, 17.803], b: [59.2904, 17.8275], passager: ['Tappströmskanalen'] },
   ]
 
   it('provrutterna täcker alla passager', () => {
@@ -228,6 +230,8 @@ describe('besked om djupgående och broar', () => {
     { namn: 'Lännerstasundet förbi Baggensstäkets västra mynning', a: [59.29749, 18.26978], b: [59.29839, 18.27777], inom: 50, mittlinje: 'Baggensstäket, västra passagen' },
     { namn: 'Görväln förbi Stäketsundets södra mynning', a: [59.4665, 17.793], b: [59.4665, 17.799], inom: 150, mittlinje: 'Stäketsundet' },
     { namn: 'norr om Stäketbron, norrut', a: [59.476, 17.7925], b: [59.48502, 17.79314], inom: 250, mittlinje: 'Stäketsundet' },
+    // Gästbryggan vid Ekerö centrum ligger 220 m öster om Tappströmsbron. Österut går rutten aldrig under bron.
+    { namn: 'Ekerö centrum österut, inte under Tappströmsbron', a: [59.292121, 17.814238], b: [59.2904, 17.8275], inom: 10, mittlinje: 'Tappströmskanalen' },
   ]
 
   for (const f of FORBI) {

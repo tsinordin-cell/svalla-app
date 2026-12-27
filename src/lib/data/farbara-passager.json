@@ -93,6 +93,29 @@
         [59.3091922, 18.1010882], [59.3096021, 18.1009601], [59.312226, 18.1024134],
         [59.3140621, 18.1053017], [59.3154199, 18.1075576], [59.3164724, 18.1075694]
       ]
+    },
+    {
+      "namn": "Tappströmskanalen",
+      "kalla": "Farbarhet: Tom Nordin 2026-12-27 (\"Ja\" till att öppna kanalens östra del). Trafikverket, E4 Förbifart Stockholm, \"Nödsystem ska öka brons driftsäkerhet\" (publicerad 2025-03-21, läst direkt 2026-12-27), ordagrant: \"Tappströmskanalen är en allmän farled och ingår i ett stort nät av farleder som Sjöfartsverket ansvarar för.\" och \"Tappströmsbron är en öppningsbar bro över en allmän farled och kommer att fortsätta vara det.\" Samma sida: \"Den nya Tappströmsbron färdigställdes i december 2023\", \"Trafikverket äger Tappströmsbron och bestämmer vilka tider den ska öppnas\" och \"Aktuella öppningstider för Tappströmsbron finns angivna på Sjöfartsverkets webbsida\". Trafikverket, \"Så arbetar Trafikverket med öppningsbara broar i Stockholms län\" (2026-07, läst direkt 2026-12-27): \"Tappströmsbron är en helt ny svängbro\". Ekerö kommun (ekero.se, läst 2026-12-27 via webbsökning, sidan inte öppnad): SL:s pendelbåt linje 89 lägger till \"vid bryggan nere vid Tappströmskanalen, intill Ekerö centrum\", och kommunens gästbrygga ligger i kanalen. HÖJD 6 M: Ekerö kommun (ekero.se, nyhet 2023 om brobygget, läst 2026-12-27 via webbsökning, sidan inte öppnad): \"segelfri höjd = sex meter\", och att högre båtar kräver broöppning. Hamnkartan anger också 6 m. Siffran är INTE läst hos Sjöfartsverket och inte kontrollerad mot sjökort: OpenStreetMap har ingen sjökortstagg på bron (way 1321662058, bara bridge:structure=beam och start_date=2023). DJUP: ingen belagd gräns för djupgående, därför null. En äldre hamnförteckning anger 1,2 till 3 m vattendjup vid gästbryggan. Det är ett vattendjup och ingen gräns, och det är inte kontrollerat. ÖPPETTIDER står med flit inte här: de har ändrats flera gånger sedan bron var ny, och Trafikverket hänvisar till Sjöfartsverket. MITTLINJEN ÄR RÄKNAD UR KARTANS VATTENYTA 2026-12-27 (OpenStreetMap via OpenFreeMap, kartdatum 20261220, scripts/mittlinje-ur-kartan.mjs --fran=59.29480,17.80300 --till=59.29040,17.82750 --oppet=60 --utstick=40 --marginal=250): den går mitt i vattnet, 1 161 m lång, som närmast 13,4 m från land enligt kartan (vid bron). Den täcker allt vatten där land ligger inom 60 m från linjen, och 40 m till åt varje håll. Den är inte hämtad ur sjökort och är ingen farled. VARNINGSPUNKTEN är mittlinjens punkt 36 m väster om bron (OpenStreetMap anger brons mitt till 59,29284, 17,81010). Den ligger väster om bron med flit: Tappströms färjebrygga ligger bara 90 m öster om bron, och med en punkt mitt under bron fick en rutt från färjebryggan österut beskedet fast den aldrig går under bron (MÄTT 2026-12-27: Tappström till Jungfrusund). Inget hamnläge finns mellan punkten och bron. En rutt från Ekerö centrum eller Tappström österut mot Fiskarfjärden får inte beskedet.",
+      "maxDjupM": null,
+      "segelfriHojdM": 6,
+      "oppningsbarBro": {
+        "namn": "Tappströmsbron",
+        "oppettider": "på tider som Trafikverket bestämmer",
+        "kontakt": "aktuella tider står hos Sjöfartsverket"
+      },
+      "varningspunkter": [[59.293112, 17.809462]],
+      "mittlinje": [
+        [59.294152, 17.805061], [59.293651, 17.806665], [59.293525, 17.807351],
+        [59.293359, 17.807967], [59.293314, 17.808556], [59.293242, 17.808961],
+        [59.293112, 17.809462], [59.293072, 17.809955], [59.292964, 17.810421],
+        [59.292941, 17.810632], [59.292739, 17.811679], [59.29264, 17.811934],
+        [59.292506, 17.812427], [59.292344, 17.813377], [59.292254, 17.81372],
+        [59.292164, 17.814282], [59.292066, 17.815083], [59.291886, 17.817607],
+        [59.291742, 17.819226], [59.29158, 17.820607], [59.291553, 17.820774],
+        [59.291401, 17.821416], [59.291194, 17.822067], [59.291077, 17.823105],
+        [59.290904, 17.824238]
+      ]
     }
   ]
 }
