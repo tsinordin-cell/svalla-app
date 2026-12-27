@@ -16,6 +16,14 @@ import { findRasterPath, vagIRastervatten, sparadForeVagsokningen, VAGSOKNING_FR
  * halv procent över den nya längden och under båda de gamla (för Smådalarö,
  * där hållen skilde 40 m, strax över).
  */
+/**
+ * Hamnparen nedan ligger färdigräknade i precomputed-routes.json sedan
+ * 2026-12-27. Utan utanFardiga hade testet läst filen och inte prövat
+ * räkningen: dit och hem är då samma linje för att filen vänds, inte för att
+ * sökningen ger samma väg.
+ */
+const RAKNA = { utanFardiga: true } as const
+
 const hamn = (id: string): [number, number] => {
   const d = DEPARTURES.find(x => x.id === id)
   if (!d) throw new Error(`hamnen ${id} finns inte i planner-client.ts`)
@@ -34,8 +42,8 @@ describe('samma sträcka ger samma väg åt båda håll', () => {
   for (const [fran, till, maxKm] of PAR) {
     it(`${fran} och ${till}: vägen hem är vägen dit, baklänges`, () => {
       const a = hamn(fran), b = hamn(till)
-      const dit = findSeaPathWithQuality(a[0], a[1], b[0], b[1])
-      const hem = findSeaPathWithQuality(b[0], b[1], a[0], a[1])
+      const dit = findSeaPathWithQuality(a[0], a[1], b[0], b[1], RAKNA)
+      const hem = findSeaPathWithQuality(b[0], b[1], a[0], a[1], RAKNA)
       expect(dit.path).not.toBeNull()
       expect(hem.path).toEqual([...dit.path!].reverse())
       expect(hem.quality).toBe(dit.quality)
@@ -61,7 +69,7 @@ describe('linjen dras åt över öppet vatten', () => {
    */
   it('Möja till Grisslehamn går inte i rutnätets riktningar över havet', () => {
     const a = hamn('möja'), b = hamn('grisslehamn')
-    const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1])
+    const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1], RAKNA)
     expect(r.path).not.toBeNull()
     expect(vagIRastervatten(r.path!).ok).toBe(true)
     expect(calculatePathDistance(r.path!)).toBeLessThan(86.7)

@@ -480,6 +480,16 @@ export function qualityToConfidence(q: RouteQuality): number {
 }
 
 /**
+ * utanFardiga: gå förbi de färdigräknade rutterna och räkna vägen på nytt.
+ *
+ * Sedan 2026-12-27 ligger nästan varje hamnpar i precomputed-routes.json. Ett
+ * test som frågar efter vägen mellan två hamnar får då filens svar och prövar
+ * inte längre räkningen. Tester av vägsökningen och skripten som fyller filen
+ * sätter därför utanFardiga. Produktionen gör det aldrig.
+ */
+export type SokVal = { utanFardiga?: boolean }
+
+/**
  * Som findSeaPath men returnerar även vilken algoritm-tier som producerade rutten.
  * Används av /api/route/calculate för att kunna kommunicera till UI:n om rutten
  * är validerad (precomputed/grid/waypoint) eller helt saknas (unavailable).
@@ -546,6 +556,7 @@ export function findSeaPathWithQuality(
   startLng: number,
   endLat: number,
   endLng: number,
+  val: SokVal = {},
 ): { path: Array<[number, number]> | null; quality: RouteQuality } {
   // 2026-12-24 (kort de47716f): landkontrollen sitter HÄR, i biblioteket, och
   // gäller varje steg. Förut validerade bara waypoint-steget sin egen väg.
@@ -557,7 +568,7 @@ export function findSeaPathWithQuality(
   // som glömde kontrollen hade ritat den. Nu lämnar ingen väg den här
   // funktionen utan att ha klarat validatePathLand. Utfallet för de två
   // API:erna är oförändrat: de underkände samma vägar med samma kontroll.
-  const funnen = sokSjovag(startLat, startLng, endLat, endLng)
+  const funnen = sokSjovag(startLat, startLng, endLat, endLng, val)
   if (funnen.path === null) return { path: null, quality: funnen.quality }
   const kontroll = validatePathLand(funnen.path)
   if (!kontroll.ok) {
@@ -614,6 +625,7 @@ function sokSjovag(
   startLng: number,
   endLat: number,
   endLng: number,
+  val: SokVal,
 ): { path: Array<[number, number]> | null; quality: RouteQuality; skarvad?: boolean } {
   // 0. Inlandsspärr (återinförd 2026-08-19): en punkt >5 km från närmsta
   //    saltvattens-waypoint är genuint inland (insjö/fastland) — båtrutt är
@@ -633,7 +645,7 @@ function sokSjovag(
   //    bevis på vatten — och (b) undantas hamnar ur vår egen lista som är
   //    märkta malaren/saltsjon. Insjöhamnar (water: 'insjo', Tullinge) är
   //    inte undantagna: spärren är skriven för dem.
-  const precompFirst = lookupPrecomputed(startLat, startLng, endLat, endLng)
+  const precompFirst = val.utanFardiga ? null : lookupPrecomputed(startLat, startLng, endLat, endLng)
   if (precompFirst) return { path: precompFirst, quality: 'precomputed' }
 
   // 0b. Hamn vid vatten som masken inte förbinder med havet (2026-12-16,

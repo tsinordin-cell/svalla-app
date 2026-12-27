@@ -325,7 +325,7 @@ describe('valet mellan ett sund och öppet vatten', () => {
   for (const v of VAL) {
     for (const [fran, till, hall] of [[v.a, v.b, 'fram'], [v.b, v.a, 'åter']] as const) {
       it(`${v.namn}, ${hall}: ${v.passager.length > 0 ? 'genom Baggensstäket' : 'öppna leden'}`, () => {
-        const r = findSeaPathWithQuality(fran[0], fran[1], till[0], till[1])
+        const r = findSeaPathWithQuality(fran[0], fran[1], till[0], till[1], { utanFardiga: true }) // räkna, läs inte filen
         expect(r.path).not.toBeNull()
         expect(passagerLangsRutt(r.path!).map(p => p.namn).sort()).toEqual([...v.passager].sort())
         expect(calculatePathDistance(r.path!)).toBeLessThan(v.maxKm)
@@ -393,7 +393,7 @@ describe('sparade vägar genom sunden', () => {
       [[59.3434, 18.119], [59.2912, 18.6905]], // Frihamnen till Stavsnäs
     ]
     for (const [a, b] of par) {
-      const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1])
+      const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1], { utanFardiga: true }) // Frihamnen till Stavsnäs ligger i filen
       expect(r.quality).toBe('grid')
       const s = ruttensAndpunkt(a[0], a[1]), e = ruttensAndpunkt(b[0], b[1])
       expect(s).not.toBeNull()
