@@ -26,7 +26,7 @@ export type Dagsljus = {
   senast: Record<BoatProfile, { text: string; ok: boolean }>
 }
 
-export function useDagsljus(routeKm: number, endLat: number, endLng: number): Dagsljus | null {
+export function useDagsljus(routeKm: number, endLat: number, endLng: number, fart?: Partial<Record<BoatProfile, number>>): Dagsljus | null {
   // Klockan sätts först i webbläsaren, så server och klient aldrig visar olika tider.
   const [nu, setNu] = useState<Date | null>(null)
   useEffect(() => { setNu(new Date()) }, [])
@@ -47,7 +47,7 @@ export function useDagsljus(routeKm: number, endLat: number, endLng: number): Da
   const senast = {} as Dagsljus['senast']
   for (const profil of profiler) {
     // Med marginalen på: senaste avgång ska hålla också en dag med motvind.
-    const t = restidMedMarginal(routeKm, profil)
+    const t = restidMedMarginal(routeKm, profil, fart?.[profil])
     const tid = new Date(ner.getTime() - (t.hours * 60 + t.minutes) * 60000)
     const text = tid < upp
       ? 'inte i dagsljus'

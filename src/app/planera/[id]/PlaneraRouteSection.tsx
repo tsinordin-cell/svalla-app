@@ -22,7 +22,8 @@ import { useState, useEffect, useRef, type CSSProperties, type ReactNode } from 
 import Link from 'next/link'
 import PlaneraMap from './PlaneraMapDynamic'
 import LangsVagen, { type LangsPost } from './LangsVagen'
-import { estimateTravelTime, marginalFor, MARGINAL, type BoatProfile } from '@/lib/routeTime'
+import { estimateTravelTime, marginalFor, FARTSTEG, MARGINAL, type BoatProfile } from '@/lib/routeTime'
+import { useEgenFart } from '@/lib/egenFart'
 import Icon from '@/components/Icon'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
@@ -128,6 +129,9 @@ export default function PlaneraRouteSection({
   const [visaKvalitetText, setVisaKvalitetText] = useState(false)
   const [visaPassager, setVisaPassager] = useState(false)
   const [batt, setBatt] = useState<BoatProfile>('segel')
+  // Farten per båttyp, användarens egen om den är inställd (src/lib/egenFart.ts).
+  const [fart, sattFart] = useEgenFart()
+  const [visaFart, setVisaFart] = useState(false)
 
   // ── Stopp i rutten (2026-12-12, Max punkt 3, Tom: "Direkt, lägg till med
   // plus") ──────────────────────────────────────────────────────────────────
@@ -411,7 +415,7 @@ export default function PlaneraRouteSection({
     }
   })()
 
-  const dagsljus = useDagsljus(status === 'ready' ? visadKm : 0, endLat, endLng)
+  const dagsljus = useDagsljus(status === 'ready' ? visadKm : 0, endLat, endLng, fart)
   const visaTider = (status === 'ready' && visadQuality !== 'unavailable') || status === 'loading'
   const harSjovag = status === 'ready' && visadQuality !== 'unavailable' && !!visadPath && visadPath.length > 1
   const godkand = qualityBanner?.tone === 'success'
@@ -575,8 +579,19 @@ export default function PlaneraRouteSection({
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', marginTop: 18, color: 'var(--txt)' }}>
                 <div style={tidStil}>
-                  <Tid p={batt} km={visadKm} />
-                  <div style={ETIKETT}>Restid i {KNOP[batt]} knop</div>
+                  <Tid p={batt} km={visadKm} knop={fart[batt]} />
+                  {/* Farten står ihop med restiden, så att siffran går att
+                      räkna efter, och den går att ändra till sin egen båts. */}
+                  <button
+                    type="button"
+                    onClick={() => setVisaFart(o => !o)}
+                    aria-expanded={visaFart}
+                    style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'flex', flexWrap: 'wrap', columnGap: 6, padding: '6px 0 4px', fontSize: 12, fontWeight: 500, color: 'var(--txt3)' }}
+                  >
+                    {/* Två hela bitar: på en smal skärm hamnar "Ändra" på egen rad i stället för att texten bryts mitt i. */}
+                    <span style={{ whiteSpace: 'nowrap' }}>Restid i {komma(fart[batt])} knop</span>
+                    <span style={{ whiteSpace: 'nowrap', color: 'var(--sea)', fontWeight: 650 }}>{visaFart ? 'Klar' : 'Ändra'}</span>
+                  </button>
                 </div>
                 <div style={{ paddingLeft: 14, borderLeft: '1px solid rgba(0,30,50,0.08)' }}>
                   {senast && !senast.ok ? (
@@ -591,11 +606,26 @@ export default function PlaneraRouteSection({
                   <div style={ETIKETT}>Solnedgång{dagsljus?.imorgon ? ' i morgon' : ''}</div>
                 </div>
               </div>
+              {visaFart && (
+                <div style={{ marginTop: 12, padding: '10px 12px', borderRadius: 14, background: 'rgba(30,92,130,0.06)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 650, color: 'var(--txt)' }}>Din fart med {BATT_NAMN[batt]}</span>
+                    <Stegknapp tecken="−" namn="Lägre fart" av={fart[batt] <= FARTSTEG[batt].min} tryck={() => sattFart(batt, fart[batt] - FARTSTEG[batt].steg)} />
+                    <span aria-live="polite" style={{ ...SIFFROR, minWidth: 74, textAlign: 'center', fontSize: 18, fontWeight: 700, color: 'var(--txt)' }}>
+                      {komma(fart[batt])} <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--txt3)', letterSpacing: 0 }}>knop</span>
+                    </span>
+                    <Stegknapp tecken="+" namn="Högre fart" av={fart[batt] >= FARTSTEG[batt].max} tryck={() => sattFart(batt, fart[batt] + FARTSTEG[batt].steg)} />
+                  </div>
+                  <div style={{ ...ETIKETT, lineHeight: 1.45 }}>
+                    Restiden är sträckan delad med farten. Ställ in den fart din båt brukar hålla. Den sparas på den här enheten.
+                  </div>
+                </div>
+              )}
               {/* Marginalen som egen rad (2026-12-27). Förut låg den dold i
                   restiden, som då inte stämde med farten bredvid. */}
               {senast?.ok && visadKm > 0 && (
                 <div style={{ ...ETIKETT, marginTop: 12, lineHeight: 1.45 }}>
-                  Avgå senast har {Math.round(MARGINAL * 100)} % marginal för väder, trafik och paus: {marginalFor(visadKm, batt).label} på den här rutten.
+                  Avgå senast har {Math.round(MARGINAL * 100)} % marginal för väder, trafik och paus: {marginalFor(visadKm, batt, fart[batt]).label} på den här rutten.
                 </div>
               )}
             </>
@@ -695,8 +725,7 @@ const SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', s
 const SERIF = "var(--font-display), Georgia, 'Times New Roman', serif"
 const SIFFROR: CSSProperties = { fontFamily: SANS, fontVariantNumeric: 'lining-nums tabular-nums', letterSpacing: '-0.03em' }
 const ETIKETT: CSSProperties = { fontSize: 12, color: 'var(--txt3)', marginTop: 6, fontWeight: 500 }
-// UPPSKATTNING: typiska marschfarter, samma som routeTime.ts (2026-08).
-const KNOP: Record<BoatProfile, string> = { segel: '5,5', motor: '18', kajak: '3,5' }
+const BATT_NAMN: Record<BoatProfile, string> = { segel: 'segelbåt', motor: 'motorbåt', kajak: 'kajak' }
 const BATAR: Array<{ p: BoatProfile; label: string }> = [
   { p: 'segel', label: 'Segel' },
   { p: 'motor', label: 'Motor' },
@@ -706,10 +735,21 @@ const BATAR: Array<{ p: BoatProfile; label: string }> = [
 const komma = (n: number) => String(n).replace('.', ',')
 
 /** "2 h 09 min" med stora siffror och små enheter. */
-function Tid({ p, km }: { p: BoatProfile; km: number }) {
+function Stegknapp({ tecken, namn, av, tryck }: { tecken: string; namn: string; av: boolean; tryck: () => void }) {
+  return (
+    <button type="button" aria-label={namn} disabled={av} onClick={tryck} style={{
+      all: 'unset', boxSizing: 'border-box', cursor: av ? 'default' : 'pointer', width: 44, height: 44, borderRadius: 14,
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+      background: 'var(--white)', color: 'var(--sea)', fontSize: 24, fontWeight: 600, fontFamily: SANS,
+      boxShadow: '0 1px 3px rgba(0,30,50,0.12)', opacity: av ? 0.35 : 1,
+    }}>{tecken}</button>
+  )
+}
+
+function Tid({ p, km, knop }: { p: BoatProfile; km: number; knop: number }) {
   const enhet: CSSProperties = { fontSize: 14, fontWeight: 600, color: 'var(--txt3)', letterSpacing: 0 }
   if (!(km > 0)) return <span style={{ ...SIFFROR, fontSize: 30, fontWeight: 700, opacity: 0.25 }}>–</span>
-  const t = estimateTravelTime(km, p)
+  const t = estimateTravelTime(km, p, knop)
   return (
     <span style={{ ...SIFFROR, fontSize: 30, fontWeight: 700, lineHeight: 1 }}>
       {t.hours > 0 && <>{t.hours}<span style={enhet}> h </span></>}

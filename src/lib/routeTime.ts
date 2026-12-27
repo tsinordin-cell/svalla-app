@@ -1,10 +1,14 @@
 /**
- * routeTime.ts — uppskatta tid för en rutt baserat på distans och båttyp.
+ * routeTime.ts — uppskatta tid för en rutt ur sträcka och fart.
  *
- * Realistiska genomsnitt för Svenskt skärgårdsbåtfolk:
- * - Segelbåt 30 fot: 5–6 knop kryss, 6–8 knop slör. Vi räknar 5.5 knop snitt.
- * - Motorbåt mellanstor: 18–25 knop marschfart i skyddat vatten. Vi räknar 18 knop.
- * - Kajak/SUP: 3–4 knop. Vi räknar 3.5 knop.
+ * FARTEN ÄR ETT ANTAGANDE, INTE ETT MÄTVÄRDE. FORVALD_KNOP är det vi räknar
+ * med tills användaren har ställt in sin egen fart (src/lib/egenFart.ts):
+ *   segel 5 knop, motor 18 knop, kajak 3,5 knop.
+ * Ingen av siffrorna har en källa. Segel var 5,5 knop fram till 2026-12-27.
+ * Den sänktes till 5 därför att felet ska ligga åt det försiktiga hållet när
+ * siffran ändå är en gissning (Tom samma dag: snittet för segelbåt är svagt),
+ * och därför att restiden på sidan alltid står ihop med farten den är räknad
+ * på, så att den går att räkna efter.
  *
  * 1 knop = 1.852 km/h.
  *
@@ -19,10 +23,18 @@
 
 export type BoatProfile = 'segel' | 'motor' | 'kajak'
 
-const SPEED_KNOTS: Record<BoatProfile, number> = {
-  segel: 5.5,
+/** Farten vi räknar med tills användaren har ställt in sin egen. Se filhuvudet. */
+export const FORVALD_KNOP: Record<BoatProfile, number> = {
+  segel: 5,
   motor: 18,
   kajak: 3.5,
+}
+
+/** Vilka farter som går att välja per båttyp, i knop. */
+export const FARTSTEG: Record<BoatProfile, { min: number; max: number; steg: number }> = {
+  segel: { min: 3, max: 9, steg: 0.5 },
+  motor: { min: 5, max: 40, steg: 1 },
+  kajak: { min: 2, max: 6, steg: 0.5 },
 }
 
 const KM_PER_KNOT = 1.852
@@ -54,22 +66,22 @@ function tid(totalMinutes: number): TimeEstimate {
   return { hours, minutes, label }
 }
 
-const gangMinuter = (distanceKm: number, profile: BoatProfile): number =>
-  (distanceKm / (SPEED_KNOTS[profile] * KM_PER_KNOT)) * 60
+const gangMinuter = (distanceKm: number, profile: BoatProfile, knop?: number): number =>
+  (distanceKm / ((knop && knop > 0 ? knop : FORVALD_KNOP[profile]) * KM_PER_KNOT)) * 60
 
-/** Ren gångtid: sträckan delad med farten, utan påslag. */
-export function estimateTravelTime(distanceKm: number, profile: BoatProfile): TimeEstimate {
-  return tid(Math.round(gangMinuter(distanceKm, profile)))
+/** Ren gångtid: sträckan delad med farten, utan påslag. knop är användarens egen fart, annars den förvalda. */
+export function estimateTravelTime(distanceKm: number, profile: BoatProfile, knop?: number): TimeEstimate {
+  return tid(Math.round(gangMinuter(distanceKm, profile, knop)))
 }
 
 /** Gångtiden med MARGINAL på. Används för "Avgå senast", inte för restiden. */
-export function restidMedMarginal(distanceKm: number, profile: BoatProfile): TimeEstimate {
-  return tid(Math.round(gangMinuter(distanceKm, profile) * (1 + MARGINAL)))
+export function restidMedMarginal(distanceKm: number, profile: BoatProfile, knop?: number): TimeEstimate {
+  return tid(Math.round(gangMinuter(distanceKm, profile, knop) * (1 + MARGINAL)))
 }
 
 /** Hur mycket marginalen är för just den här sträckan, som "1 h 5 min". */
-export function marginalFor(distanceKm: number, profile: BoatProfile): TimeEstimate {
-  const med = restidMedMarginal(distanceKm, profile), utan = estimateTravelTime(distanceKm, profile)
+export function marginalFor(distanceKm: number, profile: BoatProfile, knop?: number): TimeEstimate {
+  const med = restidMedMarginal(distanceKm, profile, knop), utan = estimateTravelTime(distanceKm, profile, knop)
   return tid(med.hours * 60 + med.minutes - (utan.hours * 60 + utan.minutes))
 }
 
