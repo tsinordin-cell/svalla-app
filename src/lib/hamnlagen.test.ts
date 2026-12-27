@@ -32,7 +32,7 @@ const meter = (aLat: number, aLng: number, bLat: number, bLng: number) =>
  * Hamnar som inte är flyttade, med skälet i datafilen. Listan ska bara krympa:
  * varje hamn här har en rutt som börjar en bit från hamnens punkt.
  */
-const VANTAR = ['ekero', 'lambaro', 'lovo', 'maelaren-skarven', 'soderarm']
+const VANTAR = ['ekero', 'soderarm']
 
 /**
  * Längsta mätta avståndet mellan objektet och där rutten börjar är 72 m
