@@ -155,6 +155,12 @@
 .fo-tillbaka { display: flex; gap: 10px; margin: 0; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--fo-gron-kant); background: var(--white); font-size: 16px; line-height: 1.45; color: var(--txt); }
 .fo-tillbaka svg { flex-shrink: 0; margin-top: 2px; color: var(--fo-gron); }
 
+/* Säljaren på en annons: på telefon får knappen en egen rad, annars täcker den uppgifterna (2026-12-26). */
+@media (max-width: 560px) {
+  .fo-saljare { flex-wrap: wrap; }
+  .fo-saljare-knapp { flex: 1 0 100%; justify-content: center; min-height: 46px; box-sizing: border-box; }
+}
+
 /* Medan sidan hämtas */
 .fo-sk { background: rgba(30, 92, 130, 0.09); border-radius: 999px; animation: fo-sk 1.6s ease-in-out infinite; }
 .fo-hav .fo-sk { background: rgba(255, 255, 255, 0.16); }
