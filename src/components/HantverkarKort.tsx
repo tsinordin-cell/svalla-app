@@ -84,6 +84,14 @@ export default function HantverkarKort({ h, oSlug, utanBat = false, behov, visaB
     oSlug && h.bas && !utanDiakrit(h.bas).includes(oSlug.toLowerCase().replace(/-/g, ' '))
   )
 
+  // Mejlen är bredast och ligger sist när det finns ett nummer, så att numret och
+  // webbplatsen delar rad på en telefon. Utan nummer är mejlen huvudknappen.
+  const mejlknapp = epost && (
+    <a className={h.telefon ? 'hk-knapp' : 'hk-knapp hk-forst'} href={`mailto:${epost}`}>
+      <Icon name="mail" size={16} stroke={2} /><span>{epost}</span>
+    </a>
+  )
+
   return (
     <li className={bild ? 'hk-kort hk-med-bild' : 'hk-kort'}>
       <span className={h.logga ? 'hk-marke hk-logga' : 'hk-marke'}>
@@ -128,16 +136,13 @@ export default function HantverkarKort({ h, oSlug, utanBat = false, behov, visaB
               <Icon name="phone" size={16} stroke={2} /><span>{h.telefon}</span>
             </a>
           )}
-          {epost && (
-            <a className={h.telefon ? 'hk-knapp' : 'hk-knapp hk-forst'} href={`mailto:${epost}`}>
-              <Icon name="mail" size={16} stroke={2} /><span>{epost}</span>
-            </a>
-          )}
+          {!h.telefon && mejlknapp}
           {h.webb && (
             <a className="hk-knapp" href={h.webb} target="_blank" rel="nofollow noopener noreferrer" aria-label={`${h.namn}, webbplats`}>
               <Icon name="globe" size={16} stroke={2} /><span>Webbplats</span>
             </a>
           )}
+          {h.telefon && mejlknapp}
         </div>
       )}
 
