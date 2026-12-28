@@ -26,6 +26,7 @@ import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatt
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
+import { skyddsomradenLangsRutt } from '@/lib/skyddsomraden'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { ruttCacheNyckel, dbCacheGaller, UUID_RE } from '@/lib/ruttCache'
 
@@ -375,6 +376,8 @@ export async function POST(req: NextRequest) {
         crossesAt: cached.crossesAt,
         source: 'cache',
         passager: passagerLangsRutt(cached.path).map(tillKlient),
+        // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
+        skyddsomraden: skyddsomradenLangsRutt(cached.path),
         // Cachen bär inte skälet, men skälet är deterministiskt och billigt.
         // Utan detta visade ett cachat slussfall den röda "ingen vattenväg"-
         // rutan medan samma rutt på kall lambda fick den lugna sluss-texten.
@@ -432,6 +435,8 @@ export async function POST(req: NextRequest) {
                 crossesAt: null,
                 source: 'db-cache',
                 passager: passagerLangsRutt(dbPath).map(tillKlient),
+                // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
+                skyddsomraden: skyddsomradenLangsRutt(dbPath),
                 // Samma sak som mem-cachen: skälet räknas om, annars tappas det.
                 reason: dbQuality === 'unavailable'
                   ? avgorSkal(startLat, startLng, endLat, endLng) : null,
@@ -576,6 +581,8 @@ export async function POST(req: NextRequest) {
       // Berakas fran path vid varje svar, aldrig fran cachen - annars saknar
       // gamla cacheposter faltet.
       passager: passagerLangsRutt(finalPath).map(tillKlient),
+      // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
+      skyddsomraden: skyddsomradenLangsRutt(finalPath),
       ms,
     })
   } catch (err) {

@@ -25,6 +25,7 @@ import LangsVagen, { type LangsPost } from './LangsVagen'
 import { estimateTravelTime, marginalFor, FARTSTEG, MARGINAL, type BoatProfile } from '@/lib/routeTime'
 import { useEgenFart } from '@/lib/egenFart'
 import Icon from '@/components/Icon'
+import { REGISTRET_HAMTAT, datumText, gallerDen, idagISverige, omradeText, skyddsomradeRubrik, skyddsomradeSammanfattning, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
 import { glomRutten, tasSkrollForRutt } from '@/lib/franRutt'
@@ -128,6 +129,11 @@ export default function PlaneraRouteSection({
   // Tom valde punkt 6). Varningar och felbesked visas alltid i sin helhet.
   const [visaKvalitetText, setVisaKvalitetText] = useState(false)
   const [visaPassager, setVisaPassager] = useState(false)
+  // Områden med tillträdesförbud inom en kilometer från rutten (2026-12-28).
+  const [skyddsomraden, setSkyddsomraden] = useState<SkyddsomradeForKlient[]>([])
+  const [visaSkydd, setVisaSkydd] = useState(false)
+  // "Visa på kartan" för ett område i listan. nr ökar för varje tryck.
+  const [skyddPaKartan, setSkyddPaKartan] = useState<{ nr: number; index: number } | null>(null)
   const [batt, setBatt] = useState<BoatProfile>('segel')
   // Farten per båttyp, användarens egen om den är inställd (src/lib/egenFart.ts).
   const [fart, sattFart] = useEgenFart()
@@ -139,7 +145,7 @@ export default function PlaneraRouteSection({
   // listan lägger till det, minus tar bort det, och sjöleden räknas om via de
   // valda stoppen i ruttordning (/api/route/via). Valet sparas bara i adressen
   // (?via=), inte i databasen.
-  type ViaRutt = { path: [number, number][]; quality: RouteQuality; passager: typeof passager }
+  type ViaRutt = { path: [number, number][]; quality: RouteQuality; passager: typeof passager; skyddsomraden: SkyddsomradeForKlient[] }
   const [valda, setValda] = useState<string[]>([])
   const [via, setVia] = useState<ViaRutt | null>(null)
   const [laddar, setLaddar] = useState<string | null>(null)
@@ -177,14 +183,14 @@ export default function PlaneraRouteSection({
         }),
       })
       const data = await r.json().catch(() => null) as
-        | { ok: true; path: [number, number][]; quality: RouteQuality; passager?: ViaRutt['passager'] }
+        | { ok: true; path: [number, number][]; quality: RouteQuality; passager?: ViaRutt['passager']; skyddsomraden?: SkyddsomradeForKlient[] }
         | { ok: false; ejNaddStopp: number }
         | null
       if (id !== anrop.current) return
       if (r.ok && data && data.ok && Array.isArray(data.path) && data.path.length > 1) {
         const keys = ordnade.map(p => p.key)
         setValda(keys)
-        setVia({ path: data.path, quality: data.quality, passager: Array.isArray(data.passager) ? data.passager : [] })
+        setVia({ path: data.path, quality: data.quality, passager: Array.isArray(data.passager) ? data.passager : [], skyddsomraden: Array.isArray(data.skyddsomraden) ? data.skyddsomraden : [] })
         skrivAdress(keys)
       } else {
         // Rutten står kvar som den var före trycket.
@@ -238,6 +244,7 @@ export default function PlaneraRouteSection({
   const visadPath = viaAktiv ? via.path : seaPath
   const visadQuality = viaAktiv ? via.quality : quality
   const visadPassager = viaAktiv ? via.passager : passager
+  const visadSkydd = viaAktiv ? via.skyddsomraden : skyddsomraden
   const visadKm = viaAktiv ? Math.max(1, Math.round(pathKm(via.path))) : routeKm
   // Fågelvägen via de valda stoppen, för omvägskvoten nedan.
   const fagelKm = viaAktiv
@@ -260,13 +267,14 @@ export default function PlaneraRouteSection({
       // routeId skickas så API:n kan läsa/skriva DB-cache (2026-05-23 P2)
       body: JSON.stringify({ startLat, startLng, endLat, endLng, routeId }),
     })
-      .then(r => r.ok ? r.json() as Promise<{ path: [number, number][] | null; quality?: RouteQuality; validated?: boolean; confidence?: number; reason?: UnavailableReason | null; passager?: Array<{ namn: string; maxDjupM: number | null; segelfriHojdM: number | null }> }> : Promise.reject(r.status))
+      .then(r => r.ok ? r.json() as Promise<{ path: [number, number][] | null; quality?: RouteQuality; validated?: boolean; confidence?: number; reason?: UnavailableReason | null; skyddsomraden?: SkyddsomradeForKlient[]; passager?: Array<{ namn: string; maxDjupM: number | null; segelfriHojdM: number | null }> }> : Promise.reject(r.status))
       .then(data => {
         if (cancelled) return
         // path kan vara null när quality === 'unavailable' — då rendrar vi
         // EmptyState istället för polyline. Tid/bränsle hide:as automatiskt.
         setSeaPath(data.path)
         setPassager(Array.isArray(data.passager) ? data.passager : [])
+        setSkyddsomraden(Array.isArray(data.skyddsomraden) ? data.skyddsomraden : [])
         setQuality(data.quality ?? null)
         setReason(data.reason ?? null)
         if (data.path && data.path.length > 1) {
@@ -476,6 +484,8 @@ export default function PlaneraRouteSection({
               seaPath={visadPath}
               quality={visadQuality}
               valda={viaAktiv ? valda : []}
+              skyddsomraden={status === 'ready' ? visadSkydd : undefined}
+              visaSkydd={skyddPaKartan}
               luftTopp={44}
               luftBotten={28}
             />
@@ -698,6 +708,75 @@ export default function PlaneraRouteSection({
             </div>
           )}
 
+          {/* Skyddsområden. Rutten går utanför dem, och raden säger var de
+              ligger och när förbudet gäller. Samma form som passagerna: en
+              rad, allt bakom ett tryck. Ytorna är ritade på kartan. Raden
+              visas först när rutten är hämtad, så dagens datum läses bara i
+              webbläsaren. */}
+          {status === 'ready' && visadSkydd.length > 0 && (() => {
+            const idag = idagISverige()
+            const genom = visadSkydd.some(o => o.genom)
+            return (
+              <div style={{
+                marginTop: 14, borderRadius: 14,
+                background: 'rgba(232,146,74,0.10)', border: '1px solid rgba(232,146,74,0.28)',
+              }}>
+                <button
+                  type="button"
+                  onClick={() => setVisaSkydd(o => !o)}
+                  aria-expanded={visaSkydd}
+                  style={{
+                    all: 'unset', boxSizing: 'border-box', cursor: 'pointer', width: '100%',
+                    display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px',
+                  }}
+                >
+                  <Icon name="bird" size={24} />
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: 'var(--txt)' }}>
+                      {skyddsomradeRubrik(visadSkydd.length)}
+                    </span>
+                    <span style={{ display: 'block', fontSize: 12, color: 'var(--txt2)', fontWeight: genom ? 700 : 400 }}>
+                      {skyddsomradeSammanfattning(visadSkydd)}
+                    </span>
+                  </span>
+                  <span style={{ color: 'var(--txt3)', display: 'inline-flex', transform: visaSkydd ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>
+                    <Icon name="chevronRight" size={18} />
+                  </span>
+                </button>
+                {visaSkydd && (
+                  <div style={{ padding: '0 14px 12px 50px', fontSize: 14, lineHeight: 1.5, color: 'var(--txt2)' }}>
+                    {visadSkydd.map((o, index) => (
+                      <div key={`${o.namn}-${o.fran}-${o.till}-${o.skydd}`} style={{ padding: '4px 0' }}>
+                        <strong style={{ color: 'var(--txt)' }}>{o.namn}</strong>: {omradeText(o)}.{' '}
+                        {gallerDen(o, idag.manad, idag.dag) ? 'Gäller i dag.' : 'Gäller inte i dag.'}
+                        {o.genom && <strong style={{ color: 'var(--txt)' }}> Linjen går genom området.</strong>}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSkyddPaKartan(f => ({ nr: (f?.nr ?? 0) + 1, index }))
+                            // På mobilen ligger kartan överst på sidan: rulla dit.
+                            window.scrollTo({ top: 0, behavior: 'smooth' })
+                          }}
+                          style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'block', padding: '6px 0 2px', fontSize: 14, fontWeight: 650, color: 'var(--sea)' }}
+                        >
+                          Visa på kartan
+                        </button>
+                      </div>
+                    ))}
+                    <div style={{ marginTop: 6 }}>
+                      {genom
+                        ? 'Områdena är markerade på kartan. Följ skyltar på plats och aktuellt sjökort.'
+                        : 'Områdena är markerade på kartan. Rutten är lagd utanför gränserna hela året, också när förbudet inte gäller. Följ skyltar på plats och aktuellt sjökort.'}
+                    </div>
+                    <div style={{ marginTop: 6, fontSize: 12, color: 'var(--txt3)' }}>
+                      Områden inom en kilometer från rutten visas. Källa: Naturvårdsverkets register över tillträdesförbud, hämtat {datumText(REGISTRET_HAMTAT)}.
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })()}
+
           <div style={{ marginTop: 20 }}>
             <ViaKontext.Provider value={viaAktiv ? viaSok(valda) : ''}>{handlingar}</ViaKontext.Provider>
           </div>
@@ -787,6 +866,8 @@ const RV_CSS = `
 .rv-karta{position:relative;--karta-h:min(62vh,560px);--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:30px}
 .rv-kartyta{position:relative;z-index:0}
 .rv-karta .leaflet-control-zoom{display:none}
+/* Webbläsarens fokusram ritas runt ytans yttre ruta, som en fyrkant över kartan. Rutan med namnet visar vilken yta som är vald. */
+.rv-karta .rv-skyddsyta:focus{outline:none}
 .rv-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 40px;background:linear-gradient(180deg,rgba(10,30,45,0.30),transparent)}
 .rv-ark{position:relative;z-index:2;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--white);padding:10px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,0.08)}
 .rv-handtag{width:38px;height:5px;border-radius:3px;background:rgba(0,30,50,0.15);margin:0 auto 18px}

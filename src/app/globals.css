@@ -460,8 +460,14 @@ img {
   border-color: rgba(74, 184, 212, 0.14) !important;
 }
 
-/* ── Backdrop blur panels ── */
-[data-theme="dark"] [style*="backdrop-filter"] {
+/* ── Backdrop blur panels ──
+   2026-12-28: en knapp med all: unset räknas inte. React skriver ut all: unset
+   som varje egenskap för sig ("backdrop-filter: unset" bland dem) när knappen
+   ritas i webbläsaren, och då fick den här regeln tag i den: 14 knappar i fyra
+   filer, bland dem "Ändra" vid restiden och raderna i planeraren, låg på en
+   mörk platta i mörkt tema. En yta som verkligen har oskärpa har ett annat
+   värde än unset och träffas som förut. */
+[data-theme="dark"] [style*="backdrop-filter"]:not([style*="backdrop-filter: unset"]) {
   background: rgba(9, 21, 35, 0.90) !important;
 }
 
