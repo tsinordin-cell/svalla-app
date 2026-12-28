@@ -264,6 +264,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'ramsmora',       name: 'Ramsmora (Möja)',   lat: 59.42842, lng: 18.91249, region: 'Mellanskärgård', emoji: '' },
   { id: 'sandhamn',       name: 'Sandhamn',          lat: 59.29012, lng: 18.91222, region: 'Mellanskärgård', emoji: '' },
   // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'bullero', name: 'Bullerö', lat: 59.19944, lng: 18.84912, region: 'Mellanskärgård', emoji: '' },
   { id: 'djuro', name: 'Djurö (Djurönäset)', lat: 59.29987, lng: 18.67745, region: 'Mellanskärgård', emoji: '' },
   { id: 'ekno', name: 'Eknö', lat: 59.30553, lng: 18.85089, region: 'Mellanskärgård', emoji: '' },
   { id: 'hasselo', name: 'Hasselö', lat: 59.31644, lng: 18.84494, region: 'Mellanskärgård', emoji: '' },
@@ -286,6 +287,8 @@ export const DEPARTURES: Departure[] = [
   // Hamnen, inte en gata i stan (2026-12-13). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Trosa hamn", 740025406
   { id: 'trosa',          name: 'Trosa',             lat: 58.88997, lng: 17.5518, region: 'Södra', emoji: '' },
   // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'huvudskar', name: 'Huvudskär', lat: 58.9644, lng: 18.56757, region: 'Södra', emoji: '' },
+  { id: 'oaxen', name: 'Oaxen (färjeläget)', lat: 58.97163, lng: 17.7113, region: 'Södra', emoji: '' },
   { id: 'kymmendo', name: 'Kymmendö', lat: 59.11131, lng: 18.48937, region: 'Södra', emoji: '' },
   { id: 'musko', name: 'Muskö (Mickrum)', lat: 59.01825, lng: 18.13265, region: 'Södra', emoji: '' },
 
@@ -303,6 +306,8 @@ export const DEPARTURES: Departure[] = [
   { id: 'arholma',        name: 'Arholma',           lat: 59.85426, lng: 19.1106, region: 'Norra', emoji: '' },
   { id: 'singo',          name: 'Singö',             lat: 60.15713, lng: 18.7213, region: 'Norra', emoji: '' },
   { id: 'grisslehamn',    name: 'Grisslehamn',       lat: 60.09977, lng: 18.81166, region: 'Norra', emoji: '' },
+  // Västra hamnen är gästhamnen (Grisslehamns Marina), tillagd 2026-12-28. Källa i data/hamnlagen.json.
+  { id: 'grisslehamn-vastra', name: 'Grisslehamn (västra hamnen)', lat: 60.10269, lng: 18.80015, region: 'Norra', emoji: '' },
   { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.75114, lng: 19.40502, region: 'Norra', emoji: '' },
   // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
   { id: 'norrora', name: 'Norröra', lat: 59.64258, lng: 19.02042, region: 'Norra', emoji: '' },
@@ -324,8 +329,10 @@ const normNamn = (s: string) =>
  * sedan hamnarna flyttades till sina bryggor (2026-12-27). MÄTT: Ljusterö
  * 8,5 km (Linanäs gästhamn på sydspetsen), Mörkö 7,2 km (Skansholmen vid
  * norra sundet). De har en egen gräns i stället för att gränsen höjs för alla.
+ * Väddö är tre mil lång och gästhamnen ligger i Grisslehamn på nordspetsen,
+ * MÄTT 11,1 km från mittpunkten (2026-12-28).
  */
-const STOR_O_KM: Record<string, number> = { ljustero: 10, morko: 9 }
+const STOR_O_KM: Record<string, number> = { ljustero: 10, morko: 9, 'grisslehamn-vastra': 12 }
 /**
  * Öar vars hamn i planeraren bär ett annat namn än ön (2026-12-28). Varje rad
  * är läst, ingen är gissad på avstånd, och gränsen på 5 km gäller också här:
@@ -333,13 +340,16 @@ const STOR_O_KM: Record<string, number> = { ljustero: 10, morko: 9 }
  *     brygga ligger i Herrhamra på Torö (OpenStreetMap, omvänd geokodning).
  *   - Vindö: öns egen sida anger Sollenkroka brygga som öns hamn (varmdo.se,
  *     se harbors för vindo i src/app/o/island-data.ts).
- *   - Adelsö, Djurö och Muskö: hamnens namn bär platsen inom parentes, se
- *     data/hamnlagen.json.
- * Väddö står inte här: öns sida anger Grisslehamns Marina i västra hamnen,
- * och planerarens Grisslehamn är östra hamnen mot Ålands hav.
+ *   - Adelsö, Djurö, Muskö och Oaxen: hamnens namn bär platsen inom parentes,
+ *     se data/hamnlagen.json.
+ *   - Väddö: öns egen sida anger Grisslehamns Marina i inre hamnen som öns
+ *     gästhamn (grisslehamnsmarina.se, se vaddo i src/app/o/island-data.ts).
+ *     Det är kartans gästhamn Grisslehamn Västra. Planerarens Grisslehamn är
+ *     östra hamnen mot Ålands hav och är inte den.
  */
 const HAMN_FOR_O: Record<string, string> = {
   toro: 'ankarudden', vindo: 'sollenkroka', adelso: 'adelso', djuro: 'djuro', musko: 'musko',
+  oaxen: 'oaxen', vaddo: 'grisslehamn-vastra',
 }
 export function planeraHamnForO(namn: string, lat?: number | null, lng?: number | null): Departure | null {
   const n = normNamn(namn)

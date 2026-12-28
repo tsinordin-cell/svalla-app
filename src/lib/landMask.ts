@@ -2279,8 +2279,16 @@ function sokVag(
   // tre par 250 till 450 m från varandra fick "ingen väg" med 1 km marginal och
   // en väg på cirka 4 km med större. En större ruta kostar bara när sökningen
   // misslyckas: hittas en väg tidigare söker den inte vidare.
-  const padR = Math.max(MIN_MARGINAL_RUTOR, Math.ceil(span * marginMultiplier))
-  const padC = Math.max(MIN_MARGINAL_RUTOR, Math.ceil(span * marginMultiplier))
+  //
+  // 2026-12-28: i andra försöket (se slutet av funktionen) växer också den
+  // minsta marginalen, till 12 km. Förut växte bara den del som följer
+  // avståndet, så två punkter nära varandra sökte samma ruta två gånger.
+  // MÄTT: Grisslehamns östra och västra hamn ligger 840 m från varandra och
+  // 15,1 km sjövägen, runt udden och genom sundet vid Singö. Vägen når 5,4 km
+  // norr om hamnarna, och paret fick "ingen väg".
+  const minst = marginMultiplier > SUBGRID_MARGIN ? MIN_MARGINAL_RUTOR * 3 : MIN_MARGINAL_RUTOR
+  const padR = Math.max(minst, Math.ceil(span * marginMultiplier))
+  const padC = Math.max(minst, Math.ceil(span * marginMultiplier))
   const r0 = Math.max(0, Math.min(ar, br) - padR)
   const r1 = Math.min(R.rows - 1, Math.max(ar, br) + padR)
   const c0 = Math.max(0, Math.min(ac, bc) - padC)
