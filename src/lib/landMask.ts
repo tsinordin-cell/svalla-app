@@ -49,6 +49,7 @@ import zonData from './data/passagezoner.json'
 import finData from './data/land-finmask.json'
 import strandData from './data/land-strandmask.json'
 import forbudData from './data/tilltradesforbud-rutor.json'
+import grundData from './data/kanda-grund.json'
 
 const R = landRaster as {
   format: string
@@ -171,6 +172,90 @@ export function tilltradesforbudLage(): { rutor: number; vatten: number } {
   return { rutor: FORBUD_RUTOR, vatten: FORBUD_VATTEN }
 }
 
+// ── KÄNDA GRUND (2026-12-28) ──────────────────────────────────────────────
+//
+// Underlaget har inget djup. En oberoende granskning av hamnen Stora Nassa
+// MÄTTE samma dag att 56 av hamnens 75 nya rutter gick inom 50 m från en
+// grundmarkering i Länsstyrelsens beslutskarta, och att en gick rakt över en.
+// Kartan är Terrängkartan, och korsen ligger på flaket norr om Stora Bonden,
+// där vägen in från Nassafjärden är kortast.
+//
+// kanda-grund.json har de grund som är lästa i en källa, på två sätt: listan
+// grund med en punkt och en radie per grund, läst med ögat längs rutterna, och
+// fältet rutor, läst maskinellt över hela kartbilden. Handläsningen ensam blev
+// en jakt: en rutt som spärrades flyttade till nästa grund som ingen hade läst.
+// Här görs varje ruta inom en radie och varje ruta i fältet till land, och
+// rutan intill åt alla åtta håll, på samma sätt och av samma skäl som
+// tillträdesförbuden ovan. Strandmasken får inte öppna en sådan ruta igen.
+//
+// Filen är inte ett djupunderlag. Vatten utan post är inte mätt som djupt,
+// och spärren lovar bara att ingen rutt dras över ett grund som står i filen.
+const GRUNDBIT = new Uint8Array(BITS.length)
+let GRUND_RUTOR = 0
+let GRUND_VATTEN = 0
+{
+  const inom = new Set<number>()
+  for (const g of (grundData as { grund: { lat: number; lng: number; radie_m: number }[] }).grund) {
+    const mLat = 111_320, mLng = 111_320 * Math.cos((g.lat * Math.PI) / 180)
+    const r0 = Math.floor((g.lat - g.radie_m / mLat - R.bbox.s) / R.cellLat), r1 = Math.floor((g.lat + g.radie_m / mLat - R.bbox.s) / R.cellLat)
+    const c0 = Math.floor((g.lng - g.radie_m / mLng - R.bbox.w) / R.cellLng), c1 = Math.floor((g.lng + g.radie_m / mLng - R.bbox.w) / R.cellLng)
+    for (let r = Math.max(0, r0); r <= Math.min(R.rows - 1, r1); r++) {
+      for (let c = Math.max(0, c0); c <= Math.min(R.cols - 1, c1); c++) {
+        // Avståndet från punkten till rutans närmaste kant, noll om punkten ligger i rutan.
+        const s = R.bbox.s + r * R.cellLat, w = R.bbox.w + c * R.cellLng
+        const dLat = Math.max(s - g.lat, 0, g.lat - (s + R.cellLat)) * mLat
+        const dLng = Math.max(w - g.lng, 0, g.lng - (w + R.cellLng)) * mLng
+        if (Math.hypot(dLat, dLng) <= g.radie_m) inom.add(r * R.cols + c)
+      }
+    }
+  }
+  // Rutor lästa maskinellt ur samma karta (fältet rutor, se _meta.rutor): kors,
+  // ringar och grundklackar över hela kartbilden, inte bara längs rutterna.
+  const gr = (grundData as { rutor?: { rows: number; cols: number; data: string } }).rutor
+  if (gr) {
+    if (gr.rows !== R.rows || gr.cols !== R.cols) {
+      throw new Error('landMask: rutorna i kanda-grund.json hör till ett annat raster')
+    }
+    const bytes: Uint8Array = typeof Buffer !== 'undefined'
+      ? new Uint8Array(Buffer.from(gr.data, 'base64'))
+      : Uint8Array.from(atob(gr.data), c => c.charCodeAt(0))
+    const tal = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    for (let o = 0; o + 8 <= bytes.length; o += 8) {
+      const start = tal.getUint32(o, true), antal = tal.getUint32(o + 4, true)
+      for (let i = start; i < start + antal; i++) inom.add(i)
+    }
+  }
+  const alla = new Set<number>()
+  for (const i of inom) {
+    const r = Math.floor(i / R.cols), c = i % R.cols
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const rr = r + dr, cc = c + dc
+        if (rr >= 0 && rr < R.rows && cc >= 0 && cc < R.cols) alla.add(rr * R.cols + cc)
+      }
+    }
+  }
+  for (const i of alla) {
+    GRUND_RUTOR++
+    if (!landNr(i)) GRUND_VATTEN++
+    GRUNDBIT[i >> 3] = GRUNDBIT[i >> 3]! | (1 << (i & 7))
+    BITS[i >> 3] = BITS[i >> 3]! | (1 << (i & 7))
+  }
+}
+const iGrund = (i: number): boolean => (GRUNDBIT[i >> 3]! & (1 << (i & 7))) !== 0
+
+/** Ligger punkten i en ruta som är spärrad för ett känt grund, marginalen inräknad? Utanför rastret: nej. */
+export function iGrundsparr(lat: number, lng: number): boolean {
+  const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
+  if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
+  return iGrund(r * R.cols + c)
+}
+
+/** Läget för testerna: hur många rutor de kända grunden spärrar med marginalen inräknad, och hur många av dem som var farbara före spärren. */
+export function kandaGrundLage(): { rutor: number; vatten: number } {
+  return { rutor: GRUND_RUTOR, vatten: GRUND_VATTEN }
+}
+
 // ── FINMASKEN: land enligt kartan inne i rutor som filen kallar vatten ────
 //
 // Rasterfilen byggs ur OpenStreetMaps kustlinje, kartan som visas ritas ur
@@ -288,8 +373,8 @@ const STRAND = new Map<number, number>()
   for (let o = 0; o + 8 <= bytes.length; o += 8) {
     const i = tal.getUint32(o, true)
     // Bara landrutor: en ruta som är vatten har sina delrutor i finmasken.
-    // Inte en ruta med tillträdesförbud: den ska förbli spärrad i sin helhet.
-    if (landNr(i) && !iForbud(i)) STRAND.set(i, tal.getUint32(o + 4, true))
+    // Inte en ruta med tillträdesförbud eller ett känt grund: den ska förbli spärrad i sin helhet.
+    if (landNr(i) && !iForbud(i) && !iGrund(i)) STRAND.set(i, tal.getUint32(o + 4, true))
   }
 }
 

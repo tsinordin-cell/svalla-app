@@ -23,8 +23,8 @@ import { fileURLToPath } from 'node:url'
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'lib', 'data')
 
-/** De sex filer landMask.ts läser. Läggs en till där ska den in här. */
-export const UNDERLAGSFILER = ['land-raster.json', 'land-finmask.json', 'land-strandmask.json', 'farbara-passager.json', 'passagezoner.json', 'tilltradesforbud-rutor.json'] as const
+/** De sju filer landMask.ts läser. Läggs en till där ska den in här. */
+export const UNDERLAGSFILER = ['land-raster.json', 'land-finmask.json', 'land-strandmask.json', 'farbara-passager.json', 'passagezoner.json', 'tilltradesforbud-rutor.json', 'kanda-grund.json'] as const
 
 export function ruttunderlag(): Record<string, string> {
   const ut: Record<string, string> = {}
