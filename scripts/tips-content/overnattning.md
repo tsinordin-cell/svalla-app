@@ -124,4 +124,4 @@ Många glömmer också mygg- och knottmedel under sensommaren. Det blir snabbt e
 
 Loggar du in i Svalla-appen efter en övernattning kan du ge stället en pinnar-rating, dela foto och skriva en kort kommentar. Andra båtfolk och resenärer ser det direkt och kan välja smartare. Det är så vi tillsammans bygger Stockholms skärgårds bästa övernattningsguide.
 
-Hittade du ett ställe vi missat? Tagga oss på Instagram @svalla.app.
+Hittade du ett ställe vi missat? Tagga oss på Instagram @svalla.se.

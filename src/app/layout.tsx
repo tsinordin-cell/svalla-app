@@ -155,7 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               areaServed: { '@type': 'Country', name: 'Sweden' },
               inLanguage: 'sv-SE',
               sameAs: [
-                'https://www.instagram.com/svalla.app/',
+                'https://www.instagram.com/svalla.se/',
                 // Fyll på när fler konton skapas:
                 // 'https://www.linkedin.com/company/svalla/',
                 // 'https://www.facebook.com/svalla.se/',

@@ -88,4 +88,4 @@ Ornö är stor och har flera möjliga ankarvikar. Fungerar som hubb för dig som
 
 Logga in i Svalla-appen efter en natt i naturhamn — ge platsen en pinnar-rating, dela foto och skriv en kort kommentar. Det hjälper andra båtfolk hitta de bästa lägena. Tillsammans bygger vi den bästa naturhamn-databasen för Stockholms skärgård.
 
-Tipsa om en plats vi missat? Skicka ett DM på Instagram @svalla.app.
+Tipsa om en plats vi missat? Skicka ett DM på Instagram @svalla.se.

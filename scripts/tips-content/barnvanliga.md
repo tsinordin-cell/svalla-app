@@ -116,4 +116,4 @@ Försök inte besöka fyra öar på en helg. Allting blir sämre, alla blir trö
 
 Loggar du familjedagen i Svalla bygger ni er egen reseberättelse — barnen älskar att se kartan över sina öar när de blir äldre. Och när ni rankar öarna med pinnar-systemet hjälper ni andra barnfamiljer hitta rätt.
 
-Tagga oss på @svalla.app om vi missat en bra familje-ö.
+Tagga oss på @svalla.se om vi missat en bra familje-ö.

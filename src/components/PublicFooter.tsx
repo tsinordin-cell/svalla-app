@@ -128,7 +128,7 @@ export default function PublicFooter() {
           <span>© {new Date().getFullYear()} Svalla. Skärgården börjar här.</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 16 }}>
             <a
-              href="https://www.instagram.com/svalla.app/"
+              href="https://www.instagram.com/svalla.se/"
               target="_blank"
               rel="me noopener noreferrer"
               aria-label="Svalla på Instagram"
@@ -140,7 +140,7 @@ export default function PublicFooter() {
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
               </svg>
-              <span>@svalla.app</span>
+              <span>@svalla.se</span>
             </a>
             <Link href="/integritetspolicy" style={{ color: 'inherit', textDecoration: 'none' }}>
               Integritet
