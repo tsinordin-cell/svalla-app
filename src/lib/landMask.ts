@@ -89,7 +89,7 @@ const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 // sådant område, flest vid Nåttarö, Gålö, Stora Nassa och i Nämdöskärgården.
 //
 // tilltradesforbud-rutor.json (scripts/bygg-tilltradesforbud.mjs) har varje
-// ruta som något område rör. Här görs de till land, före finmasken och
+// ruta som något område rör, och rutan intill (se MARGINALEN nedan). Här görs de till land, före finmasken och
 // strandmasken, så att allt som frågar om en ruta är land får samma svar:
 // vägsökningen, genvägarna, kontrollen av en sparad väg och frågan om en
 // punkt går att starta från.
@@ -117,6 +117,24 @@ const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 // ändras när rutor faller bort. Linjen som dras ur rutvägen kan då skilja upp
 // till 1,2 km på en rutt på tio mil. Det är inte ett fel i spärren, men det
 // betyder att en ändring i underlaget flyttar rutter den inte rör.
+//
+// MARGINALEN (2026-12-28, samma dag): rutfilen har också rutan intill varje
+// ruta som ett område rör, åt alla åtta håll (medMarginal i
+// scripts/lib/tilltradesforbud.mjs). Påslaget ovan höll vägen en ruta från
+// gränsen där det gick, men inte där det var trångt. MÄTT före marginalen: 21
+// rutter gick närmare en gräns än 25 m, som närmast 14,5 m (Löka till Svenska
+// Högarna, vid Stora Nassa), och 115 närmare än 37,5 m. Gränsen syns inte på
+// vattnet, och den som följer linjen med några meters fel på positionen ska
+// inte hamna innanför. MÄTT efter, mot områdenas egna gränser: närmast 45,7 m.
+// Inget hamnpar tappade sin väg (33 utan väg före och efter), ingen rutt blev
+// mer än 2 % och 0,2 km längre, och de 115 blev 6 m längre i median, som mest
+// 199 m. En fri ruta har ingen ruta med ett område i sig som granne, så varje
+// punkt på en väg i fria rutor ligger minst en ruta från närmaste gräns:
+// 25 m i nord och syd, 24,3 m i öst och väst längst i norr.
+//
+// Två rutor (50 m) är inte mätt. En ruta är vald för att den täcker felet i
+// en position, och för att marginalen stänger vatten där man får vara: 18 001
+// vattenrutor, drygt 11 km², med en ruta.
 const FORBUDBIT = new Uint8Array(BITS.length)
 let FORBUD_RUTOR = 0
 let FORBUD_VATTEN = 0
@@ -141,14 +159,14 @@ let FORBUD_VATTEN = 0
 }
 const iForbud = (i: number): boolean => (FORBUDBIT[i >> 3]! & (1 << (i & 7))) !== 0
 
-/** Ligger punkten i en ruta som ett område med tillträdesförbud rör? Utanför rastret: nej. */
+/** Ligger punkten i en ruta som ett område med tillträdesförbud rör, eller i rutan intill en sådan (marginalen)? Utanför rastret: nej. */
 export function iTilltradesforbud(lat: number, lng: number): boolean {
   const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
   if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
   return iForbud(r * R.cols + c)
 }
 
-/** Läget för testerna: hur många rutor förbuden spärrar, och hur många av dem som var vatten i rasterfilen. */
+/** Läget för testerna: hur många rutor förbuden spärrar med marginalen inräknad, och hur många av dem som var vatten i rasterfilen. */
 export function tilltradesforbudLage(): { rutor: number; vatten: number } {
   return { rutor: FORBUD_RUTOR, vatten: FORBUD_VATTEN }
 }

@@ -2,20 +2,23 @@
  * Tillträdesförbud (2026-12-28, Tom: "vi ska kunna garantera vart man kan åka
  * och inte åka"). Ingen rutt får gå genom ett fågel- eller sälskyddsområde.
  *
- * Tre saker hålls här:
+ * Fyra saker hålls här:
  *   1. Rutfilen som motorn läser är byggd ur områdesfilen, med samma regel.
  *   2. Motorn spärrar rutorna, också nära en hamn där strandmasken annars
  *      öppnar landrutor.
  *   3. Ingen färdigräknad rutt och ingen hamn ligger i ett område, mätt mot
  *      områdenas gränser och inte mot rutorna.
+ *   4. Marginalen: rutorna intill ett område är också spärrade, och ingen
+ *      färdigräknad rutt går närmare en gräns än marginalen lovar.
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { iOmrade, rutorFor, tillFoljder, swerefTillLatLng } from '../../scripts/lib/tilltradesforbud.mjs'
+import { iOmrade, rutorFor, tillFoljder, swerefTillLatLng, medMarginal, MARGINAL_RUTOR, MARGINAL_GOLV_M } from '../../scripts/lib/tilltradesforbud.mjs'
 import { iTilltradesforbud, tilltradesforbudLage, pointOnLand } from './landMask'
 import { UNDERLAGSFILER } from '../../scripts/ruttunderlag'
 import { DEPARTURES } from './planner-client'
+import { skyddsomradenLangsRutt } from './skyddsomraden'
 
 type Omrade = { id: string; nvrId: string; namn: string; skydd: string; fran: string; till: string; ram: number[]; ringar: number[][][] }
 const DATA = join(process.cwd(), 'src/lib/data')
@@ -74,13 +77,18 @@ describe('källan', () => {
 })
 
 describe('rutorna som motorn spärrar', () => {
-  it('är byggda ur områdesfilen: varje ruta som något område rör, och inga andra', () => {
+  it('är byggda ur områdesfilen: varje ruta som något område rör och rutorna intill dem, och inga andra', () => {
     expect([rutfil.rows, rutfil.cols]).toEqual([R.rows, R.cols])
-    const alla = new Set<number>()
-    for (const o of omraden) for (const i of rutorFor(o, R)) alla.add(i)
+    const iOmraden = new Set<number>()
+    for (const o of omraden) for (const i of rutorFor(o, R)) iOmraden.add(i)
+    const alla = medMarginal(iOmraden, R) as Set<number>
     const foljder = Uint32Array.from(tillFoljder([...alla].sort((a, b) => a - b)))
     expect(Buffer.from(foljder.buffer).toString('base64')).toBe(rutfil.data)
     expect(alla.size).toBe(rutfil._meta.rutor)
+    expect(iOmraden.size).toBe(rutfil._meta.varav_i_omraden)
+    expect(rutfil._meta.marginal_rutor).toBe(MARGINAL_RUTOR)
+    // MÄTT 2026-12-28: 177 080 rutor som ett område rör, 23 993 till i marginalen.
+    expect(alla.size - iOmraden.size).toBeGreaterThan(20_000)
     // Egen tidsgräns: 2026-12-28 tog testet 3 s för sig självt och föll på
     // standardgränsen 5 s i ett produktionsbygge. Räkningen går nu rad för
     // rad (rutorFor) och tar under en tiondels sekund.
@@ -91,6 +99,7 @@ describe('rutorna som motorn spärrar', () => {
     expect(lage.rutor).toBe(rutfil._meta.rutor)
     expect(lage.vatten).toBe(rutfil._meta.varav_vatten_i_rastret)
     // MÄTT 2026-12-28: 177 080 rutor, varav 109 863 var vatten i rasterfilen.
+    // Med marginalen samma dag: 201 073 rutor, varav 127 864 vatten.
     expect(lage.vatten).toBeGreaterThan(100_000)
     expect(UNDERLAGSFILER).toContain('tilltradesforbud-rutor.json')
   })
@@ -115,12 +124,40 @@ describe('rutorna som motorn spärrar', () => {
     // Och en punkt mitt i området, i vattnet väster om ön.
     expect(omradeVid(59.4452, 19.51125)?.namn ?? omradeVid(59.44494, 19.51171)?.namn).toBe('Svenska Högarna')
   })
+
+  it('spärrar också rutan intill ett område, och rutan därefter är fri', () => {
+    // Rakt österut från en ruta som ett område rör: första rutan utanför är
+    // marginalen, andra är fri om inget annat område ligger där. Provat på
+    // varje ruta som har två rutor utan område öster om sig.
+    const iOmraden = new Set<number>()
+    for (const o of omraden) for (const i of rutorFor(o, R)) iOmraden.add(i)
+    const alla = medMarginal(iOmraden, R) as Set<number>
+    const mitt = (i: number): [number, number] => [R.bbox.s + (Math.floor(i / R.cols) + 0.5) * R.cellLat, R.bbox.w + ((i % R.cols) + 0.5) * R.cellLng]
+    let provade = 0
+    for (const i of iOmraden) {
+      if (i % R.cols > R.cols - 3 || iOmraden.has(i + 1)) continue
+      provade++
+      expect(iTilltradesforbud(...mitt(i + 1)), `marginalen öster om ruta ${i}`).toBe(true)
+      expect(omradeVid(...mitt(i + 1)), `ruta ${i + 1} ligger i marginalen, inte i ett område`).toBeNull()
+      if (!alla.has(i + 2)) expect(iTilltradesforbud(...mitt(i + 2)), `rutan efter marginalen, öster om ruta ${i}`).toBe(false)
+    }
+    expect(provade).toBeGreaterThan(5000)
+  })
 })
 
 describe('rutterna och hamnarna', () => {
   it('ingen hamn ligger i ett område med tillträdesförbud', () => {
     const i = DEPARTURES.filter(d => omradeVid(d.lat, d.lng)).map(d => d.id)
     expect(i).toEqual([])
+  })
+
+  it('ingen hamn och ingen ruttände ligger i en spärrad ruta, marginalen inräknad', () => {
+    // En hamn i marginalen kan inte få en väg: rutan den ligger i är land för motorn.
+    const hamnlagen = (JSON.parse(readFileSync(join(DATA, 'hamnlagen.json'), 'utf8')) as { hamnar: Record<string, { lage: [number, number] }> }).hamnar
+    const hamnar = DEPARTURES.filter(d => iTilltradesforbud(d.lat, d.lng)).map(d => d.id)
+    const andar = Object.entries(hamnlagen).filter(([, h]) => iTilltradesforbud(h.lage[0], h.lage[1])).map(([id]) => id)
+    expect(Object.keys(hamnlagen).length).toBeGreaterThan(90)
+    expect([hamnar, andar]).toEqual([[], []])
   })
 
   it('ingen färdigräknad rutt går genom ett område, mätt var tionde meter mot områdenas gränser', () => {
@@ -149,5 +186,26 @@ describe('rutterna och hamnarna', () => {
     // MÄTT 2026-12-28 före spärren: 496 av 2 988 rutter gick genom ett område.
     expect(prov).toBeGreaterThan(10_000_000)
     expect(genom).toEqual([])
+  }, 60_000)
+
+  it('ingen färdigräknad rutt går närmare en gräns än marginalen, mätt mot områdenas gränser', () => {
+    // Avståndet räknas exakt, sträcka mot sträcka, av samma funktion som
+    // planeraren använder (skyddsomradenLangsRutt). Marginalen är en ruta, och
+    // rutan är som smalast 24,3 m längst i norr (MARGINAL_GOLV_M).
+    // MÄTT 2026-12-28: före marginalen gick 21 rutter närmare än 25 m, som
+    // närmast 14,5 m (Löka till Svenska Högarna, vid Stora Nassa). Efter: närmast 45,7 m.
+    expect(R.cellLat * 111320).toBeGreaterThanOrEqual(MARGINAL_GOLV_M)
+    expect(R.cellLng * 111320 * Math.cos((R.bbox.n * Math.PI) / 180)).toBeGreaterThanOrEqual(MARGINAL_GOLV_M)
+    const rutter = (JSON.parse(readFileSync(join(DATA, 'precomputed-routes.json'), 'utf8')) as { routes: { id: string; waypoints?: [number, number][] }[] }).routes
+    const forNara: string[] = []
+    let medVag = 0
+    for (const r of rutter) {
+      if (!r.waypoints || r.waypoints.length < 2) continue
+      medVag++
+      const nara = skyddsomradenLangsRutt(r.waypoints, MARGINAL_GOLV_M)
+      if (nara.length > 0) forNara.push(`${r.id}: ${nara.map(o => o.namn).join(', ')}`)
+    }
+    expect(medVag).toBeGreaterThan(2900)
+    expect(forNara).toEqual([])
   }, 60_000)
 })
