@@ -25,7 +25,8 @@
  *
  * Skriptet skriver två filer:
  *   src/lib/data/tilltradesforbud.json        områdena med namn, tid och gränser
- *   src/lib/data/tilltradesforbud-rutor.json  rutorna som ruttsökningen spärrar
+ *   src/lib/data/tilltradesforbud-rutor.json  rutorna som ruttsökningen spärrar:
+ *                                             områdenas rutor och en ruta marginal
  *
  * SPÄRREN GÄLLER ÅRET RUNT. Förbuden gäller delar av året (oftast 1 februari
  * till 15 augusti eller 1 april till 31 juli), men en färdigräknad rutt vet
@@ -38,7 +39,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { swerefTillLatLng, ramFor, rutorFor, tillFoljder } from './lib/tilltradesforbud.mjs'
+import { swerefTillLatLng, ramFor, rutorFor, tillFoljder, medMarginal, MARGINAL_RUTOR } from './lib/tilltradesforbud.mjs'
 
 const ROT = join(fileURLToPath(import.meta.url), '..', '..')
 const flagga = namn => process.argv.find(a => a.startsWith(`--${namn}=`))?.slice(namn.length + 3)
@@ -114,8 +115,16 @@ if (nr !== antalPoster) { console.error(`Gränsfilen har ${nr} poster och egensk
 omraden.sort((a, b) => Number(a.id) - Number(b.id))
 
 // ── Rutorna ────────────────────────────────────────────────────────────────
-const alla = new Set()
-for (const o of omraden) for (const i of rutorFor(o, R)) alla.add(i)
+// Rutorna som något område rör, och marginalen kring dem: en ruta åt alla håll.
+// VARFÖR marginalen (2026-12-28): utan den fick en rutt gå i rutan intill
+// gränsen. MÄTT den dagen på de 2 988 färdigräknade rutterna: 21 gick närmare
+// en gräns än 25 m, som närmast 14,5 m (Stora Nassa). Gränsen syns inte på
+// vattnet, och den som följer linjen med några meters fel på positionen ska
+// inte hamna innanför. MÄTT med marginalen: närmast 45,7 m, inget hamnpar
+// tappade sin väg, och rutterna blev i snitt 2 m längre.
+const iOmraden = new Set()
+for (const o of omraden) for (const i of rutorFor(o, R)) iOmraden.add(i)
+const alla = medMarginal(iOmraden, R)
 const sorterade = [...alla].sort((a, b) => a - b)
 const foljder = Uint32Array.from(tillFoljder(sorterade))
 
@@ -135,8 +144,8 @@ const omradesfil = { _meta: { ...meta, antal: omraden.length }, omraden }
 const rutfil = {
   _meta: {
     ...meta,
-    format: 'data är base64 av 32-bitars tal, lägsta byten först, i par: första rutans nummer (rad * kolumner + kolumn) och hur många rutor i följd på samma rad eller vidare som är spärrade.',
-    antal_omraden: omraden.length, rutor: sorterade.length, varav_vatten_i_rastret: vatten,
+    format: 'data är base64 av 32-bitars tal, lägsta byten först, i par: första rutans nummer (rad * kolumner + kolumn) och hur många rutor i följd på samma rad eller vidare som är spärrade. Spärrade är rutorna som något område rör (varav_i_omraden) och rutorna intill dem åt alla åtta håll (marginal_rutor varv).',
+    antal_omraden: omraden.length, rutor: sorterade.length, varav_i_omraden: iOmraden.size, marginal_rutor: MARGINAL_RUTOR, varav_vatten_i_rastret: vatten,
   },
   rows: R.rows, cols: R.cols,
   data: Buffer.from(foljder.buffer).toString('base64'),
@@ -144,7 +153,7 @@ const rutfil = {
 
 console.log(`poster i källan: ${antalPoster} (andra typer än ytor: ${andraTyper})`)
 console.log(`områden inom ruttunderlaget: ${omraden.length}`)
-console.log(`spärrade rutor: ${sorterade.length}, varav vatten i rasterfilen: ${vatten}, följder: ${foljder.length / 2}`)
+console.log(`spärrade rutor: ${sorterade.length}, varav ${iOmraden.size} som ett område rör och ${sorterade.length - iOmraden.size} i marginalen (${MARGINAL_RUTOR} ruta), vatten i rasterfilen: ${vatten}, följder: ${foljder.length / 2}`)
 const UT1 = join(ROT, 'src/lib/data/tilltradesforbud.json'), UT2 = join(ROT, 'src/lib/data/tilltradesforbud-rutor.json')
 if (TORR) console.log('--torr: inget skrivet')
 else {
