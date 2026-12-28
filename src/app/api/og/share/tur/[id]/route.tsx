@@ -67,22 +67,30 @@ export async function GET(
  }
 
  const avtryck = createHash('sha1').update(JSON.stringify([trip, username, punkter.length])).digest('hex').slice(0, 12)
- const bild = await unstable_cache(
- async () => {
+ const rita = async (mall: StilId) => {
  const fonts = await ogTypsnitt()
- const res = await ritaBild({ trip: trip as TripRad, username, punkter, style, fonts })
+ const res = await ritaBild({ trip: trip as TripRad, username, punkter, style: mall, fonts })
  if (!(res instanceof ImageResponse)) return { status: res.status, text: await res.text() }
  const png = Buffer.from(await res.arrayBuffer())
- const klister = stil(style).klistermarke
+ const klister = stil(mall).klistermarke
  const ut = klister ? png : await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toBuffer()
  return { status: 200, b64: ut.toString('base64'), typ: klister ? 'image/png' : 'image/jpeg' }
- },
+ }
+ let cache = 'private, max-age=3600'
+ const bild = await unstable_cache(
+ () => rita(style),
  ['share-bild', BILD_VERSION, id, style, avtryck, agare ? 'agare' : 'alla'],
  { tags: [tripCacheTag(id)], revalidate: 86400 },
- )()
+ )().catch((e: unknown) => {
+ // Kartdatat gick inte att hämta. Bild-kortet duger att dela, men sparas inte: nästa försök får kartan.
+ if (style !== 'map') throw e
+ console.error('[kartkort]', e instanceof Error ? e.message : 'okänt fel')
+ cache = 'no-store'
+ return rita('photo')
+ })
 
  if (bild.status !== 200 || !bild.b64) return new Response(bild.text ?? 'Kunde inte rita bilden', { status: bild.status })
  return new Response(Buffer.from(bild.b64, 'base64'), {
- headers: { 'Content-Type': bild.typ ?? 'image/png', 'Cache-Control': 'private, max-age=3600' },
+ headers: { 'Content-Type': bild.typ ?? 'image/png', 'Cache-Control': cache },
  })
 }

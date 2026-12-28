@@ -410,12 +410,7 @@ img {
   color: rgba(74, 184, 212, 0.55) !important;
 }
 
-/* ── Karta i dark mode — invertera OSM-tiles till mörk stil ── */
-[data-theme="dark"] .route-map-tile {
-  filter: invert(1) hue-rotate(180deg);
-}
-
-/* Källrad på turkartorna (OSM-licensen). Samma utseende som .md-attr i meddelanden. */
+/* Källrad på turkartorna (kartkällornas licenser). Samma utseende som .md-attr i meddelanden. */
 .route-map-attr {
   position: absolute; right: 6px; bottom: 5px; z-index: 1;
   font-size: 10px; line-height: 1.4; padding: 1px 6px; border-radius: 6px;
