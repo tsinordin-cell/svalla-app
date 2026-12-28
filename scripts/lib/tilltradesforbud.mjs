@@ -66,10 +66,29 @@ export function rutorFor(omrade, R) {
   const [s, w, n, e] = omrade.ram
   const r0 = Math.max(0, rad(s)), r1 = Math.min(R.rows - 1, rad(n))
   const c0 = Math.max(0, kol(w)), c1 = Math.min(R.cols - 1, kol(e))
+  // Rad för rad: var korsar radens mittlinje områdets kanter? En ruta ligger i
+  // området när ett udda antal korsningar ligger öster om dess mittpunkt. Det
+  // är samma fråga och samma räkning som iOmrade, men kanterna gås igenom en
+  // gång per rad i stället för en gång per ruta (2026-12-28: testet som bygger
+  // om alla rutor tog 3 s och föll på tidsgränsen i ett bygge).
+  const kors = []
   for (let r = r0; r <= r1; r++) {
     const la = R.bbox.s + (r + 0.5) * R.cellLat
+    if (la < s || la > n) continue
+    kors.length = 0
+    for (const ring of omrade.ringar) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [y1, x1] = ring[i], [y2, x2] = ring[j]
+        if ((y1 > la) !== (y2 > la)) kors.push(x1 + ((la - y1) * (x2 - x1)) / (y2 - y1))
+      }
+    }
+    if (kors.length === 0) continue
     for (let c = c0; c <= c1; c++) {
-      if (iOmrade(la, R.bbox.w + (c + 0.5) * R.cellLng, omrade)) ut.add(r * R.cols + c)
+      const ln = R.bbox.w + (c + 0.5) * R.cellLng
+      if (ln < w || ln > e) continue
+      let oster = 0
+      for (let k = 0; k < kors.length; k++) if (ln < kors[k]) oster++
+      if (oster & 1) ut.add(r * R.cols + c)
     }
   }
   return ut

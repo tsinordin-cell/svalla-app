@@ -81,7 +81,10 @@ describe('rutorna som motorn spärrar', () => {
     const foljder = Uint32Array.from(tillFoljder([...alla].sort((a, b) => a - b)))
     expect(Buffer.from(foljder.buffer).toString('base64')).toBe(rutfil.data)
     expect(alla.size).toBe(rutfil._meta.rutor)
-  })
+    // Egen tidsgräns: 2026-12-28 tog testet 3 s för sig självt och föll på
+    // standardgränsen 5 s i ett produktionsbygge. Räkningen går nu rad för
+    // rad (rutorFor) och tar under en tiondels sekund.
+  }, 60_000)
 
   it('läses av motorn, och ingår i de färdiga rutternas fingeravtryck', () => {
     const lage = tilltradesforbudLage()
@@ -132,9 +135,13 @@ describe('rutterna och hamnarna', () => {
         const [la1, ln1] = w[i]!, [la2, ln2] = w[i + 1]!
         const m = Math.hypot((la2 - la1) * 111320, (ln2 - ln1) * 111320 * Math.cos((la1 * Math.PI) / 180))
         const steg = Math.max(1, Math.ceil(m / 10))
-        for (let k = 0; k <= steg && !traff; k++) {
-          prov++
-          traff = omradeVid(la1 + ((la2 - la1) * k) / steg, ln1 + ((ln2 - ln1) * k) / steg)
+        // Bara områden vars ram benet når kan träffas. De flesta ben når inget.
+        const s = Math.min(la1, la2), n = Math.max(la1, la2), v = Math.min(ln1, ln2), o = Math.max(ln1, ln2)
+        const nara = omraden.filter(a => a.ram[0]! <= n && a.ram[2]! >= s && a.ram[1]! <= o && a.ram[3]! >= v)
+        prov += steg + 1
+        for (let k = 0; k <= steg && !traff && nara.length > 0; k++) {
+          const la = la1 + ((la2 - la1) * k) / steg, ln = ln1 + ((ln2 - ln1) * k) / steg
+          traff = nara.find(a => iOmrade(la, ln, a)) ?? null
         }
       }
       if (traff) genom.push(`${r.id}: ${traff.namn} (${traff.fran} till ${traff.till})`)
@@ -142,5 +149,5 @@ describe('rutterna och hamnarna', () => {
     // MÄTT 2026-12-28 före spärren: 496 av 2 988 rutter gick genom ett område.
     expect(prov).toBeGreaterThan(10_000_000)
     expect(genom).toEqual([])
-  })
+  }, 60_000)
 })
