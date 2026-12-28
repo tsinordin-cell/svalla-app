@@ -4,6 +4,10 @@
  *
  * VARFÖR
  *
+ * 2026-12-28: utökat en gång till, från 19,46 till 19,56° O (--till=19.56).
+ * Svenska Högarnas hamn ligger på 19,51° O, 2,8 km utanför. Ön har en
+ * egen sida på Svalla men kunde inte få en hamn i planeraren.
+ *
  * Rastret slutade vid 19,40° O. Söderarms fyrplats (Torskär) ligger på
  * 19,406° O, 300 m utanför. Hamnen "Söderarm fyr" kunde därför aldrig få en
  * rutt till sin gästbrygga: MÄTT 2026-12-27 låg hamnens punkt på Tjockö,
@@ -32,7 +36,7 @@
  *
  * KÖR
  *   node scripts/utoka-raster-osterut.mjs --torr          # räknar, skriver inget
- *   node scripts/utoka-raster-osterut.mjs [--till=19.46] [--cache=<mapp>]
+ *   node scripts/utoka-raster-osterut.mjs [--till=19.56] [--cache=<mapp>]
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { vattenraster, FORVALD_CACHE } from './lib/kartvatten.mjs'
@@ -40,7 +44,7 @@ import { vattenraster, FORVALD_CACHE } from './lib/kartvatten.mjs'
 const arg = n => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3)
 const TORR = process.argv.includes('--torr')
 const CACHE = arg('cache') ?? FORVALD_CACHE
-const TILL = Number(arg('till') ?? 19.46)
+const TILL = Number(arg('till') ?? 19.56)
 const RASTER = 'src/lib/data/land-raster.json'
 const KANT_M = 1
 const FONSTER = 88 // rader per fönster, cirka 2,2 km
@@ -91,6 +95,8 @@ if (TORR) { console.log('TORRKÖRNING: ingenting skrivet.'); process.exit(0) }
 R.bbox = { ...BB, e: TILL }
 R.cols = KOL1
 R.bits = Buffer.from(nya).toString('base64')
-R._meta = { ...R._meta, utokadOsterut: `Kolumnerna ${KOL0} till ${KOL1 - 1} (öster om 19,40° O) är satta efter kartan ${karta} av scripts/utoka-raster-osterut.mjs: land om kartan har land i rutan eller inom ${KANT_M} m från den.` }
+// Varje utökning lägger sin rad sist, så att den förra står kvar.
+const rad = `Kolumnerna ${KOL0} till ${KOL1 - 1} (öster om ${String(BB.e).replace('.', ',')}° O) är satta efter kartan ${karta} av scripts/utoka-raster-osterut.mjs: land om kartan har land i rutan eller inom ${KANT_M} m från den.`
+R._meta = { ...R._meta, utokadOsterut: R._meta?.utokadOsterut ? `${R._meta.utokadOsterut} ${rad}` : rad }
 writeFileSync(RASTER, JSON.stringify(R))
 console.log('skrivet:', RASTER)

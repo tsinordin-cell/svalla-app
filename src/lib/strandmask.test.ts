@@ -209,6 +209,9 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
     // (Nacka strand 22, Arholma 4, Ingarö 1). Ingen ny hamn har en krok. De
     // sex nya är rutter från Nacka strand och Arholma till nya hamnar, runt
     // samma pirhuvud och samma udde som de äldre.
+    // Samma dag, med Svenska Högarna som artonde hamn och 73 rutter till: 27.
+    // En rutt österifrån gjorde en krok in mot Huvudskär, och Huvudskär
+    // flyttades 7 m till ett läge där alla 73 rutter går rakt.
     // Djurö hade 18 från sitt första läge och fick därför ett läge i
     // hamnbassängens mynning (data/hamnlagen.json).
     const perHamn = new Map<string, number>()

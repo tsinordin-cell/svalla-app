@@ -72,8 +72,8 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   // Tillagd 2026-12-28. Gästhamnens punkt ligger på strandkanten, närmaste läge utan krok 16,5 m bort.
   gallno: 20,
   haringe: 29,
-  // Tillagd 2026-12-28. Punkten är bryggan själv, närmaste läge 16 m bort.
-  huvudskar: 19,
+  // Tillagd 2026-12-28. Punkten är bryggan själv, närmaste läge utan krok 17 m bort.
+  huvudskar: 20,
   'hasselby-strand': 59,
   ingaro: 23,
   ingmarso: 23,
@@ -89,6 +89,9 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   sigtuna: 40,
   slagsta: 27,
   smadalaroe: 22,
+  // Tillagd 2026-12-28. Sundet vid Ytterhamnens brygga är cirka 20 m brett. Rutten slutar i sundets mynning,
+  // 110 m norr om bryggan, i den närmaste rutan som är vatten i sin helhet.
+  'svenska-hogarna': 113,
   trosa: 56,
 }
 
@@ -186,8 +189,8 @@ describe('hamnarnas tidigare lägen', () => {
       const ga = hamnensLagen(a).at(-1)!, gb = hamnensLagen(b).at(-1)!
       if (!slussMellanHamnar(ga[0], ga[1], gb[0], gb[1])) utan.push(`${a.id}→${b.id}`)
     }
-    // 21 hamnar i Mälaren gånger 74 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
-    expect(par).toBe(3108)
+    // 21 hamnar i Mälaren gånger 75 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
+    expect(par).toBe(3150)
     expect(utan).toEqual([])
   })
 })
@@ -207,7 +210,7 @@ describe('ösidans länk till planeraren', () => {
     // Väddö har Grisslehamns västra hamn.
     'adelso', 'ankarudden', 'bullero', 'djuro', 'ekno', 'gallno', 'grasko', 'grisslehamn-vastra', 'hasselo',
     'huvudskar', 'kymmendo', 'musko', 'norrora', 'oaxen',
-    'sollenkroka', 'storholmen', 'svartloga', 'tranholmen', 'tynningo',
+    'sollenkroka', 'storholmen', 'svartloga', 'svenska-hogarna', 'tranholmen', 'tynningo',
   ]
   it('ingen ö har tappat sin hamn', () => {
     const lankar = new Set<string>()
