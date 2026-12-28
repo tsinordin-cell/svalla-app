@@ -106,6 +106,11 @@ export default async function IslandHantverkarePage({ params }: Props) {
   const grupperade = new Set(grupper.flatMap(g => g.poster.map(p => p.slug)))
   const ogrupperade = alla.filter(h => !grupperade.has(h.slug))
 
+  // Ett företag kan stå i flera listor (OCT står i fyra på Möja). Bilden visas
+  // bara i den första, annars möter besökaren samma foto gång på gång.
+  const bildIGrupp = new Map<string, string>()
+  for (const g of grupper) for (const h of g.poster) if (!bildIGrupp.has(h.slug)) bildIGrupp.set(h.slug, g.key)
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       <IslandSubPageHeader
@@ -168,7 +173,7 @@ export default async function IslandHantverkarePage({ params }: Props) {
                   {g.poster.length} {g.poster.length === 1 ? 'företag' : 'företag'}
                 </p>
                 <ul style={{ display: 'grid', gap: 10, margin: 0, padding: 0 }}>
-                  {g.poster.map(h => <HantverkarKort key={h.slug} h={h} oSlug={slug} utanBat={nasUtanBat(island.getting_there, island.name)} />)}
+                  {g.poster.map(h => <HantverkarKort key={h.slug} h={h} behov={g.yrken} visaBild={bildIGrupp.get(h.slug) === g.key} oSlug={slug} utanBat={nasUtanBat(island.getting_there, island.name)} />)}
                 </ul>
               </section>
             ))}
