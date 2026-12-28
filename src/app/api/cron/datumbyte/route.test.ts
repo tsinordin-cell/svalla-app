@@ -28,12 +28,14 @@ describe('/api/cron/datumbyte', () => {
     expect(revalidatePath).not.toHaveBeenCalled()
   })
 
-  it('körningen 23.05 UTC 31 december bygger om bara nyårsguiden', async () => {
+  it('körningen 23.05 UTC 31 december bygger om nyårsguiden och tar igen byten från dagen före', async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T23:05:00Z'))
     const svar = await GET(anrop('Bearer provhemlighet'))
     const kropp = await svar.json()
     expect(kropp.dag).toBe('2027-01-01')
-    expect(revalidatePath.mock.calls.map(c => c[0])).toEqual(['/guider/nyar-skargarden'])
+    expect(revalidatePath.mock.calls.map(c => c[0])).toEqual([
+      '/guider/nyar-skargarden', '/guider/weekendresa-host-havet', '/guider/romantisk-skargard',
+    ])
   })
 
   it('körningen 23.05 UTC 1 januari bygger om de guider som byter 2 januari', async () => {
@@ -53,7 +55,9 @@ describe('/api/cron/datumbyte', () => {
   it('skriver en loggrad varje körning, utan nyckeln', async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-30T23:05:00Z'))
     await GET(anrop('Bearer provhemlighet'))
-    expect(logg.info).toHaveBeenCalledWith('datumbyte', 'Körd', { dag: '2026-12-31', antal: 1, sidor: ['/guider/nyar-skargarden'] })
+    expect(logg.info).toHaveBeenCalledWith('datumbyte', 'Körd', {
+      dag: '2026-12-31', antal: 3, sidor: ['/guider/nyar-skargarden', '/guider/weekendresa-host-havet', '/guider/romantisk-skargard'],
+    })
 
     await GET(anrop('Bearer fel'))
     expect(logg.warn).toHaveBeenCalledWith('datumbyte', expect.stringContaining('Nekad'), { dag: '2026-12-31', antal: 0, sidor: [] })
