@@ -4,6 +4,7 @@
  * i webbläsaren. Öppning och skrift ger inga extra ResRobot-anrop.
  */
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Icon from '@/components/Icon'
 import {
   FRAN_RENSA,
@@ -42,6 +43,9 @@ export default function FranValjare({
   const [aktiv, setAktiv] = useState(-1)
   const rot = useRef<HTMLDivElement>(null)
   const falt = useRef<HTMLInputElement>(null)
+  const listaNod = useRef<HTMLUListElement>(null)
+  const [monterad, setMonterad] = useState(false)
+  const [listaRuta, setListaRuta] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null)
 
   const filtrerad = useMemo(() => filtreraFranLista(mal, sok, hamnEtikett), [mal, sok, hamnEtikett])
   const rader = useMemo(() => plattaFranLista(filtrerad), [filtrerad])
@@ -65,17 +69,43 @@ export default function FranValjare({
     falt.current?.blur()
   }
 
+  useEffect(() => { setMonterad(true) }, [])
+
   useEffect(() => {
     if (!oppen) return
     function utanfor(e: PointerEvent) {
-      if (rot.current && !rot.current.contains(e.target as Node)) {
-        setOppen(false)
-        setSok('')
-        setAktiv(-1)
-      }
+      const malNod = e.target as Node
+      if (rot.current?.contains(malNod) || listaNod.current?.contains(malNod)) return
+      setOppen(false)
+      setSok('')
+      setAktiv(-1)
     }
     document.addEventListener('pointerdown', utanfor)
     return () => document.removeEventListener('pointerdown', utanfor)
+  }, [oppen])
+
+  // Hero på Planera har overflow:hidden, så listan ritas i body och läggs under fältet.
+  useEffect(() => {
+    if (!oppen) { setListaRuta(null); return }
+    function placera() {
+      const el = rot.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const top = r.bottom + 4
+      setListaRuta({
+        top,
+        left: r.left + 6,
+        width: Math.max(0, r.width - 12),
+        maxHeight: Math.max(120, Math.min(280, window.innerHeight - top - 16)),
+      })
+    }
+    placera()
+    window.addEventListener('resize', placera)
+    window.addEventListener('scroll', placera, true)
+    return () => {
+      window.removeEventListener('resize', placera)
+      window.removeEventListener('scroll', placera, true)
+    }
   }, [oppen])
 
   useEffect(() => {
@@ -172,19 +202,21 @@ export default function FranValjare({
         )}
       </div>
 
-      {oppen && (
+      {monterad && oppen && listaRuta && createPortal(
         <ul
+          ref={listaNod}
           id={listaId}
           role="listbox"
           aria-label="Startpunkter"
           className="planera-yta"
           style={{
-            position: 'absolute', left: 6, right: 6, top: '100%', zIndex: 20,
-            margin: '4px 0 0', padding: 6, listStyle: 'none',
-            maxHeight: 280, overflowY: 'auto',
+            position: 'fixed', left: listaRuta.left, top: listaRuta.top, width: listaRuta.width, zIndex: 80,
+            margin: 0, padding: 6, listStyle: 'none',
+            maxHeight: listaRuta.maxHeight, overflowY: 'auto',
             background: 'var(--white)', borderRadius: 14,
             border: '1px solid var(--hairline-strong)',
             boxShadow: '0 12px 32px rgba(0,0,0,0.18)',
+            boxSizing: 'border-box',
           }}
         >
           {filtrerad.tom ? (
@@ -228,7 +260,8 @@ export default function FranValjare({
               ))}
             </>
           )}
-        </ul>
+        </ul>,
+        document.body,
       )}
     </div>
   )
