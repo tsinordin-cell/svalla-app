@@ -49,6 +49,7 @@ import zonData from './data/passagezoner.json'
 import finData from './data/land-finmask.json'
 import strandData from './data/land-strandmask.json'
 import forbudData from './data/tilltradesforbud-rutor.json'
+import grundData from './data/kanda-grund.json'
 
 const R = landRaster as {
   format: string
@@ -89,7 +90,7 @@ const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 // sådant område, flest vid Nåttarö, Gålö, Stora Nassa och i Nämdöskärgården.
 //
 // tilltradesforbud-rutor.json (scripts/bygg-tilltradesforbud.mjs) har varje
-// ruta som något område rör. Här görs de till land, före finmasken och
+// ruta som något område rör, och rutan intill (se MARGINALEN nedan). Här görs de till land, före finmasken och
 // strandmasken, så att allt som frågar om en ruta är land får samma svar:
 // vägsökningen, genvägarna, kontrollen av en sparad väg och frågan om en
 // punkt går att starta från.
@@ -117,6 +118,24 @@ const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
 // ändras när rutor faller bort. Linjen som dras ur rutvägen kan då skilja upp
 // till 1,2 km på en rutt på tio mil. Det är inte ett fel i spärren, men det
 // betyder att en ändring i underlaget flyttar rutter den inte rör.
+//
+// MARGINALEN (2026-12-28, samma dag): rutfilen har också rutan intill varje
+// ruta som ett område rör, åt alla åtta håll (medMarginal i
+// scripts/lib/tilltradesforbud.mjs). Påslaget ovan höll vägen en ruta från
+// gränsen där det gick, men inte där det var trångt. MÄTT före marginalen: 21
+// rutter gick närmare en gräns än 25 m, som närmast 14,5 m (Löka till Svenska
+// Högarna, vid Stora Nassa), och 115 närmare än 37,5 m. Gränsen syns inte på
+// vattnet, och den som följer linjen med några meters fel på positionen ska
+// inte hamna innanför. MÄTT efter, mot områdenas egna gränser: närmast 45,7 m.
+// Inget hamnpar tappade sin väg (33 utan väg före och efter), ingen rutt blev
+// mer än 2 % och 0,2 km längre, och de 115 blev 6 m längre i median, som mest
+// 199 m. En fri ruta har ingen ruta med ett område i sig som granne, så varje
+// punkt på en väg i fria rutor ligger minst en ruta från närmaste gräns:
+// 25 m i nord och syd, 24,3 m i öst och väst längst i norr.
+//
+// Två rutor (50 m) är inte mätt. En ruta är vald för att den täcker felet i
+// en position, och för att marginalen stänger vatten där man får vara: 18 001
+// vattenrutor, drygt 11 km², med en ruta.
 const FORBUDBIT = new Uint8Array(BITS.length)
 let FORBUD_RUTOR = 0
 let FORBUD_VATTEN = 0
@@ -141,16 +160,100 @@ let FORBUD_VATTEN = 0
 }
 const iForbud = (i: number): boolean => (FORBUDBIT[i >> 3]! & (1 << (i & 7))) !== 0
 
-/** Ligger punkten i en ruta som ett område med tillträdesförbud rör? Utanför rastret: nej. */
+/** Ligger punkten i en ruta som ett område med tillträdesförbud rör, eller i rutan intill en sådan (marginalen)? Utanför rastret: nej. */
 export function iTilltradesforbud(lat: number, lng: number): boolean {
   const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
   if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
   return iForbud(r * R.cols + c)
 }
 
-/** Läget för testerna: hur många rutor förbuden spärrar, och hur många av dem som var vatten i rasterfilen. */
+/** Läget för testerna: hur många rutor förbuden spärrar med marginalen inräknad, och hur många av dem som var vatten i rasterfilen. */
 export function tilltradesforbudLage(): { rutor: number; vatten: number } {
   return { rutor: FORBUD_RUTOR, vatten: FORBUD_VATTEN }
+}
+
+// ── KÄNDA GRUND (2026-12-28) ──────────────────────────────────────────────
+//
+// Underlaget har inget djup. En oberoende granskning av hamnen Stora Nassa
+// MÄTTE samma dag att 56 av hamnens 75 nya rutter gick inom 50 m från en
+// grundmarkering i Länsstyrelsens beslutskarta, och att en gick rakt över en.
+// Kartan är Terrängkartan, och korsen ligger på flaket norr om Stora Bonden,
+// där vägen in från Nassafjärden är kortast.
+//
+// kanda-grund.json har de grund som är lästa i en källa, på två sätt: listan
+// grund med en punkt och en radie per grund, läst med ögat längs rutterna, och
+// fältet rutor, läst maskinellt över hela kartbilden. Handläsningen ensam blev
+// en jakt: en rutt som spärrades flyttade till nästa grund som ingen hade läst.
+// Här görs varje ruta inom en radie och varje ruta i fältet till land, och
+// rutan intill åt alla åtta håll, på samma sätt och av samma skäl som
+// tillträdesförbuden ovan. Strandmasken får inte öppna en sådan ruta igen.
+//
+// Filen är inte ett djupunderlag. Vatten utan post är inte mätt som djupt,
+// och spärren lovar bara att ingen rutt dras över ett grund som står i filen.
+const GRUNDBIT = new Uint8Array(BITS.length)
+let GRUND_RUTOR = 0
+let GRUND_VATTEN = 0
+{
+  const inom = new Set<number>()
+  for (const g of (grundData as { grund: { lat: number; lng: number; radie_m: number }[] }).grund) {
+    const mLat = 111_320, mLng = 111_320 * Math.cos((g.lat * Math.PI) / 180)
+    const r0 = Math.floor((g.lat - g.radie_m / mLat - R.bbox.s) / R.cellLat), r1 = Math.floor((g.lat + g.radie_m / mLat - R.bbox.s) / R.cellLat)
+    const c0 = Math.floor((g.lng - g.radie_m / mLng - R.bbox.w) / R.cellLng), c1 = Math.floor((g.lng + g.radie_m / mLng - R.bbox.w) / R.cellLng)
+    for (let r = Math.max(0, r0); r <= Math.min(R.rows - 1, r1); r++) {
+      for (let c = Math.max(0, c0); c <= Math.min(R.cols - 1, c1); c++) {
+        // Avståndet från punkten till rutans närmaste kant, noll om punkten ligger i rutan.
+        const s = R.bbox.s + r * R.cellLat, w = R.bbox.w + c * R.cellLng
+        const dLat = Math.max(s - g.lat, 0, g.lat - (s + R.cellLat)) * mLat
+        const dLng = Math.max(w - g.lng, 0, g.lng - (w + R.cellLng)) * mLng
+        if (Math.hypot(dLat, dLng) <= g.radie_m) inom.add(r * R.cols + c)
+      }
+    }
+  }
+  // Rutor lästa maskinellt ur samma karta (fältet rutor, se _meta.rutor): kors,
+  // ringar och grundklackar över hela kartbilden, inte bara längs rutterna.
+  const gr = (grundData as { rutor?: { rows: number; cols: number; data: string } }).rutor
+  if (gr) {
+    if (gr.rows !== R.rows || gr.cols !== R.cols) {
+      throw new Error('landMask: rutorna i kanda-grund.json hör till ett annat raster')
+    }
+    const bytes: Uint8Array = typeof Buffer !== 'undefined'
+      ? new Uint8Array(Buffer.from(gr.data, 'base64'))
+      : Uint8Array.from(atob(gr.data), c => c.charCodeAt(0))
+    const tal = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    for (let o = 0; o + 8 <= bytes.length; o += 8) {
+      const start = tal.getUint32(o, true), antal = tal.getUint32(o + 4, true)
+      for (let i = start; i < start + antal; i++) inom.add(i)
+    }
+  }
+  const alla = new Set<number>()
+  for (const i of inom) {
+    const r = Math.floor(i / R.cols), c = i % R.cols
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const rr = r + dr, cc = c + dc
+        if (rr >= 0 && rr < R.rows && cc >= 0 && cc < R.cols) alla.add(rr * R.cols + cc)
+      }
+    }
+  }
+  for (const i of alla) {
+    GRUND_RUTOR++
+    if (!landNr(i)) GRUND_VATTEN++
+    GRUNDBIT[i >> 3] = GRUNDBIT[i >> 3]! | (1 << (i & 7))
+    BITS[i >> 3] = BITS[i >> 3]! | (1 << (i & 7))
+  }
+}
+const iGrund = (i: number): boolean => (GRUNDBIT[i >> 3]! & (1 << (i & 7))) !== 0
+
+/** Ligger punkten i en ruta som är spärrad för ett känt grund, marginalen inräknad? Utanför rastret: nej. */
+export function iGrundsparr(lat: number, lng: number): boolean {
+  const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
+  if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
+  return iGrund(r * R.cols + c)
+}
+
+/** Läget för testerna: hur många rutor de kända grunden spärrar med marginalen inräknad, och hur många av dem som var farbara före spärren. */
+export function kandaGrundLage(): { rutor: number; vatten: number } {
+  return { rutor: GRUND_RUTOR, vatten: GRUND_VATTEN }
 }
 
 // ── FINMASKEN: land enligt kartan inne i rutor som filen kallar vatten ────
@@ -270,8 +373,8 @@ const STRAND = new Map<number, number>()
   for (let o = 0; o + 8 <= bytes.length; o += 8) {
     const i = tal.getUint32(o, true)
     // Bara landrutor: en ruta som är vatten har sina delrutor i finmasken.
-    // Inte en ruta med tillträdesförbud: den ska förbli spärrad i sin helhet.
-    if (landNr(i) && !iForbud(i)) STRAND.set(i, tal.getUint32(o + 4, true))
+    // Inte en ruta med tillträdesförbud eller ett känt grund: den ska förbli spärrad i sin helhet.
+    if (landNr(i) && !iForbud(i) && !iGrund(i)) STRAND.set(i, tal.getUint32(o + 4, true))
   }
 }
 

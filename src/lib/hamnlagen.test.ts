@@ -91,6 +91,9 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   sigtuna: 40,
   slagsta: 27,
   smadalaroe: 22,
+  // Tillagd 2026-12-28. En naturhamn: punkten är ön Bäckskärets mitt, och rutten slutar i sundet väster om ön,
+  // 100 m från stranden. MÄTT 312 m mellan öns mitt och ruttens ände.
+  'stora-nassa': 315,
   // Tillagd 2026-12-28. Sundet vid Ytterhamnens brygga är 17 till 21 m brett. Rutten slutar i sundets mynning,
   // 84 m norr om bryggan: det närmaste läget som håller.
   'svenska-hogarna': 87,
@@ -191,8 +194,9 @@ describe('hamnarnas tidigare lägen', () => {
       const ga = hamnensLagen(a).at(-1)!, gb = hamnensLagen(b).at(-1)!
       if (!slussMellanHamnar(ga[0], ga[1], gb[0], gb[1])) utan.push(`${a.id}→${b.id}`)
     }
-    // 21 hamnar i Mälaren gånger 76 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
-    expect(par).toBe(3192)
+    // 21 hamnar i Mälaren gånger 77 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28,
+    // och 3 192 (21 gånger 76) innan Stora Nassa lades till samma dag.
+    expect(par).toBe(3234)
     expect(utan).toEqual([])
   })
 })
@@ -213,6 +217,8 @@ describe('ösidans länk till planeraren', () => {
     'adelso', 'ankarudden', 'bullero', 'djuro', 'ekno', 'gallno', 'grasko', 'grisslehamn-vastra', 'hasselo',
     'huvudskar', 'kymmendo', 'musko', 'norrora', 'norrpada', 'oaxen',
     'sollenkroka', 'storholmen', 'svartloga', 'svenska-hogarna', 'tranholmen', 'tynningo',
+    // 2026-12-28: Stora Nassa, den andra naturhamnen.
+    'stora-nassa',
   ]
   it('ingen ö har tappat sin hamn', () => {
     const lankar = new Set<string>()

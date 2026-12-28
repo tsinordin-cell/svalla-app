@@ -1,0 +1,748 @@
+{
+  "_meta": {
+    "beskrivning": "Kända grund som ruttsökningen spärrar. Listan grund har en punkt och en radie per grund, läst med ögat. Fältet rutor har rutor lästa maskinellt ur samma karta. Motorn gör varje ruta inom en radie och varje ruta i fältet rutor till land, och rutan intill åt alla åtta håll, så att ingen rutt dras över ett grund som en läst källa visar.",
+    "inte": "Filen är inte ett djupunderlag. Den har bara de grund som någon har läst i en källa och fört in här. Vatten utan post är inte mätt som djupt.",
+    "radien": "RESONERAT 2026-12-28: 40 m för ett ensamt kors. Kartbildens läge är mätt till 5 till 10 m fel, korset i kartan är cirka 20 m brett och kan vara flyttat för läsbarhetens skull, och resten är marginal. En grundklack har den radie som täcker hela den slutna linjen i kartan.",
+    "tillagg": "En ny post behöver en källa som någon har läst, och läget i kalla eller not. Efter en ändring räknas de färdiga rutterna om (scripts/regenerera-precompute-mot-raster.ts), annars faller testet på fingeravtrycket.",
+    "kallor": {
+      "stora-nassa": "Länsstyrelsens beslutskarta för Stora Nassa naturreservat (bilaga 1 till beslut 2013-05-07, dnr 5112-17749-2012, https://geodata.naturvardsverket.se/handlingar/rest/dokument/289222, sidan 14). Bakgrundskarta: Terrängkartan, Lantmäteriet. LÄST 2026-12-28 i kartbilden: blå kors med fyra punkter (typ grundmarkering), små slutna blå linjer i öppet vatten utan land (typ sluten djupkurva) och slutna linjer med kors eller sten innanför (typ grundklack, där radien täcker hela linjen). Posterna 1 till 12 är markeringar inom 800 m från ruttens ände vid Bäckskäret. Posterna från 13 är de grund som en färdigräknad rutt gick över eller intill i resten av kartan. Läsningen med ögat i listan grund följer rutterna: varje ruta i kartbilden där en rutt går närmare än 150 m från en blå linje är granskad med ögat, och kors, ringar och slutna linjer utan land som låg närmare en rutt än cirka 130 m är införda. Kartans övriga kors, ringar och grundklackar är lästa maskinellt och står i fältet rutor (se _meta.rutor). INTE SPÄRRAT: djupkurvor kring öar. Där gäller bara ruttsökningens vanliga avstånd till land, och hur djupt det är innanför en sådan kurva är inte läst. MÄTT: kartbilden är lagd mot koordinater med fågelskyddsområdenas gränser ur Naturvårdsverkets register, och bildpunkt anger läget i bilden vid 300 punkter per tum. Kartans småkobbar faller på land i OpenStreetMap, 12 av 12 provade inom 6 m. INTE LÄST: Terrängkartans teckenförklaring, som inte finns i beslutet. RESONERAT: korset med punkter är sjökortens tecken för sten i vattenytan, och en sluten kurva utan land är en grundklack. Etiketten Bäckskäret täcker sundet 25 till 105 m norr om ruttens ände, och en markering under texten går inte att läsa."
+    },
+    "rutor": "LÄST MASKINELLT 2026-12-28 ur beslutskartan för Stora Nassa (se kallor), över hela kartbilden och inte bara längs rutterna. Fyra slag av blått i kartan blir rutor: (1) små fristående delar, högst 40 bildpunkter (cirka 100 m) åt båda håll: kors, ringar och små slutna linjer; (2) kors som sitter ihop med en linje, funna där ett vågrätt och ett lodrätt streck korsar varandra med minst fem bildpunkter åt alla fyra håll, med 25 m omkring; (3) det inre av en sluten blå linje som inte har land i sig, 35 grundklackar; (4) det inre av en sluten blå linje med land i sig som är högst 300 bildpunkter (cirka 760 m) åt båda håll, 23 ensamma kobbar med sitt grunda vatten. Blå text och djupsiffror är bortsorterade och granskade med ögat på ark, 90 delar. Små delar intill påtryckt text eller linje kan vara avklippta bitar av en djupkurva; de är med ändå, för 30 av 138 granskade var riktiga kors eller ringar. Borttagna är bara fem prickar ur blå text och fem bitar av djupkurvan som ortnamnet Bäckskäret klipper av vid ruttens ände, granskade med ögat. MÄTT: 6 799 rutor före marginalen, 16 011 med den och med listan grund, varav 8 356 var farbara. Format som i tilltradesforbud-rutor.json: base64 av 32-bitars tal, lägsta byten först, i par: första rutans nummer (rad * kolumner + kolumn) och antal rutor i följd. INTE FUNNET av (3) och (4): en sluten linje som är bruten i kartbilden, till exempel av en ortnamnstext; de klackar som är lästa med ögat står i listan grund. INTE SPÄRRAT: vattnet innanför djupkurvorna kring de större öarna, utom där det står ett kors eller en ring."
+  },
+  "grund": [
+    {
+      "id": "stora-nassa-1",
+      "typ": "grundmarkering",
+      "lat": 59.44435,
+      "lng": 19.20052,
+      "radie_m": 40,
+      "vid": "flaket norr om Stora Bonden",
+      "bildpunkt": [
+        1119,
+        2840
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-2",
+      "typ": "grundmarkering",
+      "lat": 59.44396,
+      "lng": 19.19989,
+      "radie_m": 40,
+      "vid": "flaket norr om Stora Bonden",
+      "bildpunkt": [
+        1106,
+        2858
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-3",
+      "typ": "grundmarkering",
+      "lat": 59.4428,
+      "lng": 19.20243,
+      "radie_m": 40,
+      "vid": "Stora Bondens nordöstra udde",
+      "bildpunkt": [
+        1166,
+        2905
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-4",
+      "typ": "grundmarkering",
+      "lat": 59.44223,
+      "lng": 19.20191,
+      "radie_m": 40,
+      "vid": "Stora Bondens nordöstra udde",
+      "bildpunkt": [
+        1156,
+        2931
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-5",
+      "typ": "grundmarkering",
+      "lat": 59.44483,
+      "lng": 19.21331,
+      "radie_m": 40,
+      "vid": "öster om Jungfruskärets sydspets",
+      "bildpunkt": [
+        1403,
+        2801
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-6",
+      "typ": "grundmarkering",
+      "lat": 59.43879,
+      "lng": 19.19396,
+      "radie_m": 40,
+      "vid": "sydväst om Stora Bonden",
+      "bildpunkt": [
+        988,
+        3093
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-7",
+      "typ": "grundmarkering",
+      "lat": 59.43557,
+      "lng": 19.19822,
+      "radie_m": 40,
+      "vid": "söder om Stora Bonden",
+      "bildpunkt": [
+        1092,
+        3228
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-8",
+      "typ": "grundmarkering",
+      "lat": 59.44158,
+      "lng": 19.21008,
+      "radie_m": 40,
+      "vid": "viken sydöst om Bäckskäret",
+      "bildpunkt": [
+        1340,
+        2948
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-9",
+      "typ": "grundmarkering",
+      "lat": 59.43692,
+      "lng": 19.21004,
+      "radie_m": 40,
+      "vid": "bassängen norr om Bredskäret",
+      "bildpunkt": [
+        1352,
+        3152
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-10",
+      "typ": "sluten djupkurva",
+      "lat": 59.44446,
+      "lng": 19.19574,
+      "radie_m": 40,
+      "vid": "Nassafjärden, 600 m väster om sundet",
+      "bildpunkt": [
+        1012,
+        2842
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-11",
+      "typ": "sluten djupkurva",
+      "lat": 59.43959,
+      "lng": 19.20647,
+      "radie_m": 40,
+      "vid": "bassängen söder om sundet",
+      "bildpunkt": [
+        1265,
+        3040
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-12",
+      "typ": "sluten djupkurva",
+      "lat": 59.43889,
+      "lng": 19.20571,
+      "radie_m": 40,
+      "vid": "bassängen söder om sundet",
+      "bildpunkt": [
+        1250,
+        3072
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-13",
+      "typ": "grundklack",
+      "lat": 59.47322,
+      "lng": 19.17769,
+      "radie_m": 150,
+      "vid": "grundklack i Nassafjärden, 900 m norr om Käringharorna",
+      "bildpunkt": [
+        530,
+        1607
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-14",
+      "typ": "grundklack",
+      "lat": 59.4616,
+      "lng": 19.2388,
+      "radie_m": 130,
+      "vid": "grundet norr om Gulklinten, norra delen",
+      "bildpunkt": [
+        1925,
+        2030
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-15",
+      "typ": "grundklack",
+      "lat": 59.46018,
+      "lng": 19.2402,
+      "radie_m": 130,
+      "vid": "grundet norr om Gulklinten, östra delen",
+      "bildpunkt": [
+        1960,
+        2090
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-16",
+      "typ": "grundmarkering",
+      "lat": 59.45903,
+      "lng": 19.23835,
+      "radie_m": 60,
+      "vid": "grundet norr om Gulklinten, södra delen",
+      "bildpunkt": [
+        1922,
+        2143
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-17",
+      "typ": "sluten djupkurva",
+      "lat": 59.4622,
+      "lng": 19.23574,
+      "radie_m": 40,
+      "vid": "nordväst om grundet vid Gulklinten",
+      "bildpunkt": [
+        1855,
+        2008
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-18",
+      "typ": "grundklack",
+      "lat": 59.45738,
+      "lng": 19.24065,
+      "radie_m": 50,
+      "vid": "öster om Gulklinten",
+      "bildpunkt": [
+        1978,
+        2212
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-19",
+      "typ": "grundklack",
+      "lat": 59.45976,
+      "lng": 19.2553,
+      "radie_m": 115,
+      "vid": "Storharkobb",
+      "bildpunkt": [
+        2298,
+        2087
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-20",
+      "typ": "grundklack",
+      "lat": 59.42142,
+      "lng": 19.24739,
+      "radie_m": 110,
+      "vid": "grundklack öster om Bodharan",
+      "bildpunkt": [
+        2229,
+        3778
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-21",
+      "typ": "grundklack",
+      "lat": 59.41796,
+      "lng": 19.23513,
+      "radie_m": 110,
+      "vid": "Bullklinten",
+      "bildpunkt": [
+        1965,
+        3947
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-22",
+      "typ": "sluten djupkurva",
+      "lat": 59.41891,
+      "lng": 19.23704,
+      "radie_m": 50,
+      "vid": "norr om Bullklinten",
+      "bildpunkt": [
+        2005,
+        3903
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-23",
+      "typ": "grundklack",
+      "lat": 59.41315,
+      "lng": 19.21129,
+      "radie_m": 80,
+      "vid": "Söder-Korpharan, östra klacken",
+      "bildpunkt": [
+        1446,
+        4192
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-24",
+      "typ": "grundklack",
+      "lat": 59.41387,
+      "lng": 19.20999,
+      "radie_m": 45,
+      "vid": "Söder-Korpharan, norra klacken",
+      "bildpunkt": [
+        1415,
+        4162
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-25",
+      "typ": "sluten djupkurva",
+      "lat": 59.41217,
+      "lng": 19.20911,
+      "radie_m": 55,
+      "vid": "Söder-Korpharan, södra klacken",
+      "bildpunkt": [
+        1400,
+        4238
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-26",
+      "typ": "grundmarkering",
+      "lat": 59.47283,
+      "lng": 19.28543,
+      "radie_m": 40,
+      "vid": "Buskharan, norra delen",
+      "bildpunkt": [
+        2933,
+        1471
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-27",
+      "typ": "grundmarkering",
+      "lat": 59.47009,
+      "lng": 19.28638,
+      "radie_m": 40,
+      "vid": "Buskharan, östra delen",
+      "bildpunkt": [
+        2962,
+        1590
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-28",
+      "typ": "grundmarkering",
+      "lat": 59.47189,
+      "lng": 19.28302,
+      "radie_m": 40,
+      "vid": "Buskharan, västra delen",
+      "bildpunkt": [
+        2882,
+        1516
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-29",
+      "typ": "grundklack",
+      "lat": 59.4671,
+      "lng": 19.17299,
+      "radie_m": 255,
+      "vid": "Käringharorna, klacken med åtta grundmarkeringar",
+      "bildpunkt": [
+        442,
+        1882
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-30",
+      "typ": "grundmarkering",
+      "lat": 59.47047,
+      "lng": 19.17242,
+      "radie_m": 50,
+      "vid": "sten norr om klacken vid Käringharorna",
+      "bildpunkt": [
+        420,
+        1735
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-31",
+      "typ": "grundklack",
+      "lat": 59.47309,
+      "lng": 19.16677,
+      "radie_m": 140,
+      "vid": "väster om Käringharorna, norra delen",
+      "bildpunkt": [
+        287,
+        1628
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-32",
+      "typ": "grundklack",
+      "lat": 59.47065,
+      "lng": 19.16692,
+      "radie_m": 145,
+      "vid": "väster om Käringharorna, södra delen kring kobben",
+      "bildpunkt": [
+        297,
+        1735
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-33",
+      "typ": "grundklack",
+      "lat": 59.46246,
+      "lng": 19.21941,
+      "radie_m": 115,
+      "vid": "Gaddarna",
+      "bildpunkt": [
+        1490,
+        2020
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-34",
+      "typ": "grundklack",
+      "lat": 59.4523,
+      "lng": 19.23495,
+      "radie_m": 45,
+      "vid": "ring med grundmarkering norr om Skutharorna",
+      "bildpunkt": [
+        1865,
+        2443
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-35",
+      "typ": "sluten djupkurva",
+      "lat": 59.45223,
+      "lng": 19.23068,
+      "radie_m": 40,
+      "vid": "nordväst om Skutharorna",
+      "bildpunkt": [
+        1770,
+        2452
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-36",
+      "typ": "grundklack",
+      "lat": 59.45316,
+      "lng": 19.22954,
+      "radie_m": 45,
+      "vid": "ring med grundmarkering nordväst om Skutharorna",
+      "bildpunkt": [
+        1742,
+        2413
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-37",
+      "typ": "sluten djupkurva",
+      "lat": 59.44837,
+      "lng": 19.22101,
+      "radie_m": 200,
+      "vid": "streckad sluten kurva mellan skyddsområdena, väster om Skutharorna",
+      "bildpunkt": [
+        1565,
+        2635
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-38",
+      "typ": "grundmarkering",
+      "lat": 59.44987,
+      "lng": 19.22187,
+      "radie_m": 40,
+      "vid": "vid skyddsområdets södra kant, nordväst om Skutharorna",
+      "bildpunkt": [
+        1580,
+        2568
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-39",
+      "typ": "sluten djupkurva",
+      "lat": 59.45025,
+      "lng": 19.2143,
+      "radie_m": 40,
+      "vid": "norr om Utterskäret",
+      "bildpunkt": [
+        1410,
+        2562
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-40",
+      "typ": "grundmarkering",
+      "lat": 59.44795,
+      "lng": 19.21414,
+      "radie_m": 40,
+      "vid": "sten vid Utterskäret",
+      "bildpunkt": [
+        1413,
+        2663
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-41",
+      "typ": "sluten djupkurva",
+      "lat": 59.44559,
+      "lng": 19.21295,
+      "radie_m": 40,
+      "vid": "söder om Utterskäret",
+      "bildpunkt": [
+        1393,
+        2768
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-42",
+      "typ": "grundklack",
+      "lat": 59.41475,
+      "lng": 19.26876,
+      "radie_m": 115,
+      "vid": "vid kartans södra kant, östra klacken",
+      "bildpunkt": [
+        2725,
+        4040
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-43",
+      "typ": "grundklack",
+      "lat": 59.4144,
+      "lng": 19.26536,
+      "radie_m": 127,
+      "vid": "vid kartans södra kant, kring kobbarna",
+      "bildpunkt": [
+        2650,
+        4060
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-44",
+      "typ": "sluten djupkurva",
+      "lat": 59.48821,
+      "lng": 19.28702,
+      "radie_m": 80,
+      "vid": "vid kartans östra kant, norr om Buskharan",
+      "bildpunkt": [
+        2925,
+        795
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-45",
+      "typ": "sluten djupkurva",
+      "lat": 59.48755,
+      "lng": 19.28626,
+      "radie_m": 45,
+      "vid": "ring vid kartans östra kant, norr om Buskharan",
+      "bildpunkt": [
+        2910,
+        825
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-46",
+      "typ": "grundklack",
+      "lat": 59.46079,
+      "lng": 19.2865,
+      "radie_m": 75,
+      "vid": "vid kartans östra kant, söder om Buskharan",
+      "bildpunkt": [
+        2991,
+        1997
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-47",
+      "typ": "sluten djupkurva",
+      "lat": 59.46684,
+      "lng": 19.28781,
+      "radie_m": 40,
+      "vid": "vid kartans östra kant, sydost om Buskharan",
+      "bildpunkt": [
+        3003,
+        1730
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-48",
+      "typ": "grundmarkering",
+      "lat": 59.44169,
+      "lng": 19.19387,
+      "radie_m": 40,
+      "vid": "nordväst om Stora Bonden",
+      "bildpunkt": [
+        978,
+        2966
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-49",
+      "typ": "grundmarkering",
+      "lat": 59.43593,
+      "lng": 19.18899,
+      "radie_m": 40,
+      "vid": "vid Stor-Sprängskäret, norra",
+      "bildpunkt": [
+        885,
+        3225
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-50",
+      "typ": "grundmarkering",
+      "lat": 59.43488,
+      "lng": 19.18832,
+      "radie_m": 40,
+      "vid": "vid Stor-Sprängskäret, södra",
+      "bildpunkt": [
+        873,
+        3272
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-51",
+      "typ": "grundklack",
+      "lat": 59.45782,
+      "lng": 19.23564,
+      "radie_m": 115,
+      "vid": "Gulklinten, sydvästra delen",
+      "bildpunkt": [
+        1865,
+        2200
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-52",
+      "typ": "sluten djupkurva",
+      "lat": 59.45456,
+      "lng": 19.27616,
+      "radie_m": 45,
+      "vid": "ring öster om Storharkobb",
+      "bildpunkt": [
+        2778,
+        2285
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-53",
+      "typ": "grundklack",
+      "lat": 59.45514,
+      "lng": 19.24028,
+      "radie_m": 100,
+      "vid": "sluten kurva med stenar sydost om Gulklinten",
+      "bildpunkt": [
+        1976,
+        2311
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-54",
+      "typ": "sluten djupkurva",
+      "lat": 59.45341,
+      "lng": 19.23643,
+      "radie_m": 120,
+      "vid": "sluten kurva vid inre zonens gräns, söder om Gulklinten",
+      "bildpunkt": [
+        1895,
+        2392
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-55",
+      "typ": "grundklack",
+      "lat": 59.41539,
+      "lng": 19.24914,
+      "radie_m": 76,
+      "vid": "två grundmarkeringar vid kartans södra kant",
+      "bildpunkt": [
+        2285,
+        4040
+      ],
+      "kalla": "stora-nassa"
+    },
+    {
+      "id": "stora-nassa-56",
+      "typ": "grundklack",
+      "lat": 59.41209,
+      "lng": 19.23471,
+      "radie_m": 60,
+      "vid": "ring med grundmarkering vid kartans sydvästra hörn",
+      "bildpunkt": [
+        1972,
+        4205
+      ],
+      "kalla": "stora-nassa"
+    }
+  ],
+  "rutor": {
+    "rows": 8016,
+    "cols": 5318,
+    "antal": 6799,
+    "data": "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"
+  }
+}

@@ -11,11 +11,16 @@
  *
  * Hamnarnas egna lägen kontrolleras också: en hamn i ett område kan aldrig få
  * en rutt som håller.
+ *
+ * MARGINALEN (2026-12-28): motorn spärrar också rutan intill varje område, så
+ * en väg ligger minst en ruta från närmaste gräns. Här mäts avståndet exakt,
+ * sträcka mot sträcka, för varje rutt. En rutt närmare än MARGINAL_GOLV_M ger
+ * felkod 1.
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { iOmrade } from './lib/tilltradesforbud.mjs'
+import { iOmrade, MARGINAL_GOLV_M } from './lib/tilltradesforbud.mjs'
 
 const ROT = join(fileURLToPath(import.meta.url), '..', '..')
 const flagga = namn => process.argv.find(a => a.startsWith(`--${namn}=`))?.slice(namn.length + 3)
@@ -70,6 +75,48 @@ for (const r of rutter) {
   }
 }
 
+// ── Avståndet till närmaste gräns, exakt ────────────────────────────────────
+// Två sträckor som inte korsar varandra är närmast vid en ände av någon av dem.
+const M = 111320
+const tillStracka = (px, py, ax, ay, bx, by) => {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy
+  const t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy)
+}
+const sida = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+const korsar = (a, b, c, d) => sida(a, b, c) !== sida(a, b, d) && sida(c, d, a) !== sida(c, d, b)
+const mellan = (a, b, c, d) => korsar(a, b, c, d) ? 0 : Math.min(
+  tillStracka(a[0], a[1], c[0], c[1], d[0], d[1]), tillStracka(b[0], b[1], c[0], c[1], d[0], d[1]),
+  tillStracka(c[0], c[1], a[0], a[1], b[0], b[1]), tillStracka(d[0], d[1], a[0], a[1], b[0], b[1]))
+const SOK_M = 150 // längre bort än så mäts inte: frågan är vilka som ligger nära
+const narmast = [] // [ruttens id, meter, områdets namn]
+for (const r of rutter) {
+  const w = r.waypoints
+  if (!w || w.length < 2) continue
+  let bast = Infinity, vem = ''
+  for (const o of omraden) {
+    const [os, ow, on, oe] = o.ram
+    const k = M * Math.cos((((os + on) / 2) * Math.PI) / 180)
+    const dLa = SOK_M / M, dLn = SOK_M / k
+    const P = ([la, ln]) => [(ln - ow) * k, (la - os) * M]
+    for (let i = 0; i + 1 < w.length; i++) {
+      const [la1, ln1] = w[i], [la2, ln2] = w[i + 1]
+      if (Math.max(la1, la2) < os - dLa || Math.min(la1, la2) > on + dLa || Math.max(ln1, ln2) < ow - dLn || Math.min(ln1, ln2) > oe + dLn) continue
+      const a = P(w[i]), b = P(w[i + 1])
+      for (const ring of o.ringar) {
+        for (let j = 0; j + 1 < ring.length; j++) {
+          const d = mellan(a, b, P(ring[j]), P(ring[j + 1]))
+          if (d < bast) { bast = d; vem = o.namn }
+        }
+      }
+    }
+  }
+  if (bast < SOK_M) narmast.push([r.id, bast, vem])
+}
+narmast.sort((a, b) => a[1] - b[1])
+const under = g => narmast.filter(x => x[1] < g).length
+const forNara = narmast.filter(x => x[1] < MARGINAL_GOLV_M)
+
 const hamnarI = []
 for (const [id, h] of Object.entries(hamnar)) {
   const o = omradeVid(h.lage[0], h.lage[1])
@@ -82,4 +129,7 @@ for (const { o, rutter: rs } of [...perOmrade.values()].sort((a, b) => b.rutter.
   console.log(`  ${String(rs.size).padStart(4)} rutter  ${o.namn} (${o.skydd}, ${o.fran} till ${o.till}), till exempel ${[...rs][0]}`)
 }
 for (const h of hamnarI) console.log(`  HAMN I OMRÅDE: ${h}`)
-process.exit(traffar.size > 0 || hamnarI.length > 0 ? 1 : 0)
+console.log(`avstånd till närmaste gräns: under ${MARGINAL_GOLV_M} m: ${forNara.length} rutter | under 50 m: ${under(50)} | under 100 m: ${under(100)}`
+  + (narmast.length ? ` | närmast ${narmast[0][1].toFixed(1)} m (${narmast[0][0]}, ${narmast[0][2]})` : ''))
+for (const [id, m, namn] of forNara.slice(0, VISA)) console.log(`  FÖR NÄRA: ${id} ${m.toFixed(1)} m från ${namn}`)
+process.exit(traffar.size > 0 || hamnarI.length > 0 || forNara.length > 0 ? 1 : 0)

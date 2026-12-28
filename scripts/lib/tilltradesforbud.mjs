@@ -6,7 +6,19 @@
  * REGELN: en ruta är spärrad så fort någon del av ett område ligger i den.
  * Rutan är 25 m och vägen dras mellan rutornas mittpunkter, så en väg som bara
  * går i fria rutor kommer aldrig in i ett område.
+ *
+ * MARGINALEN (2026-12-28): rutorna intill en sådan ruta spärras också, åt alla
+ * åtta håll (medMarginal). En fri ruta har då ingen ruta med ett område i sig
+ * som granne, så varje punkt i en fri ruta ligger minst en hel ruta från
+ * närmaste gräns: 25 m i nord och syd, 24,3 till 25,7 m i öst och väst
+ * beroende på breddgrad (rastrets rutor är lika breda i grader).
  */
+
+/** Marginalen kring varje område, i rutor. */
+export const MARGINAL_RUTOR = 1
+
+/** Minsta avstånd i meter som marginalen ger mellan en väg i fria rutor och en gräns (rutans bredd längst i norr, avrundad nedåt). */
+export const MARGINAL_GOLV_M = 24
 
 /** Ligger punkten i ringen? Ringen är [[lat, lng], ...] och sluten. */
 export function iRing(lat, lng, ring) {
@@ -92,6 +104,28 @@ export function rutorFor(omrade, R) {
     }
   }
   return ut
+}
+
+/**
+ * Rutorna plus marginalen: varje ruta som har någon av rutorna som granne, åt
+ * alla åtta håll, i `varv` varv. Ger en ny mängd, den givna ändras inte.
+ */
+export function medMarginal(rutor, R, varv = MARGINAL_RUTOR) {
+  let alla = new Set(rutor)
+  for (let v = 0; v < varv; v++) {
+    const nasta = new Set(alla)
+    for (const i of alla) {
+      const r = Math.floor(i / R.cols), c = i % R.cols
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          const rr = r + dr, cc = c + dc
+          if (rr >= 0 && rr < R.rows && cc >= 0 && cc < R.cols) nasta.add(rr * R.cols + cc)
+        }
+      }
+    }
+    alla = nasta
+  }
+  return alla
 }
 
 /** Rutnummer i stigande ordning till följder: [start, längd, start, längd, ...]. */
