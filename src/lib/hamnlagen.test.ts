@@ -89,9 +89,9 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   sigtuna: 40,
   slagsta: 27,
   smadalaroe: 22,
-  // Tillagd 2026-12-28. Sundet vid Ytterhamnens brygga är cirka 20 m brett. Rutten slutar i sundets mynning,
-  // 110 m norr om bryggan, i den närmaste rutan som är vatten i sin helhet.
-  'svenska-hogarna': 113,
+  // Tillagd 2026-12-28. Sundet vid Ytterhamnens brygga är 17 till 21 m brett. Rutten slutar i sundets mynning,
+  // 84 m norr om bryggan: det närmaste läget som håller.
+  'svenska-hogarna': 87,
   trosa: 56,
 }
 

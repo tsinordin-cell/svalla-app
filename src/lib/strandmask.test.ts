@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raster from './data/land-raster.json'
 import strandmask from './data/land-strandmask.json'
@@ -54,11 +55,31 @@ function krok(w: ReadonlyArray<readonly number[]>): boolean {
 }
 
 describe('land-strandmask.json hör ihop med land-raster.json och hamnarna', () => {
+  it('räknas i fasta fönster, samma som finmaskens, och aldrig kring hamnens eget läge', () => {
+    // MÄTT 2026-12-28: strandmasken lade sitt meternät kring varje hamns läge.
+    // Nätet flyttade sig en bråkdels meter när läget flyttades, och en punkt
+    // 5 till 6 m från land blev fri eller spärrad beroende på var hamnen låg.
+    // Svenska Högarnas läge höll när masken byggdes kring en punkt 30 m bort
+    // och föll när den byggdes kring läget självt. En ny hamn kunde på samma
+    // sätt ändra masken för en hamn intill. Nu räknas båda maskerna i fönstren
+    // från maskfonster() i scripts/lib/kartvatten.mjs. Efter bytet: samma mask
+    // i alla gemensamma rutor, byggd kring tre olika lägen.
+    for (const fil of ['scripts/bygg-strandmask.mjs', 'scripts/bygg-finmask.mjs']) {
+      const kod = readFileSync(fil, 'utf8')
+      expect(kod.split('vattenraster(').length - 1, fil).toBe(1)
+      // Kartutsnittet kommer från maskfonster() och ingen annanstans.
+      expect(kod, fil).toMatch(/vattenraster\((maskfonster\(R, \w+, \w+\)\.utsnitt|utsnitt), cache\)/)
+      expect(kod, fil).not.toMatch(/vattenraster\(\{/)
+    }
+    expect(readFileSync('scripts/bygg-finmask.mjs', 'utf8')).toMatch(/\{ r1, c1, utsnitt \} = maskfonster\(R, r0, c0\)/)
+  })
+
   it('spärrar allt som finmasken spärrar i en vattenruta med spärrad mitt', () => {
-    // I en sådan ruta läser vägsökningen bara strandmasken. De två maskerna
-    // räknas i var sitt meternät. MÄTT av en oberoende granskning 2026-12-27:
-    // i 60 av 324 rutor var 75 delrutor spärrade i finmasken men fria här.
-    // scripts/bygg-strandmask.mjs lägger därför till finmaskens delrutor.
+    // I en sådan ruta läser vägsökningen bara strandmasken. MÄTT av en
+    // oberoende granskning 2026-12-27, då maskerna räknades i var sitt
+    // meternät: i 60 av 324 rutor var 75 delrutor spärrade i finmasken men
+    // fria här. scripts/bygg-strandmask.mjs lägger därför till finmaskens
+    // delrutor. Sedan 2026-12-28 räknas de i samma fönster och tillägget är 0.
     const fb = Buffer.from((finmask as { data: string }).data, 'base64')
     const MITT = 1 << 12
     let rutor = 0

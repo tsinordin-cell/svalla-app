@@ -268,8 +268,8 @@ export const DEPARTURES: Departure[] = [
   { id: 'djuro', name: 'Djurö (Djurönäset)', lat: 59.29987, lng: 18.67745, region: 'Mellanskärgård', emoji: '' },
   { id: 'ekno', name: 'Eknö', lat: 59.30553, lng: 18.85089, region: 'Mellanskärgård', emoji: '' },
   { id: 'hasselo', name: 'Hasselö', lat: 59.31644, lng: 18.84494, region: 'Mellanskärgård', emoji: '' },
-  // Ytterhamnen, där Länsstyrelsen hänvisar besökare. Rutten slutar i sundets mynning, 110 m från bryggan. Källa i data/hamnlagen.json.
-  { id: 'svenska-hogarna', name: 'Svenska Högarna (Ytterhamnen)', lat: 59.44526, lng: 19.50931, region: 'Mellanskärgård', emoji: '' },
+  // Ytterhamnen, där Länsstyrelsen hänvisar besökare. Rutten slutar i sundets norra mynning, 84 m från bryggan. Källa i data/hamnlagen.json.
+  { id: 'svenska-hogarna', name: 'Svenska Högarna (Ytterhamnen)', lat: 59.44504, lng: 19.50914, region: 'Mellanskärgård', emoji: '' },
 
   // ── Södra (Dalarö och söder) ──────────────────────────────────────────────
   { id: 'smadalaroe',     name: 'Smådalarö',         lat: 59.16023, lng: 18.4481, region: 'Södra', emoji: '' },
@@ -306,7 +306,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'rodloga',        name: 'Rödlöga',           lat: 59.59429, lng: 19.17229, region: 'Norra', emoji: '' },
   { id: 'kapellskar',     name: 'Kapellskär',        lat: 59.72037, lng: 19.06631, region: 'Norra', emoji: '' },
   { id: 'arholma',        name: 'Arholma',           lat: 59.85426, lng: 19.1106, region: 'Norra', emoji: '' },
-  { id: 'singo',          name: 'Singö',             lat: 60.15713, lng: 18.7213, region: 'Norra', emoji: '' },
+  { id: 'singo',          name: 'Singö',             lat: 60.15717, lng: 18.72121, region: 'Norra', emoji: '' },
   { id: 'grisslehamn',    name: 'Grisslehamn',       lat: 60.09977, lng: 18.81166, region: 'Norra', emoji: '' },
   // Västra hamnen är gästhamnen (Grisslehamns Marina), tillagd 2026-12-28. Källa i data/hamnlagen.json.
   { id: 'grisslehamn-vastra', name: 'Grisslehamn (västra hamnen)', lat: 60.10269, lng: 18.80015, region: 'Norra', emoji: '' },

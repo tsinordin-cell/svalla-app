@@ -86,6 +86,28 @@ export const VAG_FRAN_LAND_M = 5
 /** Så nära änden på en bro räknas en väg över vatten inte som byggd: det är vägen fram till brofästet. */
 export const BROFASTE_M = 25
 
+/**
+ * Maskernas fönster: rastret delas i fasta fönster på MASKFONSTER_RUTOR rutor
+ * per sida, räknat från rastrets sydvästra hörn. Meternätet i vattenraster()
+ * läggs ut från fönstrets mitt, så samma fönster ger alltid samma nät.
+ * Finmasken och strandmasken räknas båda i de här fönstren. Då beror svaret
+ * för en ruta bara på kartan och rastret, aldrig på vad som räknas runt om.
+ */
+export const MASKFONSTER_RUTOR = 88 // cirka 2,2 km
+/** Fönstret som rutan (rad, kolumn) ligger i: dess första rad och kolumn. */
+export const maskfonsterFor = (r, c) => [r - (r % MASKFONSTER_RUTOR), c - (c % MASKFONSTER_RUTOR)]
+/** Fönstrets rutor [r0, r1) × [c0, c1) och kartutsnittet det räknas i: en ruta extra åt varje håll, för marginalen når in i grannrutorna. */
+export function maskfonster(R, r0, c0) {
+  const r1 = Math.min(R.rows, r0 + MASKFONSTER_RUTOR), c1 = Math.min(R.cols, c0 + MASKFONSTER_RUTOR)
+  return {
+    r1, c1,
+    utsnitt: {
+      s: R.bbox.s + (r0 - 1) * R.cellLat, n: R.bbox.s + (r1 + 1) * R.cellLat,
+      w: R.bbox.w + (c0 - 1) * R.cellLng, e: R.bbox.w + (c1 + 1) * R.cellLng,
+    },
+  }
+}
+
 const rutaX = lng => ((lng + 180) / 360) * N
 const rutaY = lat => ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * N
 const lngAv = fx => (fx / N) * 360 - 180

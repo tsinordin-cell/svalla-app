@@ -55,14 +55,14 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { vattenraster, FORVALD_CACHE, BRYGGA_MARGINAL_M } from './lib/kartvatten.mjs'
+import { vattenraster, maskfonster, FORVALD_CACHE, BRYGGA_MARGINAL_M, MASKFONSTER_RUTOR } from './lib/kartvatten.mjs'
 
 const ROT = fileURLToPath(new URL('..', import.meta.url))
 const UT = join(ROT, 'src/lib/data/land-finmask.json')
 /** Så nära land enligt kartan får en linje gå, i meter. En koordinat med fem decimaler är cirka 1 m grov. */
 const MARGINAL_M = 5
 const DEL = 5 // delrutor per sida
-const FONSTER = 88 // rutor per sida i ett fönster, cirka 2,2 km
+const FONSTER = MASKFONSTER_RUTOR // samma fönster som strandmasken, se kartvatten.mjs
 const PROCESSER = 4
 
 const flagga = namn => process.argv.find(a => a.startsWith(`--${namn}=`))?.slice(namn.length + 3)
@@ -78,15 +78,11 @@ const { s: S, w: W } = R.bbox
 
 /** Ett fönsters rutor med land enligt kartan: [[ruta, mask], …] och kartans datum. */
 async function fonster(r0, c0) {
-  const r1 = Math.min(R.rows, r0 + FONSTER), c1 = Math.min(R.cols, c0 + FONSTER)
+  const { r1, c1, utsnitt } = maskfonster(R, r0, c0)
   let vatten = false
   for (let r = r0; r < r1 && !vatten; r++) for (let c = c0; c < c1; c++) if (!land(r * R.cols + c)) { vatten = true; break }
   if (!vatten) return { rader: [], karta: null }
-  // En ruta extra åt varje håll: marginalen når in i grannrutorna.
-  const m = await vattenraster({
-    s: S + (r0 - 1) * R.cellLat, n: S + (r1 + 1) * R.cellLat,
-    w: W + (c0 - 1) * R.cellLng, e: W + (c1 + 1) * R.cellLng,
-  }, cache)
+  const m = await vattenraster(utsnitt, cache)
   const { B, H } = m
   // Vilken rutkolumn och rutrad hör varje meterruta till?
   const kol = new Int32Array(B), rad = new Int32Array(H)
