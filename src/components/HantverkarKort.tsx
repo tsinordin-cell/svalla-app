@@ -125,7 +125,7 @@ export default function HantverkarKort({ h, oSlug, utanBat = false, behov, visaB
 
       {bild && (
         <span className="hk-bild">
-          <Image src={bild.url} alt={bild.alt} fill sizes="(min-width: 700px) 272px, calc(100vw - 66px)" />
+          <Image src={bild.url} alt={bild.alt} fill sizes="(min-width: 700px) 272px, calc(100vw - 66px)" style={{ objectPosition: `50% ${bild.fokus ?? 50}%` }} />
         </span>
       )}
 

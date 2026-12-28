@@ -127,6 +127,14 @@ const ADMIN_TOOLS: AdminTool[] = [
     color: '#b5591a',
   },
   {
+    href:  '/admin/hantverkare',
+    icon:  <IcoHandshake color="#b5591a" />,
+    title: 'Hantverkarnas bilder',
+    desc:  'Lägg in bild och logga på hantverkarkorten',
+    badge: 'NY',
+    color: '#b5591a',
+  },
+  {
     href:  '/admin/malet',
     icon:  <IcoTarget color="#7c3aed" />,
     title: 'Vägen till miljonen',
