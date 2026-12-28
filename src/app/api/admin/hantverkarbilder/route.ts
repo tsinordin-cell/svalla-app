@@ -37,9 +37,9 @@ function fornya(slug: string) {
 export async function POST(request: Request) {
   const supabase = await createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return nej('Du är inte inloggad. Logga in och försök igen.', 401)
+  if (!user) return NextResponse.json({ error: 'Du är inte inloggad. Logga in och försök igen.' }, { status: 401 })
   const { data: rad } = await adminRad(supabase)
-  if (!rad?.is_admin) return nej('Bara för teamet', 403)
+  if (!rad?.is_admin) return NextResponse.json({ error: 'Bara för teamet' }, { status: 403 })
   const db = getAdminClient()
 
   if (request.headers.get('content-type')?.startsWith('application/json')) {
