@@ -229,14 +229,45 @@ describe('precomputed-routes', () => {
     // 25,6). Sundet ligger nu i farbara-passager.json med en mittlinje mitt
     // emellan land och bryggor (Toms ja samma dag), och vägen är 11,5 km.
     // Brons segelfria höjd är inte känd, och planeraren säger det.
+    //
+    // 2026-12-28: 17 nya hamnar (data/hamnlagen.json, "fler"), 1 052 nya rutter.
+    // Tre gamla rutter lades om med högst 10 m sedan sökningens andra försök
+    // vidgades, ingen blev längre. Tio av de nya ligger över gränsen. MÄTT
+    // samma dag:
+    //   - Gustavsberg till Tynningö (25,5 km mot 7,6) och till Gällnö (44,3
+    //     mot 17,2): samma väg som Gustavsberg till Vaxholm, Rindö och Grinda,
+    //     ut genom Farstavikens inlopp och Baggensstäket och norrut genom
+    //     Skurusundet (avläst på rutterna). Fågelvägen går tvärs över
+    //     Värmdölandet.
+    //   - Mörkö från Tranholmen (125,0 mot 43,1), Storholmen (128,0 mot 46,6)
+    //     och Muskö (66,4 mot 25,5): runt Landsort, som de övriga Mörköparen
+    //     (rutternas sydligaste punkt ligger på 58,79° N).
+    //   - Oaxen från Häringe (3,1 gånger), Nynäshamn, Saltsjöqvarn och
+    //     Strömkajen: Oaxen ligger i Himmerfjärden intill Mörkö, och vägen
+    //     går runt Landsort som Mörköparens.
+    //   - Grisslehamn till Grisslehamns västra hamn: 0,7 km fågelvägen över
+    //     udden och 15,1 km sjövägen runt den, genom sundet vid Singö. Paret
+    //     fick ingen väg alls förrän sökningens andra försök vidgades
+    //     (findRasterPath, 2026-12-28).
+    // MÄTT 2026-12-28 för Mörkö- och Oaxenparen: kartan har Dragets kanal vid
+    // Nynäshamn (58,849° N, 17,891° O), och rastret har den som land.
+    // INTE UNDERSÖKT: hur mycket kortare vägen blir genom den, och hur djup
+    // och bred den är. Den får inte öppnas utan att någon som känner vattnen
+    // har bekräftat den (CLAUDE.md p38).
+    // INTE UNDERSÖKT för Gustavsbergsparen: om en kortare väg finns genom
+    // ett sund som rastret har stängt.
     expect(kvar).toEqual([
       'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',
-      'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
-      'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket',
-      'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
-      'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_vartahamnen',
-      'vartahamnen_to_morko',
+      'grisslehamn_to_grisslehamn-vastra',
+      'gustavsberg_to_gallno', 'gustavsberg_to_grinda', 'gustavsberg_to_rindo',
+      'gustavsberg_to_tynningo', 'gustavsberg_to_vaxholm',
+      'haringe_to_morko', 'haringe_to_oaxen', 'kappala_to_morko', 'kungsangen_to_staket',
+      'morko_to_musko', 'nacka-strand_to_morko', 'nynashamn_to_oaxen',
+      'saltsjoqvarn_to_morko', 'saltsjoqvarn_to_oaxen',
+      'storholmen_to_morko',
+      'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_oaxen', 'stromkajen_to_vartahamnen',
+      'tranholmen_to_morko', 'vartahamnen_to_morko',
     ])
   })
 })

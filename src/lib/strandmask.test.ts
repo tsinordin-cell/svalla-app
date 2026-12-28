@@ -205,6 +205,12 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
     // svängen finns i verkligheten, för hamnen öppnar sig åt väster och de
     // flesta rutter går österut. Ingen av dem går över en brygga, vilket
     // 1 122 rutter gjorde före.
+    // 2026-12-28, med 17 nya hamnar och 1 052 nya rutter: 27 i samma tre hamnar
+    // (Nacka strand 22, Arholma 4, Ingarö 1). Ingen ny hamn har en krok. De
+    // sex nya är rutter från Nacka strand och Arholma till nya hamnar, runt
+    // samma pirhuvud och samma udde som de äldre.
+    // Djurö hade 18 från sitt första läge och fick därför ett läge i
+    // hamnbassängens mynning (data/hamnlagen.json).
     const perHamn = new Map<string, number>()
     for (const r of (fardiga as unknown as { routes: Array<{ id: string; waypoints?: Array<[number, number]> }> }).routes) {
       const w = r.waypoints
@@ -219,5 +225,9 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
   })
 })
 
-/** Ruttändar med krok i precomputed-routes.json, mätt 2026-12-27 med bryggorna som hinder. Ska bara krympa. */
-const KROKAR_KVAR = 21
+/**
+ * Ruttändar med krok i precomputed-routes.json. Ska bara krympa. MÄTT 2026-12-27 med bryggorna som
+ * hinder: 21. MÄTT 2026-12-28 med 1 052 nya rutter: 27, fem fler vid Nacka strand, en vid Arholma och
+ * ingen i en ny hamn.
+ */
+const KROKAR_KVAR = 27

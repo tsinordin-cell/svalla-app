@@ -255,6 +255,21 @@ describe('vägsökningen är strängare än kontrollen', () => {
       expect(vagIRastervatten(vag!).ok, `${JSON.stringify(A)} → ${JSON.stringify(B)}`).toBe(true)
     }
   })
+  it('två punkter nära varandra med lång sjöväg får en väg: andra försöket söker 12 km', () => {
+    // Grisslehamns östra och västra hamn. MÄTT 2026-12-28: 840 m fågelvägen,
+    // 15,1 km sjövägen runt udden, och vägen når 5,4 km norr om hamnarna.
+    // Med en minsta marginal på 4 km i båda försöken blev svaret "ingen väg".
+    const A: [number, number] = [60.09977, 18.81166], B: [number, number] = [60.10269, 18.80015]
+    const vag = findRasterPath(A[0], A[1], B[0], B[1], undefined, { exaktaAndar: true })
+    expect(vag).not.toBeNull()
+    expect(vagIRastervatten(vag!).ok).toBe(true)
+    let km = 0
+    for (let i = 1; i < vag!.length; i++) {
+      km += Math.hypot((vag![i]![0] - vag![i - 1]![0]) * 111.32, (vag![i]![1] - vag![i - 1]![1]) * 111.32 * Math.cos((vag![i]![0] * Math.PI) / 180))
+    }
+    expect(km).toBeGreaterThan(14)
+    expect(km).toBeLessThan(17)
+  })
 })
 
 describe('den fulla kontrollen ser land enligt kartan', () => {
