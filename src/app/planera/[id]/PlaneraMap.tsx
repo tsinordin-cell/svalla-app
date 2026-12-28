@@ -5,6 +5,7 @@ import type { Map as LeafletMap } from 'leaflet'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
 import { spridNalar } from './spridNalar'
+import { kartText, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
 
 type Stop = {
   /** Samma nyckel som raden i listan under kartan (s-<id>). */
@@ -53,7 +54,14 @@ type Props = {
   luftBotten?: number
   /** Nycklarna för stoppen som ligger i rutten (plus i listan under kartan). */
   valda?: string[]
+  /** Områden med tillträdesförbud inom en kilometer från rutten (2026-12-28). */
+  skyddsomraden?: SkyddsomradeForKlient[]
+  /** Zooma in till området med det numret i listan. nr ökar för varje tryck, så att samma område går att visa igen. */
+  visaSkydd?: { nr: number; index: number } | null
 }
+
+/** En skyddad yta som är mindre än så här på skärmen, i pixlar, får en ring kring sig så att den syns på håll. */
+const SKYDD_RING_UNDER_PX = 18
 
 /**
  * Stoppets nål på kartan (2026-12-12, Tom valde "Bygg klart först"). Alla
@@ -102,12 +110,15 @@ function stoppaSidzoom(e: Event) {
   e.preventDefault()
 }
 
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, valda = [] }: Props) {
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, valda = [], skyddsomraden, visaSkydd = null }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
   // Refs to current route polylines so they can be replaced when seaPath updates
   const routeLinesRef = useRef<Array<{ remove: () => void }>>([])
+  const skyddsytorRef = useRef<Array<{ remove: () => void }>>([])
+  // Ytan per område i listans ordning, för "Visa på kartan".
+  const skyddPerOmradeRef = useRef<Array<import('leaflet').Polygon>>([])
   // Stoppens nålar, i samma ordning som stops, så att de kan byta utseende
   // när ett stopp läggs till eller tas bort.
   const stoppNalarRef = useRef<import('leaflet').Marker[]>([])
@@ -337,6 +348,105 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // quality påverkar linjestil — kör om effekten när den ändras.
   // mapReady MÅSTE vara med: utan den ritas aldrig en rutt som anlände före kartan.
   }, [seaPath, quality, mapReady])
+
+  // ── Skyddsområden: ytorna med tillträdesförbud längs rutten ───────────────
+  // 2026-12-28. Ruttsökningen går utanför områdena, och här syns de: den som
+  // ser en yta förstår varför linjen svänger och genar inte genom den. Ytan
+  // ligger under ruttlinjen och nålarna (egen pane), så att den aldrig täcker
+  // dem. Fyllningen är "nonzero": två poster i registret över samma vatten
+  // blir en yta, och ett hål (ring åt andra hållet) förblir ett hål.
+  // Tryck eller peka på en yta visar namnet och när förbudet gäller.
+  // I översikten är en kobbe bara några pixlar. Då ritas en ring kring den,
+  // så att den syns på håll. Ringen tas bort när ytan själv är stor nog på
+  // skärmen, och två ytor på samma plats delar på en ring.
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return
+    let avbruten = false
+    let stada: (() => void) | null = null
+    ;(async () => {
+      const L = (await import('leaflet')).default
+      if (avbruten || !mapRef.current) return
+      const map = mapRef.current
+      skyddsytorRef.current.forEach(y => y.remove())
+      skyddsytorRef.current = []
+      skyddPerOmradeRef.current = []
+      if (!skyddsomraden || skyddsomraden.length === 0) return
+      if (!map.getPane('skyddsomraden')) {
+        // Över kartbilden och sjömärkena (200), under linjer (400) och nålar (600).
+        map.createPane('skyddsomraden').style.zIndex = '350'
+      }
+      const ringar: Array<{ ring: import('leaflet').CircleMarker; grans: import('leaflet').LatLngBounds }> = []
+      const platser = new Set<string>()
+      for (const o of skyddsomraden) {
+        const t = kartText(o)
+        const ruta = () => {
+          const el = document.createElement('div')
+          const rubrik = document.createElement('strong')
+          rubrik.textContent = t.rubrik
+          const rad = document.createElement('div')
+          rad.textContent = t.rad
+          el.append(rubrik, rad)
+          return el
+        }
+        const yta = L.polygon(o.ringar, {
+          pane: 'skyddsomraden', className: 'rv-skyddsyta',
+          color: 'rgba(176,84,18,0.9)', weight: 1.5, dashArray: '5, 4',
+          fillColor: 'rgb(232,146,74)', fillOpacity: 0.3, fillRule: 'nonzero',
+          bubblingMouseEvents: false,
+        }).addTo(map).bindTooltip(ruta(), { sticky: true, direction: 'top' })
+        skyddsytorRef.current.push(yta)
+        skyddPerOmradeRef.current.push(yta)
+        for (const ring of o.ringar) {
+          const grans = L.latLngBounds(ring)
+          const mitt = grans.getCenter()
+          // Två poster i registret över samma kobbe: en ring räcker.
+          const plats = `${mitt.lat.toFixed(3)},${mitt.lng.toFixed(3)}`
+          if (platser.has(plats)) continue
+          platser.add(plats)
+          ringar.push({
+            grans,
+            ring: L.circleMarker(mitt, {
+              pane: 'skyddsomraden', radius: 9, className: 'rv-skyddsyta',
+              color: 'rgba(176,84,18,0.9)', weight: 1.5, dashArray: '3, 3',
+              fillColor: 'rgb(232,146,74)', fillOpacity: 0.25,
+              bubblingMouseEvents: false,
+            }).bindTooltip(ruta(), { direction: 'top' }),
+          })
+        }
+      }
+      const visaRingar = () => {
+        const z = map.getZoom()
+        for (const { ring, grans } of ringar) {
+          const a = map.project(grans.getSouthWest(), z), b = map.project(grans.getNorthEast(), z)
+          const liten = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) < SKYDD_RING_UNDER_PX
+          if (liten && !map.hasLayer(ring)) ring.addTo(map)
+          else if (!liten && map.hasLayer(ring)) ring.remove()
+        }
+      }
+      map.on('zoomend', visaRingar)
+      visaRingar()
+      skyddsytorRef.current.push({ remove: () => ringar.forEach(r => r.ring.remove()) })
+      stada = () => { map.off('zoomend', visaRingar) }
+    })().catch(console.error)
+    return () => { avbruten = true; stada?.() }
+  }, [skyddsomraden, mapReady])
+
+  // "Visa på kartan" i listan: zooma till området med en kilometer runt om,
+  // så att ruttens linje förbi området syns i samma bild.
+  const visaSkyddNr = visaSkydd?.nr ?? 0
+  useEffect(() => {
+    if (!mapReady || !mapRef.current || !visaSkydd) return
+    const yta = skyddPerOmradeRef.current[visaSkydd.index]
+    if (!yta) return
+    const g = yta.getBounds()
+    const dLat = 1000 / 111_320, dLng = dLat / Math.cos((g.getCenter().lat * Math.PI) / 180)
+    mapRef.current.flyToBounds(
+      [[g.getSouth() - dLat, g.getWest() - dLng], [g.getNorth() + dLat, g.getEast() + dLng]],
+      { paddingTopLeft: [24, 24 + luftTopp], paddingBottomRight: [24, 24 + luftBotten], maxZoom: 15, duration: 0.6 },
+    )
+  // Bara ett nytt tryck ska flytta kartan, inte att luften eller listan ändras.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visaSkyddNr, mapReady])
 
   // ── Valda stopp: större nål med bock, övriga nedtonade ─────────────────────
   const valdaNyckel = valda.join(',')

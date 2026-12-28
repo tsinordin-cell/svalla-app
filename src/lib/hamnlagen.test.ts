@@ -72,8 +72,8 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   // Tillagd 2026-12-28. Gästhamnens punkt ligger på strandkanten, närmaste läge utan krok 16,5 m bort.
   gallno: 20,
   haringe: 29,
-  // Tillagd 2026-12-28. Punkten är bryggan själv, närmaste läge 16 m bort.
-  huvudskar: 19,
+  // Tillagd 2026-12-28. Punkten är bryggan själv, närmaste läge utan krok 17 m bort.
+  huvudskar: 20,
   'hasselby-strand': 59,
   ingaro: 23,
   ingmarso: 23,
@@ -82,6 +82,8 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   loka: 35,
   'nacka-strand': 31,
   // Tillagd 2026-12-28. Punkten är färjeläget på stranden, närmaste läge 25 m bort.
+  // Tillagd 2026-12-28. En naturhamn: punkten är ön Gummaskärs mitt, och rutten slutar i vattnet öster om ön.
+  norrpada: 122,
   oaxen: 28,
   resaroe: 41,
   runmaro: 19,
@@ -89,6 +91,9 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   sigtuna: 40,
   slagsta: 27,
   smadalaroe: 22,
+  // Tillagd 2026-12-28. Sundet vid Ytterhamnens brygga är 17 till 21 m brett. Rutten slutar i sundets mynning,
+  // 84 m norr om bryggan: det närmaste läget som håller.
+  'svenska-hogarna': 87,
   trosa: 56,
 }
 
@@ -186,8 +191,8 @@ describe('hamnarnas tidigare lägen', () => {
       const ga = hamnensLagen(a).at(-1)!, gb = hamnensLagen(b).at(-1)!
       if (!slussMellanHamnar(ga[0], ga[1], gb[0], gb[1])) utan.push(`${a.id}→${b.id}`)
     }
-    // 21 hamnar i Mälaren gånger 74 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
-    expect(par).toBe(3108)
+    // 21 hamnar i Mälaren gånger 76 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
+    expect(par).toBe(3192)
     expect(utan).toEqual([])
   })
 })
@@ -206,8 +211,8 @@ describe('ösidans länk till planeraren', () => {
     // 2026-12-28: de 17 nya hamnarna, och två öar vars hamn bär ett annat namn (Torö, Vindö).
     // Väddö har Grisslehamns västra hamn.
     'adelso', 'ankarudden', 'bullero', 'djuro', 'ekno', 'gallno', 'grasko', 'grisslehamn-vastra', 'hasselo',
-    'huvudskar', 'kymmendo', 'musko', 'norrora', 'oaxen',
-    'sollenkroka', 'storholmen', 'svartloga', 'tranholmen', 'tynningo',
+    'huvudskar', 'kymmendo', 'musko', 'norrora', 'norrpada', 'oaxen',
+    'sollenkroka', 'storholmen', 'svartloga', 'svenska-hogarna', 'tranholmen', 'tynningo',
   ]
   it('ingen ö har tappat sin hamn', () => {
     const lankar = new Set<string>()

@@ -3,7 +3,7 @@
  *
  * VARFÖR (2026-12-27): nästan varje hamnpar ligger färdigräknat i
  * src/lib/data/precomputed-routes.json och lämnas ut utan sökning. Ändras
- * rastret, strandkanterna, hamnarnas närområde, passagerna eller zonerna utan att filen räknas om
+ * rastret, strandkanterna, hamnarnas närområde, passagerna, zonerna eller tillträdesförbuden utan att filen räknas om
  * ligger de gamla vägarna kvar: ett sund som öppnas syns då inte i en enda
  * hamnrutt. Det har hänt förut (2026-09-13: Strömkajen till Dalarö låg kvar på
  * 77 km i en månad efter att Baggensstäket öppnats).
@@ -23,8 +23,8 @@ import { fileURLToPath } from 'node:url'
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'lib', 'data')
 
-/** De fem filer landMask.ts läser. Läggs en till där ska den in här. */
-export const UNDERLAGSFILER = ['land-raster.json', 'land-finmask.json', 'land-strandmask.json', 'farbara-passager.json', 'passagezoner.json'] as const
+/** De sex filer landMask.ts läser. Läggs en till där ska den in här. */
+export const UNDERLAGSFILER = ['land-raster.json', 'land-finmask.json', 'land-strandmask.json', 'farbara-passager.json', 'passagezoner.json', 'tilltradesforbud-rutor.json'] as const
 
 export function ruttunderlag(): Record<string, string> {
   const ut: Record<string, string> = {}

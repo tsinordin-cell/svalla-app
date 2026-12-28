@@ -69,12 +69,21 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * Som närmast land går de 13,4 m, vid Strömkajens kaj. Närmast en brygga går
  * linjen till Vaxholm, 5,5 m inne i gästhamnen.
  *
+ * Sandhamn är provad om 2026-12-28, sedan områden med tillträdesförbud
+ * spärrades i ruttsökningen (TILLTRÄDESFÖRBUD i landMask.ts). Linjen gick
+ * inte genom något område och inget ligger inom 400 m från den. Sökningen
+ * kostar lika mycket som förut (2463,312 båda gångerna), men den har valt en
+ * annan av flera vägar som kostar lika: två punkter, 700 och 1 100 m från
+ * Strömkajen, ligger 5 m från den nya linjen, och 46 punkter blev 47. Längden
+ * är densamma, 58,3 km. 0 prov på land, provad var halv meter, som närmast
+ * land 13,0 m vid Strömkajens kaj. Fjäderholmarna och Vaxholm är oförändrade.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> = {
   'stockholm-fjaderholmarna': { km: 6.6, punkter: 10, avtryck: '5cc041aed3fb5219' },
-  'stockholm-sandhamn': { km: 58.3, punkter: 46, avtryck: 'a4a867f346e7340f' },
+  'stockholm-sandhamn': { km: 58.3, punkter: 47, avtryck: '9f3f4cd3202c5687' },
   'stockholm-vaxholm': { km: 20, punkter: 20, avtryck: 'dd42055c43c38eeb' },
 }
 

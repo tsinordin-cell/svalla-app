@@ -362,7 +362,7 @@ describe('hamn till hamn svarar ur filen', () => {
     expect(new Set(ROUTES.map(r => r.id)).size).toBe(ROUTES.length)
   })
 
-  it('filen är räknad på dagens underlag (raster, strandkanter, passager, zoner)', () => {
+  it('filen är räknad på dagens underlag (raster, strandkanter, passager, zoner, tillträdesförbud)', () => {
     // Skiljer det har en datafil ändrats sedan rutterna räknades. Kör då
     // scripts/regenerera-precompute-mot-raster.ts (se KÖR i skriptets huvud):
     // det räknar om varje rutt och skriver det nya fingeravtrycket.
