@@ -10377,7 +10377,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
       "org": "blekingetrafiken.se",
       "vad": "Handelshamnen–Sturkö; Sturköpendeln har juluppehåll 21 december - 6 januari. Vi hänvisar resenärer till buss linje 123. . Tidtabellsdata på sidan: 17 aug–20 dec 2026 måndag–fredag 5 turer Handelshamnen→Bredavik (…), 20 min; 22 juni–16 aug 2026 även helger (…), 20–25 min.",
-      "last": "2026-09-27",
+      "last": "2026-12-28",
       "myndighet": false
     },
     {

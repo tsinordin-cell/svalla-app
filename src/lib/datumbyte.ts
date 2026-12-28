@@ -50,7 +50,12 @@ export const DATUMBYTEN: ReadonlyArray<{ sokvag: string; dagar: readonly string[
   { sokvag: '/guider/aspo-sturko-guide', dagar: ['2027-01-02'] },
   { sokvag: '/guider/host-blekinge-skargard', dagar: ['2027-01-02'] },
   { sokvag: '/guider/vinter-bohuslan', dagar: ['2027-01-07'] },
-  { sokvag: '/guider/weekendresa-host-havet', dagar: ['2027-01-07'] },
+  { sokvag: '/guider/weekendresa-host-havet', dagar: ['2026-12-31', '2027-01-07', '2027-01-17'] },
+  { sokvag: '/guider/romantisk-skargard', dagar: ['2026-12-31'] },
+  { sokvag: '/guider/skargard-pa-budget', dagar: ['2027-01-11'] },
+  { sokvag: '/guider/vinter-oland', dagar: ['2027-01-12'] },
+  { sokvag: '/guider/november-skargard', dagar: ['2027-01-17'] },
+  { sokvag: '/guider/wellness-retreat-skargarden', dagar: ['2027-01-18', '2027-01-25'] },
 ]
 
 /** Dagen före, som "ÅÅÅÅ-MM-DD". */
