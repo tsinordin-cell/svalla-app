@@ -229,14 +229,30 @@ describe('precomputed-routes', () => {
     // 25,6). Sundet ligger nu i farbara-passager.json med en mittlinje mitt
     // emellan land och bryggor (Toms ja samma dag), och vägen är 11,5 km.
     // Brons segelfria höjd är inte känd, och planeraren säger det.
+    //
+    // 2026-12-28: 13 nya hamnar (data/hamnlagen.json, "fler"), 770 nya rutter.
+    // Ingen gammal rutt ändrades. Fem av de nya ligger över gränsen, alla i
+    // de två grupper som redan står här. MÄTT samma dag:
+    //   - Gustavsberg till Tynningö (25,5 km mot 7,6) och till Gällnö (44,3
+    //     mot 17,2): samma väg som Gustavsberg till Vaxholm, Rindö och Grinda,
+    //     ut genom Farstavikens inlopp och Baggensstäket och norrut genom
+    //     Skurusundet (avläst på rutterna). Fågelvägen går tvärs över
+    //     Värmdölandet.
+    //   - Mörkö från Tranholmen (125,0 mot 43,1), Storholmen (128,0 mot 46,6)
+    //     och Muskö (66,4 mot 25,5): runt Landsort, som de övriga Mörköparen
+    //     (rutternas sydligaste punkt ligger på 58,79° N).
+    // INTE UNDERSÖKT, som för de äldre paren: om en kortare väg finns genom
+    // ett sund som rastret har stängt.
     expect(kvar).toEqual([
       'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',
-      'gustavsberg_to_grinda', 'gustavsberg_to_rindo', 'gustavsberg_to_vaxholm',
+      'gustavsberg_to_gallno', 'gustavsberg_to_grinda', 'gustavsberg_to_rindo',
+      'gustavsberg_to_tynningo', 'gustavsberg_to_vaxholm',
       'haringe_to_morko', 'kappala_to_morko', 'kungsangen_to_staket',
-      'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
+      'morko_to_musko', 'nacka-strand_to_morko', 'saltsjoqvarn_to_morko',
+      'storholmen_to_morko',
       'stromkajen_to_frihamnen', 'stromkajen_to_morko', 'stromkajen_to_vartahamnen',
-      'vartahamnen_to_morko',
+      'tranholmen_to_morko', 'vartahamnen_to_morko',
     ])
   })
 })

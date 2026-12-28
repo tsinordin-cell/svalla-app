@@ -51,7 +51,8 @@ const VANTAR: string[] = []
 const MAX_FRAN_OBJEKT_M = 15
 /**
  * Hamnar där rutten börjar längre från objektet än så. Skälet står mätt i
- * varje hamns "not" i data/hamnlagen.json. Listan ska bara krympa.
+ * varje hamns "not" i data/hamnlagen.json. Listan ska bara krympa. En ny hamn
+ * får stå här från början om dess närmaste läge är mätt och skälet står i "not".
  *
  * 2026-12-27, sedan bryggorna i kartan lades in som hinder: 17 hamnar mot 2.
  * En rutt börjar inte på en brygga och korsar ingen. De hamnar som flyttades
@@ -64,6 +65,10 @@ const MAX_FRAN_OBJEKT_M = 15
 const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   birka: 19,
   boson: 32,
+  // Tillagd 2026-12-28. Gästhamnens punkt ligger inne bland bryggorna. Läget är bassängens mynning, 29 m bort.
+  djuro: 32,
+  // Tillagd 2026-12-28. Gästhamnens punkt ligger på strandkanten, närmaste läge utan krok 16,5 m bort.
+  gallno: 20,
   haringe: 29,
   'hasselby-strand': 59,
   ingaro: 23,
@@ -175,7 +180,8 @@ describe('hamnarnas tidigare lägen', () => {
       const ga = hamnensLagen(a).at(-1)!, gb = hamnensLagen(b).at(-1)!
       if (!slussMellanHamnar(ga[0], ga[1], gb[0], gb[1])) utan.push(`${a.id}→${b.id}`)
     }
-    expect(par).toBe(2320)
+    // 21 hamnar i Mälaren gånger 70 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
+    expect(par).toBe(2940)
     expect(utan).toEqual([])
   })
 })
@@ -191,6 +197,9 @@ describe('ösidans länk till planeraren', () => {
     'graddo', 'grinda', 'husaro', 'ingaro', 'ingmarso', 'landsort', 'lido', 'ljustero', 'morko', 'möja', 'namdo',
     'nattaro', 'orno', 'resaroe', 'rindo', 'rodloga', 'runmaro', 'sandhamn', 'singo', 'smadalaroe', 'svartso', 'uto',
     'vaxholm', 'yxlan',
+    // 2026-12-28: de 13 nya hamnarna, och två öar vars hamn bär ett annat namn (Torö, Vindö).
+    'adelso', 'ankarudden', 'djuro', 'ekno', 'gallno', 'grasko', 'hasselo', 'kymmendo', 'musko', 'norrora',
+    'sollenkroka', 'storholmen', 'svartloga', 'tranholmen', 'tynningo',
   ]
   it('ingen ö har tappat sin hamn', () => {
     const lankar = new Set<string>()

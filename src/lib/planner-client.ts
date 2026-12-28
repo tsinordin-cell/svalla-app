@@ -199,6 +199,8 @@ export const DEPARTURES: Departure[] = [
   { id: 'flottvik',       name: 'Flottvik (Märsta)', lat: 59.60911, lng: 17.77619, region: 'Mälaren', emoji: '', water: 'malaren' },   // OSM w206171422
   { id: 'skokloster',     name: 'Skokloster',        lat: 59.70496, lng: 17.62583, region: 'Mälaren', emoji: '', water: 'malaren' },   // OSM n3635989976 (heter "Gästhamnen" i OSM)
   { id: 'staket',         name: 'Stäket',            lat: 59.48901, lng: 17.79616, region: 'Mälaren', emoji: '', water: 'malaren' },   // OSM w640127086
+  // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'adelso', name: 'Adelsö (Hovgården)', lat: 59.36131, lng: 17.53875, region: 'Mälaren', emoji: '', water: 'malaren' },
   // Tullingesjön. Kommentaren här sa tidigare "ihopkopplad med Mälaren via
   // Albysjön/Tumba". Det kan stämma som vattendrag, men UPPMÄTT 2026-08-05
   // finns ingen farbar förbindelse: /api/route/calculate svarar
@@ -221,11 +223,15 @@ export const DEPARTURES: Departure[] = [
   // KÄLLA: https://www.varmdo.se/download/18.7708130c179efba047b65f67/1623831608617/M%C3%A5lbild%20f%C3%B6r%20Gustavsbergs%20hamn%202030.pdf — "Gästhamnen på Kattholmen är unik i regionen" (Värmdö kommun, s. 18, läst 2026-12-13).
   // Läget avläst i Lantmäteriets Min karta vid ortnamnet Kattholmen (Värmdö, natur- och terrängnamn): SWEREF 99 TM N 6581070, E 692115 (läst 2026-12-13), omräknat till WGS84.
   { id: 'gustavsberg',    name: 'Gustavsberg',       lat: 59.32471, lng: 18.37665, region: 'Stockholm', emoji: '' },
+  // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'tranholmen', name: 'Tranholmen', lat: 59.37659, lng: 18.09217, region: 'Stockholm', emoji: '' },
 
   // ── Lidingö ───────────────────────────────────────────────────────────────
   { id: 'boson',          name: 'Bosön',             lat: 59.38386, lng: 18.18155, region: 'Lidingö', emoji: '' },
   { id: 'kappala',        name: 'Käppala',           lat: 59.34902, lng: 18.22533, region: 'Lidingö', emoji: '' },
   { id: 'gashaga',        name: 'Gåshaga',           lat: 59.36185, lng: 18.22691, region: 'Lidingö', emoji: '' },
+  // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'storholmen', name: 'Storholmen', lat: 59.39693, lng: 18.14472, region: 'Lidingö', emoji: '' },
 
   // ── Innerskärgård (Vaxholm – Saltsjöbaden) ────────────────────────────────
   { id: 'saltsjobaden',   name: 'Saltsjöbaden',      lat: 59.27759, lng: 18.31771, region: 'Innerskärgård', emoji: '' },
@@ -240,6 +246,11 @@ export const DEPARTURES: Departure[] = [
   { id: 'grinda',         name: 'Grinda',            lat: 59.41418, lng: 18.55576, region: 'Innerskärgård', emoji: '' },
   { id: 'finnhamn',       name: 'Finnhamn',          lat: 59.48286, lng: 18.82693, region: 'Innerskärgård', emoji: '' },
   { id: 'loka',           name: 'Löka',              lat: 59.41032, lng: 18.89643, region: 'Innerskärgård', emoji: '' },   // OSM n5860551264, tillagd 2026-08-14
+  // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  // Sollenkroka ligger på Vindö i Värmdö kommun. Stod under Norra till 2026-12-28.
+  { id: 'sollenkroka',    name: 'Sollenkroka',       lat: 59.3729, lng: 18.69973, region: 'Innerskärgård', emoji: '' },
+  { id: 'gallno', name: 'Gällnö', lat: 59.39639, lng: 18.64488, region: 'Innerskärgård', emoji: '' },
+  { id: 'tynningo', name: 'Tynningö', lat: 59.39307, lng: 18.37647, region: 'Innerskärgård', emoji: '' },
 
   // ── Mellanskärgård (Möja, Sandhamn-bältet) ────────────────────────────────
   { id: 'ingaro',         name: 'Ingarö',            lat: 59.221, lng: 18.54014, region: 'Mellanskärgård', emoji: '' },
@@ -252,6 +263,10 @@ export const DEPARTURES: Departure[] = [
   { id: 'möja',           name: 'Möja',              lat: 59.40389, lng: 18.87486, region: 'Mellanskärgård', emoji: '' },
   { id: 'ramsmora',       name: 'Ramsmora (Möja)',   lat: 59.42842, lng: 18.91249, region: 'Mellanskärgård', emoji: '' },
   { id: 'sandhamn',       name: 'Sandhamn',          lat: 59.29012, lng: 18.91222, region: 'Mellanskärgård', emoji: '' },
+  // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'djuro', name: 'Djurö (Djurönäset)', lat: 59.29987, lng: 18.67745, region: 'Mellanskärgård', emoji: '' },
+  { id: 'ekno', name: 'Eknö', lat: 59.30553, lng: 18.85089, region: 'Mellanskärgård', emoji: '' },
+  { id: 'hasselo', name: 'Hasselö', lat: 59.31644, lng: 18.84494, region: 'Mellanskärgård', emoji: '' },
 
   // ── Södra (Dalarö och söder) ──────────────────────────────────────────────
   { id: 'smadalaroe',     name: 'Smådalarö',         lat: 59.16023, lng: 18.4481, region: 'Södra', emoji: '' },
@@ -270,9 +285,11 @@ export const DEPARTURES: Departure[] = [
   { id: 'morko',          name: 'Mörkö',             lat: 59.0478, lng: 17.69124, region: 'Södra', emoji: '' },
   // Hamnen, inte en gata i stan (2026-12-13). UPPMÄTT mot ResRobot (Samtrafikens hållplatsregister) location.nearbystops 2026-12-13: "Trosa hamn", 740025406
   { id: 'trosa',          name: 'Trosa',             lat: 58.88997, lng: 17.5518, region: 'Södra', emoji: '' },
+  // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'kymmendo', name: 'Kymmendö', lat: 59.11131, lng: 18.48937, region: 'Södra', emoji: '' },
+  { id: 'musko', name: 'Muskö (Mickrum)', lat: 59.01825, lng: 18.13265, region: 'Södra', emoji: '' },
 
   // ── Norra (Roslagen) ──────────────────────────────────────────────────────
-  { id: 'sollenkroka',    name: 'Sollenkroka',       lat: 59.3729, lng: 18.69973, region: 'Norra', emoji: '' },
   { id: 'norrtälje',      name: 'Norrtälje',         lat: 59.75637, lng: 18.72196, region: 'Norra', emoji: '' },
   { id: 'graddo',         name: 'Gräddö',            lat: 59.76587, lng: 19.02983, region: 'Norra', emoji: '' },
   { id: 'furusund',       name: 'Furusund',          lat: 59.66104, lng: 18.91862, region: 'Norra', emoji: '' },
@@ -287,6 +304,10 @@ export const DEPARTURES: Departure[] = [
   { id: 'singo',          name: 'Singö',             lat: 60.15713, lng: 18.7213, region: 'Norra', emoji: '' },
   { id: 'grisslehamn',    name: 'Grisslehamn',       lat: 60.09977, lng: 18.81166, region: 'Norra', emoji: '' },
   { id: 'soderarm',       name: 'Söderarm fyr',      lat: 59.75114, lng: 19.40502, region: 'Norra', emoji: '' },
+  // Tillagda 2026-12-28: öar med egen sida som saknade hamn i planeraren. Källa per hamn i data/hamnlagen.json.
+  { id: 'norrora', name: 'Norröra', lat: 59.64258, lng: 19.02042, region: 'Norra', emoji: '' },
+  { id: 'grasko', name: 'Gräskö', lat: 59.68484, lng: 19.01696, region: 'Norra', emoji: '' },
+  { id: 'svartloga', name: 'Svartlöga', lat: 59.58023, lng: 19.06676, region: 'Norra', emoji: '' },
 ]
 
 const normNamn = (s: string) =>
@@ -294,9 +315,10 @@ const normNamn = (s: string) =>
 
 /**
  * Hamnen i planeraren som hör till en ö, för länken "Planera en rutt hit" på
- * ösidan. Bara exakt namnträff, och bara om hamnen ligger inom 5 km från öns
- * mittpunkt när den är känd. Närmaste-hamn-gissning gav fel ö (Torö blev
- * Ankarudden, Vindö blev Sollenkroka), så hellre ingen länk än fel mål.
+ * ösidan. Namnträff, eller en läst rad i HAMN_FOR_O nedan, och bara om hamnen
+ * ligger inom 5 km från öns mittpunkt när den är känd. Närmaste hamn gissas
+ * aldrig: en ö utan egen hamn fick då en hamn på en annan ö. Hellre ingen
+ * länk än fel mål.
  *
  * Två öar är så stora att hamnen ligger längre bort än 5 km från mittpunkten
  * sedan hamnarna flyttades till sina bryggor (2026-12-27). MÄTT: Ljusterö
@@ -304,9 +326,24 @@ const normNamn = (s: string) =>
  * norra sundet). De har en egen gräns i stället för att gränsen höjs för alla.
  */
 const STOR_O_KM: Record<string, number> = { ljustero: 10, morko: 9 }
+/**
+ * Öar vars hamn i planeraren bär ett annat namn än ön (2026-12-28). Varje rad
+ * är läst, ingen är gissad på avstånd, och gränsen på 5 km gäller också här:
+ *   - Torö: hamnen heter "Ankarudden (Torö)". Kartans färjebrygga Ankaruddens
+ *     brygga ligger i Herrhamra på Torö (OpenStreetMap, omvänd geokodning).
+ *   - Vindö: öns egen sida anger Sollenkroka brygga som öns hamn (varmdo.se,
+ *     se harbors för vindo i src/app/o/island-data.ts).
+ *   - Adelsö, Djurö och Muskö: hamnens namn bär platsen inom parentes, se
+ *     data/hamnlagen.json.
+ * Väddö står inte här: öns sida anger Grisslehamns Marina i västra hamnen,
+ * och planerarens Grisslehamn är östra hamnen mot Ålands hav.
+ */
+const HAMN_FOR_O: Record<string, string> = {
+  toro: 'ankarudden', vindo: 'sollenkroka', adelso: 'adelso', djuro: 'djuro', musko: 'musko',
+}
 export function planeraHamnForO(namn: string, lat?: number | null, lng?: number | null): Departure | null {
   const n = normNamn(namn)
-  const d = DEPARTURES.find(x => normNamn(x.name) === n)
+  const d = DEPARTURES.find(x => normNamn(x.name) === n) ?? DEPARTURES.find(x => x.id === HAMN_FOR_O[n])
   if (!d) return null
   if (lat != null && lng != null && haversineKm(lat, lng, d.lat, d.lng) > (STOR_O_KM[d.id] ?? 5)) return null
   return d
