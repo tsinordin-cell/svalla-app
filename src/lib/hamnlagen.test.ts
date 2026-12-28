@@ -91,7 +91,7 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   sigtuna: 40,
   slagsta: 27,
   smadalaroe: 22,
-  // Tillagd 2026-12-28. En naturhamn: punkten är ön Bäckskärets mitt, och rutten slutar mitt i sundet väster om ön,
+  // Tillagd 2026-12-28. En naturhamn: punkten är ön Bäckskärets mitt, och rutten slutar i sundet väster om ön,
   // 100 m från stranden. MÄTT 312 m mellan öns mitt och ruttens ände.
   'stora-nassa': 315,
   // Tillagd 2026-12-28. Sundet vid Ytterhamnens brygga är 17 till 21 m brett. Rutten slutar i sundets mynning,

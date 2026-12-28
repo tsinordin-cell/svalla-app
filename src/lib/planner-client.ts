@@ -272,7 +272,7 @@ export const DEPARTURES: Departure[] = [
   { id: 'svenska-hogarna', name: 'Svenska Högarna (Ytterhamnen)', lat: 59.44504, lng: 19.50914, region: 'Mellanskärgård', emoji: '' },
   // Naturhamn, ingen brygga. Länsstyrelsen namnger Gummaskär, med torrdass och sopbod. Rutten slutar i vattnet öster om ön. Källa i data/hamnlagen.json.
   { id: 'norrpada', name: 'Norrpada (naturhamn vid Gummaskär)', lat: 59.62942, lng: 19.26922, region: 'Norra', emoji: '' },
-  // Naturhamn, ingen brygga. Länsstyrelsen nämner naturhamnar på Bäckskäret, där tältning är tillåten. Rutten slutar mitt i sundet mellan Stora Bonden och Bäckskäret, 100 m från ön. Källa i data/hamnlagen.json.
+  // Naturhamn, ingen brygga. Länsstyrelsen nämner naturhamnar på Bäckskäret, där tältning är tillåten. Rutten slutar i sundet mellan Stora Bonden och Bäckskäret, 100 m från ön. Källa i data/hamnlagen.json, kända grund i data/kanda-grund.json.
   { id: 'stora-nassa', name: 'Stora Nassa (naturhamn vid Bäckskäret)', lat: 59.44178, lng: 19.20514, region: 'Mellanskärgård', emoji: '' },
 
   // ── Södra (Dalarö och söder) ──────────────────────────────────────────────
