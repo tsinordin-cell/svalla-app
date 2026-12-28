@@ -45,7 +45,7 @@ const BBOXES = {
   // enda av 67 hamnar som aldrig kunde få en rutt. Grisslehamn låg dessutom
   // bara 430 m innanför kanten, vilket är för tunt för en mask som ska klara
   // vägsökning runt en hamn.
-  stockholm: [58.70, 17.20, 60.50, 19.46], // östgränsen 19.40 → 19.46 2026-12-27 (Söderarm), se build-land-raster.mjs
+  stockholm: [58.70, 17.20, 60.50, 19.56], // östgränsen 19.40 → 19.46 2026-12-27 (Söderarm), → 19.56 2026-12-28 (Svenska Högarna), se build-land-raster.mjs
   // Hela svenska kusten inkl. Vänern/Vättern-regionen. Tung: räkna med
   // flera hundra MB rå-JSON och lång körtid.
   sweden: [55.00, 10.50, 66.00, 24.50],

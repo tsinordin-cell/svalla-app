@@ -34,11 +34,13 @@
  * brygga ligger i den eller inom BRYGGA_MARGINAL_M meter (scripts/lib/kartvatten.mjs).
  *
  * FINMASKEN OCH STRANDMASKEN I SAMMA RUTA. I en vattenruta med spärrad mitt
- * läser vägsökningen bara den här filen. De två maskerna räknas i var sitt
- * meternät och kan skilja sig någon meter. MÄTT av en oberoende granskning
- * 2026-12-27: i 60 av 324 sådana rutor var 75 delrutor spärrade i finmasken
- * men fria här. Därför läggs finmaskens spärrade delrutor till i de rutorna:
- * det som finmasken spärrar är spärrat också här.
+ * läser vägsökningen bara den här filen. Finmaskens spärrade delrutor läggs
+ * till i de rutorna: det som finmasken spärrar är spärrat också här.
+ * MÄTT av en oberoende granskning 2026-12-27, då maskerna räknades i var sitt
+ * meternät: i 60 av 324 sådana rutor var 75 delrutor spärrade i finmasken men
+ * fria här. Sedan 2026-12-28 räknas båda i samma fasta fönster (se
+ * MASKFONSTER_RUTOR i lib/kartvatten.mjs), och tillägget är 0 delrutor.
+ * Skriptet skriver ut talet vid varje körning. Tillägget står kvar som spärr.
  *
  * ORDNING: build-land-raster.mjs, oppna-passager-i-raster.mjs,
  * bygg-finmask.mjs, sedan det här skriptet. Filens huvud bär fingeravtryck av
@@ -53,7 +55,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { vattenraster, FORVALD_CACHE, BRYGGA_MARGINAL_M } from './lib/kartvatten.mjs'
+import { vattenraster, maskfonster, maskfonsterFor, FORVALD_CACHE, BRYGGA_MARGINAL_M } from './lib/kartvatten.mjs'
 
 const ROT = fileURLToPath(new URL('..', import.meta.url))
 const UT = join(ROT, 'src/lib/data/land-strandmask.json')
@@ -86,19 +88,30 @@ const { s: S, w: W } = R.bbox
 const lagen = Object.keys(hamnar).sort().map(id => `${id}:${hamnar[id].lage[0]},${hamnar[id].lage[1]}`).join('|')
 
 const masker = new Map()
-let medFinmask = 0
+let medFinmask = 0, tillagda = 0
+const bitar = n => { let a = 0; for (; n; n &= n - 1) a++; return a }
 const kartor = new Set()
+// Vilka rutor som ska räknas, per fönster. Fönstren är fasta (se MASKFONSTER_RUTOR
+// i kartvatten.mjs) och samma som finmaskens, så att en rutas svar inte beror på
+// var hamnen ligger eller på vilka andra hamnar som finns. MÄTT 2026-12-28, då
+// fönstret ännu lades kring varje hamns eget läge: Svenska Högarnas läge var en
+// fri delruta när masken byggdes kring en punkt 30 m bort och spärrad när den
+// byggdes kring läget självt. Meternätet låg en bråkdels meter annorlunda.
+const behov = new Map()
 for (const id of Object.keys(hamnar).sort()) {
   const [lat, lng] = hamnar[id].lage
   const rad0 = Math.floor((lat - S) / R.cellLat), kol0 = Math.floor((lng - W) / R.cellLng)
   const r0 = Math.max(0, rad0 - RADIE_RUTOR), r1 = Math.min(R.rows, rad0 + RADIE_RUTOR + 1)
   const c0 = Math.max(0, kol0 - RADIE_RUTOR), c1 = Math.min(R.cols, kol0 + RADIE_RUTOR + 1)
-  if (r0 >= r1 || c0 >= c1) continue // hamnen ligger utanför rastret
-  // En ruta extra åt varje håll: marginalen når in i grannrutorna.
-  const m = await vattenraster({
-    s: S + (r0 - 1) * R.cellLat, n: S + (r1 + 1) * R.cellLat,
-    w: W + (c0 - 1) * R.cellLng, e: W + (c1 + 1) * R.cellLng,
-  }, cache)
+  for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) {
+    const [fr, fc] = maskfonsterFor(r, c)
+    const nyckel = fr * R.cols + fc
+    if (!behov.has(nyckel)) behov.set(nyckel, { fr, fc, rutor: new Set() })
+    behov.get(nyckel).rutor.add(r * R.cols + c)
+  }
+}
+for (const { fr, fc, rutor } of [...behov.values()].sort((a, b) => a.fr - b.fr || a.fc - b.fc)) {
+  const m = await vattenraster(maskfonster(R, fr, fc).utsnitt, cache)
   kartor.add(m.karta)
   const { B, H } = m
   const kol = new Int32Array(B), rad = new Int32Array(H)
@@ -128,9 +141,8 @@ for (const id of Object.keys(hamnar).sort()) {
   const kFran = new Map(), kTill = new Map(), yFran = new Map(), yTill = new Map()
   for (let k = 0; k < B; k++) { if (!kFran.has(kol[k])) kFran.set(kol[k], k); kTill.set(kol[k], k + 1) }
   for (let y = 0; y < H; y++) { if (!yFran.has(rad[y])) yFran.set(rad[y], y); yTill.set(rad[y], y + 1) }
-  for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) {
-    const i = r * R.cols + c
-    if (masker.has(i)) continue
+  for (const i of [...rutor].sort((a, b) => a - b)) {
+    const r = Math.floor(i / R.cols), c = i % R.cols
     const ka = kFran.get(c), kb = kTill.get(c), ya = yFran.get(r), yb = yTill.get(r)
     if (ka === undefined || ya === undefined) throw new Error(`rutan ${i} saknas i kartfönstret`)
     let mask = 0
@@ -143,7 +155,7 @@ for (const id of Object.keys(hamnar).sort()) {
     // Landrutor, och vattenrutor vars mitt är spärrad: dem gör finmasken till land (regel 1 där).
     // I en sådan vattenruta läggs finmaskens spärrade delrutor till, så att de två maskerna aldrig säger emot varandra.
     const fin = land(i) ? 0 : FIN.get(i) ?? 0
-    if ((fin & MITT) !== 0) { mask |= fin; medFinmask++ }
+    if ((fin & MITT) !== 0) { tillagda += bitar(fin & ~mask); mask |= fin; medFinmask++ }
     if (land(i) || (mask & MITT) !== 0) masker.set(i, mask)
   }
 }
@@ -172,5 +184,6 @@ const fil = {
   data: Buffer.from(data.buffer).toString('base64'),
 }
 console.log(`karta ${fil._meta.karta}: ${Object.keys(hamnar).length} hamnar, ${masker.size} rutor provade, ${rader.length} har minst en fri delruta`)
+console.log(`vattenrutor med spärrad mitt: ${medFinmask}, delrutor som bara finmasken spärrar: ${tillagda}`)
 if (TORR) console.log('TORRKÖRNING: ingenting skrivet.')
 else { writeFileSync(UT, JSON.stringify(fil) + '\n'); console.log(`skrev ${UT}`) }

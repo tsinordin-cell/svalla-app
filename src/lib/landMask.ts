@@ -48,6 +48,7 @@ import passageData from './data/farbara-passager.json'
 import zonData from './data/passagezoner.json'
 import finData from './data/land-finmask.json'
 import strandData from './data/land-strandmask.json'
+import forbudData from './data/tilltradesforbud-rutor.json'
 
 const R = landRaster as {
   format: string
@@ -77,6 +78,80 @@ function filLand(r: number, c: number): boolean {
 
 /** Samma fråga med rutans nummer (rad * kolumner + kolumn). Numret ska ligga i rastret. */
 const landNr = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
+
+// ── TILLTRÄDESFÖRBUD: vatten där man inte får färdas ──────────────────────
+//
+// 2026-12-28. Toms önskemål: "vi ska kunna garantera vart man kan åka och inte åka".
+// I skärgården finns fågel- och sälskyddsområden där det under delar av året
+// är förbjudet att färdas eller vistas, också på vattnet intill öarna.
+// Underlaget kände bara till land och vatten. MÄTT den dagen mot
+// Naturvårdsverkets register: 496 av 2 988 färdigräknade rutter gick genom ett
+// sådant område, flest vid Nåttarö, Gålö, Stora Nassa och i Nämdöskärgården.
+//
+// tilltradesforbud-rutor.json (scripts/bygg-tilltradesforbud.mjs) har varje
+// ruta som något område rör. Här görs de till land, före finmasken och
+// strandmasken, så att allt som frågar om en ruta är land får samma svar:
+// vägsökningen, genvägarna, kontrollen av en sparad väg och frågan om en
+// punkt går att starta från.
+//
+// Spärren gäller året runt fast förbuden gäller delar av året. En färdig rutt
+// vet inte vilket datum den används, och omvägen är kort: de flesta områden
+// är en ö med hundra meter vatten omkring.
+//
+// Strandmasken får inte öppna en sådan ruta igen (se STRAND nedan): den gör
+// landrutor nära en hamn farbara där kartan har vatten, och ett förbud kan
+// ligga inom hamnens fönster. MÄTT: Svenska Högarnas ruttände ligger 81 m från
+// förbudet kring Skrubban.
+//
+// MÄTT efter omräkningen samma dag: 0 rutter genom ett område, provat var 5:e
+// meter mot områdenas egna gränser (scripts/kontrollera-rutter-mot-
+// tilltradesforbud.mjs). Inget hamnpar tappade sin väg (33 utan väg före och
+// efter). Störst omväg 1,2 km, Svenska Högarna till Grisslehamn, medianen för
+// de 496 är 10 m. Rutan intill en spärrad ruta får samma påslag som rutan
+// intill land (cellNearLand), så vägen håller en ruta från gränsen där det går.
+//
+// 1 150 rutter som aldrig gick nära ett område fick också en ny linje. MÄTT på
+// åtta av dem: sökningen kostar lika mycket före och efter, till sista
+// siffran (Strömkajen till Sandhamn 2463,312 båda gångerna). Många rutvägar
+// kostar lika, och vilken som väljs beror på ordningen i sökningens kö, som
+// ändras när rutor faller bort. Linjen som dras ur rutvägen kan då skilja upp
+// till 1,2 km på en rutt på tio mil. Det är inte ett fel i spärren, men det
+// betyder att en ändring i underlaget flyttar rutter den inte rör.
+const FORBUDBIT = new Uint8Array(BITS.length)
+let FORBUD_RUTOR = 0
+let FORBUD_VATTEN = 0
+{
+  const f = forbudData as { rows: number; cols: number; data: string }
+  if (f.rows !== R.rows || f.cols !== R.cols) {
+    throw new Error('landMask: tilltradesforbud-rutor.json hör till ett annat raster, kör scripts/bygg-tilltradesforbud.mjs')
+  }
+  const bytes: Uint8Array = typeof Buffer !== 'undefined'
+    ? new Uint8Array(Buffer.from(f.data, 'base64'))
+    : Uint8Array.from(atob(f.data), c => c.charCodeAt(0))
+  const tal = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  for (let o = 0; o + 8 <= bytes.length; o += 8) {
+    const start = tal.getUint32(o, true), antal = tal.getUint32(o + 4, true)
+    for (let i = start; i < start + antal; i++) {
+      FORBUD_RUTOR++
+      if (!landNr(i)) FORBUD_VATTEN++
+      FORBUDBIT[i >> 3] = FORBUDBIT[i >> 3]! | (1 << (i & 7))
+      BITS[i >> 3] = BITS[i >> 3]! | (1 << (i & 7))
+    }
+  }
+}
+const iForbud = (i: number): boolean => (FORBUDBIT[i >> 3]! & (1 << (i & 7))) !== 0
+
+/** Ligger punkten i en ruta som ett område med tillträdesförbud rör? Utanför rastret: nej. */
+export function iTilltradesforbud(lat: number, lng: number): boolean {
+  const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
+  if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
+  return iForbud(r * R.cols + c)
+}
+
+/** Läget för testerna: hur många rutor förbuden spärrar, och hur många av dem som var vatten i rasterfilen. */
+export function tilltradesforbudLage(): { rutor: number; vatten: number } {
+  return { rutor: FORBUD_RUTOR, vatten: FORBUD_VATTEN }
+}
 
 // ── FINMASKEN: land enligt kartan inne i rutor som filen kallar vatten ────
 //
@@ -195,7 +270,8 @@ const STRAND = new Map<number, number>()
   for (let o = 0; o + 8 <= bytes.length; o += 8) {
     const i = tal.getUint32(o, true)
     // Bara landrutor: en ruta som är vatten har sina delrutor i finmasken.
-    if (landNr(i)) STRAND.set(i, tal.getUint32(o + 4, true))
+    // Inte en ruta med tillträdesförbud: den ska förbli spärrad i sin helhet.
+    if (landNr(i) && !iForbud(i)) STRAND.set(i, tal.getUint32(o + 4, true))
   }
 }
 
