@@ -137,7 +137,7 @@ describe('rutterna och hamnarna', () => {
         const steg = Math.max(1, Math.ceil(m / 10))
         // Bara områden vars ram benet når kan träffas. De flesta ben når inget.
         const s = Math.min(la1, la2), n = Math.max(la1, la2), v = Math.min(ln1, ln2), o = Math.max(ln1, ln2)
-        const nara = omraden.filter(a => a.ram[0] <= n && a.ram[2] >= s && a.ram[1] <= o && a.ram[3] >= v)
+        const nara = omraden.filter(a => a.ram[0]! <= n && a.ram[2]! >= s && a.ram[1]! <= o && a.ram[3]! >= v)
         prov += steg + 1
         for (let k = 0; k <= steg && !traff && nara.length > 0; k++) {
           const la = la1 + ((la2 - la1) * k) / steg, ln = ln1 + ((ln2 - ln1) * k) / steg
