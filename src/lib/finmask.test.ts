@@ -5,7 +5,7 @@ import finmask from './data/land-finmask.json'
 import strandmask from './data/land-strandmask.json'
 import zoner from './data/passagezoner.json'
 import fardiga from './data/precomputed-routes.json'
-import { findRasterPath, finmaskLage, pointOnLand, ruttensAndpunkt, vagIRastervatten } from './landMask'
+import { findRasterPath, finmaskLage, iTilltradesforbud, pointOnLand, ruttensAndpunkt, vagIRastervatten } from './landMask'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { DEPARTURES } from './planner-client'
 
@@ -109,7 +109,17 @@ describe('land-finmask.json hör ihop med land-raster.json', () => {
     for (const m of MASK.values()) if (m & MITT) mitt++
     expect(MASK.size).toBe(F._meta.rutor)
     expect(mitt).toBe(F._meta.rutorMedSparradMitt)
-    expect(finmaskLage()).toEqual({ rutor: MASK.size - mitt, stangda: mitt })
+    // Rutor med tillträdesförbud är land i sin helhet innan finmasken läses
+    // (2026-12-28, se landMask.ts), så de räknas inte i det vägsökningen läst in.
+    let forbud = 0, forbudMitt = 0
+    for (const [i, m] of MASK) {
+      if (!iTilltradesforbud(R.bbox.s + (Math.floor(i / R.cols) + 0.5) * R.cellLat, R.bbox.w + ((i % R.cols) + 0.5) * R.cellLng)) continue
+      if (m & MITT) forbudMitt++
+      else forbud++
+    }
+    // MÄTT 2026-12-28: 1 588 av finmaskens rutor ligger i ett förbud, 135 av dem med spärrad mitt.
+    expect(forbud + forbudMitt).toBeGreaterThan(1000)
+    expect(finmaskLage()).toEqual({ rutor: MASK.size - mitt - forbud, stangda: mitt - forbudMitt })
     // MÄTT 2026-12-26 mot kartan 20261220: 52 713 rutor, 3 230 med spärrad mitt.
     // 2026-12-27, med bryggorna som hinder: 64 979 rutor, 7 194 med spärrad mitt,
     // 12 377 med en brygga i sig. 105 av rutorna ligger i passagezonerna.
