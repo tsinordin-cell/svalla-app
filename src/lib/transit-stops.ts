@@ -16,6 +16,18 @@ export const CENTRALEN_ID = '740000001' // Stockholm Centralstation
 export const SALTHOLMEN_ID = '740001206' // Göteborg Saltholmen — södra skärgårdens färjeläge
 export const GOTEBORG_C_ID = '740000002' // Göteborg Centralstation
 export const KARLSKRONA_C_ID = '740000230' // Karlskrona Centralstation
+// Färja och buss, FRÅN-väljaren (2026-12-28). Id:n som redan var låsta i ferries.ts
+// eller som öns destStopId i den här filen. Slussen fanns inte som låst id:
+// Uppmätt 2026-12-28 med /api/transit/stop-lookup?q=Slussen bussterminal:
+// "Slussen bussterminal (Stockholm kn)", 740078987 (plats 1). Inte T-banan
+// 740020101, inte kajen 740034486, inte Slussen på Orust.
+export const SLUSSEN_BUSS_ID = '740078987' // Slussen bussterminal
+export const VAXHOLM_ID = '740098250' // Vaxholm, samma id som vaxholm.destStopId
+export const ARSTA_BRYGGA_ID = '740001394' // Årsta brygga, HALLPLATS_ID wxb-uto.fran
+export const SOLLENKROKA_BRYGGA_ID = '740001309' // Sollenkroka brygga, HALLPLATS_ID wxb-moja.fran
+export const DALARO_ID = '740001036' // Dalarö Hotellbryggan, samma id som dalaro.destStopId
+export const ASATTRA_ID = '740020573' // Åsättra (Ljusterö) brygga, samma id som ljustero.destStopId
+export const FURUSUND_ID = '740025063' // Furusund brygga, samma id som furusund.destStopId
 
 export interface IslandTransitConfig {
   /** Verified Trafiklab stop-ID för öns brygga. */

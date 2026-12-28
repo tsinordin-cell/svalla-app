@@ -153,6 +153,15 @@ describe('återanvändning av svar (kvoten 2026-12-23)', () => {
     expect(f.anrop.some(u => u.searchParams.get('date') === '2026-12-24')).toBe(true)
   })
 
+  it('olika startpunkter delar inte cache: Stavsnäs får inte Strömkajens svar', async () => {
+    const f = stubba(() => ({ body: { Trip: [] } }))
+    const { fetchTripsResult } = await ladda()
+    await fetchTripsResult('740020691', '740020694', 4, FRAN)
+    await fetchTripsResult('740001312', '740020694', 4, FRAN)
+    await fetchTripsResult('740020691', '740020694', 4, FRAN)
+    expect(f.anrop.map(u => u.searchParams.get('originId'))).toEqual(['740020691', '740001312'])
+  })
+
   it('avgångar från nu frågas på nytt när klockslaget byts, och cachetiderna skickas med', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2026-12-23T12:00:00Z'))

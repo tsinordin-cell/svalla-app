@@ -64,7 +64,7 @@ export default async function PlaneraPage({ searchParams }: { searchParams: Prom
       myRoutes={myRoutes}
       batt={batt}
       turer={turer}
-      kollektivaMal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn }))}
+      kollektivaMal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn, destStopId: m.destStopId, originStopId: m.originStopId }))}
       satt={satt === 'farja' ? 'farja' : 'bat'}
       vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />

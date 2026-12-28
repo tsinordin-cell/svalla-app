@@ -1,8 +1,11 @@
 /**
- * GET /api/transit/last-departure?dest=<slug>[&date=YYYY-MM-DD]
+ * GET /api/transit/last-departure?dest=<slug>[&date=YYYY-MM-DD][&fran=<slug>]
  *
  * `date` (2026-09-28, dagsplaneraren): sista avgång en annan dag, i dag
  * t.o.m. 14 dagar fram. Ogiltigt datum → 400.
+ *
+ * `fran` (2026-12-28): slug för en verifierad knutpunkt. Utelämnad är öns
+ * vanliga startpunkt. Hemresan går till samma startpunkt. Okänd slug → 400.
  *
  * Returnerar dagens SISTA avgång från fastlandet → ön (forward) OCH
  * dagens sista avgång från ön → fastlandet (return). Den senare är det
@@ -24,6 +27,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getIslandTransit } from '@/lib/transit-stops'
 import { fetchLastTripOfDayMedFel } from '@/lib/trafiklab'
 import { parseTransitDate } from '@/lib/transitDate'
+import { tolkaFran, ursprungFor } from '@/lib/avgangsplatser'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { klientIp } from '@/lib/klientIp'
 
@@ -58,17 +62,23 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'stangd', slug, stangd: cfg.stangd, outbound: null, return: null }, { status: 200 })
   }
 
+  const franTolkat = tolkaFran(req.nextUrl.searchParams.get('fran'))
+  if (franTolkat === 'ogiltig' || franTolkat.slag === 'position') {
+    return NextResponse.json({ error: 'invalid_origin' }, { status: 400 })
+  }
+  const ursprung = ursprungFor(cfg, franTolkat)
+
   // Parallella anrop: outbound och return är oberoende
   const [ut, hem] = await Promise.all([
-    fetchLastTripOfDayMedFel(cfg.originStopId, cfg.destStopId, datum ?? undefined, 'slut'),
-    fetchLastTripOfDayMedFel(cfg.destStopId, cfg.originStopId, datum ?? undefined, 'start'),
+    fetchLastTripOfDayMedFel(ursprung.stopId, cfg.destStopId, datum ?? undefined, 'slut'),
+    fetchLastTripOfDayMedFel(cfg.destStopId, ursprung.stopId, datum ?? undefined, 'start'),
   ])
   const fel = ut.fel ?? hem.fel ?? null
 
   return NextResponse.json(
     {
       slug,
-      originName: cfg.originStopName,
+      originName: ursprung.stopName,
       destName: cfg.destStopName,
       date: datum,
       bestallning: cfg.bestallning ?? null,

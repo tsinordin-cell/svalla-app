@@ -1,15 +1,18 @@
 /**
- * GET /api/transit/resa?dest=<slug>[&date=YYYY-MM-DD][&lat=..&lng=..]
+ * GET /api/transit/resa?dest=<slug>[&date=YYYY-MM-DD][&lat=..&lng=..][&fran=<slug>]
  *
  * Färja och buss i Planera (2026-12-17, upplägg A). Ett anrop ger allt
  * resesidan visar: de fyra första resorna till ön och dagens sista båt hem.
  *
  *  - Utan lat/lng: från öns avgångshamn i transit-stops.ts, som /utflykt.
+ *  - fran=<slug>: från en verifierad knutpunkt i avgangsplatser.ts (2026-12-28).
+ *    Okänd slug ger 400. Position vinner över fran.
  *  - Med lat/lng: från den positionen. ResRobot räknar själv ut promenaden och
  *    bussen eller tåget till båten. Positionen avrundas till tre decimaler
  *    (ungefär 100 m) innan den skickas vidare, och den sparas inte.
  *  - Sista båten hem: från ön till avgångshamnen (fetchLastTripOfDay, samma
- *    regel som ösidorna: benet som lämnar ön måste vara en båt).
+ *    regel som ösidorna: benet som lämnar ön måste vara en båt). Vid vald
+ *    knutpunkt är avgångshamnen den knutpunkten.
  *
  * `date` som i /api/transit/departures: i dag t.o.m. 14 dagar fram. Utan date,
  * eller med dagens datum, räknas resorna från nu.
@@ -31,6 +34,7 @@ import { avrundaPosition } from '@/lib/trafiklab'
 import { hamtaResa } from '@/lib/kollektivResaServer'
 import { parseTransitDate } from '@/lib/transitDate'
 import { giltigPosition } from '@/lib/kollektivResa'
+import { tolkaFran, ursprungFor } from '@/lib/avgangsplatser'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { klientIp } from '@/lib/klientIp'
 
@@ -64,7 +68,15 @@ export async function GET(req: NextRequest) {
   if (!cfg) return NextResponse.json({ error: 'unknown_destination', slug })
   if (cfg.stangd) return NextResponse.json({ error: 'stangd', slug, stangd: cfg.stangd })
 
-  const svar = await hamtaResa(slug, cfg, datum, position)
+  const franTolkat = tolkaFran(sp.get('fran'))
+  if (!position && (franTolkat === 'ogiltig' || franTolkat.slag === 'position')) {
+    return NextResponse.json({ error: 'invalid_origin' }, { status: 400 })
+  }
+  const ursprung = !position && franTolkat !== 'ogiltig' && franTolkat.slag === 'plats'
+    ? ursprungFor(cfg, franTolkat)
+    : null
+
+  const svar = await hamtaResa(slug, cfg, datum, position, ursprung)
 
   return NextResponse.json(
     {
