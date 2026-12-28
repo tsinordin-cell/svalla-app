@@ -1,5 +1,5 @@
 /**
- * GET /api/transit/departures?dest=<slug>[&date=YYYY-MM-DD]
+ * GET /api/transit/departures?dest=<slug>[&date=YYYY-MM-DD][&fran=<slug>]
  *
  * Returnerar nästa 4 resor från fastlandet (Strömkajen / Nynäshamn) till
  * önskad ö. Använder ResRobot via lib/trafiklab.ts. Cachar 5 min in-memory.
@@ -8,6 +8,11 @@
  * Bara i dag t.o.m. 14 dagar fram accepteras — längre fram saknar ResRobot
  * ofta tidtabell, och då hellre 400 än ett tomt svar som ser ut som "inga
  * båtar". Utan `date` (eller med dagens datum) gäller "från nu" som förut.
+ *
+ * `fran` (2026-12-28): slug för en verifierad knutpunkt i avgangsplatser.ts.
+ * Utelämnad eller `hamn` är öns vanliga startpunkt. Okänd slug ger 400.
+ * Cachenyckeln i trafiklab.ts innehåller origin-id, så olika startpunkter
+ * blandar inte ihop svar.
  *
  * Säkerhet: API-nyckeln finns bara server-side. Klienten ser aldrig
  * Trafiklab-credentials.
@@ -22,6 +27,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getIslandTransit, getIslandNoTransitReason } from '@/lib/transit-stops'
 import { fetchTripsResult } from '@/lib/trafiklab'
 import { parseTransitDate } from '@/lib/transitDate'
+import { tolkaFran, ursprungFor } from '@/lib/avgangsplatser'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { klientIp } from '@/lib/klientIp'
 
@@ -68,17 +74,23 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'stangd', slug, stangd: cfg.stangd, trips: [] }, { status: 200 })
   }
 
+  const franTolkat = tolkaFran(req.nextUrl.searchParams.get('fran'))
+  if (franTolkat === 'ogiltig' || franTolkat.slag === 'position') {
+    return NextResponse.json({ error: 'invalid_origin' }, { status: 400 })
+  }
+  const ursprung = ursprungFor(cfg, franTolkat)
+
   // fel skickas med (2026-09-28): tom lista + fel är "vi vet inte", tom lista
   // utan fel är "inga resor". Klienten ska inte visa det förra som det senare.
   const { trips, fel, errorCode } = await fetchTripsResult(
-    cfg.originStopId, cfg.destStopId, 4,
+    ursprung.stopId, cfg.destStopId, 4,
     datum ? { date: datum, time: '06:00' } : undefined,
   )
 
   return NextResponse.json(
     {
       slug,
-      originName: cfg.originStopName,
+      originName: ursprung.stopName,
       destName: cfg.destStopName,
       note: cfg.note ?? null,
       bestallning: cfg.bestallning ?? null,
