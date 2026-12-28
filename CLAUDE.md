@@ -36,6 +36,12 @@ finns bara i Toms original).
 - Inga nycklar i filer, kommandon eller chatt.
 - Skrivning, radering och schemaändring i produktionsdatabasen kräver Toms ja
   i förväg. Stoppas ett anrop av en spärr: gå inte runt den, säg till.
+- Radera eller skriv aldrig över bilder eller andra filer i Storage utan att
+  först visa Tom listan och få hans ja för just de filerna. Det går inte att
+  ångra. Kontrollera var varje fil används innan listan visas. Gäller även
+  skript och adminverktyg som körs för hand, men inte appens egna funktioner,
+  som när en användare tar bort sin bild eller nattjobbet för meddelandebilder
+  (Tom 2026-12-28).
 - Skicka inga testmejl utan att Tom har bett om det.
 
 ## Numrerade regler
