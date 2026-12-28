@@ -125,3 +125,74 @@ export function kollektivResaHref(opts: {
   else if (opts.fran !== 'hamn' && avgangsplats(opts.fran)) q.set('fran', opts.fran)
   return `/planera/kollektivt?${q}`
 }
+
+/** Synliga texter i FRÅN-väljaren. Inga tankstreck. */
+export const FRAN_VANLIG = 'Vanlig startpunkt'
+export const FRAN_POSITION = 'Där jag är nu'
+export const FRAN_SOK_PLATSHALLARE = 'Sök startpunkt'
+export const FRAN_TOM_SOK = 'Ingen startpunkt matchar sökningen'
+export const FRAN_RENSA = 'Rensa sökningen'
+
+/**
+ * Gemener utan diakriter, så att stavsnas hittar Stavsnäs vinterhamn
+ * och arsta hittar Årsta brygga. Bara lokal jämförelse, inget nätanrop.
+ */
+export function vikFranSok(text: string): string {
+  return text.trim().toLocaleLowerCase('sv-SE').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ')
+}
+
+export function franTextMatchar(haystack: string, q: string): boolean {
+  const n = vikFranSok(q)
+  if (!n) return true
+  return vikFranSok(haystack).includes(n)
+}
+
+export type FranGenvag = { slag: 'hamn' | 'position'; varde: 'hamn' | 'position'; namn: string }
+
+export type FranLista = {
+  genvagar: FranGenvag[]
+  grupper: { grupp: string; platser: Avgangsplats[] }[]
+  tom: boolean
+}
+
+export type FranRad =
+  | { slag: 'hamn' | 'position'; varde: 'hamn' | 'position'; namn: string }
+  | { slag: 'plats'; varde: string; namn: string; grupp: string }
+
+function knutpunktMatchar(p: Avgangsplats, q: string): boolean {
+  return franTextMatchar(p.namn, q) || franTextMatchar(p.grupp, q) || franTextMatchar(p.stopName, q)
+}
+
+/**
+ * Listan i FRÅN-väljaren. Utan söktext: Vanlig startpunkt och Där jag är nu
+ * överst, sedan kustfiltrerade knutpunkter utan öns egen brygga.
+ * Med söktext filtreras både genvägar och knutpunkter lokalt.
+ */
+export function filtreraFranLista(
+  mal: { destStopId?: string; originStopId?: string } | null | undefined,
+  q: string,
+  hamnEtikett: string,
+): FranLista {
+  const genvagar: FranGenvag[] = []
+  if (franTextMatchar(hamnEtikett, q) || franTextMatchar(FRAN_VANLIG, q)) {
+    genvagar.push({ slag: 'hamn', varde: 'hamn', namn: hamnEtikett })
+  }
+  if (franTextMatchar(FRAN_POSITION, q)) {
+    genvagar.push({ slag: 'position', varde: 'position', namn: FRAN_POSITION })
+  }
+  const grupper: { grupp: string; platser: Avgangsplats[] }[] = []
+  for (const g of grupperadeAvgangsplatser(mal)) {
+    const platser = vikFranSok(q) ? g.platser.filter(p => knutpunktMatchar(p, q)) : g.platser
+    if (platser.length > 0) grupper.push({ grupp: g.grupp, platser })
+  }
+  return { genvagar, grupper, tom: genvagar.length === 0 && grupper.length === 0 }
+}
+
+/** Samma rader som listan, i den ordning piltangenterna går. */
+export function plattaFranLista(lista: FranLista): FranRad[] {
+  const ut: FranRad[] = lista.genvagar.map(g => ({ slag: g.slag, varde: g.varde, namn: g.namn }))
+  for (const g of lista.grupper) {
+    for (const p of g.platser) ut.push({ slag: 'plats', varde: p.slug, namn: p.namn, grupp: g.grupp })
+  }
+  return ut
+}

@@ -3,12 +3,20 @@ import { HALLPLATS_ID } from './ferries'
 import { kollektivaMal } from './kollektivaMal'
 import {
   AVGANGSPLATSER,
+  FRAN_POSITION,
+  FRAN_RENSA,
+  FRAN_SOK_PLATSHALLARE,
+  FRAN_TOM_SOK,
+  FRAN_VANLIG,
   avgangsplats,
   avgangsplatserForMal,
+  filtreraFranLista,
   grupperadeAvgangsplatser,
   kollektivResaHref,
+  plattaFranLista,
   tolkaFran,
   ursprungFor,
+  vikFranSok,
 } from './avgangsplatser'
 import {
   ARSTA_BRYGGA_ID,
@@ -128,5 +136,76 @@ describe('kollektivResaHref', () => {
       .toBe('/planera/kollektivt?till=grinda&fran=position')
     expect(kollektivResaHref({ slug: 'sandhamn', dag: '2026-12-29', idag: '2026-12-28', fran: 'stavsnas' }))
       .toBe('/planera/kollektivt?till=sandhamn&datum=2026-12-29&fran=stavsnas')
+  })
+})
+
+describe('filtreraFranLista', () => {
+  const grinda = () => kollektivaMal().find(m => m.slug === 'grinda')!
+  const vaxholm = () => kollektivaMal().find(m => m.slug === 'vaxholm')!
+  const branno = () => kollektivaMal().find(m => m.slug === 'branno')!
+
+  it('viker skiftläge och diakriter så att ASCII-sökning träffar', () => {
+    expect(vikFranSok('  Stavsnäs  ')).toBe('stavsnas')
+    expect(vikFranSok('Årsta')).toBe('arsta')
+    expect(vikFranSok('Göteborg')).toBe('goteborg')
+    expect(vikFranSok('STAVSNAS')).toBe('stavsnas')
+  })
+
+  it('visar genvägar överst och grupperade knutpunkter när sökfältet är tomt', () => {
+    const lista = filtreraFranLista(grinda(), '', 'Strömkajen (vanlig startpunkt)')
+    expect(lista.tom).toBe(false)
+    expect(lista.genvagar.map(g => g.namn)).toEqual(['Strömkajen (vanlig startpunkt)', FRAN_POSITION])
+    expect(lista.grupper.map(g => g.grupp)).toEqual(['Stockholm', 'Värmdö', 'Södra skärgården', 'Norra skärgården'])
+    expect(plattaFranLista(lista).slice(0, 2).map(r => r.varde)).toEqual(['hamn', 'position'])
+  })
+
+  it('hittar Stavsnäs vinterhamn på stavsnas, oberoende av skiftläge', () => {
+    for (const q of ['stavsnas', 'STAVSNAS', 'Stavsnäs']) {
+      const namn = filtreraFranLista(grinda(), q, FRAN_VANLIG).grupper.flatMap(g => g.platser.map(p => p.namn))
+      expect(namn).toContain('Stavsnäs vinterhamn')
+    }
+  })
+
+  it('hittar Årsta brygga på arsta och Göteborg C på goteborg', () => {
+    expect(filtreraFranLista(grinda(), 'arsta', FRAN_VANLIG).grupper.flatMap(g => g.platser.map(p => p.namn)))
+      .toEqual(['Årsta brygga'])
+    expect(filtreraFranLista(null, 'goteborg', FRAN_VANLIG).grupper.flatMap(g => g.platser.map(p => p.namn)))
+      .toEqual(expect.arrayContaining(['Göteborg C']))
+    expect(filtreraFranLista(null, 'GOTEBORG', FRAN_VANLIG).grupper.flatMap(g => g.platser.map(p => p.slug)))
+      .toContain('goteborg-c')
+  })
+
+  it('behåller kustfiltret: Grinda ser inte Saltholmen, Brännö ser bara Göteborg', () => {
+    const forGrinda = filtreraFranLista(grinda(), '', FRAN_VANLIG).grupper.flatMap(g => g.platser.map(p => p.slug))
+    expect(forGrinda).toContain('stavsnas')
+    expect(forGrinda).not.toContain('saltholmen')
+    expect(forGrinda).not.toContain('karlskrona-c')
+    expect(filtreraFranLista(branno(), '', FRAN_VANLIG).grupper.flatMap(g => g.platser.map(p => p.slug)))
+      .toEqual(['saltholmen', 'goteborg-c'])
+    expect(filtreraFranLista(branno(), 'stavsnas', FRAN_VANLIG).grupper).toEqual([])
+  })
+
+  it('döljer vald ös egen brygga även när sökningen träffar namnet', () => {
+    expect(filtreraFranLista(vaxholm(), '', FRAN_VANLIG).grupper.flatMap(g => g.platser.map(p => p.slug)))
+      .not.toContain('vaxholm')
+    expect(filtreraFranLista(vaxholm(), 'vaxholm', 'Vaxholm (vanlig startpunkt)').grupper.flatMap(g => g.platser.map(p => p.slug)))
+      .not.toContain('vaxholm')
+  })
+
+  it('filtrerar genvägarna på vanlig och dar, och lämnar tom lista när inget matchar', () => {
+    expect(filtreraFranLista(grinda(), 'vanlig', FRAN_VANLIG).genvagar.map(g => g.varde)).toEqual(['hamn'])
+    expect(filtreraFranLista(grinda(), 'dar', FRAN_VANLIG).genvagar.map(g => g.varde)).toEqual(['position'])
+    expect(filtreraFranLista(grinda(), 'xyzzy', FRAN_VANLIG)).toEqual({ genvagar: [], grupper: [], tom: true })
+  })
+
+  it('synliga texter i sökningen har inga tankstreck', () => {
+    for (const t of [FRAN_VANLIG, FRAN_POSITION, FRAN_SOK_PLATSHALLARE, FRAN_TOM_SOK, FRAN_RENSA]) {
+      expect(t).not.toMatch(/[–—]/)
+    }
+    const lista = filtreraFranLista(grinda(), '', 'Strömkajen (vanlig startpunkt)')
+    for (const rad of plattaFranLista(lista)) {
+      expect(rad.namn).not.toMatch(/[–—]/)
+      if (rad.slag === 'plats') expect(rad.grupp).not.toMatch(/[–—]/)
+    }
   })
 })
