@@ -270,6 +270,8 @@ export const DEPARTURES: Departure[] = [
   { id: 'hasselo', name: 'Hasselö', lat: 59.31644, lng: 18.84494, region: 'Mellanskärgård', emoji: '' },
   // Ytterhamnen, där Länsstyrelsen hänvisar besökare. Rutten slutar i sundets norra mynning, 84 m från bryggan. Källa i data/hamnlagen.json.
   { id: 'svenska-hogarna', name: 'Svenska Högarna (Ytterhamnen)', lat: 59.44504, lng: 19.50914, region: 'Mellanskärgård', emoji: '' },
+  // Naturhamn, ingen brygga. Länsstyrelsen namnger Gummaskär, med torrdass och sopbod. Rutten slutar i vattnet öster om ön. Källa i data/hamnlagen.json.
+  { id: 'norrpada', name: 'Norrpada (naturhamn vid Gummaskär)', lat: 59.62942, lng: 19.26922, region: 'Norra', emoji: '' },
 
   // ── Södra (Dalarö och söder) ──────────────────────────────────────────────
   { id: 'smadalaroe',     name: 'Smådalarö',         lat: 59.16023, lng: 18.4481, region: 'Södra', emoji: '' },
@@ -342,7 +344,7 @@ const STOR_O_KM: Record<string, number> = { ljustero: 10, morko: 9, 'grisslehamn
  *     brygga ligger i Herrhamra på Torö (OpenStreetMap, omvänd geokodning).
  *   - Vindö: öns egen sida anger Sollenkroka brygga som öns hamn (varmdo.se,
  *     se harbors för vindo i src/app/o/island-data.ts).
- *   - Adelsö, Djurö, Muskö, Oaxen och Svenska Högarna: hamnens namn bär platsen inom parentes,
+ *   - Adelsö, Djurö, Muskö, Norrpada, Oaxen och Svenska Högarna: hamnens namn bär platsen inom parentes,
  *     se data/hamnlagen.json.
  *   - Väddö: öns egen sida anger Grisslehamns Marina i inre hamnen som öns
  *     gästhamn (grisslehamnsmarina.se, se vaddo i src/app/o/island-data.ts).
@@ -351,7 +353,7 @@ const STOR_O_KM: Record<string, number> = { ljustero: 10, morko: 9, 'grisslehamn
  */
 const HAMN_FOR_O: Record<string, string> = {
   toro: 'ankarudden', vindo: 'sollenkroka', adelso: 'adelso', djuro: 'djuro', musko: 'musko',
-  oaxen: 'oaxen', vaddo: 'grisslehamn-vastra', svenskahogarna: 'svenska-hogarna',
+  oaxen: 'oaxen', vaddo: 'grisslehamn-vastra', svenskahogarna: 'svenska-hogarna', norrpada: 'norrpada',
 }
 export function planeraHamnForO(namn: string, lat?: number | null, lng?: number | null): Departure | null {
   const n = normNamn(namn)

@@ -82,6 +82,8 @@ const LANGRE_FRAN_OBJEKT_M: Record<string, number> = {
   loka: 35,
   'nacka-strand': 31,
   // Tillagd 2026-12-28. Punkten är färjeläget på stranden, närmaste läge 25 m bort.
+  // Tillagd 2026-12-28. En naturhamn: punkten är ön Gummaskärs mitt, och rutten slutar i vattnet öster om ön.
+  norrpada: 122,
   oaxen: 28,
   resaroe: 41,
   runmaro: 19,
@@ -189,8 +191,8 @@ describe('hamnarnas tidigare lägen', () => {
       const ga = hamnensLagen(a).at(-1)!, gb = hamnensLagen(b).at(-1)!
       if (!slussMellanHamnar(ga[0], ga[1], gb[0], gb[1])) utan.push(`${a.id}→${b.id}`)
     }
-    // 21 hamnar i Mälaren gånger 75 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
-    expect(par).toBe(3150)
+    // 21 hamnar i Mälaren gånger 76 i Saltsjön, åt båda håll. Var 2 320 (20 gånger 58) före 2026-12-28.
+    expect(par).toBe(3192)
     expect(utan).toEqual([])
   })
 })
@@ -209,7 +211,7 @@ describe('ösidans länk till planeraren', () => {
     // 2026-12-28: de 17 nya hamnarna, och två öar vars hamn bär ett annat namn (Torö, Vindö).
     // Väddö har Grisslehamns västra hamn.
     'adelso', 'ankarudden', 'bullero', 'djuro', 'ekno', 'gallno', 'grasko', 'grisslehamn-vastra', 'hasselo',
-    'huvudskar', 'kymmendo', 'musko', 'norrora', 'oaxen',
+    'huvudskar', 'kymmendo', 'musko', 'norrora', 'norrpada', 'oaxen',
     'sollenkroka', 'storholmen', 'svartloga', 'svenska-hogarna', 'tranholmen', 'tynningo',
   ]
   it('ingen ö har tappat sin hamn', () => {
