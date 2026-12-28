@@ -10,14 +10,16 @@
  *    aldrig i adressen. Knutpunkten står i adressen som fran=<slug>.
  *  - Till: bara öar och orter med Trafiklab-verifierad brygga (kollektivaMal).
  *  - Dag: i dag och 14 dagar framåt, samma gräns som båttiderna på /utflykt.
- * Väljarna är telefonens egna (select under raden), som i FranTill.
+ * Till och dag är telefonens egna väljare (select under raden), som i FranTill.
+ * Från är ett sökbart fält som filtrerar knutpunkterna lokalt.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
 import { dagEtikett, kommandeDagar, kortHamn } from '@/lib/kollektivResa'
-import { avgangsplats, grupperadeAvgangsplatser, kollektivResaHref } from '@/lib/avgangsplatser'
+import { avgangsplats, FRAN_POSITION, FRAN_VANLIG, grupperadeAvgangsplatser, kollektivResaHref } from '@/lib/avgangsplatser'
+import FranValjare from './FranValjare'
 
 const BLA = '#1e5c82'
 
@@ -65,10 +67,11 @@ export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
   // Startpunkten är den Svalla räknar båttiderna från: en kaj (Strömkajen) eller en
   // station (Stockholm C) där resan med buss eller tåg och båt börjar.
   const franText = fran === 'position'
-    ? 'Där jag är nu'
+    ? FRAN_POSITION
     : valdPlats
       ? valdPlats.namn
-      : valt ? kortHamn(valt.avgangshamn) : 'Vanlig startpunkt'
+      : valt ? kortHamn(valt.avgangshamn) : FRAN_VANLIG
+  const hamnEtikett = valt ? `${kortHamn(valt.avgangshamn)} (vanlig startpunkt)` : FRAN_VANLIG
   const href = valt ? kollektivResaHref({ slug: valt.slug, dag, idag, fran }) : null
 
   function oppnaTill() {
@@ -84,25 +87,15 @@ export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
       boxShadow: '0 12px 32px rgba(0,0,0,0.28)',
     }}>
       <div style={{ position: 'relative' }}>
-        <label style={RAD}>
-          {fran === 'position' ? (
-            <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={BLA} strokeWidth={3} strokeLinecap="round" style={{ flexShrink: 0 }}>
-              <circle cx="12" cy="12" r="5" /><path d="M12 1v4M12 19v4M1 12h4M19 12h4" />
-            </svg>
-          ) : (
-            <span aria-hidden style={{ width: 13, height: 13, borderRadius: 7, flexShrink: 0, border: `2.5px solid ${BLA}`, background: 'var(--white)', boxSizing: 'border-box' }} />
-          )}
-          <Text etikett="Från" varde={franText} tom={!valt && fran === 'hamn'} />
-          <select aria-label="Från" value={fran} onChange={e => setFran(e.target.value)} style={VALJARE}>
-            <option value="hamn">{valt ? `${kortHamn(valt.avgangshamn)} (vanlig startpunkt)` : 'Vanlig startpunkt'}</option>
-            <option value="position">Där jag är nu</option>
-            {knutpunkter.map(g => (
-              <optgroup key={g.grupp} label={g.grupp}>
-                {g.platser.map(p => <option key={p.slug} value={p.slug}>{p.namn}</option>)}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        <FranValjare
+          fran={fran}
+          onFran={setFran}
+          mal={valt}
+          hamnEtikett={hamnEtikett}
+          visatVarde={franText}
+          tom={!valt && fran === 'hamn'}
+          position={fran === 'position'}
+        />
         <div style={{ height: 1, background: 'rgba(10,30,50,0.08)', margin: '0 14px 0 44px' }} />
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <label style={{ ...RAD, flex: 1, minWidth: 0, paddingRight: 8 }}>
