@@ -25,6 +25,14 @@
  * Efter rättningen: ingen landsträcka från 25 m utanför passagerna, och ingen
  * rutt med land inom 20 m vid känt land. De 139 i passagerna är kvar.
  *
+ * PASSAGERNA RÄTTADE (MÄTT 2026-12-26, samma karta, med --strikt). Sundens
+ * mittlinjer räknades ur kartan (scripts/mittlinje-ur-kartan.mjs), rutorna
+ * runt dem sattes efter kartan (scripts/oppna-passager-i-raster.mjs) och 165
+ * rutter lades om genom sunden (scripts/lagg-om-rutter-genom-sunden.ts).
+ * Efter det: ingen rutt har en landsträcka från 25 m, varken i passagerna
+ * eller utanför, och --strikt ger felkod 0. Kvar är 405 rutter med
+ * landsträckor under 25 m, se INTE RÄTTAT nedan.
+ *
  * POSTER SOM ALDRIG LÄMNAS UT (MÄTT 2026-12-24). Talen ovan räknar poster i
  * filen, inte linjer som någon får se. Uppslaget i src/lib/seaPathfinder.ts
  * (lookupPrecomputed) tar den första posten vars ändpunkter stämmer, åt
@@ -44,6 +52,14 @@
  * En första kontroll som bara provade punkter som rastret kallar land hittade
  * ett trettiotal rutter. Den missade allt land som rastret saknar. Prova
  * därför alltid alla punkter mot kartan, utan förfilter.
+ *
+ * RÄTTAT 2026-12-26: det som stod som INTE RÄTTAT här nedan är löst på det
+ * sätt som texten pekar ut. Alla 724 rutter räknades om med vägsökningen
+ * (scripts/regenerera-precompute-mot-raster.ts), som håller en halv ruta till
+ * land i rastret och inte går genom en delruta som kartan har land i
+ * (land-finmask.json). MÄTT efteråt med --min=5: 0 prov på land av 7,74
+ * miljoner, 0 rutter med landsträcka från 5 m. Före: 843 prov på land.
+ * Listan står kvar som den var, för att det ska gå att se vad som mättes.
  *
  * INTE RÄTTAT (MÄTT 2026-12-24, efter rättningen)
  *   - 406 landsträckor på 5 till 20 m utanför passagerna, i 238 rutter på
@@ -90,8 +106,8 @@
  *   0  inget att rätta utanför passagerna: ingen landsträcka från --min
  *      meter, och ingen rutt med land inom 20 m vid känt land
  *   1  minst en sådan, eller en rättning som inte gick
- *   Med --strikt ger även landsträckor i passagerna felkod 1. Använd det när
- *   passagernas mittlinjer är rättade.
+ *   Med --strikt ger även landsträckor i passagerna felkod 1. Passagerna är
+ *   rättade sedan 2026-12-26: kör med --strikt.
  *
  * REGLER FÖR --ratta
  *   - Bytet görs mellan två punkter som ligger på den gamla linjen, före och

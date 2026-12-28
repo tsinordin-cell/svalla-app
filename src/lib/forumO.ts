@@ -73,3 +73,32 @@ export function ofragor(slug: string): string[] {
     `Vad kan man göra med barn ${plats}?`,
   ]
 }
+
+const VALBARA = Object.entries(O_NAMN).map(([slug, namn]) => ({ slug, namn, liten: namn.toLowerCase(), p: platt(namn) }))
+const sokform = (skrivet: string) => platt(skrivet.normalize('NFC')).trim()
+
+export interface OForslag { slug: string; namn: string }
+
+/**
+ * Öar att välja bland medan man skriver, de som börjar så först: "ä" ger Älgön före Adelsö, men "algon"
+ * hittar också. Högst max stycken, så att listan får plats ovanför tangentbordet och går att rita på en gång
+ * (Toms iPhone 2026-12-26).
+ */
+export function foreslaOar(skrivet: string, max = 5): OForslag[] {
+  const q = sokform(skrivet)
+  if (!q) return []
+  const raka = skrivet.normalize('NFC').trim().toLowerCase()
+  return VALBARA
+    .map(o => ({ o, v: o.p === q ? 0 : o.liten.startsWith(raka) ? 0.5 : o.p.startsWith(q) ? 1 : o.p.split(/[^\p{L}\p{N}]+/u).some(d => d.startsWith(q)) ? 2 : q.length >= 3 && o.p.includes(q) ? 3 : 9 }))
+    .filter(t => t.v < 9)
+    .sort((a, b) => a.v - b.v || a.o.namn.localeCompare(b.o.namn, 'sv'))
+    .slice(0, max)
+    .map(({ o }) => ({ slug: o.slug, namn: o.namn }))
+}
+
+/** Ön som heter precis så. fardig = inget annat namn börjar likadant: "Ven" kan bli Vendelsö, så där väljer vi inte åt den som skriver. */
+export function oMedNamn(skrivet: string): { slug: string; fardig: boolean } | null {
+  const q = sokform(skrivet)
+  const o = VALBARA.find(x => x.p === q)
+  return o ? { slug: o.slug, fardig: !VALBARA.some(x => x !== o && x.p.startsWith(q)) } : null
+}

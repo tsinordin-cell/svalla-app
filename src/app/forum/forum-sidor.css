@@ -140,6 +140,9 @@
 .fo-liknande ul { margin: 0; padding: 0; list-style: none; }
 .fo-liknande .fo-lank-rad { padding: 10px 14px; min-height: 48px; }
 .fo-liknande li + li .fo-lank-rad { border-top: 1px solid var(--fo-linje); }
+.fo-o-lista { margin-top: 8px; }
+.fo-o-lista .fo-lank-rad { cursor: pointer; }
+.fo-o-lista li[aria-selected="true"] .fo-lank-rad { background: var(--sea-06); }
 .fo-chip--lang { height: auto; min-height: 44px; padding: 9px 16px; line-height: 1.35; text-align: left; white-space: normal; }
 .fo-bilder--fraga { margin: 12px 0 0; }
 .fo-bilder--fraga > div { max-width: 220px; }
@@ -151,6 +154,12 @@
 .fo-knapp--mitt { justify-content: center; margin-top: -6px; }
 .fo-tillbaka { display: flex; gap: 10px; margin: 0; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--fo-gron-kant); background: var(--white); font-size: 16px; line-height: 1.45; color: var(--txt); }
 .fo-tillbaka svg { flex-shrink: 0; margin-top: 2px; color: var(--fo-gron); }
+
+/* Säljaren på en annons: på telefon får knappen en egen rad, annars täcker den uppgifterna (2026-12-26). */
+@media (max-width: 560px) {
+  .fo-saljare { flex-wrap: wrap; }
+  .fo-saljare-knapp { flex: 1 0 100%; justify-content: center; min-height: 46px; box-sizing: border-box; }
+}
 
 /* Medan sidan hämtas */
 .fo-sk { background: rgba(30, 92, 130, 0.09); border-radius: 999px; animation: fo-sk 1.6s ease-in-out infinite; }

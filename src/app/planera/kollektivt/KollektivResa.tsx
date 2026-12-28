@@ -40,7 +40,7 @@ function idagStockholm(): string {
   return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' })
 }
 
-export default function KollektivResa({ mal, startDag, franPosition }: { mal: Mal; startDag: string | null; franPosition: boolean }) {
+export default function KollektivResa({ mal, startDag, franPosition, franSlug = null }: { mal: Mal; startDag: string | null; franPosition: boolean; franSlug?: string | null }) {
   const [idag, setIdag] = useState<string | null>(null)
   const [dag, setDag] = useState<string | null>(startDag)
   const [plats, setPlats] = useState<Plats | null>(null)
@@ -74,6 +74,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
     const q = new URLSearchParams({ dest: mal.slug })
     if (aktivDag && aktivDag !== idag) q.set('date', aktivDag)
     if (plats && platsLage === 'klar') { q.set('lat', String(plats.lat)); q.set('lng', String(plats.lng)) }
+    else if (franSlug) q.set('fran', franSlug)
     fetch(`/api/transit/resa?${q}`)
       .then(r => (r.ok || r.status === 400 ? r.json() : Promise.reject(new Error('http'))))
       .then((d: ResaSvar) => {
@@ -83,7 +84,7 @@ export default function KollektivResa({ mal, startDag, franPosition }: { mal: Ma
       })
       .catch(() => { if (!avbruten) setNatfel(true) })
     return () => { avbruten = true }
-  }, [klarAttHamta, mal.slug, aktivDag, idag, plats, platsLage, forsok])
+  }, [klarAttHamta, mal.slug, aktivDag, idag, plats, platsLage, forsok, franSlug])
 
   // Dagen står i adressen, så att länken kan delas.
   const byttDag = useCallback((d: string) => {

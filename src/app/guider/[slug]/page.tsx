@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { GUIDES } from '../guides-data'
 import { getGuideContent } from './guide-content'
+import { losDatumbyten } from '@/lib/datumbyte'
 import { utanHtmlKommentarer } from '@/lib/htmlKommentarer'
 import GuideUppskattning from '@/components/GuideUppskattning'
 import { getIsland } from '../../o/island-data'
@@ -340,7 +341,7 @@ export default async function GuidePage({ params }: Props) {
       {guide.faqs && guide.faqs.length > 0 && (
         <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 20px 60px' }}>
           <FAQSection
-            items={guide.faqs}
+            items={guide.faqs.map(f => ({ ...f, q: losDatumbyten(f.q), a: losDatumbyten(f.a) }))}
             schemaUrl={`https://svalla.se/guider/${guide.slug}`}
           />
         </div>

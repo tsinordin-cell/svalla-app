@@ -6,6 +6,7 @@ import type { Interest } from '@/lib/planner'
 import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import EmptyState from '@/components/EmptyState'
 import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
+import { useEgenFart } from '@/lib/egenFart'
 import RuttMiniatyr from './RuttMiniatyr'
 
 type PlannedRoute = {
@@ -56,7 +57,6 @@ const TAGG_STIL: React.CSSProperties = {
 }
 
 const BATT_NAMN: Record<BoatProfile, string> = { segel: 'segelbåt', motor: 'motorbåt', kajak: 'kajak' }
-const BATT_FART: Record<BoatProfile, string> = { segel: '5,5', motor: '18', kajak: '3,5' }
 
 /**
  * 2026-12-10 (Tom, punkt 2): en stor restid i stället för två rader. Båttypen
@@ -64,11 +64,13 @@ const BATT_FART: Record<BoatProfile, string> = { segel: '5,5', motor: '18', kaja
  * börjar med. Siffrorna stora och enheterna små, som på ruttsidan.
  */
 function Restid({ km, batt }: { km: number; batt: BoatProfile }) {
-  const t = estimateTravelTime(km, batt)
+  // Samma fart som ruttsidan: användarens egen om den är inställd där.
+  const [fart] = useEgenFart()
+  const t = estimateTravelTime(km, batt, fart[batt])
   const enhet = { fontSize: 12, fontWeight: 600, color: 'var(--txt3)', marginLeft: 2 } as const
   return (
     <div
-      title={`Uppskattad restid för ${BATT_NAMN[batt]}, ${BATT_FART[batt]} knop`}
+      title={`Restid för ${BATT_NAMN[batt]} i ${String(fart[batt]).replace('.', ',')} knop`}
       style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8, rowGap: 2, marginBottom: 7 }}
     >
       <span style={{ fontSize: 19, fontWeight: 800, color: 'var(--txt)', letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>

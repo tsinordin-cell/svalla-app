@@ -16,6 +16,10 @@ export type KollektivtMal = {
   region: string
   /** Bryggan båten avgår från, t.ex. "Stockholm Strömkajen". */
   avgangshamn: string
+  /** Öns brygga, så att FRÅN-väljaren kan dölja samma hållplats. */
+  destStopId: string
+  /** Öns vanliga startpunkt, så att väljaren kan visa knutpunkter på samma kust. */
+  originStopId: string
   tagline: string
   chips: IslandChip[]
   /** Text från transit-stops.ts när bryggan inte trafikeras nu, annars null. */
@@ -38,6 +42,8 @@ export function kollektivaMal(): KollektivtMal[] {
       namn: o.name,
       region: o.regionLabel || 'Övriga',
       avgangshamn: cfg.originStopName,
+      destStopId: cfg.destStopId,
+      originStopId: cfg.originStopId,
       tagline: o.tagline,
       chips: o.chips,
       stangd: cfg.stangd ?? null,

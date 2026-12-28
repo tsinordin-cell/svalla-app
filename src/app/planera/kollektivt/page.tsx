@@ -5,13 +5,14 @@ import KollektivFranTill from '../KollektivFranTill'
 import { parseTransitDate } from '@/lib/transitDate'
 import KollektivResa from './KollektivResa'
 import { startEtikett } from '@/lib/kollektivResa'
+import { tolkaFran } from '@/lib/avgangsplatser'
 
 /**
  * Resesidan för Färja och buss i Planera (2026-12-17, Tom: "Ja, du kan börja
  * bygga" på upplägg A). Resan dit, sista båten hem och hur länge man hinner
  * vara på ön, med tider live från Trafiklab via /api/transit/resa.
  * Publik (undantag i middleware), så att en delad länk fungerar utan konto.
- * ?till=<slug>&datum=YYYY-MM-DD&fran=position
+ * ?till=<slug>&datum=YYYY-MM-DD&fran=position|<knutpunkt>
  */
 export const metadata: Metadata = {
   title: 'Färja och buss till skärgården',
@@ -25,7 +26,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const { till, datum, fran } = await searchParams
   const mal = kollektivtMal(till)
   const dag = parseTransitDate(datum)
-  const franPosition = fran === 'position'
+  const franTolkat = tolkaFran(fran)
+  const franPosition = franTolkat !== 'ogiltig' && franTolkat.slag === 'position'
+  const franPlats = franTolkat !== 'ogiltig' && franTolkat.slag === 'plats' ? franTolkat.plats : null
+  const franSlug = franPlats?.slug ?? null
 
   return (
     <div style={{ minHeight: '100dvh', background: 'var(--bg)', paddingBottom: 'calc(var(--fb-top) + 16px)' }}>
@@ -50,7 +54,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           </h1>
           <p style={{ fontSize: 14, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: 0 }}>
             {mal
-              ? (franPosition ? 'Från där du är.' : `Från ${startEtikett(mal.avgangshamn)}.`)
+              ? (franPosition ? 'Från där du är.' : `Från ${startEtikett(franPlats?.namn ?? mal.avgangshamn)}.`)
               : 'Välj ö och dag, så visar Svalla båten dit och sista båten hem.'}
           </p>
         </div>
@@ -65,11 +69,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             mal={{ slug: mal.slug, namn: mal.namn, avgangshamn: mal.avgangshamn, tagline: mal.tagline, chips: mal.chips, stangd: mal.stangd }}
             startDag={dag === 'ogiltigt' ? null : dag}
             franPosition={franPosition}
+            franSlug={franSlug}
           />
         ) : (
           // Länken saknar en ö vi har båttider för: samma ruta som på Planera, så att man kan välja direkt.
           <div style={{ marginTop: 8 }}>
-            <KollektivFranTill mal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn }))} />
+            <KollektivFranTill mal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn, destStopId: m.destStopId, originStopId: m.originStopId }))} />
           </div>
         )}
       </div>

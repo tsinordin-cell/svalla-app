@@ -284,7 +284,7 @@ export default function LoppisListingCard({
 
       {/* ── Säljarkort ── */}
       {author && (
-        <div style={{
+        <div className="fo-saljare" style={{
           background: 'var(--card-bg, #fff)',
           border: '1px solid var(--border, rgba(10,123,140,0.10))',
           borderRadius: 14,
@@ -347,6 +347,7 @@ export default function LoppisListingCard({
           {!isOwner && (
             isLoggedIn ? (
               <Link
+                className="fo-saljare-knapp"
                 href={`/meddelanden/ny?to=${author.id}&about=${threadId}&title=${encodeURIComponent(title)}`}
                 style={{
                   padding: '10px 18px',
@@ -366,6 +367,7 @@ export default function LoppisListingCard({
               </Link>
             ) : (
               <Link
+                className="fo-saljare-knapp"
                 href={`/logga-in?returnTo=${encodeURIComponent(`/forum/loppis/${threadId}`)}`}
                 style={{
                   padding: '10px 18px',

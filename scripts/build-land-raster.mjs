@@ -56,10 +56,19 @@ if (fs.existsSync(CACHE)) {
   console.log('Mälaren:', malar.length, 'segment (' + rel.members.length + ' members) — cachad')
 }
 
-const S = 58.70, W = 17.20, N = 60.50, E = 19.40  // N höjd från 60.10 2026-08-13, se build-land-mask.mjs
+// N höjd från 60.10 2026-08-13, se build-land-mask.mjs.
+// E flyttad från 19.40 till 19.46 2026-12-27: Söderarms fyrplats (19,406° O) låg utanför.
+// Den levande filen byggdes inte om för det: scripts/utoka-raster-osterut.mjs lade till
+// kolumnerna och satte dem efter kartan. Samma gräns står här så att en full ombyggnad ger samma täckning.
+const S = 58.70, W = 17.20, N = 60.50, E = 19.46
 const CELL_LAT = 25 / 111320
 const M_PER_LNG = 111320 * Math.cos(((S + N) / 2) * Math.PI / 180)
 const CELL_LNG = 25 / M_PER_LNG
+// Antalet rader och kolumner avrundas uppåt. Den sista raden och den sista
+// kolumnen sticker därför ut förbi N och E med upp till en ruta (8016 rader
+// gånger rutans höjd är 1,8002 grader, området är 1,8). Rutor räknas alltid
+// från S och W, och en punkt hör till rastret bara om den ligger inom
+// S, W, N, E (inMaskCoverage i src/lib/landMask.ts).
 const ROWS = Math.ceil((N - S) / CELL_LAT), COLS = Math.ceil((E - W) / CELL_LNG)
 const SUB = 2, SUB_LAT = CELL_LAT / SUB
 console.log('raster', ROWS, 'x', COLS, ' subsampling', SUB + 'x' + SUB)
@@ -141,62 +150,27 @@ console.log('landandel:', (land / grid.length * 100).toFixed(1), '%')
 // har intygat, med källan skriven ut. Bredden hålls långt under sundets
 // smalaste punkt.
 //
-// VARJE PASSAGE MÅSTE HA EN KÄLLA. Lägg aldrig till en rad här utan att någon
+// VARJE PASSAGE MÅSTE HA EN KÄLLA. Lägg aldrig till en passage utan att någon
 // som känner vattnen har bekräftat den.
-// Listan ligger i src/lib/data/farbara-passager.json så att BÅDE det här
-// skriptet och appen läser samma data. Appen behöver den för att kunna visa
-// djupbegränsningen för användaren — rasteriseringen kan bara säga vatten
-// eller land, aldrig "farbar men bara till 3 meters djupgående".
-const FARBARA_PASSAGER = JSON.parse(
-  fs.readFileSync('src/lib/data/farbara-passager.json', 'utf8'),
-).passager
-
-// OBS OM BREDDEN: Knapens hål är i verkligheten ~20 m brett medan rastrets
-// celler är 25 m. Passagen kan alltså ALDRIG representeras av den konservativa
-// regeln, hur bra kustlinjedata vi än har — den är smalare än upplösningen.
-// Därför öppnas den här, med källan utskriven. Bredden sätts till den verkliga
-// bredden, aldrig mer: en bredare korridor skulle måla vatten över land.
 //
-// OBS OM DJUPET: maxDjupM är INTE använt av rasteriseringen — den kan bara
-// säga vatten eller land. Fältet finns för att djupbegränsningen ska följa med
-// passagen i koden tills gränssnittet kan visa den. En segelbåt med 2,5 m
-// djupgående kommer igenom Baggensstäket; en med 3,5 m gör det inte, och det
-// vet inte rutten i dag.
-
-{
-  let oppnadeCeller = 0
-  for (const p of FARBARA_PASSAGER) {
-    const halvLat = (p.breddM / 2) / 111320
-    const halvLng = (p.breddM / 2) / M_PER_LNG
-    let fore = 0
-    for (let k = 0; k + 1 < p.mittlinje.length; k++) {
-      const [la0, ln0] = p.mittlinje[k], [la1, ln1] = p.mittlinje[k + 1]
-      // stega längs segmentet i halvcellssteg så inget hoppas över
-      const steg = Math.ceil(Math.max(Math.abs(la1 - la0) / CELL_LAT, Math.abs(ln1 - ln0) / CELL_LNG) * 2) + 1
-      for (let t = 0; t <= steg; t++) {
-        const la = la0 + (la1 - la0) * t / steg
-        const ln = ln0 + (ln1 - ln0) * t / steg
-        const r0 = Math.floor((la - halvLat - S) / CELL_LAT), r1 = Math.floor((la + halvLat - S) / CELL_LAT)
-        const c0 = Math.floor((ln - halvLng - W) / CELL_LNG), c1 = Math.floor((ln + halvLng - W) / CELL_LNG)
-        for (let r = r0; r <= r1; r++) {
-          if (r < 0 || r >= ROWS) continue
-          for (let c = c0; c <= c1; c++) {
-            if (c < 0 || c >= COLS) continue
-            const i = r * COLS + c
-            if (grid[i] === 1) { grid[i] = 0; fore++ }
-          }
-        }
-      }
-    }
-    oppnadeCeller += fore
-    console.log('passage öppnad: ' + p.namn + ' — ' + fore + ' celler (' + (fore * 625 / 1e6).toFixed(3) + ' km²), bredd ' + p.breddM + ' m')
-    console.log('  källa: ' + p.kalla)
-  }
-  if (oppnadeCeller > 20000) {
-    console.error('AVBRYTER: ' + oppnadeCeller + ' celler öppnade — orimligt mycket för punktvisa passager.')
-    process.exit(1)
-  }
-}
+// 2026-12-26: DET HÄR SKRIPTET ÖPPNAR INTE LÄNGRE PASSAGERNA. Förut målade
+// det ett band av vattenrutor längs varje mittlinje, breddM brett. Rutorna är
+// 25 m och sunden smalare, så bandet lade vatten över stränderna. MÄTT samma
+// dag mot kartans vattenytor: 139 färdigräknade rutter gick över land i fyra
+// av sunden, som längst 222 m i rad.
+//
+// Nu görs det av scripts/oppna-passager-i-raster.mjs: rutorna runt varje sund
+// sätts efter kartan (land om någon del av rutan är land), och rutten går
+// genom de trånga styckena längs mittlinjen, som är provad mot kartan meter
+// för meter. Se RÄLSEN i src/lib/landMask.ts.
+//
+// EFTER DET HÄR SKRIPTET MÅSTE DÄRFÖR DE TVÅ STEGEN NEDAN KÖRAS, annars är
+// sunden stängda eller fel:
+//
+//   node scripts/oppna-passager-i-raster.mjs
+//   npx tsx scripts/lagg-om-rutter-genom-sunden.ts
+//
+// Glöms det faller bygget i src/lib/passagezoner.test.ts.
 
 // ── Sanity: handkontrollerade punkter, vägrar skriva vid fel ───────────────
 const SANITY = [
@@ -206,30 +180,14 @@ const SANITY = [
   ['Strömmen', 59.3238, 18.0776, false], ['Trälhavet', 59.4200, 18.3500, false],
   ['Kanholmsfjärden', 59.3400, 18.6500, false], ['Öppet hav', 59.2900, 19.0000, false],
   ['Riddarfjärden', 59.3240, 18.0350, false], ['Björkfjärden', 59.3300, 17.5000, false],
-  // Skurusundets två landproppar (uppmätta 2026-08-14) ska nu vara vatten.
-  // Går de tillbaka till LAND har passage-öppningen slutat fungera.
-  ['Skurusundet syd', 59.3050, 18.22113, false],
-  ['Skurusundet norr', 59.3290, 18.21785, false],
-  // Kontroll åt andra hållet: fast mark 300 m öster om sundet ska FÖRBLI land.
-  // Fångar att öppningen målat för brett.
+  // Kontroll att ingenting målar vatten över fast mark vid sunden.
   ['Nacka öster om sundet', 59.3160, 18.2280, true],
-  // Baggensstäkets två passager ska vara VATTEN efter öppningen.
-  ['Baggensstäket väst', 59.30030, 18.27800, false],
-  ['Knapens hål', 59.30390, 18.28830, false],
-  // Kontroll åt andra hållet: fast mark 250 m norr om Knapens hål ska FÖRBLI
-  // land. Fångar att den 20 m breda korridoren målat för brett.
   ['Land norr om Knapens hål', 59.30620, 18.28830, true],
-  // Stäketsundets två proppar (uppmätta 2026-08-15) ska nu vara vatten.
-  // De var enkelcells-luckor på diagonalen: sundet ÄR vatten i rastret hela
-  // vägen, men flödesfyllningen går bara i fyra riktningar, så två diagonala
-  // steg räckte för att skära av hela norra Mälarbassängen (Sigtuna,
-  // Steninge, Skokloster, Stäket) från resten av sjön.
-  ['Stäketsundet norra proppen', 59.47041, 17.79292, false],
-  ['Stäketsundet södra proppen', 59.46951, 17.79470, false],
-  // Kontroll åt andra hållet: fast mark på båda sidor om sundet ska FÖRBLI
-  // land. Fångar att den 25 m breda korridoren målat för brett.
   ['Land väster om Stäket', 59.47050, 17.78800, true],
   ['Land öster om Stäket', 59.47050, 17.79750, true],
+  // Punkterna inne i sunden (Skurusundet, Baggensstäket, Knapens hål,
+  // Stäketsundet) kontrollerades här till 2026-12-26. De sätts nu av
+  // scripts/oppna-passager-i-raster.mjs och hålls av passagezoner.test.ts.
 ]
 let fel = 0
 for (const [namn, la, ln, vill] of SANITY) {
@@ -256,4 +214,8 @@ fs.writeFileSync('src/lib/data/land-raster.json', JSON.stringify({
   cellLat: CELL_LAT, cellLng: CELL_LNG, rows: ROWS, cols: COLS,
   bits: Buffer.from(packed).toString('base64'),
 }))
-console.log('land-raster.json:', (fs.statSync('src/lib/data/land-raster.json').size / 1024 / 1024).toFixed(2), 'MB — sanity 12/12')
+console.log('land-raster.json:', (fs.statSync('src/lib/data/land-raster.json').size / 1024 / 1024).toFixed(2), 'MB, ' + SANITY.length + ' kontrollpunkter rätt')
+console.log('')
+console.log('SUNDEN ÄR INTE SATTA ÄN. Kör nu, i den här ordningen:')
+console.log('  node scripts/oppna-passager-i-raster.mjs')
+console.log('  npx tsx scripts/lagg-om-rutter-genom-sunden.ts')
