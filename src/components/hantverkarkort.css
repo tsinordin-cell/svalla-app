@@ -1,0 +1,83 @@
+/* Hantverkarkorten på ösidorna: förslag 1, Firmaskylten (Tom 2026-12-28).
+   Kolumn 1 är märket (logga eller yrkesikon), så att alla namn står i linje
+   även när bara några företag har skickat bild. */
+.hk-kort {
+  --hk-ruta: #f3ece0;
+  --hk-ram: rgba(22, 45, 58, 0.15);
+  --hk-ton: var(--acc-l);
+  --hk-ton-ram: rgba(201, 110, 42, 0.22);
+  list-style: none;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+[data-theme="dark"] .hk-kort {
+  /* De målade ikonerna är marinblå och behöver en ljus platta även i mörkt läge. */
+  --hk-ruta: #d3dfe5;
+  --hk-ram: rgba(74, 184, 212, 0.22);
+  --hk-ton: rgba(232, 146, 74, 0.12);
+  --hk-ton-ram: rgba(232, 146, 74, 0.28);
+}
+.hk-marke {
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: var(--hk-ruta);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+}
+.hk-logga { background: #fff; border-color: var(--hk-ram); }
+.hk-logga img { width: 100%; height: 100%; object-fit: contain; }
+.hk-topp { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding-top: 2px; }
+.hk-namn { font-size: 18px; line-height: 1.3; font-weight: 600; color: var(--txt); overflow-wrap: anywhere; }
+.hk-yrken { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--sea); }
+.hk-bas { font-size: 14px; line-height: 1.4; color: var(--txt2); text-wrap: balance; }
+.hk-bevis {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 2px; padding: 3px 10px;
+  font-size: 12px; line-height: 1.4; color: var(--sea); text-decoration: none;
+  background: var(--sea-08); border-radius: 999px;
+}
+.hk-uppringd { color: #15803d; background: rgba(34, 197, 94, 0.12); }
+[data-theme="dark"] .hk-uppringd { color: #4fb874; }
+.hk-bild {
+  grid-column: 1 / -1;
+  position: relative; display: block; margin-top: 14px;
+  aspect-ratio: 2 / 1; overflow: hidden;
+  background: var(--sea-08); border-radius: 14px;
+}
+.hk-bild img { object-fit: cover; }
+.hk-knappar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hk-knapp {
+  flex: 1 1 auto; min-width: 0; max-width: 100%; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 14px; box-sizing: border-box;
+  font-size: 16px; font-weight: 600; color: var(--txt); text-decoration: none;
+  border: 1px solid var(--hk-ram); border-radius: 999px;
+}
+.hk-knapp span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-forst { color: var(--acc-text); background: var(--hk-ton); border-color: var(--hk-ton-ram); }
+.hk-knapp:focus-visible, .hk-bevis:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+@media (hover: hover) {
+  .hk-knapp:hover { border-color: var(--sea); }
+  .hk-forst:hover { border-color: var(--acc-text); }
+}
+.hk-kalla { grid-column: 1 / -1; margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--txt3); }
+.hk-kalla a { color: inherit; }
+
+@media (min-width: 700px) {
+  .hk-kort { grid-template-columns: 64px minmax(0, 1fr); padding: 18px 20px 16px; }
+  .hk-marke { width: 64px; height: 64px; }
+  .hk-knappar, .hk-kalla { grid-column: 2; }
+  .hk-knapp { flex: 0 1 auto; }
+  /* Bilden till höger över hela kortets höjd. */
+  .hk-med-bild { grid-template-columns: 64px minmax(0, 1fr) 272px; padding-right: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .hk-med-bild .hk-marke, .hk-med-bild .hk-topp { margin-top: 6px; }
+  .hk-med-bild .hk-bild { grid-column: 3; grid-row: 1 / span 3; margin: 0; aspect-ratio: auto; min-height: 170px; }
+  .hk-med-bild .hk-kalla { margin-bottom: 4px; }
+}

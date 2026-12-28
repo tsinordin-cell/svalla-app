@@ -1,8 +1,11 @@
+import Image from 'next/image'
 import Icon from '@/components/Icon'
+import { YRKE_IKON, bildRad, ikonYrke } from '@/lib/hantverkarBild'
 import {
   synligaYrken, visadEpost, YRKE_ETIKETT,
-  type Hantverkare, type Kallniva,
+  type Hantverkare, type Kallniva, type Yrke,
 } from '@/app/o/hantverkare-data'
+import './hantverkarkort.css'
 
 /**
  * HantverkarKort — en företagspost, med sin källa synlig.
@@ -15,6 +18,10 @@ import {
  * 2026-09-22 gav sju fel — fem placerade på fel ö, ett med två olika
  * telefonnummer på sin egen sida, en död länk och en sida från 2014. Utan
  * källraden hade besökaren inte haft en chans att bedöma något av det.
+ *
+ * Utseendet är förslag 1, Firmaskylten (Toms val 2026-12-28): företagets logga
+ * till vänster, eller en ikon för yrket när logga saknas, och bilden bara när
+ * företaget har skickat en. Listan ska se hel ut även när ingen har gjort det.
  */
 
 const KALL_TEXT: Record<Kallniva, string> = {
@@ -50,12 +57,23 @@ export function nasUtanBat(gettingThere: { method: string; desc: string }[], nam
     && (/broförbindelse|landsförbindelse|vägförbindelse|bron\b|broarna/i.test(t.desc) || !/båt|färj|bilfri/i.test(egetFarjelage ? t.desc.replace(egetFarjelage, '') : t.desc)))
 }
 
-export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantverkare; oSlug?: string; utanBat?: boolean }) {
+export default function HantverkarKort({ h, oSlug, utanBat = false, behov, visaBild = true }: {
+  h: Hantverkare
+  oSlug?: string
+  utanBat?: boolean
+  /** Yrkena i listan som kortet står i, så att ikonen visar rätt yrke. */
+  behov?: Yrke[]
+  /** Falskt när samma företag redan visats med bild högre upp på sidan. */
+  visaBild?: boolean
+}) {
   const yrken = synligaYrken(h)
   // GDPR alt 1: namngivna mejladresser visas aldrig (2026-12-01, kort 217201d7).
   const epost = visadEpost(h)
   // Grönt märke bara när en människa ringt, dvs. när verifierad är ett objekt (2026-11-02, mall-0071).
   const uppringd = typeof h.verifierad === 'object' && h.verifierad !== null
+  const bild = visaBild ? h.bild : undefined
+  const yrke = ikonYrke(yrken, behov)
+  const fran = bildRad(Boolean(bild), Boolean(h.logga), bild?.foto)
 
   // Sitter de på den ö besökaren tittar på, eller kör de hit? Skillnaden finns
   // bara för att vi kontrollerat den — registret hade dem alla som lokala.
@@ -66,86 +84,67 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
     oSlug && h.bas && !utanDiakrit(h.bas).includes(oSlug.toLowerCase().replace(/-/g, ' '))
   )
 
-  return (
-    <li style={{
-      background: 'var(--white)', border: '1px solid var(--hairline)',
-      borderRadius: 16, padding: '15px 17px', listStyle: 'none',
-      boxShadow: 'var(--shadow-soft)',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--txt)' }}>{h.namn}</span>
+  // Mejlen är bredast och ligger sist när det finns ett nummer, så att numret och
+  // webbplatsen delar rad på en telefon. Utan nummer är mejlen huvudknappen.
+  const mejlknapp = epost && (
+    <a className={h.telefon ? 'hk-knapp' : 'hk-knapp hk-forst'} href={`mailto:${epost}`}>
+      <Icon name="mail" size={16} stroke={2} /><span>{epost}</span>
+    </a>
+  )
 
+  return (
+    <li className={bild ? 'hk-kort hk-med-bild' : 'hk-kort'}>
+      <span className={h.logga ? 'hk-marke hk-logga' : 'hk-marke'}>
+        {h.logga
+          ? <Image src={h.logga.url} alt={`${h.namn}, logga`} width={64} height={64} />
+          : yrke && <Icon name={YRKE_IKON[yrke]} size={38} />}
+      </span>
+
+      <div className="hk-topp">
+        <span className="hk-namn">{h.namn}</span>
+        {yrken.length > 0 && <span className="hk-yrken">{yrken.map(y => YRKE_ETIKETT[y]).join(' · ')}</span>}
+        {basAnnanstans && (
+          <span className="hk-bas">
+            <Icon name="ship" size={14} stroke={2} /> Baserade i {h.bas}{utanBat ? '' : ', kör hit med båt'}
+          </span>
+        )}
         {uppringd && (
-          <span style={{
-            fontSize: 11, padding: '2px 9px', borderRadius: 999,
-            background: 'rgba(34,197,94,0.12)', color: '#15803d',
-            display: 'inline-flex', alignItems: 'center', gap: 4,
-          }}>
+          <span className="hk-bevis hk-uppringd">
             <Icon name="check" size={12} stroke={2.4} />
             Bekräftad av Svalla
           </span>
         )}
-
         {h.behorighet === 'bekraftad' && h.behorighetKalla && (
-          <a
-            href={h.behorighetKalla}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            style={{
-              fontSize: 11, padding: '2px 9px', borderRadius: 999,
-              background: 'var(--sea-08)', color: 'var(--sea)',
-              textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4,
-            }}
-          >
+          <a className="hk-bevis" href={h.behorighetKalla} target="_blank" rel="nofollow noopener noreferrer">
             <Icon name="award" size={12} stroke={2} />
             Registrerad hos Elsäkerhetsverket
           </a>
         )}
-
-        {h.sakerVatten && (
-          <span style={{
-            fontSize: 11, padding: '2px 9px', borderRadius: 999,
-            background: 'var(--sea-08)', color: 'var(--sea)',
-          }}>
-            Auktoriserat VVS-företag, Säker Vatten
-          </span>
-        )}
+        {h.sakerVatten && <span className="hk-bevis">Auktoriserat VVS-företag, Säker Vatten</span>}
       </div>
 
-      {yrken.length > 0 && (
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '7px 0 0' }}>
-          {yrken.map(y => (
-            <span key={y} style={{
-              fontSize: 11, fontWeight: 600, color: 'var(--sea)',
-              background: 'var(--sea-08)', padding: '2px 8px', borderRadius: 10,
-            }}>{YRKE_ETIKETT[y]}</span>
-          ))}
+      {bild && (
+        <span className="hk-bild">
+          <Image src={bild.url} alt={bild.alt} fill sizes="(min-width: 700px) 272px, calc(100vw - 66px)" />
+        </span>
+      )}
+
+      {(h.telefon || epost || h.webb) && (
+        <div className="hk-knappar">
+          {h.telefon && (
+            <a className="hk-knapp hk-forst" href={`tel:${h.telefon.replace(/\s/g, '')}`}>
+              <Icon name="phone" size={16} stroke={2} /><span>{h.telefon}</span>
+            </a>
+          )}
+          {!h.telefon && mejlknapp}
+          {h.webb && (
+            <a className="hk-knapp" href={h.webb} target="_blank" rel="nofollow noopener noreferrer" aria-label={`${h.namn}, webbplats`}>
+              <Icon name="globe" size={16} stroke={2} /><span>Webbplats</span>
+            </a>
+          )}
+          {h.telefon && mejlknapp}
         </div>
       )}
-
-      {basAnnanstans && (
-        <p style={{ margin: '9px 0 0', fontSize: 13, color: 'var(--txt2)' }}>
-          <Icon name="ship" size={14} stroke={2} /> Baserade i {h.bas}{utanBat ? '' : ', kör hit med båt'}
-        </p>
-      )}
-
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 9, fontSize: 14 }}>
-        {h.telefon && (
-          <a href={`tel:${h.telefon.replace(/\s/g, '')}`} style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
-            {h.telefon}
-          </a>
-        )}
-        {epost && (
-          <a href={`mailto:${epost}`} style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
-            {epost}
-          </a>
-        )}
-        {h.webb && (
-          <a href={h.webb} target="_blank" rel="nofollow noopener noreferrer" style={{ color: 'var(--acc-d)', textDecoration: 'none' }}>
-            {h.webb.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-          </a>
-        )}
-      </div>
 
       {/* kalla.reservation visas INTE för besökaren (Max 2026-09-23).
           Fältet är vår interna anteckning om varför en uppgift utelämnats —
@@ -154,19 +153,16 @@ export default function HantverkarKort({ h, oSlug, utanBat = false }: { h: Hantv
           vårt. Konsekvensen tas i datat: håller uppgiften inte, tar vi bort
           den. Håller hela posten inte, tar vi bort posten. */}
 
-      <p style={{
-        margin: '10px 0 0', paddingTop: 8, fontSize: 11.5, color: 'var(--txt3)',
-        borderTop: '1px solid var(--hairline)',
-      }}>
+      <p className="hk-kalla">
         {KALL_TEXT[h.kalla.niva]}
         {h.kalla.niva === 'egen-sajt' ? ' ' : ', '}
         {h.kalla.niva === 'egen-sajt' && (
-          <a href={h.kalla.url} target="_blank" rel="nofollow noopener noreferrer" style={{ color: 'var(--txt3)' }}>
+          <a href={h.kalla.url} target="_blank" rel="nofollow noopener noreferrer">
             ({h.kalla.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]})
           </a>
         )}
         {h.kalla.niva === 'egen-sajt' ? ', ' : ''}
-        läst {skrivDatum(h.kalla.last)}
+        läst {skrivDatum(h.kalla.last)}{fran && `. ${fran}`}
       </p>
     </li>
   )

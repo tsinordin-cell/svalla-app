@@ -66,6 +66,26 @@ export const YRKE_ETIKETT: Record<Yrke, string> = {
  */
 export type Verifiering = false | { av: string; datum: string }
 
+/**
+ * Bild och logga från företaget (Tom 2026-12-28, förslag 1 Firmaskylten).
+ *
+ * Läggs in BARA när företaget själv har skickat filen och skrivit ja. Aldrig
+ * något hämtat från deras webbplats, även om det ligger öppet. `ja` är datumet
+ * för deras svar. Filen ligger i Storage, `images/hantverkare/<slug>/`, och
+ * varje ny fil får ett nytt namn så att inget skrivs över.
+ */
+export type Foretagsbild = {
+  url: string
+  /** Vad bilden visar, med företagets egna ord eller det som syns. */
+  alt: string
+  /** Fotografen, när det är någon annan än företaget. Skrivs ut på kortet. */
+  foto?: string
+  /** ISO-datum för företagets ja. */
+  ja: string
+}
+/** png, webp eller jpg, helst kvadratisk. En bred logga behöver egen luft runt om. */
+export type Foretagslogga = { url: string; ja: string }
+
 /** Hur starkt belagd posten är. Visas alltid för besökaren. */
 export type Kallniva = 'egen-sajt' | 'forening' | 'register' | 'elregister'
 
@@ -173,6 +193,9 @@ export type Hantverkare = {
    * Just därför är den värd att visa där den finns.
    */
   sakerVatten?: { last: string }
+  /** Ett jobb eller en båt som företaget själv valt att visa. Se Foretagsbild. */
+  bild?: Foretagsbild
+  logga?: Foretagslogga
   noteringar?: string
 }
 
