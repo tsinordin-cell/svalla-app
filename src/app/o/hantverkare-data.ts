@@ -71,8 +71,8 @@ export type Verifiering = false | { av: string; datum: string }
  *
  * Läggs in BARA när företaget själv har skickat filen och skrivit ja. Aldrig
  * något hämtat från deras webbplats, även om det ligger öppet. `ja` är datumet
- * för deras svar. Filen ligger i Storage, `images/hantverkare/<slug>/`, och
- * varje ny fil får ett nytt namn så att inget skrivs över.
+ * för deras svar. Läggs in på /admin/hantverkare och kommer ur tabellen
+ * hantverkarbilder (medBilder), aldrig härifrån: fälten är tomma i listan nedan.
  */
 export type Foretagsbild = {
   url: string
@@ -80,6 +80,8 @@ export type Foretagsbild = {
   alt: string
   /** Fotografen, när det är någon annan än företaget. Skrivs ut på kortet. */
   foto?: string
+  /** Vilken höjd av bilden som syns när den beskärs, 0 överst och 100 nederst. */
+  fokus?: number
   /** ISO-datum för företagets ja. */
   ja: string
 }
