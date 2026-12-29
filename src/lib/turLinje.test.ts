@@ -78,13 +78,24 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * är densamma, 58,3 km. 0 prov på land, provad var halv meter, som närmast
  * land 13,0 m vid Strömkajens kaj. Fjäderholmarna och Vaxholm är oförändrade.
  *
+ * Alla tre är provade om 2026-12-29, sedan sökningen gjordes snabbare
+ * (SNABBARE SÖKNING i landMask.ts). Reglerna för var en väg får gå är
+ * desamma, men mellan vägar som kostar lika väljs en annan än förut. Linjerna
+ * ligger som mest 10, 36 och 36 m från de gamla. Fjäderholmarna: 6 552 m och
+ * 10 punkter blev 6 554 och 9. Sandhamn: 58 332 m och 47 punkter blev 58 340
+ * och 42. Vaxholm: 20 000 m och 20 punkter blev 19 984 och 17. 0 prov på land
+ * på alla tre, provade var halv meter (13 139, 116 946 och 40 065 prov), och
+ * ingen korsar en brygga. Som närmast land går Fjäderholmarna och Vaxholm
+ * 13,4 m, vid Strömkajens kaj, och Sandhamn 12,5 m, vid Skarpö nordost om
+ * Vaxholm (59,40776 N, 18,36876 E).
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> = {
-  'stockholm-fjaderholmarna': { km: 6.6, punkter: 10, avtryck: '5cc041aed3fb5219' },
-  'stockholm-sandhamn': { km: 58.3, punkter: 47, avtryck: '9f3f4cd3202c5687' },
-  'stockholm-vaxholm': { km: 20, punkter: 20, avtryck: 'dd42055c43c38eeb' },
+  'stockholm-fjaderholmarna': { km: 6.6, punkter: 9, avtryck: '8863552182961e98' },
+  'stockholm-sandhamn': { km: 58.3, punkter: 42, avtryck: '7a46124403479cb2' },
+  'stockholm-vaxholm': { km: 20, punkter: 17, avtryck: '657328f87c358770' },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */
