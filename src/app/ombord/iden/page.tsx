@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 const DELAR = [
   { ikon: 'map', namn: 'Thorkel på varje ö', vem: 'Max idé', text: 'Zooma in på en ö i kartan eller reseplaneraren, så står Thorkel där. Ett tryck ger enklaste vägen dit och en kort historia.', lank: ['/ombord/oar', 'Prova på öarna'] },
-  { ikon: 'ship', namn: 'Guiden ombord', vem: 'Max idé', text: 'Skanna en QR kod på skärgårdsbåten. Thorkel berättar om det som åker förbi, i takt med båten, och är tyst emellan. En guidad tur på den vanliga båten.', lank: ['/ombord', 'Åk provturen'] },
+  { ikon: 'ship', namn: 'Guiden ombord', vem: 'Max idé', text: 'Skanna en QR kod på ryggstödet, landgången eller biljetten. Thorkel berättar om det som åker förbi, i takt med båten, och är tyst emellan. Svenska och engelska finns i förslaget, tyska kommer sedan.', lank: ['/ombord', 'Åk provturen'] },
   { ikon: 'pin', namn: 'Koden på bryggan', vem: 'Claes idé', text: 'Samma kod på anslagstavlan vid bryggan, för den som missade den på båten. Den som kliver i land får öns historia direkt.', lank: ['/ombord/grinda', 'Kliv i land på Grinda'] },
   { ikon: 'tag', namn: 'Tre annonser per ö', vem: 'Claes idé', text: 'När Thorkel har berättat om ön säger han vad man kan boka där: hyra kajak, gå en guidad tur eller basta på en flotte. Tre platser per ö, tydligt märkta som annons.', lank: ['/ombord/grinda', 'Se hur det ser ut'] },
-  { ikon: 'globe', namn: 'Svenska, engelska och tyska', vem: 'Max idé', text: 'Turister hör historierna på sitt eget språk. Svenska och engelska finns i förslaget, tyska kommer sedan.', lank: null },
+  { ikon: 'lifebuoy', namn: 'När tekniken strular', vem: 'Lärt av andra', text: 'Rösterna sparas i telefonen och hörs utan täckning. Tappar telefonen sin position följer Thorkel tidtabellen. Nästa steg: en enda telefon hos besättningen styr alla, så att ingen passagerare behöver dela sin position.', lank: null },
   { ikon: 'handshake', namn: 'Vem betalar', vem: 'Max och Claes', text: 'Båtbolag kan hyra guiden till sina linjer. Företag på öarna kan köpa annonsplatserna. För den som åker är det gratis.', lank: null },
 ] as const
 
