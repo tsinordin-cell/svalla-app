@@ -10,7 +10,7 @@ import type { IslandChip } from '@/lib/islandsAlongRoute'
 
 /**
  * "Längs vägen" — öarna och stoppen längs rutten, i den ordning man passerar
- * dem.
+ * dem, i två grupper: Stopp och Öar.
  *
  * 2026-12-12 (Max punkt 3, Tom valde "Direkt, lägg till med plus"): en lista
  * under kartan i stället för en rad kort i sidled. Varje rad har platsens
@@ -69,22 +69,20 @@ type Props = {
 }
 
 export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, fel, kanLaggaTill }: Props) {
-  const harStopp = poster.some(p => p.stopp)
+  // Stopp och öar var för sig (Tom 2026-12-29, "mer strukturerad"): de har olika
+  // knappar, plus och hjärta, och stod blandade i samma lista.
+  const stopp = poster.filter(p => p.stopp)
+  const oar = poster.filter(p => !p.stopp)
+  const grupper = [
+    { rubrik: 'Stopp', under: kanLaggaTill ? 'Tryck på plus för att lägga till ett stopp i rutten.' : null, poster: stopp },
+    { rubrik: 'Öar', under: null, poster: oar },
+  ].filter(g => g.poster.length > 0)
   const krediter = poster.filter(p => p.bild && p.kredit)
 
   return (
     <section aria-labelledby="langs-vagen">
-      <h2 id="langs-vagen" style={{
-        fontFamily: 'inherit', fontSize: 19, fontWeight: 700, color: 'var(--txt)',
-        margin: 0, letterSpacing: '-0.01em',
-      }}>
-        Längs vägen {poster.length > 0 && <span style={{ color: 'var(--txt3)', fontWeight: 500 }}>{poster.length}</span>}
-      </h2>
-      {harStopp && kanLaggaTill && (
-        <p style={{ fontSize: 13, color: 'var(--txt3)', margin: '4px 0 0' }}>
-          Tryck <span style={{ fontWeight: 700, color: 'var(--sea)' }}>+</span> för att lägga till ett stopp i rutten.
-        </p>
-      )}
+      <h2 id="langs-vagen" className="rv-rubrik">Längs vägen</h2>
+      {poster.length > 0 && <p style={{ fontSize: 13, color: 'var(--txt3)', margin: '4px 0 0' }}>Avstånden är räknade från rutten.</p>}
 
       {poster.length === 0 ? (
         <div style={{ borderRadius: 18, padding: '18px 16px', background: 'rgba(30,92,130,0.05)', marginTop: 12 }}>
@@ -97,8 +95,13 @@ export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, 
           </Link>
         </div>
       ) : (
+        <>
+          {grupper.map(g => (
+            <div key={g.rubrik} style={{ marginTop: 18 }}>
+              <h3 className="rv-delrubrik">{g.rubrik} <span style={{ color: 'var(--txt3)', fontWeight: 500 }}>{g.poster.length}</span></h3>
+              {g.under && <p style={{ fontSize: 13, color: 'var(--txt3)', margin: '2px 0 0' }}>{g.under}</p>}
         <ul className="rv-lista">
-          {poster.map(p => {
+          {g.poster.map(p => {
             const vald = valda.includes(p.key)
             const omvag = !p.o && p.distKm > 5
             const radFel = fel?.key === p.key ? fel.text : null
@@ -119,9 +122,10 @@ export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, 
                       {vald ? (
                         <span style={{ color: 'var(--sea)', fontWeight: 700 }}>I rutten</span>
                       ) : (
-                        <>{p.typ} · <span style={omvag ? { color: '#c05010', fontWeight: 700 } : undefined}>{kmText(p.distKm)}{omvag ? ' omväg' : ''}</span></>
+                        <>{p.o ? '' : `${p.typ} · `}<span style={omvag ? { color: '#c05010', fontWeight: 700 } : undefined}>{kmText(p.distKm)}{omvag ? ' omväg' : ''}</span></>
                       )}
-                      {p.under ? ` · ${p.under}` : ''}
+                      {/* Öns namn upprepas inte när det redan står i platsens namn. */}
+                      {p.under && !p.namn.includes(p.under) ? ` · ${p.under}` : ''}
                     </span>
                     {p.o && p.o.chips.length > 0 && (
                       <span style={{ display: 'flex', gap: 7, marginTop: 5, color: 'var(--txt3)' }}>
@@ -171,6 +175,9 @@ export default function LangsVagen({ poster, intressen, valda, onVaxla, laddar, 
             )
           })}
         </ul>
+            </div>
+          ))}
+        </>
       )}
 
       {krediter.length > 0 && (

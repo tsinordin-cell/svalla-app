@@ -10,6 +10,7 @@ import { buildRouteForecast, classifyBand } from '@/lib/routeForecast'
 import PlaneraRouteSection from './PlaneraRouteSection'
 import RuttHandlingar from './RuttHandlingar'
 import { bortDolda, naraLeden } from '@/lib/stoppNara'
+import { stoppSlag } from '@/lib/stoppSlag'
 import VindRad, { type VindData } from './VindRad'
 import type { LangsPost } from './LangsVagen'
 import { OBILDER } from '@/app/o/obilder.generated'
@@ -23,15 +24,6 @@ type Props = { params: Promise<{ id: string }> }
 
 // ── Display helpers ────────────────────────────────────────────────────────
 
-const REASON_ICON: Record<string, 'utensils' | 'sun' | 'waves' | 'anchor' | 'leaf' | 'fuel'> = {
- 'Krog längs rutten': 'utensils',
- 'Bastu längs rutten': 'sun',
- 'Badplats längs rutten': 'waves',
- 'Brygga att lägga till vid': 'anchor',
- 'Naturupplevelse längs rutten': 'leaf',
- 'Bränslestopp längs rutten': 'fuel',
-}
-
 // Inline SVG-paths för Leaflet-markörer (kan inte rendera React-komponenter i divIcon).
 const MARKER_SVG: Record<string, string> = {
  utensils: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><line x1="5" y1="11" x2="5" y2="22"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>',
@@ -41,24 +33,6 @@ const MARKER_SVG: Record<string, string> = {
  leaf:     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.96c1.4 9.3-3.8 15.04-8.2 17.04Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>',
  fuel:     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>',
  pin:      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-}
-
-const REASON_SHORT: Record<string, string> = {
- 'Krog längs rutten': 'Krog',
- 'Bastu längs rutten': 'Bastu',
- 'Badplats längs rutten': 'Badplats',
- 'Brygga att lägga till vid': 'Gästhamn',
- 'Naturupplevelse längs rutten': 'Natur',
- 'Bränslestopp längs rutten': 'Bränsle',
-}
-
-const REASON_COLOR: Record<string, string> = {
- 'Krog längs rutten': '#e8924a',
- 'Bastu längs rutten': '#d97706',
- 'Badplats längs rutten': '#2d7aaa',
- 'Brygga att lägga till vid': '#1a4a5e',
- 'Naturupplevelse längs rutten': '#2a9d5c',
- 'Bränslestopp längs rutten': '#c96e2a',
 }
 
 // ── Metadata ───────────────────────────────────────────────────────────────
@@ -209,8 +183,8 @@ export default async function PlaneraIdPage({ params }: Props) {
  lng: s.lng,
  name: s.name,
  reason: s.reason,
- color: REASON_COLOR[s.reason] ?? '#1e5c82',
- emoji: (MARKER_SVG[REASON_ICON[s.reason] ?? 'pin'] ?? MARKER_SVG.pin ?? '') as string,
+ color: stoppSlag(s).farg,
+ emoji: (MARKER_SVG[stoppSlag(s).ikon] ?? MARKER_SVG.pin ?? '') as string,
  }))
 
 
@@ -272,10 +246,10 @@ export default async function PlaneraIdPage({ params }: Props) {
    ...sortedStops.map(s => ({
      key: `s-${s.id}`,
      namn: s.name,
-     typ: REASON_SHORT[s.reason] ?? s.reason,
+     typ: stoppSlag(s).typ,
      under: s.island ?? '',
-     ikon: REASON_ICON[s.reason] ?? ('pin' as const),
-     farg: REASON_COLOR[s.reason] ?? '#1e5c82',
+     ikon: stoppSlag(s).ikon,
+     farg: stoppSlag(s).farg,
      distKm: s.distance_from_line_km,
      href: `/upptack/${s.id}`,
      stopp: { lat: s.lat, lng: s.lng },
