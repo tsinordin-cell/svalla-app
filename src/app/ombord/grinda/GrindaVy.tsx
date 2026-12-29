@@ -13,12 +13,12 @@ import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import Flikar from '../Flikar'
 import { GRINDA, QR, QR_RUTOR } from '../data'
-import { PlayIkon, StoppIkon } from '../ikoner'
+import { Laddar, PlayIkon, StoppIkon } from '../ikoner'
 import { skrift } from '../linje'
 import { las, tyst } from '../rost'
 import { OB_CSS } from '../stil'
 
-const OmbordKarta = dynamic(() => import('../OmbordKarta'), { ssr: false, loading: () => <div className="ob-yta" /> })
+const OmbordKarta = dynamic(() => import('../OmbordKarta'), { ssr: false, loading: () => <Laddar /> })
 
 /** Samma punkt som i src/lib/islandCoords.ts. */
 const PLATS = { lat: 59.4109, lng: 18.5618 }
