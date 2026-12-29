@@ -89,13 +89,40 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * 13,4 m, vid Strömkajens kaj, och Sandhamn 12,5 m, vid Skarpö nordost om
  * Vaxholm (59,40776 N, 18,36876 E).
  *
+ * Alla tre är provade om 2026-12-29 en gång till, sedan linjen håller
+ * avstånd till land där det finns plats (AVSTÅND TILL LAND i landMask.ts).
+ * Samma led som förut: linjerna ligger som mest 97, 254 och 99 m från de
+ * gamla. Fjäderholmarna: 6,6 km och 9 punkter blev 6,7 och 16. Sandhamn:
+ * 58,3 km och 42 punkter blev 59,2 och 90. Vaxholm: 20,0 km och 17 punkter
+ * blev 20,3 och 29. Punkterna är fler för att en udde som rundas på avstånd
+ * ger en båge där det förut var ett hörn. 0 prov på land på alla tre,
+ * provade var halv meter (13 474, 118 679 och 40 658 prov), och ingen korsar
+ * en brygga. Mer än 300 m från hamnarna går Fjäderholmarna som närmast
+ * 91,5 m från land och Vaxholm 90,9 m. Sandhamn går 17,5 m från land under
+ * Skarpöbron nordost om Vaxholm (59,40776 N, 18,36994 E), i sundets
+ * trängsta del. Förut 12,5 m på samma ställe.
+ *
+ * Fjäderholmarna och Sandhamn är provade om samma dag en tredje gång, sedan
+ * det raka benet från bryggan (utfarten) håller avståndet till land som
+ * resten av linjen gör. Bara linjernas sista stycke är ändrat: Fjäderholmarna
+ * 16 punkter blev 17, och sista benet in mot bryggan 197 m i stället för
+ * 270. Sandhamn 90 punkter blev 93. Längderna är desamma på hundra meter när
+ * (6,7 och 59,2 km), och linjerna ligger lika långt från dem som fanns före
+ * dagens ändringar (97 och 254 m). Vaxholm är oförändrad. 0 prov på land,
+ * provade var halv meter (13 501 och 118 709 prov), och ingen korsar en
+ * brygga. Sandhamn går som närmast land på samma ställe som ovan (17,5 m).
+ * Fjäderholmarna går 65,6 m från land i inloppet till hamnen, cirka 240 m
+ * från bryggan (59,32970 N, 18,17188 E). Det är samma mått som gav 91,5 m
+ * ovan: måttet räknar med benet som börjar 303 m från bryggan, och det benet
+ * slutar nu i den punkten. Linjen fram till 303 m från bryggan är oförändrad.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> = {
-  'stockholm-fjaderholmarna': { km: 6.6, punkter: 9, avtryck: '8863552182961e98' },
-  'stockholm-sandhamn': { km: 58.3, punkter: 42, avtryck: '7a46124403479cb2' },
-  'stockholm-vaxholm': { km: 20, punkter: 17, avtryck: '657328f87c358770' },
+  'stockholm-fjaderholmarna': { km: 6.7, punkter: 17, avtryck: 'ca91ee315ef0b891' },
+  'stockholm-sandhamn': { km: 59.2, punkter: 93, avtryck: 'e4afcc4516b39abd' },
+  'stockholm-vaxholm': { km: 20.3, punkter: 29, avtryck: 'bfbdcbd62f07951c' },
 }
 
 /** Lägets koordinat, så som turLinje läser den. */

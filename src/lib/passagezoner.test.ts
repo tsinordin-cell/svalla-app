@@ -336,19 +336,24 @@ describe('valet mellan ett sund och öppet vatten', () => {
   const GENOM_BAGGENSSTAKET = ['Skurusundet', 'Baggensstäket, västra passagen', 'Knapens hål']
   // Hamnarnas lägen ur planner-client.ts.
   const RESARO: Punkt = [59.4288, 18.3356], FJARDLANG: Punkt = [59.0371, 18.5233], NORRTALJE: Punkt = [59.7579, 18.7077]
-  // maxKm är den mätta längden med cirka 1 % marginal. Längden är densamma åt
+  // maxKm är den mätta längden med cirka en halv procents marginal. Längden är densamma åt
   // båda håll sedan 2026-12-26 (se sammaVag.test.ts). Förut skilde hållen:
   // Sandhamn till Frihamnen 54,96 km, andra hållet 56,56.
   const VAL: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[]; maxKm: number }> = [
-    // Öppna leden är kortast. MÄTT 55,03, 51,88 och 43,21 km (med vikt 1,3: 56,56, 53,08 och 43,73. Genom sunden 58,5, 54,4 och 45,9).
-    { namn: 'Frihamnen och Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], passager: [], maxKm: 55.5 },
-    { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], maxKm: 52.3 },
-    { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], maxKm: 43.6 },
-    // Baggensstäket är kortast. MÄTT 58,28 och 105,85 km (med vikt 1,3: 59,47 och 106,68. Runt Värmdö 63,7 och 110,8).
-    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, maxKm: 58.8 },
-    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, maxKm: 107.0 },
-    // Klart kortast genom sunden, och enda vägen som inte går runt hela Värmdö. MÄTT 15,85 km.
-    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, maxKm: 16.0 },
+    // MÄTT 2026-12-29, sedan linjen håller avstånd till land (AVSTÅND TILL
+    // LAND i landMask.ts): samma sund som förut för alla sex, och linjerna är
+    // 0,25 till 1,23 km längre. Gränserna är flyttade efter de nya längderna
+    // och ligger kvar under den andra vägens längd, som mättes före ändringen.
+    //
+    // Öppna leden är kortast. MÄTT 55,87, 52,39 och 43,98 km (förut 55,00, 51,65 och 43,15. Genom sunden 58,5, 54,4 och 45,9).
+    { namn: 'Frihamnen och Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], passager: [], maxKm: 56.1 },
+    { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], maxKm: 52.65 },
+    { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], maxKm: 44.2 },
+    // Baggensstäket är kortast. MÄTT 59,27 och 107,07 km (förut 58,30 och 105,82. Runt Värmdö 63,7 och 110,8).
+    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, maxKm: 59.6 },
+    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, maxKm: 107.6 },
+    // Klart kortast genom sunden, och enda vägen som inte går runt hela Värmdö. MÄTT 16,11 km (förut 15,85).
+    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, maxKm: 16.2 },
   ]
   for (const v of VAL) {
     for (const [fran, till, hall] of [[v.a, v.b, 'fram'], [v.b, v.a, 'åter']] as const) {

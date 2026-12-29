@@ -271,5 +271,21 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
  * På vägen dit fick 32 rutter söderifrån en krok vid Svartlöga, och utfarten
  * prövar därför en snävare luft när den vidare lämnar en krok (arKrok i
  * landMask.ts).
+ *
+ * MÄTT 2026-12-29 på filen som den låg då: 5 (Arholma 4, Ingarö 1).
+ * Samma dag, sedan linjen håller avstånd till land (AVSTÅND TILL LAND i
+ * landMask.ts): 45 (Svartsö 42, Arholma 3). Svartsös brygga ligger mellan
+ * två pirar, och rutten rundar en pirspets åt vartdera hållet. Svängarna
+ * fanns förut också, men 42 m från bryggan, och måttet räknar bara första
+ * ben under 40 m: 13 ruttändar svängde då 48 till 51 grader och 26 svängde
+ * 37 grader.
+ *   - 36 ruttändar västerut svänger 48 grader 39 m från bryggan, runt den
+ *     västra pirens spets (cirka 13 m från spetsen, avläst i kartbilden i
+ *     största förstoringen). Linjen går sedan 78 m från närmaste land där
+ *     den förut gick 41 m från skäret sydväst om bryggan (59,4367 N,
+ *     18,6521 O).
+ *   - 6 ruttändar sydost: 15 m rakt ut, 18 grader, 29 m och sedan 44 grader
+ *     runt den östra pirens spets. 23 ruttändar söderut har samma två första
+ *     ben och svänger sedan 17 grader, under måttets gräns.
  */
-const KROKAR_KVAR = 25
+const KROKAR_KVAR = 45
