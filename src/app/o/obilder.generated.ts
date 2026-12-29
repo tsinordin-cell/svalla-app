@@ -2123,8 +2123,88 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:B%C3%A4r%C3%B6_hamn%2C_Kumlinge%2C_%C3%85land.jpg"
+  },
+  "gronskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Gr%C3%B6nsk%C3%A4r_February_2013_01.jpg/1280px-Gr%C3%B6nsk%C3%A4r_February_2013_01.jpg",
+    "bredd": 1200,
+    "hojd": 801,
+    "ar": 2013,
+    "fotograf": "Arild Vågen",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Gr%C3%B6nsk%C3%A4r_February_2013_01.jpg"
+  },
+  "hogmarso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/154_Furusundsslipen_H%C3%B6gmars%C3%B6.jpg/1280px-154_Furusundsslipen_H%C3%B6gmars%C3%B6.jpg",
+    "bredd": 1200,
+    "hojd": 589,
+    "ar": 2011,
+    "fotograf": "LittleGun",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:154_Furusundsslipen_H%C3%B6gmars%C3%B6.jpg"
+  },
+  "trasko-storo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/DIMG_6191_%285934442613%29.jpg/1280px-DIMG_6191_%285934442613%29.jpg",
+    "bredd": 1200,
+    "hojd": 535,
+    "ar": 2011,
+    "fotograf": "Bengt Nyman",
+    "licens": "CC BY 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:DIMG_6191_%285934442613%29.jpg"
+  },
+  "aspoja": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Asp%C3%B6ja_-_KMB_-_16001000092424.jpg/1280px-Asp%C3%B6ja_-_KMB_-_16001000092424.jpg",
+    "bredd": 1200,
+    "hojd": 788,
+    "ar": null,
+    "fotograf": "Pål-Nils Nilsson / Riksantikvarieämbetet",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Asp%C3%B6ja_-_KMB_-_16001000092424.jpg"
+  },
+  "angeson": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Shoreline_at_%C3%84nges%C3%B6n%2C_Holm%C3%B6arna_nature_reserve.jpg/1280px-Shoreline_at_%C3%84nges%C3%B6n%2C_Holm%C3%B6arna_nature_reserve.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2006,
+    "fotograf": "Göran Sjöberg",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Shoreline_at_%C3%84nges%C3%B6n%2C_Holm%C3%B6arna_nature_reserve.jpg"
+  },
+  "getteron": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Stora_Tr%C3%A4lviken.jpg/1280px-Stora_Tr%C3%A4lviken.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2014,
+    "fotograf": "Averater",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Stora_Tr%C3%A4lviken.jpg"
+  },
+  "vardo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/V%C3%A5rd%C3%B6_kyrka_2011-06-26_image01.jpg/1280px-V%C3%A5rd%C3%B6_kyrka_2011-06-26_image01.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2011,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:V%C3%A5rd%C3%B6_kyrka_2011-06-26_image01.jpg"
+  },
+  "sottunga": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Sottunga_view.jpg/1280px-Sottunga_view.jpg",
+    "bredd": 1200,
+    "hojd": 862,
+    "ar": 2009,
+    "fotograf": "Zejo",
+    "licens": "Public domain",
+    "licensUrl": null,
+    "kalla": "https://commons.wikimedia.org/wiki/File:Sottunga_view.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 210
+export const OAR_MED_BILD = 218

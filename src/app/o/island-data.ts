@@ -14024,8 +14024,8 @@ export const ISLANDS: Island[] = [
       { name: 'STF Berguddens Fyrvaktarbostäder', type: 'Vandrarhem', desc: 'I fyrvaktarbostäderna vid Berguddens fyr, 3 km från färjeläget. Självhushåll och utedass, varken uppkoppling eller rinnande vatten.', websiteUrl: 'https://www.svenskaturistforeningen.se/boende/stf-berguddens-fyrvaktarbostader/' },
       // KÄLLA: https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/ — "Transport till Stora Fjäderägg sker dagligen med passbåten Fabella och bokas som ett tillval i samband med att du bokar ditt boende."; "Stora Fjäderägg ligger nästan två mil ut i havet" (läst 2026-09-27)
       { name: 'STF Stora Fjäderägg Vandrarhem', type: 'Vandrarhem', desc: 'Fyrvaktarboende på Stora Fjäderägg, nästan två mil ut i havet. Båten Fabella dit bokas tillsammans med boendet.', websiteUrl: 'https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/' },
-      // KÄLLA: https://visitholmon.com/bo-2/holmons-fiskebastur-2/ — "Under vårvintern 2017 färdigställdes stugorna på Gåsflötaögern, Sikskär och Västra Rössgrundet, vilka alla nu går bra att övernatta i. Dessa fiskebastur kan nås landvägen."; "Det går inte att boka utan först till kvarn gäller. Nyckel finns att hämta på affären i Byviken." (läst 2026-09-27)
-      { name: 'Holmöns fiskebastur', type: 'Stugor', desc: 'Restaurerade fiskestugor som går att övernatta i gratis. Gåsflötaögern, Sikskär och Västra Rössgrundet nås landvägen, övriga med båt. Kan inte bokas, först till kvarn; nyckeln hämtas på affären i Byviken.', websiteUrl: 'https://visitholmon.com/bo-2/holmons-fiskebastur-2/' },
+      // KÄLLA: https://visitholmon.com/bo-2/holmons-fiskebastur-2/gasflotabastun/ — "Stugan kan nyttjas kostnadsfritt. Stugan bokas via Bygdetorget.", "Stugan kan bokas max 3 dagar. Bokning kan ske max 1 vecka i förväg och minst 2 dagar innan besöket. Bokningslapp hämtas på Holmöns Lanthandel mot uppvisande av bokningsbekräftelse från Bygdetorget." ; https://visitholmon.com/bo-2/holmons-fiskebastur-2/sikskarsbastun/ — "Stugan går att boka (först till kvarn gäller) via Bygdetorget." ; https://visitholmon.com/bo-2/holmons-fiskebastur-2/ — "Dessa fiskebastur kan nås landvägen. För att besöka de övriga basturna måste man ha båt" (läst 2026-12-29)
+      { name: 'Holmöns fiskebastur', type: 'Stugor', desc: 'Restaurerade fiskestugor som går att övernatta i gratis. Gåsflötan, Sikskär och Västra Rössgrundet nås landvägen, övriga med båt. De tre bokas på Bygdetorget, tidigast en vecka och senast två dagar i förväg, för högst tre dagar. Visa bokningsbekräftelsen på Holmöns Lanthandel.', websiteUrl: 'https://visitholmon.com/bo-2/holmons-fiskebastur-2/' },
       // KÄLLA: https://visitholmon.com/bo-2/holmons-camping/ — "Det finns ingen iordningställd campingplats på Holmön längre."; "Där är det inte tillåtet att tälta mellan vägen till gästhamnen och vattnet"; "Lämpliga ställen att tälta på är Lillhälla och Baskäret (norr och väster om hamnen)"; "Det ligger vid Trappsand på östra sidan av Trappudden." (läst 2026-09-27)
       { name: 'Tält', type: 'Camping', desc: 'Det finns ingen campingplats längre; allemansrätten gäller. I Byviken passar Lillhälla och Baskäret, men mellan vägen till gästhamnen och vattnet får du inte tälta. Ca 3 km från hamnen finns en tältplats vid Trappsand.', websiteUrl: 'https://visitholmon.com/bo-2/holmons-camping/' },
     ],
@@ -14262,6 +14262,1207 @@ export const ISLANDS: Island[] = [
     ],
     related: ['styrso', 'branno', 'donso', 'vrango'],
     tags: ['göteborg', 'södra skärgården', 'kollektivtrafik'],
+  },
+  // ─── ÄNGESÖN (UMEÅ) ──────────────────────────────────────────────────────
+  {
+    slug: 'angeson',
+    name: 'Ängesön (Umeå)',
+    // KÄLLA: https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html — "Utforska vandringslederna på Ängesön, Kammen och Trappudden.", "Kommun: Umeå" (läst 2026-12-29)
+    region: 'ovriga',
+    regionLabel: 'Västerbotten',
+    emoji: '🥾',
+    // KÄLLA: https://www.naturkartan.se/sv/vasterbottens-lan/vandringsled-angeson-holmoarna (Länsstyrelsen Västerbotten) — "Längd 15.0 km", "Efter leden finns flera fina rastplatser och vid Sikskäret finns en badplats." ; https://visitholmon.com/bo-2/holmons-fiskebastur-2/sikskarsbastun/ — "Längs med vandringsleden på västra Ängsön återfinns Sikskärs Fiskebastu." (läst 2026-12-29)
+    tagline: 'Holmöns granne i söder med bro, en 15 kilometer lång vandringsled, badplatser och gamla fiskestugor att sova i.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%84nges%C3%B6n — Lantmäteriet Min karta: Ängesön | Umeå | Natur- och terrängnamn, E 791328 N 7078383 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 63.7119,
+    lng: 20.9019,
+    seoTitle: 'Ängesön: vandring, bad och fiskestugor vid Holmön',
+    description: [
+      // KÄLLA: https://www.umea.se/holmon — "Holmön är huvudön i ögruppen Holmöarna, belägen en mil ut i havet i norra Kvarken. Andra stora öar är Ängesön" ; https://www.naturkartan.se/sv/vasterbottens-lan/vandringsled-angeson-holmoarna (Länsstyrelsen Västerbotten) — "Ängesön söder om Holmön är den andra av Holmöarnas två stora öar." ; https://visitholmon.com/gora/fiske-2/ — "vid bron mellan Holmön och Ängesön" (läst 2026-12-29)
+      'Ängesön är en ö i Umeå kommun i Västerbotten och hör till ögruppen Holmöarna i Norra Kvarken. Den ligger söder om Holmön, och en bro förbinder de två öarna. Du tar färjan till Holmön och fortsätter över bron, gärna med cykel.',
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Längs östra sidan av Ängesön finns mängder av flador.", "När landet höjer sig bildas avsnörda havsvikar och grunda sjöar - flador och glosjöar.", "När landet höjs ur havet växer ny skog upp. Landhöjningsskogar och hällmarker finns det gott om på Ängesön." (läst 2026-12-29)
+      'Landet stiger ur havet här, och det syns längs östra sidan. Vikar snörs av och blir till grunda sjöar som kallas flador och glosjöar. På marken som har kommit upp växer ny skog, och däremellan ligger berg i dagen.',
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Utefter hela västra sidan av Ängesön finns många strandängar, tuktade av vågor och is. Den markerade stigen tar dig mellan ängarna men också över hällmarker, hedar och små myrar. I strändernas snår av gråal och rönn frodas växter som vänderot, älgört och rödblära." (läst 2026-12-29)
+      'Västra sidan har en annan karaktär. Där ligger strandängar som formas av vågor och is, och stigen går också över hedar och små myrar. Vid stränderna växer gråal och rönn tillsammans med vänderot, älgört och rödblära.',
+      // KÄLLA: https://visitholmon.com/bo-2/holmons-fiskebastur-2/sikskarsbastun/ — "Stugan användes förr som slåtterbastu under sensommaren då skärgårdens alla myrar och sidvallar slogs i jakt på vinterfoder. Under sommarens laxfiske och höstens sikfiske beboddes stugan av fiskelagen från byn.", "Bastu=Stuga för övernattning i jakt, fiske eller slåtter." ; https://www.umea.se/holmon — "fiskebastus som går att övernatta i helt gratis" (läst 2026-12-29)
+      'Förr kom folk från byn på Holmön hit för att fiska lax och sik och för att slå hö. De sov i enkla stugor som kallas bastur, fast de är till för att sova i och inte för att bada. Två av dem kan du boka och övernatta i utan kostnad.',
+    ],
+    facts: {
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ — "överfartstiden är 45 minuter" ; https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Med cykel kan du besöka både Holmön och Ängesön." (läst 2026-12-29)
+      travel_time: 'Färja 45 minuter till Holmön, sedan cykel över bron',
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Landhöjningsskogar och hällmarker finns det gott om på Ängesön.", "många strandängar" (läst 2026-12-29)
+      character: 'Landhöjningsskog, strandängar, avsnörda havsvikar och berg i dagen',
+      // KÄLLA: https://visitholmon.com/transport-2/ — "Alla dagar, året om, tar du dig till Holmön." (läst 2026-12-29)
+      season: 'Färjan till Holmön går hela året',
+      best_for: 'Vandring över flera dagar, cykelutflykt, bad, enkel övernattning',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.naturkartan.se/sv/vasterbottens-lan/vandringsled-angeson-holmoarna (Länsstyrelsen Västerbotten) — "Längd 15.0 km", "Tid 5 h 30 min", "Vindskydd Klintviken", "Vindskydd Kontviken", "Vindskydd Sikskäret", "Vindskydd Munkhällan" ; https://visitholmon.com/gora/vandra-2/ — "Ängesön – 15km – 5,5 tim – Svårighetsgrad varierad (blå, röd)" (läst 2026-12-29)
+      { icon: '🥾', name: 'Vandringsleden på Ängesön', desc: 'Leden är 15 kilometer och tar ungefär fem och en halv timme. Svårigheten varierar mellan blå och röd. Det finns vindskydd i Klintviken, Kontviken, Sikskäret och Munkhällan, så du kan dela upp turen på flera dagar.' },
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Klubbsand (7) har en fin sandstrand med tält och grillplats", "5-8. Östra vandringsleden på Ängesön" ; https://www.naturkartan.se/sv/vasterbottens-lan/rastplats-med-eldstad-klubbsand-holmoarna (Länsstyrelsen Västerbotten) — "Grillplats/Eldplats", "Rastplats" (läst 2026-12-29)
+      { icon: '🏖️', name: 'Klubbsand', desc: 'Sandstrand på östra sidan, längs vandringsleden. Här finns tältplats och en rastplats med eldstad.' },
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "I Sikskäret (12) går det bra att både rasta och bada" ; https://www.naturkartan.se/sv/vasterbottens-lan/vandringsled-angeson-holmoarna (Länsstyrelsen Västerbotten) — "vid Sikskäret finns en badplats" (läst 2026-12-29)
+      { icon: '🏊', name: 'Bada vid Sikskäret', desc: 'Badplats och vindskydd på västra sidan av ön. En av de gamla fiskestugorna ligger också här.' },
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Tar du dig en simtur i någon av de många fladorna så kan du träffa på både abborre och gädda. De trivs i det söta, varma vattnet." (läst 2026-12-29)
+      { icon: '🐟', name: 'Simma i en flada', desc: 'Fladorna på östra sidan är havsvikar som håller på att skiljas från havet. Vattnet är sött och varmt, och abborre och gädda trivs där.' },
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "I Klintviken (8) kan det också vara bra aborr- och harrfiske" ; https://visitholmon.com/gora/fiske-2/ — "meta efter abborre vid bron mellan Holmön och Ängesön, eller testa fisket i någon av sjöarna på Ängesön", "Det finns dock ingen fiskeutrustning eller båtar att hyra på Holmön." (läst 2026-12-29)
+      { icon: '🎣', name: 'Fiska', desc: 'I Klintviken kan du få abborre och harr. Vid bron från Holmön går det bra att meta abborre, och du kan prova sjöarna inne på ön. Ta med egna redskap, för det finns inga att hyra på Holmön.' },
+      // KÄLLA: https://www.naturkartan.se/sv/vasterbottens-lan/holmoarna (Länsstyrelsen Västerbotten) — "Grusvägarna på Holmön och Ängesön har lite trafik och passar bra för cykelturer. Sommartid finns cykeluthyrning vid Byviken." (läst 2026-12-29)
+      { icon: '🚲', name: 'Cykla från Byviken', desc: 'Grusvägarna på Holmön och Ängesön har lite trafik. På sommaren går det att hyra cykel i Byviken, där färjan lägger till.' },
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Mer otillgängliga delar av Holmöarna nås bra på vattnet. Att paddla går utmärkt på östra sidan, i lä av småöarna." ; https://visitholmon.com/gora/paddla-2/ — "Det finns ingen kajakuthyrning på Holmön. Hyr en kajak och ta med på färjan" ; https://visitholmon.com/bo-2/holmons-fiskebastur-2/vastra-rossgrundsbastun/ — "Det finns en skyddad sandstrand lämplig att landa med kajak" (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla', desc: 'Östra sidan av Holmöarna passar bra för kajak, i lä av småöarna. Ta med kajaken på färjan, för det finns ingen uthyrning på Holmön. Vid stugan på Västra Rössgrundet kan du gå i land på en skyddad sandstrand.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://visitholmon.com/bo-2/holmons-fiskebastur-2/sikskarsbastun/ — "Längs med vandringsleden på västra Ängsön", "några britsar, en öppen spis med kamin och en del enklare husgeråd. Ta med sovsäck och campingkök för matlagning.", "Stugan är låst, men kan nyttjas kostnadsfritt. Stugan går att boka (först till kvarn gäller) via Bygdetorget. Stugan kan bokas max 3 dagar. Bokning kan ske max 1 vecka i förväg och minst 2 dagar innan besöket. Hämta nyckeln på Holmöns Lanthandel i Byviken mot uppvisande av bokningsbekräftelse." (läst 2026-12-29)
+      { name: 'Sikskärsbastun', type: 'Stuga', desc: 'Gammal fiskestuga vid vandringsleden på västra sidan, med britsar, bord och öppen spis. Den kostar inget men är låst. Du bokar på Bygdetorget, tidigast en vecka och senast två dagar i förväg, för högst tre dagar. Nyckeln hämtar du i lanthandeln i Byviken när du visar din bokningsbekräftelse. Ta med sovsäck och campingkök.', websiteUrl: 'https://visitholmon.com/bo-2/holmons-fiskebastur-2/sikskarsbastun/' },
+      // KÄLLA: https://visitholmon.com/bo-2/holmons-fiskebastur-2/vastra-rossgrundsbastun/ — "Längs söderut på Ängsön", "Från Ängesövägen är det lätt vandring på ca 400 meter fram till stugan", "skyddad sandstrand", "Stugan är låst, men kan nyttjas kostandsfritt. Stugan kan bokas för max 3 dagar via Bygdetorget. Bokning kan ske max 1 vecka i förväg och minst 2 dagar innan besöket. Besked om nyckel fås efter bokning. Bokningstagg hämtas på Holmöns Lanthandel." ; https://www.naturkartan.se/sv/vasterbottens-lan/vandringsled-rossgrundet-holmoarna (Länsstyrelsen Västerbotten) — "Längd 0.4 km" (läst 2026-12-29)
+      { name: 'Västra Rössgrundsbastun', type: 'Stuga', desc: 'Fiskestuga långt söderut, cirka 400 meters lätt promenad från Ängesövägen. En skyddad sandstrand ligger intill. Stugan kostar inget men är låst. Du bokar på Bygdetorget, tidigast en vecka och senast två dagar i förväg, för högst tre dagar. Efter bokningen får du besked om nyckeln, och en bokningstagg hämtar du i lanthandeln på Holmön. Ta med sovsäck och campingkök.', websiteUrl: 'https://visitholmon.com/bo-2/holmons-fiskebastur-2/vastra-rossgrundsbastun/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ — "Holmöleden går mellan Norrfjärden och Holmön i Kvarken norr om Umeå.", "överfartstiden är 45 minuter. Resan med vägfärjan är avgiftsfri.", "bokar du dina kallelseturer via appen Trafikinfo Färjerederiet eller via talsvar på 0771-65 65 65" (läst 2026-12-29)
+      { method: 'Färja till Holmön', from: 'Norrfjärden', time: '45 min', desc: 'Trafikverkets färja är avgiftsfri och lägger till i Byviken på Holmön. Vissa turer går bara om du kallar dem i förväg, i appen Trafikinfo Färjerederiet eller på telefon 0771-65 65 65.', icon: '⛴', url: 'https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/' },
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Med cykel kan du besöka både Holmön och Ängesön." ; https://www.umea.se/holmon — "Cykel hyr du på Båtmuseet direkt i hamnen." ; https://visitholmon.com/gora/cykla-2/ — "Det finns möjlighet att ta med egen cykel på Holmöfärjan i mån av plats." (läst 2026-12-29)
+      { method: 'Cykel över bron', from: 'Byviken på Holmön', desc: 'Från Byviken cyklar du söderut över Holmön och vidare över bron. Cyklar finns att hyra på båtmuseet i hamnen. Egen cykel får följa med på färjan om det finns plats.', icon: '🚲', url: 'https://visitholmon.com/gora/cykla-2/' },
+      // KÄLLA: https://www.umea.se/holmon — "Från centrala Umeå kan du ta bussen till Holmöfärjan", "Busshållplatsen vid färjeläget heter Norrfjärden (Norrfjärden, Umeå)." ; https://visitholmon.com/transport-2/ — "Från Umeå kör du längs med E:4an norrut. Vid Sävar svänger du av", "Restiden från Umeå är 30-40 minuter med bil." (läst 2026-12-29)
+      { method: 'Buss eller bil till Norrfjärden', from: 'Umeå', time: '30 till 40 min med bil', desc: 'Från centrala Umeå går buss till färjeläget, hållplats Norrfjärden. Med bil kör du E4 norrut och svänger av vid Sävar.', icon: '🚌' },
+    ],
+    harbors: [
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Förutom i Byviken (1) finns ankringsplatser i Klintviken (8)", "5-8. Östra vandringsleden på Ängesön" ; https://www.naturkartan.se/sv/vasterbottens-lan/vandringsled-angeson-holmoarna (Länsstyrelsen Västerbotten) — "Vindskydd Klintviken", "Rastplats med eldstad Klintviken" (läst 2026-12-29)
+      { name: 'Klintviken', desc: 'Ankringsplats vid den östra vandringsleden. I viken finns vindskydd och en rastplats med eldstad.' },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.umea.se/holmon — "Holmöns lanthandel, öns dagligvarubutik, har öppet varje dag året om." (läst 2026-12-29)
+      'Handla mat i lanthandeln på Holmön innan du fortsätter över bron. Den har öppet varje dag, året om.',
+      // KÄLLA: https://visitholmon.com/gora/bad-2/ — "vid södra sidan av brofästet på Ängesön finns en mindre långgrund badplats. Den är lämplig för småbarn." (läst 2026-12-29)
+      'Reser du med små barn kan du stanna redan vid bron. På Ängesöns sida, söder om brofästet, finns en liten långgrund badplats.',
+      // KÄLLA: https://visitholmon.com/gora/vandra-2/ — "Ved brukar finnas vid följande rastställen: Trappudden, Kammen, Kontviken, Klubbsand, Klintviken, Rössgrundbastun, Sikskär och Munkhällan.", "Ibland råder också eldningsförbud på Holmöarna." (läst 2026-12-29)
+      'Ved brukar finnas vid rastplatserna längs leden. Kontrollera om det råder eldningsförbud innan du tänder.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html — "Medföra ej kopplad hund eller annat lösgående djur.", "Göra upp eld på berghällar eller klapperstensfält samt under tiden 15 maj till 1 september göra upp eld på annan plats än havsstrand.", "Tälta eller förtöja båt mer än tre dygn på samma plats utom när vädret ej medger fortsatt färd." (läst 2026-12-29)
+      'I naturreservatet ska hunden vara kopplad. Du får inte elda på berghällar eller klappersten, och 15 maj till 1 september bara på havsstranden. Tält och båt får stå högst tre dygn på samma plats, om inte vädret hindrar dig från att åka vidare.',
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Smålom häckar ofta på Ängesön och hörs flera kilometer.", "Undvik att störa fåglarna under rast- och häckningsperioden." (läst 2026-12-29)
+      'Lyssna efter smålommen. Den häckar ofta på ön och hörs på flera kilometers håll. Håll avstånd när fåglarna häckar.',
+    ],
+    related: ['holmon', 'stora-fjaderagg', 'norrbyskar'],
+    tags: ['västerbotten', 'umeå', 'vandring', 'naturreservat', 'cykel', 'sandstrand', 'vindskydd', 'fiske'],
+    // KÄLLA: https://visitholmon.com/bo-2/holmons-fiskebastur-2/sikskarsbastun/ — "Bastu=Stuga för övernattning i jakt, fiske eller slåtter." (läst 2026-12-29)
+    did_you_know: 'I Holmöarna betyder ordet bastu en stuga där man sov under jakt, fiske eller slåtter. Därför heter öns två övernattningsstugor Sikskärsbastun och Västra Rössgrundsbastun.',
+    // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Klubbsand (7) har en fin sandstrand med tält och grillplats" ; https://visitholmon.com/bo-2/holmons-fiskebastur-2/sikskarsbastun/ — "Stugan är låst, men kan nyttjas kostnadsfritt." (läst 2026-12-29)
+    amenities: { accommodation: true, beach: true },
+    activity_meta: {
+      // KÄLLA: https://visitumea.se/sites/cb_umea/files/2020-06/Holmo%CC%88arna%20SE_0.pdf (Länsstyrelsen Västerbottens folder) — "Klubbsand (7) har en fin sandstrand", "I Sikskäret (12) går det bra att både rasta och bada" ; https://visitholmon.com/gora/bad-2/ — "en mindre långgrund badplats. Den är lämplig för småbarn." ; https://visitholmon.com/bo-2/holmons-fiskebastur-2/vastra-rossgrundsbastun/ — "en skyddad sandstrand" (läst 2026-12-29)
+      bad: { beaches: [
+        { name: 'Klubbsand', desc: 'Sandstrand på östra sidan med tältplats och eldstad.', type: 'sandstrand' },
+        { name: 'Sikskäret', desc: 'Badplats på västra sidan, vid vandringsleden och ett vindskydd.', type: 'badvik' },
+        { name: 'Badplatsen vid bron', desc: 'Liten långgrund badplats söder om brofästet, lämplig för små barn.', type: 'badvik', child_friendly: true },
+        { name: 'Västra Rössgrundet', desc: 'Skyddad sandstrand vid fiskestugan i söder.', type: 'sandstrand' },
+      ] },
+    },
+  },
+  // ─── ASPÖJA ──────────────────────────────────────────────────────────────
+  {
+    slug: 'aspoja',
+    name: 'Aspöja',
+    // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/254078 (Länsstyrelsen Östergötland, bevarandeplan) — "Aspöja är en ö i den östgötska skärgården i Söderköpings kommun." (läst 2026-12-29)
+    region: 'ovriga',
+    regionLabel: 'Östergötlands skärgård',
+    emoji: '🐑',
+    // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Här kan du vandra genom gröna hagar med fritt betande djur", "Du kan också äta en god lunch gjord på närodlade och -fångade råvaror på den lokala restaurangen" ; https://www.storastangklabben.se/stugorna/ — "Våra Skärgårdsvillor på Aspöja" (läst 2026-12-29)
+    tagline: 'Bebodd ö i norra Sankt Anna skärgård med betande djur, restaurang, stugor att hyra och veckade klippor av urkalksten.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Asp%C3%B6ja — Lantmäteriet Min karta: Aspöja | Söderköping | Natur- och terrängnamn, E 614416 N 6477638 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 58.4245,
+    lng: 16.9591,
+    seoTitle: 'Aspöja i Sankt Anna: båt, boende, mat och natur',
+    description: [
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Aspöja är en levande vital ö vid det yttersta havsbandet i norra delen av S:t Anna skärgård", "Här finns en livaktig och stark kärna av åretruntbosatta som lever av fisket, får- och boskapsuppfödning, skogsbruk och inte minst service- och turismnäringen." (uppdaterad 2026-09-30) ; https://geodata.naturvardsverket.se/handlingar/rest/dokument/254078 — "Söderköpings kommun" (läst 2026-12-29)
+      'Aspöja är en ö i Söderköpings kommun, långt ut i norra delen av Sankt Anna skärgård. Här bor folk året runt. De lever av fiske, får och kor, skogsbruk och besökare.',
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/254078 — "Aspöja slåtteräng sköts med traditionella slåttermetoder." ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ata-och-handla-lokalt/ — "Lammen föds på våren och betar hela sommaren och hösten i fullständig frihet.", "Den som besöker Aspöja ser dem rofyllt beta på naturängar och i vassruggar" (läst 2026-12-29)
+      'Marken brukas fortfarande. Lamm och kor betar ute på ängarna och i vassen, och en liten slåtteräng sköts på gammalt vis. Den ingår i Natura 2000, EU:s nätverk av skyddad natur.',
+      // KÄLLA: https://www.naturkartan.se/sv/ostergotlands-lan/alnholm-naturreservat (avsändare Söderköpings kommun) — "Alnholm är den nordligaste udden på Alnö, som dock genom landhöjningen vuxit samman med ön Aspöja." ; https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/alnholm-naturreservat.html — "Vindlande mörka band av pyroxenhaltiga bergarter slingrar sig fram mellan vita och rödaktiga lager av urkalksten (marmor).", "Skyddsår: 1971" (läst 2026-12-29)
+      'Längst i norr ligger udden Alnholm, som är naturreservat sedan 1971. Den hör till Alnö, som har vuxit ihop med Aspöja när landet höjt sig. I klipporna slingrar sig mörka band av sten mellan vit och rödaktig marmor.',
+      // KÄLLA: https://forsmans.se/ — "Mitt på Aspöja hittar ni Petersburg, där vi har vår verksamhet." ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Restaurangen och butikerna på ön är endast öppna sommartid." ; https://www.storastangklabben.se/ — "våra villor är gjorda för alla årstider" (läst 2026-12-29)
+      'Restaurangen Forsmans ligger mitt på ön. Den och butikerna har bara öppet på sommaren. Stugorna hos Kloka Gubben går att hyra under alla årstider.',
+    ],
+    facts: {
+      // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b99/1792069972364/Linje781-170826-130627.pdf — "Från Arkösund mot Birkö via Aspöja", "Klockan 09:00 från Arkösund.", "Stannar vid Aspöja cirka klockan 09:30." (läst med ögonen i pdf:en 2026-12-29)
+      travel_time: 'Förbokad skärgårdsbåt, cirka 30 minuter från Arkösund',
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "gröna hagar med fritt betande djur", "åretruntbosatta" ; https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/alnholm-naturreservat.html — "Klipporna är kala så när som på enstaka lavar.", "I södra delen av reservatet växer en yppig lund." (läst 2026-12-29)
+      character: 'Bebodd ö med betesmarker, slåtteräng, lund och kala klippor i norr',
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Restaurangen och butikerna på ön är endast öppna sommartid." ; https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik — "Våra båtar går året runt kring Gryt, Sankt Anna och Arkösund." (läst 2026-12-29)
+      season: 'Båt året runt om du bokar; restaurang och butiker bara på sommaren',
+      best_for: 'Promenader, mat från ön, stuga vid havet, paddling, geologi',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.storastangklabben.se/evenemang/ — "Aspöja erbjuder förnämliga stigar och grusvägar i ett kulturlandskap" ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Här kan du vandra genom gröna hagar med fritt betande djur" (läst 2026-12-29)
+      { icon: '🥾', name: 'Gå på stigar och grusvägar', desc: 'Ön har både stigar och grusvägar. Du kan gå genom hagar där djuren betar fritt.' },
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/alnholm-naturreservat.html — "Nära uddens krön ligger en jättegryta som bildats av virvelströmmar och löpstenar under istidens slutskede för cirka 10 000 år sedan.", "I södra delen av reservatet växer en yppig lund. Oxel och ek är de vanligaste trädslagen", "blodnäva, solvända, mandelblom, jungfrulin samt Adam och Eva", "Reservatet har ingen anordnad landstigningsplats", "Du får inte göra upp eld.", "Du får inte tälta.", "Du måste hålla husdjur i koppel." ; https://www.naturkartan.se/sv/ostergotlands-lan/alnholm-naturreservat (avsändare Söderköpings kommun) — "Du når reservatet med exempelvis båt eller kajak." (läst 2026-12-29)
+      { icon: '🪨', name: 'Alnholms naturreservat', desc: 'På norra udden ser du veckad marmor och nära krönet en jättegryta från istidens slut. Söder om klipporna växer en lund med oxel och ek. I gläntorna blommar blodnäva, solvända och orkidén Adam och Eva. Du når reservatet med till exempel båt eller kajak, men det finns ingen anordnad plats att gå i land på. Tält och eld är förbjudet, och hunden ska vara kopplad.' },
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/254078 — "Områdets totala areal: 0,3 hektar", "Markägarförhållande: Privat", "påfallande stora mängder av gullviva, ängsskallra och", "Även Adam och Eva, jungfrulin, korskovall", "Fagning, slåtter, höbärgning Årligen" (läst 2026-12-29)
+      { icon: '🌼', name: 'Aspöja slåtteräng', desc: 'Ängen är bara 0,3 hektar men full av gullviva, ängsskallra och brudbröd. Här växer också Adam och Eva, jungfrulin och svinrot. Marken är privat och slås varje år, så gå inte ut i blommorna.' },
+      // KÄLLA: https://www.storastangklabben.se/stugorna/ — "Två roddbåtar, en mindre båt med utombordsmotor samt tre kajaker som är tillgängliga för spännande turer i närskärgården." ; https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/sankt-anna-naturreservat.html — "Sankt Anna är ett omtyckt område för paddling.", "i ytterskärgården sydost om Aspöja", "Du lägger lämpligen i din båt eller kajak vid Arkösund eller Skärgårdsbyn i Mon.", "Delar av Sankt Anna naturreservat ingår i fågelskyddsområde." (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla och ro', desc: 'Kloka Gubben har kajaker och roddbåtar vid sina stugor. Med egen kajak kan du starta i Arkösund. Sydost om Aspöja ligger kobbarna i Sankt Anna naturreservat, där vissa områden är stängda för att skydda fåglar och sälar.' },
+      // KÄLLA: https://www.skargardskompaniet.se/kvallsturaspoja/ — "Lördagar: 17/7, 24/7, 31/7 och 7/8", "Kvällstur med M/S Svanö till ön Aspöja", "Turen tar cirka en halvtimme och vi stannar vid Aspöja i tre timmar. Kanske lockar ett besök på krogen, picknick på klipporna eller ett kvällsdopp i havet?" (datumen är lördagar 2027; kommunens sida anger 2026 års datum 18 juli till 8 augusti) (läst 2026-12-29)
+      { icon: '🌅', name: 'Kvällstur med M/S Svanö', desc: 'Fyra lördagar sommaren 2027 går en kvällstur från Arkösund: 17, 24 och 31 juli samt 7 augusti. Båten tar en halvtimme och stannar tre timmar vid Aspöja. Du hinner äta på krogen, ha picknick på klipporna eller bada.' },
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ata-och-handla-lokalt/ — "Aspöja Grönt odlar samt säljer grönsaker och delikatesser på Aspöja.", "grön och röd pesto, marinerad vitlök, sylt" ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Gårdsbutiken har ett begränsat men väl utvalt sortiment. Restaurangen och butikerna på ön är endast öppna sommartid." (läst 2026-12-29)
+      { icon: '🍅', name: 'Handla på gårdarna', desc: 'Aspöja Grönt säljer egna grönsaker, pesto, sylt och inlagd vitlök. Det finns också en gårdsbutik med ett litet sortiment. Butikerna har öppet på sommaren.' },
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/aktiviteter-pa-aspoja/ — "Bada och basta, besök Skärgårdstrollet och Galleri Sjöboden." (uppdaterad 2026-09-09) ; https://www.storastangklabben.se/evenemang/ — "Galleri Sjöboden ligger där vägen tar slut på den västra sidan av Aspöja.", "akvareller med motiv hämtade från Aspöja", "hennes galleri är öppet året om även om de flesta besökarna kommer sommartid" (läst 2026-12-29)
+      { icon: '🎨', name: 'Galleri Sjöboden', desc: 'Galleriet ligger på västra sidan av ön, där vägen tar slut. Här visas akvareller med motiv från Aspöja och skärgården runt om. Galleriet tar emot besök året om.' },
+      // KÄLLA: https://www.storastangklabben.se/evenemang/ — "ett roligt projekt för barn på Aspöja baserat på boken", "I en mysig lekpark i naturnära miljö kan dina barn få hälsa på skärgårdstrollet för att leka och pyssla.", "det går även bra att besöka och upptäcka lekparken på egen hand när trollet inte är där" ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/aktiviteter-pa-aspoja/ — "besök Skärgårdstrollet" (läst 2026-12-29)
+      { icon: '🧌', name: 'Skärgårdstrollets lekpark', desc: 'En lekpark för barn i naturen, byggd kring en barnbok om ett skärgårdstroll. Ibland är trollet på plats och ordnar lekar och pyssel. Annars går det bra att leka på egen hand.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://www.storastangklabben.se/stugorna/ — "Skärgårdsvilla 1, 90 m2", "Skärgårdsvilla 3, 25 m2", "Skärgårdsvilla 5, 50 + 30 m2 (loft)", "Plan 1 (Handikappanpassat)", "Vi har även en bastu i ett fristående hus vid vattnet för våra gäster.", "Inga husdjur får medtagas!" ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/boende/ — "Hyr ditt boende hos Kloka Gubben. Här finns både stugor och möjlighet till konferenser." (läst 2026-12-29)
+      { name: 'Kloka Gubben', type: 'Stugor', desc: 'Fem hus att hyra, från 25 till 90 kvadratmeter, alla med kök och badrum. Det största är anpassat för rörelsehindrade på bottenvåningen. Gästerna har bastu vid vattnet. Husdjur får inte följa med.', bookingUrl: 'https://www.storastangklabben.se/kontakt/', websiteUrl: 'https://www.storastangklabben.se/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b99/1792069972364/Linje781-170826-130627.pdf — "Gäller från 17 augusti 2026 till 13 juni 2027.", "Alla resor måste förbeställas på telefon 0771-71 10 20 senast klockan 18:00 dagen före avresa.", "Avgångar lördag", "Inga avgångar." ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/transport-till-aspoja/ — "Linje 781 på Östgötatrafiken går till två bryggor på Aspöja." (läst 2026-12-29)
+      { method: 'Skärgårdsbåt', from: 'Arkösund', time: 'cirka 30 min', desc: 'Östgötatrafikens linje 781 stannar vid två bryggor på Aspöja. Alla resor måste förbeställas på telefon, senast dagen före. Tala om vilken brygga du ska till. Tidtabellen gäller till och med den 13 juni 2027. På lördagar går inga turer.', icon: '⛴', url: 'https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik' },
+      // KÄLLA: https://www.skargardskompaniet.se/kvallsturaspoja/ — "Lördagar: 17/7, 24/7, 31/7 och 7/8", "BOKA BILJETT" (läst 2026-12-29)
+      { method: 'Turbåt', from: 'Arkösund', time: 'cirka 30 min', desc: 'Skärgårdskompaniet kör kvällsturer med M/S Svanö fyra lördagar i juli och augusti 2027. Biljetter finns på rederiets sida.', icon: '🚢', url: 'https://www.skargardskompaniet.se/kvallsturaspoja/' },
+      // KÄLLA: https://forsmans.se/ — "Hit kan du åka med linjetrafik eller med egen båt.", "Hitta till vår brygga genom Arnströmmen" (läst 2026-12-29)
+      { method: 'Egen båt', desc: 'Forsmans har en brygga för den som kommer med båt till restaurangen. Vägen dit går genom Arnströmmen och visas på deras sida.', icon: '⛵', url: 'https://www.forsmans.se/' },
+    ],
+    harbors: [],
+    restaurants: [
+      // KÄLLA: https://forsmans.se/ — "2018 slog vi upp portarna till vår restaurang & café på Aspöja", "Vi serverar mat, kaffe, kaffebröd och SIA-glass.", "Vi har turen att ha en grönsaksodlare här på ön", "Lördag 15 augusti stänger vi för säsongen (2026).", "Tänk på att din bokning inte är giltig innan du fått en bekräftelse" ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ata-och-handla-lokalt/ — "eget rökeri för både fisk och kött", "kött från egna lamm och kor" ; https://www.storastangklabben.se/restaurang/ — "från midsommar till mitten av augusti" (läst 2026-12-29)
+      { name: 'Forsmans på Aspöja', type: 'Restaurang', desc: 'Restaurang och café mitt på ön sedan 2018. Här finns fisk och kött från det egna rökeriet, kött från egna lamm och grönsaker som odlas på ön. Du kan också ta kaffe, bröd eller glass. Bokar du bord gäller bokningen först när du har fått svar.', open_season: 'Midsommar till mitten av augusti', websiteUrl: 'https://www.forsmans.se/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b99/1792069972364/Linje781-170826-130627.pdf — "Avgångar måndag till fredag", "Från Birkö mot Arkösund via Aspöja" ; MÄTT i tabellen: på vardagar går en förmiddagstur ut och två eftermiddagsturer tillbaka ; https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik — "Boka gärna tur- och returresa samtidigt." (läst 2026-12-29)
+      'På vardagar går det att göra en dagstur med skärgårdsbåten. Åk ut på förmiddagen och hem på eftermiddagen, och boka båda resorna samtidigt.',
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Restaurangen och butikerna på ön är endast öppna sommartid." (läst 2026-12-29)
+      'Ta med mat om du kommer utanför sommaren. Då är restaurangen och butikerna på ön stängda.',
+      // KÄLLA: https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik — "Du får ta med så mycket bagage som du själv kan bära vid ett och samma tillfälle.", "Det går inte att boka resor mellan öarna.", "På vintern körs trafiken med svävare i stället för båt." (läst 2026-12-29)
+      'På skärgårdsbåten får du ta med det bagage du själv orkar bära på en gång. Du kan inte boka en resa från en ö till en annan. När isen lägger sig kör svävare i stället för båt.',
+    ],
+    related: ['arkosund', 'missjo', 'harstena'],
+    tags: ['sankt anna', 'söderköping', 'östergötland', 'restaurang', 'stugor', 'naturreservat', 'paddling'],
+    // KÄLLA: https://www.storastangklabben.se/stugorna/ — "Kloka Gubbens semester- och konferensanläggning har fått sitt namn efter en sötvattenkälla som går i dagen alldeles intill de tre nybyggda husen." (läst 2026-12-29)
+    did_you_know: 'Kloka Gubben har fått sitt namn efter en sötvattenkälla. Den kommer upp ur marken alldeles intill stugorna.',
+    // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "Restaurangen och butikerna på ön är endast öppna sommartid." ; https://www.storastangklabben.se/restaurang/ — "från midsommar till mitten av augusti" ; https://www.storastangklabben.se/ — "våra villor är gjorda för alla årstider" (läst 2026-12-29)
+    seasonal: {
+      open: 'Skärgårdsbåten och stugorna finns året runt',
+      peak: 'Midsommar till mitten av augusti, när restaurangen har öppet',
+      best: 'Juli eller början av augusti',
+      bestReason: 'Då har restaurangen och butikerna öppet, och sommaren 2027 går kvällsturerna från Arkösund.',
+      warning: 'Restaurangen stänger i mitten av augusti.',
+      months: ['limited','limited','limited','limited','limited','open','peak','peak','limited','limited','limited','limited'],
+    },
+    // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/ — "den lokala restaurangen", "Gårdsbutiken" ; https://forsmans.se/ — "restaurang & café" ; https://www.soderkoping.se/turism/sankt-anna-skargard/aspoja/boende/ — "Här finns både stugor" (läst 2026-12-29)
+    amenities: { cafe: true, restaurant: true, shop: true, accommodation: true },
+  },
+  // ─── GETTERÖN ────────────────────────────────────────────────────────────
+  {
+    slug: 'getteron',
+    name: 'Getterön',
+    region: 'ovriga',
+    // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Kommun: Varberg" (Balgö, Nidingen och Malön har etiketten Hallands skärgård på Svalla) (läst 2026-12-29)
+    regionLabel: 'Hallands skärgård',
+    // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Västra Getterön ligger längst ut på halvön Getterön." ; https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Getter%C3%B6n — Lantmäteriet Min karta: Getterön | Varberg | Bebyggelse, E 331301 N 6334103 (läst 2026-12-29)
+    // Getterön är halvö sedan vägen byggdes och ska inte kallas ö. Bara delar av halvön är naturreservat, resten är bebyggt. Därför "ort".
+    slag: 'ort',
+    emoji: '🦆',
+    // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Getterön ligger nära Varbergs tätort.", "Här finns ett naturum med kafé, utställning och många spännande aktiviteter." ; https://getteronscamping.se/ — "fem härliga badvikar", "Välj mellan mysiga stugor, glamping, husbilsplatser eller campingplatser för husvagn, husbil och tält." ; https://getteronmarina.se/ — "Getterön Marina är en småbåtshamn som även är gästhamn" (läst 2026-12-29)
+    tagline: 'Halvö vid Varberg med fågelreservat, naturum, badvikar, camping och gästhamn.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Getter%C3%B6n — Lantmäteriet Min karta: Getterön | Varberg | Natur- och terrängnamn, E 330832 N 6334566 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 57.1232,
+    lng: 12.2056,
+    seoTitle: 'Getterön i Varberg: bad, fåglar, camping och båt',
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Getterön ligger nära Varbergs tätort.", "Ännu i början av 1930-talet var Getterön en ö, skild från fastlandet genom ett smalt och grunt sund.", "När vägen ut till Getterön byggdes, förvandlades sundet till en nordlig och en sydlig vik." ; https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Västra Getterön ligger längst ut på halvön Getterön." (läst 2026-12-29)
+      'Getterön är en halvö i Varbergs kommun i Halland, nära Varbergs centrum. I början av 1930-talet var Getterön fortfarande en ö. När vägen ut byggdes delades det grunda sundet i två vikar.',
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Den norra viken fick delvis tjäna som dumpningsplats för muddermassor från Varbergs hamn.", "Vid Getterön rastar eller häckar inte mindre än 170 fågelarter varje år.", "Areal: 350 hektar varav 235 hektar land", "Skyddat sedan: 1970" (läst 2026-12-29)
+      'I den norra viken lades muddermassor från Varbergs hamn. Viken grundades upp och blev en våtmark, som i dag är Getteröns naturreservat. Reservatet är 350 hektar och skyddat sedan 1970. Varje år rastar eller häckar minst 170 fågelarter här.',
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Västra Getteröns naturreservat ligger på yttersta delen av Getterön. En plats som i folkmun också kallas för Gubbanäsan.", "östra stranden är en populär sandstrand", "sju bronsåldersrösen", "dess högsta punkt som är drygt 20 meter över havet. Här har du utsikt över västerhavet och Balgöfjordens skärgård i norr." (läst 2026-12-29)
+      'Längst ut ligger ett annat reservat, Västra Getterön, som ofta kallas Gubbanäsan. Där finns badklippor, en sandstrand och sju bronsåldersrösen. Från den högsta punkten, drygt 20 meter upp, ser du ut över havet och Balgöfjordens skärgård.',
+      // KÄLLA: https://getteronscamping.se/ — "fem härliga badvikar", "restauranger och en lokal matbutik" ; https://getteronscamping.se/smaker-pa-getteron/ — "I Getteröns första vik hittar du Hattaviken, precis intill småbåtshamnen och den fina badstranden." (läst 2026-12-29)
+      'Getterön har fem badvikar, och de kallas första till femte vik. Vid första vik ligger båthamnen, och nära fjärde vik ligger campingen. På halvön finns också restauranger och en matbutik.',
+    ],
+    facts: {
+      // KÄLLA: https://getterobatarna.se/fragor-och-svar/ — "Ca. 10-15 min.", "I Varberg utgår vi från Kungatrappan" ; https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "följa cykel- och promenadvägen norrut längs med Östra hamnvägen i cirka 2 kilometer" (till reservatet) (läst 2026-12-29)
+      travel_time: 'Båt 10 till 15 minuter från Varbergs hamn i säsong; cirka 2 km cykelväg från centrum till fågelreservatet',
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Dominerande naturtyper: Strandäng och våtmark" ; https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Dominerande naturtyper: Öppet klipplandskap, strandvallar" (läst 2026-12-29)
+      character: 'Våtmark och strandängar längst in, klippor och sandstrand längst ut',
+      // KÄLLA: https://getteronscamping.se/ — "Campingen är öppen från 23 april till 12 september 2027." ; https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Den allra bästa tiden att studera fåglarna är under våren och hösten" (läst 2026-12-29)
+      season: 'Bad på sommaren, flest fåglar vår och höst; campingen har öppet 23 april till 12 september 2027',
+      best_for: 'Barnfamiljer, bad, fågelskådning, camping och egen båt',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Vid panoramafönstren som vetter mot reservatet står tubkikare uppmonterade.", "familjevänlig utställning om fågellivet i reservatet och om naturen i Halland", "Naturum har gratis inträde.", "Naturum är tillgängligt för rullstolsburna" (läst 2026-12-29)
+      { icon: '🔭', name: 'Naturum Getterön', desc: 'Titta ut över reservatet genom tubkikarna vid panoramafönstren. Utställningen handlar om fåglarna och den halländska naturen. Inträdet är gratis och lokalerna är tillgängliga för rullstol.' },
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "de två gömslen som ligger vid dammen strax intill naturum", "under våren och hösten då stora mängder gäss, änder och landets samtliga arter av vadarfåglar rastar i reservatet", "I vassen samlas övervintrande skäggmesar", "flockar av sångsvanar" (läst 2026-12-29)
+      { icon: '🐦', name: 'Fågelskådning från gömslena', desc: 'Vid dammen intill naturum ligger två gömslen. Vår och höst rastar stora mängder gäss, änder och vadare. På vintern kan du få syn på skäggmes och sångsvan.' },
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Markerade stigar saknas i reservatet, men en tydlig stig går från parkeringen rakt ut till havet.", "därefter får man själv söka sig väg över klippor och klapper", "jättegrytor och vackra klapperstensfält", "sju bronsåldersrösen" (läst 2026-12-29)
+      { icon: '🥾', name: 'Promenad på Gubbanäsan', desc: 'En tydlig stig går från parkeringen ut till havet. Därefter väljer du själv väg över klippor och klappersten. Här finns jättegrytor och sju rösen från bronsåldern. Stigarna är inte markerade.' },
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Gubbanäsans stränder och klippor inbjuder till bad och östra stranden är en populär sandstrand." ; https://getteronscamping.se/ — "någon av de två badbryggorna" (läst 2026-12-29)
+      { icon: '🏖', name: 'Bad i vikarna', desc: 'Välj mellan sandstrand, klippor och bryggor. På Västra Getterön ligger sandstranden på den östra sidan.' },
+      // KÄLLA: https://getteronscamping.se/getteron/ — "Varbergs första snorkelled i Första vik", "lär dig intressant fakta om växt- och djurlivet", "Det är även hit som snorkelleden slingrar sig." (norra bryggan) (läst 2026-12-29)
+      { icon: '🤿', name: 'Snorkelleden i första vik', desc: 'Leden berättar om växter och djur under ytan och går bort mot norra bryggan.' },
+      // KÄLLA: https://getteronscamping.se/ — "900 kvm och 12 unika banor", "Äventyrsgolfen är öppen för både campinggäster och dagsbesökare." (läst 2026-12-29)
+      { icon: '⛳', name: 'Äventyrsgolf', desc: 'Tolv banor vid campingen, öppna även för dig som bara är här över dagen.' },
+      // KÄLLA: https://getteronscamping.se/ — "Hos oss kan du hyra allt från vanliga cyklar till MTB, elcyklar och lådcyklar." ; https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Kattegattleden går förbi reservatet och naturum Getterön." (läst 2026-12-29)
+      { icon: '🚲', name: 'Cykling', desc: 'Kattegattleden går förbi naturum. Campingen hyr ut vanliga cyklar, mountainbikes, elcyklar och lådcyklar.' },
+      // KÄLLA: https://getteronscamping.se/ — "Bara 150 meter från Getteröns Camping ligger Tredje vik, Varbergs hundbad!", "Med klippor, gräsytor och en liten sandstrand" (läst 2026-12-29)
+      { icon: '🐕', name: 'Hundbadet i tredje vik', desc: 'Badplats för hundar med klippor, gräs och en liten sandstrand, 150 meter från campingen.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://getteronscamping.se/ — "Välj mellan mysiga stugor, glamping, husbilsplatser eller campingplatser för husvagn, husbil och tält.", "Campingen är öppen från 23 april till 12 september 2027.", "möjlighet att övernatta på våra husbilsplatser utanför receptionen även när campingen är stängd. Platserna har självincheckning och tillgång till el" ; https://getteronscamping.se/stugor/ — "Stuga 8 – 10, 4-bädd med wc/dusch", "Stuga 20, 4-bädd utan wc/dusch" (läst 2026-12-29)
+      { name: 'Getteröns Camping', type: 'Camping och stugor', desc: 'Stugor i flera storlekar, med eller utan egen dusch och toalett, glampingtält och platser för husvagn, husbil och tält. Säsongen 2027 är 23 april till 12 september. Resten av året finns husbilsplatser med el utanför receptionen.', bookingUrl: 'https://getteronscamping.se/boka/', websiteUrl: 'https://getteronscamping.se/' },
+      // KÄLLA: https://getteronmarina.se/stallplatser/ — "Endast husbilar", "Platserna kan inte förbokas, utan tilldelas i mån av tillgång.", "I samband med vistelsen löser du ett husbilsmedlemskap i föreningen", "Servicehus med duschar och toaletter.", "Gemensamhetsbastu i marinans servicehus" (läst 2026-12-29)
+      { name: 'Husbilsplatserna på Getterön Marina', type: 'Ställplats', desc: 'Platser för husbil intill båthamnen, med el, vatten, dusch, toalett, kök och bastu. De går inte att boka i förväg. Du löser ett medlemskap i hamnföreningen när du betalar.', websiteUrl: 'https://getteronmarina.se/stallplatser/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://getterobatarna.se/fragor-och-svar/ — "Ca. 10-15 min.", "I Varberg utgår vi från Kungatrappan som ligger nedanför tullhuset och från Getterön utgår vi från småbåtshamnen 1:a vik.", "Det tillåtna passagerarantalet är 12 pers.", "Max 2 – 3 cyklar beroende på hur många passagerare." ; https://getterobatarna.se/tidtabell/ — "Vi ses åter 2027" (läst 2026-12-29)
+      { method: 'Båt', from: 'Kungatrappan, Varbergs hamn', time: '10 till 15 min', desc: 'Getteröbåtarna går i säsong mellan Varbergs hamn och första vik. Båten tar 12 passagerare. Hund får följa med, och cykel om det finns plats. Rederiet visar när säsongen 2027 börjar.', icon: '⛴', url: 'https://getterobatarna.se/tidtabell/' },
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Till fots når man reservatet genom att från centrum följa cykel- och promenadvägen norrut längs med Östra hamnvägen i cirka 2 kilometer." ; https://getteronscamping.se/ — "Bara fyra kilometer från campingen väntar Varbergs mysiga stadskärna!" (läst 2026-12-29)
+      { method: 'Cykel eller till fots', from: 'Varbergs centrum', desc: 'Följ cykelvägen norrut längs Östra hamnvägen, där det också går att promenera. Det är omkring 2 kilometer till fågelreservatet och 4 kilometer till campingen.', icon: '🚲' },
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Följ vägvisare från E6 mot Varbergs centrum och Grenå. Följ därefter skyltar mot Getterön.", "Parkering" ; https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Parkering" (läst 2026-12-29)
+      { method: 'Bil', from: 'E6', desc: 'Följ skyltarna mot Varbergs centrum och Grenå, och därefter mot Getterön. Det finns parkering vid naturum och vid Västra Getterön.', icon: '🚗' },
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Hållplats "Getterön Naturum" direkt vid reservatet eller hållplats "Valen", cirka 800 meter från reservatet." ; https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Hållplats "Getterön 5:e vik" ligger vid reservatet." (läst 2026-12-29)
+      { method: 'Buss', from: 'Varberg', desc: 'Hållplatsen Getterön Naturum ligger direkt vid reservatet. Från hållplatsen Valen är det omkring 800 meter att gå. Ska du till Västra Getterön går du av vid Getterön 5:e vik.', icon: '🚌' },
+    ],
+    harbors: [
+      // KÄLLA: https://getteronmarina.se/gasthamnsplatser/ — "Huvudsakliga delen av gästplatserna finns vid bryggorna som du angör via södra inloppet. Minsta djup är 2,5 meter.", "valfri bryggplats som är markerad ”grön”", "tillgång till el och vatten", "Servicehus med toa, dusch, bastu, tvättstuga mm", "Sugtömning för båttoaletter", "Diesel kortautomat", "Bensin kortautomat", "förbokningsbara gästplatser på vår E-brygga", "Vi har BLÅ FLAGG!", "1:a kunden på nya bränslepumpen" (inlägg i flödet, en månad gammalt) (läst 2026-12-29)
+      { name: 'Getterön Marina', desc: 'Gästhamn vid första vik. De flesta gästplatserna når du via det södra inloppet, där minsta djupet är 2,5 meter. Lägg till vid en plats med grön skylt. Några platser på den östra bryggan går att boka. Hamnen har Blå flagg.', fuel: true, service: ['El', 'Vatten', 'Dusch', 'Toalett', 'Bastu', 'Tvättmaskin', 'Wifi', 'Septiktömning', 'Bränsle'] },
+    ],
+    restaurants: [
+      // KÄLLA: https://getteronscamping.se/brasseriet/ — "Välkommen till säsongen 2027!", "Varmt välkomna tillbaka i april!", "Från saftiga burgare, fish n chips med mera, till pizzor och pasta." (läst 2026-12-29)
+      { name: 'Brasseriet', type: 'Restaurang', desc: 'Campingens restaurang serverar burgare, fish and chips, pizza och pasta. Den öppnar igen i april 2027.', open_season: 'Från april', websiteUrl: 'https://getteronscamping.se/brasseriet/' },
+      // KÄLLA: https://www.cafekvittra.se/ — "Café Kvittra är en del av Naturum Getterön", "Skagenvåffla", "Grillade Smörgåsar", "Soppor", "Husets hembakta mjuka kakor" (läst 2026-12-29)
+      { name: 'Café Kvittra', type: 'Café', desc: 'Caféet i naturum har våfflor, smörgåsar, soppor och hembakade kakor.', websiteUrl: 'https://www.cafekvittra.se/' },
+      // KÄLLA: https://getteronmarina.se/stallplatser/ — "I marinans servicehus finns även restaurang Hattaviken." (läst 2026-12-29)
+      { name: 'Hattaviken', type: 'Restaurang', desc: 'Restaurangen ligger i marinans servicehus vid första vik. Kontrollera öppettiderna innan du går dit.' },
+    ],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "I Getteröns naturreservat råder tillträdesförbud året runt. Du får därför endast beträda vägar och gångstigar till gömslen.", "ha hund okopplad" (läst 2026-12-29)
+      'I fågelreservatet får du bara gå på vägar och på stigarna till gömslena, året runt. Hunden måste vara kopplad.',
+      // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "nu går här endast får, tänk på att fåren lätt blir skrämda av hundar. Överväg därför om du ska gå med en hund i betesmarken.", "måste den alltid hållas i koppel, det gäller alla dagar året om", "tälta eller ställa upp husvagn", "elda" (läst 2026-12-29)
+      'På Västra Getterön betar får som lätt blir skrämda av hundar. Fundera därför på om hunden ska följa med. Koppel gäller hela året. Det är förbjudet att tälta och elda.',
+      // KÄLLA: https://getteronscamping.se/smaker-pa-getteron/ — "Uppe på campingen hittar du Tempo – perfekt när du behöver komplettera inför kvällens grillning" (läst 2026-12-29)
+      'Matbutiken Tempo ligger vid campingen. Där kan du handla till picknicken.',
+    ],
+    related: ['balgo', 'nidingen', 'malon'],
+    tags: ['bad', 'fågelskådning', 'naturum', 'camping', 'gästhamn', 'naturreservat'],
+    // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Berggrunden vid Västra Getterön består till stor del av den ovanliga Varbergsgraniten, charnockit som är Hallands landskapssten. Det är också den bergart som Varbergs fästning är byggd av." (läst 2026-12-29)
+    did_you_know: 'Berget på Västra Getterön består till stor del av charnockit, samma bergart som Varbergs fästning är byggd av.',
+    activity_meta: {
+      // KÄLLA: https://getteronscamping.se/ — "Hos oss kan du hyra allt från vanliga cyklar till MTB, elcyklar och lådcyklar." (läst 2026-12-29)
+      cykel: { rental: true },
+      bad: {
+        beaches: [
+          // KÄLLA: https://getteronscamping.se/ — "Getteröns fjärde vik, bara 150 meter från campingen! Här väntar en sandstrand, solvarma klippor", "någon av de två badbryggorna" (läst 2026-12-29)
+          { name: 'Fjärde vik', desc: 'Sandstrand med klippor och två badbryggor, 150 meter från campingen.', type: 'sandstrand' },
+          // KÄLLA: https://getteronscamping.se/getteron/ — "gräsäng, sandstrand, badbrygga, tillgänglighetsbad, lekplats samt bekvämligheter som toaletter och omklädningsrum" ; https://www.lansstyrelsen.se/halland/besoksmal/naturreservat/vastra-getteron.html — "Hållplats "Getterön 5:e vik" ligger vid reservatet." (läst 2026-12-29)
+          { name: 'Femte vik', desc: 'Sandstrand längst ut på halvön, med brygga, tillgängligt bad, lekplats, toaletter och omklädningsrum.', type: 'sandstrand' },
+        ],
+      },
+    },
+    // KÄLLA: https://getteronscamping.se/ — "Campingen är öppen från 23 april till 12 september 2027." ; https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "Den allra bästa tiden att studera fåglarna är under våren och hösten" (läst 2026-12-29)
+    seasonal: {
+      open: 'Slutet av april till mitten av september, när campingen har öppet',
+      peak: 'Juli',
+      best: 'Juli för bad, vår eller höst för fåglar',
+      bestReason: 'På sommaren badar du i vikarna. Vår och höst rastar flest fåglar i reservatet.',
+      months: ['limited','limited','limited','open','open','open','peak','open','open','limited','limited','limited'],
+    },
+    // KÄLLA: https://www.lansstyrelsen.se/halland/besoksmal/naturum-i-hallands-lan/getteron.html — "här finns också toalett", "Servering" ; https://getteronscamping.se/ — "restauranger och en lokal matbutik" (läst 2026-12-29)
+    amenities: { toilets: true, cafe: true, grocery: true, restaurant: true, accommodation: true, beach: true, camping: true },
+  },
+  // ─── GRAN (NORDANSTIG) ───────────────────────────────────────────────────
+  {
+    slug: 'gran',
+    name: 'Gran (Nordanstig)',
+    // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Kommun: Nordanstig" (läst 2026-12-29)
+    region: 'ovriga',
+    regionLabel: 'Gävleborgs skärgård',
+    emoji: '🐦',
+    // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Området ligger dryg landmil ut från den norra Hälsingekusten", "Här har funnits fyrplats sedan 1886", "På Gran finns även ett gammalt fiskeläge", "en av länets största kolonier av tordmular" (läst 2026-12-29)
+    tagline: 'Fyrö drygt en mil ut från norra Hälsingekusten med gammalt fiskeläge, tordmular och strandvallar.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Gran,%20Nordanstig — Lantmäteriet Min karta: Nordanstig Gran 1:1 | Nordanstig | registerenhet, E 637731 N 6878568 (SWEREF 99 TM, omräknat till WGS 84) ; https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Latitud: 62.0142 Longitud: 17.6361" (läst 2026-12-29)
+    lat: 62.0143,
+    lng: 17.6314,
+    seoTitle: 'Gran i Nordanstig: fyr, fiskeläge och fåglar',
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Gran är Hälsingekustens mest isolerade ö", "Grans naturreservat omfattar 450 hektar varav 63 hektar är en ö och resterande 387 hektar vatten. Området ligger dryg landmil ut från den norra Hälsingekusten i Nordanstigs kommun." (läst 2026-12-29)
+      'Gran är en ö i Nordanstigs kommun, drygt en mil ut i havet från norra Hälsingekusten. Enligt Länsstyrelsen är den Hälsingekustens mest isolerade ö. Ön är 63 hektar och naturreservat tillsammans med vattnet runt om.',
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Gran torde ha stigit ur havet för drygt 2 000 år sedan", "Ön täcks av svallgrus och klapper där inte berget är blottat och mellan fyren och den södra udden, samt öster om Grisselberget, finns vackra system av strandvallar." (läst 2026-12-29)
+      'Ön steg troligen ur havet för drygt 2 000 år sedan. Marken är täckt av grus och rundade stenar, utom där berget ligger bart. Gamla stränder syns som vallar i landskapet, bland annat mellan fyren och södra udden.',
+      // KÄLLA: https://www.lansstyrelsen.se/download/18.276e13411636c95dd936f9c/1526986030313/gran-se0630173-2016.pdf — "Gran har under många hundra år nyttjats för fiske, säljakt och äggtäkt. Under Gustav Vasa skattlades ön för sina tillgångar och endast särskilt utsedda ”själkarlar” hade tillgång till säljakten." ; https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Idag är de flesta stugorna omvandlade till fritidsbostäder." (läst 2026-12-29)
+      'Folk har kommit hit i många hundra år för att fiska, jaga säl och samla ägg. Under Gustav Vasas tid beskattades ön, och bara särskilt utsedda män fick jaga säl. De flesta stugorna i fiskeläget är i dag fritidshus.',
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Hit kan du ta dig med egen båt eller med bokad båttransport.", "Stormar under senare år fällde många träd på ön. Det kan därför vara svårt och farligt att ta sig fram genom delar av reservatet." (läst 2026-12-29)
+      'Du kommer hit med egen båt eller med en båt som du bokar. Stormar har fällt många träd på ön, och i delar av reservatet kan det vara svårt och farligt att ta sig fram.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Naturreservatet ligger cirka 1 landmil utanför Nordanstigs kust.", "Hit kan du ta dig med egen båt eller med bokad båttransport." (läst 2026-12-29)
+      travel_time: 'Cirka en mil till havs, med egen båt eller bokad båttransport',
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Karaktär: Skog, klapperstensfält och vatten", "gammal och delvis urskogsliknande barrskog", "numera är dock fyren obemannad" (läst 2026-12-29)
+      character: 'Utsatt havsö med klapperfält, gammal barrskog och obemannad fyr',
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Det råder tillträdesförbud till dessa delar av ön under vår och sommar.", "Norra delen av Gran" (läst 2026-12-29)
+      season: 'Norra delen är stängd för besök under vår och sommar',
+      best_for: 'Fågelskådning, dagstur med egen båt, geologi, fyrhistoria',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "På Gran finns en av länets största kolonier av tordmular. Kolonin är känd sedan 1600-talet", "här häckar även labb, tobisgrissla och ejder", "stor betydelse för rastande flyttfåglar" (läst 2026-12-29)
+      { icon: '🐦', name: 'Tordmular och andra havsfåglar', desc: 'Gran har en av länets största kolonier av tordmular, känd sedan 1600-talet. Labb, tobisgrissla och ejder häckar också här, och flyttfåglar rastar på ön. Ta med kikare och håll avstånd.' },
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Här har funnits fyrplats sedan 1886, numera är dock fyren obemannad." (läst 2026-12-29)
+      { icon: '🗼', name: 'Fyrplatsen', desc: 'Det har funnits fyrplats på Gran sedan 1886. Fyren är numera obemannad.' },
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "På Gran finns även ett gammalt fiskeläge, som vittnar om öns forna betydelse som hamn för kustfiskarna. Idag är de flesta stugorna omvandlade till fritidsbostäder." (läst 2026-12-29)
+      { icon: '🏚️', name: 'Fiskeläget vid hamnen', desc: 'Kustfiskarna hade hamn här förr. De flesta av stugorna är i dag privata fritidshus, så visa hänsyn när du går förbi.' },
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Här kan du promenera på stigarna och blicka ut över havet.", "mellan fyren och den södra udden, samt öster om Grisselberget, finns vackra system av strandvallar" (läst 2026-12-29)
+      { icon: '🥾', name: 'Stigarna och strandvallarna', desc: 'Från stigarna ser du ut över havet. Mellan fyren och södra udden, och öster om Grisselberget, ligger gamla strandvallar som visar hur landet har stigit.' },
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Eller ta ett dopp i havet vid badstranden.", "Eldplats", "Rastplats" ; https://www.naturkartan.se/sv/gavleborgs-lan/badplats-gran-2 — "Badplats", "Rastplats", "Grillplats/Eldplats", "Bänkbord" (läst 2026-12-29)
+      { icon: '🏊', name: 'Badstranden', desc: 'Ta ett dopp vid öns badstrand. Vid badplatsen finns också bord och eldplats.' },
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "På de öppna gräsmarkerna kring hamnen växer den sällsynta och egendomliga ormbunken topplåsbräken.", "länets rikaste lokal för den sällsynta ormbunken topplåsbräken" (läst 2026-12-29)
+      { icon: '🌿', name: 'Leta topplåsbräken', desc: 'På gräsmarken runt hamnen växer en sällsynt ormbunke, topplåsbräken. Det är länets rikaste växtplats för den. Titta men plocka inte.' },
+      // KÄLLA: https://www.lansstyrelsen.se/download/18.276e13411636c95dd936f9c/1526986030313/gran-se0630173-2016.pdf — "Ett flertal fornlämningar finns på ön, bl.a. fragment av en labyrint, kryprännor för säljakt och äldre husgrunder.", "Spår efter inlandsisen i form av isräfflor, hälltråg och parabelriss kan ses fr.a. i strandnära områden." (läst 2026-12-29)
+      { icon: '🏛️', name: 'Spår av säljägare', desc: 'På ön finns rester av en labyrint, gamla husgrunder och kryprännor från säljakten. I berget nära stranden syns repor efter inlandsisen.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Hit kan du ta dig med egen båt eller med bokad båttransport.", "För information om bland annat båttransport till ön, kontakta Nordanstigs turistbyrå via telefon 0652-161 75 eller mejl info@upplevnordanstig.se." (läst 2026-12-29)
+      { method: 'Bokad båttransport', from: 'Nordanstigs kust', desc: 'Du behöver boka båt i förväg. Nordanstigs turistbyrå svarar på frågor om båttransport, på telefon 0652-161 75 eller mejl info@upplevnordanstig.se.', icon: '🚤', url: 'https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html' },
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Naturreservatet ligger cirka 1 landmil utanför Nordanstigs kust.", "Med egen båt kan du lägga till i hamnen på öns östra sida. Djupet i hamnen varierar.", "Vattenstånd och vågor, SMHI" (läst 2026-12-29)
+      { method: 'Egen båt', from: 'Nordanstigs kust', desc: 'Det är cirka en mil till hamnen på öns östra sida. Läs om djupet i hamnen och kontrollera vågor och vattenstånd hos SMHI innan du ger dig av.', icon: '⛵', url: 'https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Med egen båt kan du lägga till i hamnen på öns östra sida. Djupet i hamnen varierar. Båtar med djupgående av 1,6 meter kan med stor försiktighet anlöpa hamnen vid medelvatten vid lugnt väder." (läst 2026-12-29)
+      { name: 'Grans hamn', desc: 'Hamnen ligger på östra sidan. Djupet varierar. Sticker båten 1,6 meter kan du gå in med stor försiktighet, vid medelvattenstånd och i lugnt väder.' },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.lansstyrelsen.se/download/18.276e13411636c95dd936f9c/1526986030313/gran-se0630173-2016.pdf — "Inom norra delen av naturreservatet finns ett område som är säl- och fågelskyddsområde, inom vilket det råder tillträdesförbud under perioden 15 april - 31 juli." ; https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Norra delen av Gran med utanförliggande grund och vatten är avsatt som sälskyddsområde.", "Det råder tillträdesförbud till dessa delar av ön under vår och sommar." (läst 2026-12-29)
+      'Norra delen av ön är skyddad för säl och fågel. Där är det förbjudet att vara mellan 15 april och 31 juli. Skyddet gäller också grunden och vattnet utanför.',
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Stormar under senare år fällde många träd på ön. Det kan därför vara svårt och farligt att ta sig fram genom delar av reservatet." (läst 2026-12-29)
+      'Håll dig till stigarna. Många träd har fallit i stormar, och det kan vara farligt att gå genom delar av reservatet.',
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — under Serviceinformation: "Eldplats", "Rast-/vindskydd", "Rastplats", "Torrdass" (läst 2026-12-29)
+      'På ön finns vindskydd, rastplats, eldplats och torrdass. Ta med mat och dryck för hela dagen.',
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "präglas av det utsatta läget i havet", "med stor försiktighet anlöpa hamnen vid medelvatten vid lugnt väder" (läst 2026-12-29)
+      'Ha en reservdag i planen. Ön ligger utsatt i havet, och vädret avgör om du kan gå in i hamnen.',
+    ],
+    related: ['kuggorarna', 'agon', 'storjungfrun', 'prastgrundet'],
+    tags: ['hälsingland', 'nordanstig', 'gävleborg', 'fyr', 'fågelskådning', 'naturreservat', 'fiskeläge', 'säl', 'klapperfält'],
+    // KÄLLA: https://www.lansstyrelsen.se/download/18.276e13411636c95dd936f9c/1526986030313/gran-se0630173-2016.pdf — "Ön finns omnämnd redan från medeltiden i en dansk segelbeskrivning över norrlandskusten. Var namnet Gran har sitt ursprung är dock höljt i dunkel." (läst 2026-12-29)
+    did_you_know: 'Gran nämns redan under medeltiden, i en dansk segelbeskrivning över Norrlandskusten. Varifrån namnet kommer är inte känt.',
+    // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "Torrdass", "Bad/badplats" (läst 2026-12-29)
+    amenities: { toilets: true, beach: true },
+    activity_meta: {
+      // KÄLLA: https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/gran.html — "ta ett dopp i havet vid badstranden" (läst 2026-12-29)
+      bad: { beaches: [
+        { name: 'Badstranden på Gran', desc: 'Öns badplats, med bord och eldplats.', type: 'badvik' },
+      ] },
+    },
+  },
+  // ─── GRÖNSKÄR ────────────────────────────────────────────────────────────
+  {
+    slug: 'gronskar',
+    name: 'Grönskär (Sandhamn)',
+    region: 'mellersta',
+    // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/gronskar.html — "Grönskär ligger i det yttersta kustbandet 5 kilometer öster om Sandhamn." (etiketten finns i src/lib/omraden.ts och används av Bullerö; Sandhamn har samma region) (läst 2026-12-29)
+    regionLabel: 'Mellersta ytterskärgården',
+    emoji: '🗼',
+    // KÄLLA: https://bebyggelseregistret.raa.se/bbr2/byggnad/visaHistorik.raa?page=historik&visaHistorik=true&byggnadId=21400000691324 — "år 1770 tändes fyren" ; https://www.sandhamn.com/sv/sevardheter/gronskar — "bada från berget", "I museet får du en inblick i Grönskärs historia" (läst 2026-12-29)
+    tagline: 'Fyrö öster om Sandhamn, med ett torn som tändes 1770, ett litet museum och bad från klipporna.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Gr%C3%B6nsk%C3%A4r — Lantmäteriet Min karta: Grönskär | Värmdö | Natur- och terrängnamn, E 729537 N 6577870 (SWEREF 99 TM, omräknat till WGS 84); adresserna "Sandhamn Grönskär 101" till "117" och "Grönskärs naturreservat" ligger på samma ö. Två andra Grönskär i Värmdö ligger längre söderut (läst 2026-12-29)
+    lat: 59.2773,
+    lng: 19.0293,
+    seoTitle: 'Grönskär vid Sandhamn: fyren, museet och utflykt',
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/gronskar.html — "Grönskär är en liten, flack och vegetationsfattig ö i det yttersta kustbandet öster om Sandhamn. Reservatet omfattar endast en mindre del av ön.", "Grönskär ligger i det yttersta kustbandet 5 kilometer öster om Sandhamn.", "Skyddat sedan: 1965", "Kommun: Värmdö", "Förvaltare: Skärgårdsstiftelsen" (läst 2026-12-29)
+      'Grönskär är en liten fyrö i Värmdö kommun i Stockholms skärgård, fem kilometer öster om Sandhamn. Ön är flack och har lite växtlighet, och den ligger i det yttersta kustbandet. En mindre del av den är naturreservat sedan 1965, och Skärgårdsstiftelsen sköter reservatet.',
+      // KÄLLA: https://bebyggelseregistret.raa.se/bbr2/byggnad/visaHistorikText.raa?byggnadBeskrivningId=21720000042759&byggnadId=21400000691324&historikId=21000001847091 — "Överintendent Carl Fredrik Adelcrantz fick i uppdrag att rita om den påbörjade båken till en fyr.", "med en stenkolsgryta för öppen stenkolseld", "år 1770 tändes fyren", "Det dröjde inte länge förrän fyren ansågs för låg och åren 1786-1787 byggdes den på till en höjd av cirka 26 meter", "1844-1845 ersattes den öppna stenkolselden av en linsapparat" ; https://bebyggelseregistret.raa.se/bbr2/byggnad/visaHistorik.raa?page=historik&visaHistorik=true&byggnadId=21400000691324 — "en av den svenska östersjökustens äldsta fyrar" (läst 2026-12-29)
+      'Grönskärs fyr är en av de äldsta på den svenska östersjökusten, enligt Riksantikvarieämbetets register. Arkitekten Carl Fredrik Adelcrantz ritade om ett påbörjat sjömärke till fyr, och 1770 tändes den, med öppen eld av stenkol. Den visade sig vara för låg och byggdes på till omkring 26 meter 1786 till 1787. På 1840-talet byttes elden mot en lins.',
+      // KÄLLA: https://bebyggelseregistret.raa.se/bbr2/byggnad/visaHistorikText.raa?byggnadBeskrivningId=21720000042759&byggnadId=21400000691324&historikId=21000001847091 — "När Revengegrundets kassunfyr togs i bruk släcktes Grönskärs fyr och fyrplatsen avbemannades 1961.", "år 2000 tändes fyren igen" ; https://skargardsstiftelsen.se/om-skargardsstiftelsen/var-historia/ — "1984 Sjöfartsverket skänker Grönskärs fyr efter renovering till Stiftelsen Stockholms skärgård." ; https://skargardsstiftelsen.se/var-verksamhet/drift-och-forvaltning/vara-byggnader/ — "kunde åter tändas hösten 2000 och då med grönt sken runt om" ; https://bebyggelseregistret.raa.se/bbr2/anlaggning/visaLagskydd.raa?anlaggningId=21300000013611&page=lagskydd — "GRÖNSKÄRS FYRPLATS", "1994-03-17", "Byggnadsminne (BM) 3 kap. KML" (läst 2026-12-29)
+      'Fyren släcktes 1961, när en ny fyr på Revengegrundet tog över, och personalen lämnade ön. Sjöfartsverket skänkte tornet till Skärgårdsstiftelsen 1984. Tio år senare blev fyrplatsen byggnadsminne, och hösten 2000 tändes fyren igen, nu med grönt sken.',
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "Vi har nyckeln till fyren", "Intill fyren ligger den gamla fyrvaktarbostaden", "I en av öns naturhamnar ligger en liten fiskebod kvar", "det lilla museet som berättar om livet här ute genom historien" ; https://skargardsstiftelsen.se/omraden/gronskar/ — "Intill fyren finns byggnader som berättar om livet på ön under fyrvaktarnas tid" (läst 2026-12-29)
+      'Intill tornet står husen från fyrvaktarnas tid, och vid en av naturhamnarna finns en liten fiskebod kvar. Sandhamn Seglarhotell har nyckel till fyren och ordnar utflykter där tornet och ett litet museum ingår. Kommer du med egen båt kan du promenera bland klipporna och se fyrplatsen utifrån.',
+    ],
+    facts: {
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/gronskar.html — "5 kilometer öster om Sandhamn" ; https://skargardsstiftelsen.se/omraden/gronskar/ — "nås med egen båt" (läst 2026-12-29)
+      travel_time: 'Egen båt eller utflykt; ön ligger fem kilometer öster om Sandhamn',
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/gronskar/ — "Ön är liten, flack och karg med sparsam vegetation", "Det finns varken servering eller boende på Grönskär." (läst 2026-12-29)
+      character: 'Liten, flack och karg klippö med fyrplats, utan servering',
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "Under övriga delar av säsongen arrangerar vi utflykter till Grönskär", "Under juli renoveras fyrvaktarbostaden på Grönskär, vilket innebär att vi inte erbjuder utflykter till ön under denna period." (sidan saknar årtal) (läst 2026-12-29)
+      season: 'Hotellets utflykter går under säsongen, men kan göra uppehåll; fråga hotellet om datum',
+      best_for: 'Fyrhistoria, utsikt över öppet hav, bad från klippor, egen båt',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "Vi har nyckeln till fyren, vilket innebär att våra gäster kan gå hela vägen upp i tornet" (läst 2026-12-29)
+      { icon: '🗼', name: 'Upp i fyren', desc: 'På Sandhamn Seglarhotells utflykter får du gå hela vägen upp i tornet och se ut över hav och klippor. Hotellet har nyckeln, så fråga där innan du åker.' },
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "I museet får du en inblick i Grönskärs historia, sjöfarten, fisket och människorna som format livet på ön genom generationer." (läst 2026-12-29)
+      { icon: '🏛️', name: 'Det lilla museet', desc: 'Museet handlar om sjöfarten, fisket och människorna som levde på ön. Det ingår i hotellets utflykter.' },
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/gronskar.html — "Ibland finns det en fin utställning i fotogenboden." ; https://skargardsstiftelsen.se/omraden/gronskar/ — "ibland visas mindre utställningar i den gamla fotogenboden" (läst 2026-12-29)
+      { icon: '🖼️', name: 'Fotogenboden', desc: 'I den gamla fotogenboden vid fyren visas ibland en mindre utställning.' },
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "Här finns tid att vandra över klipporna, bada från berget" (läst 2026-12-29)
+      { icon: '🏊', name: 'Bad från klipporna', desc: 'Du badar direkt från berget. Ön ligger öppet mot havet, så välj en dag med lugnt väder.' },
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/gronskar/ — "På Grönskär kan du promenera bland klipporna, njuta av utsikten över havet och besöka den historiska fyrplatsen." (läst 2026-12-29)
+      { icon: '🥾', name: 'Promenad runt fyrplatsen', desc: 'Gå bland klipporna, se fyrplatsens gamla hus och titta ut över öppna havet.' },
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "Ofta ser man sjöfåglar segla över havsytan, och med lite tur kan en säl dyka upp" (läst 2026-12-29)
+      { icon: '🐦', name: 'Sjöfåglar och säl', desc: 'Sjöfåglar syns ofta över vattnet, och har du tur dyker det upp en säl. Ta med kikare och håll avstånd till djuren.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "arrangerar vi utflykter till Grönskär", "Under juli renoveras fyrvaktarbostaden på Grönskär, vilket innebär att vi inte erbjuder utflykter till ön under denna period." (sidan saknar årtal), "När båten lägger till i naturhamnen", "Genom vår nära koppling till ön har vi tillgång till fyren, den gamla fyrvaktarbostaden och det lilla museet" (läst 2026-12-29)
+      { method: 'Utflykt', from: 'Sandhamn Seglarhotell', desc: 'Hotellet ordnar utflykter till ön under säsongen, med tillgång till fyren och museet. Medan fyrvaktarbostaden renoveras i juli går inga turer, så fråga receptionen vilka datum som gäller.', icon: '⛴', url: 'https://www.sandhamn.com/sv/sevardheter/gronskar' },
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/gronskar/ — "Grönskär ligger öster om Sandhamn och nås med egen båt.", "Den exponerade miljön gör Grönskär till en plats där väder, vind och hav alltid är närvarande." (läst 2026-12-29)
+      { method: 'Egen båt', from: 'Sandhamn', desc: 'Ön ligger fem kilometer öster om Sandhamn, i ett utsatt läge mot öppet hav. Kontrollera vind och sjökort innan du ger dig ut.', icon: '⛵', url: 'https://skargardsstiftelsen.se/omraden/gronskar/' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "När båten lägger till i naturhamnen kliver du rakt ut i ett landskap av granitklippor", "I en av öns naturhamnar ligger en liten fiskebod kvar" ; https://skargardsstiftelsen.se/omraden/gronskar/ — "Här handlar besöket mindre om service", "Den exponerade miljön" (läst 2026-12-29)
+      { name: 'Naturhamnarna på Grönskär', desc: 'Ön har flera naturhamnar, och en av dem har en gammal fiskebod. Du kliver i land direkt på klipporna. Läget är utsatt, så anpassa besöket efter vinden.' },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/gronskar/ — "Det finns varken servering eller boende på Grönskär." ; https://www.sandhamn.com/sv/sevardheter/gronskar — "Här finns inget rinnande vatten och mobiltäckningen är svag" (läst 2026-12-29)
+      'Ta med mat och dricksvatten. Ön har ingen servering, fyrvaktarbostaden saknar rinnande vatten och mobiltäckningen är svag.',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/gronskar.html — "medföra lös hund", "utan markägarens eller dennes ombuds tillstånd tälta eller göra upp eld", "göra åverkan på träd, buskar, ris, örter, mossor och lavar, blomplockning inbegripet" (läst 2026-12-29)
+      'I naturreservatet ska hunden vara kopplad och blommorna stå kvar. Att tälta eller elda kräver markägarens tillstånd.',
+      // KÄLLA: https://www.sandhamn.com/sv/sevardheter/gronskar — "Fyrvaktarbostaden rymmer upp till tio personer och gör det möjligt att ordna övernattningar för mindre grupper." (läst 2026-12-29)
+      'Är ni en mindre grupp som vill sova på ön? Fråga Sandhamn Seglarhotell, som kan ordna övernattning för upp till tio personer i fyrvaktarbostaden.',
+    ],
+    related: ['sandhamn', 'bullero', 'svenska-hogarna'],
+    tags: ['fyr', 'byggnadsminne', 'museum', 'klippbad', 'naturreservat', 'ytterskärgård'],
+    // KÄLLA: https://skargardsstiftelsen.se/var-verksamhet/drift-och-forvaltning/vara-byggnader/ — "Den 26 meter höga fyren har kallats Östersjöns Drottning på grund av sin skönhet." (läst 2026-12-29)
+    did_you_know: 'Fyren har kallats Östersjöns drottning, för att den ansågs så vacker.',
+    // KÄLLA: https://skargardsstiftelsen.se/omraden/gronskar/ — "Det finns varken servering eller boende på Grönskär." (läst 2026-12-29)
+    amenities: { cafe: false, restaurant: false },
+  },
+  // ─── HÖGMARSÖ ────────────────────────────────────────────────────────────
+  {
+    slug: 'hogmarso',
+    name: 'Högmarsö',
+    region: 'norra',
+    // KÄLLA: https://restaurangvarvet.se/ — "Varvet ligger på Högmarsö i Roslagen, Stockholms norra skärgård" (Furusund, Yxlan och Blidö har samma region på Svalla) (läst 2026-12-29)
+    regionLabel: 'Norra skärgården',
+    emoji: '⛴️',
+    // KÄLLA: https://www.norrtalje.se/info/trafik-gator-parker/resa-parkera-och-ladda/kollektivtrafik/ — "Färjetrafik till Högmarsö och Svartnö" ; https://restaurangvarvet.se/ — "Vad är Varvet? En krog i skärgården" ; https://www.svenskakyrkan.se/roslagens-ostra-pastorat/hogmarso-kapell — "På sommaren hålls ett antal musikgudstjänster" (läst 2026-12-29)
+    tagline: 'Ö vid farleden mot Åland, med egen bilfärja, sommarkrog vid varvet, rum på kajen och musik i kapellet.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%B6gmars%C3%B6 — Lantmäteriet Min karta: Högmarsö | Norrtälje | Natur- och terrängnamn, E 716465 N 6618914 (SWEREF 99 TM, omräknat till WGS 84); "Högmarsö kapell", "Högmarsö varv Bryggan 1" och "Högmarsövägen 83" ligger på samma ö (läst 2026-12-29)
+    lat: 59.6519,
+    lng: 18.842,
+    seoTitle: 'Högmarsö: färja, krogen Varvet och övernattning',
+    description: [
+      // KÄLLA: https://restaurangvarvet.se/ — "Varvet ligger på Högmarsö i Roslagen, Stockholms norra skärgård", "Farleden mot Åland går förbi precis utanför Högmarsö." (fliken Båt) ; https://www.norrtalje.se/info/trafik-gator-parker/resa-parkera-och-ladda/kollektivtrafik/ — "Högmarsö färja är en avgiftsbelagd färja. Färjelinjen drivs av Högmarsö samfällighetsförening." ; http://www.hogmarsofarja.se/tidtabell.html — "Färjan avgår tio minuter senare från svartnö." (läst 2026-12-29)
+      'Högmarsö är en ö i Norrtälje kommun i Stockholms norra skärgård. Farleden mot Åland går förbi alldeles utanför. En bilfärja från Svartnö går hit, och den drivs av öns egen samfällighetsförening.',
+      // KÄLLA: https://restaurangvarvet.se/ — "Varvet startades 2017", "Ibland bakar vi pizza, på onsdagar stjälper vi ostron och då och då är det fest med liveband eller DJ!" ; https://restaurangvarvet.se/sommar-varvet/ — "Standup i Varvets verkstad" ; https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%B6gmars%C3%B6 — "Högmarsö varv Bryggan 1" (läst 2026-12-29)
+      'Vid Högmarsö varv ligger Restaurang Varvet, som öppnade 2017 och har säsong på sommaren. Krogen ordnar konserter, standup och kvällar med ostron, och en del av dem hålls inne i varvets verkstad.',
+      // KÄLLA: https://restaurangvarvet.se/sova-over/ — "Kajhuset ligger i direkt anslutning till restaurang Varvet, ovanpå den lilla butiken Au Quai. Här finns fyra mysiga rum", "utsikt mot Varvets kaj, farleden utanför och Yxlan vid horisonten", "Rummen i Kajhuset är döpta efter skepp med koppling till Högmarsö Varv" (läst 2026-12-29)
+      'Bredvid krogen står Kajhuset, med en liten butik i bottenvåningen och fyra gästrum ovanpå. Rummen har namn efter fartyg med anknytning till varvet, och från två av dem ser du kajen, farleden och Yxlan.',
+      // KÄLLA: https://www.svenskakyrkan.se/roslagens-ostra-pastorat/hogmarso-kapell — "Högmarsö kapell uppfördes i början av 1900-talet och övertogs 1966 av Länna församling. I detta lilla kapell har den tidstypiska bönhuskaraktären bevarats.", "Sittplatser: 50 personer." (läst 2026-12-29)
+      'Högmarsö kapell byggdes i början av 1900-talet och ser fortfarande ut som ett bönhus från den tiden. Det har 50 sittplatser och hör sedan 1966 till Länna församling.',
+    ],
+    facts: {
+      // KÄLLA: http://www.hogmarsofarja.se/tidtabell.html — "Avgångar vardagar", "Avgångar helger/röda dagar", "Färjan avgår tio minuter senare från svartnö." ; https://kund.printhuset-sthlm.se/wa/w25.pdf — "25A FURUSUND – HÖGMARSÖ – HEMMARÖ (SÖDERÄNG)", "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027" (läst 2026-12-29)
+      travel_time: 'Bilfärja från Svartnö både vardagar och helger; båt även från Furusund',
+      // KÄLLA: https://www.norrtalje.se/info/trafik-gator-parker/resa-parkera-och-ladda/kollektivtrafik/ — "Högmarsö färja är en avgiftsbelagd färja." ; https://restaurangvarvet.se/ — "En krog i skärgården" ; https://www.svenskakyrkan.se/roslagens-ostra-pastorat/hogmarso-kapell — "Högmarsö kapell" (läst 2026-12-29)
+      character: 'Ö med bilväg och färja, varv, sommarkrog och kapell',
+      // KÄLLA: https://restaurangvarvet.se/sommar-varvet/ — "Fredag 26 juni Varvet öppnar för säsongen", "Lördag 8 augusti Stängningsfest" (2026) (läst 2026-12-29)
+      season: 'Krogen har säsong mitt i sommaren, ungefär slutet av juni till början av augusti',
+      best_for: 'Middag vid vattnet, sommarkonserter, övernattning, egen båt',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://restaurangvarvet.se/ — "Vi vill vara kvarterskrogen", "Bar med snacks" ; https://restaurangvarvet.se/mat-dryck/ — "Sommarmeny 2026", "Bara för barn" (läst 2026-12-29)
+      { icon: '🍽️', name: 'Middag på Varvet', desc: 'Restaurang Varvet serverar lunch, middag och snacks i baren under sommaren. Det finns en särskild barnmeny.' },
+      // KÄLLA: https://restaurangvarvet.se/sommar-varvet/ — "Då och då bjuder vi på livemusik på Varvet.", "Standup i Varvets verkstad", "Svenska Lyxorkestern spelar i Varvets vädersäkra verkstad" (program 2026) (läst 2026-12-29)
+      { icon: '🎶', name: 'Konserter och standup i verkstaden', desc: 'Varvet har livemusik, dansfester och standup på sommaren, delvis i verkstaden som skyddar mot regn. Till en del kvällar behöver du boka plats.' },
+      // KÄLLA: https://www.svenskakyrkan.se/roslagens-ostra-pastorat/hogmarso-kapell — "På sommaren hålls ett antal musikgudstjänster och en del högklassiga konserter. Söndagen i midsommarhelgen hålls gudstjänst utomhus om vädret tillåter.", "gudstjänster på annandag jul och annandag påsk" (läst 2026-12-29)
+      { icon: '⛪', name: 'Musik i Högmarsö kapell', desc: 'På sommaren hålls musikgudstjänster och konserter i det lilla kapellet. Söndagen i midsommarhelgen är gudstjänsten utomhus om vädret tillåter.' },
+      // KÄLLA: https://restaurangvarvet.se/sommar-varvet/ — "Sommarens höjdpunkt på ön, Högmarsöpokalen", "HÖGMARSÖPOKALEN Tävling & fest! Coverbandet Watts up! spelar live" (31 juli till 1 augusti 2026) (läst 2026-12-29)
+      { icon: '🏆', name: 'Högmarsöpokalen', desc: 'Tävling och skärgårdsfest med liveband. Sommaren 2026 hölls den när juli gick över i augusti. Varvets sommarprogram visar när den hålls nästa gång.' },
+      // KÄLLA: https://restaurangvarvet.se/sova-over/ — "ovanpå den lilla butiken Au Quai" (läst 2026-12-29)
+      { icon: '🛍️', name: 'Butiken Au Quai', desc: 'Liten butik i Kajhuset, intill krogen.' },
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/s25.pdf — "25A STOCKHOLM – FURUSUND – HÖGMARSÖ – SOLÖ", "Nationalparken Ängsö", "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026" (turer måndag till fredag via Högmarsö till Ängsö), "b Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 minst 1 timme innan avgång från aktuell brygga" (Ängsö är märkt b) ; https://www.lansstyrelsen.se/stockholm/besoksmal/nationalparker/angso-nationalpark.html — "Promenadvänliga stigar leder dig runt ön.", "det finns inte heller någon servering på ön", "Under vår och sommar trafikerar Waxholmsbolaget Ängsö" (läst 2026-12-29)
+      { icon: '🌼', name: 'Utflykt till Ängsö nationalpark', desc: 'Sommaren 2026 gick Waxholmsbolagets linje 25 från Högmarsö vidare till Ängsö på vardagar. Stoppet vid Ängsö måste beställas i förväg. Där finns stigar över blomsterängar och genom skog, men ingen servering. Se efter i reseplaneraren vad som gäller när du reser.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://restaurangvarvet.se/sova-over/ — "Här finns fyra mysiga rum som går att boka för en eller flera nätter. Alla rum har dubbelsäng och rymmer två personer.", "När du bokar rum ingår alltid frukost, som levereras till ditt rum", "Alla rum har eget badrum med dusch och ett litet kök." (läst 2026-12-29)
+      { name: 'Kajhuset', type: 'Gästrum', desc: 'Fyra dubbelrum vid varvets kaj, alla med eget badrum och ett litet kök. Frukosten ingår och bärs till rummet. Extrasängar finns inte.', bookingUrl: 'https://restaurangvarvet.se/sova-over/', websiteUrl: 'https://restaurangvarvet.se/' },
+    ],
+    getting_there: [
+      // KÄLLA: http://www.hogmarsofarja.se/tidtabell.html — "Avgångar vardagar", "Avgångar helger/röda dagar", "beställningstur som kallas senast klockan 21:00", "Vid mörker eller på annat vis nedsatt sikt måste färjan kallas." ; https://restaurangvarvet.se/ — "Kör på väg 276 från Åkersberga eller Norrtälje, vid Penningby vägskäl, sväng av mot Furusund på väg 278.", "Högmarsö färja är en betalfärja; du betalar när du åker tillbaka till fastlandet." (läst 2026-12-29)
+      { method: 'Bilfärja', from: 'Svartnö', desc: 'Kör väg 276 till Penningby och sedan väg 278 mot Furusund, och följ skylten mot Högmarsö. Färjan kostar, och du betalar på vägen tillbaka till fastlandet. Den sista turen på kvällen och den första på helgmorgonen måste beställas, och när sikten är dålig ska färjan kallas. Föreningens webbplats visar hur.', icon: '🚗', url: 'http://www.hogmarsofarja.se/tidtabell.html' },
+      // KÄLLA: https://kund.printhuset-sthlm.se/sl/v634.pdf — "634 Norrtälje–Blidö", "Högmarsö vägskäl", "Giltig 13 december 2026–20 juni 2027" ; https://restaurangvarvet.se/ — "Följ vägen ner till Högmarsö färja" (fliken Bil) (läst 2026-12-29)
+      { method: 'Buss och färja', from: 'Norrtälje busstation', desc: 'Ta SL:s buss 634 mot Blidö och kliv av vid Högmarsö vägskäl. Följ sedan vägen ner till färjan.', icon: '🚌', url: 'https://sl.se/' },
+      // KÄLLA: https://kund.printhuset-sthlm.se/wa/w25.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027", turer fredag, lördag och söndag, alla märkta B eller C: "Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst", "Trafiken kan komma att ställas in vid kraftig isläggning." (pdf:en läst även med ögonen) ; https://restaurangvarvet.se/ — "Båten stannar på Högmarsö brygga som ligger ca 1,3 kilometer från Restaurang Varvet." (fliken Båt) (läst 2026-12-29)
+      { method: 'Skärgårdsbåt', from: 'Furusund', desc: 'Waxholmsbolagets linje 25 stannar vid Högmarsö brygga, drygt en kilometer från Restaurang Varvet. I vintertabellen, till och med 11 april 2027, går båten fredag till söndag och alla turer måste beställas i förväg. Vid kraftig is kan trafiken ställas in.', icon: '⛴', url: 'https://waxholmsbolaget.se/' },
+    ],
+    harbors: [
+      // KÄLLA: https://restaurangvarvet.se/ — "Vi har gott om flytbryggor med plats för båtar av de flesta storlekar. Båtplats kan inte bokas. Sjökortsnummer för Högmarsö är 612." (fliken Båt) (läst 2026-12-29)
+      { name: 'Varvets flytbryggor', desc: 'Restaurang Varvet har flytbryggor för båtar av de flesta storlekar. Platserna går inte att boka. Ön finns på sjökort 612.' },
+    ],
+    restaurants: [
+      // KÄLLA: https://restaurangvarvet.se/ — "En krog i skärgården, snarare än en typisk skärgårdskrog", "på onsdagar stjälper vi ostron" ; https://restaurangvarvet.se/sommar-varvet/ — "OSTRONONSDAGAR", "BURGARSÖNDAGAR" ; https://restaurangvarvet.se/mat-dryck/ — "Sommarmeny 2026", "Bara för barn" (läst 2026-12-29)
+      { name: 'Restaurang Varvet', type: 'Restaurang', desc: 'Sommarkrog vid varvets kaj med lunch, middag och bar. Sommaren 2026 serverades ostron på onsdagar och hamburgare på söndagar, vid sidan av den vanliga menyn.', open_season: 'Sommar', child_menu: true, bookingUrl: 'https://restaurangvarvet.se/boka-bord/', websiteUrl: 'https://restaurangvarvet.se/' },
+    ],
+    tips: [
+      // KÄLLA: https://restaurangvarvet.se/sommar-varvet/ — "Fredag 26 juni Varvet öppnar för säsongen", "Lördag 8 augusti Stängningsfest" (läst 2026-12-29)
+      'Krogens säsong är kort. Sommaren 2026 var den öppen från slutet av juni till en bit in i augusti, så se efter årets datum innan du planerar resan.',
+      // KÄLLA: https://restaurangvarvet.se/sova-over/ — "Glöm inte att boka bord om du vill äta på Restaurang Varvet i samband med ditt besök!" (läst 2026-12-29)
+      'Sover du i Kajhuset bokar du bord på krogen separat, eller skriver önskemålet i rumsbokningen.',
+      // KÄLLA: http://www.hogmarsofarja.se/tidtabell.html — "Vid mörker räcker det med att ha bilens helljus på för att befälhavaren ska se dig.", "Vid dimma, nederbörd, etc: meddela befälhavare genom att ringa" (läst 2026-12-29)
+      'Kommer du till färjan i mörker räcker det att ha bilens helljus på, så ser befälhavaren dig. I dimma eller regn behöver du ringa.',
+      // KÄLLA: https://restaurangvarvet.se/fest-brollop/ — "Vi tar emot sällskap från 30 upp till 60 gäster", "Varvet går att boka för fest från mitten av juni, hela augusti och fram till mitten av september." (läst 2026-12-29)
+      'Varvet tar emot fester och bröllop, även några veckor före och efter den vanliga säsongen.',
+    ],
+    related: ['furusund', 'yxlan', 'blido'],
+    tags: ['bilfärja', 'krog', 'livemusik', 'kapell', 'varv', 'övernattning'],
+    // KÄLLA: https://restaurangvarvet.se/sova-over/ — "Rummen i Kajhuset är döpta efter skepp med koppling till Högmarsö Varv: Rex, Beatrice, Hoppet och Alma." (läst 2026-12-29)
+    did_you_know: 'Gästrummen i Kajhuset heter Rex, Beatrice, Hoppet och Alma, efter fartyg med koppling till Högmarsö varv.',
+    // KÄLLA: https://restaurangvarvet.se/sommar-varvet/ — "Fredag 26 juni Varvet öppnar för säsongen", "Lördag 4 juli Varvets lunch öppnar för säsongen", "Lördag 8 augusti Stängningsfest" (2026) ; http://www.hogmarsofarja.se/tidtabell.html — "Avgångar vardagar", "Avgångar helger/röda dagar" (läst 2026-12-29)
+    seasonal: {
+      open: 'Slutet av juni till början av augusti, när krogen har säsong',
+      peak: 'Juli, med både lunch och middag och flest evenemang',
+      best: 'Juli',
+      bestReason: 'Då har krogen både lunch och middag, och de flesta konserterna och festerna hålls.',
+      warning: 'Utanför säsongen har krogen inte öppet för vanliga gäster.',
+      months: ['off','off','off','off','off','limited','peak','limited','off','off','off','off'],
+    },
+    // KÄLLA: https://restaurangvarvet.se/ — "En krog i skärgården" ; https://restaurangvarvet.se/sova-over/ — "fyra mysiga rum", "den lilla butiken Au Quai" (läst 2026-12-29)
+    amenities: { restaurant: true, shop: true, accommodation: true },
+  },
+  // ─── MISSJÖ ──────────────────────────────────────────────────────────────
+  {
+    slug: 'missjo',
+    name: 'Missjö',
+    // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Kommun: Söderköping", "Missjö naturreservat ligger i den vackra skärgården Sankt Anna." (läst 2026-12-29)
+    region: 'ovriga',
+    regionLabel: 'Östergötlands skärgård',
+    emoji: '🛶',
+    // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Missjö är känt som ett av Sveriges finaste paddelvatten.", "På huvudön Missjös norra del finns en orangemarkerad vandringsled", "Utmed leden finns flera eldstäder, fikabord och ett dass." (läst 2026-12-29)
+    tagline: 'Ö utanför Tyrislöt i Sankt Anna skärgård, med vandringsled, eldstäder och kända paddelvatten runt om.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Missj%C3%B6 — Lantmäteriet Min karta: Missjö | Söderköping | Natur- och terrängnamn, E 613778 N 6466324 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 58.3231,
+    lng: 16.9426,
+    seoTitle: 'Missjö i Sankt Anna: paddling, vandring och båt',
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Storlek: 1833 hektar", "Skyddsår: 2001", "Kommun: Söderköping", "Reservatet sträcker sig från Yttre Olsön i väster och cirka en landmil österut mot öppna havet där Norrbådarna är de sista skären." ; https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/ — "Två kilometer från Tyrislöt" (läst 2026-12-29)
+      'Missjö är en ö i Söderköpings kommun, i Sankt Anna skärgård, ungefär två kilometer från Tyrislöt. Den har gett namn åt Missjö naturreservat, som bildades 2001 och är 1 833 hektar. Reservatet sträcker sig ungefär en mil österut, till de sista skären före öppet hav.',
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "På Yttre Olsön och Missjö finns dock ett ganska stort inslag av ek och lundvegetation tack vare att jordtäcket är djupare. Här finns rester av odlingslandskap och betesmarker som ännu betas." ; https://geodata.naturvardsverket.se/handlingar/rest/dokument/225031 (Länsstyrelsens skötselplan) — "Stora delar av Missjö täcks av äldre tallskog som delvis är av hällmarkstyp" (läst 2026-12-29)
+      'Mycket av ön är gammal tallskog, delvis på berg. Där jorden är djupare växer ek och lund. Djur betar fortfarande i de gamla hagarna.',
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/225031 — "Jordbruk har bedrivits på fastigheten Missjö 1:3 i flera hundra år.", "välbehållna stenmurar kring f.d. åker- och ängsmarker på Missjö och Yttre Olsön", "delar varav en blev gården Norrudden som nu ligger i naturreservatet.", "flyttades då dit från den gamla byn mitt på Missjö. Ett mindre jordbruk på gården drevs", "till 1950-talet." (läst 2026-12-29)
+      'Folk har brukat jorden här i flera hundra år. Byn låg mitt på ön. När marken delades upp flyttade en av gårdarna till Norrudden, där det fanns ett litet jordbruk till 1950-talet. Stenmurarna runt de gamla åkrarna står kvar.',
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Den största delen av reservatet består av vattenmiljöer men i reservatet finns även en mängd öar, kobbar och skär som blir allt kalare ju längre ut mot öppet hav man kommer.", "Här häckar bland annat svärta, roskarl och tordmule" (läst 2026-12-29)
+      'Det mesta av reservatet är vatten. Öarna blir kalare ju längre ut du kommer, och på de yttersta skären häckar sjöfåglar.',
+    ],
+    facts: {
+      // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b98/1792069972341/linje777-170826-130627.pdf — "Klockan 09:00 från Missjö.", "Stannar vid Tyrislöt klockan 09:10." (läst med ögonen i pdf:en 2026-12-29)
+      travel_time: 'Förbokad skärgårdsbåt, cirka 10 minuter från Tyrislöt',
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/225031 — "Stora delar av Missjö täcks av äldre tallskog" ; https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "inslag av ek och lundvegetation", "betesmarker som ännu betas" (läst 2026-12-29)
+      character: 'Skogklädd ö med gammal tallskog, ekar och betesmark, delvis naturreservat',
+      // KÄLLA: https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik — "Våra båtar går året runt kring Gryt, Sankt Anna och Arkösund." ; https://www.stannakajak.se/ — "Dagligen från 13 maj  till 28 september" (läst 2026-12-29)
+      season: 'Skärgårdsbåt året runt om du bokar; kajakuthyrningen i Tyrislöt har öppet maj till september',
+      best_for: 'Paddling, kort vandring, picknick, båtliv',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "På huvudön Missjös norra del finns en orangemarkerad vandringsled som går i en slinga. Leden är totalt 1,5 kilometer lång. Utmed leden finns flera eldstäder, fikabord och ett dass." (läst 2026-12-29)
+      { icon: '🥾', name: 'Slingan på norra Missjö', desc: 'Leden är 1,5 kilometer, går i en slinga och är märkt med orange färg. Längs vägen finns eldstäder, fikabord och ett dass.' },
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Missjö är känt som ett av Sveriges finaste paddelvatten.", "Du lägger lämpligen i din båt eller kajak vid Tyrislöt eller Skärgårdsbyn i Mon." ; https://www.stannakajak.se/ — "Vi har ett stort antal kajaker av olika modeller till uthyrning.", "Vi har en lättillgänglig parkering precis vid vår stora kajakbrygga." (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla från Tyrislöt', desc: 'Vattnen runt Missjö är kända som några av de finaste i landet att paddla i, enligt Länsstyrelsen. Starta i Tyrislöt eller Mon. S:t Anna Kajak i Tyrislöt hyr ut kajaker och har parkering vid kajakbryggan.' },
+      // KÄLLA: https://www.stannakajak.se/ — "Hos oss kan du hyra roddbåt och små motorbåtar (3 – 10 hk-motorer)." (läst 2026-12-29)
+      { icon: '🚣', name: 'Hyr roddbåt eller motorbåt', desc: 'Vill du inte paddla kan du hyra en roddbåt eller en liten motorbåt i Tyrislöt.' },
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Dass och soptunna finns även på öarna Äspskär och Grytsholm. På ytterligare flera öar i reservatet finns eldstäder och fikabord." (läst 2026-12-29)
+      { icon: '🔥', name: 'Fika på Äspskär och Grytsholm', desc: 'Har du båt eller kajak kan du ta paus på fler öar i reservatet. Äspskär och Grytsholm har dass och soptunna, och på flera öar finns eldstäder och fikabord.' },
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "En del arter, som spillkråka och rödstjärt, möter du i de urgamla tallskogarna, och andra, som törnskata, näktergal och törnsångare, trivs på de betespräglade, buskrika öarna.", "Många öar som är viktiga för fågellivet är fågelskyddsområden och har tillträdesförbud under häckningstid." (läst 2026-12-29)
+      { icon: '🐦', name: 'Fåglar i skog och på skär', desc: 'I reservatets gamla tallskogar finns spillkråka och rödstjärt. Näktergal och törnskata trivs på öar med buskar och betesdjur. Vissa öar är stängda när fåglarna häckar.' },
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/225031 — "I närområdet ligger den välkända Missjö kupa (RAÄ Sankt Anna nr 80:1), ett", "gammalt sjömärke eller kummel." ; https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Missj%C3%B6 — Missjö kupa | Söderköping | Fornlämning, E 617018 N 6466137, drygt tre kilometer öster om Missjö (läst 2026-12-29)
+      { icon: '🗿', name: 'Missjö kupa', desc: 'Ett gammalt sjömärke drygt tre kilometer öster om Missjö. Det är en fornlämning och ett mål för den som paddlar eller har båt.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/ — "Södling’s på Missjö", "Öppet året om med möjlighet till enkel övernattning och god mat. Förbokning krävs." (uppdaterad 2026-12-28, läst 2026-12-29)
+      { name: 'Södlings på Missjö', type: 'Enkel övernattning', desc: 'Enkel övernattning på ön, öppet året runt. Du måste boka i förväg.', websiteUrl: 'https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b98/1792069972341/linje777-170826-130627.pdf — "Giltig från 17 augusti 2026 till 13 juni 2027.", "Alla resor måste förbeställas på telefon 0771-71 10 20 senast klockan 18:00 dagen före avresa.", "Från Kungshällsudden mot Missjö", "Stannar vid Missjö utan tidsangivelse.", "Avgångar lördag", "Inga avgångar." ; https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik — "Vid bokning får du besked om tid för upphämtning." (läst 2026-12-29)
+      { method: 'Skärgårdsbåt', from: 'Tyrislöt', time: 'cirka 10 min', desc: 'Östgötatrafikens linje 777 går till Missjö. Alla resor måste förbeställas på telefon, senast dagen före, och då får du veta när du blir hämtad. Tidtabellen gäller till och med den 13 juni 2027. På lördagar går inga turer.', icon: '⛴', url: 'https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik' },
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/ — "Två kilometer från Tyrislöt och cirka tolv kilometer från Mon." (läst 2026-12-29)
+      { method: 'Kajak', from: 'Tyrislöt', desc: 'Från Tyrislöt är det ungefär två kilometer att paddla. Från Mon är det cirka tolv kilometer.', icon: '🛶', url: 'https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/' },
+      // KÄLLA: https://www.kattilobattransporter.se/tjanster/battaxi — "Vi kör båttaxi i hela närområdet året runt. Med bas på Fyrudden hämtar vi ofta upp vid Tyrislöt eller Arkösund.", "vackra naturreservat som Kopparholmarna, Missjö eller" (läst 2026-12-29)
+      { method: 'Taxibåt', from: 'Tyrislöt', desc: 'Kättilö Båttransporter kör taxibåt året runt och hämtar ofta i Tyrislöt. De gör också utflykter till Missjö.', icon: '🚤', url: 'https://www.kattilobattransporter.se/tjanster/battaxi' },
+    ],
+    harbors: [
+      // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/225031 — "var en av lokalerna Mörke krok på norra Missjö. Av tre undersökta transekter fanns", "ankringsskador på två av dem." ; https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=M%C3%B6rke%20krok — Mörke krok | Söderköping, E 613612 N 6466893 ; https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Du får tälta eller förtöja båt maximalt två dygn i följd på samma plats." (läst 2026-12-29)
+      { name: 'Mörke krok', desc: 'Naturhamn på norra Missjö. Länsstyrelsen har hittat skador efter ankare på botten här, så ankra varsamt. I naturreservatet får du ligga högst två dygn i följd på samma plats.' },
+    ],
+    restaurants: [
+      // KÄLLA: https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/ — "Södling’s på Missjö", "Öppet året om med möjlighet till enkel övernattning och god mat. Förbokning krävs." (uppdaterad 2026-12-28, läst 2026-12-29)
+      { name: 'Södlings på Missjö', type: 'Mat efter bokning', desc: 'Södlings lagar mat till gäster som har bokat i förväg.', open_season: 'Året runt', book_required: true, websiteUrl: 'https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b98/1792069972341/linje777-170826-130627.pdf — MÄTT i tabellen: vardagar tur ut på morgonen och tur hem på eftermiddagen; söndagar går turen från Missjö före turen till Missjö (läst med ögonen i pdf:en 2026-12-29)
+      'Vill du göra en dagstur med skärgårdsbåten ska du välja en vardag. Åk ut på morgonen och hem på eftermiddagen. På söndagar går turen hem före turen ut.',
+      // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "Du får tälta eller förtöja båt maximalt två dygn i följd på samma plats.", "Du får bara göra upp eld på grillplats som är anordnad och skyltad av Länsstyrelsen.", "Du måste hålla ditt sällskapsdjur i koppel.", "Du får dock plocka bär och matsvamp." (läst 2026-12-29)
+      'I naturreservatet får du tälta högst två dygn i följd på samma plats. Eld är bara tillåten på Länsstyrelsens skyltade grillplatser, och hunden ska vara kopplad. Bär och matsvamp får du plocka.',
+      // KÄLLA: https://www.stannakajak.se/ — "I vår charmiga lilla Sommarlanthandel kan Du proviantera samt fika utanför på serveringen vid bryggan.", "Dagligen från 13 maj  till 28 september" (läst 2026-12-29)
+      'Handla i Tyrislöt innan du åker ut. Lanthandeln där har öppet från mitten av maj till slutet av september.',
+    ],
+    related: ['aspoja', 'harstena', 'arkosund'],
+    tags: ['sankt anna', 'söderköping', 'östergötland', 'paddling', 'naturreservat', 'vandring'],
+    // KÄLLA: https://geodata.naturvardsverket.se/handlingar/rest/dokument/225031 — "vid Utlängan i Blekinge, följer tätt utmed den svenska kusten upp till Arholma i Stockholms", "slutligen till Reval (nuvarande Tallinn) i Estland.", "Rutten fungerade som handelsled för danska och svenska köpmän.", "hade vid Missjö en västligare sträckning i Olssundet." (läst 2026-12-29)
+    did_you_know: 'På medeltiden gick en segelled från Blekinge till Tallinn förbi Missjö. Danska och svenska köpmän använde den, och den kallas kung Valdemars segelled.',
+    // KÄLLA: https://www.stannakajak.se/ — "Dagligen från 13 maj  till 28 september" ; https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/ — "Öppet året om" (Södlings) ; https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik — "Våra båtar går året runt" (läst 2026-12-29)
+    seasonal: {
+      open: 'Skärgårdsbåten och Södlings är igång hela året, efter bokning',
+      peak: 'Juni till augusti',
+      best: 'Mitten av maj till september',
+      bestReason: 'Då har kajakuthyrningen och lanthandeln i Tyrislöt öppet.',
+      months: ['limited','limited','limited','limited','open','peak','peak','peak','open','limited','limited','limited'],
+    },
+    // KÄLLA: https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/missjo-naturreservat.html — "ett dass" ; https://www.soderkoping.se/turism/sankt-anna-skargard/paddla-kajak-i-st-anna-skargard/ — "enkel övernattning" (läst 2026-12-29)
+    amenities: { toilets: true, accommodation: true },
+  },
+  // ─── MJÄLTÖN ─────────────────────────────────────────────────────────────
+  {
+    slug: 'mjalton',
+    name: 'Mjältön',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Kommun: Kramfors", "utsikten över Världsarvet Höga Kusten" (läst 2026-12-29)
+    region: 'ovriga',
+    regionLabel: 'Höga Kusten',
+    emoji: '⛰️',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Mjältön är Sveriges högsta ö med en topp på 236 meter över havet.", "Baggviken, en fin naturhamn", "Här finns bryggor, rastplatser, dass och en bastu." (läst 2026-12-29)
+    tagline: 'Sveriges högsta ö, 236 meter över havet, med stig till toppen, naturhamn och bastu i Baggviken.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Mj%C3%A4lt%C3%B6n — Lantmäteriet Min karta: Mjältön | Kramfors | Natur- och terrängnamn, E 677692 N 6995710 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 63.0472,
+    lng: 18.515,
+    seoTitle: 'Mjältön: vandra på Sveriges högsta ö',
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Mjältön är Sveriges högsta ö med en topp på 236 meter över havet. Tvärs över ön ligger ett avlångt 600 meter brett naturreservat", "Kommun: Kramfors", "Skyddsområde: Naturreservat, Världsarv" ; https://www.lansstyrelsen.se/download/18.66497dab19d24baa6feba612/1775640311754/Inventering%20av%20strandomr%C3%A5den%20runt%20Mj%C3%A4lt%C3%B6n.pdf — "Hela Mjältön omfattar cirka 1 000 hektar och ungefär 15 procent är skyddat som naturreservat. Reservatet sträcker sig från öst till väst" (läst 2026-12-29)
+      'Mjältön är en ö i Kramfors kommun på Höga Kusten och den högsta ön i Sverige. Toppen ligger 236 meter över havet. Ön är cirka 1 000 hektar, och ett 600 meter brett naturreservat går tvärs över den från väster till öster.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Toppen är centrum i en något välvd högplatå, Bastutoberget. Högplatån omges av branta stup som mot fastlandssidan är lodräta och upp till 50 meter höga. Berggrunden är röd nordingrågranit", "Hela ön har legat under högsta kustlinjen", "Här finns kalspolade bergstoppar, blockmarker och stora klapperfält." (läst 2026-12-29)
+      'Högst upp ligger platån Bastutoberget. Mot fastlandet slutar den i lodräta stup som är upp till 50 meter höga. Berget är av röd granit. Hela ön har en gång legat under vatten, och vågorna har spolat topparna rena och lämnat stora klapperfält.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Den fina viken, Baggviken, på östra sidan är en naturlig hamn.", "Den gamla fäbodplatsen Sundsbodarna, som ligger utanför reservatet, har rester av ängsflora med sydliga arter.", "nå toppen via en stig från Sundsbodarna på öns västra sida" (läst 2026-12-29)
+      'Två platser är bra att känna till innan du åker. Baggviken på östra sidan är en naturhamn med bryggor. Sundsbodarna på västra sidan är en gammal fäbodplats, och därifrån går också en stig mot toppen.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "För att komma till Mjältön måsta du åka båt eller paddla kajak.", "De flesta besöker Mjältön med egen båt eller kajak, men sommartid går det ibland reguljära båtar" (läst 2026-12-29)
+      'Till Mjältön kommer du bara med båt eller kajak, och de flesta har egen. På sommaren går det ibland också turbåtar från fastlandet.',
+    ],
+    facts: {
+      // KÄLLA: https://www.skulebergethavscamping.se/sv/kvallsur-till-mjalton — "Resan ut tar ca 20 minuter" (läst 2026-12-29)
+      travel_time: 'Cirka 20 minuter med turbåt från Skuleberget Havscamping i Docksta',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "branta stup", "stora klapperfält", "örtrik skog" ; https://www.lansstyrelsen.se/download/18.66497dab19d24baa6feba612/1775640311754/Inventering%20av%20strandomr%C3%A5den%20runt%20Mj%C3%A4lt%C3%B6n.pdf — "Runt ön finns flera sandstränder" (läst 2026-12-29)
+      character: 'Hög bergsö med stup, klapperfält, skog och sandstränder',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Under juli brukar det gå en regulär båt från Skulebergets havscamping till Mjältön varje lördag och söndag." (läst 2026-12-29)
+      season: 'Turbåten brukar gå på helgerna i juli',
+      best_for: 'Toppvandring, utsikt, dagstur med båt, kajak',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "En stig leder upp till öns topp där utsikten över Världsarvet Höga Kusten är magnifik. Du kan även nå toppen via en stig från Sundsbodarna på öns västra sida.", "Här är utsikten över omgivande uddar, öar och berg fantastisk." (läst 2026-12-29)
+      { icon: '⛰️', name: 'Gå till toppen', desc: 'Stigar leder upp från både Baggviken i öster och Sundsbodarna i väster. Från 236 meters höjd ser du ut över öar, uddar och berg i världsarvet Höga Kusten.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Vandringsleden passerar både Sundsbodarna och Baggviken med avstickare upp på Mjältöns högsta punkt", "Räkna med att rundturen tar minst 4 timmar inklusive matpaus." (läst 2026-12-29)
+      { icon: '🥾', name: 'Rundturen', desc: 'En stigrunda går förbi både Sundsbodarna och Baggviken, med en avstickare till toppen. Räkna med minst fyra timmar inklusive matpaus.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Nära toppen finns också en större grotta, Mjältögrottan." (läst 2026-12-29)
+      { icon: '🕳️', name: 'Mjältögrottan', desc: 'En större grotta nära toppen. Passa på att leta upp den när du ändå är på väg dit.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Den fina viken, Baggviken, på östra sidan är en naturlig hamn. Här finns bryggor, rastplatser, dass och en bastu." ; https://www.naturkartan.se/sv/vasternorrlands-lan/mjalton — "Från Baggviken går en stig upp till öns topp" (läst 2026-12-29)
+      { icon: '🧖', name: 'Baggviken och bastun', desc: 'I viken finns bryggor, rastplatser, dass och en bastu. Härifrån börjar den östra stigen mot toppen.' },
+      // KÄLLA: https://www.lansstyrelsen.se/download/18.66497dab19d24baa6feba612/1775640311754/Inventering%20av%20strandomr%C3%A5den%20runt%20Mj%C3%A4lt%C3%B6n.pdf — "Runt ön finns flera sandstränder, varav Baggsand i sydost är den längsta.", "Vanliga växter i sandstrandmiljöerna är strandärt, saltarv, strandråg" (läst 2026-12-29)
+      { icon: '🏖️', name: 'Baggsand', desc: 'Ön har flera sandstränder, och Baggsand i sydost är den längsta. I sanden växer strandråg och saltarv.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Vid Baggviken finns en rik växtlighet med bland annat källört, blåsippa, trolldruva och tibast.", "Vid Baggtjärn som ligger innanför viken, växer en örtrik skog", "Tjärnen omgärdas av gungflyn", "Utmed stigen till toppen av berget kan den vitblommiga bergglimmen studeras.", "finna fjällnejlika och strandtrav på klippstränderna" (läst 2026-12-29)
+      { icon: '🌼', name: 'Leta växter', desc: 'Vid Baggviken växer blåsippa, trolldruva och tibast. Innanför viken ligger Baggtjärn med gungfly runt om. Längs stigen upp blommar bergglim, och på klipporna vid havet hittar du fjällnejlika.' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Sör- och Norr Aspviken, Baggsandsbukten och Norra Valmsundet är bra vikar för sjöfarare" ; https://www.skulebergethavscamping.se/ — "Via båt eller kajak kan du dessutom ta dig till Sveriges högsta ö Mjältön" (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla till ön', desc: 'Du kan ta dig hit med kajak, till exempel från Skuleberget Havscamping. Runt ön finns flera vikar att lägga till i, bland andra Sör Aspviken, Norr Aspviken och Baggsandsbukten.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.skulebergethavscamping.se/sv/kvallsur-till-mjalton — "båtturer från Skuleberget Havscamping till Mjältön med M/S Asta", "Resan ut tar ca 20 minuter och ni blir avsläppta på västra sidan av Mjältöns naturreservat", "Ca 4,5 timmar senare plockas ni upp på samma plats", "Vi förbehåller oss rätten att ställa in en resa om deltagarantalet blir för lågt, alternativt om väderförhållandena riskerar att förstöra upplevelsen.", "Givetvis ersätter vi då 100 % av betald biljett. Köpt biljett går ej att avboka.", "KÖP BILJETT" ; https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Under juli brukar det gå en regulär båt från Skulebergets havscamping till Mjältön varje lördag och söndag." (läst 2026-12-29)
+      { method: 'Turbåt M/S Asta', from: 'Skuleberget Havscamping i Docksta', time: 'ca 20 min', desc: 'Båten brukar gå lördagar och söndagar i juli. Du går i land på västra sidan och hämtas på samma plats ungefär fyra och en halv timme senare. Biljett köper du på campingens sida, och den går inte att avboka. Turen kan ställas in vid dåligt väder eller för få resenärer, och då får du pengarna tillbaka. Kontrollera datumen innan du planerar resan.', icon: '⛴', url: 'https://www.skulebergethavscamping.se/sv/kvallsur-till-mjalton' },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Naturhamnen vid Baggviken är en perfekt angörningspunkt men även bryggan vid Sundsbodarna, Sör- och Norr Aspviken, Baggsandsbukten och Norra Valmsundet är bra vikar för sjöfarare." (läst 2026-12-29)
+      { method: 'Egen båt eller kajak', desc: 'Lägg till i naturhamnen Baggviken på östra sidan eller vid bryggan i Sundsbodarna på västra sidan. Från båda går en stig mot toppen.', icon: '⛵', url: 'https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Här finns bryggor, rastplatser, dass och en bastu.", "Naturhamnen vid Baggviken är en perfekt angörningspunkt" (läst 2026-12-29)
+      { name: 'Baggviken', desc: 'Naturhamn på östra sidan, inne i naturreservatet. Här finns bryggor, rastplatser, dass och bastu.', service: ['Toalett', 'Bastu'] },
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "bryggan vid Sundsbodarna", "en stig från Sundsbodarna på öns västra sida" (läst 2026-12-29)
+      { name: 'Sundsbodarna', desc: 'Brygga vid den gamla fäbodplatsen på västra sidan. Härifrån går en stig mot toppen.' },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.skulebergethavscamping.se/sv/kvallsur-till-mjalton — "en stig ringlar sig upp till öns topp", "På vägen ner rekommenderar vi stigen via östra delen av naturreservatet som innefattar den mysiga naturhamnen Baggviken." (läst 2026-12-29)
+      'Åker du med turbåten kan du gå upp från västra sidan och ner mot Baggviken i öster. Den vägen rekommenderar campingen som ordnar turen.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Räkna med att rundturen tar minst 4 timmar inklusive matpaus." ; https://www.skulebergethavscamping.se/sv/kvallsur-till-mjalton — "Ca 4,5 timmar senare plockas ni upp" (läst 2026-12-29)
+      'Packa matsäck och börja gå direkt när du kommer i land. Rundan tar minst fyra timmar, och turbåten hämtar efter ungefär fyra och en halv.',
+      // KÄLLA: https://www.skulebergethavscamping.se/ — "STÄLLPLATSER, STUGOR OCH GÄSTHAMN", "Det går tyvärr inte att förboka en båtplats", "I hamnavgiften ingår el, färskvatten och bastu." (läst 2026-12-29)
+      'Vill du bo nära turbåten finns stugor, ställplatser och gästhamn på Skuleberget Havscamping. Plats i gästhamnen går inte att förboka.',
+      // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Bryta kvistar, fälla eller på annat sätt skada levande eller döda träd och buskar.", "Köra motordrivet fordon.", "På ett störande sätt använda radioapparat" (läst 2026-12-29)
+      'I naturreservatet får du inte bryta kvistar eller skada träd, varken levande eller döda. Du får inte heller störa andra med hög musik.',
+    ],
+    related: ['ulvon', 'trysunda', 'hogbonden', 'hemson'],
+    tags: ['höga kusten', 'kramfors', 'vandring', 'utsikt', 'världsarv', 'naturreservat', 'naturhamn', 'bastu', 'grotta'],
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Hela ön har legat under högsta kustlinjen och har därför kraftigt bearbetats av vågor och bränningar. Här finns kalspolade bergstoppar, blockmarker och stora klapperfält." (läst 2026-12-29)
+    did_you_know: 'Sveriges högsta ö har en gång legat helt under vatten. Det är vågor och bränningar som har skapat de kala bergstopparna och de stora klapperfälten.',
+    // KÄLLA: https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/mjalton.html — "Här finns bryggor, rastplatser, dass och en bastu." ; https://www.lansstyrelsen.se/download/18.66497dab19d24baa6feba612/1775640311754/Inventering%20av%20strandomr%C3%A5den%20runt%20Mj%C3%A4lt%C3%B6n.pdf — "Runt ön finns flera sandstränder" (läst 2026-12-29)
+    amenities: { toilets: true, beach: true },
+    activity_meta: {
+      // KÄLLA: https://www.lansstyrelsen.se/download/18.66497dab19d24baa6feba612/1775640311754/Inventering%20av%20strandomr%C3%A5den%20runt%20Mj%C3%A4lt%C3%B6n.pdf — "Runt ön finns flera sandstränder, varav Baggsand i sydost är den längsta.", "Lokalen består av två sandstränder på vardera sidan av en udde" (avsnitt 3.2 Sundsbodarna) (läst 2026-12-29)
+      bad: { beaches: [
+        { name: 'Baggsand', desc: 'Öns längsta sandstrand, i sydost.', type: 'sandstrand' },
+        { name: 'Sundsbodarna', desc: 'Två sandstränder på var sin sida om en udde på västra sidan.', type: 'sandstrand' },
+      ] },
+    },
+  },
+  // ─── PRÄSTGRUNDET (SÖDERHAMN) ────────────────────────────────────────────
+  {
+    slug: 'prastgrundet',
+    name: 'Prästgrundet (Söderhamn)',
+    region: 'ovriga',
+    // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "Län: Gävleborgs län" (läst 2026-12-29)
+    regionLabel: 'Gävleborgs skärgård',
+    emoji: '⛪',
+    // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "Prästgrundet är den yttersta av öarna i Söderhamns skärgård", "paddlar du in i lagunen med alla sina vackra sjöbodar som står i en cirkel" ; https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "Månghundraårigt fiskeläge med kapell och gångstigar. Gå inte vilse i stenlabyrinten" (läst 2026-12-29)
+    tagline: 'Fiskeläge ytterst i Söderhamns skärgård, med sjöbodar runt en lagun, litet kapell, fyr och stenlabyrint.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Pr%C3%A4stgrundet — Lantmäteriet Min karta: Prästgrundet | Söderhamn | Natur- och terrängnamn, E 624563 N 6803805, intill Prästgrundet | Söderhamn | Bebyggelse, E 624793 N 6803627 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 61.3483,
+    lng: 17.3289,
+    seoTitle: 'Prästgrundet: fiskeläge, kapell och gästbrygga',
+    description: [
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "Prästgrundet är den yttersta av öarna i Söderhamns skärgård och ”skuttet” från Klacksörarna är ungefär fyra kilometer." ; https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "Månghundraårigt fiskeläge med kapell och gångstigar." (läst 2026-12-29)
+      'Prästgrundet är en ö i Söderhamns kommun i Gävleborgs län och ligger längst ut i Söderhamns skärgård. Från Klacksörarna är det ungefär fyra kilometer över vattnet. På ön finns ett fiskeläge som är flera hundra år gammalt.',
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "paddlar du in i lagunen med alla sina vackra sjöbodar som står i en cirkel och välkomnar dig. Du går iland vid bryggan vid lagunens norra del och tar sedan en promenad bland sjöbodarna och till det vackra skärgårdskapellet med sin typiska klockstapel." (läst 2026-12-29)
+      'Sjöbodarna står i en ring runt en lagun. I lagunens norra del finns en brygga. Därifrån går du mellan bodarna och vidare till kapellet med sin klockstapel.',
+      // KÄLLA: https://lansmuseetgavleborg.se/wp-content/uploads/2021/02/xlm_rapport_2015-06.pdf (Länsmuseet Gävleborgs byggnadsminnesutredning åt Länsstyrelsen) — "det skulle förr alltid bakas vinterbröd därute av alla dessa 16-17 fiskarhustrur", "År 1919 och 1920 anordnades skolundervisning i kapellet vilket underlättade för fiskarfamiljerna som därigenom kunde stanna kvar i fiskeläget längre under hösten.", "Sammanlagt tio elever deltog" (läst 2026-12-29)
+      'Fiskarfamiljerna delade på mycket. Kvinnorna bakade vinterns bröd i en gemensam bagarstuga. Åren 1919 och 1920 fick tio barn undervisning i kapellet, så att familjerna kunde stanna längre på hösten.',
+      // KÄLLA: https://www.visitsoderhamn.se/sv/utflykts%C3%B6ar (Söderhamns kommun) — "En dag då vädret är lugnt och båten är fulltankad går det bra att besöka Prästgrundet även med öppen båt." (läst 2026-12-29)
+      'Hit tar du dig med egen båt eller kajak. En lugn dag går det bra att åka ut även med öppen båt.',
+    ],
+    facts: {
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "”skuttet” från Klacksörarna är ungefär fyra kilometer", "en ganska rejäl överfart på en timme eller så, beroende av väder och vind" (läst 2026-12-29)
+      travel_time: 'Egen båt; från Klacksörarna cirka fyra kilometer, ungefär en timme med kajak',
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "Månghundraårigt fiskeläge med kapell och gångstigar." ; https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "en fin ytterskärgårdsö av riksintresse", "lagunen" (läst 2026-12-29)
+      character: 'Ö i ytterskärgården med gammalt fiskeläge runt en lagun',
+      // KÄLLA: https://www.visitsoderhamn.se/sv/utflykts%C3%B6ar (Söderhamns kommun) — "En dag då vädret är lugnt" (läst 2026-12-29)
+      season: 'Dagar med lugnt väder',
+      best_for: 'Dagstur med egen båt, kulturhistoria, erfarna paddlare',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://lansmuseetgavleborg.se/wp-content/uploads/2021/02/xlm_rapport_2015-06.pdf (Länsmuseet Gävleborgs byggnadsminnesutredning åt Länsstyrelsen) — "Kapellet byggdes 1826 och invigdes 1830.", "Kapellet som är det minsta längs Norrlandskusten har plats för cirka 35 besökare.", "mellan pilastrarna är det en marmorering i grått" (läst 2026-12-29)
+      { icon: '⛪', name: 'Fiskarkapellet', desc: 'Kapellet byggdes 1826 och är det minsta längs Norrlandskusten, enligt Länsmuseet Gävleborg. Det rymmer cirka 35 personer. Väggarna inne är målade så att de liknar grå marmor.' },
+      // KÄLLA: https://lansmuseetgavleborg.se/wp-content/uploads/2021/02/xlm_rapport_2015-06.pdf (Länsmuseet Gävleborgs byggnadsminnesutredning åt Länsstyrelsen) — "en timrad byggnad med ett rum", "En stor mur med bakugn dominerar rummet.", "Efter en lång tid av stort förfall", "genomgick bagarstugan en omfattande renovering 1969" ; https://www.visitsoderhamn.se/sv/utflykts%C3%B6ar (Söderhamns kommun) — "kolla in det lilla fiskarkapellet och bagarstugan" (läst 2026-12-29)
+      { icon: '🍞', name: 'Bagarstugan', desc: 'Ett timrat hus med ett enda rum och en stor bakugn. Här bakade fiskarnas fruar bröd till vintern. Stugan fick förfalla länge men renoverades 1969.' },
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "Gå inte vilse i stenlabyrinten som ligger intill dansbanan!" ; https://www.visitsoderhamn.se/sv/utflykts%C3%B6ar (Söderhamns kommun) — "Gör en liten pilgrimsvandring i labyrinten" (läst 2026-12-29)
+      { icon: '🌀', name: 'Stenlabyrinten', desc: 'Labyrinten ligger intill dansbanan. Kommunen föreslår en liten pilgrimsvandring i den.' },
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "lagunen med alla sina vackra sjöbodar som står i en cirkel", "en promenad bland sjöbodarna" ; https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "kapell och gångstigar" (läst 2026-12-29)
+      { icon: '🏚️', name: 'Promenad bland sjöbodarna', desc: 'Gå runt bland bodarna vid lagunen. Det finns gångstigar på ön, och kapellet ligger på promenadavstånd.' },
+      // KÄLLA: https://www.visitsoderhamn.se/sv/utflykts%C3%B6ar (Söderhamns kommun) — "Kanske också finns tid till att se fyren och gå i labyrinten?" ; https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — bildtext "Fyren på Prästgrundet" (läst 2026-12-29)
+      { icon: '🗼', name: 'Fyren', desc: 'Ta en promenad till öns fyr om du har tid kvar efter fiskeläget.' },
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "en liten tältplats i Västerviken norr om lagunen, en fin strand" (läst 2026-12-29)
+      { icon: '🏖️', name: 'Västerviken', desc: 'Strand norr om lagunen. Här finns också en liten tältplats.' },
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "En flerdagarstur med kajak.", "Längd 30.0 km", "Svårighetsgrad Svart – erfaren", "börjar i Skärså" (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla från Skärså', desc: 'Prästgrundet ingår i en kajaktur på 30 kilometer som tar flera dagar och börjar i fiskeläget Skärså. Turen är markerad svart och är till för erfarna paddlare.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://www.visitsoderhamn.se/sv/utflykts%C3%B6ar (Söderhamns kommun) — "Utanför Klacksörarna", "En dag då vädret är lugnt och båten är fulltankad går det bra att besöka Prästgrundet även med öppen båt. Vid gästbryggan på Prästgrundet finns återvinningsstation, campingbord, grillplats och miljötoa." (läst 2026-12-29)
+      { method: 'Egen båt', from: 'Söderhamns skärgård', desc: 'Ön ligger utanför Klacksörarna. Välj en dag med lugnt väder och fyll tanken innan du åker. Du lägger till vid gästbryggan.', icon: '⛵', url: 'https://www.visitsoderhamn.se/sv/med-egen-bat' },
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "ungefär fyra kilometer", "en ganska rejäl överfart på en timme eller så, beroende av väder och vind", "att du har en kompassriktning", "Du lägger i kajaken vid kajakbryggan. Kör in i Skärså." (läst 2026-12-29)
+      { method: 'Kajak', from: 'Klacksörarna', time: 'ungefär 1 timme', desc: 'Överfarten är cirka fyra kilometer och beror på väder och vind. Ta ut en kompassriktning innan du ger dig ut, om dimman skulle komma. Turen från fastlandet börjar vid kajakbryggan i Skärså.', icon: '🛶', url: 'https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "1,5m djup och 5 gästplatser är det vid gästbryggan", "Grillplats, campingbord, soptömning, miljötoalett. Frivillig avgift till Hamnföreningen." (läst 2026-12-29)
+      { name: 'Prästgrundets gästbrygga', desc: 'Fem gästplatser och 1,5 meters djup. Vid bryggan finns grillplats, campingbord, soptömning och miljötoalett. Avgiften är frivillig och går till hamnföreningen.', spots: 5, service: ['Toalett', 'Sophämtning', 'Grillplats'] },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "5 gästplatser" (läst 2026-12-29)
+      'Bryggan har bara fem gästplatser. Ha en annan ö i reserv om det är fullt när du kommer.',
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "Vid dansbanan (hoppsan)hittar du en stor gräsplätt, där du kanske kan tälta, men det är nog bäst att du frågar först." (läst 2026-12-29)
+      'Vill du tälta på gräset vid dansbanan bör du fråga först.',
+      // KÄLLA: https://www.visitsoderhamn.se/sv/med-egen-bat (Söderhamns kommun) — "alltid kolla vädret innan du går ut, för den tid du tänkt vara ute", "Sjöfartsverkets ViVa, som ger observation av väder, vind och vattenstånd i nära realtid" (läst 2026-12-29)
+      'Kontrollera vädret för hela tiden du tänker vara ute. Sjöfartsverkets ViVa visar vind och vattenstånd nästan i realtid.',
+      // KÄLLA: https://www.visitsoderhamn.se/sv/utflykts%C3%B6ar (Söderhamns kommun) — "Klacksörarna, Storskäret", "Varför inte hyra en av uthyrningsstugorna en natt eller två?" (läst 2026-12-29)
+      'Vill du bo i närheten finns stugor att hyra på Klacksörarna, cirka fyra kilometer härifrån.',
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "VARNING - för stormfälld skog" (läst 2026-12-29)
+      'Naturkartan varnar för stormfälld skog. Se upp för fallna träd när du går på stigarna.',
+    ],
+    related: ['klacksorarna', 'storjungfrun', 'agon', 'ronnskar-soderhamn'],
+    tags: ['söderhamn', 'gävleborg', 'hälsingland', 'fiskeläge', 'kapell', 'gästbrygga', 'fyr', 'labyrint', 'kajak'],
+    // KÄLLA: https://lansmuseetgavleborg.se/wp-content/uploads/2021/02/xlm_rapport_2015-06.pdf (Länsmuseet Gävleborgs byggnadsminnesutredning åt Länsstyrelsen) — "där hölls gudstjänst varje söndag (s.k. läsning) av en av fiskarna. Det var tre att välja på", "Det var vanligt att kyrksöndagshållande (det gick i tur och ordning) bjöd läsare och klockare på middag. Stående rätt var då, bruna bönor med stekt fläsk." (läst 2026-12-29)
+    did_you_know: 'Förr höll fiskarna själva gudstjänst i kapellet varje söndag. En av dem läste högt, och veckans värd bjöd sedan på middag. Det brukade bli bruna bönor med stekt fläsk.',
+    // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/prastgrundet-gastbrygga (Söderhamns kommun) — "miljötoalett" ; https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "Västerviken norr om lagunen, en fin strand" (läst 2026-12-29)
+    amenities: { toilets: true, beach: true },
+    activity_meta: {
+      // KÄLLA: https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922 (Söderhamns kommun) — "Västerviken norr om lagunen, en fin strand" (läst 2026-12-29)
+      bad: { beaches: [
+        { name: 'Västerviken', desc: 'Strand norr om lagunen.', type: 'badvik' },
+      ] },
+    },
+  },
+  // ─── SOTTUNGA ────────────────────────────────────────────────────────────
+  {
+    slug: 'sottunga',
+    name: 'Sottunga',
+    region: 'ovriga',
+    // KÄLLA: https://sottungagasthamn.fi/tietoa-saaresta-xxxxxxxx/ — "Sottunga är Finlands minsta kommun, belägen i landskapet Åland." (läst 2026-12-29)
+    regionLabel: 'Åland',
+    emoji: '⛪',
+    // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Finlands minsta kommun", "den lilla träkyrkan vid södra stranden", "Det finns tre vandringsleder med informationstavlor.", "Discgolfbanan på Sottunga börjar direkt från färjehamnen." (läst 2026-12-29)
+    tagline: 'Ö i Finlands minsta kommun, med träkyrka, tre vandringsleder, discgolf och gästhamn vid färjan.',
+    // KÄLLA: https://asiointi.maanmittauslaitos.fi/karttapaikka/?lang=sv — finska Lantmäteriverket, Kartplatsen, sökning "Sottunga, Sottunga": "Typ av ort: Ö eller skär", "Kommun: Sottunga", N 6682756.206 E 148531.615 (ETRS-TM35FIN, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 60.13,
+    lng: 20.6674,
+    seoTitle: 'Sottunga på Åland: färja, vandring, boende och hamn',
+    description: [
+      // KÄLLA: https://www.sottunga.ax/turism — "Till Sottunga reser du med skärgårdsfärjorna på Ålandstrafikens södra linje från Långnäs i Lumparland, via Överö på Föglö samt via Kökar när du reser från Galtby i Åbolands skärgård." ; https://www.sottunga.ax/turism/sevardheter — "Finlands minsta kommun" (läst 2026-12-29)
+      'Sottunga är en ö i Sottunga kommun i Ålands skärgård. Kommunen är den minsta i Finland. Skärgårdsfärjan mellan Långnäs på Åland och Kökar stannar här varje dag.',
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Den är helgad åt Maria Magdalena och har funnits på sin nuvarande plats sedan 1661. Under Stora Ofreden brändes kyrkan och återuppbyggdes med början år 1728." (läst 2026-12-29)
+      'Träkyrkan vid den södra stranden är helgad åt Maria Magdalena. Det har stått en kyrka på platsen sedan 1661. Den brändes under stora ofreden och började byggas upp igen 1728.',
+      // KÄLLA: https://sottungagasthamn.fi/faq/ — "Det är ca. 3km från hamnen till butiken och man kan låna cykel till shoppingtur." ; https://www.sottunga.ax/naringsliv-service/allman-service — "Försäljning av livsmedel och järnvaror i Sottunga by." ; https://www.sottunga.ax/turism/sevardheter — "Vandringsleden som utgår från grundskolan i centrum" (läst 2026-12-29)
+      'Färjan, gästhamnen, restaurangen och discgolfbanan ligger nära varandra. Byn med butik och skola ligger omkring 3 kilometer bort, och i hamnen kan du låna cykel.',
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "På dina vandringar på ön får du också se vindkraftveket och den 90 m höga telemasten vilka syns som ett landmärke vida omkring i skärgården.", "Vårt nuvarande vindkraftverk har varit i bruk sedan den 20 januari 2005." ; https://www.sottunga.ax/turism — "vår gröna ö" ; https://www.sottunga.ax/kommunen/fakta-om-sottunga — "Odlad areal: ca 150 ha", "Skog: 1000 ha", "Högsta berg: Kasberget 25m högt" (läst 2026-12-29)
+      'Ön är grön, med åkrar, skog och berg. Vindkraftverket från 2005 och telemasten, som är 90 meter hög, syns långt ut i skärgården.',
+    ],
+    facts: {
+      // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf — Södra linjen 2027: Långnäs 12:00, Sottunga 13:10 (1/1–8/6 och 17/8–31/12); Långnäs 12:00, Sottunga 13:15 (9/6–16/8); Kökar 15:00, Sottunga 16:10 och Kökar 18:45, Sottunga 20:15 (9/6–16/8) (restiderna uträknade ur tabellen) (läst 2026-12-29)
+      travel_time: 'Färja drygt en timme från Långnäs på Åland; 1 timme och 10 minuter till en och en halv timme från Kökar',
+      // KÄLLA: https://www.sottunga.ax/kommunen/fakta-om-sottunga — "Odlad areal: ca 150 ha", "Skog: 1000 ha (resten är ängsmark och impediment)" ; https://www.sottunga.ax/turism/sevardheter — "den lilla träkyrkan" (läst 2026-12-29)
+      character: 'Bebodd ö med by, åkrar, skog, träkyrka och gästhamn',
+      // KÄLLA: https://sottungagasthamn.fi/ — "Sottunga Gästhamn betjänar från början av juni till september, vi har öppet dagligen" ; https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf — turlistor för hela 2027 (läst 2026-12-29)
+      season: 'Hamn och restaurang från början av juni till september; färja året runt',
+      best_for: 'Vandring, cykling, discgolf, båtfolk och öluffning',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "den lilla träkyrkan vid södra stranden på gångavstånd från färj- och gästhamnen" ; https://www.sottunga.ax/naringsliv-service/allman-service — "Öppen för allmänheten sommartid." (läst 2026-12-29)
+      { icon: '⛪', name: 'Maria Magdalena kyrka', desc: 'Liten träkyrka från 1700-talet, på gångavstånd från hamnen. På sommaren är den öppen för besök.' },
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Leden som börjar och slutar i färjhamnen är ca 2,5 km lång och tar dig på vandring genom Sottungas historia, speciellt hamnområdets och kyrkans historia." (läst 2026-12-29)
+      { icon: '🥾', name: 'Historiska leden från hamnen', desc: 'Omkring 2,5 kilometer, med start och mål i färjehamnen. Tavlorna berättar om hamnen, kyrkan och öns historia.' },
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Skogsstigen vid Sottunga Stugby är 1,5 km lång och berättar om naturen och växtligheten. Vandringsleden som utgår från grundskolan i centrum är 3 km lång och beskriver folket och livet i byn i gången och modern tid." (läst 2026-12-29)
+      { icon: '🌲', name: 'Skogsstigen och byleden', desc: 'Skogsstigen vid stugbyn är 1,5 kilometer och handlar om naturen. Leden från skolan är 3 kilometer och handlar om livet i byn förr och nu.' },
+      // KÄLLA: https://www.sottunga.ax/kultur-fritid/discgolf — "Discgolfbanan på Sottunga börjar direkt från färjehamnen. Banan har 9 korgar och den går i varierande terräng, mest i skogen. Att spela är gratis och du kan köpa från bybutiken Andelshandeln och Restaurang Salteriet." (läst 2026-12-29)
+      { icon: '🥏', name: 'Discgolf', desc: 'Bana med nio korgar som börjar vid färjehamnen och mest går i skog. Det är gratis att spela. Discar säljs i bybutiken och på restaurangen i hamnen.' },
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Den gamla skolan, som byggdes i början av 1900-talet", "Där kan du se en gammaldags skolsal med pulpeter och planscher samt lärarbostaden. Det finns en utställning med dockor från hela världen och här säljs lokalt hantverk. Hembygdsgården är öppen sommartid" (läst 2026-12-29)
+      { icon: '🏫', name: 'Hembygdsgården i gamla skolan', desc: 'Skolhuset från början av 1900-talet är i dag museum. Se skolsalen, lärarbostaden och en samling dockor från hela världen. Här säljs också lokalt hantverk. Öppet på sommaren.' },
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Badstrand Fulvik" ; Kartplatsen (se lat och lng): Fulvik på öns östra sida (läst 2026-12-29)
+      { icon: '🏊', name: 'Bad i Fulvik', desc: 'Badstranden ligger i viken Fulvik på öns östra sida.' },
+      // KÄLLA: https://sottungagasthamn.fi/ — "I hamnen hittar man gratis cyklar för att göra det lättare att utforska ön." (läst 2026-12-29)
+      { icon: '🚲', name: 'Låna cykel i hamnen', desc: 'Gästhamnen har cyklar att låna gratis, så att du kan ta dig till byn och butiken.' },
+      // KÄLLA: https://www.sottunga.ax/projekt/motionstrappa — "Sottunga har nu ett nytt tillskott för den som vill träna utomhus", "Motionstrappan är byggd vid berget ovanför byn, Söstre, vid en vandringsled." (sidan skapad 1.7.2026) (läst 2026-12-29)
+      { icon: '🏃', name: 'Motionstrappan vid Söstre', desc: 'En ny trappa för dig som vill träna utomhus, vid berget ovanför byn och intill en vandringsled.' },
+      // KÄLLA: https://www.sottunga.ax/naringsliv-service/allman-service — "Fiskekort finns att köpa i Sottunga Andelshandel", "Dagkort", "Veckokort" (läst 2026-12-29)
+      { icon: '🎣', name: 'Fiske', desc: 'Fiskekort för en dag eller en vecka köper du i Sottunga Andelshandel.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://www.sottunga.ax/turism/mat-logi — "Sottunga stugby" (sidan ändrad 19.1.2026) ; https://www.sottunga.ax/turism/sevardheter — "Skogsstigen vid Sottunga Stugby är 1,5 km lång" (sidan ändrad 31.1.2026) (läst 2026-12-29)
+      { name: 'Sottunga stugby', type: 'Stugor', desc: 'Stugby med en skogsstig intill. Kontaktuppgifter finns på kommunens sida om mat och boende.', websiteUrl: 'https://www.sottunga.ax/turism/mat-logi' },
+      // KÄLLA: https://www.sottunga.ax/turism/mat-logi — "Strandhugget (Bed and Breakfast)", "Öppet endast sommartid.", "Hemsida: www.strandhuggetbnb.com" (sidan ändrad 19.1.2026) (läst 2026-12-29)
+      { name: 'Strandhugget', type: 'Bed and breakfast', desc: 'Rum med frukost. Har bara öppet på sommaren.', websiteUrl: 'https://www.strandhuggetbnb.com' },
+      // KÄLLA: https://www.sottunga.ax/turism/mat-logi — "i Sottunga centrum där du kan övernatta, bada bastu och äta en god frukost" (sidan ändrad 19.1.2026) (läst 2026-12-29)
+      { name: 'Lyckliga Lottas', type: 'Bed and breakfast', desc: 'Boende i byn med frukost och bastu. Kontaktuppgifter finns på kommunens sida om mat och boende.', websiteUrl: 'https://www.sottunga.ax/turism/mat-logi' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf — Södra linjen, turlistor för hela 2027, turer Långnäs–Sottunga alla veckodagar; anmärkning B på tisdagens första tur från Långnäs och sista tur från Sottunga till Långnäs: "Trafikerar alla veckor, men udda veckor som bränsletur som bokas senast tors kl. 12:00 hos Ålandstrafiken." (1/1–30/4 och 4/10–31/12), "Bränsletur bokas senast mån kl. 12:00 hos Ålandstrafiken." (1/5–8/6 och 17/8–3/10), "Max 25 pass medtas på bränsletur."; ingen anmärkning B 9/6–16/8 ; https://www.sottunga.ax/turism — "Resan är gratis för passagerare, medan fordon och cyklister reser mot en avgift. Fordonsresenärer behöver också förhandsboka sin plats ombord." (läst 2026-12-29)
+      { method: 'Färja', from: 'Långnäs, Lumparland', time: '1 tim 10 min till 1 tim 15 min', desc: 'Ålandstrafikens Södra linjen går varje dag året runt. Till fots åker du gratis, men för cykel och bil betalar du. Med bil måste du boka plats i förväg. Tisdagens första tur från Långnäs och sista tur tillbaka är många veckor en bränsletur. Den måste bokas i förväg och tar högst 25 passagerare. Mellan 9 juni och 16 augusti 2027 finns inga sådana turer.', icon: '⛴', url: 'https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor' },
+      // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf — "GALTBY – KÖKAR – KYRKOGÅRDSÖ – HUSÖ – SOTTUNGA – ÖVERÖ – LÅNGNÄS", Kökar 15:00 till Sottunga 16:10, Kökar 18:45 till Sottunga 20:15 ; https://www.sottunga.ax/turism — "via Kökar när du reser från Galtby i Åbolands skärgård" (läst 2026-12-29)
+      { method: 'Färja', from: 'Kökar', time: '1 tim 10 min till 1 tim 30 min', desc: 'Samma linje åt andra hållet, med samma bokningsregel för tisdagens sista tur. Kommer du från finska fastlandet reser du från Galtby via Kökar.', icon: '⛴', url: 'https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor' },
+    ],
+    harbors: [
+      // KÄLLA: https://sottungagasthamn.fi/ — "Hamnen har 40 båtplatser. Förtöjning ankare/boj. Djup 1,5m -4,0m.", "Den nya bastun och duschrummen", "Privat bastun kan bokas på plats." ; https://sottungagasthamn.fi/faq/ — "Vi tar inte emot förbokningar men med större båt rekommenderar vi att kontakta oss i förväg.", "det finns en tank i hamnen för tömning av septitanken" ; https://www.sottunga.ax/turism/mat-logi — "Plats för ca 40 båtar. Färskvatten, septiktömning, m.m." ; https://www.sottunga.ax/naringsliv-service/allman-service — "äger en bränslestation nere vid Gästhamnen" (läst 2026-12-29)
+      { name: 'Sottunga gästhamn', desc: 'Gästhamn med 40 platser och 1,5 till 4 meters djup, nära färjan. Du förtöjer med ankare eller boj. Platser går inte att boka, men ring i förväg om du har en större båt. Bastun bokar du på plats.', spots: 40, fuel: true, service: ['Vatten', 'Dusch', 'Bastu', 'Septiktömning', 'Bränsle'] },
+    ],
+    restaurants: [
+      // KÄLLA: https://sottungagasthamn.fi/ravintola-salteriet/ — "känd för sina välsmakande schnitzlar. Listan innehåller också en mängd olika fiskdelikatesser, kötträtter och fräscha sommarsallader.", "bokar vi tyvärr inte bord i förväg i juli" ; https://www.sottunga.ax/turism/mat-logi — "Restaurang Salteriet är öppet endast sommartid." (läst 2026-12-29)
+      { name: 'Restaurang Salteriet', type: 'Restaurang', desc: 'Hamnens restaurang serverar schnitzel, fisk, kött och sallader. Öppet på sommaren. I juli går det inte att boka bord.', open_season: 'Sommar', websiteUrl: 'https://sottungagasthamn.fi/ravintola-salteriet/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.sottunga.ax/naringsliv-service/allman-service — "Försäljning av livsmedel och järnvaror i Sottunga by.", "Öppet sommar 2026", "(Gäller endast 21.6-26.7, annars är det stängt)" (söndagar) (läst 2026-12-29)
+      'Handla mat i Sottunga Andelshandel i byn. Butiken har kortare öppet på lördagar, och på söndagar är den oftast stängd.',
+      // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf — "Färjan kan avgå 5 min före utsatt avg. tid förutom vid avgång från färjans starthamn." (läst 2026-12-29)
+      'Var i hamnen i god tid. På Sottunga får färjan gå fem minuter före utsatt tid.',
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "På Södö finns fyra järngruvor som utnyttjades på 1840-talet", "På Sälsö finns en gammal fyr och en lotsstuga." (läst 2026-12-29)
+      'Det finns mer att se på andra öar i kommunen. På Södö ligger fyra järngruvor från 1840-talet, och på Sälsö finns en gammal fyr och en lotsstuga.',
+    ],
+    related: ['kokar', 'foglo', 'kumlinge'],
+    tags: ['kyrka', 'vandring', 'discgolf', 'gästhamn', 'cykling', 'öluffning'],
+    // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Ålands första och äldsta vindkraftverk Vinghals sattes upp år 1992 på Sottunga." (läst 2026-12-29)
+    did_you_know: 'Ålands första vindkraftverk sattes upp på Sottunga 1992. Det fick namnet Vinghals.',
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Badstrand Fulvik" ; Kartplatsen (se lat och lng): Fulvik på öns östra sida (läst 2026-12-29)
+          { name: 'Fulvik', desc: 'Badstrand i en vik på öns östra sida.', type: 'badvik' },
+        ],
+      },
+      // KÄLLA: https://www.sottunga.ax/turism/sevardheter — "Det finns tre vandringsleder med informationstavlor.", "3 km lång" (läst 2026-12-29)
+      vandring: { trails: 3, max_km: 3 },
+      // KÄLLA: https://www.sottunga.ax/naringsliv-service/allman-service — "Fiskekort finns att köpa i Sottunga Andelshandel" (läst 2026-12-29)
+      fiske: true,
+    },
+    // KÄLLA: https://sottungagasthamn.fi/ — "från början av juni till september, vi har öppet dagligen" ; https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf — turer alla veckodagar året runt, ingen bränsletur 9/6–16/8 (läst 2026-12-29)
+    seasonal: {
+      open: 'Början av juni till september, när gästhamnen har öppet',
+      peak: 'Juli',
+      best: 'Juli',
+      bestReason: 'Då har hamnen, restaurangen och kyrkan öppet, och färjan går flera gånger om dagen.',
+      months: ['limited','limited','limited','limited','limited','open','peak','open','limited','limited','limited','limited'],
+    },
+    // KÄLLA: https://sottungagasthamn.fi/ — "Den nya bastun och duschrummen" ; https://www.sottunga.ax/naringsliv-service/allman-service — "Matbutik - Sottunga Andelshandel" ; https://www.sottunga.ax/turism/sevardheter — "Badstrand Fulvik" (läst 2026-12-29)
+    amenities: { shower: true, grocery: true, restaurant: true, accommodation: true, beach: true },
+  },
+  // ─── STRUPÖ ──────────────────────────────────────────────────────────────
+  {
+    slug: 'strupo',
+    name: 'Strupö',
+    // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Kommun: Oskarshamn", "De fyra bebyggda öarna i reservatet" (läst 2026-12-29)
+    region: 'ovriga',
+    regionLabel: 'Kalmar läns skärgård',
+    emoji: '🧭',
+    // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Strupö kan ståta med en ovanligt skyddad naturhamn", "Bebyggelsen är väl samlad", "mellan 1666 och 1933 fanns här en lotsstation uppförd", "Idag kan man vandra en naturstig runt ön" (läst 2026-12-29)
+    tagline: 'Gammal lotsö i Misterhults skärgård med naturstig runt ön, skyddad naturhamn och en samlad by.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Strup%C3%B6 — Lantmäteriet Min karta: Strupö | Oskarshamn | Natur- och terrängnamn, E 604886 N 6378425 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 57.5362,
+    lng: 16.752,
+    seoTitle: 'Strupö, Misterhults skärgård: båt, stig och lotsby',
+    description: [
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Kommun: Oskarshamn", "De fyra bebyggda öarna i reservatet" ; https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf (Skärgårdsprojektet, Kalmar läns museum och Länsstyrelsen Kalmar län) — "De båda öarna i de yttersta Misterhultsskären", "Liksom Örö består Strupö egentligen av flera genom landhöjningen sammanvuxna öar" (läst 2026-12-29)
+      'Strupö är en ö i Oskarshamns kommun, långt ut i Misterhults skärgård. Den är en av fyra bebyggda öar i naturreservatet. Egentligen är den flera öar som har vuxit ihop när landet höjt sig.',
+      // KÄLLA: https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "I jämförelse med det flacka Örö, är Strupö högt och utgörs egentligen av en", "samlig isslipade klippknallar", "högsta punkten ligger idag 15-20 meter över havsytan.", "Strupö är liksom Örö ovanligt rikt på lövträd" (läst 2026-12-29)
+      'Grannön Örö är låg, men Strupö är hög och bergig. Inlandsisen har slipat klipporna, och den högsta punkten ligger 15 till 20 meter över havet. Mellan bergen växer ovanligt många lövträd.',
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "mellan 1666 och 1933 fanns här en lotsstation uppförd" ; https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "I sextimmarspass vaktade man i utkiken; om sommaren", "dygnet runt.", "ledsagar norrgående trafik från Kråkelund till Idö och Örölotsarna tar hand om", "den södergående trafiken till Kråkelund." (läst 2026-12-29)
+      'Från 1666 till 1933 var Strupö lotsplats. På sommaren höll lotsarna utkik dygnet runt i pass på sex timmar. De tog fartygen norrut till Idö, medan lotsarna på Örö tog dem söderut.',
+      // KÄLLA: https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "Vid sekelskiftet 1900 fanns totalt 12 hushåll på Strupö, fördelade på nio gårdar,", "tillsammans 71 personer; troligen den störst befolkningssiffra någonsin på ön.", "Den sista mjölkkossan", "försvinner från Strupö 1960." (läst 2026-12-29)
+      'Omkring år 1900 bodde 71 personer på ön, troligen fler än någonsin. De levde av lotsning, fiske och några kor. Den sista mjölkkon försvann 1960.',
+    ],
+    facts: {
+      // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf — "Bokningsbar Skärgårdstrafik till/från Klintemåla (gäller 17 augusti 2026 - 15 augusti 2027)", hållplats "Strupö", "resa måste bokas" (läst med ögonen i pdf:en 2026-12-29)
+      travel_time: 'Bokad båt från Klintemåla, eller egen båt',
+      // KÄLLA: https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "isslipade klippknallar", "ovanligt rikt på lövträd" ; https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Bebyggelsen är väl samlad" (läst 2026-12-29)
+      character: 'Bergig ö i naturreservat med lövträd, naturhamn och samlad by',
+      // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf — "går måndag och fredag samt 25/3 och 24/6", "går endast onsdag" (läst 2026-12-29)
+      season: 'Bokad båt måndag, onsdag och fredag, till och med 15 augusti 2027',
+      best_for: 'Vandring, historia, paddling, båtfolk',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Idag kan man vandra en naturstig runt ön, bland annat upp mot den plats där den gamla lotsutkiken var placerad." (läst 2026-12-29)
+      { icon: '🥾', name: 'Naturstigen runt ön', desc: 'Stigen går runt Strupö och upp mot platsen där lotsarna höll utkik.' },
+      // KÄLLA: https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "Strupö lotsplats drogs in, monterades lotsutkiken ner.", "vaktstugan finns kvar; liten som en lekstuga", "Ön har många punkter med god sikt åt alla håll." (läst 2026-12-29)
+      { icon: '🔭', name: 'Lotsarnas utkik', desc: 'Från höjderna ser du långt åt alla håll, och det hade lotsarna nytta av. Utkiken togs ner när lotsplatsen stängde, men den lilla vaktstugan blev kvar.' },
+      // KÄLLA: https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "att bebyggelsen ligger utspridd som en uppslagen", "solfjäder runt gloet.", "faluröda väggar och tegelröda tak", "den slingrande stig som förbinder alla hus med varandra" ; https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "de flesta av gårdarna är från sent 1800-tal" (läst 2026-12-29)
+      { icon: '🏘️', name: 'Byn runt hamnviken', desc: 'Husen ligger som en solfjäder runt viken, med röda bodar längs vattnet. De flesta gårdarna är från slutet av 1800-talet. En slingrig stig går mellan alla hus.' },
+      // KÄLLA: https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "Först 1865 etablerades en skola på Strupö", "Det första skolhuset på ön var en liten timrad stuga", "kommunen startade en skola redan 1920, i ett alldeles nybyggt skolhus", "Redan 1939 lades verksamheten ner pga sviktande barnunderlag.", "det lilla skolhuset med tjärade svarta timmerstockar", "ligger avsides och utanför bykärnan" (läst 2026-12-29)
+      { icon: '🏫', name: 'De två skolhusen', desc: 'Ön fick skola 1865, och det första skolhuset var en liten stuga av tjärat, svart timmer. År 1920 öppnade ett nytt skolhus utanför byn. Det stängde redan 1939, när barnen blev för få.' },
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Strupö är en populär ö för kanotister - det finns dock inget färskvatten på denna ö.", "Bland cirka 2000 öar, holmar, skär, hällar och bådor" (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla till Strupö', desc: 'Många paddlare stannar till här. Reservatet har omkring 2 000 öar, holmar och skär. Ta med allt vatten du behöver.' },
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Handredskapsfisket är fritt men du får inte fiska med fasta redskap som nät eller bottengarn." (läst 2026-12-29)
+      { icon: '🎣', name: 'Fiska med spö', desc: 'Du får fiska fritt med handredskap i reservatet, men inte med nät eller andra fasta redskap.' },
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Här trivs ejder, vigg, grågås, skäggdopping och många fler.", "Havsörn är återigen en vanlig syn", "Även knubbsäl förekommer i skärgården." (läst 2026-12-29)
+      { icon: '🦅', name: 'Havsörn och sjöfågel', desc: 'Havsörn är vanlig i Misterhults skärgård igen. Här finns också ejder, vigg och skäggdopping, och både gråsäl och knubbsäl.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf — "gäller 17 augusti 2026 - 15 augusti 2027", "resa måste bokas mellan 15.00-18.00 på 070-444 57 08 endast dagen före avresa.", hållplats "Strupö" ; https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/ — "Båten går på helgfri måndag, onsdag och fredag.", "Skärgårdstrafiken ska i första hand ge boende i skärgården tillgång till samhällsservice på fastlandet.", "öppen för alla som vill resa" (läst 2026-12-29)
+      { method: 'Skärgårdstrafik', from: 'Klintemåla', desc: 'Kalmar länstrafiks bokningsbara båt mot Älö lägger till vid Strupö på måndagar, onsdagar och fredagar som inte är helgdagar. Tidtabellen gäller 17 augusti 2026 till 15 augusti 2027. Resan måste bokas per telefon i förväg. Båten är öppen för alla, men i första hand till för dem som bor i skärgården.', icon: '⛴', url: 'https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/' },
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Även på de bebodda öarna är du som besökare välkommen att landstiga med egen båt. Fråga alltid var det är lämpligt att lägga till", "Den mest tillgängliga hamnen finns i Klintemåla." ; https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/natur-och-friluftsliv/gasthamnar/ — "Från Strupödjupet går en utprickad båtsportled för max 2,5 meter djupgående in till hamnen.", "Trailerramp." ; https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Framföra motorbåt eller annan motordriven farkost med högre hastighet än 10 knop utanför allmän farled." (förbjudet) (läst 2026-12-29)
+      { method: 'Egen båt', from: 'Klintemåla', desc: 'Du får gå i land med egen båt, men fråga i byn var du kan lägga till. I Klintemåla finns ramp för trailer. En utprickad led går mellan hamnen och Strupödjupet, för båtar med högst 2,5 meters djupgående. I reservatet får motorbåtar köra högst 10 knop utanför allmän farled.', icon: '⛵', url: 'https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/natur-och-friluftsliv/gasthamnar/' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Strupö kan ståta med en ovanligt skyddad naturhamn", "Här i hamnen har också byn haft sin naturliga plats", "Fråga alltid var det är lämpligt att lägga till så att du inte stör övrig trafik.", "Förtöja eller ankra båt mer än ett dygn på samma ställe." (läst 2026-12-29)
+      { name: 'Naturhamnen vid byn', desc: 'En ovanligt skyddad naturhamn, med byn runt om. Fråga de boende var du kan ligga så att du inte är i vägen. I reservatet får du ligga högst ett dygn på samma ställe.' },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf — "endast avstigande", "endast påstigande" ; MÄTT i tabellen: måndag och fredag hämtar båten vid Strupö på morgonen och lämnar där på eftermiddagen, onsdag lämnar den bara (läst med ögonen i pdf:en 2026-12-29)
+      'Den bokade båten fungerar inte för en dagstur från fastlandet. Den åker ut på eftermiddagen måndag, onsdag och fredag och hem på morgonen måndag och fredag.',
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "det finns dock inget färskvatten på denna ö" (läst 2026-12-29)
+      'Ta med vatten, även om du bara stannar några timmar. Enligt Länsstyrelsen finns inget färskvatten på ön.',
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Tälta mer än ett dygn på samma plats.", "Ta med hund, eller annat djur, som inte är kopplad.", "Göra upp eld annat än i medhavd grill eller friluftskök." (läst 2026-12-29)
+      'I reservatet får du tälta högst ett dygn på samma plats. Hunden ska vara kopplad. Laga mat på grill eller friluftskök som du har med dig.',
+      // KÄLLA: https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html — "Under tiden 1 april till 10 juli inom områden markerade med röd raster på bifogad beslutskarta, bilaga 1, uppehålla sig på eller färdas på närmare avstånd än 100 meter från öar och skär." (läst 2026-12-29)
+      'Mellan 1 april och 10 juli är vissa områden stängda för att skydda djuren. Där måste du hålla 100 meters avstånd till öar och skär. Se efter på reservatskartan innan du åker.',
+    ],
+    related: ['oro-misterhult', 'alo-misterhult', 'misterhult'],
+    tags: ['misterhult', 'oskarshamn', 'naturreservat', 'lotsplats', 'vandring', 'naturhamn', 'kalmar län'],
+    // KÄLLA: https://kalmarlansmuseum.se/wp-content/uploads/2024/01/strupo.pdf — "Så berättas om en lotsning som pga dåligt väder slutade", "i norra Tyskland och höll lotsen hemifrån sammanlagt flera veckor." (läst 2026-12-29)
+    did_you_know: 'Det berättas att en lotsning från Strupö en gång slutade i norra Tyskland, på grund av dåligt väder. Det dröjde flera veckor innan lotsen var hemma igen.',
+  },
+  // ─── TRÄSKÖ-STORÖ ────────────────────────────────────────────────────────
+  {
+    slug: 'trasko-storo',
+    name: 'Träskö-Storö',
+    region: 'mellersta',
+    // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "Träskö-Storö ligger mellan Möja och Svartsö i Stockholms mellanskärgård." (Möja och Svartsö har samma region på Svalla) (läst 2026-12-29)
+    regionLabel: 'Mellersta skärgården',
+    emoji: '🧖',
+    // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "skyddade naturhamnar, släta badklippor, en naturstig genom skog och ängsmarker samt två av Skärgårdsstiftelsens vedeldade bastur" (läst 2026-12-29)
+    tagline: 'Naturö mellan Möja och Svartsö, med två vedeldade bastur, naturstig till insjön och skyddade naturhamnar.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tr%C3%A4sk%C3%B6-Stor%C3%B6 — Lantmäteriet Min karta: Träskö-Storö | Värmdö | Natur- och terrängnamn, E 715275 N 6595790 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 59.4453,
+    lng: 18.7975,
+    seoTitle: 'Träskö-Storö: bastu, naturhamn och naturstig',
+    description: [
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "Träskö-Storö ligger mellan Möja och Svartsö i Stockholms mellanskärgård.", "Hit tar du dig med egen båt.", "Träskö-Storö tillhör Hjälmö-Lådna naturreservat som förvaltas av Skärgårdsstiftelsen." ; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html — "Kommun: Värmdö", "Skyddat sedan: 1974, utvidgat 1991" (läst 2026-12-29)
+      'Träskö-Storö är en naturö i Värmdö kommun i Stockholms mellersta skärgård, mellan Möja och Svartsö. Du tar dig hit med egen båt. Ön hör till Hjälmö-Lådna naturreservat, som bildades 1974 och sköts av Skärgårdsstiftelsen.',
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "De flesta besökare anländer sjövägen via Träsköfladen.", "Träsköfladen erbjuder skyddade ankringsplatser, fina badklippor och lugna vatten.", "Det finns flera naturhamnar i Träsköfladen och på andra platser över hela området." (läst 2026-12-29)
+      'De flesta kommer in genom Träsköfladen, en skyddad vik på öns västra sida. Där är vattnet lugnt, det finns klippor att bada från och flera ställen att ankra på. Det finns naturhamnar på andra håll i området också.',
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "På Träskö-Storös västra sida, inne i fladen, finns två av Skärgårdsstiftelsens bastur som är tillgängliga för alla besökare." ; https://skargardsstiftelsen.se/om-skargardsstiftelsen/var-historia/ — "1988 Stiftelsen Stockholms skärgård första bastu öppen för allmänheten uppförs med sponsormedel på Träskö-Storö." (läst 2026-12-29)
+      'Inne i viken ligger två vedeldade bastur som alla besökare får använda, Lilla bastun och Stora bastun. Det var på Träskö-Storö som stiftelsen byggde sin första bastu för allmänheten, 1988.',
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "Stigen passerar gamla ängsmarker, skogspartier och öns insjö innan den återvänder mot kusten. Längs vägen finns fina utsikter över både hav och skärgårdslandskap." ; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html — "Skogarna i reservatet karaktäriseras av omväxlande barrskogar och hällmarker." (läst 2026-12-29)
+      'En markerad naturstig går från kusten över gamla ängar och berghällar, genom skog och fram till en insjö, och sedan tillbaka. I resten av reservatet växlar barrskog med hällmark, och på Hjälmö och Lådna finns ännu småskaligt jordbruk.',
+    ],
+    facts: {
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "Hit tar du dig med egen båt." (läst 2026-12-29)
+      travel_time: 'Egen båt; ön ligger mellan Möja och Svartsö',
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "skyddade naturhamnar, släta badklippor, en naturstig genom skog och ängsmarker" (läst 2026-12-29)
+      character: 'Naturö i reservat, med skyddad vik, badklippor, skog, ängar och insjö',
+      // KÄLLA: https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/ — "Våra bastur är nu stängda för säsongen och öppnar igen i april." (sidan ändrad 2026-11-03) (läst 2026-12-29)
+      season: 'Basturna är stängda på vintern och öppnar i april',
+      best_for: 'Bastu, naturhamn, bad från klippor, paddling, kort vandring',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/ — "Träskö-Storö Lilla bastun", "Träskö-Storö Stora bastun", "Alla Skärgårdsstiftelsens bastur är bokningsfria! Först till kvarn gäller.", "1 timme", "betalas med Swish" (läst 2026-12-29)
+      { icon: '🧖', name: 'Lilla och Stora bastun', desc: 'Två vedeldade bastur inne i Träsköfladen. De går inte att boka, utan den som kommer först får bada, i högst en timme. Avgiften betalar du med Swish.' },
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "En naturstig går över de gamla ängarna och hällmarkerna till insjön och tillbaka.", "En markerad naturstig tar dig genom öns olika naturmiljöer." ; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html — "Skyltad naturstig finns på Träskö-Storö" (läst 2026-12-29)
+      { icon: '🥾', name: 'Naturstigen till insjön', desc: 'Skyltad stig över ängar, genom skog och över berghällar till insjön och tillbaka. På vägen ser du ut över havet och öarna runt omkring.' },
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "släta badklippor", "Träsköfladen erbjuder skyddade ankringsplatser, fina badklippor och lugna vatten." (läst 2026-12-29)
+      { icon: '🏊', name: 'Bad från klipporna', desc: 'Släta klippor vid det lugna vattnet i Träsköfladen.' },
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "Träskö-Storö är ett populärt mål för båtliv, bad, vandring och paddling." (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla kajak', desc: 'Skärgårdsstiftelsen lyfter fram paddling som en av sakerna att göra här. Inne i Träsköfladen är vattnet skyddat.' },
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "de många naturhamnarna lockar båtburna besökare" ; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html — "för längre tid än två dygn i följd förankra båt vid samma strand" (förbjudet) (läst 2026-12-29)
+      { icon: '⚓', name: 'Natt i naturhamn', desc: 'Välj bland flera naturhamnar och sov i båten. Du får ligga vid samma strand i högst två dygn.' },
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html — "tälta mer än två dygn i följd på samma plats", "göra upp öppen eld" (förbjudet) (läst 2026-12-29)
+      { icon: '⛺', name: 'Tälta', desc: 'I reservatet får du tälta på samma plats i högst två dygn. Öppen eld är förbjuden.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "Hit tar du dig med egen båt. De flesta besökare anländer sjövägen via Träsköfladen." (läst 2026-12-29)
+      { method: 'Egen båt', from: 'Möja eller Svartsö', desc: 'Ön ligger mellan Möja och Svartsö. De flesta går in i Träsköfladen på västra sidan, där det finns skyddade platser att ankra på.', icon: '⛵', url: 'https://skargardsstiftelsen.se/omraden/trasko-storo/' },
+    ],
+    harbors: [
+      // KÄLLA: https://skargardsstiftelsen.se/omraden/trasko-storo/ — "Det finns flera naturhamnar i Träsköfladen och på andra platser över hela området.", "Träsköfladen erbjuder skyddade ankringsplatser, fina badklippor och lugna vatten." ; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html — "för längre tid än två dygn i följd förankra båt vid samma strand" (förbjudet) (läst 2026-12-29)
+      { name: 'Träsköfladen', desc: 'Skyddad vik på västra sidan med flera naturhamnar, nära basturna och badklipporna. Du får ligga vid samma strand i högst två dygn.', service: ['Bastu'] },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/ — "När eldningsförbud råder är vedeldade bastur stängda." (läst 2026-12-29)
+      'Kontrollera om det är eldningsförbud innan du åker. Då är de vedeldade basturna stängda.',
+      // KÄLLA: https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/ — "Vår driftpersonal fyller på med ved men har många bastat kan veden ibland vara slut." (läst 2026-12-29)
+      'Ved finns oftast vid basturna, men efter många besökare kan den ta slut.',
+      // KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html — "medföra hund som inte är kopplad", "göra upp öppen eld", "bryta kvistar" (förbjudet) (läst 2026-12-29)
+      'I reservatet ska hunden vara kopplad. Det är också förbjudet att göra upp öppen eld och att bryta kvistar.',
+    ],
+    related: ['moja', 'svartso', 'ladna', 'stora-kalholmen'],
+    tags: ['bastu', 'naturhamn', 'naturstig', 'klippbad', 'paddling', 'naturreservat'],
+    // KÄLLA: https://skargardsstiftelsen.se/om-skargardsstiftelsen/var-historia/ — "1988 Stiftelsen Stockholms skärgård första bastu öppen för allmänheten uppförs med sponsormedel på Träskö-Storö.", "1989 Ännu en öppen bastu byggs för sponsringspengar på Ostholmen i Möjaskärgården." (läst 2026-12-29)
+    did_you_know: 'Skärgårdsstiftelsens första allmänna bastu byggdes här 1988, med pengar från sponsorer. Året därpå kom nästa, på Ostholmen i Möjaskärgården.',
+  },
+  // ─── VÅRDÖ ───────────────────────────────────────────────────────────────
+  {
+    slug: 'vardo',
+    name: 'Vårdö',
+    region: 'ovriga',
+    // KÄLLA: https://www.kallas.ax/ — "Kallas SkärGård finns på Sandö i Vårdö, en del av Ålands östra skärgård." (läst 2026-12-29)
+    regionLabel: 'Åland',
+    emoji: '🔥',
+    // KÄLLA: https://www.vardo.ax/vardo-kyrka — "Den äldsta delen av Vårdö gråstenskyrka är från 1400-talet." ; https://www.vardo.ax/postrotevagen — "Den stora allmänna postvägen mellan Stockholm och Åbo gick tvärs över Vårdö" ; https://sandosund.com/aktiviteter/bada/ — "Våra långgrunda stränder är mycket barnvänliga." (läst 2026-12-29)
+    tagline: 'Åländsk ö med gamla postvägen, medeltida kyrka, små museer och långgrunda stränder.',
+    // KÄLLA: https://asiointi.maanmittauslaitos.fi/karttapaikka/?lang=sv — finska Lantmäteriverket, Kartplatsen, sökning "Vårdö, Vårdö": "Typ av ort: Ö eller skär", "Kommun: Vårdö", N 6697042.535 E 133635.634 (ETRS-TM35FIN, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 60.2444,
+    lng: 20.3753,
+    seoTitle: 'Vårdö på Åland: färja, postvägen, bad och camping',
+    description: [
+      // KÄLLA: https://www.kallas.ax/ — "Vårdö nås med vajerfärja från fasta Åland och med skärgårdsfärja från resten av den åländska skärgården och från Finland." ; https://www.vardo.ax/farjtrafik — "mellan Prästö i Sund och Töftö i Vårdö", "Överfarten med färjan tar ca 3-5 minuter." ; Kartplatsen (se lat och lng): Hummelvik med färjhamn på öns östra sida (läst 2026-12-29)
+      'Vårdö är en ö i Vårdö kommun i Ålands östra skärgård. Hit kommer du med en kort färja över sundet från Prästö på fasta Åland. Från Hummelvik på öns östra sida går skärgårdsfärjan vidare mot Kumlinge och Brändö.',
+      // KÄLLA: https://www.vardo.ax/postrotevagen — "gick tvärs över Vårdö från Båthusviken vid Vargata brygga till Hullvik i Vårdö by", "Postrotefärderna pågick under åren 1638-1910, då vårdöborna ålades att föra post och resande", "en minnessten över förolyckade postförare" (läst 2026-12-29)
+      'Den stora postvägen mellan Stockholm och Åbo gick tvärs över ön. Från 1638 till 1910 var Vårdöborna skyldiga att föra post och resande vidare över vattnet. En minnessten i Hullvik påminner om dem som omkom.',
+      // KÄLLA: https://www.vardo.ax/historik — "Ända in på 1900-talet var Vårdö en betydande sjöfartssocken. Allmogeseglationen lade grunden till en rikedom som i dag syns i flera stora ljusa kaptensgårdar i bl.a. Vargata by", "Sally Salminens födelsehem", "Sally Salminen skildrar i romanen "Katrina" livet under bondeseglationen." (läst 2026-12-29)
+      'Sjöfarten gav rikedom, och i byn Vargata står flera av de stora kaptensgårdarna kvar. Här föddes författaren Sally Salminen, som skrev om bondeseglationen i romanen Katrina.',
+      // KÄLLA: https://www.vardo.ax/historik — "Namnet Vårdö betyder "vaktön".", "kommunvapnet upptar bilden av en flammande vårdkas", "Vakteldar har i tiden tänts bl.a. på Vårdö Kasberg som varningstecken eller för att vägleda sjöfarare." (läst 2026-12-29)
+      'Namnet Vårdö betyder vaktön. Förr tändes eldar på berget Kasberg för att varna eller för att visa sjöfarare vägen. En brinnande vårdkase finns i kommunens vapen.',
+    ],
+    facts: {
+      // KÄLLA: https://www.vardo.ax/farjtrafik — "Färjan trafikerar, mellan Prästö i Sund och Töftö i Vårdö, dygnet runt", "Överfarten med färjan tar ca 3-5 minuter." ; https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf — Norra linjen 2027, Torsholma 15:10 till Hummelvik 17:55, Torsholma 08:00 till Hummelvik 11:00 (restiderna uträknade ur tabellen) (läst 2026-12-29)
+      travel_time: 'Färja 3 till 5 minuter från Prästö på fasta Åland; ungefär 2 timmar och 45 minuter till 3 timmar från Torsholma i Brändö',
+      // KÄLLA: https://www.vardo.ax/historik — "flera stora ljusa kaptensgårdar i bl.a. Vargata by" ; https://sandosund.com/boende/camping/ — "sandskog med öppna ytor mot de två simstränderna" (läst 2026-12-29)
+      character: 'Bebodd ö med byar, kaptensgårdar, medeltida kyrka och stränder',
+      // KÄLLA: https://www.museum.ax/besok-vara-museer-och-sevardheter — "Alla dagar 23 juni - 1 augusti" (Ålands skolmuseum, "Öppet 2027") ; https://www.vardo.ax/turistinformation/hembygdsgardar — "Öppet onsdagskvällar i juli." ; https://www.vardo.ax/farjtrafik — "dygnet runt" (läst 2026-12-29)
+      season: 'Färja året runt; museerna har öppet främst på högsommaren',
+      best_for: 'Cykling, historia, barnfamiljer, paddling och öluffning',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.vardo.ax/postrotevagen — "Kulturintresserade vårdöbor har uppsatt längs postvägen nygamla milstolpar och i Vargata by en gästgiveristolpe.", "Vägen från Holmsklint till Hullvik, ca 1,5 km, slingrar sig mellan bergknallar och nyponsnår och är enligt landskapets kulturmiljöinventering den enda sträckan av postrotevägarna över Åland som är bevarad i ursprungligt skick." (läst 2026-12-29)
+      { icon: '📯', name: 'Postvägen från Vargata till Hullvik', desc: 'Följ milstolparna från Båthusviken tvärs över ön. Den sista biten, omkring 1,5 kilometer från Holmsklint till Hullvik, är enligt kommunen den enda sträckan av Ålands gamla postväg som är bevarad i ursprungligt skick.' },
+      // KÄLLA: https://www.vardo.ax/vardo-kyrka — "Den äldsta delen av Vårdö gråstenskyrka är från 1400-talet. Tornet med sin originella tornhuv uppfördes år 1805.", "Altartavlan i kyrkan är målad av hovmålaren R W Ekman år 1852." (läst 2026-12-29)
+      { icon: '⛪', name: 'Vårdö kyrka', desc: 'Kyrka i gråsten med delar från 1400-talet. Tornet byggdes 1805 och altartavlan målades 1852 av R W Ekman.' },
+      // KÄLLA: https://www.museum.ax/museer-sevardheter/alands-skolmuseum — "År 1888 uppförde läraren Viktor Jansson från Vårdö den byggnad där Ålands skolmuseum finns idag.", "så att det ser ut som vid sekelskiftet 1900", "Lärarbostaden är delvis möblerad med inventarier som tillhört Viktor Jansson och hans familj.", "Adress: Viktorsgränd 1, Lövö" ; https://www.museum.ax/besok-vara-museer-och-sevardheter — "Öppet 2027: Alla dagar 23 juni - 1 augusti" (läst 2026-12-29)
+      { icon: '🏫', name: 'Ålands skolmuseum', desc: 'Skolhus i Lövö från 1888, återställt så att det ser ut som kring år 1900. Lärarens bostad är delvis möblerad med familjens egna saker. År 2027 är museet öppet varje dag 23 juni till 1 augusti.' },
+      // KÄLLA: https://www.vardo.ax/turistinformation/hembygdsgardar — "Seffers hembygdsgård i Lövö har en tidsenligt bevarad exteriör och interiör." ; https://www.vardo.ax/turistinformation/museum — "Gård från 1700-talet, kaffe och Ålandspannkaka, fritt (frivilligt) inträde." (läst 2026-12-29)
+      { icon: '🏡', name: 'Seffers hembygdsgård', desc: 'Gård från 1700-talet i Lövö, bevarad både utvändigt och invändigt. Här serveras kaffe och ålandspannkaka när gården har öppet.' },
+      // KÄLLA: https://www.vardo.ax/turistinformation/museum — "Tavlor, fotografier och litteratur samt tillbehör och prylar från fartyg.", "Öppet onsdagar from. 1 juli - 30 september.", "Ålands i särklass minsta museum!", "Info om telefoncentralens historia", "Vid Vårdö Närbutik, öppet 24/7/365" (läst 2026-12-29)
+      { icon: '⚓', name: 'Fartygsmuseet och telefonkiosken', desc: 'Lasse Erikssons fartygsmuseum visar tavlor, fotografier och föremål från fartyg. Det har öppet på onsdagar från juli till september. I telefonkiosken vid närbutiken finns ett litet museum om telefoncentralens historia som alltid är öppet.' },
+      // KÄLLA: https://sandosund.com/aktiviteter/bada/ — "Våra långgrunda stränder är mycket barnvänliga. Passa även på att boka vår flytande bastu." ; https://sandosund.com/aktiviteter/flytande-bastu/ — "Den flytande bastun som byggdes på pontoner" (läst 2026-12-29)
+      { icon: '🏖', name: 'Bad och flytande bastu vid Sandösund', desc: 'Campingens stränder är långgrunda och passar barn. Bastun ligger på pontoner i vattnet och går att boka.' },
+      // KÄLLA: https://sandosund.com/kajak/ — "Kajaker kan hyras på plats, även för dig som inte bor på området.", "Vi har utrustning och färdkartor", "Vi ger dig tips om lämpliga rutter", "För grupper kan vi erbjuda guidade kajakturer" (läst 2026-12-29)
+      { icon: '🛶', name: 'Paddla kajak', desc: 'Sandösund hyr ut kajaker även till dig som inte bor där. De har färdkartor och ger tips om rutter. Grupper kan boka guidad tur.' },
+      // KÄLLA: https://sandosund.com/aktiviteter/cykling/ — "Ta med egen cykel eller hyr av oss. En kortare tur på några timmar med färjan till Simskäla eller en längre tur mot fasta Åland, Bomarsunds fästningsruiner och Kastellholms slott." (läst 2026-12-29)
+      { icon: '🚲', name: 'Cykla till Simskäla eller Bomarsund', desc: 'Hyr cykel vid Sandösund. Turen med färja till Simskäla tar några timmar. En längre tur går till fästningsruinerna i Bomarsund på fasta Åland.' },
+      // KÄLLA: https://www.vardo.ax/turistinformation/langs-vagen — "Sven & Lottas Ekologiska Grönsaker Lövövägen 201 Öppet från maj till oktober, dygnet runt", "Österstu Blommor & Grönt Lövövägen 231", "Försäljning ute vid vägen börjar i juni." (läst 2026-12-29)
+      { icon: '🥕', name: 'Gårdsbutiker i Lövö', desc: 'Längs Lövövägen säljs ekologiska grönsaker från maj till oktober. Från juni finns också blommor och grönt vid vägen.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://sandosund.com/boende/hotell/ — "Sandösunds Radhus har 8 rum varav samtliga är handikappanpassade", "I ditt boende ingår frukost", "totalt har 8 bäddplatser" (Storstugan) ; https://sandosund.com/boende/camping/ — "sandskog med öppna ytor mot de två simstränderna", "Samtliga stugor har 4 bäddar i våningssängar." ; Kartplatsen (se lat och lng): campingen ligger på Vårdö vid Lövö, söder om Sandö sund (läst 2026-12-29)
+      { name: 'Sandösund Resort & Camping', type: 'Camping, stugor och hotell', desc: 'Camping i sandskog vid två stränder nära Lövö. Här finns stockstugor med fyra bäddar, ett större stockhus med åtta bäddar och ett hotell med åtta tillgänglighetsanpassade rum. Frukost ingår på hotellet.', bookingUrl: 'https://sandosund.com/boka/', websiteUrl: 'https://sandosund.com/' },
+      // KÄLLA: https://sandosund.com/boende/hotell/ — "Med vårt nya hus på Gyllenklobb erbjuder vi våra gäster något utöver det vanliga. Att få vara helt ensam på en egen ö." ; https://sandosund.com/aktiviteter/bada/ — "För dig som bor på Gyllenklobb i Eremitstugan finns även vildmarksbad." (läst 2026-12-29)
+      { name: 'Eremitstugan på Gyllenklobb', type: 'Stuga på egen ö', desc: 'Sandösund hyr också ut ett hus på en egen ö, med vildmarksbad.', bookingUrl: 'https://sandosund.com/boka/', websiteUrl: 'https://sandosund.com/boende/hotell/eget-hus-pa-egen-o/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.vardo.ax/farjtrafik — "Färjan trafikerar, mellan Prästö i Sund och Töftö i Vårdö, dygnet runt enligt turlista", "Överfarten med färjan tar ca 3-5 minuter." ; https://sandosund.com/kontakt/ — "Ta färjan till Mariehamn, Långnäs eller Eckerö. Styr in dig på landsväg 2 mot Vårdö/Hummelvik. Ta den kostnadsfria vajerfärjan över Töftösundet" ; https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-tofto.pdf — "Töftölinjens linfärja 1/3–31/12 2027" och "1/1 2026–28/2 2027", "TRAFIK VID BEHOV Vardagar 22:00-05:50.", "TRAFIKUPPEHÅLL" (läst 2026-12-29)
+      { method: 'Bil och färja', from: 'Mariehamn, Långnäs eller Eckerö', time: 'färjan tar 3 till 5 min', desc: 'Kör landsväg 2 mot Vårdö och Hummelvik och ta den avgiftsfria vajerfärjan från Prästö till Töftö. Därifrån fortsätter landsvägen till Vårdö. Färjan går året runt, på natten vid behov. Den har korta uppehåll som står i turlistan.', icon: '⛴', url: 'https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor' },
+      // KÄLLA: https://www.vardo.ax/farjtrafik — "från Osnäs (Vuosnainen) i Gustavs till Åva i Brändö (35 min), med bil 22 km över Brändö, och vidare från Torsholma i Brändö till Hummelvik i Vårdö" ; https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf — Norra linjen 2027, Torsholma 15:10 till Hummelvik 17:55, Torsholma 08:00 till Hummelvik 11:00 ; anmärkning B på måndagens eftermiddagstur Kumlinge–Hummelvik: "Trafikerar alla veckor, men jämna veckor som bränsletur som bokas senast ons kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur." (1/1–8/6 och 17/8–31/12), "Bränsletur som bokas senast fre kl. 12:00 hos Ålandstrafiken." (9/6–16/8) ; https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor — "Att åka med skärgårdsfärjorna är gratis för resenärer utan fordon." (läst 2026-12-29)
+      { method: 'Skärgårdsfärja', from: 'Torsholma, Brändö', time: '2 tim 45 min till 3 tim', desc: 'Skärgårdsfärjan från Brändö lägger till i Hummelvik på Vårdö. Från finska fastlandet tar du först färjan från Osnäs till Åva. Reser du utan fordon är det gratis. Måndagens eftermiddagstur till Hummelvik är en bränsletur jämna veckor, och varje vecka mellan 9 juni och 16 augusti 2027. Den måste bokas i förväg och tar högst 25 passagerare.', icon: '⛴', url: 'https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor' },
+      // KÄLLA: https://www.vardo.ax/kollektivtrafik — "Vårdö har bussförbindelse till och från Mariehamn flera gånger dagligen" (läst 2026-12-29)
+      { method: 'Buss', from: 'Mariehamn', desc: 'Bussen går mellan Mariehamn och Vårdö flera gånger om dagen. Tiderna finns hos Ålandstrafiken.', icon: '🚌', url: 'https://www.alandstrafiken.ax/busstrafik/bussturlista' },
+    ],
+    harbors: [],
+    restaurants: [
+      // KÄLLA: https://sandosund.com/restaurang/ — "Åländsk husmanskost för alla", "den traditionella åländska pannkakan", "rökt fisk från vårt eget rökeri", "Vi har öppet dagligen från 1 juni till 30 september" (sidan ändrad 2026-07-11) (läst 2026-12-29)
+      { name: 'Sandösunds Taverna', type: 'Restaurang', desc: 'Husmanskost, rökt fisk från det egna rökeriet och åländsk pannkaka vid campingen. Öppet varje dag från juni till september.', open_season: 'Juni till september', websiteUrl: 'https://sandosund.com/restaurang/' },
+      // KÄLLA: https://www.vardo.ax/turistinformation/restaurang-cafe — "Kittis Café, Vargata" ; https://www.vardo.ax/sites/default/files/2026-04/uppdaterad-karta-april-2026.pdf — "Kittis Café och Catering Se deras Facebook för öppettider" (läst 2026-12-29)
+      { name: 'Kittis Café', type: 'Café', desc: 'Café i byn Vargata. Öppettiderna finns på caféets Facebooksida.' },
+      // KÄLLA: https://www.vardo.ax/turistinformation/restaurang-cafe — "Hamnmagasinet, Vargata" ; https://www.vardo.ax/sites/default/files/2026-04/uppdaterad-karta-april-2026.pdf — "Hamnmagasinet Se deras Facebook för öppettider" (läst 2026-12-29)
+      { name: 'Hamnmagasinet', type: 'Matställe', desc: 'Matställe i Vargata. Öppettiderna finns på ställets Facebooksida.' },
+      // KÄLLA: https://www.kallas.ax/ — "Kallas SkärGård finns på Sandö i Vårdö", "Öppet för grupper enligt överenskommelse" ; Kartplatsen (se lat och lng): landsvägen fortsätter från Lövö över Sandö sund (läst 2026-12-29)
+      { name: 'Kallas SkärGård', type: 'Gårdsrestaurang', desc: 'Gårdsrestaurang med trädgård på Sandö, som du når med landsvägen norrut från Lövö. Tar emot grupper efter överenskommelse.', book_required: true, websiteUrl: 'https://www.kallas.ax/' },
+    ],
+    tips: [
+      // KÄLLA: https://www.vardo.ax/sites/default/files/2026-04/uppdaterad-karta-april-2026.pdf — "Anni Blomqvists hem Simskäla. Visas enligt ök." ; https://www.vardo.ax/turistinformation/museum — "Författarmuseum på Västra Simskäla." ; https://www.vardo.ax/historik — "Anni Blomqvist som bodde på Simskäla berättar i sina Maja-romaner om livet ute på Stormskär." ; https://www.vardo.ax/farjtrafik — "Skall du vidare till Simskäla finns ett färjpass till från norra Sandö" (läst 2026-12-29)
+      'På Simskäla kan du besöka Anni Blomqvists hem. Hon skrev romanerna om Maja på Stormskär. Huset visas efter överenskommelse, så ring i förväg. En egen liten färja går dit från norra Sandö.',
+      // KÄLLA: https://www.vardo.ax/sites/default/files/2026-04/uppdaterad-karta-april-2026.pdf — "Vårdö närbutik/Postombud Livsmedel, färska, lokalproducerade grönsaker, medicinskåp. Bränsle, gas och vattenpost." (läst 2026-12-29)
+      'Vårdö närbutik säljer livsmedel, grönsaker från trakten och bränsle. Där finns också medicinskåp och vattenpost.',
+      // KÄLLA: https://www.vardo.ax/turistinformation/hembygdsgardar — "Erkas hembygdsgård ligger i Vårdö by invid den gamla postvägen. Öppet onsdagskvällar i juli." (läst 2026-12-29)
+      'Är du här en onsdag i juli kan du besöka Erkas hembygdsgård vid postvägen i Vårdö by. Den har öppet på kvällen.',
+    ],
+    related: ['kumlinge', 'brando', 'eckero'],
+    tags: ['postvägen', 'kyrka', 'museum', 'camping', 'kajak', 'cykling'],
+    // KÄLLA: https://www.vardo.ax/historik — "fredsförhandlingar mellan Sverige och Ryssland fördes i Lövö by 1718-1719. Lyriska kongress- deltagare beskrev ön som "den förtrollade ön"" (läst 2026-12-29)
+    did_you_know: 'Åren 1718 och 1719 förhandlade Sverige och Ryssland om fred i byn Lövö. Deltagare kallade Vårdö den förtrollade ön.',
+    activity_meta: {
+      // KÄLLA: https://sandosund.com/kajak/ — "Kajaker kan hyras på plats" (läst 2026-12-29)
+      kajak: { rental: true },
+      // KÄLLA: https://sandosund.com/aktiviteter/cykling/ — "Ta med egen cykel eller hyr av oss." (läst 2026-12-29)
+      cykel: { rental: true },
+      bad: {
+        beaches: [
+          // KÄLLA: https://sandosund.com/aktiviteter/bada/ — "Våra långgrunda stränder är mycket barnvänliga." ; https://sandosund.com/boende/camping/ — "de två simstränderna" (läst 2026-12-29)
+          { name: 'Stränderna vid Sandösund', desc: 'Två långgrunda stränder vid campingen nära Lövö.', type: 'badvik', child_friendly: true },
+        ],
+      },
+    },
+    // KÄLLA: https://sandosund.com/restaurang/ — "1 juni till 30 september" ; https://www.museum.ax/besok-vara-museer-och-sevardheter — "Alla dagar 23 juni - 1 augusti" ; https://www.vardo.ax/turistinformation/museum — "Öppet onsdagar from. 1 juli - 30 september." ; https://www.vardo.ax/turistinformation/hembygdsgardar — "Öppet onsdagskvällar i juli." (läst 2026-12-29)
+    seasonal: {
+      open: 'Juni till september, när tavernan vid Sandösund har öppet',
+      peak: 'Juli',
+      best: 'Juli',
+      bestReason: 'Då har skolmuseet öppet varje dag, och på onsdagar även fartygsmuseet och Erkas hembygdsgård.',
+      months: ['limited','limited','limited','limited','limited','open','peak','open','open','limited','limited','limited'],
+    },
+    // KÄLLA: https://www.vardo.ax/sites/default/files/2026-04/uppdaterad-karta-april-2026.pdf — "Vårdö närbutik/Postombud Livsmedel", "Sandösunds camping och taverna", "Kittis Café och Catering" (läst 2026-12-29)
+    amenities: { cafe: true, grocery: true, restaurant: true, accommodation: true, beach: true, camping: true },
   },
   // ─── ÅSTÖN ───────────────────────────────────────────────────────────────
   {
