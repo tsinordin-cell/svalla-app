@@ -14,26 +14,29 @@
  *
  * Ort och siffror byts alltid samtidigt. Medan nytt väder hämtas står det gamla
  * kvar med sitt eget ortnamn, nedtonat.
+ *
+ * Namnet på den egna platsen: en hamn eller ö inom en kilometer, annars samma
+ * uppslag som i Flöde, annars "Din position".
  */
 import { useEffect, useState } from 'react'
 import VaderRad from '@/components/VaderRad'
 import type { CurrentWeather } from '@/lib/weatherServer'
 import { fetchOrtnamn, fetchWeatherAt, inomSmhi } from '@/lib/weatherGrid'
 import { hamtaTillatenPosition, platstillstand, senastePosition, type Position } from '@/lib/delatPosition'
-import type { Vaderort } from '@/lib/vaderort'
+import { kandOrtNara, type Vaderort } from '@/lib/vaderort'
 import { useSatt } from './sattKontext'
 
 /** Står när positionen saknar ortnamn. Vi hittar inte på en ort. */
 export const UTAN_ORTNAMN = 'Din position'
 const VADER_MAX_MS = 8000
-const NAMN_MAX_MS = 2500
+const NAMN_MAX_MS = 1500
 
 type Rad = { namn: string; vader: CurrentWeather | null }
 
 async function hamtaRad(ort: { namn: string | null; lat: number; lng: number }, signal: AbortSignal): Promise<Rad> {
   const [v, namn] = await Promise.all([
     fetchWeatherAt(ort.lat, ort.lng, signal).catch(() => null),
-    ort.namn ?? Promise.race([
+    ort.namn ?? kandOrtNara(ort.lat, ort.lng) ?? Promise.race([
       fetchOrtnamn(ort.lat, ort.lng, signal).catch(() => null),
       new Promise<null>(r => setTimeout(() => r(null), NAMN_MAX_MS)),
     ]),

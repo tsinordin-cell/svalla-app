@@ -3,7 +3,8 @@
  * Vaxholm när jag inte är där ens?"). Vald start går före delad position, och
  * den går före Vaxholm. Se PlaneraVader.tsx.
  */
-import { DEPARTURES, hamnMedId, type Departure } from './planner-client'
+import { DEPARTURES, hamnMedId, haversineKm, type Departure } from './planner-client'
+import { ISLAND_COORDS } from './islandCoords'
 import { AVGANGSPLATSER } from './avgangsplatser'
 
 export type Vaderort = { namn: string; lat: number; lng: number }
@@ -46,8 +47,26 @@ export function vaderortForKollektivt(fran: string, originStopId: string | null 
     ? AVGANGSPLATSER.find(p => p.stopId === originStopId)
     : AVGANGSPLATSER.find(p => p.slug === fran)
   if (!plats) return null
-  const lage = HALLPLATSLAGE[plats.slug] ?? hamnMedId(SAMMA_SOM_HAMN[plats.slug] ?? '')
-  return lage ? { namn: plats.namn, lat: lage.lat, lng: lage.lng } : null
+  const lage = HALLPLATSLAGE[plats.slug]
+  if (lage) return { namn: plats.namn, ...lage }
+  // Hamnens korta namn: "Stavsnäs" i stället för "Stavsnäs vinterhamn", så att raden får plats.
+  return vaderortForHamn(hamnMedId(SAMMA_SOM_HAMN[plats.slug] ?? ''))
+}
+
+/**
+ * Närmaste hamn eller ö som Svalla känner till, om den ligger inom `maxKm`. En
+ * kilometer är lika fint som SMHI:s punkt, så vädret är detsamma. Längre bort
+ * säger vi inte att man är där. Ger ett namn direkt och utan att positionen
+ * skickas till en karttjänst.
+ */
+export function kandOrtNara(lat: number, lng: number, maxKm = 1): string | null {
+  let namn: string | null = null
+  let bast = maxKm
+  for (const o of [...DEPARTURES, ...ISLAND_COORDS]) {
+    const km = haversineKm(lat, lng, o.lat, o.lng)
+    if (km < bast) { bast = km; namn = kortHamnnamn(o.name) }
+  }
+  return namn
 }
 
 /** Vaxholm: porten till innerskärgården, när ingen start är vald och ingen position är delad. */

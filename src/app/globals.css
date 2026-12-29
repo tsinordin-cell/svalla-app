@@ -1111,11 +1111,17 @@ img {
 /* Väderraden på Planera (2026-12-29, PlaneraVader.tsx). Texten är dold tills det är klart
    vilken ort som gäller, så att Vaxholm aldrig blinkar förbi. Platsen är reserverad, så inget
    hoppar. Startar sidans skript aldrig visas Vaxholm ändå efter tre sekunder. */
-.planera-vader { max-width: 100%; min-width: 0; transition: opacity 160ms ease 120ms; }
+.planera-vader { position: relative; max-width: 100%; min-width: 0; transition: opacity 160ms ease 120ms; }
 .planera-vader[data-vader="vantar"] { visibility: hidden; animation: planera-vader-visa 1ms linear 3s forwards; }
 .planera-vader[data-vader="hamtar"] { visibility: hidden; }
+.planera-vader[data-vader="hamtar"]::after {
+  content: 'Hämtar vädret'; visibility: visible; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  font-size: 12px; color: rgba(255,255,255,0.62); white-space: nowrap; opacity: 0;
+  animation: planera-vader-tona 200ms ease 400ms forwards;
+}
 .planera-vader[data-vader="byter"] { opacity: 0.55; }
 @keyframes planera-vader-visa { to { visibility: visible; } }
+@keyframes planera-vader-tona { to { opacity: 1; } }
 /* Loggan, ikonerna och räknarnas ring: vita mot bandet. Bara på knapparna och loggan,
    inte på notispanelen som ligger i samma header. */
 .app-topbar--hav .toppknapp,
