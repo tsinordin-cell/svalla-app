@@ -8,7 +8,8 @@ const KARTA: { etiketter: string[]; namn: string; href: string }[] = [
   { namn: 'Bohuslän', href: '/bohuslan', etiketter: ['Bohuslän'] },
   { namn: 'Göteborgs skärgård', href: '/goteborg-skargard', etiketter: ['Göteborgs norra skärgård', 'Göteborgs skärgård', 'Göteborgs södra skärgård'] },
   { namn: 'Gotland', href: '/gotland', etiketter: ['Gotland'] },
-  { namn: 'Öland', href: '/oland', etiketter: ['Öland', 'Kalmarsund', 'Kalmar läns skärgård'] },
+  // Fastlandssidan (Kalmar läns skärgård) hör inte till Öland: Strupö och Hasselö fick fel brödsmula (2026-12-29).
+  { namn: 'Öland', href: '/oland', etiketter: ['Öland', 'Kalmarsund'] },
   { namn: 'Halland', href: '/halland', etiketter: ['Hallands skärgård'] },
   { namn: 'Höga Kusten', href: '/hoga-kusten', etiketter: ['Höga Kusten'] },
   { namn: 'Mälaren', href: '/malaren', etiketter: ['Mälaren'] },
