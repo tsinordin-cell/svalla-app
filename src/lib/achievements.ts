@@ -41,7 +41,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'ten',         icon: 'waves',     label: 'Saltvattenblod',     desc: '10 loggade turer',                              check: (t) => t.length >= 10 },
   { id: 'dist50',      icon: 'anchor',    label: '50 NM',              desc: '50 nautiska mil totalt',                        check: (_, d) => d >= 50 },
   { id: 'dist100',     icon: 'sailboat',  label: '100 NM Segrare',     desc: '100 nautiska mil totalt',                       check: (_, d) => d >= 100 },
-  { id: 'magic',       icon: 'sparkles',  label: 'Magisk tur',         desc: 'Loggade en ⚓⚓⚓-upplevelse',                   check: (t) => t.some(x => x.pinnar_rating === 3) },
+  { id: 'magic',       icon: 'sparkles',  label: 'Magisk tur',         desc: 'En tur med högsta betyg, tre ankare',                   check: (t) => t.some(x => x.pinnar_rating === 3) },
   { id: 'explorer',    icon: 'map',       label: 'Kartläggaren',      desc: 'Besökt 5 unika platser',                        check: (t) => new Set(t.map(x => x.location_name).filter(Boolean)).size >= 5 },
   { id: 'boats',       icon: 'ship',      label: 'Multifarare',        desc: 'Loggat 3 olika båttyper',                       check: (t) => new Set(t.map(x => x.boat_type).filter(Boolean)).size >= 3 },
   { id: 'streak3',     icon: 'fire',      label: 'Veckostrejk',        desc: '3 veckor i rad med minst en tur',               check: (_t, _d, s) => s >= 3 },
@@ -50,7 +50,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'dist500',     icon: 'rocket',    label: 'Atlantfararen',      desc: '500 nautiska mil totalt',                       check: (_, d) => d >= 500 },
   { id: 'locs10',      icon: 'pin',       label: 'Skärgårdsvandraren', desc: 'Besökt 10 unika platser',                       check: (t) => new Set(t.map(x => x.location_name).filter(Boolean)).size >= 10 },
   { id: 'locs25',      icon: 'map',       label: 'Arkipelagos',        desc: 'Besökt 25 unika platser',                       check: (t) => new Set(t.map(x => x.location_name).filter(Boolean)).size >= 25 },
-  { id: 'magic3',      icon: 'sparkles',  label: 'Magikern',           desc: '3 magiska ⚓⚓⚓-upplevelser',                   check: (t) => t.filter(x => x.pinnar_rating === 3).length >= 3 },
+  { id: 'magic3',      icon: 'sparkles',  label: 'Magikern',           desc: '3 turer med högsta betyg, tre ankare',                   check: (t) => t.filter(x => x.pinnar_rating === 3).length >= 3 },
   { id: 'streak8',     icon: 'zap',       label: 'Veckokrigaren',      desc: '8 veckor i rad med minst en tur',               check: (_t, _d, s) => s >= 8 },
   // PRODUKTREGEL: vårt eget villkor för utmärkelsen. Vi är källan.
   { id: 'earlybird',   icon: 'sunrise',   label: 'Gryningsseglaren',   desc: 'Logga en tur som startar före kl 07:00',        check: (t) => t.some(x => arGryningstur(x.started_at) || gryningEnligtGamlaRegeln(x)) },
@@ -62,7 +62,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   // Sommar 2026, säsongsmärken (maj till aug 2026)
   { id: 's26_first',   icon: 'sun',       label: 'Sommarstart 2026',   desc: 'Loggade en tur maj till aug 2026', slutar: SOMMAREN_2026_SLUT,                   check: (t) => t.some(x => isSummer2026(x.created_at)) },
   { id: 's26_ten',     icon: 'beach',     label: 'Sommarseglaren',     desc: '10 turer maj till aug 2026', slutar: SOMMAREN_2026_SLUT,                         check: (t) => t.filter(x => isSummer2026(x.created_at)).length >= 10 },
-  { id: 's26_magic',   icon: 'sun',       label: 'Sommarmagi',          desc: 'En ⚓⚓⚓-tur maj till aug 2026', slutar: SOMMAREN_2026_SLUT,                    check: (t) => t.some(x => isSummer2026(x.created_at) && x.pinnar_rating === 3) },
+  { id: 's26_magic',   icon: 'sun',       label: 'Sommarmagi',          desc: 'En tur med tre ankare maj till aug 2026', slutar: SOMMAREN_2026_SLUT,                    check: (t) => t.some(x => isSummer2026(x.created_at) && x.pinnar_rating === 3) },
   { id: 's26_champ',   icon: 'award',     label: 'Sommaräventyraren',   desc: '25 turer maj till aug 2026', slutar: SOMMAREN_2026_SLUT,                         check: (t) => t.filter(x => isSummer2026(x.created_at)).length >= 25 },
 ]
 

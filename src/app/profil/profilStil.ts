@@ -1,0 +1,82 @@
+/** Den egna profilens stil. Ingen text under 12 px, inget att trycka på under 44 px. */
+export const PROFIL_STIL = `
+.pv{min-height:100vh;background:var(--bg);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 24px)}
+.pv .profil-hero{height:140px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0d2240 0%,#1a4a5e 50%,#0a7b8c 100%)}
+.pv .profil-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 60% 120%,rgba(45,125,138,.5) 0%,transparent 60%)}
+.pv .profil-hero::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:32px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
+.pv-inre{max-width:560px;margin:0 auto;padding:0 16px}
+.pv a,.pv button{-webkit-tap-highlight-color:transparent}
+.pv a:focus-visible,.pv button:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.pv-topp{position:relative;display:flex;align-items:flex-end;gap:12px;margin-top:-44px}
+.pv-avatar{width:92px;height:92px;border-radius:50%;flex-shrink:0;border:4px solid var(--bg);background:var(--grad-sea);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:600;overflow:hidden;box-shadow:0 4px 20px rgba(0,45,60,.2)}
+.pv-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pv-knappar{display:flex;gap:8px;margin-left:auto}
+.pv-knapp{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--surface-3);background:var(--white);color:var(--sea);font:inherit;font-size:14px;font-weight:650;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pv-namn{font-family:inherit;font-variant-numeric:lining-nums;font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--txt);margin:12px 0 0;line-height:1.2;overflow-wrap:anywhere}
+.pv-foljer{display:flex;gap:18px}
+.pv-bio{font-size:15px;line-height:1.5;color:var(--txt2);margin:2px 0 10px}
+.pv-webb{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--sea);text-decoration:none;overflow-wrap:anywhere}
+.pv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pv-chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--txt2);background:var(--surface-2);border-radius:999px;padding:5px 11px}
+.pv-chip--rad{color:var(--acc-text);background:var(--acc-l)}
+[data-theme="dark"] .pv-chip--rad{color:#f0a868;background:rgba(232,146,74,.14)}
+.pv-siffror{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:18px 0 0;padding:16px 0;border-top:1px solid var(--surface-3);border-bottom:1px solid var(--surface-3)}
+.pv-siffror>div{text-align:center}
+.pv-siffror>div+div{border-left:1px solid var(--surface-3)}
+.pv-siffror dd{margin:0;font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.1;color:var(--txt);font-variant-numeric:lining-nums tabular-nums}
+.pv-siffror dt{font-size:13px;color:var(--txt3);margin-top:3px}
+.pv-siffror>div{display:flex;flex-direction:column-reverse}
+.pv-del{margin-top:28px}
+.pv-rubrikrad{display:flex;align-items:baseline;gap:8px;margin:0 2px 12px}
+.pv-rubrik{font-family:var(--font-display),Georgia,serif;font-size:22px;font-weight:700;color:var(--txt);margin:0;line-height:1.2}
+.pv-antal{font-size:14px;font-weight:600;color:var(--txt3);font-variant-numeric:lining-nums}
+.pv-tur{position:relative;display:block;overflow:hidden;background:linear-gradient(160deg,#0d2240 0%,#1a4a5e 55%,#0a7b8c 100%);text-decoration:none;color:#fff;border-radius:16px;aspect-ratio:1/1}
+.pv-tur--stor{border-radius:22px;aspect-ratio:4/3;box-shadow:0 8px 28px rgba(0,45,60,.16)}
+.pv-tur-ikon{position:absolute;inset:0 0 25%;display:flex;align-items:center;justify-content:center;opacity:.45}
+.pv-tur-text{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 11px;background:linear-gradient(to top,rgba(5,20,34,.82) 0%,rgba(5,20,34,.55) 55%,transparent 100%)}
+.pv-tur--stor .pv-tur-text{padding:64px 18px 16px}
+.pv-tur-plats{display:block;font-size:15px;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-tur--stor .pv-tur-plats{font-family:var(--font-display),Georgia,serif;font-size:25px}
+.pv-tur-fakta{display:block;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.88);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-tur--stor .pv-tur-fakta{font-size:14px;margin-top:4px}
+.pv-tur--karta .pv-tur-text{padding-bottom:28px;background:linear-gradient(to top,rgba(5,20,34,.94) 0%,rgba(5,20,34,.82) 48%,rgba(5,20,34,.3) 80%,transparent 100%)}
+.pv-tur--stor.pv-tur--karta .pv-tur-text{padding-bottom:32px}
+.pv-ankare{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:6px 8px;border-radius:999px;background:rgba(5,20,34,.6)}
+.pv-turer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pv-bred{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:12px;border-radius:14px;border:1px solid var(--surface-3);background:var(--white);color:var(--sea);font:inherit;font-size:15px;font-weight:650;cursor:pointer;text-decoration:none}
+.pv-kort{background:var(--white);border-radius:20px;box-shadow:0 1px 8px rgba(0,45,60,.06);overflow:hidden}
+.pv-kort--luft{padding:18px 16px}
+.pv-rad{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;text-decoration:none;color:var(--txt);position:relative}
+.pv-rad+.pv-rad::before{content:"";position:absolute;top:0;left:52px;right:0;height:1px;background:var(--surface-3)}
+.pv-rad-ikon{width:22px;display:flex;justify-content:center;color:var(--sea);flex-shrink:0}
+.pv-rad-text{flex:1;min-width:0}
+.pv-rad-namn{display:block;font-size:16px;font-weight:600}
+.pv-rad-under{display:block;font-size:13px;color:var(--txt3);margin-top:1px}
+.pv-pil{color:var(--txt3);flex-shrink:0}
+.pv-marken{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;list-style:none;margin:0;padding:0}
+.pv-marken li{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.25;color:var(--txt);min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.pv-medalj{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1e5c82;background:linear-gradient(160deg,#fffaf0,#f1e3c4);box-shadow:inset 0 0 0 2px #cda45a,0 3px 10px rgba(0,45,60,.12);flex-shrink:0}
+.pv-medalj--last{background:var(--surface-2);color:var(--txt3);box-shadow:none}
+.pv-medalj--liten{width:42px;height:42px}
+.pv-nasta{display:flex;align-items:center;gap:14px}
+.pv-marken+.pv-nasta{margin-top:18px;padding-top:18px;border-top:1px solid var(--surface-3)}
+.pv-nasta-text{flex:1;min-width:0}
+.pv-nasta-topp{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:650;color:var(--txt)}
+.pv-nasta-topp span:last-child{font-size:13px;font-weight:600;color:var(--txt2);white-space:nowrap;align-self:center}
+.pv-stapel{height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden;margin-top:8px}
+.pv-stapel>div{height:100%;border-radius:3px;background:var(--sea)}
+.pv-lista{list-style:none;margin:16px 0 0;padding:0}
+.pv-lista li{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--surface-3)}
+.pv-lista strong{display:block;font-size:15px;font-weight:650;color:var(--txt)}
+.pv-lista span{font-size:13px;color:var(--txt3)}
+.pv-manader{display:flex;gap:10px;align-items:flex-end}
+.pv-manader>div{flex:1;text-align:center;font-size:12.5px;color:var(--txt3)}
+.pv-manader b{display:block;font-size:13px;font-weight:650;color:var(--txt)}
+.pv-manader i{display:block;border-radius:6px 6px 2px 2px;background:var(--sea);margin:5px auto 7px;max-width:44px}
+.pv-tomt{text-align:center;padding:30px 22px 26px}
+.pv-tomt h2{font-family:var(--font-display),Georgia,serif;font-size:22px;font-weight:700;color:var(--txt);margin:14px 0 6px}
+.pv-tomt p{font-size:15px;line-height:1.5;color:var(--txt2);margin:0 auto 18px;max-width:300px}
+.pv-huvudknapp{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:var(--sea-knapp);color:#fff;font-size:16px;font-weight:650;text-decoration:none}
+.pv-textlank{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:14px;font-weight:600;color:var(--sea);text-decoration:none}
+@media (max-width:359px){.pv-topp{gap:8px}.pv-avatar{width:80px;height:80px}.pv-knapp{padding:0 13px}.pv-knapp svg{display:none}}
+`
