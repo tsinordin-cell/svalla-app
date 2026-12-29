@@ -1,0 +1,70 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import Icon from '@/components/Icon'
+import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
+import Flikar from '../Flikar'
+import { OB_CSS } from '../stil'
+
+/** Förslag 2026-12-29. Finns bara i förhandsversioner, aldrig på svalla.se. */
+export const metadata: Metadata = {
+  title: 'Thorkel ombord, idén',
+  description: 'Så hänger Thorkel på kartan, på båten och på bryggan ihop. Förslag.',
+  robots: { index: false, follow: false },
+  alternates: { canonical: 'https://svalla.se/ombord/iden' },
+}
+
+const DELAR = [
+  { ikon: 'map', namn: 'Thorkel på varje ö', vem: 'Max idé', text: 'Zooma in på en ö i kartan eller reseplaneraren, så står Thorkel där. Ett tryck ger enklaste vägen dit och en kort historia.', lank: ['/ombord/oar', 'Prova på öarna'] },
+  { ikon: 'ship', namn: 'Guiden ombord', vem: 'Max idé', text: 'Skanna en QR kod på skärgårdsbåten. Thorkel berättar om det som åker förbi, i takt med båten, och är tyst emellan. En guidad tur på den vanliga båten.', lank: ['/ombord', 'Åk provturen'] },
+  { ikon: 'pin', namn: 'Koden på bryggan', vem: 'Claes idé', text: 'Samma kod på anslagstavlan vid bryggan, för den som missade den på båten. Den som kliver i land får öns historia direkt.', lank: ['/ombord/grinda', 'Kliv i land på Grinda'] },
+  { ikon: 'tag', namn: 'Tre annonser per ö', vem: 'Claes idé', text: 'När Thorkel har berättat om ön säger han vad man kan boka där: hyra kajak, gå en guidad tur eller basta på en flotte. Tre platser per ö, tydligt märkta som annons.', lank: ['/ombord/grinda', 'Se hur det ser ut'] },
+  { ikon: 'globe', namn: 'Svenska, engelska och tyska', vem: 'Max idé', text: 'Turister hör historierna på sitt eget språk. Svenska och engelska finns i förslaget, tyska kommer sedan.', lank: null },
+  { ikon: 'handshake', namn: 'Vem betalar', vem: 'Max och Claes', text: 'Båtbolag kan hyra guiden till sina linjer. Företag på öarna kan köpa annonsplatserna. För den som åker är det gratis.', lank: null },
+] as const
+
+const STEG = ['Välj en linje: Strömkajen till Vaxholm', 'Åk den med telefonen och kolla att Thorkel berättar på rätt ställe', 'Visa den för ett båtbolag', 'Sätt upp den första koden']
+
+export default function Page() {
+  if (process.env.VERCEL_ENV === 'production') notFound()
+  return (
+    <div className="ob ob-iden">
+      <style>{OB_CSS}</style>
+      <div className="ob-iden-topp">
+        <div className="ob-glas">
+          <Link href="/" prefetch={false} className="ob-rund" aria-label="Till startsidan"><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>
+          <Flikar vald="iden" />
+        </div>
+        <div className="ob-hav" aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="ob-hav-sol" src="/kreativ/scen-sol.webp" alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="ob-hav-o" src="/kreativ/scen-o.webp" alt="" />
+          <span className="ob-hav-vag" />
+          <div className="ob-hav-bat"><div className="ob-gung"><b /><b /><b />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/kreativ/scen-angbat.webp" alt="" /></div></div>
+          <span className="ob-hav-vag ob-hav-vag-2" />
+        </div>
+      </div>
+      <div className="ob-iden-text">
+        <div className="ob-topp">
+          <span className="ob-figur"><ThorkelAvatar size={60} priority /></span>
+          <div><h1>Skärgården berättar</h1><p className="ob-under">En guide på kartan, på båten och på bryggan</p></div>
+        </div>
+        <div className="ob-iden-kort">
+          {DELAR.map(d => (
+            <section key={d.namn} className="ob-ide">
+              <header><span className="ob-ikon"><Icon name={d.ikon} size={26} malad /></span><div><h2>{d.namn}</h2><small>{d.vem}</small></div></header>
+              <p>{d.text}</p>
+              {d.lank && <Link href={d.lank[0]} prefetch={false} className="ob-lank">{d.lank[1]}<Icon name="arrowRight" size={16} stroke={2.4} /></Link>}
+            </section>
+          ))}
+        </div>
+        <h2>Så börjar vi</h2>
+        <ol className="ob-steg">{STEG.map(s => <li key={s}>{s}</li>)}</ol>
+        <p className="ob-fin">Förslag från Svalla. Inget båtbolag och inget företag är med än. Thorkels röst är gjord med AI.</p>
+      </div>
+    </div>
+  )
+}
