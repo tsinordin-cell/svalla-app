@@ -207,6 +207,8 @@ interface Props {
   'aria-label'?: string
   /** Visa den målade versionen för namn som annars är linje i gränssnittet (kompass, karta, navigering, nål). */
   malad?: boolean
+  /** Visa linjen även för namn som annars är målade. För rader där alla ikoner ska ha samma stil (profilens märken, Tom 2026-12-29). */
+  linje?: boolean
 }
 
 export default function Icon({
@@ -217,12 +219,13 @@ export default function Icon({
   style,
   'aria-label': ariaLabel,
   malad = false,
+  linje = false,
 }: Props) {
   // Defensiv lookup: om name inte finns i PATHS (t.ex. runtime-string från
   // databas eller content-fil som inte typchecks), fall back till tom path.
   // Annars kraschar React build med "props.dangerouslySetInnerHTML must be
   // in the form {__html: ...}" när __html är undefined.
-  if (MALADE.has(name) || (malad && MALADE_VID_BEHOV.has(name))) {
+  if (!linje && (MALADE.has(name) || (malad && MALADE_VID_BEHOV.has(name)))) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
