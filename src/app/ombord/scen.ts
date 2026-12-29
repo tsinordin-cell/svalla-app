@@ -11,11 +11,13 @@ import { LANGD_KM, RUTT } from './data'
 import { mjukKurs, mjukPlats, tillPunkt } from './linje'
 import { spridNalar } from '@/app/planera/[id]/spridNalar'
 
-export type Lage = 'vantar' | 'nu' | 'klar'
+export type Lage = 'vantar' | 'nasta' | 'nu' | 'klar'
 export type Nal = { id: string; namn: string; lat: number; lng: number; lage: Lage }
 export type Vy =
   | { typ: 'allt' }
   | { typ: 'bat'; sida: 'h' | 'v' }
+  /** Framme: ett lugnt varv runt färjan. */
+  | { typ: 'runt' }
   | { typ: 'plats'; lat: number; lng: number; sida?: 'h' | 'v'; zoom?: number }
 
 type Stil = MapLibre.StyleSpecification
@@ -159,7 +161,7 @@ const kortaste = (fran: number, till: number) => fran + ((((till - fran) % 360) 
 export type Scen = {
   nalar(lista: Nal[]): void
   vy(v: Vy): void
-  luft(topp: number, botten: number): void
+  luft(topp: number, botten: number, hoger: number): void
   folj(): void
   bort(): void
 }
@@ -171,10 +173,12 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   botten: number
   vidNal: (id: string) => void
   vidFri: (fri: boolean) => void
+  /** Första bilden är ritad. */
+  vidKlar: () => void
 }): Promise<Scen> {
   const lugn = window.matchMedia('(prefers-reduced-motion:reduce)').matches
   const RAK = RUTT.map(p => [p[1], p[0]] as Punkt)
-  let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, fri = false, slut = false, raf = 0
+  let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, hoger = 0, fri = false, slut = false, raf = 0
 
   const start = o.bat ? { center: [18.22, 59.362] as Punkt, zoom: 9 } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
   let mork = arMork()
@@ -207,7 +211,14 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     const akt = mork ? '#e8924a' : '#c96e2a', kvar = mork ? '#dbeaf2' : '#ffffff'
     return o.bat?.current.riktning === 'hem' ? ['step', ['line-progress'], kvar, f, akt] : ['step', ['line-progress'], akt, f, kvar]
   }
-  map.on('style.load', egnaLager)
+  /** Öns namn står redan på Thorkels skylt när han berättar. Då tonas kartans egna önamn ned. */
+  const namnen = () => { if (map.getLayer('label_other')) map.setPaintProperty('label_other', 'text-opacity', vy.typ === 'plats' ? 0 : 0.7) }
+  map.on('style.load', () => { egnaLager(); namnen() })
+  // Kameran står still tills första bilden är ritad. Annars missar man inflygningen.
+  let visad = false
+  const visa = () => { if (!visad && !slut) { visad = true; o.vidKlar() } }
+  map.once('load', visa)
+  window.setTimeout(visa, 4500)
   const tema = new MutationObserver(() => {
     if (arMork() === mork) return
     mork = arMork()
@@ -244,6 +255,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       p.e.classList.add('ob-nal')
       p.e.classList.toggle('ob-nal-nu', n.lage === 'nu')
       p.e.classList.toggle('ob-nal-klar', n.lage === 'klar')
+      p.e.classList.toggle('ob-nal-nasta', n.lage === 'nasta')
       p.e.style.zIndex = n.lage === 'nu' ? '6' : '3'
       p.e.setAttribute('aria-label', n.namn)
       p.e.querySelector('i')!.textContent = n.namn
@@ -260,7 +272,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   // ── Kameran ────────────────────────────────────────────────────────────
   const cam = {
     lng: new Fjader(start.center[0]), lat: new Fjader(start.center[1]), zoom: new Fjader(start.zoom, 1.5),
-    pitch: new Fjader(0, 1.4), kurs: new Fjader(0, 1.25), topp: new Fjader(topp, 4), botten: new Fjader(botten, 4),
+    pitch: new Fjader(0, 1.4), kurs: new Fjader(0, 1.25), topp: new Fjader(topp, 4), botten: new Fjader(botten, 4), hoger: new Fjader(0, 2.4),
   }
   let foregaende: Punkt | null = null, snurr = 0
 
@@ -270,15 +282,16 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       const pts = o.bat ? RAK : nal.map(n => [n.lng, n.lat] as Punkt)
       if (pts.length === 0) return { c: start.center, z: start.zoom, p: 0, b: 0 }
       const g = pts.reduce((a, p) => a.extend(p), new ML.LngLatBounds(pts[0]!, pts[0]!))
-      const s = map.getContainer(), w = Math.max(120, s.clientWidth - 96), h = Math.max(120, s.clientHeight - topp - botten - 60)
+      const s = map.getContainer(), w = Math.max(120, s.clientWidth - 96), h = Math.max(120, s.clientHeight - topp - botten - 130)
       const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
       const zx = Math.log2((w * 360) / (512 * Math.max(0.01, g.getEast() - g.getWest())))
       const zy = Math.log2((h * 2 * Math.PI) / (512 * Math.max(0.0002, y(g.getNorth()) - y(g.getSouth()))))
-      return { c: [g.getCenter().lng, g.getCenter().lat], z: Math.min(12.5, zx, zy + 0.1), p: 38, b: Math.sin(snurr * 0.16) * 5 }
+      return { c: [g.getCenter().lng, g.getCenter().lat], z: Math.min(12.5, zx, zy + 0.1), p: 34, b: Math.sin(snurr * 0.16) * 5 }
     }
     const kurs = o.bat ? (mjukKurs(o.bat.current.km) * 180) / Math.PI + (o.bat.current.riktning === 'hem' ? 180 : 0) : 0
     // Kameran står på andra sidan båten än ön, så att ön alltid ligger bakom färjan.
-    const sida = vy.sida === 'h' ? 76 : -76
+    const sida = 'sida' in vy && vy.sida === 'h' ? 76 : -76
+    if (vy.typ === 'runt') return { c: b ? [b[1], b[0]] : start.center, z: 13.3, p: 62, b: kurs - 76 + snurr * 5 }
     if (vy.typ === 'plats') {
       if (!b) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13.4, p: 58, b: 20 + snurr * 3.2 }
       const f = 0.42
@@ -291,7 +304,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const steg = (nu: number) => {
     if (slut) return
     raf = requestAnimationFrame(steg)
-    const dt = Math.min(0.05, Math.max(0, (nu - sen) / 1000))
+    const dt = Math.min(0.5, Math.max(0, (nu - sen) / 1000))
     sen = nu
     if (!lugn) snurr += dt
     if (o.bat && skepp && vand) {
@@ -315,18 +328,22 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       }
     }
     if (nu - senSpread > 120) { senSpread = nu; spridUt() }
-    if (fri) return
+    if (fri || !visad) return
     const m = mal()
     m.b = kortaste(cam.kurs.x, m.b)
     if (lugn) {
-      cam.lng.x = m.c[0]; cam.lat.x = m.c[1]; cam.zoom.x = m.z; cam.pitch.x = m.p; cam.kurs.x = m.b; cam.topp.x = topp; cam.botten.x = botten
+      cam.lng.x = m.c[0]; cam.lat.x = m.c[1]; cam.zoom.x = m.z; cam.pitch.x = m.p; cam.kurs.x = m.b; cam.topp.x = topp; cam.botten.x = botten; cam.hoger.x = hoger
     } else {
-      cam.lng.mot(m.c[0], dt); cam.lat.mot(m.c[1], dt); cam.zoom.mot(m.z, dt); cam.pitch.mot(m.p, dt)
-      cam.kurs.mot(m.b, dt); cam.topp.mot(topp, dt); cam.botten.mot(botten, dt)
+      // Små steg, så att fjädern är lika lugn och lika snabb på en långsam telefon.
+      const n = Math.max(1, Math.ceil(dt / 0.02)), h = dt / n
+      for (let i = 0; i < n; i++) {
+        cam.lng.mot(m.c[0], h); cam.lat.mot(m.c[1], h); cam.zoom.mot(m.z, h); cam.pitch.mot(m.p, h)
+        cam.kurs.mot(m.b, h); cam.topp.mot(topp, h); cam.botten.mot(botten, h); cam.hoger.mot(hoger, h)
+      }
     }
     map.jumpTo({
       center: [cam.lng.x, cam.lat.x], zoom: cam.zoom.x, pitch: Math.min(70, Math.max(0, cam.pitch.x)), bearing: cam.kurs.x,
-      padding: { top: Math.max(0, cam.topp.x), bottom: Math.max(0, cam.botten.x), left: 0, right: 0 },
+      padding: { top: Math.max(0, cam.topp.x), bottom: Math.max(0, cam.botten.x), left: 0, right: Math.max(0, cam.hoger.x) },
     })
   }
   const slapp = (e: { originalEvent?: unknown }) => { if (e.originalEvent && !fri) { fri = true; o.vidFri(true) } }
@@ -351,8 +368,13 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   }
   return {
     nalar(lista) { nal = lista; ritaNalar(); spridUt(); tand() },
-    vy(v) { vy = v; taTillbaka() },
-    luft(t, b) { topp = t; botten = b },
+    vy(v) {
+      if (v.typ !== vy.typ) snurr = 0
+      vy = v
+      namnen()
+      taTillbaka()
+    },
+    luft(t, b, h) { topp = t; botten = b; hoger = h },
     folj: taTillbaka,
     bort() { slut = true; cancelAnimationFrame(raf); tema.disconnect(); map.remove() },
   }

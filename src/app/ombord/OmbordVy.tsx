@@ -235,9 +235,9 @@ export default function OmbordVy() {
   const ordnade = riktning === 'ut' ? PLATSER : [...PLATSER].reverse()
   const nalar: Nal[] = PLATSER.map(k => ({
     id: k.id, namn: k.namn[sprak], lat: k.lat!, lng: k.lng!,
-    lage: k.id === akt ? 'nu' : fas === 'resa' && horda.includes(k.id) ? 'klar' : 'vantar',
+    lage: k.id === akt ? 'nu' : fas === 'resa' && horda.includes(k.id) ? 'klar' : fas === 'resa' && k.id === nastaId ? 'nasta' : 'vantar',
   }))
-  const vy: Vy = fas !== 'resa' ? { typ: 'allt' }
+  const vy: Vy = fas === 'klar' ? { typ: 'runt' } : fas === 'start' ? { typ: 'allt' }
     : nu?.lat !== undefined && nu.lng !== undefined ? { typ: 'plats', lat: nu.lat, lng: nu.lng, sida: sidaFor(nu, riktning) }
       : { typ: 'bat', sida: nasta?.sida ? sidaFor(nasta, riktning) : 'v' }
 
@@ -250,7 +250,7 @@ export default function OmbordVy() {
       <div className="ob-grid under-klockan">
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
-            <OmbordKarta nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={nu?.foto && window.innerWidth < 900 ? 150 : 60}
+            <OmbordKarta nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
               onNal={till} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">

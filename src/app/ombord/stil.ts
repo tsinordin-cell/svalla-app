@@ -1,19 +1,20 @@
 /** Samma mått och panel som ruttsidan i Planera (PlaneraRouteSection.tsx), med eget prefix. */
 export const OB_CSS = `
-.ob{--ark-topp:max(45svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 268px));--ob-linje:color-mix(in srgb,var(--sea) 16%,transparent);background:var(--bg);min-height:100dvh;color:var(--txt);font-family:var(--font-inter,system-ui),-apple-system,sans-serif}
+.ob{--ark-topp:max(45svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 268px));--ob-linje:color-mix(in srgb,var(--sea) 16%,transparent);background:var(--bg);min-height:100dvh;color:var(--txt);--ob-vatten:#aad3df;--ob-vatten-2:#8cc1d4;--ob-vatten-3:#6fadc6;font-family:var(--font-inter,system-ui),-apple-system,sans-serif}
 .ob-karta{position:sticky;top:0;--karta-h:100lvh;--lyft:calc(100lvh - var(--ark-topp))}
 .ob-kartyta{position:relative;z-index:0}
-.ob-yta{width:100%;height:var(--karta-h);background:var(--sea-xl,#e8f2fa)}
+[data-theme="dark"] .ob{--ob-vatten:#0c1f2c;--ob-vatten-2:#123447;--ob-vatten-3:#1a4860}
+.ob-yta{width:100%;height:var(--karta-h);background:var(--ob-vatten)}
 .ob-karta .leaflet-control-zoom{display:none}
-.ob-kallor{position:absolute;z-index:450;left:20px;bottom:calc(4px + var(--lyft));font-size:12px;line-height:18px;color:var(--txt2);text-shadow:0 0 3px var(--white),0 0 3px var(--white)}
+.ob-kallor{position:absolute;z-index:450;left:20px;bottom:calc(4px + var(--lyft));font-size:10px;line-height:14px;white-space:nowrap;color:var(--txt2);text-shadow:0 0 3px var(--white),0 0 3px var(--white)}
 .ob-kallor a{color:inherit;text-decoration:none}
 .ob-folj{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;bottom:calc(32px + var(--lyft));transform:translateX(-50%);z-index:500;min-height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;background:var(--white);color:var(--sea);font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 12px rgba(0,30,50,.22)}
 .ob-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0}
 .ob-rund{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);color:var(--txt);display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;flex:none}
 .ob-pill{min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);color:var(--txt);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}
-.ob-vykort{position:absolute;z-index:2;right:16px;top:calc(66px + env(safe-area-inset-top,0px));width:min(46vw,190px);margin:0;padding:5px 5px 0;background:var(--white);color:var(--txt);border-radius:8px;box-shadow:0 8px 28px rgba(0,30,50,.28);transform:rotate(2deg);animation:ob-in .5s cubic-bezier(.22,1,.36,1)}
+.ob-vykort{position:absolute;z-index:2;right:16px;top:calc(66px + env(safe-area-inset-top,0px));width:128px;margin:0;padding:5px;background:var(--white);color:var(--txt);border-radius:8px;box-shadow:0 8px 28px rgba(0,30,50,.28);transform:rotate(2deg);animation:ob-in .5s cubic-bezier(.22,1,.36,1)}
 .ob-vykort img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
-.ob-vykort figcaption{font-size:14px;font-weight:700;line-height:1.2;padding:7px 4px 8px}
+.ob-vykort figcaption{display:none}
 @keyframes ob-in{from{opacity:0;transform:translateY(-14px) rotate(-3deg) scale(.94)}}
 .ob-ark{position:relative;z-index:2;margin-top:calc(var(--ark-topp) - 100lvh);min-height:100svh;transition:transform .32s cubic-bezier(.22,1,.36,1);border-radius:28px 28px 0 0;background:var(--white);padding:29px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,.08)}
 .ob-handtag{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:-10px;left:50%;width:96px;height:44px;margin-left:-48px;-webkit-tap-highlight-color:transparent}
@@ -71,17 +72,29 @@ export const OB_CSS = `
 .fb-flytande,.fb-ruta{display:none!important}
 .ob-scen{position:relative}
 .ob-scen .ob-yta{opacity:0;transition:opacity 1.1s ease}
+.ob-scen{background:var(--ob-vatten)}
+.ob-laddar{position:absolute;left:50%;top:calc((100% - var(--lyft))/2);width:150px;height:74px;margin:-37px 0 0 -75px}
+.ob-himmel{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.ob-moln{position:absolute;left:-60%;top:6%;width:90%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,50,70,.13),transparent);animation:ob-moln 70s linear infinite}
+.ob-moln-2{top:30%;width:120%;height:26%;animation-duration:105s;animation-delay:-50s}
+.ob-masar{position:absolute;left:0;top:24%;display:block;width:90px;height:50px;animation:ob-masar 38s linear infinite;animation-delay:4s;opacity:0}
+.ob-masar svg{position:absolute;width:22px;filter:drop-shadow(0 9px 2px rgba(10,50,75,.25));animation:ob-vinge .62s ease-in-out infinite alternate}
+.ob-masar svg:nth-child(2){left:34px;top:14px;width:18px;animation-delay:-.3s}
+.ob-masar svg:nth-child(3){left:58px;top:-4px;width:15px;animation-delay:-.45s}
+@keyframes ob-moln{to{transform:translateX(280%)}}
+@keyframes ob-masar{0%{opacity:0;transform:translate(-100px,60px)}2%{opacity:.95}34%{opacity:.95;transform:translate(110vw,-90px)}35%,100%{opacity:0;transform:translate(110vw,-90px)}}
+@keyframes ob-vinge{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
 .ob-scen-klar .ob-yta{opacity:1}
 .ob-flikar{display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);pointer-events:auto}
 .ob-flikar a{min-height:36px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:var(--txt2);text-decoration:none;white-space:nowrap}
 .ob-flikar a[aria-current]{background:var(--sea-knapp);color:white}
 .ob-figur{position:relative;flex:none;display:inline-flex}
-.ob-figur>span:last-child{position:absolute;right:-5px;bottom:-3px;height:22px;padding:0 6px;border-radius:999px;background:var(--acc-knapp);display:flex;align-items:center;gap:2px;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 0 2.5px var(--white)}
-.ob-pratar>span:last-child{opacity:1;transform:none}
-.ob-figur>span:last-child i{width:2.5px;height:11px;border-radius:2px;background:white;animation:ob-stapel .9s ease-in-out infinite;transform-origin:50% 50%}
+.ob-figur>span+span{position:absolute;right:-5px;bottom:-3px;height:22px;padding:0 6px;border-radius:999px;background:var(--acc-knapp);display:flex;align-items:center;gap:2px;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 0 2.5px var(--white)}
+.ob-pratar>span+span{opacity:1;transform:none}
+.ob-figur>span+span i{width:2.5px;height:11px;border-radius:2px;background:white;animation:ob-stapel .9s ease-in-out infinite;transform-origin:50% 50%}
 .ob-figur i:nth-child(2){animation-delay:-.55s!important}.ob-figur i:nth-child(3){animation-delay:-.25s!important}.ob-figur i:nth-child(4){animation-delay:-.7s!important}
 @keyframes ob-stapel{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-.ob-resa{position:relative;height:30px;margin:12px 14px 0}
+.ob-resa{position:relative;height:30px;margin:12px 22px 0}
 .ob-resa::before,.ob-resa-gjord{content:'';position:absolute;left:0;bottom:4px;height:4px;border-radius:2px;width:100%;background:var(--ob-linje)}
 .ob-resa .ob-resa-gjord{width:var(--har);background:var(--acc)}
 .ob-resa i{position:absolute;bottom:1px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-sizing:border-box;background:var(--white);border:2.5px solid color-mix(in srgb,var(--sea) 45%,var(--white));transition:background .4s,border-color .4s,transform .4s}
@@ -98,10 +111,11 @@ export const OB_CSS = `
 .ob-gung b:nth-of-type(2){animation-delay:-1.2s}.ob-gung b:nth-of-type(3){animation-delay:-2.4s}
 @keyframes ob-gung{0%,100%{transform:translateY(0) rotate(-1.3deg)}50%{transform:translateY(-2.5px) rotate(1.3deg)}}
 @keyframes ob-rok{0%{opacity:0;transform:translate(0,4px) scale(.35)}12%{opacity:.9}100%{opacity:0;transform:translate(-46px,-34px) scale(2.6)}}
-.ob-nal{all:unset;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.ob-nal{all:unset;position:absolute;top:0;left:0;will-change:transform;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .ob-pin{position:relative;display:block;width:44px;height:44px;border-radius:50%;background:var(--thor-cream);border:3px solid var(--white);box-sizing:border-box;box-shadow:0 4px 12px rgba(10,50,75,.35);transition:width .45s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),border-color .3s,opacity .4s}
 .ob-pin img{display:block;width:100%;height:100%;border-radius:50%}
-.ob-pin i{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:var(--white);color:var(--txt);font:700 14px/1.2 var(--font-inter,system-ui),sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(10,50,75,.22);transition:opacity .3s}
+.ob-pin i{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:var(--white);color:var(--txt);font:700 14px/1.2 var(--font-inter,system-ui),sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(10,50,75,.22);opacity:0;transition:opacity .3s}
+.ob-nal-nu .ob-pin i,.ob-nal-nasta .ob-pin i{opacity:1}
 .ob-stang{width:3px;height:18px;background:var(--white);transition:height .45s}
 .ob-fot{width:18px;height:7px;margin-top:-4px;border-radius:50%;background:rgba(10,50,75,.3)}
 .ob-nal-nu .ob-pin{width:62px;height:62px;border-color:var(--acc);animation:ob-hopp 2.6s ease-in-out infinite}
@@ -110,9 +124,8 @@ export const OB_CSS = `
 .ob-nal-nu .ob-fot::before,.ob-nal-nu .ob-fot::after{content:'';position:absolute;left:50%;top:50%;width:90px;height:38px;margin:-19px 0 0 -45px;border-radius:50%;border:2.5px solid var(--acc);box-sizing:border-box;opacity:0;animation:ob-ring 2.8s ease-out infinite}
 .ob-nal-nu .ob-fot::after{animation-delay:-1.4s}
 .ob-nal-klar .ob-pin{width:32px;height:32px;opacity:.85}
-.ob-nal-klar .ob-pin i{opacity:0}
 .ob-langt .ob-pin{width:34px;height:34px;border-width:2.5px}
-.ob-langt .ob-pin i{opacity:0}
+.ob-langt .ob-nal-nasta .ob-pin i{opacity:0}
 .ob-langt .ob-stang{height:9px}
 .ob-langt .ob-nal-nu .ob-pin i,.ob-nal:hover .ob-pin i,.ob-nal:focus-visible .ob-pin i{opacity:1}
 @keyframes ob-hopp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -128,14 +141,14 @@ export const OB_CSS = `
 .ob-fakta dt{font-size:14px;font-weight:700;color:var(--txt3)}
 .ob-fakta dd{margin:2px 0 0;font-size:16px;line-height:1.5}
 .ob-kliv{animation:ob-text .5s ease both}
-.ob-iden-topp{position:relative;height:300px;overflow:hidden;background:linear-gradient(var(--sea-xl),color-mix(in srgb,var(--sea) 26%,var(--white)))}
+.ob-iden-topp{position:relative;height:300px;overflow:hidden;background:linear-gradient(var(--sea-xl),var(--ob-vatten))}
 .ob-hav{position:absolute;inset:0}
 .ob-hav img{position:absolute}
 .ob-hav-sol{width:84px;right:12%;top:72px;animation:ob-sol 60s linear infinite}
 .ob-hav-o{width:min(62%,420px);left:-4%;bottom:74px}
 .ob-hav-bat{position:absolute;width:210px;height:104px;bottom:52px;left:0;animation:ob-over 34s linear infinite}
-.ob-hav-vag{position:absolute;left:-10%;right:-10%;bottom:0;height:80px;background:color-mix(in srgb,var(--sea) 42%,var(--white));border-radius:50% 50% 0 0/16px 16px 0 0;animation:ob-dyning 7s ease-in-out infinite}
-.ob-hav-vag-2{height:58px;background:color-mix(in srgb,var(--sea) 62%,var(--white));animation-delay:-3.5s}
+.ob-hav-vag{position:absolute;left:-10%;right:-10%;bottom:0;height:80px;background:var(--ob-vatten-2);border-radius:50% 50% 0 0/16px 16px 0 0;animation:ob-dyning 7s ease-in-out infinite}
+.ob-hav-vag-2{height:58px;background:var(--ob-vatten-3);animation-delay:-3.5s}
 @keyframes ob-sol{to{transform:rotate(360deg)}}
 @keyframes ob-over{from{transform:translateX(-230px)}to{transform:translateX(100vw)}}
 @keyframes ob-dyning{0%,100%{transform:translate(-1.5%,3px)}50%{transform:translate(1.5%,-3px)}}
@@ -145,7 +158,7 @@ export const OB_CSS = `
 .ob-steg{list-style:none;counter-reset:s;margin:14px 0 0;padding:0;display:grid;gap:12px}
 .ob-steg li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4}
 .ob-steg li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--sea-knapp);color:white;font-weight:700}
-@media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}
 @media (min-width:900px){
   .ob-grid{display:grid;grid-template-columns:minmax(0,1fr) 460px;height:100vh}
   .ob-karta{height:100vh;--karta-h:100vh;--lyft:0px}
@@ -157,7 +170,7 @@ export const OB_CSS = `
   .ob-iden-kort{grid-template-columns:repeat(3,1fr)}
   .ob-glas{padding:20px 24px 0}
   .ob-vykort{width:300px;right:24px;top:84px;padding:8px 8px 0}
-  .ob-vykort figcaption{font-size:16px;padding:10px 6px 12px}
+  .ob-vykort figcaption{display:block;font-size:16px;font-weight:700;line-height:1.2;padding:10px 6px 12px}
   .ob h1{font-size:32px}
 }
 `
