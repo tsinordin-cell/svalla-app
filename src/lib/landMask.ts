@@ -1120,49 +1120,39 @@ const MIN_MARGINAL_RUTOR = 160
 
 // Återanvändbara buffertar (växer vid behov, krymper aldrig)
 let _bufCells = 0
-let _g: Float32Array | null = null
+let _g: Int32Array | null = null
 let _from: Int32Array | null = null
-let _closed: Uint8Array | null = null
-let _heapId = new Int32Array(1 << 20)
-let _heapF = new Float32Array(1 << 20)
-let _heapN = 0
 
-function heapPush(id: number, f: number): void {
-  if (_heapN === _heapId.length) {
-    const ni = new Int32Array(_heapN * 2)
-    const nf = new Float32Array(_heapN * 2)
-    ni.set(_heapId); nf.set(_heapF)
-    _heapId = ni; _heapF = nf
-  }
-  let i = _heapN++
-  _heapId[i] = id; _heapF[i] = f
-  while (i > 0) {
-    const p = (i - 1) >> 1
-    if (_heapF[p]! <= _heapF[i]!) break
-    const ti = _heapId[p]!, tf = _heapF[p]!
-    _heapId[p] = _heapId[i]!; _heapF[p] = _heapF[i]!
-    _heapId[i] = ti; _heapF[i] = tf
-    i = p
-  }
-}
+// Kön med rutor som väntar på sin tur, se SNABBARE SÖKNING. Ett fack per
+// åttondels ruta i f. Posterna i ett fack är en kedja genom _koNasta, senast
+// inlagd först. Post 0 finns inte: 0 betyder tomt.
+let _koHuvud = new Int32Array(1 << 12)
+let _koId = new Int32Array(1 << 16)
+let _koG = new Int32Array(1 << 16)
+let _koNasta = new Int32Array(1 << 16)
+let _koAntal = 1
+let _koLedig = 0
 
-function heapPop(): number {
-  const id = _heapId[0]!
-  _heapN--
-  _heapId[0] = _heapId[_heapN]!; _heapF[0] = _heapF[_heapN]!
-  let i = 0
-  for (;;) {
-    const l = 2 * i + 1, r = l + 1
-    let m = i
-    if (l < _heapN && _heapF[l]! < _heapF[m]!) m = l
-    if (r < _heapN && _heapF[r]! < _heapF[m]!) m = r
-    if (m === i) break
-    const ti = _heapId[m]!, tf = _heapF[m]!
-    _heapId[m] = _heapId[i]!; _heapF[m] = _heapF[i]!
-    _heapId[i] = ti; _heapF[i] = tf
-    i = m
+function koIn(fack: number, id: number, g: number): void {
+  if (fack >= _koHuvud.length) {
+    const ny = new Int32Array(Math.max(_koHuvud.length * 2, fack + 1))
+    ny.set(_koHuvud)
+    _koHuvud = ny
   }
-  return id
+  let e = _koLedig
+  if (e !== 0) _koLedig = _koNasta[e]!
+  else {
+    if (_koAntal === _koId.length) {
+      const ni = new Int32Array(_koAntal * 2), ng = new Int32Array(_koAntal * 2), nn = new Int32Array(_koAntal * 2)
+      ni.set(_koId); ng.set(_koG); nn.set(_koNasta)
+      _koId = ni; _koG = ng; _koNasta = nn
+    }
+    e = _koAntal++
+  }
+  _koId[e] = id
+  _koG[e] = g
+  _koNasta[e] = _koHuvud[fack]!
+  _koHuvud[fack] = e
 }
 
 const cellCenterLat = (r: number): number => R.bbox.s + (r + 0.5) * R.cellLat
@@ -2461,27 +2451,15 @@ for (const rals of RALSAR) {
 const LANGSTEG_FRITT = 4
 const HINDERBIT = new Uint8Array(BITS.length)
 for (let i = 0; i < BITS.length; i++) HINDERBIT[i] = BITS[i]! | FINBIT[i]! | RALSBIT[i]! | TULLBIT[i]!
-const LANG_DR: number[] = [], LANG_DC: number[] = [], LANG_DW: number[] = []
+const LANG_DR: number[] = [], LANG_DC: number[] = []
 for (const [x, y] of [[1, 2], [1, 3], [2, 3]] as const) {
   for (const [p, q] of [[x, y], [y, x]] as const) {
     for (const sr of [-1, 1]) for (const sc of [-1, 1]) {
-      LANG_DR.push(p * sr); LANG_DC.push(q * sc); LANG_DW.push(Math.hypot(p, q))
+      LANG_DR.push(p * sr); LANG_DC.push(q * sc)
     }
   }
 }
 const ROT5 = Math.sqrt(5), ROT10 = Math.sqrt(10), ROT13 = Math.sqrt(13)
-
-/** Ligger rutan i öppet vatten, så att de långa stegen får tas från den? Se LÅNGA STEG. */
-function vidoppen(r: number, c: number): boolean {
-  if (r < LANGSTEG_FRITT || c < LANGSTEG_FRITT || r >= R.rows - LANGSTEG_FRITT || c >= R.cols - LANGSTEG_FRITT) return false
-  for (let rr = r - LANGSTEG_FRITT; rr <= r + LANGSTEG_FRITT; rr++) {
-    const bas = rr * R.cols
-    for (let i = bas + c - LANGSTEG_FRITT; i <= bas + c + LANGSTEG_FRITT; i++) {
-      if ((HINDERBIT[i >> 3]! & (1 << (i & 7))) !== 0) return false
-    }
-  }
-  return true
-}
 
 /**
  * Kortaste vägen mellan två rutor som ligger dr rader och dc kolumner isär,
@@ -2495,6 +2473,247 @@ function avstand32(dr: number, dc: number): number {
   if (2 * y <= x) return (x - 2 * y) * ROT10 + (3 * y - x) * ROT5
   if (3 * y <= 2 * x) return (2 * x - 3 * y) * ROT5 + (2 * y - x) * ROT13
   return (x - y) * ROT13 + (3 * y - 2 * x) * Math.SQRT2
+}
+
+// ── SNABBARE SÖKNING (2026-12-29) ─────────────────────────────────────────
+//
+// Sedan sökningen körs två gånger (se kortasteVag) tog en väg som räknas på
+// begäran 3,7 gånger så lång tid som förut. MÄTT 2026-12-29 på var 40:e
+// färdigräknad rutt, 77 stycken: 41,7 s före de två sökningarna, 153,5 s
+// efter. Fyra ändringar tar tillbaka tiden: 40,6 s på samma 77 rutter, och
+// den längsta sökningen 4,4 s mot 27,2. Reglerna för var en väg får gå och
+// vad den kostar är desamma. Det som ändras är hur fort den billigaste hittas.
+//
+// 1. KOSTNADER I HELTAL. En ruta är ENHET (16 384) enheter. Varje steg kostar
+//    sin längd avrundad uppåt, och uppskattningen till målet avrundas nedåt,
+//    så den lovar aldrig för mycket. Med flyttal blev två lika långa vägar
+//    olika på sista decimalen beroende på i vilken ordning stegen lades ihop.
+//    Nu är lika långa vägar exakt lika, och det är det som gör punkt 2 och 4
+//    möjliga.
+//
+// 2. KÖ MED FACK. Rutorna som väntar på sin tur låg i en sorterad hög. Med
+//    flera miljoner väntande rutor var högen den största enskilda kostnaden
+//    (MÄTT: en hög med ett jämförelsesteg till gjorde hela sökningen 45
+//    procent långsammare). Nu ligger de i fack efter f, en åttondels ruta per
+//    fack, och facken töms i ordning. Inom ett fack tas rutorna i den ordning
+//    de ligger, så en ruta kan få en bättre väg efter att den har behandlats.
+//    Då behandlas den igen: en post i kön gäller bara om rutans kostnad är
+//    densamma som när posten lades in. Sökningen slutar när målets fack är
+//    tomt. Utanför sunden kan ingen väntande ruta då ge målet en billigare
+//    väg, och vägen är den billigaste som finns.
+//
+//    I ETT SUND GÄLLER DET INTE HELT, och gjorde det inte förut heller. Ett
+//    steg längs en mittlinje kostar mindre än avståndet (se RALSSTEG), så
+//    uppskattningen ligger där upp till en femtedel av kedjans längd för
+//    högt (se HEURISTIC_WEIGHT). Börjar och slutar vägen i eller intill ett
+//    sund kan sökningen sluta innan vägen längs mittlinjen är funnen. MÄTT
+//    2026-12-29 mot en sökning utan uppskattning (sokProv.utanUppskattning):
+//    480 slumpade par med båda ändar inom 300 m från samma sunds mittlinje,
+//    960 sökningar: 7 var dyrare än den billigaste vägen, som mest 0,32
+//    rutor. Ett par i Farstavikens inlopp, funnet av en oberoende granskning
+//    samma dag: 1,26 rutor. 92 par med ändarna 2 till 10 km från ett sund:
+//    ingen. Alla 212 färdigräknade hamnpar som ligger högst 10 km isär, 36
+//    av dem med båda ändar inom 3 km från ett sund: ingen. Linjen går i
+//    vatten i alla fall. Det som kan hända är att den går bredvid mittlinjen
+//    en bit i stället för på den.
+//
+//    Förut behandlades dessutom en ruta bara en gång, och då kunde en ruta
+//    bli klar innan dess billigaste väg var funnen. MÄTT på de 77 rutterna,
+//    154 sökningar: i 11 hittar den nya sökningen en väg som är 1,2 till 4,1
+//    rutor billigare än den gamla. I övriga skiljer kostnaden högst 0,24
+//    rutor, vilket är avrundningen till hela enheter.
+//
+//    Taket MAX_EXPANSIONS räknar varje behandling, också den andra av samma
+//    ruta. MÄTT: som mest 8,7 miljoner i en sökning (Mörkö till Grisslehamn,
+//    219 km), mot taket 20.
+//
+// 3. KARTA ÖVER FRITT VATTEN. För sökrutan räknas en gång hur långt varje ruta
+//    har till närmaste hinder (se HINDERBIT), upp till FRI_TAK rutor. Förut
+//    prövades 81 rutor kring varje behandlad ruta. Kartan delas av de två
+//    sökningarna (se kortasteVag). Den räknas för hela sökrutan, vad
+//    sökningen än når: under 1 ms för den minsta rutan, cirka 200 ms för de
+//    längsta sträckorna. Minst FRITT_STEG fria rutor: de åtta grannarna är vatten,
+//    ingen ligger intill land, i ett sunds trånga stycke eller på en
+//    mittlinje, så proven i det vanliga steget går igenom och inget påslag
+//    läggs på. Minst LANGSTEG_FRITT: också de långa stegen, se LÅNGA STEG.
+//
+// 4. GALLRING. I fritt vatten går den billigaste vägen rakt. Kom vägen in i
+//    rutan med ett steg och går vidare med ett annat, och det finns en
+//    strikt billigare väg mellan samma två rutor genom rutor som säkert är
+//    fria, då ligger de två stegen aldrig efter varandra i en billigaste väg,
+//    och steget vidare behöver inte prövas. Vilka steg som behålls beror på
+//    riktningen in och på hur mycket fritt vatten rutan har, och står i en
+//    tabell som räknas fram en gång (se byggBehall). Långt ute blir det tre
+//    till sex steg av 32: rakt fram och de närmaste på var sida. Startrutan
+//    har ingen riktning och prövar alla.
+//
+// LINJERNA FLYTTAR SIG EN GÅNG. Två vägar som kostar lika valdes förut efter
+// flyttalens sista decimal, nu efter ordningen i facket. Vilken som väljs är
+// lika godtyckligt som förut, men det blir en annan. MÄTT på alla 3 063
+// färdigräknade rutter, räknade om med den nya sökningen: 57 har samma linje,
+// 158 skiljer mindre än en halv meter i längd, 1 569 blev kortare och 1 279
+// längre. Hälften av de 3 006 ändrade skiljer mindre än 9 m. Som mest
+// 158 m kortare (Saltsjöbaden till Arholma, 95 km) och 259 m längre (Eknö
+// till Ornö, 39 km). Summan blev 4,7 km kortare av 174 289. 794 rutter går på
+// andra sidan om någon kobbe eller ö än förut. Antalet punkter och svängar
+// är detsamma inom en procent. Att sökningen inte kan skilja två så lika
+// vägar åt beror på rutnätets 32 riktningar, se LÅNGA STEG.
+//
+// Kostnaderna ryms i 32 bitar så länge en väg kostar under 100 000 rutor,
+// alltså 2 500 km. Rastret är 240 km från hörn till hörn.
+const ENHET = 1 << 14
+const KO_SKIFT = 11
+const OANDLIGT = 0x7fffffff
+const FRITT_STEG = 2
+const FRI_TAK = 8
+const PASLAG = NEAR_LAND_PENALTY * ENHET
+/** Avgiften i sundens trånga stycken (se TULL) i hela enheter. */
+const TULL_HEL = new Map<number, number>()
+for (const [ruta, avgift] of TULL) TULL_HEL.set(ruta, Math.round(avgift * ENHET))
+const KOST8 = RASTER_DW.map(w => Math.ceil(w * ENHET))
+/** De 32 riktningarna i varvsordning, och var i listan ett steg (dr, dc) står. */
+const VARV_DR: number[] = [], VARV_DC: number[] = [], VARV_KOST: number[] = [], VARV_KORT: boolean[] = []
+const VARV_PLATS = new Int8Array(49).fill(-1)
+{
+  const alla: Array<[number, number, boolean]> = []
+  for (let k = 0; k < 8; k++) alla.push([RASTER_DR[k]!, RASTER_DC[k]!, true])
+  for (let k = 0; k < LANG_DR.length; k++) alla.push([LANG_DR[k]!, LANG_DC[k]!, false])
+  alla.sort((p, q) => Math.atan2(p[0], p[1]) - Math.atan2(q[0], q[1]))
+  alla.forEach(([dr, dc, kort], i) => {
+    VARV_DR.push(dr); VARV_DC.push(dc); VARV_KORT.push(kort)
+    VARV_KOST.push(Math.ceil(Math.hypot(dr, dc) * ENHET))
+    VARV_PLATS[(dr + 3) * 7 + dc + 3] = i
+  })
+}
+
+/**
+ * Tabellen för gallringen: vilka steg som ska prövas från en ruta, som en bit
+ * per riktning i varvsordning. Plats: (sökning * (FRI_TAK + 1) + fritt) * 33 +
+ * riktningen in + 1, där sökning är 1 med långa steg och 0 utan, fritt är
+ * rutans värde i kartan över fritt vatten och riktningen in är -1 för en ruta
+ * utan föregångare.
+ *
+ * Ett steg j stryks efter ett steg i när det finns en väg på högst tre steg
+ * från rutan före till rutan efter som kostar strikt mindre än i och j
+ * tillsammans. Varje steg på den vägen ska vara säkert att ta till ren
+ * längdkostnad: en ruta d rutor bort har minst fritt - 1 - d fria rutor kring
+ * sig, och det ska räcka till FRITT_STEG för ett kort steg och LANGSTEG_FRITT
+ * för ett långt. Vägen ska också hålla sig inom rektangeln kring de tre
+ * rutorna, för de ligger alla i sökrutan, och då gör vägen det med.
+ */
+function byggBehall(): Int32Array {
+  const T = new Int32Array(2 * (FRI_TAK + 1) * 33)
+  for (let langa = 0; langa < 2; langa++) {
+    for (let fritt = FRITT_STEG + 1; fritt <= FRI_TAK; fritt++) {
+      const far = (wr: number, wc: number, k: number): boolean => {
+        const kvar = fritt - 1 - Math.max(Math.abs(wr), Math.abs(wc))
+        return VARV_KORT[k]! ? kvar >= FRITT_STEG : langa === 1 && kvar >= LANGSTEG_FRITT
+      }
+      // Rektangeln kring rutan före (pr, pc), rutan själv (0, 0) och rutan efter (yr, yc).
+      let rMin = 0, rMax = 0, cMin = 0, cMax = 0
+      const billigare = (wr: number, wc: number, yr: number, yc: number, kvar: number, steg: number): boolean => {
+        // Framme. Varje steg hit kostade strikt mindre än det som var kvar,
+        // så vägen är strikt billigare än de två stegen.
+        if (wr === yr && wc === yc) return true
+        if (steg === 0 || avstand32(Math.abs(yr - wr), Math.abs(yc - wc)) * ENHET >= kvar) return false
+        for (let k = 0; k < 32; k++) {
+          if (VARV_KOST[k]! >= kvar || !far(wr, wc, k)) continue
+          const nr = wr + VARV_DR[k]!, nc = wc + VARV_DC[k]!
+          if (nr < rMin || nr > rMax || nc < cMin || nc > cMax) continue
+          if (billigare(nr, nc, yr, yc, kvar - VARV_KOST[k]!, steg - 1)) return true
+        }
+        return false
+      }
+      let alla = 0
+      for (let k = 0; k < 32; k++) if (far(0, 0, k)) alla |= 1 << k
+      const bas = (langa * (FRI_TAK + 1) + fritt) * 33
+      T[bas] = alla
+      for (let i = 0; i < 32; i++) {
+        let mask = alla
+        for (let j = 0; j < 32; j++) {
+          if ((alla & (1 << j)) === 0) continue
+          const pr = -VARV_DR[i]!, pc = -VARV_DC[i]!, yr = VARV_DR[j]!, yc = VARV_DC[j]!
+          rMin = Math.min(pr, 0, yr); rMax = Math.max(pr, 0, yr); cMin = Math.min(pc, 0, yc); cMax = Math.max(pc, 0, yc)
+          if (billigare(pr, pc, yr, yc, VARV_KOST[i]! + VARV_KOST[j]!, 3)) mask &= ~(1 << j)
+        }
+        T[bas + i + 1] = mask
+      }
+    }
+  }
+  return T
+}
+let _behall: Int32Array | null = null
+
+/**
+ * För testerna (sokning.test.ts). kostnad är vad den billigaste vägen kostade
+ * i den senaste sökningen med bara de åtta stegen (plats 0) och med långa steg
+ * (plats 1), i enheter (se ENHET), eller -1 om ingen väg fanns.
+ *
+ * De tre strömbrytarna ger samma väg på ett långsammare sätt, och testet
+ * prövar att kostnaden då är densamma:
+ *   - utanGallring: alla steg prövas i fritt vatten.
+ *   - utanFritt: kartan över fritt vatten styr bara de långa stegen. De åtta
+ *     stegen går genom alla prov och påslag, ruta för ruta, som nära land.
+ *   - utanUppskattning: avståndet till målet räknas som noll. Sökningen går
+ *     då i ren kostnadsordning och hittar alltid den billigaste vägen, också
+ *     i sunden.
+ */
+export const sokProv = { utanGallring: false, utanFritt: false, utanUppskattning: false, kostnad: [-1, -1] as [number, number] }
+
+/** Marginalen som den senaste lyckade sökningen fann sin väg med, och om den senaste sökningen gick igenom hela den största rutan utan att nå målet. */
+let _lyckadMarginal = 0
+let _ingenVag = false
+
+// Kartan över fritt vatten för sökrutan: för varje ruta avståndet till
+// närmaste hinder eller till rastrets kant, räknat i rutor åt alla åtta håll,
+// högst FRI_TAK. Kartan täcker sökrutan och FRI_TAK - 1 rutor utanför, så att
+// ett hinder strax utanför rutan räknas med.
+let _fri: Uint8Array | null = null
+let _friRuta = ''
+let _friR0 = 0, _friC0 = 0, _friW = 0
+
+function fyllFri(r0: number, c0: number, r1: number, c1: number): void {
+  const ruta = `${r0},${c0},${r1},${c1}`
+  if (ruta === _friRuta) return
+  const a0 = Math.max(0, r0 - FRI_TAK + 1), a1 = Math.min(R.rows - 1, r1 + FRI_TAK - 1)
+  const b0 = Math.max(0, c0 - FRI_TAK + 1), b1 = Math.min(R.cols - 1, c1 + FRI_TAK - 1)
+  const W = b1 - b0 + 1, n = (a1 - a0 + 1) * W
+  if (!_fri || _fri.length < n) _fri = new Uint8Array(n)
+  const F = _fri
+  // Uppifrån och ner: hinder ovanför och till vänster.
+  for (let r = a0; r <= a1; r++) {
+    const rad = (r - a0) * W, bas = r * R.cols
+    const kantR = Math.min(r + 1, R.rows - r)
+    for (let c = b0; c <= b1; c++) {
+      const i = rad + c - b0, nr = bas + c
+      if ((HINDERBIT[nr >> 3]! & (1 << (nr & 7))) !== 0) { F[i] = 0; continue }
+      let v = Math.min(FRI_TAK, kantR, c + 1, R.cols - c)
+      if (r > a0) {
+        let t = F[i - W]! + 1; if (t < v) v = t
+        if (c > b0) { t = F[i - W - 1]! + 1; if (t < v) v = t }
+        if (c < b1) { t = F[i - W + 1]! + 1; if (t < v) v = t }
+      }
+      if (c > b0) { const t = F[i - 1]! + 1; if (t < v) v = t }
+      F[i] = v
+    }
+  }
+  // Nerifrån och upp: hinder nedanför och till höger.
+  for (let r = a1; r >= a0; r--) {
+    const rad = (r - a0) * W
+    for (let c = b1; c >= b0; c--) {
+      const i = rad + c - b0
+      let v = F[i]!
+      if (v === 0) continue
+      if (r < a1) {
+        let t = F[i + W]! + 1; if (t < v) v = t
+        if (c > b0) { t = F[i + W - 1]! + 1; if (t < v) v = t }
+        if (c < b1) { t = F[i + W + 1]! + 1; if (t < v) v = t }
+      }
+      if (c < b1) { const t = F[i + 1]! + 1; if (t < v) v = t }
+      F[i] = v
+    }
+  }
+  _friRuta = ruta; _friR0 = a0; _friC0 = b0; _friW = W
 }
 
 /**
@@ -2570,9 +2789,14 @@ function vagLangd(vag: Array<[number, number]>): number {
  * Summan av alla rutter blev 866 km kortare, 0,49 procent.
  *
  * Det kostar tid: två sökningar i stället för en, och sökningen med långa
- * steg prövar 32 steg per ruta i öppet vatten. MÄTT: hela omräkningen av de
+ * steg prövade 32 steg per ruta i öppet vatten. MÄTT: hela omräkningen av de
  * färdiga rutterna gick från 1 101 s till mellan 1 553 och 1 716 s i fyra
  * processer.
+ *
+ * Sedan sökningen gjordes om samma dag (se SNABBARE SÖKNING) prövas tre till
+ * sex steg långt ute, och omräkningen tar 437 till 512 s i fyra processer
+ * (tre körningar). Talet 1 101 s är från en tidigare mätning och är inte
+ * mätt om.
  */
 function kortasteVag(
   startLat: number, startLng: number,
@@ -2581,7 +2805,14 @@ function kortasteVag(
   val: { exaktaAndar?: boolean },
 ): Array<[number, number]> | null {
   const langa = sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val, true)
-  const atta = sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val, false)
+  // De två sökningarna når samma rutor: ett långt steg går bara genom fritt
+  // vatten, där de åtta stegen också går. Fann den första ingen väg i den
+  // största rutan gör den andra det inte heller, och behövde den första den
+  // större rutan börjar den andra där. Förut söktes den mindre rutan igenom en
+  // gång till i onödan. Kartan över fritt vatten (fyllFri) är då också redan
+  // räknad för rätt ruta.
+  if (!langa && _ingenVag) return null
+  const atta = sokVag(startLat, startLng, endLat, endLng, langa ? _lyckadMarginal : marginMultiplier, val, false)
   if (!langa || !atta) return langa ?? atta
   return vagLangd(atta) < vagLangd(langa) ? atta : langa
 }
@@ -2593,6 +2824,8 @@ function sokVag(
   val: { exaktaAndar?: boolean },
   langa: boolean,
 ): Array<[number, number]> | null {
+  sokProv.kostnad[langa ? 1 : 0] = -1
+  _ingenVag = false
   if (!inMaskCoverage(startLat, startLng) || !inMaskCoverage(endLat, endLng)) return null
 
   const a = snapToWaterCell(startLat, startLng)
@@ -2630,92 +2863,111 @@ function sokVag(
   const cells = H * Wd
 
   if (cells > _bufCells) {
-    _g = new Float32Array(cells)
+    _g = new Int32Array(cells)
     _from = new Int32Array(cells)
-    _closed = new Uint8Array(cells)
     _bufCells = cells
   }
-  const g = _g!, from = _from!, closed = _closed!
-  closed.fill(0, 0, cells)
-  g.fill(Infinity, 0, cells)
-  _heapN = 0
+  const g = _g!, from = _from!
+  g.fill(OANDLIGT, 0, cells)
+  fyllFri(r0, c0, r1, c1)
+  const fri = _fri!, friW = _friW, friBas = (r0 - _friR0) * friW + (c0 - _friC0)
+  const behall = (_behall ??= byggBehall())
+  const behallBas = (langa ? FRI_TAK + 1 : 0) * 33
 
   const idx = (r: number, c: number): number => (r - r0) * Wd + (c - c0)
   const startId = idx(ar, ac), targetId = idx(br, bc)
   // Uppskattningen följer stegen: med långa steg avståndet i 32 riktningar,
-  // annars i åtta.
-  const h = langa
-    ? (r: number, c: number): number => avstand32(Math.abs(r - br), Math.abs(c - bc)) * HEURISTIC_WEIGHT
+  // annars i åtta. I hela enheter, avrundat nedåt.
+  const h = sokProv.utanUppskattning
+    ? (_r: number, _c: number): number => 0
+    : langa
+    ? (r: number, c: number): number => Math.floor(avstand32(Math.abs(r - br), Math.abs(c - bc)) * HEURISTIC_WEIGHT * ENHET)
     : (r: number, c: number): number => {
         const dr2 = Math.abs(r - br), dc2 = Math.abs(c - bc)
-        return (dr2 + dc2 + (Math.SQRT2 - 2) * Math.min(dr2, dc2)) * HEURISTIC_WEIGHT
+        return Math.floor((dr2 + dc2 + (Math.SQRT2 - 2) * Math.min(dr2, dc2)) * HEURISTIC_WEIGHT * ENHET)
       }
+  // Kön, se SNABBARE SÖKNING. Facket räknas från startens f. Längs en
+  // mittlinje kan f sjunka något (se RALSSTEG), och då läggs rutan i facket
+  // som töms just nu.
+  const fBas = h(ar, ac)
+  let nu = 0, hogst = 0
+  _koHuvud.fill(0)
+  _koAntal = 1
+  _koLedig = 0
   g[startId] = 0
   from[startId] = -1
-  heapPush(startId, h(ar, ac))
+  koIn(0, startId, 0)
 
   let expanded = 0
   let found = false
-  while (_heapN > 0) {
-    const id = heapPop()
-    if (id === targetId) { found = true; break }
-    if (closed[id] === 1) continue
-    closed[id] = 1
+  for (;;) {
+    const post = _koHuvud[nu]!
+    if (post === 0) {
+      if (found || nu >= hogst) break
+      nu++
+      continue
+    }
+    _koHuvud[nu] = _koNasta[post]!
+    const id = _koId[post]!, g0 = _koG[post]!
+    _koNasta[post] = _koLedig
+    _koLedig = post
+    // Rutan har fått en billigare väg sedan posten lades in: posten gäller inte.
+    if (g0 !== g[id]!) continue
+    // Målet behandlas inte. Sökningen går facket ut, se SNABBARE SÖKNING.
+    if (id === targetId) { found = true; continue }
     if (++expanded > MAX_EXPANSIONS) return null
-    const r = r0 + ((id / Wd) | 0), c = c0 + (id % Wd)
-    const g0 = g[id]!
+    const rr = (id / Wd) | 0, cc = id - rr * Wd
+    const r = r0 + rr, c = c0 + cc
     const ruta = r * R.cols + c
+    const fritt = fri[friBas + rr * friW + cc]!
+    if (fritt > FRITT_STEG && !sokProv.utanFritt) {
+      // Fritt vatten: stegen kostar bara sin längd, och tabellen säger vilka
+      // som behöver prövas.
+      const fore = from[id]!
+      const plats = fore === -1 || sokProv.utanGallring ? 0 : VARV_PLATS[(rr - ((fore / Wd) | 0) + 3) * 7 + (cc - (fore % Wd)) + 3]! + 1
+      let steg = behall[behallBas + fritt * 33 + plats]!
+      while (steg !== 0) {
+        const bit = steg & -steg
+        steg ^= bit
+        const k = 31 - Math.clz32(bit)
+        const nr = r + VARV_DR[k]!, nc = c + VARV_DC[k]!
+        if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
+        const nid = idx(nr, nc)
+        const ng = g0 + VARV_KOST[k]!
+        if (ng < g[nid]!) {
+          g[nid] = ng
+          from[nid] = id
+          let fack = (ng + h(nr, nc) - fBas) >> KO_SKIFT
+          if (fack < nu) fack = nu
+          else if (fack > hogst) hogst = fack
+          koIn(fack, nid, ng)
+        }
+      }
+      continue
+    }
     const harLand = landNr(ruta)
     const finUt = finMask(ruta)
     // Vanliga steg: bara från vatten till vatten. Från en landruta på en kedja
     // går vägen bara vidare längs kedjan.
-    // I öppet vatten (se LÅNGA STEG) är ingen ruta intill land, spärrad eller
-    // avgiftsbelagd, så de åtta stegen kostar bara sin längd och proven nedan
-    // behövs inte.
-    const oppet = langa && !harLand && vidoppen(r, c)
-    if (oppet) for (let k = 0; k < 8; k++) {
-      const nr = r + RASTER_DR[k]!, nc = c + RASTER_DC[k]!
-      if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
-      const nid = idx(nr, nc)
-      if (closed[nid] === 1) continue
-      const ng = g0 + RASTER_DW[k]!
-      if (ng < g[nid]!) {
-        g[nid] = ng
-        from[nid] = id
-        heapPush(nid, ng + h(nr, nc))
-      }
-    }
-    else if (!harLand) for (let k = 0; k < 8; k++) {
+    if (!harLand) for (let k = 0; k < 8; k++) {
       const nr = r + RASTER_DR[k]!, nc = c + RASTER_DC[k]!
       if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
       if (filLand(nr, nc)) continue
       if (k >= 4 && (filLand(nr, c) || filLand(r, nc))) continue // hörnregel
       const nid = idx(nr, nc)
-      if (closed[nid] === 1) continue
       const till = nr * R.cols + nc
       // Kartan har land längs steget i någon av de två rutorna (se FINMASKEN).
       if ((finUt & FIN_UT[k]!) !== 0 || (finMask(till) & FIN_IN[k]!) !== 0) continue
       if (k >= 4 && ((finMask(nr * R.cols + c) & FIN_HORN_R[k]!) !== 0 || (finMask(r * R.cols + nc) & FIN_HORN_K[k]!) !== 0)) continue
-      const ng = g0 + RASTER_DW[k]! + (cellNearLand(nr, nc) ? NEAR_LAND_PENALTY : 0)
-        + (iTull(till) && !iTull(ruta) ? TULL.get(till)! : 0)
+      const ng = g0 + KOST8[k]! + (cellNearLand(nr, nc) ? PASLAG : 0)
+        + (iTull(till) && !iTull(ruta) ? TULL_HEL.get(till)! : 0)
       if (ng < g[nid]!) {
         g[nid] = ng
         from[nid] = id
-        heapPush(nid, ng + h(nr, nc))
-      }
-    }
-    // Långa steg i öppet vatten, se LÅNGA STEG. Rutorna de går genom har
-    // inget påslag, så steget kostar bara sin längd.
-    if (oppet) for (let k = 0; k < LANG_DR.length; k++) {
-      const nr = r + LANG_DR[k]!, nc = c + LANG_DC[k]!
-      if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
-      const nid = idx(nr, nc)
-      if (closed[nid] === 1) continue
-      const ng = g0 + LANG_DW[k]!
-      if (ng < g[nid]!) {
-        g[nid] = ng
-        from[nid] = id
-        heapPush(nid, ng + h(nr, nc))
+        let fack = (ng + h(nr, nc) - fBas) >> KO_SKIFT
+        if (fack < nu) fack = nu
+        else if (fack > hogst) hogst = fack
+        koIn(fack, nid, ng)
       }
     }
     // Steg längs en kedja. Mellan två vattenrutor finns det vanliga steget
@@ -2725,31 +2977,52 @@ function sokVag(
       const nr = (granne / R.cols) | 0, nc = granne % R.cols
       if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
       const nid = idx(nr, nc)
-      if (closed[nid] === 1) continue
       // En kedja med avgift har inget påslag per steg, se RALSSTEG.
-      const ng = g0 + (RALSLANGD.get(ralsNyckel(ruta, granne)) ?? 1) * RALSSTEG
-        + (RALSMEDTULL.has(granne) ? 0 : cellNearLand(nr, nc) ? NEAR_LAND_PENALTY : 0)
-        + (iTull(granne) && !iTull(ruta) ? TULL.get(granne)! : 0)
+      const ng = g0 + Math.max(1, Math.round((RALSLANGD.get(ralsNyckel(ruta, granne)) ?? 1) * RALSSTEG * ENHET))
+        + (RALSMEDTULL.has(granne) ? 0 : cellNearLand(nr, nc) ? PASLAG : 0)
+        + (iTull(granne) && !iTull(ruta) ? TULL_HEL.get(granne)! : 0)
       if (ng < g[nid]!) {
         g[nid] = ng
         from[nid] = id
-        heapPush(nid, ng + h(nr, nc))
+        let fack = (ng + h(nr, nc) - fBas) >> KO_SKIFT
+        if (fack < nu) fack = nu
+        else if (fack > hogst) hogst = fack
+        koIn(fack, nid, ng)
+      }
+    }
+    // Bara i testerna (sokProv.utanFritt): de långa stegen, som annars tas i
+    // grenen för fritt vatten ovan.
+    if (sokProv.utanFritt && langa && fritt > LANGSTEG_FRITT) for (let k = 0; k < 32; k++) {
+      if (VARV_KORT[k]!) continue
+      const nr = r + VARV_DR[k]!, nc = c + VARV_DC[k]!
+      if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
+      const nid = idx(nr, nc)
+      const ng = g0 + VARV_KOST[k]!
+      if (ng < g[nid]!) {
+        g[nid] = ng
+        from[nid] = id
+        let fack = (ng + h(nr, nc) - fBas) >> KO_SKIFT
+        if (fack < nu) fack = nu
+        else if (fack > hogst) hogst = fack
+        koIn(fack, nid, ng)
       }
     }
   }
+  sokProv.kostnad[langa ? 1 : 0] = found ? g[targetId]! : -1
   // Ingen väg inom sub-gridet? Prova med tre gånger marginalen innan vi ger
   // upp — omvägen kan ligga utanför den första rutan.
   if (!found) {
-    return marginMultiplier < 1.2
-      ? sokVag(startLat, startLng, endLat, endLng, marginMultiplier * 3, val, langa)
-      : null
+    if (marginMultiplier < 1.2) return sokVag(startLat, startLng, endLat, endLng, marginMultiplier * 3, val, langa)
+    _ingenVag = true
+    return null
   }
+  _lyckadMarginal = marginMultiplier
 
   const rutor: number[] = []
   for (let cur = targetId; cur !== -1; cur = from[cur]!) {
     const ruta = (r0 + ((cur / Wd) | 0)) * R.cols + c0 + (cur % Wd)
     // Ett långt steg: lägg in rutorna längs linjen, så att kedjan går ruta
-    // för ruta som förut. De ligger alla i öppet vatten (se vidoppen).
+    // för ruta som förut. De ligger alla i öppet vatten (se LÅNGA STEG).
     if (rutor.length > 0) {
       const forra = rutor[rutor.length - 1]!
       const fr = (forra / R.cols) | 0, fc = forra % R.cols
