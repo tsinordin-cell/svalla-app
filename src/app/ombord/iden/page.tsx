@@ -55,7 +55,7 @@ export default function Page() {
         <div className="ob-iden-kort">
           {DELAR.map(d => (
             <section key={d.namn} className="ob-ide">
-              <header><span className="ob-ikon"><Icon name={d.ikon} size={26} malad /></span><div><h2>{d.namn}</h2><small>{d.vem}</small></div></header>
+              <header><span className="ob-ikon"><Icon name={d.ikon} size={34} malad /></span><div><h2>{d.namn}</h2><small>{d.vem}</small></div></header>
               <p>{d.text}</p>
               {d.lank && <Link href={d.lank[0]} prefetch={false} className="ob-lank">{d.lank[1]}<Icon name="arrowRight" size={16} stroke={2.4} /></Link>}
             </section>
