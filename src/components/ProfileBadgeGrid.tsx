@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ACHIEVEMENTS } from '@/lib/achievements'
+import { markenAttVisa } from '@/lib/achievements'
 import Icon from '@/components/Icon'
 
 const LOCKED_DEFAULT = 4
@@ -9,8 +9,9 @@ const LOCKED_DEFAULT = 4
 export default function ProfileBadgeGrid({ unlockedIds }: { unlockedIds: string[] }) {
   const [showAll, setShowAll] = useState(false)
 
-  const unlockedAch = ACHIEVEMENTS.filter(a => unlockedIds.includes(a.id))
-  const lockedAch   = ACHIEVEMENTS.filter(a => !unlockedIds.includes(a.id))
+  const marken = markenAttVisa(unlockedIds)
+  const unlockedAch = marken.filter(a => unlockedIds.includes(a.id))
+  const lockedAch   = marken.filter(a => !unlockedIds.includes(a.id))
   const visibleLocked = showAll ? lockedAch : lockedAch.slice(0, LOCKED_DEFAULT)
   const hiddenCount   = lockedAch.length - LOCKED_DEFAULT
   const badgesToShow  = [...unlockedAch, ...visibleLocked]
