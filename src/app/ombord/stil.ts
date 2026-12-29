@@ -69,7 +69,14 @@ export const OB_CSS = `
 .ob-skylt strong{display:block;font-family:var(--font-playfair,'Playfair Display'),Georgia,serif;font-size:24px;line-height:1.15}
 .ob-skylt span{display:block;margin-top:8px;font-size:14px;line-height:1.4}
 /* Sajtens flytande knappar och Thorkels hälsning låg ovanpå spelaren. */
-.fb-flytande,.fb-ruta{display:none!important}
+.fb-flytande,.fb-liten-ruta{display:none!important}
+.ob-sparat{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;font-size:14px;line-height:1.35;color:var(--txt3)}
+.ob-sparat svg{flex:none;color:var(--sea)}
+.ob-missad{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 16px 8px 8px;border-radius:14px;background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--txt);font-size:14px;line-height:1.3;animation:ob-text .4s ease both}
+.ob-missad img{width:52px;height:44px;border-radius:8px;object-fit:cover}
+.ob-missad span{flex:1}
+.ob-missad b{display:block;font-size:16px}
+.ob-missad svg{color:var(--acc-text,var(--acc))}
 .ob-scen{position:relative}
 .ob-scen .ob-yta{opacity:0;transition:opacity 1.1s ease}
 .ob-scen{background:var(--ob-vatten)}

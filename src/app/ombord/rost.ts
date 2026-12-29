@@ -8,6 +8,22 @@ import { LJUDFILER, type Sprak } from './data'
  * startades med ett tryck spela vidare av sig självt.
  */
 let gang = 0
+const sparade = new Map<string, string>()
+
+/**
+ * Hämtar turens röster till telefonen, så att de hörs även utan täckning.
+ * Svaret är true när alla är på plats.
+ */
+export async function forbered(nycklar: string[]): Promise<boolean> {
+  const filer = [...new Set(nycklar.map(n => LJUDFILER[n]?.src).filter((s): s is string => !!s))]
+  if (filer.length === 0) return false
+  await Promise.all(filer.filter(f => !sparade.has(f)).map(async f => {
+    const svar = await fetch(f)
+    if (!svar.ok) throw new Error(`ljud ${svar.status}`)
+    sparade.set(f, URL.createObjectURL(await svar.blob()))
+  }))
+  return true
+}
 let spelare: HTMLAudioElement | null = null
 let stada: (() => void) | null = null
 
@@ -52,7 +68,7 @@ export function las(o: Uppdrag) {
     a.addEventListener('timeupdate', visa)
     a.addEventListener('ended', slut)
     stada = () => { a.removeEventListener('timeupdate', visa); a.removeEventListener('ended', slut) }
-    a.src = fil.src
+    a.src = sparade.get(fil.src) ?? fil.src
     // Får ljudet inte spela går texten ändå.
     a.play().catch(() => { if (min === gang) las({ ...o, ljud: false }) })
     return
