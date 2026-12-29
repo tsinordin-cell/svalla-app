@@ -15216,9 +15216,9 @@ export const ISLANDS: Island[] = [
       bad: {
         beaches: [
           // KÄLLA: https://visitfoglo.ax/badplatser — "I Degerby finns Sintings badstrand", "ungefär 15 minuter på en lugn väg mellan gamla villor", "omklädningsrum, dass, lekplats, bord och grillplats, flytbrygga och hopptorn", "Följer du den lilla stigen från stranden mot vattnet kommer du till klippbadet" (läst 2026-12-29)
-          { name: 'Sintings badstrand', type: 'Strand och klippor', desc: 'Kommunal badstrand i Degerby med hopptorn, flytbrygga, lekplats, grillplats, omklädningsrum och utedass.', directions: 'En kvarts promenad från Degerby by.', insider_tip: 'Följ den lilla stigen från stranden så kommer du till ett klippbad.' },
+          { name: 'Sintings badstrand', type: 'klippbad', desc: 'Kommunal badstrand i Degerby med hopptorn, flytbrygga, lekplats, grillplats, omklädningsrum och utedass.', directions: 'En kvarts promenad från Degerby by.', insider_tip: 'Följ den lilla stigen från stranden så kommer du till ett klippbad.' },
           // KÄLLA: https://visitfoglo.ax/badplatser — "Längst ner i Hastersboda, i Storgetösund", "omklädningsrum, dass, lekplats, bord och en sjösättnings-ramp för båtar" (läst 2026-12-29)
-          { name: 'Hastersboda badstrand', type: 'Strand', desc: 'Kommunens andra badplats, vid Storgetösund. Här finns lekplats, omklädningsrum, utedass och en ramp för båtar.', directions: 'Längst ner i byn Hastersboda, 16 kilometer från Degerby.', insider_tip: 'Vandringsleden, discgolfen och caféet på Tältängen ligger i närheten.' },
+          { name: 'Hastersboda badstrand', type: 'badvik', desc: 'Kommunens andra badplats, vid Storgetösund. Här finns lekplats, omklädningsrum, utedass och en ramp för båtar.', directions: 'Längst ner i byn Hastersboda, 16 kilometer från Degerby.', insider_tip: 'Vandringsleden, discgolfen och caféet på Tältängen ligger i närheten.' },
         ],
       },
     },
@@ -15989,7 +15989,7 @@ export const ISLANDS: Island[] = [
       bad: {
         beaches: [
           // KÄLLA: https://sandvik.ax/gasthamn/ — "Vid stranden hittar du simstrand och två strandbastun.", "Utanför servicehuset ligger grillhuset med sex kolgrillar" ; https://www.sandvik.ax — "Färjhamnen 3 km" (läst 2026-12-29)
-          { name: 'Badstranden i Sandvik', type: 'Strand', desc: 'Badstrand vid gästhamnen och campingen, med lekplats och två bastur intill.', directions: 'I nordvästra delen av ön, 3 kilometer från färjehamnen.', insider_tip: 'Bastun går att boka, och utanför servicehuset finns ett grillhus med sex grillar.' },
+          { name: 'Badstranden i Sandvik', type: 'badvik', desc: 'Badstrand vid gästhamnen och campingen, med lekplats och två bastur intill.', directions: 'I nordvästra delen av ön, 3 kilometer från färjehamnen.', insider_tip: 'Bastun går att boka, och utanför servicehuset finns ett grillhus med sex grillar.' },
         ],
       },
     },
