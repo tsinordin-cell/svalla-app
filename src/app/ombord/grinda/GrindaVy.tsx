@@ -11,6 +11,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
+import Flikar from '../Flikar'
 import { GRINDA, QR, QR_RUTOR } from '../data'
 import { PlayIkon, StoppIkon } from '../ikoner'
 import { skrift } from '../linje'
@@ -49,12 +50,12 @@ export default function GrindaVy() {
       <div className="ob-grid under-klockan">
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
-            <OmbordKarta nalar={[{ id: 'grinda', nr: 1, namn: 'Grinda', ...PLATS, lage: spelar ? 'nu' : 'vantar' }]} bryggor={[]} bat={null}
-              fokus={{ typ: 'plats', ...PLATS }} tackt={tackt ?? 0} onNal={lyssna} foljText="Visa Grinda" etikett="Karta över Grinda" />
+            <OmbordKarta nalar={[{ id: 'grinda', namn: 'Grinda', ...PLATS, lage: 'nu' }]} bat={null} vy={{ typ: 'plats', ...PLATS, zoom: 13.1 }}
+              tackt={tackt ?? 0} onNal={lyssna} foljText="Visa Grinda" etikett="Karta över Grinda" />
           </div>
           <div className="ob-glas">
-            <Link href="/ombord" prefetch={false} className="ob-rund" aria-label="Till båtturen"><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>
-            <Link href="/ombord" prefetch={false} className="ob-pill">På båten<Icon name="chevronRight" size={16} stroke={2.4} /></Link>
+            <Link href="/" prefetch={false} className="ob-rund" aria-label="Till startsidan"><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>
+            <Flikar vald="grinda" />
           </div>
         </div>
 
@@ -62,7 +63,7 @@ export default function GrindaVy() {
           <button type="button" className="ob-handtag" aria-label={lage === 'karta' ? 'Visa Thorkel' : 'Visa hela kartan'}
             onClick={e => { e.stopPropagation(); window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); sattArk(lage === 'karta' ? 'start' : 'karta') }} />
           <div className="ob-topp" ref={titelRef}>
-            <ThorkelAvatar size={56} talking={spelar} priority />
+            <span className={spelar ? 'ob-figur ob-pratar' : 'ob-figur'}><ThorkelAvatar size={60} talking={spelar} priority /><span aria-hidden><i /><i /><i /><i /></span></span>
             <div><h1>Välkommen till Grinda</h1><p className="ob-under">Thorkel berättar när du kliver i land</p></div>
           </div>
           <div className="ob-innehall">
