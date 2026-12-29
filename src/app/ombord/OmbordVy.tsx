@@ -18,12 +18,12 @@ import { BRYGGOR, KLIPP, LANGD_KM, PLAN, type Klipp, type Riktning, type Sprak, 
 import { klippHar, kmVid, meningar, minutVid, motLinjen, sidaFor, skrift, vartTitta } from './linje'
 import { hav, las, tyst } from './rost'
 import { OB_CSS } from './stil'
-import { LjudIkon, NastaIkon, PausIkon, PlayIkon } from './ikoner'
+import { Laddar, LjudIkon, NastaIkon, PausIkon, PlayIkon } from './ikoner'
 import Flikar from './Flikar'
 import type { Nal, Vy } from './scen'
 import type { Bat } from './typer'
 
-const OmbordKarta = dynamic(() => import('./OmbordKarta'), { ssr: false, loading: () => <div className="ob-yta" /> })
+const OmbordKarta = dynamic(() => import('./OmbordKarta'), { ssr: false, loading: () => <Laddar /> })
 
 const PLATSER = KLIPP.filter(k => k.lat !== undefined)
 /** Provturen: så många minuter går på en sekund när Thorkel är tyst. */
@@ -58,7 +58,11 @@ const T = {
   },
 } as const
 
-const VIDARE = [['/o/vaxholm', 'Vaxholm'], ['/o/grinda', 'Grinda'], ['/o/fjaderholmarna', 'Fjäderholmarna']] as const
+const VIDARE = [
+  ['/o/vaxholm', 'Vaxholm', KLIPP.find(k => k.id === 'vaxholm')?.foto?.url],
+  ['/o/grinda', 'Grinda', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Grinda_V%C3%A4rdshuset.jpg/1280px-Grinda_V%C3%A4rdshuset.jpg'],
+  ['/o/fjaderholmarna', 'Fjäderholmarna', KLIPP.find(k => k.id === 'fjader')?.foto?.url],
+] as const
 
 type Fas = 'start' | 'resa' | 'klar'
 type Satt = 'prov' | 'gps'
@@ -332,10 +336,11 @@ export default function OmbordVy() {
                 <button type="button" className="ob-start" onClick={() => borja('prov')}><PlayIkon />{t.igen}</button>
                 <h2>{t.upptack}</h2>
                 <ul className="ob-lista">
-                  {VIDARE.map(([href, namn]) => (
+                  {VIDARE.map(([href, namn, bild]) => (
                     <li key={href}>
                       <Link href={href} prefetch={false} className="ob-rad">
-                        <span className="ob-ikon"><Icon name="island" size={26} /></span>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={bild?.replace('/1280px-', '/330px-')} alt="" loading="lazy" />
                         <span className="ob-rad-namn">{namn}</span>
                         <Icon name="chevronRight" size={18} stroke={2.2} />
                       </Link>
@@ -371,7 +376,7 @@ export default function OmbordVy() {
               {t.fin}<br />{t.foton}
               {PLATSER.map((k, i) => k.foto && (
                 <span key={k.id}>{i > 0 && ', '}<a href={k.foto.kalla} target="_blank" rel="noopener noreferrer">{k.namn[sprak]}</a> {k.foto.fotograf} ({k.foto.licens})</span>
-              ))}.
+              ))}{fas === 'klar' && <>, <a href="https://commons.wikimedia.org/wiki/File:Grinda_V%C3%A4rdshuset.jpg" target="_blank" rel="noopener noreferrer">Grinda</a> Brion VIBBER (CC BY 2.5)</>}.
             </p>
           </div>
         </div>

@@ -282,7 +282,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       const pts = o.bat ? RAK : nal.map(n => [n.lng, n.lat] as Punkt)
       if (pts.length === 0) return { c: start.center, z: start.zoom, p: 0, b: 0 }
       const g = pts.reduce((a, p) => a.extend(p), new ML.LngLatBounds(pts[0]!, pts[0]!))
-      const s = map.getContainer(), w = Math.max(120, s.clientWidth - 96), h = Math.max(120, s.clientHeight - topp - botten - 130)
+      const s = map.getContainer(), w = Math.max(120, s.clientWidth - 120), h = Math.max(120, s.clientHeight - topp - botten - 130)
       const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
       const zx = Math.log2((w * 360) / (512 * Math.max(0.01, g.getEast() - g.getWest())))
       const zy = Math.log2((h * 2 * Math.PI) / (512 * Math.max(0.0002, y(g.getNorth()) - y(g.getSouth()))))
@@ -294,8 +294,13 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     if (vy.typ === 'runt') return { c: b ? [b[1], b[0]] : start.center, z: 13.3, p: 62, b: kurs - 76 + snurr * 5 }
     if (vy.typ === 'plats') {
       if (!b) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13.4, p: 58, b: 20 + snurr * 3.2 }
-      const f = 0.42
-      return { c: [b[1] + (vy.lng - b[1]) * f, b[0] + (vy.lat - b[0]) * f], z: 13.5, p: 60, b: kurs + sida }
+      // Så nära som möjligt, men både färjan och ön ska få plats bredvid vykortet.
+      const cos = Math.cos((b[0] * Math.PI) / 180)
+      const meter = Math.hypot((vy.lng - b[1]) * cos, vy.lat - b[0]) * 111_320
+      const plats = (map.getContainer().clientWidth - hoger) * 0.4
+      const z = Math.log2((plats * 40_075_016 * cos) / (512 * Math.max(200, meter)))
+      const f = z < 13.5 ? 0.5 : 0.42
+      return { c: [b[1] + (vy.lng - b[1]) * f, b[0] + (vy.lat - b[0]) * f], z: Math.min(13.5, Math.max(12, z)), p: 60, b: kurs + sida }
     }
     return { c: b ? [b[1], b[0]] : start.center, z: 12.9, p: 58, b: kurs + sida }
   }
@@ -318,8 +323,10 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       const kurs = (mjukKurs(km) * 180) / Math.PI + (r < 0 ? 180 : 0)
       const rel = ((kurs - map.getBearing()) * Math.PI) / 180
       const bredd = Math.max(-1, Math.min(1, Math.sin(rel) * 1.5))
-      const uppfor = Math.max(-9, Math.min(9, -Math.cos(rel) * 9)) * Math.sign(bredd || 1)
-      vand.style.transform = `scaleX(${Math.abs(bredd) < 0.28 ? 0.28 * (Math.sign(bredd) || 1) : bredd}) rotate(${uppfor.toFixed(2)}deg)`
+      const uppfor = Math.max(-6, Math.min(6, -Math.cos(rel) * 7)) * Math.sign(bredd || 1)
+      // Långt ut krymper färjan, så att den inte täcker öarna.
+      const storlek = Math.min(1, Math.max(0.56, 0.56 + (map.getZoom() - 10) * 0.17))
+      vand.style.transform = `scale(${storlek.toFixed(3)}) scaleX(${Math.abs(bredd) < 0.28 ? 0.28 * (Math.sign(bredd) || 1) : bredd}) rotate(${uppfor.toFixed(2)}deg)`
       if (nu - senData > 45 && map.getSource('ob-svall')) {
         senData = nu
         const skala = 360 * Math.pow(2, 13.5 - Math.max(11.5, map.getZoom()))
@@ -364,7 +371,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     const k = map.getSource('ob-ljus') as MapLibre.GeoJSONSource | undefined
     if (!k) { map.once('style.load', () => setTimeout(tand, 0)); return }
     const n = nal.find(x => x.lage === 'nu')
-    k.setData(samling(n ? [cirkel(n.lat, n.lng, 560)] : []))
+    k.setData(samling(n ? [cirkel(n.lat, n.lng, o.bat ? 560 : 560 * Math.pow(2, 13.5 - ((vy.typ === 'plats' && vy.zoom) || 13.5)))] : []))
   }
   return {
     nalar(lista) { nal = lista; ritaNalar(); spridUt(); tand() },
@@ -372,6 +379,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       if (v.typ !== vy.typ) snurr = 0
       vy = v
       namnen()
+      tand()
       taTillbaka()
     },
     luft(t, b, h) { topp = t; botten = b; hoger = h },

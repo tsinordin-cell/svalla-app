@@ -11,6 +11,7 @@ import { webglFinns } from '@/lib/kartskydd'
 import { BASKARTA_ATTR } from '@/lib/baskarta'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import { skapaScen, type Nal, type Scen, type Vy } from './scen'
+import { Farja } from './ikoner'
 import type { Bat } from './typer'
 
 type Props = {
@@ -73,11 +74,7 @@ export default function OmbordKarta({ nalar, bat, vy, tackt, luftTopp = 60, luft
         <span className="ob-moln" /><span className="ob-moln ob-moln-2" />
         <span className="ob-masar">{[0, 1, 2].map(i => <svg key={i} viewBox="0 0 24 12" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round"><path d="M1 8Q6.5 0 12 8Q17.5 0 23 8" /></svg>)}</span>
       </div>
-      {!klar && (
-        <div className="ob-laddar" role="status" aria-label="Kartan laddas"><div className="ob-gung"><b /><b /><b />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/kreativ/scen-angbat.webp" alt="" /></div></div>
-      )}
+      {!klar && <Farja />}
       <div className="ob-kallor" dangerouslySetInnerHTML={{ __html: BASKARTA_ATTR }} />
       {fri && <button type="button" className="ob-folj" onClick={() => scen.current?.folj()}>{foljText}</button>}
     </div>

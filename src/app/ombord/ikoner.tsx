@@ -14,3 +14,14 @@ export function LjudIkon({ pa }: { pa: boolean }) {
     </svg>
   )
 }
+
+/** Medan kartan laddas ligger färjan och gungar på vattnet. */
+export const Farja = () => (
+  <div className="ob-laddar" role="status" aria-label="Kartan laddas">
+    <div className="ob-gung"><b /><b /><b />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/kreativ/scen-angbat.webp" alt="" />
+    </div>
+  </div>
+)
+export const Laddar = () => <div className="ob-scen"><div className="ob-yta" /><Farja /></div>
