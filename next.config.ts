@@ -203,6 +203,15 @@ const nextConfig: NextConfig = {
         source: '/api/og/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
+      {
+        // Loggan och ikonerna i teamets mejlsignaturer. Skickade mejl
+        // pekar på adresserna för alltid: byt aldrig namn på filerna, ta aldrig
+        // bort dem. securityHeaders sätter Cross-Origin-Resource-Policy
+        // 'same-origin', och då vägrar en webbläsare visa bilden inne i ett
+        // webbmejl (mail.google.com, outlook.com). Senare regel vinner.
+        source: '/mejl/:path*',
+        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
+      },
     ]
   },
   // Reverse proxy för PostHog — kringgår AdBlock (30-40% av trafiken

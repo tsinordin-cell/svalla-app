@@ -24,6 +24,7 @@ import type { ReactElement } from 'react'
 import { ogTypsnitt } from '../_typsnitt/typsnitt'
 import { ORDBILD_LITEN } from '@/components/svallaOrdbild'
 import { ruttPath, ruttStartSlut, type Punkt } from '@/lib/dela-klistermarken'
+import { svgBana } from '@/lib/forenklaLinje'
 import { SCEN_B64 } from './scen.generated'
 import { Buffer } from 'buffer'
 import sharp from 'sharp'
@@ -194,11 +195,12 @@ export function OgRutter({ grupper }: { grupper: Punkt[][] }): ReactElement | nu
   const spanX = maxX - minX || 1e-6, spanY = maxY - minY || 1e-6
   const skala = Math.min(RW * 0.84 / spanX, RH * 0.84 / spanY)
   const ox = (RW - spanX * skala) / 2, oy = (RH - spanY * skala) / 2
-  const d = grupper.filter(g => g.length >= 2).map(g => {
-    const steg = Math.max(1, Math.floor(g.length / 150))
-    return g.filter((_, i) => i % steg === 0 || i === g.length - 1)
-      .map((p, i) => `${i === 0 ? 'M' : 'L'} ${(ox + (p.lng * kx - minX) * skala).toFixed(1)} ${(oy + (maxY - p.lat) * skala).toFixed(1)}`).join(' ')
-  }).join(' ')
+  // Varje tur förenklas i bildens egna koordinater med behållen form (lib/forenklaLinje.ts).
+  const d = grupper.filter(g => g.length >= 2).map(g => svgBana(
+    g.map(p => ox + (p.lng * kx - minX) * skala),
+    g.map(p => oy + (maxY - p.lat) * skala),
+    150,
+  )).join(' ')
   if (!d) return null
   return (
     <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`} style={{ position: 'absolute', left: 36, top: 36 }}>

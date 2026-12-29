@@ -232,12 +232,19 @@ export function dagEtikett(iso: string, idag: string): string {
 
 /**
  * "Stockholm Strömkajen" → "Strömkajen" och "Göteborg Saltholmen" → "Saltholmen", där
- * kajen är känd utan stadens namn, och "Stockholm Centralstation" → "Stockholm C". Övriga lämnas hela.
+ * kajen är känd utan stadens namn, och "Stockholm Centralstation" → "Stockholm C".
+ * Samma sak för knutpunkterna i FRÅN-väljaren. Övriga lämnas hela.
  */
 export function kortHamn(namn: string): string {
   return namn.replace(/^Stockholm (Strömkajen)$/, '$1').replace(/^Göteborg (Saltholmen)$/, '$1')
     // "Stockholm C" är det namn stationen har på skyltar och biljetter.
     .replace(/^(Stockholm|Göteborg) Centralstation$/, '$1 C')
+    .replace(/^Karlskrona Centralstation$/, 'Karlskrona C')
+    .replace(/^Slussen bussterminal$/, 'Slussen')
+    .replace(/^Nynäshamn färjeterminal$/, 'Nynäshamn')
+    .replace(/^Dalarö Hotellbryggan$/, 'Dalarö')
+    .replace(/^Åsättra \(Ljusterö\) brygga$/, 'Åsättra')
+    .replace(/^Furusund brygga$/, 'Furusund')
 }
 
 /**

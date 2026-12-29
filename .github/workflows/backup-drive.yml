@@ -1,14 +1,17 @@
 name: Krypterad backup till Drive
 
 # Varje vecka: en krypterad kopia av databasen (public, auth, storage) och av
-# filerna i Storage. Finns båda Drive-hemligheterna laddas kopian upp till
-# Svallas delade Drive, alltså hos en annan leverantör än Supabase. Saknas
-# någon av dem hoppas Drive över och samma krypterade arkiv sparas som
-# GitHub-artifact i 30 dagar. Kort d122cbc6, 612b36c3 och 00e17d2c.
+# filerna i Storage laddas upp till Svallas delade Drive, alltså hos en annan
+# leverantör än Supabase. Kort d122cbc6, 612b36c3, 00e17d2c och 112463d9.
+#
+# Kopian får aldrig bli en GitHub-artifact. Repot är publikt, och då går
+# artifacts att ladda ner för den som har ett GitHub-konto. Fram till 2026-12-26
+# låg kopiorna där när Drive saknades. Saknas Drive nu stoppar körningen med fel,
+# så att en utebliven kopia aldrig ser grön ut.
 #
 # Allt krypteras med rclone crypt innan det lämnar körningen. Utan lösenfrasen
-# går filerna inte att läsa, varken i Drive eller i artifacten. Repot är
-# publikt, så loggen skriver aldrig ut hemligheter, filnamn eller innehåll.
+# går filerna inte att läsa i Drive. Repot är publikt, så loggen skriver
+# aldrig ut hemligheter, filnamn eller innehåll.
 # Inget okrypterat laddas upp.
 #
 # Obligatoriska hemligheter (Settings > Secrets and variables > Actions).
@@ -18,9 +21,6 @@ name: Krypterad backup till Drive
 #   SUPABASE_S3_ACCESS_KEY_ID    Storage > S3 Connection > New access key
 #   SUPABASE_S3_SECRET_ACCESS_KEY
 #   BACKUP_PASSPHRASE            lösenfras för krypteringen, sparas även hos Tom
-#
-# Drive, valfria. Båda krävs för uppladdning dit. Saknas någon skrivs en
-# varning (inte ett fel) och de krypterade arkiven blir en artifact:
 #   GDRIVE_SA_JSON               tjänstekontots JSON-nyckel, hela filen
 #   GDRIVE_SHARED_DRIVE_ID       id för den delade enheten Svalla
 #
@@ -69,27 +69,17 @@ jobs:
       BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
     steps:
       - name: Kontrollera hemligheter
-        id: koll
         run: |
           saknas=0
           if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::Hemligheten SUPABASE_DB_URL saknas"; saknas=1; fi
           if [ -z "$S3_KEY" ]; then echo "::error::Hemligheten SUPABASE_S3_ACCESS_KEY_ID saknas"; saknas=1; fi
           if [ -z "$S3_SECRET" ]; then echo "::error::Hemligheten SUPABASE_S3_SECRET_ACCESS_KEY saknas"; saknas=1; fi
           if [ -z "$BACKUP_PASSPHRASE" ]; then echo "::error::Hemligheten BACKUP_PASSPHRASE saknas"; saknas=1; fi
+          if [ -z "$GDRIVE_SA_JSON" ]; then echo "::error::Hemligheten GDRIVE_SA_JSON saknas. Ingen kopia togs."; saknas=1; fi
+          if [ -z "$GDRIVE_SHARED_DRIVE_ID" ]; then echo "::error::Hemligheten GDRIVE_SHARED_DRIVE_ID saknas. Ingen kopia togs."; saknas=1; fi
           if [ "$saknas" -ne 0 ]; then exit 1; fi
 
-          dag=$(date -u +%Y-%m-%d)
-          echo "dag=$dag" >> "$GITHUB_OUTPUT"
-          echo "BACKUP_DAG=$dag" >> "$GITHUB_ENV"
-
-          if [ -n "$GDRIVE_SA_JSON" ] && [ -n "$GDRIVE_SHARED_DRIVE_ID" ]; then
-            echo "drive=true" >> "$GITHUB_OUTPUT"
-            echo "DRIVE_ENABLED=true" >> "$GITHUB_ENV"
-          else
-            echo "drive=false" >> "$GITHUB_OUTPUT"
-            echo "DRIVE_ENABLED=false" >> "$GITHUB_ENV"
-            echo "::warning::GDRIVE_SA_JSON eller GDRIVE_SHARED_DRIVE_ID saknas. Hoppar över uppladdning till Drive och laddar upp krypterade arkiv som artifact."
-          fi
+          echo "BACKUP_DAG=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
 
       - name: Installera pg_dump 17 och rclone
         run: |
@@ -105,7 +95,6 @@ jobs:
         run: |
           obs=$(rclone obscure "$BACKUP_PASSPHRASE")
           echo "::add-mask::$obs"
-          mkdir -p "$RUNNER_TEMP/krypterat"
           {
             echo "RCLONE_CONFIG_SUPA_TYPE=s3"
             echo "RCLONE_CONFIG_SUPA_PROVIDER=Other"
@@ -118,16 +107,12 @@ jobs:
             echo "RCLONE_CONFIG_KRYPT_FILENAME_ENCRYPTION=standard"
             echo "RCLONE_CONFIG_KRYPT_DIRECTORY_NAME_ENCRYPTION=true"
             echo "RCLONE_CONFIG_KRYPT_PASSWORD=$obs"
-            if [ "$DRIVE_ENABLED" = "true" ]; then
-              printf '%s' "$GDRIVE_SA_JSON" > "$RUNNER_TEMP/sa.json"
-              echo "RCLONE_CONFIG_GDRIVE_TYPE=drive"
-              echo "RCLONE_CONFIG_GDRIVE_SCOPE=drive"
-              echo "RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_FILE=$RUNNER_TEMP/sa.json"
-              echo "RCLONE_CONFIG_GDRIVE_TEAM_DRIVE=$GDRIVE_SHARED_DRIVE_ID"
-              echo "RCLONE_CONFIG_KRYPT_REMOTE=gdrive:svalla-backup"
-            else
-              echo "RCLONE_CONFIG_KRYPT_REMOTE=$RUNNER_TEMP/krypterat"
-            fi
+            printf '%s' "$GDRIVE_SA_JSON" > "$RUNNER_TEMP/sa.json"
+            echo "RCLONE_CONFIG_GDRIVE_TYPE=drive"
+            echo "RCLONE_CONFIG_GDRIVE_SCOPE=drive"
+            echo "RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_FILE=$RUNNER_TEMP/sa.json"
+            echo "RCLONE_CONFIG_GDRIVE_TEAM_DRIVE=$GDRIVE_SHARED_DRIVE_ID"
+            echo "RCLONE_CONFIG_KRYPT_REMOTE=gdrive:svalla-backup"
           } >> "$GITHUB_ENV"
 
       - name: Databasen, krypterad
@@ -182,30 +167,6 @@ jobs:
           echo "Storage-byte: $byte"
           echo "BACKUP_STORAGE_COUNT=$objekt" >> "$GITHUB_ENV"
           echo "BACKUP_STORAGE_BYTES=$byte" >> "$GITHUB_ENV"
-          if [ "$DRIVE_ENABLED" != "true" ]; then
-            # Avbryt innan artifact om någon fil saknar rclone crypt-headern.
-            # Headern är RCLONE följt av två nollbyte. Inget filnamn skrivs ut.
-            python3 - <<'PY'
-          import os, sys
-          root = os.path.join(os.environ["RUNNER_TEMP"], "krypterat")
-          magic = b"RCLONE\x00\x00"
-          files = 0
-          for dirpath, _, names in os.walk(root):
-              for name in names:
-                  files += 1
-                  with open(os.path.join(dirpath, name), "rb") as fh:
-                      if fh.read(len(magic)) != magic:
-                          print("::error::En fil i backupkatalogen är inte rclone-krypterad. Avbryter uppladdningen.")
-                          sys.exit(1)
-          if files == 0:
-              print("::error::Inga krypterade filer skapades")
-              sys.exit(1)
-          print(f"Krypteringskontroll: {files} filer")
-          PY
-            enc=$(du -sb "$RUNNER_TEMP/krypterat" | awk '{print $1}')
-            echo "Krypterad katalog: $enc byte"
-            echo "BACKUP_ENC_BYTES=$enc" >> "$GITHUB_ENV"
-          fi
 
       - name: Sammanfattning
         if: success()
@@ -216,28 +177,12 @@ jobs:
             echo "| Uppgift | Värde |"
             echo "| --- | --- |"
             echo "| Datum | ${BACKUP_DAG} |"
-            if [ "$DRIVE_ENABLED" = "true" ]; then
-              echo "| Destination | Google Drive, mappen svalla-backup |"
-            else
-              echo "| Destination | GitHub artifact svalla-backup-${BACKUP_DAG} (30 dagar) |"
-              echo "| Krypterad katalog | ${BACKUP_ENC_BYTES} byte |"
-            fi
+            echo "| Destination | Google Drive, mappen svalla-backup |"
             echo "| Databasfil (gzip) | ${BACKUP_DB_BYTES} byte |"
             echo "| Tabeller i dumpen | ${BACKUP_TABLES} |"
             echo "| Storage-objekt | ${BACKUP_STORAGE_COUNT} |"
             echo "| Storage, filstorlek | ${BACKUP_STORAGE_BYTES} byte |"
           } | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Ladda upp krypterad kopia som artifact
-        if: steps.koll.outputs.drive != 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: svalla-backup-${{ steps.koll.outputs.dag }}
-          path: ${{ runner.temp }}/krypterat
-          retention-days: 30
-          compression-level: 0
-          if-no-files-found: error
-          include-hidden-files: true
 
       - name: Städa
         if: always()
@@ -334,7 +279,10 @@ jobs:
           rm -f "$RUNNER_TEMP/plain/svalla-$dag.sql.gz"
           echo "Dumpfil: $(wc -c < "$RUNNER_TEMP/dump.sql") byte okomprimerad"
 
-          psql_local() { /usr/lib/postgresql/17/bin/psql -v ON_ERROR_STOP=1 "$@"; }
+          # Loggen är öppen för alla. Felmeddelanden från Postgres kan citera rader
+          # ur tabellerna, så bara felkoden får synas, både här och i databasens logg.
+          psql_local() { /usr/lib/postgresql/17/bin/psql -v ON_ERROR_STOP=1 -v VERBOSITY=sqlstate "$@"; }
+          psql_local -c "ALTER SYSTEM SET log_min_messages = 'panic'" -c "ALTER SYSTEM SET log_min_error_statement = 'panic'" -c "SELECT pg_reload_conf()" > /dev/null
           psql_local <<'SQL'
           DROP SCHEMA IF EXISTS public CASCADE;
           DROP SCHEMA IF EXISTS auth CASCADE;
@@ -370,146 +318,114 @@ jobs:
           fi
           rm -f "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err"
 
-          psql_local -At -F "$(printf '\t')" -c "
-            WITH sizes AS (
-              SELECT c.relname AS tabell,
-                     (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from public.%I', c.relname), false, true, '')))[1]::text::bigint AS n
-              FROM pg_class c
-              JOIN pg_namespace n ON n.oid = c.relnamespace
-              WHERE n.nspname = 'public' AND c.relkind = 'r'
-            )
-            SELECT tabell, n FROM sizes ORDER BY n DESC, tabell ASC LIMIT 15;
-          " > "$RUNNER_TEMP/kopia.tsv"
+          # Samma fråga körs mot kopian och, i en transaktion som bara får läsa,
+          # mot produktionen.
+          cat > "$RUNNER_TEMP/antal.sql" <<'SQL'
+          BEGIN READ ONLY;
+          SET LOCAL row_security = off;
+          SET LOCAL statement_timeout = '120s';
+          SELECT c.relname,
+                 (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from public.%I', c.relname), false, true, '')))[1]::text::bigint AS n
+          FROM pg_class c
+          JOIN pg_namespace n ON n.oid = c.relnamespace
+          WHERE n.nspname = 'public' AND c.relkind = 'r'
+          ORDER BY n DESC, c.relname;
+          COMMIT;
+          SQL
+          psql_local -At -F "$(printf '\t')" -f "$RUNNER_TEMP/antal.sql" > "$RUNNER_TEMP/kopia.tsv"
 
-          # Bygg läsfrågor från kopians tabellnamn. Den lokala databasen citerar dem.
-          python3 - "$RUNNER_TEMP/kopia.tsv" "$RUNNER_TEMP/names.sql" <<'PY'
-          import sys
-          from pathlib import Path
-          src, dst = sys.argv[1:]
-          names = []
-          for line in Path(src).read_text().splitlines():
-              if not line.strip():
-                  continue
-              names.append(line.split("\t", 1)[0])
-          # Namnen citeras av psql via en VALUES-lista med dollar-quoting per rad.
-          lines = ["SELECT format('SELECT %L AS tabell, count(*)::bigint AS n FROM public.%I;', tabell, tabell)"]
-          lines.append("FROM (VALUES")
-          vals = []
-          for name in names:
-              safe = name.replace("'", "''")
-              vals.append(f"  ('{safe}')")
-          lines.append(",\n".join(vals))
-          lines.append(") AS t(tabell);")
-          Path(dst).write_text("\n".join(lines) + "\n")
-          PY
-          psql_local -At -f "$RUNNER_TEMP/names.sql" -o "$RUNNER_TEMP/kalla.sql"
-
-          {
-            echo "BEGIN READ ONLY;"
-            echo "SET LOCAL row_security = off;"
-            echo "SET LOCAL statement_timeout = '120s';"
-            cat "$RUNNER_TEMP/kalla.sql"
-            echo "COMMIT;"
-          } > "$RUNNER_TEMP/kalla-run.sql"
-
-          if ! /usr/lib/postgresql/17/bin/psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -F "$(printf '\t')" -f "$RUNNER_TEMP/kalla-run.sql" > "$RUNNER_TEMP/kalla.tsv" 2> "$RUNNER_TEMP/kalla.err"; then
+          if ! /usr/lib/postgresql/17/bin/psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -v VERBOSITY=sqlstate -At -F "$(printf '\t')" -f "$RUNNER_TEMP/antal.sql" > "$RUNNER_TEMP/kalla.tsv" 2> "$RUNNER_TEMP/kalla.err"; then
             echo "::error::Jämförelsen mot källan misslyckades"
             sed -E 's#[a-zA-Z][a-zA-Z0-9+.-]*://[^[:space:]]*#<borttaget>#g' "$RUNNER_TEMP/kalla.err" | tail -40
             exit 1
           fi
 
-          # Fem Storage-objekt: storlek och filtyp, inte innehållet.
-          rclone lsf "krypt:storage" --recursive --files-only > "$RUNNER_TEMP/storage.list"
-          python3 - <<'PY'
-          import os, subprocess, sys
-          from pathlib import Path
-          lines = [ln.strip() for ln in Path(os.environ["RUNNER_TEMP"] + "/storage.list").read_text().splitlines() if ln.strip()]
-          sample = lines[:5]
-          if len(sample) < 5:
-              print(f"::error::Arkivet har bara {len(sample)} Storage-objekt, behöver 5")
-              sys.exit(1)
-          out = Path(os.environ["RUNNER_TEMP"] + "/storage.tsv")
-          rows = []
-          for rel in sample:
-              remote = "krypt:storage/" + rel
-              size = subprocess.check_output(["rclone", "size", "--json", remote], text=True)
-              import json
-              nbytes = json.loads(size)["bytes"]
-              proc = subprocess.Popen(["rclone", "cat", remote], stdout=subprocess.PIPE)
-              head = proc.stdout.read(16)
-              proc.kill()
-              proc.wait()
-              kind = "okänd"
-              if head.startswith(b"\xff\xd8\xff"):
-                  kind = "jpeg"
-              elif head.startswith(b"\x89PNG"):
-                  kind = "png"
-              elif head.startswith(b"GIF8"):
-                  kind = "gif"
-              elif head.startswith(b"RIFF") and b"WEBP" in head:
-                  kind = "webp"
-              elif head.startswith(b"%PDF"):
-                  kind = "pdf"
-              elif head[4:8] == b"ftyp":
-                  kind = "mp4"
-              elif nbytes > 0:
-                  kind = "binär"
-              if nbytes <= 0 or not head:
-                  print("::error::Ett Storage-objekt i urvalet är tomt")
-                  sys.exit(1)
-              rows.append(f"{nbytes}\t{kind}\t{rel}")
-          out.write_text("\n".join(rows) + "\n")
-          print(f"Storage-urval: {len(rows)} objekt")
-          PY
+          # Alla filer i Storage dekrypteras och jämförs med databasens egen lista
+          # (storage.objects i samma kopia): finns filen, och stämmer storleken?
+          # rclone crypt kontrollerar varje block, så en skadad fil ger fel här.
+          psql_local -At -F "$(printf '\t')" -c "
+            SELECT (metadata->>'size')::bigint, bucket_id || '/' || name FROM storage.objects;
+          " > "$RUNNER_TEMP/vantat.tsv"
+          mkdir -p "$RUNNER_TEMP/filer"
+          if ! rclone copy -q --transfers 8 "krypt:storage" "$RUNNER_TEMP/filer" 2> "$RUNNER_TEMP/rclone.err"; then
+            echo "::error::Minst en fil i Storage-kopian gick inte att dekryptera ($(wc -l < "$RUNNER_TEMP/rclone.err") felrader, visas inte)"
+            exit 1
+          fi
 
+          # Skriv aldrig ut filnamn, innehåll eller antal rader i en tabell.
           python3 - <<'PY'
           import os, sys
+          from collections import Counter
           from pathlib import Path
           tmp = Path(os.environ["RUNNER_TEMP"])
-          kopia = {}
-          order = []
-          for line in (tmp / "kopia.tsv").read_text().splitlines():
-              if not line.strip():
-                  continue
-              name, n = line.split("\t")
-              kopia[name] = int(n)
-              order.append(name)
-          kalla = {}
-          for line in (tmp / "kalla.tsv").read_text().splitlines():
-              if not line.strip() or "\t" not in line:
-                  continue
-              name, n = line.split("\t", 1)
-              if name in ("BEGIN", "COMMIT", "SET"):
-                  continue
-              kalla[name] = int(n)
-          mismatch = 0
-          lines = [
-              "## Återställningstest",
-              "",
-              "| Tabell | Kopia | Källa |",
-              "| --- | ---: | ---: |",
+          fel = []
+          rader = ["## Återställningstest", ""]
+
+          def las(namn):
+              ut = {}
+              for rad in (tmp / namn).read_text().splitlines():
+                  if "\t" in rad:
+                      tabell, n = rad.split("\t", 1)
+                      ut[tabell] = int(n)
+              return ut
+
+          kopia, kalla = las("kopia.tsv"), las("kalla.tsv")
+          lika = [t for t in kopia if kalla.get(t) == kopia[t]]
+          olika = [t for t in kopia if kalla.get(t) != kopia[t]]
+          rader.append(f"Databasen: {len(kopia)} tabeller återställda, {len(lika)} har samma antal rader som i dag.")
+          if olika:
+              # Väntat när kopian är äldre än i dag. Bara skillnaden visas.
+              rader += ["", "| Tabell | Skillnad mot i dag |", "| --- | ---: |"]
+              rader += [f"| {t} | {kopia[t] - kalla[t]:+d} |" for t in olika if t in kalla]
+          for t in ("users", "restaurants", "trips", "routes", "forum_threads"):
+              if not kopia.get(t):
+                  fel.append(f"Tabellen {t} saknas eller är tom i kopian")
+
+          vantat = {}
+          for rad in (tmp / "vantat.tsv").read_text().splitlines():
+              storlek, namn = rad.split("\t", 1)
+              vantat[namn] = int(storlek)
+          rot = tmp / "filer"
+          filer = {p.relative_to(rot).as_posix(): p for p in rot.rglob("*") if p.is_file()}
+          signaturer = [
+              ("jpeg", 0, b"\xff\xd8\xff"), ("png", 0, b"\x89PNG"), ("gif", 0, b"GIF8"),
+              ("webp", 8, b"WEBP"), ("pdf", 0, b"%PDF"), ("mp4/heic/avif", 4, b"ftyp"),
           ]
-          for name in order:
-              src = kalla.get(name)
-              lines.append(f"| {name} | {kopia[name]} | {src if src is not None else 'saknas'} |")
-              if src != kopia[name]:
-                  mismatch += 1
-          lines.append("")
-          lines.append("| Storage-objekt | Byte | Typ |")
-          lines.append("| --- | ---: | --- |")
-          for line in (tmp / "storage.tsv").read_text().splitlines():
-              nbytes, kind, rel = line.split("\t", 2)
-              lines.append(f"| {rel} | {nbytes} | {kind} |")
-          text = "\n".join(lines) + "\n"
+          typer, per_hink, byte = Counter(), Counter(), 0
+          for namn, p in filer.items():
+              byte += p.stat().st_size
+              per_hink[namn.split("/", 1)[0]] += 1
+              with open(p, "rb") as fh:
+                  huvud = fh.read(16)
+              typer[next((t for t, i, s in signaturer if huvud[i:i + len(s)] == s), "annan")] += 1
+          saknas = [n for n in vantat if n not in filer]
+          fel_storlek = [n for n in vantat if n in filer and filer[n].stat().st_size != vantat[n]]
+          extra = [n for n in filer if n not in vantat]
+          rader += [
+              "", "| Storage | Antal |", "| --- | ---: |",
+              f"| Dekrypterade filer | {len(filer)} |",
+              f"| Byte | {byte} |",
+              f"| Finns i databasens lista | {len(vantat)} |",
+              f"| Saknas i kopian | {len(saknas)} |",
+              f"| Fel storlek | {len(fel_storlek)} |",
+              f"| Utanför databasens lista | {len(extra)} |",
+          ]
+          rader += [f"| Mapp {h} | {n} |" for h, n in sorted(per_hink.items())]
+          rader += [f"| Filtyp {t} | {n} |" for t, n in typer.most_common()]
+          if not filer:
+              fel.append("Inga filer i Storage-kopian")
+          if saknas or fel_storlek:
+              fel.append(f"{len(saknas)} filer saknas och {len(fel_storlek)} har fel storlek")
+
+          text = "\n".join(rader) + "\n"
           print(text)
-          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
-          summary.write_text(summary.read_text() + text if summary.exists() else text)
-          if mismatch:
-              print(f"::error::{mismatch} tabeller skiljer sig mellan kopia och källa")
-              sys.exit(1)
-          print(f"Alla {len(order)} tabeller stämmer")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(text)
+          for f in fel:
+              print(f"::error::{f}")
+          sys.exit(1 if fel else 0)
           PY
 
       - name: Städa
         if: always()
-        run: rm -f "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err" "$RUNNER_TEMP/kalla-run.sql" "$RUNNER_TEMP/kalla.sql"
+        run: rm -rf "$RUNNER_TEMP/filer" "$RUNNER_TEMP/vantat.tsv" "$RUNNER_TEMP/rclone.err" "$RUNNER_TEMP/dump.sql" "$RUNNER_TEMP/psql.out" "$RUNNER_TEMP/psql.err" "$RUNNER_TEMP/kalla.err"

@@ -136,4 +136,4 @@ Ornö är stor och har flera möjliga ankarvikar. Fungerar som hubb om du planer
 
 Vi bygger upp Stockholms skärgårds bästa ankarplats-databas. Logga ankarnatten i Svalla — dela djup, vindupplevelse och rating med andra båtfolk. På så sätt hjälper vi varandra hitta de bästa lägena.
 
-Tipsa oss på @svalla.app om bra platser vi missat eller information som behöver uppdateras.
+Tipsa oss på @svalla.se om bra platser vi missat eller information som behöver uppdateras.

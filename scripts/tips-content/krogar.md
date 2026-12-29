@@ -92,4 +92,4 @@ Hög säsong är veckorna runt midsommar och hela juli. Vill du ha lugnare bord 
 
 När du har valt vilka krogar du vill besöka under sommaren — logga turen i Svalla-appen. GPS-spår, foton från middagen, recension till andra båtfolk. På så sätt bygger vi tillsammans den bästa krog-databasen i hela skärgården.
 
-Hittar du en krog som borde finnas på listan men inte gör det? Tagga oss på Instagram @svalla.app så uppdaterar vi guiden.
+Hittar du en krog som borde finnas på listan men inte gör det? Tagga oss på Instagram @svalla.se så uppdaterar vi guiden.

@@ -1,3 +1,5 @@
+import { forenklaLatLng } from './forenklaLinje'
+
 export interface GpxPoint {
   lat: number
   lng: number
@@ -101,8 +103,11 @@ function haversineNm(lat1: number, lon1: number, lat2: number, lon2: number): nu
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
 }
 
+/**
+ * Högst maxCount punkter, med spårets form kvar. Förut behölls var n:te punkt,
+ * och då kapades udden när spåret svängde runt den (lib/forenklaLinje.ts).
+ */
 export function simplifyPoints(pts: GpxPoint[], maxCount = 300): GpxPoint[] {
   if (pts.length <= maxCount) return pts
-  const step = Math.ceil(pts.length / maxCount)
-  return pts.filter((_, i) => i % step === 0 || i === pts.length - 1)
+  return forenklaLatLng(pts, 0, maxCount)
 }

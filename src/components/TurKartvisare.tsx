@@ -112,7 +112,7 @@ export default function TurKartvisare({
         .tkv { animation: tkvIn 0.2s ease; }
         .tkv-karta { transition: opacity 0.25s ease; }
         .tkv .leaflet-container { background: transparent; font-family: inherit; }
-        /* Mörkt tema: samma mörka karta som i turkortet (.route-map-tile i globals.css). */
+        /* Mörkt tema: sjömärkena vänds. Kartan under har en egen mörk stil. */
         [data-theme="dark"] .tkv .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg); }
         @media (prefers-reduced-motion: reduce) { .tkv { animation: none; } .tkv-karta { transition: none; } }
       `}</style>

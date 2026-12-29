@@ -43,6 +43,9 @@ for (let i = 0; i < starter.length; i++) {
   const { slug, start } = starter[i]
   const slut = i + 1 < starter.length ? starter[i + 1].start : kalla.length
   const synlig = kalla.slice(start, slut)
+    // Meningar skrivna med fran() (src/lib/datumbyte.ts) byter till dåtid av
+    // sig själva på bytesdagen och ska inte rapporteras.
+    .replace(/\$\{fran\('\d{4}-\d{2}-\d{2}', '(?:[^'\\]|\\.)*', '(?:[^'\\]|\\.)*'\)\}/g, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')

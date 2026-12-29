@@ -280,7 +280,7 @@ export default function TripHeroCarousel({
  </>
  ) : routePoints ? (
  <div style={{ position: 'absolute', inset: 0 }}>
- <RouteMapSVG points={routePoints} w={720} h={540} />
+ <RouteMapSVG points={routePoints} w={720} h={540} helBredd />
  </div>
  ) : (
  <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 64, opacity: 0.3 }}> </div>

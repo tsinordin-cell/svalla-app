@@ -465,7 +465,7 @@ export default async function ForumTradPage({ params }: Props) {
           stangd={stangd}
         />
 
-        {posts.length === 0 && !stangd && (
+        {posts.length === 0 && !stangd && kategori !== 'loppis' && (
           <div className="fo-tomt">
             <h2>Ingen har svarat än</h2>
             <p>Vet du svaret, eller har du varit med om något liknande? Några rader räcker långt.</p>

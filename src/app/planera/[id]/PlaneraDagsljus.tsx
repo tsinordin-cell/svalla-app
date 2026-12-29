@@ -8,12 +8,13 @@
  * räknas här och visas i samma kort som restiderna, så de tre båttyperna står
  * en gång på sidan i stället för två.
  *
- * Restiden är samma uppskattning som restidskortet (routeTime.ts, med 15 %
- * marginal). Soltiderna är uträknade (solTider.ts), inte hämtade.
+ * Senaste avgång räknas på gångtiden med 15 % marginal (restidMedMarginal i
+ * routeTime.ts). Restidskortet visar gångtiden utan marginal, och marginalen
+ * står som egen rad under. Soltiderna är uträknade (solTider.ts), inte hämtade.
  */
 
 import { useEffect, useState } from 'react'
-import { estimateTravelTime, type BoatProfile } from '@/lib/routeTime'
+import { restidMedMarginal, type BoatProfile } from '@/lib/routeTime'
 import { solTider, svensktDatum, klockslag } from '@/lib/solTider'
 
 export type Dagsljus = {
@@ -25,7 +26,7 @@ export type Dagsljus = {
   senast: Record<BoatProfile, { text: string; ok: boolean }>
 }
 
-export function useDagsljus(routeKm: number, endLat: number, endLng: number): Dagsljus | null {
+export function useDagsljus(routeKm: number, endLat: number, endLng: number, fart?: Partial<Record<BoatProfile, number>>): Dagsljus | null {
   // Klockan sätts först i webbläsaren, så server och klient aldrig visar olika tider.
   const [nu, setNu] = useState<Date | null>(null)
   useEffect(() => { setNu(new Date()) }, [])
@@ -45,7 +46,8 @@ export function useDagsljus(routeKm: number, endLat: number, endLng: number): Da
   const profiler: BoatProfile[] = ['segel', 'motor', 'kajak']
   const senast = {} as Dagsljus['senast']
   for (const profil of profiler) {
-    const t = estimateTravelTime(routeKm, profil)
+    // Med marginalen på: senaste avgång ska hålla också en dag med motvind.
+    const t = restidMedMarginal(routeKm, profil, fart?.[profil])
     const tid = new Date(ner.getTime() - (t.hours * 60 + t.minutes) * 60000)
     const text = tid < upp
       ? 'inte i dagsljus'

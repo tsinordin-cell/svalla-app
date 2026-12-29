@@ -305,11 +305,14 @@ describe('Hammarby Sjöstad genom Danvikskanalen', () => {
   const HAMMARBY_SJOSTAD: [number, number] = [59.3047, 18.1058]
   const STROMKAJEN: [number, number] = [59.3289, 18.0761]
   const SALTSJOQVARN: [number, number] = [59.3157, 18.108]
+  // Testerna prövar räkningen. Hamnpar ligger annars färdigräknade i
+  // precomputed-routes.json (2026-12-27) och hade besvarats ur filen.
+  const RAKNA = { utanFardiga: true } as const
   const meter = (a: [number, number], b: [number, number]) =>
     Math.hypot((b[0] - a[0]) * 111_320, (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180))
 
   it('Nacka Strand → Hammarby Sjöstad når fram, i vatten, genom kanalen', () => {
-    const r = findSeaPathWithQuality(...NACKA_STRAND, ...HAMMARBY_SJOSTAD)
+    const r = findSeaPathWithQuality(...NACKA_STRAND, ...HAMMARBY_SJOSTAD, RAKNA)
     expect(r.quality).toBe('grid')
     expect(r.path).not.toBeNull()
     const sista = r.path![r.path!.length - 1]!
@@ -319,7 +322,7 @@ describe('Hammarby Sjöstad genom Danvikskanalen', () => {
   })
 
   it('åt andra hållet också', () => {
-    const r = findSeaPathWithQuality(...HAMMARBY_SJOSTAD, ...NACKA_STRAND)
+    const r = findSeaPathWithQuality(...HAMMARBY_SJOSTAD, ...NACKA_STRAND, RAKNA)
     expect(r.quality).toBe('grid')
     expect(meter(r.path![0]!, HAMMARBY_SJOSTAD)).toBeLessThan(300)
   })
@@ -332,7 +335,7 @@ describe('Hammarby Sjöstad genom Danvikskanalen', () => {
   })
 
   it('Strömkajen → Saltsjöqvarn slutar vid kanalmynningen men får ingen kanalvarning', () => {
-    const r = findSeaPathWithQuality(...STROMKAJEN, ...SALTSJOQVARN)
+    const r = findSeaPathWithQuality(...STROMKAJEN, ...SALTSJOQVARN, RAKNA)
     expect(r.quality).toBe('grid')
     expect(passagerLangsRutt(r.path).map(p => p.namn)).not.toContain('Danvikskanalen')
   })

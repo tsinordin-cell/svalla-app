@@ -12,6 +12,7 @@ import { TOPPKNAPP_STIL } from '@/components/toppradStil'
 import { countUnreadMessages, MEDDELANDEN_LASTA_HANDELSE } from '@/lib/dm'
 import { prefetchFor as prefetchUtloggad } from '@/lib/inloggningsrutter'
 import { visaGlobalaKlockor } from '@/lib/klockor'
+import { foljSkrivlage } from '@/lib/tangentbord'
 import { PROFILBILD_BORTTAGEN } from '@/lib/profilbildHandelse'
 
 export default function Nav() {
@@ -208,6 +209,11 @@ export default function Nav() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [showNav, path])
+
+  // 2026-12-27: medan man skriver på telefon göms menyn och allt annat som flyter längst ner, så att fältet får
+  // platsen. Gäller alla sidor, även dem utan meny. Hur det avgörs står i tangentbord.ts, vad som göms i globals.css.
+  useEffect(() => foljSkrivlage(document, window, skriver => document.body.classList.toggle('skriver-i-telefon', skriver)), [path])
+
   if (!showNav) return null
 
   // Inloggad så fort sessionen finns, utan att vänta på aliaset från users-tabellen.

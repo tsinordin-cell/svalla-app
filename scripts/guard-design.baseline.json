@@ -1429,11 +1429,6 @@
   "horn": 1,
   "farg": 2
  },
- "src/components/HantverkarKort.tsx": {
-  "text": 6,
-  "horn": 2,
-  "farg": 1
- },
  "src/components/HeroAnimation.tsx": {
   "text": 0,
   "horn": 0,

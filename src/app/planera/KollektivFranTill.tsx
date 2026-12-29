@@ -4,22 +4,27 @@
  * (2026-12-17, upplägg A). Samma vita ruta, rader och knapp som FranTill,
  * så att de två lägena ser ut som samma sida.
  *
- *  - Från: öns vanliga startpunkt (förvalt, t.ex. Strömkajen) eller "Där jag är nu". Positionen
- *    frågas efter först på resesidan, och skickas aldrig i adressen.
+ *  - Från: öns vanliga startpunkt (förvalt, t.ex. Strömkajen), "Där jag är nu"
+ *    eller en verifierad knutpunkt (Strömkajen, Slussen, Stavsnäs vinterhamn
+ *    med flera). Positionen frågas efter först på resesidan, och skickas
+ *    aldrig i adressen. Knutpunkten står i adressen som fran=<slug>.
  *  - Till: bara öar och orter med Trafiklab-verifierad brygga (kollektivaMal).
  *  - Dag: i dag och 14 dagar framåt, samma gräns som båttiderna på /utflykt.
- * Väljarna är telefonens egna (select under raden), som i FranTill.
+ * Till och dag är telefonens egna väljare (select under raden), som i FranTill.
+ * Från är ett sökbart fält som filtrerar knutpunkterna lokalt.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
 import { dagEtikett, kommandeDagar, kortHamn } from '@/lib/kollektivResa'
+import { avgangsplats, FRAN_POSITION, FRAN_VANLIG, grupperadeAvgangsplatser, kollektivResaHref } from '@/lib/avgangsplatser'
+import FranValjare from './FranValjare'
 
 const BLA = '#1e5c82'
 
 /** Det klienten behöver om varje mål. */
-export type MalIVal = { slug: string; namn: string; region: string; avgangshamn: string }
+export type MalIVal = { slug: string; namn: string; region: string; avgangshamn: string; destStopId?: string; originStopId?: string }
 
 const KNAPP: React.CSSProperties = {
   marginTop: 6, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
@@ -36,7 +41,7 @@ function idagStockholm(): string {
 
 
 export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
-  const [fran, setFran] = useState<'hamn' | 'position'>('hamn')
+  const [fran, setFran] = useState('hamn')
   const [till, setTill] = useState('')
   const [dag, setDag] = useState('')
   // Dagens datum sätts först i webbläsaren, så att servern och telefonen inte visar olika dagar.
@@ -52,12 +57,22 @@ export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
   const dagar = useMemo(() => (idag ? kommandeDagar(idag, MAX_TRANSIT_DAYS_AHEAD + 1) : []), [idag])
 
   const valt = mal.find(m => m.slug === till) ?? null
+  const knutpunkter = useMemo(() => grupperadeAvgangsplatser(valt), [valt])
+  const valdPlats = avgangsplats(fran)
+  // Om ön byts och den valda knutpunkten inte hör dit längre, tillbaka till vanlig startpunkt.
+  useEffect(() => {
+    if (fran === 'hamn' || fran === 'position') return
+    if (!valdPlats || !knutpunkter.some(g => g.platser.some(p => p.slug === fran))) setFran('hamn')
+  }, [fran, valdPlats, knutpunkter])
   // Startpunkten är den Svalla räknar båttiderna från: en kaj (Strömkajen) eller en
   // station (Stockholm C) där resan med buss eller tåg och båt börjar.
-  const franText = fran === 'position' ? 'Där jag är nu' : valt ? kortHamn(valt.avgangshamn) : 'Vanlig startpunkt'
-  const href = valt
-    ? `/planera/kollektivt?till=${encodeURIComponent(valt.slug)}${dag && dag !== idag ? `&datum=${dag}` : ''}${fran === 'position' ? '&fran=position' : ''}`
-    : null
+  const franText = fran === 'position'
+    ? FRAN_POSITION
+    : valdPlats
+      ? valdPlats.namn
+      : valt ? kortHamn(valt.avgangshamn) : FRAN_VANLIG
+  const hamnEtikett = valt ? `${kortHamn(valt.avgangshamn)} (vanlig startpunkt)` : FRAN_VANLIG
+  const href = valt ? kollektivResaHref({ slug: valt.slug, dag, idag, fran }) : null
 
   function oppnaTill() {
     const el = tillRef.current
@@ -72,20 +87,15 @@ export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
       boxShadow: '0 12px 32px rgba(0,0,0,0.28)',
     }}>
       <div style={{ position: 'relative' }}>
-        <label style={RAD}>
-          {fran === 'position' ? (
-            <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={BLA} strokeWidth={3} strokeLinecap="round" style={{ flexShrink: 0 }}>
-              <circle cx="12" cy="12" r="5" /><path d="M12 1v4M12 19v4M1 12h4M19 12h4" />
-            </svg>
-          ) : (
-            <span aria-hidden style={{ width: 13, height: 13, borderRadius: 7, flexShrink: 0, border: `2.5px solid ${BLA}`, background: 'var(--white)', boxSizing: 'border-box' }} />
-          )}
-          <Text etikett="Från" varde={franText} tom={!valt && fran === 'hamn'} />
-          <select aria-label="Från" value={fran} onChange={e => setFran(e.target.value === 'position' ? 'position' : 'hamn')} style={VALJARE}>
-            <option value="hamn">{valt ? `${kortHamn(valt.avgangshamn)} (vanlig startpunkt)` : 'Vanlig startpunkt'}</option>
-            <option value="position">Där jag är nu</option>
-          </select>
-        </label>
+        <FranValjare
+          fran={fran}
+          onFran={setFran}
+          mal={valt}
+          hamnEtikett={hamnEtikett}
+          visatVarde={franText}
+          tom={!valt && fran === 'hamn'}
+          position={fran === 'position'}
+        />
         <div style={{ height: 1, background: 'rgba(10,30,50,0.08)', margin: '0 14px 0 44px' }} />
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <label style={{ ...RAD, flex: 1, minWidth: 0, paddingRight: 8 }}>

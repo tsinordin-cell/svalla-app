@@ -30,6 +30,7 @@ function resolvedTheme(t: Theme): 'light' | 'dark' {
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeRaw] = useState<Theme>('auto')
   const [lang,  setLangRaw]  = useState<Lang>('sv')
+  const [last,  setLast]     = useState(false) // valet är läst ur localStorage
 
   // Ladda inställningar från localStorage på klienten
   useEffect(() => {
@@ -37,10 +38,14 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
     const l = (localStorage.getItem('svalla-lang')  || 'sv')   as Lang
     setThemeRaw(t)
     setLangRaw(l)
+    setLast(true)
   }, [])
 
   // Applicera data-theme på <html> + uppdatera automatiskt om auto-läge
+  // Inte förrän valet är läst: 'auto' skrev annars över det mörka läge som layout.tsx redan satt, så
+  // att sidan växlade mörkt, ljust, mörkt vid varje start och kartbilderna hämtades två gånger.
   useEffect(() => {
+    if (!last) return
     const apply = () =>
       document.documentElement.setAttribute('data-theme', resolvedTheme(theme))
     apply()
@@ -48,7 +53,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
       const id = setInterval(apply, 60_000)
       return () => clearInterval(id)
     }
-  }, [theme])
+  }, [theme, last])
 
   const setTheme = (t: Theme) => {
     setThemeRaw(t)

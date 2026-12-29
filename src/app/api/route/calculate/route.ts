@@ -20,12 +20,13 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 // 150 täcker det uppmätta med marginal men halverar taket för skenande anrop.
 
 import { NextRequest, NextResponse, after } from 'next/server'
-import { DEPARTURES, requiresLock, isLandlocked } from '@/lib/planner-client'
+import { DEPARTURES, requiresLock, isLandlocked, slussMellanHamnar, hamnensLagen } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
-import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt } from '@/lib/landMask'
+import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, sparadForeVagsokningen, vagIRastervatten } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
+import { skyddsomradenLangsRutt } from '@/lib/skyddsomraden'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { ruttCacheNyckel, dbCacheGaller, UUID_RE } from '@/lib/ruttCache'
 
@@ -96,31 +97,31 @@ export type UnavailableReason =
   | 'outside_coverage' | 'harbour_not_in_water' | 'lock_required' | 'no_sea_route'
   | 'landlocked' | 'same_harbour' | 'disconnected_water'
 
-/** Samma tolerans som lookupPrecomputed använder: 0,0008° ≈ 80 m. */
-const HAMN_TOL = 0.0008
-function hamnVid(lat: number, lng: number) {
-  return DEPARTURES.find(d =>
-    Math.abs(d.lat - lat) < HAMN_TOL && Math.abs(d.lng - lng) < HAMN_TOL) ?? null
-}
-
 /**
  * Närmaste hamn inom ~600 m — används BARA för att klassificera VARFÖR en
  * rutt är unavailable, aldrig för själva ruttberäkningen.
  *
- * Varför inte hamnVid (80 m): sparade rutter fryser sina koordinater vid
+ * Varför inte 80 m, som slussMellanHamnar i planner-client.ts: sparade rutter fryser sina koordinater vid
  * skapandet, och hamnlistan har korrigerats efteråt (bc1103e4 flyttade 52
  * hamnar). En rutt sparad före korrigeringen missar då 80 m-matchningen och
  * ett slussfall klassas som no_sea_route — den röda rutan "ingen vattenväg
  * hittad" i stället för den lugna slussförklaringen. Uppmätt 2026-08-11:
  * medvetet skeva koordinater (~1 km) gav no_sea_route där exakta gav
  * lock_required. 600 m fångar driften utan att para ihop grannhamnar.
+ *
+ * 2026-12-27: 71 hamnar flyttades till sina bryggor, 23 av dem mer än 600 m.
+ * Avståndet mäts därför till hamnens läge i dag och till de lägen den har
+ * haft (hamnensLagen), och det närmaste vinner. Utan det tas en rutt sparad
+ * vid gamla Tjockö för Söderarm, och gamla Vaxholm känns inte igen alls.
  */
 function hamnNara(lat: number, lng: number) {
   let bast: (typeof DEPARTURES)[number] | null = null
   let bastKm = 0.6
   for (const d of DEPARTURES) {
-    const km = haversineKmLokal(lat, lng, d.lat, d.lng)
-    if (km < bastKm) { bast = d; bastKm = km }
+    for (const [hLat, hLng] of hamnensLagen(d)) {
+      const km = haversineKmLokal(lat, lng, hLat, hLng)
+      if (km < bastKm) { bast = d; bastKm = km }
+    }
   }
   return bast
 }
@@ -186,7 +187,7 @@ function avgorSkal(
  * spärren i findSeaPathWithQuality. En sådan väg till eller från en hamn vid
  * avskilt vatten slutar i fel vik och får inte visas, oavsett när den räknades.
  * Cachen ändras inte här: svaret filtreras, raden står kvar som den var.
- * Handvaliderade rutter (precomputed) berörs inte.
+ * Färdigräknade rutter (precomputed) berörs inte.
  */
 function avskildCacheVag(
   quality: RouteQuality, startLat: number, startLng: number, endLat: number, endLng: number,
@@ -202,15 +203,53 @@ function avskildCacheVag(
  * 2026-12-16: när Danvikskanalen öppnades fick Hammarby Sjöstad en ny
  * slutpunkt i Hammarby sjö, men fyra sparade rutter låg kvar med vägen in i
  * Svindersviken. Utan den här kontrollen hade de visats tills någon tömde
- * cachen för hand. Bara 'grid' kontrolleras: det är den enda kvaliteten vars
- * ändpunkter följer rastret.
+ * cachen för hand. Ändpunkterna kontrolleras bara för 'grid': det är den enda
+ * kvaliteten vars ändpunkter följer rastret.
+ *
+ * 2026-12-26: en sparad väg som går över land i ett av de trånga sunden är
+ * också inaktuell, vilken kvalitet den än har (sparadVagHaller i landMask.ts).
+ * Den räknas om, och den nya vägen skrivs över den gamla i steg 3. En väg som
+ * räknas nu klarar den kontrollen: de färdigräknade rutterna prövas mot den
+ * i lookupPrecomputed, farledsgrafens vägar prövas ruta för ruta i hela
+ * rastret, och rutnätets vägar dras med en genvägskontroll som är strängare
+ * (fri i landMask.ts). Ändpunkterna jämförs med ruttensAndpunkt, som följer
+ * samma regel som findPathViaGrid. Därför räknas en väg inte om varje gång.
+ * Skulle en nyräknad väg ändå falla, säger spärren efter beräkningen att
+ * ingen rutt finns och loggar det.
+ *
+ * En väg från rutnätet ('grid') prövas dessutom ruta för ruta i hela rastret,
+ * inte bara i sunden. Fram till 2026-12-26 provades genvägarna var halva
+ * ruta, och en sparad väg kan därför skära hörnet av en landruta var som
+ * helst. MÄTT samma dag: alla 1 396 hamnpar som rutnätet räknar klarar
+ * kontrollen med dagens kod, så en omräknad väg döms inte ut igen.
+ *
+ * En färdigräknad väg ('precomputed') prövas likadant sedan 2026-12-26. Då
+ * byttes alla 724 färdigräknade rutter mot vägsökningens egna vägar, och
+ * testet i src/lib/precomputedRoutes.test.ts håller dem mot samma kontroll.
+ * Före dess klarade 82 av 724 den: de var dragna längs stränder, och en väg
+ * som sparats då räknas om nästa gång rutten öppnas. Ändpunkterna jämförs
+ * inte för dem: en färdigräknad rutt börjar och slutar där filens linje gör
+ * det, och det är i vattnet utanför hamnen, inte i hamnens koordinat.
+ *
+ * 2026-12-26: en väg från rutnätet eller de färdigräknade rutterna som
+ * sparades på en rutt före dagens vägsökning räknas också om
+ * (sparadForeVagsokningen i landMask.ts). Den håller mot land, men samma
+ * sträcka räknad i dag kan vara kortare och gå en annan väg, och rutten ska
+ * inte visa en annan linje än planeraren gör. MÄTT samma dag: 33 rutter har
+ * en sparad väg, 16 från rutnätet och 17 färdigräknade.
  */
 const INAKTUELL_M = 150
 function inaktuellCacheVag(
   path: Array<[number, number]> | null, quality: RouteQuality,
   startLat: number, startLng: number, endLat: number, endLng: number,
+  sparadVid: string | null = null,
 ): boolean {
-  if (quality !== 'grid' || !path || path.length < 2) return false
+  if (!path || path.length < 2) return false
+  if (!sparadVagHaller(path)) return true
+  if (quality !== 'grid' && quality !== 'precomputed') return false
+  if (sparadForeVagsokningen(sparadVid)) return true
+  if (!vagIRastervatten(path).ok) return true
+  if (quality !== 'grid') return false
   const ar = (a: [number, number], b: [number, number]) => {
     const dLat = (b[0] - a[0]) * 111_320
     const dLng = (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180)
@@ -263,8 +302,9 @@ export async function POST(req: NextRequest) {
     // Start och mal ar samma hamn. Utan sparren svarade API:t med en
     // "rutt" pa tre waypoint-punkter (uppmatt 2026-08-16: Sigtuna->Sigtuna
     // gav waypoint 3p) - nonsens som dessutom gick att dela via URL.
-    // 200 m ar val under minsta hamnavstand (Steninge->Flottvik ar 740 m),
-    // sa ingen riktig rutt kan falla pa den. Grov plan approximation racker
+    // Ett hamnpar ligger narmare an sa (MATT 2026-12-27: Tappstrom och
+    // Ekero, 161 m) och far alltsa det har svaret. Narmast darefter ar
+    // Tullinges tva hamnar, cirka 470 m. Grov plan approximation racker
     // pa de har avstanden.
     {
       const dLatM = (endLat - startLat) * 111320
@@ -292,17 +332,27 @@ export async function POST(req: NextRequest) {
       // 2026-12-10: en varm lambda svarade ur minnet utan att spara vägen på
       // rutten. Spara den nu om rutten saknar sparad väg och anropets
       // koordinater är ruttens egna (samma villkor som steg 2 och 3).
+      //
+      // 2026-12-26: också när ruttens sparade väg är inaktuell, till exempel
+      // går över land i ett sund. Annars stod rutten kvar utan längd och
+      // karta på kortet tills en kall lambda råkade ta anropet.
       if (FAR_SPARA_I_DB && routeId && typeof routeId === 'string' && UUID_RE.test(routeId)) {
         const sparaId = routeId
         after(async () => {
           try {
             const admin = getAdminClient()
             const { data: rad } = await admin.from('planned_routes')
-              .select('start_lat, start_lng, end_lat, end_lng, cached_at')
+              .select('start_lat, start_lng, end_lat, end_lng, cached_at, cached_path, cached_quality')
               .eq('id', sparaId)
               .maybeSingle()
-            if (!rad || rad.cached_at || !dbCacheGaller(key, rad)) return
-            const { error } = await admin.from('planned_routes')
+            if (!rad || !dbCacheGaller(key, rad)) return
+            const sparad = (rad.cached_path ?? null) as Array<[number, number]> | null
+            const inaktuell = !!rad.cached_at && inaktuellCacheVag(
+              sparad, rad.cached_quality as RouteQuality, startLat, startLng, endLat, endLng,
+              rad.cached_at as string,
+            )
+            if (rad.cached_at && !inaktuell) return
+            const andring = admin.from('planned_routes')
               .update({
                 cached_path: cached.path,
                 cached_quality: cached.quality,
@@ -310,7 +360,8 @@ export async function POST(req: NextRequest) {
                 cached_at: new Date().toISOString(),
               })
               .eq('id', sparaId)
-              .is('cached_at', null)
+            // En rutt utan sparad väg skrivs bara om ingen annan hann före.
+            const { error } = await (inaktuell ? andring : andring.is('cached_at', null))
             if (error) logger.error('route-calculate', 'db-cache write failed', { routeId: sparaId, error: error.message })
           } catch (e) {
             logger.error('route-calculate', 'db-cache write threw', { error: String(e) })
@@ -325,6 +376,8 @@ export async function POST(req: NextRequest) {
         crossesAt: cached.crossesAt,
         source: 'cache',
         passager: passagerLangsRutt(cached.path).map(tillKlient),
+        // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
+        skyddsomraden: skyddsomradenLangsRutt(cached.path),
         // Cachen bär inte skälet, men skälet är deterministiskt och billigt.
         // Utan detta visade ett cachat slussfall den röda "ingen vattenväg"-
         // rutan medan samma rutt på kall lambda fick den lugna sluss-texten.
@@ -363,8 +416,8 @@ export async function POST(req: NextRequest) {
             if (avskildCacheVag(dbQuality, startLat, startLng, endLat, endLng)) {
               return avskildSvar('db-cache')
             }
-            if (inaktuellCacheVag(dbPath, dbQuality, startLat, startLng, endLat, endLng)) {
-              logger.info('route-calculate', `db-cache inaktuell mot rastret, räknar om: ${routeId}`)
+            if (inaktuellCacheVag(dbPath, dbQuality, startLat, startLng, endLat, endLng, dbCached.cached_at as string)) {
+              logger.info('route-calculate', `db-cache inaktuell, räknar om: ${routeId}`)
             } else {
               // Värm in-memory cache också
               _routeCache.set(key, {
@@ -382,6 +435,8 @@ export async function POST(req: NextRequest) {
                 crossesAt: null,
                 source: 'db-cache',
                 passager: passagerLangsRutt(dbPath).map(tillKlient),
+                // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
+                skyddsomraden: skyddsomradenLangsRutt(dbPath),
                 // Samma sak som mem-cachen: skälet räknas om, annars tappas det.
                 reason: dbQuality === 'unavailable'
                   ? avgorSkal(startLat, startLng, endLat, endLng) : null,
@@ -394,9 +449,17 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 3. Compute — precomputed JSON hit är O(n); grid är 30-120 s
+    // 3. Räkna. En färdigräknad rutt slås upp på millisekunder, en sökning tar
+    //    från några millisekunder till cirka tio sekunder.
+    //
+    //    2026-12-26: två hamnar ur listan med en sluss emellan söks inte alls.
+    //    Sökningen letade igenom hela skärgården innan den gav upp, upp till
+    //    31,7 s uppmätt på svalla.se, och svaret var alltid detsamma. Se
+    //    slussMellanHamnar. Skälet (lock_required) avgörs som förut i avgorSkal.
     const t0 = Date.now()
-    const { path, quality } = findSeaPathWithQuality(startLat, startLng, endLat, endLng)
+    const { path, quality } = slussMellanHamnar(startLat, startLng, endLat, endLng)
+      ? { path: null, quality: 'unavailable' as RouteQuality }
+      : findSeaPathWithQuality(startLat, startLng, endLat, endLng)
     const ms = Date.now() - t0
 
     // Defense in depth: re-validera output mot land-mask innan vi cachar
@@ -421,6 +484,18 @@ export async function POST(req: NextRequest) {
           quality, crossesAt: v.crossesAt,
         })
       }
+    }
+
+    // 2026-12-26: samma krav på en nyräknad väg som på en sparad. Biblioteket
+    // prövar redan varje väg mot sunden, så det här ska aldrig slå till. Men
+    // en väg som faller här skulle annars sparas, dömas ut som inaktuell vid
+    // nästa anrop och räknas om varje gång. Hellre ingen rutt, och en felrad
+    // i loggen som säger var.
+    if (finalPath !== null && !sparadVagHaller(finalPath)) {
+      logger.error('route-calculate', `nyräknad väg går över land i ett sund: ${key}, ingen rutt lämnas ut`, { quality })
+      finalPath = null
+      finalQuality = 'unavailable'
+      validated = false
     }
 
     // 2026-08-05: sluss-spärren måste gälla ÄVEN när en path producerats.
@@ -506,6 +581,8 @@ export async function POST(req: NextRequest) {
       // Berakas fran path vid varje svar, aldrig fran cachen - annars saknar
       // gamla cacheposter faltet.
       passager: passagerLangsRutt(finalPath).map(tillKlient),
+      // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
+      skyddsomraden: skyddsomradenLangsRutt(finalPath),
       ms,
     })
   } catch (err) {

@@ -87,7 +87,9 @@ Arbetsflödet `.github/workflows/backup-drive.yml` tar varje måndag 03:30 UTC e
 
 Filnamnen och innehållet är krypterade med rclone crypt. Lösenfrasen finns som GitHub-hemligheten `BACKUP_PASSPHRASE` och hos Tom. Utan den går kopian inte att läsa. Inget okrypterat laddas upp.
 
-Finns både `GDRIVE_SA_JSON` och `GDRIVE_SHARED_DRIVE_ID` läggs kopian i den delade enheten Svalla, mappen `svalla-backup`. Saknas någon av dem skrivs en varning i loggen (inte ett fel), Drive hoppas över, och de krypterade filerna laddas upp som GitHub-artifact `svalla-backup-ÅÅÅÅ-MM-DD` med 30 dagars retention. Körningen skriver en kort sammanfattning till step summary: storlek på databasfilen, antal tabeller i dumpen, antal Storage-objekt och deras sammanlagda storlek.
+Kopian läggs i den delade enheten Svalla, mappen `svalla-backup`. Saknas `GDRIVE_SA_JSON` eller `GDRIVE_SHARED_DRIVE_ID` stoppar körningen med fel och ingen kopia tas. Kopian får aldrig läggas som GitHub-artifact, för repot är publikt (ändrat 2026-12-26). Körningen skriver en kort sammanfattning till step summary: storlek på databasfilen, antal tabeller i dumpen, antal Storage-objekt och deras sammanlagda storlek.
+
+Prova en kopia som ligger som GitHub-artifact: starta arbetsflödet för hand med `jobb=restore`, `run_id` och `artifact`. Jobbet återställer databasen till en tillfällig Postgres, jämför med produktionen i en transaktion som bara får läsa, dekrypterar alla filer i Storage och jämför dem med databasens egen lista. Loggen är öppen för alla, så den visar aldrig filnamn eller innehåll. Skillnader mot i dag är väntade när kopian är äldre.
 
 Återställa från Drive:
 
@@ -96,7 +98,7 @@ Finns både `GDRIVE_SA_JSON` och `GDRIVE_SHARED_DRIVE_ID` läggs kopian i den de
 3. Skapa ett nytt Supabase-projekt och kör `psql "<nya projektets anslutning>" -f svalla-ÅÅÅÅ-MM-DD.sql`.
 4. Filerna: `rclone copy krypt:storage/<bucket> <s3-remote mot nya projektet>:<bucket>`.
 
-Återställa från artifact: ladda ner `svalla-backup-ÅÅÅÅ-MM-DD` från körningen i GitHub Actions och packa upp den. Ställ in en crypt-remote med samma lösenfras vars remote pekar på den uppackade mappen (lokal sökväg, utan kolon). Därefter samma `rclone copy` som ovan. Artifacten försvinner efter 30 dagar.
+Supabase egna dagliga kopior innehåller databasen men inte filerna i Storage. Drive-kopian är därför den enda kopian av bilderna.
 
 Inget raderas automatiskt i Drive. Kopior av raderade konton ligger alltså kvar tills någon tar bort gamla kopior.
 

@@ -1,64 +1,42 @@
-import { useId } from 'react'
+'use client'
+import { useId, useSyncExternalStore } from 'react'
 import { buildSvgPath } from '@/lib/routeSmooth'
+import { kartbildUrl, projektion, utsnittForRutt, type KartbildStorlek } from '@/lib/kartbild'
+import { useMorktTema } from '@/lib/useMorktTema'
 import { KartrutaSvg } from './Kartruta'
 
+/** Från 480 px når turens stora ram sin högsta höjd (360 px) och blir bredare än kortets 4:3. */
+const BRED = '(min-width: 481px)'
+const lyssna = (fn: () => void) => { const m = window.matchMedia(BRED); m.addEventListener('change', fn); return () => m.removeEventListener('change', fn) }
+
 /**
- * Rutt-preview med riktig OSM-karta i bakgrunden + OpenSeaMap-overlay.
- * Allt renderas i en enda SVG — tiles som <image>-element och rutten som <path>.
- * Samma koordinatsystem garanterar att rutten landar exakt på kartan oavsett
- * vilken storlek föräldern råkar ha (inga CSS/SVG-skalproblem).
+ * Turens rutt på Svallas egen kartbild (src/lib/kartbild.ts), samma färger som den stora kartan.
+ * Allt ligger i en enda SVG: kartan som en bild och rutten som <path>, med samma projektion.
+ * Då landar rutten exakt på kartan oavsett vilken storlek föräldern råkar ha.
  */
 export default function RouteMapSVG({
   points,
   w = 600,
-  h = 300,
+  h = 262,
+  helBredd = false,
 }: {
   points: { lat: number; lng: number }[]
-  w?: number
-  h?: number
+  w?: 300 | 600 | 720
+  h?: 262 | 300 | 540
+  /** Ramen går från kant till kant (tursidan). På en bred skärm hämtas då en bredare karta. */
+  helBredd?: boolean
 }) {
   const uid = useId().replace(/:/g, '')
+  const morkt = useMorktTema()
+  const bred = useSyncExternalStore(lyssna, () => window.matchMedia(BRED).matches, () => false) && helBredd
   if (!points || points.length < 2) return null
 
-  // ── Bounds ──
-  let minLat = points[0]!.lat, maxLat = points[0]!.lat
-  let minLng = points[0]!.lng, maxLng = points[0]!.lng
-  for (const p of points) {
-    if (p.lat < minLat) minLat = p.lat
-    if (p.lat > maxLat) maxLat = p.lat
-    if (p.lng < minLng) minLng = p.lng
-    if (p.lng > maxLng) maxLng = p.lng
-  }
-
-  // ── Mercator: lat/lng → kontinuerliga tile-koord vid zoom z ──
-  const lngToTileX = (lng: number, z: number) => ((lng + 180) / 360) * Math.pow(2, z)
-  const latToTileY = (lat: number, z: number) => {
-    const r = (lat * Math.PI) / 180
-    return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * Math.pow(2, z)
-  }
-
-  // ── Välj zoom — börja på Z=17 så korta rutter (hamn, 20-100m) syns ordentligt ──
-  let Z = 17
-  for (; Z >= 3; Z--) {
-    const spanX = (lngToTileX(maxLng, Z) - lngToTileX(minLng, Z)) * 256
-    const spanY = (latToTileY(minLat, Z) - latToTileY(maxLat, Z)) * 256
-    if (spanX <= w * 0.85 && spanY <= h * 0.85) break
-  }
-
-  // ── Tile-grid (3×3) centrerad runt rutten ──
-  const cx = (lngToTileX(minLng, Z) + lngToTileX(maxLng, Z)) / 2
-  const cy = (latToTileY(minLat, Z) + latToTileY(maxLat, Z)) / 2
-  const tx0 = Math.floor(cx) - 1
-  const ty0 = Math.floor(cy) - 1
-  // SVG-koordinater: cx ska landa på w/2
-  const gridLeft = w / 2 - (cx - tx0) * 256
-  const gridTop  = h / 2 - (cy - ty0) * 256
-
-  // ── Projicera GPS-punkt → SVG-koordinat ──
-  const project = (lat: number, lng: number): [number, number] => [
-    gridLeft + (lngToTileX(lng, Z) - tx0) * 256,
-    gridTop  + (latToTileY(lat, Z) - ty0) * 256,
-  ]
+  const utsnitt = utsnittForRutt(points, w, h)
+  // Rutten är anpassad efter w x h. Den breda kartan har samma höjd och skala, med mer karta på sidorna:
+  // en bred ram skär då bara av sidorna och aldrig rutten.
+  const kw = bred ? 2560 : w
+  const project = projektion(utsnitt, kw, h)
+  const karta = kartbildUrl(utsnitt, `${kw}x${h}` as KartbildStorlek, morkt ? 'mork' : 'ljus')
 
   const fullPath = buildSvgPath(
     points,
@@ -75,10 +53,11 @@ export default function RouteMapSVG({
   return (
     <>
     <svg
-      viewBox={`0 0 ${w} ${h}`}
+      viewBox={`0 0 ${kw} ${h}`}
       xmlns="http://www.w3.org/2000/svg"
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-      preserveAspectRatio="xMidYMid meet"
+      // En punkt utanför ramen åt alla håll: annars kan bakgrunden synas som en tunn linje i kanten.
+      style={{ position: 'absolute', top: -1, left: -1, width: 'calc(100% + 2px)', height: 'calc(100% + 2px)' }}
+      preserveAspectRatio="xMidYMid slice"
     >
       <defs>
         <filter id={`glow-${uid}`} x="-10%" y="-10%" width="120%" height="120%">
@@ -91,28 +70,9 @@ export default function RouteMapSVG({
       </defs>
 
       {/* Fallback-bakgrund */}
-      <rect x={0} y={0} width={w} height={h} style={{ fill: 'var(--map-preview-bg)' }} />
+      <rect x={0} y={0} width={kw} height={h} style={{ fill: 'var(--map-preview-bg)' }} />
 
-      {/* 3×3 OSM + OpenSeaMap tiles — samma koordinatsystem som rutten */}
-      {[0, 1, 2].map(dy => [0, 1, 2].map(dx => (
-        <g key={`${Z}_${tx0 + dx}_${ty0 + dy}`}>
-          <KartrutaSvg
-            href={`https://tile.openstreetmap.org/${Z}/${tx0 + dx}/${ty0 + dy}.png`}
-            x={gridLeft + dx * 256} y={gridTop + dy * 256}
-            width={256} height={256}
-            preserveAspectRatio="none"
-            className="route-map-tile"
-          />
-          <KartrutaSvg
-            href={`https://tiles.openseamap.org/seamark/${Z}/${tx0 + dx}/${ty0 + dy}.png`}
-            x={gridLeft + dx * 256} y={gridTop + dy * 256}
-            width={256} height={256}
-            preserveAspectRatio="none"
-            className="route-map-tile"
-            style={{ pointerEvents: 'none' }}
-          />
-        </g>
-      )))}
+      <KartrutaSvg key={karta} href={karta} x={0} y={0} width={kw} height={h} preserveAspectRatio="none" />
 
       {/* Skugga under rutten */}
       <path d={fullPath} fill="none" stroke="rgba(0,0,0,0.35)" strokeWidth={strokeW + 2.5} strokeLinecap="round" strokeLinejoin="round" />
@@ -124,9 +84,9 @@ export default function RouteMapSVG({
       {/* Slut-prick (orange) */}
       <circle cx={ex} cy={ey} r={Math.max(5, strokeW + 1.5)} fill="#e8520a" stroke="white" strokeWidth="2" />
     </svg>
-    {/* OpenStreetMaps och OpenSeaMaps licenser kräver att källan syns på kartan
-        (osm.org/copyright). Samma rad som kartan i meddelanden. */}
-    <span className="route-map-attr" aria-hidden="true">© OpenStreetMap · OpenSeaMap</span>
+    {/* Båda krävs av sina licenser. OpenFreeMap är frivilligt på små bilder (OpenFreeMaps README, läst 2026-12-26)
+        och står på den stora kartan. */}
+    <span className="route-map-attr" aria-hidden="true">© OpenMapTiles © OpenStreetMap</span>
     </>
   )
 }

@@ -412,12 +412,7 @@ img {
   color: rgba(74, 184, 212, 0.55) !important;
 }
 
-/* ── Karta i dark mode — invertera OSM-tiles till mörk stil ── */
-[data-theme="dark"] .route-map-tile {
-  filter: invert(1) hue-rotate(180deg);
-}
-
-/* Källrad på turkartorna (OSM-licensen). Samma utseende som .md-attr i meddelanden. */
+/* Källrad på turkartorna (kartkällornas licenser). Samma utseende som .md-attr i meddelanden. */
 .route-map-attr {
   position: absolute; right: 6px; bottom: 5px; z-index: 1;
   font-size: 10px; line-height: 1.4; padding: 1px 6px; border-radius: 6px;
@@ -467,8 +462,14 @@ img {
   border-color: rgba(74, 184, 212, 0.14) !important;
 }
 
-/* ── Backdrop blur panels ── */
-[data-theme="dark"] [style*="backdrop-filter"] {
+/* ── Backdrop blur panels ──
+   2026-12-28: en knapp med all: unset räknas inte. React skriver ut all: unset
+   som varje egenskap för sig ("backdrop-filter: unset" bland dem) när knappen
+   ritas i webbläsaren, och då fick den här regeln tag i den: 14 knappar i fyra
+   filer, bland dem "Ändra" vid restiden och raderna i planeraren, låg på en
+   mörk platta i mörkt tema. En yta som verkligen har oskärpa har ett annat
+   värde än unset och träffas som förut. */
+[data-theme="dark"] [style*="backdrop-filter"]:not([style*="backdrop-filter: unset"]) {
   background: rgba(9, 21, 35, 0.90) !important;
 }
 
@@ -1275,6 +1276,13 @@ img {
 }
 /* TOPPLUFT SLUT */
 
+/* Ruttsidan /planera/[id] (Tom 2026-12-29: "ta bort blå bandet högst upp, ska vara full screen"):
+   kartan går ända upp bakom klockan, som på Utforska. Bodyns ljusa färg gör klockan svart. */
+body:has(.rv-grid) .statusrad { display: none; }
+@media (display-mode: standalone) {
+  html:not([data-theme="dark"]) body:has(.rv-grid) { background: var(--bg); }
+}
+
 /* ── Focus visible (keyboard nav) ── */
 :focus-visible {
   outline: 2.5px solid var(--sea);
@@ -1546,11 +1554,15 @@ img {
   .svalla-nav--kompakt .nav-fab-wrap { gap: 0 !important; }
   .svalla-nav--kompakt .nav-tab-link[aria-current="page"]::before { inset: 4px 3px; }
   .svalla-nav--kompakt .nav-fab-mobile { transform: scale(0.8); }
+  /* Någon skriver på telefonen (Nav.tsx, tangentbord.ts): allt som flyter längst ner göms, så att fältet får platsen.
+     Kvar är Toast och OfflineToast: korta besked om det man just gjorde, som inte går att trycka på. */
+  body.skriver-i-telefon :is(nav.svalla-nav, .fb-ruta, .fb-flytande, .install-prompt, .push-prompt, .kakruta, .fo-nya-svar) { opacity: 0; visibility: hidden; }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
   nav.svalla-nav {
-    transition: height 0.26s cubic-bezier(0.32, 0.72, 0, 1), max-width 0.26s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+    transition: height 0.26s cubic-bezier(0.32, 0.72, 0, 1), max-width 0.26s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.16s ease, visibility 0.16s;
   }
+  .fb-ruta { transition: opacity 0.16s ease, visibility 0.16s; }
   .nav-etikett { transition: opacity 0.16s ease, max-height 0.26s cubic-bezier(0.32, 0.72, 0, 1); }
   .nav-fab-mobile { transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.16s ease; }
   .svalla-nav .nav-tab-link[aria-current="page"]::before { transition: inset 0.26s cubic-bezier(0.32, 0.72, 0, 1); }

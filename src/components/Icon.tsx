@@ -171,6 +171,15 @@ const PATHS = {
   train:        '<rect x="4" y="3" width="16" height="13" rx="2"/><path d="M4 10h16"/><circle cx="8.5" cy="13" r=".8"/><circle cx="15.5" cy="13" r=".8"/><path d="m6 21 2-3"/><path d="m18 21-2-3"/><path d="M7 21h10"/>',
   tag:          '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
   wine:         '<path d="M8 3h8l-.7 6.2a3.4 3.4 0 0 1-6.6 0z"/><path d="M12 12.6V20"/><path d="M8.5 20h7"/>',
+  // Yrkesikoner för hantverkarkorten (Tom 2026-12-28). Visas alltid målade, linjerna är bara reserv.
+  hammer:       '<path d="M13 9 4 18a2 2 0 0 0 2.8 2.8L15.8 12"/><path d="m11 6 3-3 7 7-3 3z"/>',
+  bolt:         '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  faucet:       '<path d="M3 9v6"/><path d="M3 10h11a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H3"/><path d="M9 10V6"/><path d="M6 6h6"/><path d="M17 19v1.5"/>',
+  shovel:       '<path d="M11 13 19 5"/><path d="m17 3 4 4"/><path d="m8 10 6 6-4 4c-2 1.5-6 1-6 1s-.5-4 1-6z"/>',
+  roller:       '<rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h3v6h-9v3"/><rect x="10.5" y="15" width="3" height="6" rx="1"/>',
+  bricks:       '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18"/><path d="M12 5v7"/><path d="M8 12v7"/><path d="M16 12v7"/>',
+  roof:         '<path d="m2 12 10-8 10 8"/><path d="M5 10v10h14V10"/><path d="M17 8V4h2v5.5"/>',
+  mask:         '<rect x="2" y="8" width="15" height="9" rx="4"/><path d="m8 17 1.5-2.5L11 17"/><path d="M20 3v13a2 2 0 0 1-2 2"/>',
 } as const
 
 export type IconName = keyof typeof PATHS
@@ -178,7 +187,7 @@ export type IconName = keyof typeof PATHS
 /** Svallas egna målade ikoner (Max och Oskar 2026-11-24): målade med samma pensel som startscenen,
  *  marinblått bläck och orange detaljer. Ligger som bilder i public/ikoner/<namn>.webp.
  *  Ikoner i gränssnittet (pilar, sök, kalender, karta med flera) behåller den enkla linjen. */
-const MALADE = new Set(['anchor', 'bathtub', 'beach', 'bed', 'beer', 'bike', 'binoculars', 'bird', 'castle', 'child', 'cloud', 'coffee', 'fire', 'fish', 'fishing', 'fog', 'fuel', 'island', 'leaf', 'lifebuoy', 'mountain', 'paddle', 'rain', 'sailboat', 'ship', 'shower', 'snow', 'sun', 'swim', 'tag', 'tent', 'tower', 'tree', 'utensils', 'walk', 'waves', 'wind', 'wine', 'wrench'])
+const MALADE = new Set(['anchor', 'bathtub', 'beach', 'bed', 'beer', 'bike', 'binoculars', 'bird', 'castle', 'child', 'cloud', 'coffee', 'fire', 'fish', 'bolt', 'bricks', 'faucet', 'fishing', 'fog', 'fuel', 'hammer', 'island', 'leaf', 'lifebuoy', 'mask', 'mountain', 'paddle', 'rain', 'roller', 'roof', 'sailboat', 'ship', 'shovel', 'shower', 'snow', 'sun', 'swim', 'tag', 'tent', 'tower', 'tree', 'utensils', 'walk', 'waves', 'wind', 'wine', 'wrench'])
 /** Namn som både är innehåll och gränssnitt (Max 2026-11-25): kompassen är också menyknappen Utforska, nålen och kartan
  *  finns i verktygsrader. De är målade bara där anropet ber om det med `malad`, annars den enkla linjen. */
 const MALADE_VID_BEHOV = new Set(['compass', 'map', 'navigation', 'pin'])

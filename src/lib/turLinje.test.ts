@@ -1,0 +1,252 @@
+import { describe, it, expect } from 'vitest'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { createHash } from 'node:crypto'
+import { turLinje } from './turLinje'
+import { TUR_HAMNAR, turStopp, type TurAnde } from './turVisning'
+import { hamnMedId } from './planner-client'
+import { validatePathLand } from './landMask'
+import { passagerLangsRutt } from './farbaraPassager'
+import { haversineKm } from './viaRutt'
+
+const kalla = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
+const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + haversineKm(v[i]!, p), 0)
+
+/**
+ * Turernas linjer så som de såg ut när de provades mot kartans vattenytor
+ * (OpenFreeMap, zoom 14, karta 2026-12-20) var halv meter, ändarna inräknade:
+ * 0 m över land på alla tre. MÄTT 2026-12-26.
+ *
+ * Fjäderholmarna och Vaxholm är provade om samma dag, efter att ruttmotorns
+ * förenkling fick ett tredje steg som spänner linjen (spannLinjen i
+ * landMask.ts). Linjerna blev kortare och fick färre punkter: 6,6 km och 15
+ * punkter blev 6,5 och 9, och 19,9 km och 20 punkter blev 19,8 och 15. Som
+ * närmast land går de 17,5 och 17,3 m.
+ *
+ * Sandhamn är provad om 2026-12-26, efter att alla färdigräknade rutter
+ * byttes mot vägsökningens egna vägar: 58,9 km och 36 punkter blev 59,7 och
+ * 40, linjen går söder om Rindö i stället för norr om, och som närmast land
+ * går den 12,5 m (förut 1,7 m). Fjäderholmarna och Vaxholm är provade om
+ * samma dag och är oförändrade. 0 m över land på alla tre.
+ *
+ * Alla tre är provade om en gång till 2026-12-26, efter att sökningen började
+ * ta den billigaste vägen och linjen dras åt (vikt 1,0 och draAt i
+ * landMask.ts): 6,5 km och 9 punkter blev 6,5 och 11, 59,7 km och 40 punkter
+ * blev 58,2 och 53, och 19,8 km och 15 punkter blev 19,7 och 15. 0 prov på
+ * land på alla tre. Som närmast land går de 17,5, 13,4 och 16,5 m.
+ *
+ * Alla tre är provade om 2026-12-27, efter att hamnarna flyttades till sina
+ * bryggor (data/hamnlagen.json): linjerna börjar vid Strömkajens kaj och
+ * slutar vid Fjäderholmarnas brygga, i Vaxholms gästhamn och i vattnet vid
+ * Kvarnberget på Sandhamn. 6,5 km och 11 punkter blev 6,5 och 12, 58,2 km och
+ * 53 punkter blev 58,4 och 50, och 19,7 km och 15 punkter blev 19,7 och 16.
+ * 0 prov på land på alla tre. Som närmast land går de 9,4, 9,4 och 9,8 m, alla
+ * tre vid Strömkajens kaj där de börjar.
+ *
+ * Vaxholm är provad om samma dag, sedan turen bytte sitt eget läge mot
+ * planerarens hamn Vaxholm (85 m därifrån, samma gästhamn): 19,7 km blev 19,9,
+ * 16 punkter. 0 prov på land, som närmast land 9,4 m vid Strömkajens kaj.
+ *
+ * Fjäderholmarna och Vaxholm är provade om 2026-12-27 en gång till, sedan
+ * ruttens första och sista ben dras rakt från bryggan (UTFARTEN i landMask.ts).
+ * Fjäderholmarna: 6,5 km, 12 punkter blev 11. Vaxholm: 19,9 km blev 19,8, 16
+ * punkter. Sandhamn är oförändrad. 0 prov på land på alla tre, provade var
+ * halv meter. Som närmast land går de 10,1 m, vid Strömkajens kaj.
+ *
+ * Alla tre är provade om samma dag en tredje gång, sedan hamnarna flyttades
+ * intill sina bryggor (STRANDMASKEN i landMask.ts): Strömkajen 4 m, till en
+ * punkt med fri väg ut, och Fjäderholmarna från 18 till 12 m från bryggan.
+ * 11, 50 och 16 punkter blev 10, 49 och 15, längderna är desamma. 0 prov på
+ * land på alla tre, provade var halv meter. Som närmast land går de 12,9 m,
+ * vid Strömkajens kaj.
+ *
+ * Och en fjärde gång samma dag, sedan bryggorna i kartan lades in som hinder
+ * (scripts/lib/kartvatten.mjs). Vaxholm gick rakt över gästhamnens tre
+ * bryggor i Västerhamnen och rundar nu yttersta pontonen: 19,8 km blev 20,0
+ * och 15 punkter 20. Fjäderholmarna 6,5 blev 6,6 km, Sandhamn 58,4 blev 58,3
+ * och 49 punkter 46. 0 prov på land på alla tre, provade var halv meter, och
+ * ingen av dem korsar en brygga (scripts/kontrollera-rutter-mot-bryggor.mjs).
+ * Som närmast land går de 13,4 m, vid Strömkajens kaj. Närmast en brygga går
+ * linjen till Vaxholm, 5,5 m inne i gästhamnen.
+ *
+ * Sandhamn är provad om 2026-12-28, sedan områden med tillträdesförbud
+ * spärrades i ruttsökningen (TILLTRÄDESFÖRBUD i landMask.ts). Linjen gick
+ * inte genom något område och inget ligger inom 400 m från den. Sökningen
+ * kostar lika mycket som förut (2463,312 båda gångerna), men den har valt en
+ * annan av flera vägar som kostar lika: två punkter, 700 och 1 100 m från
+ * Strömkajen, ligger 5 m från den nya linjen, och 46 punkter blev 47. Längden
+ * är densamma, 58,3 km. 0 prov på land, provad var halv meter, som närmast
+ * land 13,0 m vid Strömkajens kaj. Fjäderholmarna och Vaxholm är oförändrade.
+ *
+ * Alla tre är provade om 2026-12-29, sedan sökningen gjordes snabbare
+ * (SNABBARE SÖKNING i landMask.ts). Reglerna för var en väg får gå är
+ * desamma, men mellan vägar som kostar lika väljs en annan än förut. Linjerna
+ * ligger som mest 10, 36 och 36 m från de gamla. Fjäderholmarna: 6 552 m och
+ * 10 punkter blev 6 554 och 9. Sandhamn: 58 332 m och 47 punkter blev 58 340
+ * och 42. Vaxholm: 20 000 m och 20 punkter blev 19 984 och 17. 0 prov på land
+ * på alla tre, provade var halv meter (13 139, 116 946 och 40 065 prov), och
+ * ingen korsar en brygga. Som närmast land går Fjäderholmarna och Vaxholm
+ * 13,4 m, vid Strömkajens kaj, och Sandhamn 12,5 m, vid Skarpö nordost om
+ * Vaxholm (59,40776 N, 18,36876 E).
+ *
+ * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
+ * Prova den nya linjen mot kartan innan talet skrivs om.
+ */
+const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> = {
+  'stockholm-fjaderholmarna': { km: 6.6, punkter: 9, avtryck: '8863552182961e98' },
+  'stockholm-sandhamn': { km: 58.3, punkter: 42, avtryck: '7a46124403479cb2' },
+  'stockholm-vaxholm': { km: 20, punkter: 17, avtryck: '657328f87c358770' },
+}
+
+/** Lägets koordinat, så som turLinje läser den. */
+function lage(ande: TurAnde): [number, number] {
+  if (typeof ande !== 'string') return [ande[0], ande[1]]
+  const hamn = hamnMedId(ande)!
+  return [hamn.lat, hamn.lng]
+}
+
+describe('turLinje: turförslagens sjöväg', () => {
+  it('varje tur med hamnar har en provad linje, och tvärtom', () => {
+    expect(Object.keys(TUR_HAMNAR).sort()).toEqual(Object.keys(PROVADE).sort())
+  })
+
+  for (const [slug, ids] of Object.entries(TUR_HAMNAR)) {
+    describe(slug, () => {
+      const linje = turLinje(slug)
+
+      it('hamnarna finns i ruttplaneraren, och egna lägen ligger i Stockholms skärgård', () => {
+        expect(ids.length).toBeGreaterThanOrEqual(2)
+        for (const id of ids) {
+          if (typeof id === 'string') { expect(hamnMedId(id), id).not.toBeNull(); continue }
+          expect(id[0]).toBeGreaterThan(58.6); expect(id[0]).toBeLessThan(60.3)
+          expect(id[1]).toBeGreaterThan(17.5); expect(id[1]).toBeLessThan(19.7)
+        }
+      })
+
+      it('har en linje som landkontrollen godkänner, helt inom rastrets täckning', () => {
+        expect(linje).not.toBeNull()
+        const k = validatePathLand(linje!)
+        expect(k.ok).toBe(true)
+        expect(k.coverage).toBe('full')
+      })
+
+      it('börjar och slutar vid turens hamnar', () => {
+        expect(haversineKm(linje![0]!, lage(ids[0]!))).toBeLessThan(0.4)
+        expect(haversineKm(linje![linje!.length - 1]!, lage(ids[ids.length - 1]!))).toBeLessThan(0.4)
+      })
+
+      it('är samma linje som provades mot kartan', () => {
+        // Längd och antal punkter säger vad som ändrats. Avtrycket är det som
+        // håller linjen: en flyttad linje med samma längd och lika många
+        // punkter syntes inte förut (hittat av en oberoende granskning 2026-12-27).
+        const avtryck = createHash('sha256').update(JSON.stringify(linje)).digest('hex').slice(0, 16)
+        expect({ km: Math.round(langdKm(linje!) * 10) / 10, punkter: linje!.length, avtryck }).toEqual(PROVADE[slug])
+      })
+
+      it('går inte genom något av de trånga sunden', () => {
+        // Sundens mittlinjer är sedan 2026-12-26 räknade ur kartan och provade
+        // mot den (src/lib/passagezoner.test.ts), så linjen i sig håller. Men
+        // ett sund har begränsningar (djupgående, bro), och tursidan visar dem
+        // inte: LÄST I KODEN samma dag, passagerLangsRutt anropas bara av
+        // ruttplanerarens två API:er. En tur genom ett sund ska alltså vänta
+        // tills tursidan kan visa passagens begränsning.
+        expect(passagerLangsRutt(linje!).map(p => p.namn)).toEqual([])
+      })
+
+      it('ingen delsträcka är ett långt rakt streck', () => {
+        // Det längsta öppna vattnet på vägen till Sandhamn är Kanholmsfjärden.
+        // Ett streck på flera mil vore en genväg över land, inte en sjöväg.
+        for (let i = 1; i < linje!.length; i++) expect(haversineKm(linje![i - 1]!, linje![i]!)).toBeLessThan(9)
+      })
+    })
+  }
+
+  it('Vaxholm går till gästhamnen i staden, inte till stranden på öns andra sida', () => {
+    // Fram till 2026-12-27 gav planerarens hamn Vaxholm en rutt som slutade
+    // 1,5 km väster om staden, och turen hade ett eget läge. Nu ligger hamnen
+    // vid gästhamnen i Västerhamnen och turen använder den. Punkten är
+    // gästhamnskaféet (OpenStreetMap n282186126, läst 2026-12-26).
+    const slut = turLinje('stockholm-vaxholm')!.at(-1)!
+    expect(haversineKm(slut, [59.40059, 18.35032])).toBeLessThan(0.15)
+    expect(TUR_HAMNAR['stockholm-vaxholm']).toEqual(['stromkajen', 'vaxholm'])
+  })
+
+  it('en tur utan väg i tabellen får ingen linje', () => {
+    expect(turLinje('uto-runt')).toBeNull()
+    expect(turLinje('finns-inte')).toBeNull()
+    expect(turLinje('')).toBeNull()
+  })
+})
+
+describe('turStopp: vad kartan visar som stopp', () => {
+  it('behåller bara namngivna punkter med giltigt läge', () => {
+    const ut = turStopp([
+      { lat: 59.3285, lng: 18.0726, name: 'Strömkajen' },
+      { lat: 59.338, lng: 18.3 },
+      { lat: 59.3, lng: 18.5, name: '  ' },
+      { lat: Number.NaN, lng: 18.6, name: 'Trasig' },
+      { lat: '59.3', lng: 18.6, name: 'Text i stället för tal' },
+      null,
+      { lat: 59.2878, lng: 18.9178, name: 'Sandhamn' },
+    ])
+    expect(ut.map(w => w.name)).toEqual(['Strömkajen', 'Sandhamn'])
+  })
+
+  it('tål att kolumnen saknas eller inte är en lista', () => {
+    expect(turStopp(null)).toEqual([])
+    expect(turStopp(undefined)).toEqual([])
+    expect(turStopp('x')).toEqual([])
+    expect(turStopp({})).toEqual([])
+  })
+})
+
+describe('turens karta och delningsbild ritar bara den kontrollerade linjen', () => {
+  const karta = kalla('src/components/RouteMap.tsx')
+  const sida = kalla('src/app/rutter/[id]/page.tsx')
+  const bild = kalla('src/app/api/og/rutt/[id]/route.tsx')
+
+  it('kartan ritar varje linje ur egenskapen linje, aldrig ur stoppen', () => {
+    const anrop = karta.match(/L\.polyline\(\s*(\w+)/g) ?? []
+    expect(anrop.length).toBeGreaterThanOrEqual(1)
+    for (const a of anrop) expect(a.replace(/\s+/g, '')).toBe('L.polyline(linje')
+  })
+
+  it('kartan har ingen streckad skiss kvar', () => {
+    expect(karta).not.toMatch(/dashArray/)
+    expect(karta).not.toMatch(/Skiss längs vägpunkter/)
+  })
+
+  it('sidan räknar linjen med turLinje och skickar den till kartan', () => {
+    expect(sida).toMatch(/const linje = turLinje\(t\.slug\)/)
+    expect(sida).toMatch(/<RouteMap stopp=\{stopp\} linje=\{linje\}/)
+    expect(sida).not.toMatch(/<RouteMap waypoints=/)
+  })
+
+  it('delningsbilden hämtar linjen från turLinje och läser inte turens handsatta punkter', () => {
+    expect(bild).toMatch(/turLinje\(data\.slug\)/)
+    expect(bild).not.toMatch(/waypoints/)
+  })
+})
+
+describe('turLinje körs bara på servern', () => {
+  // turLinje drar in landrastret (6,6 MB) och de färdigräknade rutterna. En
+  // klientkomponent som importerar filen skickar allt det till besökarens
+  // webbläsare. Ny importör: kontrollera att filen körs på servern och lägg
+  // till den här.
+  const FAR_IMPORTERA = ['src/app/api/og/rutt/[id]/route.tsx', 'src/app/rutter/[id]/page.tsx']
+
+  function filer(mapp: string): string[] {
+    return readdirSync(join(process.cwd(), mapp), { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? filer(`${mapp}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${mapp}/${e.name}`] : [])
+  }
+
+  it('bara tursidan och turens delningsbild importerar filen, och ingen av dem är en klientkomponent', () => {
+    const importorer = filer('src')
+      .filter(f => !/\.test\.tsx?$/.test(f) && f !== 'src/lib/turLinje.ts')
+      .filter(f => /from ['"](?:@\/lib|\.|\.\.\/lib)\/turLinje['"]/.test(kalla(f)))
+      .sort()
+    expect(importorer).toEqual(FAR_IMPORTERA)
+    for (const f of importorer) expect(kalla(f)).not.toMatch(/^\s*['"]use client['"]/m)
+  })
+})
+

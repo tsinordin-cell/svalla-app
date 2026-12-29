@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
-import { laggTillBaskarta } from '@/lib/baskarta'
+import { BASKARTA_ATTR, laggTillBaskarta } from '@/lib/baskarta'
 import { spridNalar } from './spridNalar'
+import { kartText, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
 
 type Stop = {
   /** Samma nyckel som raden i listan under kartan (s-<id>). */
@@ -50,10 +51,18 @@ type Props = {
    * knapparna överst eller under arket som täcker kartans nederkant.
    */
   luftTopp?: number
-  luftBotten?: number
+  /** Så mycket av kartans nederkant panelen täcker, i pixlar. Ändras när panelen dras. */
+  tackt?: number
   /** Nycklarna för stoppen som ligger i rutten (plus i listan under kartan). */
   valda?: string[]
+  /** Områden med tillträdesförbud inom en kilometer från rutten (2026-12-28). */
+  skyddsomraden?: SkyddsomradeForKlient[]
+  /** Zooma in till området med det numret i listan. nr ökar för varje tryck, så att samma område går att visa igen. */
+  visaSkydd?: { nr: number; index: number } | null
 }
+
+/** En skyddad yta som är mindre än så här på skärmen, i pixlar, får en ring kring sig så att den syns på håll. */
+const SKYDD_RING_UNDER_PX = 18
 
 /**
  * Stoppets nål på kartan (2026-12-12, Tom valde "Bygg klart först"). Alla
@@ -63,7 +72,7 @@ type Props = {
  */
 type NalLage = 'normal' | 'vald' | 'nedtonad'
 function stoppNal(stop: Stop, lage: NalLage, dx = 0) {
-  const d = lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+  const d = nalStorlek(lage)
   const kant = lage === 'vald' ? 3 : 2.5
   const skugga = lage === 'vald'
     ? '0 0 0 3px rgba(255,255,255,0.55), 0 4px 14px rgba(0,45,60,0.35)'
@@ -93,7 +102,7 @@ function stoppNal(stop: Stop, lage: NalLage, dx = 0) {
 
 /** Nålens diameter i pixlar, samma som i stoppNal. */
 function nalStorlek(lage: NalLage) {
-  return lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+  return lage === 'vald' ? 42 : lage === 'nedtonad' ? 24 : 28
 }
 
 
@@ -102,12 +111,15 @@ function stoppaSidzoom(e: Event) {
   e.preventDefault()
 }
 
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, valda = [] }: Props) {
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, tackt = 0, valda = [], skyddsomraden, visaSkydd = null }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
   // Refs to current route polylines so they can be replaced when seaPath updates
   const routeLinesRef = useRef<Array<{ remove: () => void }>>([])
+  const skyddsytorRef = useRef<Array<{ remove: () => void }>>([])
+  // Ytan per område i listans ordning, för "Visa på kartan".
+  const skyddPerOmradeRef = useRef<Array<import('leaflet').Polygon>>([])
   // Stoppens nålar, i samma ordning som stops, så att de kan byta utseende
   // när ett stopp läggs till eller tas bort.
   const stoppNalarRef = useRef<import('leaflet').Marker[]>([])
@@ -136,6 +148,27 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // Uppmätt 2026-08-13 på Hammarby Sjöstad → Sandhamn (precomputed, <1 ms
   // serversvar) — just de snabbaste rutterna förlorar kapplöpningen oftast.
   const [mapReady, setMapReady] = useState(false)
+  // Knappen "Visa hela rutten" (2026-12-29): Toms skärmbild visade halva Sverige
+  // och ingen linje. Den som hade zoomat ut eller dragit bort kartan hade inget
+  // sätt att komma tillbaka. Kartans egna rörelser räknas inte.
+  const [flyttad, setFlyttad] = useState(false)
+  const egenRorelseRef = useRef(false)
+  const tacktRef = useRef(tackt)
+  tacktRef.current = tackt
+
+  /** Senaste inpassningen, för att passa in på nytt när panelen dras. */
+  const gransRef = useRef<import('leaflet').LatLngBoundsExpression | null>(null)
+
+  /** Passar in rutten i bild. Utan animering, så att två inpassningar i rad aldrig avbryter varandra. */
+  function passaIn(map: LeafletMap, grans: import('leaflet').LatLngBoundsExpression) {
+    egenRorelseRef.current = true
+    gransRef.current = grans
+    // Kartan går upp bakom telefonens klocka: bodyns luft upptill är klockans höjd (0 i en webbläsare).
+    const klocka = parseFloat(getComputedStyle(document.body).paddingTop) || 0
+    map.fitBounds(grans, { paddingTopLeft: [40, 48 + luftTopp + klocka], paddingBottomRight: [40, 36 + tacktRef.current], maxZoom: 13, animate: false })
+    egenRorelseRef.current = false
+    setFlyttad(false)
+  }
 
   // ── Init map (once) ─────────────────────────────────────────────────────────
   // Fits to start/end bounding box — route lines are added by the seaPath effect.
@@ -156,6 +189,8 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         zoomControl: false,
         attributionControl: false,
         scrollWheelZoom: false,
+        // Kvarts zoomsteg: rutten fyller kartan i stället för att hamna på närmaste hela steg.
+        zoomSnap: 0.25,
         // Ett finger flyttar kartan, två fingrar zoomar (Max, 2026-12-11).
         // Sidan bläddras från arket under kartan, som alltid syns i mobilen.
         dragging: true,
@@ -253,6 +288,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         })
       }
       map.on('zoomend', () => spridRef.current?.())
+      map.on('dragstart zoomstart', () => { if (!egenRorelseRef.current) setFlyttad(true) })
 
       // Namnet över en nål låg kvar på mobilen efter ett tryck, även när man
       // zoomade eller tryckte någon annanstans (Max video 2026-12-13). På
@@ -263,7 +299,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       })
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
-      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      passaIn(map, bounds)
       spridRef.current()
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
@@ -330,13 +366,122 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
       )
-      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      passaIn(map, bounds)
     }
 
     update().catch(console.error)
   // quality påverkar linjestil — kör om effekten när den ändras.
   // mapReady MÅSTE vara med: utan den ritas aldrig en rutt som anlände före kartan.
+  // passaIn läser bara refs och fasta mått.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seaPath, quality, mapReady])
+
+  // Panelen har dragits upp eller ner: rutten fyller den yta som är kvar. Har
+  // man själv flyttat kartan rörs den inte.
+  useEffect(() => {
+    if (mapReady && mapRef.current && gransRef.current && !flyttad) passaIn(mapRef.current, gransRef.current)
+  // Bara panelens läge ska utlösa inpassningen.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tackt, mapReady])
+
+  // ── Skyddsområden: ytorna med tillträdesförbud längs rutten ───────────────
+  // 2026-12-28. Ruttsökningen går utanför områdena, och här syns de: den som
+  // ser en yta förstår varför linjen svänger och genar inte genom den. Ytan
+  // ligger under ruttlinjen och nålarna (egen pane), så att den aldrig täcker
+  // dem. Fyllningen är "nonzero": två poster i registret över samma vatten
+  // blir en yta, och ett hål (ring åt andra hållet) förblir ett hål.
+  // Tryck eller peka på en yta visar namnet och när förbudet gäller.
+  // I översikten är en kobbe bara några pixlar. Då ritas en ring kring den,
+  // så att den syns på håll. Ringen tas bort när ytan själv är stor nog på
+  // skärmen, och två ytor på samma plats delar på en ring.
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return
+    let avbruten = false
+    let stada: (() => void) | null = null
+    ;(async () => {
+      const L = (await import('leaflet')).default
+      if (avbruten || !mapRef.current) return
+      const map = mapRef.current
+      skyddsytorRef.current.forEach(y => y.remove())
+      skyddsytorRef.current = []
+      skyddPerOmradeRef.current = []
+      if (!skyddsomraden || skyddsomraden.length === 0) return
+      if (!map.getPane('skyddsomraden')) {
+        // Över kartbilden och sjömärkena (200), under linjer (400) och nålar (600).
+        map.createPane('skyddsomraden').style.zIndex = '350'
+      }
+      const ringar: Array<{ ring: import('leaflet').CircleMarker; grans: import('leaflet').LatLngBounds }> = []
+      const platser = new Set<string>()
+      for (const o of skyddsomraden) {
+        const t = kartText(o)
+        const ruta = () => {
+          const el = document.createElement('div')
+          const rubrik = document.createElement('strong')
+          rubrik.textContent = t.rubrik
+          const rad = document.createElement('div')
+          rad.textContent = t.rad
+          el.append(rubrik, rad)
+          return el
+        }
+        const yta = L.polygon(o.ringar, {
+          pane: 'skyddsomraden', className: 'rv-skyddsyta',
+          color: 'rgba(176,84,18,0.9)', weight: 1.5, dashArray: '5, 4',
+          fillColor: 'rgb(232,146,74)', fillOpacity: 0.3, fillRule: 'nonzero',
+          bubblingMouseEvents: false,
+        }).addTo(map).bindTooltip(ruta(), { sticky: true, direction: 'top' })
+        skyddsytorRef.current.push(yta)
+        skyddPerOmradeRef.current.push(yta)
+        for (const ring of o.ringar) {
+          const grans = L.latLngBounds(ring)
+          const mitt = grans.getCenter()
+          // Två poster i registret över samma kobbe: en ring räcker.
+          const plats = `${mitt.lat.toFixed(3)},${mitt.lng.toFixed(3)}`
+          if (platser.has(plats)) continue
+          platser.add(plats)
+          ringar.push({
+            grans,
+            ring: L.circleMarker(mitt, {
+              pane: 'skyddsomraden', radius: 9, className: 'rv-skyddsyta',
+              color: 'rgba(176,84,18,0.9)', weight: 1.5, dashArray: '3, 3',
+              fillColor: 'rgb(232,146,74)', fillOpacity: 0.25,
+              bubblingMouseEvents: false,
+            }).bindTooltip(ruta(), { direction: 'top' }),
+          })
+        }
+      }
+      const visaRingar = () => {
+        const z = map.getZoom()
+        for (const { ring, grans } of ringar) {
+          const a = map.project(grans.getSouthWest(), z), b = map.project(grans.getNorthEast(), z)
+          const liten = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) < SKYDD_RING_UNDER_PX
+          if (liten && !map.hasLayer(ring)) ring.addTo(map)
+          else if (!liten && map.hasLayer(ring)) ring.remove()
+        }
+      }
+      map.on('zoomend', visaRingar)
+      visaRingar()
+      skyddsytorRef.current.push({ remove: () => ringar.forEach(r => r.ring.remove()) })
+      stada = () => { map.off('zoomend', visaRingar) }
+    })().catch(console.error)
+    return () => { avbruten = true; stada?.() }
+  }, [skyddsomraden, mapReady])
+
+  // "Visa på kartan" i listan: zooma till området med en kilometer runt om,
+  // så att ruttens linje förbi området syns i samma bild.
+  const visaSkyddNr = visaSkydd?.nr ?? 0
+  useEffect(() => {
+    if (!mapReady || !mapRef.current || !visaSkydd) return
+    const yta = skyddPerOmradeRef.current[visaSkydd.index]
+    if (!yta) return
+    const g = yta.getBounds()
+    const dLat = 1000 / 111_320, dLng = dLat / Math.cos((g.getCenter().lat * Math.PI) / 180)
+    mapRef.current.flyToBounds(
+      [[g.getSouth() - dLat, g.getWest() - dLng], [g.getNorth() + dLat, g.getEast() + dLng]],
+      { paddingTopLeft: [24, 24 + luftTopp], paddingBottomRight: [24, 24 + tacktRef.current], maxZoom: 15, duration: 0.6 },
+    )
+  // Bara ett nytt tryck ska flytta kartan, inte att luften eller listan ändras.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visaSkyddNr, mapReady])
 
   // ── Valda stopp: större nål med bock, övriga nedtonade ─────────────────────
   const valdaNyckel = valda.join(',')
@@ -392,12 +537,30 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
             background: 'var(--sea-xl, #e8f2fa)',
           }}
         />
+        {/* Kartkällorna är ett villkor för att få använda kartan. De saknades här till 2026-12-29:
+            Leaflets egen ruta är avstängd, och baskartan skriver bara i den. */}
+        <div className="rv-kallor" dangerouslySetInnerHTML={{ __html: BASKARTA_ATTR }} />
+        {flyttad && seaPath && (
+          <button
+            type="button"
+            onClick={() => { if (mapRef.current) passaIn(mapRef.current, seaPath) }}
+            style={{
+              all: 'unset', boxSizing: 'border-box', cursor: 'pointer', position: 'absolute', left: '50%',
+              bottom: 'calc(30px + var(--karta-pill-lyft, 0px))', transform: 'translateX(-50%)', zIndex: 500,
+              minHeight: 44, padding: '0 18px', borderRadius: 999, display: 'inline-flex', alignItems: 'center',
+              background: 'var(--white)', color: 'var(--sea)', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap',
+              boxShadow: '0 2px 12px rgba(0,30,50,0.22)',
+            }}
+          >
+            Visa hela rutten
+          </button>
+        )}
         {beraknarRutt && (
           <div
             role="status"
             aria-live="polite"
             style={{
-              position: 'absolute', left: '50%', bottom: 'calc(14px + var(--karta-pill-lyft, 0px))',
+              position: 'absolute', left: '50%', bottom: 'calc(30px + var(--karta-pill-lyft, 0px))',
               transform: 'translateX(-50%)',
               display: 'inline-flex', alignItems: 'center', gap: 8,
               padding: '7px 14px', borderRadius: 999,

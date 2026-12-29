@@ -6,6 +6,8 @@ import IslandSubPageHeader from '@/components/IslandSubPageHeader'
 import Vidareklick from '@/components/Vidareklick'
 import HantverkarKort, { nasUtanBat } from '@/components/HantverkarKort'
 import Icon, { type IconName } from '@/components/Icon'
+import { hamtaBilder } from '@/lib/hantverkarBilderData'
+import { medBilder } from '@/lib/hantverkarBildRegler'
 import { ogO } from '@/lib/og-standard'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
@@ -15,6 +17,8 @@ type Props = { params: Promise<{ slug: string }> }
 // bygget, så okänd slug ska 404:a i routern före det streamade skalet.
 // Se motsvarande kommentar i o/[slug]/hamnar/page.tsx.
 export const dynamicParams = false
+// En ny bild förnyar sidan direkt (api/admin/hantverkarbilder). Dygnet är reserven, om en läsning gick fel vid bygget.
+export const revalidate = 86400
 
 export async function generateStaticParams() {
   return ALL_ISLANDS.map(island => ({ slug: island.slug }))
@@ -92,7 +96,8 @@ export default async function IslandHantverkarePage({ params }: Props) {
   const island = getIsland(slug)
   if (!island) notFound()
 
-  const alla = getHantverkareForIsland(slug)
+  const bilder = await hamtaBilder()
+  const alla = getHantverkareForIsland(slug).map(h => medBilder(h, bilder.get(h.slug)))
 
   const grupper = BEHOV
     .map(b => ({
@@ -105,6 +110,11 @@ export default async function IslandHantverkarePage({ params }: Props) {
   // försvinner de tyst, och en tyst bortfiltrering är värre än en ful rubrik.
   const grupperade = new Set(grupper.flatMap(g => g.poster.map(p => p.slug)))
   const ogrupperade = alla.filter(h => !grupperade.has(h.slug))
+
+  // Ett företag kan stå i flera listor (OCT står i fyra på Möja). Bilden visas
+  // bara i den första, annars möter besökaren samma foto gång på gång.
+  const bildIGrupp = new Map<string, string>()
+  for (const g of grupper) for (const h of g.poster) if (!bildIGrupp.has(h.slug)) bildIGrupp.set(h.slug, g.key)
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
@@ -156,7 +166,7 @@ export default async function IslandHantverkarePage({ params }: Props) {
             {grupper.map(g => (
               <section key={g.key} id={`b-${g.key}`} style={{ marginBottom: 34 }}>
                 <h2 style={{
-                  fontSize: 19, fontWeight: 700, color: 'var(--txt)',
+                  fontSize: 24, lineHeight: 1.2, fontWeight: 700, color: 'var(--txt)',
                   margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 9,
                 }}>
                   <span style={{ color: 'var(--acc)' }} aria-hidden>
@@ -168,14 +178,14 @@ export default async function IslandHantverkarePage({ params }: Props) {
                   {g.poster.length} {g.poster.length === 1 ? 'företag' : 'företag'}
                 </p>
                 <ul style={{ display: 'grid', gap: 10, margin: 0, padding: 0 }}>
-                  {g.poster.map(h => <HantverkarKort key={h.slug} h={h} oSlug={slug} utanBat={nasUtanBat(island.getting_there, island.name)} />)}
+                  {g.poster.map(h => <HantverkarKort key={h.slug} h={h} behov={g.yrken} visaBild={bildIGrupp.get(h.slug) === g.key} oSlug={slug} utanBat={nasUtanBat(island.getting_there, island.name)} />)}
                 </ul>
               </section>
             ))}
 
             {ogrupperade.length > 0 && (
               <section style={{ marginBottom: 34 }}>
-                <h2 style={{ fontSize: 19, fontWeight: 700, color: 'var(--txt)', margin: '0 0 12px' }}>
+                <h2 style={{ fontSize: 24, lineHeight: 1.2, fontWeight: 700, color: 'var(--txt)', margin: '0 0 12px' }}>
                   Övriga företag
                 </h2>
                 <ul style={{ display: 'grid', gap: 10, margin: 0, padding: 0 }}>
@@ -187,7 +197,7 @@ export default async function IslandHantverkarePage({ params }: Props) {
             {/* Öns egen text om näringsliv och hantverk (fältet hantverk_text, Lag 3 b, Redaktörens beslut 2026-11-17). */}
             {island.hantverk_text && island.hantverk_text.length > 0 && (
               <section style={{ marginBottom: 34 }}>
-                <h2 style={{ fontSize: 19, fontWeight: 700, color: 'var(--txt)', margin: '0 0 8px' }}>
+                <h2 style={{ fontSize: 24, lineHeight: 1.2, fontWeight: 700, color: 'var(--txt)', margin: '0 0 8px' }}>
                   Näringsliv på {island.name}
                 </h2>
                 {island.hantverk_text.map((t, i) => (

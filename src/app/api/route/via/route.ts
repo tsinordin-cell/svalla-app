@@ -17,6 +17,7 @@ import { validatePathLand } from '@/lib/landMask'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
+import { skyddsomradenLangsRutt } from '@/lib/skyddsomraden'
 import { ruttCacheNyckel } from '@/lib/ruttCache'
 import { beraknaViaRutt, MAX_STOPP, type Punkt, type Sjovag } from '@/lib/viaRutt'
 
@@ -82,6 +83,7 @@ export async function POST(req: NextRequest) {
       path: r.path,
       quality: r.quality,
       passager: passagerLangsRutt(r.path).map(tillKlient),
+      skyddsomraden: skyddsomradenLangsRutt(r.path),
       ms,
     })
   } catch (err) {

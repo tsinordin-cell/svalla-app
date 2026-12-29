@@ -1503,8 +1503,768 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:K%C3%A4gelbanan_Norrbysk%C3%A4r_01.JPG"
+  },
+  "hallo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/H%C3%A5ll%C3%B6_fyr_1.jpg/1280px-H%C3%A5ll%C3%B6_fyr_1.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2014,
+    "fotograf": "Peter Krantz",
+    "licens": "CC BY 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%A5ll%C3%B6_fyr_1.jpg"
+  },
+  "hasslo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Hassl%C3%B6_fiske.jpg/1280px-Hassl%C3%B6_fiske.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2007,
+    "fotograf": "Bjoertvedt",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Hassl%C3%B6_fiske.jpg"
+  },
+  "hasselo-vastervik": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Hassel%C3%B6_-_eiland_%287418854244%29.jpg/1280px-Hassel%C3%B6_-_eiland_%287418854244%29.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2012,
+    "fotograf": "Kennisland",
+    "licens": "CC BY-SA 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Hassel%C3%B6_-_eiland_(7418854244).jpg"
+  },
+  "sydkoster": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Sillsalteriet_Sibirien_at_the_harbour_of_L%C3%A5ngeg%C3%A4rde%2C_17.08.2016.jpg/1280px-Sillsalteriet_Sibirien_at_the_harbour_of_L%C3%A5ngeg%C3%A4rde%2C_17.08.2016.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2016,
+    "fotograf": "Liberaler Humanist",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Sillsalteriet_Sibirien_at_the_harbour_of_L%C3%A5ngeg%C3%A4rde,_17.08.2016.jpg"
+  },
+  "skafto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Fiskeb%C3%A4ckskil_03.jpg/1280px-Fiskeb%C3%A4ckskil_03.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2023,
+    "fotograf": "Rémih",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Fiskeb%C3%A4ckskil_03.jpg"
+  },
+  "sandon-lulea": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Klubbviken_Lulea2.JPG/1280px-Klubbviken_Lulea2.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2012,
+    "fotograf": "Patrik Nylin",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Klubbviken_Lulea2.JPG"
+  },
+  "hinderson": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Hinders%C3%B6n_-_KMB_-_16000300022549.jpg/500px-Hinders%C3%B6n_-_KMB_-_16000300022549.jpg",
+    "bredd": 1200,
+    "hojd": 772,
+    "ar": 1994,
+    "fotograf": "Jan Norrman",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Hinders%C3%B6n_-_KMB_-_16000300022549.jpg"
+  },
+  "brandoskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Old_fishing_huts_at_Br%C3%A4nd%C3%B6sk%C3%A4r.JPG/1280px-Old_fishing_huts_at_Br%C3%A4nd%C3%B6sk%C3%A4r.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2013,
+    "fotograf": "Olaaaa77",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Old_fishing_huts_at_Br%C3%A4nd%C3%B6sk%C3%A4r.JPG"
+  },
+  "pite-ronnskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Pite_Ronnskar.jpg/1280px-Pite_Ronnskar.jpg",
+    "bredd": 1200,
+    "hojd": 782,
+    "ar": 2015,
+    "fotograf": "Stina Eriksson",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Pite_Ronnskar.jpg"
+  },
+  "stora-fjaderagg": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Stora_Fj%C3%A4der%C3%A4gg_July_2023_03.jpg/1280px-Stora_Fj%C3%A4der%C3%A4gg_July_2023_03.jpg",
+    "bredd": 1200,
+    "hojd": 675,
+    "ar": 2023,
+    "fotograf": "ArildV",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Stora_Fj%C3%A4der%C3%A4gg_July_2023_03.jpg"
+  },
+  "bramon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Br%C3%A4m%C3%B6n_-_KMB_-_16000300022994.jpg/500px-Br%C3%A4m%C3%B6n_-_KMB_-_16000300022994.jpg",
+    "bredd": 1200,
+    "hojd": 799,
+    "ar": 1988,
+    "fotograf": "Jan Norrman",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Br%C3%A4m%C3%B6n_-_KMB_-_16000300022994.jpg"
+  },
+  "alnon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Spikarna_Aln%C3%B6.JPG/1280px-Spikarna_Aln%C3%B6.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2011,
+    "fotograf": "Vorsonnenaufgang",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Spikarna_Aln%C3%B6.JPG"
+  },
+  "rano": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/R%C3%A5n%C3%B6_20250802_10.jpg/1280px-R%C3%A5n%C3%B6_20250802_10.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2025,
+    "fotograf": "Salgo60",
+    "licens": "CC0",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kalla": "https://commons.wikimedia.org/wiki/File:R%C3%A5n%C3%B6_20250802_10.jpg"
+  },
+  "alo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%C3%85l%C3%B6_Stora_Sand_och_SAT_20250805_01.jpg/1280px-%C3%85l%C3%B6_Stora_Sand_och_SAT_20250805_01.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2025,
+    "fotograf": "Salgo60",
+    "licens": "CC0",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kalla": "https://commons.wikimedia.org/wiki/File:%C3%85l%C3%B6_Stora_Sand_och_SAT_20250805_01.jpg"
+  },
+  "ladna": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/DIMG_6196_%285935011362%29.jpg/1280px-DIMG_6196_%285935011362%29.jpg",
+    "bredd": 1200,
+    "hojd": 643,
+    "ar": 2011,
+    "fotograf": "Bengt Nyman from Vaxholm, Sweden",
+    "licens": "CC BY 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:DIMG_6196_(5935011362).jpg"
+  },
+  "siarofortet": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Siarofortet20040717-2.JPG/1280px-Siarofortet20040717-2.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2004,
+    "fotograf": "Patrik Nylin",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Siarofortet20040717-2.JPG"
+  },
+  "tjocko": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Tjock%C3%B6_fyr.jpg/1280px-Tjock%C3%B6_fyr.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2017,
+    "fotograf": "Esquilo",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tjock%C3%B6_fyr.jpg"
+  },
+  "ridon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Rid%C3%B6_g%C3%A5rd_M%C3%A4laren_02.jpg/1280px-Rid%C3%B6_g%C3%A5rd_M%C3%A4laren_02.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2023,
+    "fotograf": "Salgo60",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Rid%C3%B6_g%C3%A5rd_M%C3%A4laren_02.jpg"
+  },
+  "haradskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/H%C3%A4radsk%C3%A4r_hamn.jpg/1280px-H%C3%A4radsk%C3%A4r_hamn.jpg",
+    "bredd": 1200,
+    "hojd": 433,
+    "ar": 2016,
+    "fotograf": "Erik Wannee",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%A4radsk%C3%A4r_hamn.jpg"
+  },
+  "utlangan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Utsikt_fr%C3%A5n_Url%C3%A4ngans_fyr.jpg/1280px-Utsikt_fr%C3%A5n_Url%C3%A4ngans_fyr.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2003,
+    "fotograf": "Helen Simonsson",
+    "licens": "CC BY-SA 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Utsikt_fr%C3%A5n_Url%C3%A4ngans_fyr.jpg"
+  },
+  "karon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ronnebyfj%C3%A4rden.jpg/1280px-Ronnebyfj%C3%A4rden.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2014,
+    "fotograf": "Dokos",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ronnebyfj%C3%A4rden.jpg"
+  },
+  "tjurko": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Tjurk%C3%B6_Herrg%C3%A5rdsviken_4208.jpg/1280px-Tjurk%C3%B6_Herrg%C3%A5rdsviken_4208.jpg",
+    "bredd": 1200,
+    "hojd": 806,
+    "ar": 2019,
+    "fotograf": "Bernt Fransson,Lindås",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tjurk%C3%B6_Herrg%C3%A5rdsviken_4208.jpg"
+  },
+  "nordkoster": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Huts_at_the_V%C3%A4stra_Bryggan%2C_Nordkoster%2C_17.08.2016.jpg/1280px-Huts_at_the_V%C3%A4stra_Bryggan%2C_Nordkoster%2C_17.08.2016.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2016,
+    "fotograf": "Liberaler Humanist",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Huts_at_the_V%C3%A4stra_Bryggan,_Nordkoster,_17.08.2016.jpg"
+  },
+  "haron": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/H%C3%A4r%C3%B6n_June_2026_03.jpg/1280px-H%C3%A4r%C3%B6n_June_2026_03.jpg",
+    "bredd": 1200,
+    "hojd": 675,
+    "ar": 2026,
+    "fotograf": "ArildV",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%A4r%C3%B6n_June_2026_03.jpg"
+  },
+  "stor-rabben": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Stor_Rabben.jpg/1280px-Stor_Rabben.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2016,
+    "fotograf": "Stina Eriksson",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Stor_Rabben.jpg"
+  },
+  "rataskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ratask%C3%A4r_fyr_b%C3%A5k_lots.jpg/1280px-Ratask%C3%A4r_fyr_b%C3%A5k_lots.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2018,
+    "fotograf": "Leif.elsby",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ratask%C3%A4r_fyr_b%C3%A5k_lots.jpg"
+  },
+  "eggegrund": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Eggegrund48EsbjHillberg.jpg/1280px-Eggegrund48EsbjHillberg.jpg",
+    "bredd": 1200,
+    "hojd": 1761,
+    "ar": 2007,
+    "fotograf": "Esbjörn Hillberg",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Eggegrund48EsbjHillberg.jpg"
+  },
+  "vato": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Cloudberry_fotosafari_2011-HM-DSC_6062.jpg/1280px-Cloudberry_fotosafari_2011-HM-DSC_6062.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2011,
+    "fotograf": "Holger Motzkau",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Cloudberry_fotosafari_2011-HM-DSC_6062.jpg"
+  },
+  "stavsudda": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Stavsudda1.JPG/1280px-Stavsudda1.JPG",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2010,
+    "fotograf": "Stavsudda",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Stavsudda1.JPG"
+  },
+  "stora-kalholmen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Stora_Kalholmen_2003-07-16_09.JPG/1280px-Stora_Kalholmen_2003-07-16_09.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2003,
+    "fotograf": "Patrik Nylin",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Stora_Kalholmen_2003-07-16_09.JPG"
+  },
+  "varmdo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Fredriksborgs_f%C3%A4stning.jpg/1280px-Fredriksborgs_f%C3%A4stning.jpg",
+    "bredd": 1200,
+    "hojd": 749,
+    "ar": 2016,
+    "fotograf": "Kateryna Baiduzha",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Fredriksborgs_f%C3%A4stning.jpg"
+  },
+  "lovon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Drottningholm_Palace_%28by_Pudelek%29_1.jpg/1280px-Drottningholm_Palace_%28by_Pudelek%29_1.jpg",
+    "bredd": 1200,
+    "hojd": 717,
+    "ar": 2015,
+    "fotograf": "Pudelek",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Drottningholm_Palace_%28by_Pudelek%29_1.jpg"
+  },
+  "elba": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Elba_restaurangen.JPG/1280px-Elba_restaurangen.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2013,
+    "fotograf": "Dependability",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Elba_restaurangen.JPG"
+  },
+  "femore": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Fem%C3%B6re_naturreservat_panorama_vid_Fem%C3%B6refortet.jpg/1280px-Fem%C3%B6re_naturreservat_panorama_vid_Fem%C3%B6refortet.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2021,
+    "fotograf": "Tulipasylvestris",
+    "licens": "CC0",
+    "licensUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Fem%C3%B6re_naturreservat_panorama_vid_Fem%C3%B6refortet.jpg"
+  },
+  "ungskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Ungsk%C3%A4r_-_KMB_-_16000700000299.jpg/500px-Ungsk%C3%A4r_-_KMB_-_16000700000299.jpg",
+    "bredd": 1200,
+    "hojd": 783,
+    "ar": 1996,
+    "fotograf": "Jan Norrman",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ungsk%C3%A4r_-_KMB_-_16000700000299.jpg"
+  },
+  "langoren": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/L%C3%A5ng%C3%B6ren_-_KMB_-_16000700000310.jpg/500px-L%C3%A5ng%C3%B6ren_-_KMB_-_16000700000310.jpg",
+    "bredd": 1200,
+    "hojd": 786,
+    "ar": 1996,
+    "fotograf": "Jan Norrman",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:L%C3%A5ng%C3%B6ren_-_KMB_-_16000700000310.jpg"
+  },
+  "kungsholmen-karlskrona": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kungsholms_fort_-_donjon.JPG/1280px-Kungsholms_fort_-_donjon.JPG",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2010,
+    "fotograf": "Boatbuilder",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Kungsholms_fort_-_donjon.JPG"
+  },
+  "handelop": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/H%C3%A4ndel%C3%B6p_-_panoramio_-_Jan_Walld%C3%A9n_%282%29.jpg/1280px-H%C3%A4ndel%C3%B6p_-_panoramio_-_Jan_Walld%C3%A9n_%282%29.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2007,
+    "fotograf": "Jan Walldén",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%A4ndel%C3%B6p_-_panoramio_-_Jan_Walld%C3%A9n_%282%29.jpg"
+  },
+  "tjarno": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Tj%C3%A4rn%C3%B6_marinbiologiska_laboratorium_01.JPG/1280px-Tj%C3%A4rn%C3%B6_marinbiologiska_laboratorium_01.JPG",
+    "bredd": 1200,
+    "hojd": 795,
+    "ar": 2012,
+    "fotograf": "Bengt Oberger",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tj%C3%A4rn%C3%B6_marinbiologiska_laboratorium_01.JPG"
+  },
+  "salto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Salt%C3%B6_Sweden_01.png/1280px-Salt%C3%B6_Sweden_01.png",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2011,
+    "fotograf": "Jonathan Haars",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Salt%C3%B6_Sweden_01.png"
+  },
+  "rosso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ross%C3%B6_Hamn.jpg/960px-Ross%C3%B6_Hamn.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2012,
+    "fotograf": "Kjetil Lier Svendsen",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ross%C3%B6_Hamn.jpg"
+  },
+  "reso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Lex%C3%B6_p%C3%A5_Res%C3%B6_%28front%29.jpg/1280px-Lex%C3%B6_p%C3%A5_Res%C3%B6_%28front%29.jpg",
+    "bredd": 1200,
+    "hojd": 803,
+    "ar": 2012,
+    "fotograf": "Albin Olsson",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Lex%C3%B6_p%C3%A5_Res%C3%B6_%28front%29.jpg"
+  },
+  "hamburgo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tanum_Hamburgsunds_kapell_BBR_id_2130000000304_IMG_8232.JPG/1280px-Tanum_Hamburgsunds_kapell_BBR_id_2130000000304_IMG_8232.JPG",
+    "bredd": 1200,
+    "hojd": 657,
+    "ar": 2013,
+    "fotograf": "Bjoertvedt",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tanum_Hamburgsunds_kapell_BBR_id_2130000000304_IMG_8232.JPG"
+  },
+  "ursholmen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ursholmen_lighthouses_and_houses.jpg/1280px-Ursholmen_lighthouses_and_houses.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2017,
+    "fotograf": "Sjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ursholmen_lighthouses_and_houses.jpg"
+  },
+  "eckero": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Visit_%C3%85land_%2811945959246%29.jpg/1280px-Visit_%C3%85land_%2811945959246%29.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2009,
+    "fotograf": "EHRENBERG Kommunikation",
+    "licens": "CC BY-SA 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Visit_%C3%85land_%2811945959246%29.jpg"
+  },
+  "kobba-klintar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kobba_klintar_2012-07-04_image46.jpg/1280px-Kobba_klintar_2012-07-04_image46.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2012,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Kobba_klintar_2012-07-04_image46.jpg"
+  },
+  "rodhamn": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/R%C3%B6dhamn_2011-08-06_image110.jpg/1280px-R%C3%B6dhamn_2011-08-06_image110.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2011,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:R%C3%B6dhamn_2011-08-06_image110.jpg"
+  },
+  "aston": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Skeppshamn_6.JPG/1280px-Skeppshamn_6.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2012,
+    "fotograf": "Lavallen",
+    "licens": "Public domain",
+    "licensUrl": null,
+    "kalla": "https://commons.wikimedia.org/wiki/File:Skeppshamn_6.JPG"
+  },
+  "ekeron-munson": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ekebyhovs_slott_2012.jpg/1280px-Ekebyhovs_slott_2012.jpg",
+    "bredd": 1200,
+    "hojd": 795,
+    "ar": 2012,
+    "fotograf": "Arild Vågen",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ekebyhovs_slott_2012.jpg"
+  },
+  "faringso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Svartsj%C3%B6_slott_August_2012_03.jpg/1280px-Svartsj%C3%B6_slott_August_2012_03.jpg",
+    "bredd": 1200,
+    "hojd": 795,
+    "ar": 2012,
+    "fotograf": "Arild Vågen",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Svartsj%C3%B6_slott_August_2012_03.jpg"
+  },
+  "helgo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Kaggeholms_slott_3.jpg/1280px-Kaggeholms_slott_3.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2025,
+    "fotograf": "Louloumra59",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Kaggeholms_slott_3.jpg"
+  },
+  "karlshamns-kastell": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/0440Karlshamns_kastell.jpg/1280px-0440Karlshamns_kastell.jpg",
+    "bredd": 1200,
+    "hojd": 798,
+    "ar": 2008,
+    "fotograf": "L.G.foto",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:0440Karlshamns_kastell.jpg"
+  },
+  "dragso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Br%C3%A4ndaholm%2C_kolonistugor.jpg/1280px-Br%C3%A4ndaholm%2C_kolonistugor.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2020,
+    "fotograf": "Kigsz",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Br%C3%A4ndaholm%2C_kolonistugor.jpg"
+  },
+  "halso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/H%C3%A4ls%C3%B6_Island%2C_Northern_Archipelago%2C_Gothenburg_-_panoramio_-_Alexey_Komarov.jpg/1280px-H%C3%A4ls%C3%B6_Island%2C_Northern_Archipelago%2C_Gothenburg_-_panoramio_-_Alexey_Komarov.jpg",
+    "bredd": 1200,
+    "hojd": 785,
+    "ar": 2016,
+    "fotograf": "Alexey Komarov",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%A4ls%C3%B6_Island%2C_Northern_Archipelago%2C_Gothenburg_-_panoramio_-_Alexey_Komarov.jpg"
+  },
+  "groto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/V%C3%A4g_p%C3%A5_Gr%C3%B6t%C3%B6.JPG/1280px-V%C3%A4g_p%C3%A5_Gr%C3%B6t%C3%B6.JPG",
+    "bredd": 1200,
+    "hojd": 675,
+    "ar": 2015,
+    "fotograf": "VORDME",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:V%C3%A4g_p%C3%A5_Gr%C3%B6t%C3%B6.JPG"
+  },
+  "kokar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/K%C3%B6kar_Hafen_1.JPG/1280px-K%C3%B6kar_Hafen_1.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2014,
+    "fotograf": "Julian Nyča",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:K%C3%B6kar_Hafen_1.JPG"
+  },
+  "foglo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Degerby_F%C3%B6gl%C3%B6_lotsstugan_2022-06-28.jpg/1280px-Degerby_F%C3%B6gl%C3%B6_lotsstugan_2022-06-28.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2022,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Degerby_F%C3%B6gl%C3%B6_lotsstugan_2022-06-28.jpg"
+  },
+  "kumlinge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Kumlinge%2C_%C3%85land_Islands_-_panoramio_%289%29.jpg/1280px-Kumlinge%2C_%C3%85land_Islands_-_panoramio_%289%29.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2013,
+    "fotograf": "L-BBE",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Kumlinge%2C_%C3%85land_Islands_-_panoramio_%289%29.jpg"
+  },
+  "brando": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/RoyLindmanBr%C3%A4nd%C3%B6BH.JPG/1280px-RoyLindmanBr%C3%A4nd%C3%B6BH.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2012,
+    "fotograf": "Roy Lindman",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:RoyLindmanBr%C3%A4nd%C3%B6BH.JPG"
+  },
+  "lappo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lappo_g%C3%A4sthamn.jpg/1280px-Lappo_g%C3%A4sthamn.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2020,
+    "fotograf": "Tiina Th",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Lappo_g%C3%A4sthamn.jpg"
+  },
+  "jurmo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Jurmo_panorama.jpg/1280px-Jurmo_panorama.jpg",
+    "bredd": 1200,
+    "hojd": 307,
+    "ar": 2015,
+    "fotograf": "Felipe Tofani",
+    "licens": "CC BY-SA 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Jurmo_panorama.jpg"
+  },
+  "baro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/B%C3%A4r%C3%B6_hamn%2C_Kumlinge%2C_%C3%85land.jpg/1280px-B%C3%A4r%C3%B6_hamn%2C_Kumlinge%2C_%C3%85land.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2018,
+    "fotograf": "Erik Wannee",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:B%C3%A4r%C3%B6_hamn%2C_Kumlinge%2C_%C3%85land.jpg"
+  },
+  "gronskar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Gr%C3%B6nsk%C3%A4r_February_2013_01.jpg/1280px-Gr%C3%B6nsk%C3%A4r_February_2013_01.jpg",
+    "bredd": 1200,
+    "hojd": 801,
+    "ar": 2013,
+    "fotograf": "Arild Vågen",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Gr%C3%B6nsk%C3%A4r_February_2013_01.jpg"
+  },
+  "hogmarso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/154_Furusundsslipen_H%C3%B6gmars%C3%B6.jpg/1280px-154_Furusundsslipen_H%C3%B6gmars%C3%B6.jpg",
+    "bredd": 1200,
+    "hojd": 589,
+    "ar": 2011,
+    "fotograf": "LittleGun",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:154_Furusundsslipen_H%C3%B6gmars%C3%B6.jpg"
+  },
+  "trasko-storo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/DIMG_6191_%285934442613%29.jpg/1280px-DIMG_6191_%285934442613%29.jpg",
+    "bredd": 1200,
+    "hojd": 535,
+    "ar": 2011,
+    "fotograf": "Bengt Nyman",
+    "licens": "CC BY 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:DIMG_6191_%285934442613%29.jpg"
+  },
+  "aspoja": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Asp%C3%B6ja_-_KMB_-_16001000092424.jpg/1280px-Asp%C3%B6ja_-_KMB_-_16001000092424.jpg",
+    "bredd": 1200,
+    "hojd": 788,
+    "ar": null,
+    "fotograf": "Pål-Nils Nilsson / Riksantikvarieämbetet",
+    "licens": "CC BY 2.5",
+    "licensUrl": "https://creativecommons.org/licenses/by/2.5",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Asp%C3%B6ja_-_KMB_-_16001000092424.jpg"
+  },
+  "angeson": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Shoreline_at_%C3%84nges%C3%B6n%2C_Holm%C3%B6arna_nature_reserve.jpg/1280px-Shoreline_at_%C3%84nges%C3%B6n%2C_Holm%C3%B6arna_nature_reserve.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2006,
+    "fotograf": "Göran Sjöberg",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Shoreline_at_%C3%84nges%C3%B6n%2C_Holm%C3%B6arna_nature_reserve.jpg"
+  },
+  "getteron": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Stora_Tr%C3%A4lviken.jpg/1280px-Stora_Tr%C3%A4lviken.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2014,
+    "fotograf": "Averater",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Stora_Tr%C3%A4lviken.jpg"
+  },
+  "vardo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/V%C3%A5rd%C3%B6_kyrka_2011-06-26_image01.jpg/1280px-V%C3%A5rd%C3%B6_kyrka_2011-06-26_image01.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2011,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:V%C3%A5rd%C3%B6_kyrka_2011-06-26_image01.jpg"
+  },
+  "sottunga": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Sottunga_view.jpg/1280px-Sottunga_view.jpg",
+    "bredd": 1200,
+    "hojd": 862,
+    "ar": 2009,
+    "fotograf": "Zejo",
+    "licens": "Public domain",
+    "licensUrl": null,
+    "kalla": "https://commons.wikimedia.org/wiki/File:Sottunga_view.jpg"
+  },
+  "bassholmen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Bassholmen.jpg/1280px-Bassholmen.jpg",
+    "bredd": 1200,
+    "hojd": 1600,
+    "ar": 2021,
+    "fotograf": "Chris.blom.w",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bassholmen.jpg"
+  },
+  "tjornekalv": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tj%C3%B6rnekalv_01.jpg/1280px-Tj%C3%B6rnekalv_01.jpg",
+    "bredd": 1200,
+    "hojd": 799,
+    "ar": 2014,
+    "fotograf": "Averater",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tj%C3%B6rnekalv_01.jpg"
+  },
+  "lilla-bratton": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Lilla_Bratt%C3%B6n_fr%C3%A5n_nordv%C3%A4st.JPG/1280px-Lilla_Bratt%C3%B6n_fr%C3%A5n_nordv%C3%A4st.JPG",
+    "bredd": 1200,
+    "hojd": 663,
+    "ar": 2013,
+    "fotograf": "Eskil Malmberg",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Lilla_Bratt%C3%B6n_fr%C3%A5n_nordv%C3%A4st.JPG"
+  },
+  "vidinge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Vidinge02.jpg/1280px-Vidinge02.jpg",
+    "bredd": 1200,
+    "hojd": 750,
+    "ar": 2011,
+    "fotograf": "Esquilo",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Vidinge02.jpg"
+  },
+  "sparo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sp%C3%A5r%C3%B6_B%C3%A5k_IMG_8450.jpg/960px-Sp%C3%A5r%C3%B6_B%C3%A5k_IMG_8450.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2006,
+    "fotograf": "Andreas Nilsson",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Sp%C3%A5r%C3%B6_B%C3%A5k_IMG_8450.jpg"
+  },
+  "angso-vasteras": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/%C3%84ngs%C3%B6_slott_med_parken_i_f%C3%B6rgrunden.jpg/1280px-%C3%84ngs%C3%B6_slott_med_parken_i_f%C3%B6rgrunden.jpg",
+    "bredd": 1200,
+    "hojd": 803,
+    "ar": 2012,
+    "fotograf": "Mnystedt",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:%C3%84ngs%C3%B6_slott_med_parken_i_f%C3%B6rgrunden.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 148
+export const OAR_MED_BILD = 224
