@@ -166,6 +166,7 @@ export const OB_CSS = `
 .ob-steg li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4}
 .ob-steg li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--sea-knapp);color:white;font-weight:700}
 @media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}
+@media (max-width:350px){.ob-glas{padding-left:12px;padding-right:12px;gap:6px}.ob-flikar{gap:0}.ob-flikar a{padding:0 6px}.ob-kallor{left:12px;right:12px;white-space:normal}}
 @media (min-width:900px){
   .ob-grid{display:grid;grid-template-columns:minmax(0,1fr) 460px;height:100vh}
   .ob-karta{height:100vh;--karta-h:100vh;--lyft:0px}
