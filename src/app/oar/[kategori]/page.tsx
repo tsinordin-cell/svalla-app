@@ -44,7 +44,7 @@ const REGION_LABELS: Record<string, string> = {
   södra: 'Södra skärgården',
   bohuslan: 'Bohuslän',
   goteborg: 'Göteborgs skärgård',
-  ovriga: 'Övriga Sverige',
+  ovriga: 'Övriga Sverige och Åland',
   malaren: 'Mälaren',
   sormland: 'Sörmlands skärgård',
 }

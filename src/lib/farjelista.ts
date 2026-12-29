@@ -15,7 +15,8 @@ const OMRADEN: [string, (o: Island) => boolean][] = [
   ['Blekinge, Kalmar och Öland', o => /Blekinge|Kalmar|Öland/.test(o.regionLabel ?? '')],
   ['Gotland', o => o.regionLabel === 'Gotland'],
   ['Östergötland och Sörmland', o => /Östergötland|Sörmland/.test(o.regionLabel ?? '')],
-  ['Norrland', o => /Gävleborg|Höga Kusten|Västerbotten|Norrbotten/.test(o.regionLabel ?? '')],
+  ['Norrland', o => /Gävleborg|Västernorrland|Höga Kusten|Västerbotten|Norrbotten/.test(o.regionLabel ?? '')],
+  ['Åland', o => o.regionLabel === 'Åland'],
   ['Vänern, Vättern, Hjälmaren och Mälaren', o => /Vänern|Vättern|Hjälmaren|Mälaren/.test(o.regionLabel ?? '')],
 ]
 

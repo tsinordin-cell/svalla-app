@@ -17,7 +17,7 @@ const regions = [
   { key: 'bohuslan', label: 'Bohuslän', desc: 'Västkustens skärgård: räkor, klippor och Sveriges mest fotograferade fiskelägen', accent: '#a8381e' },
   // Ändrad 2026-10-19: Vinga (Göteborgs kommun) flyttades hit från Bohuslän, och Öckerö och Rörö låg redan här, så rubriken "södra skärgård" stämde inte.
   { key: 'goteborg', label: 'Göteborgs skärgård', desc: 'Brännö, Styrsö, Vrångö och Donsö i söder, Öckerö och Rörö i norr och Vinga, Göteborgs västligaste punkt', accent: '#a8381e' },
-  { key: 'ovriga', label: 'Övriga Sverige', desc: 'Gotland, Öland, Höga Kusten och mer: Sverige bortom Stockholmsskärgården', accent: '#6b4f9e' },
+  { key: 'ovriga', label: 'Övriga Sverige och Åland', desc: 'Gotland, Öland, Höga Kusten, Åland och mer: öarna bortom Stockholms skärgård', accent: '#6b4f9e' },
 ]
 
 export default function OarPage() {

@@ -532,7 +532,7 @@ export const HIKE_DESCRIPTIONS: Record<string, { body: string; tips?: string[] }
   },
 
   'hasslo-blekinge': {
-    body: 'Hasslö är en bilfri ö nära Karlskrona med välskött natur och byatmosfär. En enkel och lättillgänglig halvdag för den som vill se Blekinges skärgård på ett avslappnat sätt.',
+    body: 'Hasslö är en ö i Karlskrona kommun med bro och båtpendel från staden. En enkel och lättillgänglig halvdag för den som vill se Blekinges skärgård på ett avslappnat sätt.',
     tips: [
       'Blekingetrafiken pendelbåt från Karlskrona.',
       'Bra för familjer med barn.',
