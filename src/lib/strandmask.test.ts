@@ -252,6 +252,10 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
 /**
  * Ruttändar med krok i precomputed-routes.json. Ska bara krympa. MÄTT 2026-12-27 med bryggorna som
  * hinder: 21. MÄTT 2026-12-28 med 1 052 nya rutter: 27, fem fler vid Nacka strand, en vid Arholma och
- * ingen i en ny hamn.
+ * ingen i en ny hamn. MÄTT 2026-12-29, sedan sökningen fick långa steg och
+ * tar den kortaste av två linjer: 25 (Nacka strand 20, Arholma 4, Ingarö 1).
+ * På vägen dit fick 32 rutter söderifrån en krok vid Svartlöga, och utfarten
+ * prövar därför en snävare luft när den vidare lämnar en krok (arKrok i
+ * landMask.ts).
  */
-const KROKAR_KVAR = 27
+const KROKAR_KVAR = 25

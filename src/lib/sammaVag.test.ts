@@ -79,6 +79,47 @@ describe('linjen dras åt över öppet vatten', () => {
   }, 60_000)
 })
 
+describe('sökningen räknar på två sätt och tar den kortaste linjen', () => {
+  /**
+   * Rutnätets åtta riktningar mäter en sned led upp till 8 procent för långt,
+   * och då kunde sökningen gå på fel sida om en ö. Sedan 2026-12-29 söker den
+   * också med långa steg i öppet vatten (32 riktningar) och lämnar ut den
+   * kortaste av de två linjerna, se kortasteVag i landMask.ts.
+   *
+   * MÄTT 2026-12-29 på alla 3 063 färdigräknade rutter: 1 647 blev mer än
+   * 50 m kortare, 237 mer än 1 km, och ingen blev längre. Gränserna nedan
+   * ligger cirka en halv procent över den nya längden och under den gamla.
+   */
+  // [från, till, gräns i km]. Med åtta riktningar: 59,28 och 60,59 km. Nu 56,70 och 58,69.
+  const KORTARE: Array<[string, string, number]> = [
+    ['stavsnäs', 'tjocko', 57.0],
+    ['sandhamn', 'soderarm', 59.0],
+  ]
+  for (const [fran, till, maxKm] of KORTARE) {
+    it(`${fran} till ${till}: de långa stegen ger den kortare vägen`, () => {
+      const a = hamn(fran), b = hamn(till)
+      const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1], RAKNA)
+      expect(r.path).not.toBeNull()
+      expect(vagIRastervatten(r.path!).ok).toBe(true)
+      expect(calculatePathDistance(r.path!)).toBeLessThan(maxKm)
+    }, 120_000)
+  }
+
+  /**
+   * Med bara de långa stegen väger påslaget för rutor intill land tyngre än
+   * förut, och Saltsjöbaden till Blidö lämnade då Baggensstäket för en väg
+   * utanför Värmdö: 71,44 km mot 68,28. Vägen med åtta riktningar är kortare
+   * och ska väljas.
+   */
+  it('saltsjobaden till blido: vägen med åtta riktningar är kortare och väljs', () => {
+    const a = hamn('saltsjobaden'), b = hamn('blido')
+    const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1], RAKNA)
+    expect(r.path).not.toBeNull()
+    expect(vagIRastervatten(r.path!).ok).toBe(true)
+    expect(calculatePathDistance(r.path!)).toBeLessThan(68.7)
+  }, 120_000)
+})
+
 describe('sparade vägar från före dagens vägsökning räknas om', () => {
   it('en väg sparad före brytpunkten är inaktuell, en senare är det inte', () => {
     const fran = Date.parse(VAGSOKNING_FRAN)

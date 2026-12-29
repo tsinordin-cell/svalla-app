@@ -919,9 +919,13 @@ export function vagIRastervatten(
  *
  * Flyttad igen till 2026-12-28 23:00 UTC: bryggorna i kartan är hinder (se
  * BRYGGOR ovan). En väg som sparades före det kan gå tvärs över en brygga.
+ *
+ * Flyttad igen till 2026-12-29 23:00 UTC: sökningen tar den kortaste av två
+ * linjer (se kortasteVag). En väg som sparades före det kan vara upp till
+ * 3,6 km längre än samma sträcka räknad i dag.
  * Publiceras ändringen senare än så ska tidpunkten flyttas fram med den.
  */
-export const VAGSOKNING_FRAN = '2026-12-28T23:00:00Z'
+export const VAGSOKNING_FRAN = '2026-12-29T23:00:00Z'
 
 /** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
 export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
@@ -1097,6 +1101,8 @@ for (let k = 0; k < 8; k++) {
  * RESONERAT om de 17: rutnätet räknar avstånd i åtta riktningar och mäter en
  * led som går snett mot dem upp till 8 procent för långt. Sökningen kan då
  * välja en annan sida om en ö än den som är kortast i verkligheten.
+ * Rättat 2026-12-29: sökningen körs också med långa steg i öppet vatten, och
+ * den kortaste linjen av de två lämnas ut. Se LÅNGA STEG och kortasteVag.
  *
  * Kostar tid: median 128 till cirka 350 ms, var tjugonde sökning över cirka
  * 2,7 s (förut 1,2 s). Den längsta gick från 14,0 till cirka 9 s. (Två
@@ -1784,6 +1790,8 @@ function friMedLuft(a: Knut, b: Knut, q: Knut): boolean {
  * rutvägens hörn långt från närmaste udde står linjen kvar som ett L.
  * MÄTT 2026-12-26: Möja till Grisslehamn gick 13,7 km rakt norrut över öppet
  * hav och svängde sedan 45 grader, 88,56 km. Åtdragen är linjen 86,25 km.
+ * Sedan 2026-12-29 söker sökningen också med 32 riktningar i öppet vatten
+ * (se LÅNGA STEG), och samma rutt är 85,38 km.
  *
  * Här flyttas varje hörn längs ett av sina egna ben, så långt mot grannen att
  * linjen därifrån går fritt till grannen på andra sidan. Hörnet hamnar då där
@@ -2096,7 +2104,8 @@ function fasaAv(knutar: Knut[]): Knut[] {
 // rakt. Därför prövas utfarten i tre steg (UTFART_LUFTER): först med 10 m
 // luft, sedan med 5 m, sist med samma luft som resten av rutten håller
 // (FIN_LUFT). Ett snävare steg prövas bara när det vidare inte ger någon
-// utfart alls, så en linje som kan hålla 10 m gör det.
+// utfart alls, eller bara en som lämnar en krok kvar (se arKrok, 2026-12-29).
+// En linje som kan hålla 10 m och gå rakt gör alltså det.
 //
 // Av de mål som håller väljs det som ger minst sammanlagd sväng (se
 // utfartFran). Fasta knutar (mittlinjen i ett sund) hoppas aldrig över, och
@@ -2211,9 +2220,13 @@ function utfartFran(k: Knut[]): { lage: number; punkt: Knut } | null {
   for (let i = 0; i <= sista; i++) svang.push(i >= 1 && i + 1 < k.length ? svangGrader(k[i - 1]!, k[i]!, k[i + 1]!) : 0)
   const resten = (fran: number): number => { let s = 0; for (let i = fran; i <= sista; i++) s += svang[i]!; return s }
   const skarpast = (till: number): number => { let s = 0; for (let i = 1; i <= till; i++) s = Math.max(s, svang[i]!); return s }
-  let bast: { lage: number; punkt: Knut; summa: number } | null = null
+  type Utfart = { lage: number; punkt: Knut; summa: number; krok: boolean }
+  let bast: Utfart | null = null
+  // Den vidaste luftens utfart, om den lämnar en krok kvar: se KROK_BEN.
+  let medKrok: Utfart | null = null
   for (const luft of UTFART_LUFTER) {
-    if (bast) break
+    if (bast && !bast.krok) break
+    if (bast) { medKrok ??= bast; bast = null }
     for (let m = sista - 1; m >= 1; m--) {
       const p = k[m]!, q = k[m + 1]!
       // På ett långt ben ligger andelarna hundratals meter isär, och den bästa
@@ -2236,11 +2249,34 @@ function utfartFran(k: Knut[]): { lage: number; punkt: Knut } | null {
         if (summa > resten(1) - UTFART_VINST) continue
         if (iMalet > Math.max(UTFART_SVANG, skarpast(ersatta))) continue
         if (bast && summa >= bast.summa - 1e-6) continue
-        if (friUtfart(a, punkt, luft)) bast = { lage: m + andel, punkt, summa }
+        if (friUtfart(a, punkt, luft)) bast = { lage: m + andel, punkt, summa, krok: arKrok(a, punkt, efter, hel ? k[m + 3] : k[m + 2], iMalet) }
       }
     }
   }
-  return bast
+  return bast && !bast.krok ? bast : (medKrok ?? bast)
+}
+
+/**
+ * En krok i ruttens ände: första benet är kortare än KROK_BEN och linjen
+ * svänger mer än KROK_SVANG direkt efter det, i en sväng eller i två med ett
+ * kort ben emellan. Samma mått som krok() i strandmask.test.ts.
+ *
+ * En utfart som håller den vidaste luften tas inte om den lämnar en krok kvar
+ * och en snävare luft ger ett rakt ben. MÄTT 2026-12-29, när sökningen fick
+ * långa steg: 32 rutter söderifrån kom in mot Svartlögas brygga 25 m längre
+ * norrut än förut. Med 10 m luft fanns då en utfart, men bara en som flyttade
+ * närmaste knuten 8 m och lämnade två svängar inom 65 m från bryggan. Det
+ * raka benet på 75 m, som rutterna hade förut, håller 5 m luft och prövades
+ * aldrig, för att det snävare steget bara prövades när det vidare inte gav
+ * någon utfart alls.
+ */
+const KROK_BEN = 40
+const KROK_SVANG = 40
+function arKrok(a: Knut, punkt: Knut, efter: Knut | undefined, sedan: Knut | undefined, iMalet: number): boolean {
+  if (!efter || avstandM(a.lat, a.lng, punkt.lat, punkt.lng) >= KROK_BEN) return false
+  if (iMalet > KROK_SVANG) return true
+  return !!sedan && avstandM(punkt.lat, punkt.lng, efter.lat, efter.lng) < KROK_BEN
+    && iMalet + svangGrader(punkt, efter, sedan) > KROK_SVANG
 }
 
 /** Rätar ut ruttens första och sista ben, se UTFARTEN. Samma linje åt båda håll. */
@@ -2403,6 +2439,64 @@ for (const rals of RALSAR) {
   }
 }
 
+// ── LÅNGA STEG I ÖPPET VATTEN (2026-12-29) ────────────────────────────────
+//
+// Med bara åtta riktningar mäter rutnätet en led som går snett mot dem upp
+// till 8,2 procent för långt (värst vid 22,5 grader). Den färdiga linjen dras
+// sedan rak och är kortare än så, men valet av väg är redan gjort: sökningen
+// kan ha gått på fel sida om en ö. MÄTT 2026-12-28: när rutor spärrades för
+// kända grund blev åtta färdigräknade rutter KORTARE, som mest 945 m
+// (Sandhamn till Söderarm, 61,5 km). Den kortare vägen fanns alltså förut
+// också, men rutnätet räknade den som dyrare.
+//
+// I öppet vatten får sökningen därför också ta steg på två och tre rutor:
+// (1,2), (1,3) och (2,3) åt alla håll, 24 steg till. De kostar sin verkliga
+// längd. Då finns 32 riktningar, och felet är som mest 1,3 procent.
+//
+// Öppet vatten betyder här att ingen ruta inom LANGSTEG_FRITT rutor är land,
+// har land enligt kartan, ligger i ett sunds trånga stycke eller på en
+// mittlinje. Då går varje långt steg bara genom rutor utan påslag, och
+// kostnaden är densamma som för de korta stegen genom samma rutor, så när som
+// på längden. Nära land är allt som förut.
+const LANGSTEG_FRITT = 4
+const HINDERBIT = new Uint8Array(BITS.length)
+for (let i = 0; i < BITS.length; i++) HINDERBIT[i] = BITS[i]! | FINBIT[i]! | RALSBIT[i]! | TULLBIT[i]!
+const LANG_DR: number[] = [], LANG_DC: number[] = [], LANG_DW: number[] = []
+for (const [x, y] of [[1, 2], [1, 3], [2, 3]] as const) {
+  for (const [p, q] of [[x, y], [y, x]] as const) {
+    for (const sr of [-1, 1]) for (const sc of [-1, 1]) {
+      LANG_DR.push(p * sr); LANG_DC.push(q * sc); LANG_DW.push(Math.hypot(p, q))
+    }
+  }
+}
+const ROT5 = Math.sqrt(5), ROT10 = Math.sqrt(10), ROT13 = Math.sqrt(13)
+
+/** Ligger rutan i öppet vatten, så att de långa stegen får tas från den? Se LÅNGA STEG. */
+function vidoppen(r: number, c: number): boolean {
+  if (r < LANGSTEG_FRITT || c < LANGSTEG_FRITT || r >= R.rows - LANGSTEG_FRITT || c >= R.cols - LANGSTEG_FRITT) return false
+  for (let rr = r - LANGSTEG_FRITT; rr <= r + LANGSTEG_FRITT; rr++) {
+    const bas = rr * R.cols
+    for (let i = bas + c - LANGSTEG_FRITT; i <= bas + c + LANGSTEG_FRITT; i++) {
+      if ((HINDERBIT[i >> 3]! & (1 << (i & 7))) !== 0) return false
+    }
+  }
+  return true
+}
+
+/**
+ * Kortaste vägen mellan två rutor som ligger dr rader och dc kolumner isär,
+ * om inget är i vägen: avståndet med de 32 riktningarna ovan. Aldrig längre
+ * än vägen med åtta riktningar, så uppskattningen lovar inte för mycket nära
+ * land heller.
+ */
+function avstand32(dr: number, dc: number): number {
+  const x = Math.max(dr, dc), y = Math.min(dr, dc)
+  if (3 * y <= x) return (x - 3 * y) + y * ROT10
+  if (2 * y <= x) return (x - 2 * y) * ROT10 + (3 * y - x) * ROT5
+  if (3 * y <= 2 * x) return (2 * x - 3 * y) * ROT5 + (2 * y - x) * ROT13
+  return (x - y) * ROT13 + (3 * y - 2 * x) * Math.SQRT2
+}
+
 /**
  * A* över 25 m-rastret mellan två punkter inom maskens täckning.
  * Returnerar förenklad väg av [lat, lng] (start/mål är snappade vattenceller,
@@ -2428,9 +2522,68 @@ export function findRasterPath(
   // andra hållet. Vägen dit och vägen hem är då samma linje. Utan det kan två
   // rutvägar som kostar lika mycket väljas olika åt de två hållen.
   const omvant = startLat > endLat || (startLat === endLat && startLng > endLng)
-  if (!omvant) return sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val)
-  const vag = sokVag(endLat, endLng, startLat, startLng, marginMultiplier, val)
+  if (!omvant) return kortasteVag(startLat, startLng, endLat, endLng, marginMultiplier, val)
+  const vag = kortasteVag(endLat, endLng, startLat, startLng, marginMultiplier, val)
   return vag ? vag.reverse() : null
+}
+
+/**
+ * Linjens längd i meter, längs storcirkeln: samma mått som sträckan som visas
+ * för användaren (calculatePathDistance i seaPathfinder.ts), och lika åt båda
+ * håll. MÄTT 2026-12-28 med ett plant mått som räknade longituden vid varje
+ * sträckas början: Runmarö till Kymmendö fick då en linje som var 4,7 m längre
+ * än den gamla, av 26,7 km.
+ */
+function vagLangd(vag: Array<[number, number]>): number {
+  const rad = Math.PI / 180
+  let m = 0
+  for (let i = 0; i + 1 < vag.length; i++) {
+    const a = vag[i]!, b = vag[i + 1]!
+    const h = Math.sin(((b[0] - a[0]) * rad) / 2) ** 2
+      + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(((b[1] - a[1]) * rad) / 2) ** 2
+    m += 2 * 6_371_000 * Math.asin(Math.sqrt(h))
+  }
+  return m
+}
+
+/**
+ * TVÅ SÖKNINGAR, DEN KORTASTE LINJEN (2026-12-29). Sökningen körs en gång med
+ * de långa stegen (se LÅNGA STEG) och en gång med bara de åtta, och den väg
+ * som ger kortast färdig linje lämnas ut. Vid lika längd den med långa steg.
+ *
+ * Varför inte bara de långa stegen: påslaget för rutor intill land och
+ * avgiften i sunden (TULL_ANDEL) är uppmätta mot de åtta riktningarna. Med
+ * långa steg räknas öppet vatten kortare än förut, och då väger påslagen
+ * tyngre. MÄTT 2026-12-28 på alla 3 063 rutter med bara långa steg: 1 651
+ * blev mer än 50 m kortare, men 132 blev längre och 17 mer än 1 km längre,
+ * som mest 3,2 km (Saltsjöbaden till Blidö, som lämnade Baggensstäket och
+ * Furusundsleden för en väg utanför Värmdö). De längre linjerna gick förbi
+ * färre rutor intill land och var billigare enligt sökningens egen regel,
+ * men avgiften är satt för att den kortaste vägen ska väljas (se TULL_ANDEL).
+ * Med lägre avgift (0,1) försvann de 17, men 114 av de 132 var fortfarande
+ * mer än 50 m längre.
+ *
+ * Med två sökningar blir ingen väg längre än den var med åtta riktningar, och
+ * avgiften behöver inte mätas om. MÄTT 2026-12-29 på alla 3 063: 1 647 mer
+ * än 50 m kortare, 237 mer än 1 km, som mest 3,6 km (Huvudskär till
+ * Grisslehamn, 140,8 km). Ingen längre. 767 har samma linje som förut.
+ * Summan av alla rutter blev 866 km kortare, 0,49 procent.
+ *
+ * Det kostar tid: två sökningar i stället för en, och sökningen med långa
+ * steg prövar 32 steg per ruta i öppet vatten. MÄTT: hela omräkningen av de
+ * färdiga rutterna gick från 1 101 s till mellan 1 553 och 1 716 s i fyra
+ * processer.
+ */
+function kortasteVag(
+  startLat: number, startLng: number,
+  endLat: number, endLng: number,
+  marginMultiplier: number,
+  val: { exaktaAndar?: boolean },
+): Array<[number, number]> | null {
+  const langa = sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val, true)
+  const atta = sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val, false)
+  if (!langa || !atta) return langa ?? atta
+  return vagLangd(atta) < vagLangd(langa) ? atta : langa
 }
 
 function sokVag(
@@ -2438,6 +2591,7 @@ function sokVag(
   endLat: number, endLng: number,
   marginMultiplier: number,
   val: { exaktaAndar?: boolean },
+  langa: boolean,
 ): Array<[number, number]> | null {
   if (!inMaskCoverage(startLat, startLng) || !inMaskCoverage(endLat, endLng)) return null
 
@@ -2488,10 +2642,14 @@ function sokVag(
 
   const idx = (r: number, c: number): number => (r - r0) * Wd + (c - c0)
   const startId = idx(ar, ac), targetId = idx(br, bc)
-  const h = (r: number, c: number): number => {
-    const dr2 = Math.abs(r - br), dc2 = Math.abs(c - bc)
-    return (dr2 + dc2 + (Math.SQRT2 - 2) * Math.min(dr2, dc2)) * HEURISTIC_WEIGHT
-  }
+  // Uppskattningen följer stegen: med långa steg avståndet i 32 riktningar,
+  // annars i åtta.
+  const h = langa
+    ? (r: number, c: number): number => avstand32(Math.abs(r - br), Math.abs(c - bc)) * HEURISTIC_WEIGHT
+    : (r: number, c: number): number => {
+        const dr2 = Math.abs(r - br), dc2 = Math.abs(c - bc)
+        return (dr2 + dc2 + (Math.SQRT2 - 2) * Math.min(dr2, dc2)) * HEURISTIC_WEIGHT
+      }
   g[startId] = 0
   from[startId] = -1
   heapPush(startId, h(ar, ac))
@@ -2511,7 +2669,23 @@ function sokVag(
     const finUt = finMask(ruta)
     // Vanliga steg: bara från vatten till vatten. Från en landruta på en kedja
     // går vägen bara vidare längs kedjan.
-    if (!harLand) for (let k = 0; k < 8; k++) {
+    // I öppet vatten (se LÅNGA STEG) är ingen ruta intill land, spärrad eller
+    // avgiftsbelagd, så de åtta stegen kostar bara sin längd och proven nedan
+    // behövs inte.
+    const oppet = langa && !harLand && vidoppen(r, c)
+    if (oppet) for (let k = 0; k < 8; k++) {
+      const nr = r + RASTER_DR[k]!, nc = c + RASTER_DC[k]!
+      if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
+      const nid = idx(nr, nc)
+      if (closed[nid] === 1) continue
+      const ng = g0 + RASTER_DW[k]!
+      if (ng < g[nid]!) {
+        g[nid] = ng
+        from[nid] = id
+        heapPush(nid, ng + h(nr, nc))
+      }
+    }
+    else if (!harLand) for (let k = 0; k < 8; k++) {
       const nr = r + RASTER_DR[k]!, nc = c + RASTER_DC[k]!
       if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
       if (filLand(nr, nc)) continue
@@ -2524,6 +2698,20 @@ function sokVag(
       if (k >= 4 && ((finMask(nr * R.cols + c) & FIN_HORN_R[k]!) !== 0 || (finMask(r * R.cols + nc) & FIN_HORN_K[k]!) !== 0)) continue
       const ng = g0 + RASTER_DW[k]! + (cellNearLand(nr, nc) ? NEAR_LAND_PENALTY : 0)
         + (iTull(till) && !iTull(ruta) ? TULL.get(till)! : 0)
+      if (ng < g[nid]!) {
+        g[nid] = ng
+        from[nid] = id
+        heapPush(nid, ng + h(nr, nc))
+      }
+    }
+    // Långa steg i öppet vatten, se LÅNGA STEG. Rutorna de går genom har
+    // inget påslag, så steget kostar bara sin längd.
+    if (oppet) for (let k = 0; k < LANG_DR.length; k++) {
+      const nr = r + LANG_DR[k]!, nc = c + LANG_DC[k]!
+      if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
+      const nid = idx(nr, nc)
+      if (closed[nid] === 1) continue
+      const ng = g0 + LANG_DW[k]!
       if (ng < g[nid]!) {
         g[nid] = ng
         from[nid] = id
@@ -2553,12 +2741,24 @@ function sokVag(
   // upp — omvägen kan ligga utanför den första rutan.
   if (!found) {
     return marginMultiplier < 1.2
-      ? findRasterPath(startLat, startLng, endLat, endLng, marginMultiplier * 3, val)
+      ? sokVag(startLat, startLng, endLat, endLng, marginMultiplier * 3, val, langa)
       : null
   }
 
   const rutor: number[] = []
-  for (let cur = targetId; cur !== -1; cur = from[cur]!) rutor.push((r0 + ((cur / Wd) | 0)) * R.cols + c0 + (cur % Wd))
+  for (let cur = targetId; cur !== -1; cur = from[cur]!) {
+    const ruta = (r0 + ((cur / Wd) | 0)) * R.cols + c0 + (cur % Wd)
+    // Ett långt steg: lägg in rutorna längs linjen, så att kedjan går ruta
+    // för ruta som förut. De ligger alla i öppet vatten (se vidoppen).
+    if (rutor.length > 0) {
+      const forra = rutor[rutor.length - 1]!
+      const fr = (forra / R.cols) | 0, fc = forra % R.cols
+      const dr = ((ruta / R.cols) | 0) - fr, dc = (ruta % R.cols) - fc
+      const n = Math.max(Math.abs(dr), Math.abs(dc))
+      for (let t = 1; t < n; t++) rutor.push((fr + Math.round((dr * t) / n)) * R.cols + fc + Math.round((dc * t) / n))
+    }
+    rutor.push(ruta)
+  }
   rutor.reverse()
   const knutar = knutarGenomRutor(rutor, val.exaktaAndar ? { start: [startLat, startLng], slut: [endLat, endLng] } : {})
   if (!knutar) return null
