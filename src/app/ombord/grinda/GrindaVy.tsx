@@ -75,7 +75,7 @@ export default function GrindaVy() {
               {ANNONSER.map(a => (
                 <li key={a.namn}>
                   <button type="button" className="ob-rad" aria-expanded={vald === a.namn} onClick={() => setVald(v => (v === a.namn ? null : a.namn))}>
-                    <span className="ob-ikon"><Icon name={a.ikon} size={26} /></span>
+                    <span className="ob-ikon"><Icon name={a.ikon} size={26} malad /></span>
                     <span className="ob-rad-namn">{a.namn}<small>{a.text}</small><small className="ob-annons">Annons, exempel</small></span>
                     <Icon name="chevronRight" size={18} stroke={2.2} style={{ transform: vald === a.namn ? 'rotate(90deg)' : undefined, transition: 'transform .2s' }} />
                   </button>
