@@ -7,6 +7,7 @@ import { SEED_FERRY_ROUTES, fetchDeparturesResult, operatorWebbplats, visaBryggn
 import RutterVyer from './RutterVyer'
 import { OBILDER } from '@/app/o/obilder.generated'
 import { commonsThumb } from '@/lib/commonsBild'
+import { kortfoto } from '@/lib/kortfoto'
 import IslandThumb from '@/components/IslandThumb'
 import Bildkallor from '@/components/Bildkallor'
 import { TUR_MALO, visaTur } from '@/lib/turVisning'
@@ -402,13 +403,13 @@ function IslandsView() {
                     border: '1px solid rgba(10,123,140,0.08)',
                     boxShadow: '0 1px 3px rgba(0,45,60,0.05)',
                   }}>
-                  {/* Samma miniatyr som på /oar: öns Commons-foto, annars
+                  {/* Samma miniatyr som på /oar: öns foto, annars
                       en ritad vinjett. Tidigare fick alla kort samma grå nål. */}
-                  {OBILDER[island.slug] ? (
+                  {kortfoto(island.slug) ? (
                     <div style={{
                       width: 64, height: 48, flexShrink: 0,
                       borderRadius: 8, overflow: 'hidden',
-                      background: `url('${commonsThumb(OBILDER[island.slug]!.url, 250)}') center/cover, linear-gradient(135deg, #1e5c82, #2d7d8a)`,
+                      background: `url('${kortfoto(island.slug)!.url}') center/cover, linear-gradient(135deg, #1e5c82, #2d7d8a)`,
                     }} aria-hidden="true" />
                   ) : (
                     <IslandThumb slug={island.slug} region={island.region} width={64} height={48} />

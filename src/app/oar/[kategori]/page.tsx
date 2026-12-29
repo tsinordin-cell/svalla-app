@@ -7,8 +7,7 @@ import EmailSignup from '@/components/EmailSignup'
 import PublicFooter from '@/components/PublicFooter'
 import { OAR_CATEGORIES, getOarCategory, islandsForCategory, gruppFor } from '../oar-categories'
 import IslandThumb from '@/components/IslandThumb'
-import { OBILDER } from '@/app/o/obilder.generated'
-import { commonsThumb } from '@/lib/commonsBild'
+import { kortfoto } from '@/lib/kortfoto'
 import Bildkallor from '@/components/Bildkallor'
 import { ogSida } from '@/lib/og-standard'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
@@ -149,11 +148,11 @@ export default async function OarCategoryPage({ params }: Props) {
                         display: 'flex', alignItems: 'center', gap: 14,
                       }}
                     >
-                      {(OBILDER[i.slug]?.url ?? i.coverImage) ? (
+                      {(kortfoto(i.slug)?.url ?? i.coverImage) ? (
                         <div style={{
                           width: 84, height: 64, flexShrink: 0,
                           borderRadius: 8, overflow: 'hidden',
-                          background: `url('${OBILDER[i.slug] ? commonsThumb(OBILDER[i.slug]!.url, 330) : i.coverImage}') center/cover, linear-gradient(135deg, #1e5c82, #2d7d8a)`,
+                          background: `url('${kortfoto(i.slug, 330)?.url ?? i.coverImage}') center/cover, linear-gradient(135deg, #1e5c82, #2d7d8a)`,
                         }} aria-hidden />
                       ) : (
                         <IslandThumb slug={i.slug} region={i.region} width={84} height={64} />
