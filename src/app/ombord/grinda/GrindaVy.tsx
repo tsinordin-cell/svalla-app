@@ -97,7 +97,7 @@ export default function GrindaVy() {
 
             <h2>Skylten på bryggan</h2>
             <div className="ob-skylt">
-              <svg viewBox={`0 0 ${QR_RUTOR} ${QR_RUTOR}`} role="img" aria-label="QR kod till Grinda på svalla.se" shapeRendering="crispEdges"><path d={QR} fill="#0b2233" /></svg>
+              <svg viewBox={`0 0 ${QR_RUTOR} ${QR_RUTOR}`} role="img" aria-label="QR kod till Grinda på svalla.se" shapeRendering="crispEdges"><path d={QR} fill="black" /></svg>
               <div><strong>Hör Thorkel berätta om Grinda</strong><span>Rikta kameran mot koden. Ingen app behövs.</span></div>
             </div>
             <p className="ob-fin">Förslag från Svalla. Annonserna är exempel och inget företag är med än. Thorkels röst är gjord med AI. Koden går till Grindas sida på svalla.se.</p>
