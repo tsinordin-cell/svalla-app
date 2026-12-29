@@ -101,8 +101,9 @@ numren. Punkter som saknas här var statusanteckningar utan kvarstående regel.
   med hur man lyfter den.
 - **p36** Funktionerna kör i `arn1`. Läs andra ledet i `x-vercel-id`.
 - **p37** `maxDjupM` är största tillåtna djupgående, aldrig vattendjupet. Segelfri
-  höjd läses ur sjökortstaggen, aldrig `maxheight`. Två källor med samma
-  formulering är en källa. Kör aldrig whitespace-regex över en källfil.
+  höjd läses i Sjöfartsverkets sjökort, hos Sjöfartsverket eller ur
+  sjökortstaggen, aldrig `maxheight`. Två källor med samma formulering är en
+  källa. Kör aldrig whitespace-regex över en källfil.
 - **p38** En misstanke som ingen har läst källan till är inte kontrollerad.
 - **p39** Sök på siffran i hela filen, fel ligger ofta på flera ställen.
 - **p40** Det finns ingen generell fartgräns till sjöss i Sverige.

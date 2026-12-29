@@ -1,0 +1,70 @@
+/**
+ * Orden i planerarens rad om trånga passager och broar.
+ *
+ * Egen modul utan data, så att ruttsidan kan använda den i webbläsaren utan
+ * att dra med sig passagerna och kartans broar (src/lib/farbaraPassager.ts
+ * läser båda filerna och hör hemma på servern).
+ *
+ * VARFÖR (2026-12-29): raden hette alltid "trånga passager". Sedan broarna
+ * rutten går under räknas med (src/lib/broar.ts) hade en rutt under
+ * Västerbron och Lidingöbron fått rubriken "2 trånga passager". Västerbron
+ * är ingen trång passage. Rubriken säger nu vad som finns på vägen.
+ */
+
+/** En rad så som servern skickar den (PassageForKlient i farbaraPassager.ts). */
+export type PassageRad = {
+  namn: string
+  maxDjupM: number | null
+  segelfriHojdM: number | null
+  skyltad?: boolean
+  oppningsbarBro?: { namn: string; oppettider: string; kontakt: string } | null
+  broMedOkandHojd?: string | null
+  /** En bro ur broregistret eller kartan, inte en trång passage. Saknas i äldre svar. */
+  bro?: boolean
+  /** En mening till på raden: två öppningar med olika höjd, en luftledning intill. Saknas i äldre svar. */
+  anmarkning?: string | null
+}
+
+const komma = (n: number): string => String(n).replace('.', ',')
+
+/** "2 trånga passager", "3 broar på vägen" eller "1 trång passage och 2 broar". */
+export function passageRubrik(rader: PassageRad[]): string {
+  const broar = rader.filter(r => r.bro).length, passager = rader.length - broar
+  const p = passager === 1 ? '1 trång passage' : `${passager} trånga passager`
+  const b = broar === 1 ? '1 bro' : `${broar} broar`
+  if (broar === 0) return p
+  if (passager === 0) return `${b} på vägen`
+  return `${p} och ${b}`
+}
+
+/**
+ * De snävaste gränserna på en rad. En bro utan känd höjd ska synas utan att
+ * man trycker: för en segelbåt är det den viktigaste raden.
+ */
+export function passageSammanfattning(rader: PassageRad[]): string {
+  const djup = rader.map(r => r.maxDjupM).filter((x): x is number => x != null)
+  const hojd = rader.map(r => r.segelfriHojdM).filter((x): x is number => x != null)
+  const okanda = rader.filter(r => r.broMedOkandHojd).length
+  return [
+    djup.length ? `max ${komma(Math.min(...djup))} m djupgående` : null,
+    hojd.length ? `${hojd.length > 1 ? 'lägst ' : ''}${komma(Math.min(...hojd))} m segelfri höjd` : null,
+    okanda === 0 ? null
+      : okanda === rader.length ? 'okänd segelfri höjd'
+        : okanda === 1 ? '1 bro med okänd höjd' : `${okanda} broar med okänd höjd`,
+  ].filter(Boolean).join(' · ')
+}
+
+/**
+ * Uppmaningen under listan. Den nämner det raderna faktiskt handlar om: höjd
+ * där en bro eller en höjd står, djup där ett djupgående står.
+ */
+export function passageUppmaning(rader: PassageRad[]): string {
+  const hojd = rader.some(r => r.bro || r.segelfriHojdM != null || r.broMedOkandHojd)
+  const djup = rader.some(r => r.maxDjupM != null) || !hojd
+  // Sjökortets tal gäller där det står vid bron, och ruttens linje är inte
+  // dragen efter det stället.
+  const var_ = rader.some(r => r.segelfriHojdM != null) ? 'Höjden gäller där sjökortet anger den, inte under hela bron. ' : ''
+  if (hojd && djup) return var_ + 'Kontrollera att din båt tar sig igenom och går under innan du planerar efter rutten, och läs av aktuellt sjökort: djup och segelfri höjd varierar med vattenståndet.'
+  if (hojd) return var_ + 'Kontrollera att din båt går under innan du planerar efter rutten, och läs av aktuellt sjökort: den segelfria höjden varierar med vattenståndet.'
+  return 'Kontrollera att din båt tar sig igenom innan du planerar efter rutten, och läs av aktuellt sjökort: djupet varierar med vattenståndet.'
+}

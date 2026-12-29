@@ -31,6 +31,7 @@ import { estimateTravelTime, marginalFor, FARTSTEG, MARGINAL, type BoatProfile }
 import { useEgenFart } from '@/lib/egenFart'
 import Icon from '@/components/Icon'
 import { REGISTRET_HAMTAT, datumText, gallerDen, idagISverige, omradeText, skyddsomradeRubrik, skyddsomradeSammanfattning, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
+import { passageRubrik, passageSammanfattning, passageUppmaning, type PassageRad } from '@/lib/passageText'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
 import { useDragbartArk } from './dragbartArk'
@@ -125,12 +126,7 @@ export default function PlaneraRouteSection({
   const [quality, setQuality] = useState<RouteQuality | null>(null)
   const [reason, setReason] = useState<UnavailableReason | null>(null)
   // Passager med känd djup- eller höjdbegränsning som rutten går igenom.
-  const [passager, setPassager] = useState<Array<{
-    namn: string; maxDjupM: number | null; segelfriHojdM: number | null
-    skyltad?: boolean
-    oppningsbarBro?: { namn: string; oppettider: string; kontakt: string } | null
-    broMedOkandHojd?: string | null
-  }>>([])
+  const [passager, setPassager] = useState<PassageRad[]>([])
   // Den gröna raden visar bara rubriken tills man trycker på den (2026-12-10,
   // Tom valde punkt 6). Varningar och felbesked visas alltid i sin helhet.
   const [visaKvalitetText, setVisaKvalitetText] = useState(false)
@@ -464,18 +460,10 @@ export default function PlaneraRouteSection({
     </svg>
   )
 
-  // Passagerna på en rad: antal och de snävaste gränserna. Hela listan, med
-  // samma ord som förut ("skyltat", "vid stängd bro", brons öppettider),
-  // bakom ett tryck.
-  const minDjup = visadPassager.map(p => p.maxDjupM).filter((x): x is number => x != null)
-  const minHojd = visadPassager.map(p => p.segelfriHojdM).filter((x): x is number => x != null)
-  const passageSammanfattning = [
-    minDjup.length ? `max ${komma(Math.min(...minDjup))} m djupgående` : null,
-    minHojd.length ? `${komma(Math.min(...minHojd))} m segelfri höjd` : null,
-    // En bro utan känd höjd ska synas utan att man trycker: för en segelbåt
-    // är det den viktigaste raden.
-    visadPassager.some(p => p.broMedOkandHojd) ? 'bro med okänd höjd' : null,
-  ].filter(Boolean).join(' · ')
+  // Passagerna och broarna på en rad: antal och de snävaste gränserna (orden
+  // står i src/lib/passageText.ts). Hela listan, med samma ord som förut
+  // ("skyltat", "vid stängd bro", brons öppettider), bakom ett tryck.
+  const passageRad = passageSammanfattning(visadPassager)
 
   const senast = status === 'ready' ? dagsljus?.senast[batt] : undefined
   const raknar = status === 'loading' || laddar !== null
@@ -680,10 +668,10 @@ export default function PlaneraRouteSection({
                 <span style={{ color: '#a4561e', display: 'inline-flex' }}><Icon name="warning" size={18} stroke={2.2} /></span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: 'var(--txt)' }}>
-                    {visadPassager.length === 1 ? '1 trång passage' : `${visadPassager.length} trånga passager`}
+                    {passageRubrik(visadPassager)}
                   </span>
-                  {passageSammanfattning && (
-                    <span style={{ display: 'block', fontSize: 12.5, color: 'var(--txt2)' }}>{passageSammanfattning}</span>
+                  {passageRad && (
+                    <span style={{ display: 'block', fontSize: 12.5, color: 'var(--txt2)' }}>{passageRad}</span>
                   )}
                 </span>
                 <span style={{ color: 'var(--txt3)', display: 'inline-flex', transform: visaPassager ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>
@@ -713,12 +701,12 @@ export default function PlaneraRouteSection({
                         {p.broMedOkandHojd && (
                           <>: vi känner inte {p.namn.includes(p.broMedOkandHojd) ? 'brons' : `${p.broMedOkandHojd}s`} segelfria höjd. Läs av den i sjökortet innan du går under med mast.</>
                         )}
+                        {p.anmarkning && <> {p.anmarkning}</>}
                       </div>
                     )
                   })}
                   <div style={{ marginTop: 6 }}>
-                    Kontrollera att din båt tar sig igenom innan du planerar efter rutten,
-                    och läs av aktuellt sjökort: djupet varierar med vattenstånd.
+                    {passageUppmaning(visadPassager)}
                   </div>
                 </div>
               )}
