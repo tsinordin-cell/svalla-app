@@ -3,6 +3,7 @@
  * Allt körs client-side från en lista trips + ev. tags/check-ins.
  */
 import { arGryningstur, arNattur } from './dygnetsTurer'
+import { platsnamn, platsnyckel } from './platsnamn'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export type InsightTrip = {
@@ -117,14 +118,15 @@ export async function computeInsights(
     .sort((a, b) => b.count - a.count)
 
   // Top places
-  const placeCounts: Record<string, number> = {}
+  const placeCounts = new Map<string, { name: string; count: number }>()
   for (const t of trips) {
-    const p = (t.location_name ?? '').trim()
-    if (!p) continue
-    placeCounts[p] = (placeCounts[p] ?? 0) + 1
+    const nyckel = platsnyckel(t.location_name)
+    if (!nyckel) continue
+    const plats = placeCounts.get(nyckel) ?? { name: platsnamn(t.location_name), count: 0 }
+    plats.count++
+    placeCounts.set(nyckel, plats)
   }
-  const top_places = Object.entries(placeCounts)
-    .map(([name, count]) => ({ name, count }))
+  const top_places = [...placeCounts.values()]
     .sort((a, b) => b.count - a.count)
     .slice(0, 5)
 

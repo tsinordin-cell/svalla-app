@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { Trip } from '@/lib/supabase'
 import Icon from '@/components/Icon'
+import { antalPlatser } from '@/lib/platsnamn'
 
 // ÄRLIGT DYNAMISK (2026-08-02): den här sidan deklarerade `revalidate` men
 // läser cookies/auth/searchParams, vilket tvingar dynamisk rendering — så
@@ -169,7 +170,7 @@ export default async function WrappedPage({ params }: Props) {
  const totalDur = trips.reduce((a, t) => a + (t.duration ?? 0), 0)
  const maxSpeed = Math.max(...trips.map(t => t.max_speed_knots ?? 0))
  const magiskCount = trips.filter(t => t.pinnar_rating === 3).length
- const uniqueLocs = new Set(trips.map(t => t.location_name).filter(Boolean)).size
+ const uniqueLocs = antalPlatser(trips)
 
  // ── Top 3 longest ────────────────────────────────────────────────────────
  const top3Long = [...trips].sort((a, b) => (b.distance ?? 0) - (a.distance ?? 0)).slice(0, 3)

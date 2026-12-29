@@ -164,6 +164,12 @@ describe('computeInsights: top_places', () => {
     expect(r.top_places[0]!.count).toBe(2)
   })
 
+  it('Sandhamn med och utan län är samma plats', async () => {
+    const trips = [trip({ location_name: 'Sandhamn, Stockholms län, Sverige' }), trip({ location_name: 'Sandhamn' }), trip({ location_name: 'Utö' })]
+    const r = await computeInsights(mockSupa(trips), 'u1')
+    expect(r.top_places).toEqual([{ name: 'Sandhamn', count: 2 }, { name: 'Utö', count: 1 }])
+  })
+
   it('ignores trips without location_name', async () => {
     const trips = [trip({ location_name: null }), trip({ location_name: '' })]
     const r = await computeInsights(mockSupa(trips), 'u1')

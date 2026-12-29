@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase'
 import type { Punkt } from '@/lib/dela-klistermarken'
 import { ritaOgKort, OgRutter, type OgTal } from '@/app/api/og/_mall/kort'
+import { antalPlatser } from '@/lib/platsnamn'
 
 export const runtime = 'nodejs'
 export const revalidate = 3600
@@ -44,7 +45,7 @@ export default async function Image({
 
   const trips = rawTrips ?? []
   const nm = trips.reduce((a, t) => a + (Number(t.distance) || 0), 0)
-  const platser = new Set(trips.map(t => t.location_name).filter(Boolean)).size
+  const platser = antalPlatser(trips)
   const grupper = trips
     .map(t => t.route_points)
     .filter((p): p is Punkt[] => Array.isArray(p) && p.length >= 2)
