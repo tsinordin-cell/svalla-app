@@ -71,7 +71,7 @@ const SKYDD_RING_UNDER_PX = 18
  */
 type NalLage = 'normal' | 'vald' | 'nedtonad'
 function stoppNal(stop: Stop, lage: NalLage, dx = 0) {
-  const d = lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+  const d = nalStorlek(lage)
   const kant = lage === 'vald' ? 3 : 2.5
   const skugga = lage === 'vald'
     ? '0 0 0 3px rgba(255,255,255,0.55), 0 4px 14px rgba(0,45,60,0.35)'
@@ -101,7 +101,7 @@ function stoppNal(stop: Stop, lage: NalLage, dx = 0) {
 
 /** Nålens diameter i pixlar, samma som i stoppNal. */
 function nalStorlek(lage: NalLage) {
-  return lage === 'vald' ? 42 : lage === 'nedtonad' ? 28 : 34
+  return lage === 'vald' ? 42 : lage === 'nedtonad' ? 24 : 28
 }
 
 
@@ -147,6 +147,21 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // Uppmätt 2026-08-13 på Hammarby Sjöstad → Sandhamn (precomputed, <1 ms
   // serversvar) — just de snabbaste rutterna förlorar kapplöpningen oftast.
   const [mapReady, setMapReady] = useState(false)
+  // Knappen "Visa hela rutten" (2026-12-29): Toms skärmbild visade halva Sverige
+  // och ingen linje. Den som hade zoomat ut eller dragit bort kartan hade inget
+  // sätt att komma tillbaka. Kartans egna rörelser räknas inte.
+  const [flyttad, setFlyttad] = useState(false)
+  const egenRorelseRef = useRef(false)
+
+  /** Passar in rutten i bild. Utan animering, så att två inpassningar i rad aldrig avbryter varandra. */
+  function passaIn(map: LeafletMap, grans: import('leaflet').LatLngBoundsExpression) {
+    egenRorelseRef.current = true
+    // Kartan går upp bakom telefonens klocka: bodyns luft upptill är klockans höjd (0 i en webbläsare).
+    const klocka = parseFloat(getComputedStyle(document.body).paddingTop) || 0
+    map.fitBounds(grans, { paddingTopLeft: [40, 48 + luftTopp + klocka], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13, animate: false })
+    egenRorelseRef.current = false
+    setFlyttad(false)
+  }
 
   // ── Init map (once) ─────────────────────────────────────────────────────────
   // Fits to start/end bounding box — route lines are added by the seaPath effect.
@@ -167,6 +182,8 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         zoomControl: false,
         attributionControl: false,
         scrollWheelZoom: false,
+        // Kvarts zoomsteg: rutten fyller kartan i stället för att hamna på närmaste hela steg.
+        zoomSnap: 0.25,
         // Ett finger flyttar kartan, två fingrar zoomar (Max, 2026-12-11).
         // Sidan bläddras från arket under kartan, som alltid syns i mobilen.
         dragging: true,
@@ -264,6 +281,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         })
       }
       map.on('zoomend', () => spridRef.current?.())
+      map.on('dragstart zoomstart', () => { if (!egenRorelseRef.current) setFlyttad(true) })
 
       // Namnet över en nål låg kvar på mobilen efter ett tryck, även när man
       // zoomade eller tryckte någon annanstans (Max video 2026-12-13). På
@@ -274,7 +292,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
       })
 
       L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
-      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      passaIn(map, bounds)
       spridRef.current()
 
       // Signalera att kartan går att rita på. Rit-effekten lyssnar på detta och
@@ -341,12 +359,14 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
         [Math.min(...lats), Math.min(...lngs)],
         [Math.max(...lats), Math.max(...lngs)],
       )
-      map.fitBounds(bounds, { paddingTopLeft: [40, 48 + luftTopp], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13 })
+      passaIn(map, bounds)
     }
 
     update().catch(console.error)
   // quality påverkar linjestil — kör om effekten när den ändras.
   // mapReady MÅSTE vara med: utan den ritas aldrig en rutt som anlände före kartan.
+  // passaIn läser bara refs och fasta mått.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seaPath, quality, mapReady])
 
   // ── Skyddsområden: ytorna med tillträdesförbud längs rutten ───────────────
@@ -502,6 +522,21 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
             background: 'var(--sea-xl, #e8f2fa)',
           }}
         />
+        {flyttad && seaPath && (
+          <button
+            type="button"
+            onClick={() => { if (mapRef.current) passaIn(mapRef.current, seaPath) }}
+            style={{
+              all: 'unset', boxSizing: 'border-box', cursor: 'pointer', position: 'absolute', left: '50%',
+              bottom: 'calc(12px + var(--karta-pill-lyft, 0px))', transform: 'translateX(-50%)', zIndex: 500,
+              minHeight: 44, padding: '0 18px', borderRadius: 999, display: 'inline-flex', alignItems: 'center',
+              background: 'var(--white)', color: 'var(--sea)', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap',
+              boxShadow: '0 2px 12px rgba(0,30,50,0.22)',
+            }}
+          >
+            Visa hela rutten
+          </button>
+        )}
         {beraknarRutt && (
           <div
             role="status"

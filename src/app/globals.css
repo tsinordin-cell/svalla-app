@@ -1283,6 +1283,13 @@ img {
 }
 /* TOPPLUFT SLUT */
 
+/* Ruttsidan /planera/[id] (Tom 2026-12-29: "ta bort blå bandet högst upp, ska vara full screen"):
+   kartan går ända upp bakom klockan, som på Utforska. Bodyns ljusa färg gör klockan svart. */
+body:has(.rv-grid) .statusrad { display: none; }
+@media (display-mode: standalone) {
+  html:not([data-theme="dark"]) body:has(.rv-grid) { background: var(--bg); }
+}
+
 /* ── Focus visible (keyboard nav) ── */
 :focus-visible {
   outline: 2.5px solid var(--sea);

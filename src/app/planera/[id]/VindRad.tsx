@@ -49,7 +49,7 @@ export default function VindRad({ vind }: { vind: VindData }) {
   const okand = vind.band === 'unknown'
 
   return (
-    <div style={{ borderTop: '1px solid rgba(0,30,50,0.07)', borderBottom: '1px solid rgba(0,30,50,0.07)' }}>
+    <div className="rv-kortrad">
       <button
         type="button"
         onClick={() => setOppen(o => !o)}

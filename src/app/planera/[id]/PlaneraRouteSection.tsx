@@ -3,9 +3,14 @@
 /**
  * PlaneraRouteSection — ruttsidan med kartan först (2026-12-10, Tom valde A:
  * "JAG VILL HA PREMIUM"). Kartan fyller skärmens överdel, och ett vitt ark
- * ovanpå den bär namnet, de tre siffrorna (restid, avgå senast, solnedgång),
- * vinden, passagerna och handlingarna. På datorn står kartan till vänster och
- * arket till höger.
+ * ovanpå den bär namnet, de tre siffrorna (restid, avgå senast, sträcka),
+ * passagerna och handlingarna. På datorn står kartan till vänster och arket
+ * till höger.
+ *
+ * Ordningen (Tom 2026-12-29, "mer strukturerad"): siffrorna, det som kan
+ * stoppa båten (djup och höjd), Starta turen, Förhållanden (vind, dagsljus,
+ * skyddsområden) och sist Längs vägen. Passagerna står före knappen med flit:
+ * den som startar turen ska ha sett dem.
  *
  * Säkerhetslogiken är oförändrad: kvalitetsbesked, orimlig omväg, saknad
  * rutt och passager räknas exakt som förut. Varningar och felbesked visas i
@@ -429,7 +434,7 @@ export default function PlaneraRouteSection({
   const godkand = qualityBanner?.tone === 'success'
 
   const toneFarg = (tone: 'success' | 'warning' | 'danger' | 'info') =>
-    tone === 'success' ? '#157a3e' : tone === 'danger' ? '#b3352f' : tone === 'info' ? '#1e5c82' : '#a4561e'
+    tone === 'success' ? 'var(--ok)' : tone === 'danger' ? '#b3352f' : tone === 'info' ? '#1e5c82' : '#a4561e'
 
   const ToneIkon = ({ tone }: { tone: 'success' | 'warning' | 'danger' | 'info' }) => (
     <svg viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }} aria-hidden>
@@ -487,15 +492,15 @@ export default function PlaneraRouteSection({
               skyddsomraden={status === 'ready' ? visadSkydd : undefined}
               visaSkydd={skyddPaKartan}
               luftTopp={44}
-              luftBotten={28}
+              luftBotten={0}
             />
           </div>
           {/* Tillbaka-knappen ligger som en glasknapp ovanpå kartan. */}
           <div className="rv-glas">
             <Link href="/planera" prefetch={false} aria-label="Tillbaka till rutter" style={{
-              width: 40, height: 40, borderRadius: '50%',
-              background: 'rgba(255,255,255,0.88)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
-              boxShadow: '0 2px 10px rgba(0,30,50,0.18)', color: '#14303f',
+              width: 44, height: 44, borderRadius: '50%',
+              background: 'var(--white)',
+              boxShadow: '0 2px 10px rgba(0,30,50,0.18)', color: 'var(--txt)',
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'auto',
             }}>
               <Icon name="chevronLeft" size={18} stroke={2.4} />
@@ -507,18 +512,20 @@ export default function PlaneraRouteSection({
           <div className="rv-handtag" aria-hidden />
 
           <h1 style={{
-            fontFamily: SERIF, fontSize: 30, lineHeight: 1.12, fontWeight: 700,
+            fontFamily: SERIF, fontSize: 27, lineHeight: 1.12, fontWeight: 700,
             color: 'var(--txt)', margin: 0, letterSpacing: '-0.02em',
           }}>
             {startName} <span style={{ color: 'var(--acc)' }}>→</span> {endName}
           </h1>
 
-          {/* Sträcka och ruttens kvalitet på en rad. */}
-          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 8px', marginTop: 8, fontSize: 13.5, color: 'var(--txt3)' }}>
-            <span>{harSjovag ? `${visadKm} km sjöväg` : `~${haversineDistKm} km fågelväg`}{viaAktiv ? ` · ${valda.length} stopp` : ''}</span>
+          {/* Ruttens kvalitet och antal stopp på en rad. */}
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 8px', marginTop: 6, fontSize: 13.5, color: 'var(--txt3)' }}>
+            {/* Sträckan står bland siffrorna under. När de är dolda (ingen sjöväg) står fågelvägen här. */}
+            {!visaTider && <span>~{haversineDistKm} km fågelväg</span>}
+            {viaAktiv && <span>Via {valda.length} stopp</span>}
             {raknar && (
               <>
-                <span aria-hidden>·</span>
+                {viaAktiv && <span aria-hidden>·</span>}
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--sea)' }}>
                   <svg viewBox="0 0 24 24" style={{ width: 13, height: 13, animation: 'planera-spin 0.9s linear infinite' }} fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden>
                     <path strokeLinecap="round" d="M12 2a10 10 0 0 1 10 10" />
@@ -529,7 +536,7 @@ export default function PlaneraRouteSection({
             )}
             {godkand && qualityBanner && !raknar && (
               <>
-                <span aria-hidden>·</span>
+                {viaAktiv && <span aria-hidden>·</span>}
                 <button
                   type="button"
                   onClick={() => setVisaKvalitetText(v => !v)}
@@ -579,15 +586,15 @@ export default function PlaneraRouteSection({
             </div>
           )}
 
-          {/* Restid, avgå senast och solnedgång. Döljs när ingen säker
+          {/* Restid, avgå senast och sträcka. Döljs när ingen säker
               vattenrutt finns: missledande att visa exakt tid på en väg vi
               inte har. Under beräkningen visas fågelvägens tid, nedtonad. */}
           {visaTider && (
             <>
-              <div style={{ marginTop: 20 }}>
+              <div style={{ marginTop: 14 }}>
                 <Segment val={batt} setVal={setBatt} />
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', marginTop: 18, color: 'var(--txt)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', marginTop: 14, color: 'var(--txt)' }}>
                 <div style={tidStil}>
                   <Tid p={batt} km={visadKm} knop={fart[batt]} />
                   {/* Farten står ihop med restiden, så att siffran går att
@@ -607,13 +614,16 @@ export default function PlaneraRouteSection({
                   {senast && !senast.ok ? (
                     <div style={{ fontSize: 15, fontWeight: 700, color: '#a4561e', lineHeight: 1.2, minHeight: 30, display: 'flex', alignItems: 'center' }}>{senast.text}</div>
                   ) : (
-                    <div style={{ ...SIFFROR, fontSize: 30, fontWeight: 700, lineHeight: 1 }}>{senast?.text ?? <span style={{ opacity: 0.25 }}>–</span>}</div>
+                    <div style={{ ...SIFFROR, fontSize: 28, fontWeight: 700, lineHeight: 1 }}>{senast?.text ?? <span style={{ opacity: 0.25 }}>–</span>}</div>
                   )}
-                  <div style={ETIKETT}>Avgå senast</div>
+                  <div style={ETIKETT}>Avgå senast{senast?.ok && dagsljus?.imorgon ? ' i morgon' : ''}</div>
                 </div>
                 <div style={{ paddingLeft: 14, borderLeft: '1px solid rgba(0,30,50,0.08)' }}>
-                  <div style={{ ...SIFFROR, fontSize: 30, fontWeight: 700, lineHeight: 1 }}>{dagsljus?.ner ?? <span style={{ opacity: 0.25 }}>–</span>}</div>
-                  <div style={ETIKETT}>Solnedgång{dagsljus?.imorgon ? ' i morgon' : ''}</div>
+                  <div style={{ ...SIFFROR, ...tidStil, fontSize: 28, fontWeight: 700, lineHeight: 1 }}>
+                    {harSjovag ? visadKm : `~${haversineDistKm}`}<span style={ENHET}> km</span>
+                  </div>
+                  {/* Till sjöss räknar man i nautiska mil (1 852 m). */}
+                  <div style={ETIKETT}>{harSjovag ? `${Math.round(visadKm / 1.852)} nautiska mil` : 'Fågelväg'}</div>
                 </div>
               </div>
               {visaFart && (
@@ -631,17 +641,8 @@ export default function PlaneraRouteSection({
                   </div>
                 </div>
               )}
-              {/* Marginalen som egen rad (2026-12-27). Förut låg den dold i
-                  restiden, som då inte stämde med farten bredvid. */}
-              {senast?.ok && visadKm > 0 && (
-                <div style={{ ...ETIKETT, marginTop: 12, lineHeight: 1.45 }}>
-                  Avgå senast har {Math.round(MARGINAL * 100)} % marginal för väder, trafik och paus: {marginalFor(visadKm, batt, fart[batt]).label} på den här rutten.
-                </div>
-              )}
             </>
           )}
-
-          {vind && <div style={{ marginTop: 20 }}>{vind}</div>}
 
           {/* Passager. Rasteriseringen kan bara säga vatten eller land, aldrig
               "farbar men bara till 2 meters djupgående". Den här raden säger
@@ -657,7 +658,7 @@ export default function PlaneraRouteSection({
                 aria-expanded={visaPassager}
                 style={{
                   all: 'unset', boxSizing: 'border-box', cursor: 'pointer', width: '100%',
-                  display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px',
+                  display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px',
                 }}
               >
                 <span style={{ color: '#a4561e', display: 'inline-flex' }}><Icon name="warning" size={18} stroke={2.2} /></span>
@@ -708,6 +709,41 @@ export default function PlaneraRouteSection({
             </div>
           )}
 
+          {/* Går linjen genom ett skyddsområde ska det synas före Starta turen. Detaljerna står under Förhållanden. */}
+          {status === 'ready' && visadSkydd.some(o => o.genom) && (
+            <p role="note" style={{ margin: '12px 0 0', fontSize: 14, fontWeight: 700, lineHeight: 1.45, color: 'var(--varning)' }}>
+              Linjen går genom ett skyddsområde. Läs mer under Förhållanden.
+            </p>
+          )}
+
+          <div style={{ marginTop: 14 }}>
+            <ViaKontext.Provider value={viaAktiv ? viaSok(valda) : ''}>{handlingar}</ViaKontext.Provider>
+          </div>
+
+          {/* Förhållanden: vinden, dagsljuset och skyddsområdena i samma kort,
+              en rad var. Detaljerna ligger bakom ett tryck. */}
+          {(vind || (visaTider && dagsljus) || (status === 'ready' && visadSkydd.length > 0)) && (
+          <section aria-labelledby="forhallanden" style={{ marginTop: 32 }}>
+            <h2 id="forhallanden" className="rv-rubrik">Förhållanden</h2>
+            <div className="rv-kort">
+          {vind}
+          {visaTider && dagsljus && (
+            <div className="rv-kortrad" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 0' }}>
+              <span className="rv-kortikon"><Icon name="sunrise" size={18} stroke={2} /></span>
+              <span style={{ flex: 1, minWidth: 0 }}>
+                <span style={{ display: 'block', fontSize: 14, color: 'var(--txt2)' }}>
+                  <strong style={{ color: 'var(--txt)' }}>Solnedgång {dagsljus.ner}</strong>{dagsljus.imorgon ? ' i morgon' : ''}
+                </span>
+                {/* Marginalen (2026-12-27). Förut låg den dold i restiden, som
+                    då inte stämde med farten bredvid. */}
+                {senast?.ok && visadKm > 0 && (
+                  <span style={{ display: 'block', fontSize: 12, lineHeight: 1.45, color: 'var(--txt3)', marginTop: 2 }}>
+                    Avgå senast har {Math.round(MARGINAL * 100)} % marginal för väder, trafik och paus: {marginalFor(visadKm, batt, fart[batt]).label}.
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
           {/* Skyddsområden. Rutten går utanför dem, och raden säger var de
               ligger och när förbudet gäller. Samma form som passagerna: en
               rad, allt bakom ett tryck. Ytorna är ritade på kartan. Raden
@@ -717,20 +753,17 @@ export default function PlaneraRouteSection({
             const idag = idagISverige()
             const genom = visadSkydd.some(o => o.genom)
             return (
-              <div style={{
-                marginTop: 14, borderRadius: 14,
-                background: 'rgba(232,146,74,0.10)', border: '1px solid rgba(232,146,74,0.28)',
-              }}>
+              <div className="rv-kortrad">
                 <button
                   type="button"
                   onClick={() => setVisaSkydd(o => !o)}
                   aria-expanded={visaSkydd}
                   style={{
                     all: 'unset', boxSizing: 'border-box', cursor: 'pointer', width: '100%',
-                    display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px',
+                    display: 'flex', alignItems: 'center', gap: 10, padding: '12px 0',
                   }}
                 >
-                  <Icon name="bird" size={24} />
+                  <span className="rv-kortikon"><Icon name="bird" size={20} /></span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: 'var(--txt)' }}>
                       {skyddsomradeRubrik(visadSkydd.length)}
@@ -740,11 +773,11 @@ export default function PlaneraRouteSection({
                     </span>
                   </span>
                   <span style={{ color: 'var(--txt3)', display: 'inline-flex', transform: visaSkydd ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>
-                    <Icon name="chevronRight" size={18} />
+                    <Icon name="chevronRight" size={16} />
                   </span>
                 </button>
                 {visaSkydd && (
-                  <div style={{ padding: '0 14px 12px 50px', fontSize: 14, lineHeight: 1.5, color: 'var(--txt2)' }}>
+                  <div style={{ padding: '0 0 12px 44px', fontSize: 14, lineHeight: 1.5, color: 'var(--txt2)' }}>
                     {visadSkydd.map((o, index) => (
                       <div key={`${o.namn}-${o.fran}-${o.till}-${o.skydd}`} style={{ padding: '4px 0' }}>
                         <strong style={{ color: 'var(--txt)' }}>{o.namn}</strong>: {omradeText(o)}.{' '}
@@ -776,10 +809,9 @@ export default function PlaneraRouteSection({
               </div>
             )
           })()}
-
-          <div style={{ marginTop: 20 }}>
-            <ViaKontext.Provider value={viaAktiv ? viaSok(valda) : ''}>{handlingar}</ViaKontext.Provider>
-          </div>
+            </div>
+          </section>
+          )}
           <div style={{ marginTop: 30 }}>
             <LangsVagen
               poster={poster}
@@ -803,6 +835,7 @@ export default function PlaneraRouteSection({
 const SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, Helvetica, Arial, sans-serif"
 const SERIF = "var(--font-display), Georgia, 'Times New Roman', serif"
 const SIFFROR: CSSProperties = { fontFamily: SANS, fontVariantNumeric: 'lining-nums tabular-nums', letterSpacing: '-0.03em' }
+const ENHET: CSSProperties = { fontSize: 14, fontWeight: 600, color: 'var(--txt3)', letterSpacing: 0 }
 const ETIKETT: CSSProperties = { fontSize: 12, color: 'var(--txt3)', marginTop: 6, fontWeight: 500 }
 const BATT_NAMN: Record<BoatProfile, string> = { segel: 'segelbåt', motor: 'motorbåt', kajak: 'kajak' }
 const BATAR: Array<{ p: BoatProfile; label: string }> = [
@@ -813,7 +846,6 @@ const BATAR: Array<{ p: BoatProfile; label: string }> = [
 
 const komma = (n: number) => String(n).replace('.', ',')
 
-/** "2 h 09 min" med stora siffror och små enheter. */
 function Stegknapp({ tecken, namn, av, tryck }: { tecken: string; namn: string; av: boolean; tryck: () => void }) {
   return (
     <button type="button" aria-label={namn} disabled={av} onClick={tryck} style={{
@@ -825,29 +857,28 @@ function Stegknapp({ tecken, namn, av, tryck }: { tecken: string; namn: string; 
   )
 }
 
+/** "2 h 09 min" med stora siffror och små enheter. */
 function Tid({ p, km, knop }: { p: BoatProfile; km: number; knop: number }) {
-  const enhet: CSSProperties = { fontSize: 14, fontWeight: 600, color: 'var(--txt3)', letterSpacing: 0 }
-  if (!(km > 0)) return <span style={{ ...SIFFROR, fontSize: 30, fontWeight: 700, opacity: 0.25 }}>–</span>
+  if (!(km > 0)) return <span style={{ ...SIFFROR, fontSize: 28, fontWeight: 700, opacity: 0.25 }}>–</span>
   const t = estimateTravelTime(km, p, knop)
   return (
-    <span style={{ ...SIFFROR, fontSize: 30, fontWeight: 700, lineHeight: 1 }}>
-      {t.hours > 0 && <>{t.hours}<span style={enhet}> h </span></>}
+    <span style={{ ...SIFFROR, fontSize: 28, fontWeight: 700, lineHeight: 1 }}>
+      {t.hours > 0 && <>{t.hours}<span style={ENHET}> h </span></>}
       {t.hours > 0 ? String(t.minutes).padStart(2, '0') : t.minutes}
-      <span style={enhet}> min</span>
+      <span style={ENHET}> min</span>
     </span>
   )
 }
 
 function Segment({ val, setVal }: { val: BoatProfile; setVal: (p: BoatProfile) => void }) {
   return (
-    <div role="tablist" aria-label="Båttyp" style={{ display: 'flex', padding: 3, borderRadius: 12, gap: 2, background: 'rgba(30,92,130,0.08)' }}>
+    <div role="tablist" aria-label="Båttyp" style={{ display: 'flex', padding: 3, borderRadius: 12, gap: 2, background: 'color-mix(in srgb, var(--sea) 9%, transparent)' }}>
       {BATAR.map(b => {
         const vald = b.p === val
         return (
-          <button key={b.p} type="button" role="tab" aria-selected={vald} onClick={() => setVal(b.p)} style={{
+          <button key={b.p} type="button" role="tab" className={vald ? 'rv-batt-vald' : undefined} aria-selected={vald} onClick={() => setVal(b.p)} style={{
             all: 'unset', cursor: 'pointer', flex: 1, textAlign: 'center',
             padding: '7px 0', borderRadius: 9, fontSize: 13, fontWeight: 650, fontFamily: SANS,
-            background: vald ? 'var(--white)' : 'transparent',
             color: vald ? 'var(--sea)' : 'var(--txt3)',
             boxShadow: vald ? '0 1px 3px rgba(0,30,50,0.12)' : 'none',
           }}>
@@ -861,16 +892,23 @@ function Segment({ val, setVal }: { val: BoatProfile; setVal: (p: BoatProfile) =
 
 const RV_CSS = `
 @keyframes planera-spin{to{transform:rotate(360deg)}}
-.rv{background:var(--bg);min-height:100dvh;font-family:${SANS}}
+.rv{--rv-linje:color-mix(in srgb,var(--sea) 16%,transparent);background:var(--bg);min-height:100dvh;font-family:${SANS}}
 .rv-grid{display:block}
-.rv-karta{position:relative;--karta-h:min(62vh,560px);--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:30px}
+.rv-karta{position:relative;--karta-h:min(45vh,460px);--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:30px}
 .rv-kartyta{position:relative;z-index:0}
 .rv-karta .leaflet-control-zoom{display:none}
 /* Webbläsarens fokusram ritas runt ytans yttre ruta, som en fyrkant över kartan. Rutan med namnet visar vilken yta som är vald. */
 .rv-karta .rv-skyddsyta:focus{outline:none}
-.rv-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 40px;background:linear-gradient(180deg,rgba(10,30,45,0.30),transparent)}
+.rv-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0}
 .rv-ark{position:relative;z-index:2;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--white);padding:10px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,0.08)}
-.rv-handtag{width:38px;height:5px;border-radius:3px;background:rgba(0,30,50,0.15);margin:0 auto 18px}
+.rv-handtag{width:38px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--txt) 18%,transparent);margin:0 auto 14px}
+.rv-rubrik{font-family:inherit;font-size:20px;font-weight:700;color:var(--txt);margin:0;letter-spacing:-0.01em}
+.rv-kort{margin-top:12px;border-radius:20px;border:1px solid var(--rv-linje);padding:0 14px}
+.rv-kortrad+.rv-kortrad{border-top:1px solid var(--rv-linje)}
+.rv-kortikon{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--sea) 9%,transparent);color:var(--sea)}
+.rv-delrubrik{font-family:inherit;font-size:14px;font-weight:700;color:var(--txt);margin:0;letter-spacing:0}
+.rv-batt-vald{background:var(--white) !important}
+[data-theme="dark"] .rv-batt-vald{background:color-mix(in srgb,var(--sea) 22%,transparent) !important}
 .rv-lista{list-style:none;margin:10px 0 0;padding:0}
 .rv-rad{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(0,30,50,0.07)}
 .rv-rad:first-child{border-top:none}
