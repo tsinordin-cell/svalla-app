@@ -1,18 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { kortPlats, narmasteMarke, turFakta, RAKNADE_MARKEN } from './profilVisning'
+import { narmasteMarke, turFakta, RAKNADE_MARKEN } from './profilVisning'
 import { ACHIEVEMENTS, type TripForAch } from './achievements'
 
 const nu = new Date('2026-12-30T12:00:00Z')
 const tur = (o: Partial<TripForAch> = {}): TripForAch => ({ created_at: '2026-10-01T10:00:00Z', distance: 0, ...o })
-
-describe('kortPlats', () => {
-  it('tar bort län och land, men rör inte andra namn', () => {
-    expect(kortPlats('Sandhamn, Stockholms län, Sverige')).toBe('Sandhamn')
-    expect(kortPlats('Käringön, Sverige')).toBe('Käringön')
-    expect(kortPlats('Norrpada, Vidinge')).toBe('Norrpada, Vidinge')
-    expect(kortPlats(null)).toBe('')
-  })
-})
 
 describe('turFakta', () => {
   it('visar bara det som är mätt', () => {

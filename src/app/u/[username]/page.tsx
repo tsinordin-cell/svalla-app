@@ -24,6 +24,7 @@ import { emojiToIcon } from '@/lib/iconMap'
 import { ogSida } from '@/lib/og-standard'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 import { tradrubrik } from '@/lib/forumBorttagen'
+import { antalPlatser } from '@/lib/platsnamn'
 
 export const revalidate = 60
 
@@ -237,7 +238,7 @@ export default async function PublicProfilePage({
 
  const totalDist = trips.reduce((a, t) => a + (t?.distance ?? 0), 0)
  const streak = calcStreak(trips)
- const uniqueLocs = new Set(trips.map(t => t.location_name).filter(Boolean)).size
+ const uniqueLocs = antalPlatser(trips)
  const unlockedAch = computeUnlocked(trips, streak)
  const visitedCount = (visitedIslandsData ?? []).length
 

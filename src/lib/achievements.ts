@@ -4,6 +4,7 @@
 
 import type { IconName } from '@/components/Icon'
 import { arGryningstur, arNattur } from './dygnetsTurer'
+import { antalPlatser } from './platsnamn'
 
 export interface Achievement {
   id: string
@@ -42,14 +43,14 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'dist50',      icon: 'anchor',    label: '50 NM',              desc: '50 nautiska mil totalt',                        check: (_, d) => d >= 50 },
   { id: 'dist100',     icon: 'sailboat',  label: '100 NM Segrare',     desc: '100 nautiska mil totalt',                       check: (_, d) => d >= 100 },
   { id: 'magic',       icon: 'sparkles',  label: 'Magisk tur',         desc: 'En tur med högsta betyg, tre ankare',                   check: (t) => t.some(x => x.pinnar_rating === 3) },
-  { id: 'explorer',    icon: 'map',       label: 'Kartläggaren',      desc: 'Besökt 5 unika platser',                        check: (t) => new Set(t.map(x => x.location_name).filter(Boolean)).size >= 5 },
+  { id: 'explorer',    icon: 'map',       label: 'Kartläggaren',      desc: 'Besökt 5 unika platser',                        check: (t) => antalPlatser(t) >= 5 },
   { id: 'boats',       icon: 'ship',      label: 'Multifarare',        desc: 'Loggat 3 olika båttyper',                       check: (t) => new Set(t.map(x => x.boat_type).filter(Boolean)).size >= 3 },
   { id: 'streak3',     icon: 'fire',      label: 'Veckostrejk',        desc: '3 veckor i rad med minst en tur',               check: (_t, _d, s) => s >= 3 },
   { id: 'twenty',      icon: 'trophy',    label: 'Havets Herre',       desc: '20 loggade turer',                              check: (t) => t.length >= 20 },
   { id: 'dist250',     icon: 'globe',     label: 'Oceansegrare',       desc: '250 nautiska mil totalt',                       check: (_, d) => d >= 250 },
   { id: 'dist500',     icon: 'rocket',    label: 'Atlantfararen',      desc: '500 nautiska mil totalt',                       check: (_, d) => d >= 500 },
-  { id: 'locs10',      icon: 'pin',       label: 'Skärgårdsvandraren', desc: 'Besökt 10 unika platser',                       check: (t) => new Set(t.map(x => x.location_name).filter(Boolean)).size >= 10 },
-  { id: 'locs25',      icon: 'map',       label: 'Arkipelagos',        desc: 'Besökt 25 unika platser',                       check: (t) => new Set(t.map(x => x.location_name).filter(Boolean)).size >= 25 },
+  { id: 'locs10',      icon: 'pin',       label: 'Skärgårdsvandraren', desc: 'Besökt 10 unika platser',                       check: (t) => antalPlatser(t) >= 10 },
+  { id: 'locs25',      icon: 'map',       label: 'Arkipelagos',        desc: 'Besökt 25 unika platser',                       check: (t) => antalPlatser(t) >= 25 },
   { id: 'magic3',      icon: 'sparkles',  label: 'Magikern',           desc: '3 turer med högsta betyg, tre ankare',                   check: (t) => t.filter(x => x.pinnar_rating === 3).length >= 3 },
   { id: 'streak8',     icon: 'zap',       label: 'Veckokrigaren',      desc: '8 veckor i rad med minst en tur',               check: (_t, _d, s) => s >= 8 },
   // PRODUKTREGEL: vårt eget villkor för utmärkelsen. Vi är källan.

@@ -9,9 +9,10 @@ import RouteMapSVG from '@/components/RouteMapSVG'
 import { IconAnchor, IconSailboat } from '@/components/icons/SvallaIcons'
 import { calcStreak, computeUnlocked, markenAttVisa } from '@/lib/achievements'
 import { isProEnabled } from '@/lib/pro'
-import { kortPlats, narmasteMarke, turFakta } from '@/lib/profilVisning'
+import { narmasteMarke, turFakta } from '@/lib/profilVisning'
 import type { Trip, User } from '@/lib/supabase'
 import { PROFIL_STIL } from './profilStil'
+import { antalPlatser, platsnamn } from '@/lib/platsnamn'
 
 /**
  * Den egna profilen (2026-12-29, Tom: "premium känsla, kvalité och användarvänlighet").
@@ -48,7 +49,7 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
   const u = user as ProfilUser
 
   const mil = trips.reduce((s, t) => s + (t.distance ?? 0), 0)
-  const platser = new Set(trips.map(t => t.location_name).filter(Boolean)).size
+  const platser = antalPlatser(trips)
   const streak = calcStreak(trips)
   const upplasta = computeUnlocked(trips, streak)
   const marken = markenAttVisa(upplasta.map(a => a.id))
@@ -250,7 +251,7 @@ function Rad({ href, ikon, namn, under }: { href: string; ikon: IconName; namn: 
 }
 
 function TurKort({ tur, stor = false }: { tur: Trip; stor?: boolean }) {
-  const plats = kortPlats(tur.location_name) || 'Tur utan plats'
+  const plats = platsnamn(tur.location_name) || 'Tur utan plats'
   const punkter = (tur.route_points?.length ?? 0) >= 2 ? tur.route_points! : null
   return (
     <Link className={`pv-tur${stor ? ' pv-tur--stor' : ''}${!tur.image && punkter ? ' pv-tur--karta' : ''}`} href={`/tur/${tur.id}`}>

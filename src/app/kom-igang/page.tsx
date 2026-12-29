@@ -15,6 +15,7 @@ import { track } from '@/lib/analytics-events'
 import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { sattHarKontoKaka } from '@/lib/kontoLage'
 import { vantandeTillKonto } from '@/lib/pendingAction'
+import { antalPlatser } from '@/lib/platsnamn'
 
 /* ─────────────────────────────────────────────────────────────────────────────
  /kom-igang — Premium onboarding flow
@@ -143,7 +144,7 @@ function KomIgangInner() {
  .limit(500)
  if (cancel || !data || data.length === 0) return
  const seglare = new Set(data.map(t => t.user_id)).size
- const platser = new Set(data.map(t => t.location_name).filter(Boolean)).size
+ const platser = antalPlatser(data)
  setStats({ turer: data.length, seglare, platser })
  } catch {
  // Tyst degradering — trust-badges visas som fallback

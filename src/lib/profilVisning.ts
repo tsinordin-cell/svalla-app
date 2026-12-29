@@ -1,10 +1,6 @@
 /** Ren logik för den egna profilen. Prövas i profilVisning.test.ts. */
+import { antalPlatser as raknaPlatser } from './platsnamn'
 import { ACHIEVEMENTS, markenAttVisa, type Achievement, type TripForAch } from './achievements'
-
-/** "Sandhamn, Stockholms län, Sverige" → "Sandhamn". Andra namn lämnas som de är. */
-export function kortPlats(namn: string | null | undefined): string {
-  return (namn ?? '').replace(/(, [^,]+ län)?, Sverige$/, '').trim()
-}
 
 /** Turens sträcka och tid, bara det som är mätt. Många turer loggas i efterhand och har 0 NM. */
 export function turFakta(t: { distance?: number | null; duration?: number | null }): string[] {
@@ -17,7 +13,7 @@ export function turFakta(t: { distance?: number | null; duration?: number | null
 
 type Underlag = { trips: TripForAch[]; dist: number; streak: number }
 const antalTurer = (u: Underlag) => u.trips.length
-const antalPlatser = (u: Underlag) => new Set(u.trips.map(t => t.location_name).filter(Boolean)).size
+const antalPlatser = (u: Underlag) => raknaPlatser(u.trips)
 const antalMagiska = (u: Underlag) => u.trips.filter(t => t.pinnar_rating === 3).length
 
 /** Märken som går att räkna sig fram till. Samma gränser som i ACHIEVEMENTS (prövas i testet). */

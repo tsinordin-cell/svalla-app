@@ -24,6 +24,7 @@ import { fetchFeedTrips, enrichWithTags } from '@/lib/feed'
 import { getViewerId } from '@/lib/authClaims'
 import { timmeIStockholm } from '@/lib/svenskTid'
 import { behoverGuiden } from '@/lib/guidenForst'
+import { antalPlatser } from '@/lib/platsnamn'
 
 export const dynamic = 'force-dynamic'
 
@@ -189,7 +190,7 @@ export default async function FeedPage(
  const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
  const thisWeek = tripsWithUsers.filter(t => t.created_at > weekAgo)
  const uniqueUsers = new Set(thisWeek.map((t: { user_id: string }) => t.user_id)).size
- const uniquePlaces = new Set(thisWeek.map((t: { location_name: string | null }) => t.location_name).filter(Boolean)).size
+ const uniquePlaces = antalPlatser(thisWeek)
 
 
  return (
