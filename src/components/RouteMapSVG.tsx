@@ -19,23 +19,28 @@ export default function RouteMapSVG({
   w = 600,
   h = 262,
   helBredd = false,
+  nederluft = 0,
 }: {
   points: { lat: number; lng: number }[]
   w?: 300 | 600 | 720
   h?: 262 | 300 | 540
   /** Ramen går från kant till kant (tursidan). På en bred skärm hämtas då en bredare karta. */
   helBredd?: boolean
+  /** Del av höjden som täcks av text nedtill. Rutten läggs ovanför. */
+  nederluft?: number
 }) {
   const uid = useId().replace(/:/g, '')
   const morkt = useMorktTema()
   const bred = useSyncExternalStore(lyssna, () => window.matchMedia(BRED).matches, () => false) && helBredd
   if (!points || points.length < 2) return null
 
-  const utsnitt = utsnittForRutt(points, w, h)
+  const utsnitt = utsnittForRutt(points, w, h, undefined, nederluft)
   // Rutten är anpassad efter w x h. Den breda kartan har samma höjd och skala, med mer karta på sidorna:
   // en bred ram skär då bara av sidorna och aldrig rutten.
   const kw = bred ? 2560 : w
-  const project = projektion(utsnitt, kw, h)
+  const exakt = projektion(utsnitt, kw, h)
+  // Två decimaler: serverns och webbläsarens sista siffra skiljer sig ibland, och då klagar React.
+  const project = (lat: number, lng: number) => exakt(lat, lng).map(n => Math.round(n * 100) / 100) as [number, number]
   const karta = kartbildUrl(utsnitt, `${kw}x${h}` as KartbildStorlek, morkt ? 'mork' : 'ljus')
 
   const fullPath = buildSvgPath(

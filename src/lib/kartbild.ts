@@ -39,16 +39,18 @@ export function grovMitt(lat: number, lng: number, z: number, steg: number): Uts
   return { lat: rund(latVidY(nat(varldY(lat, z)), z)), lng: rund((nat(varldX(lng, z)) / (256 * 2 ** z)) * 360 - 180), z }
 }
 
-/** Utsnitt där hela rutten syns med luft omkring. */
-export function utsnittForRutt(punkter: { lat: number; lng: number }[], w: number, h: number, maxZ = MAX_Z): Utsnitt {
+/** Utsnitt där hela rutten syns med luft omkring. nederluft: hur stor del av kartans höjd som täcks av text nedtill;
+ *  rutten läggs då i den fria ytan ovanför. */
+export function utsnittForRutt(punkter: { lat: number; lng: number }[], w: number, h: number, maxZ = MAX_Z, nederluft = 0): Utsnitt {
+  const fri = h * (1 - nederluft)
   let s = 90, n = -90, v = 180, o = -180
   for (const p of punkter) { s = Math.min(s, p.lat); n = Math.max(n, p.lat); v = Math.min(v, p.lng); o = Math.max(o, p.lng) }
   const steg = Math.min(w, h) < 100 ? 4 : 16 // rutnätet i grovMitt; rutten ska få plats även när mitten flyttas
   let z = maxZ
-  while (z > MIN_Z && (varldX(o, z) - varldX(v, z) > w * 0.74 - steg || varldY(s, z) - varldY(n, z) > h * 0.66 - steg)) z -= STEG
+  while (z > MIN_Z && (varldX(o, z) - varldX(v, z) > w * 0.74 - steg || varldY(s, z) - varldY(n, z) > fri * 0.66 - steg)) z -= STEG
   // Mitten räknas i kartans projektion, annars hamnar långa rutter snett i höjdled.
   const lat = latVidY((varldY(s, 0) + varldY(n, 0)) / 2, 0)
-  return grovMitt(lat, (v + o) / 2, z, steg)
+  return grovMitt(nederluft ? latVidY(varldY(lat, z) + (h - fri) / 2, z) : lat, (v + o) / 2, z, steg)
 }
 
 /** Från lat/lng till bildpunkt i kartbilden. Samma räkning som när servern ritar. */

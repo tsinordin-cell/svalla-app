@@ -11,6 +11,65 @@ export function turFakta(t: { distance?: number | null; duration?: number | null
   return ut
 }
 
+const SVENSK_TID = 'Europe/Stockholm'
+const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+const MANADER_LANGA = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
+type Dag = { started_at?: string | null; created_at: string }
+
+/** Så många turer syns från början: en stor och fyra små. */
+export const FORSTA_TURER = 5
+
+/** Turens dag i Sverige: [år, månad 1 till 12, dag]. */
+function svenskDag(t: Dag): [number, number, number] {
+  const delar = new Intl.DateTimeFormat('en-CA', { timeZone: SVENSK_TID, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t.started_at ?? t.created_at)).split('-').map(Number)
+  return [delar[0]!, delar[1]!, delar[2]!]
+}
+
+/** "3 juli 2026" eller "3 jul 2026". Egna månadsnamn, så att servern och webbläsaren skriver likadant. */
+export function turDatum(t: Dag, lang = false): string {
+  const [ar, manad, dag] = svenskDag(t)
+  return `${dag} ${(lang ? MANADER_LANGA : MANADER)[manad - 1]} ${ar}`
+}
+
+export function arstid(t: Dag): 'vinter' | 'var' | 'sommar' | 'host' {
+  const m = svenskDag(t)[1]
+  return m === 12 || m <= 2 ? 'vinter' : m <= 5 ? 'var' : m <= 8 ? 'sommar' : 'host'
+}
+
+/** Sex månader i följd fram till den senaste turens månad, även de utan turer. */
+export function senasteManader(trips: Dag[], antal = 6): { nyckel: string; namn: string; antal: number }[] {
+  if (trips.length === 0) return []
+  const nr = trips.map(t => { const [ar, m] = svenskDag(t); return ar * 12 + m - 1 })
+  const sist = Math.max(...nr)
+  return Array.from({ length: antal }, (_, i) => {
+    const n = sist - antal + 1 + i
+    return { nyckel: `${Math.floor(n / 12)}-${(n % 12) + 1}`, namn: MANADER[n % 12]!, antal: nr.filter(x => x === n).length }
+  })
+}
+
+/** "🇸🇪 Sverige" sparas med flagga i databasen. Den visas utan (inga emojis, CLAUDE.md p32). */
+export const nationalitet = (varde: string): string => varde.replace(/^[^\p{L}]+/u, '')
+
+/** Upplåsta märken, det senaste först. Ordningen räknas fram ur turerna: vilken tur som låste upp vad. */
+export function upplastaSenastForst(trips: TripForAch[], streak: number): Achievement[] {
+  const iOrdning = [...trips].sort((a, b) => a.created_at.localeCompare(b.created_at))
+  const kvar = new Set(ACHIEVEMENTS)
+  const ut: Achievement[] = []
+  let dist = 0
+  iOrdning.forEach((t, i) => {
+    dist += t.distance ?? 0
+    const hittills = iOrdning.slice(0, i + 1)
+    for (const a of kvar) if (a.check(hittills, dist, 0)) { ut.push(a); kvar.delete(a) }
+  })
+  // Veckor i rad räknas fram till i dag, så de är alltid färska.
+  for (const a of kvar) if (a.check(iOrdning, dist, streak)) ut.push(a)
+  return ut.reverse()
+}
+
+/** GPS-spåret är stort. Det skickas bara med för turer som syns först och saknar bild. */
+export const medLagomSpar = <T extends { image: string | null; route_points: unknown }>(trips: T[]): T[] =>
+  trips.map((t, i) => (i < FORSTA_TURER && !t.image ? t : { ...t, route_points: null }))
+
 type Underlag = { trips: TripForAch[]; dist: number; streak: number }
 const antalTurer = (u: Underlag) => u.trips.length
 const antalPlatser = (u: Underlag) => raknaPlatser(u.trips)
