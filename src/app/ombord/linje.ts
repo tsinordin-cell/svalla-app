@@ -34,13 +34,6 @@ export function plats(km: number): [number, number] {
   return [s[0], s[1]]
 }
 
-/** Kursen i grader medurs från norr, mätt över 300 meter så att båten svänger mjukt. */
-export function kurs(km: number, riktning: Riktning): number {
-  const a = plats(Math.max(0, km - 0.15)), b = plats(Math.min(LANGD_KM, km + 0.15))
-  const ut = (Math.atan2((b[1] - a[1]) * Math.cos((a[0] * Math.PI) / 180), b[0] - a[0]) * 180) / Math.PI
-  return riktning === 'ut' ? ut : ut + 180
-}
-
 /** Närmaste punkt på linjen från telefonens position. */
 export function motLinjen(lat: number, lng: number): { km: number; bortKm: number } {
   const ky = 111.32, kx = 111.32 * Math.cos((59.36 * Math.PI) / 180)
@@ -102,3 +95,35 @@ export function skrift(mening: string, sprak: Sprak): string {
   if (sprak === 'en') return ARTAL_EN.reduce((s, [r, t]) => s.replace(r, t), mening)
   return mening.replace(/[A-Za-zÅÄÖåäö]+/g, ord => ARTAL[ord.toLowerCase()] ?? ord)
 }
+
+const RAD = Math.PI / 180
+const KM_PER_GRAD = 111.32
+
+/** Platsen på linjen med rundade hörn: vägt medel över en halv kilometer, så att båten svänger mjukt. */
+export function mjukPlats(km: number): [number, number] {
+  let lat = 0, lng = 0, vikt = 0
+  for (let d = -0.28; d <= 0.281; d += 0.07) {
+    const w = 1 - Math.abs(d) / 0.35
+    const p = plats(Math.min(LANGD_KM, Math.max(0, km + d)))
+    lat += p[0] * w
+    lng += p[1] * w
+    vikt += w
+  }
+  return [lat / vikt, lng / vikt]
+}
+
+/** Kursen ut mot Vaxholm, i radianer medurs från norr. */
+export function mjukKurs(km: number): number {
+  const a = mjukPlats(Math.max(0, km - 0.06)), b = mjukPlats(Math.min(LANGD_KM, km + 0.06))
+  return Math.atan2((b[1] - a[1]) * Math.cos(a[0] * RAD), b[0] - a[0])
+}
+
+/** Punkten så här många meter åt höger och framåt, sett längs kursen. Svaret är [longitud, latitud]. */
+export function tillPunkt(lat: number, lng: number, kursen: number, hoger: number, fram: number): [number, number] {
+  const n = fram * Math.cos(kursen) - hoger * Math.sin(kursen)
+  const o = fram * Math.sin(kursen) + hoger * Math.cos(kursen)
+  return [lng + o / (KM_PER_GRAD * 1000 * Math.cos(lat * RAD)), lat + n / (KM_PER_GRAD * 1000)]
+}
+
+/** Vilken sida av båten platsen ligger på i färdriktningen. */
+export const sidaFor = (k: Klipp, riktning: Riktning): 'h' | 'v' => (arHoger(k, riktning) ? 'h' : 'v')

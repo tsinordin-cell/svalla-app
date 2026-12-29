@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BRYGGOR, KLIPP, LANGD_KM, PLAN, RUTT } from './data'
-import { klippHar, kmVid, meningar, minutVid, motLinjen, plats, skrift, vartTitta } from './linje'
+import { klippHar, kmVid, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
 
 const klipp = (id: string) => KLIPP.find(k => k.id === id)!
 
@@ -45,5 +45,22 @@ describe('Thorkel ombord', () => {
   it('har bryggorna på linjen', () => {
     expect(RUTT.length).toBeGreaterThan(10)
     for (const b of BRYGGOR) expect(b.km).toBeLessThanOrEqual(LANGD_KM + 0.01)
+  })
+  it('rundar hörnen utan att lämna linjen', () => {
+    for (let km = 0; km <= LANGD_KM; km += 0.5) {
+      const [lat, lng] = mjukPlats(km)
+      expect(motLinjen(lat, lng).bortKm).toBeLessThan(0.15)
+      expect(Number.isFinite(mjukKurs(km))).toBe(true)
+    }
+  })
+  it('räknar höger och framåt längs kursen', () => {
+    const [lng, lat] = tillPunkt(59.36, 18.2, 0, 0, 1000)
+    expect(lat).toBeCloseTo(59.36 + 1 / 111.32, 4)
+    expect(lng).toBeCloseTo(18.2, 6)
+    expect(tillPunkt(59.36, 18.2, 0, 100, 0)[0]).toBeGreaterThan(18.2)
+  })
+  it('vet vilken sida ön ligger på', () => {
+    expect(sidaFor(klipp('fjader'), 'ut')).toBe('v')
+    expect(sidaFor(klipp('fjader'), 'hem')).toBe('h')
   })
 })

@@ -15,16 +15,17 @@ import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import { BRYGGOR, KLIPP, LANGD_KM, PLAN, type Klipp, type Riktning, type Sprak, type Tur } from './data'
-import { klippHar, kmVid, meningar, minutVid, motLinjen, plats, skrift, vartTitta } from './linje'
-import { las, tyst } from './rost'
+import { klippHar, kmVid, meningar, minutVid, motLinjen, sidaFor, skrift, vartTitta } from './linje'
+import { hav, las, tyst } from './rost'
 import { OB_CSS } from './stil'
 import { LjudIkon, NastaIkon, PausIkon, PlayIkon } from './ikoner'
-import type { Bat, Fokus, Nal } from './OmbordKarta'
+import Flikar from './Flikar'
+import type { Nal, Vy } from './scen'
+import type { Bat } from './typer'
 
 const OmbordKarta = dynamic(() => import('./OmbordKarta'), { ssr: false, loading: () => <div className="ob-yta" /> })
 
 const PLATSER = KLIPP.filter(k => k.lat !== undefined)
-const BRYGGPLATS = BRYGGOR.map(b => { const [lat, lng] = plats(b.km); return { namn: b.namn, lat, lng } })
 /** Provturen: så många minuter går på en sekund när Thorkel är tyst. */
 const FART = 1.5
 /** Längre bort än så här från linjen är man inte ombord. */
@@ -32,26 +33,26 @@ const LANGT_BORT_KM = 1.5
 
 const T = {
   sv: {
-    ingress: 'Thorkel berättar när båten åker förbi', stracka: 'Sträcka', restid: 'Restid', historier: 'Historier',
+    ingress: 'Thorkel berättar när båten åker förbi', sprakAntal: 'Språk', restid: 'Restid', historier: 'Historier',
     starta: 'Starta provturen', ombord: 'Jag är på båten nu', riktning: 'Vart ska du?', bat: 'Hur lång är turen?', sprak: 'Språk',
     langs: 'Längs vägen', tystRubrik: 'Tyst en stund', harnast: 'Härnäst', kvar: 'min kvar', nasta: 'Nästa brygga', framme: 'Framme',
     paus: 'Pausa', spela: 'Fortsätt', hoppa: 'Nästa historia', ljudAv: 'Stäng av ljudet', ljudPa: 'Sätt på ljudet', avsluta: 'Avsluta',
     folj: 'Följ båten', hela: 'Visa hela turen', nu: 'Berättar nu', hort: 'Hörd', lyssna: 'Lyssna', omMin: 'min in på turen',
     klarRubrik: 'Tack för sällskapet!', klarText: 'Resan är slut, men skärgården fortsätter', igen: 'Åk en gång till',
     vantar: 'Letar efter båten', nekad: 'Telefonen delar inte sin position. Slå på platstjänster för webbläsaren, eller kör provturen.',
-    borta: 'Du är inte på linjen än. Thorkel börjar när båten har lagt ut.', brygga: 'På bryggan', karta: 'Karta över båtturen',
+    borta: 'Du är inte på linjen än. Thorkel börjar när båten har lagt ut.', karta: 'Karta över båtturen',
     visaKarta: 'Visa hela kartan', visaPanel: 'Visa Thorkel', tillbaka: 'Till startsidan', upptack: 'Fortsätt upptäcka', foton: 'Foton: ',
     fin: 'Förslag från Svalla, inte ett samarbete med något båtbolag. Thorkels röst är gjord med AI. Provturen går snabbare än båten. Din position stannar i telefonen.',
   },
   en: {
-    ingress: 'Thorkel tells the story as the boat passes', stracka: 'Distance', restid: 'Travel time', historier: 'Stories',
+    ingress: 'Thorkel tells the story as the boat passes', sprakAntal: 'Languages', restid: 'Travel time', historier: 'Stories',
     starta: 'Start the demo trip', ombord: 'I am on the boat now', riktning: 'Where are you going?', bat: 'How long is the trip?', sprak: 'Language',
     langs: 'Along the way', tystRubrik: 'Quiet for a while', harnast: 'Next', kvar: 'min left', nasta: 'Next stop', framme: 'Arrived',
     paus: 'Pause', spela: 'Resume', hoppa: 'Next story', ljudAv: 'Turn sound off', ljudPa: 'Turn sound on', avsluta: 'End',
     folj: 'Follow the boat', hela: 'Show the whole trip', nu: 'Playing now', hort: 'Heard', lyssna: 'Listen', omMin: 'min into the trip',
     klarRubrik: 'Thanks for coming along!', klarText: 'The trip is over, but the archipelago goes on', igen: 'Take the trip again',
     vantar: 'Looking for the boat', nekad: 'Your phone is not sharing its position. Turn on location for the browser, or start the demo trip.',
-    borta: 'You are not on the route yet. Thorkel starts when the boat has left the quay.', brygga: 'On the pier', karta: 'Map of the boat trip',
+    borta: 'You are not on the route yet. Thorkel starts when the boat has left the quay.', karta: 'Map of the boat trip',
     visaKarta: 'Show the whole map', visaPanel: 'Show Thorkel', tillbaka: 'To the start page', upptack: 'Keep exploring', foton: 'Photos: ',
     fin: 'A proposal from Svalla, not a partnership with any boat company. The English voice is temporary. The demo trip runs faster than the boat. Your position stays on your phone.',
   },
@@ -176,6 +177,10 @@ export default function OmbordVy() {
     return () => navigator.geolocation.clearWatch(id)
   }, [fas, satt, tur, riktning, beratta])
 
+  // Havet hörs svagt under resan och sjunker undan när Thorkel berättar.
+  useEffect(() => { hav(fas === 'resa' && kor && ljud ? (akt ? 0.06 : 0.22) : 0) }, [fas, kor, ljud, akt])
+  useEffect(() => () => hav(0), [])
+
   // Skärmen ska inte slockna mitt i en historia.
   useEffect(() => {
     if (fas !== 'resa' || !('wakeLock' in navigator)) return
@@ -229,11 +234,12 @@ export default function OmbordVy() {
 
   const ordnade = riktning === 'ut' ? PLATSER : [...PLATSER].reverse()
   const nalar: Nal[] = PLATSER.map(k => ({
-    id: k.id, nr: ordnade.indexOf(k) + 1, namn: k.namn[sprak], lat: k.lat!, lng: k.lng!,
+    id: k.id, namn: k.namn[sprak], lat: k.lat!, lng: k.lng!,
     lage: k.id === akt ? 'nu' : fas === 'resa' && horda.includes(k.id) ? 'klar' : 'vantar',
   }))
-  const fokus: Fokus = fas !== 'resa' ? { typ: 'allt' }
-    : nu?.lat !== undefined && nu.lng !== undefined ? { typ: 'plats', lat: nu.lat, lng: nu.lng } : { typ: 'bat' }
+  const vy: Vy = fas !== 'resa' ? { typ: 'allt' }
+    : nu?.lat !== undefined && nu.lng !== undefined ? { typ: 'plats', lat: nu.lat, lng: nu.lng, sida: sidaFor(nu, riktning) }
+      : { typ: 'bat', sida: nasta?.sida ? sidaFor(nasta, riktning) : 'v' }
 
   const gpsText = satt === 'gps' && !nu && gps !== 'ok' ? (gps === 'nekad' ? t.nekad : gps === 'borta' ? t.borta : t.vantar) : null
   const vart = nu ? vartTitta(nu, sprak, riktning) : ''
@@ -244,8 +250,8 @@ export default function OmbordVy() {
       <div className="ob-grid under-klockan">
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
-            <OmbordKarta nalar={nalar} bryggor={BRYGGPLATS} bat={bat} fokus={fokus} tackt={tackt ?? 0}
-              luftTopp={nu?.foto && window.innerWidth < 900 ? 180 : 56} onNal={till} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
+            <OmbordKarta nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={nu?.foto && window.innerWidth < 900 ? 150 : 60}
+              onNal={till} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">
             {fas === 'start'
@@ -253,7 +259,7 @@ export default function OmbordVy() {
               : <button type="button" className="ob-rund" aria-label={t.avsluta} onClick={() => { sluta('start'); setMinut(0); setHorda([]) }}><Icon name="x" size={18} stroke={2.4} /></button>}
             {fas === 'resa'
               ? <span className="ob-pill"><Icon name="clock" size={16} stroke={2.2} linje />{kvar > 0 ? `${kvar} ${t.kvar}` : t.framme}</span>
-              : <Link href="/ombord/grinda" prefetch={false} className="ob-pill">{t.brygga}<Icon name="chevronRight" size={16} stroke={2.4} /></Link>}
+              : <Flikar vald="ombord" />}
           </div>
           {nu?.foto && (
             <figure className="ob-vykort" key={nu.id}>
@@ -269,7 +275,7 @@ export default function OmbordVy() {
             onClick={e => { e.stopPropagation(); window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); sattArk(lage === 'karta' ? 'start' : 'karta') }} />
 
           <div className="ob-topp" ref={titelRef}>
-            <ThorkelAvatar size={56} talking={!!nu && kor} priority />
+            <span className={nu && kor ? 'ob-figur ob-pratar' : 'ob-figur'}><ThorkelAvatar size={60} talking={!!nu && kor} priority /><span aria-hidden><i /><i /><i /><i /></span></span>
             {fas === 'start' ? (
               <div><h1>{startNamn} <span style={{ color: 'var(--acc)' }}>→</span> {malNamn}</h1><p className="ob-under">{t.ingress}</p></div>
             ) : fas === 'klar' ? (
@@ -287,8 +293,8 @@ export default function OmbordVy() {
               <>
                 <dl className="ob-siffror">
                   <div><dt>{t.restid}</dt><dd>{tur} min</dd></div>
-                  <div><dt>{t.stracka}</dt><dd>{Math.round(LANGD_KM)} km</dd></div>
                   <div><dt>{t.historier}</dt><dd>{PLATSER.length}</dd></div>
+                  <div><dt>{t.sprakAntal}</dt><dd>2</dd></div>
                 </dl>
                 <button type="button" className="ob-start" onClick={() => borja('prov')}><PlayIkon />{t.starta}</button>
                 <button type="button" className="ob-start ob-start-ljus" onClick={() => borja('gps')}>
@@ -304,6 +310,7 @@ export default function OmbordVy() {
 
             {fas === 'resa' && (
               <>
+                <Resa km={km} riktning={riktning} horda={horda} akt={akt} />
                 <p className="ob-text" aria-live="polite">
                   <span key={nu ? `${nu.id}${mening}` : gpsText ?? nastaId ?? 'mal'}>
                     {nu ? skrift(rader[mening] ?? '', sprak) : gpsText ?? `${t.harnast}: ${nasta ? nasta.namn[sprak] : malNamn}`}
@@ -369,6 +376,19 @@ export default function OmbordVy() {
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+/** Resan i en rad: färjan åker mellan kajerna och historierna tänds när de har berättats. */
+function Resa({ km, riktning, horda, akt }: { km: number; riktning: Riktning; horda: string[]; akt: string | null }) {
+  const andel = (k: number) => `${(100 * (riktning === 'ut' ? k : LANGD_KM - k)) / LANGD_KM}%`
+  return (
+    <div className="ob-resa" aria-hidden style={{ '--har': andel(km) } as CSSProperties}>
+      <span className="ob-resa-gjord" />
+      {PLATSER.map(k => <i key={k.id} className={k.id === akt ? 'nu' : horda.includes(k.id) ? 'klar' : undefined} style={{ left: andel(k.km ?? 0) }} />)}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/kreativ/scen-angbat.webp" alt="" />
     </div>
   )
 }

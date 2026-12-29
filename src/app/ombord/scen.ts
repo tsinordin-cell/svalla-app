@@ -1,0 +1,359 @@
+/**
+ * Scenen för Thorkel ombord: Svallas kartstil, avskalad och i tre dimensioner,
+ * med färjan från startsidans hero, svallvågor, glitter och en kamera som följer med.
+ *
+ * Egen kopia med flit. Kartstilen läses från /kartstil/ och ändras bara i minnet
+ * här, så att inga andra kartor på sajten påverkas.
+ */
+import type * as MapLibre from 'maplibre-gl'
+import type { Bat } from './typer'
+import { LANGD_KM, RUTT } from './data'
+import { mjukKurs, mjukPlats, tillPunkt } from './linje'
+import { spridNalar } from '@/app/planera/[id]/spridNalar'
+
+export type Lage = 'vantar' | 'nu' | 'klar'
+export type Nal = { id: string; namn: string; lat: number; lng: number; lage: Lage }
+export type Vy =
+  | { typ: 'allt' }
+  | { typ: 'bat'; sida: 'h' | 'v' }
+  | { typ: 'plats'; lat: number; lng: number; sida?: 'h' | 'v'; zoom?: number }
+
+type Stil = MapLibre.StyleSpecification
+type Lager = MapLibre.LayerSpecification
+type Punkt = [number, number]
+
+const BORT = /^(ne2|batleder|tunnel_|aeroway|railway|boundary|waterway|highway-|road_|airport|building|highway_path|highway_minor|highway_major_casing|highway_major_subtle|label_state|label_country|landcover_ice|landcover_glac|reservat|water_name)/
+/** Så här många pixlar bred är färjan, mot en bild på 905 x 446. */
+const BAT_PX = 122
+
+export const arMork = () => document.documentElement.getAttribute('data-theme') === 'dark'
+
+async function hamtaStil(mork: boolean): Promise<Stil> {
+  const svar = await fetch(mork ? '/kartstil/svalla-mork.json' : '/kartstil/svalla.json')
+  if (!svar.ok) throw new Error(`kartstil ${svar.status}`)
+  const s = (await svar.json()) as Stil
+  const lager = s.layers.filter(l => !BORT.test(l.id))
+  const vatten = lager.find(l => l.id === 'water') as Extract<Lager, { type: 'fill' }>
+  const text: Lager[] = []
+  const mark: Lager[] = []
+  for (const l of lager) {
+    if (l.type === 'symbol') {
+      if (l.id === 'label_other') l.filter = ['==', ['get', 'class'], 'island']
+      l.paint = { ...l.paint, 'text-opacity': 0.8 }
+      text.push(l)
+    } else {
+      if (l.type === 'line' && l.id.startsWith('highway')) l.paint = { ...l.paint, 'line-opacity': 0.5 }
+      mark.push(l)
+    }
+  }
+  const bredd = (w: number): MapLibre.ExpressionSpecification =>
+    ['interpolate', ['exponential', 1.6], ['zoom'], 9, w * 0.18, 12, w * 0.6, 14, w * 1.7]
+  const grund = (id: string, w: number, b: number, o: number, farg: string): Lager => ({
+    id, type: 'line', source: 'openmaptiles', 'source-layer': 'water', filter: vatten.filter!,
+    paint: { 'line-color': farg, 'line-width': bredd(w), 'line-blur': bredd(b), 'line-opacity': o },
+  })
+  const kust = mark.findIndex(l => l.id === 'kustlinje')
+  mark.splice(kust < 0 ? mark.indexOf(vatten) + 1 : kust, 0,
+    grund('ob-grund-3', 30, 26, 0.4, mork ? '#1d4a5e' : '#d4edf0'),
+    grund('ob-grund-2', 16, 12, 0.5, mork ? '#2a6076' : '#e6f5f2'),
+    grund('ob-grund-1', 6, 3.5, 0.8, mork ? '#3f7c90' : '#fbfdf6'),
+    {
+      id: 'ob-glitter', type: 'fill', source: 'openmaptiles', 'source-layer': 'water', filter: vatten.filter!,
+      paint: { 'fill-pattern': 'ob-glitter', 'fill-opacity': mork ? 0.32 : 0.8 },
+    })
+  const tredje: Lager[] = [
+    {
+      id: 'ob-skog', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'landcover', minzoom: 10,
+      filter: ['==', ['get', 'class'], 'wood'],
+      paint: { 'fill-extrusion-color': mork ? '#33503c' : '#c3d8b0', 'fill-extrusion-height': 16, 'fill-extrusion-opacity': 0.95 },
+    },
+    {
+      id: 'ob-hus', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 12.5,
+      paint: {
+        'fill-extrusion-color': mork ? '#4b5660' : '#f7efe0',
+        'fill-extrusion-height': ['*', 1.3, ['coalesce', ['get', 'render_height'], 8]],
+        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': 0.92,
+      },
+    },
+  ]
+  return {
+    ...s,
+    layers: [...mark, ...tredje, ...text],
+    light: { anchor: 'viewport', color: mork ? '#b9d4e6' : '#fff4df', intensity: mork ? 0.3 : 0.38, position: [1.4, 210, 35] },
+    sky: {
+      'sky-color': mork ? '#0b1a26' : '#bfe0ee', 'horizon-color': mork ? '#16303f' : '#fdf3e2', 'fog-color': mork ? '#10222e' : '#f3efe4',
+      'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.75,
+    },
+  }
+}
+
+/** Solglitter: små streck som tänds och släcks. Mönstret går runt utan skarv. */
+function glitter() {
+  const N = 256, F = 24
+  let fro = 7
+  const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647
+  const blank = Array.from({ length: 110 }, () => ({
+    x: slump() * N, y: slump() * N, l: 3 + slump() * 7, h: 0.8 + slump() * 0.7, fas: slump() * 6.28, takt: 1 + Math.floor(slump() * 2),
+  }))
+  const rutor = Array.from({ length: F }, (_, f) => {
+    const d = new Uint8Array(N * N * 4)
+    for (const g of blank) {
+      const s = Math.sin(g.fas + (g.takt * f * Math.PI * 2) / F)
+      if (s <= 0) continue
+      for (let y = -3; y <= 3; y++) for (let x = -12; x <= 12; x++) {
+        const a = Math.exp(-(x * x) / (g.l * g.l) - (y * y) / (g.h * g.h)) * s * s * 235
+        const i = ((Math.floor(g.y + y + N) % N) * N + (Math.floor(g.x + x + N) % N)) * 4
+        if (a > d[i + 3]!) { d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = a }
+      }
+    }
+    return d
+  })
+  let nr = 0, sen = 0
+  return {
+    width: N, height: N, data: rutor[0]!,
+    render() {
+      const t = performance.now()
+      if (t - sen < 85) return false
+      sen = t
+      nr = (nr + 1) % F
+      this.data = rutor[nr]!
+      return true
+    },
+  }
+}
+
+const samling = (features: GeoJSON.Feature[]): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features })
+const streck = (coordinates: Punkt[], s = 0): GeoJSON.Feature => ({ type: 'Feature', properties: { s }, geometry: { type: 'LineString', coordinates } })
+const cirkel = (lat: number, lng: number, r: number): GeoJSON.Feature => ({
+  type: 'Feature', properties: {},
+  geometry: { type: 'Polygon', coordinates: [Array.from({ length: 49 }, (_, i) => tillPunkt(lat, lng, (i / 48) * Math.PI * 2, 0, r))] },
+})
+
+/** Svallvågorna: skum rakt akterut och två armar som breder ut sig längs vägen båten har gått. */
+function svall(km: number, r: 1 | -1, skala: number, t: number): GeoJSON.FeatureCollection {
+  const mitt: Punkt[] = [], h: Punkt[] = [], v: Punkt[] = []
+  for (let i = 0; i <= 16; i++) {
+    const s = i / 16
+    const k = Math.min(LANGD_KM, Math.max(0, km - r * skala * (0.0003 + s * 0.0036)))
+    const [la, lo] = mjukPlats(k), a = mjukKurs(k) + (r < 0 ? Math.PI : 0)
+    const b = skala * (0.08 + s * 0.5) + Math.sin(s * 14 - t * 3) * skala * 0.014
+    mitt.push(tillPunkt(la, lo, a, 0, 0))
+    h.push(tillPunkt(la, lo, a, b, 0))
+    v.push(tillPunkt(la, lo, a, -b, 0))
+  }
+  return samling([streck(mitt, 1), streck(h, 2), streck(v, 2)])
+}
+
+/** Mjuk fjäder utan översläng. Ger kameran både mjuk start och mjukt stopp. */
+class Fjader {
+  v = 0
+  constructor(public x: number, private w = 1.7) {}
+  mot(mal: number, dt: number) {
+    const a = this.w * this.w * (mal - this.x) - 2 * this.w * this.v
+    this.v += a * dt
+    this.x += this.v * dt
+  }
+}
+const kortaste = (fran: number, till: number) => fran + ((((till - fran) % 360) + 540) % 360) - 180
+
+export type Scen = {
+  nalar(lista: Nal[]): void
+  vy(v: Vy): void
+  luft(topp: number, botten: number): void
+  folj(): void
+  bort(): void
+}
+
+export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
+  bat: { current: Bat } | null
+  vy: Vy
+  topp: number
+  botten: number
+  vidNal: (id: string) => void
+  vidFri: (fri: boolean) => void
+}): Promise<Scen> {
+  const lugn = window.matchMedia('(prefers-reduced-motion:reduce)').matches
+  const RAK = RUTT.map(p => [p[1], p[0]] as Punkt)
+  let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, fri = false, slut = false, raf = 0
+
+  const start = o.bat ? { center: [18.22, 59.362] as Punkt, zoom: 9 } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
+  let mork = arMork()
+  const map = new ML.Map({
+    container: ruta, style: await hamtaStil(mork), ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 7, maxZoom: 16,
+    attributionControl: false, canvasContextAttributes: { antialias: true }, fadeDuration: 200,
+  })
+  map.on('styleimagemissing', e => { if (e.id === 'ob-glitter' && !map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(), { pixelRatio: 2 }) })
+
+  const egnaLager = () => {
+    const tona = (a: number): MapLibre.ExpressionSpecification =>
+      ['interpolate', ['linear'], ['line-progress'], 0, `rgba(255,255,255,${a})`, 1, 'rgba(255,255,255,0)']
+    if (!map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(), { pixelRatio: 2 })
+    map.addSource('ob-ljus', { type: 'geojson', data: samling([]) })
+    // Under vattnet: bara land innanför cirkeln färgas, så ön tänds längs sin egen strand.
+    map.addLayer({ id: 'ob-ljus', type: 'fill', source: 'ob-ljus', paint: { 'fill-color': mork ? '#c98a3f' : '#ffc977', 'fill-opacity': 0.9 } }, 'water')
+    if (!o.bat) return
+    const linje: Punkt[] = []
+    for (let k = 0; k <= LANGD_KM; k += 0.05) { const [la, lo] = mjukPlats(k); linje.push([lo, la]) }
+    map.addSource('ob-linje', { type: 'geojson', lineMetrics: true, data: streck(linje) })
+    map.addSource('ob-svall', { type: 'geojson', lineMetrics: true, data: samling([]) })
+    const rund = { 'line-cap': 'round', 'line-join': 'round' } as const
+    map.addLayer({ id: 'ob-linje-sken', type: 'line', source: 'ob-linje', layout: rund, paint: { 'line-color': '#ffffff', 'line-width': 13, 'line-blur': 11, 'line-opacity': mork ? 0.25 : 0.6 } }, 'ob-skog')
+    map.addLayer({ id: 'ob-linje', type: 'line', source: 'ob-linje', layout: rund, paint: { 'line-width': 4, 'line-gradient': framsteg(0) } }, 'ob-skog')
+    map.addLayer({ id: 'ob-skum', type: 'line', source: 'ob-svall', filter: ['==', ['get', 's'], 1], paint: { 'line-width': 20, 'line-blur': 12, 'line-gradient': tona(1) } }, 'ob-skog')
+    map.addLayer({ id: 'ob-arm', type: 'line', source: 'ob-svall', filter: ['==', ['get', 's'], 2], layout: rund, paint: { 'line-width': 4.5, 'line-blur': 1.8, 'line-gradient': tona(0.95) } }, 'ob-skog')
+  }
+  const framsteg = (km: number): MapLibre.ExpressionSpecification => {
+    const f = Math.min(0.9999, Math.max(0.0001, km / LANGD_KM))
+    const akt = mork ? '#e8924a' : '#c96e2a', kvar = mork ? '#dbeaf2' : '#ffffff'
+    return o.bat?.current.riktning === 'hem' ? ['step', ['line-progress'], kvar, f, akt] : ['step', ['line-progress'], akt, f, kvar]
+  }
+  map.on('style.load', egnaLager)
+  const tema = new MutationObserver(() => {
+    if (arMork() === mork) return
+    mork = arMork()
+    hamtaStil(mork).then(s => { if (!slut) map.setStyle(s, { diff: false }) }).catch(() => {})
+  })
+  tema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
+  // Färjan från heron.
+  let skepp: MapLibre.Marker | null = null, vand: HTMLElement | null = null
+  if (o.bat) {
+    const e = document.createElement('div')
+    e.className = 'ob-farja'
+    e.style.width = `${BAT_PX}px`
+    e.style.height = `${Math.round((BAT_PX * 446) / 905)}px`
+    e.innerHTML = '<div class="ob-vand"><div class="ob-spegel"><img src="/kreativ/scen-angbat.webp" alt=""/></div><div class="ob-gung"><b></b><b></b><b></b><img src="/kreativ/scen-angbat.webp" alt=""/></div></div>'
+    vand = e.firstElementChild as HTMLElement
+    skepp = new ML.Marker({ element: e, anchor: 'bottom', offset: [0, 9] }).setLngLat(RAK[0]!).addTo(map)
+    e.style.zIndex = '5'
+  }
+
+  const markorer = new Map<string, { m: MapLibre.Marker; e: HTMLElement }>()
+  const ritaNalar = () => {
+    for (const n of nal) {
+      let p = markorer.get(n.id)
+      if (!p) {
+        const e = document.createElement('button')
+        e.type = 'button'
+        e.innerHTML = '<span class="ob-pin"><img src="/thorkel-avatar.svg" alt=""/><i></i></span><span class="ob-stang"></span><span class="ob-fot"></span>'
+        e.addEventListener('click', h => { h.stopPropagation(); o.vidNal(n.id) })
+        p = { e, m: new ML.Marker({ element: e, anchor: 'bottom' }).setLngLat([n.lng, n.lat]).addTo(map) }
+        markorer.set(n.id, p)
+      }
+      // MapLibre lägger egna klasser på elementet. Rör bara våra.
+      p.e.classList.add('ob-nal')
+      p.e.classList.toggle('ob-nal-nu', n.lage === 'nu')
+      p.e.classList.toggle('ob-nal-klar', n.lage === 'klar')
+      p.e.style.zIndex = n.lage === 'nu' ? '6' : '3'
+      p.e.setAttribute('aria-label', n.namn)
+      p.e.querySelector('i')!.textContent = n.namn
+    }
+  }
+  const spridUt = () => {
+    if (nal.length < 2) return
+    const z = map.getZoom()
+    ruta.classList.toggle('ob-langt', z < 11.6)
+    const dx = spridNalar(nal.map(n => map.project([n.lng, n.lat])), z < 11.6 ? 33 : 54)
+    nal.forEach((n, i) => markorer.get(n.id)?.m.setOffset([n.lage === 'nu' ? 0 : dx[i]!, 0]))
+  }
+
+  // ── Kameran ────────────────────────────────────────────────────────────
+  const cam = {
+    lng: new Fjader(start.center[0]), lat: new Fjader(start.center[1]), zoom: new Fjader(start.zoom, 1.5),
+    pitch: new Fjader(0, 1.4), kurs: new Fjader(0, 1.25), topp: new Fjader(topp, 4), botten: new Fjader(botten, 4),
+  }
+  let foregaende: Punkt | null = null, snurr = 0
+
+  const mal = (): { c: Punkt; z: number; p: number; b: number } => {
+    const b = o.bat ? mjukPlats(o.bat.current.km) : null
+    if (vy.typ === 'allt') {
+      const pts = o.bat ? RAK : nal.map(n => [n.lng, n.lat] as Punkt)
+      if (pts.length === 0) return { c: start.center, z: start.zoom, p: 0, b: 0 }
+      const g = pts.reduce((a, p) => a.extend(p), new ML.LngLatBounds(pts[0]!, pts[0]!))
+      const s = map.getContainer(), w = Math.max(120, s.clientWidth - 96), h = Math.max(120, s.clientHeight - topp - botten - 60)
+      const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
+      const zx = Math.log2((w * 360) / (512 * Math.max(0.01, g.getEast() - g.getWest())))
+      const zy = Math.log2((h * 2 * Math.PI) / (512 * Math.max(0.0002, y(g.getNorth()) - y(g.getSouth()))))
+      return { c: [g.getCenter().lng, g.getCenter().lat], z: Math.min(12.5, zx, zy + 0.1), p: 38, b: Math.sin(snurr * 0.16) * 5 }
+    }
+    const kurs = o.bat ? (mjukKurs(o.bat.current.km) * 180) / Math.PI + (o.bat.current.riktning === 'hem' ? 180 : 0) : 0
+    // Kameran står på andra sidan båten än ön, så att ön alltid ligger bakom färjan.
+    const sida = vy.sida === 'h' ? 76 : -76
+    if (vy.typ === 'plats') {
+      if (!b) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13.4, p: 58, b: 20 + snurr * 3.2 }
+      const f = 0.42
+      return { c: [b[1] + (vy.lng - b[1]) * f, b[0] + (vy.lat - b[0]) * f], z: 13.5, p: 60, b: kurs + sida }
+    }
+    return { c: b ? [b[1], b[0]] : start.center, z: 12.9, p: 58, b: kurs + sida }
+  }
+
+  let sen = performance.now(), senData = 0, senSpread = 0, senKm = -1
+  const steg = (nu: number) => {
+    if (slut) return
+    raf = requestAnimationFrame(steg)
+    const dt = Math.min(0.05, Math.max(0, (nu - sen) / 1000))
+    sen = nu
+    if (!lugn) snurr += dt
+    if (o.bat && skepp && vand) {
+      const { km, riktning } = o.bat.current, r = riktning === 'ut' ? 1 : -1
+      const [la, lo] = mjukPlats(km)
+      skepp.setLngLat([lo, la])
+      // Kameran bärs med av båten, så att fjädern bara jämnar ut det som skiljer.
+      if (foregaende && vy.typ !== 'allt') { cam.lng.x += lo - foregaende[0]; cam.lat.x += la - foregaende[1] }
+      foregaende = [lo, la]
+      // Sedd bakifrån smalnar färjan av och vänder, som en riktig båt gör.
+      const kurs = (mjukKurs(km) * 180) / Math.PI + (r < 0 ? 180 : 0)
+      const rel = ((kurs - map.getBearing()) * Math.PI) / 180
+      const bredd = Math.max(-1, Math.min(1, Math.sin(rel) * 1.5))
+      const uppfor = Math.max(-9, Math.min(9, -Math.cos(rel) * 9)) * Math.sign(bredd || 1)
+      vand.style.transform = `scaleX(${Math.abs(bredd) < 0.28 ? 0.28 * (Math.sign(bredd) || 1) : bredd}) rotate(${uppfor.toFixed(2)}deg)`
+      if (nu - senData > 45 && map.getSource('ob-svall')) {
+        senData = nu
+        const skala = 360 * Math.pow(2, 13.5 - Math.max(11.5, map.getZoom()))
+        ;(map.getSource('ob-svall') as MapLibre.GeoJSONSource).setData(svall(km, r, skala, nu / 1000))
+        if (Math.abs(km - senKm) > 0.004) { senKm = km; map.setPaintProperty('ob-linje', 'line-gradient', framsteg(km)) }
+      }
+    }
+    if (nu - senSpread > 120) { senSpread = nu; spridUt() }
+    if (fri) return
+    const m = mal()
+    m.b = kortaste(cam.kurs.x, m.b)
+    if (lugn) {
+      cam.lng.x = m.c[0]; cam.lat.x = m.c[1]; cam.zoom.x = m.z; cam.pitch.x = m.p; cam.kurs.x = m.b; cam.topp.x = topp; cam.botten.x = botten
+    } else {
+      cam.lng.mot(m.c[0], dt); cam.lat.mot(m.c[1], dt); cam.zoom.mot(m.z, dt); cam.pitch.mot(m.p, dt)
+      cam.kurs.mot(m.b, dt); cam.topp.mot(topp, dt); cam.botten.mot(botten, dt)
+    }
+    map.jumpTo({
+      center: [cam.lng.x, cam.lat.x], zoom: cam.zoom.x, pitch: Math.min(70, Math.max(0, cam.pitch.x)), bearing: cam.kurs.x,
+      padding: { top: Math.max(0, cam.topp.x), bottom: Math.max(0, cam.botten.x), left: 0, right: 0 },
+    })
+  }
+  const slapp = (e: { originalEvent?: unknown }) => { if (e.originalEvent && !fri) { fri = true; o.vidFri(true) } }
+  map.on('dragstart', slapp)
+  map.on('zoomstart', slapp)
+  map.on('rotatestart', slapp)
+  raf = requestAnimationFrame(steg)
+
+  const taTillbaka = () => {
+    if (!fri) return
+    fri = false
+    const c = map.getCenter()
+    cam.lng.x = c.lng; cam.lat.x = c.lat; cam.zoom.x = map.getZoom(); cam.pitch.x = map.getPitch(); cam.kurs.x = map.getBearing()
+    for (const f of [cam.lng, cam.lat, cam.zoom, cam.pitch, cam.kurs]) f.v = 0
+    o.vidFri(false)
+  }
+  const tand = () => {
+    const k = map.getSource('ob-ljus') as MapLibre.GeoJSONSource | undefined
+    if (!k) { map.once('style.load', () => setTimeout(tand, 0)); return }
+    const n = nal.find(x => x.lage === 'nu')
+    k.setData(samling(n ? [cirkel(n.lat, n.lng, 560)] : []))
+  }
+  return {
+    nalar(lista) { nal = lista; ritaNalar(); spridUt(); tand() },
+    vy(v) { vy = v; taTillbaka() },
+    luft(t, b) { topp = t; botten = b },
+    folj: taTillbaka,
+    bort() { slut = true; cancelAnimationFrame(raf); tema.disconnect(); map.remove() },
+  }
+}
