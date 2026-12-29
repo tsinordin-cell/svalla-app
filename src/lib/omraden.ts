@@ -20,6 +20,7 @@ export const OMRADEN: { namn: string; etiketter: string[] }[] = [
   { namn: 'Göteborgs skärgård', etiketter: ['Göteborgs norra skärgård', 'Göteborgs skärgård', 'Göteborgs södra skärgård'] },
   { namn: 'Bohuslän', etiketter: ['Bohuslän'] },
   { namn: 'Norrlandskusten', etiketter: ['Gävleborgs skärgård', 'Västernorrlands skärgård', 'Höga Kusten', 'Västerbotten', 'Norrbottens skärgård'] },
+  { namn: 'Åland', etiketter: ['Åland'] },
   { namn: 'Insjöar', etiketter: ['Mälaren', 'Vänern', 'Vättern'] },
 ]
 

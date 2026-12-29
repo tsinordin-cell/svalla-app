@@ -1943,8 +1943,188 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "CC BY-SA 4.0",
     "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kalla": "https://commons.wikimedia.org/wiki/File:Ursholmen_lighthouses_and_houses.jpg"
+  },
+  "eckero": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Visit_%C3%85land_%2811945959246%29.jpg/1280px-Visit_%C3%85land_%2811945959246%29.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2009,
+    "fotograf": "EHRENBERG Kommunikation",
+    "licens": "CC BY-SA 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Visit_%C3%85land_%2811945959246%29.jpg"
+  },
+  "kobba-klintar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kobba_klintar_2012-07-04_image46.jpg/1280px-Kobba_klintar_2012-07-04_image46.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2012,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Kobba_klintar_2012-07-04_image46.jpg"
+  },
+  "rodhamn": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/R%C3%B6dhamn_2011-08-06_image110.jpg/1280px-R%C3%B6dhamn_2011-08-06_image110.jpg",
+    "bredd": 1200,
+    "hojd": 797,
+    "ar": 2011,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:R%C3%B6dhamn_2011-08-06_image110.jpg"
+  },
+  "aston": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Skeppshamn_6.JPG/1280px-Skeppshamn_6.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2012,
+    "fotograf": "Lavallen",
+    "licens": "Public domain",
+    "licensUrl": null,
+    "kalla": "https://commons.wikimedia.org/wiki/File:Skeppshamn_6.JPG"
+  },
+  "ekeron-munson": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ekebyhovs_slott_2012.jpg/1280px-Ekebyhovs_slott_2012.jpg",
+    "bredd": 1200,
+    "hojd": 795,
+    "ar": 2012,
+    "fotograf": "Arild Vågen",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Ekebyhovs_slott_2012.jpg"
+  },
+  "faringso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Svartsj%C3%B6_slott_August_2012_03.jpg/1280px-Svartsj%C3%B6_slott_August_2012_03.jpg",
+    "bredd": 1200,
+    "hojd": 795,
+    "ar": 2012,
+    "fotograf": "Arild Vågen",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Svartsj%C3%B6_slott_August_2012_03.jpg"
+  },
+  "helgo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Kaggeholms_slott_3.jpg/1280px-Kaggeholms_slott_3.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2025,
+    "fotograf": "Louloumra59",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Kaggeholms_slott_3.jpg"
+  },
+  "karlshamns-kastell": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/0440Karlshamns_kastell.jpg/1280px-0440Karlshamns_kastell.jpg",
+    "bredd": 1200,
+    "hojd": 798,
+    "ar": 2008,
+    "fotograf": "L.G.foto",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:0440Karlshamns_kastell.jpg"
+  },
+  "dragso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Br%C3%A4ndaholm%2C_kolonistugor.jpg/1280px-Br%C3%A4ndaholm%2C_kolonistugor.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2020,
+    "fotograf": "Kigsz",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Br%C3%A4ndaholm%2C_kolonistugor.jpg"
+  },
+  "halso": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/H%C3%A4ls%C3%B6_Island%2C_Northern_Archipelago%2C_Gothenburg_-_panoramio_-_Alexey_Komarov.jpg/1280px-H%C3%A4ls%C3%B6_Island%2C_Northern_Archipelago%2C_Gothenburg_-_panoramio_-_Alexey_Komarov.jpg",
+    "bredd": 1200,
+    "hojd": 785,
+    "ar": 2016,
+    "fotograf": "Alexey Komarov",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:H%C3%A4ls%C3%B6_Island%2C_Northern_Archipelago%2C_Gothenburg_-_panoramio_-_Alexey_Komarov.jpg"
+  },
+  "groto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/V%C3%A4g_p%C3%A5_Gr%C3%B6t%C3%B6.JPG/1280px-V%C3%A4g_p%C3%A5_Gr%C3%B6t%C3%B6.JPG",
+    "bredd": 1200,
+    "hojd": 675,
+    "ar": 2015,
+    "fotograf": "VORDME",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:V%C3%A4g_p%C3%A5_Gr%C3%B6t%C3%B6.JPG"
+  },
+  "kokar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/K%C3%B6kar_Hafen_1.JPG/1280px-K%C3%B6kar_Hafen_1.JPG",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2014,
+    "fotograf": "Julian Nyča",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:K%C3%B6kar_Hafen_1.JPG"
+  },
+  "foglo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Degerby_F%C3%B6gl%C3%B6_lotsstugan_2022-06-28.jpg/1280px-Degerby_F%C3%B6gl%C3%B6_lotsstugan_2022-06-28.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2022,
+    "fotograf": "Håkan Skogsjö",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Degerby_F%C3%B6gl%C3%B6_lotsstugan_2022-06-28.jpg"
+  },
+  "kumlinge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Kumlinge%2C_%C3%85land_Islands_-_panoramio_%289%29.jpg/1280px-Kumlinge%2C_%C3%85land_Islands_-_panoramio_%289%29.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2013,
+    "fotograf": "L-BBE",
+    "licens": "CC BY 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Kumlinge%2C_%C3%85land_Islands_-_panoramio_%289%29.jpg"
+  },
+  "brando": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/RoyLindmanBr%C3%A4nd%C3%B6BH.JPG/1280px-RoyLindmanBr%C3%A4nd%C3%B6BH.JPG",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2012,
+    "fotograf": "Roy Lindman",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:RoyLindmanBr%C3%A4nd%C3%B6BH.JPG"
+  },
+  "lappo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lappo_g%C3%A4sthamn.jpg/1280px-Lappo_g%C3%A4sthamn.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2020,
+    "fotograf": "Tiina Th",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Lappo_g%C3%A4sthamn.jpg"
+  },
+  "jurmo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Jurmo_panorama.jpg/1280px-Jurmo_panorama.jpg",
+    "bredd": 1200,
+    "hojd": 307,
+    "ar": 2015,
+    "fotograf": "Felipe Tofani",
+    "licens": "CC BY-SA 2.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Jurmo_panorama.jpg"
+  },
+  "baro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/B%C3%A4r%C3%B6_hamn%2C_Kumlinge%2C_%C3%85land.jpg/1280px-B%C3%A4r%C3%B6_hamn%2C_Kumlinge%2C_%C3%85land.jpg",
+    "bredd": 1200,
+    "hojd": 900,
+    "ar": 2018,
+    "fotograf": "Erik Wannee",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:B%C3%A4r%C3%B6_hamn%2C_Kumlinge%2C_%C3%85land.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 192
+export const OAR_MED_BILD = 210

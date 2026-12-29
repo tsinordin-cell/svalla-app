@@ -48,7 +48,7 @@ export default function TaDigTillIndex() {
     södra: { label: 'Södra skärgården', color: '#0d6e6e' },
     goteborg: { label: 'Göteborgs skärgård', color: '#2e6878' },
     bohuslan: { label: 'Bohuslän & Västkusten', color: '#2e6878' },
-    ovriga: { label: 'Övriga Sverige', color: '#1e5c82' },
+    ovriga: { label: 'Övriga Sverige och Åland', color: '#1e5c82' },
   }
 
   // Schema.org ItemList
