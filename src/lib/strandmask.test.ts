@@ -190,6 +190,20 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
     expect(vagIRastervatten(w!).ok).toBe(true)
   }, 30_000)
 
+  it('Möja till Svartlöga slutar med ett rakt ben, inte med två svängar intill bryggan', () => {
+    // MÄTT 2026-12-29, när sökningen fick långa steg: rutten kom in 25 m längre
+    // norrut, och utfarten med 10 m luft lämnade två svängar (30 och 36 grader)
+    // inom 65 m från bryggan. Utfarten med 5 m luft går rakt, 96 m, och tas nu.
+    const a = hamn('möja'), b = hamn('svartloga')
+    const w = findRasterPath(a[0], a[1], b[0], b[1], undefined, { exaktaAndar: true })
+    expect(w).not.toBeNull()
+    const bak = [...w!].reverse()
+    expect(bak[0]).toEqual(b)
+    expect(meter(bak[0]!, bak[1]!)).toBeGreaterThan(80)
+    expect(krok(bak)).toBe(false)
+    expect(vagIRastervatten(w!).ok).toBe(true)
+  }, 60_000)
+
   it('ger samma linje åt båda håll, också när de två utfarterna möts', () => {
     // En kort sträcka: båda ändarnas utfarter når in i samma ben.
     for (const [fran, till] of [['saltsjoqvarn', 'fjaderholmarna'], ['möja', 'ramsmora'], ['norrtälje', 'furusund']] as const) {
@@ -252,6 +266,10 @@ describe('utfarten: rutten lämnar bryggan i ett rakt ben', () => {
 /**
  * Ruttändar med krok i precomputed-routes.json. Ska bara krympa. MÄTT 2026-12-27 med bryggorna som
  * hinder: 21. MÄTT 2026-12-28 med 1 052 nya rutter: 27, fem fler vid Nacka strand, en vid Arholma och
- * ingen i en ny hamn.
+ * ingen i en ny hamn. MÄTT 2026-12-29, sedan sökningen fick långa steg och
+ * tar den kortaste av två linjer: 25 (Nacka strand 20, Arholma 4, Ingarö 1).
+ * På vägen dit fick 32 rutter söderifrån en krok vid Svartlöga, och utfarten
+ * prövar därför en snävare luft när den vidare lämnar en krok (arKrok i
+ * landMask.ts).
  */
-const KROKAR_KVAR = 27
+const KROKAR_KVAR = 25

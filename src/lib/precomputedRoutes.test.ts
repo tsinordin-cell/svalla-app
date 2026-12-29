@@ -256,13 +256,20 @@ describe('precomputed-routes', () => {
     // har bekräftat den (CLAUDE.md p38).
     // INTE UNDERSÖKT för Gustavsbergsparen: om en kortare väg finns genom
     // ett sund som rastret har stängt.
+    //
+    // 2026-12-29, sedan sökningen fick långa steg i öppet vatten och tar den
+    // kortaste av två linjer (kortasteVag i landMask.ts): Kungsängen till
+    // Stäket gick ur listan. MÄTT: 6,46 km blev 6,42, och kvoten mot
+    // fågelvägen (2,58 km) gick från 2,507 till 2,491. Vägen är densamma:
+    // 24 av linjens 25 punkter står kvar, och den fjärde har blivit två.
+    // Ingen rutt kom till i listan.
     expect(kvar).toEqual([
       'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',
       'grisslehamn_to_grisslehamn-vastra',
       'gustavsberg_to_gallno', 'gustavsberg_to_grinda', 'gustavsberg_to_rindo',
       'gustavsberg_to_tynningo', 'gustavsberg_to_vaxholm',
-      'haringe_to_morko', 'haringe_to_oaxen', 'kappala_to_morko', 'kungsangen_to_staket',
+      'haringe_to_morko', 'haringe_to_oaxen', 'kappala_to_morko',
       'morko_to_musko', 'nacka-strand_to_morko', 'nynashamn_to_oaxen',
       'saltsjoqvarn_to_morko', 'saltsjoqvarn_to_oaxen',
       'storholmen_to_morko',
