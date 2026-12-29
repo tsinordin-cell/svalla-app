@@ -76,40 +76,22 @@ export default function ProfileTabs({
   ]
 
   return (
-    <div style={{ background: 'var(--white)', borderRadius: 18, overflow: 'hidden', boxShadow: '0 1px 8px rgba(0,45,60,0.07)' }}>
-
-      {/* Flikrad */}
-      <div style={{ display: 'flex', borderBottom: '1px solid rgba(10,123,140,0.08)' }}>
-        {flikar.map(({ key, label, count }) => {
-          const active = aktiv === key
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => valj(key)}
-              aria-pressed={active}
-              style={{
-                background: 'none', border: 'none', cursor: 'pointer',
-                fontFamily: 'inherit',
-                flex: 1, textAlign: 'center', textDecoration: 'none',
-                padding: '13px 8px 11px',
-                fontSize: 12, fontWeight: 700,
-                color: active ? 'var(--sea)' : 'var(--txt3)',
-                borderBottom: active ? '2px solid var(--sea)' : '2px solid transparent',
-                transition: 'color .15s',
-              }}
-            >
-              {label}
-              <span style={{ marginLeft: 5, fontSize: 11, fontWeight: 400, opacity: 0.75 }}>
-                {count}
-              </span>
+    <>
+      {flikar.length > 1 ? (
+        <div className="pv-flikar">
+          {flikar.map(({ key, label, count }) => (
+            <button key={key} type="button" onClick={() => valj(key)} aria-pressed={aktiv === key}>
+              {label} <span>{count}</span>
             </button>
-          )
-        })}
-      </div>
+          ))}
+        </div>
+      ) : (
+        // En enda flik är inget val: då räcker en rubrik.
+        <div className="pv-rubrikrad"><h2 className="pv-rubrik">Turer</h2><span className="pv-antal">{antal.turer || ''}</span></div>
+      )}
 
-      {/* Innehåll — alla tre är server-renderade, vi växlar bara vilken som visas */}
+      {/* Innehåll: alla tre är server-renderade, vi växlar bara vilken som visas */}
       {aktiv === 'forum' ? forum : aktiv === 'taggad' ? taggad : turer}
-    </div>
+    </>
   )
 }
