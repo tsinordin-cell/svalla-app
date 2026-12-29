@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import 'leaflet/dist/leaflet.css'
 import type { Map as LeafletMap } from 'leaflet'
 import { SEAMARK_TILE, ZOOM_SV } from '@/lib/map-tiles'
-import { laggTillBaskarta } from '@/lib/baskarta'
+import { BASKARTA_ATTR, laggTillBaskarta } from '@/lib/baskarta'
 import { spridNalar } from './spridNalar'
 import { kartText, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
 
@@ -51,7 +51,8 @@ type Props = {
    * knapparna överst eller under arket som täcker kartans nederkant.
    */
   luftTopp?: number
-  luftBotten?: number
+  /** Så mycket av kartans nederkant panelen täcker, i pixlar. Ändras när panelen dras. */
+  tackt?: number
   /** Nycklarna för stoppen som ligger i rutten (plus i listan under kartan). */
   valda?: string[]
   /** Områden med tillträdesförbud inom en kilometer från rutten (2026-12-28). */
@@ -110,7 +111,7 @@ function stoppaSidzoom(e: Event) {
   e.preventDefault()
 }
 
-export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, luftBotten = 0, valda = [], skyddsomraden, visaSkydd = null }: Props) {
+export default function PlaneraMap({ startLat, startLng, startName, endLat, endLng, endName, stops, seaPath, quality, luftTopp = 0, tackt = 0, valda = [], skyddsomraden, visaSkydd = null }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const initializedRef = useRef(false)
@@ -152,13 +153,19 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // sätt att komma tillbaka. Kartans egna rörelser räknas inte.
   const [flyttad, setFlyttad] = useState(false)
   const egenRorelseRef = useRef(false)
+  const tacktRef = useRef(tackt)
+  tacktRef.current = tackt
+
+  /** Senaste inpassningen, för att passa in på nytt när panelen dras. */
+  const gransRef = useRef<import('leaflet').LatLngBoundsExpression | null>(null)
 
   /** Passar in rutten i bild. Utan animering, så att två inpassningar i rad aldrig avbryter varandra. */
   function passaIn(map: LeafletMap, grans: import('leaflet').LatLngBoundsExpression) {
     egenRorelseRef.current = true
+    gransRef.current = grans
     // Kartan går upp bakom telefonens klocka: bodyns luft upptill är klockans höjd (0 i en webbläsare).
     const klocka = parseFloat(getComputedStyle(document.body).paddingTop) || 0
-    map.fitBounds(grans, { paddingTopLeft: [40, 48 + luftTopp + klocka], paddingBottomRight: [40, 48 + luftBotten], maxZoom: 13, animate: false })
+    map.fitBounds(grans, { paddingTopLeft: [40, 48 + luftTopp + klocka], paddingBottomRight: [40, 36 + tacktRef.current], maxZoom: 13, animate: false })
     egenRorelseRef.current = false
     setFlyttad(false)
   }
@@ -369,6 +376,14 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seaPath, quality, mapReady])
 
+  // Panelen har dragits upp eller ner: rutten fyller den yta som är kvar. Har
+  // man själv flyttat kartan rörs den inte.
+  useEffect(() => {
+    if (mapReady && mapRef.current && gransRef.current && !flyttad) passaIn(mapRef.current, gransRef.current)
+  // Bara panelens läge ska utlösa inpassningen.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tackt, mapReady])
+
   // ── Skyddsområden: ytorna med tillträdesförbud längs rutten ───────────────
   // 2026-12-28. Ruttsökningen går utanför områdena, och här syns de: den som
   // ser en yta förstår varför linjen svänger och genar inte genom den. Ytan
@@ -462,7 +477,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
     const dLat = 1000 / 111_320, dLng = dLat / Math.cos((g.getCenter().lat * Math.PI) / 180)
     mapRef.current.flyToBounds(
       [[g.getSouth() - dLat, g.getWest() - dLng], [g.getNorth() + dLat, g.getEast() + dLng]],
-      { paddingTopLeft: [24, 24 + luftTopp], paddingBottomRight: [24, 24 + luftBotten], maxZoom: 15, duration: 0.6 },
+      { paddingTopLeft: [24, 24 + luftTopp], paddingBottomRight: [24, 24 + tacktRef.current], maxZoom: 15, duration: 0.6 },
     )
   // Bara ett nytt tryck ska flytta kartan, inte att luften eller listan ändras.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -522,13 +537,16 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
             background: 'var(--sea-xl, #e8f2fa)',
           }}
         />
+        {/* Kartkällorna är ett villkor för att få använda kartan. De saknades här till 2026-12-29:
+            Leaflets egen ruta är avstängd, och baskartan skriver bara i den. */}
+        <div className="rv-kallor" dangerouslySetInnerHTML={{ __html: BASKARTA_ATTR }} />
         {flyttad && seaPath && (
           <button
             type="button"
             onClick={() => { if (mapRef.current) passaIn(mapRef.current, seaPath) }}
             style={{
               all: 'unset', boxSizing: 'border-box', cursor: 'pointer', position: 'absolute', left: '50%',
-              bottom: 'calc(12px + var(--karta-pill-lyft, 0px))', transform: 'translateX(-50%)', zIndex: 500,
+              bottom: 'calc(30px + var(--karta-pill-lyft, 0px))', transform: 'translateX(-50%)', zIndex: 500,
               minHeight: 44, padding: '0 18px', borderRadius: 999, display: 'inline-flex', alignItems: 'center',
               background: 'var(--white)', color: 'var(--sea)', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap',
               boxShadow: '0 2px 12px rgba(0,30,50,0.22)',
@@ -542,7 +560,7 @@ export default function PlaneraMap({ startLat, startLng, startName, endLat, endL
             role="status"
             aria-live="polite"
             style={{
-              position: 'absolute', left: '50%', bottom: 'calc(14px + var(--karta-pill-lyft, 0px))',
+              position: 'absolute', left: '50%', bottom: 'calc(30px + var(--karta-pill-lyft, 0px))',
               transform: 'translateX(-50%)',
               display: 'inline-flex', alignItems: 'center', gap: 8,
               padding: '7px 14px', borderRadius: 999,

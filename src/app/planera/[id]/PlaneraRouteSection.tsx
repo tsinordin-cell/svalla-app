@@ -33,6 +33,7 @@ import Icon from '@/components/Icon'
 import { REGISTRET_HAMTAT, datumText, gallerDen, idagISverige, omradeText, skyddsomradeRubrik, skyddsomradeSammanfattning, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
+import { useDragbartArk } from './dragbartArk'
 import { glomRutten, tasSkrollForRutt } from '@/lib/franRutt'
 
 // ── Inline haversine ────────────────────────────────────────────────────────
@@ -143,6 +144,10 @@ export default function PlaneraRouteSection({
   // Farten per båttyp, användarens egen om den är inställd (src/lib/egenFart.ts).
   const [fart, sattFart] = useEgenFart()
   const [visaFart, setVisaFart] = useState(false)
+  // Panelen går att dra ner så att kartan fyller skärmen (dragbartArk.ts).
+  const arkRef = useRef<HTMLDivElement>(null)
+  const titelRef = useRef<HTMLHeadingElement>(null)
+  const { lage, satt: sattArk, tackt } = useDragbartArk(arkRef, titelRef)
 
   // ── Stopp i rutten (2026-12-12, Max punkt 3, Tom: "Direkt, lägg till med
   // plus") ──────────────────────────────────────────────────────────────────
@@ -480,7 +485,7 @@ export default function PlaneraRouteSection({
     <div className="rv">
       <style>{RV_CSS}</style>
       <div className="rv-grid under-klockan">
-        <div className="rv-karta">
+        <div className="rv-karta" style={tackt === null ? undefined : { '--karta-pill-lyft': `${tackt}px` } as CSSProperties}>
           <div className="rv-kartyta">
             <PlaneraMap
               startLat={startLat} startLng={startLng} startName={startName}
@@ -492,7 +497,7 @@ export default function PlaneraRouteSection({
               skyddsomraden={status === 'ready' ? visadSkydd : undefined}
               visaSkydd={skyddPaKartan}
               luftTopp={44}
-              luftBotten={0}
+              tackt={tackt ?? 0}
             />
           </div>
           {/* Tillbaka-knappen ligger som en glasknapp ovanpå kartan. */}
@@ -508,16 +513,27 @@ export default function PlaneraRouteSection({
           </div>
         </div>
 
-        <div className="rv-ark">
-          <div className="rv-handtag" aria-hidden />
+        <div className="rv-ark" ref={arkRef} data-lage={lage} onClick={lage === 'karta' ? () => sattArk('start') : undefined}>
+          <button
+            type="button"
+            className="rv-handtag"
+            aria-label={lage === 'karta' ? 'Visa rutten' : 'Visa hela kartan'}
+            onClick={e => {
+              e.stopPropagation()
+              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+              sattArk(lage === 'karta' ? 'start' : 'karta')
+            }}
+          />
 
-          <h1 style={{
+          <h1 ref={titelRef} style={{
             fontFamily: SERIF, fontSize: 27, lineHeight: 1.12, fontWeight: 700,
             color: 'var(--txt)', margin: 0, letterSpacing: '-0.02em',
           }}>
             {startName} <span style={{ color: 'var(--acc)' }}>→</span> {endName}
           </h1>
 
+          {/* Allt under namnet göms när kartan fyller skärmen, också för tangentbord och uppläsare. */}
+          <div className="rv-innehall">
           {/* Ruttens kvalitet och antal stopp på en rad. */}
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 8px', marginTop: 6, fontSize: 13.5, color: 'var(--txt3)' }}>
             {/* Sträckan står bland siffrorna under. När de är dolda (ingen sjöväg) står fågelvägen här. */}
@@ -824,6 +840,7 @@ export default function PlaneraRouteSection({
             />
           </div>
           <div style={{ marginTop: 32 }}>{fot}</div>
+          </div>
         </div>
       </div>
     </div>
@@ -892,16 +909,26 @@ function Segment({ val, setVal }: { val: BoatProfile; setVal: (p: BoatProfile) =
 
 const RV_CSS = `
 @keyframes planera-spin{to{transform:rotate(360deg)}}
-.rv{--rv-linje:color-mix(in srgb,var(--sea) 16%,transparent);background:var(--bg);min-height:100dvh;font-family:${SANS}}
+/* Panelens överkant i startläget: 252 px ovanför menyn, så att namnet och siffrorna syns på alla telefoner.
+   lvh för kartan och svh för panelen: Safaris adressfält ska inte flytta dem när det fälls ihop. */
+.rv{--ark-topp:max(45svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 252px));--rv-linje:color-mix(in srgb,var(--sea) 16%,transparent);background:var(--bg);min-height:100dvh;font-family:${SANS}}
 .rv-grid{display:block}
-.rv-karta{position:relative;--karta-h:min(45vh,460px);--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:30px}
+.rv-karta{position:sticky;top:0;--karta-h:100lvh;--karta-r:0px;--karta-kant:none;--karta-mb:0px;--karta-forklaring:none;--karta-pill-lyft:calc(100lvh - var(--ark-topp))}
 .rv-kartyta{position:relative;z-index:0}
 .rv-karta .leaflet-control-zoom{display:none}
 /* Webbläsarens fokusram ritas runt ytans yttre ruta, som en fyrkant över kartan. Rutan med namnet visar vilken yta som är vald. */
 .rv-karta .rv-skyddsyta:focus{outline:none}
 .rv-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0}
-.rv-ark{position:relative;z-index:2;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--white);padding:10px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,0.08)}
-.rv-handtag{width:38px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--txt) 18%,transparent);margin:0 auto 14px}
+.rv-ark{position:relative;z-index:2;margin-top:calc(var(--ark-topp) - 100lvh);min-height:100svh;transition:transform .32s cubic-bezier(.22,1,.36,1);border-radius:28px 28px 0 0;background:var(--white);padding:29px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,0.08)}
+.rv-handtag{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:-10px;left:50%;width:96px;height:44px;margin-left:-48px;-webkit-tap-highlight-color:transparent}
+.rv-handtag::before{content:'';position:absolute;top:20px;left:29px;width:38px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--txt) 18%,transparent)}
+.rv-handtag:focus-visible{outline:2px solid var(--sea);outline-offset:-6px;border-radius:14px}
+.rv-innehall{transition:opacity .2s,visibility .2s}
+.rv-ark[data-lage="karta"]{cursor:pointer}
+.rv-ark[data-lage="karta"] .rv-innehall{opacity:0;visibility:hidden}
+.rv-kallor{position:absolute;z-index:450;left:20px;bottom:calc(4px + var(--karta-pill-lyft,0px));font-size:12px;line-height:18px;color:var(--txt2);text-shadow:0 0 3px var(--white),0 0 3px var(--white)}
+.rv-kallor a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.rv-ark,.rv-innehall{transition:none}}
 .rv-rubrik{font-family:inherit;font-size:20px;font-weight:700;color:var(--txt);margin:0;letter-spacing:-0.01em}
 .rv-kort{margin-top:12px;border-radius:20px;border:1px solid var(--rv-linje);padding:0 14px}
 .rv-kortrad+.rv-kortrad{border-top:1px solid var(--rv-linje)}
@@ -927,7 +954,7 @@ const RV_CSS = `
   .rv-grid{display:grid;grid-template-columns:minmax(0,1fr) 460px;height:100vh}
   .rv-karta{position:sticky;top:0;height:100vh;--karta-h:100vh;--karta-pill-lyft:0px}
   .rv-karta .leaflet-control-zoom{display:block}
-  .rv-ark{margin-top:0;border-radius:0;box-shadow:-12px 0 40px rgba(0,30,50,0.08);max-height:100vh;overflow-y:auto;padding:32px 28px 40px}
+  .rv-ark{margin-top:0;min-height:0;border-radius:0;box-shadow:-12px 0 40px rgba(0,30,50,0.08);max-height:100vh;overflow-y:auto;padding:32px 28px 40px}
   .rv-handtag{display:none}
 }
 `
