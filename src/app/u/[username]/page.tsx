@@ -14,7 +14,7 @@ import FollowPrefsButton from '@/components/FollowPrefsButton'
 import FollowListButton from '@/components/FollowListSheet'
 import BackButtonInline from '@/components/BackButtonInline'
 import ProfileMoreMenu from '@/components/ProfileMoreMenu'
-import { ACHIEVEMENTS, computeUnlocked, calcStreak } from '@/lib/achievements'
+import { markenAttVisa, computeUnlocked, calcStreak } from '@/lib/achievements'
 import { OAR, ANTAL_OAR, GAMLA_SLUGS, getIsland } from '@/app/o/island-data'
 import ProfileBadgeGrid from '@/components/ProfileBadgeGrid'
 import { isProEnabled } from '@/lib/pro'
@@ -169,7 +169,7 @@ export default async function PublicProfilePage({
  ] = await Promise.all([
  supabase
  .from('trips')
- .select('id, user_id, boat_type, distance, duration, average_speed_knots, image, location_name, caption, pinnar_rating, started_at, created_at, route_points')
+ .select('id, user_id, boat_type, distance, duration, average_speed_knots, max_speed_knots, image, location_name, caption, pinnar_rating, started_at, ended_at, created_at, route_points')
  .eq('user_id', userRow.id)
  .is('deleted_at', null)
  .order('created_at', { ascending: false }),
@@ -418,7 +418,7 @@ export default async function PublicProfilePage({
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
  <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', display: 'flex', alignItems: 'center', gap: 5 }}><Icon name="award" size={11} stroke={2} /> Märken</div>
  <span style={{ fontSize: 12, fontWeight: 600, color: unlockedAch.length > 0 ? 'var(--sea)' : 'var(--txt3)' }}>
- {unlockedAch.length}/{ACHIEVEMENTS.length} upplåsta
+ {unlockedAch.length}/{markenAttVisa(unlockedAch.map(a => a.id)).length} upplåsta
  </span>
  </div>
  <ProfileBadgeGrid unlockedIds={unlockedAch.map(a => a.id)} />

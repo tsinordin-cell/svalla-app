@@ -6,7 +6,8 @@ import type { Trip, User } from '@/lib/supabase'
 import Image from 'next/image'
 import Link from 'next/link'
 import AppTopBar from '@/components/AppTopBar'
-import { ACHIEVEMENTS, computeUnlocked, calcStreak } from '@/lib/achievements'
+import { markenAttVisa, computeUnlocked, calcStreak } from '@/lib/achievements'
+import ProfilFel from './error'
 import EmptyState from '@/components/EmptyState'
 import { isProEnabled } from '@/lib/pro'
 import FollowListButton from '@/components/FollowListSheet'
@@ -24,6 +25,8 @@ export default function ProfilPage() {
   const [user,           setUser]           = useState<User | null>(null)
   const [trips,          setTrips]          = useState<Trip[]>([])
   const [loading,        setLoading]        = useState(true)
+  const [fel,            setFel]            = useState<Error | null>(null)
+  const [forsok,         setForsok]         = useState(0)
   const [editing,        setEditing]        = useState(false)
   const [followersCount, setFollowersCount] = useState(0)
   const [followingCount, setFollowingCount] = useState(0)
@@ -31,26 +34,33 @@ export default function ProfilPage() {
 
   useEffect(() => {
     async function load() {
-      const { data: { user: authUser } } = await supabase.auth.getUser()
+      const { data: { user: authUser }, error: authFel } = await supabase.auth.getUser()
+      // Utan nät svarar getUser också utan användare. Det är inte samma sak som utloggad.
+      if (!authUser && authFel?.name === 'AuthRetryableFetchError') throw authFel
       if (!authUser) { router.push('/logga-in'); return }
-      const [{ data: profile }, { data: myTrips }, { count: fwers }, { count: fwing }] = await Promise.all([
+      const [profilSvar, turSvar, { count: fwers }, { count: fwing }] = await Promise.all([
         // email hämtas inte ur users (revision 2026-10-02): e-post ska bara
         // läsas på servern. Den egna adressen finns i inloggningen och läggs på nedan.
         // Egen rad via min_profil() (integritet 2026-11-20): de valbara fälten går
         // inte längre att läsa direkt ur users, inte ens för en själv.
         supabase.rpc('min_profil').maybeSingle(),
-        supabase.from('trips').select('id, user_id, boat_type, distance, duration, average_speed_knots, max_speed_knots, image, location_name, caption, pinnar_rating, started_at, ended_at, created_at, route_points').eq('user_id', authUser.id).is('deleted_at', null).order('created_at', { ascending: false }),
+        supabase.from('trips').select('id, user_id, boat_type, distance, duration, average_speed_knots, max_speed_knots, image, location_name, caption, pinnar_rating, started_at, ended_at, created_at').eq('user_id', authUser.id).is('deleted_at', null).order('created_at', { ascending: false }),
         supabase.from('follows').select('*', { count: 'exact', head: true }).eq('following_id', authUser.id),
         supabase.from('follows').select('*', { count: 'exact', head: true }).eq('follower_id', authUser.id),
       ])
-      setUser(profile ? ({ ...profile, email: authUser.email ?? '' } as User) : null)
-      setTrips((myTrips as Trip[]) ?? [])
+      // Ett fel får aldrig se ut som ett tomt konto (0 turer, "Inga turer ännu").
+      if (profilSvar.error || turSvar.error) throw new Error(`Profilen kunde inte hämtas: ${(profilSvar.error ?? turSvar.error)!.message}`)
+      if (!profilSvar.data) throw new Error('Profilen kunde inte hämtas: raden saknas')
+      setUser({ ...profilSvar.data, email: authUser.email ?? '' } as User)
+      setTrips((turSvar.data as unknown as Trip[]) ?? [])
       setFollowersCount(fwers ?? 0)
       setFollowingCount(fwing ?? 0)
       setLoading(false)
     }
-    load()
-  }, []) // eslint-disable-line
+    load().catch(e => setFel(e instanceof Error ? e : new Error(String(e))))
+  }, [forsok]) // eslint-disable-line
+
+  if (fel) return <ProfilFel error={fel} reset={() => { setFel(null); setLoading(true); setForsok(n => n + 1) }} />
 
   if (loading) {
     return (
@@ -67,7 +77,8 @@ export default function ProfilPage() {
   const streak      = calcStreak(trips)
   const uniqueLocs  = new Set(trips.map(t => t.location_name).filter(Boolean)).size
   const unlockedAch = computeUnlocked(trips, streak)
-  const lockedAch   = ACHIEVEMENTS.filter(a => !unlockedAch.includes(a))
+  const marken      = markenAttVisa(unlockedAch.map(a => a.id))
+  const lockedAch   = marken.filter(a => !unlockedAch.includes(a))
   const pinnar3     = trips.filter(t => t.pinnar_rating === 3).length
 
   // Monthly bars
@@ -248,7 +259,7 @@ export default function ProfilPage() {
               <div style={{ fontSize: 11, color: 'var(--txt3)', marginTop: 2 }}>Krogar & bryggor</div>
             </div>
           </Link>
-          <Link href="/planera" style={{
+          <Link href="/planera#mina-rutter" style={{
             display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--white)', borderRadius: 18,
             padding: '14px 14px',
@@ -327,7 +338,7 @@ export default function ProfilPage() {
         </div>
 
         {/* ── Achievements grid ── */}
-        {ACHIEVEMENTS.length > 0 && (() => {
+        {marken.length > 0 && (() => {
           const LOCKED_DEFAULT = 4
           const visibleLocked = showAllBadges ? lockedAch : lockedAch.slice(0, LOCKED_DEFAULT)
           const hiddenCount   = lockedAch.length - LOCKED_DEFAULT
@@ -337,7 +348,7 @@ export default function ProfilPage() {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                 <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', display: 'flex', alignItems: 'center', gap: 5 }}><Award size={11} /> Märken</div>
                 <span style={{ fontSize: 12, fontWeight: 600, color: unlockedAch.length > 0 ? 'var(--sea)' : 'var(--txt3)' }}>
-                  {unlockedAch.length}/{ACHIEVEMENTS.length} upplåsta
+                  {unlockedAch.length}/{marken.length} upplåsta
                 </span>
               </div>
 

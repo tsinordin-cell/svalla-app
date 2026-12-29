@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, it, expect } from 'vitest'
-import { ACHIEVEMENTS, calcStreak, computeUnlocked, totalDistanceNM, type TripForAch } from './achievements'
+import { ACHIEVEMENTS, calcStreak, computeUnlocked, markenAttVisa, totalDistanceNM, type TripForAch } from './achievements'
 
 const IKON_KALLA = readFileSync(join(__dirname, '../components/Icon.tsx'), 'utf8')
 
@@ -215,6 +215,21 @@ describe('summer 2026 achievements', () => {
     const trips = Array.from({ length: 9 }, () => summerTrip)
     const unlocked = computeUnlocked(trips)
     expect(unlocked.some(a => a.id === 's26_ten')).toBe(false)
+  })
+})
+
+describe('märken som visas', () => {
+  const efter = new Date('2026-12-30T12:00:00Z')
+  it('passerade säsongsmärken räknas bort, men den som har ett behåller det', () => {
+    expect(markenAttVisa([], efter).some(a => a.id.startsWith('s26_'))).toBe(false)
+    expect(markenAttVisa(['s26_first'], efter).filter(a => a.id.startsWith('s26_')).map(a => a.id)).toEqual(['s26_first'])
+    expect(markenAttVisa([], new Date('2026-07-01T12:00:00Z'))).toHaveLength(ACHIEVEMENTS.length)
+  })
+  it('Gryningsseglaren följer svensk tid för nya turer, och gamla turer bedöms som förut', () => {
+    const har = (created_at: string, started_at: string) => computeUnlocked([trip({ created_at, started_at })]).some(a => a.id === 'earlybird')
+    expect(har('2027-07-01T12:00:00Z', '2027-07-01T06:30:00Z')).toBe(false) // 08:30 i Sverige
+    expect(har('2027-07-01T12:00:00Z', '2027-07-01T04:30:00Z')).toBe(true) // 06:30
+    expect(har('2026-07-01T12:00:00Z', '2026-07-01T06:30:00Z')).toBe(true) // redan utdelat
   })
 })
 

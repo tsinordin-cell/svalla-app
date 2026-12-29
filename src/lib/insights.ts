@@ -2,6 +2,7 @@
  * Svalla Wrapped — personliga insights beräknade från en användares turer.
  * Allt körs client-side från en lista trips + ev. tags/check-ins.
  */
+import { arGryningstur, arNattur } from './dygnetsTurer'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export type InsightTrip = {
@@ -148,8 +149,8 @@ export async function computeInsights(
   const latest_trip = trips.length > 0 ? trips.map(t => t.created_at).sort()[trips.length - 1] : undefined
 
   // Sunrise/sunset
-  const sunrise_trips = trips.filter(t => t.started_at && new Date(t.started_at).getUTCHours() < 7).length
-  const sunset_trips = trips.filter(t => t.ended_at && new Date(t.ended_at).getUTCHours() >= 22).length
+  const sunrise_trips = trips.filter(t => arGryningstur(t.started_at)).length
+  const sunset_trips = trips.filter(t => arNattur(t.ended_at)).length
 
   // Streak
   const longest_streak_weeks = longestStreakWeeks(trips)
