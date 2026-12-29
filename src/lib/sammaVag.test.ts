@@ -42,7 +42,7 @@ const PAR: Array<[string, string, number]> = [
   ['ingmarso', 'orno', 53.9],     // MÄTT 53,55
   ['finnhamn', 'namdo', 37.15],   // MÄTT 36,96
   ['loka', 'namdo', 29.9],        // MÄTT 29,73
-  ['smadalaroe', 'dalaroe', 6.3], // MÄTT 6,26
+  ['smadalaroe', 'dalaroe', 6.3], // MÄTT 6,27
 ]
 
 describe('samma sträcka ger samma väg åt båda håll', () => {
@@ -96,7 +96,7 @@ describe('sökningen räknar på två sätt och tar den kortaste linjen', () => 
    */
   // [från, till, gräns i km]. Med åtta riktningar: 59,28 och 60,59 km. Med
   // långa steg 56,69 och 58,69. Sedan linjen håller avstånd till land (samma
-  // dag, se AVSTÅND TILL LAND i landMask.ts): 57,01 och 58,89.
+  // dag, se AVSTÅND TILL LAND i landMask.ts): 57,03 och 58,93.
   const KORTARE: Array<[string, string, number]> = [
     ['stavsnäs', 'tjocko', 57.3],
     ['sandhamn', 'soderarm', 59.2],
@@ -116,7 +116,7 @@ describe('sökningen räknar på två sätt och tar den kortaste linjen', () => 
    * förut, och Saltsjöbaden till Blidö lämnade då Baggensstäket för en väg
    * utanför Värmdö: 71,44 km mot 68,28. Vägen med åtta riktningar är kortare
    * och ska väljas. Sedan linjen håller avstånd till land (samma dag) är den
-   * 69,37 km, genom Baggensstäket som förut.
+   * 69,40 km, genom Baggensstäket som förut.
    */
   it('saltsjobaden till blido: vägen med åtta riktningar är kortare och väljs', () => {
     const a = hamn('saltsjobaden'), b = hamn('blido')

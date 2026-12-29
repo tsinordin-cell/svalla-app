@@ -955,6 +955,9 @@ export function vagIRastervatten(
  * (se AVSTÅND TILL LAND). En väg som sparades före det kan runda en kobbe på
  * 30 m där det finns plats för 100.
  * Publiceras ändringen senare än så ska tidpunkten flyttas fram med den.
+ * Publiceras den tidigare räknas en väg som sparas däremellan om varje gång
+ * rutten öppnas, fram till tidpunkten. Det kostar en sökning, linjen blir
+ * densamma.
  */
 export const VAGSOKNING_FRAN = '2026-12-30T23:00:00Z'
 
@@ -1703,26 +1706,6 @@ function knutarGenomRutor(rutor: number[], ander: { start?: [number, number]; sl
 }
 
 /**
- * Förenklar linjen i tre steg (forenklaLinjen) och drar sedan åt den (draAt).
- *
- * 1. Från varje knut dras linjen så långt fram som genvägskontrollen (fri)
- *    tillåter. En fast knut hoppas aldrig över, så mittlinjen står kvar punkt
- *    för punkt där sundet är trångt. Ett hopp mellan två knutar i följd prövas
- *    inte: det är ett steg som redan är godkänt, och på mittlinjen genom
- *    landrutor skulle genvägskontrollen fälla det.
- *
- *    Hur långt fram: först prövas hela vägen till nästa fasta knut, sedan
- *    halva, en fjärdedel och så vidare. När ett hopp går söks gränsen mellan
- *    det och det närmast längre som inte gick, så att hoppet blir så långt som
- *    möjligt där.
- * 2. Samma sak från andra hållet, vilket tar bort brytpunkter som det första
- *    varvet lämnade strax före ett hinder.
- * 3. Linjen spänns, se spannLinjen.
- *
- * Stegen arbetar med knutarnas nummer i den ursprungliga följden, så att det
- * tredje steget kan välja bland knutarna som de två första hoppade över.
- */
-/**
  * Rutans värde i kartan över fritt vatten (se fyllFri): så många rutor är det
  * till närmaste hinder åt åtta håll, högst FRI_TAK. Noll för en ruta utanför
  * sökrutan som kartan senast räknades för. Kartan beror bara på rastret, så
@@ -1733,6 +1716,7 @@ function knutarGenomRutor(rutor: number[], ander: { start?: [number, number]; sl
  * mitt på öppet vatten där svaret är givet.
  */
 function friVid(r: number, c: number): number {
+  if (sokProv.utanSnabbsvar) return 0
   return r >= _rutaR0 && r <= _rutaR1 && c >= _rutaC0 && c <= _rutaC1 ? _fri![(r - _friR0) * _friW + (c - _friC0)]! : 0
 }
 
@@ -1766,24 +1750,28 @@ function landRaknat(r: number, c: number): number {
 }
 
 /**
- * För testerna (sokning.test.ts): kartan över avståndet till land kring den
- * senaste sökningens väg (se fyllLand) mot samma avstånd räknat på stället,
- * i varje ruta där kartan säger sig vara exakt. Dessutom värdet i kartan
- * över fritt vatten mot land inom räckvidden, som landVid lutar sig mot
- * utanför bandet.
+ * För testerna (sokning.test.ts): avståndet till land som efterarbetet får
+ * det (landVid) mot samma avstånd räknat på stället, efter den senaste
+ * sökningen. Två slags rutor prövas:
+ *
+ *   - i bandet kring vägen, där svaret kommer ur kartan (se fyllLand): varje
+ *     ruta där kartan säger sig vara exakt,
+ *   - utanför bandet, i resten av sökrutan: varje ruta där kartan över fritt
+ *     vatten ger snabbsvaret "inget land inom räckvidden".
  */
-export function landkartaProv(): { rutor: number; fel: number } {
-  let rutor = 0, fel = 0
-  for (let fr = _landR0; fr <= _landR1; fr++) {
-    for (let fc = Math.max(0, _innMin![fr]!); fc <= Math.min(_friW - 1, _innMax![fr]!); fc++) {
+export function landkartaProv(): { rutor: number; utanforBandet: number; fel: number } {
+  let rutor = 0, utanforBandet = 0, fel = 0
+  for (let fr = 0; fr < _friH; fr++) {
+    const iBandet = fr >= _landR0 && fr <= _landR1
+    for (let fc = 0; fc < _friW; fc++) {
       const r = fr + _friR0, c = fc + _friC0
-      rutor++
-      const rakt = landRaknat(r, c)
-      if (Math.min(AVST_RACKVIDD, _land![fr * _friW + fc]!) !== rakt) fel++
-      else if (friVid(r, c) * 5 >= AVST_RACKVIDD && rakt !== AVST_RACKVIDD) fel++
+      if (iBandet && fc >= _innMin![fr]! && fc <= _innMax![fr]!) rutor++
+      else if (friVid(r, c) * 5 >= AVST_RACKVIDD - 10) utanforBandet++
+      else continue
+      if (landVid(r, c) !== landRaknat(r, c)) fel++
     }
   }
-  return { rutor, fel }
+  return { rutor, utanforBandet, fel }
 }
 
 /**
@@ -1817,8 +1805,10 @@ function avgiftLangs(x0: number, y0: number, x1: number, y1: number, tak = Infin
  * räcka för att köpa en linje tätt förbi en kobbe. Därför räknas högst
  * AVST_KREDIT rutor av det sträckan sparar i längd, plus AVST_SLACK för
  * avrundningen. När linjen sedan spänns (spannLinjen) och dras åt (draAt)
- * jämförs den med sig själv, och då räknas hela längden. En brytpunkt tas
- * bort om linjen blir högst AVST_TOLERANS rutor dyrare utan den.
+ * jämförs den med sig själv, och då räknas hela längden. När spannLinjen tar
+ * bort en brytpunkt får linjen bli högst AVST_TOLERANS rutor dyrare utan
+ * den. Åtdragningen (friMedLuft) och utfarten (utfartFran) har ingen sådan
+ * tolerans: där får den nya sträckan inte kosta mer alls.
  *
  * MÄTT 2026-12-29 på 236 rutter, med påslaget 1,0 (AVST_FORST): utan kredit
  * 16 543 brytpunkter och 1,8 procent av linjen inom två rutor från land, med
@@ -1830,6 +1820,27 @@ const AVST_KREDIT = 0.5
 const AVST_SLACK = 0.25
 const AVST_TOLERANS = 0.25
 
+/**
+ * Förenklar linjen i tre steg (forenklaLinjen) och drar sedan åt den (draAt).
+ *
+ * 1. Från varje knut dras linjen så långt fram som genvägskontrollen (fri)
+ *    tillåter och landnärheten räcker till (se EFTERARBETET HÅLLER
+ *    AVSTÅNDET). En fast knut hoppas aldrig över, så mittlinjen står kvar punkt
+ *    för punkt där sundet är trångt. Ett hopp mellan två knutar i följd prövas
+ *    inte: det är ett steg som redan är godkänt, och på mittlinjen genom
+ *    landrutor skulle genvägskontrollen fälla det.
+ *
+ *    Hur långt fram: först prövas hela vägen till nästa fasta knut, sedan
+ *    halva, en fjärdedel och så vidare. När ett hopp går söks gränsen mellan
+ *    det och det närmast längre som inte gick, så att hoppet blir så långt som
+ *    möjligt där.
+ * 2. Samma sak från andra hållet, vilket tar bort brytpunkter som det första
+ *    varvet lämnade strax före ett hinder.
+ * 3. Linjen spänns, se spannLinjen.
+ *
+ * Stegen arbetar med knutarnas nummer i den ursprungliga följden, så att det
+ * tredje steget kan välja bland knutarna som de två första hoppade över.
+ */
 function forenklaKnutar(knutar: Knut[]): Knut[] {
   return draAt(forenklaLinjen(knutar))
 }
@@ -2295,6 +2306,34 @@ const UTFART_VINST = 10
 /** Kortaste biten som får bli kvar av ett ben efter målet, i rutor (25 m). Annars blir det ett hack i linjen. */
 const UTFART_REST = 1
 
+/**
+ * Landnärheten längs sträckan från p till q (se avgiftLangs), räknad bara på
+ * den del som ligger längre än UTFART_RUTOR från o, ruttens ände. Närmare än
+ * så gäller utfartens egna regler: där ligger bryggan och kajen.
+ */
+function avgiftBortom(o: Knut, p: Knut, q: Knut, tak = Infinity): number {
+  const dx = q.x - p.x, dy = q.y - p.y
+  const A = dx * dx + dy * dy
+  if (A === 0) return 0
+  const fx = p.x - o.x, fy = p.y - o.y
+  const B = 2 * (fx * dx + fy * dy), C = fx * fx + fy * fy - UTFART_RUTOR * UTFART_RUTOR
+  const disk = B * B - 4 * A * C
+  // Sträckan når aldrig in i cirkeln kring änden.
+  if (disk <= 0) return avgiftLangs(p.x, p.y, q.x, q.y, tak)
+  // Inne i cirkeln mellan t0 och t1, som andelar av sträckan.
+  const rot = Math.sqrt(disk), t0 = (-B - rot) / (2 * A), t1 = (-B + rot) / (2 * A)
+  let sum = 0
+  if (t0 > 0) {
+    const t = Math.min(1, t0)
+    sum = avgiftLangs(p.x, p.y, p.x + dx * t, p.y + dy * t, tak)
+  }
+  if (t1 < 1 && sum <= tak) {
+    const t = Math.max(0, t1)
+    sum += avgiftLangs(p.x + dx * t, p.y + dy * t, q.x, q.y, tak - sum)
+  }
+  return sum
+}
+
 /** Får utfarten dras rakt från a (ruttens ände) till b (en punkt längre fram på vägen)? */
 function friUtfart(a: Knut, b: Knut, luft: number = UTFART_LUFT): boolean {
   // Samma koordinater som skrivs ut: då prövar kontrollen efteråt exakt den här sträckan.
@@ -2358,6 +2397,12 @@ function svangGrader(a: Knut, b: Knut, c: Knut): number {
  *   - svängen i målet får inte vara skarpare än UTFART_SVANG grader, om den
  *     inte ersätter en sväng som var minst lika skarp.
  *
+ * Och ett till, så att linjen aldrig går närmare land än den gjorde: bortom
+ * UTFART_RUTOR från änden får det raka benet inte kosta mer än vägen det
+ * ersätter, räknat som sökningen räknar (längden och landnärheten, se
+ * EFTERARBETET HÅLLER AVSTÅNDET). Närmare änden än så gäller reglerna ovan
+ * ensamma: där ligger bryggan och kajen.
+ *
  * MÄTT 2026-12-27 med "längst fram" som enda regel: vid Svartsö, där bryggan
  * ligger i en vik, byttes en båge på två svängar om 57 grader mot en enda
  * sväng på 84 grader, 34 m från bryggan.
@@ -2375,6 +2420,23 @@ function utfartFran(k: Knut[]): { lage: number; punkt: Knut } | null {
   for (let i = 0; i <= sista; i++) svang.push(i >= 1 && i + 1 < k.length ? svangGrader(k[i - 1]!, k[i]!, k[i + 1]!) : 0)
   const resten = (fran: number): number => { let s = 0; for (let i = fran; i <= sista; i++) s += svang[i]!; return s }
   const skarpast = (till: number): number => { let s = 0; for (let i = 1; i <= till; i++) s = Math.max(s, svang[i]!); return s }
+  // Vad vägen kostar från änden fram till varje knut, som sökningen räknar:
+  // längden och landnärheten bortom UTFART_RUTOR (se avgiftBortom). Utfarten
+  // får inte kosta mer än vägen den ersätter (se EFTERARBETET HÅLLER
+  // AVSTÅNDET). MÄTT 2026-12-29 av en oberoende granskning, innan regeln
+  // fanns: på 250 hamnpar gick 5,8 procent mer av linjen inom två rutor från
+  // land med utfarten än utan den, räknat från 150 m från ändarna. Tranholmen
+  // till Bosön började med ett rakt ben på 1,2 km som gick inom en ruta från
+  // land 560 till 860 m från bryggan.
+  const hyp = (u: Knut, v: Knut): number => Math.hypot(u.x - v.x, u.y - v.y)
+  const kostar: number[] = [0]
+  const kostarTill = (i: number): number => {
+    while (kostar.length <= i) {
+      const j = kostar.length - 1
+      kostar.push(kostar[j]! + hyp(k[j]!, k[j + 1]!) + avgiftBortom(a, k[j]!, k[j + 1]!))
+    }
+    return kostar[i]!
+  }
   type Utfart = { lage: number; punkt: Knut; summa: number; krok: boolean }
   let bast: Utfart | null = null
   // Den vidaste luftens utfart, om den lämnar en krok kvar: se KROK_BEN.
@@ -2404,6 +2466,8 @@ function utfartFran(k: Knut[]): { lage: number; punkt: Knut } | null {
         if (summa > resten(1) - UTFART_VINST) continue
         if (iMalet > Math.max(UTFART_SVANG, skarpast(ersatta))) continue
         if (bast && summa >= bast.summa - 1e-6) continue
+        const far = kostarTill(m) + hyp(p, punkt) + avgiftBortom(a, p, punkt) + 1e-9 - hyp(a, punkt)
+        if (avgiftBortom(a, a, punkt, far) > far) continue
         if (friUtfart(a, punkt, luft)) bast = { lage: m + andel, punkt, summa, krok: arKrok(a, punkt, efter, hel ? k[m + 3] : k[m + 2], iMalet) }
       }
     }
@@ -2743,7 +2807,12 @@ const PASLAG = NEAR_LAND_PENALTY * ENHET
  * ersätter.
  *
  *   - till och med AVST_INTILL (rutan har land i sig eller i en av de åtta
- *     grannarna): NEAR_LAND_PENALTY per steg, som förut.
+ *     grannarna): NEAR_LAND_PENALTY per steg. Land är här också en granne
+ *     som bara kartan har land i (finmasken). Regeln som väljer vägen
+ *     (cellNearLand) räknar finmasken bara i rutan själv. MÄTT 2026-12-29 av
+ *     en oberoende granskning: 52 452 vattenrutor fler får fullt påslag här
+ *     (627 988 mot 680 440), ingen färre. Stegen längs en mittlinje utan
+ *     avgift räknas med cellNearLand i båda sökningarna.
  *   - därifrån avtar påslaget från AVST_FORST vid 50 m till noll vid
  *     AVST_RACKVIDD (125 m), med kvadraten på det som är kvar till gränsen.
  *     Nära land väger varje meter tungt, längre ut lite.
@@ -2757,13 +2826,19 @@ const PASLAG = NEAR_LAND_PENALTY * ENHET
  *
  * MÄTT 2026-12-29 på alla 3 063 färdigräknade rutter, före mot efter, utan
  * de första och sista 400 m och utan sunden: 4,3 mot 0,3 procent av linjen
- * går inom en ruta från land (upp till 37 m), 13,8 mot 1,8 procent inom två
- * (62 m) och 22,1 mot 8,1 procent inom tre (87 m). Rutterna blev 0,94 procent
- * längre tillsammans (174 493 till 176 142 km), medianen 509 m, som mest
- * 1 522 m (Saltsjöbaden till Grisslehamn, 126,5 km). 252 blev mer än 1 km
- * längre, ingen mer än 2 km, och sju mer än 5 procent, alla under 10 km.
- * Brytpunkterna blev 57 procent fler (122 453 till 192 823): en kobbe som
- * rundas på avstånd ger en båge där det förut var ett hörn.
+ * går inom en ruta från land (upp till 37 m), 13,8 mot 1,7 procent inom två
+ * (62 m) och 22,1 mot 8,0 procent inom tre (87 m). Rutterna blev 0,96 procent
+ * längre tillsammans (174 493 till 176 174 km), medianen 519 m, som mest
+ * 1 522 m (Saltsjöbaden till Grisslehamn, 126,5 km). 268 blev mer än 1 km
+ * längre, ingen mer än 2 km, och åtta mer än 5 procent, alla kortare än
+ * 10 km. Brytpunkterna blev 61 procent fler (122 453 till 196 666): en kobbe
+ * som rundas på avstånd ger en båge där det förut var ett hörn.
+ *
+ * I de talen ingår att utfarten håller avståndet (se utfartFran). MÄTT samma
+ * dag, före mot efter den regeln, från 150 m från ruttens ändar: 5 703 mot
+ * 5 326 km av linjen inom två rutor från land, 1 979 mot 1 855 km inom en.
+ * 2 038 rutter fick en annan linje, ingen mer än 65 m längre, och det raka
+ * benet från bryggan blev i snitt 244 m i stället för 427.
  *
  * Fyra ställen i öppet vatten, mätta mot kartans strandlinje före och efter
  * (närmaste land inom 450 m från stället): Släpphäll 28 till 112 m, Kasholmen
@@ -2773,9 +2848,12 @@ const PASLAG = NEAR_LAND_PENALTY * ENHET
  * längre i stället för 1,01 (236 rutter), men Munkö rundades på 67 m.
  *
  * Tiden: MÄTT samma dag på 118 rutter, sökningen förut och nu växelvis i
- * samma körning och den minsta av tre omgångar: 49,0 mot 53,2 s, alltså
- * 8,5 procent längre. Den längsta sökningen tog 3,1 mot 3,3 s. Utan
- * korridoren (sokProv.utanKorridor) 48,7 s.
+ * samma körning och den minsta av tre omgångar. Två körningar: 49,0 mot
+ * 53,2 s (8,5 procent längre) och 56,5 mot 57,7 s (2,2 procent längre).
+ * Maskinens fart skiljer alltså mer mellan körningarna än sökningarna gör.
+ * Utan korridoren (sokProv.utanKorridor) 48,7 och 53,9 s: korridoren kostar
+ * 7 till 9 procent. Den längsta sökningen tog 3,1 mot 3,3 s och 3,7 mot
+ * 3,5 s.
  */
 const AVST_INTILL = 7
 const AVST_RACKVIDD = 25
@@ -2898,17 +2976,21 @@ let _behall: Int32Array | null = null
  * över korridoren helt: linjen följer då vägen som den första sökningen fann.
  * korridor sätter korridorens bredd i rutor, 0 för den vanliga.
  *
- * Med matUtanfor räknas i utanfor hur många rutor den nya vägens steg går
- * över som ligger utanför korridoren, eller -1 om sökningen i korridoren
- * inte gjordes. Ett långt steg prövar inte rutorna det går över, så det får
- * bara tas där korridorens kant ligger längre bort än steget når. Det ser
- * kartan över fritt vatten till, som i korridoren räknar med kanten.
- * Kostnaden säger inget om det: utan regeln blir den densamma med och utan
- * genvägarna, och vägen går ändå utanför.
+ * Med matUtanfor räknas i utanfor hur många av den nya vägens rutor som
+ * ligger utanför korridoren, eller -1 om sökningen i korridoren inte gjordes.
+ * Ett långt steg läggs in i vägen ruta för ruta (se kedja) utan att de
+ * rutorna har prövats, så det får bara tas där korridorens kant ligger längre
+ * bort än steget når. Det ser kartan över fritt vatten till, som i korridoren
+ * räknar med kanten. Kostnaden säger inget om det: utan regeln blir den
+ * densamma med och utan genvägarna, och vägen går ändå utanför.
+ *
+ * Med utanSnabbsvar svarar friVid alltid noll. Efterarbetet prövar då varje
+ * sträcka mot land ruta för ruta och räknar avståndet till land på stället,
+ * och linjen ska bli densamma.
  */
 export const sokProv = {
   utanGallring: false, utanFritt: false, utanUppskattning: false, utanKorridor: false, baraKorridor: false, korridor: 0,
-  matUtanfor: false,
+  matUtanfor: false, utanSnabbsvar: false,
   kostnad: [-1, -1] as [number, number], kostnadAvst: [-1, -1] as [number, number], utanfor: [-1, -1] as [number, number],
 }
 
@@ -2916,14 +2998,15 @@ export const sokProv = {
 let _lyckadMarginal = 0
 let _ingenVag = false
 
-// Kartan över fritt vatten för sökrutan: för varje ruta avståndet till
-// närmaste hinder eller till rastrets kant, räknat i rutor åt alla åtta håll,
-// högst FRI_TAK. Kartan täcker sökrutan och FRI_TAK - 1 rutor utanför, så att
-// ett hinder strax utanför rutan räknas med.
 /** Så långt från den valda vägen får linjen läggas om, i rutor (300 m). Se KORRIDOREN. */
 const KORRIDOR_RUTOR = 12
 let _korr: Uint8Array | null = null
 let _korrMin: Int32Array | null = null, _korrMax: Int32Array | null = null
+// Kartan över fritt vatten för sökrutan: för varje ruta avståndet till
+// närmaste hinder eller till rastrets kant, räknat i rutor åt alla åtta håll,
+// högst FRI_TAK. Kartan täcker sökrutan och LAND_KANT rutor utanför (14, mer
+// än FRI_TAK - 1), så att ett hinder strax utanför rutan räknas med och
+// kartan över avståndet till land (fyllLand) får plats.
 let _fri: Uint8Array | null = null
 /** Samma ruta som _fri: avståndet till närmaste land i femtedels rutor (se AVSTÅND TILL LAND), högst LAND_TAK. Fylls bara i ett band kring vägen, se fyllLand. */
 let _land: Uint8Array | null = null
@@ -3171,6 +3254,9 @@ function kortasteVag(
   marginMultiplier: number,
   val: { exaktaAndar?: boolean },
 ): Array<[number, number]> | null {
+  // Testernas mätvärden gäller den här sträckan. Sökningen med åtta steg görs
+  // inte alltid (se nedan), och ska då inte lämna förra sträckans värden kvar.
+  sokProv.kostnad[0] = sokProv.kostnad[1] = sokProv.kostnadAvst[0] = sokProv.kostnadAvst[1] = sokProv.utanfor[0] = sokProv.utanfor[1] = -1
   const langa = sokVag(startLat, startLng, endLat, endLng, marginMultiplier, val, true)
   // De två sökningarna når samma rutor: ett långt steg går bara genom fritt
   // vatten, där de åtta stegen också går. Fann den första ingen väg i den
@@ -3471,8 +3557,8 @@ function sokVag(
   //
   // Vad korridoren inte hindrar: en holme som är smalare än korridoren kan
   // rundas på andra sidan. MÄTT efter omräkningen: Stavsnäs till Djurö går
-  // söder om Stora Sandholmen i stället för norr om, 260 m längre (3,19 till
-  // 3,45 km, 8,1 procent, den största ändringen i procent av alla 3 063).
+  // söder om Stora Sandholmen i stället för norr om, 280 m längre (3,19 till
+  // 3,47 km, 8,7 procent, den största ändringen i procent av alla 3 063).
   //
   // Sökningen här tar samma genvägar som den första (fritt vatten, gallring),
   // och rutans värde i korridoren räknas in i kartan över fritt vatten så att
@@ -3541,16 +3627,10 @@ function sokVag(
       sokProv.kostnadAvst[langa ? 1 : 0] = g[targetId]!
       rutor = kedja()
       if (sokProv.matUtanfor) {
-        // För testerna: rutor som den nya vägens steg går över och som
-        // ligger utanför korridoren. Ska vara noll, se sokProv.
+        // För testerna: rutor i den nya vägen som ligger utanför korridoren.
+        // Ska vara noll, se sokProv.
         let ute = 0
-        for (let i = 0; i + 1 < rutor.length; i++) {
-          const a = rutor[i]!, b = rutor[i + 1]!
-          gaRutor((a % R.cols) + 0.5, ((a / R.cols) | 0) + 0.5, (b % R.cols) + 0.5, ((b / R.cols) | 0) + 0.5, (r, c) => {
-            if (r < r0 || r > r1 || c < c0 || c > c1 || korr[(r - r0) * Wd + (c - c0)] === 0) ute++
-            return true
-          })
-        }
+        for (const ruta of rutor) if (korr[(((ruta / R.cols) | 0) - r0) * Wd + (ruta % R.cols) - c0] === 0) ute++
         sokProv.utanfor[langa ? 1 : 0] = ute
       }
     }

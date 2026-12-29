@@ -49,8 +49,8 @@ const hamn = (id: string): [number, number] => {
   return [d.lat, d.lng]
 }
 
-type Brytare = 'utanGallring' | 'utanFritt' | 'utanUppskattning' | 'utanKorridor'
-const stang = () => { sokProv.utanGallring = false; sokProv.utanFritt = false; sokProv.utanUppskattning = false; sokProv.utanKorridor = false; sokProv.baraKorridor = false; sokProv.korridor = 0; sokProv.matUtanfor = false }
+type Brytare = 'utanGallring' | 'utanFritt' | 'utanUppskattning' | 'utanKorridor' | 'utanSnabbsvar'
+const stang = () => { sokProv.utanGallring = false; sokProv.utanFritt = false; sokProv.utanUppskattning = false; sokProv.utanKorridor = false; sokProv.utanSnabbsvar = false; sokProv.baraKorridor = false; sokProv.korridor = 0; sokProv.matUtanfor = false }
 
 /** Kostnaden i de två sökningarna (åtta steg, långa steg) och linjen, med en genväg avstängd eller ingen. */
 function sok(fran: string, till: string, brytare?: Brytare, baraKorridor = false, korridor = 0): { kostnad: number[]; avst: number[]; utanfor: number[]; vag: Array<[number, number]> | null } {
@@ -147,7 +147,7 @@ describe('sökningen hittar den billigaste vägen', () => {
  * bara gäller rutan intill land (AVST_FORST 0), och ett efterarbete som
  * rätar ut linjen utan att räkna landnärheten.
  */
-function naraLand(vag: Array<[number, number]>): { nara: number; langd: number } {
+function naraLand(vag: Array<[number, number]>, hopp = 400, rutor = 2): { nara: number; langd: number } {
   const meter = (a: [number, number], b: [number, number]): number =>
     Math.hypot((b[0] - a[0]) * 111_320, (b[1] - a[1]) * 111_320 * Math.cos((a[0] * Math.PI) / 180))
   let langd = 0
@@ -157,8 +157,8 @@ function naraLand(vag: Array<[number, number]>): { nara: number; langd: number }
     const a = vag[i - 1]!, b = vag[i]!, l = meter(a, b), n = Math.max(1, Math.round(l / 10))
     for (let k = 0; k < n; k++) {
       const t = (k + 0.5) / n, s = gatt + t * l
-      if (s < 400 || s > langd - 400) continue
-      if (landavstandRutor(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])) <= 2) nara += l / n
+      if (s < hopp || s > langd - hopp) continue
+      if (landavstandRutor(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])) <= rutor) nara += l / n
     }
     gatt += l
   }
@@ -182,17 +182,65 @@ describe('linjen håller avstånd till land där det finns plats', () => {
   }
 })
 
+/**
+ * UTFARTEN HÅLLER AVSTÅNDET. Ruttens första och sista ben dras rakt från
+ * bryggan (utfartFran i landMask.ts), och bortom de första 150 m får det
+ * benet inte kosta mer i landnärhet än vägen det ersätter.
+ *
+ * MÄTT 2026-12-29 av en oberoende granskning, innan regeln fanns: Tranholmen
+ * till Bosön började med ett rakt ben på 1,2 km som gick inom en ruta från
+ * land 560 till 860 m från bryggan. Med regeln: första benet är 920 m och
+ * linjen går ingenstans inom två rutor från land, räknat från 150 m från
+ * ändarna.
+ */
+describe('utfarten drar inte linjen tillbaka mot land', () => {
+  it('tranholmen till boson: inget av linjen inom två rutor från land, från 150 m från ändarna', () => {
+    const { vag } = sok('tranholmen', 'boson')
+    expect(vag).not.toBeNull()
+    expect(vagIRastervatten(vag!).ok).toBe(true)
+    expect(naraLand(vag!, 150, 2).nara).toBe(0)
+  }, 60_000)
+})
+
+/**
+ * SNABBSVAREN ÄNDRAR INGENTING. Efterarbetet frågar kartan över fritt vatten
+ * (friVid) innan det prövar en sträcka mot land ruta för ruta: i fri(), i
+ * friMedLuft() och i landVid(). Med utanSnabbsvar svarar kartan alltid noll,
+ * så att allt räknas den långa vägen. Linjen ska bli densamma.
+ *
+ * Vad provet fångar, prövat 2026-12-29 genom att ändra koden: ett snabbsvar
+ * i friMedLuft som släpper igenom en ruta för nära (friVid > n - 1), och ett
+ * i fri() som gör detsamma. Snabbsvaret i landVid används nästan bara
+ * utanför bandet kring vägen, dit efterarbetet sällan når: ett sådant som
+ * svarar "öppet vatten" en ruta för tidigt ändrar ingen av de här linjerna.
+ * Det fångas i stället av provet "kartan över avståndet till land stämmer".
+ */
+describe('snabbsvaren i efterarbetet ändrar inte linjen', () => {
+  for (const [fran, till] of [['smadalaroe', 'dalaroe'], ['saltsjobaden', 'gustavsberg'], ['grinda', 'gallno'], ['finnhamn', 'namdo']] as const) {
+    it(`${fran} till ${till}: samma linje med och utan snabbsvar`, () => {
+      const med = sok(fran, till), utan = sok(fran, till, 'utanSnabbsvar')
+      expect(med.vag).not.toBeNull()
+      expect(utan.vag).toEqual(med.vag)
+      expect(utan.avst).toEqual(med.avst)
+    }, 120_000)
+  }
+})
+
 describe('kartan över avståndet till land stämmer', () => {
   // Kartan räknas bara i ett band kring vägen, med två varv över raderna (se
-  // fyllLand i landMask.ts). Här jämförs varje ruta där den säger sig vara
-  // exakt med avståndet räknat på stället, ruta för ruta.
-  // MÄTT 2026-12-29: Finnhamn till Nämdö 166 221 rutor, Saltsjöbaden till
-  // Gustavsberg 41 210, inget fel.
+  // fyllLand i landMask.ts). Här jämförs avståndet som efterarbetet får
+  // (landVid) med avståndet räknat på stället: i varje ruta i bandet där
+  // kartan säger sig vara exakt, och utanför bandet i varje ruta där kartan
+  // över fritt vatten ger snabbsvaret eller är nära att ge det.
+  // MÄTT 2026-12-29: Finnhamn till Nämdö 166 221 rutor i bandet och
+  // 1 172 561 utanför, Saltsjöbaden till Gustavsberg 41 210 och 32 957,
+  // inget fel.
   for (const [fran, till] of [['finnhamn', 'namdo'], ['saltsjobaden', 'gustavsberg']] as const) {
     it(`${fran} till ${till}: samma avstånd i kartan som räknat på stället`, () => {
       expect(sok(fran, till).vag).not.toBeNull()
       const prov = landkartaProv()
       expect(prov.rutor).toBeGreaterThan(20_000)
+      expect(prov.utanforBandet).toBeGreaterThan(20_000)
       expect(prov.fel).toBe(0)
     }, 120_000)
   }
@@ -209,12 +257,26 @@ describe('sökningen är densamma varje gång', () => {
     expect(tva.avst).toEqual(ett.avst)
   }, 60_000)
 
-  it('kostnaden nollställs när en sträcka saknar väg', () => {
+  it('mätvärdena nollställs när en sträcka ligger utanför rastret', () => {
     sok('finnhamn', 'namdo')
-    // Mitt på land, långt från vatten: ingen väg, och förra sökningens kostnad får inte stå kvar.
-    stang()
+    // Väster om rastret (västkanten ligger vid 17,2 O): ingen sökning görs.
+    sokProv.matUtanfor = true
     expect(findRasterPath(59.60, 16.0, 59.61, 16.0)).toBeNull()
     expect(sokProv.kostnad).toEqual([-1, -1])
     expect(sokProv.kostnadAvst).toEqual([-1, -1])
-  })
+    expect(sokProv.utanfor).toEqual([-1, -1])
+  }, 60_000)
+
+  it('mätvärdena nollställs när en sträcka saknar väg', () => {
+    sok('finnhamn', 'namdo')
+    // Två vatten inne i rastret utan förbindelse. Sökningen med långa steg
+    // går igenom hela den största rutan utan att nå målet, och sökningen med
+    // åtta steg görs då inte (se kortasteVag). En oberoende granskning
+    // 2026-12-29 visade att förra sträckans värden då stod kvar på plats 0.
+    sokProv.matUtanfor = true
+    expect(findRasterPath(60.38613210693002, 18.34094205041416, 60.3046070925574, 18.358863786517368)).toBeNull()
+    expect(sokProv.kostnad).toEqual([-1, -1])
+    expect(sokProv.kostnadAvst).toEqual([-1, -1])
+    expect(sokProv.utanfor).toEqual([-1, -1])
+  }, 120_000)
 })

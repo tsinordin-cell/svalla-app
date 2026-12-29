@@ -91,7 +91,7 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  *
  * Alla tre är provade om 2026-12-29 en gång till, sedan linjen håller
  * avstånd till land där det finns plats (AVSTÅND TILL LAND i landMask.ts).
- * Samma led som förut: linjerna ligger som mest 97, 253 och 99 m från de
+ * Samma led som förut: linjerna ligger som mest 97, 254 och 99 m från de
  * gamla. Fjäderholmarna: 6,6 km och 9 punkter blev 6,7 och 16. Sandhamn:
  * 58,3 km och 42 punkter blev 59,2 och 90. Vaxholm: 20,0 km och 17 punkter
  * blev 20,3 och 29. Punkterna är fler för att en udde som rundas på avstånd
@@ -102,12 +102,26 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * Skarpöbron nordost om Vaxholm (59,40776 N, 18,36994 E), i sundets
  * trängsta del. Förut 12,5 m på samma ställe.
  *
+ * Fjäderholmarna och Sandhamn är provade om samma dag en tredje gång, sedan
+ * det raka benet från bryggan (utfarten) håller avståndet till land som
+ * resten av linjen gör. Bara linjernas sista stycke är ändrat: Fjäderholmarna
+ * 16 punkter blev 17, och sista benet in mot bryggan 197 m i stället för
+ * 270. Sandhamn 90 punkter blev 93. Längderna är desamma på hundra meter när
+ * (6,7 och 59,2 km), och linjerna ligger lika långt från dem som fanns före
+ * dagens ändringar (97 och 254 m). Vaxholm är oförändrad. 0 prov på land,
+ * provade var halv meter (13 501 och 118 709 prov), och ingen korsar en
+ * brygga. Sandhamn går som närmast land på samma ställe som ovan (17,5 m).
+ * Fjäderholmarna går 65,6 m från land i inloppet till hamnen, cirka 240 m
+ * från bryggan (59,32970 N, 18,17188 E). Det är samma mått som gav 91,5 m
+ * ovan: måttet räknar med benet som börjar 303 m från bryggan, och det benet
+ * slutar nu i den punkten. Linjen fram till 303 m från bryggan är oförändrad.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> = {
-  'stockholm-fjaderholmarna': { km: 6.7, punkter: 16, avtryck: '8a6d2ab1db12f243' },
-  'stockholm-sandhamn': { km: 59.2, punkter: 90, avtryck: 'ca879142dccd102e' },
+  'stockholm-fjaderholmarna': { km: 6.7, punkter: 17, avtryck: 'ca91ee315ef0b891' },
+  'stockholm-sandhamn': { km: 59.2, punkter: 93, avtryck: 'e4afcc4516b39abd' },
   'stockholm-vaxholm': { km: 20.3, punkter: 29, avtryck: 'bfbdcbd62f07951c' },
 }
 

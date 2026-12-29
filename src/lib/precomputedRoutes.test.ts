@@ -148,7 +148,7 @@ describe('precomputed-routes', () => {
     // 2026-12-29: linjen håller avstånd till land där det finns plats
     // (AVSTÅND TILL LAND i landMask.ts). Vaxholm 20,0 → 20,3 km, Sandhamn
     // 58,3 → 59,2 och Möja 55,0 → 56,2. MÄTT: samma led som förut, den nya
-    // linjen ligger som mest 99, 253 och 225 m från den gamla. Sandhamn är nu
+    // linjen ligger som mest 99, 254 och 225 m från den gamla. Sandhamn är nu
     // 32,0 sjömil i stället för 31,5. Texten på /stockholms-skargard står
     // kvar på 31 sjömil: den vilar på Båtturistguidens distanstabell (31 nm
     // längs utprickad led, KÄLLA vid Sandhamnskortet), och bara källraderna
