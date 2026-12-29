@@ -53,11 +53,14 @@ export default function FollowListButton({
   mode,
   count,
   dark = true,
+  rad = false,
 }: {
   userId: string
   mode:   'followers' | 'following'
   count:  number
   dark?:  boolean
+  /** Antal och ord på samma rad, i vanlig textstorlek (egna profilen). */
+  rad?:   boolean
 }) {
   const [open,    setOpen]    = useState(false)
   const [users,   setUsers]   = useState<ListUser[]>([])
@@ -112,6 +115,16 @@ export default function FollowListButton({
 
   return (
     <>
+      {rad ? (
+        <button
+          onClick={openSheet}
+          aria-label={`${count} ${label}, visa listan`}
+          className="press-feedback"
+          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, minHeight: 44, font: 'inherit', fontSize: 14, color: 'var(--txt2)', WebkitTapHighlightColor: 'transparent' }}
+        >
+          <strong style={{ color: 'var(--txt)', fontWeight: 700 }}>{count}</strong> {label}
+        </button>
+      ) : (
       <button
         onClick={openSheet}
         aria-label={`Visa ${label}`}
@@ -125,6 +138,7 @@ export default function FollowListButton({
         <div style={{ fontSize: 18, fontWeight: 600, color: dark ? '#fff' : 'var(--txt)', lineHeight: 1, letterSpacing: '-0.3px' }}>{count}</div>
         <div style={{ fontSize: 9, fontWeight: 600, color: dark ? 'rgba(255,255,255,0.7)' : 'var(--txt3)', marginTop: 3, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label}</div>
       </button>
+      )}
 
       {open && (
         <Backdrop onClick={() => setOpen(false)}>
