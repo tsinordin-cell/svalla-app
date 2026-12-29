@@ -11,9 +11,10 @@ import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import Flikar from '../Flikar'
+import { Laddar } from '../ikoner'
 import { OB_CSS } from '../stil'
 
-const OmbordKarta = dynamic(() => import('../OmbordKarta'), { ssr: false, loading: () => <div className="ob-yta" /> })
+const OmbordKarta = dynamic(() => import('../OmbordKarta'), { ssr: false, loading: () => <Laddar /> })
 
 export type Kort = {
   slug: string; namn: string; lat: number; lng: number; historia: string
@@ -41,7 +42,7 @@ export default function OarVy({ kort }: { kort: Kort[] }) {
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
             <OmbordKarta nalar={kort.map(x => ({ id: x.slug, namn: x.namn, lat: x.lat, lng: x.lng, lage: x.slug === vald ? 'nu' : 'vantar' }))}
-              bat={null} vy={k ? { typ: 'plats', lat: k.lat, lng: k.lng, zoom: 12.3 } : { typ: 'allt' }} tackt={tackt ?? 0}
+              bat={null} vy={k ? { typ: 'plats', lat: k.lat, lng: k.lng, zoom: 11.6 } : { typ: 'allt' }} tackt={tackt ?? 0}
               luftTopp={k ? 96 : 60} luftHoger={k?.foto && window.innerWidth < 900 ? 104 : 0} onNal={valj} foljText={k ? `Visa ${k.namn}` : 'Visa alla öar'} etikett="Karta med Thorkel på öarna" />
           </div>
           <div className="ob-glas">
