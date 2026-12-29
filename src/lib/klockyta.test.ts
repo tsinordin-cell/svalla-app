@@ -45,6 +45,11 @@ describe('ytan bakom telefonens klocka', () => {
   it('den gömda toppraden flyttas förbi klockan, annars syns den där', () => {
     expect(block).toMatch(/\.app-topbar--gomd \{ transform: translateY\(calc\(-100% - env\(safe-area-inset-top, 0px\)\)\); \}/)
   })
+  it('kartsidorna har inget band, och färgen från förra sidan släpps där', () => {
+    expect(css).toContain('body:has(.upptack-shell) .statusrad { display: none; }')
+    expect(css).toContain('body:has(.rv-grid) .statusrad { display: none; }')
+    expect(styrning).toMatch(/if \(!hojd\) \{[\s\S]{0,260}removeProperty\('background-color'\) \}\s+return/)
+  })
   it('allt återställs vid sidbyte', () => {
     expect(styrning).toContain("band.style.background = ''; band.style.position = ''; body.style.removeProperty('background-color')")
     expect(readFileSync('src/components/Statusrad.tsx', 'utf8')).toMatch(/useEffect\(\(\) => \(ref\.current \? styrKlockan\(ref\.current\) : undefined\), \[path\]\)/)

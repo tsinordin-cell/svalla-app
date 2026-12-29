@@ -95,7 +95,11 @@ export function styrKlockan(band: HTMLElement): (() => void) | undefined {
     bild = 0
     if (stoppad) return // en fördröjd koll från sidan man just lämnade
     const hojd = band.offsetHeight
-    if (!hojd) return // Utforska: kartan går ända upp (globals.css)
+    if (!hojd) { // Utforska och ruttsidan: kartan går ända upp, och globals.css väljer klockans färg.
+      // Färgen från sidan man kom ifrån får inte ligga kvar, annars blir klockan vit på ljus karta.
+      if (senast) { senast = ''; forsta = true; body.style.removeProperty('background-color') }
+      return
+    }
     const tema = document.documentElement.getAttribute('data-theme') === 'dark'
     const hav = tema ? HAV_MORKT_TEMA : HAV, ljust = tema ? LJUST_MORKT_TEMA : 'var(--bg)'
     const rad = radUnder(hojd)

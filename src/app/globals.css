@@ -468,8 +468,10 @@ img {
    ritas i webbläsaren, och då fick den här regeln tag i den: 14 knappar i fyra
    filer, bland dem "Ändra" vid restiden och raderna i planeraren, låg på en
    mörk platta i mörkt tema. En yta som verkligen har oskärpa har ett annat
-   värde än unset och träffas som förut. */
-[data-theme="dark"] [style*="backdrop-filter"]:not([style*="backdrop-filter: unset"]) {
+   värde än unset och träffas som förut.
+   :where() håller regeln lika svag som före undantaget. Utan den vann regeln över
+   .app-topbar--genomskinlig, och Profil fick en mörk platta över den blågröna toppen (2026-12-29). */
+[data-theme="dark"] [style*="backdrop-filter"]:where(:not([style*="backdrop-filter: unset"])) {
   background: rgba(9, 21, 35, 0.90) !important;
 }
 
