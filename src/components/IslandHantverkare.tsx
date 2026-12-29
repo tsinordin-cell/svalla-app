@@ -2,6 +2,8 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import HantverkarKort from '@/components/HantverkarKort'
 import { getHantverkareForIsland } from '@/app/o/hantverkare-data'
+import { hamtaBilder } from '@/lib/hantverkarBilderData'
+import { medBilder } from '@/lib/hantverkarBildRegler'
 
 /**
  * IslandHantverkare — avsnittet på ösidan som leder vidare till hantverkarsidan.
@@ -19,7 +21,7 @@ import { getHantverkareForIsland } from '@/app/o/hantverkare-data'
  */
 const SMAKPROV = 3
 
-export default function IslandHantverkare({
+export default async function IslandHantverkare({
   islandSlug,
   islandName,
   utanBat = false,
@@ -32,7 +34,8 @@ export default function IslandHantverkare({
   const alla = getHantverkareForIsland(islandSlug)
   if (alla.length === 0) return null
 
-  const visade = alla.slice(0, SMAKPROV)
+  const bilder = await hamtaBilder()
+  const visade = alla.slice(0, SMAKPROV).map(h => medBilder(h, bilder.get(h.slug)))
   const fler = alla.length - visade.length
 
   return (
@@ -48,7 +51,7 @@ export default function IslandHantverkare({
         }}>
           <Icon name="wrench" size={16} stroke={1.9} />
         </div>
-        <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--txt)', margin: 0 }}>
+        <h2 style={{ fontSize: 24, lineHeight: 1.2, fontWeight: 700, color: 'var(--txt)', margin: 0 }}>
           Hantverkare och service{islandName ? ` på ${islandName}` : ' på ön'}
         </h2>
       </div>

@@ -9,6 +9,15 @@ const RADER = [
   { slug: 'nyar-skargarden', dag: '2027-01-02', fore: 'Djurönäset på Djurö har ett nyårspaket', efter: 'Djurönäset på Djurö hade ett nyårspaket' },
   { slug: 'vinter-bohuslan', dag: '2027-01-07', fore: 'Parken har öppet under jullovet', efter: 'Parken hade öppet under jullovet' },
   { slug: 'weekendresa-host-havet', dag: '2027-01-07', fore: 'Under jullovet har parken öppet', efter: 'Under jullovet hade parken öppet' },
+  // Raderna från /team-kortet för vecka 53 (2026-12-28).
+  { slug: 'weekendresa-host-havet', dag: '2026-12-31', fore: 'Havets Hus har öppet varje dag', efter: 'Havets Hus hade öppet varje dag' },
+  { slug: 'romantisk-skargard', dag: '2026-12-31', fore: 'och har ett nyårspaket med incheckning', efter: '20 december, och ett nyårspaket med incheckning' },
+  { slug: 'skargard-pa-budget', dag: '2027-01-11', fore: 'jullovet pågår', efter: 'jullovet var 15 december' },
+  { slug: 'vinter-oland', dag: '2027-01-12', fore: 'håller sedan stängt', efter: 'höll sedan stängt' },
+  { slug: 'november-skargard', dag: '2027-01-17', fore: 'Kusthotellets restaurang har vintertider', efter: 'Kusthotellets restaurang hade vintertider' },
+  { slug: 'weekendresa-host-havet', dag: '2027-01-17', fore: 'Restaurangen har vintertider', efter: 'Restaurangen hade vintertider' },
+  { slug: 'wellness-retreat-skargarden', dag: '2027-01-18', fore: 'finns RE:START yogaretreat', efter: 'finns Gnistrande vinterretreat' },
+  { slug: 'wellness-retreat-skargarden', dag: '2027-01-25', fore: 'finns Gnistrande vinterretreat', efter: 'finns en yogaretreat med Petra Wireklint' },
 ]
 
 // 23:59 svensk tid kvällen före bytesdagen, och 00:01 på bytesdagen (vintertid, UTC+1).
@@ -85,6 +94,17 @@ describe('nyårsguiden efter trettondagen', () => {
     expect(text).toContain('vilka har nyårspaket')
     expect(text).toContain('Nyårsafton torsdag 31 december: trafiken går som en lördag.')
     expect(text).not.toContain('gick som')
+  })
+})
+
+describe('frågor och svar i romantisk-skargard', () => {
+  it('byter nyårshelgen till dåtid den 31 december', () => {
+    const svar = GUIDES.find(g => g.slug === 'romantisk-skargard')!.faqs!.map(f => f.a).join(' ')
+    const fore = losDatumbyten(svar, kvallenFore('2026-12-31'))
+    const efter = losDatumbyten(svar, strax('2026-12-31'))
+    expect(fore).toContain('20 december 2026 och har en nyårshelg med incheckning 30 december.')
+    expect(efter).toContain('20 december 2026 och en nyårshelg med incheckning 30 december.')
+    expect(fore + efter).not.toContain('{{fran:')
   })
 })
 
