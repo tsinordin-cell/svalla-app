@@ -55,6 +55,523 @@ export type Bestallning = {
 
 /** Fylls av faktagranskningen; nycklar är öarnas slug. */
 export const BESTALLNING: Record<string, Bestallning[]> = {
+  "kalvsund": [
+    // KÄLLA: https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html (läst 2026-12-29)
+    {
+      "linje": "Västtrafik linje 296",
+      "krav": "vissa",
+      "galler": "Mot Grötö: den sista turen alla dagar, och på lördagar och söndagar även nattturen och två tidiga morgonturer. Mot Öckerö: de två sista turerna alla dagar, och på lördagar och söndagar även nattturen och tre tidiga morgonturer.",
+      "senast": [
+        {
+          "kod": "C",
+          // KÄLLA: https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html (läst 2026-12-29)
+          "text": "Turen måste förbeställas senast 30 min före avresa. Burö tel: 0706-012604, Polstjernan tel: 0706-012605."
+        }
+      ],
+      "via": "Tel: 0706-012604 (färjan Burö) eller 0706-012605 (färjan Polstjernan)",
+      "telefon": "+46706012604",
+      "tabell": {
+        "namn": "tidtabellen för linje 296",
+        "url": "https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html"
+      },
+      "operatorUrl": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014629600000/",
+      "operator": "Västtrafik",
+      "giltigFran": "2026-12-13",
+      "giltigTill": "2027-12-11",
+      "kalla": "https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "baro": [
+    // KÄLLA: https://www.gladalaxen.com/kontakta-oss/ (läst 2026-12-29). Regeln hör inte till någon tabell med giltighetstid. giltigTill är dagen för nästa kontroll.
+    {
+      "linje": "Glada Laxens hämtning med båt",
+      "krav": "alla",
+      "rubrik": "Hämtningen måste bokas i förväg",
+      "galler": "All hämtning till Bärö från färjfästena på Kumlinge och Enklinge. Det finns ingen båt med tidtabell till ön.",
+      "senast": [
+        {
+          "kod": "Förbokas",
+          // KÄLLA: https://www.gladalaxen.com/kontakta-oss/ (läst 2026-12-29)
+          "text": "Kommer ni med färjorna så ring i förhand och så kommer vi överens om var vi hämtar er, antingen vid Kumlinge eller Enklinge färjfäste då färjan anländer."
+        }
+      ],
+      "via": "Restaurang Glada Laxen, tel. +358 45 7555 5304",
+      "telefon": "+3584575555304",
+      "operatorUrl": "https://www.gladalaxen.com/kontakta-oss/",
+      "operator": "Glada Laxen",
+      "giltigFran": "2026-12-29",
+      "giltigTill": "2027-03-29",
+      "utanTabell": true,
+      "kalla": "https://www.gladalaxen.com/kontakta-oss/",
+      "kontrollerad": "2026-12-29"
+    },
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Norra linjen, Hummelvik–Torsholma",
+      "krav": "vissa",
+      "rubrik": "Vissa turer måste bokas i förväg",
+      "galler": "Färjans stopp på Enklinge (anmärkning 1), och måndagens tur mitt på dagen från Hummelvik till Kumlinge och eftermiddagsturen tillbaka, båda med M/S Knipan (anmärkning B). Övriga turer till Kumlinge är inte märkta för bokning.",
+      "senast": [
+        {
+          "kod": "1",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Angörs mot bokning till Ålandstrafiken senast 1 h före avg. i starthamn."
+        },
+        {
+          "kod": "B, 1 januari till 8 juni och 17 augusti till 31 december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Trafikerar alla veckor, men jämna veckor som bränsletur som bokas senast ons kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        },
+        {
+          "kod": "B, 9 juni till 16 augusti",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Bränsletur som bokas senast fre kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Norra linjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "brando": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Norra linjen, Hummelvik–Torsholma",
+      "krav": "vissa",
+      "rubrik": "Vissa turer måste bokas i förväg",
+      "galler": "Måndagens tur mitt på dagen från Hummelvik till Torsholma, med M/S Knipan (anmärkning B). Övriga turer mellan Hummelvik och Torsholma är inte märkta för bokning.",
+      "senast": [
+        {
+          "kod": "B, 1 januari till 8 juni och 17 augusti till 31 december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Trafikerar alla veckor, men jämna veckor som bränsletur som bokas senast ons kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        },
+        {
+          "kod": "B, 9 juni till 16 augusti",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Bränsletur som bokas senast fre kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Norra linjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-osnas.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Norra linjen, Osnäs–Åva (M/S Ådan)",
+      "krav": "vissa",
+      "rubrik": "Vissa turer måste bokas i förväg",
+      "galler": "Bara de extra turerna fem fredagar i juni och juli (anmärkning C). Alla ordinarie turer mellan Osnäs och Åva går utan bokning.",
+      "senast": [
+        {
+          "kod": "C",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-osnas.pdf (läst 2026-12-29)
+          "text": "Körs endast vid bränsletransport fre 18/6, 2/7, 9/7, 16/7, 23/7 som bokats hos Ålandstrafiken senast torsdag kl. 12:00, men avg. kl. 09:55 är ingen bränsletransport."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "turlistan för Osnäs–Åva 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-osnas.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-osnas.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+    // KÄLLA: https://www.brando.ax/kollektivtrafiken-i-brando/ (läst 2026-12-29). Turlistan har ingen giltighetstid för 2027. giltigTill är dagen för nästa kontroll.
+    {
+      "linje": "Brändö kommuns kollektivtrafik på land",
+      "krav": "alla",
+      "rubrik": "Kommunens taxiturer måste bokas i förväg",
+      "galler": "Taxiturerna mellan byarna och färjorna i Åva och Torsholma, enligt kommunens turlista.",
+      "senast": [
+        {
+          "kod": "Förbokas",
+          // KÄLLA: https://www.brando.ax/kollektivtrafiken-i-brando/ (läst 2026-12-29)
+          "text": "Bokningen av kollektivtrafik görs dagen innan per telefon +358 (0)40 754 0655."
+        }
+      ],
+      "via": "Brändö trafik, tel. +358 (0)40 754 0655",
+      "telefon": "+358407540655",
+      "operatorUrl": "https://www.brando.ax/kollektivtrafiken-i-brando/",
+      "operator": "Brändö kommun",
+      "giltigFran": "2026-12-29",
+      "giltigTill": "2027-03-29",
+      "utanTabell": true,
+      "kalla": "https://www.brando.ax/kollektivtrafiken-i-brando/",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "foglo": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-foglo.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafiken Föglölinjen (M/S Skarven)",
+      "krav": "vissa",
+      "galler": "Januari till maj och september till december: den sista turen från Degerby alla dagar och från Svinö alla dagar utom fredag (1), den första turen på lördagar och söndagar från båda hamnarna (2) samt en morgontur från Svinö och en eftermiddagstur från Degerby på torsdagar, som är bränsleturer (B). Juni till augusti: lördagens två första turer och söndagens första från Degerby, och den första turen på lördagar och söndagar från Svinö (2). Vid helger gäller avvikelserna i turlistan.",
+      "senast": [
+        {
+          "kod": "1",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-foglo.pdf (läst 2026-12-29)
+          "text": "Trafikeras mot beställning till färjan senast kl. 21:30."
+        },
+        {
+          "kod": "2",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-foglo.pdf (läst 2026-12-29)
+          "text": "Mot beställning till färjan dagen före senast kl. 21:30."
+        },
+        {
+          "kod": "B",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-foglo.pdf (läst 2026-12-29)
+          "text": "Bränsletur tors kl. 08:20/17:30, endast mot bokning senast mån kl. 12:00 hos Ålandstrafiken. Begränsad kapacitet."
+        }
+      ],
+      "via": "M/S Skarven, tel: +358 401 733 600. Bränsleturer (B) hos Ålandstrafiken, tel: +358 18 25 600",
+      "tabell": {
+        "namn": "turlistan för Föglölinjen 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-foglo.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-foglo.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafiken Södra linjen, Överö på Föglö",
+      "krav": "alla",
+      "rubrik": "Färjan från Överö måste beställas",
+      "galler": "Alla turer från Överö. Från Långnäs till Överö beställer du inte, utan ställer dig i kön i hamnen, enligt Föglö kommun.",
+      "senast": [
+        {
+          "kod": "1",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+          "text": "Överö angöres mot beställning till färjan senast 45 min före ankomst till Överö. Överö–Långnäs kan inte bokas."
+        }
+      ],
+      "via": "Färjan som kör turen: M/S Gudingen +358 407 693 687, M/S Skiftet +358 400 350 265 eller M/S Viggen +358 400 330 455",
+      "tabell": {
+        "namn": "turlistan för Södra linjen 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "groto": [
+    // KÄLLA: https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html (läst 2026-12-29)
+    {
+      "linje": "Västtrafik linje 296",
+      "krav": "vissa",
+      "galler": "Den sista kvällsturen från Öckerö och de två sista turerna från Grötö, alla dagar. På lördagar och söndagar också nattturen och de tre tidigaste morgonturerna, i båda riktningarna. Reglerna gäller även om du stiger på i Framnäs (anmärkning C).",
+      "senast": [
+        {
+          "kod": "C",
+          // KÄLLA: https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html (läst 2026-12-29)
+          "text": "Turen måste förbeställas senast 30 min före avresa. Burö tel: 0706-012604, Polstjernan tel: 0706-012605."
+        }
+      ],
+      "via": "Tel: 0706-012604 (färjan Burö) eller 0706-012605 (färjan Polstjernan)",
+      "telefon": "+46706012604",
+      "tabell": {
+        "namn": "tidtabellen för linje 296",
+        "url": "https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html"
+      },
+      "operatorUrl": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014629600000/",
+      "operator": "Västtrafik",
+      "giltigFran": "2026-12-13",
+      "giltigTill": "2027-12-11",
+      "kalla": "https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "jurmo": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-jurmo.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens linje Åva–Jurmo (M/S Doppingen)",
+      "krav": "alla",
+      "rubrik": "Alla turer måste bokas i förväg",
+      "galler": "Alla turer åt båda hållen, alla dagar året runt. De flesta är märkta 1. De tidigaste morgonturerna och de senaste kvällsturerna är märkta 2.",
+      "senast": [
+        {
+          "kod": "1",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-jurmo.pdf (läst 2026-12-29)
+          "text": "Mot bokning senast 1 h före avgång till Ålandstrafiken."
+        },
+        {
+          "kod": "2",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-jurmo.pdf (läst 2026-12-29)
+          "text": "Mot bokning till Ålandstrafiken senast kl. 20:00."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Åva–Jurmolinjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-jurmo.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-jurmo.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "kokar": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafiken Södra linjen",
+      "krav": "vissa",
+      "galler": "Tisdagens första tur från Långnäs och sista tur från Kökar, när de är bränsleturer (B): udda veckor januari till april och 4 oktober till 31 december, varje vecka 1 maj till 8 juni och 17 augusti till 3 oktober. Dessutom fredagens sista tur från Galtby till Kökar 1 maj till 8 juni och 17 augusti till 3 oktober (3). Från 9 juni till 16 augusti är ingen tur till eller från Kökar märkt för beställning.",
+      "senast": [
+        {
+          "kod": "B januari till april och oktober till december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+          "text": "Trafikerar alla veckor, men udda veckor som bränsletur som bokas senast tors kl. 12:00 hos Ålandstrafiken."
+        },
+        {
+          "kod": "B maj till början av juni och mitten av augusti till början av oktober",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+          "text": "Bränsletur bokas senast mån kl. 12:00 hos Ålandstrafiken."
+        },
+        {
+          "kod": "3",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+          "text": "Angöres mot bokning till Ålandstrafiken senast 1 h före avg. i starthamn."
+        }
+      ],
+      "via": "Ålandstrafiken, tel: +358 18 25 600",
+      "tabell": {
+        "namn": "turlistan för Södra linjen 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "kumlinge": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Norra linjen, Hummelvik–Torsholma",
+      "krav": "vissa",
+      "rubrik": "Vissa turer måste bokas i förväg",
+      "galler": "Måndagens tur mitt på dagen från Hummelvik till Kumlinge och måndagens eftermiddagstur tillbaka, båda med M/S Knipan (anmärkning B). Övriga turer till Kumlinge är inte märkta för bokning.",
+      "senast": [
+        {
+          "kod": "B, 1 januari till 8 juni och 17 augusti till 31 december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Trafikerar alla veckor, men jämna veckor som bränsletur som bokas senast ons kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        },
+        {
+          "kod": "B, 9 juni till 16 augusti",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Bränsletur som bokas senast fre kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Norra linjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Brändö–Kumlingelinjen (M/S Bogoy)",
+      "krav": "alla",
+      "rubrik": "Alla turer måste bokas i förväg",
+      "galler": "Alla turer mellan Torsholma, Lappo och Kumlinge (anmärkning 2). Linjen går till Kumlinge bara från 1 januari till 8 juni och från 17 augusti till 31 december, på måndagar, onsdagar, fredagar och söndagar.",
+      "senast": [
+        {
+          "kod": "2",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf (läst 2026-12-29)
+          "text": "Trafikeras mot bokning till Ålandstrafiken senast 2 h före avgång i starthamn."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Brändö–Kumlingelinjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "lappo": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Norra linjen, Hummelvik–Torsholma",
+      "krav": "vissa",
+      "rubrik": "Vissa turer måste bokas i förväg",
+      "galler": "Flera turer lägger till på Lappo bara om någon har bokat (anmärkning 1), bland dem de tidiga morgonturerna från Hummelvik och de sena kvällsturerna åt båda hållen. För måndagens tur mitt på dagen med M/S Knipan gäller anmärkning B. Turer utan märkning lägger alltid till.",
+      "senast": [
+        {
+          "kod": "1",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Angörs mot bokning till Ålandstrafiken senast 1 h före avg. i starthamn."
+        },
+        {
+          "kod": "B, 1 januari till 8 juni och 17 augusti till 31 december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Trafikerar alla veckor, men jämna veckor som bränsletur som bokas senast ons kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        },
+        {
+          "kod": "B, 9 juni till 16 augusti",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Bränsletur som bokas senast fre kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Norra linjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Brändö–Kumlingelinjen (M/S Bogoy)",
+      "krav": "alla",
+      "rubrik": "Alla turer måste bokas i förväg",
+      "galler": "Alla turer till och från Lappo. De flesta är märkta 1. Turer som fortsätter till eller kommer från Kumlinge är märkta 2 och går inte från 9 juni till 16 augusti. Måndagens turer märkta B är bränsleturer med plats för högst 25 passagerare.",
+      "senast": [
+        {
+          "kod": "1",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf (läst 2026-12-29)
+          "text": "Trafikeras mot bokning till Ålandstrafiken kl. 09:30–18:30."
+        },
+        {
+          "kod": "2",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf (läst 2026-12-29)
+          "text": "Trafikeras mot bokning till Ålandstrafiken senast 2 h före avgång i starthamn."
+        },
+        {
+          "kod": "B, 1 januari till 8 juni och 17 augusti till 31 december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf (läst 2026-12-29)
+          "text": "Mån bränsletur mellan Torsholma–Lappo bokas senast ons kl. 12:00 hos Ålandstrafiken."
+        },
+        {
+          "kod": "B, 9 juni till 16 augusti",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf (läst 2026-12-29)
+          "text": "Mån bränsletur mellan Torsholma–Lappo, bokas senast fre kl. 12:00 hos Ålandstrafiken."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Brändö–Kumlingelinjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/11.12.2026-brku.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "rodhamn": [
+    // KÄLLA: https://fiskelyckan.ax/turer-till-rodhamn/ (läst 2026-12-29). Regeln hör inte till någon tabell med giltighetstid. giltigTill är dagen för nästa kontroll.
+    {
+      "linje": "Fiskelyckans båttur från Mariehamn",
+      "krav": "alla",
+      "rubrik": "Båtturen måste bokas i förväg",
+      "galler": "Alla turer med Fiskelyckan mellan Mariehamn och Rödhamn. Turerna går under sommarhalvåret.",
+      "senast": [
+        {
+          "kod": "Förbokas",
+          // KÄLLA: https://fiskelyckan.ax/turer-till-rodhamn/ (läst 2026-12-29)
+          "text": "Turen till Rödhamn är cirka 3 timmar lång eller enligt önskemål. Förbokas, se priser längst ned."
+        }
+      ],
+      "via": "Fiskelyckan, tel: +358 45 73 420 538",
+      "telefon": "+3584573420538",
+      "operatorUrl": "https://fiskelyckan.ax/turer-till-rodhamn/",
+      "operator": "Fiskelyckan",
+      "giltigFran": "2026-12-29",
+      "giltigTill": "2027-03-29",
+      "utanTabell": true,
+      "kalla": "https://fiskelyckan.ax/turer-till-rodhamn/",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "skaton": [
+    // KÄLLA: https://www.iphone.fskab.se/XT/Nartrafik/261213_270613/Nartrafik_844_261213_270613.pdf (läst 2026-12-29)
+    {
+      "linje": "X-trafiks Närtrafik linje 844",
+      "krav": "vissa",
+      "galler": "Alla turer med Närtrafik mellan Söderhamn och området Utvik Norra, måndag till fredag (anmärkning F). Den vanliga bussen, linje 62 till Utvik, har ingen anmärkning om beställning.",
+      "senast": [
+        {
+          "kod": "F",
+          // KÄLLA: https://www.iphone.fskab.se/XT/Nartrafik/261213_270613/Nartrafik_844_261213_270613.pdf (läst 2026-12-29)
+          "text": "Närtrafik körs med taxi och måste förbeställas senast två timmar före avgång på tel. 0771-49 79 39."
+        }
+      ],
+      "via": "Tel: 0771-49 79 39",
+      "telefon": "+46771497939",
+      "tabell": {
+        "namn": "tidtabellen för linje 844",
+        "url": "https://www.iphone.fskab.se/XT/Nartrafik/261213_270613/Nartrafik_844_261213_270613.pdf"
+      },
+      "operatorUrl": "https://xtrafik.se/flextrafik-nartrafik",
+      "operator": "X-trafik",
+      "giltigFran": "2026-12-13",
+      "giltigTill": "2027-06-13",
+      "kalla": "https://www.iphone.fskab.se/XT/Nartrafik/261213_270613/Nartrafik_844_261213_270613.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
   "sydkoster": [
     // KÄLLA: https://tidtabeller.vasttrafik.se/4899__0__LINE__20261213__20270515__469013e1-096e-4d5f-b42f-2844747584ee__0,0__2831489.html (läst 2026-12-29)
     {
@@ -2364,6 +2881,8 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
  * eller att texten säger att ingen beställning behövs). Testet i bestallning.test.ts kräver post eller undantag.
  */
 export const BESTALLNING_UNDANTAG: Record<string, string> = {
+  "kobba-klintar": "Ingen gällande tabell: de fasta turerna med förbindelsebåten från museifartyget Pommern gick 20 juni till 16 augusti 2026, och ingen turlista för 2027 var publicerad hos föreningen 29 december 2026. Föreningen ställer inget krav på förbokning av de fasta turerna. Ordet gäller turer på andra tider, som beställs direkt hos skepparen när vädret tillåter och saknar beställningsgräns.",
+  "silverskar": "Ingen linje med tidtabell: ön hyrs ut till en grupp i taget, och anläggningens egen båt från Skatan i Saltvik hämtar bara gäster som har bokat vistelsen. Det finns inga turer med beställningsregel att visa.",
   "hallo": "Från Kungshamn måste både utresan och hemresan bokas hos skepparen utanför högsommaren, enligt Utpost Hållö (utposthallo.se/transport) och HållöExpressen (halloexpressen.se): Zitabåten på våren, och HållöExpressen i juni före midsommar och från slutet av augusti till slutet av november. I högsommartrafiken, vecka 26 till 34, behövs ingen förbokning. Hållöfärjan från Smögen kör dagligen på sommaren och lördagar i maj, juni och september, och anger inget krav på bokning. Datumen på Utpostens sida saknar årtal och ingen tabell för 2027 var publicerad den 29 december 2026, så det finns ingen giltighetstid att visa i rutan.",
   "baggen": "Ingen linje med tidtabell: enda kollektiva vägen hit är Nordisk Sjötaxis båttaxi från Bondökanalen på sommaren, där varje tur bokas direkt hos företaget (070-646 29 57, nordisk-sjotaxi.se). Turbåten från Piteå gick 2026 till Stenskär, inte hit. Företaget anger ingen bokningsgräns för turer i Piteå skärgård, så det finns ingen regel eller giltighetstid att visa i rutan.",
   "bramon": "Ingen linje med tidtabell: Länsstyrelsen anger att man tar sig hit med egen båt eller själv ordnar båttransport i Lörudden, så det finns inga turer med beställningsregel att visa. Kontaktuppgifter till dem som kör finns på Brämö hamnlags sida.",
