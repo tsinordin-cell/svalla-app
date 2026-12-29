@@ -21,11 +21,11 @@ export default function Page() {
   const kort: Kort[] = URVAL.flatMap(slug => {
     const o = ALL_ISLANDS.find(i => i.slug === slug), p = ISLAND_COORDS.find(c => c.slug === slug)
     const lat = o?.lat ?? p?.lat, lng = o?.lng ?? p?.lng, vag = o?.getting_there[0], historia = o?.did_you_know
-    if (!o || lat === undefined || lng === undefined || !vag || !historia) return []
+    if (!o || lat === undefined || lng === undefined || !vag?.from || !historia) return []
     const b = OBILDER[slug]
     return [{
       slug, namn: o.name, lat, lng, historia,
-      vag: { satt: vag.method, fran: vag.from, tid: vag.time },
+      vag: { satt: vag.method, fran: vag.from, tid: vag.time ?? '' },
       foto: b ? { url: b.url, kalla: b.kalla, text: `${b.fotograf ?? ''} (${b.licens})` } : null,
     }]
   })
