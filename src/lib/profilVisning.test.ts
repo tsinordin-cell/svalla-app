@@ -89,3 +89,8 @@ it('GPS-spår följer bara med där kartan syns', () => {
   const t = (image: string | null) => ({ image, route_points: [1] })
   expect(medLagomSpar([t(null), t('x'), t(null), t(null), t(null), t(null)]).map(x => !!x.route_points)).toEqual([true, false, true, true, true, false])
 })
+
+it('varje märke har sin egen ikon', () => {
+  const ikoner = ACHIEVEMENTS.map(a => a.icon)
+  expect(ikoner.filter((x, i) => ikoner.indexOf(x) !== i)).toEqual([])
+})
