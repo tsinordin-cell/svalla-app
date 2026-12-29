@@ -241,7 +241,10 @@ export const BRYGGOR: Array<{ namn: string; km: number }> = [
   { namn: "Vaxholm", km: 21.18 },
 ]
 
-/** Kilometer mot minuter ur tidtabellen, ut mot Vaxholm. Snabb och långsam tur. */
+/**
+ * Kilometer mot minuter, ut mot Vaxholm. Snabb och långsam tur.
+ * KÄLLA: Waxholmsbolagets tidtabell sommaren 2026, tur 1201 (55 min) och 0403 (80 min).
+ */
 export const TIDER: Record<Tur, Array<[number, number]>> = {
   '55': [[0, 0], [5.21, 15], [11.12, 27], [12.0, 32], [21.18, 55]],
   '80': [[0, 0], [11.12, 38], [12.0, 43], [19.45, 70], [21.18, 80]],

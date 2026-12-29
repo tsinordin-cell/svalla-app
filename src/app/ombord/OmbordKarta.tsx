@@ -52,11 +52,11 @@ function nalHtml(n: Nal, nara: boolean): { html: string; d: number } {
 
 /** Skärgårdsbåten uppifrån. Egen ritning, ingen verklig båt. */
 const BAT_SVG = '<svg viewBox="0 0 40 64" width="34" height="54" aria-hidden="true">' +
-  '<path d="M20 2C29 12 34 21 34 32v22a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V32C6 21 11 12 20 2z" fill="#fff" stroke="#143f5c" stroke-width="2.6" stroke-linejoin="round"/>' +
-  '<path d="M20 13c4.6 5 7 10.4 7 16H13c0-5.6 2.4-11 7-16z" fill="#dbe8f0"/>' +
-  '<rect x="12" y="31" width="16" height="22" rx="3" fill="#1e5c82"/>' +
-  '<path d="M12 36h16M12 41h16M12 46h16" stroke="#fff" stroke-width="1.6" opacity=".55"/>' +
-  '<circle cx="20" cy="50" r="2.6" fill="#c96e2a"/></svg>'
+  '<path d="M20 2C29 12 34 21 34 32v22a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V32C6 21 11 12 20 2z" fill="white" stroke="var(--sea)" stroke-width="2.6" stroke-linejoin="round"/>' +
+  '<path d="M20 13c4.6 5 7 10.4 7 16H13c0-5.6 2.4-11 7-16z" fill="var(--sea-xl)"/>' +
+  '<rect x="12" y="31" width="16" height="22" rx="3" fill="var(--sea)"/>' +
+  '<path d="M12 36h16M12 41h16M12 46h16" stroke="white" stroke-width="1.6" opacity=".55"/>' +
+  '<circle cx="20" cy="50" r="2.6" fill="var(--acc)"/></svg>'
 
 export default function OmbordKarta({ nalar, bryggor, bat, fokus, tackt, luftTopp = 56, onNal, foljText, etikett }: Props) {
   const ytaRef = useRef<HTMLDivElement>(null)
@@ -128,8 +128,8 @@ export default function OmbordKarta({ nalar, bryggor, bat, fokus, tackt, luftTop
       if (bat) {
         const linje = RUTT.map(p => [p[0], p[1]] as [number, number])
         L.polyline(linje, { color: 'rgba(30,92,130,0.30)', weight: 9, lineJoin: 'round', interactive: false }).addTo(map)
-        L.polyline(linje, { color: '#fff', weight: 4, opacity: 0.9, lineJoin: 'round', dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(map)
-        akt.current = L.polyline([], { color: 'var(--teal, #1e5c82)', weight: 4.5, opacity: 0.95, lineJoin: 'round', interactive: false }).addTo(map)
+        L.polyline(linje, { color: 'white', weight: 4, opacity: 0.9, lineJoin: 'round', dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(map)
+        akt.current = L.polyline([], { color: 'var(--sea)', weight: 4.5, opacity: 0.95, lineJoin: 'round', interactive: false }).addTo(map)
         const start = plats(bat.current.km)
         const skepp = L.marker(start, {
           interactive: false, keyboard: false, zIndexOffset: 900,
