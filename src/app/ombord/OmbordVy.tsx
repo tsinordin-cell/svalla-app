@@ -26,7 +26,7 @@ const OmbordKarta = dynamic(() => import('./OmbordKarta'), { ssr: false, loading
 const PLATSER = KLIPP.filter(k => k.lat !== undefined)
 const BRYGGPLATS = BRYGGOR.map(b => { const [lat, lng] = plats(b.km); return { namn: b.namn, lat, lng } })
 /** Provturen: så många minuter går på en sekund när Thorkel är tyst. */
-const FART = 0.75
+const FART = 1.5
 /** Längre bort än så här från linjen är man inte ombord. */
 const LANGT_BORT_KM = 1.5
 
@@ -245,7 +245,7 @@ export default function OmbordVy() {
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
             <OmbordKarta nalar={nalar} bryggor={BRYGGPLATS} bat={bat} fokus={fokus} tackt={tackt ?? 0}
-              onNal={till} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
+              luftTopp={nu?.foto && window.innerWidth < 900 ? 180 : 56} onNal={till} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">
             {fas === 'start'

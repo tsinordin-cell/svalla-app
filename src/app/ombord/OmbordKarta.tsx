@@ -121,7 +121,7 @@ export default function OmbordKarta({ nalar, bryggor, bat, fokus, tackt, luftTop
       for (const b of bryggor) {
         L.marker([b.lat, b.lng], {
           interactive: false, keyboard: false, zIndexOffset: -500,
-          icon: L.divIcon({ className: '', iconSize: [14, 14], iconAnchor: [7, 7], html: `<span class="ob-brygga"><i>${sakra(b.namn)}</i></span>` }),
+          icon: L.divIcon({ className: '', iconSize: [14, 14], iconAnchor: [7, 7], html: `<span class="ob-brygga${b.namn === 'Vaxholm' ? ' ob-brygga-v' : ''}"><i>${sakra(b.namn)}</i></span>` }),
         }).addTo(map)
       }
 
@@ -221,7 +221,7 @@ export default function OmbordKarta({ nalar, bryggor, bat, fokus, tackt, luftTop
   }, [tackt])
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div className={nara ? undefined : 'ob-langt'} style={{ position: 'relative' }}>
       <div ref={ytaRef} className="ob-yta" role="region" aria-label={etikett} />
       <div className="ob-kallor" dangerouslySetInnerHTML={{ __html: BASKARTA_ATTR }} />
       {flyttad && <button type="button" className="ob-folj" onClick={() => stallIn(true)}>{foljText}</button>}

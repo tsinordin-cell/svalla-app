@@ -68,7 +68,7 @@ export const OB_CSS = `
 .ob-skylt strong{display:block;font-family:var(--font-playfair,'Playfair Display'),Georgia,serif;font-size:24px;line-height:1.15}
 .ob-skylt span{display:block;margin-top:8px;font-size:14px;line-height:1.4}
 .ob-nal{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--white);border:2.5px solid var(--white);box-sizing:border-box;box-shadow:0 0 0 1px rgba(0,45,60,.14),0 3px 10px rgba(0,45,60,.28);color:var(--sea)}
-.ob-nal img{border-radius:50%;display:block;background:var(--thor)}
+.ob .ob-nal img{width:100%!important;height:100%!important;border-radius:50%;display:block;background:var(--thor)}
 .ob-nal b{font:700 14px/1 var(--font-inter,system-ui),sans-serif}
 .ob-nal i,.ob-brygga i{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font:700 14px/1.15 var(--font-inter,system-ui),sans-serif;white-space:nowrap;color:var(--txt);text-shadow:0 0 3px var(--white),0 0 3px var(--white),0 0 4px var(--white),0 0 4px var(--white);pointer-events:none}
 .ob-nal-klar{opacity:.62}
@@ -77,6 +77,11 @@ export const OB_CSS = `
 @keyframes ob-puls{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
 .ob-brygga{position:relative;display:block;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--white);border:3.5px solid var(--sea)}
 .ob-brygga i{font-weight:600;font-size:12px;top:auto;bottom:calc(100% + 3px)}
+.ob-brygga-v i{left:auto;right:calc(100% + 5px);bottom:auto;top:-1px;transform:none}
+.ob-langt .ob-brygga i{display:none}
+.ob-langt .ob-bat svg{width:24px;height:38px;margin:8px 5px}
+/* Sajtens flytande knappar och Thorkels hälsning låg ovanpå spelaren. */
+.fb-flytande,.fb-ruta{display:none!important}
 .ob-bat{display:block;width:34px;height:54px;filter:drop-shadow(0 3px 5px rgba(0,30,50,.4))}
 @media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-nal-nu::before{animation:none}}
 @media (min-width:900px){
