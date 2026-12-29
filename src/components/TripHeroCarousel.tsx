@@ -164,7 +164,7 @@ export default function TripHeroCarousel({
  {/* Fullscreen lightbox (shared) */}
  {lightbox && (
  <div
- role="dialog" aria-modal="true" className="helskarm-mork"
+ role="dialog" aria-modal="true"
  onClick={() => setLightbox(false)}
  style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.95)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
  >
@@ -295,7 +295,6 @@ export default function TripHeroCarousel({
  <div
  role="dialog"
  aria-modal="true"
- className="helskarm-mork"
  aria-label={`Foto ${lbIdx + 1} av ${validPhotos.length}`}
  onClick={() => setLightbox(false)}
  style={{
