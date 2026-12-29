@@ -31,6 +31,7 @@ import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import type { Map as MLMap, Marker as MLMarker, Popup as MLPopup } from 'maplibre-gl'
 import { WeatherPill } from '@/components/MapCornerPills'
 import { STANDARD_VADERPUNKT, fetchPlaceName } from '@/lib/weatherGrid'
+import { noteraPosition } from '@/lib/delatPosition'
 import { samladVaderpunkt } from '@/lib/samladVaderpunkt'
 import { track } from '@/lib/analytics-events'
 import { platsKategori, platsKategorier, type PlatsKategori } from '@/lib/platskategori'
@@ -1204,6 +1205,7 @@ export default function UpptackExplorer() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const { latitude: lat, longitude: lng, accuracy } = pos.coords
+        noteraPosition(lat, lng)
         if (!kartanSitterKvar(map) || !giltigtCentrum(lng, lat)) {
           setGpsState('idle')
           return

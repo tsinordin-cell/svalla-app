@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { arKommun, kortOrtnamn } from './vaderOrtnamn'
+import { arKommun, kortOrtnamn, kortOrtnamnGemener } from './vaderOrtnamn'
 
 describe('kortOrtnamn', () => {
   it('tar bort genitiv-s när kommunen heter utan s', () => {
@@ -26,5 +26,13 @@ describe('kortOrtnamn', () => {
   it('har alla 290 kommuner', () => {
     expect(arKommun('Kungälv')).toBe(true)
     expect(arKommun('Kungälvs')).toBe(false)
+  })
+})
+
+describe('kortOrtnamnGemener', () => {
+  it('samma korta namn men med gemener', () => {
+    expect(kortOrtnamnGemener('Kungälvs kommun')).toBe('Kungälv')
+    expect(kortOrtnamnGemener('Dals-Eds kommun')).toBe('Dals-Ed')
+    expect(kortOrtnamnGemener('Sandhamn')).toBe('Sandhamn')
   })
 })

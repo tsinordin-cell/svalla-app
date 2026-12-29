@@ -42,7 +42,7 @@ export default function Fardsatt({ vader }: { vader: ReactNode }) {
       <p style={{ fontSize: 13.5, lineHeight: 1.45, color: 'rgba(255,255,255,0.78)', margin: '0 0 12px', maxWidth: 340 }}>
         {TEXT[satt]}
       </p>
-      {/* Väder för innerskärgården, serverrenderat (se WeatherPillServer), i en glasruta. */}
+      {/* Vädret där man startar (se PlaneraVader), i en glasruta. */}
       <div style={{
         marginBottom: 12, display: 'inline-flex', maxWidth: '100%', padding: '6px 12px', borderRadius: 14,
         background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.14)',

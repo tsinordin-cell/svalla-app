@@ -62,7 +62,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ b
       myRoutes={visaKort}
       turer={turer}
       batt={batt}
-      kollektivaMal={fore === '1' || utan === 'farja' ? [] : kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn }))}
+      kollektivaMal={fore === '1' || utan === 'farja' ? [] : kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn, destStopId: m.destStopId, originStopId: m.originStopId }))}
       satt={satt === 'farja' ? 'farja' : 'bat'}
       vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
     />
