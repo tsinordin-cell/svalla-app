@@ -12854,6 +12854,4858 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     }
   ],
+  "alnon": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/stornaset.html",
+      "org": "Länsstyrelsen Västernorrland",
+      "vad": "Stornäset är en mycket viktig rastplats för flyttande fåglar., Där startar en träramp som leder genom alsumpskogen och ut över strandängen. Den är anpassad för rullstol och barnvagn., ett mindre utkikstorn, Här finns vindskydd, grillplats och bänkbord., I Stornäset naturreservat betar kor ofta på sommaren., Dessa leder till gömslen för att spana på fågel",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/smedsgarden.html",
+      "org": "Länsstyrelsen Västernorrland",
+      "vad": "De småkulliga ängsbackarna i Smedsgården är en fin representant för Norra Alnöns rika flora. Gör ett besök på senvåren och njut av gullvivornas rika blomning., i slutet av juni, kommer den praktfullaste tiden då flertalet arter blommar, Storlek: 4,2 hektar",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/bramon.html",
+      "org": "Länsstyrelsen Västernorrland",
+      "vad": "Brämö lotsplats upphörde helt och hållet 1965 i och med att Sundsvalls lotsplats byggdes på Spikarna (Alnön).",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasternorrland/besoksmal/kulturmiljoer/foreningslokalen-thor.html",
+      "org": "Länsstyrelsen Västernorrland",
+      "vad": "Samma år bildades byggnadsföreningen Thor av arbetare vid Hörningsholms sågverk, som lät uppföra denna byggnad., är det tredje av sitt slag som uppförts i Sverige, det är byggt av knubb, det vill säga sekundära plankor, som inte höll måttet för export, Byggnadsminne: sedan den 29 mars 1976, Nybyggnadsår: 1896",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Aln%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Alnön | Sundsvall | Natur- och terrängnamn, E 627663 N 6921880 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/hovbergsstugan",
+      "org": "naturkartan.se",
+      "vad": "Hovbergsstugan ligger på Alnöns högsta punkt 135 meter över havet och bjuder på härlig havsutsikt., det gamla elljusspåret från Räbbmon som numera är en bred stig utan belysning, är mest lättvandrad",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/contentassets/65cacf6e93e549ed967cd930dfc65f0b/vag-615-ny-bro-till-alnon-sundsvalls-kommun.pdf",
+      "org": "Trafikverket",
+      "vad": "År 2024 hade Alnön 8685 invånare fördelat på ca 3500 hushåll., Källa: SCB",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/om-oss/nyheter/lansnyheter/vasternorrland/2026/trafikverket-utreder-forutsattningar-for-alnobrons-framtid/",
+      "org": "Trafikverket",
+      "vad": "Alnöbron invigdes 1964",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://alnohembageri.se/",
+      "org": "alnohembageri.se",
+      "vad": "Ett litet men naggande gott kvartersbageri mitt i Vi Centrum på vackra Alnö utanför Sundsvall., Sedan februari 2015, surdegsbröd, fluffiga bullar, smörgåsar och tårtor, för en lugn fika på plats eller att ta med hem",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.friluftsframjandet.se/regioner/mitt/lokalavdelningar/alno/Hovbersstugan/",
+      "org": "friluftsframjandet.se",
+      "vad": "Hovbergsstugan finns på Hovberget Alnö och drivs av Frilulufsfrämjandet Alnö., Hovbergsstugan är öppet cirka 20 söndagar under året., Vissa år har även kommunens ungdomar haft sommarjobb i fiket, På hösten är det öppet, under vårvintern",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.iphone.fskab.se/dt/Stadstrafik/261213_270613/Stadstrafik_Sundsvallskommun(SVALL",
+      "org": "iphone.fskab.se",
+      "vad": "Vi - Raholmen - Spikarna - Vi, hållplatser Tranviken, Hartungviken, Turen måste förbeställas på tel: 060-41111 senast 1 tim innan turen startar.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.mdfkotte.se/sladaviken/",
+      "org": "mdfkotte.se",
+      "vad": "Slädavikens Campingplats har öppet från 15 maj – 15 september, det finns 4 stugor och avgränsade platser för husvagnar på Slädaviken., Ett servicehus med spis, kyl- och frysskåp, servicehus med bland annat toaletter och dusch, Tältplats, Medelpads Dövas Förening",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://www.mdfkotte.se/",
+      "org": "mdfkotte.se",
+      "vad": "Den 7–9 augusti är det familjehelg på Slädaviken., Om ni vill sova över går det bra att komma med tält, husbil eller husvagn. Alla stugor är redan bokade. (föreningens flöde, sommaren 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://restaurangvindhem.se/",
+      "org": "restaurangvindhem.se",
+      "vad": "Est. 2006 Vi är en säsongsöppen skärgårdskrog belägen på södra Alnö utanför Sundsvall., Givetvis har vi stort fokus på fisk och skaldjur., Välkommen att boka ditt bord online här på hemsidan., Vi har alltid några platser kvar för droppgäster, Småbåtshamnen, Vindhem, Alnö",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badstrander",
+      "org": "sundsvall.se",
+      "vad": "Havsbad med långgrund sandstrand på södra Alnön. Vid Bänkåsvikens havsbad finner du grillplats, WC och parkering för cirka 40 bilar., Slädavikens havsbad är en badstrand belägen på den östra sidan av Alnön, Sandstranden är långgrund, Hartungvikens/Bredsandsvikens havsbad är en stor härlig badstrand på östra sidan av Alnön., Vid fint väder kan det vara svårt att hitta parkeringsplats.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://sundsvall.se/download/18.64d91c2217f9be278eb2dfb/1647599853594/Lagakrafthandling-F%C3%96P-Aln%C3%B6-l%C3%A5g-uppl%C3%B6sning.pdf",
+      "org": "sundsvall.se",
+      "vad": "Sågverksepoken på ön började i norr, vid Eriksdal år 1860. Snart startade såg efter såg och som mest hade ön ett 20-tal sågverk. Invånarantalet steg från 950 personer år 1850 till 6 841 personer år 1900. Idag finns åtskilliga lämningar från sågverksepoken i form av bland annat skorstenar, herrgårdar, arbetarbostäder och maskinhus.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/friluftsanlaggningar/friluftsstugor",
+      "org": "sundsvall.se",
+      "vad": "Till stugan tar du dig på skidor eller till fots från Räbbmon (start för Allemanut), ett spår på cirka 3 kilometer.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/medelpads-norra/alno/alno-gamla-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Öppen för besök och guidning 22 juni–14 augusti, Kyrkans äldsta del uppfördes under tidig medeltid, någon gång under senare delen av 1100-talet., väggmålningarna, kom själv till Tunet och dess vackra miljö med kyrka och hembygdsgård",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/harnosandsstift/alno-gamla-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Koret, daterat till 1280-talet, Undersökningar av långhuset visar att det uppfördes på 1350-talet.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "alo": [
+    {
+      "url": "https://www.haninge.se/48f8f0/contentassets/a0ac2055bd474a83a51e4fbe339913fe/uto6201016-tillganglig.pdf",
+      "org": "haninge.se",
+      "vad": "De historiska källorna sträcker sig tillbaka till 1500-talet när Elin Nilsdotter (Sparre) fick två gårdar på Ålö som morgongåva., År 1805 köps hela Ålö in av gruvbolaget på Utö eftersom man trodde sig hittat malm på ön., Ålös odlingslandskap är ett välbevarat och relativt oexploaterat skärgårdsjordbruk., I bybildningen i mitten av Ålö",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/alo-rano.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "Ålö har broförbindelse med Utö, Naturreservatet omfattar öarna Ålö och Rånö med omgivande öar och marina miljöer., Skyddat sedan: 2008, Kommun: Haninge, Förvaltare: Skärgårdsstiftelsen",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.1b1d393819324610c37492c5/1732517055455/%C3%85l%C3%B6-R%C3%A5n%C3%B6%20-%20naturreservat%20i%20Stockholms%20l%C3%A4n.pdf",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "ett stråk av kalkrika bergarter som löper genom Ålö, Två artrika kalkberg reser sig öster om gården på ömse sidor om skogsvägen. Styvmorsviol, blodnäva, Adam och Eva, solvända och brudbröd, Under högsommaren segelflyger den stora och vackra apollofjärilen över hällmarkerna., På södra delen av ön ligger Söderskog – ett vidsträckt och till stora delar stiglöst skogsområde., I skogarna på Ålö finns träd som är över 300 år.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/uto.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "Tillträdesförbud på Utö skjutfält vissa tider. Info på försvarsmaktens hemsida eller på 010 - 823 30 00",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%85l%C3%B6%20Haninge",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Ålö | Haninge | Natur- och terrängnamn, E 684688 N 6535703 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://batshaket.se/",
+      "org": "batshaket.se",
+      "vad": "Under sommaren kan du hyra din cykel av oss på Båtshaket., Cyklarna ägs av Utö gästhamn, välja om du vill återlämna den vid Utö Gästhamn eller vid Båtshaket, OBS! Vi tar ingen bokning av cyklar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.forsvarsmakten.se/regler-och-tillstand/skjutfalt-och-forbud/",
+      "org": "forsvarsmakten.se",
+      "vad": "Det är alltid informationstavlorna på plats som gäller i första hand.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/omraden/alo/",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Du kan också komma med egen båt och lägga till vid Ålöfladens gästbrygga eller i någon av öns skyddade naturhamnar.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/app/uploads/2025/10/Alo-Rano-Skargardsstiftelsen-20251020.pdf",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Ålö våtmark är den största våtmarken i skärgården. Ta en paus vid utsiktsplatsen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stockholmarchipelagotrail.com/sv/section/etapp-alo/steg-for-steg-vandringsbeskrivning-etapp-alo/",
+      "org": "stockholmarchipelagotrail.com",
+      "vad": "Laxvik, en väldigt fin strand med grillplats 1500 meter efter Storsand, 1100 meter efter Laxvik kommer du till Källviken, här finns också en grillplats",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stockholmarchipelagotrail.com/sv/section/etapp-alo/",
+      "org": "stockholmarchipelagotrail.com",
+      "vad": "Vid bryggan där Waxholmsbåten kommer in hittar du Båtshaket",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stockholmarchipelagotrail.com/section/uto-alo-connector-2/",
+      "org": "stockholmarchipelagotrail.com",
+      "vad": "Stay on the gravel road only. It passes through an active military firing range",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.utogasthamn.se/uto-cykeluthyrning/",
+      "org": "utogasthamn.se",
+      "vad": "Under högsäsong kan du även hyra din cykel på Båtshaket på Ålö.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w22.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, ONSDAG FREDAG LÖRDAG SÖNDAG, B Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00; uppmätt: i 22A 60 min under isfri period och 75 min under isperiod, och Ålö saknar anmärkning b; i 22B har alla turer onsdag och fredag anmärkning B, turerna lördag och söndag har det inte",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "alo-misterhult": [
+    {
+      "url": "https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html",
+      "org": "Länsstyrelsen Kalmar län",
+      "vad": "På den sydöstra delen av Snuggö finns lundartad vegetation. Sådana partier är ganska ovanliga i skärgården och här finner man myska, rödblära, spenört, vispstarr, vippärt, lundslok och tandrot., Gräva eller dra upp kärlväxter.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%84l%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Älö | Oskarshamn | Natur- och terrängnamn, E 601240 N 6378764 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Snugg%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Snuggö | Oskarshamn | Natur- och terrängnamn, E 601951 N 6377471, söder om Älö",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://kalmarlansmuseum.se/wp-content/uploads/2022/05/alo.pdf",
+      "org": "kalmarlansmuseum.se",
+      "vad": "Ungefär mitt på tränger sig Bastholmen nära inpå, och det synnerligen trånga sund som uppstått, Bysundet, Sjöbodar och bryggor ligger här på rak rad, tätt intill varandra utmed sjön, Bostadshusen ligger mestadels en bra bit upp från sjökanten, omgivna av en till synes gemensam jättestor fruktträdgård, Bytomten på Älö är efter storskiftet uppdelad i långa, smala tomter, Den gamla bystrukturen är helt intakt sedan storskiftet 1810., ladugårdar och andra lantbrukets ekonomibyggnader högst upp i slänten",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Bokningsbar Skärgårdstrafik till/från Klintemåla (gäller 17 augusti 2026 - 15 augusti 2027), OBS! resa måste bokas mellan … på 070-444 57 08 endast dagen före avresa., M,F går måndag och fredag samt 25/3 och 24/6, O går endast onsdag",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Båten går på helgfri måndag, onsdag och fredag., Skärgårdstrafiken ska i första hand ge boende i skärgården tillgång till samhällsservice på fastlandet., öppen för alla som vill resa, Boende på öarna har förtur när det råder större efterfrågan.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/natur-och-friluftsliv/gasthamnar/",
+      "org": "oskarshamn.se",
+      "vad": "10–12 gästplatser., Trailerramp., Bränsle (diesel och bensin) i hamnen. Livsmedelsbutik.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "baggen": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Baggen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Baggen | Piteå | Natur- och terrängnamn, E 815376 N 7261750 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Sj%C3%A4lah%C3%A4llan",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Själahällan, Piteå | Natur- och terrängnamn, E 814951 N 7260849 (ungefär en kilometer från öns namnpunkt)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://bottenviken.se/en/baggen-pitea-en",
+      "org": "bottenviken.se",
+      "vad": "At Själahällan there is a public jetty and wind shelter, as well as access to an outhouse toilet and fireplace.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Uthyrningen av stugorna på Baggen, Vargön, Mellerstön och Stor-Räbben bokas genom Piteå kommun",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "ni bokar en sjötaxi hos oss och själva bestämmer vart turen ska gå",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/Skargard/Skargardsaktiviteter/?lang=sv&TLp=204244",
+      "org": "pitea.se",
+      "vad": "Namnet Baggen kan vara av samiskt ursprung., på samiska betyder brant klippa, vilket så småningom kan ha försvenskats till Baggen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/Skargard/Skargardsaktiviteter/?lang=sv&TLp=199057",
+      "org": "pitea.se",
+      "vad": "Hyr 4-bäddsstugor för självhushåll, Här finns 4 st stugor, som är utrustade med gasolkök, gasolkyl, kamin och ved, bäddplatser med täcken och kuddar samt torrtoalett och en vedeldad bastu, Bokar gör du via Piteå Turistcenter, det är också här du betalar och hämtar nycklar., Bokning endast under sommarsäsongen (prislista för 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/Bokhyllan/Broschyrer-externt/Kultur%20fritid/broschyrer/Skargardsbroschyr.pdf",
+      "org": "pitea.se",
+      "vad": "Kapellet består av ett träkors, ett enkelt altare i form av en flat stenhäll, grovt bilade stockar som sittplatser samt en altartavla bestående av en vacker utsikt över havet.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/Skargard/Turbatar/",
+      "org": "pitea.se",
+      "vad": "Nordisk Sjötaxi erbjuder att hyra båt med skeppare för egna önskade turer eller transporter i Piteå skärgård., De har en transportbåt stående i Bondö marina under sommaren för bokade båttaxi turer.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "bjorko-vastervik": [
+    {
+      "url": "https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/bjorko.html",
+      "org": "Länsstyrelsen Kalmar län",
+      "vad": "Än idag brukas markerna. Här finns öppna åker- och betesmarker och i skogen som tar vid bortom kulturmarkerna går kreatur på bete. I och kring de öppna markerna står gamla ekar och andra värdefulla ädellövträd.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Bj%C3%B6rk%C3%B6%20V%C3%A4stervik",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Björkö | Västervik | Natur- och terrängnamn, E 598233 N 6415438 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Skorven, E 600118 N 6416219, ligger vid Grundemar på fastlandet (karta och flygbild)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://kalmarlansmuseum.se/wp-content/uploads/2022/05/bjorko.pdf",
+      "org": "kalmarlansmuseum.se",
+      "vad": "Mellan åren 1847-53 förrättades laga skifte på ön., De tre gårdarna ligger där de har legat sedan laga skiftet vid 1800-talets mitt., Hamnen ligger fortfarande där den låg på den allra äldsta kartan., Fyra år senare upprättades en geometrisk karta över kronohemmanet Björkö (kartan är från 1646), På Björkö är nivåskillnaden mellan hamn och by avsevärd.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_granso_fr17aug2026-13juni-2027.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "a endast avstigande, p endast påstigande, Tiderna i tabellen är cirkatider och kan komma att justeras vid bokning; MÄTT i tabellen: bara på fredagar går en tur från Björkö efter att dagens första tur har kommit fram",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_skorven_fr17aug-2026-13juni-2027.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "gäller skoldagar* 17 augusti 2026 - 13 juni 2027, C OBS! resa måste bokas på telefon 070-671 39 14.; MÄTT i tabellen: 10 min, en tur på morgonen och en på eftermiddagen i varje riktning",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Båten går på vardagar året om. Mellan 17 augusti 2026 - 13 juni 2027 går båten även på söndagar och helgdagar., Trafiken körs av Solidö Skärgårdstaxi., Skärgårdstrafiken ska i första hand ge boende i skärgården tillgång till samhällsservice på fastlandet., öppen för alla som vill resa",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "boko-gryt": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/156875",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "De flacka släta klipporna i öster ut mot havet är omtyckta av (om Brånnholmen), Den södra och östra delen av holmen utgörs av flacka och släta klippor som är mycket (om Huholmen)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/ostergotland/besoksmal/naturreservat/boko-naturreservat.html",
+      "org": "Länsstyrelsen Östergötland",
+      "vad": "Vid Västantill startar en tre kilometer lång vandringsled som går i en rundslinga. Vandringsleden tar dig genom blomstrande hagar, betade skogar, klipphällar, slåtterängar och strandängar. Leden är markerad med orange färg och går i varierande terräng., På din väg längs leden passerar du ett flertal stängsel via grindar och stättor. Tack för att du stänger grindarna efter dig.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Bok%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Bokö | Valdemarsvik | Natur- och terrängnamn, E 608030 N 6441364 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Brånnholmen och Huholmen ligger söder om Bokö",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b96/1792069972292/linje775-011126-130627.pdf",
+      "org": "ostgotatrafiken.se",
+      "vad": "Giltig från 1 november 2026 till 13 juni 2027., Alla resor måste förbeställas på telefon 0771-71 10 20 senast … dagen före avresa., Från Fyrudden till Bokö via Breviksnäs, Avgångar lördag, Inga avgångar.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.valdemarsvik.se/visit/se-gora/upplev-skargarden/boko/",
+      "org": "valdemarsvik.se",
+      "vad": "Besöksområdet vid Västantill är kantat av gärdesgårdar som idag har samma sträckning som vid laga skifte på 1840-talet.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.valdemarsvik.se/visit/se-gora/batturer/skargardstaxi-och-transport/",
+      "org": "valdemarsvik.se",
+      "vad": "Du kan enkelt ta dig ut i skärgården, även om du inte har egen båt., Nedan följer ett antal olika möjligheter till bland annat båttaxi, linjetrafik, guidade turer, charter., Bokö Sjö o Båttransport (uppdaterad 2026-08-16 )",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "bramon": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasternorrland/besoksmal/naturreservat/bramon.html",
+      "org": "Länsstyrelsen Västernorrland",
+      "vad": "Den nya lotsplatsen vid Sanna fick fyra lotsar och två lärlingar., När lotsarna blev fler köpte de stugor även i Hamn och Viken (Norrhamn)., Fyren på norra Brämön byggdes 1859, Samma år byggdes nuvarande fyr öster om Norrhamn. Brämö lotsplats upphörde helt och hållet 1965 i och med att Sundsvalls lotsplats byggdes på Spikarna (Alnön). Fyren automatiserades 1972 och därmed flyttade även fyrpersonalen från ön.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Br%C3%A4m%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Brämön | Sundsvall | Natur- och terrängnamn, E 640503 N 6900775 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sfv.se/vara-fastigheter/sverige/vasternorrlands-lan/bramon",
+      "org": "sfv.se",
+      "vad": "Brämön är en gammal fyrplats och fiskeläge beläget cirka 2,5 mil sydost om Sundsvall., har Brämön endast haft sommarboende. De flesta stugor på ön är privatägda.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://xn--bremn-mua.se/om-br%C3%A4m%C3%B6n/kapellet-17994540",
+      "org": "xn--bremn-mua.se",
+      "vad": "Idag används kapellet till sommargudstjänst ett par gånger varje sommar.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://xn--bremn-mua.se/om-br%C3%A4m%C3%B6n/norrhamn-17821909",
+      "org": "xn--bremn-mua.se",
+      "vad": "Norrhamn består av Hamn, Viken och Fyren. Fiskestugorna och fyrvaktarbostäderna används idag som fritidsbostäder., falurött med vita detaljer, Av de nuvarande fiskestugorna torde de äldsta vara från tidigt 1700-tal., Hamnstämma i Norrhamn finns belagd sedan 1755.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://xn--bremn-mua.se/hitta-hit",
+      "org": "xn--bremn-mua.se",
+      "vad": "Vill du ha båttransport ut till Brämön från Lörudden så kontakta, för upp till fyra personer till Norrhamn, och till Sanna, Sidan är upprättad av Brämö hamnlag",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://xn--bremn-mua.se/om-br%C3%A4m%C3%B6n/kalvsundet-17821917",
+      "org": "xn--bremn-mua.se",
+      "vad": "På Brämösidan finns två fina sandstränder.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://xn--bremn-mua.se/om-br%C3%A4m%C3%B6n/sanna-17821913",
+      "org": "xn--bremn-mua.se",
+      "vad": "Sanna ligger på öns västsida och blickar mot fastlandet.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://xn--bremn-mua.se/",
+      "org": "xn--bremn-mua.se",
+      "vad": "Eldningsförbud gäller på klipporna på Brämön",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "brandoskar": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1006615",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Kommunfullmäktige 2005-06-20, Kommunfullmäktige beslutar - i enlighet med ovanstående förslag.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/149126",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Från kapellet går en stig ut mot sydspetsen av ön. Det finns även en stig mellan det gamla fiskeläget och fritidsstugorna på norra sidan viken.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/brandoskar.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "Den karga och vindpinade miljön påminner om fjällen med dess hedar och krypande vegetation., svallades de av vågor och det mesta av finmaterialet spolades bort. Idag finns det därför gott om klappersten och hällmarker här.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Br%C3%A4nd%C3%B6sk%C3%A4r",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Brändöskäret | Luleå | Natur- och terrängnamn, E 860042 N 7289117 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.condorshipping.se/batar/gajecha/",
+      "org": "condorshipping.se",
+      "vad": "Vår lilla taxibåt Gajecha tar 12 pass och arbetar över hela skärgården.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/oar-i-lulea-skargard/brandoskar.html",
+      "org": "lulea.se",
+      "vad": "År 1820 utgjorde Brändöskär/Uddskär det största fiskeläget i Luleå skärgård med omkring 30 båtlag., den som bröt mot reglerna riskerade böter eller till och med förvisning, en hamnfogde med hamnrätt såg till att ordningen upprätthölls",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/boka-skargardsstuga.html",
+      "org": "lulea.se",
+      "vad": "fem på Brändöskär, prislistan anger 4 och 6 bäddar på Brändöskär, gasolkök (kyl och spis), täcke och kudde (ej sängkläder), Sängkläder och handduk (packlista), Endast stugorna Löjan, Falken och Tärnan är husdjurstillåtna., nycklarna till stugorna på Brändöskär alltid hämtas på Luleå turistcenter innan avfärd",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/turbatstrafik-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Turbåtarna avgår från Södra hamnplan och angör Klubbviken havsbad på Sandön, Hindersön, Brändöskär, Småskär, Kluntarna och Junkön., Högsäsong 19 juni – 16 augusti: MÅNDAG–SÖNDAG, För- och eftersäsong: FREDAG, SÖNDAG, Förboka din biljett",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/basta-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Brändöskär: Bränningen, Dyningen, Alla besökare i skärgården kan kostnadsfritt boka bastu., Bokning av bastu sker manuellt i anslutning till gästbryggan., Max en timme per bokning.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/gasthamnar-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Brändöskär: \"Gästplatser: 14 stycken\", \"Förtöjning: Flytbrygga\", \"Hamndjup: 2-4 meter\", \"Vedeldade bastur\", \"Grillplatser med ved\", \"Sopstation\", \"Torrtoalett\", \"Fritidsbanken\"",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/roddbatar.html",
+      "org": "lulea.se",
+      "vad": "I Luleå skärgård finns roddbåtar att låna på Kluntarna, Småskär och Brändöskär. Båtarna är kostnadsfria, flytvästar finns att låna på ön",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/nederlulea/brando-uddskars-kapell",
+      "org": "svenskakyrkan.se",
+      "vad": "Det uppfördes av sockenborna 1774, Kapellet är en enkel rödmålad timring med klocka på taket. Altartavlan föreställer det stora fiskafänget., Bakom fiskeläget, Vigsel i Brändö-Uddskärs kapell bokas genom församlingsexpeditionen",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "eggegrund": [
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/naturreservat/",
+      "org": "gavle.se",
+      "vad": "Var varsam vid besök under fåglarnas häckning och stör dem inte i onödan!",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/203800",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "På Eggegrund ringmärks sedan 1977 vår- och höststräckande fåglar. Årligen noteras östliga arter som taigasångare, brunsångare, kungsfågelsångare och videsångare.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/283243",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Ön har under lång tid utnyttjats av den sommarboende fiskarbefolkningen och fyrvaktare som hållit marken i hävd genom bete., den skogsvegetation som nu finns är första generationen träd och buskar som etablerat sig från 1930-talet och framåt",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/gavleborg/besoksmal/naturreservat/eggegrund---grasjalsbadan.html",
+      "org": "Länsstyrelsen",
+      "vad": "Eggegrund är uppbyggd med en stor andel kalksten, vilket märks på växligheten., Det finns få motsvarigheter av denna artrika örtflora i länet., Silvertärna, roskarl och tobisgrissla hör till de arter som häckar på ön.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Eggegrund",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Eggegrund | Gävle | Natur- och terrängnamn, E 639008 N 6735333 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/eggegrund-naturhamn",
+      "org": "naturkartan.se",
+      "vad": "Här kan du lägga till med din båt vid en kommunal gästbrygga., Insegling med båt i enslinje. OBS! Hamnen är olämplig vid nordlig vind.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/kusten-batar-och-oar/utflyktsmal-vid-gavlekusten/eggegrund/",
+      "org": "gavle.se",
+      "vad": "grillplats, Senast faktagranskad: 3 december 2026",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "elba": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastmanland/besoksmal/naturreservat/hastholmarna.html",
+      "org": "Länsstyrelsen",
+      "vad": "På Elba kan man ta sig iland med rullstol från Elbafärjan. En grusad stig med svag lutning leder till grillplatser., På Östra holmen kan man ta sig iland med rullstol från Elbafärjan. I direkt anslutning till bryggan finns toaletter där en har ramp (HWC) och en grusad stig leder från bryggan till kiosken/kaféet.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Elba",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Elba | Västerås | Natur- och terrängnamn, E 588776 N 6605854 (SWEREF 99 TM, omräknat till WGS 84). Östra holmen | Västerås | Natur- och terrängnamn ligger på E 589570 N 6606295 (59.5853, 16.5861)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vastmanlands-lan/vasteras-bjornon-till-ostra-holmen",
+      "org": "naturkartan.se",
+      "vad": "paddlar till och runt Östra holmen så har du en tur på ca 6 km, Särskilt vind och låga temperaturer är riskfaktorer att beakta., det krävs att man är bekväm med att färdas bland båttrafik och öppetvatten",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vastmanlands-lan/elba-hastholmarna",
+      "org": "naturkartan.se",
+      "vad": "På den lilla ön Elba kan du njuta av en promenad längs med Kärleksstigen, njuta av utsikten från solvarma klippor eller äta din medhavda lunch vid grillplatsen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vastmanlands-lan/ostra-holmen-hastholmarna",
+      "org": "naturkartan.se",
+      "vad": "Toalett, Badplats, Cafe/Restaurang",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vastmanlands-lan/naturstig-ostra-holmen-hastholmarna",
+      "org": "naturkartan.se",
+      "vad": "två markerade naturstigar, en på 1 kilometer (markerad med blå vägvisare) och en på 2 kilometer (markerad med röda vägvisare). Den längre stigen tar dig runt hela ön och passerar flera fina utsiktplatser och grillplatser., På den norra sidan av ön går stigen genom relativt sluten lövskog, en del mygg",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vastmanlands-lan/nakenbad-familj-ostra-holmen-hastholmarna",
+      "org": "naturkartan.se",
+      "vad": "Nakenbad familj, Östra Holmen - Hästholmarna, Badplats, Barnvagnstillgängligt",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.otrafiken.se/docs/turlista.pdf",
+      "org": "otrafiken.se",
+      "vad": "Östra Holmen är västeråsarnas bad- och naturparadis sedan början på 1900-talet., sandstrand, hopptorn, solhällar, grillplatser och promenadstigar",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.otrafiken.se/",
+      "org": "otrafiken.se",
+      "vad": "Du måste förhandsboka alla avgångar ut till öarna samt även hemresan, dock senast … dagen före aktuell avgång",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.rederimalarstaden.se/elbafarjan",
+      "org": "rederimalarstaden.se",
+      "vad": "M/F Elba byggdes år 1897 på varvet O A Brodins i Gävle., Fartyget hette i början av sin karriär Stadsgården 2 och trafikerade Stockholmsskärgård mellan Stadsgården och Alkärret på Djurgården. 1917 såldes hon till Västerås och döptes om till Elba.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.rederimalarstaden.se/upload/pdf/elbaturlista26.pdf",
+      "org": "rederimalarstaden.se",
+      "vad": "ÖSTRA HOLMEN KIOSK & CAFE, Kiosken erbjuder lättare mat och fika från vårt eget kök och bageri: smörgåsar, matiga pajer, korv med bröd, våfflor, toast, fikabröd, dricka, kaffe, Glass i många olika sorter.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "enskar": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Ensk%C3%A4r%20S%C3%B6derhamn",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Enskär | Söderhamn | Natur- och terrängnamn, E 622186 N 6791885 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/enskar-gastbrygga",
+      "org": "naturkartan.se",
+      "vad": "med barnvänlig strand alldeles intill gästbryggan, Badstrand, grillplats, campingbord, soptömning, miljötoalett",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/en/gavleborgs-lan/batled-steno-enskar",
+      "org": "naturkartan.se",
+      "vad": "Båtleden från Stenö gästhamn på fastlandet ut till Söderhamns skärgård och ön Enskär., Length 5.0 km",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/enskarsoren-badplats",
+      "org": "naturkartan.se",
+      "vad": "På ön Enskärsoren finns en badstrand bredvid Söderhamns Motorsällskaps gästhamn, Klubbhus, grillstuga, fina strövområden och badstränder, kostnadsfria tältplatser, artrik sällsynt havstrandsflora.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/batled-soderhamn-enskarsoren",
+      "org": "naturkartan.se",
+      "vad": "Kom ihåg att du måste ha ett uppdaterat sjökort ombord på egen båt för att kunna navigera på ett säkert sätt under din resa.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.visitsoderhamn.se/sv/ensk%C3%A4r",
+      "org": "visitsoderhamn.se",
+      "vad": "Båttaxi bokas i samband med stugbokningen., Kontakt båttaxi: Skärgårdsenheten",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.msmoa.se/vara-turer/",
+      "org": "msmoa.se",
+      "vad": "\\En dag i skärgården\\ med bad på Orn, Resan ut tar 90 minuter vilket ger ungefär 3 timmar i land på Orn innan hemfärd., Skärgårdsterminalen, Norra Hamngatan i Söderhamn, det går att dyka upp vid kaj och knipa en restplats, Förbokningar prioriteras., Vid färre än 10 resenärer kan turen ställas in.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sms-soderhamn.se/",
+      "org": "sms-soderhamn.se",
+      "vad": "redan 1928 byggdes vårt klubbhus på ön Enskärsoren (ORN)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sms-soderhamn.se/orn/",
+      "org": "sms-soderhamn.se",
+      "vad": "Söderhamns Motorsällskaps hamn i yttre skärgården., ankare/boj/långsides. Djup 1,6 m., Toaletter, sopkärl, (ej färskvatten)., På Orn finns en bastu med dusch., Ett 50-tal gästplatser, många med eluttag.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-enskar-skargardsstugor/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "De tre stugorna ligger på öns västra sida intill en liten sandstrand. Varje stuga har sex bäddar, I stugorna finns el indraget och de är utrustade med ett enklare kök, I servicebyggnaden intill finns vedeldad bastu, miljötoalett och en tempererad dusch",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-enskar-skargardsstugor/upplev/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "På Enskär finns ett 30-tal fritidshus varav 15 ligger invid den gamla hamnen på västra sidan av ön. Befolkningen utgjordes förr i tiden främst av fiskare, men i dagsläget har detta övergått till enbart sommarboende.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/app/uploads/2015/12/upplevelseguide-enskar.pdf",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Här finns berg i dagen i form av en berghäll med benämningen \\Punschklippan\\ och som erbjuder en fin utsikt över havshorisonten., Strax väster om Punschklippan återfinns ett stentorg av klappersten där lavar med olika färg täcker stenarna, Från tjärnen går en strövvänlig stig genom en öppen gran- och tallskog i riktning mot hamnen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-enskar-skargardsstugor/boende/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Har du inte egen båt går taxibåten mot Enskär onsdagar, fredagar och söndagar., (Turen går via Rönnskär), Övriga tider kontakta Skärgårdsenheten, för bokning av transport till charterpris, OBS! Båttiderna kan behöva justeras",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "femore": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/285788",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Den gamla talldominerade naturskogen, taigan, med stort inslag av mycket gamla träd.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/sodermanland/besoksmal/naturreservat/femore.html",
+      "org": "Länsstyrelsen Södermanland",
+      "vad": "Från fyrklippan på Femörehuvud kan du under vår och höst, när fåglarna flyttar, se ejder och alfågelsträcken komma nära. På vintern samlas stora flockar med bland annat salskrake, alfågel och trutar i hamninloppet där isen inte lägger sig. De lockar till sig havsörn och nästan varje år ses kungsörn., kattuggla, spillkråka och gröngöling",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Fem%C3%B6re",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Femöre | Oxelösund | Natur- och terrängnamn, E 621283 N 6503743 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Fiskehamnsv%C3%A4gen%2012%20Oxel%C3%B6sund",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "E 622596 N 6503887, på östra Femöre",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.femorefortet.se/Femorefortet.htm",
+      "org": "femorefortet.se",
+      "vad": "Guidade entimmesvisningar 2027, Från och med 15 maj har vi öppet lördagar-söndagar till och med 20 juni., Från och med 30 juni har vi öppet dagligen till och med 15 augusti., Från och med 21 augusti har vi öppet lördagar-söndagar till och med 3 oktober., Alla visningar i Femörefortet är guidade, stridsledningscentralen med eldledning och periskop, Gruppvisningar, kan bokas hela året, Hundar får inte följa med in i Femörefortet",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.femorefortet.se/Fyrvaktarbostaden.htm",
+      "org": "femorefortet.se",
+      "vad": "En fotogenfyr tändes på platsen för första gången 1867 och den sista fyren släcktes 1974., I Fyrvaktarbostaden bodde fyrmästaren med sin familj och i Fyrbiträdesbostaden bodde fyrvaktaren med sin familj",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://femoremarina.se/husbilar/",
+      "org": "femoremarina.se",
+      "vad": "Husbil, El, Toaletter och duschar finner du i anslutning till restaurangen, Avgift betalas i restaurangen under dess öppettider.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://femoremarina.se/stuguthyrning-2/",
+      "org": "femoremarina.se",
+      "vad": "Stugorna är placerade längs med piren och är på 18 kvm, uppdelat på 2 rum, totalt 5 bäddar. Kylskåp, kokplatta med litet pentry. I en byggnad intill finns dusch, toalett och tvättstuga, och i direkt anslutning ligger Restaurang Sailor.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://femoremarina.se/gasthamnen/",
+      "org": "femoremarina.se",
+      "vad": "Djupet är från 2,5-4 meter. Förtöjning, bom och några långsides platser., Hamnen rymmer 20-25 båtplatser. Elanslutning och vatten finns på bryggan., 4 duschar och 4 toaletter., Tvättmaskin inklusive torktumlare, Kärl för matsopor och glasflaskor finns vid restaurangen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.oxelosund.se/bygga-bo-trafik-och-miljo/trafik-gator-och-parkering/cykel-och-kollektivtrafik",
+      "org": "oxelosund.se",
+      "vad": "Här går bussar lokalt inom Oxelösund och vidare till och från Nyköping., För att åka buss i Oxelösunds kommun reser du med Sörmlandstrafiken.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://restaurangsailor.se/",
+      "org": "restaurangsailor.se",
+      "vad": "Restaurang Sailor – God Mat Vid Havet, Sommarmeny 1/6-31/8, Julbord 27/11-20/12, Vintermeny 1/9-31/5, Fiskehamnsvägen 12",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sormlandsleden.se/vandring/rundslinga/rundslinga-femorehuvud/",
+      "org": "sormlandsleden.se",
+      "vad": "På Femörehuvud finns en ca 2 km lång rundslinga med fin utsikt mot havet och farlederna till Oxelösund och Norrköping., Längs slingan kan du se Femörefortets samtliga fasta anläggningar, bl.a. tre kanontorn., Parkeringen S Femöre",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sormlandsleden.se/vandring/rundslinga/rundslinga-femore-runt/",
+      "org": "sormlandsleden.se",
+      "vad": "På Femöre finns en ca 6 km lång rundslinga., ett kuperat skogsområde med stora ekar, omväxlande genom skog och betad ängsmark, där man ibland kan stöta på betande djur, ett nytt platsunikt vindskydd byggt under Arknatfestivalen sommaren 2025, på klipporna ut mot havet, Härifrån och i fortsättningen är underlaget asfalt.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "gasoren": [
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Med utgångspunkt från Kurjovikens havsmarina, Skelleftehamn, kör Nordisk sjötaxi turer ut till Gåsören",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/kulturmiljoer/gasorens-fyrplats.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Den lilla ön Gåsören ligger cirka 2 kilometer öster om Skelleftehamn, rakt utanför Rönnskärsverken., Ön Gåsören består till största delen av berg, klippor och klapperstensfält. På västra sidan finns hamnen och några sjöbodar. Fyrplatsen ligger högre upp, på södra delen av ön.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/samhalle/kulturmiljo/byggnadsminnen.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Gåsörens fyrplats, Gåsören 1:2",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=G%C3%A5s%C3%B6ren",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Gåsören | Skellefteå | Natur- och terrängnamn, E 801359 N 7185893 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vasterbottens-lan/gasoren-4ee23880-186c-4c18-a41e-c9ffd3a07efb",
+      "org": "naturkartan.se",
+      "vad": "Utanför Skelleftehamn ligger ön Gåsören, På ön finns fyrhus, lotsstuga, bodar och bastu., Lotsstugan kan hyras för övernattning",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://bottenviken.se/gasoren-skelleftea",
+      "org": "bottenviken.se",
+      "vad": "Gästhamnen på Gåsören, Förtöjning: Flytbrygga, Hamnservice: Toalett, bastu",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/turlista-och-bokningar",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "Turen går från Kurjoviken ut till Gåsören. (turlista för sommaren 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "Här hittar du sommarens turlista för våra turer i Skelleftehamn",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/charter",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "Och utanför Skelleftehamn finns Gåsören, här hyr vi ut Lotshuset som har plats för upp till 10 bäddar och en konferens del som har plats för 18 personer vid bord.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.supersaas.se/schedule/nordisksjotaxi/Stuguthyrning",
+      "org": "supersaas.se",
+      "vad": "Sjötaxi går att boka till Gåsören de dagar turbåten inte går.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://sxk.se/bottenvikskretsen/gasoren-var-uthamn/historik-om-gasoren",
+      "org": "sxk.se",
+      "vad": "Lotshuset hade ursprungligen byggts 1831 i Jämtösund, Råneå, 1856 flyttats till Råneås lotsplats på Flakaskär och 1901-1904 återuppbyggts på Gåsören. Alltså tredje platsen detta hus står på!",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://sxk.se/bottenvikskretsen/gasoren-var-uthamn-i-skelleftebukten",
+      "org": "sxk.se",
+      "vad": "sidans rubrik \"Gåsören, vår uthamn i Skelleftebukten\", \"där alla gäster är välkomna\"",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://sxk.se/bottenvikskretsen/gasoren-var-uthamn/vill-du-hyra-lotshuset-pa-gasoren",
+      "org": "sxk.se",
+      "vad": "Uthyrning av Lotshuset sköts from. sommaren 2023 av Nordisk Sjötaxi, Dessutom finns kök, Torrtoa ca 100 meter, Hyresgästen håller örngott, påslakan och underlakan",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://sxk.se/bottenvikskretsen/gasoren-var-uthamn/soluret",
+      "org": "sxk.se",
+      "vad": "Precis vid vägen mellan fyren och Lotshuset finns soluret, konstruerades och byggdes av Bottenvikskretsens medlem, Gunnar Hettinger, Detta solur är beräknat för sommartid, Varje timvinkelläge är markerat med en vitmålad sten.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "handelop": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%A4ndel%C3%B6p",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Händelöp | Västervik | Natur- och terrängnamn, E 603371 N 6394260 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Huvudet%20V%C3%A4stervik",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Huvudet | Västervik | Natur- och terrängnamn, E 604247 N 6393914, på östra Händelöp",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Koxholm",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stora Koxholmen | Västervik | Natur- och terrängnamn, E 603934 N 6394597, vid Händelöps nordöstra sida",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://kalmarlansmuseum.se/wp-content/uploads/2024/01/handelop.pdf",
+      "org": "kalmarlansmuseum.se",
+      "vad": "Händelöp är mer eller mindre en jättestor klippa utslängd i havet., Hällar slipade behagligt runda och släta av inlandsisen., i glona i norr sjunker ön omärkligt ner under vattenlinjen, Här är hällen på sina ställen skuren i jättestora trappsteg., Den torra hällmarksvegetationen med tall och torktålig undervegetation dominerar mest överallt, utom i sprickdalarna",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/tidtabeller/tidtabell-nartrafik/vastervik-kommun/handelop.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Närtrafik Händelöp, Gäller från 11 augusti 2025 tillsvidare, med reservation för tidtabellsförändringar., fr. landsbygden kring Händelöp till Västervik, Måndag till fredag, Lördag, Västerviks sjukhus, Hälsocentralerna, Västervik Resecentrum och Spötorget, Du kan bli upphämtad vid en överenskommen mötesplats t ex bostaden eller en hållplats., kartan i tabellen visar att hela ön ingår i upptagningsområdet",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/trafiken/nartrafik/",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Nej, du får inte ta med dig cykel i Närtrafiken., Hopfällbar cykel, elsparkcykel, mikrobike m.m. räknas som handbagage, vi aldrig kan garantera plats för fler än 4 resande i en grupp",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Friluftsliv-och-motion/Badplatser/",
+      "org": "vastervik.se",
+      "vad": "Badplatser i Västerviks kommun, Händelöp (Huvet)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "haradskar": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%A4radssk%C3%A4r",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta, stavat \"Häradsskär\": Häradsskär | Valdemarsvik | Natur- och terrängnamn, E 616718 N 6447203 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.haradskar.se/",
+      "org": "haradskar.se",
+      "vad": "Häradskär längst ut i Gryts skärgård!, Här finns både en gammal lotsplats och en hänförande fyr byggd redan 1863.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.haradskar.se/boende/",
+      "org": "haradskar.se",
+      "vad": "Radiostationen är en enkel stuga belägen på norra delen av Häradskär, med utsikt över öppet hav., Byggnaden användes tidigare för signalspaning och ligger avskilt från övrig bebyggelse, Här bor du enkelt utan el och rinnande vatten",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.haradskar.se/historia/",
+      "org": "haradskar.se",
+      "vad": "Lotsplatsen var aktiv från slutet av 1600-talet till 1968. Hus och miljöer har bevarats som det såg ut 1968.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://haradskarsfyrplats.se/",
+      "org": "haradskarsfyrplats.se",
+      "vad": "Under årets olika årstider ordnar vi därför veckouthyrning och korttidsuthyrning",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://haradskarsfyrplats.se/om-haradskar-3/",
+      "org": "haradskarsfyrplats.se",
+      "vad": "Om vårarna häckar ejder, svärtor, änder och andra fåglar över hela skäret., Det är en oskriven lag att man inte springer omkring hur som helst under häckningsperioden.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://haradskarsfyrplats.se/rum-priser/",
+      "org": "haradskarsfyrplats.se",
+      "vad": "Priser gäller 2026, De tre lägenheterna, har fem resårsängar, har fyra resårsängar, har tre resårsängar, Vedboden och bagarstugan, Lakan, handdukar samt slutstädning står hyresgästen själv för., Toalettbesök sker på utedasset och tvagning i havet.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://haradskarsfyrplats.se/aktivteter/",
+      "org": "haradskarsfyrplats.se",
+      "vad": "Vill ni besöka Häradskärs fyr så finns nu möjligheten att komma upp i fyren, Häradskärs Fyr- och Lotsplatsförening erbjuder guidade visningar av fyren., Hör av er för mer information och bokning",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://haradskarsfyrplats.se/hitta-hit/",
+      "org": "haradskarsfyrplats.se",
+      "vad": "Turen härifrån till Häradskär tar ungefär 20 minuter",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://haradskarsfyrplats.se/haradskars-fyr/",
+      "org": "haradskarsfyrplats.se",
+      "vad": "På kunglig befallning sattes det redan på 1600-talet upp en tunna på en stång som sjömärke på den del av Häradskär som sedan kallats Stångskär, numera Fyrskäret.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/ostergotlands-lan/haradsskar",
+      "org": "naturkartan.se",
+      "vad": "En kort rundslinga som tar dig från Häradskärs gästhamn till den före detta lotsstationen., Utefter rundslingan finns en grillplats och bänkbord med vidsträckt utsikt över Östersjön. Leden passerar lämningar av ett fiskeläge samt en byggnad som förr användes av militären för att lyssna av radiotrafik., Nordväst om fyren kan du se grundstenar från den åttakantiga båk, BETESDJUR (getter) FÖREKOMMER UNDER BETESSÄSONG.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.skargardskompaniet.se/haradskar/",
+      "org": "skargardskompaniet.se",
+      "vad": "Guidad kvällstur till lots- och fyrön Häradskär, Torsdagar: 8/7, 15/7, 22/7, 29/7, 5/8, 12/8 och 19/8., 3 timmar 30 minuter, På Häradskär berättar guiden från ön om öns historia med både lotsar och fyrvaktare, dessutom får vi en guidad visning i fyren.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.skargardskompaniet.se/",
+      "org": "skargardskompaniet.se",
+      "vad": "BOKA BÅTTUR 2027; MÄTT: den 8 juli är en torsdag 2027",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.skargardskompaniet.se/fyrdagen-haradskar/",
+      "org": "skargardskompaniet.se",
+      "vad": "Lördagen den 21 augusti, Häradskär med sin fyr är öppen och man är välkommen på besök för att klättra upp för trapporna och se den vackra utsikten. En guide finns på plats, berättar om öns historia med både lotsar och fyrvaktare och om själva fyrens historia, Under denna dag kör vi tre turer till Häradskär, Vi åker tillbaka mot Fyrudden efter tre timmar på ön.; MÄTT: den 21 augusti är en lördag 2027",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.skargardskompaniet.se/vanliga-fragor/",
+      "org": "skargardskompaniet.se",
+      "vad": "På Sälsafarituren och Häradskärsturen som körs med mindre båtar finns inte tillgång till toalett ombord., Ja, om man vistas med den ute på däck, ej i salongen.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.valdemarsvik.se/visit/se-gora/upplev-skargarden/haradskar/",
+      "org": "valdemarsvik.se",
+      "vad": "1863byggdes så den 29 meter höga fyren i järn, ritad av Gustaf von Heidenstam., Den eldades först med en rovolja sedan med fotogen och gas. Så sent som 1960 elektrifierades fyren och den siste fyrmästaren flyttade in till fastlandet., Denersattes av en båk i trä på 1700-talet.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.valdemarsvik.se/visit/se-gora/batturer/kvallstur-till-haradskars-fyr/",
+      "org": "valdemarsvik.se",
+      "vad": "Häradskär och grannskäret Stångskär, som sammanbinds med en spång, ligger längst ut i Gryts skärgård och är två av Sveriges cirka 1 700 kronoholmar – öar som ägs av staten.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.valdemarsvik.se/visit/se-gora/batturer/skargardstaxi-och-transport/",
+      "org": "valdemarsvik.se",
+      "vad": "Nedan följer ett antal olika möjligheter till bland annat båttaxi, linjetrafik, guidade turer, charter. (uppdaterad 2026-08-16)",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "hasselo-vastervik": [
+    {
+      "url": "https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/slado-och-askeskar.html",
+      "org": "Länsstyrelsen Kalmar län",
+      "vad": "Sladö bildar tillsammans med Äskeskär och ett stort antal mindre öar ett naturreservat, Beslutsår: 1965 och 1973, Areal: 2000 hektar varav 250 hektar land, Här växer arter som jungfrulin, bockrot, kattfot, backsmultron och orkidén Adam och Eva., På strand­ängarna ses rödbena, tofs­vipa, större strandpipare och drillsnäppa.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hassel%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Hasselö | Västervik | Natur- och terrängnamn, E 603748 N 6411252 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Vikareklinten",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Vikareklinten | Västervik | Natur- och terrängnamn (kommunen skriver Vikarklinten, Lantmäteriets stavning används)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.hasselo.com/om-hasselo/hitta-hit/",
+      "org": "hasselo.com",
+      "vad": "Hasselö är en ö utan fast landförbindelse i Tjust skärgård utanför Västervik och Loftahammar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/om-hasselo/",
+      "org": "hasselo.com",
+      "vad": "Hasselö ligger i Tjust skärgård, mitt emellan Västervik och Loftahammar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/se-gora/aktiviteter/cykel/",
+      "org": "hasselo.com",
+      "vad": "Med nio kilometer lång grusväg är Hasselö och Sladö en riktig cykelö. Utanför Handelsboa vid Hasselö Sand finns över 100 cyklar för uthyrning. Cykelhjälmar för barn och karta ingår alltid., När det inte är sommar går det bra att hyra cykel genom att boka i förväg, Tandemcykel, Större barncykel, Vuxencykel med barnkärra, Vuxencykel med transportkärra",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/hasselo-aret-runt/",
+      "org": "hasselo.com",
+      "vad": "På Hasselö och Sladö är ett fyrtiotal personer bofasta",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/oppettider/",
+      "org": "hasselo.com",
+      "vad": "Du kan hyra cykel och kajak året runt, om Handelsboa inte är öppen kan du förboka",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/se-gora/aktiviteter/bada/",
+      "org": "hasselo.com",
+      "vad": "Hasselö Sand är vår långgrunda och barnvänliga sandstrand som ligger intill gästhamnen och skärgårdstrafikens brygga, affären och kaféet. Runt udden vid stranden finns fina badklippor.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/handla/handelsboa/",
+      "org": "hasselo.com",
+      "vad": "I Handelsboa finns mejerivaror, bröd, frukt och grönsaker, chark-, frys- och torrvaror, glass och godis., När butiken inte är bemannad kan boende på ön komma in i butiken med en egen kod, under sommaren är butiken öppen varje dag",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/se-gora/aktiviteter/badtunna-bastu/",
+      "org": "hasselo.com",
+      "vad": "Vid Restaurang Sjökanten kan du bada i vedeldad badtunna och bastu alldeles intill vattnet och båthuset, På platsen finns två badtunnor., Badtunnorna och bastun vid Restaurang Sjökanten kan bokas året runt. Bokning sker minst en dag före",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/se-gora/aktiviteter/guidad-rundtur-2/",
+      "org": "hasselo.com",
+      "vad": "på rundtur med fyrhjuling och vagn. Boka senast dagen före och hoppa ombord vid Hasselö Sand., Turen tar ca 1,5 h., Alla guidade turer och guidningar måste förbokas.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/se-gora/aktiviteter/minigolf/",
+      "org": "hasselo.com",
+      "vad": "mitt bland tallarna ovanför Hasselö Sand ligger vår 9-håls minigolfbana (ny 2022). Klubba och boll hyr du i Handelsboa.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/boende/hasselo-vandrarhem/",
+      "org": "hasselo.com",
+      "vad": "Vandrarhemmet på Hasselö ligger i öns gamla byskola från 1870-talet., Vandrarhemmet har 31 bäddar, fördelade på sju rum. Det finns ett välutrustat kök för självhushåll, följer grusvägen ca 300 meter tills ni kommer till vandrarhemmet",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/boende/strandbo-gastboende/",
+      "org": "hasselo.com",
+      "vad": "I Strandbo kan du hyra huvudbyggnaden med två våningar och totalt tre sovrum, två kök, Antingen kan ni hyra hela huset eller bara en våning., Antal bäddar: 8–12, badbrygga, möjlighet att lägga till med egen båt",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/boende/",
+      "org": "hasselo.com",
+      "vad": "det här enkla men charmiga boendet, har tillgång till badbrygga (och båtplats vid behov), ungefär 150 meter från Restaurang Sjökanten, 2 (bäddar; översikten ändrad 2025-05-18)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/boende/lillebos-gaststuga/",
+      "org": "hasselo.com",
+      "vad": "gäststuga med sovrum och kök på gården Slågaudden, strax ovanför Restaurang Sjökanten, Utedass ca 150 meter från stugan. Dusch i servicebyggnad vid Hasselö Sand 2,5 km från stugan.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/boende/hagaslatt/",
+      "org": "hasselo.com",
+      "vad": "Vi har en liten gäststuga ”Drängstugan” (ca 20m2) på gården med 2 rum, Vi har ett fint utedass och delad dusch., Minimum hyrs stugan ut 2 nätter., Snälla hundar är välkomna",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/boende/talta/",
+      "org": "hasselo.com",
+      "vad": "Vid Hasselö Sand finns möjlighet att tälta intill stranden. Du har då tillgång till vår servicebyggnad med duschar, toaletter och vår diskbänk med varmt och kallt vatten.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/om-hasselo/hitta-hit/fran-vastervik/",
+      "org": "hasselo.com",
+      "vad": "Från och med sommaren 2026 trafikeras turerna från Västervik av Rederi Ressel AB., För att vara säker på att få plats behöver du förboka biljett",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/om-hasselo/hitta-hit/fran-loftahammar/",
+      "org": "hasselo.com",
+      "vad": "Sommartid avgår reguljära turer till Hasselö M/S Bella från Loftahammar., dagliga turer till Hasselö, via Rågö, Möjligheten att byta båt på Hasselö gör att du dessutom kan resa hela vägen mellan Loftahammar och Västervik.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/battaxi/",
+      "org": "hasselo.com",
+      "vad": "Du kan boka din egen båttur till Hasselö med taxibåt.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/boende/gasthamn/",
+      "org": "hasselo.com",
+      "vad": "Vid sandstranden ligger vår gästhamn. Flytbryggan har en vågbrytare och plats för 30-35 båtar; ankarförtöjning och även några bojförtöjningar., 7 meter vid nocken (grundare längre in), Längre sladd krävs för anslutning., två duschar, tvättstuga, färskvatten, sopstation",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/mat/restaurang-sjokanten/",
+      "org": "hasselo.com",
+      "vad": "Restaurang Sjökanten ligger i Slågauddens gamla snickarkammare och båthus, drygt 2 km söder om Hasselö Sand., middagar bestående av fisk från gårdens fiskare och nötkött från kor som betat i Hasselö hagar, På Sjökanten måste du alltid förboka bord (både dagtid och kvällstid)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/",
+      "org": "hasselo.com",
+      "vad": "Mellan oktober och maj har Restaurang Sjökantens mysiga pub ”The Thirsty Winter Swan” öppet varje lördag.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/mat/hagaslatt/",
+      "org": "hasselo.com",
+      "vad": "En knapp kilometer söderut från Hasselö Sand ligger Hagaslätt., I kaféet serveras matvåfflor, matiga mackor, sallader, krispiga syltvåfflor, nybakade bullar, Fredagskvällar under sommaren är det pizzakväll, bokas endast på sms",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/mat/sandkornet/",
+      "org": "hasselo.com",
+      "vad": "Vid Hasselös långgrunda sandstrand hittar du Café Sandkornet som serverar fika och enklare lunchrätter med fullständiga rättigheter., räkmackor, bakad potatis och matiga pajer, sittplatser i en inglasad paviljong, Lördagar 9/5–12/9",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hasselo.com/om-hasselo/hitta-hit/regulara-turer-och-taxibatar/",
+      "org": "hasselo.com",
+      "vad": "Under höst, vinter och vår går tyvärr inga reguljära turer på lördagar., När isen ligger avgår turer med svävare och snöskoter till Hasselö.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_hasselo_granso_fr17aug-2026-13juni-2027.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Tiderna i tabellen är cirkatider; MÄTT: Gränsö kanal till Hasselö Sand 20 min",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_granso_fr17aug2026-13juni-2027.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "om isläget gör att trafiken måste köras med svävare ställs denna tur in (märkning K: fredagens sista tur och turerna på söndag och helgdag)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Båten går på vardagar året om. Mellan 17 augusti 2026 - 13 juni 2027 går båten även på söndagar och helgdagar., Bokning av resa ska ske senast vardagen före resdag till alla företag., Trafiken körs av Solidö Skärgårdstaxi., Båten går på vardagar (skoldagar)., Trafiken körs av Molanders Båttransporter.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.rago.nu/taxib%C3%A5t-1",
+      "org": "rago.nu",
+      "vad": "tidtabell och bokningslänk för att ta sig till Rågö med skärgårdsbåtarna under sommarsäsongen 2026",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ressel.se/wp-content/uploads/2026/05/Skargardsbroschyr-2026.pdf",
+      "org": "ressel.se",
+      "vad": "LOFTAHAMMAR–RÅGÖ–HASSELÖ 2026; MÄTT i tabellen: Loftahammar till Hasselö 35 min via Rågö (en tur 13–18 juni 2026 låg stilla 50 minuter vid Rågö)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ressel.se/trafiken-i-vastervik/",
+      "org": "ressel.se",
+      "vad": "Åk skärgårdsbåt i Västervik med m/s Ellen Key och m/s Kung Märta till Hasselö och Idö., Tyvärr är inte båtarna tillgänglighetsanpassade",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Friluftsliv-och-motion/Vandringsleder-och-motion/slado--och-hasseloleden/",
+      "org": "vastervik.se",
+      "vad": "Sladö by är en karaktäristisk radby, med båthusen byggda längs med vattnet, bostadshusen längre upp och därefter ladugårdarna., Hasselö by, som är ett annat exempel på radby. I närheten har man hittat en flintyxa, vilket visar att även stenåldersmänniskor sökte sig till havs.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "hasslo": [
+    {
+      "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-karlskrona-kommun/sandvik-hasslo.html",
+      "org": "havochvatten.se",
+      "vad": "Barnvänlig badplats med långgrund sandstrand. Bryggor, trampolin, toaletter, lekplats och volleybollplan., på södra delen av ön Hasslö",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/hitta-verksamheter/badplatser/sandvik-hasslo/",
+      "org": "karlskrona.se",
+      "vad": "En långgrund sandstrand med fina badmöjligheter., Brygga samt lekplats och beachvolleyplan. Stora gräsytor.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/globalassets/samhallsplanering-och-trafik/planer-och-projekt/detaljplaner-dokument/del-av-hassl%C3%B6-9:182/samr%C3%A5d/planbeskrivning.pdf",
+      "org": "karlskrona.se",
+      "vad": "Garpahamnen var 1960–1980 hemmahamn för drygt 30 trålare och var då den största fiskehamnen i Blekinge, planbeskrivningens egen källa: Samhällsföreningen Hasslönätet, PRO Hasslö och Hasslö Fiskemuseum 2023 Hasslö historierunda",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/globalassets/kommun-och-politik/det-har-ar-karlskrona/dokument/folkmangd-2024.pdf",
+      "org": "karlskrona.se",
+      "vad": "Folkmängd 2024-12-31, Hasslö + 37 + 13 862 857 1 719",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/globalassets/kommun-och-politik/forfattningssamling/styrande-dokument/plan-for-karlskronas-skargardshamnar.pdf",
+      "org": "karlskrona.se",
+      "vad": "Hamnen är placerad på sydöstra Hasslö, Här finns Hasslö varv, sjöräddningsstationen, fritidsbåtar, sjötaxi, gästhamn och ställplatser för husbilar., inseglingen är också bra med reservation för större fartyg i hårt väder då passagen vid angöringen är relativt smal, Hamnen är ett Nav i ARK56., Här finns redan uthyrningsstugor och restaurang/café.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/motionsspar-och-vandringsleder/",
+      "org": "karlskrona.se",
+      "vad": "Hasslö 1,8 km Hasslö GoIF svarar för spåret",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/gasthamnar/",
+      "org": "karlskrona.se",
+      "vad": "På tömningsstationerna kan du tömma tankar med både gråvatten och svartvatten., Hasslö GPS- koordinaterna till pump-outstationen i Hasslö är: Lat 56.126347. Lon 15.468106",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hassl%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Hasslö | Karlskrona | Natur- och terrängnamn, E 528885 N 6218296 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sjofartsverket.se/sv/tjanster/kanaler-slussar-broar/hasslobron/",
+      "org": "sjofartsverket.se",
+      "vad": "Segelfri höjd vid stängd bro: 4 m, Bron öppnas, efter anmälan till brovakten, 1 oktober - 28 februari, efter förhandsbeställning, Förhandsbeställning görs senast 2 timmar före önskad broöppning., Bron öppnas inte om vindhastigheten överstiger 20 m/s.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://ark56.se/inspiration/segla-ark56/",
+      "org": "ark56.se",
+      "vad": "direkt mot Hasslöbron eller runda Hasslö söder om via Garpahamnen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Mellan Handelshamnen och Hasslö finns det skärgårdstrafik året runt, gäller samma biljetter och rabatter som i vår övriga trafik, Båten kan ta ombord cykel, tidtabell 7 januari - 24 juni, Måndag - Fredag, bryggstopp Handelshamnen och Hasslö Horn, 20 minuter",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/",
+      "org": "blekingetrafiken.se",
+      "vad": "Året runt, måndag till fredag, Båtpendeln till Hasslö, Sturkö och Trummenäs",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.coop.se/butiker-erbjudanden/coop/coop-hasslo/",
+      "org": "coop.se",
+      "vad": "Coop Hasslö",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hasslofestivalen.se/om-festivalen/",
+      "org": "hasslofestivalen.se",
+      "vad": "Hasslöfestivalen har sedan sommaren 2000 varit en unik festival mitt i Karlskronas skärgård, Med rötterna i gammal progg- och rockmusik",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hasslofestivalen.se/",
+      "org": "hasslofestivalen.se",
+      "vad": "Tack för i år!",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hasslohistoria.se/",
+      "org": "hasslohistoria.se",
+      "vad": "Rundan tar dig till ett antal platser runt Hasslö, som ger dig en inblick i delar av en svunnen tid på ön.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hasslohistoria.se/onewebmedia/Skylt-info/20_Om_projektet/Om%20Historierundan.pdf",
+      "org": "hasslohistoria.se",
+      "vad": "De 13 skyltarna har producerats helt i egen regi, efter invigningen våren 2024",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hasslohistoria.se/onewebmedia/Skylt-info/08_Garpen/Hamnen/Garpahamnen.pdf",
+      "org": "hasslohistoria.se",
+      "vad": "Hasslö Fiskemuseum har en mycket omfattande dokumentation och utställning rörande fisket, människorna och båtarna, framför allt under storhetstiden 1940-1970 på Hasslö. Muséet ligger i den sydvästra delen av hamnen.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hasslostugby.se/",
+      "org": "hasslostugby.se",
+      "vad": "Här finns fyra stugor och sju ställplatser att hyra., finns det plats för 4 personer, Stugorna har kök, ett sovrum, sovloft, toalett, handfat samt luftkonditionering., Dusch finns i servicehuset, Vi erbjuder sju platser med el och samtliga ställplatser ligger i anslutning till WC, dusch och havsbad., Ingen förbokning krävs., Observera att husdjur ej är tillåtna i dagsläget, Vi har ingen reception, så skicka ett mail, ett sms eller ring.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/cykelrunda-hasslo",
+      "org": "naturkartan.se",
+      "vad": "Längd 10.0 km, En lätt tur på landsväg som tar dig runt Hasslö, Rundan tar dig runt ön och till dess hamnar och badplatser.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/garpahamnen-hasslo",
+      "org": "naturkartan.se",
+      "vad": "kajakleden som sträcker sig från Kuggeboda på fastlandet till Hasslö och Aspö",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://sjoboden.com/oppettider/",
+      "org": "sjoboden.com",
+      "vad": "Stängt för säsongen och öppnar igen i maj 2027",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://sjoboden.com/",
+      "org": "sjoboden.com",
+      "vad": "Längst ut vid vattenbrynet i Garpahamnen på Hasslö hittar du Sjöboden., Rökt, grillat & tillagat med kärlek, Här serveras streetfood med influenser från hela världen, På Sjöboden finns kulglass, längst ut vid kajen hittar du Sjöboden, Hos oss på Sjöboden är det drop in som gäller. Vi tar inga förbokningar., Stänger för säsongen 15 augusti.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/nattrabyhasslo/hasslo-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "År 1889 planerades och påbörjades uppförandet av kyrkobyggnaden., Stenen till grunden hämtades och höggs från ön., I november 1891 var kyrkan klar för invigning., Byggnadsstilen är nygotisk. Innertaket, med synliga bjälkar och snidade ändträn påminner om ett båtskrov.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "hinderson": [
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.8cd5a1b19362fb4fc23cee/1732540081159/Hinders%C3%B6n%20riksintresse%20kulturmilj%C3%B6,%20Lule%C3%A5%20kommun.pdf",
+      "org": "Länsstyrelsen",
+      "vad": "Vid laga skiftet 1855 fanns här åtta gårdar, smala grusvägar sträcker nära inpå eller genom gårdarna, De kvarvarande gistgårdarna där näten torkades., låga röda ladugårdslängor, beteshagar, stenmurar",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hinders%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Hindersön | Luleå | Natur- och terrängnamn, E 850047 N 7293521 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Lärarbostaden i gamla skolan går att hyra av Hindersöns hembygdsförening.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/om-jopikgarden/",
+      "org": "jopikgarden.se",
+      "vad": "Namnet Jopik tros komma från ett personnamn, kanske Jakop då lokala bondskans uttal var ”Jäkop”.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/upplev-hinderson/allt-for-ditt-aventyr/",
+      "org": "jopikgarden.se",
+      "vad": "För uthyrning: Snöskor, Skidor, Kastspö/metspö/pimpelspö, Isborr, Kanot, Lån för boende: Bastu, Cykel, Spark",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/upplev-hinderson/host/",
+      "org": "jopikgarden.se",
+      "vad": "Hindersön är känd för sina fina marker för både svamp och bär.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/upplev-hinderson/vinter/",
+      "org": "jopikgarden.se",
+      "vad": "låna en spark eller hyr skidor eller snöskor, finns pimpelspö och isborr att hyra, långt från stadens ljus, har du även goda möjligheter att uppleva norrskenet",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/boende/hotellrum/",
+      "org": "jopikgarden.se",
+      "vad": "Vi har fyra unika dubbelrum, Eget badrum, Kontinental frukost ingår",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/boende/vandrarhem/",
+      "org": "jopikgarden.se",
+      "vad": "Vandrarhemsrum i drängslängan, Vi erbjuder sex ljusa och praktiska rum, Fyra bäddar per rum (två våningssängar), Tillgång till gemensamt kök, Handikappsvänligt (ramp, låga trösklar, handikapptoalett)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/hitta-hit/",
+      "org": "jopikgarden.se",
+      "vad": "Taxibåten bokas i förväg och i mån av plats., 070-604 21 24, Vi hjälper gärna till i möjligaste mån med bokning av transfer till och från Hindersön.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://jopikgarden.se/aktuellt/",
+      "org": "jopikgarden.se",
+      "vad": "Från och med 4 juli har vi öppet för fika, Sista sommarfikan 2026, På söndag den 9/8 ... är det sista dagen vi har öppet med fikaservering",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/oar-i-lulea-skargard/hinderson.html",
+      "org": "lulea.se",
+      "vad": "Genom tiderna har invånarna försörjt sig på jordbruk, fiske och sälfångst, År 1842 upptäcktes järnmalm på Oxgrundet i Norrisundet. Brytningen pågick i olika perioder, Kalkbrytning förekom också., Ön nådde sin största bofasta befolkning under 1930-talet, då 148 personer bodde här året runt.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/gasthamnar-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Björkögärdsviken: \"Gästplatser: 10 stycken\", \"Förtöjning: Flytbrygga och kaj\", \"Hamndjup: 3 meter\", \"Vedeldad bastu\", \"Grillplats med ved\", \"Sopstation\", \"Torrtoalett\", \"Turbåtsangöring\"",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/turbatstrafik-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Turbåtarna avgår från Södra hamnplan och angör Klubbviken havsbad på Sandön, Hindersön, Brändöskär, Småskär, Kluntarna och Junkön., Högsäsong 19 juni – 16 augusti: MÅNDAG–SÖNDAG, För- och eftersäsong: FREDAG, SÖNDAG, Hindersöns turbåtshamn i Björkögärdsviken, Förboka din biljett",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/boende--gator/gator-och-trafik/isvagar.html",
+      "org": "lulea.se",
+      "vad": "Isväg mellan Hindersöstallarna (Lövskär) och Hindersön (8 km), I regel öppnas vägarna i slutet av januari eller i början av februari., Vägarna kan tillfälligt stängas vid kraftigt snöfall, svår dimma eller mycket flödvatten.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/basta-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Hindersön: Hindrik, Alla besökare i skärgården kan kostnadsfritt boka bastu., Bokning av bastu sker manuellt i anslutning till gästbryggan., Max en timme per bokning.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/boka-skargardsstuga.html",
+      "org": "lulea.se",
+      "vad": "Det finns även andra typer av boende i Luleå skärgård., Läs mer om Gamla skolan på Hindersön. (sidan uppdaterad 10 september 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/oar-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Hindersön: Gången från turbåtsangöringen i Björkögärdsviken till Jopikgården är tillgänglighetsanpassad.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "ido-vastervik": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Id%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Idö | Västervik | Natur- och terrängnamn, E 605192 N 6397914 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://idoskargardskrog.se/gasthamn/",
+      "org": "idoskargardskrog.se",
+      "vad": "Vår hamn ligger precis intill ostkustens farled, Vi erbjuder ett 40-tal platser för gästande båtar., Tillgång till eluttag (landström) och färskvatten finns vid bryggorna., Dusch och toalett finns tillgängligt för hamngäster uppe vid restaurangen., Sopsortering och miljöstation finns i anslutning till hamnen., Under sommarsäsongen möts du av vår hamnkapten, När vi har stängt betalar du smidigast med swish eller paypal via skyltar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/battaxi/",
+      "org": "idoskargardskrog.se",
+      "vad": "Vi kan ta upp till 12 passagerare per båt och vi kör båttaxi dit ni önskar. För att besöka Idö kan man åka från Horns Udde (minst tre passagerare) vilket tar ca fem minuter eller från skärgårdsterminalen i Västervik, en resa på 20 minuter.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/orn-salsafari/",
+      "org": "idoskargardskrog.se",
+      "vad": "Nu är Örn & Sälsafarisäsongen över för i år! Vi återkommer 2027 med fler turer.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/bastu/",
+      "org": "idoskargardskrog.se",
+      "vad": "sidan \"Bastu\" med bokningsformulär",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/skargardstrafik/",
+      "org": "idoskargardskrog.se",
+      "vad": "Du kan resa till oss med M/S Kung Märta. Vi rekommenderar att boka din biljett senast en kvart innan avgång via deras hemsida.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/wp-content/uploads/2026/08/Forsommarmeny-Svenska-hemsidan-158_02-scaled.jpg",
+      "org": "idoskargardskrog.se",
+      "vad": "Friterad abborre från Södra Marsö, Fisk & skaldjurssoppa, Tomatrisotto, Barnmeny",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/boka-bord/",
+      "org": "idoskargardskrog.se",
+      "vad": "Är bokningssidan stängd går det bra att ringa oss",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/musikquiz/",
+      "org": "idoskargardskrog.se",
+      "vad": "Musikquiz på onsdagar, Vi återkommer om schema för sommaren 2027",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/julbord/",
+      "org": "idoskargardskrog.se",
+      "vad": "Exklusivt Julbord på Idö i Västervik",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://idoskargardskrog.se/kafe/",
+      "org": "idoskargardskrog.se",
+      "vad": "Nere i hamnen ligger vårt kafé som finns för dig när du är sugen på glass, är sugen på något smått salt eller vill slappna av i solen med en kopp kaffe., Här kan du även betala hamnavgiften",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlansmuseum.se/wp-content/uploads/2022/05/ido.pdf",
+      "org": "kalmarlansmuseum.se",
+      "vad": "Först under 1890-talet började dåvarande Lotsverket uppföra bostäder åt lotspersonalen på en äng strax invid laxvarpet söder om nedre byn, i det som kom att bli lotsbyn., I fiskebyn, som ju egentligen är den ursprungliga lotsbyn, Än idag kan en viss uppdelning mellan övre och nedre byn urskiljas., Alla hus i lotsbyn är faluröda med sedvanligt vita snickerier. Det stora undantaget som bekräftar regeln, är det stora lotshuset från 1890-talet som idag har samma ljust gula exteriörfärg som lotsutkiken",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_hornsudde_fr17aug2026-13juni-2027.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Bokningsbar Skärgårdstrafik till/från Hornsudde, (gäller 17 augusti 2026 - 13 juni 2027), resa måste bokas mellan … på 070-444 57 08 endast dagen före avresa, M,F går måndag och fredag samt 25/3",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Båten går på helgfri måndag, onsdag och fredag. (gäller tre linjer tillsammans; till Idö bara måndag och fredag enligt tabellen), Skärgårdstrafiken ska i första hand ge boende i skärgården tillgång till samhällsservice på fastlandet., öppen för alla som vill resa",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ressel.se/trafiken-i-vastervik/",
+      "org": "ressel.se",
+      "vad": "Men i mån av plats kan du ta med dig cykel ombord på M/S Ellen Key och M/S Kung Märta., Det går bra att ta med husdjur ombord på våra båtar., Nej du får inte förtära egen mat och dryck ombord.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ressel.se/wp-content/uploads/2026/05/Skargardsbroschyr-2026.pdf",
+      "org": "ressel.se",
+      "vad": "Gränsö slott, Västervik Resort, Horns udde, 30 maj + 6, 13 juni, 19–20 juni + 26 juni–9 augusti, Alla dagar, 15, 22, 29 augusti, Lör; MÄTT i tabellen: Västervik till Idö 55 min",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "inlangan": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/203028",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Högsta punkten finns på Inlängan och utgörs av en strandvall 9-10 m ö h. Större delen av öarna ligger under 5 m-nivån. (Torhamns ytterskärgård, 1999)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.7ad5fa9519c271da39841ebc/1770646622446/Underlag%20till%20riksintressen%20f%C3%B6r%20kulturmilj%C3%B6v%C3%A5rden,%20K17%20%C3%96stra%20sk%C3%A4rg%C3%A5rden.pdf",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Merparten av ön användes för bete och slåtter., Som en följd av detta intensiva utnyttjande finns här idag skärgårdens största ljunghed., I den gamla förut relativt hårt utnyttjade betesmarken dominerar enebuskage, barrträd, I den betydligt näringsrikare gamla ängsmarken växer istället mestadels lövträd",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/hastholmen-ytteron.html",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Du tar av från E22 mot Torhamn i Jämjö, följ skyltningen mot Yttre Park.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Inl%C3%A4ngan",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Inlängan | Karlskrona | Natur- och terrängnamn, E 547613 N 6212702 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Vinnehamn",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Vinnehamn | Karlskrona | Vattendelsområde, E 547539 N 6212201 (västra Inlängan)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://pub.raa.se/dokumentation/79b76b5d-7be9-4003-af61-8e9bcdfa3ce3/original",
+      "org": "pub.raa.se",
+      "vad": "Sedan 2003 har Blekinge museum, tillsammans med Länsstyrelsen i Blekinge län, bedrivit ett fornvårdsprojekt på ön Inlängan",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Året runt i Östra skärgården, Köp din biljett direkt i vår app eller blippa betalkort ombord, publicerad tidtabell 1 oktober 2026 – 30 april 2027 med Måndag–fredag och Lördag–söndag, 20 minuter till Inlängan, första bryggstoppet. Anmärkning a) om förbeställning står bara på raden Långören",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "karon": [
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.10b7d8f219c27367ce21903/1770206248940/Underlag%20till%20riksintressen%20f%C3%B6r%20kulturmilj%C3%B6v%C3%A5rden,%20K10%20Ronneby%20Brunn,%20Blekan-Kar%C3%B6n.pdf",
+      "org": "Länsstyrelsen",
+      "vad": "Samtliga sommarvillor som byggdes under brunnsepoken finns kvar på ön, Villornas ursprungliga syfte var att de skulle hyras ut till brunnsgäster och andra besökare under sommarhalvåret., Den första tomtupplåtelen skedde 1877, 1890 upphörde byggnationen, Underlag till riksintressen för kulturmiljövården",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Kar%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Karön | Ronneby | Natur- och terrängnamn, E 517568 N 6224359 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/karons-badplats",
+      "org": "naturkartan.se",
+      "vad": "Badplatsen på Karön har sandstrand, badhytter, grillplats och toalett., Brygga, Badplatsen sköts av Teknik-, fritid- och kulturförvaltningen. (avsändare Ronneby kommun)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/ronneby-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Under sommaren reser du med båt mellan Ekenäs och Karön, M/F Karöline, Båten kan ta ombord rullstol, Nu vilar båten upp sig efter sommaren. Vi hoppas att vi ses ombord sommaren 2027 igen!, Du köper din biljett när du går ombord och betalar med betalkort eller Swish.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/vandring-karon",
+      "org": "naturkartan.se",
+      "vad": "2.1 km, Stigar och trappor., Går du upp på utsiktsplatsen kan du blicka långt ut över skärgården (ARK56 om sin egen runda, i Ronneby kommuns guide)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://restaurangkaron.se/",
+      "org": "restaurangkaron.se",
+      "vad": "Räkafton varje onsdag fram till 5:e augusti, Öppet för lunch alla dagar fram till 9:e augusti, Öppnar 17 juni",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://restaurangkaron.se/rakafton/",
+      "org": "restaurangkaron.se",
+      "vad": "Varje onsdag hela sommaren!, Barnmeny finns tillgänglig",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://restaurangkaron.se/lunch-pa-karon/",
+      "org": "restaurangkaron.se",
+      "vad": "en vällagad lunchbuffé, erbjuder vi även tre smakrika rätter",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ronneby.se/download/18.198e305816694c84f52e5ae3/1540989242402/Tusenarsresan-cykel-och-upplevelsekarta.pdf",
+      "org": "ronneby.se",
+      "vad": "Precis utanför Ekenäs kust ligger Karön, Karön är den största av öarna i Ronneby skärgård, Båtturen tar bara några minuter",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ronneby.se/bygga-bo--miljo/torg-och-allmanna-platser/parker-och-gronomraden/ronneby-brunnspark/brunnsparkens-historia/kurorten-under-1800-talet.html",
+      "org": "ronneby.se",
+      "vad": "Sommaren 1870 invigdes ett kallbadhus för havsbad på den helt orörda betesholmen Karön utanför åmynningen. Badhuset revs 1931. Man startade ångslupstrafik till Karön, med turer från Ronneby stad och från Ronneby Brunn.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-sport-och-motion/batplatser-hamnar-och-sjomack.html",
+      "org": "ronneby.se",
+      "vad": "Gästhamnar finns både i Ekenäs med 25 platser och på Karön med 35 platser. Förtöjning sker vid bommar, boj eller långsides där bommar/boj saknas., Sommartid finns även en sjömack i Ekenäs.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/friluftsliv-sport-och-motion/badplatser.html",
+      "org": "ronneby.se",
+      "vad": "Följande gäller inom alla kommunens badplatser, Badplatserna är rökfria., Hundar ska hållas kopplade., Fiske är inte tillåtet från badbryggor., Dyk inte från bryggor där det är grunt vatten.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://turistcenterkaron.se/stugby/",
+      "org": "turistcenterkaron.se",
+      "vad": "Runt ön slingrar sig promenadstigar med utsikt över klippor och kobbar, Stugbyn består av 15 mysiga stugor",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://turistcenterkaron.se/gasthamn/",
+      "org": "turistcenterkaron.se",
+      "vad": "Gästhamnen erbjuder både Drop-in och bokningsbara hamnplatser, Karön & Ekenäs Gästhamn, Dusch, Toalett, Tvättmöjligheter, Landströmsanslutning, Färskvattenanslutning, Septitankstömning",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://turistcenterkaron.se/stugby/boende/",
+      "org": "turistcenterkaron.se",
+      "vad": "Sovplatser: 3-4 bäddar, En tillgänglighetsanpassad stuga med 2 sovplatser, Köksfaciliteter (mikro, kyl, vatten- och kaffekokare.), Egen uteplats med mindre grill, Husdjur tillåtna, Servicehus med gemensamt allrum, kök, dusch, tvätt och toalett",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://turistcenterkaron.se/ata/",
+      "org": "turistcenterkaron.se",
+      "vad": "Villa Vassen ligger precis vid båtbryggan i Ekenäs, där färjan tar dig över till Karön. Här serveras lunch och bistro i en historisk grosshandlarvilla",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "klacksorarna": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Storsk%C3%A4ret%20S%C3%B6derhamn",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Storskäret | Söderhamn | Natur- och terrängnamn, E 619026 N 6805274 (största ön, där stugorna och gästbryggan ligger; SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/klacksorarna-gastbrygga",
+      "org": "naturkartan.se",
+      "vad": "Gästbryggan är 1,5-3,0m djup Här finns badstrand, grillplats, campingbord, soptömning och miljötoalett., Laddstation, belysning, färskvattenbrunn.Övernattningsstugor finns att hyra, de ligger ett par hundra meter från gästbryggan",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/batled-skarsa-klacksorarna",
+      "org": "naturkartan.se",
+      "vad": "Längd 6.0 km, Tid 30 min, På ön Klacksörarna finns även en gästbrygga för dig med egen båt.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-prastgrundet-klacksorarna-vatstenarna-dcb50a6e-4cb0-4665-b164-6faec9e14922",
+      "org": "naturkartan.se",
+      "vad": "Svårighetsgrad Svart – erfaren, En flerdagarstur med kajak., Mellan Oren och Storskäret finns en muddrad kanal som är spännande att paddla genom.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/skarsa-gasthamn",
+      "org": "naturkartan.se",
+      "vad": "fiskrestaurangen Albertina, I fiskeläget finns även ett rökeri, museum, en glashytta och hantverksbutik.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.visitsoderhamn.se/sv/klacks%C3%B6rarna",
+      "org": "visitsoderhamn.se",
+      "vad": "Båttaxi bokas i samband med stugbokningen. Taxibåten avgår från gästhamnen i Skärså.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-klacksorarna-skargardsstugor/upplev/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Landhöjningen har gjort att Tallskär har vuxit samman med Storskäret, liksom Klubben och Gåsharen. Nordvästen och Oren är på väg att växa ihop med Storskäret. Klacksörarna är låga och har gamla strandvallar även inne på öarna.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-klacksorarna-skargardsstugor/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "De fina små stugorna ligger på Nordvästra sidan av Storskären, nära vattnet med egen brygga, servicebyggnad med miljötoalett, bastu och grillplats.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-klacksorarna-skargardsstugor/boende/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Har du inte egen båt går taxibåten mot Klacksörarna onsdagar, fredagar och söndagar., Övriga dagar och tider kan båten bokas enligt överenskommelse till chartertaxa., Rederi Olsvik AB, OBS! Båttiderna kan behöva justeras",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/app/uploads/2015/12/upplevelseguide-klacksorarna.pdf",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Det första du når längs med stigen ut mot ”Nordvästen” är den så kallade ”gamla” badstranden., bad- och barnvänlig vik genom sin långgrundhet, Fortsätter du stigen till den östra sidan kommer du till släta solvänliga kalspolade hällar med utställda bord. Under dagar med god sikt kan du se Agön",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "kungsholmen-karlskrona": [
+    {
+      "url": "https://www.fortifikationsverket.se/fastigheter/arkitektur-kulturmiljo-och-konst/kulturmiljo/varldsarvet-karlskrona",
+      "org": "fortifikationsverket.se",
+      "vad": "1998 skrevs Örlogsstaden Karlskrona in på Unescos världsarvslista, Vi har närmare 100 byggnader och anläggningar inom marinbasen, på Kungsholms fort och på öarna runt omkring, som klassas som byggnadsminnen.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Kungsholmen%20Karlskrona",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Kungsholmen | Karlskrona | Natur- och terrängnamn, E 536347 N 6218128 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Fisktorget–Kastellet, M/F Ljungskär, Nu vilar båten upp sig. Välkommen tillbaka sommaren 2027!, publicerad tidtabell 22 juni – 16 augusti 2026: Eftersom ön fortfarande är ett militärt område behöver du förboka resan på telefon 0455-30 34 90, 50 till 55 minuter till Kungsholmen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://digitaltmuseum.se/0211814554941/kungsholms-fort-300-ar-av-fastningshistoria",
+      "org": "digitaltmuseum.se",
+      "vad": "1680 anläggs flottans nya örlogsstad i Karlskrona., Inloppet till staden var cirka 1200 meter och med forten kunde sundet kantas av kanoner som under denna tid hade en räckvidd på cirka 600-700 meter. Generalplanen visade en femhörnig bastionfästning och bygget startade 1680., Det kom att dröja fram till 1741 innan den femhörniga fästningen var sluten",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/kungsholms-fort",
+      "org": "naturkartan.se",
+      "vad": "Observera att du inte får kliva iland på/vid Kungsholms Fort efter som det är en del av försvaret. Däremot går det båtturer och görs guidade turer på fortet (avsändare Karlskrona kommun)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.visitkarlskrona.se/sv/upplev/guidade-turer",
+      "org": "visitkarlskrona.se",
+      "vad": "Guidade turer på militära områden - Samtliga turer måste förbokas (begränsat antal platser). Alla över 18 år måste medtaga giltig legitimation. (Karlskrona Turistcenter om sina egna turer)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.visitkarlskrona.se/sv/kungsholms-fort",
+      "org": "visitkarlskrona.se",
+      "vad": "Kungsholms Fort är militärt område och kan ej tillträdas på egen hand., Tiderna för säsongen 2027 är ännu inte fastställda., omkring mars-april, då mer information och bokning kommer att publiceras (Karlskrona Turistcenter, som säljer turen, om sin egen tur)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/871",
+      "org": "whc.unesco.org",
+      "vad": "the outer fortifications at Drottningskärs Citadel and Kungsholms Fort",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "ladna": [
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "Skyddat sedan: 1974, utvidgat 1991, Storlek: 1 569 varav land 678 hektar, Skyltad naturstig finns på Träskö-Storö och reguljär båttrafik med Waxholmsbolaget går till bland annat Hjälmö, Lådna och Stora Kalholmen., bevara och vårda ett skärgårdslandskap med ett levande, småskaligt jordbruk, av stor betydelse för friluftslivet",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=L%C3%A5dna",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Lådna | Värmdö | Natur- och terrängnamn, E 709705 N 6593843 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Skomakarviken",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Skomakarviken | Värmdö | Vattendelsområde, E 711546 N 6592412, vid Lådnaön (E 710835 N 6592333), sydost om Lådna (E 709705 N 6593843)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ladnamacken.se/Datafiles/Main.asp?ID=4",
+      "org": "ladnamacken.se",
+      "vad": "Vi har öppet året runt.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ladnamacken.se/Datafiles/Main.asp?ID=1",
+      "org": "ladnamacken.se",
+      "vad": "Lådnamacken finner du på södra sidan om Lådna.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ladnamacken.se/Datafiles/Main.asp?ID=2",
+      "org": "ladnamacken.se",
+      "vad": "Vi tillhandahåller drivmedel, livsmedel, gasol, båttillbehör samt driver ett enklare café.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ladnamacken.se/",
+      "org": "ladnamacken.se",
+      "vad": "Lådnamacken finner du på södra sidan om Lådna., Vi tillhandahåller drivmedel, livsmedel, gasol, båttillbehör samt driver ett enklare café.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/omraden/ladna/",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "På ön ligger Oppgården, med anor från 1800-talet, där jordbruket bidrar till att hålla betesmarker och odlingslandskap öppna. Mellan gårdarna breder barrskogar, hällmarker och lövskogar ut sig",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/omraden/hjalmo/",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Stora Kalholmens vandrarhem samt service, restauranger och boenden på Möja och Svartsö",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/var-verksamhet/drift-och-forvaltning/vara-byggnader/",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Här, liksom på Lådna strax intill, har det bedrivits jord- och skogsbruk under flera hundra år., verksamheten vid den nedläggningshotade Oppgården på Lådna kunde tryggas i och med Skärgårdsstiftelsens förvärv av mark på öarna. Gårdarna arrenderas nu av lantbrukare",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w13.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "13C BODA – SÖDRA INGMARSÖ – HUSARÖ GÄLLER ISFRI PERIOD, GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027; b Beställ resan i SL-appen, B Beställ resan i SL-appen, C Beställ resan i SL-appen; uppmätt: turer från Boda brygga alla veckodagar (13A), i 13C saknar Lådna beställning bara på turerna 1313, 1333 och 1335 (måndag till fredag, isfri period); mot Boda ska i 13D turerna 1310 och 1330 (C, måndag till fredag tidig morgon) och 1338 (B, onsdag kväll) beställas, övriga turer från Lådna i 13B och 13D saknar beställningskrav; bussymbol 438 vid Boda brygga",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "langon-alvon": [
+    {
+      "url": "https://www.lansstyrelsen.se/varmland/besoksmal/naturreservat/varmlandsskargarden.html",
+      "org": "Länsstyrelsen",
+      "vad": "Vänerns stränder och skärgårdar är landets största sötvattenarkipelag., Magra klippstränder med vindpinade martallar och lavklädda hällar karaktäriserar landskapet., Värmlandsskärgården har en rik fågelfauna med bl.a. häckande arter som småskrake, storlom silvertärna, fiskgjuse och havsörn.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=L%C3%A5ng%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Långön | Kristinehamn | Natur- och terrängnamn, E 437246 N 6571875 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Alv%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Alvön | Kristinehamn | Natur- och terrängnamn, E 437553 N 6570367",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/kristinehamn/tours/upplev-vanern",
+      "org": "naturkartan.se",
+      "vad": "Sommartid kan du åka båtbuss till några av öarna i skärgården, Båtbuss 96 går från fastlandet till Alvön och Långön",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/varmlands-lan/utsiktsplats-alvon",
+      "org": "naturkartan.se",
+      "vad": "På ön finns några korta markerade vandringsleder, grillplats, vindskydd, torrdass och båtbrygga där man får lägga till med egen båt.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/varmlands-lan/vindskydd-laangon-3",
+      "org": "naturkartan.se",
+      "vad": "I närheten av vindskyddet finns grillplatser, torrdass, badplatser och båtbryggor.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/varmlands-lan/eldplats-langon-varmlandsskargarden",
+      "org": "naturkartan.se",
+      "vad": "Eldplats med sittbänkar",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.kristinehamn.se/globalassets/bakgrundsbilder/naturkarta-kristinehamn_web_sv.pdf",
+      "org": "kristinehamn.se",
+      "vad": "Långön. Fina badklippor och stigar i orörd natur., Alvön. Skogsklädd ö med fina badklippor och stigar.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.varmlandstrafik.se/download/18.2bcf2f3319e24184ff7755b/1779280906309/Tidtabellanslag%20Ba%CC%8Atbuss%202026%20linje%2096.pdf",
+      "org": "varmlandstrafik.se",
+      "vad": "Vålösundsbryggan …, Alvön …, Långön …, Vålösundsbryggan …, \"Fre-sön\", \"Trafikeras: 26 juni - 19 juli\" (2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.varmlandstrafik.se/batbuss",
+      "org": "varmlandstrafik.se",
+      "vad": "Lättare förtäring finns att köpa ombord, dock inte på linje 97. Det går även bra att ha med sig egen fika på båtarna., Vi tar ej ombord cyklar på linje 92 och linje 96., Det finns toalett ombord på linje 93, 96 och 99.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.varmlandstrafik.se/varmlandstrafik/res-med-oss/upplev-varmland/sol-och-bad",
+      "org": "varmlandstrafik.se",
+      "vad": "Alvön/Långön, Möjlighet att tälta för den som vill göra utflykten till ett sommaräventyr.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "langoren": [
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.7ad5fa9519c271da39841ebc/1770646622446/Underlag%20till%20riksintressen%20f%C3%B6r%20kulturmilj%C3%B6v%C3%A5rden,%20K17%20%C3%96stra%20sk%C3%A4rg%C3%A5rden.pdf",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Områdesnamn: K17 Östra skärgården Kommun: Karlskrona, Långören var lotsarnas ö alltsedan tidigt 1700-tal och tillkom som ett led i Karlskrona stads bildande. Ön verkade som stadens huvudlotsplats., Trots att Långören fick en homogen befolkning av lotsar grundades ekonomin främst på fiske och djurhållning., Skärgårdsområdet är svårnavigerat med mycket grynnor, därav det stora antalet lotsplatser och vrak.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/blekinge/besoksmal/kulturmiljoer/langorens-lotshus.html",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Långören finns noterat som lotsstation 1717, Det nuvarande lotshuset på Långören byggdes 1878., Tornet var från början lägre med höjdes omkring 1945 efter krav från Försvarsmakten., Lotsstationen lades ner 1960, Byggnadsminnesförklarat: 1996., Ägare: Långörens hembygdsförening.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/hastholmen-ytteron.html",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Du tar av från E22 mot Torhamn i Jämjö, följ skyltningen mot Yttre Park.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=L%C3%A5ng%C3%B6ren%20Karlskrona",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Långören | Karlskrona | Natur- och terrängnamn, E 551202 N 6213036 (SWEREF 99 TM, omräknat till WGS 84). Det är ön med byn och adresserna \"Karlskrona | Torhamn\". Kommunen har fler öar med samma namn",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Salthallen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Salthallen | Karlskrona | Natur- och terrängnamn, E 551195 N 6213598 (norra Långören)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Fisktorget–Stenshamn, Nu vilar M/F Wittus upp sig, välkommen tillbaka sommaren 2027!, I mån av plats är det möjligt att ta ombord två cyklar., tidtabell 1 juni – 31 augusti 2026: 85 till 125 minuter till Långören, utan anmärkning om förbeställning, bryggstopp Torhamn",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://www.langoren.info/sv/huvud.php?file=lotshuset",
+      "org": "langoren.info",
+      "vad": "Norra ingången leder till det gamla vaktrummet där det finns vykort m m till försäljning. En spiraltrappa leder upp till utsiktsrum och takbalkong. Det är fritt tillträde till tornet men det är möjligt att lägga ett bidrag för lotshusets underhåll.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://www.langoren.info/sv/huvud.php?file=strovstig",
+      "org": "langoren.info",
+      "vad": "Stigen börjar vid Salthallabryggan på öns norra udde, går genom byn ut på Skäret, Vi har markerat sexton sevärdheter utefter stigen., Hela stigens längd är 2.5 km., hämta den i en brevlåda vid bryggan",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://www.langoren.info/sv/huvud.php?file=vandrarhem",
+      "org": "langoren.info",
+      "vad": "Fullt utrustat kök finns., Vandrarhemmet är öppet maj-september.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://www.langoren.info/sv/huvud.php?file=missionshuset",
+      "org": "langoren.info",
+      "vad": "bildade 22 kvinnor på Långören en syförening med målsättning att bygga ett missionshus på ön. Pengar insamlades vid auktioner av handarbeten., Söndagen den 21 augusti 1938 invigdes missionshuset.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://www.langoren.info/sv/huvud.php?file=hitta",
+      "org": "langoren.info",
+      "vad": "Fritidsbåtar kan tillfälligt lägga till vid öns norra udde, vid Salthallabryggan.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://langorens-hembygdsforening.bokamera.se/",
+      "org": "langorens-hembygdsforening.bokamera.se",
+      "vad": "I vårt vandrarhem finns möjlighet att övernatta enstaka nätter eller hela veckor., Elektricitet finns i byggnaderna men vatten hämtas i en kran utanför husets knut. Två miljövänliga förmultningstoaletter i god standard finns på tomten. Sängkläder medtages. Tillgång till grill och utemöbler.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "lovgrund": [
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/kusten-batar-och-oar/utflyktsmal-vid-gavlekusten/lovgrund/",
+      "org": "gavle.se",
+      "vad": "stugor för uthyrning, Senast faktagranskad: 22 december 2025",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/203800",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Kommun: Gävle kommun, Eggegrund, Lövgrund och mellanliggande öar, Gråsjälsbådan och Skälstenarna, utgör yttre Gävlebuktens kraftigt landhöjningspräglade övärld., Lövgrund är traditionellt ett tillhåll för Gävles fiskarbefolkning och har väl bevarad fiskarbebyggelse med ett vackert träkapell.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=L%C3%B6vgrund%20G%C3%A4vle",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Lövgrund | Gävle | Natur- och terrängnamn, E 633044 N 6737145 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/lovgrund-naturhamn",
+      "org": "naturkartan.se",
+      "vad": "På Lövgrund finns även stugor för uthyrning., samma sida som kapellet, strax ovanför Kommunens uthyrningsstuga som också har tillhörande dass (kommunens svar i Frågor och svar)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.smhi.se/blogg/blogg/2022-09-16-varldens-langsammaste-vattenstandsserie-uppdaterad",
+      "org": "smhi.se",
+      "vad": "Celsius tog initiativ till ett antal vattenståndsmärken längs Norrlandskusten för att kunna följa processen. Snart blev landhöjningen den förhärskande teorin",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/platser/22057-gavle-forsamling-lovgrunds-kapell",
+      "org": "svenskakyrkan.se",
+      "vad": "Fiskekapell på ön Lövgrund utanför Gävle.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www2.visitgavle.se/sv/stuga/a811810/l%C3%B6vgrund/detaljer",
+      "org": "www2.visitgavle.se",
+      "vad": "Gävle kommun äger en liten stuga med ett rum och kök på Lövgrund, plats för fyra personer, Endast uthyrning sommartid., Egna sänglinnen medtages., Det finns ingen el på ön.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "lovon": [
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/lovo.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "medföra hund som inte är kopplad, tälta eller campa mer än två dygn i följd, elda annat än på iordningsställda eldplatser, för längre tid än två dygn i följd förankra båt vid samma strand",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lov%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Lovön | Ekerö | Natur- och terrängnamn, E 660932 N 6581502 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/stockholms-lan/lovo-naturreservat",
+      "org": "naturkartan.se",
+      "vad": "Vill du lotsas runt i merparten av Lovös natur- och kulturlandskap väljer du Fornstigen., Lovö - Rastplats Norrby skog, Lovö - Rastplats Rävstensstigen, Lovö - Rastplats Prästvik, Vindskydd, Grillplats/Eldplats",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/mark-och-park/lovo-natur-reservat-ett-unikt-omrade",
+      "org": "sfv.se",
+      "vad": "På Lovön finns i dag ett trettiotal kända gravfält, de flesta har sitt ursprung i järnåldern., Vid 1500-talets mitt kom Lovön genom Gustav Vasa i kronans ägo. Det långa statliga inflytandet har gjort att den historiska by-strukturen är i stort sett oförändrad än i dag., I dag betar mest hästar på markerna men det finns även kor och får.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.dtm.se/visningar",
+      "org": "dtm.se",
+      "vad": "Visningar varje dag från maj till 4 oktober, Öppet året om. (privata visningar), Vårt 260 år gamla maskineri är så ömtåligt att vi inte kan ha med det i våra visningar",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.dtm.se/",
+      "org": "dtm.se",
+      "vad": "SOMMARENS OPERA",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/drottningholms-slott/infor-besoket/hitta-hit.html",
+      "org": "kungligaslotten.se",
+      "vad": "Vid Brommaplan följ skyltar mot Drottningholm., Besöksparkering finns i anslutning till Drottningholms slottsteater och Drottningholms slott., Vid Karusellplan cirka 300 meter från slottet finns ytterligare parkering, Cykelväg finns från Stockholms city till Drottningholm.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/drottningholms-slott.html",
+      "org": "kungligaslotten.se",
+      "vad": "Slottet byggdes efter franska förebilder av arkitekt Nicodemus Tessin den äldre på uppdrag av drottning Hedvig Eleonora., Kungafamiljen flyttade in på Drottningholms slott 1981. Idag är slottet Kungaparets permanenta bostad., slottet och parken till största delen öppen för besökare året om",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/drottningholms-slott/oppettider.html",
+      "org": "kungligaslotten.se",
+      "vad": "datumlista 2027: alla dagar 1 maj till 30 september, lördagar och söndagar januari till april och oktober till november",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/drottningholms-slott/drottningholms-slottspark.html",
+      "org": "kungligaslotten.se",
+      "vad": "en storslagen park med alléer, engelsk park och en barockträdgård, engelsk landskapspark bortom barockparken med kanaler, öar, träddungar, små broar och stora böljande gräsmattor, Parken är öppen året om, dygnet runt., Appen Kungliga promenader (Royal Walks) finns att ladda ned kostnadsfritt",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/kina-slott.html",
+      "org": "kungligaslotten.se",
+      "vad": "I bortre delen av Drottningholms slottspark hade kung Adolf Fredrik i all hemlighet låtit uppföra ett lustslott i kinesisk stil., Flera av rummen har fortfarande kvar sina ursprungliga väggbeklädnader av kinesiskt siden och papper., I Kina slott vandrar du runt på egen hand",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/kina-slott/oppettider.html",
+      "org": "kungligaslotten.se",
+      "vad": "datumlista 2027: lördagar och söndagar i maj och september, alla dagar 1 juni till 31 augusti",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/drottningholms-slott/museum-de-vries.html",
+      "org": "kungligaslotten.se",
+      "vad": "Museet innehåller den största samling av Adriaen de Vries verk i världen., Museet är öppet vid förbokade visningar och under den årliga Museum de Vries-dagen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kungligaslotten.se/vara-besoksmal/drottningholms-slott/restaurang-och-kafe.html",
+      "org": "kungligaslotten.se",
+      "vad": "I besökscentret i vita villan, så kallade Karamellan, vid slottet sjösida finns 'Karamellan Café och Restaurang'. Här serveras klassisk svensk hemlagad mat samt kaffe, bakverk, smörgåsar, öl och vin.\", \"uppfördes 1903\", \"",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stockholmslansmuseum.se/besoksmal/drottningholm/",
+      "org": "stockholmslansmuseum.se",
+      "vad": "Efter en brand 1661 uppfördes ett nytt slott på de gamla murarna och källarvalven., 1991 togs Drottningholm upp på Unescos världsarvslista.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/drottningholm/",
+      "org": "stromma.com",
+      "vad": "Turen med M/S Prins Carl Philip avgår från Klara Mälarstrand i centrala Stockholm, Avgångar 2027 från Klara Mälarstrand, 15–28 maj: lördag och söndag, 29 maj–13 juni, 14–24 juni, 25 juni–22 augusti och 23 augusti–19 september dagligen, 20 september–24 oktober lördag och söndag, … från Klara Mälarstrand och … till Drottningholm",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "mellerston": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/283329",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Området är mycket fågelrikt och är en viktig lokal för bland annat grågås och trana., Även ett flertal andra kustfågelarter häckar på ön, till exempel svärta, roskarl, mosnäppa, storspov och enkelbeckasin.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/stor-rabben.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "Mellerstön, Lill-Räbben, Svarthällan och Stor-Räbben, som alla är sammanbundna med mycket stora grundområden, landhöjningen extra tydlig, och kommer att medföra att öarna inom några decennier växer samman till en enda stor ö",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Mellerst%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Mellerstön | Piteå | Natur- och terrängnamn, E 818367 N 7250334 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.pitea.se/Bokhyllan/Broschyrer-externt/Kultur%20fritid/broschyrer/Skargardsbroschyr.pdf",
+      "org": "pitea.se",
+      "vad": "Ön är intressant genom att den är en av få öar i Piteå yttre skärgård som haft fast bosättning året runt",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.pitea.se/bokhyllan/Broschyrer-externt/Turist/broschyrer/Kajakleder_v6.pdf",
+      "org": "pitea.se",
+      "vad": "Du börjar turen vid Kartviken, norra Bondön, en krävande överfart över Mellerstdraget (ca 2,5 km) till Mellerstön, Längd: Ca 38 km. Tid: 2 dagar. Svårighetsgrad: 4 beroende på vindförhållanden.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/platser/mellerston-stenbergsviken/",
+      "org": "visitpitea.se",
+      "vad": "Här stannar många seglare och större motorbåtar på genomresa. En stor brygga med plats för 15 båtar gör det lätt att stanna., Här finns också en stuga för uthyrning, Bastu, Eldstad",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/platser/skargardsstuga-pa-mellerston/",
+      "org": "visitpitea.se",
+      "vad": "vid den skyddade Stenbergsviken, gasolspis och gasolkylskåp, vedkamin och sängkapacitet för 4 personer, ta med dig eget vatten och mat, lakan och örngott alternativt sovsäckar, tillgång till aluminiumbåt, enkelt torrdass, Belysning via solcell, Bokning endast under sommarsäsongen., Bokar gör du via mail (bokning@pitea.se) eller telefon!",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/produkter/taxibat-med-nordisk-sjotaxi-2/",
+      "org": "visitpitea.se",
+      "vad": "De har en transportbåt stående i Bondö marina under sommaren för bokade båttaxi turer.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Med utgångspunkt från Bondökanalen kör Nordisk sjötaxi ut till öarna i Piteå skärgård.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "ni bokar en sjötaxi hos oss och själva bestämmer vart turen ska gå",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "oro-misterhult": [
+    {
+      "url": "https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/misterhults-skargard.html",
+      "org": "Länsstyrelsen Kalmar län",
+      "vad": "Havsörn är återigen en vanlig syn, Även berguv har återhämtat sig och ses regelbundet., gråsälen åter en karaktärsart i skärgården, I norra delen av reservatet ligger sälskyddsområdet Örö sankor där sälarna uppehåller sig stor del av året och också föder sina ungar",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=%C3%96r%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Örö | Oskarshamn | Natur- och terrängnamn, E 605818 N 6382759 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/kalmar-lan/misterhults-skargaard",
+      "org": "naturkartan.se",
+      "vad": "Eller kajak, skärgården är populära paddelvatten.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://filer.hembygd.se/misterhult/uploads/files/2025/07/02/%C3%96ro%20(Kalmar%20l%C3%A4n",
+      "org": "filer.hembygd.se",
+      "vad": "På Skräppö och Skallnabben finns sk tomtningar; stengrunder till tillfälliga bostäder och bodar, nyttjade i samband med utskärsfiske., gett en datering till 1042-1440 AD, Att landvägen ta sig till tomtningarna på Skräppö är mycket strapatsrikt och besvärligt, har grunderna kallats gamle byn",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlansmuseum.se/wp-content/uploads/2022/05/oro.pdf",
+      "org": "kalmarlansmuseum.se",
+      "vad": "bebyggelsen ligger samlad på bytomten, de faluröda träpanelerna och de tegeltäckta sadeltaken, I strandkanten ligger bodar och bryggor, hustomter avskilda från varandra med kraftiga stenmurar. Tomterna sammanlänkas av den enda allmän stig som förbinder de olika hemmansdelarna, Flera tomter domineras idag av väldiga vårdträd, ofta kastanjer",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_ostra-skalo_aldersback_fr17aug-2026--15aug-2027.pdf",
+      "org": "kalmarlanstrafik.se",
+      "vad": "O går endast onsdag, a endast avstigande, p endast påstigande; MÄTT i tabellen: måndag och fredag passerar båten Örö en gång per dag, onsdag hämtar den vid Örö på morgonen och lämnar där på eftermiddagen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/",
+      "org": "kalmarlanstrafik.se",
+      "vad": "Båten går på helgfri måndag, onsdag och fredag., Skärgårdstrafiken ska i första hand ge boende i skärgården tillgång till samhällsservice på fastlandet., öppen för alla som vill resa",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "pite-ronnskar": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/kinnbacksfjarden.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "På ön Pite-Rönnskär möts du av den ståtliga Heidenstamfyren, röda små fiskestugor och havsnära vandringsstigar., Vid hamnen finns en bastu som är öppen för allmänheten., ett sommaröppet vandrarhem i det gamla lotshuset",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.518491c118529d7e6f775de/1671631817710/Pite-R%C3%B6nnsk%C3%A4rs%20kapell.pdf",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Den östliga och kala delen av skäret, där kapellet ligger, kallades tidigare Snödskär som betyder kal eller steril. Västra delen är mer skogsklädd. Namnet Rönnskär skall ha uppkommit efter öns rönnbestånd., öppet klapperstensfält, Den utgörs av en nedlagd fyrplats, lotsstation och knappt 30 fiskebodar.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Pite-R%C3%B6nnsk%C3%A4r",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Pite-Rönnskär | Skellefteå | Anläggning, E 808434 N 7228376 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://bottenviken.se/en/piteronnskar-skelleftea-en",
+      "org": "bottenviken.se",
+      "vad": "Despite being out of commission since 1971",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/turlista-och-bokningar",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "Turen avgår från hamnen i Kinnbäck., Fredagar - Söndagar, Möjlihet att boka plats på sjötaxi finns Måndagar till Torsdagar, de måste bokas minst 3 dagar i förväg (turlista för sommaren 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "Bokning sker via knappen nedan, eller ring 070-646 29 57",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pite-ronnskar.se/historia",
+      "org": "pite-ronnskar.se",
+      "vad": "är nu 37,5 meter hög med 172 trappsteg, Fyren står normalt inte öppen för besökare men vid vissa tillfällen kan ledsagade visningar ske.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pite-ronnskar.se/bes-ksinfo",
+      "org": "pite-ronnskar.se",
+      "vad": "möjlighet att lägga fast vid allmän kaj/brygga & ankra ut aktern, cirka 10 normal/medelstora båtar, Vänligen respektera att flytbrygga & båt-uppdrag är strikt privata, tillgång till färskvatten & elektricitet vid kaj, gästtoaletter, The Berthing Fee is mandatory, regardless size of boat, the duration of the visit",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/pitea/ronnskars-kapell",
+      "org": "svenskakyrkan.se",
+      "vad": "Geografiskt hör Pite-Rönnskär till Skellefteå kommun, men kyrkligt till Piteå församling.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-pite-ronnskar-kuststuga/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Från Skellefteå busstation tar du busslinje 20 mot Haparanda och går sedan av ca 45 minuter senare i Kinnbäck., Från Piteå busstation tar du busslinje 20 mot Umeå och går sedan av i ca 30 minuter senare i Kinnbäck. Från busshållplatsen är det sedan ca 500 meters promenad till småbåtshamnen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-pite-ronnskar-kuststuga/upplev/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "en liten butik med enklare livsmedel, fika och glass",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "rano": [
+    {
+      "url": "https://www.haninge.se/uppleva-och-gora/lekplatser-natur-och-sevardheter/platser-att-besoka/rano/",
+      "org": "haninge.se",
+      "vad": "För fritidsbåtar finns två naturhamnar: Rånöhamn och Skutviken.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/alo-rano.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "Naturreservatet omfattar öarna Ålö och Rånö med omgivande öar och marina miljöer., Skyddat sedan: 2008, Storlek: 2 829 hektar varav land 1 063, Kommun: Haninge, Förvaltare: Skärgårdsstiftelsen",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.1b1d393819324610c37492c5/1732517055455/%C3%85l%C3%B6-R%C3%A5n%C3%B6%20-%20naturreservat%20i%20Stockholms%20l%C3%A4n.pdf",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "Stockholms stad köpte en del av Rånö 1949 och resten av ön 1969., Skärgårdsstiftelsen äger och förvaltar Ålö och Rånö sedan 1998., Sedan 1980-talet har de gamla åkermarkerna och de steniga betesmarkerna kring Rånö gård restaurerats och öppnats upp., På hagmarkernas gamla, grova ekar har flera sällsynta lavar hittats, Ladan är den sista vasstäckta ängsladan i södra skärgården",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=R%C3%A5n%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Rånö | Haninge | Natur- och terrängnamn, E 683402 N 6537021 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://rano.se/",
+      "org": "rano.se",
+      "vad": "På Rånökällan njuter du av god mat och kalla drycker på vår uteservering med utsikt över Ernviken., Stängt för säsongen. Välkomna tillbaka juni 2027.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://rano.se/affar/",
+      "org": "rano.se",
+      "vad": "Rånö Livs är en välsorterad livsmedelsbutik, Vi är ombud för Systembolaget",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://rano.se/stugor/",
+      "org": "rano.se",
+      "vad": "I området finns 34 stugor, varav 30 st 4-bädd, 3 st 2-bädd och 1 st 6-bädd. Samtliga är utrustade för självhushåll med elvärme, kylskåp och bänkspis med ugn., Vatten finns ej indraget i stugorna utan får hämtas via tappkran eller pump., I stugbyn finns separata mulltoaletter och en duschbyggnad",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://rano.se/praktisk-information/",
+      "org": "rano.se",
+      "vad": "På Rånö finns en vackert belägen tältplats ca 1,5 km från receptionen, dit vi hänvisar alla som vill tälta., På denna plats finns en dricksvattenpump och torrdass., Tältning i stugbyn är inte tillåten, Övernattning med tält betalas i Rånö Livs.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://rano.se/bokning/",
+      "org": "rano.se",
+      "vad": "Bokningen av stugor för säsongen 2027 öppnar den 7 januari., Stugbyn är öppen från början av maj till oktober.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://rano.se/krog/",
+      "org": "rano.se",
+      "vad": "Välkomna tillbaka juni 2027.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://rano.se/om/",
+      "org": "rano.se",
+      "vad": "Här finns både fin sand och klippor samt långgrunt vatten.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/omraden/rano/",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Ön bjuder på en varierad natur med skogar, öppna marker, klippstränder och skyddade vikar.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/app/uploads/2025/10/Alo-Rano-Skargardsstiftelsen-20251020.pdf",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Hästholmsviken. Härlig badplats för familjen med fantastisk sandbotten. Långgrunt vilket gör viken extra bra för barnfamiljer.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stockholmarchipelagotrail.com/sv/section/etapp-rano/steg-for-steg-etapp-rano/",
+      "org": "stockholmarchipelagotrail.com",
+      "vad": "När du kliver av Waxholmsbåten vid Ångbåtsbryggan så går du drygt 100 meter uppför grusvägen. Där finner du EXPEDITIONEN, sommaraffären och sommarrestaurangen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stockholmarchipelagotrail.com/sv/section/etapp-rano/",
+      "org": "stockholmarchipelagotrail.com",
+      "vad": "Om du går västerut så kommer du snabbt (1,1 km) till stugbyn Knicksand",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w22.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, ONSDAG FREDAG LÖRDAG SÖNDAG, b Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00; uppmätt: i 22A har Rånö anmärkning b på alla turer, i 22B har alla turer onsdag och fredag anmärkning B, och Rånö saknar b på lördag och söndag",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "ranon": [
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Kalix Riverside Inn erbjuder boende i stuga på Rånön och kan även ordna transfer till och från stugan. (gäller sommaren 2026)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.kalix.se/globalassets/uppleva/friluftsliv/friluftsplan/friluftsplan-for-kalix-kommun.pdf",
+      "org": "kalix.se",
+      "vad": "Redan på 1600-talet användes ön som fiskeläge och på 1700-talet fanns här bofast befolkning. Under 1800-talet avverkades mycket skog på Rånön för att tillverka kol som bränsle till järnbruken i Töre och Strömsund., utvanns även trätjära",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/granholmen.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "Granholmen ligger nära Rånöns sydöstra strand, Det är inte tillåtet köra snöskoter på ön",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=R%C3%A5n%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Rånön | Kalix | Natur- och terrängnamn, E 863436 N 7310066 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stabbsand",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Stabbsanden, Kalix, E 863484 N 7308034",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Bod%C3%B6viken%20Kalix",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Bodöviken, Kalix, E 863091 N 7312309",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.kalix.se/globalassets/filer/bygga-bo-och-miljo/planer/pagaende-oversiktsplaneprocesser/havsplan/havsplanering-med-andringar-low.pdf",
+      "org": "kalix.se",
+      "vad": "några väldigt stora skogklädda öar, så som exempelvis Rånön och Bergön, Rånön är en ö som utgör ett av få exempel på odlingslandskap i Norrbottens skärgård",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalixriversideinn.se/ranon-seacamp/",
+      "org": "kalixriversideinn.se",
+      "vad": "beautifully situated on the peninsula opposite Rånöns harbor, From the main building with kitchen and living room, you have sea views in several directions., there are 6 cabins with open fireplaces, without electricity or running water, The cabins at Rånöns Seacamp can be experienced year-round, the cabins are individually furnished",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalixriversideinn.se/river-and-sea-getaway/",
+      "org": "kalixriversideinn.se",
+      "vad": "The island has a rich wildlife with both moose and reindeer, Island Excursion – Tracking Wildlife, Meet Local Fishermen, Two nights hotel and one night cabin at sea camp Rånön, Season; 15 Januari to 15 april",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "rataskar": [
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/rataskar.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "I byn Ratan kan du hyra båt för att ta dig ut på ön, en sträcka på ungefär 100 meter., På toppen av ön står fyren som uppfördes 1891 och den gamla fyrbåken., tomtningar, labyrinter och en kompassros",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/kulturmiljoer/mareografen-i-ratan.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Den gamla mareografen i Ratan byggdes 1891, Den gamla mareografen ersattes 1965 med en ny mätstation som kopplades till SMHI och som fortfarande mäter vattenståndet i Ratan., ligger nere vid hamnen i byn Ratan",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/kulturmiljoer/tullgarden-i-ratan.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Ratan som 1767 hade blivit stapelhamn för hela det dåvarande Västerbottens län, sin utmärkta hamn i passagen mellan fastlandet och Rataskär",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Ratask%C3%A4r",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Rataskär | Robertsfors | Anläggning, E 788265 N 7109478 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/vasterbottens-lan/ratan-sevart",
+      "org": "naturkartan.se",
+      "vad": "På Rataskär, byggdes på 1690-talet ett värdshus för sjöfarande.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.ratan.se/se-och-gora/aktiviteter/",
+      "org": "ratan.se",
+      "vad": "Hyr en roddbåt och ro ut till Rataskär, Roddbåtarna ligger vid två bryggor i anslutning till quickstopen i hamnen., I porten närmast hamnen i Hamnmagasinet finns flytvästar att låna",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ratan.se/boende/bo-som-besokare/",
+      "org": "ratan.se",
+      "vad": "Sommartid finns hamnen inom promenadavstånd med möjlighet att hyra roddbåtar och cyklar.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.robertsfors.se/upplevaochgora/kultur/arkitekturochkulturmiljoer/riksintressenirobertsforskommun.885.html",
+      "org": "robertsfors.se",
+      "vad": "På Rataskär finns, Fyrar, båk, lotsuppassningshus, militärbarack, och lotsstuga., anläggningar för statligt fyr-, lots- och tullväsende",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "ravsten": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=R%C3%A4vsten",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Rävsten | Östhammar | Natur- och terrängnamn, E 698796 N 6691651 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/grasoleden/",
+      "org": "Trafikverket",
+      "vad": "överfartstiden är fem minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/uppsala-lan/ravsten",
+      "org": "naturkartan.se",
+      "vad": "I havet får du fiska fritt med kast- och metspö., I hamnen finns det en brygga med ramp där det går att fiska även med rullstol eller rullator., Max 2 fiskar per person och dag.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/uppsala-lan/klovtrampet-ravsten",
+      "org": "naturkartan.se",
+      "vad": "Klövtrampet är en 1,2 km lång stigslinga., Några skyltar utmed stigen berättar om de kulturhistoriska värdena., sittbänkar vid ängsladan och vid utsikten mot Skinnbroksviken, Stigen är lättvandrad.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/uppsala-lan/ravsparet-ravsten",
+      "org": "naturkartan.se",
+      "vad": "Längs det 2,4 km långa Rävspåret, Vandringen går längs stigar och över spänger. Du passerar bland annat utsikten på Brahamnsberget.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ul.se/globalassets/tidtabeller/nya/Regionbuss/261213_270613/Regionbuss_853_261213_270613.pdf",
+      "org": "ul.se",
+      "vad": "13 december 2026 - 13 juni 2027, Helgfri måndag - fredag, Turen körs endast skoldagar., Turen måste förbeställas på tel. 018-617 57 02 senast 3 tim. före avresa.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "Rävsten är en ö sydost om Gräsö utanför Öregrund., Stiftelsen förvaltar även halva Rävsten som är Natura 2000-område., Stugbyn ägs av Upplandsstiftelsen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/bastu-och-badtunna/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "På Rävsten kan du bada bastu i en mindre eller en större bastu, båda eldas med ved. Badtunnan finns vid den stora bastun., Badtunnan kan bokas senast dagen före bad och måste bokas via mail till info@ravsten.se eller samtal till 0763 360 188, Gästen eldar själv i bastun",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/wp-content/uploads/2024/03/ravstenfolder-hemsidan.pdf",
+      "org": "upplandsstiftelsen.se",
+      "vad": "Rävsten är en ö nära fastlandet men ändå i ytterskärgården., Här kan du vandra i skogen, uppleva öppet hav och släta klippor och njuta av artrika kulturmarker med betande djur.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/stugor/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "Vi har 19 stugor som innehåller 2–9 bäddar. Totalt finns 105 bäddar., Det är självhushåll i samtliga med utedass i närheten av stugorna., elvärme, spis med ugn och kylskåp, Berguven är allergianpassad, dvs. djurfri.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/tillganglighet-2/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "två av bäddarna är på entreplanet och kan nås av dig i rullstol",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/passbaten/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "För att vara säker på att passbåten kommer och att det finns plats ska du ALLTID förboka båtturen., Passbåten följer en turlista som varierar med säsong och veckodag., 1 okt - 30 apr enl. överenskommelse, skicka e-post till info@ravsten.se eller ring 0763 360 188",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/paddla-kajak/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "Kajakuthyrningen ligger i Sjöbodfjärden på Rävsten. Läget är mycket skyddat och även nybörjaren kan känna sig trygg., Vi har självservice., Enmanskajak, Tvåmanskajak, Stabila paddelbrädor för nybörjare",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/bra-att-veta/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "Under högsäsong är vår reception och kiosk öppen en kort stund varje dag., Glass svalkar heta dagar., Vi säljer läsk, godis, chips, toapapper, grillkol, tändvätska och liknande. Vi kan ibland göra kaffe och te vid förfrågan.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/lokaler-och-aktiviteter/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "Fiskeguidning",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/hyr-en-bat/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "Priser hyra av motorbåt (6-9,9 hk)på Rävsten, Aluminuimbåt (3-4 p), Plastbåt (4-5 p, Om du inte bor hos oss och vill hyra båt över dagen, vilken tid ska båten finnas vid Äspskärs brygga",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.upplandsstiftelsen.se/ravstens-stugby/taltplats-och-gasthamn/",
+      "org": "upplandsstiftelsen.se",
+      "vad": "På ön finns några bryggplatser för dagbesökare och övernattande båtgäster. Båtplatserna är inte numrerade men vi har lagt upp fem stycken platser i vår bokning här på sidan., Gästhamnsövernattare har tillgång till duschar, dass, grillplatser och sopsortering., den närmaste dricksvattenkranen nere vid grillplatsen",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "ridon": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastmanland/besoksmal/naturreservat/rido-sundbyholmsarkipelagen.html",
+      "org": "Länsstyrelsen",
+      "vad": "göra upp eld annat än på anvisade platser eller i medhavd grill, tälta mer än två dygn på samma plats, insamla örter, gräs, mossor, svampar eller lavar, med undantag för bär och matsvamp för husbehov",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Rid%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Ridön | Västerås | Natur- och terrängnamn, E 592301 N 6597512 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.otrafiken.se/docs/turlista.pdf",
+      "org": "otrafiken.se",
+      "vad": "Vårt vackert belägna vandrahem på Ridön har öppet från maj till oktober. Vi har 13 bäddar fördelat på fem rum., Det går bra att boka hela hemmet för 1–13 personer under en hel vecka eller en helg. (Turlista 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.otrafiken.se/",
+      "org": "otrafiken.se",
+      "vad": "Du kan förhandsboka Din avgång dygnet runt, dock senast … dagen före aktuell avgång., Du måste förhandsboka alla avgångar ut till öarna samt även hemresan, registrera dig för att enkelt kunna boka resa",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.rederimalarstaden.se/karta-over-ridon",
+      "org": "rederimalarstaden.se",
+      "vad": "Lybäcks sten är en stor sten som är fornminnesmärkt. Här har hög- och lågvattenmärken blivit inristade som visar Mälarens tidigare vattenstånd.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.rederimalarstaden.se/ridons-historia",
+      "org": "rederimalarstaden.se",
+      "vad": "1920 bärgades ett antal bronskanoner som hittades på bottnen.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.rederimalarstaden.se/bo-pa-ridon",
+      "org": "rederimalarstaden.se",
+      "vad": "Det finns taxibåt att boka till och från ön av Rederi Mälarstaden. Taxibåtens tider anpassas efter de som passar Dig för boendet på ön.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sveaskog.se/globalassets/trycksaker/ekoparksmaterial/rido.pdf",
+      "org": "sveaskog.se",
+      "vad": "Enligt muntliga berättelser ska munkarna ha hämtat vatten här. Sägnen säger även att man på Gustav Vasas tid ska ha gömt kyrkans dyrbarheter på okänd plats i närheten av källan.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sveaskog.se/upplev-naturen/besoksomraden/ekopark-rido/",
+      "org": "sveaskog.se",
+      "vad": "Missa inte Munkkällan, Lybäcks sten, almskogarna på Sundbyholmsön och Natur- och kulturstigen på centrala Ridön.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sveaskog.se/upplev-naturen/besoksomraden/ekopark-rido/kulturhistoria/",
+      "org": "sveaskog.se",
+      "vad": "Under järnåldern (500 f Kr. – 500 e Kr.) började öarna att koloniseras av människor, Några stensättningar från den tiden finns än i dag på Ridön., övergå i kyrkans ägo under medeltiden. Vid reformationen blev dock Ridön kronans egendom., 1849 uppfördes en folkskola centralt på Ridön., skolan stängdes 1961",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.sveaskog.se/upplev-naturen/besoksomraden/ekopark-rido/se-och-gora/",
+      "org": "sveaskog.se",
+      "vad": "I anslutning till Lastuddens brygga finns en badplats",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "ronnskar-soderhamn": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=R%C3%B6nnsk%C3%A4r%20S%C3%B6derhamn",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Rönnskär | Söderhamn | Natur- och terrängnamn, E 622954 N 6792601 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/batled-steno-ronnskar",
+      "org": "naturkartan.se",
+      "vad": "Båtleden från Stenö gästhamn på fastlandet ut till Söderhamns skärgård och ön Rönnskär., Längd 8.0 km",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/gavleborgs-lan/ronnskar-gastbrygga",
+      "org": "naturkartan.se",
+      "vad": "2m djup, Grillplats, campingbord, soptömning, miljötoalett. Enstavlor och prickar leder in till hamnen. Den första bryggan på höger hand är till för fritidsbåtar, övriga är privata.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.visitsoderhamn.se/sv/ronnskar",
+      "org": "visitsoderhamn.se",
+      "vad": "Båttaxi bokas i samband med stugbokningen., Kontakt båttaxi: Skärgårdsenheten",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-ronnskar-vandrarhem/upplev/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "de lotsar, tullare och fiskare som var öns ursprungliga befolkning, Samtlig bebyggelse används idag för fritidsboende, ca 40 hus byggda i slutet av 1800-talet och början av 1900-talet.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-ronnskar-vandrarhem/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Där finns en bod med bagagevagnar som kan användas vid behov, Efter urlastning flytta bilen till parkeringen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/app/uploads/2025/09/upplevelseguide-ronnskar-2025.pdf",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Gammelhamnen var den hamn som användes på ön innan landhöjningen gjorde den obrukbar., man kan ta sig över den på den väg som leder ner till ett av fritidshusen, Fälten med klappersten uppkommer när de glaciala avsättningarna bearbetas av vågorna., Fälten har sedan sakta höjts över havet",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-soderhamn-ronnskar-vandrarhem/boende/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Taxibåten mot Rönnskär avgår onsdagar, fredagar och söndagar., Ankomst Rönnskär ca …, (turen går via Enskär), Övriga tider kontakta Skärgårdsenheten, för bokning av transport till charterpris, OBS! Båttiderna kan behöva justeras, men då kontaktar vi er i förväg.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "sandon-lulea": [
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/stenakern.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "De centrala delarna består av ett vidsträckt klapperstensfält som omges av gles tallskog., Här finns skogsfåglarna tjäder och järpe och vår största hackspettsart, den svarta spillkråkan., Bildat år: 1970",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/tallinsudden.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "I västra delen av reservatet finns en bred och långgrund sandstrand, I reservatet finns tallar som är runt 300 år gamla, Bildat år: 2018, ligger på den sydvästra delen av Sandön",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Sand%C3%B6n%20Lule%C3%A5",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Sandön | Luleå | Natur- och terrängnamn, E 833974 N 7285573 (SWEREF 99 TM, omräknat till WGS 84). Lantmäteriet har två terrängnamn Sandön på samma ö; det andra, E 838398 N 7284640, ligger vid Klubbviken på öns östra del. Punkten här ligger på öns västra huvuddel",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.klubbviken.se/hander-pa-klubbviken/",
+      "org": "klubbviken.se",
+      "vad": "Lunchmeny 2026, Middagsmeny 2026, Barnmeny 2026, Vi tar ej emot bordsbokningar under lunchen, endast drop in gäller då!, Hundar är välkomna på vår uteservering men inte inne i restaurangen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/produkter/strandkiosken/",
+      "org": "klubbviken.se",
+      "vad": "Från kajplatsen välkomnas ni av vår fina strandkiosk!, Här säljer vi glass i mängder, pinnglass och kulglass, Vid otjäntligt väder hålls kiosken stängd",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/produkter/fat-bike/",
+      "org": "klubbviken.se",
+      "vad": "Nu kan du återigen hyra Fat Bikes hos oss, cyklar över snö, sand eller stigar, Vi har fyra cyklar redo för uthyrning, Ring oss på 0920-258605",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/boende/stuga-4-bed/",
+      "org": "klubbviken.se",
+      "vad": "Ovanför stranden med havsutsikt har vi 5 st fyrbäddsstugor, samtliga är inredda med eget kök och badrum, altaner på utsidan av varje 4-bädds stuga, Medtag egna sänglinnen och handdukar!",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/",
+      "org": "klubbviken.se",
+      "vad": "Boka stuga & bastu",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/boende/stuga-2-bed/",
+      "org": "klubbviken.se",
+      "vad": "Våra tvåbäddsstugor, direkt vid vattenbrynet, Tänk på att det inte finns kyl eller möjlighet att laga egen mat., El finns i stugorna., WC finns tillgängligt i anslutning till restaurangen.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/produkter/bat-taxi-hela-sommaren/",
+      "org": "klubbviken.se",
+      "vad": "Under vår, sommar och höst, Beställ båttaxi med någon av våra 3 alternativ., bokning bör ske senast dagen innan ni vill åka, ring och kolla. 0920-25 86 05",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/produkter/gasthamn/",
+      "org": "klubbviken.se",
+      "vad": "I gästhamnen gäller endast drop-in, inga bokningar görs för hamnplats., I gästhamnen finns 45 platser, alla med flytbommar., Djup: 2,5 – 3,5 m, Som hamngäst har ni tillgång till landström, vatten och WC, Gratis bastu och dusch",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klubbviken.se/wp-content/uploads/sites/23/2026/06/meny-middag-klubben-2026.pdf",
+      "org": "klubbviken.se",
+      "vad": "KLUBBENS OSTBURGARE, STEKT ABBORRFILÉ, P I Z Z A",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/oar-i-lulea-skargard/sandon--klubbviken.html",
+      "org": "lulea.se",
+      "vad": "Skogarna på ön består huvudsakligen av lavrika tallskogar i varierande ålder., Här finns Norrbottens rikaste bestånd av nattviol, med över tusen blommande exemplar., Ön hyser ett rikt djurliv med bland annat hare, sjöfågel, fiskgjuse och duvhök.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/download/18.bad378919e3ac3332bdf4/1779200426401/Turlista%20A4_sve_2026_210x297mm_webb.pdf",
+      "org": "lulea.se",
+      "vad": "Restid ca 40 min (Södra hamnplan till Klubbviken)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/turbatstrafik-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "M/S Stella Marina går tur och retur från Södra hamnplan till Klubbviken havsbad på Sandön., Förboka din biljett på rederiernas hemsidor för att säkra din plats, Trafikeras endast vid förbokning senast … samma dag.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/oar-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "En spångning ligger över stranden ner till vattnet. Gången till restaurangen och till en uthyrningsstuga är tillgänglighetsanpassad.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/roddbatar.html",
+      "org": "lulea.se",
+      "vad": "Tillgång till roddleden kan hyras via Luleå turistcenter, Det finns två roddbåtar, en på fastlandssidan och en på Sandön., det alltid finns en roddbåt på varje sida av sundet efter passage, rekommenderas att ni är minst två personer",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/boende--gator/gator-och-trafik/isvagar.html",
+      "org": "lulea.se",
+      "vad": "Isväg till Sandön (0,7 km), I regel öppnas vägarna i slutet av januari eller i början av februari.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/lulea-skargard/gasthamnar-i-lulea-skargard.html",
+      "org": "lulea.se",
+      "vad": "Observera att dessa gästhamnar inte ingår i säsongskortet för kommunens gästhamnar.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "siarofortet": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Kyrkog%C3%A5rds%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Kyrkogårdsön | Österåker | Natur- och terrängnamn, E 704694 N 6607469 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/fastningar/siaro-fort-ljustero",
+      "org": "sfv.se",
+      "vad": "Enligt 1914 års försvarsbeslut skulle Vaxholms fästning förstärkas med en yttre befästningslinje, Siaröfortet placerades i den trängsta delen av Furusundsleden., Det började byggas 1916 och när arbetena avbröts vid krigsslutet i november 1918 var det halvfärdigt., Först 1921 återupptog man byggandet och 1924 kunde anläggningen slutbesiktigas. På sommaren 1926 bemannades fortet första gången.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sfv.se/strandhugg",
+      "org": "sfv.se",
+      "vad": "Det var inte ryssen som visade sig vara den verkliga fienden, utan fukten., Guiden berättar att läkaren som inspekterade anläggningen tre år före invigningen dömde ut den., redan innan invigningen förbjöds övernattningar för värnpliktiga inne i fortet",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.siarofortet.se/",
+      "org": "siarofortet.se",
+      "vad": "Vi öppnar upp 1 juni - 31 augusti 2026., Caféet är stängt resten av säsongen., så kommer vi behöva hålla stängt allting under vardagarna från och med 16 augusti, men vi kommer ha öppet som vanligt fredag-söndag! (anslag 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/v%C3%A5ra-rum-2/",
+      "org": "siarofortet.se",
+      "vad": "Vi erbjuder bekväma 43 bäddar fördelade på hela 15 rum, I alla våra olika boendealternativ ingår en välsmakande och näringsrik frukost, byggnad som uppfördes redan år 1916",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/festligheter-2/",
+      "org": "siarofortet.se",
+      "vad": "vårt nybyggda festhus som har plats för 80 personer, eller till och med ett bröllop",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/om-oss-2/",
+      "org": "siarofortet.se",
+      "vad": "Vi är ett familjärt företag, som 2025 valt att ta över driften på ön.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/g%C3%A4sthamn-2/",
+      "org": "siarofortet.se",
+      "vad": "Gästhamnen ligger strategiskt på den sydöstra sidan, skyddad från farleden, Den hästskoformade bryggan erbjuder bojar, avgiften för natten betalas enkelt i receptionen på pensionatet. Betalning ger tillgång till duschar och toaletter, tillgång till el samt bastu & relaxavdelning mot avgift",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/ta-er-hit-3/",
+      "org": "siarofortet.se",
+      "vad": "Beställ privat båttransport genom våra noggrant utvalda partner, Kontakta oss för mer information om priser och bokning",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/fortet-2/",
+      "org": "siarofortet.se",
+      "vad": "Under sommaren arrangerar vi visningar av fortet, Rundvandringen tar knappt en timme och startar vid skärgårdspensionatet där biljetter köps i receptionen., möjlighet på förfrågan, att övrig tid boka in en privat guidning, den guidade rundturen går i delvis kuperad terräng",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/bastu-relaxavdelning-2/",
+      "org": "siarofortet.se",
+      "vad": "Vid havets glittrande kant finner du vårt vackra bastuhus/relaxområde., det vedeldade aggregatet, För att boka bastun, vänligen besök receptionen eller tryck här (mejllänk)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/mat-dryck/",
+      "org": "siarofortet.se",
+      "vad": "I Siaröfortets härliga sommarcafé och skärgårdskrog lagas all mat från grunden, inspirerad av årstidernas skiftningar och de råvaror som är i säsong, För bordsbokning, tryck här (telefonlänk)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siarofortet.se/konferens-2/",
+      "org": "siarofortet.se",
+      "vad": "Vi välkomnar små till medelstora grupper",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-siarofortet-skargardskrog-och-pensionat/upplev/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Missa inte att ta dig upp på fortets hjässa – här väntar en fantastisk utsikt över Östersjöns inlopp och skärgårdens vidsträckta landskap.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-siarofortet-skargardskrog-och-pensionat/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Ångbåtsbryggan/Hållplatsen heter Siaröfortet.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/s24.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "24A STOCKHOLM – VAXHOLM – BLIDÖSUNDET, GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026; uppmätt i tabellen: Strömkajen till Siaröfortet 1 h 40 min till 2 h, oftast 1 h 50 min, Vaxholm till Siaröfortet oftast 55 min, som mest 1 h 10 min (tur 2671)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/h24.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026, Siaröfortet",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://waxholmsbolaget.linjetidtabeller.se/",
+      "org": "waxholmsbolaget.linjetidtabeller.se",
+      "vad": "listan för 2026-12-13 till 2027-04-11 har ingen linje 24",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "stavsudda": [
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/sodra-stavsudda.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "På västra sidan av uddens spets finns en naturlig båthamn med goda badmöjligheter intill., ha okopplad hund, göra upp eld",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stavsudda",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Norra Stavsudda | Värmdö | Natur- och terrängnamn, E 714125 N 6591719, väster om Möja (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrastavsudda.se/byalaget/",
+      "org": "norrastavsudda.se",
+      "vad": "Byalaget håller även den gemensamma badstranden i gott skick, håller byalaget landskapet öppet genom att slå ängarna på Norra Stavsudda, Byalaget och trivselkommittén ansvarar för midsommarfirande på Norra Stavsudda, Varje år arrangeras även Stavsuddadagen tillsammans med SIF där vi har loppis, kaffe- och korvförsäljning, auktion",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrastavsudda.se/page/2/",
+      "org": "norrastavsudda.se",
+      "vad": "vi firar traditionsenligt på Midsommardagen, med levande musik och dans runt stången, Lekar och den obligatoriska dragkampen, På Midsommar afton (fredag) ses vi, klär och reser stången tillsammans (17 juni 2026)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v434.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "434 Slussen–Överby, Sollenkroka brygga, Endast vissa turer.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stavsudda-handel.se/",
+      "org": "stavsudda-handel.se",
+      "vad": "En levande skärgårdsö med båtvarv, lanthandel, sjömack, kajakuthyrning, svävartillverkning, gästbrygga, sommarkrog",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stavsudda-handel.se/index.php?page=handel-sjomack",
+      "org": "stavsudda-handel.se",
+      "vad": "Här finns gott om avgiftsfria bryggplatser för dig som vill handla eller tanka båten., Vår båtstation har gott om bensin, diesel, oljor, batterier, kem tekniskt, fotogen, gasol, båttillbehör och färskvatten.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stavsudda-handel.se/index.php?page=kajaker",
+      "org": "stavsudda-handel.se",
+      "vad": "Paddel, flytväst, kompass och karta ingår alltid!, Du kan simma 200 m, Du meddelar planerad färdväg, Vandrarhem/hotell finns på Stora Kalholmen (50min), Svartsö (80min), Finnhamn (80min) och Gällnö (60min).",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stavsudda-handel.se/index.php?page=vagbeskrivning",
+      "org": "stavsudda-handel.se",
+      "vad": "Waxholmsbåten tar er från Sollenkroka till Norra Stavsudda på ca en halvtimme.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stavsudda-handel.se/index.php?page=bryggkrog",
+      "org": "stavsudda-handel.se",
+      "vad": "Mysig liten bryggkrog mitt bland båtarna med fullständiga rättigheter och en modern skärgårds/Thai meny, Barnpannkaka, Barnköttbullar, Liten Skagen, Gravlax, Krogen stängd för säsongen, önskar alla välkommna åter nästa sommar",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stavsudda-handel.se/index.php?page=svavare",
+      "org": "stavsudda-handel.se",
+      "vad": "Svävartaxi, Snabba & smidiga transporter på vintern i mellanskärgården.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w14.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 14A STOCKHOLM – VAXHOLM – SOLLENKROKA – MÖJA, b Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00; uppmätt: alla turer ut till Norra Stavsudda har b i 14A eller B/C på hela turen i 14C; mot Sollenkroka saknar 1406, 1452, 1462, 1472, 1476, 1482 och 1486 beställningskrav, övriga har b eller B",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "stenskar-pitea": [
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Laponia rederi kör ett antal turer ut till Stenskär, med avgång från Södra hamn (i Piteå). (sommaren 2026)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/283275",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Ön bjuder på sanddynbildningar, klapperstensfält, stora sandhedar och långsträckta sandstränder. Floran är på grund av de torra och näringsfattiga markerna mycket artfattig",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/bondofjarden-stenskar.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "På Stenskär finns ett fiskeläge med rödmålade fiskestugor som fortfarande används., Runt ön breder mjuka sandstränder ut sig. En bastu finns tillgänglig, Besöker du Stenskär får du inte missa stenlabyrinterna.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stensk%C3%A4r%20Pite%C3%A5",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stenskäret | Piteå | Natur- och terrängnamn, E 815107 N 7239701 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/stenskaret",
+      "org": "naturkartan.se",
+      "vad": "Den solglittrande stilla lagunen på Stenskär lockar med sin långa sandstrand många besökare., Stigar leder till badplatser, det finns vägvisande skyltar",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.pitea.se/Bokhyllan/Broschyrer-externt/Kultur%20fritid/broschyrer/Skargardsbroschyr.pdf",
+      "org": "pitea.se",
+      "vad": "Öns form ger skydd för alla vindar förutom nordvästan som kan bli besvärlig.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/produkter/taxibat-med-nordisk-sjotaxi-2/",
+      "org": "visitpitea.se",
+      "vad": "De har en transportbåt stående i Bondö marina under sommaren för bokade båttaxi turer.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/platser/stenskar/",
+      "org": "visitpitea.se",
+      "vad": "Gästhamnen har ett djup på cirka 3 meter. Förtöjning sker med ankare, med fören mot bryggan och ankare akterut. Här finns omkring 25 gästplatser och ingen avgift tas ut., Bastu, Eldstad, Vindskydd, Torrklosett",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.laponia.se/produkter/lunchkryssning-till-stenskar-fran-pitea/",
+      "org": "laponia.se",
+      "vad": "Vid några tillfällen under sommaren kryssar vi till Stenskär., Under kryssningen ut serveras en god lunch, guidad rundvandring på ön, Efter ca 2 timmar på ön går färden tillbaka",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.laponia.se/ms-laponia/",
+      "org": "laponia.se",
+      "vad": "Avgång från Södra hamn, hamnen nedanför Stora Coop., Vill du boka på annat sätt, kontakta oss på 0920-12084.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "ni bokar en sjötaxi hos oss och själva bestämmer vart turen ska gå",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "stor-rabben": [
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/stor-rabben.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "Stor-Räbben hör med sina 18 meter över havet till de högsta öarna i Piteå skärgård, Stor-Räbben ligger oskyddad för havets krafter och har gott om renspolade klippor och klapperfält varifrån finare material spolats ut och bildar mäktiga sandområden., karg och särpräglad natur som för tankarna till kalfjället",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stor-R%C3%A4bben",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stor-Räbben | Piteå | Natur- och terrängnamn, E 824298 N 7246785 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Nummerh%C3%A4llan",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Nummerhällan, Piteå | Natur- och terrängnamn, E 824871 N 7246489",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/vandringsstig-stor-rabben",
+      "org": "naturkartan.se",
+      "vad": "Stigen leder dig först upp mot båken och klapperstensfälten på öns topp, uråldriga boplatser och magiska labyrinter, På ön finns en fullt utrustad övernattningsstuga",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.bottenviken.se/storrabben-pitea",
+      "org": "bottenviken.se",
+      "vad": "Vi piren finns en allmän brygga och på stranden finns eldstad, vedförråd samt torrtoa.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Uthyrningen av stugorna på Baggen, Vargön, Mellerstön och Stor-Räbben bokas genom Piteå kommun",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "ni bokar en sjötaxi hos oss och själva bestämmer vart turen ska gå",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/Skargard/Boende/?lang=sv&TLp=1458116",
+      "org": "pitea.se",
+      "vad": "byggår 2013, just innanför båtbryggan och bredvid det gamla fiskeläget, gasolspis och gasolkylskåp, vedkamin och sängkapacitet för 4 -6 personer med två våningssängar, ett enkelt torrdass, Belysning via solcell., Det är inte tillåtet att ha djur i den här stugan., Bokar gör du via mail (bokning@pitea.se) eller telefon!, Bokning endast under sommarsäsongen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/Bokhyllan/Broschyrer-externt/Kultur%20fritid/broschyrer/Skargardsbroschyr.pdf",
+      "org": "pitea.se",
+      "vad": "var isen så fast och hållbar att det gick att åka bil ända ut till Stor-Räbben., En korvförsäljare slog t o m upp ett stånd och sålde korv till besökarna. (årtalet gick inte att läsa i textutdraget och är därför utelämnat)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/Skargard/Boende?lang=sv&TLp=877425",
+      "org": "pitea.se",
+      "vad": "På Stor-Räbben finns ingen el",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/Skargard/Skargardsaktiviteter/?lang=sv&TLp=204248",
+      "org": "pitea.se",
+      "vad": "Den gamla getstigen leder dig tillbaka och sen till Svarthällans fiskeläge, sanddyner och naturbad.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/friluftsliv-och-utesport/Skargard/Turbatar/",
+      "org": "pitea.se",
+      "vad": "Nordisk Sjötaxi erbjuder att hyra båt med skeppare för egna önskade turer eller transporter i Piteå skärgård., De har en transportbåt stående i Bondö marina under sommaren för bokade båttaxi turer.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "stora-asko": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stora%20Ask%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stora Askö | Västervik | Natur- och terrängnamn, E 604809 N 6427320 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://askogronsaker.se/",
+      "org": "askogronsaker.se",
+      "vad": "Askö Grönsaker är en småskalig grönsaksodling som ligger på Stora Askö utanför Loftahammar., Odlingen sker enligt ekologiska principer utan bekämpningsmedel och gödseln kommer från korna på granngården., min lilla grönsaksbod med självbetjäning, Nu gör jag mig redo för den fjärde säsongen., Vi ses i sommar!",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.flatvarpshamn.com/sv/flatvarps-hamn-swe",
+      "org": "flatvarpshamn.com",
+      "vad": "Landningshamnen har sedan länge förlorat sin ursprungliga funktion, fyller hamnen idag återigen en viktig roll – denna gång som en tillgänglig plats för entusiastiska besökare",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.flatvarpshamn.com/sv/bokning-swe",
+      "org": "flatvarpshamn.com",
+      "vad": "12 ordinarie husbilsplatser, Ingen el, Sophantering finns med källsortering, Förbokning rekommenderas, Husbil och campervan välkomna, inga uppställda servicehus",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.flatvarpshamn.com/sv/",
+      "org": "flatvarpshamn.com",
+      "vad": "Vi erbjuder långsidesplatser på 80 meter av den långa kajen., Det är först till kvarn som gäller och ingen förbokning kan ske., Skulle det vara fullt när du kommer går det säkert att ligga utanför någon båt., Här kan vi inte erbjuda el eller andra bekvämligheter., Den enda bekvämligheten vi erbjuder är att du kan kasta dina sopor hos oss",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.flatvarpshamn.com/sv/kontakt-swe",
+      "org": "flatvarpshamn.com",
+      "vad": "Flatvarps Hamn ligger längst ut i Tjust skärgård, nära Loftahammar, Oavsett om du kommer med båt eller husbil",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://betala.flatvarpshamn.com/sv/Villkor",
+      "org": "flatvarpshamn.com",
+      "vad": "Parkering av fordon får EJ ske utan betalning., Grillning får endast ske på anvisad plats, Hund ska hållas kopplad",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kalmarlansmuseum.se/wp-content/uploads/2022/05/asko-stora-och-lilla.pdf",
+      "org": "kalmarlansmuseum.se",
+      "vad": "Bland bostadshusen är det det sk Slottet som genast drar blickarna till sig. Större än någort annat hus i grannskapet och mycket herrgårdslikt., Undervisningen bedrevs till en början i ”Slottet”, Omkring 1887 invigdes ett nytt fint skolhus., Skolhuset tjänade troget ända fram till 1980-talet, Vid sjökanten ligger sjöbodarna på rad",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Friluftsliv-och-motion/Badplatser/",
+      "org": "vastervik.se",
+      "vad": "I kartan hittar du badplatser i kommunen, både de som sköts av Västerviks kommun och de som sköts ideellt eller av andra organisationer., länkar till aktuell vattenkvalitet",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "stora-fjaderagg": [
+    {
+      "url": "https://bebyggelseregistret.raa.se/bbr2/anlaggning/visaHelaHistoriken.raa?anlaggningId=21300000012651&historikId=21000001915370",
+      "org": "bebyggelseregistret.raa.se",
+      "vad": "Carl Sandell, som övervakade bygget på Holmögadd och 1849 ritat fyren på Stora Fjäderägg",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vasterbotten/besoksmal/naturreservat/holmoarna.html",
+      "org": "Länsstyrelsen Västerbotten",
+      "vad": "Medföra ej kopplad hund eller annat lösgående djur., Göra upp eld på berghällar eller klapperstensfält samt under tiden 15 maj till 1 september göra upp eld på annan plats än havsstrand., Tälta eller förtöja båt mer än tre dygn på samma plats utom när vädret ej medger fortsatt färd.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Fj%C3%A4der%C3%A4gg",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stor-Fjäderägg | Umeå | Natur- och terrängnamn, E 795353 N 7089295 (SWEREF 99 TM, omräknat till WGS 84). Fyrplatsen står som Stora Fjäderägg | Umeå | Anläggning",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/",
+      "org": "Trafikverket",
+      "vad": "Holmöleden går mellan Norrfjärden och Holmön i Kvarken norr om Umeå., överfartstiden är 45 minuter. Resan med vägfärjan är avgiftsfri., bokar du dina kallelseturer via appen Trafikinfo Färjerederiet eller via talsvar på 0771-65 65 65",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.umea.se/holmon",
+      "org": "umea.se",
+      "vad": "Holmön är huvudön i ögruppen Holmöarna, belägen en mil ut i havet i norra Kvarken. Andra stora öar är Ängesön, Grossgrunden, Holmögadd och Lilla och Stora Fjäderägg.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrakvarken.se/stora-fjaderagg/",
+      "org": "norrakvarken.se",
+      "vad": "Under lördagar och söndagar erbjuds dagsturer till Stora Fjäderägg., Avgång från Byviken, anpassad till ankomst från fastlandet, Sällskap på minst tre kan även boka andra dagar., tillsammans med boende från vandrarhemmet, Bokning sker via telefon eller SMS till 079-341 12 18.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.norrakvarken.se/batresor/",
+      "org": "norrakvarken.se",
+      "vad": "Fabella, plats för åtta passagerare, Norrfjärden – Stora fjäderägg (enkel)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/boende/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Vandrarhemmet har 16 bäddar i fem rum. Rummen är fördelade på två lägenheter. I varje lägenhet finns ett välutrustat självhushållskök. El finns, standarden enkel med nyrenoverade torrdass, En enklare form av dusch, I den ena lägenheten är du välkommen att bo med hund., bemannat av ideellt arbetande stugvärdar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/upplev/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "I fyrmästarbostaden huserar Västerbottens ornitologer som vår och höst räknar och ringmärker flyttfåglar., gör bäst i att besöka Stora Fjäderägg från mitten av augusti till vandrarhemmet stänger i mitten av september",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Transport till Stora Fjäderägg sker dagligen med passbåten Fabella och bokas som ett tillval i samband med att du bokar ditt boende., Resan tar ca 25 minuter., Det är alltid skepparen som avgör när båten går",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-stora-fjaderagg-vandrarhem/mat-dryck/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "På vandrarhemmet finns en liten självservicekiosk där du kan köpa glass, godis, snacks med mera.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://vasterbotten.birdlife.se/stora-fjaderagg/",
+      "org": "vasterbotten.birdlife.se",
+      "vad": "Märksumman för året landade på 12 731 märkta fågelindivider av 72 arter (2025)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://vasterbotten.birdlife.se/kontakt-och-information/",
+      "org": "vasterbotten.birdlife.se",
+      "vad": "I mån av plats, och med veckoansvarig märkares samtycke, så tar vi emot nybörjare, Störst möjlighet är det under augusti och början av september., Vissa veckor är också stationen fullbokad långt i förväg., En vecka behövs för att komma igång.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "stora-grindo": [
+    {
+      "url": "https://www.lansstyrelsen.se/kalmar/besoksmal/naturreservat/norra-tjust-skargard.html",
+      "org": "Länsstyrelsen Kalmar län",
+      "vad": "Under tiden 1 april till 10 juli uppehålla sig eller färdas på närmare avstånd än 100 meter från öar och skär inom de områden som är markerade med röd raster, Under tiden 1 april till 31 juli uppehålla sig eller färdas på närmare avstånd än 100 meter från öar och skär inom de områden som är markerade med blå raster, eller på plats i reservatet",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stora%20Grind%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stora Grindö | Västervik | Natur- och terrängnamn, E 606868 N 6418953 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://kalmarlansmuseum.se/wp-content/uploads/2022/05/grindo.pdf",
+      "org": "kalmarlansmuseum.se",
+      "vad": "en höglänt ö med klackar på omkring 15 meter, är mörkt, stundtals nästan svart, Den östra sidan av Stora Grindö är brant, ogästvänliga och svårtillgänglig, den västra är mjukare och mer lättillgänglig., ovanför naturhamnen på öns västra sida, I den lilla gryta som bildas här är det lä för de flesta vindar, Högre vegetation är mycket sparsamt förekommande men den lägre floran är artrik.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://laxboa.com/st-grindo.shtml",
+      "org": "laxboa.com",
+      "vad": "Hamnen ligger utmed stora segelleden., från Lerglo brygga. Sjöfärd ca 20 minuter.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "http://laxboa.com/laxboa.shtml",
+      "org": "laxboa.com",
+      "vad": "Efter sommaren och 24 år stänger Laxboa verksamheten som ni, kära gäster känner den, kanske lever den vidare i någon annan form, men om detta får vi återkomma (sidan saknar årtal)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "stora-kalholmen": [
+    {
+      "url": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/hjalmo-ladna.html",
+      "org": "Länsstyrelsen Stockholm",
+      "vad": "medföra hund som inte är kopplad, tälta mer än två dygn i följd på samma plats, göra upp öppen eld",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stora%20Kalholmen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Stora Kalholmen | Värmdö | Natur- och terrängnamn, E 716801 N 6597001 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.mojabattaxi.se/",
+      "org": "mojabattaxi.se",
+      "vad": "Man kan även boka hela båten för en tur ut i skärgården., Boka minst två dygn innan men helst en vecka.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/omraden/stora-kalholmen/",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Ön domineras av tallskog och genom landskapet löper stigar som tar dig mellan skogspartier, utsiktsplatser och badvikar. Här finns inga vägar eller större anläggningar",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardsstiftelsen.se/var-verksamhet/drift-och-forvaltning/vara-byggnader/",
+      "org": "Skärgårdsstiftelsen",
+      "vad": "Villan uppfördes som sommarnöje för livmedikus Anselm Larsson och stod klar 1914., kom sedan under åren att följas av ytterligare tolv vandrarhem ägda av stiftelsen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://storakalholmen.se/om-stora-kalholmen/bastu",
+      "org": "storakalholmen.se",
+      "vad": "Vår bastu ligger vackert placerad vid vattnet med egen brygga för svalkande dopp., Bokning sker på plats.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://storakalholmen.se/",
+      "org": "storakalholmen.se",
+      "vad": "Här hittar du det mesta som nöden kräver; konserver av alla dess slag, pasta, tomatsås, bönor, knäcke, kex, chips, godis och glass., Vill du köpa en kopp kaffe till glassen och vila under ett parasoll på café Livmedikus så går det bra.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://storakalholmen.se/om-stora-kalholmen/hitta-hit",
+      "org": "storakalholmen.se",
+      "vad": "Du kan ta dig hit med Waxholmsbolaget, Finnhamns Sjötransporter, Möjas Båttaxi eller med egen maskin, segel eller paddel",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-stora-kalholmen-vandrarhem/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "I gästköket finns endast kallt rinnande vatten och toaletten består av två fina torrdass på gården., Kuddar och täcken finns i alla sängar, men lakan tar du med själv., Ett begränsat antal djurrum finns.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-stora-kalholmen-vandrarhem/upplev/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Barnen brukar tillbringa dagen vid den lilla sandstranden eller djupt koncentrerade över metspöt.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w10.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, 10A ÅSÄTTRA – NORRA INGMARSÖ – HUSARÖ – MÖJA GÄLLER ISFRI PERIOD, Stora Kalholmen, b Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 minst 1 timme innan avgång från aktuell brygga, dock senast ….",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/s12.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026, 12A STOCKHOLM – VAXHOLM – NORRA INGMARSÖ – HUSARÖ – MÖJA, Stora Kalholmen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w12.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "12A slutar vid \"Norra Ingmarsö\" i vintertabellen",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "tjocko": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tjock%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Tjockö | Norrtälje | Natur- och terrängnamn, E 732139 N 6630810 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrtalje.se/globalassets/dokument/dokument-bygga-bo--miljo/dokument-norrtalje-vaxer/dokument-samhallsplanering/dokument-oversiktsplanering/dokument-ov.-planer-och-program/bryggplan-for-norrtalje-kommun.-uppdaterad-2024.pdf",
+      "org": "norrtalje.se",
+      "vad": "Kärnö är större öar utan fast förbindelse där åretruntbaserad bastrafik kan tillgodoses och förutsättningar finns för samhällsservice, Inom Norrtälje kommun existerar tre sådana kärnöar, Ön har cirka 100 fritidshus och 40 folkbokförda personer (Bryggplan, antagen 25 november 2024)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://sites.google.com/site/tjockobyalag/medlemmar",
+      "org": "sites.google.com",
+      "vad": "laga skiftet 1855-1856, Före laga skiftet bodde alla delägare på huvudön Tjockö och jorden brukades gemensamt, Några familjer flyttade till Fejan",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v631.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "631 Norrtälje–Rådmansö–Norrtälje, Räfsnäs brygga, Giltig 13 december 2026–20 juni 2027",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/om-tjocko",
+      "org": "tjocko.se",
+      "vad": "Tjockö ligger i Stockholms norra skärgård utanför Norrtälje (Lidö och Fejan har samma region på Svalla)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/historien-om-tjocko",
+      "org": "tjocko.se",
+      "vad": "När Tjockö Diversehandel stängde sista augusti 1991 bildades en grupp på Tjockö, Vi inhandlade två gamla baracker och begagnad inredning. Alla som kunde ställde upp och arbetade helt ideellt., Öbutiken invigdes den 7 juni 1992, Sommaren 2000 invigdes en nybyggd större och helt modern livsmedelsbutik, 2013 utökades verksamheten genom tillbyggnad av sommarrestaurangen Ökrogen.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/bygarden",
+      "org": "tjocko.se",
+      "vad": "Det finns en lägenhet med separat ingång. Den kan hyras separat eller ihop med skolsalen., ett rum med våningssäng (80x200 cm) och en utdragssäng (160x200 cm), i köket finns en bäddsoffa, matplats och pentry, Nyrenoverad dusch och WC., Kontakta oss via mejl för mer info, priser och lediga datum.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/obutiken",
+      "org": "tjocko.se",
+      "vad": "ombud för Systembolaget, sköter posthanteringen åt PostNord och Bring Citymail, säljer receptfria varor från Apoteket samt gasol, Norrtälje Turistbyrå har flera så kallade Infopoints runt om i kommunen. En av dom hittar du i Öbutiken på Tjockö.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/",
+      "org": "tjocko.se",
+      "vad": "Ökrogen ligger vägg i vägg med Öbutiken mitt på Tjockö.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/foreningar",
+      "org": "tjocko.se",
+      "vad": "På Tjockö finns en allmän tvättstuga med dusch och bastu. Tvättstugan har funnits sedan slutet av 1940-talet och drivs som en ekonomisk förening., Vill man använda bastun är det bra om man sätter upp en lapp på ytterdörren att man bokar den, betalnings-anvisningar på bänken i omklädningsrummet",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/okrogen",
+      "org": "tjocko.se",
+      "vad": "Ökrogen på Tjockö är en skärgårdskrog, har fullständiga rättigheter, Dagkonferenser för upp till 30 pers, Fester för upp till 60 pers, Ökrogen har nu stängt för säsongen men vi kommer att ha pubkvällar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/aktuellt",
+      "org": "tjocko.se",
+      "vad": "Höstpub på Ökrogen 30/10, Nyårspub på Ökrogen, Valborgsfirande med brasa och pub på Ökrogen (2026)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjocko.se/_files/ugd/e5bc3f_67f3c702576344baa6434bf47ba07516.pdf",
+      "org": "tjocko.se",
+      "vad": "Cyklar och vagnar ska ställas på angivna platser., Alla cyklar och vagnar ska vara tydligt märkta med namn och telefon. (Tjockö Vägförening)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w31.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, B Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 minst 2 timmar innan avgång från aktuell brygga, dock senast …., C Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 senast … dag före resdag.; uppmätt i tabellen: från Räfsnäs till Tjockö har 5 av 22 turer anmärkning B (3113, 3143, 3145, 3163 och 3183); från Tjockö har 14 av 20 turer B, C eller b. Tur 3131 och 3101 (C) stannar inte vid Tjockö ångbåtsbrygga",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/s31.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 19 JUNI 2026 – 16 AUGUSTI 2026",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://waxholmsbolaget.linjetidtabeller.se/",
+      "org": "waxholmsbolaget.linjetidtabeller.se",
+      "vad": "Räfsnäs - Tjockö - Fejan, 2026-12-13 till 2027-04-11",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "tjurko": [
+    {
+      "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-karlskrona-kommun/hagnviken-tjurko.html",
+      "org": "havochvatten.se",
+      "vad": "Bryggor, flotte och sandstrand. Toaletter delas med intilliggande camping under badsäsong., 2025: ★★★ Utmärkt kvalitet",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/globalassets/samhallsplanering-och-trafik/planer-och-projekt/detaljplaner-dokument/tjurk%C3%B6-15:1/11.trafikutredning.pdf",
+      "org": "karlskrona.se",
+      "vad": "Vid årsskiftet 2023/2024 fanns det drygt 100 permanentbostäder och cirka 260 fritidshus på ön., Tjurköbron som leder över till Sturkö, från vilken det sedan går att ta sig till fastlandet",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/globalassets/kommun-och-politik/det-har-ar-karlskrona/dokument/folkmangd-2024.pdf",
+      "org": "karlskrona.se",
+      "vad": "Folkmängd 2024-12-31, 14 82 Tjurkö + 5 + 3 92 85 177",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/hitta-verksamheter/badplatser/hagnan/",
+      "org": "karlskrona.se",
+      "vad": "Stor gräsyta, fin sandstrand, klart vatten, brygga samt flytande soldäck.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/gasthamnar/",
+      "org": "karlskrona.se",
+      "vad": "listan över gästhamnar har ingen på Tjurkö: \"Sturkö, Ekenabben\", \"Sturkö, Sanda\"",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/badplatser/",
+      "org": "karlskrona.se",
+      "vad": "Under perioden 15 maj – 15 september mellan … får hundar inte bada på allmänna badplatser",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/blekinge/besoksmal/kulturmiljoer/tjurko-stenbrott.html",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Om du följer den uppmärkta vandringsleden kan du se flera av de stående byggnaderna och grunder från fångbaracken. Stigen går ner till hamnen, Vrålebo, som var det största brottet på ön, en stenhuggarbod som är uppförd efter gammal förlaga",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.7ad5fa9519c271da398424ce/1770647664602/Underlag%20till%20riksintressen%20f%C3%B6r%20kulturmilj%C3%B6v%C3%A5rden,%20K16%20Herrg%C3%A5rden,%20Tjurk%C3%B6%20stenhuggeri.pdf",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "I slutet av 1870-talet stod kontraktet på 400 arbetande fångar., Fångarna fanns på bolagsområdet under åren 1872-1894., Med första världskriget upphörde exporten till Tyskland och stenhuggerierna råkade i djup kris., På Tjurkö upphörde brytningen under 1930-talet och den sista gatstenen höggs 1956.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tjurk%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Tjurkö | Karlskrona | Natur- och terrängnamn, E 538674 N 6219315 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_123_260810_270613.pdf",
+      "org": "blekingetrafiken.se",
+      "vad": "tidtabell \"Tjurkö - Sturkö - Trummenäs - Karlskrona\", \"Giltig 2026-08-10–2027-06-13\", med måndag till fredag, lördag och söndag, ändhållplats \"St Lycke Tjurkö\", byte till linje 2 vid \"Sturkövägen\". Turerna med telefonsymbol går bara mellan Trummenäs Camping och Sturkövägen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Nu vilar M/F Wittus upp sig, välkommen tillbaka sommaren 2027!, tidtabell Fisktorget–Stenshamn, 1 juni – 31 augusti 2026 med bryggstoppet Herrgårdsviken 15 minuter efter Fisktorget",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardskraft.se/wp-content/uploads/2026/05/Battrafik-till-SKK__26.pdf",
+      "org": "skargardskraft.se",
+      "vad": "Båda båtarna angör Herrgårdsviken på Tjurkö., M/F Flaggskär, Restid ca 15 min, Därifrån är det ca 250 m gångväg till Skärgårdskraft",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardskraft.se/kontakt-oppet-och-hitta/",
+      "org": "skargardskraft.se",
+      "vad": "Åk till Tjurkö ändhållplats St. Lycke. Gångavstånd ca 250 meter.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardskraft.se/stenhuggeriet-och-museet/",
+      "org": "skargardskraft.se",
+      "vad": "Blekinge Museum har en utställning i Restaurationshuset, bilder, verktyg och annat intressant från stenhuggeriet samt en modell, Museet har fri entré och samma öppettider som Skärgårdskraft., några gånger varje sommar ordnas guidade turer",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardskraft.se/",
+      "org": "skargardskraft.se",
+      "vad": "en konst- och hantverksförening som bedriver sin verksamhet i Restaurationshuset på Tjurkö, Utställning med försäljning av, Konst & Hantverk, Antikt & Kuriosa",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skargardskraft.se/cafe-glass-och-handelsbod/",
+      "org": "skargardskraft.se",
+      "vad": "kaffe och hembakta kakor från vår servering. Man kan välja att sitta ute eller inne, köpa glass och karameller, Vi har nu stängt för säsongen 2026. Välkomna åter nästa sommar!",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://stenbracka.se/",
+      "org": "stenbracka.se",
+      "vad": "en bilresa tar ungefär 35 minuter",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://stenbracka.se/camping/",
+      "org": "stenbracka.se",
+      "vad": "eluttag på alla platser i vår 100-serie, Vi färdigställde byggnaden under 2023, fyra moderna toaletter samt tre duschar, handikappanpassad toalett med dusch, du själv välja din favoritplats i vår vackra björkdunge",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://stenbracka.se/stugor/",
+      "org": "stenbracka.se",
+      "vad": "åtta charmiga campingstugor med fyra bäddar i varje, gemensamt kök, matsal, toalett och dusch, campingstugor med eget pentry, Norrebo, totalt sex bäddar, Idet",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://stenbracka.se/lager/",
+      "org": "stenbracka.se",
+      "vad": "26 bäddar totalt, 20 bäddar fördelade på fem rum",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://stenbracka.se/bibbis/",
+      "org": "stenbracka.se",
+      "vad": "allt hembakat från grunden, vår berömda äppelpaj på vår charmiga uteservering, räkmackor och smakrika kroppkakor från Arontorp, fullständigt serveringstillstånd för öl och vin",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjurko.se/p/aktiviteter.html",
+      "org": "tjurko.se",
+      "vad": "Majbrasa på Store Lycke., Loppmarknad hålls varje sommar, vanligen i början av juli vid intresseföreningens lokal., Julmarknad, Ett årligen återkommande arrangemang i och utanför Tjurkö kyrka.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tjurko.se/p/familjelagenheten.html",
+      "org": "tjurko.se",
+      "vad": "Ett större rum med två sängplatser, Ett mindre sovrum med två sängplatser och spjälsäng., En rymlig hall med en sängplats., Kök som är välutrustat, Toalett & dusch ligger en trappa ner., Uthyres dygnsvis., För bokning av familjelägenheten ring 0701-72 37 30 eller 0709-46 00 20",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "ungskar": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/203028",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Området har mycket stor betydelse för häckande, rastande och övervintrande sjöfågel. (Torhamns ytterskärgård, 1999)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/gasthamnar/",
+      "org": "karlskrona.se",
+      "vad": "Gästhamnar med Servicenivå 2, Ungskär",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.7ad5fa9519c271da39841ebc/1770646622446/Underlag%20till%20riksintressen%20f%C3%B6r%20kulturmilj%C3%B6v%C3%A5rden,%20K17%20%C3%96stra%20sk%C3%A4rg%C3%A5rden.pdf",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Fiskeläget på Ungskär är tillsammans med Stenshamn det äldsta i Karlskrona skärgård. Redan i slutet av 1600-talet omnämns här bofasta fiskare., 1880 var Ungskär den folkrikaste ön i Östra skärgården med 365 invånare, både affär, post, en kvarn samt rikstelefon fanns, De flesta av husen används idag som sommarbostäder.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/blekinge/besoksmal/naturreservat/hastholmen-ytteron.html",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Du tar av från E22 mot Torhamn i Jämjö, följ skyltningen mot Yttre Park.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Ungsk%C3%A4r",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Ungskär | Karlskrona | Natur- och terrängnamn, E 550292 N 6211486 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Året runt i Östra skärgården, Köp din biljett direkt i vår app eller blippa betalkort ombord, publicerad tidtabell 1 oktober 2026 – 30 april 2027 med Måndag–fredag och Lördag–söndag, 50 minuter till Ungskär. Anmärkning a) om förbeställning står bara på raden Långören",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/ungskar-gasthamn",
+      "org": "naturkartan.se",
+      "vad": "ägs och drivs av Karlskrona Kommun, Gästplatser med tillgång till land-ström finns vid södra pirens yttre delar. Dricksvatten kan hämtas vid tapp-ställe. Toaletter och sopbod är belägna vid södra hamnpiren., Inseglingen från den muddrade och utprickade rännan kan vara svår, främst för båtar med större djupgående, Hamndjup: 1,8-2 m Förtöjning: Långsides, ankare (avsändare Karlskrona kommun)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "utlangan": [
+    {
+      "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/203028",
+      "org": "geodata.naturvardsverket.se",
+      "vad": "Större delen av öarna ligger under 5 m-nivån., På Utlängan bedrivs ett traditionellt jordbruk., Längs öns södra och sydöstra sida sträcker sig en låg sanddyn (registerblad från 1999)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/gasthamnar/",
+      "org": "karlskrona.se",
+      "vad": "Gästhamnar med Servicenivå 2, Stenshamn, För fritidsbåtar som nyttjar hamnens eluttag på gästbryggan",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.7ad5fa9519c271da39841ebc/1770646622446/Underlag%20till%20riksintressen%20f%C3%B6r%20kulturmilj%C3%B6v%C3%A5rden,%20K17%20%C3%96stra%20sk%C3%A4rg%C3%A5rden.pdf",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Fiskeläget på Ungskär är tillsammans med Stenshamn det äldsta i Karlskrona skärgård., Stenshamn med fast fiskeläge sedan sent 1600-tal. Den småskaliga bebyggelsen i en och en halv plan med rödslammad eller ljust målade träpaneler, De talrika fiskabodarna samt missionshuset., 1918 blev den första regelrätta fiskehamnen i området uppförd på Stenshamn, Yttre skärgårdens äldsta bevarade hamn, uppförd i sten 1918.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/download/18.68fbc90d193243b379e47bee/1732525608093/Groddjur%20p%C3%A5%20Utl%C3%A4ngan%202005%E2%80%93%20Resultat%20fr%C3%A5n%20en%20tv%C3%A5dagars%20inventering.pdf",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Fina och välbetade ängar ut mot havet, med tillhörande stenmurar inåt land., utegångsfår under hela året och nötboskap under sommaren, vid fyren i söder",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/blekinge/om-oss/vara-tjanster/publikationer/2016/marin-inventering-av-naturvarden-vid-utlangan-2016.html",
+      "org": "Länsstyrelsen Blekinge",
+      "vad": "Resultaten ska fungera som underlag för bildande av naturreservat. Klippbottnar, mjukbottnar och sandbottnar",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Utl%C3%A4ngan",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Utlängan | Karlskrona | Natur- och terrängnamn, E 549040 N 6208701 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/karlskrona-skargard/",
+      "org": "blekingetrafiken.se",
+      "vad": "Året runt i Östra skärgården, Från Yttre Park når du Inlängan, Stenshamn, Ungskär och Långören., Köp din biljett direkt i vår app eller blippa betalkort ombord, publicerad tidtabell 1 oktober 2026 – 30 april 2027 med Måndag–fredag och Lördag–söndag, 35 minuter till Stenshamn. Anmärkning a) om förbeställning står bara på raden Långören",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/cykel-och-vandringsrunda-uttorp",
+      "org": "naturkartan.se",
+      "vad": "På nordvästra Utlängan finns en ca 3,5 km lång strövstig, Strövstigen är markerad med målade stolpar och det finns skyltar med information., Det finns också ett utsiktstorn invid en restaurerad våtmark, Spana efter säl, besök fyren, Längd 4.1 km (ARK56 om sin egen runda, i Karlskrona kommuns guide)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/pelles-sjobod",
+      "org": "naturkartan.se",
+      "vad": "Pelles Sjöbod är kiosken som ligger ute på Stenshamn, nybryggt kaffe, the eller läsk, tillsammans med en god kaka, i huvudsak producerat av lokala leverantörer, Våra öppettider är anpassade efter skärgårdstrafikens ankomst och avgång., ring 0709 816 678, Säsongsöppet (Pelles Sjöbods egen text, i Karlskrona kommuns guide)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/badplats-i-korran",
+      "org": "naturkartan.se",
+      "vad": "Badplats med flytbrygga i Korran, sundet mellan Stenshamn och Utlängan, är det inte så djup men lite varmare i vattnet. (avsändare Karlskrona kommun)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/stenshamn-bastu",
+      "org": "naturkartan.se",
+      "vad": "Stenshamn Bastu, Ansvarig: Utlängan Stenshamns Intresseförening (avsändare Karlskrona kommun)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/blekinge-lan/stenshamn-dricksvatten",
+      "org": "naturkartan.se",
+      "vad": "Stenshamn dricksvatten (avsändare Karlskrona kommun)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "vargon-pitea": [
+    {
+      "url": "https://www.lansstyrelsen.se/norrbotten/besoksmal/naturreservat/vargon.html",
+      "org": "Länsstyrelsen Norrbotten",
+      "vad": "Öns nordvästra udde, Koskäret är ett omtyckt utflyktsmål, avsattes redan 1977 som naturvårdsområde för att alla skulle kunna njuta av naturen, brygga, raststuga och eldplats",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Varg%C3%B6n%20Pite%C3%A5",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Vargön | Piteå | Natur- och terrängnamn, E 816451 N 7255690 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Laxsk%C3%A4ret%20Pite%C3%A5",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Laxskäret, Piteå, E 819920 N 7254739",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Per-St%C3%A5l",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Per-Stålviken, Piteå, E 818648 N 7254243",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/vargon-dfd4220f-a740-4ab5-ba7d-1dbba212aee5",
+      "org": "naturkartan.se",
+      "vad": "Flera fågelarter har setts häcka i området, bland annat rovfåglarna fiskgjuse, duvhök och hökuggla., finns sällsynta trädsvampar att upptäcka på döda och döende träd, ostticka, lappticka, rynkskinn, rosenticka och harticka",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/norrbottens-lan/uthyrningsstuga",
+      "org": "naturkartan.se",
+      "vad": "Sommartid nås stugorna med båt och det tar ca 15 minuter från Renöhamn., Sommartid finns möjlighet att boka båttaxi.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.pitea.se/Bokhyllan/Broschyrer-externt/Kultur%20fritid/broschyrer/Skargardsbroschyr.pdf",
+      "org": "pitea.se",
+      "vad": "Koskäret har fått sitt namn efter den fäbodsverksamhet som bedrivits på Vargön. I Koskärsviken togs kor och getter i land",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.pitea.se/bokhyllan/Broschyrer-externt/Turist/broschyrer/Kajakleder_v6.pdf",
+      "org": "pitea.se",
+      "vad": "Längd: 40 km. Tid: 2 dagar. Svårighetsgrad: 3-4 beroende på vindförhållandena., Exponerad paddling vid Vargödraget och Vargöns sydliga spets.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/platser/vargon/",
+      "org": "visitpitea.se",
+      "vad": "Viken är uppskattad av båtfolket för sitt vindskyddade läge och de fina bad möjligheterna. På promenad avstånd från Per-Stålsviken ligger Laxskäret.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/platser/skargardsstugor-pa-vargon/",
+      "org": "visitpitea.se",
+      "vad": "Det finns två identiska stugor på Koskäret, Vargön 1 och Vargön 2., gasolspis, gasolkylskåp,vedkamin, Sängkapaciteten för en stuga är 5 personer, ta med dig eget vatten, mat, lakan och örngott alternativt sovsäckar, ett enkelt torrdass. Belysning via solcell., Bokning endast under sommarsäsongen, Bokar gör du via mail (bokning@pitea.se) eller telefon!",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://visitpitea.se/produkter/taxibat-med-nordisk-sjotaxi-2/",
+      "org": "visitpitea.se",
+      "vad": "De har en transportbåt stående i Bondö marina under sommaren för bokade båttaxi turer.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.bottenvikensskargard.se/wp-content/uploads/2026/05/Turbatar-och-boende-pa-oarna-i-Bottenvikens-skargard-2026.pdf",
+      "org": "bottenvikensskargard.se",
+      "vad": "Med utgångspunkt från Bondökanalen kör Nordisk sjötaxi ut till öarna i Piteå skärgård.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.nordisk-sjotaxi.se/",
+      "org": "nordisk-sjotaxi.se",
+      "vad": "ni bokar en sjötaxi hos oss och själva bestämmer vart turen ska gå",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "varmdo": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=V%C3%A4rmd%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Värmdölandet | Värmdö | Natur- och terrängnamn, E 699064 N 6583013 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/stockholms-lan/osbyrundan",
+      "org": "naturkartan.se",
+      "vad": "Rundan går 4,5 km i vacker natur runt Ösbyträsk",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/stockholms-lan/roda-och-gula-sparet",
+      "org": "naturkartan.se",
+      "vad": "rastplats finns vid Skeviks grotta, Ett mindre naturreservat med flerhundraåriga tallar ligger där slingorna startar",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/stockholms-lan/farstalandets-cykelslinga",
+      "org": "naturkartan.se",
+      "vad": "Slingan är 16 km lång och går mestadels på grusvägar med ringa trafik., Slingan utgår från Gustavsbergs hamn",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.scb.se/contentassets/7edbcfbb3a87470387d8c95868ecaf04/mi0812_2020a01_sm_mi50sm2301.pdf",
+      "org": "scb.se",
+      "vad": "Tabell 1.6. Tio-i-topp. Statistiska öar i Sverige, efter areal i hektar. 2013, Värmdö Stockholms län 17 900",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/oxdjupsleden/",
+      "org": "Trafikverket",
+      "vad": "Oxdjupsleden går mellan Rindö och Stenslätten på Värmdö i Stockholms skärgård. Färjeledens längd är 500 meter och överfartstiden är tre minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.varmdo.se/download/18.79379661188ba20c6714e030/1688990516415/25%20ha%CC%88rliga%20utflyktsma%CC%8Al-1.rev%20230710.pdf",
+      "org": "varmdo.se",
+      "vad": "Vandra Ösbyrundan (7), gul markering i kartan, runt sjön, slingan runt västra Ösbyträsk är delvis tillgänglighetsanpassad, ser du tre gravfält med sammanlagt 35 gravar uppe på åsen, hittar du jättegrytorna, Slingan börjar bakom Gustavsbergsbadet, Bävern är ett djur som under senare år blivit ett kännetecken för Ösbyträsk.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://artipelag.se/",
+      "org": "artipelag.se",
+      "vad": "Direktbussarna avgår under helger – i båda riktningarna mellan Stockholm city och Artipelag., på endast 30 minuter",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://artipelag.se/om-artipelag/",
+      "org": "artipelag.se",
+      "vad": "Här på Hålludden, ca 20 km öster om Stockholm, sträcker sig ca 1 km från de nedre parkeringarna förbi bryggorna och upp till husets västra entré. Här kan alla, även rullstolsburna och familjer med barnvagn, bekvämt färdas, skulpturpark",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://artipelag.se/infor-besoket/direktbuss/",
+      "org": "artipelag.se",
+      "vad": "Observera att biljetten behöver bokas i förväg, den går ej att köpa på bussen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://blablom.se/",
+      "org": "blablom.se",
+      "vad": "mitt i charmiga Gustavsbergs Hamn, i två av porslinsfabrikens mest anrika byggnader ”Gamla Verkstaden” från 1852 och ”Gamla Slamhuset” från 1859, 68 bäddar fördelat på 38 hotellrum",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.fredriksborghotel.se/sv",
+      "org": "fredriksborghotel.se",
+      "vad": "Officersbostället från 1720-talet och Stenkasernen från 1750-talet byggdes 2013-2015 om till hotell och fick 15 hotellrum",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.fredriksborghotel.se/sv/guidning-i-fastningen",
+      "org": "fredriksborghotel.se",
+      "vad": "Guidning och visning av Fredriksborg finns varje öppetdag 1 maj – 30 september., Fredriksborg är klassat som statligt byggnadsminne",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.fredriksborghotel.se/sv/oppettider",
+      "org": "fredriksborghotel.se",
+      "vad": "22 maj - 31 augusti öppet dagligen med undantag av abonnerade datum., Oktober & November: Öppet fredag …-söndag ….",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://gustavsberggasthamn.se/",
+      "org": "gustavsberggasthamn.se",
+      "vad": "Gästhamnen ägs och förvaltas av Värmdö Kommun men drivs av Nautilus Boat Club.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://gustavsbergshamn.se/gasthamn-och-batliv/",
+      "org": "gustavsbergshamn.se",
+      "vad": "I Gustavsbergs nya gästhamn, som ligger på Kattholmen i hamnen, finns 45 gästplatser. De flesta bryggplatser är mellan Y-bommar och har plats för båtar upp till ca 40 fot., För båtar upp till ca 60 fot erbjuds långsidesförtöljning på piren.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://gustavsbergshamn.se/restauranger/",
+      "org": "gustavsbergshamn.se",
+      "vad": "sjöutsikt, inredning i den gamla kraftstationen, Mysig uteservering.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://gustavsbergsporslinsmuseum.se/besöksinformation/hitta-hit",
+      "org": "gustavsbergsporslinsmuseum.se",
+      "vad": "Från Slussen tar man blåbuss 474 mot Hemmesta eller Mölnvik. Stig av vid hållplats Gustavsbergs hamn. Resan tar cirka 30 minuter., Restid från Slussen cirka 20 minuter. (med bil)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://gustavsbergsporslinsmuseum.se/om-museet/om-museet-historia-och-nutid",
+      "org": "gustavsbergsporslinsmuseum.se",
+      "vad": "Det är inrymt i fabrikens gamla torkhus, Gustavsbergs Porslinsmuseum är en del av Nationalmuseum., Stig Lindberg, Lisa Larson, Wilhelm Kåge, Karin Björquist, 6 juni 2026–2 maj 2027, Stig Lindbergs lustfyllda värld",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://gustavsbergsporslinsmuseum.se/",
+      "org": "gustavsbergsporslinsmuseum.se",
+      "vad": "Öppettider t.o.m. våren 2027, Måndag–torsdag, Stängt",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.naturkartan.se/sv/stockholms-lan/grisslinge-havsbad",
+      "org": "naturkartan.se",
+      "vad": "Havsbad med sandstrand och gräsytor vid Grisslingefjärden på östra Farstalandet. I anslutning till badet finns kiosk, konditori, omklädningsrum, toaletter, utedusch, beachvolley och lekplats., Badet har sedan 2019 en tillgänglighetsanpassad badramp., badet ligger precis vid busshållplatsen (avsändare: Värmdö kommun, Kultur & Fritid)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siggestagard.se/aktiviteter",
+      "org": "siggestagard.se",
+      "vad": "Äventyrsgolf, Skogshinderbana, alpackamatning, padel, vandring och mountainbike. När säsongen tillåter kan du även bada eller hyra SUP och kanot vid den natursköna stranden.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siggestagard.se/hotell",
+      "org": "siggestagard.se",
+      "vad": "Boutiquehotell på Siggesta Gård – lantligt, naturnära och bara 38 minuter från Stockholm., Glamping i större tält med riktiga sängar, 15 nya fina ställplatser",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.siggestagard.se/mat-dryck",
+      "org": "siggestagard.se",
+      "vad": "Luncher och middagar serveras i Restaurang Ladugården, Bröd och bakverk bakas ofta på gården i vårt eget bageri, grönsaker från Köksträdgården",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v474.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "474 Slussen–Hemmesta, hållplatser Gustavsbergs hamn, Grisslinge, HEMMESTA VÄGSKÄL, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v438.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "438 Slussen–Boda, Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/ta-baten-till-artipelag/",
+      "org": "stromma.com",
+      "vad": "Tidtabell 2027, 1 maj–18 juni* och 30 augusti–19 september: Lördag–söndag, 19 juni–29 augusti: Tisdag–söndag, 1–28 maj trafikerar M/S Enköping denna tur i stället för ordinarie fartyg M/S Gustafsberg VII., Turens längd: 1 tim 35 min",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-varmdo-sofielund/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "alldeles intill Boda brygga på Värmdö utanför Stockholm, ligger Sofielund – en genuin skärgårdsvilla från slutet av 1800-talet, Utöver rummen i handlarvillan finns en egen skärgårdsstuga på berget bakom, Kanot finns att hyra.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskaturistforeningen.se/boende/stf-lillsved-vandrarhem/",
+      "org": "svenskaturistforeningen.se",
+      "vad": "Du hittar oss på en udde på norra Värmdö landet, Du bor i bekväma enkel- eller tvåbäddsrum med internet, dusch och wc., folkhögskola, konferensverksamhet, lägerverksamhet och vandrarhem, Antal rum, 85, Cykel finns att hyra.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/w13.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027, tabell 13A läst med ögonen: söndagens förmiddagstur från Strömkajen har b vid Lillsved",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/wa/s12.pdf",
+      "org": "Waxholmsbolaget (tryckt tidtabell)",
+      "vad": "Strömkajen till Boda brygga på drygt två timmar sommaren 2026",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "vato": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=V%C3%A4t%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Vätö | Norrtälje | Natur- och terrängnamn, E 722145 N 6638111 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badplatser/haknas/",
+      "org": "norrtalje.se",
+      "vad": "Här hittar du en sandstrand med cirka 40 meter strandlinje., Badstege: Ja, Brygga: Ja, Lekplats: Ja, Omklädningsrum: Ja, Parkeringsplats: Ja, Toalett: Ja, På detta bad arrangeras simskola under sommaren.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrtalje.se/info/bygga-bo-miljo/norrtalje-vaxer/samhallsplanering/oversiktsplanering/oversiktsplan2050/allmanna-intressen/kulturmiljo/kulturmiljoer-i-norrtalje-kommun/kulturmiljoer-av-regionalt-intresse/",
+      "org": "norrtalje.se",
+      "vad": "Både vid Karlsängen och vid Vätöberg finns bevarad bebyggelse från stenhuggeriepoken.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.norrtalje.se/globalassets/dokument/dokument-bygga-bo--miljo/dokument-miljo-klimat-och-natur/dokument-rapporter---natur/dokument-rapporter-41-50/45_vato.pdf",
+      "org": "norrtalje.se",
+      "vad": "Vätö huvud utgör den norra udden på ön Vätö, hällmarkstallskog, barrskog, lövskog och blandskog. Området gränsar i tre väderstreck mot havet., gamla spärrgreniga aspar och ekar",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.hembygd.se/vato",
+      "org": "hembygd.se",
+      "vad": "Föreningen genomför traditionsenliga evenemang såsom firande av valborg och midsommar. Genom utflykter, rundvandringar och dokumentering sprider vi kunskap om bygdens historia och nutid.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://kund.printhuset-sthlm.se/sl/v638.pdf",
+      "org": "SL (tryckt tidtabell)",
+      "vad": "638 Norrtälje–Vätö–Norrtälje, Giltig 13 december 2026–20 juni 2027, Marsbacken, Norrvikens brygga, Håknäs brygga, Lördag, Söndag och helgdag; uppmätt: 26 till 55 minuter från Norrtälje busstation beroende på hållplats",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://stockholmslansmuseum.se/besoksmal/vato/",
+      "org": "stockholmslansmuseum.se",
+      "vad": "År 1892 började brytningen på Vätö av den vackra rödaktiga graniten., Flera av stadens kända byggnader, till exempel Operan och Riksdagshuset, byggdes med Vätögranit., fram till 1941 då Stockholms stads stenhuggeri vid Vätöberg lades ned",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/roslagens-ostra-pastorat/vato-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Vätö kyrka är vackert belägen på en sluttning vid Vätösundet, strax nedanför brofästet på ön Vätö., tidigare när det fanns bilfärja över till ön, angjorde färjan strax nedanför kyrkan, en medeltida kyrka från 1300-talet, På en höjd öster om kyrkan står klockstapeln, Den uppfördes senast 1632, men kan absolut vara betydligt äldre.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.tempo.se/globalassets/tempo/pressmeddelanden/pressmeddelande-tempo-vato-hybridlosning.pdf",
+      "org": "tempo.se",
+      "vad": "Tempo Vätö har redan idag öppet varje dag, ombud för bland annat apotek, systembolag, ATG och post, en delvis obemannad butik",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
   "marstrand": [
     {
       "url": "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-kungalvs-kommun/marstrand-strandverket.html",
@@ -15972,6 +20824,1647 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     }
   ],
+  "hallo": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/halloarkipelagen.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Öarna är flacka och mycket utsatta för väder och vind., buskar som slån, nypon och vide är förvisade till små sänkor och sprickdalar, Till häckfåglarna hör tofsvipa, enkelbeckasin, kustlabb och rödbena.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%A5ll%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Hållö | Sotenäs | Natur- och terrängnamn, E 278510 N 6472431 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.halloexpressen.se/",
+      "org": "halloexpressen.se",
+      "vad": "Under sommarsäsongen går färjan regelbundet från Kungshamn busstation till Hållö. Ingen förbokning behövs., Under vår och höst är det endast bokade turer.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hallofarjan.se/om-oss/",
+      "org": "hallofarjan.se",
+      "vad": "För barn rekommenderas endast de platser som på kartan markerats med en badboll. Se upp med de våta svarta hällarna i strandkanten som är mycket hala!",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hallofarjan.se/",
+      "org": "hallofarjan.se",
+      "vad": "Hållöfärjan kör varje dag under sommarperioden, Lördagstrafik gäller under maj, juni och september",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hallofyr.se/om-fyren/",
+      "org": "hallofyr.se",
+      "vad": "År 1868 höjdes fyren fem meter (den röda delen), Fyren automatiserades & avbemannades år 1969",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hallofyr.se/",
+      "org": "hallofyr.se",
+      "vad": "Kom med på visning, Under vår och höst kan du boka privat guidning, välkommen åter nästa sommar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hallofyr.se/om-fyren/fyrhuset/",
+      "org": "hallofyr.se",
+      "vad": "Huset fungerar som ett litet museum",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://hallokapell.com/",
+      "org": "hallokapell.com",
+      "vad": "Sedan starten 2009, vigslar, dop och gudstjänster under vår, sommar och höst, som du enkelt själv kan boka",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://utposthallo.se/",
+      "org": "utposthallo.se",
+      "vad": "Vandrarhemmets brygga är avsedd för oss som arbetar på Utposten samt för Sjöräddningen, Hållöexpressen och Zitabåtarna., får nyttja våra grillar och toaletter fritt, men ni får själva ta hand om era egna sopor",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://utposthallo.se/vandrarhem/",
+      "org": "utposthallo.se",
+      "vad": "42 st bäddar fördelade på 6 st 4-bäddsrum och 6 st 2/3-bäddsrum, samtliga med dusch och handfat, två fullutrustade kök, ca 1 april–30 november årligen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://utposthallo.se/bastu/",
+      "org": "utposthallo.se",
+      "vad": "När ni gästar oss finns möjlighet att bada bastu, Tidsbokning sker vid ankomst",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://utposthallo.se/transport/",
+      "org": "utposthallo.se",
+      "vad": "Utresan och hemresan MÅSTE bokas till skepparen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://utposthallo.se/cafe/",
+      "org": "utposthallo.se",
+      "vad": "sommarcafé i huvudbyggnaden i gamla radiopejlingshuset, våfflor, räk- och skinksmörgås, kaka, kaffe, dricka och glass",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://vastkuststiftelsen.se/wp-content/uploads/2021/06/reservatsfolder-hallo-se.pdf",
+      "org": "vastkuststiftelsen.se",
+      "vad": "Inlandsisen har slipat fram Hållös stenlandskap., De mycket flata hällarna vid Slätte Hälla, På Hållö finns markerade stigar med broar som tar vandraren över de djupa klyftorna.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "hamburgo": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hamburg%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Hamburgö | Tanum | Natur- och terrängnamn, E 282889 N 6495493 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hagberget%20Tanum",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Hagberget | Tanum | Natur- och terrängnamn, E 282517 N 6495633",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Boviken%20Tanum",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Boviken | Tanum | Vattendelsområde, E 281392 N 6496602",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stora%20Stenar%20Tanum",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Hamburgö Stora Stenar 1 | Tanum | Hamburgsund, E 281444 N 6494686",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Sj%C3%B6viken%20Tanum",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Sjöviken | Tanum | Bebyggelse, E 281355 N 6495377",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Skolv%C3%A4gen%205%20Hamburgsund",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Skolvägen 5 | Tanum | Hamburgsund, E 283143 N 6496096 (fastlandssidan)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.tanum.se/download/18.20696be013f2e317ecfee6/1445607713671/F%C3%96P%20Hamburgsund%20_Laga%20kraft_%20PB%20080908.pdf",
+      "org": "tanum.se",
+      "vad": "Hamburgö domineras av höga, rundade berg som skiljs av djupa dalgångar. Bebyggelsen är lokaliserad längs bergskanterna antingen som solitärer eller som bebyggelserader. Där dalgångarna når havet skapas strandängar som i hög grad används som betesområden och landskapet hålls öppet. Där bergen går i vattnet skapas områden som traditionellt använts som fiskelägen med rader av sjöbodar.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.tanum.se/kommunpolitik/kommunfakta/kommunenshistoria/ortsinformation/hamburgsund.4.7664b4813898b7df9844de1.html",
+      "org": "tanum.se",
+      "vad": "Under 1700-taletets sillperiod inbjöd det skyddade läget längs sundet till att bygga ett flertal trankokerier., Under senare delen av 1800-talet fanns två stenhuggerier i Hamburgsund, medan fisket då fortfarande hade sin bas i Sjöviken på Hamburgös västsida.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/hamburgsundsleden/",
+      "org": "Trafikverket",
+      "vad": "Resan är avgiftsfri., Du kan även kalla på färjan direkt i appen., Kallelseturer är avgångar som annars riskerar att köras tomma, Det gäller följande turer, både vardag och helg (tre morgonturer och sex kvällsturer)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/contentassets/f168297b0bbb4b3ca4cce8f800fd9f06/tidtabell-hamburgsundsleden.png",
+      "org": "Trafikverket",
+      "vad": "A=Kallelsetur, B=Kallelse helg/helgdag (A på alla turer från …, B från …)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://gasthamnsbolaget.se/gasthamnar-i-bohuslan/hamburgsund-gasthamn/",
+      "org": "gasthamnsbolaget.se",
+      "vad": "Hamburgsund gästhamn består av två huvudbryggor: en på fastlandssidan söder om färjan mellan fiskehamnen och marinan, och en på Hamburgö i direkt anslutning till färjeläget., placering sker långsides på gästhamnsbryggorna, Det finns en serviceanläggning på Hamburgö och en på fastlandssidan. På Hamburgö finns möjlighet att tömma porta potti, och på fastlandssidan finns tvättstuga., tre förbokningsbara platser, De bokningsbara platserna öppnar 1 juni 2027. Fram till dess är hamnen öppen för drop-in.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://gasthamnsbolaget.se/att-gora/cyklar-elcyklar/",
+      "org": "gasthamnsbolaget.se",
+      "vad": "Säsong: maj-augusti, Fina turer runt Hamburgö, Hamburgö och vägarna runt Hamburgsund lämpar sig väldigt bra för cykelutflykter, med badplatser, kustvyer och flera fina stopp längs vägen., Skolvägen 5, 457 45 Hamburgsund",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://storastenar.weunite.club/seglarskolan/",
+      "org": "storastenar.weunite.club",
+      "vad": "Optimistkurser sommaren 2027, Nybörjarkurs v.26-31, Fortsättningskurs v.26-31, RS Feva kurser sommaren 2027, Vecka 28-30., Rek ålder: 12-15 år, Kursen har nivå “kappseglare”, Rek ålder: 7-15 år., Kunna simma 200 meter.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://storastenar.weunite.club/",
+      "org": "storastenar.weunite.club",
+      "vad": "Anmälan till Seglarskolan 2027 är öppen!",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://storastenar.weunite.club/om-oss/",
+      "org": "storastenar.weunite.club",
+      "vad": "Stora Stenars Segelsällskap av ett antal entusiaster i Hamnebukten på Hamburgö",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4875__0__LINE__20261213__20270613__1debc177-9a15-477d-a045-17cb08425e64__1,0__2845277.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 875: Tanumshede - Fjällbacka - Dingle - Håby, Gäller 13 dec 2026 – 13 jun 2027, Tanumshede centrum, Hamburgsund centrum (restiden räknad ur tabellen: 37 till 55 minuter)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.westswedentrails.com/en/etapp/bergaleden",
+      "org": "westswedentrails.com",
+      "vad": "This trail starts from the ferry location on Hamburgö and runs around Hagberget. The trail is somewhat hilly and follows paths and old roads and at times has a very nice view of the strait between Hamburg Island and the mainland., 2 km, 1 h",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "haron": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/haron.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Detta kulturlandskap är ett av de mest välbevarade som finns kvar längs Bohuskusten., Skärgårdsjordbruk av det slag som finns på Härön var mycket vanligt längs Bohuskusten på 1800-talet, men idag har det nästan helt försvunnit.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=H%C3%A4r%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Härön | Tjörn | Natur- och terrängnamn, E 293149 N 6436822 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/vandra/harons-vandringsleder",
+      "org": "tjorn.se",
+      "vad": "Änga, 6 kilometer Vandringen till Änga går norrut från färjeläget. Slingan viker av västerut för att sedan fortsätta söderut mot den gamla gården Änga. Från Änga kommer du tillbaka till färjeläget genom en stig som går österut över ön., Slingan tar cirka 1–1,5 timmar att ta sig runt., markerad med trästolpar med gröna märken",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser",
+      "org": "tjorn.se",
+      "vad": "Härön Badplatsen ligger cirka 500 meter från färjeläget., Badplatsen har klippor, brygga och svikt. Toalett finns i båthamnen., Badplatsen är inte tillgänglighetsanpassad.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://haron.se/boende",
+      "org": "haron.se",
+      "vad": "Häröns Intresseförening: \"En charmig tvårummare belägen i Häröns gamla skola med utsikt mot havet.\", \"2 rum, sover upp till 4 personer\", \"Fullt utrustat kök och badrum\", \"Sängkläder och handdukar medtages\", \"Städning utförs av hyresgästen\", \"v. 26–32 · Veckouthyrning\"",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://haron.se/evenemang",
+      "org": "haron.se",
+      "vad": "Evenemang 2027, Biblioteket öppet, Berättarträff, Skolans dag, Härön simmet (haron.se visar innehållet från h9n7r3zf.website.one, läst där i webbläsare 2026-12-29)",
+      "last": null,
+      "myndighet": false
+    },
+    {
+      "url": "https://haron.se/om-haron",
+      "org": "haron.se",
+      "vad": "Häröns Intresseförening: \"Båtplats för övernattning kan hyras på Häröns fiskebrygga mot avgift, i mån av plats. Fiskebryggan ligger norr om Restaurang Magasinet.\"",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.magasinetharon.se/",
+      "org": "magasinetharon.se",
+      "vad": "Vintersupé 2026, Lunchen imorgon fullbokad, nästa gång öppnar vi på midsommardagen.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.magasinetharon.se/hotell-lgenheter",
+      "org": "magasinetharon.se",
+      "vad": "Vi har sex fantastiska pärlor till rum, Fem av dom är dubbelrum, ett är ett familjerum med fyra sängplatser, Alla rum har eget badrum och havsutsikt, och frukost ingår i restaurangen en trappa ner., I några av våra rum är den rumsrena hunden välkommen, större och tillgänglighetsanpassat badrum, två fantastiska lägenheter om vardera ca 80 kvadratmeter: med sex sovplatser, byggdes redan 1847",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.magasinetharon.se/kontakt",
+      "org": "magasinetharon.se",
+      "vad": "Parkering finns vid Linneviken, strax innan färjeläget i Kyrkesund; och det går fint att köra ner till kajen för att lasta ur packning.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.magasinetharon.se/lunch",
+      "org": "magasinetharon.se",
+      "vad": "MAGASINETS RÄKMACKA, FINA FISKEN, PEAS MUSSLOR, För barn upp till 8 år erbjuder vi halvportioner av ovanstående meny, samt köttbullar med potatis & gräddsås",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://vastkuststiftelsen.se/wp-content/uploads/2022/09/haron_map_folder-sv.pdf",
+      "org": "vastkuststiftelsen.se",
+      "vad": "Runt om på Härön kan vi hitta så kallade tomtningar, bland annat vid Räbbevik och på Rockenabben. Tomtningar är låga stenvallar i ringar eller rektanglar, De har troligen använts av fiskare ända in på 1900-talet som enkla bostäder under säsongsfiske, kanske med ett segel som tältduk, Under denna tid restes tre stensättningar och ett röse., Efter landhöjningen ser du nu gravarna på bergstopparna.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/6362__0__LINE__20261213__20271211__cbc7644f-2b9e-4759-a174-da0774ce74d1__0,0__2829179.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för färja linje 362: Härön - Kyrkesund, Linjen trafikeras av Tjörns Hamnar AB., Turen måste förbeställas på tel: 0304-601243 senast …, Turen måste förbeställas på tel: 0304-601243 senast … 1 dag före avresa, Gäller 13 dec 2026 – 11 dec 2027 utom 14 jun – 15 aug",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014635700000/",
+      "org": "Västtrafik",
+      "vad": "Buss 357: Kållekärr - Kyrkesund - Björholmen, Kyrkesunds brygga, Gäller 2026-12-13 till 2027-06-13",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "klaveron": [
+    {
+      "url": "https://www.kungalv.se/kultur--fritid/utomhusaktiviteter/kajakleder/",
+      "org": "kungalv.se",
+      "vad": "Här finns flera markerade leder som tar dig genom skärgården. Vattnen runt Marstrand och Koön, både söderöver och norröver, Klåveröleden - 12 km, Klåveröleden förlängd - 16 km, Vissa områden är fågelskyddade under delar av året",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/klaveron.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "De äldsta boplatserna man funnit här är från äldre stenåldern, På 1580-talet ägde Marstrands borgmästare Peder Brems en gård här, Bremsegården., Här har drivits salterier och trankokerier, vadbinderi, snäckskalskvarn och varv.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Kl%C3%A5ver%C3%B6n",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Klåverön | Kungälv | Natur- och terrängnamn, E 297224 N 6419258 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Utk%C3%A4ften",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Utkäften | Kungälv | Vattendelsområde, E 297431 N 6418316",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lindeberget",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lindeberget | Kungälv | Natur- och terrängnamn, E 298087 N 6418749",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Stenen%20Kung%C3%A4lv",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Stenen | Kungälv | Bebyggelse, E 298130 N 6420459, intill adressen Klåverön 110",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.elinmarstrand.se/sv/157305/Elin-af-Marstrand.html",
+      "org": "elinmarstrand.se",
+      "vad": "Badturen - Vid fint väder kör vi ut er till Utkäften och släpper av er inne vid sandstranden för att hämta er tre timmar senare., Nu kör vi bara på beställning. Ring för att boka",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://fiskahummer.nu/battur/battaxi-battransport/",
+      "org": "fiskahummer.nu",
+      "vad": "Vi kör på tids bokning alla dagar och året runt, Priser – Utgångshamn Marstrand, Marstrand – Klöverön",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://vastkuststiftelsen.se/wp-content/uploads/2025/07/klaveron_naturreservat_karta_folder.pdf",
+      "org": "vastkuststiftelsen.se",
+      "vad": "På 1970-talet var hela Klöverön fortfarande ett livfullt och alltigenom uppodlat landskap, Klöveröns varv finns kvar i form av en liten marina. Några av de 15 bofasta håller fortfarande boskap, mest för det öppna landskapet och naturvärdenas skull.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "nordkoster": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/kosteroarna.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Kommun: Strömstad, från ljunghedar och vidsträckta klapperstensfält på Nordkoster till Sydkosters lummigare landskap",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Nord-Koster",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Nord-Koster | Strömstad | Natur- och terrängnamn, E 269865 N 6535740 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/kosterhavet/dokument/sv/kosteroarna-sv.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "Landskapet bär många spår från den senaste istiden., Vid Valnäs finns ett av Sveriges häftigaste klapperstensfält. De liggande vallarna vittnar om historiska stormar som slungat upp stenarna på stranden. Med åren har landhöjningen gjort att vallarna hamnat längre och längre från vattnet., Berget med dubbelfyrarna på Nordkoster är med sina 59 meter över havet Kosters högsta punkt.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://digitaltmuseum.org/011014498205/nordkoster",
+      "org": "digitaltmuseum.org",
+      "vad": "Bohusläns museum: \"Fyrarna tändes år 1849.Men fyrarna var för högt placerade: vid god sikt togs de för stjärnor och vid dåligt sikt med låga moln gick de inte att se.\", \"År 1891 släcktes fyrarna på Höjden. Den ena lanterinen flyttades till Ursholmen och den andra till Malören.\", \"monterades år 2003 en ny lanternin på det norra tornet\"",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.galejen.se/",
+      "org": "galejen.se",
+      "vad": "Skärgårdsrestaurang på Nordkoster, Västra Bryggan, Säsongsöppning måndag 6 juli, © 2026 Restaurang Galejen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.galejen.se/menu/",
+      "org": "galejen.se",
+      "vad": "Fisksoppa, Räksmörgås, Smashburgare, Halloumiburgare, Fish & chips",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosterhavetsekobod.se/basic-01",
+      "org": "kosterhavetsekobod.se",
+      "vad": "På våren arrangerar vi Koster Trail. Koster Trail är ett utmanande terränglopp i Kosterhavets nationalpark. Loppet går över klippor, på sandstränder, stigar och upp på öns magiska utsiktsplatser. Efter målgång väntar återhämtning med ett salt bad i havet och mat hos oss på ekoboden.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosterhavetsekobod.se/bokabord",
+      "org": "kosterhavetsekobod.se",
+      "vad": "28-30/5, 18/6-8/8 alla dagar, 20-22/8, Hundar är varmt välkomna i vår trädgårdsservering.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosterhavetsekobod.se/",
+      "org": "kosterhavetsekobod.se",
+      "vad": "lokala råvaror, i mormor och morfars trädgård, Vi söker serveringspersonal och kökspersonal till sommaren 2027!",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosterhavetsekobod.se/catering",
+      "org": "kosterhavetsekobod.se",
+      "vad": "en levande meny som varierar över sommaren, Vi kan göra glutenfria pizzor och veganska pizzor.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://lyths.se/",
+      "org": "lyths.se",
+      "vad": "det är endast tillåtet att tälta på Nordkosters tältplats när den är öppen på sommaren",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://lyths.se/familjecamping/taltplatsen",
+      "org": "lyths.se",
+      "vad": "På Nordkosters nordöstra sida, inom naturreservatet, ligger Kosteröarnas enda tältplats, Tältplatsen ligger alldeles vid havet., Man måste alltid boka plats i förväg., Det här är en familjecamping, ungdomar utan sällskap av vuxna får inte tälta hos oss., Torrtoaletter, Vi har inga duschar., Grillplatser.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://lyths.se/ekostugor/stugorna",
+      "org": "lyths.se",
+      "vad": "De sju stugorna ligger inom naturreservatet och är belägna 50 - 100 meter från stranden. Samtliga har havsutsikt, högt i tak och vedkamin., Varje stuga är avsedd för högst fyra personer., 25 kvm stora med biutrymme och altan, två helkaklade dusch- och omklädningsrum, Stugorna har förmultningstoalett, drivs av solenergi och gasol., får pälsdjur inte vistas i stugorna, Ta med sänglinne, handdukar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://lyths.se/hitta-till-oss",
+      "org": "lyths.se",
+      "vad": "Om ni ska tälta, tänka på att ta båtar som angör Vettnets brygga!",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://lyths.se/familjecamping/tips",
+      "org": "lyths.se",
+      "vad": "Det finns ingen cykeluthyrning på Nordkoster, På Sydkoster finns cykeluthyrning, men dessa cyklar får inte tas med till Nord.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://nordkoster.kosterhamn.se/sv/Service-Priser",
+      "org": "nordkoster.kosterhamn.se",
+      "vad": "Bopallen (Västra Bryggan), El ingår, Toaletter och duschar (avgiftsbelagda) finns inom hamnområdena., På baksidan av sanitetshuset vid Bopallen/Västra bryggan finns en kran där man kan hämta vatten i en dunk., Kostersundet: (23 mars till 16 juni samt 22 augusti till 31 oktober), Sanitetshusen stängda och ingen sophantering (vintersäsong), Tömningsstation för båtlatrin, Finns placerad på östra sidan av Västra Bryggan.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://nordkoster.kosterhamn.se/sv/Bastu",
+      "org": "nordkoster.kosterhamn.se",
+      "vad": "Boka vår vedeldade Bastu, Viss vana av eldning i kamin behövs., Ved ingår",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://nordkoster.kosterhamn.se/sv/",
+      "org": "nordkoster.kosterhamn.se",
+      "vad": "BOKA BÅTPLATS KOSTERSUNDET, Dropin: Alltid öppet",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://nordkosterhamn.com/start/nordkoster-38261385",
+      "org": "nordkosterhamn.com",
+      "vad": "Våra anläggningar finns i Kostersundet och i Vettnet på Nordkosters östra sida., promenera till Västra Bryggan som ligger ca 1 km från Vettnet",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://nordkosterhamn.com/trafik/kosterl%C3%A4nken-37599862",
+      "org": "nordkosterhamn.com",
+      "vad": "Hamnföreningen har tagit över det dagliga underhållet av Kosterlänken på uppdrag från Strömstads kommun.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://nordkosterhamn.com/gästhamnar/bopallen-kosterlänken-1219055",
+      "org": "nordkosterhamn.com",
+      "vad": "Samtliga bryggor har belysning och eluttag., Vid hamnen finns grillplats.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://nordkosterhamn.com/gästhamnar/vettnet-1219057",
+      "org": "nordkosterhamn.com",
+      "vad": "Samtliga bryggor är flytbryggor, med belysning och eluttag., Längst in i hamnen är det 1,7 m djupt och bokningsbara platser., Observera att vid nordliga och östliga vindar är bryggan utsatt., Vid hamnen finns grillplats med bord.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://strandkanten.se/",
+      "org": "strandkanten.se",
+      "vad": "Restaurang Strandkanten på Nordkoster erbjuder mat och dryck i en fantastisk miljö med utomhusservering på bryggan eller inomhus i den mysiga sjöboden. Passa på att handla presenter till dig själv och andra i den välfyllda butiken., Säsongen startar vid påsk och sträcker sig till och med hummerfisket i oktober. Under högsäsong är det öppet alla dagar medan det för- och eftersäsong är öppet på helgerna.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4899__0__LINE__20261213__20270515__469013e1-096e-4d5f-b42f-2844747584ee__0,0__2831489.html",
+      "org": "Västtrafik",
+      "vad": "Tidtabell för färja linje 899: Strömstad - Kosteröarna - Strömstad, Strömstad norra hamnen, Nordkoster Västra bryggan, Gäller 13 dec 2026 – 15 maj 2027 (restiden räknad ur tabellen: 35 till 50 minuter från Strömstad norra hamnen till Västra bryggan)",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/info/kosterbatarna/",
+      "org": "Västtrafik",
+      "vad": "Köp biljett i appen Västtrafik To Go, Köp biljett av däcksman ombord på båten",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/resa-med-oss/under-resan/cykel/",
+      "org": "Västtrafik",
+      "vad": "Observera att det är cykelförbud på Nordkoster.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/info/kosterbatarna/koster-i-zon-c/",
+      "org": "Västtrafik",
+      "vad": "Från den 7 januari 2027 kommer Kosteröarna istället ingå i zon C., 28 februari 2027 Sista dagen för dig att resa ombord med biljetter ur biljettsortimentet.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "reso": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/Trosso-Kalvo-Lindo.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Du når öarna med taxibåt från Havstenssund eller Resö hamn. Fast färjeförbindelse saknas., Många fina klipp- och strandpartier inbjuder till salta bad., Nordväst om Kalvö by finns Trinnebergs slott, en gammal labyrint lagd i sju varv., På Lindö finns också en labyrint.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Res%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Resö | Tanum | Natur- och terrängnamn, E 279343 N 6524469 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hamnholmen%20Tanum",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Hamnholmen 2, Tanum | Resö",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken",
+      "org": "Sveriges Nationalparker",
+      "vad": "Övriga entréer finns i Strömstad, på Saltö, på Rossö och på Resö., Handikapptoaletter finns på naturum och vid entréerna på Saltö, Resö och Rossö.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken/hitta-hit",
+      "org": "Sveriges Nationalparker",
+      "vad": "Hit finns det vägförbindelse och du kan ta dig dit med egen bil eller kollektivt.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.kyrkvikenscamping.se/",
+      "org": "kyrkvikenscamping.se",
+      "vad": "Välj mellan den långgrunda barnvänliga sandstranden eller stranden vid badbryggan och gräsmattan. Och för dig som inte vill ha sand mellan tårna finns de mjuka bohusländska granitklipporna precis intill. Parkeringsplats finns vid infarten till campingen för dig som inte bor på campingen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kyrkvikenscamping.se/sve/boende/priser-och-ppettider",
+      "org": "kyrkvikenscamping.se",
+      "vad": "Kyrkvikens Familjecamping är öppen 23 april till 6 september 2026., Under högsäsongen är efterfrågan stor och för att garantera en plats rekommenderar vid dig att boka i god tid.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kyrkvikenscamping.se/sve/om-res",
+      "org": "kyrkvikenscamping.se",
+      "vad": "I Gästhamnen kan du köpa havets läckerheter direkt från fiskebåtarna.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://lexo.se/",
+      "org": "lexo.se",
+      "vad": "13 juni till 8 augusti 2026, Sillbrunch, Alla lördagar & söndagar, Ett 20-tal olika smaker av klara & krämiga inlagda sillar, TUNNA PIZZOR, Vi tar inte emot bokningar under 25 personer, Hamnholmen",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.panget.se/",
+      "org": "panget.se",
+      "vad": "Avnjut en frukost i vår lummiga trädgård eller köp med dig en bulle och smörgås till stranden.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/reso-gasthamn-2-2/",
+      "org": "reso.se",
+      "vad": "Insegling från norr., Hamndjup > 4 m., Totalt ca 40 platser., Anslutningar till el och möjlighet att tanka vatten finns på samtliga gästhamnsbryggor., Station för sugtömning av latrin, På Hamnholmen ligger en serviceanläggning med duschar, toaletter, tvättmaskiner och torktumlare., Gästhamnen är öppen från påsk till 1 oktober. Från mitten av juni till mitten av augusti finns hamnvärdar på plats varje dag., Vi har tyvärr inte möjlighet att erbjuda förbokning av platser, Bensin- och diesel, med kortautomat. (200m), Hamnavgiften betalas via www.dockspot.com.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/wp-content/uploads/2026/09/Resomagasinet-2026.pdf",
+      "org": "reso.se",
+      "vad": "Längs Resös norra del hittar du stränder som är långgrunda och fina badplatser. Vid hamnen finner du de högre bergen., Längs Resös södra och östra sida är stränderna mer grunda och botten lerig., Denna karta och och vandringsleder är ett samarbete mellan Samhällsföreningen Resö-Galtö ekonomisk förening och Kosterhavets nationalpark.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/wp-content/uploads/2023/11/Karta-A32_01.pdf",
+      "org": "reso.se",
+      "vad": "Hamnen - Holmsbacken 1,5 km, Hamnen - Änghagarna 2,5 km",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/om-reso-galto/",
+      "org": "reso.se",
+      "vad": "På Resö finns även en entré till Kosterhavets nationalpark, med en utställning på temat ”Hållbart fiske” och ett lekskepp för små besökare.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/om-reso-galto/johans-gard/",
+      "org": "reso.se",
+      "vad": "Som så många andra hus på Resö restes huset först i Lur, för att sedan plockas ner, timmerstock för timmerstock, numreras och därefter forslas till Resö och sättas upp på nytt.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/tack-for-i-ar-3/",
+      "org": "reso.se",
+      "vad": "Sommaraktiviteterna hade fokus på Johans Gård. Förutom det traditionella midsommarfirandet arrangerades även loppis och auktion, allsångskväll och en hantverkardag.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/hamnmagasinets-vandrarhem-2/",
+      "org": "reso.se",
+      "vad": "På undervåningen i Resö Hamnmagasin finns ett vandrarhem med 4 dubbelrum, totalt 8 bäddar. Här bor ni 15 meter från havet, Dessutom ett välutrustat pentry, Till vandrarhemmet hör även en toalett och dusch., vandrarhemmet tyvärr inte är tillgängligt för uthyrning under perioden mitten av juni – mitten av augusti",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://reso.se/hamnmagasinet/",
+      "org": "reso.se",
+      "vad": "Sommartid är det på ovanvåningen restaurang & bar. Lexö på Resö har öppet varje dag, med fullständiga rättigheter.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://selincharter.com/",
+      "org": "selincharter.com",
+      "vad": "Följ med från Resö till Kosteröarna och vidare mot sälarna och fyrplatsen på Ursholmen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4949__0__LINE__20261213__20270613__95eef244-0e70-4b2f-99f7-df7dc4036e41__1,0__2876010.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Resö - Lur - Tanumshede, Tanumshede centrum, Resö kyrka, Lönntågsvägen Resö, MÅNDAG till FREDAG, Gäller 13 dec 2026 – 13 jun 2027, Går inte mellan 22 feb och 26 feb. (turerna till Resö går på eftermiddagen; efter dem går högst en tur tillbaka samma dag, och den går strax efter ankomsten eller en timme senare; ingen anmärkning om förbokning)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "rosso": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vastra-rosso-och-kockholmen.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Under perioden 15 maj–31 augusti lägga upp eller förtöja båtar eller annan farkost på sandstränder eller ankra utanför sandstränder närmare stranden än 50 meter. Förbudet gäller inte för kanoter eller kajaker, Förtöja eller ankra i naturhamn på samma plats längre än två nätter i följd (förbjudet)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Ross%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Rossö | Strömstad | Natur- och terrängnamn, E 278646 N 6528874 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=K%C3%A5gek%C3%B6l",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Kågeköl, Strömstad | Vattendelsområde, E 278048 N 6528813",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Kackholmen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Kackholmen, Strömstad | Natur- och terrängnamn",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/kosterhavet/dokument/sv/vandring-vastra-rosso-sv.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "Längst i söder på Kockholmen bryts graniten igenom av en imponerande porfyrgång som sträcker sig ned mot vattnet. Graniten är grå. Den rosa och svarta porfyrgången löper igenom med ljusa rombformade fält i vitt., Jättegrytor har bildats av det framrusande smältvattnet., Stigen passerar ett stort hål i berget, en formation som skapats av smältvatten under istiden.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken/hitta-hit",
+      "org": "Sveriges Nationalparker",
+      "vad": "Du får även fin utsikt över Kosterhavet från Resö, Rossö, Tjärnö och Saltö. Hit finns det vägförbindelse och du kan ta dig dit med egen bil eller kollektivt., Vid entré Rossö finns en utställning om Kosterhavets mångfald och livet vid kusten.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken",
+      "org": "Sveriges Nationalparker",
+      "vad": "Vid entré Rossö finns en ramp in till ingångarna och en hiss till övervåningen.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://rossohamn.stromstad.se/sv/",
+      "org": "rossohamn.stromstad.se",
+      "vad": "Välkomna till Rossö gästhamn!, Här betalar du din hamnavgift. Det går även att förboka en båtplats., Septiktank anläggning tillgänglig längst ut på brygga A vid dom bokningsbara platserna., Strömstads Kommun",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4961__0__LINE__20261213__20270613__fba9d14e-1278-4314-af61-54c50081ecb3__1,0__2876160.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Överby - Rossö - Strömstad, Kockholmsvägen, Rossö skola, MÅNDAG till FREDAG, Gäller 13 dec 2026 – 13 jun 2027, Går inte mellan 23 dec och 05 jan. Går inte mellan 22 feb och 26 feb. Går inte mellan 22 mar och 25 mar. (sista turen från Rossö som går hela vägen in till Strömstad station är på eftermiddagen; ingen anmärkning om förbokning)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "salto": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/salto.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Under perioden 15 maj–31 augusti lägga upp eller förtöja båt eller annan farkost på sandstränder markerade i kartan, eller ankra utanför de markerade sandstränderna närmare stranden än 50 meter. Förbudet gäller inte för kanoter eller kajaker, Förtöja eller ankra i naturhamn på samma plats längre än två nätter i följd",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Salt%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Saltö | Strömstad | Natur- och terrängnamn, E 276968 N 6532225 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Hasslebukten",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Hasslebukten, Strömstad | Vattendelsområde, E 277548 N 6531983",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Vinnarstrand",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Vinnarstrand, Strömstad | Natur- och terrängnamn, E 276209 N 6532633",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/kosterhavet/dokument/sv/salto-naturreservat-sv.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "Saltö har troligen varit bebott sedan medeltiden. Länge var öborna självförsörjande på småbruk och ett fiske där torsk dominerade fångsten vintertid och makrillen gick till på sommaren., De stora gärdena nordväst om parkeringen är gamla odlingsmarker som idag hålls öppna med bete för att gynna ängsfloran., AREAL: cirka 396 hektar, varav 193 hektar land och 203 hektar vatten, INVIGNINGSÅR: 1966 (nytt beslut 2011)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/aktiviteter/snorkelleder",
+      "org": "Sveriges Nationalparker",
+      "vad": "På botten ligger åtta informationsskyltar, Skyltarna är markerade på ytan med bojar med en flagga på., Snorkellederna är cirka 200 meter långa och ligger på 1–1,5 meters djup., Tänk på att inte snorkla ensam",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/aktiviteter/vandra-pa-salto",
+      "org": "Sveriges Nationalparker",
+      "vad": "Det finns en markerad lättvandrad slinga (Skogsstigen).",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken",
+      "org": "Sveriges Nationalparker",
+      "vad": "Handikapptoaletter finns på naturum och vid entréerna på Saltö, Resö och Rossö., Alla entréområden inom Kosterhavets nationalpark är tillgänglighetsanpassade för dig som till exempel använder rullstol.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4891__0__LINE__20261213__20270613__df3fb012-8105-492e-b42f-3ae04bd3045a__1,0__2829841.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 891: Tjärnö - Strömstad, MÅNDAG till FREDAG, Gäller 13 dec 2026 – 13 jun 2027 (restiden räknad ur tabellen: 25 till 28 minuter från Strömstad station till Tjärnölaboratoriet)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "skafto": [
+    {
+      "url": "https://lysekil.se/bygga-bo-och-miljo/flytta-hit/res-och-pendla",
+      "org": "lysekil.se",
+      "vad": "den elektrifierade passagerarfärjan Elise som varje dag, året runt, trafikerar sträckan Fiskebäckskil och Lysekils stad",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://lysekil.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser",
+      "org": "lysekil.se",
+      "vad": "Bökevik, Fiskebäckskil, På flera av badplatserna finns vinterstegar för den som vill bada även under årets kallare månader., Skaftö, Bökevik, Badplatserna börjar driftsättas i mitten av maj och stängs i slutet av augusti.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://hamn.lysekil.se/sv/GastServicePriser",
+      "org": "lysekil.se",
+      "vad": "Alla hamnar:, Landström, Färskvatten, WC och dusch, Tvättmaskin:, Sugtömningsstation:, Grundsund, Västra Kajen",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vagerod.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Allra mest känt är området för sina blåsippor. De blommar här i stora mängder under våren innan lövträdens krontak sluter sig i ek- och bokskog., Det finns några olika stigar i området. En av lederna följer den gamla landsvägen, som var i bruk ännu under 1930-talet., Cirka 1,5 kilometer efter Skaftöbron finns på vänster sida en skyltad väg till reservatets parkeringsplats.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Skaft%C3%B6landet",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Skaftölandet | Lysekil | Natur- och terrängnamn, E 291540 N 6460746 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/gullmarsleden/",
+      "org": "Trafikverket",
+      "vad": "Gullmarsleden går mellan Finnsbo, Lysekil och Skår, Uddevalla i Gullmarsfjorden. Färjeledens längd är 1850 meter och överfartstiden är tio minuter. Resan med vägfärjan är avgiftsfri.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.brygghusetkrog.se/",
+      "org": "brygghusetkrog.se",
+      "vad": "Att vår krog har stort fisk-och skaldjursfokus är för oss en självklarhet, restaurangen ligger precis vid havet., bohuslänsk husmanskost, vår restaurang & Whiskybar, Fiskebäckskilsvägen 28 ; — Söndag 20 December – 18 Februari har vi stängt, öppnar åter Fredag 19 Februari.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.brygghusetkrog.se/om-oss/joels-brygga/",
+      "org": "brygghusetkrog.se",
+      "vad": "Söndag 5/7 – Söndag 2/8, Moules & Musik, I priset ingår Moules alternativt en pizza för den som inte äter Moules.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://collection.goteborgskonstmuseum.se/en/collection/item/7980/",
+      "org": "collection.goteborgskonstmuseum.se",
+      "vad": "On the Rocks, Fiskebäckskil, 1905-1906, Some older sailors and fishermen have climbed onto Kvarnberget, the hill behind Fiskebäckskil, These were the granite rocks where as a child the artist learned in 1875 that his father had died at sea.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.gu.se/en/news/the-swedish-polar-research-secretariat-new-host-for-kristineberg",
+      "org": "gu.se",
+      "vad": "On 1 January 2026, the University of Gothenburg handed over Kristineberg Marine Research Station to the Swedish Polar Research Secretariat.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/",
+      "org": "gullmarsstrand.se",
+      "vad": "KAPTENSGATAN I FISKEBÄCKSKIL, 20 steg från huvudentrén på Gullmarsstrand kan du promenera längst gatorna i Fiskebäckskil., de vackra restaurerade trähusen på promenaden mellan gränder och sjöbodar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/om-gullmarsstrand/historia/",
+      "org": "gullmarsstrand.se",
+      "vad": "på den gamla badrestaurangens plats, sedan 1979",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/om-gullmarsstrand/fiskebackskil/",
+      "org": "gullmarsstrand.se",
+      "vad": "Restauranger och butiker ökar sina öppettider – ön spritter till liv efter ett par månader i dvala och återhämtning, Midsommar till augusti, Det mest hektiska tiden på vår ö., tillökningen av invånare och besökare under dessa månader, September till december, Höstmarknad, hummerfiske, vandring och även julmarknader., Den lugnaste tiden på året på vår ö.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/sinnenas-havsbad-och-relax/",
+      "org": "gullmarsstrand.se",
+      "vad": "Utanför väntar två varma och inbjudande infinitypooler, samt trappa rakt ner i världens största pool – havet., I Sinnenas Havsbad hittar du bastur, aromarum och relaxavdelning med havsutsikt., Entré till vårt spa för gäster som inte bor på hotellet",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/hotell/",
+      "org": "gullmarsstrand.se",
+      "vad": "De 85 rummen du har att välja på, på en långsträckt brygga med utsikt över Gullmarsfjordens öar och vikar",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/hotell/vara-rum/",
+      "org": "gullmarsstrand.se",
+      "vad": "En del av hotellet är beläget högt uppe på berget., För dig som reser med hund har vi utvalda rum",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/om-gullmarsstrand/vagbeskrivning/",
+      "org": "gullmarsstrand.se",
+      "vad": "Sväng av E6 vid avfart 96, Torp motet/Uddevalla mot Lysekil väg 161., Från väg 161 sväng Fiskebäckskil",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/hotell/gasthamn/",
+      "org": "gullmarsstrand.se",
+      "vad": "Lägg till på bryggan precis på utsidan hotellet., ÖPPET HELA ÅRET, Hamndjup 2-4 m (djupet kan variera på upp till 45 cm beroende på väder och vind), Antal platser 12, Bokningsbara via dockspot.com, Förtöjning stäv/akter",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/mat-dryck/restaurang-g/",
+      "org": "gullmarsstrand.se",
+      "vad": "med färsk fisk och skaldjur, I köket skapas olika menyer med lokala råvaror utifrån säsong., Vi serverar lunch de flesta dagar, BOKA BORD, KVÄLL, Du är självklart välkommen till vår frukostbuffé även om du inte bor på hotellet.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://gullmarsstrand.se/mat-dryck/verandan/",
+      "org": "gullmarsstrand.se",
+      "vad": "Här kan du avnjuta en kaffe, ett glas vin eller någon av våra Klassiker på vår meny., härliga drinkar både med och utan alkohol, designat av Gerth Wingårdhs arkitektkontor",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.hembygd.se/sjostjarnan",
+      "org": "hembygd.se",
+      "vad": "Föreningen äger väderkvarnen, fornstugan och vadräckan., Exempel på dessa är midsommarfirandet vid badplatsen, simskolan, visning av Carl Wilhelmsons villa, kulturaftnar. ; — Carl Wilhelmson, Born: born 1866, Place of birth: Fiskebäckskil",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lyckansslip.se/gasthamn/",
+      "org": "lyckansslip.se",
+      "vad": "I hamnen finns ca: 40 gästplatser, Djup 2-6 meter., Alla båtar över 50 fot kräver bokning., + el, Servicehus med fräscha duschar och toaletter, Tvättstuga med rejäla tvättmaskiner och torktumlare., Återvinningsgård med sopsortering., HVO100 och Diesel tankar man inne i gästhamnen utanför Skeppshandeln., bensinstationen på kommunkajen längst in i kilen",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lyckansslip.se/boka-aktivitet/",
+      "org": "lyckansslip.se",
+      "vad": "Vi har tre barncyklar, 9 vuxencyklar varav 2 med barnstol., Barnen fiskar gärna krabbor på vår populära Krabbflotte och det finns även en lekplats, Äventyrsgolf, Betala och hämta utrustning i Skeppshandeln., Bastun ligger i under perioden aug-juni (under högsäsong kommer den inte vara på plats), den är tillgänglig för alla",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.lyckansslip.se/skeppshandel/",
+      "org": "lyckansslip.se",
+      "vad": "Här hittar du Båttillbehör, Kemi, Verktyg, Fiske, Dagligvaror, Presentartiklar och Kläder., Under högsäsong har vi alltid nybakat bröd, kanelbullar och glass.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.polar.se/en/research-support/kristineberg-marine-research-station/about-us/",
+      "org": "polar.se",
+      "vad": "Kristineberg was created in 1877 on the initiative of Sven Lovén, and is one of the oldest marine stations for education and research in the world., Since 2026, the station has been part of the Swedish Polar Research Secretariat",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.polar.se/en/research-support/kristineberg-marine-research-station/",
+      "org": "polar.se",
+      "vad": "Visiting address: Kristineberg, Fiskebäckskil",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ragarsviks-pensionat3.webnode.se/seoupplev/",
+      "org": "ragarsviks-pensionat3.webnode.se",
+      "vad": "Stannar du till vid Hamnplan för att se ut över havet så fastnar nog blicken rakt mot Ellös, samhället på andra sidan fjorden., Ta ett dopp vid Bräckas badplats, fiska krabbor med barnen eller varför inte ta en promenad runt den populära promenadslingan Lilla Grötlunken.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ragarsviks-pensionat3.webnode.se/",
+      "org": "ragarsviks-pensionat3.webnode.se",
+      "vad": "Rågårdsviks pensionat startade 1926 av Simon och Berta Samuelsson., Rågårdsviks pensionat drivs av tredje, fjärde och femte generationen efter Simon och Berta",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ragarsviks-pensionat3.webnode.se/vara-rum/",
+      "org": "ragarsviks-pensionat3.webnode.se",
+      "vad": "Rågårdsviks Pensionat erbjuder boende året runt i 24 rum, totalt 45 bäddar., Alla våra rum har wc och dusch., I några av våra rum finns möjlighet att ta med sin hund eller katt",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://ragarsviks-pensionat3.webnode.se/restaurang2/",
+      "org": "ragarsviks-pensionat3.webnode.se",
+      "vad": "Vårt kök erbjuder lokala och traditionella svenska rätter.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skaftogarden.com/",
+      "org": "skaftogarden.com",
+      "vad": "Skaftögården ligger vackert belägen vid Gullmarsfjorden på norra Skaftö i Lysekils kommun., huvudbyggnad med 54 bäddar fördelat på 13 enkla sovrum, Lägergårdens storlek passar större grupper, Skaftögården är ett boende med självhushåll, en barnvänlig badplats med sandstrand, Är du intresserad av att hyra hela gården under perioden april till oktober?",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skaftogk.se/",
+      "org": "skaftogk.se",
+      "vad": "SKAFTÖ GOLFKLUBB GRUNDADES 1963, blev SkGK en 18- hålsbana 1994, Stockeviksvägen 2",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skaftogk.se/spela/banguide/",
+      "org": "skaftogk.se",
+      "vad": "Välkommen till en lätt kuperad och naturskön bana med utsikt över klippor och hav!, mellan klipporna",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://skaftogk.se/restaurang/",
+      "org": "skaftogk.se",
+      "vad": "Ta med vänner, familj, golfare eller icke golfare, Ät, drick och koppla av samtidigt som du njuter av solen på vår terrass!, Vi öppnar igen strax innan påsk.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://slipenshotell.se/kontakta-oss/",
+      "org": "slipenshotell.se",
+      "vad": "Slipens Hotell ligger på den vackra västkustön Skaftö i Bohuslän, en färja korsar Gullmarsfjorden till Lysekil",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://slipenshotell.se/rum/",
+      "org": "slipenshotell.se",
+      "vad": "Du bor i en hyllning vi skapat till minne av en av de många personligheter, karaktärer eller kämpar som levt sitt liv bland oss häruppe, Mästerfiskare Svensson, Mästersmed Pettersson, Roddmästarinnan Andersson",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/lysekils-pastorat/skafto-kyrkor",
+      "org": "svenskakyrkan.se",
+      "vad": "Fiskebäckskils kyrka uppfördes 1772 och ersatte en tidigare träkyrka från 1500-talet., Utmärkande för Fiskebäckskils kyrka är tak- och väggmålningarna, utförda 1783 av kyrkomålaren Joachim Gotthard Reimers, Fiskebäckskils träkyrka, Dopfunten härstammar från 1600-talet och är skulpterad i ek",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4845__0__LINE__20261213__20270613__7d5e0f32-03b9-49de-918c-9d4d2f04d933__1,0__2827300.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 845: Grundsund - Fiskebäckskil - Bokenäs - Uddevalla, Avgång …. Anmärkning C: Stannar inte vid hållplatserna Rågårdsviks pensionat - Rågårdsviksvägen., Ankommer till Fiskebäckskil …., Vissa turer måste förbeställas enligt anmärkning., Gäller 13 dec 2026 – 13 jun 2027",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4847__0__LINE__20261213__20271211__44e04bac-4d0d-4adb-9cfa-d94edeb2c650__1,0__2827813.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för färja linje 847: Lysekil - Skaftö, Lysekil Ångbåtsbryggan, Kristinebergs brygga, Östersidans färjeläge, Fiskebäckskil brygga, Avgång …. Ankommer till Fiskebäckskil brygga …., Turen måste förbeställas, Gäller 13 dec 2026 – 11 dec 2027 utom 14 jun – 15 aug",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://tweedhotellskafto.se/",
+      "org": "tweedhotellskafto.se",
+      "vad": "Ett skärgårdsnära hotell med 21 dubbelrum., Vi har öppet vår, sommar, höst och runt jul & nyår.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://tweedhotellskafto.se/vara-rum/",
+      "org": "tweedhotellskafto.se",
+      "vad": "På andra våningen i Skaftö GK’s klubbhus hittar ni fem härliga dubbelrum, 16 nybyggda hotellrum",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "sydkoster": [
+    {
+      "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/kosteroarna.html",
+      "org": "Länsstyrelsen Västra Götaland",
+      "vad": "Ha hund okopplad., Övernatta. Förbudet gäller all typ av övernattning på land, med undantag för övernattning på anvisad kommersiell tältplats eller övernattning upp till två dygn i följd på samma plats på ön Burholmen., Elda annat än på iordningställda grillplatser. Förbudet gäller även engångsgrillar, Starta eller landa med luftfarkost. Gäller även drönare.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Syd-Koster",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Syd-Koster | Strömstad | Natur- och terrängnamn, E 271030 N 6533655 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/kosterhavet/dokument/sv/kosteroarna-sv.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "GULA LEDEN 4,8 KM, Den gula leden slingrar sig över ön från öster till väster., Mitt på ön kan du göra en avstickare till kyrkan och utsikten på Valfjäll., De 103 trappstegen mitt emot kyrkan på Sydkoster tar dig upp på Valfjäll. Från berget har du utsikt över Kosterhavets nationalpark, Nordkosters dubbelfyrar i norr, norska fjäll i väster och Väderöarna i söder.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/sevardheter/naturum-kosterhavet",
+      "org": "Sveriges Nationalparker",
+      "vad": "Naturum är stängt för säsongen och beräknas öppna igen i slutet av februari 2027.",
+      "last": "2026-12-28",
+      "myndighet": true
+    },
+    {
+      "url": "https://bergdalen.com/om-bergdalen",
+      "org": "bergdalen.com",
+      "vad": "Bergdalen var en gang i tiden skole for barna på Kosterøyene., Bergdalen ligger på Sydkoster og er et moderne anlegg med fine hytter og leiligheter, Fra Ekenäs brygge er det 1800 meter til pensjonatet.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.bergdalen.com/",
+      "org": "bergdalen.com",
+      "vad": "med strand og egen brygge, året rundt",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://bergdalen.com/restauranten-bokhandlarens-pub",
+      "org": "bergdalen.com",
+      "vad": "I hovedbygningen på Bergdalen ligger restauranten Bokhandlerens Pub. Velkommen til en hyggelig pub med et lite antikvariat., faste retter som sildesmørbrød og fish & chips er alltid tilgjengelige, Puben er åpen i helgene vår og høst, samt hele sommeren.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ekenashavshotell.se/",
+      "org": "ekenashavshotell.se",
+      "vad": "From our outdoor seating area you can see all the way out over the Kosterfjord. (bildtext)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ekenashavshotell.se/hotellet",
+      "org": "ekenashavshotell.se",
+      "vad": "Våra lägenheter i äldre stil, en egen altan eller balkong med fri utsikt över havet, sidans beskrivning: Boende vid havet på Sydkoster, Kosteröarna – 150 m från färjeläget. Hotellrum och lägenheter med havsutsikt, frukost ingår, husdjur välkomna. Öppet mars–dec.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ekenashavshotell.se/himmelochhav",
+      "org": "ekenashavshotell.se",
+      "vad": "Vår à la carte är en hyllning till råvaror från hav, skog och trädgård. Menyn skiftar med säsongerna, sidans beskrivning: Lunch, à la carte och uteservering på Sydkoster.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ica.se/butiker/nara/stromstad/ica-nara-affarn-sydkoster-1003964/",
+      "org": "ica.se",
+      "vad": "ICA Nära Affärn Sydkoster, Torget 2, Sydkoster",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klapphagen.se/",
+      "org": "klapphagen.se",
+      "vad": "Boutique Hotel - Glamping - Restaurang & Bar - Gårdsbutik - Bryggeri, När ni bor hos oss ingår alltid frukostkorg levererad till dörren, 20 Mars – 11 December, Närmsta brygga Ekenäs ligger 800m från oss",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klapphagen.se/bo/vara-rum/",
+      "org": "klapphagen.se",
+      "vad": "Svit Deluxe, Gårdshuset, Glamping",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klapphagen.se/ata/restaurangen/",
+      "org": "klapphagen.se",
+      "vad": "I restaurangen är det eld i alla former som är i fokus, den brinner i våra grillar, i vedugnen, Därav ändrar vi meny beroende på årstid",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.klapphagen.se/ata/gardsbutiken/",
+      "org": "klapphagen.se",
+      "vad": "godbitar från våra trädgårdar, Lördagsöppet 1 Maj – 11 September, sidans beskrivning: hembakat fikabröd från vår vedugn, lokalt hantverk eller öl från vårt bryggeri",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosteradventures.se/guided-kayak-half-day-tour",
+      "org": "kosteradventures.se",
+      "vad": "Vi sjösätter våra kajaker vid Blåsoppstranden i Kyrkosund på Sydkoster, Turen är 3-4 timmar och 7-8km., Ingen tidigare erfarenhet krävs, dock är simkunnig ett krav. Åldersgräns 18 år eller i målsmans sällskap 15 år., Förbokning gäller.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosteradventures.se/om-oss",
+      "org": "kosteradventures.se",
+      "vad": "MAJ - SEPTEMBER",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosteradventures.se/",
+      "org": "kosteradventures.se",
+      "vad": "Hyr kajak på egen hand eller paddla med Guide.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kosterbo.com/",
+      "org": "kosterbo.com",
+      "vad": "Når du går av båten på Långegärde finner du Kosterbo i havnen., Fem nye leiligheter med sengeplass til fire i hver enhet., Her er det bygget nye fritidsleiligheter og hytter for utleie gjennom hele året., Alle enheter har egen terrasse/balkong.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "http://www.kostercykeln.com",
+      "org": "kostercykeln.com",
+      "vad": "Ni hittar oss vid de stora bryggorna Ekenäs och Långegärde., Vi har även en mindre uthyrning vid Kostergården som är bemannad under högsäsong, och obemannade uthyrningar i Brevik och i Kyrkosund hamn.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kostercykeln.com/about/cyklar/",
+      "org": "kostercykeln.com",
+      "vad": "Vi har inte möjlighet att ta emot bokningar under högsäsong., vi har mest att välja på när vi öppnar, Våra cyklar och golfbilar får INTE lämna Sydkoster.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kostergarden.se/kontakt/qa",
+      "org": "kostergarden.se",
+      "vad": "Ta passagerarfärjan från Norra Hamnen i Strömstad till Kilesand., Härifrån har du 800 meter promenad till Kostergården., Är alla stugor och lägenheter med självhushåll? Ja., det finns särskilda boenden där husdjur är tillåtna",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kostergarden.se/",
+      "org": "kostergarden.se",
+      "vad": "Restaurang, takterrass, kiosk, minigolf och stugby, Bayside, Havsnära mat, lagad från grunden",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kostergarden.se/restaurang/takterrassen",
+      "org": "kostergarden.se",
+      "vad": "Högt ovanpå Bayside öppnar sig en panoramautsikt över Kosterfjorden., Maj–September",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kostergarden.se/restaurang/oppettider",
+      "org": "kostergarden.se",
+      "vad": "Tidsperiod: 15 juni till 16 augusti (Högsäsong)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://korshamn.kosterhamn.se/sv/Servicepriser",
+      "org": "kosterhamn.se",
+      "vad": "Priserna inkluderar laddström (begränsat antal uttag, ta med egen förgrening) och tillgång till servicehuset., finns det inga slangar på bryggorna för att fylla vatten, Tillgänglig för båtgäster perioden påsk till oktober, Duschar: Tre st., Tvättmaskin, Tömningsstation för båtlatrin finns längst ut på piren, Livsmedel, Diesel & Bensin, Observera avstånd från hamnen 1,8 km.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosterhamn.se/",
+      "org": "kosterhamn.se",
+      "vad": "KORSHAMN (EKENÄS), Ingen förbokning",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://brevik.kosterhamn.se/",
+      "org": "kosterhamn.se",
+      "vad": "Välkommen till Breviks Fiskehamn",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://brevik.kosterhamn.se/sv/Gasthamnstaxa",
+      "org": "kosterhamn.se",
+      "vad": "Piren och Östra piren max längd 14,4 Meter, Kajen max längd 15,25 meter, Stängd under vintersäsong, El (endast laddström)",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kyrkosund.kosterhamn.se/",
+      "org": "kosterhamn.se",
+      "vad": "Kyrkosunds Fiskehamn",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://kyrkosund.kosterhamn.se/sv/Priser",
+      "org": "kosterhamn.se",
+      "vad": "Kyrkosunds gästhamn, Elen gäller enbart laddström",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://korshamn.kosterhamn.se/sv/Hamnhistoria",
+      "org": "kosterhamn.se",
+      "vad": "nämndes som Korshamn redan på medeltiden, Namnet Ekenäs kom till först i början av 1900-talet, då en fabrikör med namnet Julius Olsson uppförde en stor byggnad strax ovanför Korshamn., På tomten mot hamnen växte några utmärkande ekar. Julius bytte efternamn till Ekner och namnet på pensionatet blev Ekenäs pensionat.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kostershf.se/p%C3%A5-koster%C3%B6arna/hembygdsf%C3%B6reningen-13569357",
+      "org": "kostershf.se",
+      "vad": "Vid Långegärde Brygga Sydkoster visas föremål, stor fotoutställning, beslöt att bygga ett nytt större salteri vintern 1889-1890, 1918 revs byggnaden bit för bit och fraktades till dess nuvarande plats i Kostersundet på Långegärde, Byggnaden kom att kallas Sibirien., 2024 års temautställning är, 22 juni – 17 augusti, Övriga tider efter överenskommelse",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosterstradgardar.se/startsida/tradgard",
+      "org": "kosterstradgardar.se",
+      "vad": "Från 2024 satsar vi enbart på kurser och enstaka event., Med inspiration från Permakultur har vi planerat området på ca 8 hektar, Den intensiva trädgårdsdelen är ungefär 1 hektar stort.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.kosterstradgardar.se/",
+      "org": "kosterstradgardar.se",
+      "vad": "Kurser i slöjd, keramik, konst… kommer 2027, Långegärde",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "http://kostersundet.se/",
+      "org": "kostersundet.se",
+      "vad": "Sundets Skaldjurscafé har ett fantastiskt läge vid Långagärde Brygga på Sydkoster., På vår soliga bryggservering kan du njuta av färska skaldjur, välja mellan kött, fisk och diverse smårätter.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "http://kostersundet.se/meny",
+      "org": "kostersundet.se",
+      "vad": "Helstekta Havskräftor, PIZZA, BARNMENY",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://solkoster.se/hyra-lagenhets-batandel/",
+      "org": "solkoster.se",
+      "vad": "en välskött fritidsanläggning med 70 lägenheter, Det finns också möjlighet att hyra lägenheter som alla är utrustade för självhushåll., cirka 250 meter från hamnen, Anläggningen är öppen för uthyrning ca vecka 13 t o m vecka 41.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stromstad.se/kommunochpolitik/omstromstad/kommundelar/koster.4.6d6bc8de16d1ab3015f2050f.html",
+      "org": "stromstad.se",
+      "vad": "Kosteröarna ligger cirka tio kilometer rakt västerut utanför Strömstad. Nord- och Sydkoster är Sveriges västligasta bebodda öar, Av Kosteröarnas cirka 300 bofasta bor 240 på Sydkoster., Sydkoster är lummigt grön med mycket skog och odlad mark.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.stromstad.se/trafikochinfrastruktur/linfarjor/linfarjankosterlanken.4.3fed02301498a2c09989bcf.html",
+      "org": "stromstad.se",
+      "vad": "Linfärjan Kosterlänken trafikerar Kostersundet mellan Nord- och Sydkoster., För att använda linfärjan när den är obemannad måste du ha ett eget linfärjekort., hänvisas du till ordinarie färjetrafik med Koster Marin eller till att invänta behörig förare och åka med som passagerare, Avgiften betalas med kort eller Swish.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4899__0__LINE__20261213__20270515__469013e1-096e-4d5f-b42f-2844747584ee__0,0__2831489.html",
+      "org": "Västtrafik",
+      "vad": "Strömstad norra hamnen, Sydkoster Långegärde, Sydkoster Kilesand, Sydkoster Ekenäs, Gäller 13 dec 2026 – 15 maj 2027, Turen måste förbeställas på tel: 0526-141 41, senast 1 timme före avgång.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/info/kosterbatarna/",
+      "org": "Västtrafik",
+      "vad": "Köp biljett i appen Västtrafik To Go, Köp biljett av däcksman ombord på båten",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/info/kosterbatarna/koster-i-zon-c/",
+      "org": "Västtrafik",
+      "vad": "Från den 7 januari 2027 kommer Kosteröarna istället ingå i zon C., 28 februari 2027, Sista dagen för dig att resa ombord med biljetter ur biljettsortimentet., 1 mars 2027, Endast biljetter ur Västtrafiks ordinarie biljettsortiment är giltiga ombord.",
+      "last": "2026-12-28",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.vasttrafik.se/resa-med-oss/under-resan/cykel/",
+      "org": "Västtrafik",
+      "vad": "899 Strömstad - Kosteröarna: Cykel kostar, Betala avgiften till däcksman., Är det fullt får du ta nästa avgång.",
+      "last": "2026-12-28",
+      "myndighet": false
+    }
+  ],
+  "tjarno": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tj%C3%A4rn%C3%B6",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Tjärnö | Strömstad | Natur- och terrängnamn, E 278781 N 6532769 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Svallhagen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Svallhagsvägen 1, Strömstad | Tjärnö",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/kosterhavet/dokument/sv/salto-naturreservat-sv.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "Besök Tjärnö Akvarium på Lovéncentret, cirka 500 meters promenad från parkeringen.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://boforscamping.se/att-göra",
+      "org": "boforscamping.se",
+      "vad": "På campingen hittar du en fantastiskt strand och även möjlighet för dopp från brygga. Ett flertal grillplatser finns utspridda på campingen, Både volleyboll och bouleklot går att låna i receptionen.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://boforscamping.se/",
+      "org": "boforscamping.se",
+      "vad": "ÖPPEN STORHELGER PÅ VÅREN OCH FRÅN MIDSOMMAR-8 AUGUSTI!, Fullständiga rättigheter!",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://boforscamping.se/info",
+      "org": "boforscamping.se",
+      "vad": "Campingen har öppet 1 maj- 15 september., På campingen hittar ni fyra servicehus. Alla servicehus har toalett, dusch och diskutrymmen., I våra två större servicehus har ni också matlagnings möjligheter och tvättmaskin",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://boforscamping.se/boende",
+      "org": "boforscamping.se",
+      "vad": "I Vita Villan finns 8 bäddar fördelat på 3 sovrum. I huset finns även kök, toalett, dusch och parkering precis utanför., Vita Villan kan man nämligen hyra året runt, Här har ni alla bekvämligheter ni kan behöva med eget kök, badrum och toalett samt två sovrum med plats för totalt 6 personer., I Gårdshuset är det tillåtet att ha med husdjur., Går att hyra 1 maj-15 september.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://boforscamping.se/stugor",
+      "org": "boforscamping.se",
+      "vad": "I stuga 1-4 finns det plats för 6 personer (dessa tillåter även husdjur) och i stuga 5-7 finns det plats för 4 personer (ej husdjur)., Köken i stugorna är utrustade med micro, kyl, kokplattor, Toalett och dusch finner ni i närliggande nyrenoverat(!) servicehus.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://boforscamping.se/bistro",
+      "org": "boforscamping.se",
+      "vad": "Välkomna till vår bistro Emmas Sjöbod, Bistron håller öppet på varierade tider under storhelgerna på våren, kvällar med show och quiz",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.gu.se/tjarno/skola-och-allmanhet/tjarno-akvarium-artrikast-i-sverige",
+      "org": "gu.se",
+      "vad": "Tjärnö Akvarium är kanske inte så stort men det är Sveriges artrikaste. Här finns drygt 200 arter, Här finns också ett litet korallrev., Här kan besökaren komma i närkontakt med död mans hand, kuddsjöstjärna och sjögurka., Då finns två marinbiologer på plats för att svara på frågor., Övriga tider på året arrangerar marinbiologerna på Tjärnö Akvarium guidade visningar i akvariet för skolklasser och andra besöksgrupper.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.gu.se/tjarno/vagbeskrivning",
+      "org": "gu.se",
+      "vad": "sväng av i avtag 109 mot bl.a. Tjärnö. Kör 2 km och sväng höger vid skylten ”Strömstad 11” (väg 176). Efter 6 km sväng vänster mot ”Saltö”. Efter 8 km, och efter att ha passerat öarna Daftö och Öddö, samt Tjärnö kyrka (till höger), kommer du till bron, vid skylten ”Strömstad 11” (väg 176), tills du ser skylten ”Tjärnö 7”, där du svänger höger",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.gu.se/tjarno",
+      "org": "gu.se",
+      "vad": "Tjärnö marina laboratorium ligger vid Sveriges artrikaste havsområde precis intill Kosterhavets nationalpark. Året runt på pågår forskning och utbildning i marina vetenskaper., Ungefär 50 forskare är verksamma på Tjärnölaboratoriet året runt., Omkring 10 000 personer besöker oss varje år.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.gu.se/tjarno/historik",
+      "org": "gu.se",
+      "vad": "1963 hölls den första kursen i marinbiologi på Tjärnö, i Furuhöjds pensionat, 1985 byggs den första versionen av Tjärnö Akvarium, 1995 rivs Pensionat Furuhöjd, vid bildandet av Kosterhavets nationalpark 2009, där stationen bidrog med både kännedom om närområdet, och att kartlägga livsmiljöer och arter",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.gu.se/tjarno/studera-och-arbeta/kost-och-logi",
+      "org": "gu.se",
+      "vad": "Intill finns naturreservatet Saltö med bland annat en härlig sandstrand som är långgrund och barnvänlig., På Tjärnö finns också Svallhagen som är en mindre och inte så långgrund strand., Kring Tjärnö finns möjligheter för klättring, vandring, kajakpaddling m.m.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.gu.se/tjarno/skola-och-allmanhet/sommaroppet-2026/utfard-med-forskningsfartyg",
+      "org": "gu.se",
+      "vad": "Sommartid erbjuder vi två aktiviteter för allmänheten ombord på Tjärnölaboratoriets forskningsfartyg Nereus., Båda aktiviteterna måste förbokas., Vi filmar livet under båten på 100 meters djup, vid kraftig vind 20 meters djup, och visar det i realtid på en skärm ombord., Turerna avgår från Tjärnö marina laboratorium.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.svenskakyrkan.se/stromstad/tjarno-kyrka",
+      "org": "svenskakyrkan.se",
+      "vad": "Den nuvarande, murade kyrkan uppfördes 1855, Kyrkans exteriör i nyklassisk stil är välbevarad sedan byggnadstiden., År 1934 insattes en arkitektoniskt uppbyggd altaruppsats från 1632, Medeltida stenkyrka, av i övrigt okänd utformning., Riven i samband med att ny kyrka uppfördes",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://tidtabeller.vasttrafik.se/4891__0__LINE__20261213__20270613__df3fb012-8105-492e-b42f-3ae04bd3045a__1,0__2829841.html",
+      "org": "tidtabeller.vasttrafik.se",
+      "vad": "Tidtabell för buss linje 891: Tjärnö - Strömstad, Strömstad station, Tjärnö kyrka, Tjärnölaboratoriet, MÅNDAG till FREDAG, Gäller 13 dec 2026 – 13 jun 2027 (tabellen har bara måndag till fredag och ingen anmärkning om förbokning)",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
+  "ursholmen": [
+    {
+      "url": "https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Ursholmen",
+      "org": "minkarta.lantmateriet.se",
+      "vad": "Lantmäteriet Min karta: Yttre Ursholmen | Strömstad | Natur- och terrängnamn, E 268472 N 6528394 (SWEREF 99 TM, omräknat till WGS 84)",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/sevardheter/ursholmens-fyrplats",
+      "org": "Sveriges Nationalparker",
+      "vad": "Antingen egen båt eller charterbåt från Strömstad eller Koster.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/globalassets/kosterhavet/dokument/sv/ursholmens-fyrplats-sv.pdf",
+      "org": "Sveriges Nationalparker",
+      "vad": "Jordfattigt, saltstänkt och utsatt för starka vindar., den gråa gnejs som idag dominerar berggrunden, Stråk av svart diabas löper över hällarna., Klapperstensfälten påminner oss om istiden, Men i soliga skrevor blommar styvmorsviol, gul och vit fetknopp och skörbjuggsört. Längs vandringsstigarna växer torniga häckar med slån, Men under havsytan frodas tång och ålgräs",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken/overnatta-i-parken/husen-pa-ursholmen",
+      "org": "Sveriges Nationalparker",
+      "vad": "På Ursholmen finns fyra hus för uthyrning, tre större och ett mindre. Alla hus har kök med utrustning, dock ej ugn., Husen kan hyras maximalt en vecka i taget., Västra huset, 6 bäddar, Norra huset, 4 bäddar, Östra huset, 4 bäddar, Bagarstugan, 4 bäddar, Det finns el (230 V) i stugorna som produceras med hjälp av solceller på ön., Elen används till belysning, kylskåp och att ladda mobiltelefoner och dator., Vatten finns att hämta i hink från en brunn vid bryggan., Torrdass finns intill Västra huset och till höger om stora bryggan.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken/regler-i-parken",
+      "org": "Sveriges Nationalparker",
+      "vad": "ta med din hund, men den ska vara kopplad, elda på anvisade platser, starta eller landa med drönare, ta bort eller omlagra sten, Mellan den 15 maj–31 augusti gäller max fem knop i delar av nationalparken.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken/overnatta-i-parken",
+      "org": "Sveriges Nationalparker",
+      "vad": "Husen bokas via Länsstyrelsen.",
+      "last": "2026-12-29",
+      "myndighet": true
+    },
+    {
+      "url": "https://selincharter.com/salsafari-stromstad-koster-ursholmen/",
+      "org": "selincharter.com",
+      "vad": "Räkna med cirka 5,5 timmar från Strömstad, inklusive ungefär 1 timme och 30 minuter i land på Ursholmen., Turen börjar vanligtvis i Norra hamnen i centrala Strömstad, men ibland även på Resö., På vissa avgångar går det att ansluta från exempelvis Ekenäs, Långagärde eller Västra Bryggan., Vi rekommenderar att förboka platser eftersom antalet platser är begränsat.",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://selincharter.com/vara-batturer/",
+      "org": "selincharter.com",
+      "vad": "Sälsafari till Ursholmen, Heldag, Maj–okt",
+      "last": "2026-12-29",
+      "myndighet": false
+    },
+    {
+      "url": "https://selincharter.com/tidtabell/",
+      "org": "selincharter.com",
+      "vad": "Det finns inga planerade avgångar just nu. Kontakta Selin Charter så hjälper vi dig hitta ett alternativ, eller chartra en egen båt.",
+      "last": "2026-12-29",
+      "myndighet": false
+    }
+  ],
   "vaderoarna": [
     {
       "url": "https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vaderoarna.html",
@@ -16139,4 +22632,4 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
 }
 
 /** Antal öar med minst en publicerbar källa. */
-export const OAR_MED_KALLOR = 167
+export const OAR_MED_KALLOR = 232
