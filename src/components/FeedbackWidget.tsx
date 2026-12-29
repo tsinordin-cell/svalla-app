@@ -38,7 +38,8 @@ const TYPE_PLACEHOLDERS: Record<FeedbackType, string> = {
 // Platssidorna /upptack/… behåller knappen.
 // 2026-12-29 (Toms skärmbild): ruttsidan /planera/[id], knappen låg över siffrorna. Där finns "Rapportera felaktig rutt" längst ner.
 const RUTTSIDA = /^\/planera\/[0-9a-f]{8}-[0-9a-f-]{27}$/
-const UTAN_FLYTANDE_KNAPP_EXAKT = ['/', '/planera', '/upptack']
+// 2026-12-29 (Tom): /profil, knappen låg över märkena. Inställningar behåller den.
+const UTAN_FLYTANDE_KNAPP_EXAKT = ['/', '/planera', '/upptack', '/profil']
 // 2026-12-23: /o/…, knappen låg ovanpå ösidans kort på telefon. Formuläret öppnas där från "Berätta för oss" längst ner.
 // 2026-12-23: /farjor, knappen täckte klockslagen i linjelistan.
 // 2026-12-23: /upptack/…, knappen täckte texten i kortet. Där står i stället vart man skriver.
