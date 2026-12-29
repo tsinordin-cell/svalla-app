@@ -8,8 +8,7 @@ import Icon, { type IconName } from '@/components/Icon'
 import { ALL_ISLANDS, OAR, ANTAL_OAR, type Island } from '../o/island-data'
 import { OAR_CATEGORIES, islandsForCategory, gruppFor } from './oar-categories'
 import IslandThumb from '@/components/IslandThumb'
-import { OBILDER } from '@/app/o/obilder.generated'
-import { commonsThumb } from '@/lib/commonsBild'
+import { kortfoto } from '@/lib/kortfoto'
 import Bildkallor from '@/components/Bildkallor'
 import OarSnabbfilter from './OarSnabbfilter'
 import { sokNyckel } from './oar-sok'
@@ -360,11 +359,11 @@ export default function OarIndexPage() {
                         display: 'flex', gap: 14, alignItems: 'center',
                       }}
                     >
-                      {(OBILDER[i.slug]?.url ?? i.coverImage) ? (
+                      {(kortfoto(i.slug)?.url ?? i.coverImage) ? (
                         <div style={{
                           width: 64, height: 48, flexShrink: 0,
                           borderRadius: 8, overflow: 'hidden',
-                          background: `url('${OBILDER[i.slug] ? commonsThumb(OBILDER[i.slug]!.url, 250) : i.coverImage}') center/cover, linear-gradient(135deg, #1e5c82, #2d7d8a)`,
+                          background: `url('${kortfoto(i.slug, 250)?.url ?? i.coverImage}') center/cover, linear-gradient(135deg, #1e5c82, #2d7d8a)`,
                         }} aria-hidden />
                       ) : (
                         <IslandThumb slug={i.slug} region={i.region} width={64} height={48} />
