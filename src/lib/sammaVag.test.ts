@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { DEPARTURES } from './planner-client'
 import { calculatePathDistance, findSeaPathWithQuality } from './seaPathfinder'
 import { findRasterPath, vagIRastervatten, sparadForeVagsokningen, VAGSOKNING_FRAN } from './landMask'
+import { passagerLangsRutt } from './farbaraPassager'
 
 /**
  * SAMMA STRÄCKA, SAMMA VÄG, OCH DEN KORTASTE.
@@ -35,10 +36,13 @@ const PAR: Array<[string, string, number]> = [
   // 2026-12-27: hamnarna flyttade till sina bryggor (data/hamnlagen.json), och
   // gränserna är satta om efter de nya längderna, cirka en halv procent över.
   // Förut, med hamnarna på sina gamla lägen: 59,25, 38,45, 30,51 och 5,52.
-  ['ingmarso', 'orno', 53.9],     // ny 53,57
-  ['finnhamn', 'namdo', 36.9],    // ny 36,65
-  ['loka', 'namdo', 29.55],       // ny 29,36
-  ['smadalaroe', 'dalaroe', 6.3], // ny 6,19
+  // 2026-12-29: sökningen tar den kortaste av två linjer (52,77, 36,58, 29,37
+  // och 6,14), och samma dag håller linjen avstånd till land (AVSTÅND TILL
+  // LAND i landMask.ts), vilket gör den längre igen. Talen nedan är de sista.
+  ['ingmarso', 'orno', 53.9],     // MÄTT 53,55
+  ['finnhamn', 'namdo', 37.15],   // MÄTT 36,96
+  ['loka', 'namdo', 29.9],        // MÄTT 29,73
+  ['smadalaroe', 'dalaroe', 6.3], // MÄTT 6,26
 ]
 
 describe('samma sträcka ger samma väg åt båda håll', () => {
@@ -90,10 +94,12 @@ describe('sökningen räknar på två sätt och tar den kortaste linjen', () => 
    * 50 m kortare, 237 mer än 1 km, och ingen blev längre. Gränserna nedan
    * ligger cirka en halv procent över den nya längden och under den gamla.
    */
-  // [från, till, gräns i km]. Med åtta riktningar: 59,28 och 60,59 km. Nu 56,70 och 58,69.
+  // [från, till, gräns i km]. Med åtta riktningar: 59,28 och 60,59 km. Med
+  // långa steg 56,69 och 58,69. Sedan linjen håller avstånd till land (samma
+  // dag, se AVSTÅND TILL LAND i landMask.ts): 57,01 och 58,89.
   const KORTARE: Array<[string, string, number]> = [
-    ['stavsnäs', 'tjocko', 57.0],
-    ['sandhamn', 'soderarm', 59.0],
+    ['stavsnäs', 'tjocko', 57.3],
+    ['sandhamn', 'soderarm', 59.2],
   ]
   for (const [fran, till, maxKm] of KORTARE) {
     it(`${fran} till ${till}: de långa stegen ger den kortare vägen`, () => {
@@ -109,14 +115,16 @@ describe('sökningen räknar på två sätt och tar den kortaste linjen', () => 
    * Med bara de långa stegen väger påslaget för rutor intill land tyngre än
    * förut, och Saltsjöbaden till Blidö lämnade då Baggensstäket för en väg
    * utanför Värmdö: 71,44 km mot 68,28. Vägen med åtta riktningar är kortare
-   * och ska väljas.
+   * och ska väljas. Sedan linjen håller avstånd till land (samma dag) är den
+   * 69,37 km, genom Baggensstäket som förut.
    */
   it('saltsjobaden till blido: vägen med åtta riktningar är kortare och väljs', () => {
     const a = hamn('saltsjobaden'), b = hamn('blido')
     const r = findSeaPathWithQuality(a[0], a[1], b[0], b[1], RAKNA)
     expect(r.path).not.toBeNull()
     expect(vagIRastervatten(r.path!).ok).toBe(true)
-    expect(calculatePathDistance(r.path!)).toBeLessThan(68.7)
+    expect(passagerLangsRutt(r.path!).map(p => p.namn)).toContain('Baggensstäket, västra passagen')
+    expect(calculatePathDistance(r.path!)).toBeLessThan(69.7)
   }, 120_000)
 })
 

@@ -723,6 +723,33 @@ export function pointOnLand(lat: number, lng: number): boolean {
 }
 
 /**
+ * Avståndet från rutan till närmaste ruta som är land i filen eller har land
+ * enligt kartan (se FINMASKEN), i rutor åt alla åtta håll, och högst tak. 0 är
+ * en sådan ruta själv. Rastrets kant räknas inte som land.
+ */
+function landRutor(r: number, c: number, tak: number): number {
+  for (let d = 0; d < tak; d++) {
+    const r0 = Math.max(0, r - d), r1 = Math.min(R.rows - 1, r + d)
+    const c0 = Math.max(0, c - d), c1 = Math.min(R.cols - 1, c + d)
+    for (let rr = r0; rr <= r1; rr++) {
+      const kant = rr === r - d || rr === r + d
+      for (let cc = c0; cc <= c1; cc += kant ? 1 : Math.max(1, c1 - c0)) {
+        if (!kant && cc !== c - d && cc !== c + d) continue
+        const i = rr * R.cols + cc
+        if (((BITS[i >> 3]! | FINBIT[i >> 3]!) & (1 << (i & 7))) !== 0) return d
+      }
+    }
+  }
+  return tak
+}
+
+/** Samma avstånd för en punkt, för mätningar och tester. Utanför rastret: tak. */
+export function landavstandRutor(lat: number, lng: number, tak = 12): number {
+  if (!inMaskCoverage(lat, lng)) return tak
+  return landRutor(Math.floor(tillY(lat)), Math.floor(tillX(lng)), tak)
+}
+
+/**
  * Ligger punkten DJUPT i land — allt inom ~87 m åt alla håll är land?
  *
  * Radien är mätt fram, inte gissad. Rastret är KONSERVATIVT rastrerat (en
@@ -923,9 +950,13 @@ export function vagIRastervatten(
  * Flyttad igen till 2026-12-29 23:00 UTC: sökningen tar den kortaste av två
  * linjer (se kortasteVag). En väg som sparades före det kan vara upp till
  * 3,6 km längre än samma sträcka räknad i dag.
+ *
+ * Flyttad igen till 2026-12-30 23:00 UTC: linjen håller avstånd till land
+ * (se AVSTÅND TILL LAND). En väg som sparades före det kan runda en kobbe på
+ * 30 m där det finns plats för 100.
  * Publiceras ändringen senare än så ska tidpunkten flyttas fram med den.
  */
-export const VAGSOKNING_FRAN = '2026-12-29T23:00:00Z'
+export const VAGSOKNING_FRAN = '2026-12-30T23:00:00Z'
 
 /** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
 export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
@@ -1467,6 +1498,8 @@ function fri(
   marginal: number = GENVAG_MARGINAL,
 ): boolean {
   return gaRutor(x0, y0, x1, y1, (r, c) => {
+    // Inget hinder i rutan eller i någon av de åtta grannarna: inget att pröva.
+    if (friVid(r, c) >= 2) return true
     if (filLand(r, c)) return false
     if (!finLuftKring(x0, y0, x1, y1, r, c)) return false
     for (let dr = -1; dr <= 1; dr++)
@@ -1689,13 +1722,128 @@ function knutarGenomRutor(rutor: number[], ander: { start?: [number, number]; sl
  * Stegen arbetar med knutarnas nummer i den ursprungliga följden, så att det
  * tredje steget kan välja bland knutarna som de två första hoppade över.
  */
+/**
+ * Rutans värde i kartan över fritt vatten (se fyllFri): så många rutor är det
+ * till närmaste hinder åt åtta håll, högst FRI_TAK. Noll för en ruta utanför
+ * sökrutan som kartan senast räknades för. Kartan beror bara på rastret, så
+ * värdet gäller oavsett vilken sökning som räknade den.
+ *
+ * Efterarbetet frågar här först. MÄTT 2026-12-29 på 59 rutter: proven mot
+ * land ruta för ruta tog 30 procent av söktiden (8,9 av 29,5 s), det mesta
+ * mitt på öppet vatten där svaret är givet.
+ */
+function friVid(r: number, c: number): number {
+  return r >= _rutaR0 && r <= _rutaR1 && c >= _rutaC0 && c <= _rutaC1 ? _fri![(r - _friR0) * _friW + (c - _friC0)]! : 0
+}
+
+/** Avståndet från rutan till land i femtedels rutor (se AVSTÅND TILL LAND), högst AVST_RACKVIDD. Ur kartan kring vägen där den gäller (se fyllLand), annars räknat på stället. */
+function landVid(r: number, c: number): number {
+  const fr = r - _friR0
+  if (fr >= _landR0 && fr <= _landR1) {
+    const fc = c - _friC0
+    if (fc >= _innMin![fr]! && fc <= _innMax![fr]!) return Math.min(AVST_RACKVIDD, _land![fr * _friW + fc]!)
+  }
+  // Utanför bandet: ligger närmaste hinder minst fem rutor bort åt åtta håll
+  // gör land det också, och fem rutor är 25 femtedelar även rakt.
+  if (friVid(r, c) * 5 >= AVST_RACKVIDD) return AVST_RACKVIDD
+  return landRaknat(r, c)
+}
+
+/** Samma avstånd räknat på stället: närmaste landruta inom räckvidden, med måttet 5/7/11. */
+function landRaknat(r: number, c: number): number {
+  let v = AVST_RACKVIDD
+  const n = Math.ceil(AVST_RACKVIDD / 5)
+  for (let dr = -n; dr <= n; dr++)
+    for (let dc = -n; dc <= n; dc++) {
+      const rr = r + dr, cc = c + dc
+      if (rr < 0 || rr >= R.rows || cc < 0 || cc >= R.cols) continue
+      const i = rr * R.cols + cc
+      if (((BITS[i >> 3]! | FINBIT[i >> 3]!) & (1 << (i & 7))) === 0) continue
+      const d = avstFemtedelar(Math.abs(dr), Math.abs(dc))
+      if (d < v) v = d
+    }
+  return v
+}
+
+/**
+ * För testerna (sokning.test.ts): kartan över avståndet till land kring den
+ * senaste sökningens väg (se fyllLand) mot samma avstånd räknat på stället,
+ * i varje ruta där kartan säger sig vara exakt. Dessutom värdet i kartan
+ * över fritt vatten mot land inom räckvidden, som landVid lutar sig mot
+ * utanför bandet.
+ */
+export function landkartaProv(): { rutor: number; fel: number } {
+  let rutor = 0, fel = 0
+  for (let fr = _landR0; fr <= _landR1; fr++) {
+    for (let fc = Math.max(0, _innMin![fr]!); fc <= Math.min(_friW - 1, _innMax![fr]!); fc++) {
+      const r = fr + _friR0, c = fc + _friC0
+      rutor++
+      const rakt = landRaknat(r, c)
+      if (Math.min(AVST_RACKVIDD, _land![fr * _friW + fc]!) !== rakt) fel++
+      else if (friVid(r, c) * 5 >= AVST_RACKVIDD && rakt !== AVST_RACKVIDD) fel++
+    }
+  }
+  return { rutor, fel }
+}
+
+/**
+ * Hur mycket landnärhet en sträcka samlar på sig: påslaget för avståndet till
+ * land i varje ruta den går igenom, gånger sträckans längd i rutan. I rutor,
+ * samma mått som sökningens kostnad. Noll i öppet vatten. Med tak: Infinity
+ * så fort summan går över det.
+ */
+function avgiftLangs(x0: number, y0: number, x1: number, y1: number, tak = Infinity): number {
+  const langd = Math.hypot(x1 - x0, y1 - y0)
+  if (langd === 0) return 0
+  let sum = 0
+  // Över taket räcker det att veta att summan är för stor: räkningen avbryts.
+  const hela = gaRutor(x0, y0, x1, y1, (r, c, tIn, tUt) => {
+    const d = landVid(r, c)
+    if (d < AVST_RACKVIDD) sum += AVST_FLYT[d]! * (tUt - tIn) * langd
+    return sum <= tak
+  })
+  return hela ? sum : Infinity
+}
+
+/**
+ * EFTERARBETET HÅLLER AVSTÅNDET (2026-12-29). En ny sträcka får inte kosta
+ * mer än vägen den ersätter, räknat som sökningen räknar: längden och
+ * landnärheten (se avgiftLangs). Utan det drar förenklingen linjen rakt förbi
+ * en kobbe som sökningen gick runt.
+ *
+ * I förenklingens första steg ersätter en sträcka en bit av rutvägen, och
+ * rutvägen är längre än den behöver vara: den går i åtta eller 32 riktningar.
+ * Över tio kilometer öppet vatten kan det skilja hundra meter, och det skulle
+ * räcka för att köpa en linje tätt förbi en kobbe. Därför räknas högst
+ * AVST_KREDIT rutor av det sträckan sparar i längd, plus AVST_SLACK för
+ * avrundningen. När linjen sedan spänns (spannLinjen) och dras åt (draAt)
+ * jämförs den med sig själv, och då räknas hela längden. En brytpunkt tas
+ * bort om linjen blir högst AVST_TOLERANS rutor dyrare utan den.
+ *
+ * MÄTT 2026-12-29 på 236 rutter, med påslaget 1,0 (AVST_FORST): utan kredit
+ * 16 543 brytpunkter och 1,8 procent av linjen inom två rutor från land, med
+ * 0,5 rutor 14 980 och 1,8 procent, med 2 rutor (och påslaget 0,5) 12 930 och
+ * 3,9 procent. Toleransen gör lite: 17 271 punkter utan, 16 543 med 0,25 och
+ * 15 945 med 0,5.
+ */
+const AVST_KREDIT = 0.5
+const AVST_SLACK = 0.25
+const AVST_TOLERANS = 0.25
+
 function forenklaKnutar(knutar: Knut[]): Knut[] {
   return draAt(forenklaLinjen(knutar))
 }
 
 function forenklaLinjen(knutar: Knut[]): Knut[] {
-  const fram = forenklaEttVarv(knutar, knutar.map((_, i) => i))
-  const bak = forenklaEttVarv(knutar, fram.reverse()).reverse()
+  // Landnärheten och längden längs rutvägen fram till varje knut.
+  const kum = new Float64Array(knutar.length), kumL = new Float64Array(knutar.length)
+  for (let i = 1; i < knutar.length; i++) {
+    const a = knutar[i - 1]!, b = knutar[i]!
+    kum[i] = kum[i - 1]! + avgiftLangs(a.x, a.y, b.x, b.y)
+    kumL[i] = kumL[i - 1]! + Math.hypot(a.x - b.x, a.y - b.y)
+  }
+  const fram = forenklaEttVarv(knutar, knutar.map((_, i) => i), kum, kumL)
+  const bak = forenklaEttVarv(knutar, fram.reverse(), kum, kumL).reverse()
   return spannLinjen(knutar, bak).map(i => knutar[i]!)
 }
 
@@ -1734,6 +1882,13 @@ const DRA_KAP = [0.9, 0.75, 0.5]
  */
 function friMedLuft(a: Knut, b: Knut, q: Knut): boolean {
   if (!fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)) return false
+  // Den nya sträckan får inte kosta mer än de två ben den ersätter, räknat
+  // som sökningen räknar: längden och landnärheten (se EFTERARBETET HÅLLER
+  // AVSTÅNDET). Linjen rätas då ut där det sparar mer längd än det kostar i
+  // närhet till land, och står kvar där den rundar en kobbe.
+  const hyp = (u: Knut, v: Knut): number => Math.hypot(u.x - v.x, u.y - v.y)
+  const far = hyp(a, q) + hyp(q, b) + avgiftLangs(a.x, a.y, q.x, q.y) + avgiftLangs(q.x, q.y, b.x, b.y) + 1e-9 - hyp(a, b)
+  if (avgiftLangs(a.x, a.y, b.x, b.y, far) > far) return false
   const n = Math.ceil(DRA_LUFT), D = FIN_DEL
   // Håller den nya sträckan luften till rutan (kol, rad) med sidan 1/skala
   // ruta, eller går den åtminstone inte närmare än benen gör?
@@ -1747,6 +1902,8 @@ function friMedLuft(a: Knut, b: Knut, q: Knut): boolean {
     return ny >= forut - 1e-9
   }
   return gaRutor(a.x, a.y, b.x, b.y, (r, c) => {
+    // Inget hinder inom n rutor: inget land att hålla luft till.
+    if (friVid(r, c) > n) return true
     for (let dr = -n; dr <= n; dr++)
       for (let dc = -n; dc <= n; dc++) {
         const lr = r + dr, lc = c + dc
@@ -1889,14 +2046,17 @@ function draAt(linje: Knut[]): Knut[] {
   return l
 }
 
-function forenklaEttVarv(knutar: Knut[], val: number[]): number[] {
+function forenklaEttVarv(knutar: Knut[], val: number[], kum: Float64Array, kumL: Float64Array): number[] {
   const ut: number[] = val.length > 0 ? [val[0]!] : []
   let i = 0
   while (i < val.length - 1) {
     const a = knutar[val[i]!]!
     const gar = (j: number): boolean => {
       const b = knutar[val[j]!]!
-      return fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)
+      if (!fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)) return false
+      const sparar = Math.abs(kumL[val[j]!]! - kumL[val[i]!]!) - Math.hypot(a.x - b.x, a.y - b.y)
+      const far = Math.abs(kum[val[j]!]! - kum[val[i]!]!) + Math.min(AVST_KREDIT, Math.max(0, sparar)) + AVST_SLACK
+      return avgiftLangs(a.x, a.y, b.x, b.y, far) <= far
     }
     let tak = i + 1
     while (tak < val.length - 1 && !knutar[val[tak]!]!.fast) tak++
@@ -1936,18 +2096,22 @@ const SPANN_PROV = 48, SPANN_VARV = 6
 function spannLinjen(knutar: Knut[], val: number[]): number[] {
   const langd = (a: Knut, b: Knut): number => Math.hypot(a.x - b.x, a.y - b.y)
   const gar = (a: Knut, b: Knut): boolean => fri(a.x, a.y, b.x, b.y, a.ankare, b.ankare)
+  const avgift = (a: Knut, b: Knut, tak = Infinity): number => avgiftLangs(a.x, a.y, b.x, b.y, tak)
   for (let varv = 0; varv < SPANN_VARV; varv++) {
     let andrat = false
     for (let k = 1; k + 1 < val.length; k++) {
       const p = knutar[val[k - 1]!]!, q = knutar[val[k]!]!, n = knutar[val[k + 1]!]!
       if (q.fast) continue
-      if (gar(p, n)) {
+      const nu = langd(p, q) + langd(q, n)
+      // Vad de två ben som står nu kostar: längden och landnärheten. Inget som
+      // prövas här får kosta mer (se EFTERARBETET HÅLLER AVSTÅNDET).
+      const kostar = nu + avgift(p, q) + avgift(q, n)
+      if (gar(p, n) && langd(p, n) + avgift(p, n, kostar + AVST_TOLERANS - langd(p, n)) <= kostar + AVST_TOLERANS) {
         val.splice(k, 1)
         k--
         andrat = true
         continue
       }
-      const nu = langd(p, q) + langd(q, n)
       // Knutarna mellan grannarna, kortaste vägen först. Ingen av dem är fast:
       // en fast knut hoppas aldrig över och står därför redan i val.
       const kandidater: Array<[number, number]> = []
@@ -1959,7 +2123,8 @@ function spannLinjen(knutar: Knut[], val: number[]): number[] {
       kandidater.sort((a, b) => a[0] - b[0])
       for (let i = 0; i < kandidater.length && i < SPANN_PROV; i++) {
         const c = knutar[kandidater[i]![1]]!
-        if (gar(p, c) && gar(c, n)) {
+        const far = kostar + 1e-9 - kandidater[i]![0]
+        if (gar(p, c) && gar(c, n) && avgift(p, c, far) + avgift(c, n, far) <= far) {
           val[k] = kandidater[i]![1]
           andrat = true
           break
@@ -2567,6 +2732,72 @@ const OANDLIGT = 0x7fffffff
 const FRITT_STEG = 2
 const FRI_TAK = 8
 const PASLAG = NEAR_LAND_PENALTY * ENHET
+/**
+ * AVSTÅND TILL LAND (2026-12-29). Ett steg kostar mer ju närmare land rutan
+ * det går till ligger. Avståndet räknas i femtedels rutor (5 m) från rutans
+ * mitt till mitten av närmaste ruta som är land i filen eller har land enligt
+ * kartan: 5 för ett steg rakt, 7 snett och 11 för ett språng (1, 2). Måttet
+ * följer det verkliga avståndet inom ett par procent åt alla håll. Ett mått i
+ * hela rutor åt åtta håll är 41 procent fel snett över rutnätet, och då
+ * skulle en linje snett genom en vik räknas närmare land än rutvägen den
+ * ersätter.
+ *
+ *   - till och med AVST_INTILL (rutan har land i sig eller i en av de åtta
+ *     grannarna): NEAR_LAND_PENALTY per steg, som förut.
+ *   - därifrån avtar påslaget från AVST_FORST vid 50 m till noll vid
+ *     AVST_RACKVIDD (125 m), med kvadraten på det som är kvar till gränsen.
+ *     Nära land väger varje meter tungt, längre ut lite.
+ *
+ * Steg längs ett sunds mittlinje räknas som förut (se RALSSTEG): där är
+ * vägen redan lagd mitt i sundet.
+ *
+ * Påslaget gäller bara när linjen läggs om i korridoren kring den valda
+ * vägen (se KORRIDOREN). Vilken väg som väljs avgörs som förut, med påslag
+ * bara för rutan intill land.
+ *
+ * MÄTT 2026-12-29 på alla 3 063 färdigräknade rutter, före mot efter, utan
+ * de första och sista 400 m och utan sunden: 4,3 mot 0,3 procent av linjen
+ * går inom en ruta från land (upp till 37 m), 13,8 mot 1,8 procent inom två
+ * (62 m) och 22,1 mot 8,1 procent inom tre (87 m). Rutterna blev 0,94 procent
+ * längre tillsammans (174 493 till 176 142 km), medianen 509 m, som mest
+ * 1 522 m (Saltsjöbaden till Grisslehamn, 126,5 km). 252 blev mer än 1 km
+ * längre, ingen mer än 2 km, och sju mer än 5 procent, alla under 10 km.
+ * Brytpunkterna blev 57 procent fler (122 453 till 192 823): en kobbe som
+ * rundas på avstånd ger en båge där det förut var ett hörn.
+ *
+ * Fyra ställen i öppet vatten, mätta mot kartans strandlinje före och efter
+ * (närmaste land inom 450 m från stället): Släpphäll 28 till 112 m, Kasholmen
+ * 30 till 99 m, Munkö 33 till 85 m, Stora Lökholmen 38 till 108 m.
+ *
+ * Nivån: med påslaget 0,5 i stället för 1,0 blev medianen 0,64 procent
+ * längre i stället för 1,01 (236 rutter), men Munkö rundades på 67 m.
+ *
+ * Tiden: MÄTT samma dag på 118 rutter, sökningen förut och nu växelvis i
+ * samma körning och den minsta av tre omgångar: 49,0 mot 53,2 s, alltså
+ * 8,5 procent längre. Den längsta sökningen tog 3,1 mot 3,3 s. Utan
+ * korridoren (sokProv.utanKorridor) 48,7 s.
+ */
+const AVST_INTILL = 7
+const AVST_RACKVIDD = 25
+const AVST_FORST = 1
+/** Påslaget per steg för ett avstånd i femtedels rutor. */
+function avstPaslag(d: number): number {
+  if (d <= AVST_INTILL) return NEAR_LAND_PENALTY
+  if (d >= AVST_RACKVIDD) return 0
+  return AVST_FORST * ((AVST_RACKVIDD - d) / (AVST_RACKVIDD - 10)) ** 2
+}
+/** Så långt räknas avståndet till land i kartan för sökrutan. Räcker till FRI_TAK i fritt vatten: ett steg ändrar avståndet med högst 7 per ruta. */
+const LAND_TAK = AVST_RACKVIDD + 7 * (FRI_TAK - 2)
+const AVST_FLYT = new Float64Array(LAND_TAK + 1)
+const AVST_HEL = new Int32Array(LAND_TAK + 1)
+for (let d = 0; d <= LAND_TAK; d++) { AVST_FLYT[d] = avstPaslag(d); AVST_HEL[d] = Math.round(avstPaslag(d) * ENHET) }
+/** Måttets avstånd mellan två rutor som ligger a och b rutor isär. */
+function avstFemtedelar(a: number, b: number): number {
+  if (a < b) { const t = a; a = b; b = t }
+  return a >= 2 * b ? 5 * (a - 2 * b) + 11 * b : 11 * (a - b) + 7 * (2 * b - a)
+}
+/** Rutans värde i kartan över fritt vatten, räknat på avståndet till land: från 3 får inget av de åtta stegen påslag, från 5 inget långt steg heller. */
+const friAvLand = (d: number): number => Math.floor((d - AVST_RACKVIDD) / 7) + 2
 /** Avgiften i sundens trånga stycken (se TULL) i hela enheter. */
 const TULL_HEL = new Map<number, number>()
 for (const [ruta, avgift] of TULL) TULL_HEL.set(ruta, Math.round(avgift * ENHET))
@@ -2649,6 +2880,9 @@ let _behall: Int32Array | null = null
  * i den senaste sökningen med bara de åtta stegen (plats 0) och med långa steg
  * (plats 1), i enheter (se ENHET), eller -1 om ingen väg fanns.
  *
+ * kostnadAvst är detsamma för sökningen i korridoren (se KORRIDOREN), eller
+ * -1 om den inte gjordes.
+ *
  * De tre strömbrytarna ger samma väg på ett långsammare sätt, och testet
  * prövar att kostnaden då är densamma:
  *   - utanGallring: alla steg prövas i fritt vatten.
@@ -2657,8 +2891,26 @@ let _behall: Int32Array | null = null
  *   - utanUppskattning: avståndet till målet räknas som noll. Sökningen går
  *     då i ren kostnadsordning och hittar alltid den billigaste vägen, också
  *     i sunden.
+ *
+ * Med baraKorridor gäller utanGallring och utanFritt bara sökningen i
+ * korridoren. Stängs en genväg av i den första sökningen också kan den välja
+ * en annan lika dyr väg, och då är korridoren en annan. utanKorridor hoppar
+ * över korridoren helt: linjen följer då vägen som den första sökningen fann.
+ * korridor sätter korridorens bredd i rutor, 0 för den vanliga.
+ *
+ * Med matUtanfor räknas i utanfor hur många rutor den nya vägens steg går
+ * över som ligger utanför korridoren, eller -1 om sökningen i korridoren
+ * inte gjordes. Ett långt steg prövar inte rutorna det går över, så det får
+ * bara tas där korridorens kant ligger längre bort än steget når. Det ser
+ * kartan över fritt vatten till, som i korridoren räknar med kanten.
+ * Kostnaden säger inget om det: utan regeln blir den densamma med och utan
+ * genvägarna, och vägen går ändå utanför.
  */
-export const sokProv = { utanGallring: false, utanFritt: false, utanUppskattning: false, kostnad: [-1, -1] as [number, number] }
+export const sokProv = {
+  utanGallring: false, utanFritt: false, utanUppskattning: false, utanKorridor: false, baraKorridor: false, korridor: 0,
+  matUtanfor: false,
+  kostnad: [-1, -1] as [number, number], kostnadAvst: [-1, -1] as [number, number], utanfor: [-1, -1] as [number, number],
+}
 
 /** Marginalen som den senaste lyckade sökningen fann sin väg med, och om den senaste sökningen gick igenom hela den största rutan utan att nå målet. */
 let _lyckadMarginal = 0
@@ -2668,17 +2920,34 @@ let _ingenVag = false
 // närmaste hinder eller till rastrets kant, räknat i rutor åt alla åtta håll,
 // högst FRI_TAK. Kartan täcker sökrutan och FRI_TAK - 1 rutor utanför, så att
 // ett hinder strax utanför rutan räknas med.
+/** Så långt från den valda vägen får linjen läggas om, i rutor (300 m). Se KORRIDOREN. */
+const KORRIDOR_RUTOR = 12
+let _korr: Uint8Array | null = null
+let _korrMin: Int32Array | null = null, _korrMax: Int32Array | null = null
 let _fri: Uint8Array | null = null
+/** Samma ruta som _fri: avståndet till närmaste land i femtedels rutor (se AVSTÅND TILL LAND), högst LAND_TAK. Fylls bara i ett band kring vägen, se fyllLand. */
+let _land: Uint8Array | null = null
 let _friRuta = ''
 let _friR0 = 0, _friC0 = 0, _friW = 0
+let _friH = 0
+/** Sökrutan som kartan över fritt vatten är räknad för. Där är den exakt, i kanten utanför inte. */
+let _rutaR0 = 0, _rutaR1 = -1, _rutaC0 = 0, _rutaC1 = -1
+/** Bandet som avståndet till land är räknat i, se fyllLand: raderna, bandets kanter per rad och var värdet är exakt. */
+let _landR0 = 0, _landR1 = -1
+let _bandMin: Int32Array | null = null, _bandMax: Int32Array | null = null
+let _innMin: Int32Array | null = null, _innMax: Int32Array | null = null
+/** Så brett är bandet åt varje håll från vägen, i rutor (1,5 km), och så långt bort kan land spela roll. */
+const LAND_BAND = 60
+const LAND_KANT = Math.ceil(LAND_TAK / 5)
 
 function fyllFri(r0: number, c0: number, r1: number, c1: number): void {
   const ruta = `${r0},${c0},${r1},${c1}`
   if (ruta === _friRuta) return
-  const a0 = Math.max(0, r0 - FRI_TAK + 1), a1 = Math.min(R.rows - 1, r1 + FRI_TAK - 1)
-  const b0 = Math.max(0, c0 - FRI_TAK + 1), b1 = Math.min(R.cols - 1, c1 + FRI_TAK - 1)
+  const kant = Math.max(FRI_TAK - 1, LAND_KANT)
+  const a0 = Math.max(0, r0 - kant), a1 = Math.min(R.rows - 1, r1 + kant)
+  const b0 = Math.max(0, c0 - kant), b1 = Math.min(R.cols - 1, c1 + kant)
   const W = b1 - b0 + 1, n = (a1 - a0 + 1) * W
-  if (!_fri || _fri.length < n) _fri = new Uint8Array(n)
+  if (!_fri || _fri.length < n) { _fri = new Uint8Array(n); _land = new Uint8Array(n) }
   const F = _fri
   // Uppifrån och ner: hinder ovanför och till vänster.
   for (let r = a0; r <= a1; r++) {
@@ -2713,7 +2982,105 @@ function fyllFri(r0: number, c0: number, r1: number, c1: number): void {
       F[i] = v
     }
   }
-  _friRuta = ruta; _friR0 = a0; _friC0 = b0; _friW = W
+  _friRuta = ruta; _friR0 = a0; _friC0 = b0; _friW = W; _friH = a1 - a0 + 1
+  _rutaR0 = r0; _rutaR1 = r1; _rutaC0 = c0; _rutaC1 = c1
+  _landR1 = -1
+}
+
+/**
+ * Avståndet till land i ett band kring en rutväg: LAND_BAND rutor åt varje
+ * håll, rad för rad från bandets vänstra till dess högra kant. Samma två varv
+ * som i fyllFri, med måttet 5/7/11 (se AVSTÅND TILL LAND). Rastrets kant räknas
+ * inte som land.
+ *
+ * Värdet är exakt i en ruta när hela kvadraten på LAND_KANT rutor kring den
+ * ligger i bandet: längre bort än så spelar inget land någon roll, och den
+ * kortaste vägen i måttet mellan två rutor går inom rektangeln kring dem.
+ * _innMin och _innMax säger var det gäller, och det gör det minst
+ * LAND_BAND - LAND_KANT rutor från vägen. Utanför räknar landVid på stället.
+ *
+ * MÄTT 2026-12-29 på 118 rutter: med kartan över hela sökrutan tog sökningen
+ * 16 procent längre tid än utan (61,9 mot 53,4 s).
+ */
+function fyllLand(rutor: number[]): void {
+  const W = _friW, H = _friH, a0 = _friR0, b0 = _friC0
+  if (!_bandMin || _bandMin.length < H) {
+    _bandMin = new Int32Array(H); _bandMax = new Int32Array(H); _innMin = new Int32Array(H); _innMax = new Int32Array(H)
+  }
+  const lo = _bandMin, hi = _bandMax!, il = _innMin!, ih = _innMax!, L = _land!
+  const INGEN = 1 << 30
+  let ra = H, rb = -1
+  for (const ruta of rutor) {
+    const pr = ((ruta / R.cols) | 0) - a0
+    if (pr < ra) ra = pr
+    if (pr > rb) rb = pr
+  }
+  ra = Math.max(0, ra - LAND_BAND); rb = Math.min(H - 1, rb + LAND_BAND)
+  lo.fill(INGEN, ra, rb + 1); hi.fill(-INGEN, ra, rb + 1)
+  for (const ruta of rutor) {
+    const pr = ((ruta / R.cols) | 0) - a0, pc = (ruta % R.cols) - b0
+    const k0 = pc - LAND_BAND, k1 = pc + LAND_BAND
+    for (let rr = Math.max(ra, pr - LAND_BAND), slut = Math.min(rb, pr + LAND_BAND); rr <= slut; rr++) {
+      if (k0 < lo[rr]!) lo[rr] = k0
+      if (k1 > hi[rr]!) hi[rr] = k1
+    }
+  }
+  // Uppifrån och ner: land ovanför och till vänster.
+  for (let rr = ra; rr <= rb; rr++) {
+    const c0 = Math.max(0, lo[rr]!), c1 = Math.min(W - 1, hi[rr]!)
+    const l1 = rr > ra ? Math.max(0, lo[rr - 1]!) : INGEN, h1 = rr > ra ? Math.min(W - 1, hi[rr - 1]!) : -INGEN
+    const l2 = rr > ra + 1 ? Math.max(0, lo[rr - 2]!) : INGEN, h2 = rr > ra + 1 ? Math.min(W - 1, hi[rr - 2]!) : -INGEN
+    const rad = rr * W, bas = (rr + a0) * R.cols + b0
+    for (let c = c0; c <= c1; c++) {
+      const i = rad + c, nr = bas + c
+      if (((BITS[nr >> 3]! | FINBIT[nr >> 3]!) & (1 << (nr & 7))) !== 0) { L[i] = 0; continue }
+      let v = LAND_TAK, t = 0
+      if (c >= l1 && c <= h1) { t = L[i - W]! + 5; if (t < v) v = t }
+      if (c - 1 >= l1 && c - 1 <= h1) { t = L[i - W - 1]! + 7; if (t < v) v = t }
+      if (c + 1 >= l1 && c + 1 <= h1) { t = L[i - W + 1]! + 7; if (t < v) v = t }
+      if (c - 2 >= l1 && c - 2 <= h1) { t = L[i - W - 2]! + 11; if (t < v) v = t }
+      if (c + 2 >= l1 && c + 2 <= h1) { t = L[i - W + 2]! + 11; if (t < v) v = t }
+      if (c - 1 >= l2 && c - 1 <= h2) { t = L[i - 2 * W - 1]! + 11; if (t < v) v = t }
+      if (c + 1 >= l2 && c + 1 <= h2) { t = L[i - 2 * W + 1]! + 11; if (t < v) v = t }
+      if (c > c0) { t = L[i - 1]! + 5; if (t < v) v = t }
+      L[i] = v
+    }
+  }
+  // Nerifrån och upp: land nedanför och till höger.
+  for (let rr = rb; rr >= ra; rr--) {
+    const c0 = Math.max(0, lo[rr]!), c1 = Math.min(W - 1, hi[rr]!)
+    const l1 = rr < rb ? Math.max(0, lo[rr + 1]!) : INGEN, h1 = rr < rb ? Math.min(W - 1, hi[rr + 1]!) : -INGEN
+    const l2 = rr < rb - 1 ? Math.max(0, lo[rr + 2]!) : INGEN, h2 = rr < rb - 1 ? Math.min(W - 1, hi[rr + 2]!) : -INGEN
+    const rad = rr * W
+    for (let c = c1; c >= c0; c--) {
+      const i = rad + c
+      let v = L[i]!, t = 0
+      if (v === 0) continue
+      if (c >= l1 && c <= h1) { t = L[i + W]! + 5; if (t < v) v = t }
+      if (c - 1 >= l1 && c - 1 <= h1) { t = L[i + W - 1]! + 7; if (t < v) v = t }
+      if (c + 1 >= l1 && c + 1 <= h1) { t = L[i + W + 1]! + 7; if (t < v) v = t }
+      if (c - 2 >= l1 && c - 2 <= h1) { t = L[i + W - 2]! + 11; if (t < v) v = t }
+      if (c + 2 >= l1 && c + 2 <= h1) { t = L[i + W + 2]! + 11; if (t < v) v = t }
+      if (c - 1 >= l2 && c - 1 <= h2) { t = L[i + 2 * W - 1]! + 11; if (t < v) v = t }
+      if (c + 1 >= l2 && c + 1 <= h2) { t = L[i + 2 * W + 1]! + 11; if (t < v) v = t }
+      if (c < c1) { t = L[i + 1]! + 5; if (t < v) v = t }
+      L[i] = v
+    }
+  }
+  // Var värdet är exakt. Där kartan slutar utan att rastret gör det finns
+  // land utanför som inte är med, så där gäller inget inom LAND_KANT från kanten.
+  const vansterFri = b0 === 0, hogerFri = b0 + W === R.cols, uppeFri = a0 === 0, nereFri = a0 + H === R.rows
+  for (let rr = ra; rr <= rb; rr++) {
+    let a = vansterFri ? -INGEN : 0, b = hogerFri ? INGEN : W - 1
+    if ((!uppeFri && rr < LAND_KANT) || (!nereFri && rr > H - 1 - LAND_KANT)) { a = INGEN; b = -INGEN }
+    else for (let q = Math.max(0, rr - LAND_KANT), slut = Math.min(H - 1, rr + LAND_KANT); q <= slut; q++) {
+      if (q < ra || q > rb) { a = INGEN; b = -INGEN; break }
+      if (lo[q]! > a) a = lo[q]!
+      if (hi[q]! < b) b = hi[q]!
+    }
+    il[rr] = a + LAND_KANT; ih[rr] = b - LAND_KANT
+  }
+  _landR0 = ra; _landR1 = rb
 }
 
 /**
@@ -2814,6 +3181,11 @@ function kortasteVag(
   if (!langa && _ingenVag) return null
   const atta = sokVag(startLat, startLng, endLat, endLng, langa ? _lyckadMarginal : marginMultiplier, val, false)
   if (!langa || !atta) return langa ?? atta
+  // Den kortaste av de två, inte den billigaste med landnärheten inräknad.
+  // De två sökningarna kan ha valt olika vatten, och vilket vatten rutten går
+  // i ska avgöras som förut (se KORRIDOREN). MÄTT 2026-12-29 på 236 rutter
+  // med valet på längd plus landnärhet: 55 fick en annan linje, och
+  // Saltsjöbaden till Singö bytte till en väg som var 1,6 km längre.
   return vagLangd(atta) < vagLangd(langa) ? atta : langa
 }
 
@@ -2825,6 +3197,8 @@ function sokVag(
   langa: boolean,
 ): Array<[number, number]> | null {
   sokProv.kostnad[langa ? 1 : 0] = -1
+  sokProv.kostnadAvst[langa ? 1 : 0] = -1
+  sokProv.utanfor[langa ? 1 : 0] = -1
   _ingenVag = false
   if (!inMaskCoverage(startLat, startLng) || !inMaskCoverage(endLat, endLng)) return null
 
@@ -2868,9 +3242,8 @@ function sokVag(
     _bufCells = cells
   }
   const g = _g!, from = _from!
-  g.fill(OANDLIGT, 0, cells)
   fyllFri(r0, c0, r1, c1)
-  const fri = _fri!, friW = _friW, friBas = (r0 - _friR0) * friW + (c0 - _friC0)
+  const fri = _fri!, land = _land!, friW = _friW, friBas = (r0 - _friR0) * friW + (c0 - _friC0)
   const behall = (_behall ??= byggBehall())
   const behallBas = (langa ? FRI_TAK + 1 : 0) * 33
 
@@ -2890,6 +3263,16 @@ function sokVag(
   // mittlinje kan f sjunka något (se RALSSTEG), och då läggs rutan i facket
   // som töms just nu.
   const fBas = h(ar, ac)
+  // sok(null) väljer väg, med de regler som gällt sedan förut. sok(korridor)
+  // lägger linjen inom korridoren kring den vägen, med påslag för avståndet
+  // till land (se KORRIDOREN). Svaret är om målet nåddes, null om sökningen
+  // tog slut på sitt tak.
+  const sok = (korr: Uint8Array | null): boolean | null => {
+  // Brytarna för testerna, se sokProv. Med baraKorridor gäller de bara här i korridoren.
+  const galler = !sokProv.baraKorridor || korr !== null
+  const utanFritt = sokProv.utanFritt && galler, utanGallring = sokProv.utanGallring && galler
+  // Med korridor är g redan nollställt där sökningen kan gå.
+  if (!korr) g.fill(OANDLIGT, 0, cells)
   let nu = 0, hogst = 0
   _koHuvud.fill(0)
   _koAntal = 1
@@ -2919,12 +3302,18 @@ function sokVag(
     const rr = (id / Wd) | 0, cc = id - rr * Wd
     const r = r0 + rr, c = c0 + cc
     const ruta = r * R.cols + c
-    const fritt = fri[friBas + rr * friW + cc]!
-    if (fritt > FRITT_STEG && !sokProv.utanFritt) {
+    const friNr = friBas + rr * friW + cc
+    const hinder = fri[friNr]!
+    // Fritt vatten: inget hinder inom räckhåll, och så långt till land att
+    // inget steg härifrån får påslag för avståndet (se AVSTÅND TILL LAND).
+    // I korridoren räknas också dess kant: rutans värde där säger hur långt
+    // det är till kanten, på samma sätt som kartan över fritt vatten.
+    const fritt = korr ? Math.min(hinder, friAvLand(land[friNr]!), korr[id]!) : hinder
+    if (fritt > FRITT_STEG && !utanFritt) {
       // Fritt vatten: stegen kostar bara sin längd, och tabellen säger vilka
       // som behöver prövas.
       const fore = from[id]!
-      const plats = fore === -1 || sokProv.utanGallring ? 0 : VARV_PLATS[(rr - ((fore / Wd) | 0) + 3) * 7 + (cc - (fore % Wd)) + 3]! + 1
+      const plats = fore === -1 || utanGallring ? 0 : VARV_PLATS[(rr - ((fore / Wd) | 0) + 3) * 7 + (cc - (fore % Wd)) + 3]! + 1
       let steg = behall[behallBas + fritt * 33 + plats]!
       while (steg !== 0) {
         const bit = steg & -steg
@@ -2933,7 +3322,29 @@ function sokVag(
         const nr = r + VARV_DR[k]!, nc = c + VARV_DC[k]!
         if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
         const nid = idx(nr, nc)
+        if (korr && korr[nid] === 0) continue
         const ng = g0 + VARV_KOST[k]!
+        if (ng < g[nid]!) {
+          g[nid] = ng
+          from[nid] = id
+          let fack = (ng + h(nr, nc) - fBas) >> KO_SKIFT
+          if (fack < nu) fack = nu
+          else if (fack > hogst) hogst = fack
+          koIn(fack, nid, ng)
+        }
+      }
+      continue
+    }
+    if (korr && hinder > FRITT_STEG && !utanFritt) {
+      // Inget hinder inom två rutor, men land inom räckvidden: de åtta
+      // stegen går alla, och kostar längden och påslaget för avståndet till
+      // land i rutan de går till.
+      for (let k = 0; k < 8; k++) {
+        const nr = r + RASTER_DR[k]!, nc = c + RASTER_DC[k]!
+        if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
+        const nid = idx(nr, nc)
+        if (korr[nid] === 0) continue
+        const ng = g0 + KOST8[k]! + AVST_HEL[land[friNr + RASTER_DR[k]! * friW + RASTER_DC[k]!]!]!
         if (ng < g[nid]!) {
           g[nid] = ng
           from[nid] = id
@@ -2955,11 +3366,13 @@ function sokVag(
       if (filLand(nr, nc)) continue
       if (k >= 4 && (filLand(nr, c) || filLand(r, nc))) continue // hörnregel
       const nid = idx(nr, nc)
+      if (korr && korr[nid] === 0) continue
       const till = nr * R.cols + nc
       // Kartan har land längs steget i någon av de två rutorna (se FINMASKEN).
       if ((finUt & FIN_UT[k]!) !== 0 || (finMask(till) & FIN_IN[k]!) !== 0) continue
       if (k >= 4 && ((finMask(nr * R.cols + c) & FIN_HORN_R[k]!) !== 0 || (finMask(r * R.cols + nc) & FIN_HORN_K[k]!) !== 0)) continue
-      const ng = g0 + KOST8[k]! + (cellNearLand(nr, nc) ? PASLAG : 0)
+      const ng = g0 + KOST8[k]!
+        + (korr ? AVST_HEL[land[friNr + RASTER_DR[k]! * friW + RASTER_DC[k]!]!]! : cellNearLand(nr, nc) ? PASLAG : 0)
         + (iTull(till) && !iTull(ruta) ? TULL_HEL.get(till)! : 0)
       if (ng < g[nid]!) {
         g[nid] = ng
@@ -2977,6 +3390,7 @@ function sokVag(
       const nr = (granne / R.cols) | 0, nc = granne % R.cols
       if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
       const nid = idx(nr, nc)
+      if (korr && korr[nid] === 0) continue
       // En kedja med avgift har inget påslag per steg, se RALSSTEG.
       const ng = g0 + Math.max(1, Math.round((RALSLANGD.get(ralsNyckel(ruta, granne)) ?? 1) * RALSSTEG * ENHET))
         + (RALSMEDTULL.has(granne) ? 0 : cellNearLand(nr, nc) ? PASLAG : 0)
@@ -2992,11 +3406,12 @@ function sokVag(
     }
     // Bara i testerna (sokProv.utanFritt): de långa stegen, som annars tas i
     // grenen för fritt vatten ovan.
-    if (sokProv.utanFritt && langa && fritt > LANGSTEG_FRITT) for (let k = 0; k < 32; k++) {
+    if (utanFritt && langa && fritt > LANGSTEG_FRITT) for (let k = 0; k < 32; k++) {
       if (VARV_KORT[k]!) continue
       const nr = r + VARV_DR[k]!, nc = c + VARV_DC[k]!
       if (nr < r0 || nr > r1 || nc < c0 || nc > c1) continue
       const nid = idx(nr, nc)
+      if (korr && korr[nid] === 0) continue
       const ng = g0 + VARV_KOST[k]!
       if (ng < g[nid]!) {
         g[nid] = ng
@@ -3008,6 +3423,11 @@ function sokVag(
       }
     }
   }
+  return found
+  }
+  const fann = sok(null)
+  if (fann === null) return null
+  const found = fann
   sokProv.kostnad[langa ? 1 : 0] = found ? g[targetId]! : -1
   // Ingen väg inom sub-gridet? Prova med tre gånger marginalen innan vi ger
   // upp — omvägen kan ligga utanför den första rutan.
@@ -3018,6 +3438,8 @@ function sokVag(
   }
   _lyckadMarginal = marginMultiplier
 
+  // Rutvägen som sökningen fann, från start till mål.
+  const kedja = (): number[] => {
   const rutor: number[] = []
   for (let cur = targetId; cur !== -1; cur = from[cur]!) {
     const ruta = (r0 + ((cur / Wd) | 0)) * R.cols + c0 + (cur % Wd)
@@ -3032,7 +3454,107 @@ function sokVag(
     }
     rutor.push(ruta)
   }
-  rutor.reverse()
+  return rutor.reverse()
+  }
+  let rutor = kedja()
+  fyllLand(rutor)
+  // KORRIDOREN (2026-12-29). Vägen ovan är vald med de regler som gällt sedan
+  // förut: den säger vilket vatten rutten går i. Här läggs linjen om inom
+  // KORRIDOR_RUTOR rutor från den vägen, med påslag för avståndet till land
+  // (se AVSTÅND TILL LAND). Linjen flyttar sig då i sidled, ut från kobbar
+  // och mot mitten av en ränna, men byter inte vatten.
+  //
+  // MÄTT 2026-12-29 med påslaget i hela sökningen i stället: var tredje rutt
+  // i ett urval på 236 blev mer än 1 km längre. Frihamnen till Ingmarsö
+  // lämnade Oxdjupet, som är huvudfarleden, för en väg som var 3,0 km längre,
+  // eftersom varje smal farled blev dyr.
+  //
+  // Vad korridoren inte hindrar: en holme som är smalare än korridoren kan
+  // rundas på andra sidan. MÄTT efter omräkningen: Stavsnäs till Djurö går
+  // söder om Stora Sandholmen i stället för norr om, 260 m längre (3,19 till
+  // 3,45 km, 8,1 procent, den största ändringen i procent av alla 3 063).
+  //
+  // Sökningen här tar samma genvägar som den första (fritt vatten, gallring),
+  // och rutans värde i korridoren räknas in i kartan över fritt vatten så att
+  // inget steg och ingen struken väg går utanför. MÄTT på 59 rutter: den tar
+  // 5 procent av söktiden.
+  if (!sokProv.utanKorridor) {
+    if (!_korr || _korr.length < cells) _korr = new Uint8Array(_bufCells)
+    const korr = _korr
+    korr.fill(0, 0, cells)
+    // Bredden är KORRIDOR_RUTOR. Testerna kan sätta en annan, se sokProv.
+    const bredd = sokProv.korridor > 0 ? sokProv.korridor : KORRIDOR_RUTOR
+    // Varje ruta i korridoren får värdet bredd + 1 minus avståndet
+    // till vägen i rutor åt åtta håll: 1 längst ut, 0 utanför. Två varv över
+    // raderna kring vägen, som i fyllFri.
+    if (!_korrMin || _korrMin.length < H) { _korrMin = new Int32Array(H); _korrMax = new Int32Array(H) }
+    const lo = _korrMin, hi = _korrMax!
+    let ra = H, rb = -1
+    for (const ruta of rutor) {
+      const pr = ((ruta / R.cols) | 0) - r0
+      if (pr < ra) ra = pr
+      if (pr > rb) rb = pr
+    }
+    ra = Math.max(0, ra - bredd); rb = Math.min(H - 1, rb + bredd)
+    lo.fill(Wd, ra, rb + 1); hi.fill(-1, ra, rb + 1)
+    for (const ruta of rutor) {
+      const pr = ((ruta / R.cols) | 0) - r0, pc = (ruta % R.cols) - c0
+      const k0 = Math.max(0, pc - bredd), k1 = Math.min(Wd - 1, pc + bredd)
+      for (let rr = Math.max(ra, pr - bredd), slut = Math.min(rb, pr + bredd); rr <= slut; rr++) {
+        if (k0 < lo[rr]!) lo[rr] = k0
+        if (k1 > hi[rr]!) hi[rr] = k1
+      }
+      korr[pr * Wd + pc] = bredd + 1
+    }
+    for (let rr = ra; rr <= rb; rr++) {
+      const rad = rr * Wd, k0 = lo[rr]!, k1 = hi[rr]!
+      g.fill(OANDLIGT, rad + k0, rad + k1 + 1)
+      for (let c = k0; c <= k1; c++) {
+        const i = rad + c
+        let v = korr[i]! + 1
+        if (rr > 0) {
+          let t = korr[i - Wd]!; if (t > v) v = t
+          if (c > 0) { t = korr[i - Wd - 1]!; if (t > v) v = t }
+          if (c < Wd - 1) { t = korr[i - Wd + 1]!; if (t > v) v = t }
+        }
+        if (c > 0) { const t = korr[i - 1]!; if (t > v) v = t }
+        korr[i] = v - 1
+      }
+    }
+    for (let rr = rb; rr >= ra; rr--) {
+      const rad = rr * Wd, k0 = lo[rr]!, k1 = hi[rr]!
+      for (let c = k1; c >= k0; c--) {
+        const i = rad + c
+        let v = korr[i]! + 1
+        if (rr < H - 1) {
+          let t = korr[i + Wd]!; if (t > v) v = t
+          if (c > 0) { t = korr[i + Wd - 1]!; if (t > v) v = t }
+          if (c < Wd - 1) { t = korr[i + Wd + 1]!; if (t > v) v = t }
+        }
+        if (c < Wd - 1) { const t = korr[i + 1]!; if (t > v) v = t }
+        korr[i] = v - 1
+      }
+    }
+    // Vägen ovan ligger i korridoren och varje steg i den går här också, så
+    // målet nås alltid. Skulle det inte göra det står vägen ovan kvar.
+    if (sok(korr) === true) {
+      sokProv.kostnadAvst[langa ? 1 : 0] = g[targetId]!
+      rutor = kedja()
+      if (sokProv.matUtanfor) {
+        // För testerna: rutor som den nya vägens steg går över och som
+        // ligger utanför korridoren. Ska vara noll, se sokProv.
+        let ute = 0
+        for (let i = 0; i + 1 < rutor.length; i++) {
+          const a = rutor[i]!, b = rutor[i + 1]!
+          gaRutor((a % R.cols) + 0.5, ((a / R.cols) | 0) + 0.5, (b % R.cols) + 0.5, ((b / R.cols) | 0) + 0.5, (r, c) => {
+            if (r < r0 || r > r1 || c < c0 || c > c1 || korr[(r - r0) * Wd + (c - c0)] === 0) ute++
+            return true
+          })
+        }
+        sokProv.utanfor[langa ? 1 : 0] = ute
+      }
+    }
+  }
   const knutar = knutarGenomRutor(rutor, val.exaktaAndar ? { start: [startLat, startLng], slut: [endLat, endLng] } : {})
   if (!knutar) return null
   if (val.exaktaAndar) {
