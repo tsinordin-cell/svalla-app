@@ -55,6 +55,257 @@ export type Bestallning = {
 
 /** Fylls av faktagranskningen; nycklar är öarnas slug. */
 export const BESTALLNING: Record<string, Bestallning[]> = {
+  "holmon": [
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+    {
+      "linje": "Holmöleden",
+      "krav": "vissa",
+      "rubrik": "Vissa färjeturer till Holmön måste kallas",
+      "galler": "Turer märkta K1, K2 eller K3 i Trafikverkets tidtabell mellan Norrfjärden och Holmön. Vilka turer det är skiljer sig mellan vardagar och helger.",
+      "senast": [
+        {
+          "kod": "K1",
+          // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+          "text": "så kallar du turen i appen dagen innan mellan kl 15.00–19.30."
+        },
+        {
+          "kod": "K2",
+          // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+          "text": "kallar du turen i appen samma dag, från kl. 08.00 fram till 60 minuter innan avgång från Norrfjärden."
+        },
+        {
+          "kod": "K3",
+          // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+          "text": "kallar du turen i appen senast 120 minuter innan avgång från Holmön."
+        }
+      ],
+      "via": "I appen Trafikinfo Färjerederiet eller på telefon 0771-65 65 65",
+      "telefon": "+46771656565",
+      "operatorUrl": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/",
+      "operator": "Trafikverket",
+      "giltigFran": "2026-12-29",
+      "giltigTill": "2027-03-29",
+      "utanTabell": true,
+      "kalla": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "angeson": [
+    // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+    {
+      "linje": "Holmöleden",
+      "krav": "vissa",
+      "rubrik": "Vissa färjeturer till Holmön måste kallas",
+      "galler": "Turer märkta K1, K2 eller K3 i Trafikverkets tidtabell mellan Norrfjärden och Holmön. Vilka turer det är skiljer sig mellan vardagar och helger.",
+      "senast": [
+        {
+          "kod": "K1",
+          // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+          "text": "så kallar du turen i appen dagen innan mellan kl 15.00–19.30."
+        },
+        {
+          "kod": "K2",
+          // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+          "text": "kallar du turen i appen samma dag, från kl. 08.00 fram till 60 minuter innan avgång från Norrfjärden."
+        },
+        {
+          "kod": "K3",
+          // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
+          "text": "kallar du turen i appen senast 120 minuter innan avgång från Holmön."
+        }
+      ],
+      "via": "I appen Trafikinfo Färjerederiet eller på telefon 0771-65 65 65",
+      "telefon": "+46771656565",
+      "operatorUrl": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/",
+      "operator": "Trafikverket",
+      "giltigFran": "2026-12-29",
+      "giltigTill": "2027-03-29",
+      "utanTabell": true,
+      "kalla": "https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "aspoja": [
+    // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b99/1792069972364/Linje781-170826-130627.pdf (läst 2026-12-29)
+    {
+      "linje": "Östgötatrafiken linje 781",
+      "krav": "alla",
+      "galler": "Alla resor med linje 781 mellan Arkösund och Aspöja, i båda riktningarna. Båten går måndag till fredag och söndag.",
+      "senast": [
+        {
+          "kod": "Viktig information",
+          // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b99/1792069972364/Linje781-170826-130627.pdf (läst 2026-12-29)
+          "text": "Alla resor måste förbeställas på telefon 0771-71 10 20 senast klockan 18:00 dagen före avresa."
+        }
+      ],
+      "via": "Telefon 0771-71 10 20",
+      "telefon": "+46771711020",
+      "tabell": {
+        "namn": "tidtabellen för linje 781",
+        "url": "https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b99/1792069972364/Linje781-170826-130627.pdf"
+      },
+      "operatorUrl": "https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik",
+      "operator": "Östgötatrafiken",
+      "giltigFran": "2026-08-17",
+      "giltigTill": "2027-06-13",
+      "kalla": "https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b99/1792069972364/Linje781-170826-130627.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "hogmarso": [
+    // KÄLLA: https://kund.printhuset-sthlm.se/wa/w25.pdf (läst 2026-12-29)
+    {
+      "linje": "Waxholmsbolaget linje 25",
+      "krav": "alla",
+      "galler": "Alla turer mellan Furusund och Högmarsö, i båda riktningarna. Båten går fredag, lördag och söndag. Fredagens och söndagens turer är märkta B, lördagens C.",
+      "senast": [
+        {
+          "kod": "B",
+          // KÄLLA: https://kund.printhuset-sthlm.se/wa/w25.pdf (läst 2026-12-29)
+          "text": "Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 minst 2 timmar innan avgång från aktuell brygga, dock senast kl. 17.00."
+        },
+        {
+          "kod": "C",
+          // KÄLLA: https://kund.printhuset-sthlm.se/wa/w25.pdf (läst 2026-12-29)
+          "text": "Beställ resan i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00 senast kl. 19.00 dag före resdag."
+        }
+      ],
+      "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
+      "telefon": "+4686001000",
+      "tabell": {
+        "namn": "tabell 25",
+        "url": "https://kund.printhuset-sthlm.se/wa/w25.pdf"
+      },
+      "operatorUrl": "https://waxholmsbolaget.se/",
+      "operator": "Waxholmsbolaget",
+      "giltigFran": "2026-12-13",
+      "giltigTill": "2027-04-11",
+      "kalla": "https://kund.printhuset-sthlm.se/wa/w25.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "missjo": [
+    // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b98/1792069972341/linje777-170826-130627.pdf (läst 2026-12-29)
+    {
+      "linje": "Östgötatrafiken linje 777",
+      "krav": "alla",
+      "galler": "Alla resor med linje 777 mellan Tyrislöt och Missjö, i båda riktningarna. Båten går måndag till fredag och söndag.",
+      "senast": [
+        {
+          "kod": "Viktig information",
+          // KÄLLA: https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b98/1792069972341/linje777-170826-130627.pdf (läst 2026-12-29)
+          "text": "Alla resor måste förbeställas på telefon 0771-71 10 20 senast klockan 18:00 dagen före avresa."
+        }
+      ],
+      "via": "Telefon 0771-71 10 20",
+      "telefon": "+46771711020",
+      "tabell": {
+        "namn": "tidtabellen för linje 777",
+        "url": "https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b98/1792069972341/linje777-170826-130627.pdf"
+      },
+      "operatorUrl": "https://www.ostgotatrafiken.se/res-med-oss/bestallningstrafik/skargardstrafik/resa-med-skargardstrafik",
+      "operator": "Östgötatrafiken",
+      "giltigFran": "2026-08-17",
+      "giltigTill": "2027-06-13",
+      "kalla": "https://www.ostgotatrafiken.se/download/18.1ed171de1a12f87018c1b98/1792069972341/linje777-170826-130627.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "sottunga": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafiken Södra linjen",
+      "krav": "vissa",
+      "rubrik": "Vissa turer måste bokas i förväg",
+      "galler": "Tisdagens första tur från Långnäs till Sottunga och tisdagens sista tur från Kökar via Sottunga till Långnäs, när de är bränsleturer (B): udda veckor januari till april och 4 oktober till 31 december, varje vecka 1 maj till 8 juni och 17 augusti till 3 oktober. Från 9 juni till 16 augusti är ingen tur till eller från Sottunga märkt för bokning.",
+      "senast": [
+        {
+          "kod": "B januari till april och oktober till december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+          "text": "Trafikerar alla veckor, men udda veckor som bränsletur som bokas senast tors kl. 12:00 hos Ålandstrafiken."
+        },
+        {
+          "kod": "B maj till början av juni och mitten av augusti till början av oktober",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf (läst 2026-12-29)
+          "text": "Bränsletur bokas senast mån kl. 12:00 hos Ålandstrafiken."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "turlistan för Södra linjen 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/18.12.2026-sodra.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "strupo": [
+    // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf (läst 2026-12-29)
+    // KÄLLA: https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/ — "Båten går på helgfri måndag, onsdag och fredag.", "Bokning av resa ska ske senast vardagen före resdag till alla företag.", "Via telefon 070-444 57 08. Telefontider tisdag, torsdag och lördag kl. 15:00 -18:00.", "Trafiken körs av Lindhaga varv AB." (läst 2026-12-29)
+    {
+      "linje": "Kalmar länstrafiks båt Klintemåla–Strupö (Lindhaga varv)",
+      "krav": "alla",
+      "rubrik": "Länstrafikens båt måste alltid bokas i förväg",
+      "galler": "Alla turer i båda riktningarna (anmärkning C). Till Strupö går båten på helgfria måndagar, onsdagar och fredagar, från Strupö bara på måndagar och fredagar. Måndagens och fredagens turer går också den 25 mars och den 24 juni 2027.",
+      "senast": [
+        {
+          "kod": "C",
+          // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf (läst 2026-12-29)
+          "text": "OBS! resa måste bokas mellan 15.00-18.00 på 070-444 57 08 endast dagen före avresa. Tiderna i tabellen är cirkatider och kan komma att justeras vid bokning"
+        }
+      ],
+      "via": "Tel: 070-444 57 08. Länstrafikens webbplats anger telefontid tisdag, torsdag och lördag. Ska du åka på en måndag, ring redan på lördagen",
+      "telefon": "+46704445708",
+      "tabell": {
+        "namn": "tidtabellen till och från Klintemåla",
+        "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf"
+      },
+      "operatorUrl": "https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/",
+      "operator": "Kalmar länstrafik",
+      "giltigFran": "2026-08-17",
+      "giltigTill": "2027-08-15",
+      "kalla": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_klintemala_fr17aug-2026-15aug-2027pdf.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "vardo": [
+    // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+    {
+      "linje": "Ålandstrafikens Norra linjen, Hummelvik–Torsholma",
+      "krav": "vissa",
+      "rubrik": "Vissa turer måste bokas i förväg",
+      "galler": "Måndagens eftermiddagstur från Kumlinge till Hummelvik och måndagens tur mitt på dagen från Hummelvik, båda med M/S Knipan (anmärkning B). Övriga turer till och från Hummelvik är inte märkta för bokning. Vajerfärjan mellan Prästö och Töftö behöver du inte boka.",
+      "senast": [
+        {
+          "kod": "B, 1 januari till 8 juni och 17 augusti till 31 december",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Trafikerar alla veckor, men jämna veckor som bränsletur som bokas senast ons kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        },
+        {
+          "kod": "B, 9 juni till 16 augusti",
+          // KÄLLA: https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf (läst 2026-12-29)
+          "text": "Bränsletur som bokas senast fre kl. 12:00 hos Ålandstrafiken. Max 25 passagerare medtas på bränsletur."
+        }
+      ],
+      "via": "Ålandstrafiken, tel. +358 (0)18 25 600",
+      "telefon": "+3581825600",
+      "tabell": {
+        "namn": "Norra linjens turlista 2027",
+        "url": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf"
+      },
+      "operatorUrl": "https://www.alandstrafiken.ax/farjetrafik/farjornas-turlistor",
+      "operator": "Ålandstrafiken",
+      "giltigFran": "2027-01-01",
+      "giltigTill": "2027-12-31",
+      "kalla": "https://www.alandstrafiken.ax/sites/default/files/2026-12/17.12.2026-huto.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
   "kalvsund": [
     // KÄLLA: https://tidtabeller.vasttrafik.se/6296__0__LINE__20261213__20271211__953e0209-564e-4a60-a224-a20920d47007__2,0__2827796.html (läst 2026-12-29)
     {
@@ -1598,7 +1849,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 30",
         "url": "https://kund.printhuset-sthlm.se/wa/w30.pdf"
@@ -1749,7 +2000,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 16",
         "url": "https://kund.printhuset-sthlm.se/wa/w16.pdf"
@@ -1816,7 +2067,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 31",
         "url": "https://kund.printhuset-sthlm.se/wa/w31.pdf"
@@ -1853,7 +2104,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 10",
         "url": "https://kund.printhuset-sthlm.se/wa/w10.pdf"
@@ -1918,7 +2169,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 13",
         "url": "https://kund.printhuset-sthlm.se/wa/w13.pdf"
@@ -1960,7 +2211,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 11",
         "url": "https://kund.printhuset-sthlm.se/wa/w11.pdf"
@@ -1997,7 +2248,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 28",
         "url": "https://kund.printhuset-sthlm.se/wa/w28.pdf"
@@ -2083,7 +2334,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 16",
         "url": "https://kund.printhuset-sthlm.se/wa/w16.pdf"
@@ -2120,7 +2371,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 10",
         "url": "https://kund.printhuset-sthlm.se/wa/w10.pdf"
@@ -2180,7 +2431,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 13",
         "url": "https://kund.printhuset-sthlm.se/wa/w13.pdf"
@@ -2217,7 +2468,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 10",
         "url": "https://kund.printhuset-sthlm.se/wa/w10.pdf"
@@ -2282,7 +2533,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 13",
         "url": "https://kund.printhuset-sthlm.se/wa/w13.pdf"
@@ -2346,7 +2597,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 19",
         "url": "https://kund.printhuset-sthlm.se/wa/w19.pdf"
@@ -2378,7 +2629,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 29",
         "url": "https://kund.printhuset-sthlm.se/wa/w29.pdf"
@@ -2415,7 +2666,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 31",
         "url": "https://kund.printhuset-sthlm.se/wa/w31.pdf"
@@ -2490,7 +2741,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 14",
         "url": "https://kund.printhuset-sthlm.se/wa/w14.pdf"
@@ -2515,7 +2766,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 10",
         "url": "https://kund.printhuset-sthlm.se/wa/w10.pdf"
@@ -2547,7 +2798,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 22",
         "url": "https://kund.printhuset-sthlm.se/wa/w22.pdf"
@@ -2584,7 +2835,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 28",
         "url": "https://kund.printhuset-sthlm.se/wa/w28.pdf"
@@ -2621,7 +2872,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 19",
         "url": "https://kund.printhuset-sthlm.se/wa/w19.pdf"
@@ -2656,7 +2907,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 20",
         "url": "https://kund.printhuset-sthlm.se/wa/w20.pdf"
@@ -2688,7 +2939,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 28",
         "url": "https://kund.printhuset-sthlm.se/wa/w28.pdf"
@@ -2720,7 +2971,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 16",
         "url": "https://kund.printhuset-sthlm.se/wa/w16.pdf"
@@ -2750,7 +3001,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 17",
         "url": "https://kund.printhuset-sthlm.se/wa/w17.pdf"
@@ -2792,7 +3043,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 28",
         "url": "https://kund.printhuset-sthlm.se/wa/w28.pdf"
@@ -2824,7 +3075,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 4",
         "url": "https://kund.printhuset-sthlm.se/wa/w4.pdf"
@@ -2861,7 +3112,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
         }
       ],
       "via": "i SL-appen, på Waxholmsbolagets webb eller via kundtjänst 08-600 10 00",
-      "telefon": "+46860010000",
+      "telefon": "+4686001000",
       "tabell": {
         "namn": "tabell 21",
         "url": "https://kund.printhuset-sthlm.se/wa/w21.pdf"
@@ -2881,6 +3132,7 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
  * eller att texten säger att ingen beställning behövs). Testet i bestallning.test.ts kräver post eller undantag.
  */
 export const BESTALLNING_UNDANTAG: Record<string, string> = {
+  "gran": "Ingen linje med tidtabell: Länsstyrelsen anger att man tar sig hit med egen båt eller med bokad båttransport och hänvisar till Nordanstigs turistbyrå, så det finns inga turer med beställningsregel att visa.",
   "kobba-klintar": "Ingen gällande tabell: de fasta turerna med förbindelsebåten från museifartyget Pommern gick 20 juni till 16 augusti 2026, och ingen turlista för 2027 var publicerad hos föreningen 29 december 2026. Föreningen ställer inget krav på förbokning av de fasta turerna. Ordet gäller turer på andra tider, som beställs direkt hos skepparen när vädret tillåter och saknar beställningsgräns.",
   "silverskar": "Ingen linje med tidtabell: ön hyrs ut till en grupp i taget, och anläggningens egen båt från Skatan i Saltvik hämtar bara gäster som har bokat vistelsen. Det finns inga turer med beställningsregel att visa.",
   "hallo": "Från Kungshamn måste både utresan och hemresan bokas hos skepparen utanför högsommaren, enligt Utpost Hållö (utposthallo.se/transport) och HållöExpressen (halloexpressen.se): Zitabåten på våren, och HållöExpressen i juni före midsommar och från slutet av augusti till slutet av november. I högsommartrafiken, vecka 26 till 34, behövs ingen förbokning. Hållöfärjan från Smögen kör dagligen på sommaren och lördagar i maj, juni och september, och anger inget krav på bokning. Datumen på Utpostens sida saknar årtal och ingen tabell för 2027 var publicerad den 29 december 2026, så det finns ingen giltighetstid att visa i rutan.",
