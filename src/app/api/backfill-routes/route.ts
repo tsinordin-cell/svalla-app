@@ -16,6 +16,7 @@ export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { buildRoutePoints }          from '@/lib/routeSmooth'
+import { doljStartOchMal }           from '@/lib/doljStartMal'
 import { checkRateLimit }            from '@/lib/rateLimit'
 import { bearerArHemlighet }         from '@/lib/cronAuth'
 import { fetchAllGpsPoints } from '@/lib/gpsRows'
@@ -68,7 +69,7 @@ export async function POST(req: NextRequest) {
     }))
 
     // 4. Run the same smoothing pipeline used in /spara (dynamic cap)
-    const routePoints = buildRoutePoints(raw)
+    const routePoints = doljStartOchMal(buildRoutePoints(raw))
     if (!routePoints) { skipped++; continue }
 
     // 5. Update the trip
