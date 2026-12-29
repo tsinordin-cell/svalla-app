@@ -42,7 +42,7 @@ export default function OarVy({ kort }: { kort: Kort[] }) {
           <div className="ob-kartyta">
             <OmbordKarta nalar={kort.map(x => ({ id: x.slug, namn: x.namn, lat: x.lat, lng: x.lng, lage: x.slug === vald ? 'nu' : 'vantar' }))}
               bat={null} vy={k ? { typ: 'plats', lat: k.lat, lng: k.lng, zoom: 12.3 } : { typ: 'allt' }} tackt={tackt ?? 0}
-              luftTopp={k?.foto && window.innerWidth < 900 ? 130 : 60} onNal={valj} foljText={k ? `Visa ${k.namn}` : 'Visa alla öar'} etikett="Karta med Thorkel på öarna" />
+              luftTopp={k ? 96 : 60} luftHoger={k?.foto && window.innerWidth < 900 ? 104 : 0} onNal={valj} foljText={k ? `Visa ${k.namn}` : 'Visa alla öar'} etikett="Karta med Thorkel på öarna" />
           </div>
           <div className="ob-glas">
             {k
@@ -72,7 +72,7 @@ export default function OarVy({ kort }: { kort: Kort[] }) {
             {k ? (
               <div key={k.slug} className="ob-kliv">
                 <dl className="ob-fakta">
-                  <div><dt>Enklaste vägen dit</dt><dd>{k.vag.satt} från {k.vag.fran}{k.vag.tid && <>. <b>{k.vag.tid}</b></>}</dd></div>
+                  <div><dt>Enklaste vägen dit</dt><dd>{k.vag.satt.includes(' från ') ? k.vag.satt : `${k.vag.satt} från ${k.vag.fran}`}{k.vag.tid && <>. <b>{k.vag.tid}</b></>}</dd></div>
                   <div><dt>Kort historia</dt><dd>{k.historia}</dd></div>
                 </dl>
                 <Link href={`/o/${k.slug}`} prefetch={false} className="ob-start" style={{ textDecoration: 'none' }}>Allt om {k.namn}<Icon name="arrowRight" size={18} stroke={2.4} /></Link>
