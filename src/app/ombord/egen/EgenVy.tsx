@@ -159,7 +159,7 @@ export default function EgenVy() {
                 id: k.id, namn: k.namn.sv, lat: k.lat!, lng: k.lng!, liten: k.liten,
                 lage: k.id === nu?.klipp.id ? 'nu' as const : horda.includes(k.id) ? 'klar' as const : 'vantar' as const,
               }))}
-              vy={lage ? { typ: 'plats', lat: lage.lat, lng: lage.lng, zoom: nu ? 13 : 12.5 } : { typ: 'allt' }}
+              vy={lage ? { typ: 'plats', lat: lage.lat, lng: lage.lng, sida: nu?.sida, zoom: nu ? 13 : 12.5 } : { typ: 'allt' }}
               onNal={id => { const k = PLATSER.find(x => x.id === id); if (k && lage) beratta(k, sidan(lage, k), false) }}
               folj={folj} foljText={lage ? 'Följ båten' : 'Visa allt'} etikett="Karta med båten och platserna Thorkel berättar om" />
           </div>
@@ -172,7 +172,7 @@ export default function EgenVy() {
           {foto && nu && (
             <figure className="ob-vykort" key={nu.klipp.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={foto.url} alt="" />
+              <img src={foto.url} alt="" style={{ backgroundImage: `url("${foto.url.replace('/1280px-', '/330px-')}")` }} />
               <figcaption>{nu.klipp.namn.sv}</figcaption>
             </figure>
           )}
@@ -206,10 +206,10 @@ export default function EgenVy() {
                   </span>
                 </p>
                 <div className="ob-strack" aria-hidden>{(nu ? nu.rader : ['']).map((_, i) => <i key={i} className={nu && i <= mening ? 'pa' : undefined} />)}</div>
-                {synlig && <SerDen key={synlig.id} klipp={synlig} sprak="sv" har={stamplar.includes(synlig.id)} ge={ge} />}
                 <div className="ob-knappar">
                   <button type="button" className="ob-play" onClick={paus}>{kor ? <PausIkon /> : <PlayIkon />}{kor ? 'Pausa' : 'Fortsätt'}</button>
                 </div>
+                {synlig && <SerDen key={synlig.id} klipp={synlig} sprak="sv" har={stamplar.includes(synlig.id)} ge={ge} />}
                 {lage && nara.length > 0 && (
                   <>
                     <h2>Närmast dig</h2>
