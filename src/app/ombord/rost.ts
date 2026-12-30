@@ -62,22 +62,34 @@ export function vack(fil?: string) {
   a.play().then(() => { if (a.muted) { a.pause(); a.currentTime = 0 } }).catch(() => {}).finally(() => { a.muted = false })
 }
 
-/** Skeppsklockan: ett slag innan Thorkel börjar, så att man hinner titta upp. Svaret är hur länge den låter. */
-function klang(): number {
+/** Så långt före en historia slår skeppsklockan, så att man hinner titta upp. */
+export const KLOCKA_MS = 2000
+const KLOCKVAL = 'ob-klocka'
+/** Skeppsklockan är på tills man stänger av den. Valet ligger kvar i telefonen. */
+export function klockanPa(): boolean {
+  try { return localStorage.getItem(KLOCKVAL) !== 'av' } catch { return true }
+}
+export function sattKlockan(pa: boolean) {
+  try { if (pa) localStorage.removeItem(KLOCKVAL); else localStorage.setItem(KLOCKVAL, 'av') } catch { /* privat läge */ }
+}
+
+/** Ett mjukt slag i skeppsklockan. Tonerna räknas fram här, det finns ingen inspelning. Svaret är hur länge Thorkel ska vänta. */
+export function klang(): number {
   const y = ljudyta
-  if (!y || y.state !== 'running') return 0
+  if (!y || y.state !== 'running' || !klockanPa()) return 0
   const nu = y.currentTime
-  for (const [hz, styrka, tid] of [[1046, 0.16, 1.5], [2093, 0.07, 0.9], [2794, 0.045, 0.6], [4186, 0.02, 0.35]] as const) {
+  // Två nästan lika toner ger det långsamma svajet i en riktig klocka.
+  for (const [hz, styrka, tid] of [[784, 0.11, 2.4], [786.5, 0.05, 2.4], [1568, 0.045, 1.5], [2116, 0.022, 0.9], [3136, 0.008, 0.45]] as const) {
     const ton = y.createOscillator(), volym = y.createGain()
     ton.frequency.value = hz
     volym.gain.setValueAtTime(0, nu)
-    volym.gain.linearRampToValueAtTime(styrka, nu + 0.006)
+    volym.gain.linearRampToValueAtTime(styrka, nu + 0.014)
     volym.gain.exponentialRampToValueAtTime(0.0001, nu + tid)
     ton.connect(volym).connect(y.destination)
     ton.start(nu)
     ton.stop(nu + tid)
   }
-  return 1100
+  return KLOCKA_MS
 }
 
 /** Ett kort slag för varje siffra när man räknar in, och ett ljusare på Nu. */

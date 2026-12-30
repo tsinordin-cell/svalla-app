@@ -216,6 +216,13 @@ export const OB_CSS = `
 .ob .ob-svar h2{margin:8px 0 6px;color:inherit;font-family:var(--font-playfair,'Playfair Display'),Georgia,serif;font-size:24px}
 .ob-svar p{margin:4px 0 0;font-size:16px;line-height:1.45}
 .ob-lankknapp{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:700;color:var(--sea)}
+.ob-klockval{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:52px;display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;font-weight:600;color:var(--txt)}
+.ob-klockval>span{flex:1}
+.ob-klockval svg{flex:none;color:var(--sea)}
+.ob-klockval i{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--txt2) 80%,transparent);transition:background .2s}
+.ob-klockval i::before{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:white;transition:transform .2s}
+.ob-klockval[aria-checked="true"] i{background:var(--ob-knapp)}
+.ob-klockval[aria-checked="true"] i::before{transform:translateX(18px)}
 .ob-prov{display:flex;width:fit-content;margin:4px auto 0;padding:0 12px}
 .ob-vald{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;line-height:1.35;color:var(--txt2)}
 .ob-vald .ob-lankknapp{flex:none;padding:0 4px}

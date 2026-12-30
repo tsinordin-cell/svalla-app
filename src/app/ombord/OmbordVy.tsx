@@ -21,11 +21,12 @@ import { ljudnyckel, type Linje, type LinjeId } from './linjetyp'
 import Kod from './Kod'
 import Fragan, { Facit } from './Fragan'
 import { FRAGA_FORE, FRAGOR } from './fragor'
+import Klockval from './Klockval'
 import Resekort from './Resekort'
 import Samling from './Samling'
 import Stamplar, { SerDen, useStamplar } from './Stamplar'
 import { fotoUrl, gissaTur, kannetecken, LANGT_BORT_KM, klippHar, kmVid, meningar, minutVid, motLinjen, omTid, ord, rimligt, sidaFor, skrift, storText, turMin, vartTitta, vykortUrl } from './linje'
-import { bakat, forbered, las, tyst, vack } from './rost'
+import { bakat, forbered, klang, KLOCKA_MS, las, tyst, vack } from './rost'
 import { OB_CSS } from './stil'
 import { IgenIkon, Laddar, LjudIkon, NastaIkon, PausIkon, PlayIkon } from './ikoner'
 import Flikar from './Flikar'
@@ -169,7 +170,7 @@ export default function OmbordVy() {
 
   const bat = useRef<Bat>({ km: 0, riktning: 'ut' })
   /** Det som ändras under resan och läses varje bildruta. */
-  const m = useRef({ tid: 0, akt: null as string | null, horda: new Set<string>(), kor: false, ljud: true, fragar: false })
+  const m = useRef({ tid: 0, akt: null as string | null, horda: new Set<string>(), kor: false, ljud: true, fragar: false, ringt: '' })
   /** När man kom med på turen, i minuter. null tills positionen är känd. */
   const franMin = useRef<number | null>(null)
   /** Senast kända läge i minuter på turen. Härifrån räknar tidtabellen när positionen saknas. */
@@ -273,7 +274,7 @@ export default function OmbordVy() {
 
   const borja = (s: Satt, fran = Date.now()) => {
     setSamling(null); setGissning(null)
-    m.current.horda = new Set()
+    m.current.horda = new Set(); m.current.ringt = ''
     ankare.current = s === 'ihop' ? { tid: 0, vid: fran } : null
     tillTid(s === 'ihop' ? Math.min(slutMin, Math.max(0, (Date.now() - fran) / 60_000)) : 0)
     franMin.current = s === 'gps' ? null : m.current.tid
@@ -394,6 +395,9 @@ export default function OmbordVy() {
       bat.current = { km: kmVid(tid, tur, riktning, L), riktning }
       setMinut(tid)
       if (!m.current.kor || m.current.akt) return
+      // Tillsammans börjar historien på slaget. Då ringer klockan före, lika för alla.
+      const strax = ihop && m.current.ljud ? plan.find(x => x[1] > tid && x[1] - tid <= KLOCKA_MS / 60_000 && !m.current.horda.has(x[0])) : undefined
+      if (strax && strax[0] !== 'hej' && m.current.ringt !== strax[0]) { m.current.ringt = strax[0]; klang() }
       const p = plan.find(x => !m.current.horda.has(x[0]) && tid >= x[1] && tid < x[1] + MISSAD_EFTER)
       // Tillsammans hoppar alla in på samma sekund. Då spelar telefonerna lika, även för den som kom sent.
       if (p) beratta(hitta(p[0])!, ihop ? { fran: (tid - p[1]) * 60, takt: () => (Date.now() - a.vid) / 1000 + (a.tid - p[1]) * 60 } : { klocka: true })
@@ -684,6 +688,7 @@ export default function OmbordVy() {
                     {L.barn.includes(sprak) && <Val namn={t.vem} varde={barn ? 'barn' : 'vuxna'} satt={v => setBarn(v === 'barn')} val={[['vuxna', t.vuxna], ['barn', t.barnen]]} />}
                     {valjHall}
                     <Val namn={t.bat} varde={tur} satt={setTur} val={L.turer.map(x => [x, `${turMin(x, riktning, L)} min`])} />
+                    <Klockval sprak={sprak} />
                   </div>
                 )}
                 <p className="ob-sparat"><Icon name="music" size={15} stroke={2.2} />{t.horlurar}</p>
@@ -722,6 +727,7 @@ export default function OmbordVy() {
                 </div>
                 {!nu && horda.includes(L.svar.id) && <Facit linje={L.id} sprak={sprak} vald={gissning} />}
                 {synlig && <SerDen key={synlig.id} klipp={synlig} sprak={sprak} har={stamplar.includes(synlig.id)} ge={geStampel} />}
+                <Klockval sprak={sprak} tyst={!!nu || !ljud} />
                 {satt === 'ihop' && lank && (
                   <div className="ob-ihop">
                     <Kod text={lank} etikett={t.ihopKod} />
