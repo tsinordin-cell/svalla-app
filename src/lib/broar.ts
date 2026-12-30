@@ -20,6 +20,7 @@
  */
 import karta from './data/broar-i-kartan.json'
 import register from './data/broregister.json'
+import passager from './data/farbara-passager.json'
 
 export type Bro = {
   namn: string
@@ -39,6 +40,25 @@ export type Bro = {
 }
 
 export const BROAR: Bro[] = (register as { broar: Bro[] }).broar
+
+const OPPNAS_I_PASSAGE = new Set(
+  (passager as unknown as { passager: Array<{ namn: string; oppningsbarBro?: unknown }> }).passager
+    .filter(p => p.oppningsbarBro).map(p => p.namn),
+)
+
+/**
+ * En fast bro: den öppnas inte, så en båt som är högre än bron kommer inte
+ * förbi. En bro som öppnas stoppar ingen, och stängs därför aldrig för en rutt.
+ * Uppgiften om att bron öppnas står på bron eller på passagen som bär den.
+ */
+export function arFastBro(bro: Bro): boolean {
+  return !bro.oppningsbarBro && !(bro.passage && OPPNAS_I_PASSAGE.has(bro.passage))
+}
+
+/** Varje brodel i kartan som en linje: [lat, lng, lat, lng, ...], och bron den hör till (null om den saknas i registret). */
+export function brodelar(): Array<{ bro: Bro | null; p: number[] }> {
+  return DELAR.map(d => ({ bro: d.b === undefined ? null : BROAR[d.b]!, p: d.p }))
+}
 
 export type Brotraff = {
   /** Bron ur registret, eller null för en bro i kartan som saknas där. */

@@ -31,7 +31,9 @@ import { estimateTravelTime, marginalFor, FARTSTEG, MARGINAL, type BoatProfile }
 import { useEgenFart } from '@/lib/egenFart'
 import Icon from '@/components/Icon'
 import { REGISTRET_HAMTAT, datumText, gallerDen, idagISverige, omradeText, skyddsomradeRubrik, skyddsomradeSammanfattning, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
-import { passageRubrik, passageSammanfattning, passageUppmaning, type PassageRad } from '@/lib/passageText'
+import { passageRubrik, passageSammanfattning, passageUppmaning, hojdBesked, type PassageRad } from '@/lib/passageText'
+import { FORVALD_HOJD_M, HOJDSTEG, HOJDMARGINAL_M, forLagaBroar, valjVag } from '@/lib/batHojd'
+import { useEgenHojd } from '@/lib/egenHojd'
 import { useDagsljus } from './PlaneraDagsljus'
 import { ViaKontext, viaSok } from './viaKontext'
 import { useDragbartArk } from './dragbartArk'
@@ -139,6 +141,12 @@ export default function PlaneraRouteSection({
   const [batt, setBatt] = useState<BoatProfile>('segel')
   // Farten per båttyp, användarens egen om den är inställd (src/lib/egenFart.ts).
   const [fart, sattFart] = useEgenFart()
+  // Båtens höjd över vattnet, och ruttens andra vägar för båtar som inte går
+  // under en bro på den vanliga (src/lib/hojdvarianter.ts). Valet görs här i
+  // webbläsaren, så ett byte mellan segel, motor och kajak ritar om direkt.
+  const [hojd, sattHojd] = useEgenHojd()
+  type Hojdsteg = { over: number; path: [number, number][] | null; passager: PassageRad[]; skyddsomraden: SkyddsomradeForKlient[] }
+  const [hojdsteg, setHojdsteg] = useState<Hojdsteg[]>([])
   const [visaFart, setVisaFart] = useState(false)
   // Panelen går att dra ner så att kartan fyller skärmen (dragbartArk.ts).
   const arkRef = useRef<HTMLDivElement>(null)
@@ -247,11 +255,24 @@ export default function PlaneraRouteSection({
   }, [])
 
   const viaAktiv = valda.length > 0 && via !== null
-  const visadPath = viaAktiv ? via.path : seaPath
+  // Steget som gäller för båtens höjd. Med stopp på vägen räknas vägen vid
+  // anropet och har inga steg: då varnar raden om bron i stället.
+  const { visas: stegVag, ingenVag } = viaAktiv ? { visas: null, ingenVag: false } : valjVag(hojdsteg, hojd[batt])
+  const visadPath = viaAktiv ? via.path : stegVag ? stegVag.path : seaPath
   const visadQuality = viaAktiv ? via.quality : quality
-  const visadPassager = viaAktiv ? via.passager : passager
-  const visadSkydd = viaAktiv ? via.skyddsomraden : skyddsomraden
-  const visadKm = viaAktiv ? Math.max(1, Math.round(pathKm(via.path))) : routeKm
+  const visadPassager = viaAktiv ? via.passager : stegVag ? stegVag.passager : passager
+  const visadSkydd = viaAktiv ? via.skyddsomraden : stegVag ? stegVag.skyddsomraden : skyddsomraden
+  const visadKm = viaAktiv ? Math.max(1, Math.round(pathKm(via.path))) : stegVag ? Math.max(1, Math.round(pathKm(stegVag.path!))) : routeKm
+  const forLaga = forLagaBroar(visadPassager, hojd[batt])
+  const hojdRad = status !== 'ready' || visadQuality === 'unavailable' ? null : hojdBesked({
+    batHojdM: hojd[batt], marginalM: HOJDMARGINAL_M, forLaga,
+    undvikna: stegVag ? forLagaBroar(passager, hojd[batt]) : [],
+    ingenVag,
+    // Skillnaden mellan sträckorna så som de står på sidan, i hela kilometer.
+    kmLangre: stegVag ? visadKm - routeKm : null,
+  })
+  // Höjden står bara ut där den spelar roll: när en bro finns på någon av vägarna.
+  const hojdSpelarRoll = hojdsteg.length > 0 || visadPassager.some(p => p.segelfriHojdM != null) || passager.some(p => p.segelfriHojdM != null)
   // Fågelvägen via de valda stoppen, för omvägskvoten nedan.
   const fagelKm = viaAktiv
     ? pathKm([
@@ -273,7 +294,7 @@ export default function PlaneraRouteSection({
       // routeId skickas så API:n kan läsa/skriva DB-cache (2026-05-23 P2)
       body: JSON.stringify({ startLat, startLng, endLat, endLng, routeId }),
     })
-      .then(r => r.ok ? r.json() as Promise<{ path: [number, number][] | null; quality?: RouteQuality; validated?: boolean; confidence?: number; reason?: UnavailableReason | null; skyddsomraden?: SkyddsomradeForKlient[]; passager?: Array<{ namn: string; maxDjupM: number | null; segelfriHojdM: number | null }> }> : Promise.reject(r.status))
+      .then(r => r.ok ? r.json() as Promise<{ path: [number, number][] | null; quality?: RouteQuality; validated?: boolean; confidence?: number; reason?: UnavailableReason | null; skyddsomraden?: SkyddsomradeForKlient[]; hojdsteg?: Hojdsteg[]; passager?: Array<{ namn: string; maxDjupM: number | null; segelfriHojdM: number | null }> }> : Promise.reject(r.status))
       .then(data => {
         if (cancelled) return
         // path kan vara null när quality === 'unavailable' — då rendrar vi
@@ -281,6 +302,7 @@ export default function PlaneraRouteSection({
         setSeaPath(data.path)
         setPassager(Array.isArray(data.passager) ? data.passager : [])
         setSkyddsomraden(Array.isArray(data.skyddsomraden) ? data.skyddsomraden : [])
+        setHojdsteg(Array.isArray(data.hojdsteg) ? data.hojdsteg : [])
         setQuality(data.quality ?? null)
         setReason(data.reason ?? null)
         if (data.path && data.path.length > 1) {
@@ -331,7 +353,11 @@ export default function PlaneraRouteSection({
     status === 'ready' && fagelKm > 0.5 && visadKm > 0
       ? visadKm / fagelKm
       : null
-  const orimligOmvag = omvagsKvot !== null && omvagsKvot > OMVAG_TROSKEL
+  // En väg som är lagd om för båtens höjd är längre med flit, och höjdbeskedet
+  // säger varför. Då avgör ruttens vanliga väg om varningen visas. MÄTT
+  // 2026-12-30: annars fick 11 rutter varningen bara av höjdvarianten.
+  // Talen i varningen är den visade vägens, samma som står på sidan.
+  const orimligOmvag = omvagsKvot !== null && (stegVag ? routeKm / fagelKm : omvagsKvot) > OMVAG_TROSKEL
 
   const qualityBanner = ((): { tone: 'success' | 'warning' | 'danger' | 'info'; label: string; desc: string } | null => {
     if (status !== 'ready' || !visadQuality) return null
@@ -538,7 +564,9 @@ export default function PlaneraRouteSection({
                 </span>
               </>
             )}
-            {godkand && qualityBanner && !raknar && (
+            {/* Bocken döljs när båten inte går under en bro på vägen: sjövägen
+                är rätt räknad, men ihop med den röda varningen säger den emot sig. */}
+            {godkand && qualityBanner && !raknar && hojdRad?.ton !== 'danger' && (
               <>
                 {viaAktiv && <span aria-hidden>·</span>}
                 <button
@@ -598,6 +626,30 @@ export default function PlaneraRouteSection({
               <div style={{ marginTop: 14 }}>
                 <Segment val={batt} setVal={setBatt} />
               </div>
+              {/* Båtens höjd, direkt under valet av båt så att beskedet syns utan
+                  att bläddra: antingen är rutten lagd om för att båten inte går
+                  under en bro på närmaste vägen, eller så går den inte under en
+                  bro på vägen som visas. Se hojdBesked i passageText.ts. */}
+              {hojdRad && (
+                <div role={hojdRad.ton === 'danger' ? 'alert' : undefined} style={{
+                  display: 'flex', alignItems: 'flex-start', gap: 10,
+                  background: hojdRad.ton === 'danger' ? 'rgba(198,64,64,0.08)' : 'rgba(30,92,130,0.08)',
+                  border: `1px solid ${hojdRad.ton === 'danger' ? 'rgba(198,64,64,0.26)' : 'rgba(30,92,130,0.24)'}`,
+                  borderRadius: 14, padding: '10px 14px', marginTop: 14, fontSize: 14,
+                  // Temats egna textfärger: de fasta färgerna i toneFarg MÄTTES 2026-12-30
+                  // till 2,2:1 mot den mörka ytan.
+                  color: hojdRad.ton === 'danger' ? 'var(--red-text)' : 'var(--sea)',
+                }}>
+                  <ToneIkon tone={hojdRad.ton} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontWeight: 700, marginBottom: 2 }}>{hojdRad.rubrik}</div>
+                    <div style={{ lineHeight: 1.45 }}>
+                      {hojdRad.text}{' '}
+                      <button type="button" onClick={() => setVisaFart(true)} style={{ all: 'unset', cursor: 'pointer', fontWeight: 650, textDecoration: 'underline' }}>Ändra höjd</button>
+                    </div>
+                  </div>
+                </div>
+              )}
               <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', marginTop: 14, color: 'var(--txt)' }}>
                 <div style={tidStil}>
                   <Tid p={batt} km={visadKm} knop={fart[batt]} />
@@ -611,6 +663,7 @@ export default function PlaneraRouteSection({
                   >
                     {/* Två hela bitar: på en smal skärm hamnar "Ändra" på egen rad i stället för att texten bryts mitt i. */}
                     <span style={{ whiteSpace: 'nowrap' }}>Restid i {komma(fart[batt])} knop</span>
+                    {hojdSpelarRoll && <span style={{ whiteSpace: 'nowrap' }}>Höjd {komma(hojd[batt])} m</span>}
                     <span style={{ whiteSpace: 'nowrap', color: 'var(--sea)', fontWeight: 650 }}>{visaFart ? 'Klar' : 'Ändra'}</span>
                   </button>
                 </div>
@@ -642,6 +695,20 @@ export default function PlaneraRouteSection({
                   </div>
                   <div style={{ ...ETIKETT, lineHeight: 1.45 }}>
                     Restiden är sträckan delad med farten. Ställ in den fart din båt brukar hålla. Den sparas på den här enheten.
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(0,30,50,0.08)' }}>
+                    <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 650, color: 'var(--txt)' }}>Båtens höjd över vattnet</span>
+                    <Stegknapp tecken="−" namn="Lägre båt" av={hojd[batt] <= HOJDSTEG[batt].min} tryck={() => sattHojd(batt, hojd[batt] - HOJDSTEG[batt].steg)} />
+                    <span aria-live="polite" style={{ ...SIFFROR, minWidth: 74, textAlign: 'center', fontSize: 18, fontWeight: 700, color: 'var(--txt)' }}>
+                      {komma(hojd[batt])} <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--txt3)', letterSpacing: 0 }}>m</span>
+                    </span>
+                    <Stegknapp tecken="+" namn="Högre båt" av={hojd[batt] >= HOJDSTEG[batt].max} tryck={() => sattHojd(batt, hojd[batt] + HOJDSTEG[batt].steg)} />
+                  </div>
+                  <div style={{ ...ETIKETT, lineHeight: 1.45 }}>
+                    Vi räknar med {komma(HOJDMARGINAL_M)} m till godo under fasta broar.{' '}
+                    {hojd[batt] === FORVALD_HOJD_M[batt]
+                      ? `Höjden är ett förval för ${BATT_NAMN[batt]}. Ställ in din egen båts, från vattenytan till högsta punkten.`
+                      : 'Mät från vattenytan till båtens högsta punkt. Höjden sparas på den här enheten.'}
                   </div>
                 </div>
               )}
@@ -702,6 +769,7 @@ export default function PlaneraRouteSection({
                           <>: vi känner inte {p.namn.includes(p.broMedOkandHojd) ? 'brons' : `${p.broMedOkandHojd}s`} segelfria höjd. Läs av den i sjökortet innan du går under med mast.</>
                         )}
                         {p.anmarkning && <> {p.anmarkning}</>}
+                        {forLaga.includes(p) && <strong style={{ color: 'var(--red-text)' }}> För låg för din båt ({komma(hojd[batt])} m).</strong>}
                       </div>
                     )
                   })}

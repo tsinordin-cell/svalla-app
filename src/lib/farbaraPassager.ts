@@ -20,7 +20,7 @@
  * data/farbara-passager.json.
  */
 import data from './data/farbara-passager.json'
-import { broarLangsRutt } from './broar'
+import { BROAR, broarLangsRutt } from './broar'
 
 /**
  * Öppningsbar bro över passagen.
@@ -228,7 +228,12 @@ export type PassageForKlient = {
   bro: boolean
   /** En mening till på raden, annars null. */
   anmarkning: string | null
+  /** Brons namn när raden är en passage som bär en bros uppgifter, annars null. Används i beskedet om båtens höjd. */
+  broNamn: string | null
 }
+
+/** Bron som en passage bär uppgifterna för (broregistrets fält passage). */
+const BRO_I_PASSAGE = new Map(BROAR.filter(b => b.passage).map(b => [b.passage!, b.namn]))
 
 export function tillKlient(p: Passage): PassageForKlient {
   return {
@@ -240,5 +245,6 @@ export function tillKlient(p: Passage): PassageForKlient {
     broMedOkandHojd: p.broMedOkandHojd ?? null,
     bro: p.arBro ?? false,
     anmarkning: p.anmarkning ?? null,
+    broNamn: BRO_I_PASSAGE.get(p.namn) ?? null,
   }
 }

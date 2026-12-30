@@ -91,6 +91,15 @@ Det här läses innan en hamn, en rutt eller en passage läggs in:
    hos Sjöfartsverket). Spärr i bygget: `src/lib/broar.test.ts` fäller bygget
    om en färdigräknad rutt går under en bro som saknas i registret eller
    saknar läst höjd utan att stå i `UNDANTAG`.
+   Ändras rutterna, broarna eller något i ruttunderlaget (raster, masker,
+   passager, zoner, tillträdesförbud, kända grund) ska vägarna för höga båtar
+   räknas om: `npx tsx scripts/bygg-hojdvarianter.ts` (cirka tio minuter).
+   Skriptet stannar om en sådan väg går under en bro som saknas i registret,
+   och `src/lib/hojdvarianter.test.ts` fäller bygget om filen är inaktuell.
+   Vägsökningens kod ingår inte i fingeravtrycket: ändras den ska skriptet
+   köras ändå. Handkontrollerna i punkt 1 och 4 körs också på de vägarna:
+   `npx tsx scripts/bygg-hojdvarianter.ts --som-rutter=<fil>` och sedan
+   kontrollskriptet med `--fil=<fil>`.
 3. **Trånga sund.** Står i `src/lib/data/farbara-passager.json`, bekräftade av
    någon som känner vattnen (regeln står överst i filen). Spärr i bygget:
    `src/lib/passagezoner.test.ts`.
