@@ -105,6 +105,19 @@ export const OB_CSS = `
 .ob-scen{position:relative}
 .ob-scen .ob-yta{opacity:0;transition:opacity 1.1s ease}
 .ob-scen{--ob-vatten:#aad3df;background:var(--ob-vatten)}
+.ob-missad.ob-hem{margin:0 0 14px;padding:12px 14px}
+.ob-sankt{pointer-events:none}
+.ob-sankt>div{position:relative;width:180px;height:96px;opacity:0;transition:opacity .8s}
+.ob-sankt>.ob-sankt-pa{opacity:1}
+.ob-sankt img{position:absolute;filter:grayscale(1);height:auto;max-width:none;opacity:0;animation:ob-sjunk 2.6s ease-in both}
+.ob-sankt span{position:absolute;left:8%;top:22%;width:84px;color:color-mix(in srgb,saddlebrown 55%,black);opacity:0}
+.ob-sankt span+span{left:50%;top:40%;width:70px}
+.ob-sankt span svg{display:block;width:100%;filter:drop-shadow(0 0 2px white)}
+.ob-sankt-skepp span{animation:ob-skepp 7s ease-in-out both}
+.ob-sankt-skepp span+span{animation-delay:1.8s}
+@keyframes ob-sjunk{0%{opacity:0;transform:translateY(-64px)}25%{opacity:1}60%{opacity:1;transform:translateY(0)}100%{opacity:.72;transform:translateY(7px) scale(.86)}}
+@keyframes ob-skepp{0%{opacity:0;transform:translateY(-16px)}22%{opacity:1;transform:translateY(-8px)}100%{opacity:.7;transform:translateY(16px) rotate(-11deg)}}
+@media (prefers-reduced-motion:reduce){.ob-sankt img{animation:none;opacity:.8}.ob-sankt span{animation:none}.ob-sankt-skepp span{opacity:.8}}
 .ob-scen[data-ljus="solnedgang"]{--ob-vatten:#a3b9cc}
 .ob-scen[data-ljus="kvall"]{--ob-vatten:#0c1f2c}
 .ob-scen[data-ljus="solnedgang"] .ob-himmel{background:linear-gradient(rgba(255,160,90,.2),transparent 55%)}

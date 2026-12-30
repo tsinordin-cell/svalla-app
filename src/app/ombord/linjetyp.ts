@@ -37,6 +37,13 @@ export type Linje = {
   ansikten?: string[]
   /** Meningarna som är gåtans svar. */
   svar: { id: string; fran: number; till?: number }
+  /**
+   * Det som sänktes i vattnet, när svaret handlar om det. Talen är meningen då stenarna faller och då skeppen sjunker.
+   * `slut` är meningen då kartan går tillbaka till båten.
+   */
+  sankt?: { lat: number; lng: number; vuxna: [sten: number, skepp: number, slut: number]; barn: [sten: number, skepp: number, slut: number] }
+  /** Bolagets egen sida med tidtabeller. Vi skriver inga klockslag själva, de byts flera gånger om året. */
+  tidtabell?: { bolag: string; url: string }
   kannetecken?: Record<string, Ord>
   /** Öar på svalla.se att gå vidare till när man är framme: sidan, namnet och historien med fotot. */
   vidare: Array<[slug: string, namn: string, klipp: string]>

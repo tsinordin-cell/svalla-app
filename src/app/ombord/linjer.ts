@@ -10,6 +10,10 @@ export const VAXHOLM: Linje = {
   sprak: inspelade('vaxholm', KLIPP, LJUDFILER), barn: inspelade('vaxholm', KLIPP, LJUDFILER, 'barn-'),
   ansikten: ['kastell', 'fjader', 'hoggarn', 'tynningo', 'vaxholm'],
   svar: { id: 'svar', fran: 0, till: -1 },
+  // Oxdjupet, sundet mellan Rindö och Värmdö. Plats: OpenStreetMap, mitt i sundet vid Fredriksborgs fästning (läst 2026-12-30).
+  sankt: { lat: 59.4012, lng: 18.4384, vuxna: [1, 3, 6], barn: [2, 2, 4] },
+  // Läst 2026-12-30: "Waxholmsbolaget byter tidtabell fyra gånger om året".
+  tidtabell: { bolag: 'Waxholmsbolaget', url: 'https://waxholmsbolaget.se/reseplanering/tidtabeller' },
   vidare: [['vaxholm', 'Vaxholm', 'vaxholm'], ['grinda', 'Grinda', 'grinda'], ['fjaderholmarna', 'Fjäderholmarna', 'fjader']],
 }
 

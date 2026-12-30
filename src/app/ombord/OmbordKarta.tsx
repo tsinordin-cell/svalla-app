@@ -10,7 +10,7 @@ import { hamtaMaplibre } from '@/app/upptack/maplibre'
 import { webglFinns } from '@/lib/kartskydd'
 import { BASKARTA_ATTR } from '@/lib/baskarta'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
-import { skapaScen, varmUpp, type Nal, type Scen, type Vy } from './scen'
+import { skapaScen, varmUpp, type Nal, type Sankt, type Scen, type Vy } from './scen'
 import { Farja } from './ikoner'
 import { ljusUte, valtLjus } from './ljus'
 import type { Bat } from './typer'
@@ -37,12 +37,14 @@ type Props = {
   folj?: number
   /** Egen båt utan linje: var telefonen är och vart den är på väg. */
   egen?: { lat: number; lng: number; kurs: number } | null
+  /** Det som sjunker i vattnet medan svaret berättas. */
+  sankt?: Sankt | null
   etikett: string
   /** Kartan syns. Då är nätet ledigt för resten. */
   onKlar?: () => void
 }
 
-export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, etikett, onKlar }: Props) {
+export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, sankt = null, etikett, onKlar }: Props) {
   const ruta = useRef<HTMLDivElement>(null)
   const scen = useRef<Scen | null>(null)
   const nu = useRef({ nalar, vy, tackt, luftTopp, luftHoger, onNal, onKlar })
@@ -85,6 +87,8 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
   const vyNyckel = JSON.stringify(vy)
   const egenFolj = folj !== undefined
   useEffect(() => { scen.current?.vy(nu.current.vy, egenFolj) }, [vyNyckel, egenFolj])
+  const sankNyckel = sankt && JSON.stringify(sankt)
+  useEffect(() => { scen.current?.sank(sankNyckel ? JSON.parse(sankNyckel) as Sankt : null) }, [sankNyckel, klar])
   useEffect(() => { scen.current?.folj() }, [folj])
   useEffect(() => { if (egen) scen.current?.egen(egen.lat, egen.lng, egen.kurs) }, [egen, klar])
   useEffect(() => { scen.current?.luft(luftTopp, tackt, luftHoger) }, [luftTopp, tackt, luftHoger])

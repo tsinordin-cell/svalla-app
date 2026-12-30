@@ -75,7 +75,7 @@ async function hamtaStil(ljus: Ljus, solen: number): Promise<Stil> {
   for (const l of lager) {
     if (l.type === 'symbol') {
       if (l.id === 'label_other') l.filter = ['==', ['get', 'class'], 'island']
-      l.paint = { ...l.paint, 'text-opacity': 0.8 }
+      l.paint = { ...l.paint, 'text-opacity': varm ? 1 : 0.8, ...(varm && { 'text-color': '#14262f' }) }
       if (l.layout) delete l.layout['icon-image']
       text.push(l)
     } else {
@@ -163,6 +163,11 @@ function glitter(varm: boolean) {
   }
 }
 
+/** Ett gammalt örlogsskepp från sidan, avtacklat inför sänkningen. */
+const SKROV = '<svg viewBox="0 0 64 46"><path d="M20 29V6M35 29V3M48 29V11M13 12h14M28 9h14M42 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 27q3 14 14 16h30q9-2 12-20l-8 5H12z" fill="currentColor"/><path d="M12 34h42" stroke="white" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="2.4 4"/></svg>'
+/** Läge i procent, storlek i pixlar och när den faller, i sekunder. */
+const STENAR = [[18, 58, 30, 0], [44, 72, 36, 0.7], [70, 56, 28, 1.3], [32, 40, 24, 2], [58, 38, 26, 2.6], [84, 74, 24, 3.2], [8, 78, 22, 3.8]] as const
+
 const samling = (features: GeoJSON.Feature[]): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features })
 const streck = (coordinates: Punkt[], s = 0): GeoJSON.Feature => ({ type: 'Feature', properties: { s }, geometry: { type: 'LineString', coordinates } })
 const cirkel = (lat: number, lng: number, r: number): GeoJSON.Feature => ({
@@ -200,6 +205,8 @@ const kortaste = (fran: number, till: number) => fran + ((((till - fran) % 360) 
 /** Så långt ut hämtas den första kartrutan. Där räcker en enda, så kartan syns fort även på ett långsamt nät. */
 const UTIFRAN = 7.9
 
+export type Sankt = { lat: number; lng: number; skepp: boolean }
+
 export type Scen = {
   nalar(lista: Nal[]): void
   /** behallFri: den som har dragit i kartan får stå kvar där. */
@@ -210,6 +217,8 @@ export type Scen = {
   egen(lat: number, lng: number, kurs: number): void
   /** Ljuset ute har ändrats. */
   ljus(l: Ljus): void
+  /** Sten och gamla skepp sjunker i vattnet där svaret säger att de ligger. null plockar bort dem. */
+  sank(v: Sankt | null): void
   bort(): void
 }
 
@@ -269,7 +278,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     return o.bat?.current.riktning === 'hem' ? ['step', ['line-progress'], kvar, f, akt] : ['step', ['line-progress'], akt, f, kvar]
   }
   /** Öns namn står redan på Thorkels skylt när han berättar. Då tonas kartans egna önamn ned. */
-  const namnen = () => { if (map.getLayer('label_other')) map.setPaintProperty('label_other', 'text-opacity', vy.typ === 'plats' ? 0 : 0.7) }
+  const namnen = () => { if (map.getLayer('label_other')) map.setPaintProperty('label_other', 'text-opacity', vy.typ === 'plats' ? 0 : ljus === 'solnedgang' ? 1 : 0.7) }
   map.on('style.load', () => { egnaLager(); namnen() })
   // Kameran står still tills första bilden är ritad. Annars missar man inflygningen.
   let visad = false
@@ -301,6 +310,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   }
   if (o.bat) byggSkepp()
 
+  let sankt: MapLibre.Marker | null = null
   const markorer = new Map<string, { m: MapLibre.Marker; e: HTMLElement }>()
   /** Huvudet närmast fingret, om det är inom räckhåll. */
   const narmast = (x: number, y: number): string | undefined => {
@@ -400,7 +410,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       const cos = Math.cos((b[0] * Math.PI) / 180)
       const meter = Math.hypot((vy.lng - b[1]) * cos, vy.lat - b[0]) * 111_320
       // En missad historia ligger långt bakom båten. Då går kameran ett varv runt ön i stället.
-      if (meter > 2600) return { c: [vy.lng, vy.lat], z: 13.3, p: 58, b: 20 + snurr * 3.2 }
+      if (meter > 2600) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13.3, p: 58, b: 20 + snurr * 3.2 }
       const plats = (map.getContainer().clientWidth - hoger) * 0.4
       const z = Math.log2((plats * 40_075_016 * cos) / (512 * Math.max(200, meter)))
       const f = z < 13.5 ? 0.5 : 0.42
@@ -509,6 +519,25 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       if (l === ljus) return
       ljus = l; mork = l === 'kvall'
       hamtaStil(l, solen()).then(s => { if (!slut && l === ljus) map.setStyle(s, { diff: false }) }).catch(() => {})
+    },
+    sank(v) {
+      if (!v) {
+        const b = sankt
+        sankt = null
+        b?.getElement().firstElementChild?.classList.remove('ob-sankt-pa')
+        if (b) window.setTimeout(() => b.remove(), 900)
+        return
+      }
+      if (!sankt) {
+        const e = document.createElement('div')
+        e.className = 'ob-sankt'
+        e.setAttribute('aria-hidden', 'true')
+        e.innerHTML = `<div>${STENAR.map(([x, y, b, d]) => `<img src="/kreativ/scen-sten.webp" alt="" style="left:${x}%;top:${y}%;width:${b}px;animation-delay:${d}s"/>`).join('')}<span>${SKROV}</span><span>${SKROV}</span></div>`
+        sankt = new ML.Marker({ element: e, anchor: 'center' }).setLngLat([v.lng, v.lat]).addTo(map)
+        e.style.zIndex = '4'
+        requestAnimationFrame(() => e.firstElementChild!.classList.add('ob-sankt-pa'))
+      }
+      sankt.getElement().firstElementChild!.classList.toggle('ob-sankt-skepp', v.skepp)
     },
     bort() {
       slut = true

@@ -51,7 +51,7 @@ const T = {
     valjTur: 'Vilken tur?', andra: 'Ändra', fragaTur: 'Jag ser inte vilken båt du är på. Välj tur och håll, och tryck igen.', fragaHall: 'Vart är du på väg?', baraSvenska: 'Den här turen finns bara på svenska än så länge.', langs: 'Längs vägen', tystRubrik: 'Tyst en stund', harnast: 'Härnäst', kvar: 'min kvar', nasta: 'Nästa brygga', framme: 'Framme',
     paus: 'Pausa', spela: 'Fortsätt', hoppa: 'Nästa historia', igenSag: 'Säg det igen', ljudAv: 'Stäng av ljudet', ljudPa: 'Sätt på ljudet', avsluta: 'Avsluta', stang: 'Stäng',
     folj: 'Följ båten', hela: 'Visa hela turen', nu: 'Berättar nu', hort: 'Hörd', lyssna: 'Lyssna', omMin: 'min in på turen',
-    klarRubrik: 'Tack för sällskapet!', klarText: 'Resan är slut, men skärgården fortsätter', igen: 'Åk en gång till',
+    klarRubrik: 'Tack för sällskapet!', klarText: 'Resan är slut, men skärgården fortsätter', hemat: 'Ska du hem igen? Kolla sista båten i tid.', tiderna: 'Tidtabeller hos', igen: 'Åk en gång till',
     vantar: 'Letar efter båten', nekad: 'Telefonen delar inte sin position. Det gör inget, Thorkel kan följa tidtabellen.',
     vem: 'Vem lyssnar?', vuxna: 'Vuxna', barnen: 'Barn', ihop: 'Lyssna ihop', egen: 'Egen båt',
     ihopText: 'Låt de andra skanna koden. Då spelar era telefoner samtidigt.', dela: 'Dela länken', delad: 'Länken är kopierad',
@@ -69,7 +69,7 @@ const T = {
     valjTur: 'Which trip?', andra: 'Change', fragaTur: 'I cannot see which boat you are on. Choose trip and direction, and tap again.', fragaHall: 'Where are you heading?', baraSvenska: 'This trip is only in Swedish so far.', langs: 'Along the way', tystRubrik: 'Quiet for a while', harnast: 'Next', kvar: 'min left', nasta: 'Next stop', framme: 'Arrived',
     paus: 'Pause', spela: 'Resume', hoppa: 'Next story', igenSag: 'Say that again', ljudAv: 'Turn sound off', ljudPa: 'Turn sound on', avsluta: 'End', stang: 'Close',
     folj: 'Follow the boat', hela: 'Show the whole trip', nu: 'Playing now', hort: 'Heard', lyssna: 'Listen', omMin: 'min into the trip',
-    klarRubrik: 'Thanks for coming along!', klarText: 'The trip is over, but the archipelago goes on', igen: 'Take the trip again',
+    klarRubrik: 'Thanks for coming along!', klarText: 'The trip is over, but the archipelago goes on', hemat: 'Going back? Check the last boat in good time.', tiderna: 'Timetables at', igen: 'Take the trip again',
     vantar: 'Looking for the boat', nekad: 'Your phone is not sharing its position. No problem, Thorkel can follow the timetable.',
     vem: 'Who is listening?', vuxna: 'Adults', barnen: 'Children', ihop: 'Listen together', egen: 'Your own boat',
     ihopText: 'Let the others scan the code. Then your phones play at the same time.', dela: 'Share the link', delad: 'Link copied',
@@ -87,7 +87,7 @@ const T = {
     valjTur: 'Welche Fahrt?', andra: 'Ändern', fragaTur: 'Ich sehe nicht, auf welchem Boot du bist. Wähle Fahrt und Richtung und tippe noch einmal.', fragaHall: 'Wohin fährst du gerade?', baraSvenska: 'Diese Fahrt gibt es bisher nur auf Schwedisch.', langs: 'Unterwegs', tystRubrik: 'Kurz still', harnast: 'Als Nächstes', kvar: 'Min übrig', nasta: 'Nächster Anleger', framme: 'Angekommen',
     paus: 'Pause', spela: 'Weiter', hoppa: 'Nächste Geschichte', igenSag: 'Noch einmal', ljudAv: 'Ton aus', ljudPa: 'Ton an', avsluta: 'Beenden', stang: 'Schließen',
     folj: 'Dem Boot folgen', hela: 'Ganze Fahrt zeigen', nu: 'Erzählt gerade', hort: 'Gehört', lyssna: 'Anhören', omMin: 'Min nach Abfahrt',
-    klarRubrik: 'Danke für die Gesellschaft!', klarText: 'Die Fahrt ist vorbei, aber die Schären gehen weiter', igen: 'Noch einmal fahren',
+    klarRubrik: 'Danke für die Gesellschaft!', klarText: 'Die Fahrt ist vorbei, aber die Schären gehen weiter', hemat: 'Fährst du zurück? Schau rechtzeitig nach dem letzten Boot.', tiderna: 'Fahrpläne bei', igen: 'Noch einmal fahren',
     vantar: 'Sucht das Boot', nekad: 'Dein Telefon teilt seinen Standort nicht. Das macht nichts, Thorkel kann dem Fahrplan folgen.',
     vem: 'Wer hört zu?', vuxna: 'Erwachsene', barnen: 'Kinder', ihop: 'Zusammen hören', egen: 'Eigenes Boot',
     ihopText: 'Lass die anderen den Code scannen. Dann spielen eure Telefone gleichzeitig.', dela: 'Link teilen', delad: 'Link kopiert',
@@ -565,7 +565,10 @@ export default function OmbordVy() {
     id: k.id, namn: ord(k.namn, sprak), lat: k.lat!, lng: k.lng!, liten: k.liten,
     lage: k.id === akt ? 'nu' : fas === 'resa' && horda.includes(k.id) ? 'klar' : fas === 'resa' && k.id === nastaId && !(k.id === L.svar.id && minut >= svarMin - FRAGA_FORE) ? 'nasta' : 'vantar',
   }))
-  const vy: Vy = fas === 'klar' ? { typ: 'runt' } : fas === 'start' ? (oplats ? { typ: 'plats', lat: oplats.lat, lng: oplats.lng } : { typ: 'allt' })
+  /** Medan Thorkel säger svaret visar kartan vad som ligger i vattnet där han pekar. */
+  const sjunker = L.sankt && fas === 'resa' && nu?.id === L.svar.id ? L.sankt[barn ? 'barn' : 'vuxna'] : null
+  const sankt = L.sankt && sjunker && mening >= sjunker[0] && mening < sjunker[2] ? { lat: L.sankt.lat, lng: L.sankt.lng, skepp: mening >= sjunker[1] } : null
+  const vy: Vy = sankt ? { typ: 'plats', lat: sankt.lat, lng: sankt.lng, zoom: 14.7 } : fas === 'klar' ? { typ: 'runt' } : fas === 'start' ? (oplats ? { typ: 'plats', lat: oplats.lat, lng: oplats.lng } : { typ: 'allt' })
     : nu?.lat !== undefined && nu.lng !== undefined ? { typ: 'plats', lat: nu.lat, lng: nu.lng, sida: sidaFor(nu, riktning) }
       : { typ: 'bat', sida: nasta?.sida ? sidaFor(nasta, riktning) : 'v' }
 
@@ -597,7 +600,7 @@ export default function OmbordVy() {
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
             <OmbordKarta key={L.id} linje={L} nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={o && window.innerWidth < 900 ? 280 : nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
-              onNal={vidNal} onKlar={() => setBilder(true)} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
+              onNal={vidNal} onKlar={() => setBilder(true)} sankt={sankt} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">
             {fas === 'start'
@@ -744,6 +747,11 @@ export default function OmbordVy() {
               <>
                 <button type="button" className="ob-start" onClick={() => borja('prov')}><PlayIkon />{t.igen}</button>
                 <button type="button" className="ob-start ob-start-ljus" onClick={() => window.dispatchEvent(new CustomEvent('svalla:openFeedback', { detail: { type: 'tips' } }))}>{t.tyckte}</button>
+                {L.tidtabell && riktning === 'ut' && (
+                  <a className="ob-missad ob-hem" href={L.tidtabell.url} target="_blank" rel="noopener noreferrer">
+                    <Icon name="ship" size={22} /><span>{t.hemat}<b>{t.tiderna} {L.tidtabell.bolag}</b></span><Icon name="chevronRight" size={18} stroke={2.2} />
+                  </a>
+                )}
                 <section className="ob-svar">
                   <Icon name="lock" size={22} stroke={2.2} linje />
                   <h2>{t.svaret}</h2>
