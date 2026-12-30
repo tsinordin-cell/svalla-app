@@ -13,7 +13,7 @@ import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import Flikar from '../Flikar'
 import { KLIPP, LANGD_KM, type Klipp } from '../data'
-import { avstand, hallFor, iNarheten, kannetecken, meningar, mjukKurs, mjukPlats, NARA_KM, skrift } from '../linje'
+import { avstand, hallFor, iNarheten, kannetecken, meningar, mjukKurs, mjukPlats, NARA_KM, skrift, vykortUrl } from '../linje'
 import { las, tyst, vack } from '../rost'
 import { Laddar, PausIkon, PlayIkon } from '../ikoner'
 import { OB_CSS } from '../stil'
@@ -172,7 +172,7 @@ export default function EgenVy() {
           {foto && nu && (
             <figure className="ob-vykort" key={nu.klipp.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={foto.url} alt="" style={{ backgroundImage: `url("${foto.url.replace('/1280px-', '/330px-')}")` }} />
+              <img src={vykortUrl(foto.url)} alt="" />
               <figcaption>{nu.klipp.namn.sv}</figcaption>
             </figure>
           )}
