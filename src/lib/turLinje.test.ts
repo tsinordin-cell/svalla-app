@@ -205,9 +205,9 @@ describe('turLinje: turförslagens sjöväg', () => {
 
       it('går inte under någon bro som en segelbåt inte går under, och inte under någon bro vi inte känner', () => {
         // Tursidan säger inte vilken båt läsaren har och visar inga broar,
-        // så linjen ska gå att segla som den är ritad. Faller det här har en
-        // tur fått en väg där ingen annan finns: då ska tursidan visa bron
-        // innan turen läggs ut.
+        // så linjen ska gå att segla som den är ritad. turLinje ger ingen
+        // linje alls när det inte går, och det här testet håller ögonen på
+        // att den regeln inte tas bort.
         const broar = broarLangsRutt(linje!)
         expect(broar.filter(t => !t.bro).length).toBe(0)
         expect(forLagaPaVagen(linje!, FORVALD_HOJD_M.segel).map(b => b.namn)).toEqual([])
