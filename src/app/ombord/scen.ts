@@ -27,6 +27,8 @@ type Punkt = [number, number]
 const BORT = /^(ne2|batleder|tunnel_|aeroway|railway|boundary|waterway|highway-|road_|airport|building|highway_path|highway_minor|highway_major_casing|highway_major_subtle|label_state|label_country|landcover_ice|landcover_glac|reservat|water_name)/
 /** Så här många pixlar bred är färjan, mot en bild på 905 x 446. */
 const BAT_PX = 122
+/** Så långt från ett huvud räknas trycket, i pixlar. */
+const TRYCK_PX = 40
 
 export const arMork = () => document.documentElement.getAttribute('data-theme') === 'dark'
 
@@ -292,6 +294,15 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   if (o.bat) byggSkepp()
 
   const markorer = new Map<string, { m: MapLibre.Marker; e: HTMLElement }>()
+  /** Huvudet närmast fingret, om det är inom räckhåll. */
+  const narmast = (x: number, y: number): string | undefined => {
+    let basta: string | undefined, bast = TRYCK_PX
+    for (const [id, p] of markorer) {
+      const r = p.e.children[0]!.getBoundingClientRect(), d = Math.hypot(r.x + r.width / 2 - x, r.y + r.height / 2 - y)
+      if (d < bast) { bast = d; basta = id }
+    }
+    return basta
+  }
   const ritaNalar = () => {
     for (const [id, p] of markorer) if (!nal.some(n => n.id === id)) { p.m.remove(); markorer.delete(id); skjutna.delete(id) }
     for (const n of nal) {
@@ -300,7 +311,8 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
         const e = document.createElement('button')
         e.type = 'button'
         e.innerHTML = '<span class="ob-pin"><u></u><i></i></span><span class="ob-stang"></span><span class="ob-fot"></span>'
-        e.addEventListener('click', h => { h.stopPropagation(); o.vidNal(n.id) })
+        // Ligger de tätt gäller den som är närmast fingret, inte den som råkar ligga överst. Tangentbordet saknar läge.
+        e.addEventListener('click', h => { h.stopPropagation(); o.vidNal((h.detail > 0 && narmast(h.clientX, h.clientY)) || n.id) })
         p = { e, m: new ML.Marker({ element: e, anchor: 'bottom' }).setLngLat([n.lng, n.lat]).addTo(map) }
         markorer.set(n.id, p)
       }
@@ -333,7 +345,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     // Marginalen gör att storleken inte växlar fram och tillbaka när kartan rör sig.
     tatt = krockar(huvuden(false), tatt ? 8 : 0)
     ruta.classList.toggle('ob-tatt', tatt)
-    const flytt = sarade(huvuden(tatt))
+    const flytt = sarade(huvuden(tatt).map(h => ({ ...h, storlek: Math.max(h.storlek, 40) })))
     for (const n of nal) {
       const i = stora.indexOf(n), till = i < 0 ? { dx: 0, dy: 0 } : flytt[i]!, f = skjutna.get(n.id) ?? { x: till.dx, y: till.dy }
       // Mjukt mot sin plats, så att figurerna inte hoppar när kameran rör sig.

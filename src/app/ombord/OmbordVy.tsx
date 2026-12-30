@@ -606,7 +606,7 @@ export default function OmbordVy() {
           {o && oplats && (
             <section className="ob-okort" key={o.id} aria-label={oplats.namn}>
               <span className={o.pratar ? 'ob-figur ob-pratar' : 'ob-figur'}><ThorkelAvatar size={48} talking={o.pratar} /><span aria-hidden><i /><i /><i /><i /></span></span>
-              <div><h2>{oplats.namn}</h2><p aria-live="polite">{skrift(oRader(o.id)[Math.min(o.mening, oRader(o.id).length - 1)] ?? '', sprak)}</p></div>
+              <div><h2>{oplats.namn}</h2><p>{skrift(oRader(o.id)[Math.min(o.mening, oRader(o.id).length - 1)] ?? '', sprak)}</p></div>
               <button type="button" className="ob-rund" aria-label={t.stang} onClick={stangO}><Icon name="x" size={18} stroke={2.4} /></button>
             </section>
           )}
@@ -698,7 +698,8 @@ export default function OmbordVy() {
               <>
                 {fragar && <Fragan linje={L.id} sprak={sprak} vald={gissning} valj={setGissning} />}
                 {!nu && !fragar && <Resa linje={L} platser={platser} km={km} riktning={riktning} horda={horda} />}
-                {!fragar && <p className={nu ? storText(skrift(rader[mening] ?? '', sprak)) : `ob-text ob-text-tyst${missad ? ' ob-text-lag' : ''}`} aria-live="polite">
+                {/* Så länge Thorkel hörs får skärmläsaren vara tyst. Annars talar de i munnen på varandra. */}
+                {!fragar && <p className={nu ? storText(skrift(rader[mening] ?? '', sprak)) : `ob-text ob-text-tyst${missad ? ' ob-text-lag' : ''}`} aria-live={nu && ljud ? 'off' : 'polite'}>
                   <span key={nu ? `${nu.id}${mening}` : vantaText ?? vantasId ?? 'mal'}>
                     {nu ? skrift(rader[mening] ?? '', sprak) : vantaText ?? `${t.harnast}: ${vantas ? ord(vantas.namn, sprak) : malNamn}`}
                   </span>
