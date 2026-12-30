@@ -14,9 +14,10 @@
  *
  *   För varje nivå räknas de rutter om vars väg (den vanliga, eller varianten
  *   från en lägre nivå) går under en bro som nu är stängd. Sökningen är
- *   produktionens egen (findSeaPathWithQuality med utanFardiga). Broarna
- *   stängs när rastret laddas (src/lib/stangtForBygge.ts), därför körs varje
- *   nivå i egna processer.
+ *   produktionens egen (findSeaPathWithQuality med utanFardiga), med broarna
+ *   stängda genom medStangt i src/lib/landMask.ts. Det är samma funktion som
+ *   produktionen använder när en väg räknas för en båts höjd vid anropet
+ *   (src/lib/hojdsokning.ts). Nivåerna körs i egna processer för fartens skull.
  *
  *   Varje svar kontrolleras här, oberoende av sökningen: vägen får inte gå
  *   under någon stängd bro och inte under någon bro som saknas i registret.
@@ -25,7 +26,7 @@
  *   rutt eller passage"), sedan körs skriptet igen.
  *
  *   Hittar sökningen ingen väg söks det om i en större ruta, först 30 km och
- *   sedan 60 km åt varje håll (STORRE_RUTOR). Sökningens vanliga ruta växer
+ *   sedan 60 km åt varje håll (sokIStorreRuta i src/lib/hojdsokning.ts). Sökningens vanliga ruta växer
  *   med avståndet mellan hamnarna, och två hamnar nära varandra på var sin
  *   sida om en stängd bro får då en ruta som vägen runt inte ryms i. MÄTT
  *   2026-12-30 av en oberoende granskning: Grisslehamn till Grisslehamn
@@ -52,8 +53,9 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { STANGT } from '../src/lib/stangtForBygge'
-import { BROAR, arFastBro, brodelar, broarLangsRutt, type Bro } from '../src/lib/broar'
+import { medStangt } from '../src/lib/landMask'
+import { BROAR, arFastBro, broarLangsRutt, type Bro } from '../src/lib/broar'
+import { sokIStorreRuta, stangdaPunkter } from '../src/lib/hojdsokning'
 import { HOJDSTEG, kravdHojdM } from '../src/lib/batHojd'
 import { ruttunderlag } from './ruttunderlag'
 
@@ -61,8 +63,6 @@ const HAR = dirname(fileURLToPath(import.meta.url))
 const DATA = join(HAR, '..', 'src', 'lib', 'data')
 const UTFIL = join(DATA, 'hojdvarianter.json')
 const PROCESSER = 4
-/** Sökrutans marginal i rutor (25 m) när den vanliga sökningen inte hittar någon väg: 30 km, sedan 60 km. */
-const STORRE_RUTOR = [1200, 2400]
 
 type Vag = Array<[number, number]>
 type Rutt = { id: string; from: { lat: number; lng: number }; to: { lat: number; lng: number }; validated: boolean; waypoints?: number[][] }
@@ -103,47 +103,20 @@ function oregistreradePa(vag: Vag): string[] {
 }
 
 // ── ARBETAREN: en nivå, en del av rutterna, i en egen process ─────────────
-/**
- * Stänger de fasta broar som är för låga på nivån. Ska köras INNAN
- * landMask.ts laddas: rastret läser listan en gång, när det byggs.
- * En punkt var femte meter längs varje stängd brodel: rutorna är 25 m, så
- * ingen ruta under bron blir över.
- */
-export function stangBroar(niva: number): void {
-  for (const d of brodelar()) {
-    if (!d.bro || !stangdPa(d.bro, niva)) continue
-    for (let j = 0; j + 3 < d.p.length; j += 2) {
-      const lat1 = d.p[j]!, lng1 = d.p[j + 1]!, lat2 = d.p[j + 2]!, lng2 = d.p[j + 3]!
-      const m = Math.hypot((lat2 - lat1) * 111_320, (lng2 - lng1) * 111_320 * Math.cos((lat1 * Math.PI) / 180))
-      const n = Math.max(1, Math.ceil(m / 5))
-      for (let i = 0; i <= n; i++) STANGT.punkter.push([lat1 + ((lat2 - lat1) * i) / n, lng1 + ((lng2 - lng1) * i) / n])
-    }
-  }
-}
-
-type Sok = (lat1: number, lng1: number, lat2: number, lng2: number, val: { utanFardiga: true; marginal?: number }) => { path: Vag | null }
-
-/** Vägen mellan två bryggor med produktionens sökning, och i större ruta när den vanliga är tom. */
-export function sokVag(sok: Sok, from: [number, number], to: [number, number]): Vag | null {
-  let vag = sok(from[0], from[1], to[0], to[1], { utanFardiga: true }).path
-  // Avståndet i rutor, så som sökningen själv räknar sin ruta (marginal = rutor / avstånd).
-  const rutor = Math.max(1, Math.abs(from[0] - to[0]) * 111_320 / 25, Math.abs(from[1] - to[1]) * 111_320 * Math.cos((from[0] * Math.PI) / 180) / 25)
-  for (const storre of STORRE_RUTOR) {
-    if (vag) break
-    vag = sok(from[0], from[1], to[0], to[1], { utanFardiga: true, marginal: storre / rutor }).path
-  }
-  return vag
+/** Punkterna som stänger de fasta broar som är för låga på nivån, för medStangt i landMask.ts. */
+export function punkterPaNiva(niva: number): Array<[number, number]> {
+  return stangdaPunkter(bro => stangdPa(bro, niva))
 }
 
 async function arbetare(niva: number, infil: string, utfil: string): Promise<void> {
-  stangBroar(niva)
-  const { findSeaPathWithQuality } = await import('../src/lib/seaPathfinder')
   const rutter = JSON.parse(readFileSync(infil, 'utf8')) as Array<{ id: string; from: [number, number]; to: [number, number] }>
   const ut: Record<string, number[][] | null> = {}
-  for (const r of rutter) {
-    const vag = sokVag(findSeaPathWithQuality, r.from, r.to)
-    ut[r.id] = vag ? vag.map(([a, b]) => [a, b]) : null
-  }
+  medStangt(punkterPaNiva(niva), () => {
+    for (const r of rutter) {
+      const vag = sokIStorreRuta(r.from, r.to).path
+      ut[r.id] = vag ? vag.map(([a, b]) => [a, b]) : null
+    }
+  })
   writeFileSync(utfil, JSON.stringify(ut))
 }
 

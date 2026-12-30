@@ -16,7 +16,6 @@ import { hojdstegFor } from './hojdvarianter'
 import { passagerLangsRutt, tillKlient } from './farbaraPassager'
 import { validatePathLand, vagIRastervatten } from './landMask'
 import { hojdBesked, type PassageRad } from './passageText'
-import { STANGT } from './stangtForBygge'
 import { tolkaHojd } from './egenHojd'
 import type { BoatProfile } from './routeTime'
 
@@ -83,10 +82,6 @@ describe('ruttens andra vägar', () => {
     const meta = (data as unknown as { _meta: { underlag: Record<string, string>; nivaer: number[] } })._meta
     expect(meta.underlag).toEqual(hojdunderlag())
     expect(meta.nivaer).toEqual(nivaer())
-  })
-
-  it('inget är stängt i vägsökningen utanför skriptet', () => {
-    expect(STANGT.punkter).toEqual([])
   })
 
   it('nivåerna är de fasta broarnas höjder, och en bro som öppnas stänger aldrig en rutt', () => {
@@ -237,6 +232,15 @@ describe('beskedet om höjden', () => {
     expect(med(0)).toContain('ungefär lika lång')
     // Den vanliga vägen är den sökningen föredrar, inte alltid den kortaste.
     expect(med(-3)).toContain('Den här vägen är 3 km kortare.')
+  })
+  it('säger rakt ut när vägen inte gick att räkna om för höjden', () => {
+    const utan = hojdBesked({ batHojdM: 3, marginalM: 0.5, forLaga: [], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad: true })!
+    expect(utan.ton).toBe('danger')
+    expect(utan.rubrik).toBe('Vägen är inte räknad för båtens höjd')
+    expect(utan.text).toBe('Det gick inte att räkna om vägen för en båt som är 3 m hög. Ladda om sidan och försök igen.')
+    const med = hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [rad('Lidingöbroarna', 4.3)], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad: true })!
+    expect(med.rubrik).toBe('Båten går inte under Lidingöbroarna (4,3 m)')
+    expect(med.text).toContain('Det gick inte att räkna om vägen')
   })
   it('nämner bron vid namn, inte passagen som bär den', () => {
     // Raden för Singöbron heter "Sundet under Singöbron". MÄTT 2026-12-30: 148 rutter med förvald segelbåt.

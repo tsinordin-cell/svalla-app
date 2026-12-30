@@ -9,6 +9,13 @@
  *
  * Ingen databascache: vägen beror på vilka stopp besökaren valt, och den
  * sparade vägen på rutten är den direkta. Bara minnescache per sträcka.
+ *
+ * Båtens höjd (2026-12-30): skickar klienten batHojdM och vägen går under en
+ * fast bro som är för låg för båten, räknas vägen om med de broarna stängda
+ * (src/lib/hojdsokning.ts). Svaret säger i fältet hojd vilka broar som
+ * undveks, eller att ingen väg hittades som båten går under. Med batHojdM får
+ * listan med stopp vara tom: så får också en direkt väg som inte är ett
+ * färdigräknat hamnpar sin väg för båtens höjd.
  */
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -20,6 +27,7 @@ import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
 import { skyddsomradenLangsRutt } from '@/lib/skyddsomraden'
 import { ruttCacheNyckel } from '@/lib/ruttCache'
 import { beraknaViaRutt, MAX_STOPP, type Punkt, type Sjovag } from '@/lib/viaRutt'
+import { tolkaBatHojd, vagEfterHojd, type HojdSvar } from '@/lib/hojdsokning'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -53,11 +61,14 @@ export async function POST(req: NextRequest) {
     const body = await req.json() as {
       startLat?: unknown; startLng?: unknown; endLat?: unknown; endLng?: unknown
       via?: Array<{ lat?: unknown; lng?: unknown }>
+      batHojdM?: unknown
     }
     const via = Array.isArray(body.via) ? body.via : []
+    // Båtens höjd över vattnet i meter. Utanför det rimliga räknas den som inte angiven.
+    const batHojdM = tolkaBatHojd(body.batHojdM)
     if (
       !arKoordinat(body.startLat, body.startLng) || !arKoordinat(body.endLat, body.endLng) ||
-      via.length === 0 || via.length > MAX_STOPP ||
+      (via.length === 0 && batHojdM === null) || via.length > MAX_STOPP ||
       !via.every(v => arKoordinat(v?.lat, v?.lng))
     ) {
       return NextResponse.json({ error: 'Ogiltiga punkter' }, { status: 400 })
@@ -78,13 +89,26 @@ export async function POST(req: NextRequest) {
       // ejNadd räknas i punktlistan (0 = start). Klienten vill ha stoppets index.
       return NextResponse.json({ ok: false, ejNaddStopp: r.ejNadd - 1, ms })
     }
+    // Går vägen under en fast bro som är för låg för båten? Då räknas den om
+    // med de broarna stängda. Hittas ingen sådan väg visas den vanliga, och
+    // svaret säger att båten inte går under.
+    let path = r.path, quality = r.quality
+    let hojd: HojdSvar = null
+    if (batHojdM !== null) {
+      const t1 = Date.now()
+      const svar = vagEfterHojd(punkter, r.path, batHojdM)
+      hojd = svar.hojd
+      if (svar.lagdOm) { path = svar.path; quality = 'grid' }
+      if (hojd) logger.info('route-via', `höjd ${batHojdM} m, ${Date.now() - t1} ms, ${svar.lagdOm ? 'lagd om' : 'ingen väg'}`)
+    }
     return NextResponse.json({
       ok: true,
-      path: r.path,
-      quality: r.quality,
-      passager: passagerLangsRutt(r.path).map(tillKlient),
-      skyddsomraden: skyddsomradenLangsRutt(r.path),
-      ms,
+      path,
+      quality,
+      passager: passagerLangsRutt(path).map(tillKlient),
+      skyddsomraden: skyddsomradenLangsRutt(path),
+      hojd,
+      ms: Date.now() - t0,
     })
   } catch (err) {
     logger.error('route-via', 'unhandled exception', { error: String(err) })

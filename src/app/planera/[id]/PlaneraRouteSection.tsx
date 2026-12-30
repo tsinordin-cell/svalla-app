@@ -31,7 +31,7 @@ import { estimateTravelTime, marginalFor, FARTSTEG, MARGINAL, type BoatProfile }
 import { useEgenFart } from '@/lib/egenFart'
 import Icon from '@/components/Icon'
 import { REGISTRET_HAMTAT, datumText, gallerDen, idagISverige, omradeText, skyddsomradeRubrik, skyddsomradeSammanfattning, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
-import { passageRubrik, passageSammanfattning, passageUppmaning, hojdBesked, type PassageRad } from '@/lib/passageText'
+import { passageRubrik, passageSammanfattning, passageUppmaning, hojdBesked, type PassageRad, type Brouppgift } from '@/lib/passageText'
 import { FORVALD_HOJD_M, HOJDSTEG, HOJDMARGINAL_M, forLagaBroar, valjVag } from '@/lib/batHojd'
 import { useEgenHojd } from '@/lib/egenHojd'
 import { useDagsljus } from './PlaneraDagsljus'
@@ -159,9 +159,20 @@ export default function PlaneraRouteSection({
   // listan lägger till det, minus tar bort det, och sjöleden räknas om via de
   // valda stoppen i ruttordning (/api/route/via). Valet sparas bara i adressen
   // (?via=), inte i databasen.
-  type ViaRutt = { path: [number, number][]; quality: RouteQuality; passager: typeof passager; skyddsomraden: SkyddsomradeForKlient[] }
+  //
+  // Båtens höjd (2026-12-30): höjden skickas med, och servern lägger vägen så
+  // att båten går under fasta broar (src/lib/hojdsokning.ts). hojd i svaret
+  // säger vilka broar som undveks, eller att ingen sådan väg hittades.
+  // forHojdM är höjden svaret räknades för: ändras höjden räknas vägen om.
+  type HojdSvar = null | { batHojdM: number; ingenVag: true } | { batHojdM: number; undvikna: Brouppgift[]; vanligKm: number }
+  type ViaRutt = { path: [number, number][]; quality: RouteQuality; passager: typeof passager; skyddsomraden: SkyddsomradeForKlient[]; hojd: HojdSvar; forHojdM: number }
   const [valda, setValda] = useState<string[]>([])
   const [via, setVia] = useState<ViaRutt | null>(null)
+  // Den direkta vägen räknad för båtens höjd, när rutten inte är ett
+  // färdigräknat hamnpar och därför saknar steg (hojdsteg är tom).
+  const [direkt, setDirekt] = useState<ViaRutt | null>(null)
+  // Höjden som det senaste försöket att räkna om för båtens höjd misslyckades för. Då ska varningen om bron stå kvar.
+  const [hojdFel, setHojdFel] = useState<number | null>(null)
   const [laddar, setLaddar] = useState<string | null>(null)
   const [fel, setFel] = useState<{ key: string; text: string } | null>(null)
   const anrop = useRef(0)
@@ -176,6 +187,23 @@ export default function PlaneraRouteSection({
     } catch { /* adressen är bara en bekvämlighet */ }
   }
 
+  /** Vägen genom stoppen (inga stopp: den direkta) för båtens höjd just nu. */
+  async function hamtaVag(stopp: Array<{ lat: number; lng: number }>, batHojdM: number): Promise<{ status: number; svar: ViaRutt | null; ejNadd: boolean }> {
+    const r = await fetch('/api/route/via', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ startLat, startLng, endLat, endLng, via: stopp, batHojdM }),
+    })
+    const data = await r.json().catch(() => null) as
+      | { ok: true; path: [number, number][]; quality: RouteQuality; passager?: ViaRutt['passager']; skyddsomraden?: SkyddsomradeForKlient[]; hojd?: HojdSvar }
+      | { ok: false; ejNaddStopp: number }
+      | null
+    if (r.ok && data && data.ok && Array.isArray(data.path) && data.path.length > 1) {
+      return { status: r.status, ejNadd: false, svar: { path: data.path, quality: data.quality, passager: Array.isArray(data.passager) ? data.passager : [], skyddsomraden: Array.isArray(data.skyddsomraden) ? data.skyddsomraden : [], hojd: data.hojd ?? null, forHojdM: batHojdM } }
+    }
+    return { status: r.status, svar: null, ejNadd: !!data && data.ok === false }
+  }
+
   async function raknaVia(nyaKeys: string[], key: string) {
     // Alltid i ruttordning: listan är sorterad från start till mål.
     const ordnade = poster.filter(p => p.stopp && nyaKeys.includes(p.key))
@@ -188,37 +216,28 @@ export default function PlaneraRouteSection({
     setLaddar(key)
     setFel(null)
     try {
-      const r = await fetch('/api/route/via', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          startLat, startLng, endLat, endLng,
-          via: ordnade.map(p => ({ lat: p.stopp!.lat, lng: p.stopp!.lng })),
-        }),
-      })
-      const data = await r.json().catch(() => null) as
-        | { ok: true; path: [number, number][]; quality: RouteQuality; passager?: ViaRutt['passager']; skyddsomraden?: SkyddsomradeForKlient[] }
-        | { ok: false; ejNaddStopp: number }
-        | null
+      const { status: kod, svar, ejNadd } = await hamtaVag(ordnade.map(p => ({ lat: p.stopp!.lat, lng: p.stopp!.lng })), hojd[batt])
       if (id !== anrop.current) return
-      if (r.ok && data && data.ok && Array.isArray(data.path) && data.path.length > 1) {
+      if (svar) {
         const keys = ordnade.map(p => p.key)
         setValda(keys)
-        setVia({ path: data.path, quality: data.quality, passager: Array.isArray(data.passager) ? data.passager : [], skyddsomraden: Array.isArray(data.skyddsomraden) ? data.skyddsomraden : [] })
+        setVia(svar)
+        setHojdFel(null)
         skrivAdress(keys)
       } else {
+        if (key === '__hojd') setHojdFel(hojd[batt])
         // Rutten står kvar som den var före trycket.
         setFel({
           key,
-          text: r.status === 429
+          text: kod === 429
             ? 'För många försök just nu. Vänta en minut och försök igen.'
-            : data && data.ok === false
+            : ejNadd
               ? 'Vi hittar ingen sjöväg via det här stoppet.'
               : 'Det gick inte att räkna om rutten. Försök igen.',
         })
       }
     } catch {
-      if (id === anrop.current) setFel({ key, text: 'Det gick inte att räkna om rutten. Försök igen.' })
+      if (id === anrop.current) { if (key === '__hojd') setHojdFel(hojd[batt]); setFel({ key, text: 'Det gick inte att räkna om rutten. Försök igen.' }) }
     } finally {
       if (id === anrop.current) setLaddar(null)
     }
@@ -255,21 +274,67 @@ export default function PlaneraRouteSection({
   }, [])
 
   const viaAktiv = valda.length > 0 && via !== null
-  // Steget som gäller för båtens höjd. Med stopp på vägen räknas vägen vid
-  // anropet och har inga steg: då varnar raden om bron i stället.
-  const { visas: stegVag, ingenVag } = viaAktiv ? { visas: null, ingenVag: false } : valjVag(hojdsteg, hojd[batt])
-  const visadPath = viaAktiv ? via.path : stegVag ? stegVag.path : seaPath
-  const visadQuality = viaAktiv ? via.quality : quality
-  const visadPassager = viaAktiv ? via.passager : stegVag ? stegVag.passager : passager
-  const visadSkydd = viaAktiv ? via.skyddsomraden : stegVag ? stegVag.skyddsomraden : skyddsomraden
-  const visadKm = viaAktiv ? Math.max(1, Math.round(pathKm(via.path))) : stegVag ? Math.max(1, Math.round(pathKm(stegVag.path!))) : routeKm
-  const forLaga = forLagaBroar(visadPassager, hojd[batt])
-  const hojdRad = status !== 'ready' || visadQuality === 'unavailable' ? null : hojdBesked({
-    batHojdM: hojd[batt], marginalM: HOJDMARGINAL_M, forLaga,
-    undvikna: stegVag ? forLagaBroar(passager, hojd[batt]) : [],
+  const batHojd = hojd[batt]
+  // Tre källor till en väg för båtens höjd:
+  //  - ett färdigräknat hamnpar har sina vägar som steg i svaret (stegVag),
+  //  - en väg med stopp räknas för höjden vid anropet (via),
+  //  - en direkt väg utan steg räknas för höjden vid anropet (direkt).
+  const { visas: stegVag, ingenVag: stegUtanVag } = viaAktiv ? { visas: null, ingenVag: false } : valjVag(hojdsteg, batHojd)
+  // Svaret som är räknat vid anropet, om det gäller för höjden som är vald nu.
+  const anropad = viaAktiv ? via : hojdsteg.length === 0 ? direkt : null
+  const hojdSvar: HojdSvar = anropad && anropad.forHojdM === batHojd ? anropad.hojd : null
+  const direktVag = !viaAktiv && !stegVag && direkt && hojdSvar && 'undvikna' in hojdSvar ? direkt : null
+  const visadPath = viaAktiv ? via.path : stegVag ? stegVag.path : direktVag ? direktVag.path : seaPath
+  const visadQuality = viaAktiv ? via.quality : direktVag ? direktVag.quality : quality
+  const visadPassager = viaAktiv ? via.passager : stegVag ? stegVag.passager : direktVag ? direktVag.passager : passager
+  const visadSkydd = viaAktiv ? via.skyddsomraden : stegVag ? stegVag.skyddsomraden : direktVag ? direktVag.skyddsomraden : skyddsomraden
+  const visadKm = viaAktiv ? Math.max(1, Math.round(pathKm(via.path)))
+    : stegVag ? Math.max(1, Math.round(pathKm(stegVag.path!)))
+    : direktVag ? Math.max(1, Math.round(pathKm(direktVag.path)))
+    : routeKm
+  // Sträckan för vägen som inte tar hänsyn till höjden, när den visade är lagd om. Annars null.
+  const vanligKm = stegVag ? routeKm
+    : hojdSvar && 'undvikna' in hojdSvar ? Math.max(1, Math.round(hojdSvar.vanligKm))
+    : null
+  const forLaga = forLagaBroar(visadPassager, batHojd)
+  const ingenVag = stegUtanVag || (hojdSvar !== null && 'ingenVag' in hojdSvar)
+  // En väg räknad vid anropet gäller för en höjd. Behöver den räknas om för
+  // höjden som är vald nu? Ja om den är lagd om eller saknade väg för en annan
+  // höjd, eller om båten inte går under en bro på den. forHojdM hindrar att
+  // samma fråga ställs två gånger.
+  const behoverHojdvag = status === 'ready' && (
+    viaAktiv
+      ? via.forHojdM !== batHojd && (via.hojd !== null || forLaga.length > 0)
+      : hojdsteg.length === 0 && !!seaPath && seaPath.length > 1 && quality !== 'unavailable' &&
+        (direkt ? direkt.forHojdM !== batHojd && (direkt.hojd !== null || forLagaBroar(passager, batHojd).length > 0)
+                : forLagaBroar(passager, batHojd).length > 0)
+  )
+  useEffect(() => {
+    if (!behoverHojdvag || hojdFel === batHojd) return
+    // Väntar en halv sekund: den som stegar höjden i panelen ska inte ge ett anrop per tryck.
+    const t = setTimeout(() => {
+      if (viaAktiv) { raknaVia(valda, '__hojd'); return }
+      const id = ++anrop.current
+      setLaddar('__hojd')
+      hamtaVag([], batHojd)
+        .then(({ svar }) => { if (id !== anrop.current) return; if (svar) { setDirekt(svar); setHojdFel(null) } else setHojdFel(batHojd) })
+        .catch(() => { if (id === anrop.current) setHojdFel(batHojd) })
+        .finally(() => { if (id === anrop.current) setLaddar(null) })
+    }, 500)
+    return () => clearTimeout(t)
+  // raknaVia och hamtaVag läser läget när de körs.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [behoverHojdvag, batHojd, viaAktiv, hojdFel])
+  // Medan vägen räknas om för höjden sägs ingenting: annars stod en varning
+  // om bron där en sekund, för en väg som strax byts ut.
+  // Misslyckades omräkningen står varningen om bron kvar.
+  const hojdRad = status !== 'ready' || visadQuality === 'unavailable' || (behoverHojdvag && hojdFel !== batHojd) || laddar === '__hojd' ? null : hojdBesked({
+    batHojdM: batHojd, marginalM: HOJDMARGINAL_M, forLaga,
+    undvikna: stegVag ? forLagaBroar(passager, batHojd) : hojdSvar && 'undvikna' in hojdSvar ? hojdSvar.undvikna : [],
     ingenVag,
     // Skillnaden mellan sträckorna så som de står på sidan, i hela kilometer.
-    kmLangre: stegVag ? visadKm - routeKm : null,
+    kmLangre: vanligKm !== null ? visadKm - vanligKm : null,
+    ejRaknad: behoverHojdvag && hojdFel === batHojd,
   })
   // Höjden står bara ut där den spelar roll: när en bro finns på någon av vägarna.
   const hojdSpelarRoll = hojdsteg.length > 0 || visadPassager.some(p => p.segelfriHojdM != null) || passager.some(p => p.segelfriHojdM != null)
@@ -303,6 +368,7 @@ export default function PlaneraRouteSection({
         setPassager(Array.isArray(data.passager) ? data.passager : [])
         setSkyddsomraden(Array.isArray(data.skyddsomraden) ? data.skyddsomraden : [])
         setHojdsteg(Array.isArray(data.hojdsteg) ? data.hojdsteg : [])
+        setDirekt(null)
         setQuality(data.quality ?? null)
         setReason(data.reason ?? null)
         if (data.path && data.path.length > 1) {
@@ -357,7 +423,7 @@ export default function PlaneraRouteSection({
   // säger varför. Då avgör ruttens vanliga väg om varningen visas. MÄTT
   // 2026-12-30: annars fick 11 rutter varningen bara av höjdvarianten.
   // Talen i varningen är den visade vägens, samma som står på sidan.
-  const orimligOmvag = omvagsKvot !== null && (stegVag ? routeKm / fagelKm : omvagsKvot) > OMVAG_TROSKEL
+  const orimligOmvag = omvagsKvot !== null && (vanligKm !== null ? vanligKm / fagelKm : omvagsKvot) > OMVAG_TROSKEL
 
   const qualityBanner = ((): { tone: 'success' | 'warning' | 'danger' | 'info'; label: string; desc: string } | null => {
     if (status !== 'ready' || !visadQuality) return null

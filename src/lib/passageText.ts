@@ -78,7 +78,10 @@ export function passageUppmaning(rader: PassageRad[]): string {
 }
 
 /** "A (4,3 m)", "A (4,3 m) och B (1,3 m)" eller "A (…), B (…) och C (…)". */
-function brolista(rader: PassageRad[]): string {
+/** Det beskedet behöver veta om en bro: namnet och den segelfria höjden. */
+export type Brouppgift = { namn: string; broNamn?: string | null; segelfriHojdM: number | null }
+
+function brolista(rader: Brouppgift[]): string {
   const d = rader.map(r => `${r.broNamn ?? r.namn} (${komma(r.segelfriHojdM!)} m)`)
   return d.length <= 1 ? (d[0] ?? '') : `${d.slice(0, -1).join(', ')} och ${d[d.length - 1]}`
 }
@@ -97,11 +100,21 @@ export type Hojdbesked = { ton: 'info' | 'danger'; rubrik: string; text: string 
  *              kilometer så som sträckorna står på sidan. Negativt när den
  *              är kortare: den vanliga vägen är den sökningen föredrar, inte
  *              alltid den kortaste.
+ *   ejRaknad   vägen skulle räknas om för båtens höjd, och det gick inte
+ *              (nätet eller servern). Då sägs det rakt ut: vägen på sidan
+ *              är inte räknad för den här höjden.
  */
 export function hojdBesked(a: {
-  batHojdM: number; marginalM: number; forLaga: PassageRad[]; undvikna: PassageRad[]; ingenVag: boolean; kmLangre: number | null
+  batHojdM: number; marginalM: number; forLaga: Brouppgift[]; undvikna: Brouppgift[]; ingenVag: boolean; kmLangre: number | null; ejRaknad?: boolean
 }): Hojdbesked | null {
   const bat = `${komma(a.batHojdM)} m`, luft = `${komma(a.marginalM)} m`
+  if (a.ejRaknad) {
+    return {
+      ton: 'danger',
+      rubrik: a.forLaga.length > 0 ? `Båten går inte under ${brolista(a.forLaga)}` : 'Vägen är inte räknad för båtens höjd',
+      text: `Det gick inte att räkna om vägen för en båt som är ${bat} hög. Ladda om sidan och försök igen.`,
+    }
+  }
   if (a.forLaga.length > 0) {
     return {
       ton: 'danger',
