@@ -96,8 +96,8 @@ export const OB_CSS = `
 .ob-himmel{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .ob-moln{position:absolute;left:-60%;top:6%;width:90%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,50,70,.13),transparent);animation:ob-moln 70s linear infinite}
 .ob-moln-2{top:30%;width:120%;height:26%;animation-duration:105s;animation-delay:-50s}
-.ob-masar{position:absolute;left:0;top:24%;display:block;width:90px;height:50px;animation:ob-masar 38s linear infinite;animation-delay:4s;opacity:0}
-.ob-masar svg{position:absolute;width:22px;filter:drop-shadow(0 9px 2px rgba(10,50,75,.25));animation:ob-vinge .62s ease-in-out infinite alternate}
+.ob-masar{position:absolute;left:0;top:24%;display:block;width:90px;height:50px;animation:ob-masar 95s linear infinite;animation-delay:4s;opacity:0}
+.ob-masar svg{position:absolute;width:22px;filter:drop-shadow(0 9px 2px rgba(10,50,75,.25));animation:ob-vinge 1.25s ease-in-out infinite alternate}
 .ob-masar svg:nth-child(2){left:34px;top:14px;width:18px;animation-delay:-.3s}
 .ob-masar svg:nth-child(3){left:58px;top:-4px;width:15px;animation-delay:-.45s}
 @keyframes ob-moln{to{transform:translateX(280%)}}
