@@ -122,7 +122,11 @@ export const OB_CSS = `
 .ob-scen[data-ljus="kvall"]{--ob-vatten:#0c1f2c}
 .ob-scen[data-ljus="solnedgang"] .ob-himmel{background:linear-gradient(rgba(255,160,90,.2),transparent 55%)}
 .ob-laddar{position:absolute;left:50%;top:calc((100% - var(--lyft))/2);width:150px;height:74px;margin:-37px 0 0 -75px}
-.ob-himmel{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.ob-himmel{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;transition:opacity .3s}
+.ob-ror .ob-himmel{opacity:0}
+.ob-ror *,.ob-ror *::before,.ob-ror *::after{animation-play-state:paused!important}
+.ob-ror .ob-gung img,.ob-ror .ob-spegel img{filter:none}
+.ob-ror .ob-spegel,.ob-ror .ob-gung b{visibility:hidden}
 .ob-moln{position:absolute;left:-60%;top:6%;width:90%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,50,70,.13),transparent);animation:ob-moln 70s linear infinite}
 .ob-moln-2{top:30%;width:120%;height:26%;animation-duration:105s;animation-delay:-50s}
 .ob-masar{position:absolute;left:0;top:24%;display:block;width:90px;height:50px;animation:ob-masar 95s linear infinite;animation-delay:4s;opacity:0}

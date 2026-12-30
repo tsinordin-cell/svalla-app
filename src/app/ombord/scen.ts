@@ -57,6 +57,13 @@ const VARMT: Record<string, string> = {
   background: '#f3dfc6', park: '#d6d3aa', water: '#a3b9cc', kustlinje: '#8790ab', landuse_residential: '#efd9bf', landcover_wood: '#d2d0a6',
 }
 
+/** Pynten försvinner och kommer tillbaka mjukt. */
+const TONA = { duration: 260, delay: 0 }
+/** Det som pausas när någon rör kartan. Varje lager ritar hela kusten en gång till, och det är det som kostar mest. */
+const PYNT: Array<[id: string, vad: 'line-opacity' | 'fill-opacity']> = [['ob-grund-1', 'line-opacity'], ['ob-grund-2', 'line-opacity'], ['ob-grund-3', 'line-opacity'], ['ob-glitter', 'fill-opacity']]
+/** Så länge efter den sista rörelsen kommer pynten tillbaka. */
+const LUGN_MS = 320
+
 async function hamtaStil(ljus: Ljus, solen: number): Promise<Stil> {
   const mork = ljus === 'kvall', varm = ljus === 'solnedgang'
   const [stil, rutor] = await Promise.all([lasIn(stilUrl(mork)), lasIn(RUTOR).catch(() => null)])
@@ -80,6 +87,8 @@ async function hamtaStil(ljus: Ljus, solen: number): Promise<Stil> {
       text.push(l)
     } else {
       if (l.type === 'line' && l.id.startsWith('highway')) l.paint = { ...l.paint, 'line-opacity': 0.5 }
+      // Ytornas egen kantutjämning ritar varje strand en gång till. Kustlinjen ligger redan där.
+      if (l.type === 'fill') l.paint = { ...l.paint, 'fill-antialias': false }
       const farg = varm ? VARMT[l.id] : undefined
       if (farg) l.paint = { ...l.paint, [`${l.type}-color`]: farg }
       mark.push(l)
@@ -88,8 +97,9 @@ async function hamtaStil(ljus: Ljus, solen: number): Promise<Stil> {
   const bredd = (w: number): MapLibre.ExpressionSpecification =>
     ['interpolate', ['exponential', 1.6], ['zoom'], 9, w * 0.18, 12, w * 0.6, 14, w * 1.7]
   const grund = (id: string, w: number, b: number, o: number, farg: string): Lager => ({
-    id, type: 'line', source: 'openmaptiles', 'source-layer': 'water', filter: vatten.filter!,
-    paint: { 'line-color': farg, 'line-width': bredd(w), 'line-blur': bredd(b), 'line-opacity': o },
+    // Långt ute är de smala kanterna tunnare än en pixel men kostar lika mycket.
+    id, type: 'line', source: 'openmaptiles', 'source-layer': 'water', filter: vatten.filter!, minzoom: w > 20 ? 0 : 10,
+    paint: { 'line-color': farg, 'line-width': bredd(w), 'line-blur': bredd(b), 'line-opacity': o, 'line-opacity-transition': TONA },
   })
   const kust = mark.findIndex(l => l.id === 'kustlinje')
   mark.splice(kust < 0 ? mark.indexOf(vatten) + 1 : kust, 0,
@@ -98,20 +108,20 @@ async function hamtaStil(ljus: Ljus, solen: number): Promise<Stil> {
     grund('ob-grund-1', 6, 3.5, 0.8, mork ? '#3f7c90' : varm ? '#ffe4c4' : '#fbfdf6'),
     {
       id: 'ob-glitter', type: 'fill', source: 'openmaptiles', 'source-layer': 'water', filter: vatten.filter!,
-      paint: { 'fill-pattern': 'ob-glitter', 'fill-opacity': mork ? 0.32 : 0.8 },
+      paint: { 'fill-pattern': 'ob-glitter', 'fill-antialias': false, 'fill-opacity': mork ? 0.32 : 0.8, 'fill-opacity-transition': TONA },
     })
   const tredje: Lager[] = [
     {
       id: 'ob-skog', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'landcover', minzoom: 10,
       filter: ['==', ['get', 'class'], 'wood'],
-      paint: { 'fill-extrusion-color': mork ? '#33503c' : varm ? '#c4cfa4' : '#c3d8b0', 'fill-extrusion-height': 16, 'fill-extrusion-opacity': 0.95 },
+      paint: { 'fill-extrusion-color': mork ? '#33503c' : varm ? '#c4cfa4' : '#c3d8b0', 'fill-extrusion-height': 16 },
     },
     {
       id: 'ob-hus', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 12.5,
       paint: {
         'fill-extrusion-color': mork ? '#4b5660' : varm ? '#fbe3c3' : '#f7efe0',
         'fill-extrusion-height': ['*', 1.3, ['coalesce', ['get', 'render_height'], 8]],
-        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': 0.92,
+        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
       },
     },
   ]
@@ -129,7 +139,7 @@ async function hamtaStil(ljus: Ljus, solen: number): Promise<Stil> {
 }
 
 /** Solglitter: små streck som tänds och släcks. Mönstret går runt utan skarv. */
-function glitter(varm: boolean) {
+function glitter(varm: boolean, vila: () => boolean) {
   const N = 256, F = 24
   let fro = 7
   const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647
@@ -154,7 +164,7 @@ function glitter(varm: boolean) {
     width: N, height: N, data: rutor[0]!,
     render() {
       const t = performance.now()
-      if (t - sen < 85) return false
+      if (t - sen < 85 || vila()) return false
       sen = t
       nr = (nr + 1) % F
       this.data = rutor[nr]!
@@ -202,6 +212,9 @@ class Fjader {
 }
 const kortaste = (fran: number, till: number) => fran + ((((till - fran) % 360) + 540) % 360) - 180
 
+/** Fler pixlar än så gör inte kartan vackrare, bara långsammare. */
+const MEST_PIXLAR = 2_400_000
+
 /** Så långt ut hämtas den första kartrutan. Där räcker en enda, så kartan syns fort även på ett långsamt nät. */
 const UTIFRAN = 7.9
 
@@ -247,17 +260,19 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const namnlager = forsta.layers.filter(l => l.type === 'symbol')
   for (const l of namnlager) l.layout = { ...l.layout, visibility: 'none' }
   const map = new ML.Map({
-    container: ruta, style: forsta, ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 7, maxZoom: 16,
-    attributionControl: false, canvasContextAttributes: { antialias: true }, fadeDuration: 200,
-    // Tre gånger skärpa syns inte på en karta, men kostar telefonen mer än dubbelt så mycket att rita.
-    pixelRatio: Math.min(2, window.devicePixelRatio || 1),
+    container: ruta, style: forsta, ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 9, maxZoom: 16,
+    attributionControl: false, canvasContextAttributes: { antialias: (window.devicePixelRatio || 1) < 2 }, fadeDuration: 200,
+    // Tre gånger skärpa syns inte på en karta, men kostar telefonen mer än dubbelt så mycket att rita. På en stor skärm räcker det med mindre.
+    pixelRatio: Math.min(2, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(MEST_PIXLAR / Math.max(1, ruta.clientWidth * ruta.clientHeight)))),
   })
-  map.on('styleimagemissing', e => { if (e.id === 'ob-glitter' && !map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(ljus === 'solnedgang'), { pixelRatio: 2 }) })
+  // Färre rutor borta vid horisonten. Där syns ingen skillnad, men varje ruta är full av strand.
+  map.on('style.load', () => map.setSourceTileLodParams(5, 1.6, 'openmaptiles'))
+  map.on('styleimagemissing', e => { if (e.id === 'ob-glitter' && !map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(ljus === 'solnedgang', () => ror), { pixelRatio: 2 }) })
 
   const egnaLager = () => {
     const tona = (a: number): MapLibre.ExpressionSpecification =>
       ['interpolate', ['linear'], ['line-progress'], 0, `rgba(255,255,255,${a})`, 1, 'rgba(255,255,255,0)']
-    if (!map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(ljus === 'solnedgang'), { pixelRatio: 2 })
+    if (!map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(ljus === 'solnedgang', () => ror), { pixelRatio: 2 })
     map.addSource('ob-ljus', { type: 'geojson', data: samling([]) })
     // Under vattnet: bara land innanför cirkeln färgas, så ön tänds längs sin egen strand.
     map.addLayer({ id: 'ob-ljus', type: 'fill', source: 'ob-ljus', paint: { 'fill-color': mork ? '#c98a3f' : '#ffc977', 'fill-opacity': 0.9 } }, 'water')
@@ -441,7 +456,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       // Långt ut krymper färjan, så att den inte täcker öarna.
       const storlek = Math.min(1, Math.max(0.56, 0.56 + (map.getZoom() - 10) * 0.17))
       vand.style.transform = `scale(${storlek.toFixed(3)}) scaleX(${Math.abs(bredd) < 0.28 ? 0.28 * (Math.sign(bredd) || 1) : bredd}) rotate(${uppfor.toFixed(2)}deg)`
-      if (nu - senData > 45 && map.getSource('ob-svall')) {
+      if (!ror && nu - senData > 45 && map.getSource('ob-svall')) {
         senData = nu
         const skala = 360 * Math.pow(2, 13.5 - Math.max(11.5, map.getZoom()))
         ;(map.getSource('ob-svall') as MapLibre.GeoJSONSource).setData(svall(km, r, skala, nu / 1000, L))
@@ -473,13 +488,28 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       padding: { top: Math.max(0, cam.topp.x), bottom: Math.max(0, cam.botten.x), left: 0, right: Math.max(0, cam.hoger.x) },
     })
   }
+  // När någon rör kartan pausas all pynt, så att bara kartan ritas. Den kommer tillbaka när kartan står still.
+  let ror = false, lugnt = 0
+  const pynt = (pa: boolean) => {
+    for (const [id, vad] of PYNT) {
+      const l = map.getLayer(id) ? forsta.layers.find(x => x.id === id) : undefined
+      if (l) map.setPaintProperty(id, vad, pa ? (id === 'ob-glitter' ? (mork ? 0.32 : 0.8) : (l.paint as Record<string, number>)[vad]) : 0)
+    }
+    ruta.parentElement?.classList.toggle('ob-ror', !pa)
+  }
+  const rort = () => {
+    window.clearTimeout(lugnt)
+    lugnt = window.setTimeout(() => { if (haller) rort(); else if (!slut) { ror = false; pynt(true) } }, LUGN_MS)
+    if (!ror) { ror = true; pynt(false) }
+  }
+  map.on('move', () => { if (fri || haller) rort() })
   const slapp = (e: { originalEvent?: unknown }) => { if (e.originalEvent && !fri && visad) { fri = true; o.vidFri(true) } }
   // Kameran flyttar kartan varje bildruta, och det avbryter ett drag innan det har börjat.
   // Därför står den still så länge ett finger eller en mus är nere, och släpper helt vid drag.
   const yta = map.getCanvasContainer()
   const ner = () => { haller = true }
   const upp = () => { haller = false }
-  const hjul = () => { if (!fri && visad) { fri = true; o.vidFri(true) } }
+  const hjul = () => { rort(); if (!fri && visad) { fri = true; o.vidFri(true) } }
   yta.addEventListener('pointerdown', ner)
   yta.addEventListener('wheel', hjul, { passive: true, capture: true })
   window.addEventListener('pointerup', upp)
@@ -541,6 +571,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     },
     bort() {
       slut = true
+      window.clearTimeout(lugnt)
       window.removeEventListener('pointerup', upp)
       window.removeEventListener('pointercancel', upp)
       cancelAnimationFrame(raf); map.remove()
