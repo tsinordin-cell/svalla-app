@@ -122,12 +122,12 @@ export const SANDHAMN: Linje = {
   },
   plan: {
     ut: {
-      '60': [['hej', 0.3], ['gata', 1.2], ['berghamn', 2.4], ['runmaro', 6.3], ['ryssarna', 13.6], ['kalk', 21.2], ['kvinnorna', 28.2], ['strindberg', 36], ['ekno', 41.2], ['lotsliv', 48.8], ['sandhamn', 57.2], ['svar', 58.9]],
-      '65': [['hej', 0.3], ['gata', 1.2], ['berghamn', 2.4], ['runmaro', 6.3], ['ryssarna', 13.6], ['kalk', 21.2], ['kvinnorna', 28.2], ['strindberg', 36], ['ekno', 42.4], ['lotsliv', 51.5], ['sandhamn', 61.8], ['svar', 63.8]],
+      '60': [['hej', 0.3], ['gata', 0.7], ['berghamn', 2.5], ['runmaro', 8.3], ['ryssarna', 15.2], ['kalk', 22.3], ['kvinnorna', 29.1], ['strindberg', 36], ['ekno', 42.9], ['lotsliv', 50.1], ['sandhamn', 57.4], ['svar', 58.4]],
+      '65': [['hej', 0.3], ['gata', 0.7], ['berghamn', 2.6], ['runmaro', 8.5], ['ryssarna', 15.7], ['kalk', 23.1], ['kvinnorna', 30.1], ['strindberg', 37.2], ['ekno', 44.3], ['lotsliv', 51.5], ['sandhamn', 58.8], ['svar', 63.4]],
     },
     hem: {
-      '60': [['hej', 0.1], ['gata', 0.5], ['sandhamn', 1], ['lotsliv', 5], ['ekno', 9.6], ['strindberg', 16.4], ['kvinnorna', 22], ['kalk', 27.6], ['ryssarna', 33.2], ['runmaro', 41.6], ['berghamn', 50.9], ['svar', 59.1]],
-      '65': [['hej', 0.1], ['gata', 0.5], ['sandhamn', 1], ['lotsliv', 6.4], ['ekno', 13], ['strindberg', 21.4], ['kvinnorna', 27], ['kalk', 32.6], ['ryssarna', 38.2], ['runmaro', 46.6], ['berghamn', 55.9], ['svar', 64.1]],
+      '60': [['hej', 0.1], ['gata', 0.5], ['sandhamn', 1.2], ['lotsliv', 5.3], ['ekno', 10.6], ['strindberg', 17.7], ['kvinnorna', 24.9], ['kalk', 32.1], ['ryssarna', 39.2], ['runmaro', 46.7], ['berghamn', 53.1], ['svar', 58.8]],
+      '65': [['hej', 0.1], ['gata', 0.5], ['sandhamn', 2.5], ['lotsliv', 8.3], ['ekno', 14.2], ['strindberg', 21.6], ['kvinnorna', 29.1], ['kalk', 36.5], ['ryssarna', 43.8], ['runmaro', 51.5], ['berghamn', 58], ['svar', 63.8]],
     },
   },
   ljud: LJUDFILER, sprak: inspelade('sandhamn', KLIPP, LJUDFILER),

@@ -136,7 +136,10 @@ export const OB_CSS = `
 .ob-pin img{display:block;width:100%;height:100%;border-radius:50%}
 .ob-pin i{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:var(--white);color:var(--txt);font:700 14px/1.2 var(--font-inter,system-ui),sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(10,50,75,.22);opacity:0;transition:opacity .3s}
 .ob-nal-nu .ob-pin i,.ob-nal-nasta .ob-pin i{opacity:1}
-.ob-stang{width:3px;height:18px;background:var(--white);transition:height .45s}
+.ob-stang{width:3px;height:18px;background:var(--white);transform-origin:50% 100%;transition:height .45s}
+.ob-nal-flyttad .ob-pin{z-index:1}
+.ob-nal-flyttad .ob-stang{background:var(--sea-knapp)}
+.ob-nal-flyttad .ob-fot{background:var(--sea-knapp);width:10px;height:6px}
 .ob-fot{width:18px;height:7px;margin-top:-4px;border-radius:50%;background:rgba(10,50,75,.3)}
 .ob-nal-nu .ob-pin{width:62px;height:62px;border-color:var(--acc);animation:ob-hopp 2.6s ease-in-out infinite}
 .ob-nal-nu .ob-stang{height:30px;background:var(--acc)}
@@ -147,6 +150,8 @@ export const OB_CSS = `
 .ob-langt .ob-pin{width:34px;height:34px;border-width:2.5px}
 .ob-langt .ob-nal-nasta .ob-pin i{opacity:0}
 .ob-langt .ob-stang{height:9px}
+.ob-tatt .ob-nal:not(.ob-nal-nu) .ob-pin{width:30px;height:30px;border-width:2px}
+.ob-langt.ob-tatt .ob-nal:not(.ob-nal-nu) .ob-pin{width:28px;height:28px}
 .ob-langt .ob-nal-nu .ob-pin i,.ob-nal:hover .ob-pin i,.ob-nal:focus-visible .ob-pin i{opacity:1}
 @keyframes ob-hopp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes ob-ring{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.5);opacity:0}}
@@ -219,7 +224,7 @@ export const OB_CSS = `
 .ob-krav strong{display:block;color:var(--txt)}
 .ob-krav a{color:var(--sea)}
 .ob-smal{max-width:720px}
-.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-pin{width:14px;height:14px;border-width:2.5px;background:var(--sea-knapp)}
+.ob-langt .ob-nal.ob-nal-liten:not(.ob-nal-nu) .ob-pin{width:14px;height:14px;border-width:2.5px;background:var(--sea-knapp)}
 .ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-pin img,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-stang,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-fot{display:none}
 .ob-langt .ob-nal-liten.ob-nal-klar .ob-pin{background:var(--acc)}
 @media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-ser,.ob-stampel,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}

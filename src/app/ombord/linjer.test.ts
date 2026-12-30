@@ -65,11 +65,11 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
       }
     }
   })
-  it('är som mest tyst i elva minuter', () => {
+  it('är aldrig tyst längre än åtta minuter', () => {
     for (const { l, ljud, r, t, plan, namn } of resor) {
       let slut = 0
       for (const [id, start] of [...plan, ['mål', turMin(t, r, l)] as [string, number]]) {
-        expect(start - slut, `${namn} före ${id}`).toBeLessThan(11)
+        expect(start - slut, `${namn} före ${id}`).toBeLessThanOrEqual(8)
         slut = id === 'mål' ? start : start + sek(ljud, id, r)
       }
     }

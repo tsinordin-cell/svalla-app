@@ -119,12 +119,12 @@ export const VRANGO: Linje = {
   },
   plan: {
     ut: {
-      '35': [['hej', 0.3], ['gata', 1.2], ['aspero', 4.2], ['kopstadso', 7.6], ['bratten', 9.8], ['donso', 18.4], ['stena', 26.4], ['vrango', 31.8], ['slut', 34.8]],
-      '51': [['hej', 0.3], ['gata', 1.4], ['aspero', 7.2], ['kopstadso', 12.6], ['bratten', 18], ['donso', 27], ['stena', 37.4], ['vrango', 45.6], ['slut', 50.8]],
+      '35': [['hej', 0.3], ['gata', 0.7], ['aspero', 4.3], ['kopstadso', 8.3], ['bratten', 11.9], ['donso', 19.5], ['stena', 26.6], ['vrango', 33.5], ['slut', 34.9]],
+      '51': [['hej', 0.3], ['gata', 2], ['aspero', 7.5], ['kopstadso', 13.6], ['bratten', 18.6], ['donso', 27.1], ['stena', 35.6], ['vrango', 43.8], ['slut', 50.9]],
     },
     hem: {
-      '35': [['hej', 0.1], ['gata', 0.6], ['vrango', 1.4], ['donso', 8.1], ['stena', 12.3], ['bratten', 17.6], ['kopstadso', 22.2], ['aspero', 28.4], ['slut', 33.8]],
-      '51': [['hej', 0.1], ['gata', 0.6], ['vrango', 3.4], ['donso', 12.4], ['stena', 18.6], ['bratten', 25.2], ['kopstadso', 31], ['aspero', 41], ['slut', 51.8]],
+      '35': [['hej', 0.1], ['gata', 0.5], ['vrango', 1.2], ['donso', 7.9], ['stena', 14.3], ['bratten', 20.4], ['kopstadso', 24.6], ['aspero', 29.5], ['slut', 33.9]],
+      '51': [['hej', 0.1], ['gata', 0.5], ['vrango', 2.2], ['donso', 10.7], ['stena', 18.8], ['bratten', 26.7], ['kopstadso', 34.6], ['aspero', 42.8], ['slut', 50.8]],
     },
   },
   ljud: LJUDFILER, sprak: inspelade('vrango', KLIPP, LJUDFILER),

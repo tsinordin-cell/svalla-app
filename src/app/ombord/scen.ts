@@ -9,7 +9,7 @@ import type * as MapLibre from 'maplibre-gl'
 import type { Bat } from './typer'
 import type { Linje } from './linjetyp'
 import { mjukKurs, mjukPlats, tillPunkt } from './linje'
-import { spridNalar } from '@/app/planera/[id]/spridNalar'
+import { krockar, sarade, stangTill, type Huvud } from './figurer'
 
 export type Lage = 'vantar' | 'nasta' | 'nu' | 'klar'
 export type Nal = { id: string; namn: string; lat: number; lng: number; lage: Lage; liten?: boolean }
@@ -269,22 +269,38 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       p.e.querySelector('i')!.textContent = n.namn
     }
   }
-  const skjutna = new Map<string, number>()
+  const skjutna = new Map<string, { x: number; y: number }>()
+  let tatt = false
   const spridUt = () => {
     if (nal.length < 2) return
-    const z = map.getZoom()
-    ruta.classList.toggle('ob-langt', z < 11.6)
+    const langt = map.getZoom() < 11.6
+    ruta.classList.toggle('ob-langt', langt)
     // Långt ute är de små bara prickar och behöver inte flytta på sig.
-    const stora = nal.filter(n => z >= 11.6 || !n.liten || n.lage === 'nu')
-    const flytt = spridNalar(stora.map(n => map.project([n.lng, n.lat])), z < 11.6 ? 33 : 54)
-    const dx = nal.map(n => { const i = stora.indexOf(n); return i < 0 ? 0 : flytt[i]! })
-    // Mjukt mot sin plats, så att figurerna inte hoppar när kameran rör sig.
-    nal.forEach((n, i) => {
-      const till = n.lage === 'nu' ? 0 : dx[i]!, fran = skjutna.get(n.id) ?? till
-      const nytt = Math.abs(till - fran) < 0.6 ? till : fran + (till - fran) * 0.3
-      skjutna.set(n.id, nytt)
-      markorer.get(n.id)?.m.setOffset([nytt, 0])
+    const stora = nal.filter(n => !langt || !n.liten || n.lage === 'nu')
+    // Måtten är desamma som i stil.ts.
+    const stang = (n: Nal) => (langt ? 9 : n.lage === 'nu' ? 30 : 18)
+    const huvuden = (sma: boolean): Huvud[] => stora.map(n => {
+      const storlek = langt ? (sma && n.lage !== 'nu' ? 28 : 34) : n.lage === 'nu' ? 62 : sma ? 30 : n.lage === 'klar' ? 32 : 44
+      const p = map.project([n.lng, n.lat])
+      return { x: p.x, y: p.y - stang(n) - storlek / 2, storlek, fast: n.lage === 'nu' }
     })
+    // Marginalen gör att storleken inte växlar fram och tillbaka när kartan rör sig.
+    tatt = krockar(huvuden(false), tatt ? 8 : 0)
+    ruta.classList.toggle('ob-tatt', tatt)
+    const flytt = sarade(huvuden(tatt))
+    for (const n of nal) {
+      const i = stora.indexOf(n), till = i < 0 ? { dx: 0, dy: 0 } : flytt[i]!, f = skjutna.get(n.id) ?? { x: till.dx, y: till.dy }
+      // Mjukt mot sin plats, så att figurerna inte hoppar när kameran rör sig.
+      const mot = (fran: number, mal: number) => (Math.abs(mal - fran) < 0.6 ? mal : fran + (mal - fran) * 0.3)
+      const nytt = { x: mot(f.x, till.dx), y: mot(f.y, till.dy) }
+      skjutna.set(n.id, nytt)
+      const e = markorer.get(n.id)?.e
+      if (!e) continue
+      const s = stangTill(stang(n), nytt.x, nytt.y), flyttad = Math.hypot(nytt.x, nytt.y) > 3
+      e.classList.toggle('ob-nal-flyttad', flyttad)
+      ;(e.children[0] as HTMLElement).style.translate = flyttad ? `${nytt.x.toFixed(1)}px ${nytt.y.toFixed(1)}px` : ''
+      ;(e.children[1] as HTMLElement).style.transform = flyttad ? `rotate(${s.grader.toFixed(1)}deg) scaleY(${s.langd.toFixed(3)})` : ''
+    }
   }
 
   // ── Kameran ────────────────────────────────────────────────────────────
