@@ -3,11 +3,18 @@ import { BRYGGOR, KLIPP, LANGD_KM, LJUDFILER, PLAN, RUTT } from './data'
 import { BARN, FLER, STAMPEL } from './fler'
 import { VAXHOLM_BARN } from './vaxholmbarn'
 import { qrRutor } from './qr'
-import { hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, plats, rimligt, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
+import { hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, omTid, plats, rimligt, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
 
 const klipp = (id: string) => KLIPP.find(k => k.id === id)!
 
 describe('Thorkel ombord', () => {
+  it('säger hur länge det är till nästa historia', () => {
+    expect(omTid(4.2, 'sv')).toBe('Nästa historia om 4 minuter')
+    expect(omTid(1, 'sv')).toBe('Nästa historia om en minut')
+    expect(omTid(-0.3, 'sv')).toBe('Nästa historia strax')
+    expect(omTid(3, 'en', 'framme')).toBe('Arriving in 3 minutes')
+    expect(omTid(2, 'de')).toBe('Nächste Geschichte in 2 Minuten')
+  })
   it('börjar vid Strömkajen och slutar i Vaxholm, åt båda hållen', () => {
     expect(kmVid(0, '55', 'ut')).toBe(0)
     expect(kmVid(55, '55', 'ut')).toBeCloseTo(LANGD_KM)

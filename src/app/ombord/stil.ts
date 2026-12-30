@@ -42,6 +42,11 @@ export const OB_CSS = `
 .ob-start-ljus{margin-top:10px;background:transparent;color:var(--sea);border:1.5px solid var(--ob-linje)}
 .ob-start:active,.ob-rund:active,.ob-play:active,.ob-sido:active{transform:scale(.97)}
 .ob-text{min-height:68px;margin:13px 0 0;font-size:16px;line-height:1.32;color:var(--txt);text-wrap:pretty}
+.ob-text-stor{min-height:140px;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.ob-text-lang{font-size:18px;line-height:24px}
+.ob-text-tyst{min-height:61px;font-size:18px}
+.ob-text-lag{min-height:0}
+.ob .ob-klart{justify-content:flex-start;margin-top:4px;color:var(--txt2);font-weight:600}
 .ob-text span{animation:ob-text .35s ease both;display:block}
 @keyframes ob-text{from{opacity:0;transform:translateY(6px)}}
 .ob-strack{display:flex;gap:4px;margin-top:10px}
@@ -124,7 +129,6 @@ export const OB_CSS = `
 .ob-resa .ob-resa-gjord{width:var(--har);background:var(--acc)}
 .ob-resa i{position:absolute;bottom:1px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-sizing:border-box;background:var(--white);border:2.5px solid color-mix(in srgb,var(--sea) 45%,var(--white));transition:background .4s,border-color .4s,transform .4s}
 .ob-resa i.klar{background:var(--acc);border-color:var(--acc)}
-.ob-resa i.nu{background:var(--acc);border-color:var(--white);transform:scale(1.5);box-shadow:0 0 0 2px var(--acc)}
 .ob-resa img{position:absolute;left:var(--har);bottom:4px;width:44px;margin-left:-22px;animation:ob-gung 3.6s ease-in-out infinite;transform-origin:50% 90%}
 .ob-farja{pointer-events:none}
 .ob-vand,.ob-gung{position:absolute;inset:0;transform-origin:50% 86%}

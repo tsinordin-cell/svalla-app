@@ -201,6 +201,18 @@ export function tillPunkt(lat: number, lng: number, kursen: number, hoger: numbe
 /** Vilken sida av båten platsen ligger på i färdriktningen. */
 export const sidaFor = (k: Klipp, riktning: Riktning): 'h' | 'v' => (arHoger(k, riktning) ? 'h' : 'v')
 
+/** Hur länge det är kvar, i ord. Vad som väntar är nästa historia, eller att båten är framme. */
+export function omTid(minuter: number, sprak: Sprak, vad: 'historia' | 'framme' = 'historia'): string {
+  const m = Math.round(minuter)
+  const h = vad === 'historia'
+  if (sprak === 'en') return `${h ? 'Next story' : 'Arriving'} ${m < 1 ? 'any moment' : m === 1 ? 'in a minute' : `in ${m} minutes`}`
+  if (sprak === 'de') return `${h ? 'Nächste Geschichte' : 'Ankunft'} ${m < 1 ? 'gleich' : m === 1 ? 'in einer Minute' : `in ${m} Minuten`}`
+  return `${h ? 'Nästa historia' : 'Framme'} ${m < 1 ? 'strax' : m === 1 ? 'om en minut' : `om ${m} minuter`}`
+}
+
+/** Meningen som sägs visas stort. De längsta blir lite mindre, så att knapparna ligger kvar på skärmen. */
+export const storText = (mening: string): string => (mening.length > 140 ? 'ob-text ob-text-stor ob-text-lang' : 'ob-text ob-text-stor')
+
 /** Så länge tar klippet ungefär, i sekunder. Samma takt som när texten läses utan inspelning. */
 export const langd = (rader: string[]): number => rader.reduce((s, r) => s + r.split(/\s+/).length / 2.2 + 0.35, 0)
 
