@@ -22,12 +22,16 @@ function sta(path: string, search = '') {
 beforeEach(() => {
   rubrik = null
   historik = { length: 3, state: { __NA: true }, back: vi.fn(), replaceState(s: unknown) { historik.state = s } }
-  vi.stubGlobal('sessionStorage', lagring())
+  // Samma lagring under båda namnen, som i en webbläsare: koden når den både
+  // som sessionStorage och som window.sessionStorage (lib/lagring.ts).
+  const session = lagring()
+  vi.stubGlobal('sessionStorage', session)
   vi.stubGlobal('document', { querySelector: (s: string) => (s === 'h1' && rubrik !== null ? { textContent: rubrik } : null) })
   vi.stubGlobal('window', {
     location: { pathname: '/planera/abc', search: '?via=1,2', href: 'https://svalla.se/planera/abc?via=1,2' },
     scrollY: 640,
     history: historik,
+    sessionStorage: session,
   })
 })
 afterEach(() => { vi.unstubAllGlobals() })

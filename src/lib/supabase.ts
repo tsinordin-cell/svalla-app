@@ -1,10 +1,17 @@
 import { createBrowserClient } from '@supabase/ssr'
+import { navigatorLock } from '@supabase/supabase-js'
 import { delaGetUser } from '@/lib/delatAnrop'
+import { lasMedReserv } from '@/lib/authLas'
 
 export function createClient() {
+  // Samma villkor som biblioteket självt har för att ta webbläsarlåset. Finns
+  // inga lås i webbläsaren, eller på servern, skickas inget och allt är som förut.
+  // Reserven gäller när webbläsaren nekar låset, se lib/authLas.ts.
+  const harLas = typeof navigator !== 'undefined' && !!navigator.locks
   const client = createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL ?? 'https://placeholder.supabase.co',
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? 'placeholder-anon-key',
+    harLas ? { auth: { lock: lasMedReserv(navigatorLock) } } : undefined,
   )
   // I webbläsaren är klienten en och samma för hela fliken. Alla komponenters
   // "vem är inloggad"-frågor delar då ett nätverksanrop, se lib/delatAnrop.ts.

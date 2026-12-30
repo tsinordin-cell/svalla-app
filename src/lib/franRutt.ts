@@ -21,6 +21,7 @@
  * Kom man hit på annat sätt (direktlänk, utifrån) visar sidan sin vanliga
  * reservpil i stället.
  */
+import { lasLagrat, sparaLagrat } from './lagring'
 
 const LISTA = 'svalla:bakat'
 const SKROLL = 'svalla:rutt-skroll'
@@ -128,12 +129,13 @@ function sidRubrik(): string | null {
 }
 
 function lasLista(): FranRutt[] {
-  const l = JSON.parse(sessionStorage.getItem(LISTA) ?? '[]') as unknown
+  let l: unknown
+  try { l = JSON.parse(lasLagrat('session', LISTA) ?? '[]') } catch { return [] /* trasigt värde: som om inget var sparat */ }
   return Array.isArray(l) ? (l as FranRutt[]).filter(e => e && typeof e.tillbaka === 'string' && typeof e.mal === 'string') : []
 }
 
 function sparaLista(l: FranRutt[]) {
-  sessionStorage.setItem(LISTA, JSON.stringify(l.slice(-MAX_ANTAL)))
+  sparaLagrat('session', LISTA, JSON.stringify(l.slice(-MAX_ANTAL)))
 }
 
 /**
@@ -174,7 +176,8 @@ export function noteraSida(pathname: string) {
 
 /** Sidan innan `pathname` i den här fliken, oavsett om sidbytet redan noterats. */
 function foregaendeSida(pathname: string): string | null {
-  const nu = JSON.parse(sessionStorage.getItem(SIDOR) ?? 'null') as { path: string; prev: string | null } | null
+  let nu: { path: string; prev: string | null } | null
+  try { nu = JSON.parse(lasLagrat('session', SIDOR) ?? 'null') as { path: string; prev: string | null } | null } catch { return null }
   if (!nu) return null
   return decodeURI(nu.path) === decodeURI(pathname) ? nu.prev : nu.path
 }
