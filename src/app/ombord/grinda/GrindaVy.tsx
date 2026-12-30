@@ -12,7 +12,7 @@ import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import Flikar from '../Flikar'
-import { GRINDA, GRINDA_MER, QR, QR_RUTOR } from '../data'
+import { GRINDA, GRINDA_MER, GRINDA_PLATS as PLATS, QR, QR_RUTOR } from '../data'
 import { Laddar, PlayIkon, StoppIkon } from '../ikoner'
 import { skrift } from '../linje'
 import { las, tyst } from '../rost'
@@ -21,7 +21,6 @@ import { OB_CSS } from '../stil'
 const OmbordKarta = dynamic(() => import('../OmbordKarta'), { ssr: false, loading: () => <Laddar /> })
 
 /** Samma punkt som i src/lib/islandCoords.ts. */
-const PLATS = { lat: 59.4109, lng: 18.5618 }
 const ANNONSER = [
   { ikon: 'paddle', namn: 'Hyr kajak', text: 'Paddla runt ön' },
   { ikon: 'compass', namn: 'Guidad tur', text: 'Gå med någon som kan ön' },
