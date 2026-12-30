@@ -7,13 +7,17 @@
  */
 import { FLER } from './fler'
 
-export type Sprak = 'sv' | 'en'
+export type Sprak = 'sv' | 'en' | 'de'
+export const SPRAK: Array<[Sprak, string]> = [['sv', 'Svenska'], ['en', 'English'], ['de', 'Deutsch']]
+/** Text på flera språk. Tyska får saknas tills den är inspelad, testet säger till då. */
+export type Ord<T = string> = { sv: T; en: T; de?: T }
 export type Riktning = 'ut' | 'hem'
-export type Tur = '55' | '80'
+/** Turens längd i minuter på väg ut. 55 och 80: Vaxholm. 60 och 65: Sandhamn. 35 och 51: Vrångö. */
+export type Tur = '55' | '80' | '60' | '65' | '35' | '51'
 export type Foto = { url: string; kalla: string; fotograf: string; licens: string }
 export type Klipp = {
   id: string
-  namn: Record<Sprak, string>
+  namn: Ord
   lat?: number
   lng?: number
   km?: number
@@ -25,6 +29,8 @@ export type Klipp = {
   en: string[]
   svhem?: string[]
   enhem?: string[]
+  de?: string[]
+  dehem?: string[]
   /** Visas som en prick när kartan är långt ute, så att figurerna inte trängs. */
   liten?: boolean
 }
@@ -201,7 +207,7 @@ export const KLIPP: Klipp[] = [...FORSTA, ...FLER].sort((a, b) => (a.km ?? 0) - 
  * Vaxholms kastell även destinationvaxholm.se ("30,000 granite blocks"). Läst 2026-12-30.
  * De nya platserna: fotona i FLER, som är tagna från vattnet eller från andra stranden.
  */
-export const KANNETECKEN: Record<string, Record<Sprak, string>> = {
+export const KANNETECKEN: Record<string, Ord> = {
   kastell: { sv: 'Det röda slottet med torn och flagga', en: 'The red castle with a tower and a flag' },
   beck: { sv: 'Varvet med dockorna, intill Djurgården', en: 'The shipyard with the docks, next to Djurgården' },
   kvarn: { sv: 'Det stora röda tegelhuset vid vattnet', en: 'The big red brick building by the water' },
@@ -253,13 +259,13 @@ export const BRYGGOR: Array<{ namn: string; km: number }> = [
  * Kilometer mot minuter, ut mot Vaxholm. Snabb och långsam tur.
  * KÄLLA: Waxholmsbolagets tidtabell sommaren 2026, tur 1201 (55 min) och 0403 (80 min).
  */
-export const TIDER: Record<Tur, Array<[number, number]>> = {
+export const TIDER: Record<'55' | '80', Array<[number, number]>> = {
   '55': [[0, 0], [5.21, 15], [11.12, 27], [12.0, 32], [21.18, 55]],
   '80': [[0, 0], [11.12, 38], [12.0, 43], [19.45, 70], [21.18, 80]],
 }
 
 /** När varje historia börjar, i minuter från avgång. Uträknat så att de inte krockar med bryggorna. */
-export const PLAN: Record<Riktning, Record<Tur, Array<[string, number]>>> = {
+export const PLAN: Record<Riktning, Record<'55' | '80', Array<[string, number]>>> = {
   ut: {
     '55': [["hej", 0.3], ["gata", 1.3], ["kastell", 3.11], ["beck", 5.94], ["waldemar", 7.6], ["finnboda", 9.4], ["kvarn", 11.92], ["blockhus", 13.4], ["milles", 15.75], ["fjader", 17.79], ["oar", 21.0], ["hasselud", 25.7], ["semafor", 29.3], ["gashaga", 32.75], ["stromming", 36.3], ["hoggarn", 39.75], ["orn", 41.8], ["hallander", 44.0], ["bad", 47.3], ["tynningo", 50.05], ["vaxholm", 53.01], ["svar", 53.85]],
     '80': [["hej", 0.3], ["gata", 1.3], ["kastell", 3.74], ["beck", 7.09], ["waldemar", 9], ["finnboda", 11.1], ["kvarn", 14.22], ["blockhus", 16.2], ["milles", 18.7], ["fjader", 22.74], ["oar", 29.5], ["hasselud", 36.6], ["semafor", 40.2], ["gashaga", 43.75], ["stromming", 49], ["hoggarn", 54.36], ["orn", 57.6], ["hallander", 61.6], ["tynningo", 68.85], ["bad", 73.4], ["vaxholm", 78.01], ["svar", 78.85]],

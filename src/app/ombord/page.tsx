@@ -4,8 +4,8 @@ import OmbordVy from './OmbordVy'
 
 /** Förslag 2026-12-29. Finns bara i förhandsversioner, aldrig på svalla.se. */
 export const metadata: Metadata = {
-  title: 'Thorkel ombord, Strömkajen till Vaxholm',
-  description: 'Thorkel berättar om öarna när båten åker förbi. Förslag för linjen mellan Strömkajen och Vaxholm.',
+  title: 'Thorkel ombord, till Vaxholm, Sandhamn och Vrångö',
+  description: 'Thorkel berättar om öarna när båten åker förbi. Förslag för båtarna till Vaxholm, Sandhamn och Vrångö.',
   robots: { index: false, follow: false },
   alternates: { canonical: 'https://svalla.se/ombord' },
 }

@@ -7,7 +7,7 @@
  */
 import type * as MapLibre from 'maplibre-gl'
 import type { Bat } from './typer'
-import { LANGD_KM, RUTT } from './data'
+import type { Linje } from './linjetyp'
 import { mjukKurs, mjukPlats, tillPunkt } from './linje'
 import { spridNalar } from '@/app/planera/[id]/spridNalar'
 
@@ -132,12 +132,12 @@ const cirkel = (lat: number, lng: number, r: number): GeoJSON.Feature => ({
 })
 
 /** Svallvågorna: skum rakt akterut och två armar som breder ut sig längs vägen båten har gått. */
-function svall(km: number, r: 1 | -1, skala: number, t: number): GeoJSON.FeatureCollection {
+function svall(km: number, r: 1 | -1, skala: number, t: number, l: Linje): GeoJSON.FeatureCollection {
   const mitt: Punkt[] = [], h: Punkt[] = [], v: Punkt[] = []
   for (let i = 0; i <= 16; i++) {
     const s = i / 16
-    const k = Math.min(LANGD_KM, Math.max(0, km - r * skala * (0.0003 + s * 0.0036)))
-    const [la, lo] = mjukPlats(k), a = mjukKurs(k) + (r < 0 ? Math.PI : 0)
+    const k = Math.min(l.langdKm, Math.max(0, km - r * skala * (0.0003 + s * 0.0036)))
+    const [la, lo] = mjukPlats(k, l), a = mjukKurs(k, l) + (r < 0 ? Math.PI : 0)
     const b = skala * (0.08 + s * 0.5) + Math.sin(s * 14 - t * 3) * skala * 0.014
     mitt.push(tillPunkt(la, lo, a, 0, 0))
     h.push(tillPunkt(la, lo, a, b, 0))
@@ -171,6 +171,7 @@ export type Scen = {
 
 export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   bat: { current: Bat } | null
+  linje: Linje
   vy: Vy
   topp: number
   botten: number
@@ -180,10 +181,11 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   vidKlar: () => void
 }): Promise<Scen> {
   const lugn = window.matchMedia('(prefers-reduced-motion:reduce)').matches
-  const RAK = RUTT.map(p => [p[1], p[0]] as Punkt)
+  const L = o.linje, LANGD_KM = L.langdKm
+  const RAK = L.rutt.map(p => [p[1], p[0]] as Punkt)
   let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, hoger = 0, fri = false, haller = false, slut = false, raf = 0
 
-  const start = o.bat ? { center: [18.22, 59.362] as Punkt, zoom: 9 } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
+  const start = o.bat ? { center: (L.id === 'vaxholm' ? [18.22, 59.362] : [L.rutt[L.rutt.length >> 1]![1], L.lat0]) as Punkt, zoom: 9 } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
   let mork = arMork()
   const map = new ML.Map({
     container: ruta, style: await hamtaStil(mork), ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 7, maxZoom: 16,
@@ -200,7 +202,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     map.addLayer({ id: 'ob-ljus', type: 'fill', source: 'ob-ljus', paint: { 'fill-color': mork ? '#c98a3f' : '#ffc977', 'fill-opacity': 0.9 } }, 'water')
     if (!o.bat) return
     const linje: Punkt[] = []
-    for (let k = 0; k <= LANGD_KM; k += 0.05) { const [la, lo] = mjukPlats(k); linje.push([lo, la]) }
+    for (let k = 0; k <= LANGD_KM; k += 0.05) { const [la, lo] = mjukPlats(k, L); linje.push([lo, la]) }
     map.addSource('ob-linje', { type: 'geojson', lineMetrics: true, data: streck(linje) })
     map.addSource('ob-svall', { type: 'geojson', lineMetrics: true, data: samling([]) })
     const rund = { 'line-cap': 'round', 'line-join': 'round' } as const
@@ -293,7 +295,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   let foregaende: Punkt | null = null, snurr = 0
 
   const mal = (): { c: Punkt; z: number; p: number; b: number } => {
-    const b = o.bat ? mjukPlats(o.bat.current.km) : null
+    const b = o.bat ? mjukPlats(o.bat.current.km, L) : null
     if (vy.typ === 'allt') {
       const pts = o.bat ? RAK : nal.map(n => [n.lng, n.lat] as Punkt)
       if (pts.length === 0) return { c: start.center, z: start.zoom, p: 0, b: 0 }
@@ -304,7 +306,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       const zy = Math.log2((h * 2 * Math.PI) / (512 * Math.max(0.0002, y(g.getNorth()) - y(g.getSouth()))))
       return { c: [g.getCenter().lng, g.getCenter().lat], z: Math.min(12.5, zx, zy + 0.1), p: 34, b: 0 }
     }
-    const kurs = o.bat ? (mjukKurs(o.bat.current.km) * 180) / Math.PI + (o.bat.current.riktning === 'hem' ? 180 : 0) : 0
+    const kurs = o.bat ? (mjukKurs(o.bat.current.km, L) * 180) / Math.PI + (o.bat.current.riktning === 'hem' ? 180 : 0) : 0
     // Kameran står på andra sidan båten än ön, så att ön alltid ligger bakom färjan.
     const sida = 'sida' in vy && vy.sida === 'h' ? 76 : -76
     if (vy.typ === 'runt') return { c: b ? [b[1], b[0]] : start.center, z: 13.3, p: 62, b: kurs - 76 + snurr * 5 }
@@ -334,13 +336,13 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     if (!lugn) snurr += dt
     if (o.bat && skepp && vand) {
       const { km, riktning } = o.bat.current, r = riktning === 'ut' ? 1 : -1
-      const [la, lo] = mjukPlats(km)
+      const [la, lo] = mjukPlats(km, L)
       skepp.setLngLat([lo, la])
       // Kameran bärs med av båten, så att fjädern bara jämnar ut det som skiljer.
       if (foregaende && vy.typ !== 'allt') { cam.lng.x += lo - foregaende[0]; cam.lat.x += la - foregaende[1] }
       foregaende = [lo, la]
       // Sedd bakifrån smalnar färjan av och vänder, som en riktig båt gör.
-      const kurs = (mjukKurs(km) * 180) / Math.PI + (r < 0 ? 180 : 0)
+      const kurs = (mjukKurs(km, L) * 180) / Math.PI + (r < 0 ? 180 : 0)
       const rel = ((kurs - map.getBearing()) * Math.PI) / 180
       const bredd = Math.max(-1, Math.min(1, Math.sin(rel) * 1.5))
       const uppfor = Math.max(-6, Math.min(6, -Math.cos(rel) * 7)) * Math.sign(bredd || 1)
@@ -350,7 +352,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       if (nu - senData > 45 && map.getSource('ob-svall')) {
         senData = nu
         const skala = 360 * Math.pow(2, 13.5 - Math.max(11.5, map.getZoom()))
-        ;(map.getSource('ob-svall') as MapLibre.GeoJSONSource).setData(svall(km, r, skala, nu / 1000))
+        ;(map.getSource('ob-svall') as MapLibre.GeoJSONSource).setData(svall(km, r, skala, nu / 1000, L))
         if (Math.abs(km - senKm) > 0.004) { senKm = km; map.setPaintProperty('ob-linje', 'line-gradient', framsteg(km)) }
       }
     }

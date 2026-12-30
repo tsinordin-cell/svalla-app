@@ -13,10 +13,14 @@ import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import { skapaScen, type Nal, type Scen, type Vy } from './scen'
 import { Farja } from './ikoner'
 import type { Bat } from './typer'
+import { VAXHOLM } from './linjer'
+import type { Linje } from './linjetyp'
 
 type Props = {
   nalar: Nal[]
   bat: MutableRefObject<Bat> | null
+  /** Byts linjen måste kartan få en ny key: scenen byggs en gång. */
+  linje?: Linje
   vy: Vy
   /** Så mycket av kartans nederkant panelen täcker, i pixlar. */
   tackt: number
@@ -32,7 +36,7 @@ type Props = {
   etikett: string
 }
 
-export default function OmbordKarta({ nalar, bat, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, etikett }: Props) {
+export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, etikett }: Props) {
   const ruta = useRef<HTMLDivElement>(null)
   const scen = useRef<Scen | null>(null)
   const nu = useRef({ nalar, vy, tackt, luftTopp, luftHoger, onNal })
@@ -48,7 +52,7 @@ export default function OmbordKarta({ nalar, bat, vy, tackt, luftTopp = 60, luft
       .then(async ML => {
         if (borta || !ruta.current) return
         const s = await skapaScen(ML, ruta.current, {
-          bat, vy: nu.current.vy, topp: nu.current.luftTopp, botten: nu.current.tackt,
+          bat, linje, vy: nu.current.vy, topp: nu.current.luftTopp, botten: nu.current.tackt,
           vidNal: id => nu.current.onNal(id), vidFri: setFri, vidKlar: () => setKlar(true),
         })
         if (borta) { s.bort(); return }

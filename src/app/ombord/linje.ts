@@ -1,5 +1,9 @@
 import { BARN } from './fler'
-import { KANNETECKEN, LANGD_KM, PLAN, RUTT, TIDER, type Klipp, type Riktning, type Sprak, type Tur } from './data'
+import { KANNETECKEN, type Klipp, type Ord, type Riktning, type Sprak, type Tur } from './data'
+import { VAXHOLM } from './linjer'
+import type { Linje } from './linjetyp'
+
+// Varje funktion tar linjen sist. Utan den gäller den första linjen, till Vaxholm.
 
 /** Rät linje mellan punkterna i en stigande tabell. */
 function mellan(tabell: Array<[number, number]>, x: number): number {
@@ -10,20 +14,29 @@ function mellan(tabell: Array<[number, number]>, x: number): number {
   return tabell[tabell.length - 1]![1]
 }
 
-/** Var båten är efter så här många minuter, i kilometer från Strömkajen. */
-export function kmVid(minut: number, tur: Tur, riktning: Riktning): number {
-  const m = riktning === 'ut' ? minut : Number(tur) - minut
-  const vand = TIDER[tur].map(([km, min]): [number, number] => [min, km])
-  return Math.min(LANGD_KM, Math.max(0, mellan(vand, Math.max(0, m))))
+/** Hela resan i minuter. Hemresan kan ta en minut mer eller mindre än resan ut. */
+export const turMin = (tur: Tur, riktning: Riktning, l: Linje = VAXHOLM): number => tabell(tur, riktning, l).at(-1)![1]
+
+function tabell(tur: Tur, riktning: Riktning, l: Linje): Array<[number, number]> {
+  const t = l.tider[riktning]
+  return t[tur] ?? t[l.turer[0]]!
+}
+
+/** Var båten är efter så här många minuter, i kilometer från linjens start. */
+export function kmVid(minut: number, tur: Tur, riktning: Riktning, l: Linje = VAXHOLM): number {
+  const m = riktning === 'ut' ? minut : turMin(tur, riktning, l) - minut
+  const vand = tabell(tur, riktning, l).map(([km, min]): [number, number] => [min, km])
+  return Math.min(l.langdKm, Math.max(0, mellan(vand, Math.max(0, m))))
 }
 
 /** Minuter från avgång när båten är här. */
-export function minutVid(km: number, tur: Tur, riktning: Riktning): number {
-  const m = mellan(TIDER[tur], Math.min(LANGD_KM, Math.max(0, km)))
-  return riktning === 'ut' ? m : Number(tur) - m
+export function minutVid(km: number, tur: Tur, riktning: Riktning, l: Linje = VAXHOLM): number {
+  const m = mellan(tabell(tur, riktning, l), Math.min(l.langdKm, Math.max(0, km)))
+  return riktning === 'ut' ? m : turMin(tur, riktning, l) - m
 }
 
-export function plats(km: number): [number, number] {
+export function plats(km: number, l: Linje = VAXHOLM): [number, number] {
+  const RUTT = l.rutt
   for (let i = 1; i < RUTT.length; i++) {
     const a = RUTT[i - 1]!, b = RUTT[i]!
     if (km <= b[2]) {
@@ -35,9 +48,14 @@ export function plats(km: number): [number, number] {
   return [s[0], s[1]]
 }
 
-/** Närmaste punkt på linjen från telefonens position. */
-export function motLinjen(lat: number, lng: number): { km: number; bortKm: number } {
-  const ky = 111.32, kx = 111.32 * Math.cos((59.36 * Math.PI) / 180)
+/**
+ * Närmaste punkt på linjen från telefonens position. Där båten vänder vid en brygga ligger vägen in och vägen ut
+ * bredvid varandra. Då väljs den som är närmast förra läget.
+ */
+export function motLinjen(lat: number, lng: number, l: Linje = VAXHOLM, forraKm?: number): { km: number; bortKm: number } {
+  const RUTT = l.rutt, nara = l.vandplatser && forraKm !== undefined ? forraKm : null
+  const poang = (km: number, d: number) => d + (nara === null ? 0 : 0.08 * Math.min(1, Math.abs(km - nara)))
+  const ky = 111.32, kx = 111.32 * Math.cos((l.lat0 * Math.PI) / 180)
   let bast = { km: 0, bortKm: Infinity }
   for (let i = 1; i < RUTT.length; i++) {
     const a = RUTT[i - 1]!, b = RUTT[i]!
@@ -45,7 +63,8 @@ export function motLinjen(lat: number, lng: number): { km: number; bortKm: numbe
     const px = (lng - a[1]) * kx, py = (lat - a[0]) * ky
     const f = Math.min(1, Math.max(0, (px * bx + py * by) / (bx * bx + by * by || 1)))
     const d = Math.hypot(px - f * bx, py - f * by)
-    if (d < bast.bortKm) bast = { km: a[2] + f * (b[2] - a[2]), bortKm: d }
+    const km = a[2] + f * (b[2] - a[2])
+    if (poang(km, d) < (bast.bortKm === Infinity ? Infinity : poang(bast.km, bast.bortKm))) bast = { km, bortKm: d }
   }
   return bast
 }
@@ -62,38 +81,46 @@ export function rimligt(forra: { km: number; vid: number } | null, km: number, v
 }
 
 /** Vilka klipp hör till var båten är just nu? Används när telefonens position styr. */
-export function klippHar(km: number, riktning: Riktning, klipp: Klipp): boolean {
+export function klippHar(km: number, riktning: Riktning, klipp: Klipp, l: Linje = VAXHOLM): boolean {
   if (klipp.km === undefined) return true
-  const start = PLAN[riktning]['55'].find(p => p[0] === klipp.id)?.[1]
+  const start = l.plan[riktning][l.turer[0]]!.find(p => p[0] === klipp.id)?.[1]
   if (start === undefined) return false
-  const borjar = kmVid(start, '55', riktning)
+  const borjar = kmVid(start, l.turer[0], riktning, l)
   return riktning === 'ut' ? km >= borjar - 0.05 && km <= klipp.km + 0.6 : km <= borjar + 0.05 && km >= klipp.km - 0.6
 }
 
 const SIDA: Record<Sprak, { h: string; v: string }> = {
   sv: { h: 'Till höger', v: 'Till vänster' },
   en: { h: 'On your right', v: 'On your left' },
+  de: { h: 'Rechts', v: 'Links' },
 }
+const RAKT_FRAM: Record<Sprak, string> = { sv: 'Rakt fram', en: 'Straight ahead', de: 'Geradeaus' }
+
+/** Texten på rätt språk. Saknas tyskan blir det engelska, aldrig tomt. */
+export const ord = (o: Ord, sprak: Sprak): string => o[sprak] ?? o.en
 
 function arHoger(k: Klipp, riktning: Riktning): boolean {
   return (k.sida === 'h') === (riktning === 'ut')
 }
 
 export function meningar(k: Klipp, sprak: Sprak, riktning: Riktning, barn = false): string[] {
-  const hem = sprak === 'sv' ? k.svhem : k.enhem
-  const rad = (barn && BARN[k.id]?.[sprak]) || (riktning === 'hem' && hem ? hem : k[sprak])
+  const hem = { sv: k.svhem, en: k.enhem, de: k.dehem }[sprak]
+  const rad = (barn && BARN[k.id]?.[sprak]) || (riktning === 'hem' && hem ? hem : k[sprak] ?? k.en)
   const sida = SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
   return rad.map(m => m.replace('{sida}', sida).replace('{sidan}', sida.toLowerCase()))
 }
 
 export function vartTitta(k: Klipp, sprak: Sprak, riktning: Riktning): string {
   if (!k.sida) return ''
-  if (k.id === 'vaxholm' && riktning === 'ut') return sprak === 'sv' ? 'Rakt fram' : 'Straight ahead'
+  if ((k.id === 'vaxholm' || k.id === 'sandhamn') && riktning === 'ut') return RAKT_FRAM[sprak]
   return SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
 }
 
 /** Hur man vet att det är rätt ö. */
-export const kannetecken = (k: Klipp, sprak: Sprak): string => KANNETECKEN[k.id]?.[sprak] ?? ''
+export const kannetecken = (k: Klipp, sprak: Sprak, l: Linje = VAXHOLM): string => {
+  const o = l.kannetecken?.[k.id] ?? KANNETECKEN[k.id]
+  return o ? ord(o, sprak) : ''
+}
 
 /** Rösten läser årtalen som ord. I bild står de med siffror. */
 const ARTAL: Record<string, string> = {
@@ -104,6 +131,7 @@ const ARTAL: Record<string, string> = {
   nittonhundranittiosju: '1997', nittonhundra: '1900', sjuttonhundratjugotalet: '1720-talet', tvåtusentalet: '2000-talet',
   sextonhundrasextiotalet: '1660-talet', artonhundrasjuttiotalet: '1870-talet', sextonhundratalet: '1600-talet', nittonhundrasju: '1907', nittonhundrasex: '1906', sextonhundra: '1 600',
   trettiotusen: '30 000', artonhundrasextiotalet: '1860-talet', artonhundratalet: '1800-talet', trettiotalet: '30-talet', tjugohundratjugoett: '2021',
+  artonhundratrettio: '1830', artonhundrafemtiotalet: '1850-talet', sjuttonhundratalet: '1700-talet', tolvhundratalet: '1200-talet',
 }
 const ARTAL_EN: Array<[RegExp, string]> = [
   [/nineteen ninety one/i, '1991'], [/nineteen ninety five/i, '1995'], [/nineteen ninety seven/i, '1997'], [/nineteen forty six/i, '1946'],
@@ -114,8 +142,19 @@ const ARTAL_EN: Array<[RegExp, string]> = [
   [/nineteen oh one/i, '1901'], [/nineteen oh three/i, '1903'], [/nineteen forty/i, '1940'],
   [/eighteen seventy four/i, '1874'], [/sixteen twelve/i, '1612'], [/seventeen nineteen/i, '1719'],
   [/(one|a) hundred and fifty six/i, '156'],
+  [/twelve hundreds/i, '1200s'], [/seventeen hundreds/i, '1700s'], [/eighteen fifties/i, '1850s'], [/eighteen thirty\b/i, '1830'],
 ]
+const ETTOR_DE = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn']
+const TIOTAL_DE = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig']
+/** Tyska årtal från 1100 till 1999. Jämna hundratal är oftast antal och står kvar som ord. */
+function artalDe(helt: string, hundra: string, slut: string, er = ''): string {
+  const n = Array.from({ length: 100 }, (_, i) => i < 20 ? ETTOR_DE[i]! : (i % 10 ? `${ETTOR_DE[i % 10]}und` : '') + TIOTAL_DE[Math.floor(i / 10)]!)
+  const a = ETTOR_DE.indexOf(hundra.toLowerCase()), b = slut === 'eins' ? 1 : n.indexOf(slut)
+  return a < 11 || b < 1 ? helt : `${a}${String(b).padStart(2, '0')}${er}`
+}
+
 export function skrift(mening: string, sprak: Sprak): string {
+  if (sprak === 'de') return mening.replace(/([A-Za-zäöüß]+)hundert([a-zäöüß]+?)(er)?(?![a-zäöüß])/g, artalDe)
   if (sprak === 'en') return ARTAL_EN.reduce((s, [r, t]) => s.replace(r, t), mening)
   return mening.replace(/[A-Za-zÅÄÖåäö]+/g, ord => ARTAL[ord.toLowerCase()] ?? ord)
 }
@@ -124,11 +163,12 @@ const RAD = Math.PI / 180
 const KM_PER_GRAD = 111.32
 
 /** Platsen på linjen med rundade hörn: vägt medel över en halv kilometer, så att båten svänger mjukt. */
-export function mjukPlats(km: number): [number, number] {
+export function mjukPlats(km: number, l: Linje = VAXHOLM): [number, number] {
+  const bredd = l.mjuk ?? 1
   let lat = 0, lng = 0, vikt = 0
   for (let d = -0.28; d <= 0.281; d += 0.07) {
     const w = 1 - Math.abs(d) / 0.35
-    const p = plats(Math.min(LANGD_KM, Math.max(0, km + d)))
+    const p = plats(Math.min(l.langdKm, Math.max(0, km + d * bredd)), l)
     lat += p[0] * w
     lng += p[1] * w
     vikt += w
@@ -136,9 +176,9 @@ export function mjukPlats(km: number): [number, number] {
   return [lat / vikt, lng / vikt]
 }
 
-/** Kursen ut mot Vaxholm, i radianer medurs från norr. */
-export function mjukKurs(km: number): number {
-  const a = mjukPlats(Math.max(0, km - 0.06)), b = mjukPlats(Math.min(LANGD_KM, km + 0.06))
+/** Kursen på väg ut, i radianer medurs från norr. */
+export function mjukKurs(km: number, l: Linje = VAXHOLM): number {
+  const a = mjukPlats(Math.max(0, km - 0.06), l), b = mjukPlats(Math.min(l.langdKm, km + 0.06), l)
   return Math.atan2((b[1] - a[1]) * Math.cos(a[0] * RAD), b[0] - a[0])
 }
 

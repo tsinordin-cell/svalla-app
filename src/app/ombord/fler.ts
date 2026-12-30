@@ -25,7 +25,7 @@
  * Kvarnholmen: vrak.se, Louise Adelaide ("thrown several metres into the air", "1,600 barrels") och Sjöhistoriska museet 2011:2 (tio omkom under däck).
  * Gåtan: vaxholm.se, Vaxholm, Stockholms lås ("spärra Oxdjupet med stenförsänkningar") och museet Vrak, Äpplet ("sänktes 1659", "I december 2021 hittades").
  */
-import type { Klipp, Sprak } from './data'
+import type { Klipp, Ord } from './data'
 
 const TUMME = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
 const SIDA = 'https://commons.wikimedia.org/wiki/File:'
@@ -281,7 +281,7 @@ export const FLER: Klipp[] = [
 
 /** Svaret på gåtan. Blockhuset: Nationalstadsparken. Skansen i Vaxholm: samma källa som historien om kastellet. */
 /** Barnspåret: samma platser och samma fakta, men korta och med något att leta efter. */
-export const BARN: Record<string, Record<Sprak, string[]>> = {
+export const BARN: Record<string, Ord<string[]>> = {
   hej: {
     sv: ['Ohoj! Jag heter Thorkel, och jag behöver en spanare. Är det du?', 'När du ser det jag letar efter trycker du på knappen. Då får du en stämpel.'],
     en: ['Ahoy! My name is Thorkel, and I need a lookout. Is that you?', 'When you see what I am looking for, tap the button. Then you get a stamp.'],
@@ -376,4 +376,6 @@ export const BARN: Record<string, Record<Sprak, string[]>> = {
 export const STAMPEL = {
   kastell: 'flag', beck: 'wrench', waldemar: 'palette', finnboda: 'ship', kvarn: 'building', blockhus: 'lock', milles: 'sparkles', fjader: 'sailboat',
   hasselud: 'tree', gashaga: 'home', hoggarn: 'fuel', tynningo: 'sun', vaxholm: 'castle',
+  berghamn: 'compass', runmaro: 'tree', ekno: 'binoculars', sandhamn: 'home',
+  aspero: 'island', kopstadso: 'ship', bratten: 'sparkles', donso: 'fuel', vrango: 'flag',
 } as const

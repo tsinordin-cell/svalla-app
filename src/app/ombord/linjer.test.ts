@@ -1,0 +1,174 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { LINJER, VAXHOLM, LJUD, linjeMed } from './linjer'
+import { LJUD16 } from './linje16ljud'
+import { LJUD281 } from './linje281ljud'
+import { byggLjud, inspelade, ljudnyckel } from './linjetyp'
+import { KANNETECKEN } from './data'
+import { STAMPEL } from './fler'
+import { avstand, kannetecken, klippHar, kmVid, meningar, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
+
+const NYA = LINJER.filter(l => l.id !== 'vaxholm').flatMap(l => l.sprak.map(s => ({ l, s, ljud: (l.id === 'sandhamn' ? LJUD16 : LJUD281)[s]! })))
+const HALL = ['ut', 'hem'] as const
+/** Skeppsklockan slår en gång innan han börjar. */
+const KLOCKA = 1.1 / 60
+/** Alla turer åt båda hållen. */
+const resor = NYA.flatMap(n => HALL.flatMap(r => n.l.turer.map(t => ({ ...n, r, t, plan: n.l.plan[r][t]!, namn: `${n.l.id} ${n.s} ${r} ${t}` }))))
+const sek = (ljud: typeof LJUD16.sv, id: string, r: 'ut' | 'hem') => ljud[id]![r].sek / 60 + KLOCKA
+
+describe('Linjerna till Sandhamn och Vrångö', () => {
+  it('öppnar Vaxholm när inget är valt', () => {
+    expect(linjeMed(null)).toBe(VAXHOLM)
+    expect(linjeMed('finnsinte')).toBe(VAXHOLM)
+    expect(linjeMed('vrango').mal).toBe('Vrångö')
+  })
+  it('har kilometer som stämmer med kursen, och bryggorna i ordning', () => {
+    for (const { l } of NYA) {
+      let km = 0
+      l.rutt.forEach((p, i) => {
+        if (i) km += avstand(l.rutt[i - 1]![0], l.rutt[i - 1]![1], p[0], p[1]).km
+        expect(Math.abs(p[2] - km), `${l.id} punkt ${i}`).toBeLessThan(0.05)
+      })
+      expect(l.rutt.at(-1)![2]).toBeCloseTo(l.langdKm, 3)
+      expect(l.bryggor.map(b => b.km)).toEqual([...l.bryggor.map(b => b.km)].sort((a, b) => a - b))
+    }
+  })
+  it('åker från början till slut åt båda hållen, utan att backa', () => {
+    for (const { l, r, t, namn } of resor) {
+      const slut = turMin(t, r, l)
+      expect(kmVid(0, t, r, l), namn).toBeCloseTo(r === 'ut' ? 0 : l.langdKm)
+      expect(kmVid(slut, t, r, l), namn).toBeCloseTo(r === 'ut' ? l.langdKm : 0)
+      for (let m = 1; m <= slut; m++) expect((kmVid(m, t, r, l) - kmVid(m - 1, t, r, l)) * (r === 'ut' ? 1 : -1), `${namn} ${m}`).toBeGreaterThan(0)
+    }
+  })
+  it('har varje historia en gång, i ordningen från manuset', () => {
+    const [s16, v281] = [['berghamn', 'runmaro', 'ryssarna', 'kalk', 'kvinnorna', 'strindberg', 'ekno', 'lotsliv', 'sandhamn'], ['aspero', 'kopstadso', 'bratten', 'donso', 'stena', 'vrango']]
+    for (const { l, r, plan, namn } of resor) {
+      const ids = plan.map(p => p[0])
+      const ratt = l.id === 'sandhamn'
+        ? ['hej', 'gata', ...(r === 'ut' ? s16 : [...s16].reverse()), 'svar']
+        : ['hej', 'gata', ...(r === 'ut' ? v281 : ['vrango', 'donso', 'stena', 'bratten', 'kopstadso', 'aspero']), 'slut']
+      expect(ids, namn).toEqual(ratt)
+    }
+  })
+  it('hinner klart med en historia innan nästa börjar, och innan resan är slut', () => {
+    for (const { l, ljud, r, t, plan, namn } of resor) plan.forEach(([id, start], i) => {
+      expect(start + sek(ljud, id, r), `${namn} ${id}`).toBeLessThanOrEqual(plan[i + 1]?.[1] ?? turMin(t, r, l) + 0.001)
+    })
+  })
+  it('berättar inte medan båten lägger till', () => {
+    for (const { l, ljud, r, t, plan, namn } of resor) {
+      const stopp = l.bryggor.slice(1, -1).map(b => { const x = l.tider[r][t]!.find(p => p[0] === b.km)![1]; return { namn: b.namn, min: r === 'ut' ? x : turMin(t, r, l) - x } })
+      for (const [id, start] of plan) for (const b of stopp) {
+        expect(start < b.min && start + sek(ljud, id, r) > b.min, `${namn} ${id} vid ${b.namn}`).toBe(false)
+      }
+    }
+  })
+  it('är som mest tyst i elva minuter', () => {
+    for (const { l, ljud, r, t, plan, namn } of resor) {
+      let slut = 0
+      for (const [id, start] of [...plan, ['mål', turMin(t, r, l)] as [string, number]]) {
+        expect(start - slut, `${namn} före ${id}`).toBeLessThan(11)
+        slut = id === 'mål' ? start : start + sek(ljud, id, r)
+      }
+    }
+  })
+  it('säger rätt sida, från första ordet till sista', () => {
+    for (const { l, s, ljud, r, t, plan, namn } of resor) for (const [id, start] of plan) {
+      const k = l.klipp.find(x => x.id === id)!
+      if (k.lat === undefined || k.lng === undefined) continue
+      const text = meningar(k, s, r).join(' '), sagd = /till vänster|on your left/i.test(text) ? 'v' : /till höger|on your right/i.test(text) ? 'h' : null
+      if (id !== 'sandhamn') expect(sagd, `${namn} ${id}: säger en sida`).not.toBeNull()
+      if (sagd) expect(sidaFor(k, r), `${namn} ${id}: texten`).toBe(sagd)
+      // Sandhamn är målet och ligger rakt fram, se nästa test.
+      if (id === 'sandhamn') continue
+      for (const m of [start, start + sek(ljud, id, r) / 2, start + sek(ljud, id, r)]) {
+        const km = kmVid(m, t, r, l), [lat, lng] = mjukPlats(km, l)
+        const v = avstand(lat, lng, k.lat, k.lng).kurs - mjukKurs(km, l) - (r === 'hem' ? Math.PI : 0)
+        expect(Math.sin(v) >= 0 ? 'h' : 'v', `${namn} ${id} minut ${m.toFixed(1)}`).toBe(sidaFor(k, r))
+      }
+    }
+  })
+  it('pekar framåt när Sandhamn dyker upp', () => {
+    const l = linjeMed('sandhamn'), k = l.klipp.find(x => x.id === 'sandhamn')!
+    expect(vartTitta(k, 'sv', 'ut')).toBe('Rakt fram')
+    for (const t of l.turer) {
+      const km = kmVid(l.plan.ut[t]!.find(p => p[0] === 'sandhamn')![1], t, 'ut', l), [lat, lng] = mjukPlats(km, l)
+      expect(Math.cos(avstand(lat, lng, k.lat!, k.lng!).kurs - mjukKurs(km, l)), t).toBeGreaterThan(0.8)
+    }
+  })
+  it('spelar varje plats när telefonens position styr', () => {
+    for (const { l, r } of resor) for (const k of l.klipp) {
+      if (k.km === undefined) continue
+      const [t] = l.turer, start = l.plan[r][t]!.find(p => p[0] === k.id)![1]
+      expect(klippHar(kmVid(start + 0.05, t, r, l), r, k, l), `${l.id} ${r} ${k.id}`).toBe(true)
+    }
+  })
+  it('hittar rätt på linjen där båten vänder vid en brygga', () => {
+    for (const { l } of NYA) {
+      let forra = 0
+      for (let km = 0; km <= l.langdKm; km += 0.1) {
+        const [lat, lng] = plats(km, l), h = motLinjen(lat, lng, l, forra)
+        expect(Math.abs(h.km - km), `${l.id} ${km.toFixed(1)}`).toBeLessThan(0.3)
+        forra = h.km
+      }
+    }
+  })
+  it('har en inspelning som finns på disk till varje historia, med en tid per mening', () => {
+    for (const { l, s } of NYA) for (const r of HALL) for (const k of l.klipp) {
+      const f = LJUD[ljudnyckel(l, s, k.id, r)]
+      expect(f?.src, k.id).toContain(`/${s}/`)
+      expect(f?.tider.length, `${l.id} ${s} ${k.id} ${r}`).toBe(meningar(k, s, r).length)
+      expect(existsSync(join(process.cwd(), 'public', f!.src)), f!.src).toBe(true)
+    }
+  })
+  it('visar bara språk som är helt inspelade', () => {
+    expect(LINJER.map(l => l.sprak)).toEqual([['sv', 'en'], ['sv', 'en'], ['sv', 'en']])
+    for (const { l } of NYA) expect(l.barn).toEqual([])
+    // Tyskan dyker upp av sig själv när allt är inspelat, men inte om en enda historia saknas.
+    const { klipp } = linjeMed('vrango'), { hej: _, ...utanHej } = LJUD281.sv
+    expect(inspelade('vrango', klipp, byggLjud('vrango', { sv: LJUD281.sv, de: LJUD281.sv }))).toEqual(['sv', 'de'])
+    expect(inspelade('vrango', klipp, byggLjud('vrango', { sv: LJUD281.sv, de: utanHej }))).toEqual(['sv'])
+  })
+  it('har all text på varje språk som visas', () => {
+    for (const l of LINJER) for (const s of l.sprak) for (const k of l.klipp) {
+      expect(k.namn[s], `${l.id} ${k.id} ${s}: namn`).toBeTruthy()
+      expect(k[s]?.length, `${l.id} ${k.id} ${s}: text`).toBeGreaterThan(0)
+      if (k.lat !== undefined) expect((l.kannetecken ?? KANNETECKEN)[k.id]?.[s], `${l.id} ${k.id} ${s}: kännetecken`).toBeTruthy()
+      for (const r of HALL) expect(l.ljud[ljudnyckel(l, s, k.id, r)]?.tider.length, `${l.id} ${k.id} ${s} ${r}`).toBe(meningar(k, s, r).length)
+    }
+  })
+  it('skriver tyska årtal med siffror, men inte antal och århundraden', () => {
+    expect(skrift('im Juli, siebzehnhundertneunzehn. Achtzehnhundertdreißig', 'de')).toBe('im Juli, 1719. 1830')
+    expect(skrift('neunzehnhundertsechsundvierzig, neunzehnhunderteins', 'de')).toBe('1946, 1901')
+    expect(skrift('in den achtzehnhundertfünfziger Jahren', 'de')).toBe('in den 1850er Jahren')
+    for (const s of ['Fünfzehnhundert Leute', 'fünfhundert Gäste', 'im dreizehnten Jahrhundert', 'jahrhundertelang Lotsen']) expect(skrift(s, 'de')).toBe(s)
+  })
+  it('har text utan rösttaggar och streck, med årtal i siffror', () => {
+    for (const { l, s } of NYA) for (const r of HALL) for (const k of l.klipp) for (const rad of meningar(k, s, r)) {
+      expect(rad).not.toMatch(/[[\]{}–—]|\w-\w/)
+      expect(skrift(rad, s)).not.toMatch(/(seventeen|eighteen|nineteen|twelve) (hundreds|\w+ty|\w+ties|nineteen)/i)
+      expect(skrift(rad, s)).not.toMatch(/\w(hundra(?!personer))\w*(ton|tio|sex|talet)\b/)
+    }
+    expect(skrift('i juli, sjuttonhundranitton. Artonhundratrettio skulle', 'sv')).toBe('i juli, 1719. 1830 skulle')
+  })
+  it('har foto, kännetecken och stämpel till varje plats', () => {
+    for (const { l } of NYA) for (const k of l.klipp) {
+      if (k.lat === undefined) continue
+      expect(k.foto?.url, k.id).toContain('/1280px-')
+      expect(kannetecken(k, 'sv', l), k.id).not.toBe('')
+      expect(k.id in STAMPEL, k.id).toBe(true)
+    }
+  })
+  it('har gåtans svar', () => {
+    const svar = (id: string) => { const l = linjeMed(id); return meningar(l.klipp.find(k => k.id === l.svar.id)!, 'sv', 'ut').slice(l.svar.fran, l.svar.till).join(' ') }
+    expect(svar('sandhamn')).toContain('Man tände ett ljus')
+    expect(svar('sandhamn')).not.toContain('Tack för sällskapet')
+    expect(svar('vrango')).toMatch(/^Då kan jag säga det nu/)
+  })
+  it('har olika nycklar för varje linje', () => {
+    expect(ljudnyckel(VAXHOLM, 'sv', 'hej', 'ut')).toBe('sv-hej-ut')
+    expect(Object.keys(LJUD).length).toBe(LINJER.reduce((n, l) => n + Object.keys(l.ljud).length, 0))
+  })
+})

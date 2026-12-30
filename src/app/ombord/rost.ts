@@ -1,4 +1,5 @@
-import { LJUDFILER, type Sprak } from './data'
+import type { Sprak } from './data'
+import { LJUD } from './linjer'
 
 /**
  * Rösten. Finns en inspelning spelas den, annars läser telefonens egen röst en
@@ -15,7 +16,7 @@ const sparade = new Map<string, string>()
  * Svaret är true när alla är på plats.
  */
 export async function forbered(nycklar: string[]): Promise<boolean> {
-  const filer = [...new Set(nycklar.map(n => LJUDFILER[n]?.src).filter((s): s is string => !!s))]
+  const filer = [...new Set(nycklar.map(n => LJUD[n]?.src).filter((s): s is string => !!s))]
   if (filer.length === 0) return false
   await Promise.all(filer.filter(f => !sparade.has(f)).map(async f => {
     const svar = await fetch(f)
@@ -67,7 +68,7 @@ const SAMTAL_MS = 90_000
 
 /** Säg det igen: från meningens början, eller meningen innan om den nyss började. Falskt om inget spelas från fil. */
 export function bakat(nyckel: string): boolean {
-  const fil = LJUDFILER[nyckel], a = spelare
+  const fil = LJUD[nyckel], a = spelare
   if (!fil || !a || a.paused || !stada) return false
   let n = 0
   fil.tider.forEach((t, k) => { if (a.currentTime >= t) n = k })
@@ -115,7 +116,7 @@ export function las(o: Uppdrag) {
     window.setTimeout(() => { if (min === gang) las({ ...o, klocka: false }) }, vanta)
     return
   }
-  const fil = LJUDFILER[o.nyckel]
+  const fil = LJUD[o.nyckel]
   if (o.ljud && fil) {
     const a = spelare ?? new Audio()
     spelare = a
@@ -165,7 +166,7 @@ export function las(o: Uppdrag) {
     const rost = o.ljud && 'speechSynthesis' in window ? valjRost(o.sprak) : null
     if (rost === null) { window.setTimeout(vidare, sek * 1000); return }
     const u = new SpeechSynthesisUtterance(rad)
-    u.lang = o.sprak === 'en' ? 'en-US' : 'sv-SE'
+    u.lang = { sv: 'sv-SE', en: 'en-US', de: 'de-DE' }[o.sprak]
     if (rost) u.voice = rost
     u.onend = vidare
     u.onerror = () => window.setTimeout(vidare, sek * 1000)
