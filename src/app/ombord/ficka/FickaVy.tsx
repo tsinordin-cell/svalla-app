@@ -9,12 +9,12 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { KLIPP, LJUDFILER } from '../data'
-import { LANGT_BORT_KM, meningar, minutVid, motLinjen, rimligt, skrift } from '../linje'
+import { LANGT_BORT_KM, meningar, minutVid, motLinjen, omTid, rimligt, skrift, storText } from '../linje'
 import { PausIkon, PlayIkon } from '../ikoner'
 import { OB_CSS } from '../stil'
 import { hamtaSpar } from './lager'
 import { LANGDER } from './langder'
-import { delar, efterAvbrott, rattaTill, SPAR } from './spar'
+import { delar, efterAvbrott, rattaTill, SLARV, SPAR } from './spar'
 
 const DELAR = delar(LANGDER)
 const MINNE = 'ob-ficka'
@@ -86,7 +86,15 @@ export default function FickaVy() {
       skriv('Ljudet pausades')
     }
     const slut = () => { setSpelar(false); setPa(false); glom(); skriv('Hela turen spelad') }
-    const tick = () => setNu(a.currentTime)
+    const tick = () => {
+      setNu(a.currentTime)
+      // Telefonen kan stå still en stund utan att säga till. Då hinner han ikapp så fort han är tyst.
+      if (a.paused || a.seeking || (Date.now() - start.current) / 1000 - a.currentTime < SLARV) return
+      const till = rattaTill((Date.now() - start.current) / 1000, a.currentTime, DELAR)
+      if (till === null) return
+      skriv(`Ljudet låg ${tid(till - a.currentTime)} efter och hoppade ikapp`)
+      a.currentTime = till
+    }
     a.addEventListener('playing', gar); a.addEventListener('pause', stannar); a.addEventListener('ended', slut); a.addEventListener('timeupdate', tick)
     return () => {
       a.removeEventListener('playing', gar); a.removeEventListener('pause', stannar); a.removeEventListener('ended', slut); a.removeEventListener('timeupdate', tick)
@@ -108,9 +116,6 @@ export default function FickaVy() {
       setNu(a.currentTime)
       if (borta < STILLA) return
       skriv(`Sidan var borta i ${tid(borta)}. ${stilla > STILLA ? `Ljudet stod still i ${tid(stilla)}` : 'Ljudet gick hela tiden'}`)
-      if (a.paused || stilla <= STILLA) return
-      const till = efterAvbrott((Date.now() - start.current) / 1000, a.currentTime, DELAR)
-      if (till !== null) a.currentTime = till
     }
     document.addEventListener('visibilitychange', byt)
     return () => document.removeEventListener('visibilitychange', byt)
@@ -211,15 +216,15 @@ export default function FickaVy() {
             {sparad
               ? <button type="button" className={bruten !== null ? 'ob-start ob-start-ljus' : 'ob-start'} onClick={() => borja(null)}><Icon name="ship" size={20} />Vi lägger ut nu</button>
               : <button type="button" className="ob-start" disabled={andel !== null} onClick={() => void spara(false)}>{andel === null ? `Spara turen, ${SPAR.mb} MB` : `Sparar, ${Math.round(andel * 100)} %`}</button>}
-            {sparad && <p className="ob-under" role="status">Turen är sparad i telefonen.</p>}
+            {sparad && <p className="ob-sparat ob-klart" role="status"><Icon name="check" size={15} stroke={2.8} />Klart, du behöver inget nät</p>}
           </>
         )}
 
         {pa && (
           <>
             <p className="ob-ficka-tid"><b>{klocka(nu)}</b> av {klocka(SPAR.langd)}</p>
-            <h2>{del ? namn(del.id) : nasta ? `Härnäst: ${namn(nasta.id)}` : 'Framme i Vaxholm'}</h2>
-            <p className="ob-text" aria-live="polite"><span key={rad}>{rad || (nasta ? `Om ${tid(nasta.fran - nu)}. Du kan låsa telefonen.` : 'Tack för sällskapet!')}</span></p>
+            <h2>{del ? namn(del.id) : nasta ? omTid((nasta.fran - nu) / 60, 'sv') : 'Framme i Vaxholm'}</h2>
+            <p className={rad ? storText(rad) : 'ob-text'} aria-live="polite"><span key={rad}>{rad || (nasta ? `Härnäst: ${namn(nasta.id)}. Du kan låsa telefonen.` : 'Tack för sällskapet!')}</span></p>
             <div className="ob-knappar">
               <button type="button" className="ob-play" onClick={() => { const a = ljud.current; if (a) { if (a.paused) a.play().catch(() => {}); else a.pause() } }}>{spelar ? <PausIkon /> : <PlayIkon />}{spelar ? 'Pausa' : 'Fortsätt där båten är'}</button>
             </div>
@@ -250,6 +255,7 @@ const CSS = `
 .ob-ficka .ob-topp{margin-top:20px}
 .ob-ficka .ob-ruta{margin:16px 0 0}
 .ob-ficka .ob-start:disabled{opacity:.7;cursor:default}
+.ob-ficka .ob-klart{margin-top:12px}
 .ob-ficka-tid{margin:24px 0 0;font-size:16px;color:var(--txt2);font-variant-numeric:tabular-nums}
 .ob-ficka-tid b{font-size:32px;font-weight:700;color:var(--txt);letter-spacing:-.02em}
 .ob .ob-ficka-tid+h2{margin-top:12px}
