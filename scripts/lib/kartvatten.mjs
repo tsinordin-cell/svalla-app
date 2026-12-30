@@ -115,7 +115,7 @@ const latAv = fy => (Math.atan(Math.sinh(Math.PI * (1 - (2 * fy) / N))) * 180) /
 
 let rutmall = ''
 /** Hämtar de kartrutor som saknas i cachen. Svarar med mappen och kartans datum. */
-async function hamtaRutor(behov, cache) {
+export async function hamtaRutor(behov, cache = FORVALD_CACHE) {
   if (!rutmall) {
     const svar = await fetch(TILEJSON, { headers: { 'User-Agent': KLIENT } })
     if (!svar.ok) throw new Error(`kunde inte läsa ${TILEJSON}: HTTP ${svar.status}`)
