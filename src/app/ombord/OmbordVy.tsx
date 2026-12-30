@@ -401,6 +401,9 @@ export default function OmbordVy() {
                   <div><dt>{t.historier}</dt><dd>{PLATSER.length}</dd></div>
                   <div><dt>{t.sprakAntal}</dt><dd>2</dd></div>
                 </dl>
+                <div className="ob-val ob-val-topp">
+                  <Val namn={t.sprak} varde={sprak} satt={setSprak} val={[['sv', 'Svenska'], ['en', 'English']]} />
+                </div>
                 {inbjudan !== null && (
                   <div className="ob-bjuden">
                     <p>{t.bjuden}</p>
@@ -420,7 +423,6 @@ export default function OmbordVy() {
                   <Val namn={t.vem} varde={barn ? 'barn' : 'vuxna'} satt={v => setBarn(v === 'barn')} val={[['vuxna', t.vuxna], ['barn', t.barnen]]} />
                   <Val namn={t.riktning} varde={riktning} satt={setRiktning} val={[['ut', 'Vaxholm'], ['hem', 'Stockholm']]} />
                   <Val namn={t.bat} varde={tur} satt={setTur} val={[['55', '55 min'], ['80', '80 min']]} />
-                  <Val namn={t.sprak} varde={sprak} satt={setSprak} val={[['sv', 'Svenska'], ['en', 'English']]} />
                 </div>
               </>
             )}

@@ -46,6 +46,7 @@ export const OB_CSS = `
 .ob-play{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:52px;border-radius:14px;background:var(--sea-knapp);color:white;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px}
 .ob-sido{all:unset;box-sizing:border-box;cursor:pointer;width:52px;height:52px;border-radius:14px;border:1.5px solid var(--ob-linje);color:var(--sea);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ob-val{margin-top:24px;display:grid;gap:14px}
+.ob-val-topp{margin-top:16px}
 .ob-val p{margin:0 0 6px;font-size:14px;font-weight:700}
 .ob-seg{display:flex;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--sea) 9%,transparent)}
 .ob-seg button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:44px;padding:4px 8px;border-radius:14px;text-align:center;font-size:14px;font-weight:600;color:var(--txt2);display:flex;align-items:center;justify-content:center}
