@@ -54,7 +54,8 @@ function bygg(): Map<string, { id: string; vag: number[][]; omvand: boolean }> {
 /**
  * Stegen för en väg, om vägen är en färdigräknad rutts egen väg, åt något av
  * hållen. Annars en tom lista: stegen är räknade för just den vägen, så en
- * väg som räknades vid anropet eller ligger sparad sedan förr får inga.
+ * väg som räknades vid anropet eller ligger sparad sedan förr får inga:
+ * den räknas för båtens höjd vid anropet i stället (hojdsokning.ts).
  */
 export function hojdstegFor(path: Vag | null): HojdstegForKlient[] {
   if (!path || path.length < 2) return []

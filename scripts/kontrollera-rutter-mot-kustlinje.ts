@@ -133,6 +133,7 @@
  *   npx tsx scripts/kontrollera-rutter-mot-kustlinje.ts --ratta --torr   # rättar utan att skriva
  *   npx tsx scripts/kontrollera-rutter-mot-kustlinje.ts --bara=dalaroe_to_nynashamn
  *   Tillval: --min=25 --andpunkt=150 --cache=<mapp> --lista=<fil.json> --strikt
+ *            --fil=<ruttfil.json> (bara rapport, se vid FIL nedan)
  *            --felsok (skriver varför varje försök till omväg föll)
  *
  * Kräver nätet första gången (kartrutorna sparas i --cache, förvalt
@@ -160,7 +161,7 @@ type Route = {
   omraknad?: string
 }
 
-const FIL = 'src/lib/data/precomputed-routes.json'
+const RUTTFIL = 'src/lib/data/precomputed-routes.json'
 const TILEJSON = 'https://tiles.openfreemap.org/planet'
 const KLIENT = 'route-land-check/1.0'
 const Z = 14
@@ -176,7 +177,12 @@ const ANDPUNKT_M = Number(flagga('andpunkt') ?? 150)
 const CACHE = flagga('cache') ?? 'node_modules/.cache/kustlinje'
 const BARA = flagga('bara')
 const LISTA = flagga('lista')
+// --fil=<ruttfil> provar en annan fil med samma form, till exempel vägarna för
+// höga båtar (scripts/bygg-hojdvarianter.ts --som-rutter=<fil>). Bara rapport:
+// de vägarna räknas om av sitt eget skript och rättas aldrig här.
+const FIL = flagga('fil') ?? RUTTFIL
 const RATTA = process.argv.includes('--ratta')
+if (RATTA && FIL !== RUTTFIL) { console.error('--ratta går inte ihop med --fil: en annan ruttfil rättas inte här.'); process.exit(2) }
 const TORR = process.argv.includes('--torr')
 const STRIKT = process.argv.includes('--strikt')
 const FELSOK = process.argv.includes('--felsok')
