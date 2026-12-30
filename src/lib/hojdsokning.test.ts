@@ -235,6 +235,47 @@ describe('väg för en båts höjd, räknad vid anropet', () => {
     expect(forHojd(andar(bos), 14.75, { sok: () => ({ path: runt.slice(1), tidSlut: false }) })).toEqual({ utfall: 'ingen' })
   }, 60_000)
 
+  it('regel 2: ett stopp intill en hamn läggs om som hamnen själv, inte "ingen väg"', () => {
+    // MÄTT 2026-12-30 av en oberoende granskning: en punkt inom 80 m från
+    // en hamn får hamnens färdigräknade rutt, som slutar vid bryggan. När
+    // sträckan räknades om från punkten själv fick den andra ändar än den
+    // vanliga, och 40 av 40 sådana stopp gav "ingen väg" fast vägen finns.
+    const vax = rutt('vaxholm_to_ingmarso'), ing: [number, number] = [vax.to.lat, vax.to.lng]
+    const vidare = RUTTER.find(r => r.id.startsWith('ingmarso_to_'))!
+    const start: [number, number] = [vax.from.lat, vax.from.lng], mal: [number, number] = [vidare.to.lat, vidare.to.lng]
+    const vidHamnen: [number, number] = [ing[0] + 0.0003, ing[1]] // 33 m norr om bryggan
+    // Stoppet intill hamnen räknas först: efter hamnen själv låg svaret redan i minnet.
+    const intill = svarFor([start, vidHamnen, mal], 14)
+    const exakt = svarFor([start, ing, mal], 14)
+    expect(forLagaPaVagen(exakt.vanlig.path, 14).length).toBeGreaterThan(0)
+    expect(exakt.svar.lagdOm).toBe(true)
+    expect(intill.svar.lagdOm).toBe(true)
+    expect(intill.svar.path).toEqual(exakt.svar.path)
+    expect(forLagaPaVagen(intill.svar.path, 14)).toEqual([])
+    // Linjen slutar där den vanliga slutar, och går genom hamnen.
+    expect(intill.svar.path[0]).toEqual(intill.vanlig.path[0])
+    expect(intill.svar.path[intill.svar.path.length - 1]).toEqual(intill.vanlig.path[intill.vanlig.path.length - 1])
+    expect(kortast(intill.svar.path, ing)).toBeLessThan(5)
+  }, 120_000)
+
+  it('regel 2: en vanlig sträcka som räknades för en punkt några meter bort fäller inte omräkningen', () => {
+    // Sträckminnet i /api/route/via har nyckel på fyra decimaler (11 m), så
+    // den vanliga sträckan kan ha en annan punkts ändar. MÄTT 2026-12-30:
+    // då gav den andra punkten "ingen väg", och svaret fastnade i minnet.
+    const j = RUTTER.find(r => r.id.startsWith('jungfrusund_to_'))!
+    const start: [number, number] = [j.from.lat, j.from.lng]
+    const p1: [number, number] = [59.30714, 17.79105], p2: [number, number] = [59.30712, 17.79103]
+    const forsta = vanligVag([start, p1])
+    expect(forLagaPaVagen(forsta.r.path, 3).length).toBeGreaterThan(0)
+    // Den andra punkten får den första punktens vanliga sträcka, som ur minnet.
+    // Den räknas först, så att svaret inte redan ligger i minnet.
+    const b = vagEfterHojd([start, p2], forsta.r, 3, { oppen: () => forsta.oppen(start, p1) })
+    expect(b.lagdOm).toBe(true)
+    const a = vagEfterHojd([start, p1], forsta.r, 3, { oppen: forsta.oppen })
+    expect(a.lagdOm).toBe(true)
+    expect(b.path).toEqual(a.path)
+  }, 120_000)
+
   it('regel 3: ett stopp som inte går att nå med bron stängd hoppas inte över', () => {
     // MÄTT 2026-12-30: stoppet ligger i Farstaviken, 0,6 km från starten.
     // Med bron stängd gick det inte att nå, räknades som "samma hamn" och

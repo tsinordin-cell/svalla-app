@@ -243,7 +243,9 @@ describe('beskedet om höjden', () => {
     expect(med.text).toContain('Det gick inte att räkna om vägen')
     const b = (ejRaknad: 'forManga' | 'tid') => hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad })!.text
     expect(b('forManga')).toBe('Vi fick för många frågor på kort tid och räknade inte om vägen för en båt som är 14 m hög. Vänta en minut och ladda om sidan.')
-    expect(b('tid')).toBe('Vi hann inte räkna om vägen för en båt som är 14 m hög. Ladda om sidan och försök igen, eller ta bort ett stopp.')
+    expect(b('tid')).toBe('Vi hann inte räkna om vägen för en båt som är 14 m hög. Ladda om sidan och försök igen.')
+    expect(hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad: 'tid', medStopp: true })!.text)
+      .toBe('Vi hann inte räkna om vägen för en båt som är 14 m hög. Ladda om sidan och försök igen, eller ta bort ett stopp.')
   })
   it('påstår inte att vägen är lagd för båten när den går under en bro som saknas i registret', () => {
     const b = hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('Lidingöbroarna', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 1 })!

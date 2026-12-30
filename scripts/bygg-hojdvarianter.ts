@@ -40,8 +40,8 @@
  *   npx tsx scripts/bygg-hojdvarianter.ts --som-rutter=<fil> # skriver varianterna som en ruttfil
  *
  * Den sista är till för handkontrollerna i docs/ARBETSREGLER.md, som läser en
- * ruttfil: kör dem med --fil=<fil> så prövas varianterna mot bryggor och
- * tillträdesförbud på samma sätt som de vanliga rutterna.
+ * ruttfil: kör dem med --fil=<fil> så prövas varianterna mot bryggor,
+ * tillträdesförbud och kartans kustlinje på samma sätt som de vanliga rutterna.
  *
  * Filen ska räknas om när rutterna, broregistret, brokartan eller något i
  * ruttunderlaget ändras. Testet i src/lib/hojdvarianter.test.ts fäller bygget

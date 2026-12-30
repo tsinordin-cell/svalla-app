@@ -175,16 +175,23 @@ export function vagForHojd(punkter: Punkt[], batHojdM: number, val: Hojdval): Ho
       const o = val.oppen(a, b)
       if (!o || !o.path || o.path.length < 2 || o.quality === 'unavailable') return INGEN
       if (forLagaPaVagen(o.path, batHojdM).length === 0) { behallna.add(o.path); return o }
-      const k = `${nyckel}#${a[0]},${a[1]},${b[0]},${b[1]}`
+      // Sträckan räknas om mellan den vanliga sträckans egna ändar, inte
+      // mellan de frågade punkterna. De är inte alltid samma: en punkt inom
+      // 80 m från en hamn får hamnens färdigräknade rutt, som slutar vid
+      // hamnens brygga, och sträckminnet i /api/route/via kan ge en sträcka
+      // som räknades för en punkt några meter bort. MÄTT 2026-12-30 av en
+      // oberoende granskning: med de frågade punkterna gav 40 av 40 stopp
+      // 30 m från en hamn "ingen väg", fast vägen finns.
+      const fran = o.path[0]!, till = o.path[o.path.length - 1]!
+      const k = `${nyckel}#${fran[0]},${fran[1]},${till[0]},${till[1]}`
       const finns = _strackor.get(k)
-      // Ändarna jämförs också på ett sparat svar: den vanliga sträckan kan ha fått nya ändar sedan dess.
-      if (finns) return finns.path && !(sammaPunkt(finns.path[0], o.path[0]) && sammaPunkt(finns.path[finns.path.length - 1], o.path[o.path.length - 1])) ? INGEN : finns
+      if (finns) return finns
       if (tidSlut || Date.now() > slut) { tidSlut = true; return INGEN }
-      const s = sok(a, b, slut)
+      const s = sok(fran, till, slut)
       if (s.tidSlut) { tidSlut = true; return INGEN }
       const p = s.path
       // Regel 2: samma ändar som den vanliga sträckan.
-      const svar: Sjovag = p && p.length > 1 && sammaPunkt(p[0], o.path[0]) && sammaPunkt(p[p.length - 1], o.path[o.path.length - 1])
+      const svar: Sjovag = p && p.length > 1 && sammaPunkt(p[0], fran) && sammaPunkt(p[p.length - 1], till)
         ? { path: p, quality: 'grid' }
         : INGEN
       if (_strackor.size > 2000) _strackor.clear()

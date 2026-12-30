@@ -121,7 +121,7 @@ export function hojdBesked(a: {
       text: a.ejRaknad === 'forManga'
         ? `Vi fick för många frågor på kort tid och räknade inte om vägen för en båt som är ${bat} hög. Vänta en minut och ladda om sidan.`
         : a.ejRaknad === 'tid'
-          ? `Vi hann inte räkna om vägen för en båt som är ${bat} hög. Ladda om sidan och försök igen, eller ta bort ett stopp.`
+          ? `Vi hann inte räkna om vägen för en båt som är ${bat} hög. Ladda om sidan och försök igen${a.medStopp ? ', eller ta bort ett stopp' : ''}.`
           : `Det gick inte att räkna om vägen för en båt som är ${bat} hög. Ladda om sidan och försök igen.`,
     }
   }
