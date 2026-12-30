@@ -13,7 +13,7 @@ export const OB_CSS = `
 .ob-rund{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);color:var(--txt);display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;flex:none}
 .ob-pill{min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);color:var(--txt);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}
 .ob-vykort{position:absolute;z-index:2;right:16px;top:calc(66px + env(safe-area-inset-top,0px));width:128px;margin:0;padding:5px;background:var(--white);color:var(--txt);border-radius:8px;box-shadow:0 8px 28px rgba(0,30,50,.28);transform:rotate(2deg);animation:ob-in .5s cubic-bezier(.22,1,.36,1)}
-.ob-vykort img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.ob-vykort img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--ob-linje) center/cover}
 .ob-vykort figcaption{display:none}
 @keyframes ob-in{from{opacity:0;transform:translateY(-14px) rotate(-3deg) scale(.94)}}
 .ob-ark{position:relative;z-index:2;margin-top:calc(var(--ark-topp) - 100lvh);min-height:100svh;transition:transform .32s cubic-bezier(.22,1,.36,1);border-radius:28px 28px 0 0;background:var(--white);padding:29px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,.08)}
@@ -192,7 +192,7 @@ export const OB_CSS = `
 .ob-ser-klar{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .ob-ser-klar>svg{color:var(--acc-text,var(--acc))}
 .ob-antal{font-size:14px;font-weight:600;color:var(--txt3);margin-left:6px}
-.ob-stamplar{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}
+.ob-stamplar{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
 .ob-stamplar li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.25;text-align:center;color:var(--txt2);overflow-wrap:anywhere}
 .ob-stamplar .ob-stampel{width:62px;height:62px}
 .ob-svar{margin-top:24px;padding:18px;border-radius:20px;background:var(--thor);color:var(--thor-cream)}
@@ -233,6 +233,7 @@ export const OB_CSS = `
   .ob-iden-text{padding:36px 40px 60px}
   .ob-iden-kort{grid-template-columns:repeat(3,1fr)}
   .ob-koder{grid-template-columns:repeat(4,1fr)}
+  .ob-stamplar{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ob-glas{padding:20px 24px 0}
   .ob-vykort{width:300px;right:24px;top:84px;padding:8px 8px 0}
   .ob-vykort figcaption{display:block;font-size:16px;font-weight:700;line-height:1.2;padding:10px 6px 12px}

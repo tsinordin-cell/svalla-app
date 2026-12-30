@@ -309,6 +309,8 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     const sida = 'sida' in vy && vy.sida === 'h' ? 76 : -76
     if (vy.typ === 'runt') return { c: b ? [b[1], b[0]] : start.center, z: 13.3, p: 62, b: kurs - 76 + snurr * 5 }
     if (vy.typ === 'plats') {
+      // I egen båt står kameran på andra sidan båten än ön, precis som på turen.
+      if (!b && egen) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13, p: 58, b: (egen.kurs * 180) / Math.PI + sida }
       if (!b) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13.4, p: 58, b: 20 + snurr * 3.2 }
       // Så nära som möjligt, men både färjan och ön ska få plats bredvid vykortet.
       const cos = Math.cos((b[0] * Math.PI) / 180)

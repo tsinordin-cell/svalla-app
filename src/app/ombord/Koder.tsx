@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import Kod from './Kod'
 
 const PLATSER = [
-  ['biljett', 'Biljetten', 'Skannas innan man går ombord. Då är rösterna sparade när båten lägger ut.'],
+  ['biljett', 'Biljetten', 'Skannas i lugn och ro, innan man går ombord.'],
   ['stol', 'Ryggstödet', 'Finns framför näsan hela resan.'],
   ['landgang', 'Landgången', 'Syns när man står i kö.'],
   ['tavla', 'Anslagstavlan', 'För den som missade koden på båten.'],

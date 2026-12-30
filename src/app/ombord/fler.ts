@@ -237,6 +237,6 @@ export const BARN: Record<string, Record<Sprak, string[]>> = {
 
 /** Stämpelns bild för varje plats. */
 export const STAMPEL = {
-  kastell: 'flag', beck: 'wrench', waldemar: 'palette', finnboda: 'ship', kvarn: 'building', blockhus: 'lock', milles: 'sparkles', fjader: 'island',
+  kastell: 'flag', beck: 'wrench', waldemar: 'palette', finnboda: 'ship', kvarn: 'building', blockhus: 'lock', milles: 'sparkles', fjader: 'sailboat',
   telegraf: 'fire', hasselud: 'tree', gashaga: 'home', hoggarn: 'fuel', tynningo: 'sun', vaxholm: 'castle',
 } as const
