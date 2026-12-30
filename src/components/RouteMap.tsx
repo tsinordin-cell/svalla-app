@@ -5,10 +5,11 @@
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef } from 'react'
 import type { TourWaypoint } from '@/lib/supabase'
-import type { Map as LeafletMap } from 'leaflet'
+import type { Map as LeafletMap, Marker, Polyline } from 'leaflet'
 import { ZOOM_SV } from '@/lib/map-tiles'
 import { laggTillBaskarta } from '@/lib/baskarta'
 import { giltigtCentrum, kartanSitterKvar } from '@/lib/kartskydd'
+import { skillnadsruta } from '@/lib/linjeskillnad'
 
 interface Props {
  /** Turens namngivna stopp i turordning: första är start, sista är mål. */
@@ -17,12 +18,23 @@ interface Props {
   * Sjövägen som [lat, lng], räknad på servern av ruttmotorn och godkänd av
   * landkontrollen (src/lib/turLinje.ts). null: ingen linje ritas, bara stoppen.
   * Kartan ritar aldrig egna streck mellan stoppen (2026-12-26).
+  * Byts linjen (vald båt på tursidan, TurKarta.tsx) flyttas den på kartan
+  * som redan är ritad. Med visaByte flyttar sig kartan också till stället
+  * där den nya linjen går en annan väg än den förra.
   */
  linje: [number, number][] | null
  height?: string
+ /**
+  * Flytta kartan till stället där en ny linje går en annan väg än den förra.
+  * Sätts när besökaren själv har bytt båt eller höjd. Utan den byts linjen
+  * på plats: en sparad båttyp som läses in efter första ritningen ska inte
+  * få kartan att zooma av sig själv (MÄTT 2026-12-30 av en granskning: med
+  * sparad motorbåt zoomade kartan in på Skarpö vid andra besöket).
+  */
+ visaByte?: boolean
 }
 
-export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
+export default function RouteMap({ stopp, linje, height = '320px', visaByte = false }: Props) {
  // Start och mål står där linjen börjar och slutar, så att prick och linje
  // alltid hänger ihop. Utan linje står de på turens egna stopp.
  const waypoints: TourWaypoint[] = linje && linje.length >= 2
@@ -34,6 +46,29 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
  const containerRef = useRef<HTMLDivElement>(null)
  const mapRef = useRef<LeafletMap | null>(null)
  const initializedRef = useRef(false)
+ // Den linje som gäller just nu. Kartan ritas först när kartbiblioteket har
+ // laddats, och då kan linjen redan ha bytts: ritningen läser den härifrån.
+ const linjeRef = useRef(linje)
+ const lagerRef = useRef<{ kant: Polyline; linje: Polyline; start: Marker; mal: Marker; ritad: [number, number][] } | null>(null)
+
+ useEffect(() => {
+ linjeRef.current = linje
+ const lager = lagerRef.current
+ if (!lager || !linje || linje.length < 2) return
+ lager.kant.setLatLngs(linje)
+ lager.linje.setLatLngs(linje)
+ lager.start.setLatLng(linje[0]!)
+ lager.mal.setLatLng(linje[linje.length - 1]!)
+ // Visa stället där den nya linjen går en annan väg än den förra: på en
+ // karta över hela turen är skillnaden annars några bildpunkter.
+ const map = mapRef.current
+ const ruta = skillnadsruta(lager.ritad, linje)
+ lager.ritad = linje
+ if (visaByte && ruta && kartanSitterKvar(map)) {
+ const stilla = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ map.flyToBounds(ruta, { padding: [36, 36], maxZoom: 13, animate: !stilla, duration: 0.6 })
+ }
+ }, [linje, visaByte])
 
  useEffect(() => {
  if (!containerRef.current || initializedRef.current || waypoints.length < 2) return
@@ -42,9 +77,10 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
  async function init() {
  const L = (await import('leaflet')).default
 
+ const nu = linjeRef.current
  const allaPunkter: [number, number][] = [
  ...waypoints.map(w => [w.lat, w.lng] as [number, number]),
- ...(linje ?? []),
+ ...(nu ?? []),
  ]
  const lats = allaPunkter.map(p => p[0])
  const lngs = allaPunkter.map(p => p[1])
@@ -77,10 +113,11 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
  // Smal linje med vit kant: på en karta som visar hela turen är en
  // bildpunkt ett par hundra meter, och en bred linje täcker då sunden
  // och ser ut att gå över land fast den ligger i vattnet.
- if (linje && linje.length >= 2) {
+ let kant: Polyline | null = null, sjovag: Polyline | null = null
+ if (nu && nu.length >= 2) {
  // Färgerna sätts i stilmallen längst ner (temats variabler), så att
  // linjen följer ljust och mörkt läge precis som kartan under.
- L.polyline(linje, {
+ kant = L.polyline(nu, {
  className: 'turkarta-kant',
  weight: 6,
  opacity: 0.9,
@@ -88,7 +125,7 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
  lineCap: 'round',
  interactive: false,
  }).addTo(map)
- L.polyline(linje, {
+ sjovag = L.polyline(nu, {
  className: 'turkarta-linje',
  weight: 3,
  opacity: 1,
@@ -122,15 +159,15 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
  iconSize: [16, 16], iconAnchor: [8, 8],
  })
 
- L.marker(latlngs[0]!, { icon: startIcon })
+ const start = L.marker(nu && nu.length >= 2 ? nu[0]! : latlngs[0]!, { icon: startIcon })
  .addTo(map)
- .bindTooltip(waypoints[0]!.name ?? 'Start', {
+ start.bindTooltip(waypoints[0]!.name ?? 'Start', {
  permanent: false, direction: 'top', className: 'svalla-tooltip',
  })
 
- L.marker(latlngs[latlngs.length - 1]!, { icon: endIcon })
+ const mal = L.marker(nu && nu.length >= 2 ? nu[nu.length - 1]! : latlngs[latlngs.length - 1]!, { icon: endIcon })
  .addTo(map)
- .bindTooltip(waypoints[waypoints.length - 1]!.name ?? 'Mål', {
+ mal.bindTooltip(waypoints[waypoints.length - 1]!.name ?? 'Mål', {
  permanent: false, direction: 'top', className: 'svalla-tooltip',
  })
 
@@ -191,6 +228,10 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
 
  if (kartanSitterKvar(map)) map.fitBounds(bounds, { padding: [28, 28] })
 
+ if (kant && sjovag) {
+ lagerRef.current = { kant, linje: sjovag, start, mal, ritad: nu ?? [] }
+ }
+
  // Zoom controls
  L.control.zoom({ position: 'bottomright', ...ZOOM_SV }).addTo(map)
  }
@@ -198,6 +239,7 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
  init().catch(console.error)
 
  return () => {
+ lagerRef.current = null
  if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; initializedRef.current = false }
  }
  // eslint-disable-next-line react-hooks/exhaustive-deps
