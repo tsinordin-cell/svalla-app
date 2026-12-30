@@ -3726,6 +3726,18 @@ export function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, 
  * kedjornas tabeller och kartan över hinder. Bara för testet som håller att
  * medStangt ställer tillbaka allt.
  */
+/**
+ * Släpper sökningens arbetsminne om det har vuxit över maxRutor rutor.
+ * Buffertarna växer med den största sökrutan och krymper aldrig av sig själva.
+ * MÄTT 2026-12-30: en sökning i 60 km ruta lyfte processen från 279 till
+ * 700 MB, och där låg den kvar. Nästa sökning tar det minne den behöver.
+ * Kartan över fritt vatten (_fri, _land) släpps inte: den läses också mellan
+ * sökningar, och är en fjärdedel så stor.
+ */
+export function slappSokminne(maxRutor: number): void {
+  if (_bufCells > maxRutor) { _g = null; _from = null; _korr = null; _bufCells = 0 }
+}
+
 export function tillstandsavtryck(): string {
   let h = 2166136261
   const tal = (n: number): void => { h = Math.imul(h ^ (n & 0xffff), 16777619); h = Math.imul(h ^ (n >>> 16), 16777619) }

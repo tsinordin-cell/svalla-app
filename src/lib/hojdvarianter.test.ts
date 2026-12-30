@@ -234,13 +234,29 @@ describe('beskedet om höjden', () => {
     expect(med(-3)).toContain('Den här vägen är 3 km kortare.')
   })
   it('säger rakt ut när vägen inte gick att räkna om för höjden', () => {
-    const utan = hojdBesked({ batHojdM: 3, marginalM: 0.5, forLaga: [], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad: true })!
+    const utan = hojdBesked({ batHojdM: 3, marginalM: 0.5, forLaga: [], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad: 'fel' })!
     expect(utan.ton).toBe('danger')
     expect(utan.rubrik).toBe('Vägen är inte räknad för båtens höjd')
     expect(utan.text).toBe('Det gick inte att räkna om vägen för en båt som är 3 m hög. Ladda om sidan och försök igen.')
-    const med = hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [rad('Lidingöbroarna', 4.3)], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad: true })!
+    const med = hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [rad('Lidingöbroarna', 4.3)], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad: 'fel' })!
     expect(med.rubrik).toBe('Båten går inte under Lidingöbroarna (4,3 m)')
     expect(med.text).toContain('Det gick inte att räkna om vägen')
+    const b = (ejRaknad: 'forManga' | 'tid') => hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [], ingenVag: false, kmLangre: null, ejRaknad })!.text
+    expect(b('forManga')).toBe('Vi fick för många frågor på kort tid och räknade inte om vägen för en båt som är 14 m hög. Vänta en minut och ladda om sidan.')
+    expect(b('tid')).toBe('Vi hann inte räkna om vägen för en båt som är 14 m hög. Ladda om sidan och försök igen, eller ta bort ett stopp.')
+  })
+  it('påstår inte att vägen är lagd för båten när den går under en bro som saknas i registret', () => {
+    const b = hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('Lidingöbroarna', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 1 })!
+    expect(b.ton).toBe('danger')
+    expect(b.rubrik).toBe('Lagd runt Lidingöbroarna (4,3 m)')
+    expect(b.text).toBe('Där kommer en båt som är 14 m hög inte under med 0,5 m till godo. Den här vägen är 4 km längre. Vägen går ändå under en bro som saknas i vårt register. Höjden där är inte känd.')
+    expect(hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('A', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 2 })!.text).toContain('under 2 broar som saknas i vårt register')
+    expect(hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('A', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 0 })!.rubrik).toBe('Lagd för en båt som är 14 m hög')
+  })
+  it('säger att det är stoppen som inte går att nå, när vägen har stopp', () => {
+    const med = (medStopp: boolean) => hojdBesked({ batHojdM: 22, marginalM: 0.5, forLaga: [rad('Farstabron', 22)], undvikna: [], ingenVag: true, kmLangre: null, medStopp })!.text
+    expect(med(true)).toContain('Vi hittar ingen annan väg genom dina stopp.')
+    expect(med(false)).toContain('Vi hittar ingen annan väg dit.')
   })
   it('nämner bron vid namn, inte passagen som bär den', () => {
     // Raden för Singöbron heter "Sundet under Singöbron". MÄTT 2026-12-30: 148 rutter med förvald segelbåt.

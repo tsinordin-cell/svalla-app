@@ -27,12 +27,21 @@ import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
 import { skyddsomradenLangsRutt } from '@/lib/skyddsomraden'
 import { ruttCacheNyckel } from '@/lib/ruttCache'
 import { beraknaViaRutt, MAX_STOPP, type Punkt, type Sjovag } from '@/lib/viaRutt'
-import { tolkaBatHojd, vagEfterHojd, type HojdSvar } from '@/lib/hojdsokning'
+import { strackbok, tolkaBatHojd, vagEfterHojd, type HojdSvar } from '@/lib/hojdsokning'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 const _strackor = new Map<string, Sjovag>()
+
+/**
+ * Så länge efter anropets början får räkningen för båtens höjd börja på en ny
+ * sökning. Funktionen bryts efter 60 s (maxDuration). MÄTT 2026-12-30: en
+ * enskild sökning tar som mest 7 s här, så en påbörjad hinner klart. När
+ * tiden är slut säger svaret att vägen inte är räknad för höjden. Sträckor
+ * som hann räknas ligger kvar i minnet till nästa försök.
+ */
+const HOJD_BUDGET_MS = 25_000
 
 function strackaMedCache(a: Punkt, b: Punkt): Sjovag {
   const nyckel = ruttCacheNyckel(a[0], a[1], b[0], b[1])
@@ -81,7 +90,9 @@ export async function POST(req: NextRequest) {
     ]
 
     const t0 = Date.now()
-    const r = beraknaViaRutt(punkter, strackaMedCache, p => !validatePathLand(p).ok)
+    // Boken minns den vanliga vägens sträckor: räkningen för båtens höjd behåller dem som inte går under en stängd bro.
+    const bok = strackbok(strackaMedCache)
+    const r = beraknaViaRutt(punkter, bok.berakna, p => !validatePathLand(p).ok)
     const ms = Date.now() - t0
     logger.info('route-via', `${via.length} stopp, ${ms} ms, ${r.ok ? r.quality : 'ej nådd ' + r.ejNadd}`)
 
@@ -96,10 +107,10 @@ export async function POST(req: NextRequest) {
     let hojd: HojdSvar = null
     if (batHojdM !== null) {
       const t1 = Date.now()
-      const svar = vagEfterHojd(punkter, r.path, batHojdM)
+      const svar = vagEfterHojd(punkter, r, batHojdM, { oppen: bok.oppen, slutMs: t0 + HOJD_BUDGET_MS })
       hojd = svar.hojd
-      if (svar.lagdOm) { path = svar.path; quality = 'grid' }
-      if (hojd) logger.info('route-via', `höjd ${batHojdM} m, ${Date.now() - t1} ms, ${svar.lagdOm ? 'lagd om' : 'ingen väg'}`)
+      path = svar.path; quality = svar.quality
+      if (hojd) logger.info('route-via', `höjd ${batHojdM} m, ${Date.now() - t1} ms, ${svar.lagdOm ? 'lagd om' : 'ejRaknad' in hojd ? 'hann inte' : 'ingen väg'}`)
     }
     return NextResponse.json({
       ok: true,
