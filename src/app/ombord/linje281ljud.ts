@@ -341,4 +341,172 @@ export const LJUD281: Inspelningar = {
     },
   },
   },
+  de: {
+  hej: {
+    ut: {
+      src: '/ombord/linje281/de/hej-ut.mp3', tider: [0.05, 3.65], sek: 9.6,
+      text: [
+        "Hej, und herzlich willkommen an Bord! Ich bin Thorkel.",
+        "Ich melde mich, wenn es etwas zu sehen gibt. Dazwischen bin ich still, dann kannst du in Ruhe die Schären genießen.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/hej-ut.mp3', tider: [0.05, 3.65], sek: 9.6,
+      text: [
+        "Hej, und herzlich willkommen an Bord! Ich bin Thorkel.",
+        "Ich melde mich, wenn es etwas zu sehen gibt. Dazwischen bin ich still, dann kannst du in Ruhe die Schären genießen.",
+      ],
+    },
+  },
+  gata: {
+    ut: {
+      src: '/ombord/linje281/de/gata-ut.mp3', tider: [0.05, 8.87], sek: 12.2,
+      text: [
+        "Aber du bekommst etwas zum Nachdenken mit auf den Weg. Eine der Inseln auf dieser Fahrt könnte ganz Schweden zum Stehen bringen. Welche, was glaubst du?",
+        "Du wirst sie sehen. Aber ich sage nicht, wann.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/gata-ut.mp3', tider: [0.05, 8.87], sek: 12.2,
+      text: [
+        "Aber du bekommst etwas zum Nachdenken mit auf den Weg. Eine der Inseln auf dieser Fahrt könnte ganz Schweden zum Stehen bringen. Welche, was glaubst du?",
+        "Du wirst sie sehen. Aber ich sage nicht, wann.",
+      ],
+    },
+  },
+  aspero: {
+    ut: {
+      src: '/ombord/linje281/de/aspero-ut.mp3', tider: [0.05, 5.79], sek: 9.0,
+      text: [
+        "Hinter den Felsen rechts liegt Asperö. Da wohnen ungefähr vierhundert Leute, auch im Winter.",
+        "Und weißt du, wie man die nennt, die da wohnen? Krabben.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/aspero-hem.mp3', tider: [0.05, 5.77], sek: 8.9,
+      text: [
+        "Hinter den Felsen links liegt Asperö. Da wohnen ungefähr vierhundert Leute, auch im Winter.",
+        "Und weißt du, wie man die nennt, die da wohnen? Krabben.",
+      ],
+    },
+  },
+  kopstadso: {
+    ut: {
+      src: '/ombord/linje281/de/kopstadso-ut.mp3', tider: [0.05, 5.79, 13.96], sek: 17.9,
+      text: [
+        "Die nächste Insel rechts heißt Köpstadsö. Aber sag Kössö, das machen alle anderen auch.",
+        "Autos gibt es auf keiner der Inseln hier. Aber auf Kössö darfst du nicht mal Fahrrad fahren. Wie bekommt man also den Einkauf vom Boot nach Hause?",
+        "Schau mal zum Anleger, falls wir halten. Da stehen die Schubkarren und warten.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/kopstadso-hem.mp3', tider: [0.05, 5.81, 13.98], sek: 17.9,
+      text: [
+        "Die nächste Insel links heißt Köpstadsö. Aber sag Kössö, das machen alle anderen auch.",
+        "Autos gibt es auf keiner der Inseln hier. Aber auf Kössö darfst du nicht mal Fahrrad fahren. Wie bekommt man also den Einkauf vom Boot nach Hause?",
+        "Schau mal zum Anleger, falls wir halten. Da stehen die Schubkarren und warten.",
+      ],
+    },
+  },
+  bratten: {
+    ut: {
+      src: '/ombord/linje281/de/bratten-ut.mp3', tider: [0.05, 5.69, 13.57, 20.17, 27.51], sek: 29.4,
+      text: [
+        "Siehst du die Häuser da rechts? Das ist Bratten, auf Styrsö. Hier wurde früher mal gefeiert.",
+        "Angefangen hat es mit einer Madame Öberg, sagt man. Sie hatte ein Gasthaus und eine Kegelbahn. Und dann kamen die Leute aus Göteborg.",
+        "Dann hat man Hotels und Badehäuser gebaut, und ein Restaurant für über fünfhundert Gäste. Hier draußen!",
+        "Es ging wohl ein bisschen wild zu. Am Ende hat die Gemeinde den Schnaps verboten, und die Leute von der Freikirche mussten alles übernehmen.",
+        "Wie das lief? Na ja.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/bratten-hem.mp3', tider: [0.05, 5.84, 13.72, 20.32, 27.66], sek: 29.5,
+      text: [
+        "Siehst du die Häuser da links? Das ist Bratten, auf Styrsö. Hier wurde früher mal gefeiert.",
+        "Angefangen hat es mit einer Madame Öberg, sagt man. Sie hatte ein Gasthaus und eine Kegelbahn. Und dann kamen die Leute aus Göteborg.",
+        "Dann hat man Hotels und Badehäuser gebaut, und ein Restaurant für über fünfhundert Gäste. Hier draußen!",
+        "Es ging wohl ein bisschen wild zu. Am Ende hat die Gemeinde den Schnaps verboten, und die Leute von der Freikirche mussten alles übernehmen.",
+        "Wie das lief? Na ja.",
+      ],
+    },
+  },
+  donso: {
+    ut: {
+      src: '/ombord/linje281/de/donso-ut.mp3', tider: [0.05, 6.22, 7.98, 14.29, 22.34, 29.02], sek: 33.8,
+      text: [
+        "Jetzt sind wir bei Donsö, hier links. Fünfzehnhundert Leute, ein paar Bootshäuser, ein Supermarkt.",
+        "Sieht ruhig aus, oder?",
+        "Dann kann ich es jetzt sagen. Es ist diese Insel. Donsö kann ganz Schweden zum Stehen bringen!",
+        "Am Hafen liegen Reedereien, ungefähr zehn Stück, fast Wand an Wand. Sie gehören Familien, und die meisten haben Tankschiffe.",
+        "Und das meiste Benzin und der meiste Diesel, den wir in Schweden verbrauchen, ist mit einem von ihren Schiffen gekommen.",
+        "Ohne Donsö steht Schweden still, sagen sie auf der Insel. Und da haben sie wohl recht.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/donso-hem.mp3', tider: [0.05, 6.01, 7.77, 14.08, 22.13, 28.81], sek: 33.6,
+      text: [
+        "Jetzt sind wir bei Donsö, hier rechts. Fünfzehnhundert Leute, ein paar Bootshäuser, ein Supermarkt.",
+        "Sieht ruhig aus, oder?",
+        "Dann kann ich es jetzt sagen. Es ist diese Insel. Donsö kann ganz Schweden zum Stehen bringen!",
+        "Am Hafen liegen Reedereien, ungefähr zehn Stück, fast Wand an Wand. Sie gehören Familien, und die meisten haben Tankschiffe.",
+        "Und das meiste Benzin und der meiste Diesel, den wir in Schweden verbrauchen, ist mit einem von ihren Schiffen gekommen.",
+        "Ohne Donsö steht Schweden still, sagen sie auf der Insel. Und da haben sie wohl recht.",
+      ],
+    },
+  },
+  stena: {
+    ut: {
+      src: '/ombord/linje281/de/stena-ut.mp3', tider: [0.05, 8.68], sek: 16.0,
+      text: [
+        "Bist du schon mal mit Stena gefahren, vielleicht von Kiel nach Göteborg? Der Mann, der das gegründet hat, war der Sohn eines Kapitäns von hier, von Donsö.",
+        "Sten hieß er. Sein erstes Schiff hat er neunzehnhundertsechsundvierzig gekauft, und es nach seinem Sohn genannt. Dan hieß es.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/stena-ut.mp3', tider: [0.05, 8.68], sek: 16.0,
+      text: [
+        "Bist du schon mal mit Stena gefahren, vielleicht von Kiel nach Göteborg? Der Mann, der das gegründet hat, war der Sohn eines Kapitäns von hier, von Donsö.",
+        "Sten hieß er. Sein erstes Schiff hat er neunzehnhundertsechsundvierzig gekauft, und es nach seinem Sohn genannt. Dan hieß es.",
+      ],
+    },
+  },
+  vrango: {
+    ut: {
+      src: '/ombord/linje281/de/vrango-ut.mp3', tider: [0.05, 8.22, 15.41, 18.56, 28.23, 33.66], sek: 38.6,
+      text: [
+        "Vrångö, das ist die Insel rechts. Da haben jahrhundertelang Lotsen gewohnt, das sind die, die den Schiffen den Weg zwischen den Felsen zeigen.",
+        "Einer von ihnen hieß Anders Wijk, und den wollten die Dänen haben. Sie haben ihn gezwungen, eins von ihren Schiffen zu lotsen.",
+        "Das hat er auch gemacht. Direkt auf die Felsen.",
+        "Und seine Frau, die hatte Lasse i Gatan Bescheid gegeben. Er war Kaperfahrer, das ist wie ein Pirat, nur mit Erlaubnis vom König. Er kam und hat sich das Schiff geholt.",
+        "Dann bekam jeder einen Silberbecher. Er und sie, und das war ja wohl das Mindeste!",
+        "So erzählt man es sich jedenfalls auf Vrångö. Es gibt mehr als eine Art, das zu erzählen.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/vrango-hem.mp3', tider: [0.05, 8.18, 15.37, 18.52, 28.19, 33.62], sek: 38.6,
+      text: [
+        "Vrångö, das ist die Insel links. Da haben jahrhundertelang Lotsen gewohnt, das sind die, die den Schiffen den Weg zwischen den Felsen zeigen.",
+        "Einer von ihnen hieß Anders Wijk, und den wollten die Dänen haben. Sie haben ihn gezwungen, eins von ihren Schiffen zu lotsen.",
+        "Das hat er auch gemacht. Direkt auf die Felsen.",
+        "Und seine Frau, die hatte Lasse i Gatan Bescheid gegeben. Er war Kaperfahrer, das ist wie ein Pirat, nur mit Erlaubnis vom König. Er kam und hat sich das Schiff geholt.",
+        "Dann bekam jeder einen Silberbecher. Er und sie, und das war ja wohl das Mindeste!",
+        "So erzählt man es sich jedenfalls auf Vrångö. Es gibt mehr als eine Art, das zu erzählen.",
+      ],
+    },
+  },
+  slut: {
+    ut: {
+      src: '/ombord/linje281/de/slut-ut.mp3', tider: [0.05], sek: 2.9,
+      text: [
+        "Tack für die Gesellschaft! Willkommen auf Vrångö.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje281/de/slut-hem.mp3', tider: [0.05], sek: 3.1,
+      text: [
+        "Tack für die Gesellschaft! Willkommen in Saltholmen.",
+      ],
+    },
+  },
+  },
 }

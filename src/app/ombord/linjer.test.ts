@@ -6,6 +6,7 @@ import { LJUD16 } from './linje16ljud'
 import { LJUD281 } from './linje281ljud'
 import { byggLjud, inspelade, ljudnyckel } from './linjetyp'
 import { KANNETECKEN } from './data'
+import { VAXHOLM_DE } from './vaxholmde'
 import { STAMPEL } from './fler'
 import { avstand, kannetecken, klippHar, kmVid, meningar, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
 
@@ -78,7 +79,7 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
     for (const { l, s, ljud, r, t, plan, namn } of resor) for (const [id, start] of plan) {
       const k = l.klipp.find(x => x.id === id)!
       if (k.lat === undefined || k.lng === undefined) continue
-      const text = meningar(k, s, r).join(' '), sagd = /till vänster|on your left/i.test(text) ? 'v' : /till höger|on your right/i.test(text) ? 'h' : null
+      const text = meningar(k, s, r).join(' '), sagd = /till vänster|on your left|\blinks\b/i.test(text) ? 'v' : /till höger|on your right|\brechts\b/i.test(text) ? 'h' : null
       if (id !== 'sandhamn') expect(sagd, `${namn} ${id}: säger en sida`).not.toBeNull()
       if (sagd) expect(sidaFor(k, r), `${namn} ${id}: texten`).toBe(sagd)
       // Sandhamn är målet och ligger rakt fram, se nästa test.
@@ -124,9 +125,9 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
     }
   })
   it('visar bara språk som är helt inspelade', () => {
-    expect(LINJER.map(l => l.sprak)).toEqual([['sv', 'en'], ['sv', 'en'], ['sv', 'en']])
+    expect(LINJER.map(l => l.sprak)).toEqual([['sv', 'en', 'de'], ['sv', 'en', 'de'], ['sv', 'en', 'de']])
     for (const { l } of NYA) expect(l.barn).toEqual([])
-    // Tyskan dyker upp av sig själv när allt är inspelat, men inte om en enda historia saknas.
+    // Ett språk dyker upp av sig självt när allt är inspelat, men inte om en enda historia saknas.
     const { klipp } = linjeMed('vrango'), { hej: _, ...utanHej } = LJUD281.sv
     expect(inspelade('vrango', klipp, byggLjud('vrango', { sv: LJUD281.sv, de: LJUD281.sv }))).toEqual(['sv', 'de'])
     expect(inspelade('vrango', klipp, byggLjud('vrango', { sv: LJUD281.sv, de: utanHej }))).toEqual(['sv'])
@@ -143,6 +144,7 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
     expect(skrift('im Juli, siebzehnhundertneunzehn. Achtzehnhundertdreißig', 'de')).toBe('im Juli, 1719. 1830')
     expect(skrift('neunzehnhundertsechsundvierzig, neunzehnhunderteins', 'de')).toBe('1946, 1901')
     expect(skrift('in den achtzehnhundertfünfziger Jahren', 'de')).toBe('in den 1850er Jahren')
+    expect(skrift('mit sechzehnhundert Fässern Öl, zweitausendeinundzwanzig', 'de')).toBe('mit 1.600 Fässern Öl, 2021')
     for (const s of ['Fünfzehnhundert Leute', 'fünfhundert Gäste', 'im dreizehnten Jahrhundert', 'jahrhundertelang Lotsen']) expect(skrift(s, 'de')).toBe(s)
   })
   it('har text utan rösttaggar och streck, med årtal i siffror', () => {
@@ -166,6 +168,25 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
     expect(svar('sandhamn')).toContain('Man tände ett ljus')
     expect(svar('sandhamn')).not.toContain('Tack för sällskapet')
     expect(svar('vrango')).toMatch(/^Då kan jag säga det nu/)
+  })
+  it('har tyskan till Vaxholm på rätt sida, i tid och utan långa pauser', () => {
+    const l = VAXHOLM
+    for (const r of HALL) for (const k of l.klipp) {
+      const f = l.ljud[ljudnyckel(l, 'de', k.id, r)]!, text = meningar(k, 'de', r).join(' ')
+      expect(existsSync(join(process.cwd(), 'public', f.src)), f.src).toBe(true)
+      expect(f.tider.length, `${k.id} ${r}`).toBe(meningar(k, 'de', r).length)
+      expect(text, k.id).not.toMatch(/[[\]{}–—]|\w-\w/)
+      if (!k.sida || (k.id === 'vaxholm' && r === 'ut')) continue
+      expect(/\blinks\b/.test(text) ? 'v' : /\brechts\b/.test(text) ? 'h' : null, `${k.id} ${r}`).toBe(sidaFor(k, r))
+    }
+    for (const r of HALL) for (const t of l.turer) {
+      let slut = 0
+      for (const [id, start] of [...l.plan[r][t]!, ['mål', turMin(t, r, l)] as [string, number]]) {
+        expect(start, `${r} ${t} ${id} börjar innan förra är klar`).toBeGreaterThanOrEqual(slut)
+        expect(start - slut, `${r} ${t} tyst före ${id}`).toBeLessThanOrEqual(8)
+        if (id !== 'mål') slut = start + VAXHOLM_DE[id]![r].sek / 60 + KLOCKA
+      }
+    }
   })
   it('har olika nycklar för varje linje', () => {
     expect(ljudnyckel(VAXHOLM, 'sv', 'hej', 'ut')).toBe('sv-hej-ut')

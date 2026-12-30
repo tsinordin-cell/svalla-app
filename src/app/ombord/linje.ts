@@ -146,6 +146,9 @@ const ARTAL_EN: Array<[RegExp, string]> = [
 ]
 const ETTOR_DE = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn']
 const TIOTAL_DE = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig']
+const TAL_DE: Array<[RegExp, string]> = [
+  [/zweitausendeinundzwanzig/i, '2021'], [/dreißigtausend/i, '30.000'], [/sechzehnhundert Fässer/i, '1.600 Fässer'], [/hundertsechsundfünfzig Kanonen/i, '156 Kanonen'],
+]
 /** Tyska årtal från 1100 till 1999. Jämna hundratal är oftast antal och står kvar som ord. */
 function artalDe(helt: string, hundra: string, slut: string, er = ''): string {
   const n = Array.from({ length: 100 }, (_, i) => i < 20 ? ETTOR_DE[i]! : (i % 10 ? `${ETTOR_DE[i % 10]}und` : '') + TIOTAL_DE[Math.floor(i / 10)]!)
@@ -154,7 +157,7 @@ function artalDe(helt: string, hundra: string, slut: string, er = ''): string {
 }
 
 export function skrift(mening: string, sprak: Sprak): string {
-  if (sprak === 'de') return mening.replace(/([A-Za-zäöüß]+)hundert([a-zäöüß]+?)(er)?(?![a-zäöüß])/g, artalDe)
+  if (sprak === 'de') return TAL_DE.reduce((s, [r, t]) => s.replace(r, t), mening).replace(/([A-Za-zäöüß]+)hundert([a-zäöüß]+?)(er)?(?![a-zäöüß])/g, artalDe)
   if (sprak === 'en') return ARTAL_EN.reduce((s, [r, t]) => s.replace(r, t), mening)
   return mening.replace(/[A-Za-zÅÄÖåäö]+/g, ord => ARTAL[ord.toLowerCase()] ?? ord)
 }

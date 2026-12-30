@@ -434,4 +434,216 @@ export const LJUD16: Inspelningar = {
     },
   },
   },
+  de: {
+  hej: {
+    ut: {
+      src: '/ombord/linje16/de/hej-ut.mp3', tider: [0.05, 3.76], sek: 9.8,
+      text: [
+        "Hej, und herzlich willkommen an Bord! Ich bin Thorkel.",
+        "Ich melde mich, wenn es etwas zu sehen gibt. Dazwischen bin ich still, dann kannst du in Ruhe die Schären genießen.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/hej-ut.mp3', tider: [0.05, 3.76], sek: 9.8,
+      text: [
+        "Hej, und herzlich willkommen an Bord! Ich bin Thorkel.",
+        "Ich melde mich, wenn es etwas zu sehen gibt. Dazwischen bin ich still, dann kannst du in Ruhe die Schären genießen.",
+      ],
+    },
+  },
+  gata: {
+    ut: {
+      src: '/ombord/linje16/de/gata-ut.mp3', tider: [0.05, 13.97], sek: 16.3,
+      text: [
+        "Aber du bekommst etwas zum Nachdenken mit auf den Weg. Stell dir vor, du segelst nach Sandhamn, vor zweihundert Jahren. Es ist Nacht, es ist stockdunkel, und drinnen im Hafen gibt es keinen Leuchtturm. Wie findest du den Weg?",
+        "Ich sage nichts, bis wir da sind.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/gata-ut.mp3', tider: [0.05, 13.97], sek: 16.3,
+      text: [
+        "Aber du bekommst etwas zum Nachdenken mit auf den Weg. Stell dir vor, du segelst nach Sandhamn, vor zweihundert Jahren. Es ist Nacht, es ist stockdunkel, und drinnen im Hafen gibt es keinen Leuchtturm. Wie findest du den Weg?",
+        "Ich sage nichts, bis wir da sind.",
+      ],
+    },
+  },
+  berghamn: {
+    ut: {
+      src: '/ombord/linje16/de/berghamn-ut.mp3', tider: [0.05, 6.34, 12.09, 19.79], sek: 26.5,
+      text: [
+        "Siehst du die kleinen Inseln da links? Auf einer davon haben früher Lotsen gewohnt. Berghamn heißt sie.",
+        "Ein Lotse, das ist der Mann, der an Bord klettert und dem Schiff den Weg zwischen den Felsen zeigt.",
+        "Nur war hier nicht besonders viel los. In einem Jahr, im achtzehnten Jahrhundert, kamen zwei Schiffe. Im ganzen Jahr!",
+        "Aber man musste richtig steuern. Einer von ihnen ist auf Grund gelaufen, und bekam acht Tage Wasser und Brot.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/berghamn-hem.mp3', tider: [0.05, 6.23, 11.98, 19.68], sek: 26.4,
+      text: [
+        "Siehst du die kleinen Inseln da rechts? Auf einer davon haben früher Lotsen gewohnt. Berghamn heißt sie.",
+        "Ein Lotse, das ist der Mann, der an Bord klettert und dem Schiff den Weg zwischen den Felsen zeigt.",
+        "Nur war hier nicht besonders viel los. In einem Jahr, im achtzehnten Jahrhundert, kamen zwei Schiffe. Im ganzen Jahr!",
+        "Aber man musste richtig steuern. Einer von ihnen ist auf Grund gelaufen, und bekam acht Tage Wasser und Brot.",
+      ],
+    },
+  },
+  runmaro: {
+    ut: {
+      src: '/ombord/linje16/de/runmaro-ut.mp3', tider: [0.05, 9.46, 20.31], sek: 24.0,
+      text: [
+        "Runmarö, das ist die große Insel rechts. August Strindberg, unser berühmtester Schriftsteller, hat hier ein Sommerhaus gemietet, drei Jahre hintereinander.",
+        "Und jedes Jahr musste er sich ein neues suchen. Er soll ein ziemlich schwieriger Mieter gewesen sein. Er hat schlecht bezahlt, und seine Post wollte er aus Sandhamn geholt haben. Jeden Tag!",
+        "Und wir sind noch eine ganze Weile nicht da, nur damit du es weißt.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/runmaro-hem.mp3', tider: [0.05, 9.36], sek: 19.9,
+      text: [
+        "Runmarö, das ist die große Insel links. August Strindberg, unser berühmtester Schriftsteller, hat hier ein Sommerhaus gemietet, drei Jahre hintereinander.",
+        "Und jedes Jahr musste er sich ein neues suchen. Er soll ein ziemlich schwieriger Mieter gewesen sein. Er hat schlecht bezahlt, und seine Post wollte er aus Sandhamn geholt haben. Jeden Tag!",
+      ],
+    },
+  },
+  ryssarna: {
+    ut: {
+      src: '/ombord/linje16/de/ryssarna-ut.mp3', tider: [0.05, 6.65, 15.28, 22.23], sek: 35.4,
+      text: [
+        "Jetzt schau mal hinaus auf das offene Wasser, Kanholmsfjärden, und denk dir alle Motorboote weg.",
+        "Es ist ein Dienstagmorgen im Juli, siebzehnhundertneunzehn. Von Norden kommt die russische Flotte. Sie rudern, und sie sind auf dem Weg hierher.",
+        "Am Abend sind fast alle Höfe auf Runmarö niedergebrannt. Eknö brennt, und das Wirtshaus in Sandhamn auch.",
+        "Aber mitten auf Runmarö gibt es einen See, und in dem See eine winzige Insel. Da wohnte eine alte Frau. Dorthin sind sie nie gekommen, und ihr ist nichts passiert. Das erzählt man sich auf der Insel bis heute.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/ryssarna-ut.mp3', tider: [0.05, 6.65, 15.28, 22.23], sek: 35.4,
+      text: [
+        "Jetzt schau mal hinaus auf das offene Wasser, Kanholmsfjärden, und denk dir alle Motorboote weg.",
+        "Es ist ein Dienstagmorgen im Juli, siebzehnhundertneunzehn. Von Norden kommt die russische Flotte. Sie rudern, und sie sind auf dem Weg hierher.",
+        "Am Abend sind fast alle Höfe auf Runmarö niedergebrannt. Eknö brennt, und das Wirtshaus in Sandhamn auch.",
+        "Aber mitten auf Runmarö gibt es einen See, und in dem See eine winzige Insel. Da wohnte eine alte Frau. Dorthin sind sie nie gekommen, und ihr ist nichts passiert. Das erzählt man sich auf der Insel bis heute.",
+      ],
+    },
+  },
+  kalk: {
+    ut: {
+      src: '/ombord/linje16/de/kalk-ut.mp3', tider: [0.05, 6.85], sek: 14.6,
+      text: [
+        "Hast du die Riddarholmskirche in Stockholm gesehen, die mit der Spitze aus Eisen? Dann hast du ein Stück Runmarö gesehen.",
+        "Hier hat man schon im dreizehnten Jahrhundert Kalk abgebaut, und der ging in die Kirche. Und ins Schloss, in das alte, das abgebrannt ist.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/kalk-ut.mp3', tider: [0.05, 6.85], sek: 14.6,
+      text: [
+        "Hast du die Riddarholmskirche in Stockholm gesehen, die mit der Spitze aus Eisen? Dann hast du ein Stück Runmarö gesehen.",
+        "Hier hat man schon im dreizehnten Jahrhundert Kalk abgebaut, und der ging in die Kirche. Und ins Schloss, in das alte, das abgebrannt ist.",
+      ],
+    },
+  },
+  kvinnorna: {
+    ut: {
+      src: '/ombord/linje16/de/kvinnorna-ut.mp3', tider: [0.05, 9.46, 12.89], sek: 19.4,
+      text: [
+        "Und was macht man, wenn die Lotsen ausgehen? Das ist in Sandhamn wirklich passiert, in den achtzehnhundertfünfziger Jahren oder kurz danach. Es waren einfach zu wenige.",
+        "Da sind die Frauen hinausgefahren und haben gelotst.",
+        "Darüber gibt es einen einzigen Satz, in einem alten Buch. Einen Satz! Ich hätte gern das ganze Buch über sie.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/kvinnorna-ut.mp3', tider: [0.05, 9.46, 12.89], sek: 19.4,
+      text: [
+        "Und was macht man, wenn die Lotsen ausgehen? Das ist in Sandhamn wirklich passiert, in den achtzehnhundertfünfziger Jahren oder kurz danach. Es waren einfach zu wenige.",
+        "Da sind die Frauen hinausgefahren und haben gelotst.",
+        "Darüber gibt es einen einzigen Satz, in einem alten Buch. Einen Satz! Ich hätte gern das ganze Buch über sie.",
+      ],
+    },
+  },
+  strindberg: {
+    ut: {
+      src: '/ombord/linje16/de/strindberg-ut.mp3', tider: [0.05, 9.91], sek: 19.1,
+      text: [
+        "Noch mal Strindberg, aber jetzt ist er jung und wohnt bei einem Lotsen in Sandhamn. Da kommt ein Kapitän ins Haus. Er hat sein Schiff verloren, und er erzählt alles.",
+        "Strindberg will nicht zeigen, dass er mitschreibt. Also schreibt er hinter dem Rücken, ohne zu sehen, was er schreibt. Die Kinder im Haus haben sich bestimmt gewundert, was er da macht.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/strindberg-ut.mp3', tider: [0.05, 9.91], sek: 19.1,
+      text: [
+        "Noch mal Strindberg, aber jetzt ist er jung und wohnt bei einem Lotsen in Sandhamn. Da kommt ein Kapitän ins Haus. Er hat sein Schiff verloren, und er erzählt alles.",
+        "Strindberg will nicht zeigen, dass er mitschreibt. Also schreibt er hinter dem Rücken, ohne zu sehen, was er schreibt. Die Kinder im Haus haben sich bestimmt gewundert, was er da macht.",
+      ],
+    },
+  },
+  ekno: {
+    ut: {
+      src: '/ombord/linje16/de/ekno-hem.mp3', tider: [0.05, 7.9], sek: 12.1,
+      text: [
+        "Da hast du Eknö, links. Hier haben die Lotsen von Sandhamn am Anfang gewohnt, und draußen auf Sandhamn standen nur ein paar Kühe.",
+        "Wenn sie sehen wollten, ob ein Schiff kommt, mussten sie auf eine hohe Kiefer klettern.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/ekno-ut.mp3', tider: [0.05, 7.89], sek: 12.1,
+      text: [
+        "Da hast du Eknö, rechts. Hier haben die Lotsen von Sandhamn am Anfang gewohnt, und draußen auf Sandhamn standen nur ein paar Kühe.",
+        "Wenn sie sehen wollten, ob ein Schiff kommt, mussten sie auf eine hohe Kiefer klettern.",
+      ],
+    },
+  },
+  lotsliv: {
+    ut: {
+      src: '/ombord/linje16/de/lotsliv-ut.mp3', tider: [0.05, 8.68], sek: 20.6,
+      text: [
+        "Aber Lotse sein hatte auch Vorteile. Man zahlte weniger Steuern. Und wenn alle anderen hinausmussten, um Wölfe zu jagen, musste man auch da nicht mit.",
+        "Und manchmal musste man warten. Achtzehnhundertdreißig wollte der Kronprinz aus Russland nach Hause, und der Lotse, der ihn hereinbringen sollte, war die ganze Zeit mit auf dem Schiff gewesen. Neunundvierzig Tage lang.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/lotsliv-ut.mp3', tider: [0.05, 8.68], sek: 20.6,
+      text: [
+        "Aber Lotse sein hatte auch Vorteile. Man zahlte weniger Steuern. Und wenn alle anderen hinausmussten, um Wölfe zu jagen, musste man auch da nicht mit.",
+        "Und manchmal musste man warten. Achtzehnhundertdreißig wollte der Kronprinz aus Russland nach Hause, und der Lotse, der ihn hereinbringen sollte, war die ganze Zeit mit auf dem Schiff gewesen. Neunundvierzig Tage lang.",
+      ],
+    },
+  },
+  sandhamn: {
+    ut: {
+      src: '/ombord/linje16/de/sandhamn-ut.mp3', tider: [0.05, 6.82], sek: 19.1,
+      text: [
+        "Jetzt schau nach vorn. Da ist Sandhamn. Das große gelbe Steinhaus am Hafen, das ist das alte Zollhaus.",
+        "Da saß Elias Sehlstedt, siebzehn Jahre lang, als Chef vom Zoll. Er hat Lieder geschrieben, und die Leute haben sie geliebt. Aber das Meer, das mochte er nicht. Er kam sich vor wie verbannt.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/sandhamn-hem.mp3', tider: [0.05, 4.32], sek: 16.6,
+      text: [
+        "Das große gelbe Steinhaus am Hafen, das ist das alte Zollhaus.",
+        "Da saß Elias Sehlstedt, siebzehn Jahre lang, als Chef vom Zoll. Er hat Lieder geschrieben, und die Leute haben sie geliebt. Aber das Meer, das mochte er nicht. Er kam sich vor wie verbannt.",
+      ],
+    },
+  },
+  svar: {
+    ut: {
+      src: '/ombord/linje16/de/svar-ut.mp3', tider: [0.05, 4.44, 8.36, 17.35, 23.47, 27.93], sek: 30.7,
+      text: [
+        "Ach ja, das Rätsel! Wie hat man im Dunkeln den Weg gefunden?",
+        "Man hat ein Licht in eins der Fenster gestellt. Im Zollhaus da.",
+        "Hatte man am Abend ein Schiff gesehen, dann musste das Licht die ganze Nacht brennen. Das stand sogar im amtlichen Buch der Leuchttürme, damit die Seeleute Bescheid wussten.",
+        "Eine, die über Sandhamn geschrieben hat, sagt, es war eine ganz normale Kerze. In einer Waschschüssel.",
+        "Welches Fenster es war, weiß ich nicht. Aber schau mal hin, wenn du vorbeigehst.",
+        "Tack für die Gesellschaft! Willkommen in Sandhamn.",
+      ],
+    },
+    hem: {
+      src: '/ombord/linje16/de/svar-hem.mp3', tider: [0.05, 4.44, 8.36, 17.35, 23.47], sek: 26.4,
+      text: [
+        "Ach ja, das Rätsel! Wie hat man im Dunkeln den Weg gefunden?",
+        "Man hat ein Licht in eins der Fenster gestellt. Im Zollhaus da.",
+        "Hatte man am Abend ein Schiff gesehen, dann musste das Licht die ganze Nacht brennen. Das stand sogar im amtlichen Buch der Leuchttürme, damit die Seeleute Bescheid wussten.",
+        "Eine, die über Sandhamn geschrieben hat, sagt, es war eine ganz normale Kerze. In einer Waschschüssel.",
+        "Tack für die Gesellschaft! Willkommen in Stavsnäs.",
+      ],
+    },
+  },
+  },
 }

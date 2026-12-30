@@ -35,7 +35,7 @@ const foto = (mapp: string, fil: string, fotograf: string, licens: string) =>
 export const FLER: Klipp[] = [
   {
     id: 'gata',
-    namn: { sv: 'En gåta', en: 'A riddle' },
+    namn: { sv: 'En gåta', en: 'A riddle', de: 'Ein Rätsel' },
     sv: [
       "Men du ska faktiskt få något att klura på medan vi åker. Om du skulle låsa Stockholm, alltså så att ingen kom in från havet, hur skulle du göra då?",
       "Jag säger inget förrän vi är framme.",
@@ -49,7 +49,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'oar',
-    namn: { sv: "Trettiotusen öar", en: "Thirty thousand islands" },
+    namn: { sv: "Trettiotusen öar", en: "Thirty thousand islands", de: 'Dreißigtausend Inseln' },
     sv: [
       "Vet du hur många öar det finns i Stockholms skärgård? Över trettiotusen, om man räknar med alla kobbar och skär.",
       "Så om du tänkte hinna med alla i dag, då får du skynda dig.",
@@ -61,7 +61,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'semafor',
-    namn: { sv: "Semaforen", en: "The semafor" },
+    namn: { sv: "Semaforen", en: "The semafor", de: 'Das Semafor' },
     sv: [
       "På många bryggor sitter det en rund skylt, längst ut. Den heter semafor.",
       "Ska du med båten så fäller du upp den. Annars vet inte skepparen att du står där.",
@@ -75,7 +75,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'stromming',
-    namn: { sv: "Rodden med strömming", en: "Rowing the herring" },
+    namn: { sv: "Rodden med strömming", en: "Rowing the herring", de: 'Rudern mit Hering' },
     sv: [
       "Tänk dig att ro hela vägen mellan Vaxholm och Stockholm. Det gjorde fiskarna, i slutet av artonhundratalet.",
       "Strömmingen skulle vara färsk, så de rodde in den till torget varje morgon.",
@@ -91,7 +91,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'orn',
-    namn: { sv: "Havsörnen", en: "The sea eagle" },
+    namn: { sv: "Havsörnen", en: "The sea eagle", de: 'Der Seeadler' },
     sv: [
       "Titta upp en stund. Stockholms skärgård är ett av landets starkaste fästen för havsörnen.",
       "Ser du någon, så säg ingenting. Peka bara.",
@@ -103,7 +103,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'bad',
-    namn: { sv: "Badgästerna", en: "The bathers" },
+    namn: { sv: "Badgästerna", en: "The bathers", de: 'Die Badegäste' },
     sv: [
       "På artonhundrasextiotalet började stockholmarna åka till Vaxholm för att få frisk luft. Det behövdes, för stan stank och ingen hämtade soporna.",
       "I Vaxholm kunde man bada kallt och varmt, i salt, i malt, i ånga och i gyttja.",
@@ -117,7 +117,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'hallander',
-    namn: { sv: 'Skepparen som skröt', en: 'The skipper who bragged' },
+    namn: { sv: 'Skepparen som skröt', en: 'The skipper who bragged', de: 'Der Kapitän, der angab' },
     sv: [
       "Nu ska du få höra om en skeppare som inte kunde sluta skryta.",
       "Hallander hette han. Han körde ångbåten Express mellan Vaxholm och stan, och hon var snabbast av alla. Han avskydde motorbåtar, och gick gärna så nära dem att de blev nedstänkta.",
@@ -139,7 +139,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'svar',
-    namn: { sv: 'Gåtans svar', en: 'The answer to the riddle' },
+    namn: { sv: 'Gåtans svar', en: 'The answer to the riddle', de: 'Die Lösung des Rätsels' },
     sv: [
       "Jo, gåtan! Hur låste man Stockholm?",
       "Man fyllde igen vattnet.",
@@ -179,7 +179,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'waldemar', liten: true,
-    namn: { sv: 'Waldemarsudde', en: 'Waldemarsudde' },
+    namn: { sv: 'Waldemarsudde', en: 'Waldemarsudde', de: 'Waldemarsudde' },
     lat: 59.3203, lng: 18.1135, km: 2.74, sida: 'v',
     foto: foto('7/76', 'Waldemarsudde%2C_jan_2017.jpg', 'Holger.Ellgaard', 'CC BY-SA 4.0'),
     sv: [
@@ -197,7 +197,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'finnboda', liten: true,
-    namn: { sv: 'Finnboda', en: 'Finnboda' },
+    namn: { sv: 'Finnboda', en: 'Finnboda', de: 'Finnboda' },
     lat: 59.3155, lng: 18.125, km: 3.37, sida: 'h',
     foto: foto('8/8d', 'Finnboda_Mars_2014_05.jpg', 'Arild Vågen', 'CC BY-SA 3.0'),
     sv: [
@@ -213,7 +213,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'blockhus', liten: true,
-    namn: { sv: 'Blockhusudden', en: 'Blockhusudden' },
+    namn: { sv: 'Blockhusudden', en: 'Blockhusudden', de: 'Blockhusudden' },
     lat: 59.32085, lng: 18.15269, km: 5.05, sida: 'v',
     foto: foto('6/66', 'Stora_sj%C3%B6tullen_September_2024_01.jpg', 'ArildV', 'CC BY-SA 4.0'),
     sv: [
@@ -229,7 +229,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'milles', liten: true,
-    namn: { sv: 'Bågen i Nacka strand', en: 'The arc at Nacka strand' },
+    namn: { sv: 'Bågen i Nacka strand', en: 'The arc at Nacka strand', de: 'Der Bogen in Nacka strand' },
     lat: 59.31867, lng: 18.1599, km: 5.31, sida: 'h',
     foto: foto('f/fb', 'Gud_Fader_p%C3%A5_Himmelsb%C3%A5gen.jpg', 'OleNeitzel', 'CC BY 4.0'),
     sv: [
@@ -245,7 +245,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'hasselud', liten: true,
-    namn: { sv: 'Hasseludden', en: 'Hasseludden' },
+    namn: { sv: 'Hasseludden', en: 'Hasseludden', de: 'Hasseludden' },
     lat: 59.3476, lng: 18.2466, km: 11.12, sida: 'h',
     foto: foto('c/cc', 'Hasseludden_01.JPG', 'Bengt Oberger', 'CC BY-SA 4.0'),
     sv: [
@@ -263,7 +263,7 @@ export const FLER: Klipp[] = [
   },
   {
     id: 'gashaga', liten: true,
-    namn: { sv: 'Gåshaga', en: 'Gåshaga' },
+    namn: { sv: 'Gåshaga', en: 'Gåshaga', de: 'Gåshaga' },
     lat: 59.35686, lng: 18.23389, km: 12, sida: 'v',
     foto: foto('f/fb', 'G%C3%A5shaga_brygga.jpg', 'Udo Schröter', 'CC BY-SA 3.0'),
     sv: [

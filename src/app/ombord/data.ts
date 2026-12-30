@@ -6,6 +6,7 @@
  * `sida` gäller på väg ut mot Vaxholm. `km` är var på linjen platsen ligger närmast.
  */
 import { FLER } from './fler'
+import { VAXHOLM_DE } from './vaxholmde'
 
 export type Sprak = 'sv' | 'en' | 'de'
 export const SPRAK: Array<[Sprak, string]> = [['sv', 'Svenska'], ['en', 'English'], ['de', 'Deutsch']]
@@ -38,7 +39,7 @@ export type Klipp = {
 const FORSTA: Klipp[] = [
   {
     id: "hej",
-    namn: { sv: "Välkommen ombord", en: "Welcome aboard" },
+    namn: { sv: "Välkommen ombord", en: "Welcome aboard", de: 'Willkommen an Bord' },
     sv: [
       "Hej och hjärtligt välkommen ombord! Thorkel heter jag.",
       "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över vackra Stockholm i lugn och ro.",
@@ -50,7 +51,7 @@ const FORSTA: Klipp[] = [
   },
   {
     id: "kastell",
-    namn: { sv: "Kastellholmen", en: "Kastellholmen" },
+    namn: { sv: "Kastellholmen", en: "Kastellholmen", de: 'Kastellholmen' },
     lat: 59.32244, lng: 18.08739, km: 1.18, sida: "v",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Kastellet_citadel_on_Kastellholmen_in_Stockholm%2C_Sweden.jpg/1280px-Kastellet_citadel_on_Kastellholmen_in_Stockholm%2C_Sweden.jpg", kalla: "https://commons.wikimedia.org/wiki/File:Kastellet_citadel_on_Kastellholmen_in_Stockholm%2C_Sweden.jpg", fotograf: "OleNeitzel", licens: "CC BY 4.0" },
     sv: [
@@ -68,7 +69,7 @@ const FORSTA: Klipp[] = [
   },
   {
     id: "beck",
-    namn: { sv: "Beckholmen", en: "Beckholmen" },
+    namn: { sv: "Beckholmen", en: "Beckholmen", de: 'Beckholmen' },
     lat: 59.32079, lng: 18.10316, km: 2.15, sida: "v",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Beckholmen_September_2013_10.jpg/1280px-Beckholmen_September_2013_10.jpg", kalla: "https://commons.wikimedia.org/wiki/File:Beckholmen_September_2013_10.jpg", fotograf: "Arild Vågen", licens: "CC BY-SA 3.0" },
     sv: [
@@ -86,7 +87,7 @@ const FORSTA: Klipp[] = [
   },
   {
     id: "kvarn",
-    namn: { sv: "Kvarnholmen", en: "Kvarnholmen" },
+    namn: { sv: "Kvarnholmen", en: "Kvarnholmen", de: 'Kvarnholmen' },
     lat: 59.31684, lng: 18.14075, km: 4.27, sida: "h",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Kvarnholmen_%2C_Nacka_%28_1090816%29.jpg/1280px-Kvarnholmen_%2C_Nacka_%28_1090816%29.jpg", kalla: "https://commons.wikimedia.org/wiki/File:Kvarnholmen_%2C_Nacka_%28_1090816%29.jpg", fotograf: "Matti Blume", licens: "CC BY-SA 4.0" },
     sv: [
@@ -108,7 +109,7 @@ const FORSTA: Klipp[] = [
   },
   {
     id: "fjader",
-    namn: { sv: "Fjäderholmarna", en: "Fjäderholmarna" },
+    namn: { sv: "Fjäderholmarna", en: "Fjäderholmarna", de: 'Fjäderholmarna' },
     lat: 59.3279, lng: 18.17851, km: 6.76, sida: "v",
     o: "fjaderholmarna",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Fj%C3%A4derholmarna_12.JPG/1280px-Fj%C3%A4derholmarna_12.JPG", kalla: "https://commons.wikimedia.org/wiki/File:Fj%C3%A4derholmarna_12.JPG", fotograf: "Bengt Oberger", licens: "CC BY-SA 4.0" },
@@ -129,7 +130,7 @@ const FORSTA: Klipp[] = [
   },
   {
     id: "hoggarn",
-    namn: { sv: "Stora Höggarn", en: "Stora Höggarn" },
+    namn: { sv: "Stora Höggarn", en: "Stora Höggarn", de: 'Stora Höggarn' },
     lat: 59.36941, lng: 18.28753, km: 15.22, sida: "h",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Stora_H%C3%B6ggarn_June_2025_02.jpg/1280px-Stora_H%C3%B6ggarn_June_2025_02.jpg", kalla: "https://commons.wikimedia.org/wiki/File:Stora_H%C3%B6ggarn_June_2025_02.jpg", fotograf: "ArildV", licens: "CC BY-SA 4.0" },
     sv: [
@@ -147,7 +148,7 @@ const FORSTA: Klipp[] = [
   },
   {
     id: "tynningo",
-    namn: { sv: "Tynningö", en: "Tynningö" },
+    namn: { sv: "Tynningö", en: "Tynningö", de: 'Tynningö' },
     lat: 59.38537, lng: 18.34898, km: 19.3, sida: "h",
     o: "tynningo",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tynning%C3%B6_September_2013.jpg/1280px-Tynning%C3%B6_September_2013.jpg", kalla: "https://commons.wikimedia.org/wiki/File:Tynning%C3%B6_September_2013.jpg", fotograf: "Arild Vågen", licens: "CC BY-SA 3.0" },
@@ -166,7 +167,7 @@ const FORSTA: Klipp[] = [
   },
   {
     id: "vaxholm",
-    namn: { sv: "Vaxholms kastell", en: "Vaxholm Fortress" },
+    namn: { sv: "Vaxholms kastell", en: "Vaxholm Fortress", de: 'Festung Vaxholm' },
     lat: 59.40398, lng: 18.35931, km: 21.18, sida: "h",
     o: "vaxholm",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Vaxholms_kastell_September_2013.jpg/1280px-Vaxholms_kastell_September_2013.jpg", kalla: "https://commons.wikimedia.org/wiki/File:Vaxholms_kastell_September_2013.jpg", fotograf: "Arild Vågen", licens: "CC BY-SA 3.0" },
@@ -199,6 +200,7 @@ const FORSTA: Klipp[] = [
 
 /** Hela turen i ordning från Strömkajen. Hälsningen och gåtan har ingen plats och kommer först. */
 export const KLIPP: Klipp[] = [...FORSTA, ...FLER].sort((a, b) => (a.km ?? 0) - (b.km ?? 0))
+  .map(k => ({ ...k, de: VAXHOLM_DE[k.id]?.ut.text, dehem: VAXHOLM_DE[k.id]?.hem.text }))
 
 /**
  * Det man ser från båten, så att man vet vilken ö Thorkel menar.
@@ -208,19 +210,19 @@ export const KLIPP: Klipp[] = [...FORSTA, ...FLER].sort((a, b) => (a.km ?? 0) - 
  * De nya platserna: fotona i FLER, som är tagna från vattnet eller från andra stranden.
  */
 export const KANNETECKEN: Record<string, Ord> = {
-  kastell: { sv: 'Det röda slottet med torn och flagga', en: 'The red castle with a tower and a flag' },
-  beck: { sv: 'Varvet med dockorna, intill Djurgården', en: 'The shipyard with the docks, next to Djurgården' },
-  kvarn: { sv: 'Det stora röda tegelhuset vid vattnet', en: 'The big red brick building by the water' },
-  fjader: { sv: 'De röda trähusen vid hamnen', en: 'The red wooden houses by the harbour' },
-  hoggarn: { sv: 'De stora runda cisternerna vid vattnet', en: 'The big round tanks by the water' },
-  tynningo: { sv: 'Skog, och sommarvillor längs stranden', en: 'Forest, and summer villas along the shore' },
-  vaxholm: { sv: 'Den grå stenborgen på en egen liten ö', en: 'The grey stone fortress on its own little island' },
-  waldemar: { sv: 'Det ljusa slottet med kvarnen bredvid', en: 'The pale mansion with the windmill beside it' },
-  finnboda: { sv: 'Bostadshusen vid vattnet, under berget', en: 'The apartment buildings by the water, below the hill' },
-  blockhus: { sv: 'Det gula huset med rött tak, precis vid vattnet', en: 'The yellow house with a red roof, right by the water' },
-  milles: { sv: 'Den höga bågen med en figur på toppen', en: 'The tall arc with a figure at the top' },
-  hasselud: { sv: 'Det långa mörka huset högst upp i skogen', en: 'The long dark building high up in the forest' },
-  gashaga: { sv: 'De ljusa husen precis vid vattnet', en: 'The pale buildings right by the water' },
+  kastell: { sv: 'Det röda slottet med torn och flagga', en: 'The red castle with a tower and a flag', de: 'Das rote Schloss mit Turm und Flagge' },
+  beck: { sv: 'Varvet med dockorna, intill Djurgården', en: 'The shipyard with the docks, next to Djurgården', de: 'Die Werft mit den Docks, neben Djurgården' },
+  kvarn: { sv: 'Det stora röda tegelhuset vid vattnet', en: 'The big red brick building by the water', de: 'Das große rote Backsteinhaus am Wasser' },
+  fjader: { sv: 'De röda trähusen vid hamnen', en: 'The red wooden houses by the harbour', de: 'Die roten Holzhäuser am Hafen' },
+  hoggarn: { sv: 'De stora runda cisternerna vid vattnet', en: 'The big round tanks by the water', de: 'Die großen runden Tanks am Wasser' },
+  tynningo: { sv: 'Skog, och sommarvillor längs stranden', en: 'Forest, and summer villas along the shore', de: 'Wald, und Sommervillen am Ufer' },
+  vaxholm: { sv: 'Den grå stenborgen på en egen liten ö', en: 'The grey stone fortress on its own little island', de: 'Die graue Steinfestung auf einer eigenen kleinen Insel' },
+  waldemar: { sv: 'Det ljusa slottet med kvarnen bredvid', en: 'The pale mansion with the windmill beside it', de: 'Das helle Schloss mit der Windmühle daneben' },
+  finnboda: { sv: 'Bostadshusen vid vattnet, under berget', en: 'The apartment buildings by the water, below the hill', de: 'Die Wohnhäuser am Wasser, unter dem Berg' },
+  blockhus: { sv: 'Det gula huset med rött tak, precis vid vattnet', en: 'The yellow house with a red roof, right by the water', de: 'Das gelbe Haus mit rotem Dach, direkt am Wasser' },
+  milles: { sv: 'Den höga bågen med en figur på toppen', en: 'The tall arc with a figure at the top', de: 'Der hohe Bogen mit einer Figur an der Spitze' },
+  hasselud: { sv: 'Det långa mörka huset högst upp i skogen', en: 'The long dark building high up in the forest', de: 'Das lange dunkle Haus oben im Wald' },
+  gashaga: { sv: 'De ljusa husen precis vid vattnet', en: 'The pale buildings right by the water', de: 'Die hellen Häuser direkt am Wasser' },
 }
 
 /** Linjen: latitud, longitud och kilometer från Strömkajen. */
@@ -373,6 +375,7 @@ export const LJUDFILER: Record<string, { src: string; tider: number[] }> = {
   'en-vaxholm-hem': { src: '/ombord/en/vaxholm-hem.mp3', tider: [0.05, 5.65, 16.54, 24.93] },
   'en-svar-ut': { src: '/ombord/en/svar-ut.mp3', tider: [0.05, 3.53, 5.46, 21.39, 29.49, 33.85, 39.23] },
   'en-svar-hem': { src: '/ombord/en/svar-hem.mp3', tider: [0.05, 3.53, 5.46, 21.39, 29.49, 33.85, 39.23] },
+  ...Object.fromEntries(Object.entries(VAXHOLM_DE).flatMap(([k, v]) => (['ut', 'hem'] as const).map(r => [`de-${k}-${r}`, { src: v[r].src, tider: v[r].tider }]))),
 }
 
 export const GRINDA: string[] = [
