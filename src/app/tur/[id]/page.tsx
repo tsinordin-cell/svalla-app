@@ -24,6 +24,7 @@ import { ruttArAnvandbar, harTal } from '@/lib/dela-klistermarken'
 import { getTripWeather, windDirectionLabel, buildWindArrowSamples } from '@/lib/weather'
 import type { Metadata } from 'next'
 import ViewerGate from '@/components/ViewerGate'
+import { arKortad } from '@/lib/doljStartMal'
 import TripSignupCta from '@/components/TripSignupCta'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 
@@ -648,10 +649,16 @@ export default async function TurPage({ params }: { params: Promise<{ id: string
  restaurants={nearbyRestaurants}
  windSamples={windSamples}
  />
+ {/* points har bara ägaren (RLS), så ingen annan ser raden. */}
+ {trip.visibility === 'public' && arKortad(points, routePoints) && (
+ <p style={{ margin: '8px 4px 0', fontSize: 14, lineHeight: 1.45, color: 'var(--txt3)' }}>
+ {routePoints ? 'Bara du ser hela rutten. Andra ser inte början och slutet.' : 'Bara du ser rutten. Den är för kort för att visas utan att avslöja var du startade.'}
+ </p>
+ )}
  </div>
  ) : (
  <div style={{ marginBottom: 18, background: 'rgba(10,123,140,0.05)', borderRadius: 20, padding: '32px 16px', textAlign: 'center', fontSize: 13, color: 'var(--txt3)' }}>
- Inga GPS-punkter för denna tur
+ Turen har ingen rutt att visa
  </div>
  )}
 
