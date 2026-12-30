@@ -12,6 +12,7 @@ import { BASKARTA_ATTR } from '@/lib/baskarta'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
 import { skapaScen, varmUpp, type Nal, type Scen, type Vy } from './scen'
 import { Farja } from './ikoner'
+import { ljusUte, valtLjus } from './ljus'
 import type { Bat } from './typer'
 import { VAXHOLM } from './linjer'
 import type { Linje } from './linjetyp'
@@ -49,6 +50,13 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
   const [fri, setFri] = useState(false)
   const [fel, setFel] = useState(false)
   const [klar, setKlar] = useState(false)
+  // Klockan och platsen avgör, inte sajtens tema. Kollas varje minut, så att solen kan gå ned under resan.
+  const plats = useRef<[number, number]>([linje.lat0, linje.rutt[linje.rutt.length >> 1]![1]])
+  if (egen) plats.current = [egen.lat, egen.lng]
+  const ute = () => valtLjus(window.location.search) ?? ljusUte(new Date(), ...plats.current)
+  const [ljus, setLjus] = useState(ute)
+  useEffect(() => { const id = window.setInterval(() => setLjus(ute()), 60_000); return () => window.clearInterval(id) }, [])
+  useEffect(() => { scen.current?.ljus(ljus) }, [ljus, klar])
 
   useEffect(() => {
     let borta = false
@@ -57,7 +65,7 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
       .then(async ML => {
         if (borta || !ruta.current) return
         const s = await skapaScen(ML, ruta.current, {
-          bat, linje, vy: nu.current.vy, topp: nu.current.luftTopp, botten: nu.current.tackt,
+          bat, linje, vy: nu.current.vy, topp: nu.current.luftTopp, botten: nu.current.tackt, ljus,
           vidNal: id => nu.current.onNal(id), vidFri: setFri, vidKlar: () => { setKlar(true); nu.current.onKlar?.() },
         })
         if (borta) { s.bort(); return }
@@ -83,7 +91,7 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
 
   if (fel) return <div className="ob-yta"><KartaUtanWebGL text="Den här webbläsaren saknar stöd för kartgrafik. Thorkel går att lyssna på ändå." /></div>
   return (
-    <div className={klar ? 'ob-scen ob-scen-klar' : 'ob-scen'}>
+    <div className={klar ? 'ob-scen ob-scen-klar' : 'ob-scen'} data-ljus={ljus}>
       {/* Klassen här får inte ändras: kartmotorn lägger sina egna på samma ruta. */}
       <div ref={ruta} className="ob-yta" role="region" aria-label={etikett} />
       <div className="ob-himmel" aria-hidden>

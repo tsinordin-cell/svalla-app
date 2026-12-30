@@ -9,6 +9,7 @@ import type * as MapLibre from 'maplibre-gl'
 import type { Bat } from './typer'
 import type { Linje } from './linjetyp'
 import { mjukKurs, mjukPlats, tillPunkt } from './linje'
+import { ljusUte, sol, valtLjus, type Ljus } from './ljus'
 import { krockar, sarade, stangTill, type Huvud } from './figurer'
 
 export type Lage = 'vantar' | 'nasta' | 'nu' | 'klar'
@@ -30,7 +31,6 @@ const BAT_PX = 122
 /** Så långt från ett huvud räknas trycket, i pixlar. */
 const TRYCK_PX = 40
 
-export const arMork = () => document.documentElement.getAttribute('data-theme') === 'dark'
 
 const RUTOR = 'https://tiles.openfreemap.org/backup_planet'
 const hamtat = new Map<string, Promise<string>>()
@@ -47,11 +47,18 @@ function lasIn(url: string): Promise<string> {
 const stilUrl = (mork: boolean) => (mork ? '/kartstil/svalla-mork.json' : '/kartstil/svalla.json')
 /** Hämtar stilen medan kartmotorn laddas, så att den inte behöver vänta sedan. */
 export function varmUpp() {
-  lasIn(stilUrl(arMork())).catch(() => {})
+  // Innan linjen är känd räcker Stockholm: ljuset skiljer några minuter till Vrångö.
+  lasIn(stilUrl((valtLjus(window.location.search) ?? ljusUte(new Date(), 59.33, 18.07)) === 'kvall')).catch(() => {})
   lasIn(RUTOR).catch(() => {})
 }
 
-async function hamtaStil(mork: boolean): Promise<Stil> {
+/** Kartans ytor när solen står lågt: varmt land och dovt vatten. Namnen är kvar i mörkt på ljust. */
+const VARMT: Record<string, string> = {
+  background: '#f3dfc6', park: '#d6d3aa', water: '#a3b9cc', kustlinje: '#8790ab', landuse_residential: '#efd9bf', landcover_wood: '#d2d0a6',
+}
+
+async function hamtaStil(ljus: Ljus, solen: number): Promise<Stil> {
+  const mork = ljus === 'kvall', varm = ljus === 'solnedgang'
   const [stil, rutor] = await Promise.all([lasIn(stilUrl(mork)), lasIn(RUTOR).catch(() => null)])
   const s = JSON.parse(stil) as Stil
   const kalla = s.sources.openmaptiles
@@ -73,6 +80,8 @@ async function hamtaStil(mork: boolean): Promise<Stil> {
       text.push(l)
     } else {
       if (l.type === 'line' && l.id.startsWith('highway')) l.paint = { ...l.paint, 'line-opacity': 0.5 }
+      const farg = varm ? VARMT[l.id] : undefined
+      if (farg) l.paint = { ...l.paint, [`${l.type}-color`]: farg }
       mark.push(l)
     }
   }
@@ -84,9 +93,9 @@ async function hamtaStil(mork: boolean): Promise<Stil> {
   })
   const kust = mark.findIndex(l => l.id === 'kustlinje')
   mark.splice(kust < 0 ? mark.indexOf(vatten) + 1 : kust, 0,
-    grund('ob-grund-3', 30, 26, 0.4, mork ? '#1d4a5e' : '#d4edf0'),
-    grund('ob-grund-2', 16, 12, 0.5, mork ? '#2a6076' : '#e6f5f2'),
-    grund('ob-grund-1', 6, 3.5, 0.8, mork ? '#3f7c90' : '#fbfdf6'),
+    grund('ob-grund-3', 30, 26, 0.4, mork ? '#1d4a5e' : varm ? '#c6c4d0' : '#d4edf0'),
+    grund('ob-grund-2', 16, 12, 0.5, mork ? '#2a6076' : varm ? '#e8cfc2' : '#e6f5f2'),
+    grund('ob-grund-1', 6, 3.5, 0.8, mork ? '#3f7c90' : varm ? '#ffe4c4' : '#fbfdf6'),
     {
       id: 'ob-glitter', type: 'fill', source: 'openmaptiles', 'source-layer': 'water', filter: vatten.filter!,
       paint: { 'fill-pattern': 'ob-glitter', 'fill-opacity': mork ? 0.32 : 0.8 },
@@ -95,12 +104,12 @@ async function hamtaStil(mork: boolean): Promise<Stil> {
     {
       id: 'ob-skog', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'landcover', minzoom: 10,
       filter: ['==', ['get', 'class'], 'wood'],
-      paint: { 'fill-extrusion-color': mork ? '#33503c' : '#c3d8b0', 'fill-extrusion-height': 16, 'fill-extrusion-opacity': 0.95 },
+      paint: { 'fill-extrusion-color': mork ? '#33503c' : varm ? '#c4cfa4' : '#c3d8b0', 'fill-extrusion-height': 16, 'fill-extrusion-opacity': 0.95 },
     },
     {
       id: 'ob-hus', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 12.5,
       paint: {
-        'fill-extrusion-color': mork ? '#4b5660' : '#f7efe0',
+        'fill-extrusion-color': mork ? '#4b5660' : varm ? '#fbe3c3' : '#f7efe0',
         'fill-extrusion-height': ['*', 1.3, ['coalesce', ['get', 'render_height'], 8]],
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': 0.92,
       },
@@ -109,16 +118,18 @@ async function hamtaStil(mork: boolean): Promise<Stil> {
   return {
     ...s,
     layers: [...mark, ...tredje, ...text],
-    light: { anchor: 'viewport', color: mork ? '#b9d4e6' : '#fff4df', intensity: mork ? 0.3 : 0.38, position: [1.4, 210, 35] },
+    // Vid solnedgången kommer ljuset från rätt väderstreck, lågt över vattnet.
+    light: varm ? { anchor: 'map', color: '#ffdcb0', intensity: 0.34, position: [1.4, solen, 42] }
+      : { anchor: 'viewport', color: mork ? '#b9d4e6' : '#fff4df', intensity: mork ? 0.3 : 0.38, position: [1.4, 210, 35] },
     sky: {
-      'sky-color': mork ? '#0b1a26' : '#bfe0ee', 'horizon-color': mork ? '#16303f' : '#fdf3e2', 'fog-color': mork ? '#10222e' : '#f3efe4',
+      'sky-color': mork ? '#0b1a26' : varm ? '#d9a7a4' : '#bfe0ee', 'horizon-color': mork ? '#16303f' : varm ? '#ffd6a1' : '#fdf3e2', 'fog-color': mork ? '#10222e' : varm ? '#f5d6b6' : '#f3efe4',
       'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.75,
     },
   }
 }
 
 /** Solglitter: små streck som tänds och släcks. Mönstret går runt utan skarv. */
-function glitter() {
+function glitter(varm: boolean) {
   const N = 256, F = 24
   let fro = 7
   const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647
@@ -133,7 +144,7 @@ function glitter() {
       for (let y = -3; y <= 3; y++) for (let x = -12; x <= 12; x++) {
         const a = Math.exp(-(x * x) / (g.l * g.l) - (y * y) / (g.h * g.h)) * s * s * 235
         const i = ((Math.floor(g.y + y + N) % N) * N + (Math.floor(g.x + x + N) % N)) * 4
-        if (a > d[i + 3]!) { d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = a }
+        if (a > d[i + 3]!) { d[i] = 255; d[i + 1] = varm ? 232 : 255; d[i + 2] = varm ? 190 : 255; d[i + 3] = a }
       }
     }
     return d
@@ -197,6 +208,8 @@ export type Scen = {
   folj(): void
   /** Egen båt, utan linje: färjan ligger där telefonen är. */
   egen(lat: number, lng: number, kurs: number): void
+  /** Ljuset ute har ändrats. */
+  ljus(l: Ljus): void
   bort(): void
 }
 
@@ -206,6 +219,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   vy: Vy
   topp: number
   botten: number
+  ljus: Ljus
   vidNal: (id: string) => void
   vidFri: (fri: boolean) => void
   /** Första bilden är ritad. */
@@ -217,8 +231,9 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, hoger = 0, fri = false, haller = false, slut = false, raf = 0
 
   const start = o.bat ? { center: (L.id === 'vaxholm' ? [18.22, 59.362] : [L.rutt[L.rutt.length >> 1]![1], L.lat0]) as Punkt, zoom: UTIFRAN } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
-  let mork = arMork()
-  const forsta = await hamtaStil(mork)
+  let ljus = o.ljus, mork = ljus === 'kvall'
+  const solen = () => sol(new Date(), start.center[1], start.center[0]).riktning
+  const forsta = await hamtaStil(ljus, solen())
   // Namnen kommer strax efter kartan. Annars väntar första bilden på tre typsnitt.
   const namnlager = forsta.layers.filter(l => l.type === 'symbol')
   for (const l of namnlager) l.layout = { ...l.layout, visibility: 'none' }
@@ -228,12 +243,12 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     // Tre gånger skärpa syns inte på en karta, men kostar telefonen mer än dubbelt så mycket att rita.
     pixelRatio: Math.min(2, window.devicePixelRatio || 1),
   })
-  map.on('styleimagemissing', e => { if (e.id === 'ob-glitter' && !map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(), { pixelRatio: 2 }) })
+  map.on('styleimagemissing', e => { if (e.id === 'ob-glitter' && !map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(ljus === 'solnedgang'), { pixelRatio: 2 }) })
 
   const egnaLager = () => {
     const tona = (a: number): MapLibre.ExpressionSpecification =>
       ['interpolate', ['linear'], ['line-progress'], 0, `rgba(255,255,255,${a})`, 1, 'rgba(255,255,255,0)']
-    if (!map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(), { pixelRatio: 2 })
+    if (!map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(ljus === 'solnedgang'), { pixelRatio: 2 })
     map.addSource('ob-ljus', { type: 'geojson', data: samling([]) })
     // Under vattnet: bara land innanför cirkeln färgas, så ön tänds längs sin egen strand.
     map.addLayer({ id: 'ob-ljus', type: 'fill', source: 'ob-ljus', paint: { 'fill-color': mork ? '#c98a3f' : '#ffc977', 'fill-opacity': 0.9 } }, 'water')
@@ -271,13 +286,6 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const kolla = () => { if (visad || slut || (map.getSource('openmaptiles') && map.isSourceLoaded('openmaptiles'))) { map.off('render', kolla); visa() } }
   map.on('render', kolla)
   window.setTimeout(visa, 4500)
-  const tema = new MutationObserver(() => {
-    if (arMork() === mork) return
-    mork = arMork()
-    hamtaStil(mork).then(s => { if (!slut) map.setStyle(s, { diff: false }) }).catch(() => {})
-  })
-  tema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-
   // Färjan från heron.
   let skepp: MapLibre.Marker | null = null, vand: HTMLElement | null = null
   let egen: { lat: number; lng: number; kurs: number } | null = null
@@ -497,11 +505,16 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     luft(t, b, h) { topp = t; botten = b; hoger = h },
     folj: taTillbaka,
     egen(lat, lng, kurs) { egen = { lat, lng, kurs }; if (!skepp) byggSkepp() },
+    ljus(l) {
+      if (l === ljus) return
+      ljus = l; mork = l === 'kvall'
+      hamtaStil(l, solen()).then(s => { if (!slut && l === ljus) map.setStyle(s, { diff: false }) }).catch(() => {})
+    },
     bort() {
       slut = true
       window.removeEventListener('pointerup', upp)
       window.removeEventListener('pointercancel', upp)
-      cancelAnimationFrame(raf); tema.disconnect(); map.remove()
+      cancelAnimationFrame(raf); map.remove()
     },
   }
 }

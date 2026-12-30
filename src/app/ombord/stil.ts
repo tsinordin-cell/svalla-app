@@ -7,7 +7,8 @@ export const OB_CSS = `
 [data-theme="dark"] .ob{--ob-acc:color-mix(in srgb,var(--acc-text) 88%,white);--ob-thor:color-mix(in srgb,var(--thor) 66%,black);--ob-vatten:#0c1f2c;--ob-vatten-2:#123447;--ob-vatten-3:#1a4860}
 .ob-yta{width:100%;height:var(--karta-h);background:var(--ob-vatten)}
 .ob-karta .leaflet-control-zoom{display:none}
-.ob-kallor{position:absolute;z-index:450;left:20px;bottom:calc(4px + var(--lyft));font-size:10px;line-height:14px;white-space:nowrap;color:var(--txt);text-shadow:0 0 3px var(--white),0 0 3px var(--white)}
+.ob-kallor{position:absolute;z-index:450;left:20px;bottom:calc(4px + var(--lyft));font-size:10px;line-height:14px;white-space:nowrap;color:black;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white}
+.ob-scen[data-ljus="kvall"] .ob-kallor{color:white;text-shadow:0 0 3px black,0 0 3px black,0 0 3px black}
 .ob-kallor a{display:inline-block;margin-top:-32px;padding-top:32px;color:inherit;text-decoration:none}
 .ob-folj{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;bottom:calc(32px + var(--lyft));transform:translateX(-50%);z-index:500;min-height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;background:var(--white);color:var(--sea);font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 12px rgba(0,30,50,.22)}
 .ob-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0}
@@ -103,7 +104,10 @@ export const OB_CSS = `
 .ob-missad svg{color:var(--ob-acc)}
 .ob-scen{position:relative}
 .ob-scen .ob-yta{opacity:0;transition:opacity 1.1s ease}
-.ob-scen{background:var(--ob-vatten)}
+.ob-scen{--ob-vatten:#aad3df;background:var(--ob-vatten)}
+.ob-scen[data-ljus="solnedgang"]{--ob-vatten:#a3b9cc}
+.ob-scen[data-ljus="kvall"]{--ob-vatten:#0c1f2c}
+.ob-scen[data-ljus="solnedgang"] .ob-himmel{background:linear-gradient(rgba(255,160,90,.2),transparent 55%)}
 .ob-laddar{position:absolute;left:50%;top:calc((100% - var(--lyft))/2);width:150px;height:74px;margin:-37px 0 0 -75px}
 .ob-himmel{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .ob-moln{position:absolute;left:-60%;top:6%;width:90%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,50,70,.13),transparent);animation:ob-moln 70s linear infinite}
