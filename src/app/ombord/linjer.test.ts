@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { FRAGA_FORE, FRAGOR } from './fragor'
 import { LINJER, VAXHOLM, LJUD, linjeMed } from './linjer'
 import { LJUD16 } from './linje16ljud'
 import { LJUD281 } from './linje281ljud'
@@ -253,6 +254,25 @@ describe('Thorkelansiktena', () => {
       const k = VAXHOLM.klipp.find(x => x.id === id)!
       expect(LJUD[ljudnyckel(VAXHOLM, s, id, 'ut')]!.tider.length, `${s} ${id}`).toBe(meningar(k, s, 'ut').length)
       expect(meningar(k, s, 'ut').slice(1).join(' '), `${s} ${id}`).not.toMatch(/vänster|höger|rakt fram|on your (left|right)|straight ahead|\blinks\b|\brechts\b|geradeaus/i)
+    }
+  })
+})
+
+describe('fyra val före svaret', () => {
+  it('har fyra olika val på alla språk, och rätt svar är det Thorkel säger', () => {
+    for (const l of LINJER) for (const s of ['sv', 'en', 'de'] as const) {
+      const f = FRAGOR[l.id]
+      expect(new Set(f[s].val).size).toBe(4)
+      expect(f[s].val[f.ratt]).toBeTruthy()
+      expect([f[s].fraga, ...f[s].val].join(' ')).not.toMatch(/[-–—]/)
+    }
+    expect(FRAGOR.vrango.sv.val[FRAGOR.vrango.ratt]).toBe('Donsö')
+  })
+  it('hinner visas i tystnaden före svaret på varje tur', () => {
+    for (const l of LINJER) for (const r of ['ut', 'hem'] as const) for (const t of l.turer) {
+      const p = l.plan[r][t]!, i = p.findIndex(x => x[0] === l.svar.id), svar = p[i]![1]
+      const langst = Math.max(...p.slice(0, i).map((x, k) => p[k + 1]![1] - Math.max(svar - FRAGA_FORE, x[1] + 0.75)))
+      expect(langst, `${l.id} ${r} ${t}`).toBeGreaterThan(0.4)
     }
   })
 })

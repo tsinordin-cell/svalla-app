@@ -79,7 +79,22 @@ function klang(): number {
   }
   return 1100
 }
+
+/** Ett kort slag för varje siffra när man räknar in, och ett ljusare på Nu. */
+export function slag(sista: boolean) {
+  const y = ljudyta
+  if (!y || y.state !== 'running') return
+  const ton = y.createOscillator(), volym = y.createGain(), nu = y.currentTime
+  ton.frequency.value = sista ? 1046 : 523
+  volym.gain.setValueAtTime(0.18, nu)
+  volym.gain.exponentialRampToValueAtTime(0.0001, nu + 0.22)
+  ton.connect(volym).connect(y.destination)
+  ton.start(nu)
+  ton.stop(nu + 0.22)
+}
 let stada: (() => void) | null = null
+/** Större skillnad än så här mellan två telefoner hörs som eko, i sekunder. */
+const EKO = 0.06
 
 /** Så länge väntar han på att ett samtal ska ta slut innan resan går vidare utan honom. */
 const SAMTAL_MS = 90_000
@@ -121,6 +136,8 @@ type Uppdrag = {
   klocka?: boolean
   /** Hoppa in så här många sekunder in i historien, så att flera telefoner spelar samtidigt. */
   fran?: number
+  /** Var i historien man ska vara just nu, i sekunder. Telefoner är olika snabba att börja spela, så läget rättas en gång. */
+  takt?: () => number
   vidMening: (i: number) => void
   klar: () => void
 }
@@ -166,7 +183,13 @@ export function las(o: Uppdrag) {
     a.muted = false
     a.src = sparade.get(fil.src) ?? fil.src
     const fran = o.fran ?? 0
-    if (fran > 0.4) a.addEventListener('loadedmetadata', () => { if (min === gang) a.currentTime = Math.min(fran, Math.max(0, a.duration - 0.05)) }, { once: true })
+    if (fran > (o.takt ? 0.02 : 0.4)) a.addEventListener('loadedmetadata', () => { if (min === gang) a.currentTime = Math.min(fran, Math.max(0, a.duration - 0.05)) }, { once: true })
+    if (o.takt) {
+      const takt = o.takt
+      a.addEventListener('playing', () => window.setTimeout(() => {
+        if (min === gang && Math.abs(takt() - a.currentTime) > EKO) a.currentTime = Math.max(0, takt())
+      }, 500), { once: true })
+    }
     // Får ljudet inte spela går texten ändå.
     a.play().catch(() => { if (min === gang) las({ ...o, ljud: false }) })
     return

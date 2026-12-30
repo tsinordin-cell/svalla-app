@@ -221,6 +221,29 @@ export const OB_CSS = `
 .ob-fraga{margin:16px 0 0}
 .ob-fraga .ob-val{margin-top:12px}
 .ob-fraga+.ob-start{scroll-margin-bottom:calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 16px)}
+.ob .ob-h1-tyst{font-size:20px}
+.ob[lang="de"] .ob-h1-tyst{font-size:17px}
+.ob-gissa{margin-top:10px}
+.ob-gissa strong{display:block;font-size:17px;line-height:1.25}
+.ob-gissa>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ob-gissa button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:4px 10px;border-radius:14px;border:1.5px solid var(--ob-linje);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;line-height:1.2;color:var(--txt)}
+.ob-gissa button[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.ob-gissa p{margin:6px 0 0;font-size:14px;color:var(--txt2)}
+.ob .ob-facit{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:16px;font-weight:700}
+.ob-samling{position:fixed;inset:0;z-index:3000;overflow-y:auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px));background:var(--white);text-align:center}
+.ob-samling>*{max-width:420px}
+.ob-samling h2:focus{outline:none}
+.ob .ob-samling h2{margin:0;font-size:24px}
+.ob-samling p{margin:6px 0 12px;font-size:16px;line-height:1.4}
+.ob-samling .ob-kod{width:min(100%,260px);height:auto;aspect-ratio:1;margin:0 auto}
+.ob-samling .ob-nu{min-height:88px;font-size:28px}
+.ob-samling .ob-start+.ob-start,.ob-samling .ob-lankknapp+.ob-start{margin-top:8px}
+.ob-samling-rad{display:flex;justify-content:center;gap:24px;margin-top:8px}
+.ob-rakna{display:block;font-size:96px;line-height:120px;color:var(--acc-text,var(--acc));animation:ob-text .25s ease both}
+.ob-resekort canvas{display:block;width:100%;max-width:420px;height:auto;margin:12px auto;border-radius:20px;box-shadow:0 4px 20px rgba(0,30,50,.16)}
+.ob-resekort .ob-under{text-align:center;margin-top:8px}
+.ob-stamplar button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ob-stampeltips{margin-top:12px}
 .ob-svar .ob-lankknapp{color:inherit;margin-top:4px}
 .ob-ihop{display:flex;gap:16px;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--sea) 8%,transparent)}
 .ob-ihop strong{font-size:16px}
