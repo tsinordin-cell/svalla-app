@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import Flikar from '../Flikar'
+import Koder from '../Koder'
 import { OB_CSS } from '../stil'
 
 /** Förslag 2026-12-29. Finns bara i förhandsversioner, aldrig på svalla.se. */
@@ -19,6 +20,10 @@ const DELAR = [
   { ikon: 'ship', namn: 'Guiden ombord', vem: 'Max idé', text: 'Skanna en QR kod på ryggstödet, landgången eller biljetten. Thorkel berättar om det som åker förbi, i takt med båten, och är tyst emellan. Svenska och engelska finns i förslaget, tyska kommer sedan.', lank: ['/ombord', 'Åk provturen'] },
   { ikon: 'pin', namn: 'Koden på bryggan', vem: 'Claes idé', text: 'Samma kod på anslagstavlan vid bryggan, för den som missade den på båten. Den som kliver i land får öns historia direkt.', lank: ['/ombord/grinda', 'Kliv i land på Grinda'] },
   { ikon: 'tag', namn: 'Tre annonser per ö', vem: 'Claes idé', text: 'När Thorkel har berättat om ön säger han vad man kan boka där: hyra kajak, gå en guidad tur eller basta på en flotte. Tre platser per ö, tydligt märkta som annons.', lank: ['/ombord/grinda', 'Se hur det ser ut'] },
+  { ikon: 'sailboat', namn: 'I vilken båt som helst', vem: 'Max idé', text: 'Ingen linje och ingen tidtabell. Thorkel känner av var du är och vart du är på väg. För egna båtar, hyrbåtar och båttaxi.', lank: ['/ombord/egen', 'Prova i egen båt'] },
+  { ikon: 'compass', namn: 'Guidade turer', vem: 'Max idé', text: 'Lokala skeppare med rätt papper kör, och Thorkel berättar. En upplevelse, inte en skjuts.', lank: ['/ombord/turer', 'Se förslaget'] },
+  { ikon: 'child', namn: 'Barnen spanar', vem: 'Lärt av andra', text: 'Ett eget spår med korta historier och något att leta efter på varje plats. Den som ser det får en stämpel.', lank: ['/ombord', 'Välj Barn och starta'] },
+  { ikon: 'users', namn: 'Lyssna ihop', vem: 'Lärt av andra', text: 'En startar, de andra skannar koden. Då berättar Thorkel samma sak i allas hörlurar samtidigt.', lank: ['/ombord', 'Starta en gemensam tur'] },
   { ikon: 'lifebuoy', namn: 'När tekniken strular', vem: 'Lärt av andra', text: 'Rösterna sparas i telefonen och hörs utan täckning. Tappar telefonen sin position följer Thorkel tidtabellen. Nästa steg: en enda telefon hos besättningen styr alla, så att ingen passagerare behöver dela sin position.', lank: null },
   { ikon: 'handshake', namn: 'Vem betalar', vem: 'Max och Claes', text: 'Båtbolag kan hyra guiden till sina linjer. Företag på öarna kan köpa annonsplatserna. För den som åker är det gratis.', lank: null },
 ] as const
@@ -61,6 +66,9 @@ export default function Page() {
             </section>
           ))}
         </div>
+        <h2>En kod för varje plats</h2>
+        <p className="ob-under">Koderna fungerar här i förslaget. Varje kod räknas för sig, så att vi ser var folk skannar.</p>
+        <Koder />
         <h2>Så börjar vi</h2>
         <ol className="ob-steg">{STEG.map(s => <li key={s}>{s}</li>)}</ol>
         <p className="ob-fin">Förslag från Svalla. Inget båtbolag och inget företag är med än. Thorkels röst är gjord med AI.</p>
