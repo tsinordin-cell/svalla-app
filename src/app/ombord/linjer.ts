@@ -7,7 +7,8 @@ export const VAXHOLM: Linje = {
   id: 'vaxholm', start: 'Strömkajen', mal: 'Vaxholm', hemOrt: 'Stockholm',
   klipp: KLIPP, rutt: RUTT, langdKm: LANGD_KM, lat0: 59.36, bryggor: BRYGGOR,
   turer: ['55', '80'], tider: { ut: TIDER, hem: TIDER }, plan: PLAN, ljud: LJUDFILER,
-  sprak: inspelade('vaxholm', KLIPP, LJUDFILER), barn: ['sv', 'en'],
+  sprak: inspelade('vaxholm', KLIPP, LJUDFILER), barn: inspelade('vaxholm', KLIPP, LJUDFILER, 'barn-'),
+  ansikten: ['kastell', 'fjader', 'hoggarn', 'tynningo', 'vaxholm'],
   svar: { id: 'svar', fran: 0, till: -1 },
   vidare: [['vaxholm', 'Vaxholm', 'vaxholm'], ['grinda', 'Grinda', 'grinda'], ['fjaderholmarna', 'Fjäderholmarna', 'fjader']],
 }

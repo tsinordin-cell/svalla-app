@@ -1,4 +1,5 @@
 import { BARN } from './fler'
+import { VAXHOLM_BARN } from './vaxholmbarn'
 import { KANNETECKEN, type Klipp, type Ord, type Riktning, type Sprak, type Tur } from './data'
 import { LINJER, VAXHOLM } from './linjer'
 import type { Linje } from './linjetyp'
@@ -105,7 +106,7 @@ function arHoger(k: Klipp, riktning: Riktning): boolean {
 
 export function meningar(k: Klipp, sprak: Sprak, riktning: Riktning, barn = false): string[] {
   const hem = { sv: k.svhem, en: k.enhem, de: k.dehem }[sprak]
-  const rad = (barn && BARN[k.id]?.[sprak]) || (riktning === 'hem' && hem ? hem : k[sprak] ?? k.en)
+  const rad = (barn && (sprak === 'sv' ? VAXHOLM_BARN[k.id]?.[riktning].text : BARN[k.id]?.en)) || (riktning === 'hem' && hem ? hem : k[sprak] ?? k.en)
   const sida = SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
   return rad.map(m => m.replace('{sida}', sida).replace('{sidan}', sida.toLowerCase()))
 }

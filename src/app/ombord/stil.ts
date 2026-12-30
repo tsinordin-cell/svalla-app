@@ -15,6 +15,11 @@ export const OB_CSS = `
 .ob-vykort{position:absolute;z-index:2;right:16px;top:calc(66px + env(safe-area-inset-top,0px));width:128px;margin:0;padding:5px;background:var(--white);color:var(--txt);border-radius:8px;box-shadow:0 8px 28px rgba(0,30,50,.28);transform:rotate(2deg);animation:ob-in .5s cubic-bezier(.22,1,.36,1)}
 .ob-vykort img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--ob-linje) center/cover}
 .ob-vykort figcaption{display:none}
+.ob-okort{position:absolute;z-index:4;left:16px;right:16px;top:calc(66px + env(safe-area-inset-top,0px));max-width:420px;box-sizing:border-box;padding:12px;display:flex;align-items:flex-start;gap:14px;background:var(--white);color:var(--txt);border-radius:20px;box-shadow:0 8px 28px rgba(0,30,50,.24);animation:ob-text .3s ease both}
+.ob-okort>div{flex:1;min-width:0}
+.ob .ob-okort h2{margin:2px 0 0;font-size:18px;line-height:1.2}
+.ob-okort p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--txt2)}
+.ob-okort .ob-rund{margin:-4px -4px 0 -6px;box-shadow:none;background:transparent}
 @keyframes ob-in{from{opacity:0;transform:translateY(-14px) rotate(-3deg) scale(.94)}}
 .ob-ark{position:relative;z-index:2;margin-top:calc(var(--ark-topp) - 100lvh);min-height:100svh;transition:transform .32s cubic-bezier(.22,1,.36,1);border-radius:28px 28px 0 0;background:var(--white);padding:29px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,.08)}
 .ob-handtag{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:-10px;left:50%;width:96px;height:44px;margin-left:-48px;-webkit-tap-highlight-color:transparent}
@@ -133,6 +138,7 @@ export const OB_CSS = `
 @keyframes ob-rok{0%{opacity:0;transform:translate(0,4px) scale(.35)}12%{opacity:.9}100%{opacity:0;transform:translate(-46px,-34px) scale(2.6)}}
 .ob-nal{all:unset;position:absolute;top:0;left:0;will-change:transform;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .ob-pin{position:relative;display:block;width:44px;height:44px;border-radius:50%;background:var(--thor-cream);border:3px solid var(--white);box-sizing:border-box;box-shadow:0 4px 12px rgba(10,50,75,.35);transition:width .45s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),border-color .3s,opacity .4s}
+.ob-pin::before{content:'';position:absolute;inset:-8px;border-radius:50%}
 .ob-pin u{display:block;background:url(/thorkel-avatar.svg) center/cover;width:100%;height:100%;border-radius:50%}
 .ob-pin i{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:var(--white);color:var(--txt);font:700 14px/1.2 var(--font-inter,system-ui),sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(10,50,75,.22);opacity:0;transition:opacity .3s}
 .ob-nal-nu .ob-pin i,.ob-nal-nasta .ob-pin i{opacity:1}
@@ -248,6 +254,7 @@ export const OB_CSS = `
   .ob-stamplar{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ob-glas{padding:20px 24px 0}
   .ob-vykort{width:300px;right:24px;top:84px;padding:8px 8px 0}
+  .ob-okort{left:24px;top:84px}
   .ob-vykort figcaption{display:block;font-size:16px;font-weight:700;line-height:1.2;padding:10px 6px 12px}
   .ob h1{font-size:32px}
 }

@@ -31,8 +31,10 @@ export type Linje = {
   ljud: Record<string, Ljudfil>
   /** Räknas fram ur inspelningarna, se `inspelade`. Andra språk går inte att välja, så att telefonens röst aldrig tar över i smyg. */
   sprak: Sprak[]
-  /** Språk som har ett barnspår. */
+  /** Språk där hela barnspåret är inspelat. */
   barn: Sprak[]
+  /** Platserna som går att trycka på utan att åka: Thorkelansiktena på startsidans karta. Utan listan startar ett tryck provturen där. */
+  ansikten?: string[]
   /** Meningarna som är gåtans svar. */
   svar: { id: string; fran: number; till?: number }
   kannetecken?: Record<string, Ord>
@@ -48,8 +50,8 @@ export const ljudnyckel = (l: Linje, sprak: Sprak, klipp: string, riktning: Rikt
 const HALL: Riktning[] = ['ut', 'hem']
 
 /** Språken där varje historia är inspelad åt båda hållen. Saknas en enda visas språket inte. */
-export const inspelade = (id: LinjeId, klipp: Klipp[], ljud: Record<string, Ljudfil>): Sprak[] =>
-  SPRAK.map(([s]) => s).filter(s => klipp.every(k => HALL.every(r => nyckel(id, s, k.id, r) in ljud)))
+export const inspelade = (id: LinjeId, klipp: Klipp[], ljud: Record<string, Ljudfil>, forled = ''): Sprak[] =>
+  SPRAK.map(([s]) => s).filter(s => klipp.every(k => HALL.every(r => nyckel(id, s, forled + k.id, r) in ljud)))
 
 export function byggLjud(id: LinjeId, ljud: Inspelningar): Record<string, Ljudfil> {
   const ut: Record<string, Ljudfil> = {}

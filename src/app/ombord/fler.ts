@@ -25,7 +25,7 @@
  * Kvarnholmen: vrak.se, Louise Adelaide ("thrown several metres into the air", "1,600 barrels") och Sjöhistoriska museet 2011:2 (tio omkom under däck).
  * Gåtan: vaxholm.se, Vaxholm, Stockholms lås ("spärra Oxdjupet med stenförsänkningar") och museet Vrak, Äpplet ("sänktes 1659", "I december 2021 hittades").
  */
-import type { Klipp, Ord } from './data'
+import type { Klipp } from './data'
 
 const TUMME = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
 const SIDA = 'https://commons.wikimedia.org/wiki/File:'
@@ -280,94 +280,72 @@ export const FLER: Klipp[] = [
 ]
 
 /** Svaret på gåtan. Blockhuset: Nationalstadsparken. Skansen i Vaxholm: samma källa som historien om kastellet. */
-/** Barnspåret: samma platser och samma fakta, men korta och med något att leta efter. */
-export const BARN: Record<string, Ord<string[]>> = {
+/** Barnspåret på engelska. Inte inspelat än och går därför inte att välja. Svenskan finns i vaxholmbarn.ts. */
+export const BARN: Record<string, { en: string[] }> = {
   hej: {
-    sv: ['Ohoj! Jag heter Thorkel, och jag behöver en spanare. Är det du?', 'När du ser det jag letar efter trycker du på knappen. Då får du en stämpel.'],
     en: ['Ahoy! My name is Thorkel, and I need a lookout. Is that you?', 'When you see what I am looking for, tap the button. Then you get a stamp.'],
   },
   gata: {
-    sv: ['Här kommer en gåta. Hur låser man en stad som ligger vid havet?', 'Du får svaret när vi är framme.'],
     en: ['Here is a riddle. How do you lock a city that lies by the sea?', 'You will get the answer when we arrive.'],
   },
   kastell: {
-    sv: ['{sida} finns ett rött slott. Ser du flaggan på tornet?', 'Man har hissat flaggan där i mer än trehundra år.'],
     en: ['{sida} is a red castle. Can you see the flag on the tower?', 'They have raised the flag there for more than three hundred years.'],
   },
   beck: {
-    sv: ['{sida} finns ett varv. Dit åker båtar när de ska lagas.', 'Förr kokade man beck på ön. Det luktade illa och brann lätt.'],
     en: ['{sida} is a shipyard. That is where boats go to be mended.', 'Long ago they boiled pitch on the island. It smelled bad and caught fire easily.'],
   },
   oar: {
-    sv: ["Hur många öar tror du att det finns här? Gissa först!", "Över trettiotusen."],
     en: ["How many islands do you think there are here? Guess first!", "More than thirty thousand."],
   },
   semafor: {
-    sv: ["Titta efter en rund skylt längst ut på bryggan. Den heter semafor.", "Fäller man upp den kommer båten och hämtar en."],
     en: ["Look for a round sign at the end of the jetty. It is called a semafor.", "If you turn it up, the boat comes to pick you up."],
   },
   stromming: {
-    sv: ["Förr rodde fiskarna hela vägen till Stockholm med sin fisk. Varje morgon!", "Orkar du ro så långt?"],
     en: ["Long ago the fishermen rowed all the way to Stockholm with their fish. Every morning!", "Could you row that far?"],
   },
   orn: {
-    sv: ["Titta upp i himlen. Här bor havsörnen.", "Ser du någon? Säg ingenting. Peka bara."],
     en: ["Look up at the sky. The sea eagle lives here.", "Do you see one? Say nothing. Just point."],
   },
   bad: {
-    sv: ["Förr åkte folk till Vaxholm för att bada. I gyttja!", "Skulle du våga det?"],
     en: ["Long ago people went to Vaxholm to take a bath. In mud!", "Would you dare?"],
   },
   hallander: {
-    sv: ["En gång körde en racerbåt tre varv runt ångbåten, precis här ute.", "Hur många varv skulle du köra?"],
     en: ["Once a racing boat went around the steamboat three times, right out here.", "How many times would you go around?"],
   },
   svar: {
-    sv: ["Minns du gåtan? Hur låste man Stockholm?", "Man fyllde vattnet med sten och gamla skepp. Då kom ingen fram den vägen!"],
     en: ["Do you remember the riddle? How did they lock Stockholm?", "They filled the water with stone and old ships. Nobody could get in that way!"],
   },
   waldemar: {
-    sv: ['{sida} ser du ett slott. Ser du kvarnen också?', 'Där bodde en prins som målade tavlor. Han hette Eugen.'],
     en: ['{sida} is a palace. Can you see the windmill too?', 'A prince who painted pictures lived there. His name was Eugen.'],
   },
   finnboda: {
-    sv: ['{sida} byggde man stora fartyg förr. Till och med krigsfartyg.', 'Nu bor folk där. Hur många balkonger hinner du räkna?'],
     en: ['{sida} they used to build big ships. Even warships.', 'Now people live there. How many balconies can you count?'],
   },
   kvarn: {
-    sv: ['{sida} ligger Kvarnholmen. Leta efter det röda tegelhuset vid vattnet.', 'På andra sidan ön ligger ett vrak på botten.'],
     en: ['{sida} is Kvarnholmen. Look for the red brick building by the water.', 'On the other side of the island there is a wreck on the seabed.'],
   },
   blockhus: {
-    sv: ['{sida} ser du ett gult hus. Där låg tullen för dem som kom med båt.', 'För länge sedan stod det ett blockhus här, som skulle skydda vägen in till Stockholm. Det är en ledtråd!'],
     en: ['{sida} is a yellow house. That was the customs house for people who came by boat.', 'Long ago there was a blockhouse here, to protect the way in to Stockholm. That is a clue!'],
   },
   milles: {
-    sv: ['{sida} står en jättehög båge. Ser du figuren längst upp?', 'Kungen kom hit och invigde den.'],
     en: ['{sida} is a very tall arc. Can you see the figure at the top?', 'The King came here to inaugurate it.'],
   },
   fjader: {
-    sv: ['{sida} ligger Fjäderholmarna. Leta efter de röda trähusen.', 'En gång var det förbjudet att gå i land här. Nu är det bara att kliva av, på sommaren.'],
     en: ['{sida} are the Fjäderholmarna islands. Look for the red wooden houses.', 'Once it was forbidden to go ashore here. Now you just step off, in summer.'],
   },
   hasselud: {
-    sv: ['{sida} gömmer sig ett långt mörkt hus, högst upp i skogen.', 'En arkitekt från Japan ritade det. Först var det en skola för vuxna, och sedan blev det ett spa.'],
     en: ['{sida} a long dark house is hiding, high up in the forest.', 'An architect from Japan designed it. First it was a school for grown ups, and then it became a spa.'],
   },
   gashaga: {
-    sv: ['{sida} ligger Gåshaga. Ser du de ljusa husen precis vid vattnet?', 'Förr hade folk små stugor här, och odlade sin egen potatis.'],
     en: ['{sida} is Gåshaga. Can you see the pale houses right by the water?', 'People used to have small cottages here, and grew their own potatoes.'],
   },
   hoggarn: {
-    sv: ['{sida} finns stora runda burkar. De kallas cisterner, och där förvarade man olja.', 'Förr bodde det folk på ön. De hade till och med en egen skola.'],
     en: ['{sida} are big round cans. They are called tanks, and oil was stored in them.', 'People used to live on the island. They even had their own school.'],
   },
   tynningo: {
-    sv: ['{sida} ligger Tynningö. Leta efter gamla sommarhus på klipporna.', 'Förr hade ön ett tjugotal bryggor för ångbåtar. Tut!'],
     en: ['{sida} is Tynningö. Look for old summer houses on the rocks.', 'The island once had about twenty piers for steamboats. Toot!'],
   },
   vaxholm: {
-    sv: ['Titta! Där är borgen, på en egen liten ö.', 'Murarna är över två meter tjocka, och den hade 156 kanoner.', 'Bra spanat!'],
     en: ['Look! There is the fortress, on its own little island.', 'The walls are more than two metres thick, and it had 156 cannons.', 'Well spotted!'],
   },
 }

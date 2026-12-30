@@ -7,6 +7,7 @@
  */
 import { FLER } from './fler'
 import { VAXHOLM_DE } from './vaxholmde'
+import { VAXHOLM_BARN } from './vaxholmbarn'
 
 export type Sprak = 'sv' | 'en' | 'de'
 export const SPRAK: Array<[Sprak, string]> = [['sv', 'Svenska'], ['en', 'English'], ['de', 'Deutsch']]
@@ -281,7 +282,7 @@ export const PLAN: Record<Riktning, Record<'55' | '80', Array<[string, number]>>
 /**
  * Thorkels inspelade röst, klippt per historia och färdriktning (2026-12-30).
  * Nyckel: "<språk>-<klipp>-<riktning>". `tider` är när varje mening börjar, i sekunder.
- * Saknas en nyckel läser telefonens egen röst, som på barnspåret.
+ * Barnspårets klipp har förledet "barn-". Saknas en nyckel läser telefonens egen röst.
  */
 export const LJUDFILER: Record<string, { src: string; tider: number[] }> = {
   'sv-hej-ut': { src: '/ombord/sv/hej-ut.mp3', tider: [0.05, 4.38] },
@@ -375,6 +376,7 @@ export const LJUDFILER: Record<string, { src: string; tider: number[] }> = {
   'en-vaxholm-hem': { src: '/ombord/en/vaxholm-hem.mp3', tider: [0.05, 5.65, 16.54, 24.93] },
   'en-svar-ut': { src: '/ombord/en/svar-ut.mp3', tider: [0.05, 3.53, 5.46, 21.39, 29.49, 33.85, 39.23] },
   'en-svar-hem': { src: '/ombord/en/svar-hem.mp3', tider: [0.05, 3.53, 5.46, 21.39, 29.49, 33.85, 39.23] },
+  ...Object.fromEntries(Object.entries(VAXHOLM_BARN).flatMap(([k, v]) => (['ut', 'hem'] as const).map(r => [`sv-barn-${k}-${r}`, { src: v[r].src, tider: v[r].tider }]))),
   ...Object.fromEntries(Object.entries(VAXHOLM_DE).flatMap(([k, v]) => (['ut', 'hem'] as const).map(r => [`de-${k}-${r}`, { src: v[r].src, tider: v[r].tider }]))),
 }
 
@@ -397,6 +399,8 @@ export const GRINDA: string[] = [
  * KÄLLA villan: skargardsstiftelsen.se, Våra hus, Grinda ("Henrik Santesson, Nobelstiftelsens första vd, 1906 uppföra den stora sommarvillan").
  * Länsstyrelsens beslut skriver 1907 om samma villa. Läst 2026-12-30.
  */
+/** Södra bryggan på Grinda. */
+export const GRINDA_PLATS = { lat: 59.4109, lng: 18.5618 }
 export const GRINDA_MER = {
   siffror: [['Skrivna 2010', '12'], ['Högsta punkt', '35 m'], ['Land', '178 ha']],
   notis: 'Antalet skrivna på ön kommer från SCB. 2010 är det senaste året de visar en siffra för Grinda.',

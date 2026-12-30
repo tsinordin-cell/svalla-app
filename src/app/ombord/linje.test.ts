@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BRYGGOR, KLIPP, LANGD_KM, LJUDFILER, PLAN, RUTT } from './data'
 import { BARN, FLER, STAMPEL } from './fler'
+import { VAXHOLM_BARN } from './vaxholmbarn'
 import { qrRutor } from './qr'
 import { hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, plats, rimligt, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
 
@@ -109,8 +110,8 @@ describe('Thorkel ombord', () => {
   })
   it('har barnspår till varje historia och stämpel till varje plats', () => {
     for (const k of KLIPP) {
-      expect(BARN[k.id]?.sv.length, k.id).toBeGreaterThan(0)
-      expect(BARN[k.id]?.en.length, k.id).toBe(BARN[k.id]?.sv.length)
+      for (const r of ['ut', 'hem'] as const) expect(VAXHOLM_BARN[k.id]?.[r].text.length, k.id).toBe(VAXHOLM_BARN[k.id]?.[r].tider.length)
+      expect(BARN[k.id]?.en.length, k.id).toBeGreaterThan(0)
       if (k.lat !== undefined) expect(k.id in STAMPEL, k.id).toBe(true)
     }
   })

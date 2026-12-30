@@ -7,6 +7,7 @@ import { LJUD281 } from './linje281ljud'
 import { byggLjud, inspelade, ljudnyckel } from './linjetyp'
 import { KANNETECKEN } from './data'
 import { VAXHOLM_DE } from './vaxholmde'
+import { VAXHOLM_BARN } from './vaxholmbarn'
 import { STAMPEL } from './fler'
 import { avstand, gissaTur, kannetecken, klippHar, kmVid, meningar, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
 
@@ -217,5 +218,41 @@ describe('Turen ur telefonens position', () => {
   })
   it('gissar inte långt från linjerna', () => {
     expect(gissaTur({ latitude: 59.8586, longitude: 17.6389 })).toBeNull()
+  })
+})
+
+describe('Barnspåret till Vaxholm', () => {
+  it('går bara att välja på språk där allt är inspelat', () => {
+    expect(VAXHOLM.barn).toEqual(['sv'])
+  })
+  it('har sina ljudfiler, och tiderna ryms i dem', () => {
+    for (const [id, v] of Object.entries(VAXHOLM_BARN)) for (const r of HALL) {
+      expect(existsSync(join(process.cwd(), 'public', v[r].src)), `${id} ${r}`).toBe(true)
+      expect(v[r].tider.at(-1)!, `${id} ${r}`).toBeLessThan(v[r].sek)
+      expect(LJUD[ljudnyckel(VAXHOLM, 'sv', `barn-${id}`, r)]?.src, `${id} ${r}`).toBe(v[r].src)
+    }
+  })
+  it('hinner klart innan nästa historia och pekar åt rätt håll', () => {
+    for (const r of HALL) for (const t of VAXHOLM.turer) {
+      const plan = VAXHOLM.plan[r][t]!
+      plan.forEach(([id, start], i) => {
+        const nasta = plan[i + 1]?.[1]
+        if (nasta !== undefined) expect(start + VAXHOLM_BARN[id]![r].sek / 60 + KLOCKA, `${r} ${t} ${id}`).toBeLessThanOrEqual(nasta)
+      })
+    }
+    for (const k of VAXHOLM.klipp) for (const r of HALL) {
+      const text = VAXHOLM_BARN[k.id]![r].text.join(' '), fel = sidaFor(k, r) === 'h' ? /till vänster/i : /till höger/i
+      if (k.sida) expect(text, `${k.id} ${r}`).not.toMatch(fel)
+    }
+  })
+})
+
+describe('Thorkelansiktena', () => {
+  it('börjar efter meningen som pekar åt ett håll, på alla språk', () => {
+    for (const id of VAXHOLM.ansikten!) for (const s of VAXHOLM.sprak) {
+      const k = VAXHOLM.klipp.find(x => x.id === id)!
+      expect(LJUD[ljudnyckel(VAXHOLM, s, id, 'ut')]!.tider.length, `${s} ${id}`).toBe(meningar(k, s, 'ut').length)
+      expect(meningar(k, s, 'ut').slice(1).join(' '), `${s} ${id}`).not.toMatch(/vänster|höger|rakt fram|on your (left|right)|straight ahead|\blinks\b|\brechts\b|geradeaus/i)
+    }
   })
 })

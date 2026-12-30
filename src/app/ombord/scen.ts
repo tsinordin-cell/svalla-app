@@ -293,6 +293,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
 
   const markorer = new Map<string, { m: MapLibre.Marker; e: HTMLElement }>()
   const ritaNalar = () => {
+    for (const [id, p] of markorer) if (!nal.some(n => n.id === id)) { p.m.remove(); markorer.delete(id); skjutna.delete(id) }
     for (const n of nal) {
       let p = markorer.get(n.id)
       if (!p) {
@@ -358,7 +359,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const mal = (): { c: Punkt; z: number; p: number; b: number } => {
     const b = o.bat ? mjukPlats(o.bat.current.km, L) : null
     if (vy.typ === 'allt') {
-      const pts = o.bat ? RAK : nal.map(n => [n.lng, n.lat] as Punkt)
+      const pts = [...(o.bat ? RAK : []), ...nal.map(n => [n.lng, n.lat] as Punkt)]
       if (pts.length === 0) return { c: start.center, z: start.zoom, p: 0, b: 0 }
       const g = pts.reduce((a, p) => a.extend(p), new ML.LngLatBounds(pts[0]!, pts[0]!))
       const s = map.getContainer(), w = Math.max(120, s.clientWidth - 120), h = Math.max(120, s.clientHeight - topp - botten - 130)
