@@ -8,6 +8,9 @@ import { hamnMedId } from './planner-client'
 import { validatePathLand } from './landMask'
 import { passagerLangsRutt } from './farbaraPassager'
 import { haversineKm } from './viaRutt'
+import { broarLangsRutt } from './broar'
+import { forLagaPaVagen } from './hojdsokning'
+import { FORVALD_HOJD_M } from './batHojd'
 
 const kalla = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
 const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + haversineKm(v[i]!, p), 0)
@@ -116,19 +119,30 @@ const langdKm = (v: [number, number][]) => v.slice(1).reduce((s, p, i) => s + ha
  * ovan: måttet räknar med benet som börjar 303 m från bryggan, och det benet
  * slutar nu i den punkten. Linjen fram till 303 m från bryggan är oförändrad.
  *
+ * Sandhamn är provad om 2026-12-30, sedan turernas linjer läggs för en
+ * segelbåt (src/lib/turLinje.ts). Förut gick linjen under bron på Skarpövägen
+ * mellan Rindö och Skarpö, 3,5 m segelfri höjd. Nu går den förbi Vaxholm,
+ * norr om Skarpö, och inte under någon bro: 59,2 km och 93 punkter blev 59,8 och 80. 0 prov
+ * på land, provad var halv meter (119 994 prov), ingen brygga korsas och
+ * inget område med tillträdesförbud ligger inom 100 m. Mer än 300 m från
+ * hamnarna går linjen som närmast 32,5 m från land, vid Vaxholm (59,40330 N,
+ * 18,35721 E), mot förut 17,5 m under bron. Fjäderholmarna och Vaxholm går
+ * inte under någon bro och är oförändrade.
+ *
  * Ändras ett tal här har linjen ändrats, och då är den inte längre provad.
  * Prova den nya linjen mot kartan innan talet skrivs om.
  */
 const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> = {
   'stockholm-fjaderholmarna': { km: 6.7, punkter: 17, avtryck: 'ca91ee315ef0b891' },
-  'stockholm-sandhamn': { km: 59.2, punkter: 93, avtryck: 'e4afcc4516b39abd' },
+  'stockholm-sandhamn': { km: 59.8, punkter: 80, avtryck: '1d16ad773876a963' },
   'stockholm-vaxholm': { km: 20.3, punkter: 29, avtryck: 'bfbdcbd62f07951c' },
 }
 
-/** Broar en turs linje går under i dag fast tursidan inte visar dem. Se testet om de trånga sunden. */
-const KANDA_BROAR: Record<string, string[]> = {
-  'stockholm-sandhamn': ['Bron på Skarpövägen mellan Rindö och Skarpö'],
-}
+/**
+ * Trånga sund och broar en turs linje går genom fast tursidan inte visar dem.
+ * Tom i dag. En rad här ska ha skälet, och vad som är läst om passagen.
+ */
+const KANDA_BROAR: Record<string, string[]> = {}
 
 /** Lägets koordinat, så som turLinje läser den. */
 function lage(ande: TurAnde): [number, number] {
@@ -183,15 +197,20 @@ describe('turLinje: turförslagens sjöväg', () => {
         // ruttplanerarens två API:er. En tur genom ett sund ska alltså vänta
         // tills tursidan kan visa passagens begränsning.
         //
-        // KÄNT FEL (2026-12-29): sedan broarna i kartan räknas (src/lib/broar.ts)
-        // syns det att turen till Sandhamn går genom sundet mellan Rindö och
-        // Skarpö, under bron på Skarpövägen. Höjden är läst i sjökortet samma
-        // dag: 3,5 m, så en segelbåt går inte under, och tursidan säger
-        // ingenting om bron. Linjen har gått där sedan förut: det nya är att
-        // testet ser det. Raden ska bort när sundet är stängt för ruttning
-        // eller tursidan visar brons höjd, och testet faller då tills den är
-        // borttagen.
+        // 2026-12-29 syntes det här att turen till Sandhamn gick under bron
+        // på Skarpövägen (3,5 m). Sedan 2026-12-30 läggs linjen för en
+        // segelbåt och går inte där.
         expect(passagerLangsRutt(linje!).map(p => p.namn)).toEqual(KANDA_BROAR[slug] ?? [])
+      })
+
+      it('går inte under någon bro som en segelbåt inte går under, och inte under någon bro vi inte känner', () => {
+        // Tursidan säger inte vilken båt läsaren har och visar inga broar,
+        // så linjen ska gå att segla som den är ritad. Faller det här har en
+        // tur fått en väg där ingen annan finns: då ska tursidan visa bron
+        // innan turen läggs ut.
+        const broar = broarLangsRutt(linje!)
+        expect(broar.filter(t => !t.bro).length).toBe(0)
+        expect(forLagaPaVagen(linje!, FORVALD_HOJD_M.segel).map(b => b.namn)).toEqual([])
       })
 
       it('ingen delsträcka är ett långt rakt streck', () => {
