@@ -206,9 +206,9 @@ describe('turLinje: turförslagens sjöväg', () => {
         // mot den (src/lib/passagezoner.test.ts), så linjen i sig håller. Men
         // ett sund har begränsningar (djupgående, bro), och delningsbilden,
         // som ritar den här linjen, visar dem inte. Tursidan skriver sedan
-        // 2026-12-30 ut broar och sund på den väg den ritar (TurKarta.tsx),
-        // men bara för turer med en låg bro. En tur genom ett sund ska alltså
-        // vänta tills någon har tagit ställning till den.
+        // 2026-12-30 ut broar och sund på den väg den ritar (TurKarta.tsx).
+        // En tur genom ett sund ska ändå vänta tills någon har tagit
+        // ställning till den.
         //
         // 2026-12-29 syntes det här att turen till Sandhamn gick under bron
         // på Skarpövägen (3,5 m). Sedan 2026-12-30 läggs linjen för en
@@ -382,6 +382,22 @@ describe('turens karta och delningsbild ritar bara den kontrollerade linjen', ()
     for (const a of flyttar) expect(a).toBe('setLatLngs(linje)')
   })
 
+  it('kartan flyttar sig bara när besökaren själv har bytt båt eller höjd', () => {
+    // MÄTT 2026-12-30 av en granskning: med sparad motorbåt zoomade kartan in
+    // på Skarpö av sig själv vid andra besöket, eftersom den sparade
+    // båttypen läses in efter första ritningen.
+    expect(karta.match(/flyToBounds/g)?.length).toBe(1)
+    expect(karta).toMatch(/if \(visaByte && ruta && kartanSitterKvar\(map\)\)/)
+    expect(karta).toMatch(/visaByte = false/)
+    const val = kalla('src/app/rutter/[id]/TurKarta.tsx')
+    expect(val).toMatch(/visaByte=\{bytt\}/)
+    expect(val).toMatch(/const \[bytt, setBytt\] = useState\(false\)/)
+    // bytt sätts bara i ett tryck: på en båtknapp eller på plus och minus.
+    const satter = val.match(/setBytt\(\w+\)/g) ?? []
+    expect(satter).toEqual(['setBytt(true)', 'setBytt(true)', 'setBytt(true)'])
+    for (const rad of val.split('\n').filter(r => r.includes('setBytt(true)'))) expect(rad).toMatch(/onClick=\{|tryck=\{/)
+  })
+
   it('kartan har ingen streckad skiss kvar', () => {
     expect(karta).not.toMatch(/dashArray/)
     expect(karta).not.toMatch(/Skiss längs vägpunkter/)
@@ -396,6 +412,11 @@ describe('turens karta och delningsbild ritar bara den kontrollerade linjen', ()
     expect(kartor.length).toBe(2)
     for (const k of kartor) expect(k).toMatch(/linje=\{(?:null|visas\.path)\}/)
     expect(val).toMatch(/const visas = turForBat\(linjer, batHojd\)/)
+    // Båten och höjden väljs av valdBat (prövad i turBat.test.ts), och höjden
+    // sparas på den båttyp som visas.
+    expect(val).toMatch(/const \{ profil, batHojdM: batHojd \} = valdBat\(batar, sparad, hojd\)/)
+    expect(val.match(/sattHojd\(\w+,/g)).toEqual(['sattHojd(profil,', 'sattHojd(profil,'])
+    expect(val.match(/sattBattyp\([^)]*\)/g)).toEqual(['sattBattyp(b.profil)'])
     expect(val).not.toMatch(/waypoints=/)
   })
 

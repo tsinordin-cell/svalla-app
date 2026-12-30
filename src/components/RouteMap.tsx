@@ -19,14 +19,22 @@ interface Props {
   * landkontrollen (src/lib/turLinje.ts). null: ingen linje ritas, bara stoppen.
   * Kartan ritar aldrig egna streck mellan stoppen (2026-12-26).
   * Byts linjen (vald båt på tursidan, TurKarta.tsx) flyttas den på kartan
-  * som redan är ritad, och kartan flyttar sig till stället där den nya
-  * linjen går en annan väg än den förra.
+  * som redan är ritad. Med visaByte flyttar sig kartan också till stället
+  * där den nya linjen går en annan väg än den förra.
   */
  linje: [number, number][] | null
  height?: string
+ /**
+  * Flytta kartan till stället där en ny linje går en annan väg än den förra.
+  * Sätts när besökaren själv har bytt båt eller höjd. Utan den byts linjen
+  * på plats: en sparad båttyp som läses in efter första ritningen ska inte
+  * få kartan att zooma av sig själv (MÄTT 2026-12-30 av en granskning: med
+  * sparad motorbåt zoomade kartan in på Skarpö vid andra besöket).
+  */
+ visaByte?: boolean
 }
 
-export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
+export default function RouteMap({ stopp, linje, height = '320px', visaByte = false }: Props) {
  // Start och mål står där linjen börjar och slutar, så att prick och linje
  // alltid hänger ihop. Utan linje står de på turens egna stopp.
  const waypoints: TourWaypoint[] = linje && linje.length >= 2
@@ -56,11 +64,11 @@ export default function RouteMap({ stopp, linje, height = '320px' }: Props) {
  const map = mapRef.current
  const ruta = skillnadsruta(lager.ritad, linje)
  lager.ritad = linje
- if (ruta && kartanSitterKvar(map)) {
+ if (visaByte && ruta && kartanSitterKvar(map)) {
  const stilla = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
  map.flyToBounds(ruta, { padding: [36, 36], maxZoom: 13, animate: !stilla, duration: 0.6 })
  }
- }, [linje])
+ }, [linje, visaByte])
 
  useEffect(() => {
  if (!containerRef.current || initializedRef.current || waypoints.length < 2) return

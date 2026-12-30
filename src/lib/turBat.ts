@@ -63,6 +63,17 @@ export type TurForBat = {
   besked: Hojdbesked | null
 }
 
+/**
+ * Båten tursidan räknar för: den sparade båttypen om turen har den, annars
+ * turens första (segelbåten när turen har den). En tur vars färdsätt vi inte
+ * har någon höjd för räknas som för en segelbåt. Höjden är den sparade för
+ * just den båttypen.
+ */
+export function valdBat(batar: TurBat[], sparad: BoatProfile, hojd: Record<BoatProfile, number>): { profil: BoatProfile; batHojdM: number } {
+  const profil = batar.find(b => b.profil === sparad)?.profil ?? batar[0]?.profil ?? 'segel'
+  return { profil, batHojdM: hojd[profil] }
+}
+
 /** Vägen och beskedet för en båt med höjden batHojdM. */
 export function turForBat(linjer: TurLinjer, batHojdM: number): TurForBat {
   const { visas, ingenVag } = valjVag(linjer.steg, batHojdM)

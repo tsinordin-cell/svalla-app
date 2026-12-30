@@ -23,15 +23,21 @@ export function tolkaBattyp(ra: string | null): BoatProfile {
 // Går det inte att spara (privat läge) gäller valet tills sidan laddas om.
 let osparad: BoatProfile | null = null
 
-function las(): BoatProfile {
+/** Den båttyp som gäller nu: den som inte gick att spara, annars den sparade. */
+export function sparadBattyp(): BoatProfile {
   if (osparad) return osparad
   try { return tolkaBattyp(window.localStorage.getItem(NYCKEL)) } catch { return FORVALD }
+}
+
+/** Sparar båttypen. Går det inte gäller den ändå, tills sidan laddas om eller nästa val går att spara. */
+export function sparaBattyp(ny: BoatProfile): void {
+  try { window.localStorage.setItem(NYCKEL, ny); osparad = null } catch { osparad = ny }
 }
 
 export function useEgenBattyp(): [BoatProfile, (profil: BoatProfile) => void] {
   const [profil, setProfil] = useState<BoatProfile>(FORVALD)
   useEffect(() => {
-    const uppdatera = () => setProfil(las())
+    const uppdatera = () => setProfil(sparadBattyp())
     uppdatera()
     window.addEventListener(HANDELSE, uppdatera)
     window.addEventListener('storage', uppdatera)
@@ -41,7 +47,7 @@ export function useEgenBattyp(): [BoatProfile, (profil: BoatProfile) => void] {
     }
   }, [])
   const satt = useCallback((ny: BoatProfile) => {
-    try { window.localStorage.setItem(NYCKEL, ny) } catch { osparad = ny }
+    sparaBattyp(ny)
     setProfil(ny)
     window.dispatchEvent(new Event(HANDELSE))
   }, [])

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { turensBatar, turForBat, type TurLinjer } from './turBat'
+import { turensBatar, turForBat, valdBat, type TurBat, type TurLinjer } from './turBat'
 import type { PassageForKlient } from './farbaraPassager'
 
 const bro = (namn: string, hojd: number | null, mer: Partial<PassageForKlient> = {}): PassageForKlient => ({
@@ -29,6 +29,29 @@ describe('turensBatar', () => {
     expect(turensBatar(['kajak', 'SUP'])).toEqual([{ profil: 'kajak', namn: 'Kajak' }])
     expect(turensBatar(['SUP'])).toEqual([])
     expect(turensBatar([])).toEqual([])
+  })
+})
+
+describe('valdBat', () => {
+  // VARFÖR: valet låg i komponenten utan test. En granskning 2026-12-30 lät
+  // motorbåten få segelbåtens höjd och den sparade båttypen gälla också på
+  // en tur som inte har den, och inget test föll.
+  const SEGEL_MOTOR: TurBat[] = [{ profil: 'segel', namn: 'Segelbåt' }, { profil: 'motor', namn: 'Motorbåt' }]
+  const HOJD = { segel: 14, motor: 3, kajak: 0.8 }
+
+  it('den sparade båttypen gäller när turen har den, med den båttypens höjd', () => {
+    expect(valdBat(SEGEL_MOTOR, 'motor', HOJD)).toEqual({ profil: 'motor', batHojdM: 3 })
+    expect(valdBat(SEGEL_MOTOR, 'segel', HOJD)).toEqual({ profil: 'segel', batHojdM: 14 })
+    expect(valdBat(SEGEL_MOTOR, 'motor', { ...HOJD, motor: 3.5 })).toEqual({ profil: 'motor', batHojdM: 3.5 })
+  })
+
+  it('en sparad båttyp som turen inte har ger turens första', () => {
+    expect(valdBat(SEGEL_MOTOR, 'kajak', HOJD)).toEqual({ profil: 'segel', batHojdM: 14 })
+    expect(valdBat([{ profil: 'kajak', namn: 'Kajak' }], 'motor', HOJD)).toEqual({ profil: 'kajak', batHojdM: 0.8 })
+  })
+
+  it('en tur utan känd båttyp räknas som för en segelbåt, vad som än är sparat', () => {
+    expect(valdBat([], 'motor', HOJD)).toEqual({ profil: 'segel', batHojdM: 14 })
   })
 })
 

@@ -53,7 +53,9 @@ export function useEgenHojd(): [Hojd, (profil: BoatProfile, m: number) => void] 
     const v = giltigHojd(profil, m)
     if (v === null) return
     const ny = { ...las(), [profil]: v }
-    try { window.localStorage.setItem(NYCKEL, JSON.stringify(ny)) } catch { osparad = ny }
+    // osparad nollställs när det går att spara igen: annars låg ett gammalt
+    // värde kvar över det sparade tills sidan laddades om (granskning 2026-12-30).
+    try { window.localStorage.setItem(NYCKEL, JSON.stringify(ny)); osparad = null } catch { osparad = ny }
     setHojd(ny)
     window.dispatchEvent(new Event(HANDELSE))
   }, [])
