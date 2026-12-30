@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { arstid, medLagomSpar, narmasteMarke, nationalitet, senasteManader, turDatum, turFakta, upplastaSenastForst, RAKNADE_MARKEN } from './profilVisning'
+import { arstid, FORSTA_TURER, medLagomSpar, perManad, senasteForst, narmasteMarke, nationalitet, senasteManader, turDatum, turFakta, upplastaSenastForst, RAKNADE_MARKEN } from './profilVisning'
 import { ACHIEVEMENTS, computeUnlocked, type TripForAch } from './achievements'
 
 const nu = new Date('2026-12-30T12:00:00Z')
@@ -87,10 +87,21 @@ it('nationalitet visas utan flagga', () => {
 
 it('GPS-spår följer bara med där kartan syns', () => {
   const t = (image: string | null) => ({ image, route_points: [1] })
-  expect(medLagomSpar([t(null), t('x'), t(null), t(null), t(null), t(null)]).map(x => !!x.route_points)).toEqual([true, false, true, true, true, false])
+  const ut = medLagomSpar([t(null), t('x'), ...Array.from({ length: 10 }, () => t(null))]).map(x => !!x.route_points)
+  expect(ut).toEqual([true, false, ...Array(FORSTA_TURER - 2).fill(true), false, false, false])
 })
 
 it('varje märke har sin egen ikon', () => {
   const ikoner = ACHIEVEMENTS.map(a => a.icon)
   expect(ikoner.filter((x, i) => ikoner.indexOf(x) !== i)).toEqual([])
+})
+
+it('listan månad för månad: efter turens dag i Sverige, inte när den lades in', () => {
+  const t = (id: string, started_at: string | null, created_at = '2026-12-01T10:00:00Z') => ({ id, started_at, created_at })
+  const ut = perManad(senasteForst([t('gammal', '2025-07-02T10:00:00Z'), t('sen kväll', '2026-07-31T22:30:00Z'), t('utan start', null, '2026-08-20T10:00:00Z'), t('juli', '2026-07-05T10:00:00Z')]))
+  expect(ut.map(m => [m.namn, m.turer.map(x => [x.tur.id, x.dag])])).toEqual([
+    ['Augusti 2026', [['utan start', 20], ['sen kväll', 1]]],
+    ['Juli 2026', [['juli', 5]]],
+    ['Juli 2025', [['gammal', 2]]],
+  ])
 })

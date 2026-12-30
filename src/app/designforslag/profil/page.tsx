@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const VYER = { kort: '1. Sjökortet', foto: '2. Fotoboken', logg: '3. Loggboken', egen: 'Som i dag', publik: 'Publik i dag' } as const
+const VYER = { egen: 'Din profil', publik: 'Publik profil', kort: 'Förslag 1', foto: 'Förslag 2', logg: 'Förslag 3' } as const
 type Vy = keyof typeof VYER
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ konto?: string; vy?: string }> }) {

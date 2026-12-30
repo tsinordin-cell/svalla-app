@@ -10,12 +10,14 @@ import ProfileMoreMenu from '@/components/ProfileMoreMenu'
 import ProfileTabs from '@/components/ProfileTabs'
 import { IconSailboat } from '@/components/icons/SvallaIcons'
 import { Manader, Marken, Medalj, Rad, Rubrik, Siffror } from '@/app/profil/ProfilDelar'
+import ProfilKarta from '@/app/profil/ProfilKarta'
 import Turlista from '@/app/profil/Turlista'
 import { PROFIL_STIL } from '@/app/profil/profilStil'
 import { calcStreak } from '@/lib/achievements'
 import { formatForumDate } from '@/lib/forum'
 import { antalPlatser } from '@/lib/platsnamn'
-import { medLagomSpar, nationalitet, upplastaSenastForst } from '@/lib/profilVisning'
+import { profilOmrade } from '@/lib/profilKarta'
+import { medLagomSpar, nationalitet, senasteForst, upplastaSenastForst } from '@/lib/profilVisning'
 import type { Trip } from '@/lib/supabase'
 
 /**
@@ -34,7 +36,7 @@ export type Inlagg = { id: string; href: string; rubrik: string; text?: string; 
 
 const FORSTA_OAR = 8
 
-export default function PublikProfil({ user, trips, taggade, foljare, foljer, annonser, oar, antalOar, ar, tradar, svar, pro }: {
+export default function PublikProfil({ user, trips: osorterade, taggade, foljare, foljer, annonser, oar, antalOar, ar, tradar, svar, pro }: {
   user: PublikAnvandare
   trips: Trip[]
   taggade: Trip[]
@@ -50,6 +52,8 @@ export default function PublikProfil({ user, trips, taggade, foljare, foljer, an
   svar: Inlagg[]
   pro: boolean
 }) {
+  const trips = senasteForst(osorterade)
+  const kartTur = trips.find(t => (t.route_points?.length ?? 0) >= 2) ?? null
   const streak = calcStreak(trips)
   const marken = upplastaSenastForst(trips, streak)
   const mil = trips.reduce((s, t) => s + (t.distance ?? 0), 0)
@@ -61,7 +65,8 @@ export default function PublikProfil({ user, trips, taggade, foljare, foljer, an
           kvar när man skrollar. Följ, meddelande, notisval och mer-menyn (blockera, rapportera) ligger
           uppe till höger. Knapparna renderar inget på ens egen profil. */}
       <BackButtonInline fallback="/feed" flytande />
-      <div className="u-profil-hero">
+      <div className="pv-karta u-profil-hero">
+        <ProfilKarta tur={kartTur} omrade={profilOmrade([...trips.map(t => t.location_name), user.home_port])} />
         <div className="u-profil-hero-knappar">
           <FollowPrefsButton followingId={user.id} followingUsername={user.username} iHero />
           <DmButton targetUserId={user.id} targetUsername={user.username} iHero />
@@ -70,17 +75,18 @@ export default function PublikProfil({ user, trips, taggade, foljare, foljer, an
         </div>
       </div>
 
-      <div className="pv-inre">
-        <div className="pv-topp">
+      <div className="pv-ark"><div className="pv-inre">
+        <div className="pv-vem">
           <div className="pv-avatar">
             {user.avatar ? <Image src={user.avatar} alt={user.username} width={92} height={92} /> : user.username[0]?.toUpperCase()}
           </div>
-        </div>
-
-        <h1 className="pv-namn">{user.username}</h1>
-        <div className="pv-foljer">
-          <FollowListButton rad userId={user.id} mode="followers" count={foljare} dark={false} />
-          <FollowListButton rad userId={user.id} mode="following" count={foljer} dark={false} />
+          <div className="pv-vem-text">
+            <h1 className="pv-namn">{user.username}</h1>
+            <div className="pv-foljer">
+              <FollowListButton rad userId={user.id} mode="followers" count={foljare} dark={false} />
+              <FollowListButton rad userId={user.id} mode="following" count={foljer} dark={false} />
+            </div>
+          </div>
         </div>
         {user.bio && <p className="pv-bio">{user.bio}</p>}
         {user.website && (
@@ -88,13 +94,13 @@ export default function PublikProfil({ user, trips, taggade, foljare, foljer, an
             <Icon name="globe" size={15} /> {user.website.replace(/^https?:\/\//, '')}
           </a>
         )}
-        <div className="pv-chips">
-          {pro && <span className="pv-chip"><Icon name="star" size={14} linje /> Svalla Pro</span>}
-          {user.vessel_name && <span className="pv-chip"><IconSailboat size={14} /> {user.vessel_name}{user.vessel_model ? ` · ${user.vessel_model}` : ''}</span>}
-          {user.home_port && <span className="pv-chip"><Icon name="anchor" size={14} linje /> {user.home_port}</span>}
-          {user.experience_years && <span className="pv-chip">{user.experience_years} år till havs</span>}
-          {user.nationality && <span className="pv-chip">{nationalitet(user.nationality)}</span>}
-          {streak > 1 && <span className="pv-chip pv-chip--rad"><Icon name="fire" size={14} linje /> {streak} veckor i rad</span>}
+        <div className="pv-om">
+          {pro && <span><Icon name="star" size={15} linje /> Svalla Pro</span>}
+          {user.vessel_name && <span><IconSailboat size={15} /> {user.vessel_name}{user.vessel_model ? ` · ${user.vessel_model}` : ''}</span>}
+          {user.home_port && <span><Icon name="anchor" size={15} linje /> {user.home_port}</span>}
+          {user.experience_years && <span>{user.experience_years} år till havs</span>}
+          {user.nationality && <span>{nationalitet(user.nationality)}</span>}
+          {streak > 1 && <span className="pv-om-rad"><Icon name="fire" size={15} linje /> {streak} veckor i rad</span>}
         </div>
 
         {trips.length > 0 && <Siffror turer={trips.length} mil={mil} platser={antalPlatser(trips)} />}
@@ -106,9 +112,9 @@ export default function PublikProfil({ user, trips, taggade, foljare, foljer, an
             username={user.username}
             antal={{ turer: trips.length, taggad: taggade.length, forum: tradar.length + svar.length }}
             turer={trips.length > 0
-              ? <Turlista key="turer" trips={medLagomSpar(trips)} />
+              ? <Turlista key="turer" trips={medLagomSpar(trips)} paKartan={kartTur?.id} />
               : <div key="tomt" className="pv-kort pv-tomt"><Medalj ikon="sailboat" /><h2>Inga turer ännu</h2><p>{user.username} har inte loggat någon tur på Svalla än.</p></div>}
-            taggad={<Turlista key="taggad" trips={medLagomSpar(taggade)} />}
+            taggad={<Turlista key="taggad" trips={medLagomSpar(senasteForst(taggade))} />}
             forum={<Forum key="forum" tradar={tradar} svar={svar} />}
           />
         </div>
@@ -148,7 +154,7 @@ export default function PublikProfil({ user, trips, taggade, foljare, foljer, an
             </div>
           </section>
         )}
-      </div>
+      </div></div>
     </div>
   )
 }

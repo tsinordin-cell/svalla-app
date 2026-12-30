@@ -3,31 +3,43 @@ import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import AppTopBar from '@/components/AppTopBar'
 import FollowListButton from '@/components/FollowListSheet'
-import Icon from '@/components/Icon'
+import Icon, { type IconName } from '@/components/Icon'
 import { IconSailboat } from '@/components/icons/SvallaIcons'
 import { calcStreak, markenAttVisa } from '@/lib/achievements'
 import { antalPlatser } from '@/lib/platsnamn'
 import { isProEnabled } from '@/lib/pro'
+import { profilOmrade } from '@/lib/profilKarta'
 import { nationalitet, narmasteMarke, upplastaSenastForst } from '@/lib/profilVisning'
 import { Manader, Marken, Medalj, Rad, Rubrik, Siffror } from './ProfilDelar'
+import ProfilKarta from './ProfilKarta'
 import Turlista from './Turlista'
 import type { Trip, User } from '@/lib/supabase'
 import { PROFIL_STIL } from './profilStil'
 
 /**
  * Den egna profilen (2026-12-29, Tom: "premium känsla, kvalité och användarvänlighet").
- * Turerna är sidans huvudsak och ligger direkt under namnet och siffrorna. Därefter öar, märken
- * och statistik, sist en lugn lista med det sparade. Meddelanden ligger bara i toppraden.
+ * Utseendet "Sjökortet" valde Tom 2026-12-30: den senaste rutten på kartan överst, resten på ett ark.
+ * "Logga en tur" direkt under siffrorna, sedan turerna, öar, märken, det sparade och statistik. Meddelanden ligger bara i toppraden.
  * Här finns ingen hämtning: ProfilKlient hämtar, och /designforslag/profil visar provkonton.
  */
 
-const FORSTA_MARKEN = 6
+const FORSTA_MARKEN = 3
+
+const SPARAT: { href: string; ikon: IconName; namn: string }[] = [
+  { href: '/sparade', ikon: 'heart', namn: 'Sparade platser' },
+  { href: '/planera#mina-rutter', ikon: 'route', namn: 'Mina rutter' },
+  { href: '/loppis/sparat', ikon: 'bookmark', namn: 'Sparade annonser' },
+  { href: '/loppis/mina-annonser', ikon: 'clipboard', namn: 'Mina annonser' },
+]
 
 type ProfilUser = User & Partial<Record<'bio' | 'website' | 'nationality' | 'vessel_type' | 'vessel_name' | 'vessel_model' | 'home_port', string | null>>
 
-export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, sparadeOar, onRedigera, tradar }: {
+export default function ProfilVy({ user, trips, kartTur, foljare, foljer, besoktaOar, sparadeOar, onRedigera, tradar }: {
   user: User
+  /** Den senaste först. */
   trips: Trip[]
+  /** Den senaste turen med rutt, för kartan överst. */
+  kartTur: Trip | null
   foljare: number
   foljer: number
   /** null: antalet gick inte att hämta, och då visas ingen siffra. */
@@ -57,24 +69,23 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
       <style>{PROFIL_STIL}</style>
       <AppTopBar variant="profil" doljPaDesktop overMorkYta />
 
-      <div className="profil-hero" data-topprad-mork-yta="32" />
+      <div className="pv-karta profil-hero" data-topprad-mork-yta="32">
+        <ProfilKarta tur={kartTur} omrade={profilOmrade([...trips.map(t => t.location_name), u.home_port])} />
+      </div>
 
-      <div className="pv-inre">
-        <div className="pv-topp">
+      <div className="pv-ark"><div className="pv-inre">
+        <div className="pv-vem">
           <div className="pv-avatar">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {user.avatar ? <img src={user.avatar} alt="Din profilbild" /> : (user.username?.[0]?.toUpperCase() ?? '?')}
           </div>
-          <div className="pv-knappar">
-            <button type="button" className="pv-knapp" onClick={onRedigera}><Icon name="edit" size={15} /> Redigera</button>
-            {user.username && <Link className="pv-knapp" href={`/u/${encodeURIComponent(user.username)}`} aria-label="Se profilen som andra ser den">Visa profil</Link>}
+          <div className="pv-vem-text">
+            <h1 className="pv-namn">{user.username}</h1>
+            <div className="pv-foljer">
+              <FollowListButton rad userId={user.id} mode="followers" count={foljare} dark={false} />
+              <FollowListButton rad userId={user.id} mode="following" count={foljer} dark={false} />
+            </div>
           </div>
-        </div>
-
-        <h1 className="pv-namn">{user.username}</h1>
-        <div className="pv-foljer">
-          <FollowListButton rad userId={user.id} mode="followers" count={foljare} dark={false} />
-          <FollowListButton rad userId={user.id} mode="following" count={foljer} dark={false} />
         </div>
         {u.bio && <p className="pv-bio">{u.bio}</p>}
         {u.website && (
@@ -82,22 +93,30 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
             <Icon name="globe" size={15} /> {u.website.replace(/^https?:\/\//, '')}
           </a>
         )}
-        <div className="pv-chips">
+        <div className="pv-om">
           {u.vessel_name
-            ? <span className="pv-chip"><IconSailboat size={14} /> {u.vessel_name}{u.vessel_model ? ` · ${u.vessel_model}` : ''}</span>
-            : u.vessel_type && <span className="pv-chip"><IconSailboat size={14} /> {u.vessel_type}</span>}
-          {u.home_port && <span className="pv-chip"><Icon name="anchor" size={14} linje /> {u.home_port}</span>}
-          {u.nationality && <span className="pv-chip">{nationalitet(u.nationality)}</span>}
-          {streak > 1 && <span className="pv-chip pv-chip--rad"><Icon name="fire" size={14} linje /> {streak} veckor i rad</span>}
+            ? <span><IconSailboat size={15} /> {u.vessel_name}{u.vessel_model ? ` · ${u.vessel_model}` : ''}</span>
+            : u.vessel_type && <span><IconSailboat size={15} /> {u.vessel_type}</span>}
+          {u.home_port && <span><Icon name="anchor" size={15} linje /> {u.home_port}</span>}
+          {u.nationality && <span>{nationalitet(u.nationality)}</span>}
+          {streak > 1 && <span className="pv-om-rad"><Icon name="fire" size={15} linje /> {streak} veckor i rad</span>}
+        </div>
+        <div className="pv-knappar">
+          <button type="button" className="pv-knapp" onClick={onRedigera}><Icon name="edit" size={15} /> Redigera</button>
+          {user.username && <Link className="pv-knapp" href={`/u/${encodeURIComponent(user.username)}`} aria-label="Se profilen som andra ser den">Visa profil</Link>}
         </div>
 
-        {trips.length > 0 && <Siffror turer={trips.length} mil={mil} platser={platser} />}
+        {trips.length > 0 && (
+          <>
+            <Siffror turer={trips.length} mil={mil} platser={platser} />
+            <Link className="pv-huvudknapp" href="/logga"><Icon name="plus" size={18} /> Logga en tur</Link>
+          </>
+        )}
 
         {trips.length > 0 ? (
           <section className="pv-del" aria-labelledby="pv-turer">
             <Rubrik id="pv-turer" antal={trips.length}>Mina turer</Rubrik>
-            <Turlista trips={trips} />
-            <Link className="pv-huvudknapp pv-huvudknapp--luft" href="/logga"><Icon name="plus" size={18} /> Logga en tur</Link>
+            <Turlista trips={trips} paKartan={kartTur?.id} />
           </section>
         ) : (
           <section className="pv-del pv-kort pv-tomt">
@@ -142,6 +161,13 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
           </div>
         </section>
 
+        <section className="pv-del" aria-labelledby="pv-sparat">
+          <Rubrik id="pv-sparat">Sparat</Rubrik>
+          <div className="pv-rutor">
+            {SPARAT.map(l => <Link key={l.href} href={l.href}><Icon name={l.ikon} size={22} linje />{l.namn}</Link>)}
+          </div>
+        </section>
+
         {trips.length > 0 && (
           <section className="pv-del" aria-labelledby="pv-statistik">
             <Rubrik id="pv-statistik">Statistik</Rubrik>
@@ -154,16 +180,6 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
           </section>
         )}
 
-        <section className="pv-del" aria-labelledby="pv-sparat">
-          <Rubrik id="pv-sparat">Sparat</Rubrik>
-          <div className="pv-kort">
-            <Rad href="/sparade" ikon="heart" namn="Sparade platser" />
-            <Rad href="/planera#mina-rutter" ikon="route" namn="Mina rutter" />
-            <Rad href="/loppis/sparat" ikon="bookmark" namn="Sparade annonser" />
-            <Rad href="/loppis/mina-annonser" ikon="clipboard" namn="Mina annonser" />
-          </div>
-        </section>
-
         {tradar}
 
         <section className="pv-del pv-kort" aria-label="Mer">
@@ -171,7 +187,7 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
           <Rad href="/importera" ikon="navigation" namn="Importera turer" under="GPX-fil från plotter eller annan app" />
           <Rad href="/profil/installningar" ikon="settings" namn="Inställningar" under="Tema, språk, konto och Logga ut" />
         </section>
-      </div>
+      </div></div>
     </div>
   )
 }
