@@ -14,6 +14,7 @@ import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import Flikar from '../Flikar'
 import { KLIPP, LANGD_KM, type Klipp } from '../data'
 import { avstand, hallFor, iNarheten, kannetecken, meningar, mjukKurs, mjukPlats, NARA_KM, skrift, vykortUrl } from '../linje'
+import Klockval from '../Klockval'
 import { las, tyst, vack } from '../rost'
 import { Laddar, PausIkon, PlayIkon } from '../ikoner'
 import { OB_CSS } from '../stil'
@@ -210,6 +211,7 @@ export default function EgenVy() {
                   <button type="button" className="ob-play" onClick={paus}>{kor ? <PausIkon /> : <PlayIkon />}{kor ? 'Pausa' : 'Fortsätt'}</button>
                 </div>
                 {synlig && <SerDen key={synlig.id} klipp={synlig} sprak="sv" har={stamplar.includes(synlig.id)} ge={ge} />}
+                <Klockval tyst={!!nu} />
                 {lage && nara.length > 0 && (
                   <>
                     <h2>Närmast dig</h2>
