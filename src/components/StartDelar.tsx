@@ -171,7 +171,7 @@ export function GuidePaVattnet({ antalKrogar }: { antalKrogar: number }) {
         {bred && (
           <div className="sd-telefon" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/start/telefon-upptack.webp" alt="" width={560} height={1040} loading="lazy" decoding="async" />
+            <img src="/start/telefon-upptack.webp" alt="" width={840} height={1568} loading="lazy" decoding="async" />
           </div>
         )}
       </div>

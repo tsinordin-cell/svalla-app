@@ -253,7 +253,7 @@ export default function StartKarta() {
       for (const p of giltiga) { v = Math.min(v, p.lng); o = Math.max(o, p.lng); s = Math.min(s, p.lat); n = Math.max(n, p.lat) }
       if (giltigtCentrum(v, s) && giltigtCentrum(o, n)) {
         const desk = window.matchMedia('(min-width: 821px)').matches
-        m.fitBounds([[v, s], [o, n]], { padding: desk ? { top: 30, left: 300, right: 30, bottom: 90 } : { top: 120, left: 30, right: 30, bottom: 100 }, maxZoom: tillMaplibreZoom(11), duration: 0 })
+        m.fitBounds([[v, s], [o, n]], { padding: desk ? { top: 30, left: 300, right: 30, bottom: 115 } : { top: 120, left: 30, right: 30, bottom: 100 }, maxZoom: tillMaplibreZoom(11), duration: 0 })
       }
     }
     void rita()
@@ -320,7 +320,7 @@ export default function StartKarta() {
 
 const SKN_CSS = `
 .skn{margin-top:8px}
-.skn-ram{position:relative;height:660px;border-radius:20px;overflow:hidden;border:1px solid rgba(150,110,60,.18);box-shadow:0 14px 40px rgba(60,40,15,.12);background:#dfe9ec}
+.skn-ram{position:relative;height:540px;border-radius:20px;overflow:hidden;border:1px solid rgba(150,110,60,.18);box-shadow:0 14px 40px rgba(60,40,15,.12);background:#dfe9ec}
 .skn-karta{position:absolute;inset:0;z-index:1}
 .skn-karta .maplibregl-ctrl-top-right{margin:16px 16px 0 0}
 .skn-karta .maplibregl-ctrl-group{border-radius:6px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -332,7 +332,7 @@ const SKN_CSS = `
 .skn-tagg{display:inline-block;background:#14202a;color:#fff;font-weight:800;font-size:15px;padding:9px 13px;margin-bottom:8px;border-radius:4px}
 .skn-lista{background:#14202a;color:#fff;border-radius:6px;padding:8px 6px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
 .skn-lista-rubrik{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b9c4cb;padding:4px 8px 8px}
-.skn-lista button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;color:#fff;font:inherit;font-size:13.5px;text-align:left;padding:7px 8px;border-radius:5px;cursor:pointer}
+.skn-lista button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;color:#fff;font:inherit;font-size:13.5px;text-align:left;padding:4px 8px;border-radius:5px;cursor:pointer}
 .skn-lista button:hover{background:rgba(255,255,255,.07)}
 .skn-lista button.pa{background:rgba(255,255,255,.14);font-weight:700}
 .skn-prick{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #fff}
