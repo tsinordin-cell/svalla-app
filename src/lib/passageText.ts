@@ -43,11 +43,17 @@ export function passageRubrik(rader: PassageRad[]): string {
  */
 export function passageSammanfattning(rader: PassageRad[]): string {
   const djup = rader.map(r => r.maxDjupM).filter((x): x is number => x != null)
-  const hojd = rader.map(r => r.segelfriHojdM).filter((x): x is number => x != null)
+  // En bro som öppnas stoppar inte en mast, en fast bro gör det. Förut stod
+  // det lägsta talet av alla: en rutt under Västerbron (24,4 m) och den
+  // öppningsbara Nockebybron (12 m stängd) fick "lägst 12 m segelfri höjd".
+  const fasta = rader.filter(r => r.segelfriHojdM != null && !r.oppningsbarBro).map(r => r.segelfriHojdM!)
+  const oppnas = rader.filter(r => r.segelfriHojdM != null && r.oppningsbarBro).map(r => r.segelfriHojdM!)
   const okanda = rader.filter(r => r.broMedOkandHojd).length
   return [
     djup.length ? `max ${komma(Math.min(...djup))} m djupgående` : null,
-    hojd.length ? `${hojd.length > 1 ? 'lägst ' : ''}${komma(Math.min(...hojd))} m segelfri höjd` : null,
+    fasta.length ? `${fasta.length > 1 ? 'lägst ' : ''}${komma(Math.min(...fasta))} m segelfri höjd` : null,
+    oppnas.length === 1 ? `1 öppningsbar bro (${komma(oppnas[0]!)} m stängd)` : null,
+    oppnas.length > 1 ? `${oppnas.length} öppningsbara broar (lägst ${komma(Math.min(...oppnas))} m stängda)` : null,
     okanda === 0 ? null
       : okanda === rader.length ? 'okänd segelfri höjd'
         : okanda === 1 ? '1 bro med okänd höjd' : `${okanda} broar med okänd höjd`,

@@ -60,6 +60,16 @@ function tvars(d: Del, m: number): Punkt[] {
   return [flytta(x.m, -x.norr * m, x.ost * m), flytta(x.m, x.norr * m, -x.ost * m)]
 }
 const bro = (namn: string): Bro => BROAR.find(b => b.namn === namn)!
+/**
+ * UNDANTAG: broar som får stå utan höjd, med skälet. Tom 2026-12-29: höjden
+ * ska vara läst innan något läggs in. Står inget tal i sjökortet eller hos
+ * Sjöfartsverket skrivs bron in här med vad som är läst och varför talet
+ * saknas, och planeraren säger då rakt ut att höjden är okänd. Listan är tom,
+ * och den ska vara svår att fylla på: sök först i sjökortet (kartvisaren
+ * Fyren), på Sjöfartsverkets brosidor och i Ufs.
+ */
+const UNDANTAG: Record<string, string> = {}
+
 /** Minsta antal prov över vatten i testet om två broar på samma linje. Sätts efter mätning. */
 // MÄTT 2026-12-29: 971 prov över vatten.
 const PROVMINST = 800
@@ -85,6 +95,7 @@ describe('broregistret', () => {
     // här ska stå ordagrant i källraden.
     for (const b of BROAR) {
       expect(b.hojdOkand, b.namn).toBe(b.segelfriHojdM === null)
+      if (b.namn in UNDANTAG) { expect(b.segelfriHojdM, b.namn).toBeNull(); continue }
       expect(b.segelfriHojdM, b.namn).not.toBeNull()
       if (b.passage) continue
       expect(b.kalla, b.namn).toMatch(/Sjöfartsverkets sjökort i kartvisaren Fyren|seamark:bridge:clearance_height=/)
@@ -93,7 +104,8 @@ describe('broregistret', () => {
       const tal = String(b.segelfriHojdM)
       expect([`"(${tal})"`, `"(${tal.replace('.', ',')})"`, `clearance_height=${tal}`].some(t => b.kalla.includes(t)), `${b.namn}: ${tal} står inte i källraden`).toBe(true)
     }
-    expect(BROAR.filter(b => b.hojdOkand).map(b => b.namn)).toEqual([])
+    expect(BROAR.filter(b => b.hojdOkand).map(b => b.namn).sort()).toEqual(Object.keys(UNDANTAG).sort())
+    for (const [namn, skal] of Object.entries(UNDANTAG)) expect(skal.length, namn).toBeGreaterThan(60)
     // MÄTT 2026-12-29: 15 broar med egen läst höjd, fem som bärs av en passage.
     expect(BROAR.filter(b => !b.passage).length).toBeGreaterThanOrEqual(15)
   })
@@ -184,10 +196,13 @@ describe('de färdigräknade rutterna och broarna', () => {
     // SPÄRREN för nya hamnar och rutter (Tom 2026-12-29: "Det ska alltid
     // kollas upp innan någonting adderas"). En ny färdigräknad rutt under en
     // bro som saknas i registret, eller som står där utan höjd, fäller bygget
-    // tills höjden är läst och införd.
-    expect(traffar.filter(t => t.broar.some(x => x.bro?.hojdOkand)).map(t => t.id)).toEqual([])
+    // tills höjden är läst och införd, eller bron står i UNDANTAG med skäl.
+    expect(traffar.filter(t => t.broar.some(x => x.bro?.hojdOkand && !(x.bro.namn in UNDANTAG))).map(t => t.id)).toEqual([])
     for (const t of traffar) {
-      for (const p of passagerLangsRutt(t.vag)) expect(p.broMedOkandHojd, `${t.id}: ${p.namn}`).toBeUndefined()
+      for (const p of passagerLangsRutt(t.vag)) {
+        if (p.broMedOkandHojd && p.broMedOkandHojd in UNDANTAG) continue
+        expect(p.broMedOkandHojd, `${t.id}: ${p.namn}`).toBeUndefined()
+      }
     }
   })
 

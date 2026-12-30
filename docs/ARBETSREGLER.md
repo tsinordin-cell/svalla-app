@@ -77,7 +77,8 @@ höjd, fast talen stod i sjökortet hela tiden.
 Regeln: varje uppgift i listan är **läst ur källa**, med citat och läsdatum i
 datafilen. Går en uppgift inte att läsa någonstans är den **uttryckligen
 markerad som okänd**, med skälet, och visas så för användaren. Tyst utelämnad
-får den aldrig vara. För broar finns inget undantag: höjden ska vara läst.
+får den aldrig vara. En bro utan läst höjd kräver en rad i listan `UNDANTAG` i
+`src/lib/broar.test.ts`, med vad som är läst och varför talet saknas.
 
 Det här läses innan en hamn, en rutt eller en passage läggs in:
 
@@ -89,7 +90,7 @@ Det här läses innan en hamn, en rutt eller en passage läggs in:
    öppningsbar också med kontakt och hur den öppnas (inga klockslag, de står
    hos Sjöfartsverket). Spärr i bygget: `src/lib/broar.test.ts` fäller bygget
    om en färdigräknad rutt går under en bro som saknas i registret eller
-   saknar läst höjd.
+   saknar läst höjd utan att stå i `UNDANTAG`.
 3. **Trånga sund.** Står i `src/lib/data/farbara-passager.json`, bekräftade av
    någon som känner vattnen (regeln står överst i filen). Spärr i bygget:
    `src/lib/passagezoner.test.ts`.

@@ -50,6 +50,12 @@ describe('sammanfattningen', () => {
   it('ingenting att säga ger tom rad', () => {
     expect(passageSammanfattning([])).toBe('')
   })
+  it('en bro som öppnas står för sig, så att den lägsta fasta bron syns', () => {
+    const oppnas = (namn: string, hojd: number): PassageRad => ({ ...bro(namn, hojd), oppningsbarBro: { namn, oppettider: 'efter anmälan', kontakt: 'VHF kanal 14' } })
+    expect(passageSammanfattning([bro('a', 24.4), bro('b', 25.2), oppnas('c', 12)])).toBe('lägst 24,4 m segelfri höjd · 1 öppningsbar bro (12 m stängd)')
+    expect(passageSammanfattning([oppnas('c', 2.7)])).toBe('1 öppningsbar bro (2,7 m stängd)')
+    expect(passageSammanfattning([oppnas('c', 2.7), oppnas('d', 12), bro('a', 15.2)])).toBe('15,2 m segelfri höjd · 2 öppningsbara broar (lägst 2,7 m stängda)')
+  })
 })
 
 describe('uppmaningen', () => {
@@ -94,7 +100,8 @@ describe('riktiga rutter', () => {
     const r = rader('birka_to_flottvik')
     expect(r.filter(x => !x.bro).map(x => x.namn)).toContain('Stäketsundet')
     expect(r.filter(x => x.bro).map(x => x.namn).sort()).toEqual(['Järnvägsbron över Stäketsundet', 'Motorvägsbron (E 18) över Stäketsundet'])
-    expect(passageSammanfattning(r)).toBe('lägst 2,7 m segelfri höjd')
+    // Svängbron öppnas. Den lägsta fasta bron är järnvägsbron.
+    expect(passageSammanfattning(r)).toBe('lägst 15,2 m segelfri höjd · 1 öppningsbar bro (2,7 m stängd)')
     // Ingen rad på den här rutten har en djupgräns.
     expect(passageUppmaning(r)).toContain('segelfria höjden varierar')
     expect(passageUppmaning(r)).not.toContain('djup')
