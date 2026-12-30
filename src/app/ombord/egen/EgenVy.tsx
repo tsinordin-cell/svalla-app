@@ -159,7 +159,7 @@ export default function EgenVy() {
                 id: k.id, namn: k.namn.sv, lat: k.lat!, lng: k.lng!, liten: k.liten,
                 lage: k.id === nu?.klipp.id ? 'nu' as const : horda.includes(k.id) ? 'klar' as const : 'vantar' as const,
               }))}
-              vy={lage ? { typ: 'plats', lat: lage.lat, lng: lage.lng, sida: nu?.sida, zoom: nu ? 13 : 12.5 } : { typ: 'allt' }}
+              vy={lage ? { typ: 'plats', lat: lage.lat, lng: lage.lng, sida: nu?.sida, zoom: 12.4 } : { typ: 'allt' }}
               onNal={id => { const k = PLATSER.find(x => x.id === id); if (k && lage) beratta(k, sidan(lage, k), false) }}
               folj={folj} foljText={lage ? 'Följ båten' : 'Visa allt'} etikett="Karta med båten och platserna Thorkel berättar om" />
           </div>
