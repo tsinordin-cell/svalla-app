@@ -157,6 +157,14 @@ describe('lasLagrat, sparaLagrat och taBortLagrat', () => {
     expect(lasLagrat('local', 'a')).toBe('1')
   })
 
+  it('en lagring vars metoder kastar ger null och false, och inget kastas vidare', () => {
+    const trasig = { getItem: kastar, setItem: kastar, removeItem: kastar }
+    vi.stubGlobal('window', { localStorage: trasig, sessionStorage: trasig })
+    expect(lasLagrat('local', 'a')).toBeNull()
+    expect(sparaLagrat('session', 'a', '1')).toBe(false)
+    expect(() => taBortLagrat('local', 'a')).not.toThrow()
+  })
+
   it('en lagring som saknas ger null och false', () => {
     vi.stubGlobal('window', { localStorage: null, sessionStorage: undefined })
     expect(lasLagrat('local', 'a')).toBeNull()

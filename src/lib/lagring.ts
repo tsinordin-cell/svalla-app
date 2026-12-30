@@ -67,13 +67,14 @@ export function taBortLagrat(slag: Lagring, nyckel: string): void {
  *
  * Provet läser bara. Det skriver aldrig: en full lagring ska inte bytas mot
  * minnet, för då försvann det som redan är sparat (temat, båtens höjd).
+ * Saknas lagringen helt (null) kastar läsningen, och då byts den också.
  *
  * Ersättaren har samma metoder som den riktiga lagringen. Nycklarna syns inte
  * som egna fält på objektet, så `Object.keys(localStorage)` ger en tom lista.
  */
 export const LAGRINGSSKYDD = [
   '(function(w){',
-  'function gar(n){try{var s=w[n];if(!s)return false;s.getItem("svalla:lagringsprov");return true}catch(e){return false}}',
+  'function gar(n){try{w[n].getItem("svalla:lagringsprov");return true}catch(e){return false}}',
   'function minne(){var d={};var p={',
   'getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},',
   'setItem:function(k,v){d[String(k)]=String(v)},',
