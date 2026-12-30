@@ -10,11 +10,14 @@ import { hamtaMaplibre } from '@/app/upptack/maplibre'
 import { webglFinns } from '@/lib/kartskydd'
 import { BASKARTA_ATTR } from '@/lib/baskarta'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
-import { skapaScen, type Nal, type Scen, type Vy } from './scen'
+import { skapaScen, varmUpp, type Nal, type Scen, type Vy } from './scen'
 import { Farja } from './ikoner'
 import type { Bat } from './typer'
 import { VAXHOLM } from './linjer'
 import type { Linje } from './linjetyp'
+
+// Kartmotorn och kartstilen börjar laddas redan här, före den första ritningen.
+if (typeof window !== 'undefined') { hamtaMaplibre().catch(() => {}); varmUpp() }
 
 type Props = {
   nalar: Nal[]
@@ -34,13 +37,15 @@ type Props = {
   /** Egen båt utan linje: var telefonen är och vart den är på väg. */
   egen?: { lat: number; lng: number; kurs: number } | null
   etikett: string
+  /** Kartan syns. Då är nätet ledigt för resten. */
+  onKlar?: () => void
 }
 
-export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, etikett }: Props) {
+export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, etikett, onKlar }: Props) {
   const ruta = useRef<HTMLDivElement>(null)
   const scen = useRef<Scen | null>(null)
-  const nu = useRef({ nalar, vy, tackt, luftTopp, luftHoger, onNal })
-  nu.current = { nalar, vy, tackt, luftTopp, luftHoger, onNal }
+  const nu = useRef({ nalar, vy, tackt, luftTopp, luftHoger, onNal, onKlar })
+  nu.current = { nalar, vy, tackt, luftTopp, luftHoger, onNal, onKlar }
   const [fri, setFri] = useState(false)
   const [fel, setFel] = useState(false)
   const [klar, setKlar] = useState(false)
@@ -53,7 +58,7 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
         if (borta || !ruta.current) return
         const s = await skapaScen(ML, ruta.current, {
           bat, linje, vy: nu.current.vy, topp: nu.current.luftTopp, botten: nu.current.tackt,
-          vidNal: id => nu.current.onNal(id), vidFri: setFri, vidKlar: () => setKlar(true),
+          vidNal: id => nu.current.onNal(id), vidFri: setFri, vidKlar: () => { setKlar(true); nu.current.onKlar?.() },
         })
         if (borta) { s.bort(); return }
         scen.current = s

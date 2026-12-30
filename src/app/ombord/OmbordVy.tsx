@@ -20,7 +20,7 @@ import { LINJER, linjeMed } from './linjer'
 import { ljudnyckel, type Linje, type LinjeId } from './linjetyp'
 import Kod from './Kod'
 import Stamplar, { SerDen, useStamplar } from './Stamplar'
-import { kannetecken, klippHar, kmVid, meningar, minutVid, motLinjen, ord, rimligt, sidaFor, skrift, turMin, vartTitta } from './linje'
+import { fotoUrl, kannetecken, klippHar, kmVid, meningar, minutVid, motLinjen, ord, rimligt, sidaFor, skrift, turMin, vartTitta, vykortUrl } from './linje'
 import { bakat, forbered, las, tyst, vack } from './rost'
 import { OB_CSS } from './stil'
 import { IgenIkon, Laddar, LjudIkon, NastaIkon, PausIkon, PlayIkon } from './ikoner'
@@ -89,7 +89,7 @@ const T = {
     bjuden: 'Du bist eingeladen, zusammen zu hören', hang: 'Mitmachen', ihopKod: 'Code zum gemeinsamen Hören', ihopSnart: 'Thorkel fängt gleich an. Lass die anderen so lange den Code scannen.', svaret: 'Die Lösung des Rätsels', horSvaret: 'Lösung anhören',
     borta: 'Du bist noch nicht auf der Strecke. Tippe, wenn das Boot ablegt, dann folgt Thorkel dem Fahrplan.',
     ladeUt: 'Das Boot hat gerade abgelegt', missade: 'Du hast verpasst:', lyssnaNu: 'Jetzt anhören', sparat: 'Die Stimmen sind im Telefon gespeichert und laufen auch ohne Empfang',
-    horlurar: 'Hol die Kopfhörer heraus, bevor ihr ablegt', tyckte: 'Sag uns, wie es war', karta: 'Karte der Bootsfahrt',
+    horlurar: 'Hol die Kopfhörer raus, bevor das Boot ablegt', tyckte: 'Sag uns, wie es war', karta: 'Karte der Bootsfahrt',
     visaKarta: 'Ganze Karte zeigen', visaPanel: 'Thorkel zeigen', tillbaka: 'Zur Startseite', upptack: 'Jetzt, wo du da bist', foton: 'Fotos: ',
     fin: 'Ein Vorschlag von Svalla, keine Zusammenarbeit mit einer Reederei. Thorkels Stimme ist mit KI gemacht. Die Probefahrt läuft schneller als das Boot. Dein Standort bleibt in deinem Telefon.',
     finNy: 'Ein Vorschlag von Svalla, keine Zusammenarbeit mit einer Reederei. Thorkels Stimme ist mit KI gemacht. Die Strecke ist nach der Karte gezeichnet und noch nicht an Bord getestet. Die Probefahrt läuft schneller als das Boot. Dein Standort bleibt in deinem Telefon.',
@@ -117,6 +117,8 @@ export default function OmbordVy() {
   const [minut, setMinut] = useState(0)
   const [gps, setGps] = useState<'vantar' | 'nekad' | 'borta' | 'ok' | 'tabell'>('vantar')
   const [sparat, setSparat] = useState(false)
+  /** Småfotona väntar tills kartan syns. På ett långsamt nät stod de annars i vägen för startknappen. */
+  const [bilder, setBilder] = useState(false)
   const [folj, setFolj] = useState(0)
   const [valtBarn, setBarn] = useState(false)
   /** Lyssna ihop: när den som bjöd in tryckte på start, i millisekunder. */
@@ -213,7 +215,13 @@ export default function OmbordVy() {
     vack(s === 'ihop' ? L.ljud[ljudnyckel(L, 'sv', 'hej', 'ut')]?.src : undefined)
     trackEvent('ombord_start', { satt: s, riktning, sprak, barn, linje: L.id })
     setSparat(false)
-    forbered(L.klipp.map(k => ljudnyckel(L, sprak, k.id, riktning))).then(setSparat).catch(() => {})
+    // Hälsningen spelas redan. Den sparas sist.
+    const turens = plan.map(p => p[0]), linje = L
+    forbered([...turens.slice(1), turens[0]!].map(id => ljudnyckel(linje, sprak, id, riktning))).then(alla => {
+      setSparat(alla)
+      // Sedan vykorten, så att även de finns utan täckning.
+      if (alla) for (const k of linje.klipp) if (k.foto) new Image().src = vykortUrl(k.foto.url)
+    }).catch(() => {})
     setHorda([]); setGps('vantar'); setSatt(s); setFas('resa'); sattKor(true)
     tillToppen()
     // Direkt i trycket: iPhone släpper bara fram ljud som startas av ett finger.
@@ -313,6 +321,7 @@ export default function OmbordVy() {
   }, [fas])
 
   useEffect(() => tyst, [])
+  useEffect(() => { const t = window.setTimeout(() => setBilder(true), 8000); return () => window.clearTimeout(t) }, [])
 
   const forbi = (start: number) => satt !== 'prov' && minut > start + MISSAD_EFTER
   const nastaId = plan.find(p => !horda.includes(p[0]) && !forbi(p[1]))?.[0]
@@ -320,7 +329,7 @@ export default function OmbordVy() {
   // Nästa plats foto hämtas i förväg, så att vykortet är färdigt när Thorkel börjar.
   useEffect(() => {
     const url = fas === 'resa' && nastaId ? hitta(nastaId)?.foto?.url : undefined
-    if (url) new Image().src = url
+    if (url) new Image().src = vykortUrl(url)
   }, [fas, nastaId, hitta])
 
   const paus = () => {
@@ -395,7 +404,7 @@ export default function OmbordVy() {
   useEffect(() => {
     if (!nu || !('mediaSession' in navigator)) return
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: ord(nu.namn, sprak), artist: 'Thorkel', album: 'Svalla', artwork: nu.foto ? [{ src: nu.foto.url.replace('/1280px-', '/330px-') }] : [],
+      title: ord(nu.namn, sprak), artist: 'Thorkel', album: 'Svalla', artwork: nu.foto ? [{ src: fotoUrl(nu.foto.url, 330) }] : [],
     })
   }, [nu, sprak])
   const rader = useMemo(() => (nu ? meningar(nu, sprak, riktning, barn) : []), [nu, sprak, riktning, barn])
@@ -427,7 +436,7 @@ export default function OmbordVy() {
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
             <OmbordKarta key={L.id} linje={L} nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
-              onNal={till} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
+              onNal={till} onKlar={() => setBilder(true)} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">
             {fas === 'start'
@@ -435,12 +444,12 @@ export default function OmbordVy() {
               : <button type="button" className="ob-rund" aria-label={t.avsluta} onClick={() => { sluta('start'); setFolj(n => n + 1); setMinut(0); setHorda([]) }}><Icon name="x" size={18} stroke={2.4} /></button>}
             {fas === 'resa'
               ? <span className="ob-pill"><Icon name="clock" size={16} stroke={2.2} linje />{kvar > 0 ? `${kvar} ${t.kvar}` : t.framme}</span>
-              : <Flikar vald="ombord" />}
+              : <Flikar vald="ombord" sprak={sprak} />}
           </div>
           {nu?.foto && (
             <figure className="ob-vykort" key={nu.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={nu.foto.url} alt="" style={{ backgroundImage: `url("${nu.foto.url.replace('/1280px-', '/330px-')}")` }} />
+              <img src={vykortUrl(nu.foto.url)} alt="" />
               <figcaption>{ord(nu.namn, sprak)}</figcaption>
             </figure>
           )}
@@ -516,7 +525,7 @@ export default function OmbordVy() {
                 {missad && (
                   <button type="button" className="ob-missad" onClick={() => till(missad.id)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={missad.foto?.url.replace('/1280px-', '/330px-')} alt="" />
+                    <img src={missad.foto && fotoUrl(missad.foto.url, 330)} alt="" />
                     <span>{t.missade} {ord(missad.namn, sprak)}<b>{t.lyssnaNu}</b></span><PlayIkon />
                   </button>
                 )}
@@ -573,7 +582,7 @@ export default function OmbordVy() {
                     <li key={k.id}>
                       <button type="button" className="ob-rad" onClick={() => till(k.id)} aria-label={`${t.lyssna}: ${ord(k.namn, sprak)}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={k.foto?.url.replace('/1280px-', '/330px-')} alt="" loading="lazy" />
+                        <img src={bilder && k.foto ? fotoUrl(k.foto.url, 330) : undefined} alt="" loading="lazy" />
                         <span className="ob-rad-namn">{i + 1}. {ord(k.namn, sprak)}
                           <small className={k.id === akt ? 'nu' : undefined}>
                             {k.id === akt ? t.nu : fas === 'resa' && horda.includes(k.id) ? t.hort : `${Math.round(plan.find(p => p[0] === k.id)?.[1] ?? 0)} ${t.omMin}`}

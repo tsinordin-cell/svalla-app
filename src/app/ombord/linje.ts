@@ -149,6 +149,11 @@ const TIOTAL_DE = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzi
 const TAL_DE: Array<[RegExp, string]> = [
   [/zweitausendeinundzwanzig/i, '2021'], [/dreißigtausend/i, '30.000'], [/sechzehnhundert Fässer/i, '1.600 Fässer'], [/hundertsechsundfünfzig Kanonen/i, '156 Kanonen'],
 ]
+/** Fotona ligger som 1280 bildpunkter. Här väljs den storlek som faktiskt visas. */
+export const fotoUrl = (url: string, bredd: 330 | 500 | 960) => url.replace('/1280px-', `/${bredd}px-`)
+/** Vykortet är 128 brett i mobilen och 300 på dator. */
+export const vykortUrl = (url: string) => fotoUrl(url, typeof window !== 'undefined' && window.innerWidth >= 900 ? 960 : 500)
+
 /** Tyska årtal från 1100 till 1999. Jämna hundratal är oftast antal och står kvar som ord. */
 function artalDe(helt: string, hundra: string, slut: string, er = ''): string {
   const n = Array.from({ length: 100 }, (_, i) => i < 20 ? ETTOR_DE[i]! : (i % 10 ? `${ETTOR_DE[i % 10]}und` : '') + TIOTAL_DE[Math.floor(i / 10)]!)

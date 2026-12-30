@@ -30,10 +30,35 @@ const BAT_PX = 122
 
 export const arMork = () => document.documentElement.getAttribute('data-theme') === 'dark'
 
+const RUTOR = 'https://tiles.openfreemap.org/backup_planet'
+const hamtat = new Map<string, Promise<string>>()
+/** Hämtar en gång. Texten sparas och inte objektet, för stilen ändras i minnet efteråt. */
+function lasIn(url: string): Promise<string> {
+  let p = hamtat.get(url)
+  if (!p) {
+    p = fetch(url).then(r => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.text() })
+    p.catch(() => hamtat.delete(url))
+    hamtat.set(url, p)
+  }
+  return p
+}
+const stilUrl = (mork: boolean) => (mork ? '/kartstil/svalla-mork.json' : '/kartstil/svalla.json')
+/** Hämtar stilen medan kartmotorn laddas, så att den inte behöver vänta sedan. */
+export function varmUpp() {
+  lasIn(stilUrl(arMork())).catch(() => {})
+  lasIn(RUTOR).catch(() => {})
+}
+
 async function hamtaStil(mork: boolean): Promise<Stil> {
-  const svar = await fetch(mork ? '/kartstil/svalla-mork.json' : '/kartstil/svalla.json')
-  if (!svar.ok) throw new Error(`kartstil ${svar.status}`)
-  const s = (await svar.json()) as Stil
+  const [stil, rutor] = await Promise.all([lasIn(stilUrl(mork)), lasIn(RUTOR).catch(() => null)])
+  const s = JSON.parse(stil) as Stil
+  const kalla = s.sources.openmaptiles
+  if (rutor && kalla?.type === 'vector' && kalla.url === RUTOR) {
+    const { tiles, minzoom, maxzoom, bounds } = JSON.parse(rutor) as MapLibre.VectorSourceSpecification
+    if (tiles?.length) s.sources.openmaptiles = { type: 'vector', tiles, minzoom, maxzoom, bounds }
+  }
+  // Ikonbilden (117 kB) användes bara till en prick på ett par pixlar vid orternas namn.
+  delete s.sprite
   const lager = s.layers.filter(l => !BORT.test(l.id))
   const vatten = lager.find(l => l.id === 'water') as Extract<Lager, { type: 'fill' }>
   const text: Lager[] = []
@@ -42,6 +67,7 @@ async function hamtaStil(mork: boolean): Promise<Stil> {
     if (l.type === 'symbol') {
       if (l.id === 'label_other') l.filter = ['==', ['get', 'class'], 'island']
       l.paint = { ...l.paint, 'text-opacity': 0.8 }
+      if (l.layout) delete l.layout['icon-image']
       text.push(l)
     } else {
       if (l.type === 'line' && l.id.startsWith('highway')) l.paint = { ...l.paint, 'line-opacity': 0.5 }
@@ -158,6 +184,9 @@ class Fjader {
 }
 const kortaste = (fran: number, till: number) => fran + ((((till - fran) % 360) + 540) % 360) - 180
 
+/** Så långt ut hämtas den första kartrutan. Där räcker en enda, så kartan syns fort även på ett långsamt nät. */
+const UTIFRAN = 7.9
+
 export type Scen = {
   nalar(lista: Nal[]): void
   /** behallFri: den som har dragit i kartan får stå kvar där. */
@@ -185,11 +214,17 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const RAK = L.rutt.map(p => [p[1], p[0]] as Punkt)
   let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, hoger = 0, fri = false, haller = false, slut = false, raf = 0
 
-  const start = o.bat ? { center: (L.id === 'vaxholm' ? [18.22, 59.362] : [L.rutt[L.rutt.length >> 1]![1], L.lat0]) as Punkt, zoom: 9 } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
+  const start = o.bat ? { center: (L.id === 'vaxholm' ? [18.22, 59.362] : [L.rutt[L.rutt.length >> 1]![1], L.lat0]) as Punkt, zoom: UTIFRAN } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
   let mork = arMork()
+  const forsta = await hamtaStil(mork)
+  // Namnen kommer strax efter kartan. Annars väntar första bilden på tre typsnitt.
+  const namnlager = forsta.layers.filter(l => l.type === 'symbol')
+  for (const l of namnlager) l.layout = { ...l.layout, visibility: 'none' }
   const map = new ML.Map({
-    container: ruta, style: await hamtaStil(mork), ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 7, maxZoom: 16,
+    container: ruta, style: forsta, ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 7, maxZoom: 16,
     attributionControl: false, canvasContextAttributes: { antialias: true }, fadeDuration: 200,
+    // Tre gånger skärpa syns inte på en karta, men kostar telefonen mer än dubbelt så mycket att rita.
+    pixelRatio: Math.min(2, window.devicePixelRatio || 1),
   })
   map.on('styleimagemissing', e => { if (e.id === 'ob-glitter' && !map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(), { pixelRatio: 2 }) })
 
@@ -221,8 +256,18 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   map.on('style.load', () => { egnaLager(); namnen() })
   // Kameran står still tills första bilden är ritad. Annars missar man inflygningen.
   let visad = false
-  const visa = () => { if (!visad && !slut) { visad = true; o.vidKlar() } }
+  const visa = () => {
+    if (visad || slut) return
+    visad = true
+    for (const l of namnlager) if (map.getLayer(l.id)) map.setLayoutProperty(l.id, 'visibility', 'visible')
+    // Direkt till inflygningens början. Flög kameran hela vägen hämtades fyra rutor till som ingen hann se.
+    if (o.bat) cam.zoom.x = 9
+    o.vidKlar()
+  }
   map.once('load', visa)
+  // Rutorna räcker. 'load' väntar dessutom på allt runt omkring.
+  const kolla = () => { if (visad || slut || (map.getSource('openmaptiles') && map.isSourceLoaded('openmaptiles'))) { map.off('render', kolla); visa() } }
+  map.on('render', kolla)
   window.setTimeout(visa, 4500)
   const tema = new MutationObserver(() => {
     if (arMork() === mork) return
@@ -253,7 +298,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       if (!p) {
         const e = document.createElement('button')
         e.type = 'button'
-        e.innerHTML = '<span class="ob-pin"><img src="/thorkel-avatar.svg" alt=""/><i></i></span><span class="ob-stang"></span><span class="ob-fot"></span>'
+        e.innerHTML = '<span class="ob-pin"><u></u><i></i></span><span class="ob-stang"></span><span class="ob-fot"></span>'
         e.addEventListener('click', h => { h.stopPropagation(); o.vidNal(n.id) })
         p = { e, m: new ML.Marker({ element: e, anchor: 'bottom' }).setLngLat([n.lng, n.lat]).addTo(map) }
         markorer.set(n.id, p)

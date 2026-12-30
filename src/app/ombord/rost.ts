@@ -11,19 +11,37 @@ import { LJUD } from './linjer'
 let gang = 0
 const sparade = new Map<string, string>()
 
+let hamtning = 0
+/** Tills nätet är tillbaka, eller en stund om telefonen inte säger till. */
+const vidNat = () => new Promise<void>(klar => {
+  const igen = () => { window.clearTimeout(t); window.removeEventListener('online', igen); klar() }
+  const t = window.setTimeout(igen, 15_000)
+  window.addEventListener('online', igen)
+})
+
 /**
- * Hämtar turens röster till telefonen, så att de hörs även utan täckning.
- * Svaret är true när alla är på plats.
+ * Hämtar turens röster till telefonen i den ordning de behövs, så att de hörs även utan täckning.
+ * Två i taget: annars slåss de med kartan om nätet. Försvinner nätet fortsätter den när det är tillbaka.
+ * Svaret är true när alla är på plats, false om en ny tur har börjat hämta i stället.
  */
 export async function forbered(nycklar: string[]): Promise<boolean> {
-  const filer = [...new Set(nycklar.map(n => LJUD[n]?.src).filter((s): s is string => !!s))]
-  if (filer.length === 0) return false
-  await Promise.all(filer.filter(f => !sparade.has(f)).map(async f => {
-    const svar = await fetch(f)
-    if (!svar.ok) throw new Error(`ljud ${svar.status}`)
-    sparade.set(f, URL.createObjectURL(await svar.blob()))
-  }))
-  return true
+  const min = ++hamtning
+  const kvar = [...new Set(nycklar.map(n => LJUD[n]?.src).filter((s): s is string => !!s))].filter(f => !sparade.has(f))
+  if (!nycklar.some(n => LJUD[n])) return false
+  const arbeta = async () => {
+    for (let f = kvar.shift(); f && min === hamtning; f = kvar.shift()) {
+      try {
+        const svar = await fetch(f)
+        if (!svar.ok) throw new Error(`ljud ${svar.status}`)
+        sparade.set(f, URL.createObjectURL(await svar.blob()))
+      } catch {
+        kvar.unshift(f)
+        await vidNat()
+      }
+    }
+  }
+  await Promise.all([arbeta(), arbeta()])
+  return min === hamtning
 }
 let spelare: HTMLAudioElement | null = null
 let ljudyta: AudioContext | null = null

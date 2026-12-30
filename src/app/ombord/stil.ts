@@ -133,7 +133,7 @@ export const OB_CSS = `
 @keyframes ob-rok{0%{opacity:0;transform:translate(0,4px) scale(.35)}12%{opacity:.9}100%{opacity:0;transform:translate(-46px,-34px) scale(2.6)}}
 .ob-nal{all:unset;position:absolute;top:0;left:0;will-change:transform;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .ob-pin{position:relative;display:block;width:44px;height:44px;border-radius:50%;background:var(--thor-cream);border:3px solid var(--white);box-sizing:border-box;box-shadow:0 4px 12px rgba(10,50,75,.35);transition:width .45s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),border-color .3s,opacity .4s}
-.ob-pin img{display:block;width:100%;height:100%;border-radius:50%}
+.ob-pin u{display:block;background:url(/thorkel-avatar.svg) center/cover;width:100%;height:100%;border-radius:50%}
 .ob-pin i{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:var(--white);color:var(--txt);font:700 14px/1.2 var(--font-inter,system-ui),sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(10,50,75,.22);opacity:0;transition:opacity .3s}
 .ob-nal-nu .ob-pin i,.ob-nal-nasta .ob-pin i{opacity:1}
 .ob-stang{width:3px;height:18px;background:var(--white);transform-origin:50% 100%;transition:height .45s}
@@ -225,7 +225,7 @@ export const OB_CSS = `
 .ob-krav a{color:var(--sea)}
 .ob-smal{max-width:720px}
 .ob-langt .ob-nal.ob-nal-liten:not(.ob-nal-nu) .ob-pin{width:14px;height:14px;border-width:2.5px;background:var(--sea-knapp)}
-.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-pin img,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-stang,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-fot{display:none}
+.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-pin u,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-stang,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-fot{display:none}
 .ob-langt .ob-nal-liten.ob-nal-klar .ob-pin{background:var(--acc)}
 @media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-ser,.ob-stampel,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}
 @media (max-width:350px){.ob-glas{padding-left:12px;padding-right:12px;gap:6px}.ob-flikar{gap:0}.ob-flikar a{padding:0 6px}.ob-kallor{left:12px;right:12px;white-space:normal}}

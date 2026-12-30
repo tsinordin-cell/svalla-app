@@ -1,12 +1,20 @@
 import Link from 'next/link'
+import type { Sprak } from './data'
 
-const FLIKAR = [['ombord', 'Ombord', '/ombord'], ['oar', 'Öarna', '/ombord/oar'], ['grinda', 'Bryggan', '/ombord/grinda'], ['iden', 'Idén', '/ombord/iden']] as const
+const FLIKAR = [['ombord', '/ombord'], ['oar', '/ombord/oar'], ['grinda', '/ombord/grinda'], ['iden', '/ombord/iden']] as const
+type Flik = (typeof FLIKAR)[number][0]
+
+const NAMN: Record<Sprak, Record<Flik, string>> = {
+  sv: { ombord: 'Ombord', oar: 'Öarna', grinda: 'Bryggan', iden: 'Idén' },
+  en: { ombord: 'On board', oar: 'Islands', grinda: 'Jetty', iden: 'The idea' },
+  de: { ombord: 'An Bord', oar: 'Inseln', grinda: 'Steg', iden: 'Die Idee' },
+}
 
 /** Förslagets fyra delar. Överst på varje sida, så att allt går att nå från en länk. */
-export default function Flikar({ vald }: { vald: (typeof FLIKAR)[number][0] }) {
+export default function Flikar({ vald, sprak = 'sv' }: { vald: Flik; sprak?: Sprak }) {
   return (
     <nav className="ob-flikar" aria-label="Thorkel ombord">
-      {FLIKAR.map(([id, namn, href]) => <Link key={id} href={href} prefetch={false} aria-current={id === vald ? 'page' : undefined}>{namn}</Link>)}
+      {FLIKAR.map(([id, href]) => <Link key={id} href={href} prefetch={false} aria-current={id === vald ? 'page' : undefined}>{NAMN[sprak][id]}</Link>)}
     </nav>
   )
 }
