@@ -12,7 +12,7 @@ import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import Flikar from '../Flikar'
-import { GRINDA, QR, QR_RUTOR } from '../data'
+import { GRINDA, GRINDA_MER, QR, QR_RUTOR } from '../data'
 import { Laddar, PlayIkon, StoppIkon } from '../ikoner'
 import { skrift } from '../linje'
 import { las, tyst } from '../rost'
@@ -84,6 +84,19 @@ export default function GrindaVy() {
                 </li>
               ))}
             </ul>
+
+            <h2>För dig som vill veta mer</h2>
+            <dl className="ob-siffror ob-siffror-o">
+              {GRINDA_MER.siffror.map(([namn, tal]) => <div key={namn}><dt>{namn}</dt><dd>{tal}</dd></div>)}
+            </dl>
+            <ol className="ob-tid">
+              {GRINDA_MER.tid.map(([ar, rubrik, text]) => (
+                <li key={ar}><span>{ar}</span><h3>{rubrik}</h3><p>{text}</p></li>
+              ))}
+            </ol>
+            <p className="ob-fin ob-kallrad">{GRINDA_MER.notis}<br />Källor: {GRINDA_MER.kallor.map(([namn, lank], i) => (
+              <span key={lank}>{i > 0 && ', '}<a href={lank} target="_blank" rel="noopener noreferrer">{namn}</a></span>
+            ))}.</p>
 
             <h2>Mer om ön</h2>
             <ul className="ob-lista">
