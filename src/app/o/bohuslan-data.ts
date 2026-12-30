@@ -3555,6 +3555,290 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/besok-parken/overnatta-i-parken/husen-pa-ursholmen — "Torrdass finns intill Västra huset och till höger om stora bryggan.", "fyra hus för uthyrning" ; https://selincharter.com/salsafari-stromstad-koster-ursholmen/ — "Tänk på att det inte finns någon kiosk eller restaurang på ön." (läst 2026-12-29)
     amenities: { toilets: true, restaurant: false, accommodation: true },
   },
+  // ─── BASSHOLMEN ──────────────────────────────────────────────────────────
+  {
+    slug: 'bassholmen',
+    name: 'Bassholmen',
+    region: 'bohuslan',
+    // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/bassholmen.html — "Kommun: Uddevalla", "Bassholmen ligger mellan Bokenäset, Skaftö och Orust" (Skaftö och Orust har samma region på Svalla) (läst 2026-12-29)
+    regionLabel: 'Bohuslän',
+    emoji: '⛵',
+    // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "ett naturreservat med både vandringsleder och grillplatser", "På ön finns även båtmuseum och gästhamn.", "strandängar som sommartid betas av kor" (läst 2026-12-29)
+    tagline: 'Ö i Nordströmmarna med båtmuseum i ett gammalt varv, vandringsleder, betande kor och gästhamn.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Bassholmen — Lantmäteriet Min karta: Bassholmen | Uddevalla | Natur- och terrängnamn, E 294734 N 6460609 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 58.2387,
+    lng: 11.5031,
+    seoTitle: 'Bassholmen: båtmuseum, vandring och gästhamn',
+    description: [
+      // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "Nordströmmarna, mellan Bokenäset, Skaftö och Orust" ; https://www.uddevalla.se/bygga-bo-och-miljo/naturvard-parker/naturomraden-naturreservat-/bassholmen.html — "utgör den västligaste delen av Uddevalla kommun", "Bassholmen blev naturreservat 1975 och är cirka 86 hektar stort." (läst 2026-12-29)
+      'Bassholmen är en ö i Uddevalla kommun i Bohuslän. Den ligger i Nordströmmarna, mellan Bokenäset, Skaftö och Orust, och är den västligaste delen av kommunen. Sedan 1975 är Bassholmen naturreservat, cirka 86 hektar stort.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/bassholmen.html — "smala lövträdskantade dalstråk i öster och vidsträckta, öppna betade ängsmarker i de centrala delarna. I nordväst finns ett område med sammanhängande barrskog som betas.", "Kring den gamla gården finns ett parkliknande område med lind, alm, ask samt flera stora ekar.", "Närmast vattnet finns salta strandängar." (läst 2026-12-29)
+      'Mitt på ön breder betade ängar ut sig. I öster finns smala dalar med lövträd och i nordväst barrskog. Runt den gamla gården växer lind, alm, ask och flera stora ekar, och närmast vattnet ligger salta strandängar.',
+      // KÄLLA: https://www.uddevalla.se/bygga-bo-och-miljo/naturvard-parker/naturomraden-naturreservat-/bassholmen.html — "Under sillperioden på 1700-talet fanns här sillsalteri och trankokeri. Under andra halvan av 1800-talet gav ett båtvarv sin ägare, Jakob Johansson, sådan rikedom" ; https://allmogebatar.se/slip-och-varvshistoria/ — "1899 bildas Bastholmens Mekaniska Verkstads AB som köper guanoanläggningen med tillhörande byggnader och startar med varvsverksamhet.", "Här tillverkas ångfartyg i trä och järn, ångpannor, ångmaskiner" ; https://allmogebatar.se/museiomradet/ — "1955 Efter en uppslitande lönestrid läggs verksamheten på varvet ner.", "1974 Uddevalla utnyttjar sin förköpsrätt och köper in ön" (läst 2026-12-29)
+      'Under sillperioden på 1700-talet fanns här sillsalteri och trankokeri. Under andra halvan av 1800-talet låg här ett båtvarv, och omkring år 1900 startade en mekanisk verkstad som byggde ångfartyg, ångpannor och ångmaskiner. Verksamheten lades ner 1955, och 1974 köpte Uddevalla kommun ön.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/bassholmen.html — "De gamla varvsbyggnaderna används som museum av föreningen Allmogebåtar som här visar upp äldre båttyper." ; https://allmogebatar.se/bassholmen/ — "Inomhus på museet visas ett trettiotal båtar både i naturlig storlek och som modeller.", "Båtarna i hamnbassängen sjösätts på arbetsdagen i maj och torrsätts på arbetsdagen i september." (läst 2026-12-29)
+      'I de gamla varvsbyggnaderna har Föreningen Allmogebåtar sitt museum. Där visas ett trettiotal båtar av äldre typ, en del i full storlek och andra som modeller. Från maj till september ligger flera av föreningens båtar i hamnen.',
+    ],
+    facts: {
+      // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "Du kan besöka Bassholmen med egen båt eller kayak." ; https://www.uddevalla.se/uppleva-och-gora/turism-att-besoka-uddevalla.html — "Uddevalla Turistinformation", "0522-69 84 84" (läst 2026-12-29)
+      travel_time: 'Egen båt eller kajak; ring Uddevalla turistinformation om du behöver överfart',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/bassholmen.html — "vidsträckta, öppna betade ängsmarker", "sillkokeri, träbåtsvarv och mekanisk verkstad" (läst 2026-12-29)
+      character: 'Naturreservat med betesmarker, ekar, strandängar och gammal varvsmiljö',
+      // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "Museet på Bassholmen har öppet mellan 20 juni – 20 augusti" ; https://hamn.uddevalla.se/sv/gasthamnbassholmen — "Gästhamnen är nu stängd för säsongen och öppnar åter i början av Maj 2027" (läst 2026-12-29)
+      season: 'Museet har öppet 20 juni till 20 augusti; gästhamnen öppnar i början av maj 2027',
+      best_for: 'Egen båt, träbåtar och varvshistoria, vandring, fågelskådning',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://allmogebatar.se/bassholmen/ — "Museet hålls öppet för besök mellan den 20 juni och 20 augusti.", "Fri entré" ; https://allmogebatar.se/musei-information/ — "Muséet öppet dagligen med fri entré" ; https://allmogebatar.se/museiguide/ — "MEKANISKA VERKSTADEN", "PANNRUMMET", "guide på svenska, in english und in deutsch" (läst 2026-12-29)
+      { icon: '🏛', name: 'Båtmuseet i varvet', desc: 'Föreningen Allmogebåtar visar gamla bruksbåtar, den mekaniska verkstaden och pannrummet. Museet har fri entré och är öppet varje dag 20 juni till 20 augusti. Museiguiden finns på svenska, engelska och tyska.' },
+      // KÄLLA: https://allmogebatar.se/slip-och-varvshistoria/ — "För att ta upp båtar på upp till 400 ton byggdes denna slip som drivs med vattenhydralik.", "Själva tryckcylindern ligger i den så kallade Kyrkan. Slipen stod klar 1902.", "Slipen har under 15 år renoverats efter att ha stått still i över 50 år och är sedan 2021 i fullt fungerande skick." (läst 2026-12-29)
+      { icon: '⚓', name: 'Båtslipen från 1902', desc: 'Slipen byggdes för att dra upp båtar på upp till 400 ton och drivs med vattentryck. Den stod still i över 50 år men har renoverats och fungerar igen sedan 2021. Tryckcylindern ligger i det som kallas Kyrkan.' },
+      // KÄLLA: https://allmogebatar.se/vandringsleder/ — "längd 800 meter", "längd 1.500 meter", "längd 2.600 meter", "längd 3.500 meter" ; https://allmogebatar.se/bla/ — "Alla vandringsleder är märkta med orangea stolpar eller målade prickar på träd och stolpar.", "Den längsta leden går runt hela ön" (läst 2026-12-29)
+      { icon: '🥾', name: 'Fyra vandringsleder', desc: 'Lederna är mellan 800 meter och 3,5 kilometer långa, och den längsta går runt hela ön. Alla har samma orange märkning, så titta på en karta innan du går för att hålla isär dem.' },
+      // KÄLLA: https://www.uddevalla.se/bygga-bo-och-miljo/naturvard-parker/naturomraden-naturreservat-/bassholmen.html — "Här rastar storspov, kärrsnäppa och strandpipare. I augusti dominerar hundratals simänder." ; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/bassholmen.html — "Detta gäller särskilt vintertid då sjöfågel och vadare samlas i de isfria områdena." (läst 2026-12-29)
+      { icon: '🐦', name: 'Fågelskådning', desc: 'Storspov, kärrsnäppa och strandpipare rastar i det grunda vattnet runt ön, och i augusti kan du se hundratals simänder. På vintern samlas sjöfåglar och vadare där det är isfritt.' },
+      // KÄLLA: https://allmogebatar.se/musei-information/ — "Andra lördagen i juli, varje år, firas BassholmenDag", "aktiviteter för båda barn och vuxna. På eftermiddagen är det uppvisning av våra seglande båtar." ; https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "Bassholmensdag firas den andra lördagen i juli." (läst 2026-12-29)
+      { icon: '⛵', name: 'Bassholmendagen', desc: 'Andra lördagen i juli varje år är det fest på ön, med aktiviteter för både barn och vuxna. På eftermiddagen visar föreningen upp sina båtar under segel.' },
+      // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "ett naturreservat med både vandringsleder och grillplatser", "På sommaren kan man enkelt möta betande kor." (läst 2026-12-29)
+      { icon: '🔥', name: 'Grilla i naturen', desc: 'Ön har grillplatser som du får använda. På sommaren kan du ha betande kor i närheten.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://allmogebatar.se/bassholmen/ — "Som medlem i föreningen Allmogebåtar har du möjlighet att bo i våra vackra hus under sommaren", "Du har möjlighet att bo en eller två veckor.", "De har tidigare använts som bostäder åt de anställda på varvet.", "Anmälningsperioden öppnar 15 mars och vi vill ha anmälan senast 15 april" (läst 2026-12-29)
+      { name: 'Föreningen Allmogebåtars hus', type: 'Veckohyra för medlemmar', desc: 'Medlemmar i föreningen kan hyra en vecka eller två på sommaren i de gamla personalbostäderna vid varvet. I gengäld hjälper du till med museet, båtarna och husen. Anmälan görs mellan 15 mars och 15 april.', websiteUrl: 'https://allmogebatar.se/bassholmen/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "Du kan besöka Bassholmen med egen båt eller kayak." ; https://allmogebatar.se/bassholmen/ — "Bassholmen är en ö utan fast landförbindelse. Det finns gästhamn för dig med egen båt." (läst 2026-12-29)
+      { method: 'Egen båt eller kajak', from: 'Nordströmmarna', desc: 'Ön har ingen bro. Med egen båt lägger du till i gästhamnen vid varvet, och det går också bra att paddla hit.', icon: '🛶' },
+      // KÄLLA: https://allmogebatar.se/bassholmen/ — "Tänker du komma med bil så får du en dag i förväg ringa till Uddevalla turistbyrå", "och boka överfart med kommunens båt.", "Bilen parkerar du på Kärlingesunds parkeringsplatser." (sidan uppdaterad 2026-02-14; kommunens egen sida nämner inte överfarten, därför står det att man ringer och frågar) ; https://www.uddevalla.se/uppleva-och-gora/turism-att-besoka-uddevalla.html — "Uddevalla Turistinformation", "0522-69 84 84" (numret är kommunens eget, föreningens sida har ett annat) ; https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/karlingesund.html — "Kärlingesund nås med bil från vägen mellan Uddevalla och Fiskebäckskil.", "Parkering" (läst 2026-12-29)
+      { method: 'Överfart, ring och fråga', from: 'Kärlingesund', desc: 'Har du ingen egen båt kan du fråga om du får följa med kommunens båt från Kärlingesund. Ring Uddevalla turistinformation, 0522-69 84 84, senast dagen innan och hör om det går. Åk inte dit förrän du har fått ett ja. Det finns parkering i Kärlingesund.', icon: '🚤', url: 'https://www.uddevalla.se/uppleva-och-gora/turism-att-besoka-uddevalla.html' },
+      // KÄLLA: https://allmogebatar.se/kom-till-bassholmen-11-juli-2026/ — "I år går det båt ,Byfjorden, från Uddevalla.", "Det går båt från Lysekil", "Kvartsita går från Fiskebäckskil", "Kommer du med bil till Kärlingesund så går båt hela dagen" (läst 2026-12-29)
+      { method: 'Båt på Bassholmendagen', from: 'Uddevalla, Lysekil, Fiskebäckskil och Kärlingesund', desc: 'Andra lördagen i juli går det båtar till ön. Sommaren 2026 gick de från alla fyra platserna. Se efter hos Föreningen Allmogebåtar vad som gäller nästa sommar.', icon: '⛴', url: 'https://allmogebatar.se/' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "en gästhamn med cirka 30 båtplatser som inte kan förbokas, utan först till kvarn gäller. Hamnens djup är 3 meter.", "servicehuset med toalett, dusch och soprum", "Det finns inte möjligheten att tanka med vatten på grund av begränsat tillgång till vatten på ön." ; https://hamn.uddevalla.se/sv/gasthamnbassholmen — "öppnar åter i början av Maj 2027" (läst 2026-12-29)
+      { name: 'Bassholmens gästhamn', spots: 30, desc: 'Kommunens gästhamn vid varvet har omkring 30 platser och 3 meters djup. Platserna går inte att boka. Toalett och dusch ingår i avgiften, men räkna inte med att kunna fylla vattentanken. Hamnen öppnar igen i början av maj 2027.', service: ['Toalett', 'Dusch'] },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "Observera: gästhemmet på ön kommer hållas stängt tillsvidare", "begränsat tillgång till vatten på ön" (läst 2026-12-29)
+      'Kommunens gästhem i den gamla mangårdsbyggnaden är stängt tills vidare. Ta med eget dricksvatten, för det är ont om vatten på ön.',
+      // KÄLLA: https://www.uddevalla.se/naringsliv-och-arbete/tillstand-regler-och-tillsyn/fororenade-omraden/fororenade-omraden-i-uddevalla/fororenade-omraden-bassholmen.html — "marken innehåller höga halter av bly och arsenik", "koncentrerade till en liten del av Bassholmen, vid hamnområdet", "Området är sedan dess avspärrat.", "Små barn och hundar bör hållas under uppsikt", "Det innebär ingen hälsorisk att passera förbi det avspärrade området." (läst 2026-12-29)
+      'En liten del av hamnområdet är avspärrad, eftersom marken är förorenad med bland annat bly och arsenik. Det är ofarligt att gå förbi, men håll uppsikt över små barn och hundar.',
+      // KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/bassholmen.html — "Ha hund okopplad.", "Elda på andra platser än i de eldstäder som är iordningställda och anvisade.", "Övernatta utomhus annat än på platsen som framgår av beslutskartan" (läst 2026-12-29)
+      'Hunden ska vara kopplad. Du får bara elda i de iordningställda eldstäderna och bara tälta på den plats som är utmärkt på reservatets karta.',
+      // KÄLLA: https://allmogebatar.se/vandringsleder/ — "Observera att det är lösgående djur i markerna och att alla grindar ovillkorligen skall hållas stängda. Förekommer ko med kalv råder största försiktighet." (läst 2026-12-29)
+      'Stäng alla grindar efter dig, och håll avstånd till kor med kalvar.',
+    ],
+    related: ['skafto', 'orust', 'flaton'],
+    tags: ['båtmuseum', 'träbåtar', 'naturreservat', 'gästhamn', 'vandring', 'fågelskådning'],
+    // KÄLLA: https://allmogebatar.se/museiomradet/ — "Ingen avveckling sker utan personalen lägger bara ifrån sig sina redskap och åker hem. Allt ligger för fäfot i nästan 20 år." (läst 2026-12-29)
+    did_you_know: 'När varvet lades ner 1955 la personalen bara ifrån sig verktygen och åkte hem. Allt blev liggande i nästan 20 år.',
+    // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "Museet på Bassholmen har öppet mellan 20 juni – 20 augusti" ; https://hamn.uddevalla.se/sv/gasthamnbassholmen — "öppnar åter i början av Maj 2027" (läst 2026-12-29)
+    seasonal: {
+      open: 'Från början av maj, när gästhamnen öppnar',
+      peak: 'Slutet av juni till 20 augusti, när museet har öppet',
+      best: 'Juli',
+      bestReason: 'Då är museet öppet varje dag, och andra lördagen i månaden hålls Bassholmendagen.',
+      months: ['limited','limited','limited','limited','open','open','peak','peak','open','limited','limited','limited'],
+    },
+    // KÄLLA: https://www.uddevalla.se/uppleva-och-gora/sevardheter/bassholmen.html — "servicehuset med toalett, dusch och soprum" (läst 2026-12-29)
+    amenities: { toilets: true },
+  },
+  // ─── LILLA BRATTÖN ───────────────────────────────────────────────────────
+  {
+    slug: 'lilla-bratton',
+    // Lilla Brattön finns även i Munkedal och Sandviken enligt Lantmäteriet, därför står kommunen i namnet.
+    name: 'Lilla Brattön (Tjörn)',
+    region: 'bohuslan',
+    // KÄLLA: https://lillabratton.se/ — "Lilla Brattön är en skärgårdsidyll i hjärtat av Bohuslän på Tjörn." (Tjörn, Åstol och Dyrön har samma region på Svalla) (läst 2026-12-29)
+    regionLabel: 'Bohuslän',
+    emoji: '🏖️',
+    // KÄLLA: https://lillabratton.se/ — "Njut av maten på Elviras Skärgårdskrog, upptäck Sjöboden och promenera längs Lilla Brattöleden. Här väntar även sandstrand, hopptorn, vedeldad bastu, äventyrsgolf och glasskiosk.", "Lilla Brattön är en bilfri ö." (läst 2026-12-29)
+    tagline: 'Bilfri semesterö i Hakefjorden med stugor, sandstrand, hopptorn, vedeldad bastu och två krogar.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lilla%20Bratt%C3%B6n — Lantmäteriet Min karta: Lilla Brattön | Tjörn | Natur- och terrängnamn, E 310219 N 6438634 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 58.0485,
+    lng: 11.7842,
+    seoTitle: 'Lilla Brattön: färja, stugor, bad och restaurang',
+    description: [
+      // KÄLLA: https://lillabratton.se/ — "Lilla Brattön är en pärla i Hakefjorden, strax utanför Stenungsund i Bohuslän.", "Lilla Brattön är en bilfri ö. Kör till Almöbryggan där du parkerar bilen och tar färja över till ön." ; https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Lilla%20Bratt%C3%B6n — "Tjörn | Natur- och terrängnamn" (läst 2026-12-29)
+      'Lilla Brattön är en bilfri ö i Hakefjorden i Bohuslän. Den hör till Tjörns kommun och ligger strax utanför Stenungsund. På sommaren går färjan hit från Almöbryggan, och här finns stugor, gästhamn och två restauranger.',
+      // KÄLLA: https://lillabratton.se/om-lilla-bratton/ — "kullageruppfinnaren och SKF-direktören Sven Wingquist", "1917 köpte Sven Wingquist Lilla Brattön", "för att använda den som privat sommarställe", "Under firandet av sin 50-årsdag den 10 december 1926 skänkte Wingquist Lilla Brattön till SKF:s personal." (läst 2026-12-29)
+      'Kullageruppfinnaren och SKF-direktören Sven Wingquist köpte ön 1917 som sommarställe. När han fyllde 50 år, i december 1926, gav han den till företagets personal, så att de skulle ha någonstans att fira semester med sina familjer.',
+      // KÄLLA: https://lillabratton.se/om-lilla-bratton/ — "Under 1930-talet byggdes de första enkla stugorna och idag finns stugor utspridda över hela ön. Det byggdes också en dansbana som finns kvar och används till denna dag.", "ön förvaltas delvis fortfarande av SKF:s arbetares förening Lilla Brattön", "utan för alla som vill ta del av vad ön har att erbjuda" (läst 2026-12-29)
+      'De första stugorna byggdes på 1930-talet, och i dag ligger det stugor över hela ön. Den gamla dansbanan finns kvar och används fortfarande. SKF:s arbetares förening är med och förvaltar ön, men numera är alla välkomna.',
+      // KÄLLA: https://lillabratton.se/information/ — "Lilla Bratton är en kuperad och backig ö" ; https://lillabratton.se/aktiviteter-pa-on/ — "Badviken – hjärtat av Lilla Brattöns badmöjligheter", "På öns norra sida hittar ni Kärlekstunneln, en gömd liten stig", "Här väntar en liten strand, sittplatser och klippor.", "njut av utsikten över Hakefjorden och Tjörnbron" (läst 2026-12-29)
+      'Ön är kuperad, med klippor, skog och små vikar. Den stora badplatsen är Badviken, som har både sandstrand och hopptorn. På norra sidan leder en liten stig, Kärlekstunneln, ner till en mindre strand med utsikt mot Tjörnbron.',
+    ],
+    facts: {
+      // KÄLLA: https://lillabratton.se/farja/ — "Överfarten från Almöbryggan tar cirka 5 minuter, medan resan från Stenungsunds Gästhamn tar cirka 20 minuter.", "Stenungsunds Gästhamn (under högsäsong)" (läst 2026-12-29)
+      travel_time: 'Färja cirka 5 minuter från Almöbryggan; cirka 20 minuter från Stenungsund under högsäsong',
+      // KÄLLA: https://lillabratton.se/information/ — "Lilla Bratton är en kuperad och backig ö" ; https://lillabratton.se/om-lilla-bratton/ — "idag finns stugor utspridda över hela ön" (läst 2026-12-29)
+      character: 'Bilfri och kuperad stugö med klippor, skog och badvikar',
+      // KÄLLA: https://lillabratton.se/ — "Säsongen 2027 Sommarsäsong 1 maj - 30 september", "Mellan juni till augusti trafikerar färja enligt tidtabell." (läst 2026-12-29)
+      season: 'Säsongen 2027 är 1 maj till 30 september; färjan går enligt tidtabell på sommaren',
+      best_for: 'Barnfamiljer, bad, stugsemester, egen båt, bröllop och konferens',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://lillabratton.se/aktiviteter-pa-on/ — "För den som gillar action finns bryggor och ett spännande hopptorn", "den barnvänliga sandstranden, där vattnet är långgrunt", "Runt viken breder stora grönområden ut sig", "gott om solvarma hällar" (läst 2026-12-29)
+      { icon: '🏖', name: 'Bad i Badviken', desc: 'Långgrund sandstrand för de minsta och hopptorn för den som vågar. Runt viken finns bryggor, gräsytor för picknick och klipphällar att sola på.' },
+      // KÄLLA: https://lillabratton.se/aktiviteter-pa-on/ — "vår vedeldade bastu, en avkopplande oas med fantastisk havsutsikt", "Som boende på Lilla Brattön har du fri tillgång till bastun", "Är du först på plats kan du ibland behöva starta igång bastun", "Även du som inte övernattar är välkommen att använda bastun. Vi uppskattar en frivillig donation" (läst 2026-12-29)
+      { icon: '🧖', name: 'Vedeldad bastu', desc: 'Bastun har utsikt över havet och är öppen för alla. För dig som bor på ön är den gratis, och dagsgäster lämnar gärna ett frivilligt bidrag. Är du först på plats kan du få elda själv.' },
+      // KÄLLA: https://lillabratton.se/nyhet-for-sasongen-lilla-brattoleden/ — "en ny naturskön vandringsled som tar dig runt ön", "Leden startar utanför receptionen och du hittar runt genom att följa de röda markeringarna.", "Stanna gärna till vid “Pussbänken” för en fikapaus med utsikt över Hakefjorden" (publicerad 2026-05-15) (läst 2026-12-29)
+      { icon: '🥾', name: 'Lilla Brattöleden', desc: 'Leden runt ön blev klar 2026. Den börjar utanför receptionen och har röda markeringar. Stanna och fika vid Pussbänken, där du ser ut över Hakefjorden.' },
+      // KÄLLA: https://lillabratton.se/aktiviteter-pa-on/ — "Med 12 varierade hål", "det imponerande hopptornet, den välkända Tjörnbron och den historiska Pater Nosters fyr", "bara ett stenkast från Lilla Brattöns gästhamn" (läst 2026-12-29)
+      { icon: '⛳', name: 'Äventyrsgolf', desc: 'Tolv hål nära gästhamnen, med hinder som Tjörnbron, hopptornet och Pater Nosters fyr. Banan är öppen på sommaren.' },
+      // KÄLLA: https://lillabratton.se/simskolan/ — "Lilla Brattön har erbjudit gratis simskola varje sommar sedan 1930-talet", "Under vecka 28–30", "Simskola för barn 4–6 år", "ingen föranmälan krävs" (sommaren 2026) (läst 2026-12-29)
+      { icon: '🏊', name: 'Simskola', desc: 'Sedan 1930-talet hålls gratis simskola här varje sommar. Sommaren 2026 pågick den vecka 28 till 30, för barn från fyra år och uppåt och utan föranmälan.' },
+      // KÄLLA: https://elvirasskargardskrog.se/sasongen-pa-lilla-bratton/ — "Måndagsklubben Datum 2027: Vecka 27–32, varje måndag", "Bryggfest i Sjöboden Datum 2027: Fredag vecka 27-31", "Skärgårdstrubadur på Elviras Datum 2027: Vecka 28–31, varje lördag", "Midsommar i Bohuslän" (läst 2026-12-29)
+      { icon: '🎶', name: 'Musik på sommarkvällarna', desc: 'I juli 2027 blir det bryggfest i Sjöboden på fredagar och trubadur på Elviras på lördagar. Varje måndag är det Måndagsklubben. Även midsommar firas på ön.' },
+      // KÄLLA: https://elvirasskargardskrog.se/project/hummerupplevelse-i-bohuslan/ — "Hummerupplevelse med övernattning 9-10 oktober", "Dagen börjar vi ute på bryggan med ett traditionellt hummerkok.", "en exklusiv hummermiddag i två serveringar i Sjöboden", "Hummerkväll 9 oktober" ; https://elvirasskargardskrog.se/ — "den 9 oktober 2027. Bokningen är öppen." ; https://elvirasskargardskrog.se/sasongen-pa-lilla-bratton/ — "Hummerupplevelse i Bohuslän 9 oktober" (läst 2026-12-29)
+      { icon: '🦞', name: 'Hummerdag i oktober', desc: 'Den 9 oktober 2027 kokas det hummer på ön, och på kvällen blir det hummermiddag i Sjöboden. Du bokar plats i förväg och kan stanna över natten.' },
+      // KÄLLA: https://lillabratton.se/aktiviteter-pa-on/ — "För den fiskeintresserade erbjuder Lilla Brattön dessutom flera perfekta fiskeplatser i närheten av viken." ; https://lillabratton.se/information/ — "fiska krabbor", "Här finns handgjord keramik från Lilla Brattön, kläder, leksaker, krabbfiskeset" (läst 2026-12-29)
+      { icon: '🎣', name: 'Fiske och krabbfiske', desc: 'Det finns flera fiskeplatser nära Badviken. Vill barnen fiska krabbor säljer receptionen färdiga krabbfiskeset.' },
+    ],
+    accommodation: [
+      // KÄLLA: https://lillabratton.se/boende/ — "En helt ny kategori med skärgårdshus byggda 2025/2026.", "6 bäddar", "Husdjur tillåtet", "Compactliving", "Här finns sängplats för två", "Totalt finns det 4 stycken lägenheter på ön", "Vår största stuga har fyra sovrum", "8+2 bäddar" ; https://lillabratton.se/information/ — "Till säsongen 2024 renoverades 20 stugor" ; https://lillabratton.se/farja/ — "Ska du bo på ön ingår färjebiljett" (läst 2026-12-29)
+      { name: 'Stugorna på Lilla Brattön', type: 'Stugor och lägenheter', desc: 'Välj mellan enkla stugor, renoverade stugor, nybyggda skärgårdshus med sex bäddar och små lägenheter för två. Den största stugan har fyra sovrum. I några av stugorna får du ha husdjur. Färjebiljetten ingår när du bor på ön.', bookingUrl: 'https://boka.lillabratton.se/accommodation', websiteUrl: 'https://lillabratton.se/boende/' },
+    ],
+    getting_there: [
+      // KÄLLA: https://lillabratton.se/farja/ — "Våra passagerarbåtar M/S Granita och M/S Kaos II trafikerar sträckan", "Överfarten från Almöbryggan tar cirka 5 minuter", "Färjebiljetten köper du enkelt med Swish innan ombordstigning.", "Färjan är öppen för allmänheten och trafikerar enligt tidtabell eller överenskommelse." ; https://lillabratton.se/information/ — "Under sommarveckorna (13 juni till och med 16 augusti) trafikerar färjan M/S Granita alternativt båten M/S Kaos II" (sommaren 2026), "Resterande tid på året måste M/S Granita förbokas för en extra kostnad. Bokning utanför M/S Granitas tidtabell sker via bokning@lillabratton.se." (läst 2026-12-29)
+      { method: 'Färja', from: 'Almöbryggan', time: 'cirka 5 min', desc: 'Öns egna passagerarbåtar går enligt tidtabell på sommaren. Kontrollera datumen i turlistan innan du åker. Biljetten betalar du med Swish innan du går ombord. Resten av året måste du beställa båten i förväg, och det gör du med mejl till bokning@lillabratton.se.', icon: '⛴', url: 'https://lillabratton.se/farja/' },
+      // KÄLLA: https://lillabratton.se/farja/ — "resan från Stenungsunds Gästhamn tar cirka 20 minuter", "Under högsommarveckorna kan du även ta färjan från Stenungsunds gästhamn utvalda tider.", "vilket gör det enkelt att besöka ön med kollektivtrafik eller till fots" (läst 2026-12-29)
+      { method: 'Färja', from: 'Stenungsunds gästhamn', time: 'cirka 20 min', desc: 'Under högsommaren går färjan också från Stenungsund på utvalda tider. Det passar bra om du reser kollektivt.', icon: '⛴', url: 'https://lillabratton.se/farja/' },
+      // KÄLLA: https://lillabratton.se/farja/ — "Alla gäster parkerar vid Almöbryggan och reser vidare med färjan.", "De flesta av våra gäster kör till Almöbryggan på Tjörn." ; https://lillabratton.se/ — "Närmast vattnet finns fri parkering, följ skyltningen på plats. Övriga ytor betalas", "På den övre parkeringen mot Tjörnbro Arena finns 10 stycken elbilsladdare" (läst 2026-12-29)
+      { method: 'Bil till färjan', from: 'Almöbryggan i Myggenäs', desc: 'Du parkerar vid Almöbryggan på Tjörnsidan. Närmast vattnet är parkeringen gratis, på de andra ytorna betalar du. På den övre parkeringen kan du ladda elbil.', icon: '🚗' },
+    ],
+    harbors: [
+      // KÄLLA: https://lillabratton.se/gasthamnen/ — "belägen på öns västra sida", "Det går inte att förhandsboka båtplats i Lilla Brattöns gästhamn. Först till kvarn gäller.", "Toaletter & dusch", "Vatten & El", "Tvättmaskin (kan bokas till)", "Bryggorna på Lilla Brattön renoverades våren 2024.", "Betalning sker via Dockspot." (läst 2026-12-29)
+      { name: 'Lilla Brattöns gästhamn', desc: 'Gästhamn på öns västra sida med bryggor som renoverades 2024. Platserna går inte att boka i förväg, och du betalar via Dockspot. Restaurangen Sjöboden ligger mitt i hamnen.', service: ['El', 'Vatten', 'Dusch', 'Toalett', 'Tvättmaskin'] },
+    ],
+    restaurants: [
+      // KÄLLA: https://elvirasskargardskrog.se/ — "Här hittar ni vällagad mat på råvaror från närområdet." ; https://elvirasskargardskrog.se/mat/ — "Exempelmeny", "Dagens fisk", "Elviras Skaldjurssoppa", "Hamburgare med kött från lokala gårdar", "Barnmeny" ; https://elvirasskargardskrog.se/oppettider/ — "två säsongsöppna restauranger i skärgårdsmiljö", "Just nu endast öppet för grupper, bröllop och konferensgäster." (läst 2026-12-29)
+      { name: 'Elviras Skärgårdskrog', type: 'Restaurang', desc: 'Sommarkrog med råvaror från trakten. På exempelmenyn finns bland annat skaldjurssoppa, dagens fisk och hamburgare, och barnen har en egen meny. Utanför sommaren tar krogen emot grupper, bröllop och konferenser.', open_season: 'Sommar', child_menu: true, bookingUrl: 'https://booking.caspeco.net/se_hakmyg/13', websiteUrl: 'https://elvirasskargardskrog.se/' },
+      // KÄLLA: https://elvirasskargardskrog.se/sjoboden/ — "en restaurang mitt i gästhamnen, med bryggan precis utanför dörren", "säsongen 2026", "Fish and Chips", "Barnportion", "Slaktare Anderssons bricka", "Öl från närområdet", "Varje vecka väljer vi ut 5 sorter ur samlingen" ; https://elvirasskargardskrog.se/oppettider/ — "Drop in (ingen förbokning)" (läst 2026-12-29)
+      { name: 'Sjöboden', type: 'Restaurang och bar', desc: 'Restaurangen öppnade 2026 mitt i gästhamnen. Här finns pizza, fish and chips, en bricka med chark och ost, öl från trakten och ett litet urval whisky som byts varje vecka. På sommaren går du dit utan att boka.', open_season: 'Sommar', child_menu: true, websiteUrl: 'https://elvirasskargardskrog.se/sjoboden/' },
+    ],
+    tips: [
+      // KÄLLA: https://lillabratton.se/information/ — "Under säsongsveckorna är Kiosken öppen. Där kan du bland annat köpa basvaror och glass." (läst 2026-12-29)
+      'Kiosken säljer glass och basvaror under säsongen. Ska du laga mat i stugan tar du med det mesta hemifrån.',
+      // KÄLLA: https://lillabratton.se/information/ — "ber vi dig hålla din hund kopplad", "Hundar får bada på hela ön för utom i Badviken. Vi rekommenderra badplatsen på öns norra del där det finns grunt vatten" (läst 2026-12-29)
+      'Hunden får följa med men ska vara kopplad. Den får bada överallt utom i Badviken. Personalen rekommenderar badplatsen på norra delen av ön, där vattnet är grunt.',
+      // KÄLLA: https://lillabratton.se/information/ — "Vår färja Granita har en ramp som gör det enkelt att ta sig ombord med barnvagn eller rullator. Granita trafikerar rutten dagtid.", "På kvällstid används vår mindre båt Kaos, där ombordstigning sker via en trappa.", "Vid behov hjälper vi gärna till med transport av både gäster och bagage med vår golfbil. Hör gärna av dig i förväg" (läst 2026-12-29)
+      'Har du barnvagn eller rullator åker du enklast på dagen, när färjan Granita med ramp går. På kvällen går en mindre båt med trappa. Personalen kan köra dig och bagaget med golfbil på ön om du hör av dig i förväg.',
+      // KÄLLA: https://lillabratton.se/information/ — "Endast 3 minuters promenad från färjeläget på Almön, ligger Tjörnbro Arena.", "Under sommaren finns det en uppvärmd pool samt bastu, utomhustrampolinpark, en Ninjalekplats", "kajak, SUP" (läst 2026-12-29)
+      'Tre minuters promenad från färjeläget vid Almöbryggan ligger Tjörnbro Arena. Där finns på sommaren uppvärmd pool, trampolinpark, kajaker och SUP.',
+    ],
+    related: ['tjorn', 'dyron', 'astol'],
+    tags: ['bilfritt', 'stugor', 'sandstrand', 'hopptorn', 'bastu', 'gästhamn', 'restaurang', 'äventyrsgolf'],
+    // KÄLLA: https://elvirasskargardskrog.se/ — "När Lilla Brattön blev semesterö för SKF:s verkstadsklubb sommaren 1928", "Hon förhandlade med mjölkbönder, gjorde inköpsresor med roddbåt", "Idag bär den Elvira Nilssons namn" (läst 2026-12-29)
+    did_you_know: 'Elviras Skärgårdskrog har sitt namn efter Elvira Nilsson. När semesterön var ny, i slutet av 1920-talet, ordnade hon mat åt gästerna och rodde i väg för att handla.',
+    activity_meta: {
+      bad: {
+        beaches: [
+          // KÄLLA: https://lillabratton.se/aktiviteter-pa-on/ — "bryggor och ett spännande hopptorn", "den barnvänliga sandstranden, där vattnet är långgrunt" (läst 2026-12-29)
+          { name: 'Badviken', desc: 'Långgrund sandstrand med bryggor, hopptorn, gräsytor och klipphällar.', type: 'sandstrand' },
+        ],
+      },
+    },
+    // KÄLLA: https://lillabratton.se/ — "Säsongen 2027 Sommarsäsong 1 maj - 30 september", "Mellan juni till augusti trafikerar färja enligt tidtabell." ; https://elvirasskargardskrog.se/sasongen-pa-lilla-bratton/ — "Datum 2027: Vecka 27–32, varje måndag" (läst 2026-12-29)
+    seasonal: {
+      open: 'Maj till september, som är öns säsong 2027',
+      peak: 'Juli, med musik flera kvällar i veckan',
+      best: 'Juli',
+      bestReason: 'Då går färjan enligt tidtabell och det händer mest på krogarna.',
+      warning: 'När sommartidtabellen inte gäller måste båten beställas i förväg.',
+      months: ['off','off','off','off','limited','open','peak','open','limited','limited','off','off'],
+    },
+    // KÄLLA: https://lillabratton.se/gasthamnen/ — "Toaletter & dusch (gästhamn servicehus)", "Badplats med hopptorn och sandstrand" ; https://lillabratton.se/information/ — "en liten butik med utvalda produkter" (läst 2026-12-29)
+    amenities: { toilets: true, shop: true, restaurant: true, accommodation: true, beach: true },
+  },
+  // ─── TJÖRNEKALV ──────────────────────────────────────────────────────────
+  {
+    slug: 'tjornekalv',
+    name: 'Tjörnekalv',
+    region: 'bohuslan',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tj%C3%B6rnekalv — Lantmäteriet Min karta: "Tjörn | Natur- och terrängnamn" (Tjörn, Åstol och Dyrön har samma region på Svalla) (läst 2026-12-29)
+    regionLabel: 'Bohuslän',
+    emoji: '🏘️',
+    // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "Från Rönnängs brygga går personfärja till Tjörnekalv.", "Artrikedomen är stor" ; https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — direktturerna når Tjörnekalv efter 2 minuter ; https://www.tjornekalv.se/om-tjornekalv-2/ — "Badplatser har fått badstegar och trampoliner. Gångstigar underhålls" ; https://www.tjornekalv.se/gasthamnen/ — "Öns hamnförening ansvarar för skötsel av gästhamnen." (läst 2026-12-29)
+    tagline: 'Ö tätt utanför Rönnäng på Tjörn med badvikar, stigar, rik växtlighet och liten gästhamn.',
+    // KÄLLA: https://minkarta.lantmateriet.se/api/searchservice/searchinput?&searchtext=Tj%C3%B6rnekalv — Lantmäteriet Min karta: Tjörnekalv | Tjörn | Natur- och terrängnamn, E 296500 N 6426630 (SWEREF 99 TM, omräknat till WGS 84) (läst 2026-12-29)
+    lat: 57.9348,
+    lng: 11.5626,
+    seoTitle: 'Tjörnekalv: färja från Rönnäng, bad och gästhamn',
+    description: [
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "Från Rönnängs brygga går personfärja till Tjörnekalv." ; https://minkarta.lantmateriet.se/ — kartan visar Tjörnekalv i Tjörns kommun, tätt utanför Rönnäng och utan broförbindelse ; https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — "Tidtabell för färja linje 361: Rönnäng - Tjörnekalv - Dyrön - Åstol - Rönnäng" (läst 2026-12-29)
+      'Tjörnekalv är en ö i Tjörns kommun i Bohuslän, tätt utanför Rönnäng på södra Tjörn. Det finns ingen bro. Hit kommer du med Västtrafiks personfärja från Rönnängs brygga eller med egen båt.',
+      // KÄLLA: https://minkarta.lantmateriet.se/ — kartan visar samhällena Storekalv på östra sidan och Lillekalv på norra ; https://www.tjornekalv.se/foreningar/hamnforeningen/ — "underhåll av hamnen Stora Tjörnekalv", "gästhamnen med åtta platser" (läst 2026-12-29)
+      'På ön finns två samhällen. Stora Tjörnekalv, som på kartan heter Storekalv, ligger på östra sidan mot Rönnäng och har gästhamnen. Lilla Tjörnekalv, eller Lillekalv, ligger på norra delen.',
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "Tjörnekalv har haft bofasta invånare sedan slutet av 1500-talet. Befolkningen var som störst under den stora sillperioden cirka 1750–1809, då här fanns salterier och trankokerier.", "Här kokades stora mängder sill till tran (fiskolja)" (om Bringelbärsholmen på samma sida) (läst 2026-12-29)
+      'Här har folk bott året om sedan slutet av 1500-talet. Flest var de under den stora sillperioden, från omkring 1750 till 1809. Då fanns det salterier på ön och trankokerier, där sillen kokades till olja.',
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "Artrikedomen är stor, man har hittat 245 olika arter.", "bland klipporna vid havet växer rosenrot och strandkvanne, på de gamla odlingsmarkerna har slån och hagtorn tagit över" ; https://www.tjornekalv.se/om-tjornekalv-2/ — "Genom Kalvebornas försorg hålls gångstigar öppna och utsiktsplatser och badplatser tillgängliga." (läst 2026-12-29)
+      'Växtligheten är rik. 245 olika arter har hittats här. Rosenrot och strandkvanne växer bland klipporna vid havet, och på de gamla åkrarna har slån och hagtorn tagit över. Det är öborna själva som sköter stigarna, badplatserna och utsiktsplatserna.',
+    ],
+    facts: {
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — "Gäller 13 dec 2026 – 13 jun 2027"; direktturerna från Rönnängs brygga når Tjörnekalv efter 2 minuter, turerna via Åstol och Dyrön efter 25 till 36 minuter (uträknat ur tabellen) (läst 2026-12-29)
+      travel_time: 'Färja från Rönnäng, 2 minuter när den går direkt och omkring en halvtimme via Åstol och Dyrön',
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "bland klipporna vid havet växer rosenrot och strandkvanne, på de gamla odlingsmarkerna har slån och hagtorn tagit över" ; https://minkarta.lantmateriet.se/ — kartan visar två samhällen, Storekalv och Lillekalv (läst 2026-12-29)
+      character: 'Klippig ö med två små samhällen, gamla odlingsmarker och rik växtlighet',
+      // KÄLLA: https://www.tjornekalv.se/om-tjornekalv-2/service/ — "som trafikerar Rönnäng – Tjörnekalv – Åstol – Dyrön året runt" ; https://www.tjornekalv.se/om-tjornekalv-2/ — "Under året och framförallt på sommaren ordnas många gemensamma aktiviteter" (läst 2026-12-29)
+      season: 'Färjan går året runt; mest händer på sommaren',
+      best_for: 'Bad, promenader, växter, egen båt, barnfamiljer',
+    },
+    facts_provenance: { travel_time: 'matt', character: 'matt', season: 'matt', best_for: 'bedomning' },
+    activities: [
+      // KÄLLA: https://www.tjornekalv.se/foreningar/if/ — "då vi gör i ordning stigar till badvikarna" ; https://www.tjornekalv.se/om-tjornekalv-2/ — "Badplatser har fått badstegar och trampoliner." ; https://www.tjornekalv.se/om-tjornekalv-2/naturen/ — "badvikar Gröne Viga, Kummineviga, Sundet och Lauste med Glasa. Det finns skyltar som visar vägen." (läst 2026-12-29)
+      { icon: '🏊', name: 'Bad i vikarna', desc: 'Följ skyltarna till Gröne Viga, Kummineviga, Sundet eller Lauste. Öns föreningar röjer stigarna dit och har satt upp badstegar och trampoliner.' },
+      // KÄLLA: https://www.tjornekalv.se/om-tjornekalv-2/ — "Gångstigar underhålls och bänkar har byggts vid utsiktsplatser." ; https://minkarta.lantmateriet.se/ — kartan visar berget Klunken på västra delen av ön (läst 2026-12-29)
+      { icon: '🥾', name: 'Stigar och utsiktsplatser', desc: 'Gå på stigarna som öborna håller öppna och vila på bänkarna vid utsiktsplatserna. På västra delen ligger berget Klunken.' },
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "man har hittat 245 olika arter", "bland klipporna vid havet växer rosenrot och strandkvanne", "vid torvtäkterna kan man hitta tätört och till och med hjortron" (läst 2026-12-29)
+      { icon: '🌿', name: 'Leta efter växter', desc: 'Leta efter rosenrot och strandkvanne bland klipporna vid havet. Vid de gamla torvtäkterna växer tätört och till och med hjortron.' },
+      // KÄLLA: https://www.tjorn.se/download/18.147f1bee17ce9d1d4fd63f/1636013355080/Naturv%C3%A5rdsprogram%20f%C3%B6r%20Tj%C3%B6rns%20kommun.pdf — "hällar har slipats s k rundhällar, som har en flack avrundad stötsida åt det hållet isen kom från och en brant läsida åt motsatta hållet. Större rundhällar i gnejs finns att beskåda vid Tjörnekalv." (läst 2026-12-29)
+      { icon: '🪨', name: 'Rundhällar från istiden', desc: 'Här finns stora hällar som inlandsisen har slipat runda. Den flacka sidan vetter åt det håll isen kom ifrån, och på andra sidan är hällen brant.' },
+      // KÄLLA: https://www.tjornekalv.se/foreningar/if/ — "Midsommar firas med både dans kring midsommarstången, lotterier, lekar för barnen och annat. Varje sommar ordnas en Bouletävling nere vid hamnen.", "rustade Intresseföreningen upp lekplatsen med nya lekredskap" ; https://www.tjornekalv.se/ — "på lekplatsen, som ligger nära hamnen" (läst 2026-12-29)
+      { icon: '🧒', name: 'Lekplats, midsommar och boule', desc: 'Nära hamnen finns en upprustad lekplats. Öns intresseförening ordnar midsommarfirande med dans och lekar, och varje sommar en bouletävling i hamnen.' },
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — hållplatser "Rönnängs brygga", "Tjörnekalv", "Dyrön norra", "Åstol" ; https://www.vasttrafik.se/om-vasttrafik/blogg/gor-en-batutflykt-i-sommar/ — "Med samma färjelinje tar du dig även till grannön Dyrön. Här går en fem kilometer lång vandringsled runt hela ön." (läst 2026-12-29)
+      { icon: '⛴', name: 'Vidare till Åstol och Dyrön', desc: 'Samma färja går till båda grannöarna, så du kan se flera öar på en dag. På Dyrön finns en vandringsled runt hela ön.' },
+    ],
+    accommodation: [],
+    getting_there: [
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — "För resa till Tjörnekalv, meddela däcksman vid ombordstigning Resa från Tjörnekalv måste förbeställas på tel: 0304-601242, senast 20 minuter före avgång", "Turen måste förbeställas på tel: 0304-601242 senast kl 22.30 1 dag före avresa", "Gäller 13 dec 2026 – 13 jun 2027" (läst 2026-12-29)
+      { method: 'Personfärja', from: 'Rönnängs brygga', time: 'från 2 min', desc: 'Västtrafiks linje 361 går alla dagar. Säg till däcksmannen när du går ombord att du ska till Tjörnekalv. Resan därifrån måste du alltid beställa på telefon 0304-60 12 42, senast 20 minuter före avgång. De tidigaste och senaste turerna på dygnet ska beställas i ännu bättre tid. Det gäller i tidtabellen till och med 13 juni 2027.', icon: '⛴', url: 'https://www.vasttrafik.se/' },
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/turism-och-sevardheter/oar-runt-tjorn — "Ta väg 169 mot Rönnäng, följ skyltning. Kör igenom Bleket. Parkera vid Tjörns Ishall. Följ skyltad väg mot "Hamnen"." ; https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser — "Kör till Rönnäng (cirka 20 km).", "Parkeringsmöjligheterna i Rönnäng är begränsade och besökare hänvisas sommartid till parkeringen vid Tjörns ishall (ca 20 min promenad till färjan)." (läst 2026-12-29)
+      { method: 'Bil till färjan', from: 'Tjörnbron', desc: 'Följ väg 169 till Rönnäng, cirka 20 kilometer. Det är ont om parkering vid bryggan, så ställ bilen vid Tjörns ishall. Därifrån går du till färjan på omkring 20 minuter.', icon: '🚗' },
+      // KÄLLA: https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser — "Hållplats Rönnängs brygga och båt vidare till Åstol. Se Västtrafiks reseplanerare.", "Från Rönnängs brygga går en personfärja till Tjörnekalv, Åstol och Dyrön." (läst 2026-12-29)
+      { method: 'Buss till färjan', from: 'Rönnängs brygga', desc: 'Bussen stannar vid hållplatsen Rönnängs brygga, där färjan lägger till. Sök hela resan i Västtrafiks reseplanerare.', icon: '🚌', url: 'https://www.vasttrafik.se/reseplanering/' },
+    ],
+    harbors: [
+      // KÄLLA: https://www.tjornekalv.se/gasthamnen/ — "Öns hamnförening ansvarar för skötsel av gästhamnen.", "båtplats vid pontonbrygga, 8 platser", "färskt vatten i direktanslutning till bryggan", "2 st toaletter och dusch, varav 1 handikappanpassad", "tvättmaskin och torktumlare" (läst 2026-12-29)
+      { name: 'Tjörnekalvs gästhamn', spots: 8, desc: 'Öns hamnförening har åtta gästplatser vid en pontonbrygga. Här finns färskvatten, toaletter, dusch, tvättmaskin och torktumlare. En av toaletterna är handikappanpassad.', service: ['Vatten', 'Dusch', 'Toalett', 'Tvättmaskin'] },
+    ],
+    restaurants: [],
+    tips: [
+      // KÄLLA: https://www.tjornekalv.se/ — "Här finns inga bilar, inga affärer" (sagt av Tjörnekalvs Intresseförening) ; https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser — "Fortsätt till Rönnäng, passera ICA-butiken." (läst 2026-12-29)
+      'Enligt öns intresseförening finns det ingen affär på ön. Ta med mat och dryck, eller handla på Ica i Rönnäng innan du åker ut.',
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — "Resa från Tjörnekalv måste förbeställas på tel: 0304-601242, senast 20 minuter före avgång" (läst 2026-12-29)
+      'Spara färjans telefonnummer innan du åker ut, så att du kan ringa i god tid när du ska hem.',
+      // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html — direktturer 2 minuter, övriga turer via Åstol och Dyrön (läst 2026-12-29)
+      'Titta efter en direkttur i tidtabellen. Andra turer går först till Åstol och Dyrön.',
+    ],
+    related: ['astol', 'dyron', 'tjorn'],
+    tags: ['bad', 'stigar', 'växter', 'rundhällar', 'gästhamn', 'personfärja'],
+    // KÄLLA: https://www.tjornekalv.se/ — "Tjörnekalv eller Kalven som vi säger" ; https://www.tjornekalv.se/om-tjornekalv-2/ — "Genom Kalvebornas försorg" (läst 2026-12-29)
+    did_you_know: 'De som bor här säger bara Kalven, och sig själva kallar de kalvebor.',
+    // KÄLLA: https://www.tjornekalv.se/om-tjornekalv-2/service/ — "som trafikerar Rönnäng – Tjörnekalv – Åstol – Dyrön året runt, enligt tidtabell" ; https://www.tjornekalv.se/om-tjornekalv-2/ — "Under året och framförallt på sommaren ordnas många gemensamma aktiviteter" ; https://www.tjornekalv.se/foreningar/if/ — "Midsommar firas", "Varje sommar ordnas en Bouletävling nere vid hamnen." (läst 2026-12-29)
+    seasonal: {
+      open: 'Hela året med färja från Rönnäng',
+      peak: 'Sommaren, när föreningarna på ön ordnar mest',
+      best: 'Midsommar till augusti',
+      bestReason: 'Då kan du bada, och på ön ordnas midsommarfirande och bouletävling.',
+      months: ['limited','limited','limited','limited','open','open','peak','open','open','limited','limited','limited'],
+    },
+    // KÄLLA: https://www.tjornekalv.se/om-tjornekalv-2/service/ — "I hamnens ”vänthus” hittar man toalett, dusch, tvättmaskin och torktumlare för besökande och boende." (läst 2026-12-29)
+    amenities: { toilets: true },
+  },
   // ─── VÄDERÖARNA ──────────────────────────────────────────────────────────
   {
     slug: 'vaderoarna',

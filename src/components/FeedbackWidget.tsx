@@ -36,12 +36,16 @@ const TYPE_PLACEHOLDERS: Record<FeedbackType, string> = {
 // och högerkanten där är full av knappar (rutternas tre prickar, Färjor, Thorkel).
 // 2026-12-16 (Tom, "Bara Utforska"): kartan /upptack, så att mer karta syns.
 // Platssidorna /upptack/… behåller knappen.
-const UTAN_FLYTANDE_KNAPP_EXAKT = ['/', '/planera', '/upptack']
+// 2026-12-29 (Toms skärmbild): ruttsidan /planera/[id], knappen låg över siffrorna. Där finns "Rapportera felaktig rutt" längst ner.
+const RUTTSIDA = /^\/planera\/[0-9a-f]{8}-[0-9a-f-]{27}$/
+// 2026-12-29 (Tom): /profil, knappen låg över märkena. Inställningar behåller den.
+const UTAN_FLYTANDE_KNAPP_EXAKT = ['/', '/planera', '/upptack', '/profil', '/designforslag/profil']
 // 2026-12-23: /o/…, knappen låg ovanpå ösidans kort på telefon. Formuläret öppnas där från "Berätta för oss" längst ner.
 // 2026-12-23: /farjor, knappen täckte klockslagen i linjelistan.
 // 2026-12-23: /upptack/…, knappen täckte texten i kortet. Där står i stället vart man skriver.
 // 2026-12-25: /forum/…, knappen låg över frågorna och svaren på telefon. Formuläret öppnas från "Berätta för oss" på forumets startsida.
-const UTAN_FLYTANDE_KNAPP = ['/o', '/upptack', '/farjor', '/forum', '/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
+// 2026-12-30 (Tom): /u/…, knappen låg över turerna på den publika profilen.
+const UTAN_FLYTANDE_KNAPP = ['/o', '/u', '/upptack', '/farjor', '/forum', '/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
 
 export default function FeedbackWidget() {
   const [open, setOpen]       = useState(false)
@@ -149,7 +153,7 @@ export default function FeedbackWidget() {
   return (
     <>
       {/* ── Flytande knapp ── (inte på sidor med egen fast knapprad nertill, se UTAN_FLYTANDE_KNAPP) */}
-      {!UTAN_FLYTANDE_KNAPP_EXAKT.includes(pathname ?? '') && !UTAN_FLYTANDE_KNAPP.some(p => pathname === p || pathname?.startsWith(p + '/')) && <button
+      {!RUTTSIDA.test(pathname ?? '') && !UTAN_FLYTANDE_KNAPP_EXAKT.includes(pathname ?? '') && !UTAN_FLYTANDE_KNAPP.some(p => pathname === p || pathname?.startsWith(p + '/')) && <button
         onClick={() => setOpen(true)}
         aria-label="Skicka feedback eller tips till Svalla"
         className={dold ? 'fb-flytande fb-flytande--dold' : 'fb-flytande'}

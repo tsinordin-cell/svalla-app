@@ -103,12 +103,13 @@ function findPathViaGrid(
   startLng: number,
   endLat: number,
   endLng: number,
+  marginal?: number,
 ): Array<[number, number]> | null {
   // 2026-08-04: det gamla 550 m-gridet (generateWaterGrid/buildGridEdges/aStar)
   // ersattes av A* direkt på 50 m-rastret. Gridet byggde aldrig en enda kant
   // (parseFloat-nycklar matchade aldrig toFixed-nycklar) och var för grovt
   // för skärgårdens sund (~300 m).
-  const raster = findRasterPath(startLat, startLng, endLat, endLng, undefined, { exaktaAndar: true })
+  const raster = findRasterPath(startLat, startLng, endLat, endLng, marginal, { exaktaAndar: true })
   if (!raster || raster.length < 2) return null
 
   // Anroparens punkter läggs till som ändpunkter BARA om de ligger i vatten.
@@ -488,7 +489,23 @@ export function qualityToConfidence(q: RouteQuality): number {
  * inte längre räkningen. Tester av vägsökningen och skripten som fyller filen
  * sätter därför utanFardiga. Produktionen gör det aldrig.
  */
-export type SokVal = { utanFardiga?: boolean }
+export type SokVal = {
+  utanFardiga?: boolean
+  /**
+   * Sökrutans marginal (marginMultiplier i findRasterPath). Bara för
+   * scripts/bygg-hojdvarianter.ts: med en bro stängd kan vägen mellan två
+   * hamnar nära varandra gå långt utanför den vanliga rutan. Produktionen
+   * sätter den aldrig.
+   */
+  marginal?: number
+  /**
+   * Bara rastersökningen: hittar den ingen väg är svaret "ingen väg", utan
+   * försök med ledgrafen, hamnskarvning eller rak linje. De känner inte
+   * rastret, och därmed inte en bro som är stängd för sökningen
+   * (src/lib/hojdsokning.ts). Produktionens vanliga sökning sätter den aldrig.
+   */
+  baraRaster?: boolean
+}
 
 /**
  * Som findSeaPath men returnerar även vilken algoritm-tier som producerade rutten.
@@ -665,8 +682,9 @@ function sokSjovag(
   }
 
   // 2. Grid-A* med land-mask
-  let path = findPathViaGrid(startLat, startLng, endLat, endLng)
+  let path = findPathViaGrid(startLat, startLng, endLat, endLng, val.marginal)
   if (path) return { path, quality: 'grid' }
+  if (val.baraRaster) return { path: null, quality: 'unavailable' }
 
   // 3. Waypoint-Dijkstra över hela OSM-grafen (30K noder + 41K edges)
   path = findPathViaWaypoints(startLat, startLng, endLat, endLng)

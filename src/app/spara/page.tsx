@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic'
 import { createClient, BOAT_TYPES, getViewer } from '@/lib/supabase'
 import { oNamn, markeradText } from '@/lib/loggade-oar'
 import { buildRoutePoints } from '@/lib/routeSmooth'
+import { doljStartOchMal } from '@/lib/doljStartMal'
 import { deriveUsername } from '@/lib/username'
 import {
   type GpsPoint, type StopEvent,
@@ -832,7 +833,8 @@ export default function SparaPage() {
 
     // Build route_points: accuracy filter → speed-outlier removal → Douglas-Peucker → dynamic cap
     // This removes GPS teleport jumps and micro-jitter before saving to DB
-    const routePoints = buildRoutePoints(points)
+    // Början och slutet döljs i det andra kan läsa. Hela spåret ligger i gps_points, bara för ägaren.
+    const routePoints = doljStartOchMal(buildRoutePoints(points))
 
     // Spara turen. Stromning (beslut A): raden skapades vid start med
     // status='active' - da UPPDATERAR vi den och satter status='done'.
@@ -2200,7 +2202,7 @@ export default function SparaPage() {
         {/* Synlighet (beslut A 2026-08-16): privat tur syns bara for dig -
             RLS-policyn trips_select_visible filtrerar den ur flode/profil/
             sok/tursida for alla andra, pa databasniva. */}
-        <SynlighetVaxel privat={isPrivate} onChange={setIsPrivate} />
+        <SynlighetVaxel privat={isPrivate} onChange={setIsPrivate} medRutt />
 
         <button
           onClick={handleSave} disabled={saving}

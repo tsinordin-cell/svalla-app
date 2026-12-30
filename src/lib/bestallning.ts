@@ -55,6 +55,97 @@ export type Bestallning = {
 
 /** Fylls av faktagranskningen; nycklar är öarnas slug. */
 export const BESTALLNING: Record<string, Bestallning[]> = {
+  "ekno-vastervik": [
+    // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_ostra-skalo_aldersback_fr17aug-2026--15aug-2027.pdf (läst 2026-12-29)
+    // KÄLLA: https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/ — "Båten går på helgfri måndag, onsdag och fredag.", "Via telefon 070-444 57 08. Telefontider tisdag, torsdag och lördag kl. 15:00 -18:00.", "Trafiken körs av Lindhaga varv AB." (läst 2026-12-29)
+    {
+      "linje": "Kalmar länstrafiks båt Östra Skälö–Eknö (Lindhaga varv)",
+      "krav": "alla",
+      "rubrik": "Länstrafikens båt måste alltid bokas i förväg",
+      "galler": "Alla turer till och från Östra Eknö och Västra Eknö (anmärkning C). Båten går på helgfria måndagar, onsdagar och fredagar samt den 25 mars och 24 juni 2027.",
+      "senast": [
+        {
+          "kod": "C",
+          // KÄLLA: https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_ostra-skalo_aldersback_fr17aug-2026--15aug-2027.pdf (läst 2026-12-29)
+          "text": "OBS! resa måste bokas mellan 15.00-18.00 på 070-444 57 08 endast dagen före avresa. Tiderna i tabellen är cirkatider och kan komma att justeras vid bokning"
+        }
+      ],
+      "via": "Tel: 070-444 57 08. Länstrafikens webbplats anger telefontid tisdag, torsdag och lördag. Ska du åka på en måndag, ring redan på lördagen",
+      "telefon": "+46704445708",
+      "tabell": {
+        "namn": "tidtabellen till och från Östra Skälö och Åldersbäck",
+        "url": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_ostra-skalo_aldersback_fr17aug-2026--15aug-2027.pdf"
+      },
+      "operatorUrl": "https://kalmarlanstrafik.se/trafiken/bat/skargardstrafik/",
+      "operator": "Kalmar länstrafik",
+      "giltigFran": "2026-08-17",
+      "giltigTill": "2027-08-15",
+      "kalla": "https://kalmarlanstrafik.se/globalassets/skargardstrafik/till_fran_ostra-skalo_aldersback_fr17aug-2026--15aug-2027.pdf",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "lilla-bratton": [
+    // KÄLLA: https://lillabratton.se/information/ (läst 2026-12-29)
+    {
+      "linje": "Lilla Brattöns färja från Almöbryggan",
+      "krav": "vissa",
+      "rubrik": "Utanför sommartidtabellen måste båten bokas i förväg",
+      "galler": "Alla resor när sommarens tidtabell inte gäller. På sommaren går båtarna enligt tidtabell och behöver inte bokas.",
+      "senast": [
+        {
+          "kod": "Utanför tidtabellen",
+          // KÄLLA: https://lillabratton.se/information/ (läst 2026-12-29)
+          "text": "Resterande tid på året måste M/S Granita förbokas för en extra kostnad. Bokning utanför M/S Granitas tidtabell sker via bokning@lillabratton.se."
+        }
+      ],
+      "via": "Mejl till bokning@lillabratton.se",
+      "operatorUrl": "https://lillabratton.se/farja/",
+      "operator": "Lilla Brattön",
+      "giltigFran": "2026-12-29",
+      "giltigTill": "2027-03-29",
+      "utanTabell": true,
+      "kalla": "https://lillabratton.se/information/",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
+  "tjornekalv": [
+    // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html (läst 2026-12-29)
+    {
+      "linje": "Västtrafik linje 361",
+      "krav": "vissa",
+      "rubrik": "Resan från Tjörnekalv måste alltid beställas",
+      "galler": "Alla resor från Tjörnekalv (anmärkning h). På väg till ön räcker det på de flesta turer att säga till däcksmannen när du går ombord. Nattturen och de tidigaste morgonturerna (C) och den sista kvällsturen (D) ska beställas i båda riktningarna, alla dagar.",
+      "senast": [
+        {
+          "kod": "h",
+          // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html (läst 2026-12-29)
+          "text": "För resa till Tjörnekalv, meddela däcksman vid ombordstigning Resa från Tjörnekalv måste förbeställas på tel: 0304-601242, senast 20 minuter före avgång"
+        },
+        {
+          "kod": "C",
+          // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html (läst 2026-12-29)
+          "text": "Turen måste förbeställas på tel: 0304-601242 senast kl 22.30 1 dag före avresa"
+        },
+        {
+          "kod": "D",
+          // KÄLLA: https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html (läst 2026-12-29)
+          "text": "Turen måste förbeställas på tel: 0304-601242 senast kl 22.30"
+        }
+      ],
+      "via": "Tel: 0304-601242",
+      "telefon": "+46304601242",
+      "tabell": {
+        "namn": "tidtabellen för linje 361",
+        "url": "https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html"
+      },
+      "operatorUrl": "https://www.vasttrafik.se/reseplanering/tidtabeller/linje/9011014636100000/",
+      "operator": "Västtrafik",
+      "giltigFran": "2026-12-13",
+      "giltigTill": "2027-06-13",
+      "kalla": "https://tidtabeller.vasttrafik.se/6361__0__LINE__20261213__20270613__1b7f2752-b5a3-41bf-bee5-6e91a337b1a3__0,0__2870692.html",
+      "kontrollerad": "2026-12-29"
+    },
+  ],
   "holmon": [
     // KÄLLA: https://www.trafikverket.se/resa-och-trafik/farjetrafik/holmoleden/ (läst 2026-12-29)
     {
@@ -3132,6 +3223,9 @@ export const BESTALLNING: Record<string, Bestallning[]> = {
  * eller att texten säger att ingen beställning behövs). Testet i bestallning.test.ts kräver post eller undantag.
  */
 export const BESTALLNING_UNDANTAG: Record<string, string> = {
+  "getskar-renskar": "Ingen linje med tidtabell: man tar sig hit med egen båt eller med båttaxi, där varje resa avtalas direkt med företaget. Företaget anger inte Getskärsviken som fast resmål, så det finns ingen tabell eller beställningsregel för ön att visa i rutan.",
+  "sparo": "Ingen linje med tidtabell: varken skärgårdsbåtarna till Idö och Hasselö eller Kalmar länstrafiks båt från Horns udde stannar vid Spårö (tabellerna för 2026 och 2027, lästa 2026-12-29). Taxibåten från Idö Skärgårdskrog och den guidade kajakturen bokas direkt hos företagen, som inte anger någon bokningsgräns för Spårö, så det finns ingen regel eller giltighetstid att visa i rutan.",
+  "torne-furo": "Turbåten från Cementkajen i Haparanda (Laponia Rederi) krävde ingen förbokning sommaren 2026, eftersom rederiet tog emot resenärer utan bokning i mån av plats. Trafiken gick 1 juli till 2 augusti 2026 och inga turer för 2027 var publicerade 29 december 2026, så det finns ingen gällande tabell eller beställningsregel att visa i rutan.",
   "gran": "Ingen linje med tidtabell: Länsstyrelsen anger att man tar sig hit med egen båt eller med bokad båttransport och hänvisar till Nordanstigs turistbyrå, så det finns inga turer med beställningsregel att visa.",
   "kobba-klintar": "Ingen gällande tabell: de fasta turerna med förbindelsebåten från museifartyget Pommern gick 20 juni till 16 augusti 2026, och ingen turlista för 2027 var publicerad hos föreningen 29 december 2026. Föreningen ställer inget krav på förbokning av de fasta turerna. Ordet gäller turer på andra tider, som beställs direkt hos skepparen när vädret tillåter och saknar beställningsgräns.",
   "silverskar": "Ingen linje med tidtabell: ön hyrs ut till en grupp i taget, och anläggningens egen båt från Skatan i Saltvik hämtar bara gäster som har bokat vistelsen. Det finns inga turer med beställningsregel att visa.",

@@ -2,6 +2,8 @@
  * Svalla Wrapped — personliga insights beräknade från en användares turer.
  * Allt körs client-side från en lista trips + ev. tags/check-ins.
  */
+import { arGryningstur, arNattur } from './dygnetsTurer'
+import { platsnamn, platsnyckel } from './platsnamn'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export type InsightTrip = {
@@ -116,14 +118,15 @@ export async function computeInsights(
     .sort((a, b) => b.count - a.count)
 
   // Top places
-  const placeCounts: Record<string, number> = {}
+  const placeCounts = new Map<string, { name: string; count: number }>()
   for (const t of trips) {
-    const p = (t.location_name ?? '').trim()
-    if (!p) continue
-    placeCounts[p] = (placeCounts[p] ?? 0) + 1
+    const nyckel = platsnyckel(t.location_name)
+    if (!nyckel) continue
+    const plats = placeCounts.get(nyckel) ?? { name: platsnamn(t.location_name), count: 0 }
+    plats.count++
+    placeCounts.set(nyckel, plats)
   }
-  const top_places = Object.entries(placeCounts)
-    .map(([name, count]) => ({ name, count }))
+  const top_places = [...placeCounts.values()]
     .sort((a, b) => b.count - a.count)
     .slice(0, 5)
 
@@ -148,8 +151,8 @@ export async function computeInsights(
   const latest_trip = trips.length > 0 ? trips.map(t => t.created_at).sort()[trips.length - 1] : undefined
 
   // Sunrise/sunset
-  const sunrise_trips = trips.filter(t => t.started_at && new Date(t.started_at).getUTCHours() < 7).length
-  const sunset_trips = trips.filter(t => t.ended_at && new Date(t.ended_at).getUTCHours() >= 22).length
+  const sunrise_trips = trips.filter(t => arGryningstur(t.started_at)).length
+  const sunset_trips = trips.filter(t => arNattur(t.ended_at)).length
 
   // Streak
   const longest_streak_weeks = longestStreakWeeks(trips)

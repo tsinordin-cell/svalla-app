@@ -8,6 +8,7 @@ import type { GpxPoint } from '@/lib/gpx'
 import { toast } from '@/components/Toast'
 import Icon from '@/components/Icon'
 import SynlighetVaxel from '@/components/SynlighetVaxel'
+import { doljStartOchMal } from '@/lib/doljStartMal'
 
 const MAX_FILES = 50
 
@@ -141,7 +142,7 @@ export default function ImporteraPage() {
  setFiles(prev => prev.map(e => e.id !== entry.id ? e : { ...e, status: 'saving' }))
 
  const supabase = createClient()
- const routePoints = entry.points.map(p => ({ lat: p.lat, lng: p.lng }))
+ const routePoints = doljStartOchMal(entry.points)
 
  const { data: trip, error } = await supabase
  .from('trips')
@@ -258,7 +259,7 @@ export default function ImporteraPage() {
 
  {files.length > 0 && (
  <div style={{ marginBottom: 12 }}>
- <SynlighetVaxel privat={privat} onChange={setPrivat} flera />
+ <SynlighetVaxel privat={privat} onChange={setPrivat} flera medRutt />
  </div>
  )}
 

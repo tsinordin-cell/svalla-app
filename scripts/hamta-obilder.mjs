@@ -218,6 +218,13 @@ const HANDPLOCKADE = {
   // 2026-12-01, omgång 5: Vinön och Arnö. Vinön: färjan M/S Sedna mellan Hampetorp och Vinön (inga andra fria bilder av ön på Commons). Arnö: Utö hus på södra Arnö.
   vinon: 'MS Sedna 02.JPG',
   arno: 'Utö hus, juli 2018b.jpg',
+  // 2026-12-29, omgång 14.
+  bassholmen: 'Bassholmen.jpg',
+  tjornekalv: 'Tjörnekalv 01.jpg',
+  'lilla-bratton': 'Lilla Brattön från nordväst.JPG',
+  vidinge: 'Vidinge02.jpg',
+  sparo: 'Spårö Båk IMG 8450.jpg',
+  'angso-vasteras': 'Ängsö slott med parken i förgrunden.jpg',
   // 2026-12-29, omgång 13.
   gronskar: 'Grönskär February 2013 01.jpg',
   hogmarso: '154 Furusundsslipen Högmarsö.jpg',

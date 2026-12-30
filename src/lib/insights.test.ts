@@ -164,6 +164,12 @@ describe('computeInsights: top_places', () => {
     expect(r.top_places[0]!.count).toBe(2)
   })
 
+  it('Sandhamn med och utan län är samma plats', async () => {
+    const trips = [trip({ location_name: 'Sandhamn, Stockholms län, Sverige' }), trip({ location_name: 'Sandhamn' }), trip({ location_name: 'Utö' })]
+    const r = await computeInsights(mockSupa(trips), 'u1')
+    expect(r.top_places).toEqual([{ name: 'Sandhamn', count: 2 }, { name: 'Utö', count: 1 }])
+  })
+
   it('ignores trips without location_name', async () => {
     const trips = [trip({ location_name: null }), trip({ location_name: '' })]
     const r = await computeInsights(mockSupa(trips), 'u1')
@@ -213,22 +219,22 @@ describe('computeInsights: active_days', () => {
 
 // ── sunrise / sunset trips ────────────────────────────────────────────────────
 
-describe('computeInsights: sunrise_trips and sunset_trips (UTC)', () => {
-  it('counts sunrise trips (started_at UTC hour < 7)', async () => {
+describe('computeInsights: sunrise_trips and sunset_trips (svensk tid)', () => {
+  it('räknar turer som startade före 07', async () => {
     const trips = [
-      trip({ started_at: '2024-07-01T05:30:00Z' }),  // 05:30 UTC → sunrise
-      trip({ started_at: '2024-07-01T07:00:00Z' }),  // 07:00 UTC → not sunrise
-      trip({ started_at: '2024-07-01T10:00:00Z' }),  // 10:00 UTC → not sunrise
+      trip({ started_at: '2024-07-01T04:30:00Z' }),  // 06:30 i Sverige
+      trip({ started_at: '2024-07-01T05:30:00Z' }),  // 07:30
+      trip({ started_at: '2024-07-01T10:00:00Z' }),  // 12:00
     ]
     const r = await computeInsights(mockSupa(trips), 'u1')
     expect(r.sunrise_trips).toBe(1)
   })
 
-  it('counts sunset trips (ended_at UTC hour >= 22)', async () => {
+  it('räknar turer som slutade efter 22', async () => {
     const trips = [
-      trip({ ended_at: '2024-07-01T22:00:00Z' }),  // 22:00 UTC → sunset
-      trip({ ended_at: '2024-07-01T23:59:00Z' }),  // 23:59 UTC → sunset
-      trip({ ended_at: '2024-07-01T21:59:00Z' }),  // 21:59 UTC → not sunset
+      trip({ ended_at: '2024-07-01T20:00:00Z' }),  // 22:00 i Sverige
+      trip({ ended_at: '2024-07-01T23:00:00Z' }),  // 01:00, kvällen innan
+      trip({ ended_at: '2024-07-01T19:59:00Z' }),  // 21:59
     ]
     const r = await computeInsights(mockSupa(trips), 'u1')
     expect(r.sunset_trips).toBe(2)

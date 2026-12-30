@@ -42,7 +42,7 @@ const ITEMS: LandingItem[] = [
  {
  icon: '⛵',
  title: 'Sandhamn',
- // KÄLLA: Båtturistguidens distanstabell (batturistguide.se/images/pdf/distanstabeller.pdf, läst 2026-08-16): Stockholm–Sandhamn 31 nm. Egen ruttmotor mäter 33,7 nm — 31 är tabellvärdet längs utprickad led.
+ // KÄLLA: Båtturistguidens distanstabell (batturistguide.se/images/pdf/distanstabeller.pdf, läst 2026-08-16): Stockholm–Sandhamn 31 nm. Egen ruttmotor mäter 32,0 nm (2026-12-29, förut 33,7) — 31 är tabellvärdet längs utprickad led.
  description: 'KSSS:s hemmahamn och ytterskärgårdens kronjuvel. Ca 31 sjömil (58 km) från Stockholm, 5 till 8 timmars segling. Sandhamns Värdshus, flera gästhamnar och ett livligt sommarliv. Cinderella trafikerar linjen dagligen under säsong.',
  href: '/o/sandhamn',
  meta: 'Yttre skärgården · 31 sjömil · Cinderella',
@@ -62,7 +62,7 @@ const ITEMS: LandingItem[] = [
  {
  icon: '🏰',
  title: 'Vaxholm',
-  // KÄLLA: src/lib/data/precomputed-routes.json (validated=true) stromkajen_to_vaxholm 20,0 km = 10,8 sjömil (omräknad 2026-12-27 till Vaxholms gästhamn, var 20,1 km; samma dag runt gästhamnens bryggor i stället för över dem, var 19,8 km); går i öppet vatten (Lilla Värtan) och berörs inte av vattenmask-buggen i Skurusundet. Tidigare stod 20 sjömil — km lästa som sjömil.
+  // KÄLLA: src/lib/data/precomputed-routes.json (validated=true) stromkajen_to_vaxholm 20,3 km = 11,0 sjömil (omräknad 2026-12-29 med avstånd till land, var 20,0 km; 2026-12-27 till Vaxholms gästhamn, var 20,1 km; samma dag runt gästhamnens bryggor i stället för över dem, var 19,8 km); går i öppet vatten (Lilla Värtan) och berörs inte av vattenmask-buggen i Skurusundet. Tidigare stod 20 sjömil — km lästa som sjömil.
  description: 'Skärgårdens infartsport: ungefär en timme från Strömkajen med Waxholmsbolaget, 50 min med buss 670, eller ca 11 sjömil med segelbåt. Vaxholms kastell (nuvarande byggnad 1833 till 1863; platsen befästes redan i början av 1500-talet och Gustav Vasas kraftigare fästning kom 1548), charmig trästad, gästhamn och restauranger. Perfekt för en dagsutflykt eller stopphav på väg ut.',
  href: '/o/vaxholm',
  meta: 'Innerskärgården · ca 1 tim med båt',
@@ -81,7 +81,7 @@ const ITEMS: LandingItem[] = [
  description: 'Mellanskärgårdens klassiska seglarö, känd för sin jordgubbstradition och den lugna atmosfären. Bra naturhamnar vid Berg och Ramsmora. Cirka 30 sjömil från Stockholm. Möja passar perfekt som etapp på en längre segeltur norrut.',
  href: '/o/moja',
  // KÄLLA: Båtturistguidens distanstabell (batturistguide.se, läst 2026-08-16): Stockholm–Möja 29 nm
-    // UPPMÄTT: precomputed-routes stromkajen_to_möja 55,0 km = 29,7 NM till Möjaström brygga, validated (omräknad 2026-12-27; var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
+    // UPPMÄTT: precomputed-routes stromkajen_to_möja 56,2 km = 30,3 NM till Möjaström brygga, validated (omräknad 2026-12-29 med avstånd till land, var 55,0 km; 2026-12-27 var 58,7 km till öns mitt, därför "Drygt" → "Cirka"). KÄLLA jordgubbar: visitmoja.se (fiske + jordgubbsodling dominerade; ingen 'Bergs Glass' finns belagd)
     meta: 'Mellanskärgården · 30 sjömil',
  },
  {
@@ -162,7 +162,7 @@ export default function StockholmsSkargardPage() {
  </>
  }
  itemsTitle="Populära destinationer i Stockholms skärgård"
- // UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 58,3 km = 31,5 NM (omräknad 2026-12-27, var 58,2 km). Texten säger 31 sjömil.
+ // UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 59,2 km = 32,0 NM (omräknad 2026-12-29: linjen håller avstånd till land, var 58,3 km = 31,5 NM). Texten står kvar på 31 sjömil, tabellvärdet längs utprickad led (KÄLLA vid Sandhamnskortet ovan), och 58 km ligger mellan tabellens 57,4 km och vår linje.
  itemsDescription="Sex klassiska öar, från Fjäderholmarna 25 minuter från Skeppsbron i Gamla stan till Sandhamn 31 sjömil ut i ytterskärgården."
  items={ITEMS}
  deeperContent={
@@ -233,7 +233,7 @@ export default function StockholmsSkargardPage() {
  Hur långt är det att segla från Stockholm till Sandhamn?
  </h3>
  <p>
- {/* UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 58,3 km = 31,5 NM (omräknad 2026-12-27, var 58,2 km). Texten säger ungefär 31 sjömil. */}
+ {/* UPPMÄTT: precomputed-routes stromkajen_to_sandhamn 59,2 km = 32,0 NM (omräknad 2026-12-29: linjen håller avstånd till land, var 58,3 km = 31,5 NM). Texten står kvar på 31 sjömil, tabellvärdet längs utprickad led (KÄLLA vid Sandhamnskortet ovan), och 58 km ligger mellan tabellens 57,4 km och vår linje. */}
  Det är ungefär 31 sjömil från Stockholms inlopp till Sandhamn, motsvarar knappt 60 kilometer. Med god vind och rätt segeltrim tar det mellan 5 och 8 timmar. Många seglare delar resan på två dagar och gör ett mellanstop i Vaxholm eller vid en ö i mellanskärgården.
  </p>
 

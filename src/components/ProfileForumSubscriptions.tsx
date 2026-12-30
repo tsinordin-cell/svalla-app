@@ -60,7 +60,7 @@ export default function ProfileForumSubscriptions({ userId }: { userId: string }
         marginTop: 12,
         boxShadow: '0 1px 8px rgba(0,45,60,0.07)',
       }}>
-        <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 14 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--txt3)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 14 }}>
           Trådar du följer
         </div>
         {[0, 1, 2].map(i => (
@@ -87,7 +87,7 @@ export default function ProfileForumSubscriptions({ userId }: { userId: string }
       boxShadow: '0 1px 8px rgba(0,45,60,0.07)',
     }}>
       <div style={{
-        fontSize: 10, fontWeight: 600, color: 'var(--txt3)',
+        fontSize: 12, fontWeight: 600, color: 'var(--txt3)',
         textTransform: 'uppercase', letterSpacing: '0.6px',
         marginBottom: 14,
         display: 'flex', alignItems: 'center', gap: 6,
@@ -118,7 +118,7 @@ export default function ProfileForumSubscriptions({ userId }: { userId: string }
             >
               <div style={{
                 display: 'flex', alignItems: 'center', gap: 6,
-                fontSize: 10, fontWeight: 700, color: 'var(--sea)',
+                fontSize: 12, fontWeight: 700, color: 'var(--sea)',
                 textTransform: 'uppercase', letterSpacing: '0.06em',
                 marginBottom: 4,
               }}>
@@ -127,7 +127,7 @@ export default function ProfileForumSubscriptions({ userId }: { userId: string }
                 {t.is_solved && (
                   <span style={{
                     marginLeft: 6,
-                    fontSize: 9, fontWeight: 800,
+                    fontSize: 12, fontWeight: 800,
                     color: '#16a34a',
                     background: 'rgba(34,197,94,0.10)',
                     padding: '1px 6px', borderRadius: 4,
@@ -144,7 +144,7 @@ export default function ProfileForumSubscriptions({ userId }: { userId: string }
               </div>
               <div style={{
                 display: 'flex', alignItems: 'center', gap: 10,
-                fontSize: 11, color: 'var(--txt3)',
+                fontSize: 12, color: 'var(--txt3)',
               }}>
                 <span>{t.reply_count} {t.reply_count === 1 ? 'svar' : 'svar'}</span>
                 <span>·</span>

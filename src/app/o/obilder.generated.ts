@@ -2203,8 +2203,68 @@ export const OBILDER: Record<string, Obild> = {
     "licens": "Public domain",
     "licensUrl": null,
     "kalla": "https://commons.wikimedia.org/wiki/File:Sottunga_view.jpg"
+  },
+  "bassholmen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Bassholmen.jpg/1280px-Bassholmen.jpg",
+    "bredd": 1200,
+    "hojd": 1600,
+    "ar": 2021,
+    "fotograf": "Chris.blom.w",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Bassholmen.jpg"
+  },
+  "tjornekalv": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tj%C3%B6rnekalv_01.jpg/1280px-Tj%C3%B6rnekalv_01.jpg",
+    "bredd": 1200,
+    "hojd": 799,
+    "ar": 2014,
+    "fotograf": "Averater",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Tj%C3%B6rnekalv_01.jpg"
+  },
+  "lilla-bratton": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Lilla_Bratt%C3%B6n_fr%C3%A5n_nordv%C3%A4st.JPG/1280px-Lilla_Bratt%C3%B6n_fr%C3%A5n_nordv%C3%A4st.JPG",
+    "bredd": 1200,
+    "hojd": 663,
+    "ar": 2013,
+    "fotograf": "Eskil Malmberg",
+    "licens": "CC BY-SA 4.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Lilla_Bratt%C3%B6n_fr%C3%A5n_nordv%C3%A4st.JPG"
+  },
+  "vidinge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Vidinge02.jpg/1280px-Vidinge02.jpg",
+    "bredd": 1200,
+    "hojd": 750,
+    "ar": 2011,
+    "fotograf": "Esquilo",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Vidinge02.jpg"
+  },
+  "sparo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sp%C3%A5r%C3%B6_B%C3%A5k_IMG_8450.jpg/960px-Sp%C3%A5r%C3%B6_B%C3%A5k_IMG_8450.jpg",
+    "bredd": 1200,
+    "hojd": 800,
+    "ar": 2006,
+    "fotograf": "Andreas Nilsson",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:Sp%C3%A5r%C3%B6_B%C3%A5k_IMG_8450.jpg"
+  },
+  "angso-vasteras": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/%C3%84ngs%C3%B6_slott_med_parken_i_f%C3%B6rgrunden.jpg/1280px-%C3%84ngs%C3%B6_slott_med_parken_i_f%C3%B6rgrunden.jpg",
+    "bredd": 1200,
+    "hojd": 803,
+    "ar": 2012,
+    "fotograf": "Mnystedt",
+    "licens": "CC BY-SA 3.0",
+    "licensUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kalla": "https://commons.wikimedia.org/wiki/File:%C3%84ngs%C3%B6_slott_med_parken_i_f%C3%B6rgrunden.jpg"
   }
 }
 
 /** Öar med ett publicerbart foto. */
-export const OAR_MED_BILD = 218
+export const OAR_MED_BILD = 224

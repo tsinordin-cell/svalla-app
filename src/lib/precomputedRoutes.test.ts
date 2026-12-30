@@ -145,10 +145,18 @@ describe('precomputed-routes', () => {
     // österifrån (19,8 → 20,0 km). Strömkajen ligger 8 m från kajen i
     // stället för 3 och rutten lämnar den rakt (Sandhamn 58,42 → 58,39 km,
     // som avrundas 58,4 → 58,3). Möja är oförändrad.
-    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20)
-    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(58.3)
+    // 2026-12-29: linjen håller avstånd till land där det finns plats
+    // (AVSTÅND TILL LAND i landMask.ts). Vaxholm 20,0 → 20,3 km, Sandhamn
+    // 58,3 → 59,2 och Möja 55,0 → 56,2. MÄTT: samma led som förut, den nya
+    // linjen ligger som mest 99, 254 och 225 m från den gamla. Sandhamn är nu
+    // 32,0 sjömil i stället för 31,5. Texten på /stockholms-skargard står
+    // kvar på 31 sjömil: den vilar på Båtturistguidens distanstabell (31 nm
+    // längs utprickad led, KÄLLA vid Sandhamnskortet), och bara källraderna
+    // är ändrade.
+    expect(by['stromkajen_to_vaxholm']!.distanceKm).toBe(20.3)
+    expect(by['stromkajen_to_sandhamn']!.distanceKm).toBe(59.2)
     // 2026-12-13: Möja slutar vid Möjaström brygga i stället för öns mitt (58,7 → 55,5 km).
-    expect(by['stromkajen_to_möja']!.distanceKm).toBe(55)
+    expect(by['stromkajen_to_möja']!.distanceKm).toBe(56.2)
   })
 
   it('kända omvägar > 2,5× fågelvägen: listan ska bara krympa', () => {
@@ -263,13 +271,23 @@ describe('precomputed-routes', () => {
     // fågelvägen (2,58 km) gick från 2,507 till 2,491. Vägen är densamma:
     // 24 av linjens 25 punkter står kvar, och den fjärde har blivit två.
     // Ingen rutt kom till i listan.
+    //
+    // 2026-12-29, sedan linjen håller avstånd till land (AVSTÅND TILL LAND i
+    // landMask.ts): två par kom in i listan för att linjen blev längre, inte
+    // för att vägen är en annan. MÄTT: den nya linjen ligger som mest 76 och
+    // 87 m från den gamla.
+    //   - Kungsängen till Stäket, 6,4 → 6,5 km mot 2,58 fågelvägen (2,484 →
+    //     2,523 gånger). Paret gick ur listan samma dag, se ovan.
+    //   - Gustavsberg till Resarö, 27,8 → 28,2 km mot 11,28 (2,465 → 2,501):
+    //     samma väg som de övriga Gustavsbergsparen.
     expect(kvar).toEqual([
       'boson_to_morko', 'fjaderholmarna_to_morko',
       'frihamnen_to_morko', 'gashaga_to_morko',
       'grisslehamn_to_grisslehamn-vastra',
-      'gustavsberg_to_gallno', 'gustavsberg_to_grinda', 'gustavsberg_to_rindo',
+      'gustavsberg_to_gallno', 'gustavsberg_to_grinda', 'gustavsberg_to_resaroe', 'gustavsberg_to_rindo',
       'gustavsberg_to_tynningo', 'gustavsberg_to_vaxholm',
       'haringe_to_morko', 'haringe_to_oaxen', 'kappala_to_morko',
+      'kungsangen_to_staket',
       'morko_to_musko', 'nacka-strand_to_morko', 'nynashamn_to_oaxen',
       'saltsjoqvarn_to_morko', 'saltsjoqvarn_to_oaxen',
       'storholmen_to_morko',
