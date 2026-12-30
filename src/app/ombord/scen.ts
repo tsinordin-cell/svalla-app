@@ -363,13 +363,13 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       padding: { top: Math.max(0, cam.topp.x), bottom: Math.max(0, cam.botten.x), left: 0, right: Math.max(0, cam.hoger.x) },
     })
   }
-  const slapp = (e: { originalEvent?: unknown }) => { if (e.originalEvent && !fri) { fri = true; o.vidFri(true) } }
+  const slapp = (e: { originalEvent?: unknown }) => { if (e.originalEvent && !fri && visad) { fri = true; o.vidFri(true) } }
   // Kameran flyttar kartan varje bildruta, och det avbryter ett drag innan det har börjat.
   // Därför står den still så länge ett finger eller en mus är nere, och släpper helt vid drag.
   const yta = map.getCanvasContainer()
   const ner = () => { haller = true }
   const upp = () => { haller = false }
-  const hjul = () => { if (!fri) { fri = true; o.vidFri(true) } }
+  const hjul = () => { if (!fri && visad) { fri = true; o.vidFri(true) } }
   yta.addEventListener('pointerdown', ner)
   yta.addEventListener('wheel', hjul, { passive: true, capture: true })
   window.addEventListener('pointerup', upp)

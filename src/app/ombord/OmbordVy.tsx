@@ -327,7 +327,7 @@ export default function OmbordVy() {
             ) : (
               <div>
                 <h1>{nu ? nu.namn[sprak] : t.tystRubrik}</h1>
-                <p className="ob-under">{vart && nu ? <><b>{vart}</b> {kannetecken(nu, sprak)}</> : nastaBrygga ? `${t.nasta}: ${nastaBrygga.namn}` : t.framme}</p>
+                <p className="ob-under">{vart && nu ? <><b>{vart}.</b> {kannetecken(nu, sprak)}</> : nastaBrygga ? `${t.nasta}: ${nastaBrygga.namn}` : t.framme}</p>
               </div>
             )}
           </div>

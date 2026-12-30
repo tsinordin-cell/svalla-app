@@ -323,8 +323,8 @@ export const GRINDA: string[] = [
  * Länsstyrelsens beslut skriver 1907 om samma villa. Läst 2026-12-30.
  */
 export const GRINDA_MER = {
-  siffror: [['Folkbokförda 2010', '12'], ['Högsta punkt', '35 m'], ['Land', '178 hektar']],
-  notis: 'Folkbokförda kommer från SCB. 2010 är det senaste året de visar en siffra för Grinda.',
+  siffror: [['Skrivna 2010', '12'], ['Högsta punkt', '35 m'], ['Land', '178 ha']],
+  notis: 'Antalet skrivna på ön kommer från SCB. 2010 är det senaste året de visar en siffra för Grinda.',
   tid: [
     ['1600-talet', 'De första husen', 'Bebyggelsen på Grinda har anor från början av 1600-talet.'],
     ['Runt 1900', 'Krogen vid bryggan', 'Sju gårdar och hus finns på ön. I söder, nära dagens ångbåtsbrygga, ligger en krog.'],
