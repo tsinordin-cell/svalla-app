@@ -200,7 +200,7 @@ export default function EgenVy() {
               </>
             ) : (
               <>
-                <p className="ob-text" aria-live="polite">
+                <p className="ob-text" aria-live={nu ? 'off' : 'polite'}>
                   <span key={nu ? `${nu.klipp.id}${mening}` : fel ? 'fel' : 'tyst'}>
                     {nu ? skrift(nu.rader[mening] ?? '', 'sv') : fel ? 'Telefonen delar inte sin position. Slå på platstjänster för webbläsaren, eller prova den påhittade turen.' : 'Thorkel säger till när det finns något att titta på.'}
                   </span>
