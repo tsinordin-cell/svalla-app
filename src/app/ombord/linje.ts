@@ -1,6 +1,7 @@
 import { BARN } from './fler'
 import { VAXHOLM_BARN } from './vaxholmbarn'
 import { KANNETECKEN, type Klipp, type Ord, type Riktning, type Sprak, type Tur } from './data'
+import { dela } from './dela'
 import { LINJER, VAXHOLM } from './linjer'
 import type { Linje } from './linjetyp'
 
@@ -104,16 +105,71 @@ function arHoger(k: Klipp, riktning: Riktning): boolean {
   return (k.sida === 'h') === (riktning === 'ut')
 }
 
-export function meningar(k: Klipp, sprak: Sprak, riktning: Riktning, barn = false): string[] {
+/** Manusets stycken, med rätt sida ifylld. */
+function stycken(k: Klipp, sprak: Sprak, riktning: Riktning, barn: boolean): string[] {
   const hem = { sv: k.svhem, en: k.enhem, de: k.dehem }[sprak]
   const rad = (barn && (sprak === 'sv' ? VAXHOLM_BARN[k.id]?.[riktning].text : BARN[k.id]?.en)) || (riktning === 'hem' && hem ? hem : k[sprak] ?? k.en)
   const sida = SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
   return rad.map(m => m.replace('{sida}', sida).replace('{sidan}', sida.toLowerCase()))
 }
 
+/** Allt han säger, en mening i taget. Varje mening har en tid i inspelningen. */
+export const meningar = (k: Klipp, sprak: Sprak, riktning: Riktning, barn = false): string[] => stycken(k, sprak, riktning, barn).flatMap(dela)
+
+/** Vilken mening ett stycke börjar med. Minus räknas från slutet. */
+export function meningVid(k: Klipp, sprak: Sprak, riktning: Riktning, barn: boolean, stycke: number): number {
+  return stycken(k, sprak, riktning, barn).slice(0, stycke).flatMap(dela).length
+}
+
+/** Gåtans svar, utan det han säger före och efter. I barnspåret upprepas gåtan först. */
+export function svaret(l: Linje, sprak: Sprak, riktning: Riktning, barn: boolean): { fran: number; text: string[] } {
+  const k = l.klipp.find(x => x.id === l.svar.id)!, fran = meningVid(k, sprak, riktning, barn, barn ? 2 : l.svar.fran)
+  return { fran, text: meningar(k, sprak, riktning, barn).slice(fran, l.svar.till === undefined ? undefined : meningVid(k, sprak, riktning, barn, l.svar.till)) }
+}
+
+const PEKAR = /vänster|höger|on (your|the) (left|right)|\blinks\b|\brechts\b/i
+/** Börjar han med att peka åt vänster eller höger? Den meningen sägs bara när ön ligger där. */
+export const pekarForst = (rader: string[]): boolean => PEKAR.test(rader[0] ?? '')
+
+/** Så många grader från fören ön ligger, räknat åt den sida han pekar, och hur långt bort. */
+export function lagetFor(k: Klipp, km: number, riktning: Riktning, l: Linje): { grader: number; km: number } {
+  const [lat, lng] = mjukPlats(km, l), a = avstand(lat, lng, k.lat!, k.lng!)
+  const v = ((a.kurs - mjukKurs(km, l)) / RAD + (riktning === 'hem' ? 180 : 0)) * (arHoger(k, riktning) ? 1 : -1)
+  return { grader: ((((v + 180) % 360) + 360) % 360) - 180, km: a.km }
+}
+
+/** Ön måste ligga ungefär tvärs och nära när han säger vänster eller höger (Max 2026-12-30). */
+export const TVARS: [fran: number, till: number] = [45, 110]
+export function pekarRatt(k: Klipp, km: number, riktning: Riktning, l: Linje): boolean {
+  if (k.lat === undefined || k.lng === undefined) return false
+  const h = lagetFor(k, km, riktning, l), narmast = motLinjen(k.lat, k.lng, l).bortKm
+  return h.grader >= TVARS[0] && h.grader <= TVARS[1] && h.km <= Math.max(narmast * 2, narmast + 0.25)
+}
+
+/** Vart man ska titta just nu, eller null när ön inte ligger åt något bestämt håll. */
+export function pilen(k: Klipp, km: number, riktning: Riktning, l: Linje): 'h' | 'v' | 'fram' | null {
+  if (k.lat === undefined) return null
+  if (rakt(k, riktning)) return Math.abs(lagetFor(k, km, riktning, l).grader) < 45 ? 'fram' : null
+  return pekarRatt(k, km, riktning, l) ? sidaFor(k, riktning) : null
+}
+
+/** Ligger ön fortfarande tydligt åt sidan, fast båten har hunnit en bit förbi? */
+export function kvarAtSidan(k: Klipp, km: number, riktning: Riktning, l: Linje): boolean {
+  const g = lagetFor(k, km, riktning, l).grader
+  return g > 25 && g < 145
+}
+
+/** De första sekunderna som hoppas över, när ön inte ligger där han pekar. */
+export function hoppaOver(k: Klipp, rader: string[], tider: number[] | undefined, km: number, riktning: Riktning, l: Linje): number {
+  return pekarForst(rader) && !pekarRatt(k, km, riktning, l) ? tider?.[1] ?? 0 : 0
+}
+
+/** Målet dyker upp rakt fram. */
+const rakt = (k: Klipp, riktning: Riktning) => (k.id === 'vaxholm' || k.id === 'sandhamn') && riktning === 'ut'
+
 export function vartTitta(k: Klipp, sprak: Sprak, riktning: Riktning): string {
   if (!k.sida) return ''
-  if ((k.id === 'vaxholm' || k.id === 'sandhamn') && riktning === 'ut') return RAKT_FRAM[sprak]
+  if (rakt(k, riktning)) return RAKT_FRAM[sprak]
   return SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
 }
 
@@ -235,7 +291,8 @@ export function iNarheten(lat: number, lng: number, kurs: number, horda: Readonl
     if (k.lat === undefined || k.lng === undefined || horda.has(k.id)) continue
     const a = avstand(lat, lng, k.lat, k.lng)
     const vinkel = Math.atan2(Math.sin(a.kurs - kurs), Math.cos(a.kurs - kurs))
-    if (a.km > NARA_KM || Math.abs(vinkel) > 1.9) continue
+    // Han pekar åt sidan. Då får ön inte ligga rakt fram eller bakom.
+    if (a.km > NARA_KM || Math.abs(vinkel) < TVARS[0] * RAD || Math.abs(vinkel) > TVARS[1] * RAD) continue
     if (!bast || a.km < bast.km) bast = { klipp: k, km: a.km, sida: vinkel >= 0 ? 'h' : 'v' }
   }
   return bast

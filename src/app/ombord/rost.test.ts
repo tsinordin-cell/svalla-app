@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { klang, KLOCKA_MS, klockanPa, sattKlockan, vack } from './rost'
+import { klang, KLOCKA_MS, klockanPa, meningNu, sattKlockan, vack } from './rost'
 
 /** En ljudyta som bara räknar tonerna. */
 function ljudyta(state: string) {
@@ -29,5 +29,12 @@ describe('skeppsklockan', () => {
     expect([klockanPa(), klang(), toner.length]).toEqual([false, 0, 0])
     sattKlockan(true)
     expect(klang()).toBe(KLOCKA_MS)
+  })
+})
+
+describe('texten', () => {
+  it('byts när meningen börjar, aldrig mer än en tiondels sekund ifrån', () => {
+    const tider = [0.05, 3.2, 7.41]
+    expect([0, 3.1, 3.2, 7.3, 7.41, 60].map(s => meningNu(tider, s))).toEqual([0, 0, 1, 1, 2, 2])
   })
 })

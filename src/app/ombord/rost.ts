@@ -46,6 +46,10 @@ export async function forbered(nycklar: string[]): Promise<boolean> {
 let spelare: HTMLAudioElement | null = null
 let ljudyta: AudioContext | null = null
 
+/** Var i inspelningen han är just nu, i sekunder. Minus medan skeppsklockan klingar ut. null när ingenting spelas. */
+let vidare: (() => number) | null = null
+export const laget = (): number | null => vidare?.() ?? null
+
 /**
  * Körs i trycket som startar en resa. Telefonen släpper bara fram ljud som ett finger har startat,
  * så spelaren och skeppsklockan väcks här, tyst, innan den första historien.
@@ -72,6 +76,9 @@ export function klockanPa(): boolean {
 export function sattKlockan(pa: boolean) {
   try { if (pa) localStorage.removeItem(KLOCKVAL); else localStorage.setItem(KLOCKVAL, 'av') } catch { /* privat läge */ }
 }
+
+/** Ringer klockan före nästa historia? Då ska den slå så här många millisekunder innan båten är framme. */
+export const forslag = (): number => (ljudyta?.state === 'running' && klockanPa() ? KLOCKA_MS : 0)
 
 /** Ett mjukt slag i skeppsklockan. Tonerna räknas fram här, det finns ingen inspelning. Svaret är hur länge Thorkel ska vänta. */
 export function klang(): number {
@@ -126,6 +133,7 @@ export function tyst() {
   gang++
   stada?.()
   stada = null
+  vidare = null
   spelare?.pause()
   try { window.speechSynthesis?.cancel() } catch { /* saknas i en del webbvyer */ }
 }
@@ -146,6 +154,8 @@ type Uppdrag = {
   ljud: boolean
   /** Slå i skeppsklockan först. */
   klocka?: boolean
+  /** Vänta minst så här många millisekunder, medan båten åker dit. */
+  vanta?: number
   /** Hoppa in så här många sekunder in i historien, så att flera telefoner spelar samtidigt. */
   fran?: number
   /** Var i historien man ska vara just nu, i sekunder. Telefoner är olika snabba att börja spela, så läget rättas en gång. */
@@ -154,26 +164,58 @@ type Uppdrag = {
   klar: () => void
 }
 
+/** Meningen som sägs. Den byts en aning före, så att ögat hinner med. */
+export function meningNu(tider: number[], sek: number): number {
+  let n = 0
+  while (n < tider.length - 1 && sek + 0.03 >= tider[n + 1]!) n++
+  return n
+}
+
 export function las(o: Uppdrag) {
   tyst()
   const min = gang
-  const vanta = o.ljud && o.klocka ? klang() : 0
+  const vanta = Math.max(o.ljud && o.klocka ? klang() : 0, o.vanta ?? 0)
   if (vanta) {
-    o.vidMening(0)
-    window.setTimeout(() => { if (min === gang) las({ ...o, klocka: false }) }, vanta)
+    // Texten kommer när han börjar tala, inte före.
+    o.vidMening(-1)
+    const borjar = performance.now() + vanta
+    vidare = () => (performance.now() - borjar) / 1000 + (o.fran ?? 0)
+    window.setTimeout(() => { if (min === gang) las({ ...o, klocka: false, vanta: 0 }) }, vanta)
     return
   }
   const fil = LJUD[o.nyckel]
+  if (!o.ljud && fil) {
+    // Utan ljud går texten på samma tider som rösten.
+    const noll = performance.now() - (o.fran ?? 0) * 1000
+    const nu = () => (performance.now() - noll) / 1000
+    vidare = nu
+    let i = -1
+    const visa = () => {
+      const n = meningNu(fil.tider, nu())
+      if (n !== i) { i = n; o.vidMening(n) }
+      if (nu() >= fil.sek) { if (min === gang) { stada?.(); stada = null; vidare = null; o.klar() } }
+    }
+    const id = window.setInterval(visa, 60)
+    stada = () => window.clearInterval(id)
+    visa()
+    return
+  }
   if (o.ljud && fil) {
     const a = spelare ?? new Audio()
     spelare = a
     let i = -1
+    let bild = 0, borjat = false
+    vidare = () => (borjat ? a.currentTime : o.fran ?? 0)
     const visa = () => {
-      let n = 0
-      fil.tider.forEach((t, k) => { if (a.currentTime >= t) n = k })
+      if (!borjat) return
+      const n = meningNu(fil.tider, a.currentTime)
       if (n !== i) { i = n; o.vidMening(n) }
     }
-    const slut = () => { if (min === gang) { stada?.(); stada = null; o.klar() } }
+    // Varje bildruta: webbläsaren säger annars bara till fyra gånger i sekunden, och då kommer texten efter.
+    const folj = () => { visa(); bild = requestAnimationFrame(folj) }
+    bild = requestAnimationFrame(folj)
+    a.addEventListener('playing', () => { borjat = true }, { once: true })
+    const slut = () => { if (min === gang) { stada?.(); stada = null; vidare = null; o.klar() } }
     a.addEventListener('timeupdate', visa)
     a.addEventListener('ended', slut)
     // Ett samtal eller en annan app stoppar ljudet utan att säga till. Utan det här skulle Thorkel vara tyst resten av resan.
@@ -190,6 +232,7 @@ export function las(o: Uppdrag) {
     a.addEventListener('pause', avbruten)
     stada = () => {
       window.clearInterval(vantar)
+      cancelAnimationFrame(bild)
       a.removeEventListener('timeupdate', visa); a.removeEventListener('ended', slut); a.removeEventListener('pause', avbruten)
     }
     a.muted = false

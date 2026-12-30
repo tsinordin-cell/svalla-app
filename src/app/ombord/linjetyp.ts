@@ -2,7 +2,8 @@ import { SPRAK, type Klipp, type Ord, type Riktning, type Sprak, type Tur } from
 import type { Inspelningar } from './linje16ljud'
 
 export type LinjeId = 'vaxholm' | 'sandhamn' | 'vrango'
-export type Ljudfil = { src: string; tider: number[] }
+/** `tider` är när varje mening börjar och `sek` hur lång filen är, i sekunder. */
+export type Ljudfil = { src: string; tider: number[]; sek: number }
 
 /** Allt som skiljer en båtlinje från en annan. Sidan, kartan och räkningen är desamma. */
 export type Linje = {
@@ -35,11 +36,11 @@ export type Linje = {
   barn: Sprak[]
   /** Platserna som går att trycka på utan att åka: Thorkelansiktena på startsidans karta. Utan listan startar ett tryck provturen där. */
   ansikten?: string[]
-  /** Meningarna som är gåtans svar. */
+  /** Styckena i manuset som är gåtans svar. */
   svar: { id: string; fran: number; till?: number }
   /**
-   * Det som sänktes i vattnet, när svaret handlar om det. Talen är meningen då stenarna faller och då skeppen sjunker.
-   * `slut` är meningen då kartan går tillbaka till båten.
+   * Det som sänktes i vattnet, när svaret handlar om det. Talen är stycket i manuset då stenarna faller och då skeppen sjunker.
+   * `slut` är stycket då kartan går tillbaka till båten.
    */
   sankt?: { lat: number; lng: number; vuxna: [sten: number, skepp: number, slut: number]; barn: [sten: number, skepp: number, slut: number] }
   /** Bolagets egen sida med tidtabeller. Vi skriver inga klockslag själva, de byts flera gånger om året. */
@@ -63,7 +64,7 @@ export const inspelade = (id: LinjeId, klipp: Klipp[], ljud: Record<string, Ljud
 export function byggLjud(id: LinjeId, ljud: Inspelningar): Record<string, Ljudfil> {
   const ut: Record<string, Ljudfil> = {}
   for (const [s] of SPRAK) for (const [k, v] of Object.entries(ljud[s] ?? {})) for (const r of HALL) {
-    ut[nyckel(id, s, k, r)] = { src: v[r].src, tider: v[r].tider }
+    ut[nyckel(id, s, k, r)] = { src: v[r].src, tider: v[r].tider, sek: v[r].sek }
   }
   return ut
 }

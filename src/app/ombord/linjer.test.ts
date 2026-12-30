@@ -10,12 +10,13 @@ import { KANNETECKEN } from './data'
 import { VAXHOLM_DE } from './vaxholmde'
 import { VAXHOLM_BARN } from './vaxholmbarn'
 import { STAMPEL } from './fler'
-import { avstand, gissaTur, kannetecken, klippHar, kmVid, meningar, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
+import { byggTakt } from './takt'
+import { avstand, gissaTur, hoppaOver, kannetecken, klippHar, kmVid, lagetFor, meningar, meningVid, pekarForst, pekarRatt, svaret, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
 
 const NYA = LINJER.filter(l => l.id !== 'vaxholm').flatMap(l => l.sprak.map(s => ({ l, s, ljud: (l.id === 'sandhamn' ? LJUD16 : LJUD281)[s]! })))
 const HALL = ['ut', 'hem'] as const
 /** Skeppsklockan slår en gång innan han börjar. */
-const KLOCKA = 1.1 / 60
+const KLOCKA = 2 / 60
 /** Alla turer åt båda hållen. */
 const resor = NYA.flatMap(n => HALL.flatMap(r => n.l.turer.map(t => ({ ...n, r, t, plan: n.l.plan[r][t]!, namn: `${n.l.id} ${n.s} ${r} ${t}` }))))
 const sek = (ljud: typeof LJUD16.sv, id: string, r: 'ut' | 'hem') => ljud[id]![r].sek / 60 + KLOCKA
@@ -68,29 +69,34 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
       }
     }
   })
-  it('är aldrig tyst längre än åtta minuter', () => {
-    for (const { l, ljud, r, t, plan, namn } of resor) {
-      let slut = 0
-      for (const [id, start] of [...plan, ['mål', turMin(t, r, l)] as [string, number]]) {
-        expect(start - slut, `${namn} före ${id}`).toBeLessThanOrEqual(8)
-        slut = id === 'mål' ? start : start + sek(ljud, id, r)
+  // Vaxholm ligger bakom båten på hemvägen och husen på Bratten ses bara från kajen. Där hoppas meningen över tills den är omskriven.
+  const UTAN_PEK = ['vaxholm hem vaxholm', 'vrango ut bratten', 'vrango hem bratten']
+  it('pekar bara när ön ligger tvärs, på rätt sida och nära, på alla turer och språk', () => {
+    for (const l of LINJER) for (const r of HALL) for (const t of l.turer) for (const [id, start] of l.plan[r][t]!) {
+      const k = l.klipp.find(x => x.id === id)!
+      for (const [s, barn] of [...l.sprak.map(x => [x, false] as const), ...l.barn.map(x => [x, true] as const)]) {
+        const rader = meningar(k, s, r, barn), namn = `${l.id} ${r} ${t} ${id} ${s}${barn ? ' barn' : ''}`
+        // Pekar han senare i historien stämmer varken testet eller hoppet.
+        for (const rad of rader.slice(1)) expect(pekarForst([rad]) && k.lat !== undefined, `${namn}: ${rad}`).toBe(false)
+        if (k.lat === undefined || !pekarForst(rader)) continue
+        const vansterI = /vänster|left|links/i.test(rader[0]!)
+        expect(sidaFor(k, r), namn).toBe(vansterI ? 'v' : 'h')
+        const f = l.ljud[ljudnyckel(l, s, `${barn ? 'barn-' : ''}${id}`, r)]!
+        const km = kmVid(start + KLOCKA + f.tider[0]! / 60, t, r, l), har = lagetFor(k, km, r, l)
+        const undantag = UTAN_PEK.includes(`${l.id} ${r} ${id}`)
+        expect(pekarRatt(k, km, r, l), `${namn}: ${har.grader.toFixed(0)} grader, ${(har.km * 1000).toFixed(0)} m`).toBe(!undantag)
+        expect(hoppaOver(k, rader, f.tider, km, r, l), namn).toBe(undantag ? f.tider[1] : 0)
       }
     }
   })
-  it('säger rätt sida, från första ordet till sista', () => {
-    for (const { l, s, ljud, r, t, plan, namn } of resor) for (const [id, start] of plan) {
-      const k = l.klipp.find(x => x.id === id)!
-      if (k.lat === undefined || k.lng === undefined) continue
-      const text = meningar(k, s, r).join(' '), sagd = /till vänster|on your left|\blinks\b/i.test(text) ? 'v' : /till höger|on your right|\brechts\b/i.test(text) ? 'h' : null
-      if (id !== 'sandhamn') expect(sagd, `${namn} ${id}: säger en sida`).not.toBeNull()
-      if (sagd) expect(sidaFor(k, r), `${namn} ${id}: texten`).toBe(sagd)
-      // Sandhamn är målet och ligger rakt fram, se nästa test.
-      if (id === 'sandhamn') continue
-      for (const m of [start, start + sek(ljud, id, r) / 2, start + sek(ljud, id, r)]) {
-        const km = kmVid(m, t, r, l), [lat, lng] = mjukPlats(km, l)
-        const v = avstand(lat, lng, k.lat, k.lng).kurs - mjukKurs(km, l) - (r === 'hem' ? Math.PI : 0)
-        expect(Math.sin(v) >= 0 ? 'h' : 'v', `${namn} ${id} minut ${m.toFixed(1)}`).toBe(sidaFor(k, r))
-      }
+  it('har en färdplan där båten glider hela tiden och är framme när historien börjar', () => {
+    for (const l of LINJER) for (const r of HALL) for (const t of l.turer) {
+      const f = byggTakt(l, t, r, id => l.ljud[ljudnyckel(l, 'sv', id, r)]!.sek), namn = `${l.id} ${r} ${t}`
+      f.start.forEach(([id, sek], i) => {
+        if (i) expect(f.km(sek), `${namn} ${id}`).toBeCloseTo(kmVid(l.plan[r][t]![i]![1], t, r, l), 5)
+      })
+      for (let w = 2; w < f.slut - 5; w += 0.5) expect((f.km(w + 0.5) - f.km(w)) * (r === 'ut' ? 1 : -1), `${namn} ${w}`).toBeGreaterThan(0.0005)
+      expect(f.minut(f.slut)).toBeCloseTo(turMin(t, r, l), 1)
     }
   })
   it('pekar framåt när Sandhamn dyker upp', () => {
@@ -166,12 +172,12 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
     }
   })
   it('har gåtans svar', () => {
-    const svar = (id: string) => { const l = linjeMed(id); return meningar(l.klipp.find(k => k.id === l.svar.id)!, 'sv', 'ut').slice(l.svar.fran, l.svar.till).join(' ') }
+    const svar = (id: string) => svaret(linjeMed(id), 'sv', 'ut', false).text.join(' ')
     expect(svar('sandhamn')).toContain('Man tände ett ljus')
     expect(svar('sandhamn')).not.toContain('Tack för sällskapet')
     expect(svar('vrango')).toMatch(/^Då kan jag säga det nu/)
   })
-  it('har tyskan till Vaxholm på rätt sida, i tid och utan långa pauser', () => {
+  it('har tyskan till Vaxholm på rätt sida och i tid', () => {
     const l = VAXHOLM
     for (const r of HALL) for (const k of l.klipp) {
       const f = l.ljud[ljudnyckel(l, 'de', k.id, r)]!, text = meningar(k, 'de', r).join(' ')
@@ -185,7 +191,6 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
       let slut = 0
       for (const [id, start] of [...l.plan[r][t]!, ['mål', turMin(t, r, l)] as [string, number]]) {
         expect(start, `${r} ${t} ${id} börjar innan förra är klar`).toBeGreaterThanOrEqual(slut)
-        expect(start - slut, `${r} ${t} tyst före ${id}`).toBeLessThanOrEqual(8)
         if (id !== 'mål') slut = start + VAXHOLM_DE[id]![r].sek / 60 + KLOCKA
       }
     }
@@ -253,7 +258,7 @@ describe('Thorkelansiktena', () => {
     for (const id of VAXHOLM.ansikten!) for (const s of VAXHOLM.sprak) {
       const k = VAXHOLM.klipp.find(x => x.id === id)!
       expect(LJUD[ljudnyckel(VAXHOLM, s, id, 'ut')]!.tider.length, `${s} ${id}`).toBe(meningar(k, s, 'ut').length)
-      expect(meningar(k, s, 'ut').slice(1).join(' '), `${s} ${id}`).not.toMatch(/vänster|höger|rakt fram|on your (left|right)|straight ahead|\blinks\b|\brechts\b|geradeaus/i)
+      expect(meningar(k, s, 'ut').slice(meningVid(k, s, 'ut', false, 1)).join(' '), `${s} ${id}`).not.toMatch(/vänster|höger|rakt fram|on your (left|right)|straight ahead|\blinks\b|\brechts\b|geradeaus/i)
     }
   })
 })

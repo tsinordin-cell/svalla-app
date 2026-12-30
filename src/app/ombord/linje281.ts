@@ -29,11 +29,11 @@ const KLIPP: Klipp[] = [
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/K%C3%B6pstads%C3%B6_September_2012_02.jpg/1280px-K%C3%B6pstads%C3%B6_September_2012_02.jpg", kalla: "https://commons.wikimedia.org/wiki/File:K%C3%B6pstads%C3%B6_September_2012_02.jpg", fotograf: "Arild Vågen", licens: "CC BY-SA 3.0" },
   }),
   klipp('bratten', { sv: "Styrsö Bratten", en: "Styrsö Bratten", de: "Styrsö Bratten" }, {
-    lat: 57.6153, lng: 11.7915, km: 6.0, sida: 'h', o: "styrso",
+    lat: 57.6153, lng: 11.7915, km: 6.6, sida: 'h', o: "styrso",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Styrs%C3%B6_seen_from_the_sea.JPG/1280px-Styrs%C3%B6_seen_from_the_sea.JPG", kalla: "https://commons.wikimedia.org/wiki/File:Styrs%C3%B6_seen_from_the_sea.JPG", fotograf: "Adbar", licens: "CC BY-SA 4.0" },
   }),
   klipp('donso', { sv: "Donsö", en: "Donsö", de: "Donsö" }, {
-    lat: 57.5992, lng: 11.7975, km: 9.4, sida: 'v', o: "donso",
+    lat: 57.5992, lng: 11.7975, km: 9.7, sida: 'v', o: "donso",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Dons%C3%B6_July_2024_02.jpg/1280px-Dons%C3%B6_July_2024_02.jpg", kalla: "https://commons.wikimedia.org/wiki/File:Dons%C3%B6_July_2024_02.jpg", fotograf: "ArildV", licens: "CC BY-SA 4.0" },
   }),
   klipp('stena', { sv: "Han som startade Stena", en: "The man who started Stena", de: "Der Mann, der Stena gründete" }),
@@ -119,12 +119,12 @@ export const VRANGO: Linje = {
   },
   plan: {
     ut: {
-      '35': [['hej', 0.3], ['gata', 0.7], ['aspero', 4.3], ['kopstadso', 8.3], ['bratten', 11.9], ['donso', 19.5], ['stena', 26.6], ['vrango', 33.5], ['slut', 34.9]],
-      '51': [['hej', 0.3], ['gata', 2], ['aspero', 7.5], ['kopstadso', 13.6], ['bratten', 18.6], ['donso', 27.1], ['stena', 35.6], ['vrango', 43.8], ['slut', 50.9]],
+      '35': [['hej', 0.3], ['gata', 0.7], ['aspero', 4.3], ['kopstadso', 8.3], ['bratten', 14.05], ['donso', 26.8], ['stena', 28.2], ['vrango', 33.5], ['slut', 34.9]],
+      '51': [['hej', 0.3], ['gata', 2], ['aspero', 7.5], ['kopstadso', 13.6], ['bratten', 21.05], ['donso', 38.15], ['stena', 40.5], ['vrango', 48.7], ['slut', 50.9]],
     },
     hem: {
-      '35': [['hej', 0.1], ['gata', 0.5], ['vrango', 1.2], ['donso', 7.9], ['stena', 14.3], ['bratten', 20.4], ['kopstadso', 24.6], ['aspero', 29.5], ['slut', 33.9]],
-      '51': [['hej', 0.1], ['gata', 0.5], ['vrango', 2.2], ['donso', 10.7], ['stena', 18.8], ['bratten', 26.7], ['kopstadso', 34.6], ['aspero', 42.8], ['slut', 50.8]],
+      '35': [['hej', 0.1], ['gata', 0.5], ['vrango', 1.2], ['donso', 9], ['stena', 14.3], ['bratten', 21.05], ['kopstadso', 25.05], ['aspero', 29.5], ['slut', 33.9]],
+      '51': [['hej', 0.1], ['gata', 0.5], ['vrango', 1.5], ['donso', 13.9], ['stena', 18.8], ['bratten', 30.05], ['kopstadso', 35.05], ['aspero', 42.8], ['slut', 50.8]],
     },
   },
   ljud: LJUDFILER, sprak: inspelade('vrango', KLIPP, LJUDFILER),

@@ -19,7 +19,7 @@ export type Vy =
   | { typ: 'bat'; sida: 'h' | 'v' }
   /** Framme: ett lugnt varv runt färjan. */
   | { typ: 'runt' }
-  | { typ: 'plats'; lat: number; lng: number; sida?: 'h' | 'v'; zoom?: number }
+  | { typ: 'plats'; lat: number; lng: number; sida?: 'h' | 'v'; zoom?: number; /** Kartan vrids så att båten åker uppåt. */ fram?: boolean }
 
 type Stil = MapLibre.StyleSpecification
 type Lager = MapLibre.LayerSpecification
@@ -415,7 +415,9 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     }
     const kurs = o.bat ? (mjukKurs(o.bat.current.km, L) * 180) / Math.PI + (o.bat.current.riktning === 'hem' ? 180 : 0) : 0
     // Kameran står på andra sidan båten än ön, så att ön alltid ligger bakom färjan.
-    const sida = 'sida' in vy && vy.sida === 'h' ? 76 : -76
+    // Medan Thorkel pekar åker båten uppåt på kartan, så att höger är höger. Några grader snett, annars syns färjan bara bakifrån.
+    const pekar = vy.typ === 'plats' && vy.fram
+    const sida = ('sida' in vy && vy.sida === 'h' ? 1 : -1) * (pekar ? 24 : 76)
     if (vy.typ === 'runt') return { c: b ? [b[1], b[0]] : start.center, z: 13.3, p: 62, b: kurs - 76 + snurr * 5 }
     if (vy.typ === 'plats') {
       // I egen båt står kameran på andra sidan båten än ön, precis som på turen.
