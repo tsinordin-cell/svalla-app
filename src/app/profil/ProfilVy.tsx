@@ -8,8 +8,8 @@ import { IconSailboat } from '@/components/icons/SvallaIcons'
 import { calcStreak, markenAttVisa } from '@/lib/achievements'
 import { antalPlatser } from '@/lib/platsnamn'
 import { isProEnabled } from '@/lib/pro'
-import { profilOmrade } from '@/lib/profilKarta'
-import { nationalitet, narmasteMarke, upplastaSenastForst } from '@/lib/profilVisning'
+import { kartrutter, profilOmrade } from '@/lib/profilKarta'
+import { antalDagar, nationalitet, narmasteMarke, upplastaSenastForst } from '@/lib/profilVisning'
 import { Manader, Marken, Medalj, Rad, Rubrik, Siffror } from './ProfilDelar'
 import ProfilKarta from './ProfilKarta'
 import Turlista from './Turlista'
@@ -18,7 +18,7 @@ import { PROFIL_STIL } from './profilStil'
 
 /**
  * Den egna profilen (2026-12-29, Tom: "premium känsla, kvalité och användarvänlighet").
- * Utseendet "Sjökortet" valde Tom 2026-12-30: den senaste rutten på kartan överst, resten på ett ark.
+ * Utseendet "Sjökortet" valde Tom 2026-12-30: rutterna på kartan överst, resten på ett ark.
  * "Logga en tur" direkt under siffrorna, sedan turerna, öar, märken, det sparade och statistik. Meddelanden ligger bara i toppraden.
  * Här finns ingen hämtning: ProfilKlient hämtar, och /designforslag/profil visar provkonton.
  */
@@ -34,12 +34,10 @@ const SPARAT: { href: string; ikon: IconName; namn: string }[] = [
 
 type ProfilUser = User & Partial<Record<'bio' | 'website' | 'nationality' | 'vessel_type' | 'vessel_name' | 'vessel_model' | 'home_port', string | null>>
 
-export default function ProfilVy({ user, trips, kartTur, foljare, foljer, besoktaOar, sparadeOar, onRedigera, tradar }: {
+export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, sparadeOar, onRedigera, tradar }: {
   user: User
   /** Den senaste först. */
   trips: Trip[]
-  /** Den senaste turen med rutt, för kartan överst. */
-  kartTur: Trip | null
   foljare: number
   foljer: number
   /** null: antalet gick inte att hämta, och då visas ingen siffra. */
@@ -52,6 +50,7 @@ export default function ProfilVy({ user, trips, kartTur, foljare, foljer, besokt
   const u = user as ProfilUser
 
   const mil = trips.reduce((s, t) => s + (t.distance ?? 0), 0)
+  const karta = kartrutter(trips)
   const platser = antalPlatser(trips)
   const streak = calcStreak(trips)
   const upplasta = upplastaSenastForst(trips, streak)
@@ -70,7 +69,7 @@ export default function ProfilVy({ user, trips, kartTur, foljare, foljer, besokt
       <AppTopBar variant="profil" doljPaDesktop overMorkYta />
 
       <div className="pv-karta profil-hero" data-topprad-mork-yta="32">
-        <ProfilKarta tur={kartTur} omrade={profilOmrade([...trips.map(t => t.location_name), u.home_port])} />
+        <ProfilKarta {...karta} omrade={profilOmrade([...trips.map(t => t.location_name), u.home_port])} />
       </div>
 
       <div className="pv-ark"><div className="pv-inre">
@@ -108,7 +107,7 @@ export default function ProfilVy({ user, trips, kartTur, foljare, foljer, besokt
 
         {trips.length > 0 && (
           <>
-            <Siffror turer={trips.length} mil={mil} platser={platser} />
+            <Siffror turer={trips.length} mil={mil} platser={platser} dagar={antalDagar(trips)} />
             <Link className="pv-huvudknapp" href="/logga"><Icon name="plus" size={18} /> Logga en tur</Link>
           </>
         )}
@@ -116,7 +115,7 @@ export default function ProfilVy({ user, trips, kartTur, foljare, foljer, besokt
         {trips.length > 0 ? (
           <section className="pv-del" aria-labelledby="pv-turer">
             <Rubrik id="pv-turer" antal={trips.length}>Mina turer</Rubrik>
-            <Turlista trips={trips} paKartan={kartTur?.id} />
+            <Turlista trips={trips} paKartan={karta.tur?.id} />
           </section>
         ) : (
           <section className="pv-del pv-kort pv-tomt">

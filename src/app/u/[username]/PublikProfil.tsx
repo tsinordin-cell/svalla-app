@@ -16,8 +16,8 @@ import { PROFIL_STIL } from '@/app/profil/profilStil'
 import { calcStreak } from '@/lib/achievements'
 import { formatForumDate } from '@/lib/forum'
 import { antalPlatser } from '@/lib/platsnamn'
-import { profilOmrade } from '@/lib/profilKarta'
-import { medLagomSpar, nationalitet, senasteForst, upplastaSenastForst } from '@/lib/profilVisning'
+import { kartrutter, profilOmrade } from '@/lib/profilKarta'
+import { antalDagar, medLagomSpar, nationalitet, senasteForst, upplastaSenastForst } from '@/lib/profilVisning'
 import type { Trip } from '@/lib/supabase'
 
 /**
@@ -53,7 +53,7 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
   pro: boolean
 }) {
   const trips = senasteForst(osorterade)
-  const kartTur = trips.find(t => (t.route_points?.length ?? 0) >= 2) ?? null
+  const karta = kartrutter(trips)
   const streak = calcStreak(trips)
   const marken = upplastaSenastForst(trips, streak)
   const mil = trips.reduce((s, t) => s + (t.distance ?? 0), 0)
@@ -66,7 +66,7 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
           uppe till höger. Knapparna renderar inget på ens egen profil. */}
       <BackButtonInline fallback="/feed" flytande />
       <div className="pv-karta u-profil-hero">
-        <ProfilKarta tur={kartTur} omrade={profilOmrade([...trips.map(t => t.location_name), user.home_port])} />
+        <ProfilKarta {...karta} omrade={profilOmrade([...trips.map(t => t.location_name), user.home_port])} />
         <div className="u-profil-hero-knappar">
           <FollowPrefsButton followingId={user.id} followingUsername={user.username} iHero />
           <DmButton targetUserId={user.id} targetUsername={user.username} iHero />
@@ -103,7 +103,7 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
           {streak > 1 && <span className="pv-om-rad"><Icon name="fire" size={15} linje /> {streak} veckor i rad</span>}
         </div>
 
-        {trips.length > 0 && <Siffror turer={trips.length} mil={mil} platser={antalPlatser(trips)} />}
+        {trips.length > 0 && <Siffror turer={trips.length} mil={mil} platser={antalPlatser(trips)} dagar={antalDagar(trips)} />}
 
         {/* Flikvalet ligger i ProfileTabs (klient). Servern läser INTE searchParams: det tvingar dynamisk
             rendering, och då får revalidate ingen effekt. Panelerna ritas här på servern. */}
@@ -112,7 +112,7 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
             username={user.username}
             antal={{ turer: trips.length, taggad: taggade.length, forum: tradar.length + svar.length }}
             turer={trips.length > 0
-              ? <Turlista key="turer" trips={medLagomSpar(trips)} paKartan={kartTur?.id} />
+              ? <Turlista key="turer" trips={medLagomSpar(trips)} paKartan={karta.tur?.id} />
               : <div key="tomt" className="pv-kort pv-tomt"><Medalj ikon="sailboat" /><h2>Inga turer ännu</h2><p>{user.username} har inte loggat någon tur på Svalla än.</p></div>}
             taggad={<Turlista key="taggad" trips={medLagomSpar(senasteForst(taggade))} />}
             forum={<Forum key="forum" tradar={tradar} svar={svar} />}

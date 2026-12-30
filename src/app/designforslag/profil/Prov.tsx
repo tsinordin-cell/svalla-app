@@ -11,7 +11,7 @@ export default function Prov({ konto }: { konto: Konto }) {
   } as unknown as User
   return (
     <ProfilVy
-      user={user} trips={TURER[konto]} kartTur={TURER[konto].find(t => t.route_points) ?? null}
+      user={user} trips={TURER[konto]}
       foljare={nytt ? 0 : 6} foljer={nytt ? 0 : 6} besoktaOar={nytt ? 0 : 3} sparadeOar={nytt ? 0 : 2} onRedigera={() => {}}
     />
   )

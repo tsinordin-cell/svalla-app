@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { arstid, FORSTA_TURER, medLagomSpar, perManad, senasteForst, narmasteMarke, nationalitet, senasteManader, turDatum, turFakta, upplastaSenastForst, RAKNADE_MARKEN } from './profilVisning'
+import { antalDagar, arstid, FORSTA_TURER, medLagomSpar, perManad, senasteForst, narmasteMarke, nationalitet, senasteManader, turDatum, turFakta, upplastaSenastForst, RAKNADE_MARKEN } from './profilVisning'
 import { ACHIEVEMENTS, computeUnlocked, type TripForAch } from './achievements'
 
 const nu = new Date('2026-12-30T12:00:00Z')
@@ -104,4 +104,10 @@ it('listan månad för månad: efter turens dag i Sverige, inte när den lades i
     ['Juli 2026', [['juli', 5]]],
     ['Juli 2025', [['gammal', 2]]],
   ])
+})
+
+it('två turer samma svenska dag är en dag på sjön', () => {
+  const t = (started_at: string) => ({ started_at, created_at: '2026-12-01T10:00:00Z' })
+  expect(antalDagar([t('2026-07-01T08:00:00Z'), t('2026-07-01T20:00:00Z'), t('2026-07-01T22:30:00Z')])).toBe(2)
+  expect(antalDagar([])).toBe(0)
 })

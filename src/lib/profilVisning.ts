@@ -16,6 +16,9 @@ const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 
 const MANADER_LANGA = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
 type Dag = { started_at?: string | null; created_at: string }
 
+/** Dagar med minst en tur. Två turer samma dag är en dag på sjön. */
+export const antalDagar = (trips: Dag[]): number => new Set(trips.map(t => svenskDag(t).join('-'))).size
+
 /** Så många turer syns från början: en på kartan och åtta i sidled. */
 export const FORSTA_TURER = 9
 

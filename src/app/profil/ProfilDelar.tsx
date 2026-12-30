@@ -14,11 +14,12 @@ import type { Trip } from '@/lib/supabase'
 /** Texten ligger över kartans nedre del, så rutten läggs i den övre. */
 const KARTANS_NEDERLUFT = 0.34
 
-export function Siffror({ turer, mil, platser }: { turer: number; mil: number; platser: number }) {
+export function Siffror({ turer, mil, platser, dagar }: { turer: number; mil: number; platser: number; dagar: number }) {
   return (
     <dl className="pv-siffror">
       <div><dt>{turer === 1 ? 'tur' : 'turer'}</dt><dd>{turer}</dd></div>
       {mil >= 1 && <div><dt>nautiska mil</dt><dd>{Math.round(mil).toLocaleString('sv-SE')}</dd></div>}
+      {turer > 1 && <div><dt>{dagar === 1 ? 'dag på sjön' : 'dagar på sjön'}</dt><dd>{dagar}</dd></div>}
       <div><dt>{platser === 1 ? 'plats' : 'platser'}</dt><dd>{platser}</dd></div>
     </dl>
   )

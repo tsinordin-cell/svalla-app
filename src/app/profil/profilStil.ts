@@ -2,14 +2,14 @@
 export const PROFIL_STIL = `
 .pv{min-height:100vh;background:var(--bg);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 24px)}
 .pv-karta{position:relative;overflow:hidden;overflow:clip;background:#0d2a40}
-.pv .pv-karta{height:calc(min(52vh,440px) + env(safe-area-inset-top,0px))!important}
+.pv .pv-karta{height:calc(clamp(290px,40vh,340px) + env(safe-area-inset-top,0px))!important}
 .pv-karta-yta{position:absolute;inset:0;pointer-events:none}
 .pv-karta-yta>svg{position:absolute;inset:0;width:100%;height:100%}
 .pv-karta-yta .route-map-attr{right:8px;bottom:36px}
-.pv-karta-skugga{position:sticky;top:0;z-index:1;height:calc(120px + env(safe-area-inset-top,0px));background:linear-gradient(to bottom,rgba(8,28,46,.94),rgba(8,28,46,.7) 45%,transparent);pointer-events:none}
-.pv-kartlapp{position:absolute;z-index:2;left:max(16px,calc(50% - 264px));bottom:66px;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border-radius:14px;background:var(--white);color:var(--txt2);font-size:14px;text-decoration:none;box-shadow:0 4px 18px rgba(0,45,60,.2)}
-.pv-kartlapp>span{min-width:0}
-.pv-kartlapp b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt);font-size:16px}
+.pv-karta-skugga{position:sticky;top:0;z-index:1;height:calc(96px + env(safe-area-inset-top,0px));background:linear-gradient(to bottom,rgba(8,28,46,.94),rgba(8,28,46,.7) 45%,transparent);pointer-events:none}
+.pv-kartlapp{position:absolute;z-index:2;left:max(16px,calc(50% - 264px));bottom:62px;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:14px;background:var(--white);color:var(--txt2);font-size:14px;text-decoration:none;box-shadow:0 4px 18px rgba(0,45,60,.2)}
+.pv-kartlapp>span{min-width:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.pv-kartlapp b{overflow:hidden;text-overflow:ellipsis;color:var(--txt);font-size:16px}
 .pv-ark{position:relative;z-index:2;margin-top:-28px;padding-top:24px;border-radius:28px 28px 0 0;background:var(--bg);box-shadow:0 -6px 24px rgba(0,45,60,.14)}
 .pv-vem{display:flex;align-items:center;gap:16px}
 .pv-vem-text{flex:1;min-width:0}
@@ -21,7 +21,9 @@ export const PROFIL_STIL = `
 [data-theme="dark"] .pv-om>.pv-om-rad{color:#f0a868}
 .pv-knappar{display:flex;gap:8px;margin-top:16px}
 .pv-knappar .pv-knapp{flex:1;justify-content:center}
-.pv-siffror{display:flex;gap:28px;margin:22px 2px 20px}
+.pv-siffror{display:flex;gap:clamp(10px,5vw,28px);margin:22px 2px 20px}
+.pv-siffror dt{white-space:nowrap}
+@media (max-width:374px){.pv-siffror dt{font-size:12px!important}.pv-siffror dd{font-size:24px!important}}
 .pv-siffror>div{display:flex;flex-direction:column-reverse}
 .pv-siffror dd{margin:0;font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1;color:var(--sea);font-variant-numeric:lining-nums tabular-nums}
 .pv-siffror dt{margin-top:4px;font-size:14px;color:var(--txt3)}

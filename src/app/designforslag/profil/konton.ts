@@ -27,7 +27,15 @@ const MANGA: Trip[] = Array.from({ length: 23 }, (_, i) => {
   const dag = new Date(Date.UTC(2026, 9 - Math.floor(i / 4), 26 - (i % 4) * 6, 9)).toISOString()
   return { ...mall, id: `prov-m${i}`, distance: 11.3, duration: 140, started_at: dag, created_at: dag, max_speed_knots: 7 }
 })
-const MANGA_MED_KARTA = MANGA.map((t, i) => (i === 0 || i === 3 ? { ...t, image: null, location_name: 'Sandhamn', route_points: SPAR_SODER } : t))
+const rutt = (...p: [number, number][]) => p.map(([lat, lng]) => ({ lat, lng }))
+/** Flera farvatten: de flesta i Stockholms skärgård och en på västkusten, som inte ska dra ut kartan. */
+const FLER_RUTTER: Record<number, Trip['route_points']> = {
+  2: rutt([59.4, 18.36], [59.38, 18.45], [59.36, 18.55], [59.33, 18.66], [59.29, 18.8], [59.285, 18.91]),
+  7: rutt([59.4, 18.36], [59.42, 18.5], [59.43, 18.62], [59.41, 18.74], [59.4, 18.87]),
+  12: rutt([59.19, 18.63], [59.15, 18.6], [59.08, 18.52], [59.0, 18.42], [58.95, 18.33]),
+  15: rutt([58.35, 11.22], [58.3, 11.3], [58.25, 11.4]),
+}
+const MANGA_MED_KARTA = MANGA.map((t, i) => (i === 0 || i === 3 ? { ...t, image: null, location_name: 'Sandhamn', route_points: SPAR_SODER } : FLER_RUTTER[i] ? { ...t, route_points: FLER_RUTTER[i]! } : t))
 const EN: Trip[] = [FA[1]!]
 
 export const KONTON = { nytt: 'Nytt konto', en: 'En tur', fa: 'Några turer', manga: 'Många turer' } as const
