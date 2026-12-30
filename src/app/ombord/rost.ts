@@ -25,6 +25,41 @@ export async function forbered(nycklar: string[]): Promise<boolean> {
   return true
 }
 let spelare: HTMLAudioElement | null = null
+let ljudyta: AudioContext | null = null
+
+/**
+ * Körs i trycket som startar en resa. Telefonen släpper bara fram ljud som ett finger har startat,
+ * så spelaren och skeppsklockan väcks här, tyst, innan den första historien.
+ */
+export function vack(fil?: string) {
+  try {
+    ljudyta ??= new AudioContext()
+    void ljudyta.resume()
+  } catch { /* äldre webbläsare får vara utan klocka */ }
+  if (!fil || spelare) return
+  const a = new Audio(fil)
+  spelare = a
+  a.muted = true
+  a.play().then(() => { if (a.muted) { a.pause(); a.currentTime = 0 } }).catch(() => {}).finally(() => { a.muted = false })
+}
+
+/** Skeppsklockan: ett slag innan Thorkel börjar, så att man hinner titta upp. Svaret är hur länge den låter. */
+function klang(): number {
+  const y = ljudyta
+  if (!y || y.state !== 'running') return 0
+  const nu = y.currentTime
+  for (const [hz, styrka, tid] of [[1046, 0.16, 1.5], [2093, 0.07, 0.9], [2794, 0.045, 0.6], [4186, 0.02, 0.35]] as const) {
+    const ton = y.createOscillator(), volym = y.createGain()
+    ton.frequency.value = hz
+    volym.gain.setValueAtTime(0, nu)
+    volym.gain.linearRampToValueAtTime(styrka, nu + 0.006)
+    volym.gain.exponentialRampToValueAtTime(0.0001, nu + tid)
+    ton.connect(volym).connect(y.destination)
+    ton.start(nu)
+    ton.stop(nu + tid)
+  }
+  return 1100
+}
 let stada: (() => void) | null = null
 
 export function tyst() {
@@ -47,6 +82,10 @@ type Uppdrag = {
   rader: string[]
   sprak: Sprak
   ljud: boolean
+  /** Slå i skeppsklockan först. */
+  klocka?: boolean
+  /** Hoppa in så här många sekunder in i historien, så att flera telefoner spelar samtidigt. */
+  fran?: number
   vidMening: (i: number) => void
   klar: () => void
 }
@@ -54,6 +93,12 @@ type Uppdrag = {
 export function las(o: Uppdrag) {
   tyst()
   const min = gang
+  const vanta = o.ljud && o.klocka ? klang() : 0
+  if (vanta) {
+    o.vidMening(0)
+    window.setTimeout(() => { if (min === gang) las({ ...o, klocka: false }) }, vanta)
+    return
+  }
   const fil = LJUDFILER[o.nyckel]
   if (o.ljud && fil) {
     const a = spelare ?? new Audio()
@@ -68,12 +113,16 @@ export function las(o: Uppdrag) {
     a.addEventListener('timeupdate', visa)
     a.addEventListener('ended', slut)
     stada = () => { a.removeEventListener('timeupdate', visa); a.removeEventListener('ended', slut) }
+    a.muted = false
     a.src = sparade.get(fil.src) ?? fil.src
+    const fran = o.fran ?? 0
+    if (fran > 0.4) a.addEventListener('loadedmetadata', () => { if (min === gang) a.currentTime = Math.min(fran, Math.max(0, a.duration - 0.05)) }, { once: true })
     // Får ljudet inte spela går texten ändå.
     a.play().catch(() => { if (min === gang) las({ ...o, ljud: false }) })
     return
   }
-  let i = 0
+  let i = 0, hopp = o.fran ?? 0
+  while (i < o.rader.length && hopp > 1) hopp -= o.rader[i++]!.split(/\s+/).length / 2.2 + 0.35
   const nasta = () => {
     if (min !== gang) return
     if (i >= o.rader.length) { o.klar(); return }

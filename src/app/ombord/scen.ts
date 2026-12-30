@@ -12,7 +12,7 @@ import { mjukKurs, mjukPlats, tillPunkt } from './linje'
 import { spridNalar } from '@/app/planera/[id]/spridNalar'
 
 export type Lage = 'vantar' | 'nasta' | 'nu' | 'klar'
-export type Nal = { id: string; namn: string; lat: number; lng: number; lage: Lage }
+export type Nal = { id: string; namn: string; lat: number; lng: number; lage: Lage; liten?: boolean }
 export type Vy =
   | { typ: 'allt' }
   | { typ: 'bat'; sida: 'h' | 'v' }
@@ -164,6 +164,8 @@ export type Scen = {
   vy(v: Vy, behallFri?: boolean): void
   luft(topp: number, botten: number, hoger: number): void
   folj(): void
+  /** Egen båt, utan linje: färjan ligger där telefonen är. */
+  egen(lat: number, lng: number, kurs: number): void
   bort(): void
 }
 
@@ -229,7 +231,8 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
 
   // Färjan från heron.
   let skepp: MapLibre.Marker | null = null, vand: HTMLElement | null = null
-  if (o.bat) {
+  let egen: { lat: number; lng: number; kurs: number } | null = null
+  const byggSkepp = () => {
     const e = document.createElement('div')
     e.className = 'ob-farja'
     e.style.width = `${BAT_PX}px`
@@ -239,6 +242,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     skepp = new ML.Marker({ element: e, anchor: 'bottom', offset: [0, 9] }).setLngLat(RAK[0]!).addTo(map)
     e.style.zIndex = '5'
   }
+  if (o.bat) byggSkepp()
 
   const markorer = new Map<string, { m: MapLibre.Marker; e: HTMLElement }>()
   const ritaNalar = () => {
@@ -257,6 +261,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       p.e.classList.toggle('ob-nal-nu', n.lage === 'nu')
       p.e.classList.toggle('ob-nal-klar', n.lage === 'klar')
       p.e.classList.toggle('ob-nal-nasta', n.lage === 'nasta')
+      p.e.classList.toggle('ob-nal-liten', !!n.liten)
       p.e.style.zIndex = n.lage === 'nu' ? '6' : '3'
       p.e.setAttribute('aria-label', n.namn)
       p.e.querySelector('i')!.textContent = n.namn
@@ -267,7 +272,10 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     if (nal.length < 2) return
     const z = map.getZoom()
     ruta.classList.toggle('ob-langt', z < 11.6)
-    const dx = spridNalar(nal.map(n => map.project([n.lng, n.lat])), z < 11.6 ? 33 : 54)
+    // Långt ute är de små bara prickar och behöver inte flytta på sig.
+    const stora = nal.filter(n => z >= 11.6 || !n.liten || n.lage === 'nu')
+    const flytt = spridNalar(stora.map(n => map.project([n.lng, n.lat])), z < 11.6 ? 33 : 54)
+    const dx = nal.map(n => { const i = stora.indexOf(n); return i < 0 ? 0 : flytt[i]! })
     // Mjukt mot sin plats, så att figurerna inte hoppar när kameran rör sig.
     nal.forEach((n, i) => {
       const till = n.lage === 'nu' ? 0 : dx[i]!, fran = skjutna.get(n.id) ?? till
@@ -344,6 +352,12 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
         if (Math.abs(km - senKm) > 0.004) { senKm = km; map.setPaintProperty('ob-linje', 'line-gradient', framsteg(km)) }
       }
     }
+    if (!o.bat && egen && skepp && vand) {
+      skepp.setLngLat([egen.lng, egen.lat])
+      const rel = egen.kurs - (map.getBearing() * Math.PI) / 180
+      const b = Math.max(-1, Math.min(1, Math.sin(rel) * 1.5))
+      vand.style.transform = `scale(.8) scaleX(${Math.abs(b) < 0.28 ? 0.28 * (Math.sign(b) || 1) : b})`
+    }
     if (nu - senSpread > 120) { senSpread = nu; spridUt() }
     if (fri || haller || !visad) return
     const m = mal()
@@ -404,6 +418,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     },
     luft(t, b, h) { topp = t; botten = b; hoger = h },
     folj: taTillbaka,
+    egen(lat, lng, kurs) { egen = { lat, lng, kurs }; if (!skepp) byggSkepp() },
     bort() {
       slut = true
       window.removeEventListener('pointerup', upp)

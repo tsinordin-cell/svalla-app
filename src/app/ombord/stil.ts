@@ -177,7 +177,51 @@ export const OB_CSS = `
 .ob-steg{list-style:none;counter-reset:s;margin:14px 0 0;padding:0;display:grid;gap:12px}
 .ob-steg li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4}
 .ob-steg li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--sea-knapp);color:white;font-weight:700}
-@media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}
+.ob-dold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ob-tva{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ob-bjuden{margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.ob-bjuden p{margin:0;font-size:16px;font-weight:700}
+.ob-bjuden .ob-start{margin-top:10px}
+.ob-stampel{flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--txt3);border:2px dashed color-mix(in srgb,var(--txt3) 45%,transparent);transition:color .3s,border-color .3s,background .3s}
+.ob-stampel[data-har="true"]{color:var(--acc-text,var(--acc));border:2.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:inset 0 0 0 3px var(--white),inset 0 0 0 4px color-mix(in srgb,var(--acc) 55%,transparent);animation:ob-stampla .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ob-stampla{from{transform:scale(2.1) rotate(-14deg);opacity:0}}
+.ob-ser{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 16px 8px 8px;border-radius:14px;border:1.5px solid var(--ob-linje);color:var(--txt);font-size:16px;font-weight:700;line-height:1.25;animation:ob-text .4s ease both}
+.ob-ser>span+span{flex:1}
+.ob-ser small{display:block;font-size:14px;font-weight:400;color:var(--txt3)}
+.ob-ser>svg{color:var(--sea)}
+.ob-ser-klar{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.ob-ser-klar>svg{color:var(--acc-text,var(--acc))}
+.ob-antal{font-size:14px;font-weight:600;color:var(--txt3);margin-left:6px}
+.ob-stamplar{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}
+.ob-stamplar li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.25;text-align:center;color:var(--txt2);overflow-wrap:anywhere}
+.ob-stamplar .ob-stampel{width:62px;height:62px}
+.ob-svar{margin-top:24px;padding:18px;border-radius:20px;background:var(--thor);color:var(--thor-cream)}
+.ob .ob-svar h2{margin:8px 0 6px;color:inherit;font-family:var(--font-playfair,'Playfair Display'),Georgia,serif;font-size:24px}
+.ob-svar p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.ob-lankknapp{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:700;color:var(--sea)}
+.ob-svar .ob-lankknapp{color:inherit;margin-top:4px}
+.ob-ihop{display:flex;gap:16px;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--sea) 8%,transparent)}
+.ob-ihop strong{font-size:16px}
+.ob-ihop p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--txt2)}
+.ob-kod{display:block;width:128px;height:128px;flex:none;background:white;border-radius:8px}
+.ob-koder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ob-koder li{padding:14px;border-radius:20px;border:1px solid var(--ob-linje);font-size:14px;line-height:1.4;color:var(--txt2)}
+.ob-koder .ob-kod{width:100%;height:auto;aspect-ratio:1;margin-bottom:10px}
+.ob-koder strong{display:block;font-size:16px;color:var(--txt)}
+.ob-par{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px;line-height:1.4}
+.ob-par th,.ob-par td{text-align:left;vertical-align:top;padding:11px 10px 11px 0;border-top:1px solid var(--ob-linje)}
+.ob-par thead th,.ob-par thead td{border-top:0;font-size:14px;color:var(--txt3)}
+.ob-par tbody th{font-size:14px;font-weight:700;color:var(--txt2);width:26%}
+.ob-krav{list-style:none;margin:18px 0 0;padding:0}
+.ob-krav li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--ob-linje);font-size:16px;line-height:1.45;color:var(--txt2)}
+.ob-krav svg{flex:none;margin-top:2px;color:var(--acc-text,var(--acc))}
+.ob-krav strong{display:block;color:var(--txt)}
+.ob-krav a{color:var(--sea)}
+.ob-smal{max-width:720px}
+.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-pin{width:14px;height:14px;border-width:2.5px;background:var(--sea-knapp)}
+.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-pin img,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-stang,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-fot{display:none}
+.ob-langt .ob-nal-liten.ob-nal-klar .ob-pin{background:var(--acc)}
+@media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-text span,.ob-ser,.ob-stampel,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}
 @media (max-width:350px){.ob-glas{padding-left:12px;padding-right:12px;gap:6px}.ob-flikar{gap:0}.ob-flikar a{padding:0 6px}.ob-kallor{left:12px;right:12px;white-space:normal}}
 @media (min-width:900px){
   .ob-grid{display:grid;grid-template-columns:minmax(0,1fr) 460px;height:100vh}
@@ -188,6 +232,7 @@ export const OB_CSS = `
   .ob-iden-topp{height:380px}
   .ob-iden-text{padding:36px 40px 60px}
   .ob-iden-kort{grid-template-columns:repeat(3,1fr)}
+  .ob-koder{grid-template-columns:repeat(4,1fr)}
   .ob-glas{padding:20px 24px 0}
   .ob-vykort{width:300px;right:24px;top:84px;padding:8px 8px 0}
   .ob-vykort figcaption{display:block;font-size:16px;font-weight:700;line-height:1.2;padding:10px 6px 12px}

@@ -1,3 +1,4 @@
+import { BARN } from './fler'
 import { KANNETECKEN, LANGD_KM, PLAN, RUTT, TIDER, type Klipp, type Riktning, type Sprak, type Tur } from './data'
 
 /** Rät linje mellan punkterna i en stigande tabell. */
@@ -67,9 +68,9 @@ function arHoger(k: Klipp, riktning: Riktning): boolean {
   return (k.sida === 'h') === (riktning === 'ut')
 }
 
-export function meningar(k: Klipp, sprak: Sprak, riktning: Riktning): string[] {
+export function meningar(k: Klipp, sprak: Sprak, riktning: Riktning, barn = false): string[] {
   const hem = sprak === 'sv' ? k.svhem : k.enhem
-  const rad = riktning === 'hem' && hem ? hem : k[sprak]
+  const rad = (barn && BARN[k.id]?.[sprak]) || (riktning === 'hem' && hem ? hem : k[sprak])
   return rad.map(m => m.replace('{sida}', SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']))
 }
 
@@ -86,9 +87,14 @@ export const kannetecken = (k: Klipp, sprak: Sprak): string => KANNETECKEN[k.id]
 const ARTAL: Record<string, string> = {
   artonhundrafyrtiofem: '1845', nittonhundranittio: '1990', nittonhundraett: '1901', nittonhundrafyrtio: '1940',
   nittonhundratre: '1903', nittonhundranittiotvå: '1992', artonhundrasjuttiofyra: '1874', sextonhundratolv: '1612',
-  sjuttonhundranitton: '1719', etthundrafemtiosex: '156', nittonhundrafyrtiosju: '1947',
+  sjuttonhundranitton: '1719', etthundrafemtiosex: '156', nittonhundrafyrtiosju: '1947', nittonhundranittioett: '1991',
+  nittonhundrafyrtiosex: '1946', nittonhundranittiofem: '1995', nittonhundrasjuttiotre: '1973', nittonhundrasjuttiofyra: '1974',
+  nittonhundranittiosju: '1997', nittonhundra: '1900', sjuttonhundratjugotalet: '1720-talet', tvåtusentalet: '2000-talet',
 }
 const ARTAL_EN: Array<[RegExp, string]> = [
+  [/nineteen ninety one/i, '1991'], [/nineteen ninety five/i, '1995'], [/nineteen ninety seven/i, '1997'], [/nineteen forty six/i, '1946'],
+  [/nineteen seventy three/i, '1973'], [/nineteen seventy four/i, '1974'], [/nineteen thirties/i, '1930s'], [/seventeen twenties/i, '1720s'],
+  [/early two thousands/i, 'early 2000s'], [/nineteen hundred\b/i, '1900'],
   [/eighteen forty five/i, '1845'], [/nineteen ninety two/i, '1992'], [/nineteen ninety/i, '1990'],
   [/nineteen oh one/i, '1901'], [/nineteen oh three/i, '1903'], [/nineteen forty/i, '1940'],
   [/eighteen seventy four/i, '1874'], [/sixteen twelve/i, '1612'], [/seventeen nineteen/i, '1719'],
@@ -130,3 +136,34 @@ export function tillPunkt(lat: number, lng: number, kursen: number, hoger: numbe
 
 /** Vilken sida av båten platsen ligger på i färdriktningen. */
 export const sidaFor = (k: Klipp, riktning: Riktning): 'h' | 'v' => (arHoger(k, riktning) ? 'h' : 'v')
+
+/** Så länge tar klippet ungefär, i sekunder. Samma takt som när texten läses utan inspelning. */
+export const langd = (rader: string[]): number => rader.reduce((s, r) => s + r.split(/\s+/).length / 2.2 + 0.35, 0)
+
+/** Så nära ska man vara i en egen båt innan Thorkel börjar, i kilometer. */
+export const NARA_KM = 0.9
+
+/** Avstånd i kilometer och kurs i radianer från norr. */
+export function avstand(lat: number, lng: number, tillLat: number, tillLng: number): { km: number; kurs: number } {
+  const n = (tillLat - lat) * KM_PER_GRAD, o = (tillLng - lng) * KM_PER_GRAD * Math.cos(lat * RAD)
+  return { km: Math.hypot(n, o), kurs: Math.atan2(o, n) }
+}
+
+/**
+ * Egen båt, utan linje: närmaste plats som inte är hörd och som inte redan ligger akterut.
+ * Sidan räknas från båtens kurs.
+ */
+export function iNarheten(lat: number, lng: number, kurs: number, horda: ReadonlySet<string>, platser: Klipp[]): { klipp: Klipp; km: number; sida: 'h' | 'v' } | null {
+  let bast: { klipp: Klipp; km: number; sida: 'h' | 'v' } | null = null
+  for (const k of platser) {
+    if (k.lat === undefined || k.lng === undefined || horda.has(k.id)) continue
+    const a = avstand(lat, lng, k.lat, k.lng)
+    const vinkel = Math.atan2(Math.sin(a.kurs - kurs), Math.cos(a.kurs - kurs))
+    if (a.km > NARA_KM || Math.abs(vinkel) > 1.9) continue
+    if (!bast || a.km < bast.km) bast = { klipp: k, km: a.km, sida: vinkel >= 0 ? 'h' : 'v' }
+  }
+  return bast
+}
+
+/** Den inspelning som säger rätt sida. Turens röst finns i två varianter, en per håll. */
+export const hallFor = (k: Klipp, sida: 'h' | 'v'): Riktning => (k.sida === sida ? 'ut' : 'hem')

@@ -5,6 +5,8 @@
  * {sida} byts mot "Till höger" eller "Till vänster" efter färdriktningen.
  * `sida` gäller på väg ut mot Vaxholm. `km` är var på linjen platsen ligger närmast.
  */
+import { FLER } from './fler'
+
 export type Sprak = 'sv' | 'en'
 export type Riktning = 'ut' | 'hem'
 export type Tur = '55' | '80'
@@ -23,9 +25,11 @@ export type Klipp = {
   en: string[]
   svhem?: string[]
   enhem?: string[]
+  /** Visas som en prick när kartan är långt ute, så att figurerna inte trängs. */
+  liten?: boolean
 }
 
-export const KLIPP: Klipp[] = [
+const FORSTA: Klipp[] = [
   {
     id: "hej",
     namn: { sv: "Välkommen ombord", en: "Welcome aboard" },
@@ -209,11 +213,15 @@ export const KLIPP: Klipp[] = [
   },
 ]
 
+/** Hela turen i ordning från Strömkajen. Hälsningen och gåtan har ingen plats och kommer först. */
+export const KLIPP: Klipp[] = [...FORSTA, ...FLER].sort((a, b) => (a.km ?? 0) - (b.km ?? 0))
+
 /**
  * Det man ser från båten, så att man vet vilken ö Thorkel menar.
  * KÄLLA: fotona i KLIPP. Kastellholmen även sfv.se ("det större tornet", "örlogsflaggan har hissats här"),
  * Stora Höggarn även Lidingö stads kulturmiljöprogram ("Cisternparkerna dominerar hela nordöstra och norra delen av ön"),
  * Vaxholms kastell även destinationvaxholm.se ("30,000 granite blocks"). Läst 2026-12-30.
+ * De nya platserna: fotona i FLER, som är tagna från vattnet eller från andra stranden.
  */
 export const KANNETECKEN: Record<string, Record<Sprak, string>> = {
   kastell: { sv: 'Det röda slottet med torn och flagga', en: 'The red castle with a tower and a flag' },
@@ -223,6 +231,13 @@ export const KANNETECKEN: Record<string, Record<Sprak, string>> = {
   hoggarn: { sv: 'De stora runda cisternerna vid vattnet', en: 'The big round tanks by the water' },
   tynningo: { sv: 'Skog, och sommarvillor längs stranden', en: 'Forest, and summer villas along the shore' },
   vaxholm: { sv: 'Den grå stenborgen på en egen liten ö', en: 'The grey stone fortress on its own little island' },
+  waldemar: { sv: 'Det ljusa slottet med kvarnen bredvid', en: 'The pale mansion with the windmill beside it' },
+  finnboda: { sv: 'Bostadshusen vid vattnet, under berget', en: 'The apartment buildings by the water, below the hill' },
+  blockhus: { sv: 'Det gula huset med rött tak, precis vid vattnet', en: 'The yellow house with a red roof, right by the water' },
+  milles: { sv: 'Den höga bågen med en figur på toppen', en: 'The tall arc with a figure at the top' },
+  telegraf: { sv: 'De röda tegelhusen vid stranden, under höghusen', en: 'The red brick buildings by the shore, below the tower blocks' },
+  hasselud: { sv: 'Det långa mörka huset högst upp i skogen', en: 'The long dark building high up in the forest' },
+  gashaga: { sv: 'De ljusa husen precis vid vattnet', en: 'The pale buildings right by the water' },
 }
 
 /** Linjen: latitud, longitud och kilometer från Strömkajen. */
@@ -269,12 +284,12 @@ export const TIDER: Record<Tur, Array<[number, number]>> = {
 /** När varje historia börjar, i minuter från avgång. Uträknat så att de inte krockar med bryggorna. */
 export const PLAN: Record<Riktning, Record<Tur, Array<[string, number]>>> = {
   ut: {
-    '55': [["hej", 0.3], ["kastell", 3.11], ["beck", 5.94], ["kvarn", 11.92], ["fjader", 17.79], ["hoggarn", 39.75], ["tynningo", 50.05], ["vaxholm", 53.01]],
-    '80': [["hej", 0.3], ["kastell", 3.74], ["beck", 7.09], ["kvarn", 14.22], ["fjader", 22.74], ["hoggarn", 54.36], ["tynningo", 68.85], ["vaxholm", 78.01]],
+    '55': [["hej", 0.3], ["gata", 1.3], ["kastell", 3.11], ["beck", 5.94], ["waldemar", 7.6], ["finnboda", 9.4], ["kvarn", 11.92], ["blockhus", 13.4], ["milles", 15.75], ["fjader", 17.79], ["telegraf", 24], ["hasselud", 25.7], ["gashaga", 32.75], ["hoggarn", 39.75], ["tynningo", 50.05], ["vaxholm", 53.01]],
+    '80': [["hej", 0.3], ["gata", 1.3], ["kastell", 3.74], ["beck", 7.09], ["waldemar", 9], ["finnboda", 11.1], ["kvarn", 14.22], ["blockhus", 16.2], ["milles", 18.7], ["fjader", 22.74], ["telegraf", 33.1], ["hasselud", 36.6], ["gashaga", 43.75], ["hoggarn", 54.36], ["tynningo", 68.85], ["vaxholm", 78.01]],
   },
   hem: {
-    '55': [["hej", 0.3], ["vaxholm", 1.18], ["tynningo", 4.47], ["hoggarn", 14.62], ["fjader", 36.48], ["kvarn", 42.32], ["beck", 48.55], ["kastell", 51.31]],
-    '80': [["hej", 0.3], ["vaxholm", 1.18], ["tynningo", 10.75], ["hoggarn", 25.01], ["fjader", 56.53], ["kvarn", 65.03], ["beck", 72.39], ["kastell", 75.68]],
+    '55': [["hej", 0.3], ["vaxholm", 1.18], ["gata", 2.4], ["tynningo", 4.47], ["hoggarn", 14.62], ["gashaga", 21.6], ["hasselud", 26.4], ["telegraf", 29.4], ["fjader", 36.48], ["milles", 38.6], ["blockhus", 40.75], ["kvarn", 42.32], ["finnboda", 44.7], ["waldemar", 46.4], ["beck", 48.55], ["kastell", 51.31]],
+    '80': [["hej", 0.3], ["vaxholm", 1.18], ["gata", 2.4], ["tynningo", 10.75], ["hoggarn", 25.01], ["gashaga", 35.6], ["hasselud", 40.4], ["telegraf", 44.2], ["fjader", 56.53], ["milles", 60.6], ["blockhus", 63], ["kvarn", 65.03], ["finnboda", 67.9], ["waldemar", 70], ["beck", 72.39], ["kastell", 75.68]],
   },
 }
 

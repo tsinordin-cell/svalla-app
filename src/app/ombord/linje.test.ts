@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { BRYGGOR, KLIPP, LANGD_KM, PLAN, RUTT } from './data'
-import { klippHar, kmVid, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
+import { BARN, FLER, STAMPEL } from './fler'
+import { qrRutor } from './qr'
+import { hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
 
 const klipp = (id: string) => KLIPP.find(k => k.id === id)!
 
@@ -58,6 +60,52 @@ describe('Thorkel ombord', () => {
     expect(lat).toBeCloseTo(59.36 + 1 / 111.32, 4)
     expect(lng).toBeCloseTo(18.2, 6)
     expect(tillPunkt(59.36, 18.2, 0, 100, 0)[0]).toBeGreaterThan(18.2)
+  })
+  it('har de nya platserna på rätt sida', () => {
+    for (const k of FLER) {
+      if (k.lat === undefined || k.lng === undefined || k.km === undefined) continue
+      const [lat, lng] = mjukPlats(k.km)
+      const v = Math.atan2((k.lng - lng) * Math.cos((lat * Math.PI) / 180), k.lat - lat) - mjukKurs(k.km)
+      expect(Math.sin(v) >= 0 ? 'h' : 'v', k.id).toBe(k.sida)
+    }
+  })
+  it('hinner klart med en historia innan nästa börjar', () => {
+    for (const r of ['ut', 'hem'] as const) for (const t of ['55', '80'] as const) {
+      PLAN[r][t].slice(0, -1).forEach(([id, start], i) => {
+        expect(start + langd(meningar(klipp(id), 'sv', r)) / 60, `${r} ${t} ${id}`).toBeLessThan(PLAN[r][t][i + 1]![1])
+      })
+    }
+  })
+  it('spelar varje ny historia på båten, åt båda hållen', () => {
+    for (const r of ['ut', 'hem'] as const) for (const k of FLER) {
+      if (k.km === undefined) continue
+      const start = PLAN[r]['55'].find(p => p[0] === k.id)![1]
+      expect(klippHar(kmVid(start + 0.05, '55', r), r, k), `${r} ${k.id}`).toBe(true)
+    }
+  })
+  it('har barnspår till varje historia och stämpel till varje plats', () => {
+    for (const k of KLIPP) {
+      expect(BARN[k.id]?.sv.length, k.id).toBeGreaterThan(0)
+      expect(BARN[k.id]?.en.length, k.id).toBe(BARN[k.id]?.sv.length)
+      if (k.lat !== undefined) expect(k.id in STAMPEL, k.id).toBe(true)
+    }
+  })
+  it('hittar närmaste ö i en egen båt och pekar åt rätt håll', () => {
+    const f = klipp('fjader')
+    const lat = f.lat! - 0.004, lng = f.lng! - 0.004
+    expect(iNarheten(lat, lng, 0, new Set(), KLIPP)).toMatchObject({ klipp: { id: 'fjader' }, sida: 'h' })
+    expect(iNarheten(lat, lng, Math.PI / 2, new Set(), KLIPP)?.sida).toBe('v')
+    // Ligger ön redan bakom båten är han tyst.
+    expect(iNarheten(lat, lng, -Math.PI * 0.8, new Set(), KLIPP)?.klipp.id).not.toBe('fjader')
+    expect(iNarheten(lat, lng, 0, new Set(['fjader']), KLIPP)?.klipp.id).not.toBe('fjader')
+    expect(iNarheten(59, 18.9, 0, new Set(), KLIPP)).toBeNull()
+    expect([hallFor(f, 'v'), hallFor(f, 'h')]).toEqual(['ut', 'hem'])
+  })
+  it('gör en kod med rätt storlek och säger till när texten är för lång', () => {
+    const m = qrRutor('https://svalla.se/ombord?q=biljett')
+    expect(m.length).toBe(29)
+    expect(m.every(r => r.length === 29)).toBe(true)
+    expect(() => qrRutor('x'.repeat(200))).toThrow()
   })
   it('vet vilken sida ön ligger på', () => {
     expect(sidaFor(klipp('fjader'), 'ut')).toBe('v')
