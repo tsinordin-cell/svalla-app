@@ -150,7 +150,8 @@ export function FragaThorkel() {
 }
 
 export function GuidePaVattnet({ antalKrogar }: { antalKrogar: number }) {
-  // Telefonen visar /upptack live. Den laddas bara på bred skärm, i mobilen är man redan i telefonen.
+  // Telefonen visar en stillbild av /upptack (tagen 2026-12-30). En hel levande karta här var tung att scrolla förbi.
+  // Den laddas bara på bred skärm, i mobilen är man redan i telefonen.
   const [bred, setBred] = useState(false)
   useEffect(() => { setBred(window.matchMedia('(min-width:901px)').matches) }, [])
   return (
@@ -169,17 +170,8 @@ export function GuidePaVattnet({ antalKrogar }: { antalKrogar: number }) {
         </div>
         {bred && (
           <div className="sd-telefon" aria-hidden="true">
-            <iframe src="/upptack" title="Svalla i mobilen" loading="lazy" tabIndex={-1}
-              onLoad={e => {
-                try {
-                  const d = e.currentTarget.contentDocument
-                  if (d?.head && !d.getElementById('sd-tyst')) {
-                    const s = d.createElement('style'); s.id = 'sd-tyst'
-                    s.textContent = '[role=dialog],.fb-ruta,.fb-flytande,.skip-link{display:none!important}'
-                    d.head.appendChild(s)
-                  }
-                } catch { /* ramen går inte att läsa */ }
-              }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/start/telefon-upptack.webp" alt="" width={560} height={1040} loading="lazy" decoding="async" />
           </div>
         )}
       </div>
@@ -267,7 +259,7 @@ const CSS = `
 .sd-guide-text li{font-size:14.5px;line-height:1.5;color:#3d5865;padding-left:18px;border-left:3px solid #1e5c82}
 .sd-guide-text li b{display:block;color:#0d2440;font-size:15.5px}
 .sd-telefon{width:300px;height:520px;border-radius:38px 38px 0 0;border:10px solid #14202a;border-bottom:none;background:#fff;overflow:hidden;align-self:end;box-shadow:0 20px 50px rgba(13,36,64,.25)}
-.sd-telefon iframe{width:390px;height:728px;border:none;transform:scale(.718);transform-origin:0 0;pointer-events:none;background:#fff}
+.sd-telefon img{display:block;width:100%;height:auto}
 .sd-krog{max-width:1100px;margin:0 auto;background:#0d2440;color:#fff;border-radius:0 0 28px 28px;padding:36px 48px;display:flex;gap:32px;align-items:center;justify-content:space-between}
 .sd-krog h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px;color:#fff;font-weight:400}
 .sd-krog p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.82);max-width:600px}
