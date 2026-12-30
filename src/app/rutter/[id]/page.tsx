@@ -7,7 +7,7 @@ import type { Tour } from '@/lib/supabase'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
-import RouteMap from '@/components/RouteMapClient'
+import TurKarta from './TurKarta'
 import Icon from '@/components/Icon'
 import BookmarkButton from '@/components/BookmarkButton'
 import type { Metadata } from 'next'
@@ -15,7 +15,8 @@ import { emojiToIcon } from '@/lib/iconMap'
 import { metaBeskrivning } from '@/lib/metaBeskrivning'
 import { turTitel } from '@/lib/turTitel'
 import { platserLangsTuren, turMal, turMeta, turStopp, visaTur } from '@/lib/turVisning'
-import { turLinje } from '@/lib/turLinje'
+import { segelLinje, turLinjer } from '@/lib/turLinje'
+import { turensBatar } from '@/lib/turBat'
 
 // CACHEBAR (rester efter revisionen, 2026-10-07): sidan läser bara publik
 // data (tours och restaurants har publik läspolicy) och behöver inte veta vem
@@ -97,7 +98,11 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
   const t = visaTur(data as unknown as Tour)
   const mal = turMal(t.slug)
   const stopp = turStopp(t.waypoints)
-  const linje = turLinje(t.slug)
+  // Turens vägar: den vanliga och vägarna runt för låga broar. Kartan väljer
+  // mellan dem efter besökarens båt (TurKarta.tsx). Platserna längs turen
+  // följer segelbåtens väg, den som alla turens båtar kan gå.
+  const linjer = turLinjer(t.slug)
+  const linje = segelLinje(linjer)
 
   // Platser längs turen: högst 2 km från den ritade linjen, utspridda längs
   // vägen (platserLangsTuren). Bara platserna i rutan runt turen hämtas, sida
@@ -192,10 +197,11 @@ export default async function TourPage({ params }: { params: Promise<{ id: strin
 
       <div style={{ maxWidth: 600, margin: '0 auto', padding: '0 14px' }}>
         {/* Kartan: stoppen, och sjövägen bara när ruttmotorn har räknat fram
-            den och landkontrollen godkänt den (src/lib/turLinje.ts). */}
+            den och landkontrollen godkänt den (src/lib/turLinje.ts). Går
+            vägen under en låg bro väljer besökaren båt och får sin väg. */}
         {stopp.length >= 2 && (
           <div style={{ margin: '16px 0' }}>
-            <RouteMap stopp={stopp} linje={linje} height="280px" />
+            <TurKarta stopp={stopp} linjer={linjer} batar={turensBatar(t.transport_types)} />
           </div>
         )}
 

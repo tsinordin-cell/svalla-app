@@ -2,10 +2,11 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
-import { turLinje } from './turLinje'
+import { raknaLinjer, segelLinje, turLinje, turLinjer } from './turLinje'
+import { turForBat } from './turBat'
 import { TUR_HAMNAR, turStopp, type TurAnde } from './turVisning'
 import { hamnMedId } from './planner-client'
-import { validatePathLand } from './landMask'
+import { validatePathLand, vagIRastervatten } from './landMask'
 import { passagerLangsRutt } from './farbaraPassager'
 import { haversineKm } from './viaRutt'
 import { broarLangsRutt } from './broar'
@@ -139,6 +140,17 @@ const PROVADE: Record<string, { km: number; punkter: number; avtryck: string }> 
 }
 
 /**
+ * Turens vanliga väg (den sökningen föredrar) där den inte är segelbåtens:
+ * den ritas för en båt som går under bron. Sandhamn: vägen som provades mot kartan 2026-12-29 (se
+ * ovan) och provades om 2026-12-30: 0 prov på land av 118 709 prov var
+ * halv meter, ingen brygga korsas, inget område med tillträdesförbud inom
+ * 100 m. Den går under bron på Skarpövägen mellan Rindö och Skarpö, 3,5 m.
+ */
+const PROVADE_VANLIG: Record<string, { km: number; punkter: number; avtryck: string; broar: string[] }> = {
+  'stockholm-sandhamn': { km: 59.2, punkter: 93, avtryck: 'e4afcc4516b39abd', broar: ['Bron på Skarpövägen mellan Rindö och Skarpö'] },
+}
+
+/**
  * Trånga sund och broar en turs linje går genom fast tursidan inte visar dem.
  * Tom i dag. En rad här ska ha skälet, och vad som är läst om passagen.
  */
@@ -192,10 +204,11 @@ describe('turLinje: turförslagens sjöväg', () => {
       it('går inte genom något av de trånga sunden', () => {
         // Sundens mittlinjer är sedan 2026-12-26 räknade ur kartan och provade
         // mot den (src/lib/passagezoner.test.ts), så linjen i sig håller. Men
-        // ett sund har begränsningar (djupgående, bro), och tursidan visar dem
-        // inte: LÄST I KODEN samma dag, passagerLangsRutt anropas bara av
-        // ruttplanerarens två API:er. En tur genom ett sund ska alltså vänta
-        // tills tursidan kan visa passagens begränsning.
+        // ett sund har begränsningar (djupgående, bro), och delningsbilden,
+        // som ritar den här linjen, visar dem inte. Tursidan skriver sedan
+        // 2026-12-30 ut broar och sund på den väg den ritar (TurKarta.tsx),
+        // men bara för turer med en låg bro. En tur genom ett sund ska alltså
+        // vänta tills någon har tagit ställning till den.
         //
         // 2026-12-29 syntes det här att turen till Sandhamn gick under bron
         // på Skarpövägen (3,5 m). Sedan 2026-12-30 läggs linjen för en
@@ -204,13 +217,52 @@ describe('turLinje: turförslagens sjöväg', () => {
       })
 
       it('går inte under någon bro som en segelbåt inte går under, och inte under någon bro vi inte känner', () => {
-        // Tursidan säger inte vilken båt läsaren har och visar inga broar,
-        // så linjen ska gå att segla som den är ritad. turLinje ger ingen
-        // linje alls när det inte går, och det här testet håller ögonen på
-        // att den regeln inte tas bort.
+        // Delningsbilden och platserna längs turen följer den här linjen
+        // utan att säga vilken båt den är räknad för och utan att visa
+        // några broar, så den ska gå att segla som den är ritad. Regeln i
+        // sig (segelLinje ger ingen linje alls när det inte går) prövas i
+        // 'segelLinje' längre ner och i turLinjeUtanVag.test.ts.
         const broar = broarLangsRutt(linje!)
         expect(broar.filter(t => !t.bro).length).toBe(0)
         expect(forLagaPaVagen(linje!, FORVALD_HOJD_M.segel).map(b => b.namn)).toEqual([])
+      })
+
+      it('den vanliga vägen är den som provades mot kartan', () => {
+        const linjer = turLinjer(slug)!
+        const prov = PROVADE_VANLIG[slug]
+        if (!prov) {
+          // Utan steg är den vanliga vägen också segelbåtens, och den är provad ovan.
+          expect(linjer.steg).toEqual([])
+          expect(linjer.vanlig.path).toEqual(linje)
+          return
+        }
+        expect(linjer.vanlig.km).toBe(prov.km)
+        expect(linjer.vanlig.path.length).toBe(prov.punkter)
+        expect(createHash('sha256').update(JSON.stringify(linjer.vanlig.path)).digest('hex').slice(0, 16)).toBe(prov.avtryck)
+        expect(linjer.vanlig.passager.map(p => p.namn)).toEqual(prov.broar)
+      })
+
+      it('varje båt får en väg den går under, och varje bro på den vägen står utskriven', () => {
+        const linjer = turLinjer(slug)!
+        expect(linjer.steg.map(s => s.over)).toEqual([...linjer.steg.map(s => s.over)].sort((a, b) => a - b))
+        for (const steg of linjer.steg) {
+          // Ett steg utan väg betyder att någon båt inte kommer fram: det ska
+          // någon ha tagit ställning till innan turen läggs ut.
+          expect(steg.path, `väg runt bron på ${steg.over} m`).not.toBeNull()
+          const kontroll = validatePathLand(steg.path!)
+          expect(kontroll.ok && kontroll.coverage === 'full').toBe(true)
+          expect(vagIRastervatten(steg.path!).ok).toBe(true)
+        }
+        for (const [profil, hojd] of Object.entries(FORVALD_HOJD_M)) {
+          const v = turForBat(linjer, hojd)
+          expect(v.forLaga, profil).toEqual([])
+          expect(v.besked?.ton ?? 'info', profil).toBe('info')
+          // Broarna tursidan skriver ut är precis de som linjen korsar.
+          expect(v.passager.filter(p => p.bro).map(p => p.namn).sort(), profil)
+            .toEqual([...new Set(broarLangsRutt(v.path).map(t => t.bro?.namn ?? 'okänd'))].sort())
+        }
+        // Segelbåtens väg är den som delningsbilden ritar.
+        expect(turForBat(linjer, FORVALD_HOJD_M.segel).path).toEqual(linje)
       })
 
       it('ingen delsträcka är ett långt rakt streck', () => {
@@ -260,6 +312,57 @@ describe('turStopp: vad kartan visar som stopp', () => {
   })
 })
 
+describe('stegen på riktiga vägar med andra broar än turernas', () => {
+  // VARFÖR: turerna har en enda låg bro. De här två hamnparen prövar det
+  // turerna inte gör (granskningen 2026-12-30): en bro som öppnas, och en
+  // väg runt som är kortare än den vanliga.
+  const hamn = (id: string): [number, number] => {
+    const h = hamnMedId(id)!
+    return [h.lat, h.lng]
+  }
+
+  it('en bro som öppnas ger inget steg: Hammarby sjöstad till Strömkajen, under Danviksbron', () => {
+    const linjer = raknaLinjer([hamn('hammarby-sjostad'), hamn('stromkajen')])!
+    expect(broarLangsRutt(linjer.vanlig.path).map(t => t.bro?.namn)).toContain('Danviksbron')
+    expect(linjer.steg).toEqual([])
+    expect(segelLinje(linjer)).toEqual(linjer.vanlig.path)
+  })
+
+  it('Strömkajen till Bosön: ett steg för Lidingöbroarna, och vägen runt går inte under någon för låg bro', () => {
+    const linjer = raknaLinjer([hamn('stromkajen'), hamn('boson')])!
+    expect(linjer.steg.map(s => s.over)).toEqual([4.3])
+    const runt = linjer.steg[0]!.path!
+    expect(forLagaPaVagen(runt, FORVALD_HOJD_M.segel)).toEqual([])
+    expect(validatePathLand(runt).ok).toBe(true)
+    // En motorbåt på 3 m går under broarna, en på 4 m gör det inte.
+    expect(turForBat(linjer, 3).path).toBe(linjer.vanlig.path)
+    expect(turForBat(linjer, 4).path).toBe(runt)
+    expect(forLagaPaVagen(turForBat(linjer, 4).path, 4)).toEqual([])
+  })
+})
+
+describe('segelLinje', () => {
+  // En kort linje tvärs över en bro som finns i kartan men inte i registret
+  // (58,7436 N 17,3877 E, MÄTT 2026-12-30: en bro på linjen, okänd).
+  const UNDER_OKAND_BRO: [number, number][] = [[58.7441, 17.38648], [58.74313, 17.38894]]
+  const FRITT: [number, number][] = [[59.30, 18.90], [59.31, 18.92]]
+
+  it('ger ingen linje när segelbåtens väg går under en bro vi inte känner', () => {
+    expect(broarLangsRutt(UNDER_OKAND_BRO).filter(t => t.bro === null).length).toBe(1)
+    expect(segelLinje({ vanlig: { path: UNDER_OKAND_BRO, km: 0.2, passager: [] }, steg: [] })).toBeNull()
+    // Också när det är vägen runt en låg bro som går under den okända.
+    expect(segelLinje({ vanlig: { path: FRITT, km: 1.6, passager: [] }, steg: [{ over: 3.5, path: UNDER_OKAND_BRO, km: 0.2, passager: [] }] })).toBeNull()
+  })
+
+  it('ger vägen runt när den vanliga går under en för låg bro, och den vanliga när inget steg finns', () => {
+    expect(broarLangsRutt(FRITT)).toEqual([])
+    expect(segelLinje({ vanlig: { path: UNDER_OKAND_BRO, km: 0.2, passager: [] }, steg: [{ over: 3.5, path: FRITT, km: 1.6, passager: [] }] })).toBe(FRITT)
+    expect(segelLinje({ vanlig: { path: FRITT, km: 1.6, passager: [] }, steg: [] })).toBe(FRITT)
+    expect(segelLinje({ vanlig: { path: FRITT, km: 1.6, passager: [] }, steg: [{ over: 3.5, path: null, km: null, passager: [] }] })).toBeNull()
+    expect(segelLinje(null)).toBeNull()
+  })
+})
+
 describe('turens karta och delningsbild ritar bara den kontrollerade linjen', () => {
   const karta = kalla('src/components/RouteMap.tsx')
   const sida = kalla('src/app/rutter/[id]/page.tsx')
@@ -268,7 +371,15 @@ describe('turens karta och delningsbild ritar bara den kontrollerade linjen', ()
   it('kartan ritar varje linje ur egenskapen linje, aldrig ur stoppen', () => {
     const anrop = karta.match(/L\.polyline\(\s*(\w+)/g) ?? []
     expect(anrop.length).toBeGreaterThanOrEqual(1)
-    for (const a of anrop) expect(a.replace(/\s+/g, '')).toBe('L.polyline(linje')
+    // Linjen ritas ur linjeRef, som bara får sitt värde ur egenskapen linje:
+    // så kan linjen bytas (vald båt) utan att kartan ritas om.
+    for (const a of anrop) expect(a.replace(/\s+/g, '')).toBe('L.polyline(nu')
+    expect(karta).toMatch(/const linjeRef = useRef\(linje\)/)
+    expect(karta).toMatch(/const nu = linjeRef\.current/)
+    expect(karta.match(/linjeRef\.current = \w+/g)).toEqual(['linjeRef.current = linje'])
+    const flyttar = karta.match(/setLatLngs\(\w+\)/g) ?? []
+    expect(flyttar.length).toBe(2)
+    for (const a of flyttar) expect(a).toBe('setLatLngs(linje)')
   })
 
   it('kartan har ingen streckad skiss kvar', () => {
@@ -276,10 +387,16 @@ describe('turens karta och delningsbild ritar bara den kontrollerade linjen', ()
     expect(karta).not.toMatch(/Skiss längs vägpunkter/)
   })
 
-  it('sidan räknar linjen med turLinje och skickar den till kartan', () => {
-    expect(sida).toMatch(/const linje = turLinje\(t\.slug\)/)
-    expect(sida).toMatch(/<RouteMap stopp=\{stopp\} linje=\{linje\}/)
-    expect(sida).not.toMatch(/<RouteMap waypoints=/)
+  it('sidan räknar vägarna med turLinjer, och kartan ritar bara en av dem', () => {
+    expect(sida).toMatch(/const linjer = turLinjer\(t\.slug\)/)
+    expect(sida).toMatch(/<TurKarta stopp=\{stopp\} linjer=\{linjer\}/)
+    expect(sida).not.toMatch(/<RouteMap/)
+    const val = kalla('src/app/rutter/[id]/TurKarta.tsx')
+    const kartor = val.match(/<RouteMap [^>]*>/g) ?? []
+    expect(kartor.length).toBe(2)
+    for (const k of kartor) expect(k).toMatch(/linje=\{(?:null|visas\.path)\}/)
+    expect(val).toMatch(/const visas = turForBat\(linjer, batHojd\)/)
+    expect(val).not.toMatch(/waypoints=/)
   })
 
   it('delningsbilden hämtar linjen från turLinje och läser inte turens handsatta punkter', () => {
