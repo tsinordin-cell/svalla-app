@@ -68,6 +68,18 @@ export const OB_CSS = `
 .ob-skylt svg{width:124px;height:124px;flex:none;background:white;border-radius:14px}
 .ob-skylt strong{display:block;font-family:var(--font-playfair,'Playfair Display'),Georgia,serif;font-size:24px;line-height:1.15}
 .ob-skylt span{display:block;margin-top:8px;font-size:14px;line-height:1.4}
+.ob-siffror-o div{padding-right:8px}
+.ob-siffror-o dt{line-height:1.25}
+.ob-siffror-o{align-items:end}
+.ob-tid{list-style:none;margin:22px 0 0;padding:0}
+.ob-tid li{position:relative;padding:0 0 22px 28px}
+.ob-tid li:before{content:'';position:absolute;left:5px;top:12px;bottom:-6px;width:2px;background:color-mix(in srgb,var(--acc) 34%,transparent)}
+.ob-tid li:last-child:before{display:none}
+.ob-tid li:after{content:'';position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:999px;box-sizing:border-box;background:var(--white);border:3px solid var(--acc)}
+.ob-tid span{display:block;font-size:14px;font-weight:700;line-height:20px;color:var(--acc-text,var(--acc))}
+.ob-tid h3{margin:1px 0 0;font-size:18px;line-height:1.25;font-weight:700;color:var(--txt)}
+.ob-tid p{margin:4px 0 0;font-size:16px;line-height:1.45;color:var(--txt2)}
+.ob-kallrad{margin-top:0}
 /* Sajtens flytande knappar och Thorkels hälsning låg ovanpå spelaren. */
 .fb-flytande,.fb-liten-ruta{display:none!important}
 .ob-sparat{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;font-size:14px;line-height:1.35;color:var(--txt3)}

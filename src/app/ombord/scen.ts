@@ -160,7 +160,8 @@ const kortaste = (fran: number, till: number) => fran + ((((till - fran) % 360) 
 
 export type Scen = {
   nalar(lista: Nal[]): void
-  vy(v: Vy): void
+  /** behallFri: den som har dragit i kartan får stå kvar där. */
+  vy(v: Vy, behallFri?: boolean): void
   luft(topp: number, botten: number, hoger: number): void
   folj(): void
   bort(): void
@@ -178,7 +179,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
 }): Promise<Scen> {
   const lugn = window.matchMedia('(prefers-reduced-motion:reduce)').matches
   const RAK = RUTT.map(p => [p[1], p[0]] as Punkt)
-  let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, hoger = 0, fri = false, slut = false, raf = 0
+  let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, hoger = 0, fri = false, haller = false, slut = false, raf = 0
 
   const start = o.bat ? { center: [18.22, 59.362] as Punkt, zoom: 9 } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
   let mork = arMork()
@@ -261,12 +262,19 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       p.e.querySelector('i')!.textContent = n.namn
     }
   }
+  const skjutna = new Map<string, number>()
   const spridUt = () => {
     if (nal.length < 2) return
     const z = map.getZoom()
     ruta.classList.toggle('ob-langt', z < 11.6)
     const dx = spridNalar(nal.map(n => map.project([n.lng, n.lat])), z < 11.6 ? 33 : 54)
-    nal.forEach((n, i) => markorer.get(n.id)?.m.setOffset([n.lage === 'nu' ? 0 : dx[i]!, 0]))
+    // Mjukt mot sin plats, så att figurerna inte hoppar när kameran rör sig.
+    nal.forEach((n, i) => {
+      const till = n.lage === 'nu' ? 0 : dx[i]!, fran = skjutna.get(n.id) ?? till
+      const nytt = Math.abs(till - fran) < 0.6 ? till : fran + (till - fran) * 0.3
+      skjutna.set(n.id, nytt)
+      markorer.get(n.id)?.m.setOffset([nytt, 0])
+    })
   }
 
   // ── Kameran ────────────────────────────────────────────────────────────
@@ -286,7 +294,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
       const zx = Math.log2((w * 360) / (512 * Math.max(0.01, g.getEast() - g.getWest())))
       const zy = Math.log2((h * 2 * Math.PI) / (512 * Math.max(0.0002, y(g.getNorth()) - y(g.getSouth()))))
-      return { c: [g.getCenter().lng, g.getCenter().lat], z: Math.min(12.5, zx, zy + 0.1), p: 34, b: Math.sin(snurr * 0.16) * 5 }
+      return { c: [g.getCenter().lng, g.getCenter().lat], z: Math.min(12.5, zx, zy + 0.1), p: 34, b: 0 }
     }
     const kurs = o.bat ? (mjukKurs(o.bat.current.km) * 180) / Math.PI + (o.bat.current.riktning === 'hem' ? 180 : 0) : 0
     // Kameran står på andra sidan båten än ön, så att ön alltid ligger bakom färjan.
@@ -337,7 +345,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       }
     }
     if (nu - senSpread > 120) { senSpread = nu; spridUt() }
-    if (fri || !visad) return
+    if (fri || haller || !visad) return
     const m = mal()
     m.b = kortaste(cam.kurs.x, m.b)
     if (lugn) {
@@ -356,6 +364,16 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     })
   }
   const slapp = (e: { originalEvent?: unknown }) => { if (e.originalEvent && !fri) { fri = true; o.vidFri(true) } }
+  // Kameran flyttar kartan varje bildruta, och det avbryter ett drag innan det har börjat.
+  // Därför står den still så länge ett finger eller en mus är nere, och släpper helt vid drag.
+  const yta = map.getCanvasContainer()
+  const ner = () => { haller = true }
+  const upp = () => { haller = false }
+  const hjul = () => { if (!fri) { fri = true; o.vidFri(true) } }
+  yta.addEventListener('pointerdown', ner)
+  yta.addEventListener('wheel', hjul, { passive: true, capture: true })
+  window.addEventListener('pointerup', upp)
+  window.addEventListener('pointercancel', upp)
   map.on('dragstart', slapp)
   map.on('zoomstart', slapp)
   map.on('rotatestart', slapp)
@@ -377,15 +395,20 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   }
   return {
     nalar(lista) { nal = lista; ritaNalar(); spridUt(); tand() },
-    vy(v) {
+    vy(v, behallFri = false) {
       if (v.typ !== vy.typ) snurr = 0
       vy = v
       namnen()
       tand()
-      taTillbaka()
+      if (!behallFri) taTillbaka()
     },
     luft(t, b, h) { topp = t; botten = b; hoger = h },
     folj: taTillbaka,
-    bort() { slut = true; cancelAnimationFrame(raf); tema.disconnect(); map.remove() },
+    bort() {
+      slut = true
+      window.removeEventListener('pointerup', upp)
+      window.removeEventListener('pointercancel', upp)
+      cancelAnimationFrame(raf); tema.disconnect(); map.remove()
+    },
   }
 }

@@ -209,6 +209,22 @@ export const KLIPP: Klipp[] = [
   },
 ]
 
+/**
+ * Det man ser från båten, så att man vet vilken ö Thorkel menar.
+ * KÄLLA: fotona i KLIPP. Kastellholmen även sfv.se ("det större tornet", "örlogsflaggan har hissats här"),
+ * Stora Höggarn även Lidingö stads kulturmiljöprogram ("Cisternparkerna dominerar hela nordöstra och norra delen av ön"),
+ * Vaxholms kastell även destinationvaxholm.se ("30,000 granite blocks"). Läst 2026-12-30.
+ */
+export const KANNETECKEN: Record<string, Record<Sprak, string>> = {
+  kastell: { sv: 'Det röda slottet med torn och flagga', en: 'The red castle with a tower and a flag' },
+  beck: { sv: 'Varvet med dockorna, intill Djurgården', en: 'The shipyard with the docks, next to Djurgården' },
+  kvarn: { sv: 'Det stora röda tegelhuset vid vattnet', en: 'The big red brick building by the water' },
+  fjader: { sv: 'De röda trähusen vid hamnen', en: 'The red wooden houses by the harbour' },
+  hoggarn: { sv: 'De stora runda cisternerna vid vattnet', en: 'The big round tanks by the water' },
+  tynningo: { sv: 'Skog, och sommarvillor längs stranden', en: 'Forest, and summer villas along the shore' },
+  vaxholm: { sv: 'Den grå stenborgen på en egen liten ö', en: 'The grey stone fortress on its own little island' },
+}
+
 /** Linjen: latitud, longitud och kilometer från Strömkajen. */
 export const RUTT: Array<[number, number, number]> = [
   [59.32859, 18.07486, 0],
@@ -297,6 +313,32 @@ export const GRINDA: string[] = [
   "Du kan hyra kajak, följa med på en guidad tur, eller basta på en flotte.",
   "Allt bokar du här på skärmen. Ha det gott!",
 ]
+
+/**
+ * Fördjupningen för den som vill veta mer. Samma mall för varje ö: siffror, tidslinje och källor.
+ * KÄLLA folkbokförda: SCB, OarEjBro01, Grinda 0120Q115, år 2010: 12. För 2015, 2018 och 2020 visar SCB ingen siffra.
+ * KÄLLA yta, höjd, 1947, 2000: lansstyrelsen.se, Grinda ("varav land 178", "öns högsta punkt med 35 m", "Stockholms stad tog över Grinda 1947").
+ * KÄLLA 1600-talet, krogen: Länsstyrelsens beslut 2000 om Grinda naturreservat, s. 6 ("anor från början av 1600-talet", "fanns en krog").
+ * KÄLLA villan: skargardsstiftelsen.se, Våra hus, Grinda ("Henrik Santesson, Nobelstiftelsens första vd, 1906 uppföra den stora sommarvillan").
+ * Länsstyrelsens beslut skriver 1907 om samma villa. Läst 2026-12-30.
+ */
+export const GRINDA_MER = {
+  siffror: [['Folkbokförda 2010', '12'], ['Högsta punkt', '35 m'], ['Land', '178 hektar']],
+  notis: 'Folkbokförda kommer från SCB. 2010 är det senaste året de visar en siffra för Grinda.',
+  tid: [
+    ['1600-talet', 'De första husen', 'Bebyggelsen på Grinda har anor från början av 1600-talet.'],
+    ['Runt 1900', 'Krogen vid bryggan', 'Sju gårdar och hus finns på ön. I söder, nära dagens ångbåtsbrygga, ligger en krog.'],
+    ['1906', 'Nobelchefens sommarvilla', 'Henrik Santesson, Nobelstiftelsens första vd, låter bygga en stor sommarvilla. Sedan blir den pensionat, barnkollo och förläggning för ett ridläger. I dag är den Grinda Wärdshus.'],
+    ['1947', 'En ö för alla', 'Stockholms stad tar över Grinda. Ön får uthyrningsstugor och tältplats.'],
+    ['2000', 'Naturreservat', 'Grinda skyddas. I dag äger och sköter Skärgårdsstiftelsen ön.'],
+  ],
+  kallor: [
+    ['Skärgårdsstiftelsen', 'https://skargardsstiftelsen.se/aktuellt/vara-hus-grinda/'],
+    ['Länsstyrelsen', 'https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/grinda.html'],
+    ['Beslutet om reservatet', 'https://geodata.naturvardsverket.se/handlingar/rest/dokument/280826'],
+    ['SCB', 'https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0812__MI0812A/OarEjBro01/'],
+  ],
+} as const
 
 /** QR-koden på skylten: https://svalla.se/o/grinda */
 export const QR_RUTOR = 33

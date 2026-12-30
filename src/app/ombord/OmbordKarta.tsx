@@ -25,10 +25,12 @@ type Props = {
   luftHoger?: number
   onNal: (id: string) => void
   foljText: string
+  /** Räknas upp när kameran ska ta över igen. Utan den följer kameran varje ny vy. */
+  folj?: number
   etikett: string
 }
 
-export default function OmbordKarta({ nalar, bat, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, etikett }: Props) {
+export default function OmbordKarta({ nalar, bat, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, etikett }: Props) {
   const ruta = useRef<HTMLDivElement>(null)
   const scen = useRef<Scen | null>(null)
   const nu = useRef({ nalar, vy, tackt, luftTopp, luftHoger, onNal })
@@ -62,7 +64,9 @@ export default function OmbordKarta({ nalar, bat, vy, tackt, luftTopp = 60, luft
   const nalNyckel = nalar.map(n => `${n.id}${n.lage}${n.namn}`).join()
   useEffect(() => { scen.current?.nalar(nu.current.nalar) }, [nalNyckel])
   const vyNyckel = JSON.stringify(vy)
-  useEffect(() => { scen.current?.vy(nu.current.vy) }, [vyNyckel])
+  const egenFolj = folj !== undefined
+  useEffect(() => { scen.current?.vy(nu.current.vy, egenFolj) }, [vyNyckel, egenFolj])
+  useEffect(() => { scen.current?.folj() }, [folj])
   useEffect(() => { scen.current?.luft(luftTopp, tackt, luftHoger) }, [luftTopp, tackt, luftHoger])
 
   if (fel) return <div className="ob-yta"><KartaUtanWebGL text="Den här webbläsaren saknar stöd för kartgrafik. Thorkel går att lyssna på ändå." /></div>

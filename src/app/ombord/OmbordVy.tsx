@@ -15,8 +15,8 @@ import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import { BRYGGOR, KLIPP, LANGD_KM, PLAN, type Klipp, type Riktning, type Sprak, type Tur } from './data'
-import { klippHar, kmVid, meningar, minutVid, motLinjen, sidaFor, skrift, vartTitta } from './linje'
-import { forbered, hav, las, tyst } from './rost'
+import { kannetecken, klippHar, kmVid, meningar, minutVid, motLinjen, sidaFor, skrift, vartTitta } from './linje'
+import { forbered, las, tyst } from './rost'
 import { OB_CSS } from './stil'
 import { Laddar, LjudIkon, NastaIkon, PausIkon, PlayIkon } from './ikoner'
 import Flikar from './Flikar'
@@ -91,6 +91,7 @@ export default function OmbordVy() {
   const [minut, setMinut] = useState(0)
   const [gps, setGps] = useState<'vantar' | 'nekad' | 'borta' | 'ok' | 'tabell'>('vantar')
   const [sparat, setSparat] = useState(false)
+  const [folj, setFolj] = useState(0)
   const t = T[sprak]
 
   const bat = useRef<Bat>({ km: 0, riktning: 'ut' })
@@ -137,6 +138,7 @@ export default function OmbordVy() {
   }, [riktning, tur])
 
   const tillToppen = () => {
+    setFolj(n => n + 1)
     sattArk('start')
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     if (arkRef.current) arkRef.current.scrollTop = 0
@@ -220,10 +222,6 @@ export default function OmbordVy() {
   }, [fas, satt, tur, riktning, plan, beratta, sluta])
   const ladeUt = () => { ankare.current = { tid: 0, vid: Date.now() }; setGps('tabell') }
 
-  // Havet hörs svagt under resan och sjunker undan när Thorkel berättar.
-  useEffect(() => { hav(fas === 'resa' && kor && ljud ? (akt ? 0.06 : 0.22) : 0) }, [fas, kor, ljud, akt])
-  useEffect(() => () => hav(0), [])
-
   // Skärmen ska inte slockna mitt i en historia.
   useEffect(() => {
     if (fas !== 'resa' || !('wakeLock' in navigator)) return
@@ -297,12 +295,12 @@ export default function OmbordVy() {
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
             <OmbordKarta nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
-              onNal={till} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
+              onNal={till} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">
             {fas === 'start'
               ? <Link href="/" prefetch={false} className="ob-rund" aria-label={t.tillbaka}><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>
-              : <button type="button" className="ob-rund" aria-label={t.avsluta} onClick={() => { sluta('start'); setMinut(0); setHorda([]) }}><Icon name="x" size={18} stroke={2.4} /></button>}
+              : <button type="button" className="ob-rund" aria-label={t.avsluta} onClick={() => { sluta('start'); setFolj(n => n + 1); setMinut(0); setHorda([]) }}><Icon name="x" size={18} stroke={2.4} /></button>}
             {fas === 'resa'
               ? <span className="ob-pill"><Icon name="clock" size={16} stroke={2.2} linje />{kvar > 0 ? `${kvar} ${t.kvar}` : t.framme}</span>
               : <Flikar vald="ombord" />}
@@ -329,7 +327,7 @@ export default function OmbordVy() {
             ) : (
               <div>
                 <h1>{nu ? nu.namn[sprak] : t.tystRubrik}</h1>
-                <p className="ob-under">{vart ? <b>{vart}</b> : nastaBrygga ? `${t.nasta}: ${nastaBrygga.namn}` : t.framme}</p>
+                <p className="ob-under">{vart && nu ? <><b>{vart}</b> {kannetecken(nu, sprak)}</> : nastaBrygga ? `${t.nasta}: ${nastaBrygga.namn}` : t.framme}</p>
               </div>
             )}
           </div>

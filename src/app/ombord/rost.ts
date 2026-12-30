@@ -95,30 +95,3 @@ export function las(o: Uppdrag) {
   }
   nasta()
 }
-
-/**
- * Havsljudet från startsidans hero, mjukt in och ut. iPhone låter inte sidor
- * sänka volymen, och där skulle havet dränka rösten. Då är det tyst.
- */
-let havet: HTMLAudioElement | null = null
-let toning = 0
-export function hav(volym: number) {
-  window.clearInterval(toning)
-  if (!havet) {
-    if (volym === 0) return
-    havet = new Audio('/kreativ/hav-ljud.mp3')
-    havet.loop = true
-    havet.volume = 0
-    if (havet.volume !== 0) { havet = null; return }
-  }
-  const a = havet
-  if (volym > 0 && a.paused) a.play().catch(() => {})
-  toning = window.setInterval(() => {
-    const nytt = a.volume + (volym - a.volume) * 0.12
-    if (Math.abs(nytt - volym) < 0.005) {
-      a.volume = volym
-      window.clearInterval(toning)
-      if (volym === 0) a.pause()
-    } else a.volume = Math.min(1, Math.max(0, nytt))
-  }, 60)
-}

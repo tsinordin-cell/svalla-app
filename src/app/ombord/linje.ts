@@ -1,4 +1,4 @@
-import { LANGD_KM, PLAN, RUTT, TIDER, type Klipp, type Riktning, type Sprak, type Tur } from './data'
+import { KANNETECKEN, LANGD_KM, PLAN, RUTT, TIDER, type Klipp, type Riktning, type Sprak, type Tur } from './data'
 
 /** Rät linje mellan punkterna i en stigande tabell. */
 function mellan(tabell: Array<[number, number]>, x: number): number {
@@ -78,6 +78,9 @@ export function vartTitta(k: Klipp, sprak: Sprak, riktning: Riktning): string {
   if (k.id === 'vaxholm' && riktning === 'ut') return sprak === 'sv' ? 'Rakt fram' : 'Straight ahead'
   return SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
 }
+
+/** Hur man vet att det är rätt ö. */
+export const kannetecken = (k: Klipp, sprak: Sprak): string => KANNETECKEN[k.id]?.[sprak] ?? ''
 
 /** Rösten läser årtalen som ord. I bild står de med siffror. */
 const ARTAL: Record<string, string> = {
