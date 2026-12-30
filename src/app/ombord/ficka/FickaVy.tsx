@@ -224,7 +224,7 @@ export default function FickaVy() {
           <>
             <p className="ob-ficka-tid"><b>{klocka(nu)}</b> av {klocka(SPAR.langd)}</p>
             <h2>{del ? namn(del.id) : nasta ? omTid((nasta.fran - nu) / 60, 'sv') : 'Framme i Vaxholm'}</h2>
-            <p className={rad ? storText(rad) : 'ob-text'} aria-live="polite"><span key={rad}>{rad || (nasta ? `Härnäst: ${namn(nasta.id)}. Du kan låsa telefonen.` : 'Tack för sällskapet!')}</span></p>
+            <p className={rad ? storText(rad) : 'ob-text'} aria-live={rad && spelar ? 'off' : 'polite'}><span key={rad}>{rad || (nasta ? `Härnäst: ${namn(nasta.id)}. Du kan låsa telefonen.` : 'Tack för sällskapet!')}</span></p>
             <div className="ob-knappar">
               <button type="button" className="ob-play" onClick={() => { const a = ljud.current; if (a) { if (a.paused) a.play().catch(() => {}); else a.pause() } }}>{spelar ? <PausIkon /> : <PlayIkon />}{spelar ? 'Pausa' : 'Fortsätt där båten är'}</button>
             </div>
