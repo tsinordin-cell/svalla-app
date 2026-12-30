@@ -16,11 +16,14 @@ export default function SynlighetVaxel({
   privat,
   onChange,
   flera = false,
+  medRutt = false,
 }: {
   privat: boolean
   onChange: (privat: boolean) => void
   /** Sant när valet gäller flera turer på en gång (importen). */
   flera?: boolean
+  /** Sant när turen har ett GPS-spår: då sägs att början och slutet döljs (lib/doljStartMal.ts). */
+  medRutt?: boolean
 }) {
   const rubrik = privat
     ? (flera ? 'Privata turer' : 'Privat tur')
@@ -56,7 +59,7 @@ export default function SynlighetVaxel({
           {rubrik}
         </span>
         <span style={{ display: 'block', fontSize: 12, color: 'var(--txt3)', marginTop: 2 }}>
-          {forklaring}
+          {forklaring}{medRutt && !privat && ' Andra ser inte början och slutet av rutten.'}
         </span>
       </span>
       <span

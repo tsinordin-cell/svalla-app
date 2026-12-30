@@ -30,7 +30,7 @@ export default function IntegritetspolicyPage() {
       }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <h1 style={{ fontSize: 28, fontWeight: 700, color: '#fff', margin: '0 0 6px' }}>Integritetspolicy</h1>
-          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-12-24</p>
+          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, margin: 0 }}>Senast uppdaterad: 2026-12-29</p>
         </div>
       </div>
 
@@ -44,7 +44,7 @@ export default function IntegritetspolicyPage() {
           <p>E-postadress och ett sätt att logga in behövs för att skapa ett konto. Utan dem kan vi inte skapa kontot. Profilbild, biografi, position, pushnotiser, nyhetsbrev och analys är valfria.</p>
           <ul>
             <li><strong>Konto, inloggning, turer, sparade platser, forum och meddelanden.</strong> Avtal. Du kan logga in med e-post och lösenord eller med Google. Apple finns när den knappen visas. Då sköter Google eller Apple inloggningen, och vi sparar e-postadressen på kontot.</li>
-            <li><strong>Position.</strong> Bara om du själv delar den, för att spara en tur eller skicka en plats i ett meddelande. Avtal om den funktionen. Webbläsaren slår upp ett platsnamn hos OpenStreetMap, som då också ser din IP-adress.</li>
+            <li><strong>Position.</strong> Bara om du själv delar den, för att spara en tur eller skicka en plats i ett meddelande. Avtal om den funktionen. När du sparar en tur som är synlig för alla döljs början och slutet av rutten för andra. Hela rutten ser bara du. Webbläsaren slår upp ett platsnamn hos OpenStreetMap, som då också ser din IP-adress.</li>
             <li><strong>Pushnotiser.</strong> Bara om du slår på dem. Samtycke. Vi sparar den adress webbläsaren ger oss.</li>
             {/* Står bara när mejlen är på, så att policyn aldrig säger att vi mejlar när vi inte gör det. */}
             {flodePa('forum_svar') && <li><strong>Mejl om svar i forumet.</strong> Berättigat intresse: att du ska få veta när någon svarar i en diskussion du startat eller följer. Mejlet innehåller namnet på den som svarade och början av svaret. Du stänger av det i mejlet eller under Inställningar. Vi sparar att mejlet skickats och när du öppnade diskussionen efteråt, så att du får högst ett mejl per diskussion tills du har varit inne igen.</li>}
