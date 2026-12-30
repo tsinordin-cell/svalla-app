@@ -78,7 +78,10 @@ export function passageUppmaning(rader: PassageRad[]): string {
 }
 
 /** "A (4,3 m)", "A (4,3 m) och B (1,3 m)" eller "A (…), B (…) och C (…)". */
-function brolista(rader: PassageRad[]): string {
+/** Det beskedet behöver veta om en bro: namnet och den segelfria höjden. */
+export type Brouppgift = { namn: string; broNamn?: string | null; segelfriHojdM: number | null }
+
+function brolista(rader: Brouppgift[]): string {
   const d = rader.map(r => `${r.broNamn ?? r.namn} (${komma(r.segelfriHojdM!)} m)`)
   return d.length <= 1 ? (d[0] ?? '') : `${d.slice(0, -1).join(', ')} och ${d[d.length - 1]}`
 }
@@ -97,22 +100,51 @@ export type Hojdbesked = { ton: 'info' | 'danger'; rubrik: string; text: string 
  *              kilometer så som sträckorna står på sidan. Negativt när den
  *              är kortare: den vanliga vägen är den sökningen föredrar, inte
  *              alltid den kortaste.
+ *   ejRaknad   vägen skulle räknas om för båtens höjd, och det gick inte:
+ *              'fel' (nätet eller servern), 'forManga' (för många anrop på
+ *              kort tid) eller 'tid' (servern hann inte). Då sägs det rakt
+ *              ut: vägen på sidan är inte räknad för den här höjden.
+ *   medStopp   vägen går genom stopp som besökaren har lagt till
+ *   okandaBroar  så många broar på den omlagda vägen saknas i registret.
+ *              Då är vägen inte lagd för båtens höjd, bara runt de broar vi
+ *              känner, och det sägs.
  */
 export function hojdBesked(a: {
-  batHojdM: number; marginalM: number; forLaga: PassageRad[]; undvikna: PassageRad[]; ingenVag: boolean; kmLangre: number | null
+  batHojdM: number; marginalM: number; forLaga: Brouppgift[]; undvikna: Brouppgift[]; ingenVag: boolean; kmLangre: number | null
+  ejRaknad?: false | 'fel' | 'forManga' | 'tid'; medStopp?: boolean; okandaBroar?: number
 }): Hojdbesked | null {
   const bat = `${komma(a.batHojdM)} m`, luft = `${komma(a.marginalM)} m`
+  if (a.ejRaknad) {
+    return {
+      ton: 'danger',
+      rubrik: a.forLaga.length > 0 ? `Båten går inte under ${brolista(a.forLaga)}` : 'Vägen är inte räknad för båtens höjd',
+      text: a.ejRaknad === 'forManga'
+        ? `Vi fick för många frågor på kort tid och räknade inte om vägen för en båt som är ${bat} hög. Vänta en minut och ladda om sidan.`
+        : a.ejRaknad === 'tid'
+          ? `Vi hann inte räkna om vägen för en båt som är ${bat} hög. Ladda om sidan och försök igen${a.medStopp ? ', eller ta bort ett stopp' : ''}.`
+          : `Det gick inte att räkna om vägen för en båt som är ${bat} hög. Ladda om sidan och försök igen.`,
+    }
+  }
   if (a.forLaga.length > 0) {
     return {
       ton: 'danger',
       rubrik: `Båten går inte under ${brolista(a.forLaga)}`,
       text: `Vi räknar med en båt som är ${bat} hög och ${luft} till godo under fasta broar. `
-        + (a.ingenVag ? 'Vi hittar ingen annan väg dit.' : 'Vi har ingen annan väg uträknad för den här sträckan.'),
+        + (a.ingenVag ? (a.medStopp ? 'Vi hittar ingen annan väg genom dina stopp.' : 'Vi hittar ingen annan väg dit.') : 'Vi har ingen annan väg uträknad för den här sträckan.'),
     }
   }
   if (a.undvikna.length > 0) {
     const km = a.kmLangre == null ? null : Math.round(a.kmLangre)
     const langre = km == null ? '' : km >= 1 ? ` Den här vägen är ${km} km längre.` : km <= -1 ? ` Den här vägen är ${-km} km kortare.` : ' Den här vägen är ungefär lika lång.'
+    const okanda = a.okandaBroar ?? 0
+    if (okanda > 0) {
+      return {
+        ton: 'danger',
+        rubrik: `Lagd runt ${brolista(a.undvikna)}`,
+        text: `Där kommer en båt som är ${bat} hög inte under med ${luft} till godo.${langre} `
+          + `Vägen går ändå under ${okanda === 1 ? 'en bro' : `${okanda} broar`} som saknas i vårt register. Höjden där är inte känd.`,
+      }
+    }
     return {
       ton: 'info',
       rubrik: `Lagd för en båt som är ${bat} hög`,

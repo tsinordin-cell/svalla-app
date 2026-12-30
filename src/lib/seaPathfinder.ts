@@ -498,6 +498,13 @@ export type SokVal = {
    * sätter den aldrig.
    */
   marginal?: number
+  /**
+   * Bara rastersökningen: hittar den ingen väg är svaret "ingen väg", utan
+   * försök med ledgrafen, hamnskarvning eller rak linje. De känner inte
+   * rastret, och därmed inte en bro som är stängd för sökningen
+   * (src/lib/hojdsokning.ts). Produktionens vanliga sökning sätter den aldrig.
+   */
+  baraRaster?: boolean
 }
 
 /**
@@ -677,6 +684,7 @@ function sokSjovag(
   // 2. Grid-A* med land-mask
   let path = findPathViaGrid(startLat, startLng, endLat, endLng, val.marginal)
   if (path) return { path, quality: 'grid' }
+  if (val.baraRaster) return { path: null, quality: 'unavailable' }
 
   // 3. Waypoint-Dijkstra över hela OSM-grafen (30K noder + 41K edges)
   path = findPathViaWaypoints(startLat, startLng, endLat, endLng)

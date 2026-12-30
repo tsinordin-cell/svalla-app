@@ -50,7 +50,6 @@ import finData from './data/land-finmask.json'
 import strandData from './data/land-strandmask.json'
 import forbudData from './data/tilltradesforbud-rutor.json'
 import grundData from './data/kanda-grund.json'
-import { STANGT } from './stangtForBygge'
 
 const R = landRaster as {
   format: string
@@ -192,8 +191,6 @@ export function tilltradesforbudLage(): { rutor: number; vatten: number } {
 // Filen är inte ett djupunderlag. Vatten utan post är inte mätt som djupt,
 // och spärren lovar bara att ingen rutt dras över ett grund som står i filen.
 const GRUNDBIT = new Uint8Array(BITS.length)
-/** Rutor som ett skript har stängt (stangtForBygge.ts), marginalen inräknad. Tom i produktion. */
-const STANGDA_RUTOR = new Set<number>()
 let GRUND_RUTOR = 0
 let GRUND_VATTEN = 0
 {
@@ -226,19 +223,6 @@ let GRUND_VATTEN = 0
     for (let o = 0; o + 8 <= bytes.length; o += 8) {
       const start = tal.getUint32(o, true), antal = tal.getUint32(o + 4, true)
       for (let i = start; i < start + antal; i++) inom.add(i)
-    }
-  }
-  // Broar som ett skript har stängt, se stangtForBygge.ts. Tom i produktion.
-  const stangda = new Set<number>()
-  for (const [lat, lng] of STANGT.punkter) {
-    const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
-    if (r >= 0 && r < R.rows && c >= 0 && c < R.cols) { inom.add(r * R.cols + c); stangda.add(r * R.cols + c) }
-  }
-  for (const i of stangda) {
-    const r = Math.floor(i / R.cols), c = i % R.cols
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-      const rr = r + dr, cc = c + dc
-      if (rr >= 0 && rr < R.rows && cc >= 0 && cc < R.cols) STANGDA_RUTOR.add(rr * R.cols + cc)
     }
   }
   const alla = new Set<number>()
@@ -525,38 +509,45 @@ for (const p of (passageData as unknown as { passager: Array<{ namn: string; mit
   // ralsLage visar det, och testet kräver att varje passage har sin räls.
   if (kedja) RALSAR.push({ namn: p.namn, linje, x, y, kedja })
 }
-// En mittlinje genom en ruta som ett skript har stängt (stangtForBygge.ts) bär
-// ingen rutt: annars gick sundet under den stängda bron att ta sig igenom
-// längs mittlinjen. Händer aldrig i produktion, där inget är stängt.
-const stangdRals = (rals: Rals): boolean =>
-  STANGDA_RUTOR.size > 0 && rals.kedja.some(l => STANGDA_RUTOR.has(l.ruta))
-RALSAR.forEach((rals, nr) => {
-  if (stangdRals(rals)) return
-  rals.kedja.forEach((lank, i) => {
-    const plats = RALSPLATS.get(lank.ruta)
-    if (plats) plats.push(nr, i)
-    else RALSPLATS.set(lank.ruta, [nr, i])
+/**
+ * Kedjornas tabeller: var varje ruta ligger på kedjorna, vilka rutor två
+ * mittlinjer krockar i, och vilka rutor som är grannar längs en kedja.
+ *
+ * stangd pekar ut mittlinjer som inte får bära någon rutt. Vid laddningen är
+ * det ingen. medStangt (längst ned) bygger om tabellerna med mittlinjerna
+ * genom en stängd bro borttagna, och bygger om dem igen när sökningen är klar.
+ */
+function byggRals(stangd: (rals: Rals) => boolean): void {
+  RALSPLATS.clear(); RALSKROCK.clear(); RALSGRANNE.clear(); RALSBIT.fill(0)
+  RALSAR.forEach((rals, nr) => {
+    if (stangd(rals)) return
+    rals.kedja.forEach((lank, i) => {
+      const plats = RALSPLATS.get(lank.ruta)
+      if (plats) plats.push(nr, i)
+      else RALSPLATS.set(lank.ruta, [nr, i])
+    })
   })
-})
-for (const [ruta, plats] of RALSPLATS) {
-  if (!landNr(ruta)) continue
-  for (let i = 2; i < plats.length; i += 2) if (plats[i] !== plats[0]) RALSKROCK.add(ruta)
-}
-for (const rals of RALSAR) {
-  if (stangdRals(rals)) continue
-  for (let i = 0; i < rals.kedja.length; i++) {
-    const a = rals.kedja[i]!.ruta
-    if (RALSKROCK.has(a)) continue
-    RALSBIT[a >> 3]! |= 1 << (a & 7)
-    const b = rals.kedja[i + 1]?.ruta
-    if (b === undefined || b === a || RALSKROCK.has(b)) continue
-    for (const [u, v] of [[a, b], [b, a]] as const) {
-      const g = RALSGRANNE.get(u)
-      if (!g) RALSGRANNE.set(u, [v])
-      else if (!g.includes(v)) g.push(v)
+  for (const [ruta, plats] of RALSPLATS) {
+    if (!landNr(ruta)) continue
+    for (let i = 2; i < plats.length; i += 2) if (plats[i] !== plats[0]) RALSKROCK.add(ruta)
+  }
+  for (const rals of RALSAR) {
+    if (stangd(rals)) continue
+    for (let i = 0; i < rals.kedja.length; i++) {
+      const a = rals.kedja[i]!.ruta
+      if (RALSKROCK.has(a)) continue
+      RALSBIT[a >> 3]! |= 1 << (a & 7)
+      const b = rals.kedja[i + 1]?.ruta
+      if (b === undefined || b === a || RALSKROCK.has(b)) continue
+      for (const [u, v] of [[a, b], [b, a]] as const) {
+        const g = RALSGRANNE.get(u)
+        if (!g) RALSGRANNE.set(u, [v])
+        else if (!g.includes(v)) g.push(v)
+      }
     }
   }
 }
+byggRals(() => false)
 
 const paRals = (i: number): boolean => (RALSBIT[i >> 3]! & (1 << (i & 7))) !== 0
 
@@ -2702,7 +2693,10 @@ for (const rals of RALSAR) {
 // på längden. Nära land är allt som förut.
 const LANGSTEG_FRITT = 4
 const HINDERBIT = new Uint8Array(BITS.length)
-for (let i = 0; i < BITS.length; i++) HINDERBIT[i] = BITS[i]! | FINBIT[i]! | RALSBIT[i]! | TULLBIT[i]!
+function byggHinder(): void {
+  for (let i = 0; i < BITS.length; i++) HINDERBIT[i] = BITS[i]! | FINBIT[i]! | RALSBIT[i]! | TULLBIT[i]!
+}
+byggHinder()
 const LANG_DR: number[] = [], LANG_DC: number[] = []
 for (const [x, y] of [[1, 2], [1, 3], [2, 3]] as const) {
   for (const [p, q] of [[x, y], [y, x]] as const) {
@@ -3665,4 +3659,91 @@ function sokVag(
     exaktAnde(knutar, true, endLat, endLng, rutor[rutor.length - 1]!)
   }
   return utfarter(fasaAv(forenklaKnutar(knutar))).map(k => [k.lat, k.lng] as [number, number])
+}
+
+// ── BROAR STÄNGDA FÖR EN SÖKNING (2026-12-30) ─────────────────────────────
+//
+// En båt som inte går under en fast bro ska få en väg som inte går under den.
+// medStangt gör rutorna under bron till land medan gor() körs, och ställer
+// tillbaka allt efteråt, också när gor() kastar ett fel.
+//
+// Rutorna under bron och rutan intill åt alla åtta håll blir land och känt
+// grund, på samma sätt som kända grund görs till land när rastret laddas.
+// Deras poster i finmasken och strandmasken tas undan, mittlinjerna genom dem
+// bär ingen rutt (byggRals), och kartan över hinder räknas om (byggHinder).
+// Kartan över fritt vatten (_fri) är räknad för en sökruta och sparas mellan
+// sökningar: den nollställs både före och efter.
+//
+// Sökningen är synkron, så inget annat anrop kan köras medan broarna är
+// stängda. hojdsokning.test.ts håller att tillståndet efteråt är exakt det som
+// var före (tillstandsavtryck), och scripts/bygg-hojdvarianter.ts räknar alla
+// sina vägar genom den här funktionen.
+let _stangt = false
+
+export function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, gor: () => T): T {
+  if (_stangt) throw new Error('landMask: medStangt kan inte kapslas')
+  const alla = new Set<number>()
+  for (const [lat, lng] of punkter) {
+    const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
+    if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) continue
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const rr = r + dr, cc = c + dc
+      if (rr >= 0 && rr < R.rows && cc >= 0 && cc < R.cols) alla.add(rr * R.cols + cc)
+    }
+  }
+  if (alla.size === 0) return gor()
+  const land: number[] = [], grund: number[] = []
+  const strand = new Map<number, number>(), fin = new Map<number, number>()
+  _stangt = true
+  try {
+    for (const i of alla) {
+      const bit = 1 << (i & 7)
+      if ((BITS[i >> 3]! & bit) === 0) { land.push(i); BITS[i >> 3]! |= bit }
+      if ((GRUNDBIT[i >> 3]! & bit) === 0) { grund.push(i); GRUNDBIT[i >> 3]! |= bit }
+      const s = STRAND.get(i)
+      if (s !== undefined) { strand.set(i, s); STRAND.delete(i) }
+      const f = FIN.get(i)
+      if (f !== undefined) { fin.set(i, f); FIN.delete(i); FINBIT[i >> 3]! &= ~bit }
+    }
+    byggRals(rals => rals.kedja.some(l => alla.has(l.ruta)))
+    byggHinder()
+    _friRuta = ''
+    return gor()
+  } finally {
+    for (const i of land) BITS[i >> 3]! &= ~(1 << (i & 7))
+    for (const i of grund) GRUNDBIT[i >> 3]! &= ~(1 << (i & 7))
+    for (const [i, v] of strand) STRAND.set(i, v)
+    for (const [i, v] of fin) { FIN.set(i, v); FINBIT[i >> 3]! |= 1 << (i & 7) }
+    byggRals(() => false)
+    byggHinder()
+    _friRuta = ''
+    _stangt = false
+  }
+}
+
+/**
+ * Ett avtryck av allt medStangt rör: land, kända grund, finmask, strandmask,
+ * kedjornas tabeller och kartan över hinder. Bara för testet som håller att
+ * medStangt ställer tillbaka allt.
+ */
+/**
+ * Släpper sökningens arbetsminne om det har vuxit över maxRutor rutor.
+ * Buffertarna växer med den största sökrutan och krymper aldrig av sig själva.
+ * MÄTT 2026-12-30: en sökning i 60 km ruta lyfte processen från 279 till
+ * 700 MB, och där låg den kvar. Nästa sökning tar det minne den behöver.
+ * Kartan över fritt vatten (_fri, _land) släpps inte: den läses också mellan
+ * sökningar, och är en fjärdedel så stor.
+ */
+export function slappSokminne(maxRutor: number): void {
+  if (_bufCells > maxRutor) { _g = null; _from = null; _korr = null; _bufCells = 0 }
+}
+
+export function tillstandsavtryck(): string {
+  let h = 2166136261
+  const tal = (n: number): void => { h = Math.imul(h ^ (n & 0xffff), 16777619); h = Math.imul(h ^ (n >>> 16), 16777619) }
+  for (const a of [BITS, GRUNDBIT, FINBIT, RALSBIT, HINDERBIT]) { for (let i = 0; i < a.length; i++) h = Math.imul(h ^ a[i]!, 16777619); tal(a.length) }
+  for (const m of [STRAND, FIN]) { for (const k of [...m.keys()].sort((x, y) => x - y)) { tal(k); tal(m.get(k)!) } tal(m.size) }
+  for (const m of [RALSPLATS, RALSGRANNE]) { for (const k of [...m.keys()].sort((x, y) => x - y)) { tal(k); for (const v of m.get(k)!) tal(v) } tal(m.size) }
+  for (const k of [...RALSKROCK].sort((x, y) => x - y)) tal(k)
+  return (h >>> 0).toString(16)
 }
