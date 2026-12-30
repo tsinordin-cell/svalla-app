@@ -14,6 +14,16 @@
  *   tillhört en fotogen- och oljedepå", "upphörde 1973"; "Uppförd 1974 av LO som skola", "Yoji Kasajima", "Sedan 1997 ... spahotell").
  * Gåshaga: Lidingös kulturmiljöprogram, Gåshaga, Killinge och Käppala ("åren 1999 till 2009", "I stort sett all befintlig bebyggelse",
  *   "oljecisterner", "odla sin egen potatis", "1930-talets depression").
+ *
+ * Mellan öarna, så att det aldrig är tyst för länge (läst 2026-12-30):
+ * Öarna: Naturvårdsverket, riksintresset Stockholms skärgård ("dess drygt 30 000 öar, kobbar och skär", "ett av landets starkaste fästen för havsörn").
+ * Semaforen: Waxholmsbolaget, Kom ihåg semaforen ("signalera till personalen ombord att du vill åka med", "Fäll därför upp semaforen i lodrätt läge")
+ *   och Före och under resan ("Längst ut på bryggorna i skärgården finns en rund fällbar skylt").
+ * Strömmingen och badorten: destinationvaxholm.se, Historic Vaxholm ("rowed in every morning to the market square in Stockholm",
+ *   "sometimes all the way out to Sandhamn", "late 1860s", "stinking sewers and no waste collection", "salt, malt, steam and mud bath").
+ * Hallander: dagensps.se 5 och 8 september 2023 ("Tre gånger rundade Duo", "hedersgästen"), därför "så berättas det". Båten Duo, 1907: Sjöhistoriska museet.
+ * Kvarnholmen: vrak.se, Louise Adelaide ("thrown several metres into the air", "1,600 barrels") och Sjöhistoriska museet 2011:2 (tio omkom under däck).
+ * Gåtan: vaxholm.se, Vaxholm, Stockholms lås ("spärra Oxdjupet med stenförsänkningar") och museet Vrak, Äpplet ("sänktes 1659", "I december 2021 hittades").
  */
 import type { Klipp, Sprak } from './data'
 
@@ -26,8 +36,146 @@ export const FLER: Klipp[] = [
   {
     id: 'gata',
     namn: { sv: 'En gåta', en: 'A riddle' },
-    sv: ['Du får en gåta med dig på resan.', 'Hur låser man en stad som ligger vid havet?', 'Lyssna på vägen, så får du svaret när vi är framme.'],
-    en: ['Here is a riddle for the trip.', 'How do you lock a city that lies by the sea?', 'Listen along the way, and you will get the answer when we arrive.'],
+    sv: [
+      "Men du ska faktiskt få något att klura på medan vi åker. Om du skulle låsa Stockholm, alltså så att ingen kom in från havet, hur skulle du göra då?",
+      "Jag säger inget förrän vi är framme.",
+      "Och du, det finns saker att se på båda sidor. Så byt gärna plats ibland.",
+    ],
+    en: [
+      "But you will get something to think about on the way. If you had to lock Stockholm, so nobody could come in from the sea, how would you do it?",
+      "I say nothing until we are there.",
+      "And you, there are things to see on both sides. So change seats now and then.",
+    ],
+  },
+  {
+    id: 'oar',
+    namn: { sv: "Trettiotusen öar", en: "Thirty thousand islands" },
+    sv: [
+      "Vet du hur många öar det finns i Stockholms skärgård? Över trettiotusen, om man räknar med alla kobbar och skär.",
+      "Så om du tänkte hinna med alla i dag, då får du skynda dig.",
+    ],
+    en: [
+      "Do you know how many islands there are in the Stockholm archipelago? More than thirty thousand, if you count every kobbe and every skär.",
+      "So if you want to see them all today, you have to hurry.",
+    ],
+  },
+  {
+    id: 'semafor',
+    namn: { sv: "Semaforen", en: "The semafor" },
+    sv: [
+      "På många bryggor sitter det en rund skylt, längst ut. Den heter semafor.",
+      "Ska du med båten så fäller du upp den. Annars vet inte skepparen att du står där.",
+      "Och när det är mörkt får du lysa med en lampa.",
+    ],
+    en: [
+      "On many jetties there is a round sign, at the very end. It is called a semafor.",
+      "If you want the boat to pick you up, you turn it up. Otherwise the skipper does not know you are there.",
+      "And when it is dark, you have to wave with a light.",
+    ],
+  },
+  {
+    id: 'stromming',
+    namn: { sv: "Rodden med strömming", en: "Rowing the herring" },
+    sv: [
+      "Tänk dig att ro hela vägen mellan Vaxholm och Stockholm. Det gjorde fiskarna, i slutet av artonhundratalet.",
+      "Strömmingen skulle vara färsk, så de rodde in den till torget varje morgon.",
+      "Och för att få tag i den kunde de ro ända ut till Sandhamn.",
+      "Så sitt kvar och njut, säger jag.",
+    ],
+    en: [
+      "Imagine rowing the whole way between Vaxholm and Stockholm. The fishermen did that, in the late eighteen hundreds.",
+      "The herring had to be fresh, so they rowed it in to the market every morning. Strömming, we call it.",
+      "And to catch it, they could row all the way out to Sandhamn.",
+      "So stay in your seat and enjoy, I say.",
+    ],
+  },
+  {
+    id: 'orn',
+    namn: { sv: "Havsörnen", en: "The sea eagle" },
+    sv: [
+      "Titta upp en stund. Stockholms skärgård är ett av landets starkaste fästen för havsörnen.",
+      "Ser du någon, så säg ingenting. Peka bara.",
+    ],
+    en: [
+      "Look up for a while. The Stockholm archipelago is one of the strongest homes in Sweden for the sea eagle. Havsörn, we say.",
+      "If you see one, say nothing. Just point.",
+    ],
+  },
+  {
+    id: 'bad',
+    namn: { sv: "Badgästerna", en: "The bathers" },
+    sv: [
+      "På artonhundrasextiotalet började stockholmarna åka till Vaxholm för att få frisk luft. Det behövdes, för stan stank och ingen hämtade soporna.",
+      "I Vaxholm kunde man bada kallt och varmt, i salt, i malt, i ånga och i gyttja.",
+      "I gyttja, alltså. På semestern.",
+    ],
+    en: [
+      "In the eighteen sixties the people of Stockholm started to go to Vaxholm for fresh air. They needed it. The city smelled bad, and nobody picked up the garbage.",
+      "In Vaxholm you could take a cold bath or a warm bath, in salt, in malt, in steam and in mud.",
+      "In mud. On your holiday.",
+    ],
+  },
+  {
+    id: 'hallander',
+    namn: { sv: 'Skepparen som skröt', en: 'The skipper who bragged' },
+    sv: [
+      "Nu ska du få höra om en skeppare som inte kunde sluta skryta.",
+      "Hallander hette han. Han körde ångbåten Express mellan Vaxholm och stan, och hon var snabbast av alla. Han avskydde motorbåtar, och gick gärna så nära dem att de blev nedstänkta.",
+      "Till slut fick några båtägare nog. De lät bygga en racerbåt, och så gömde de den bakom en brygga i Vaxholm och väntade på honom.",
+      "När Express lade ut följde de efter. Och här ute, när farleden öppnade sig, gav de full gas!",
+      "De nöjde sig inte med att köra om. De körde runt honom. Tre varv! Och så vinkade de adjö.",
+      "På kvällen åt de middag på Grand Hôtel, allihop. Hallander var hedersgäst.",
+      "Så berättas det i alla fall. Det var nittonhundrasju.",
+    ],
+    en: [
+      "Now you will hear about a skipper who could not stop bragging.",
+      "Hallander was his name. He ran the steamboat Express between Vaxholm and the city, and she was the fastest of them all. He hated motorboats, and liked to go so close that they got wet.",
+      "In the end some boat owners had enough. They built a racing boat, and then they hid it behind a jetty in Vaxholm and waited for him.",
+      "When Express left, they followed. And out here, when the water opened up, they gave it full speed!",
+      "They were not happy with just passing him. They went around him. Three times! And then they waved goodbye.",
+      "In the evening they all had dinner at the Grand Hôtel. Hallander was the guest of honour.",
+      "That is how the story goes, anyway. It was nineteen oh seven.",
+    ],
+  },
+  {
+    id: 'svar',
+    namn: { sv: 'Gåtans svar', en: 'The answer to the riddle' },
+    sv: [
+      "Jo, gåtan! Hur låste man Stockholm?",
+      "Man fyllde igen vattnet.",
+      "Jo, det är sant! Den djupa vägen in mot stan heter Oxdjupet, och där lät Gustav Vasa börja sänka sten. Då fick alla ta det trånga sundet förbi Vaxholm i stället, och där väntade kanonerna. Fästningen kallades Stockholms lås.",
+      "Sen sänkte man gamla krigsskepp i Oxdjupet också. Ett av dem hette Äpplet, och hon var syster till Vasa.",
+      "Hon ligger kvar där nere. Dykarna hittade henne tjugohundratjugoett.",
+      "Så Vasa, hon sjönk av misstag. Systern sänkte man med flit.",
+      "Tack för sällskapet! Välkommen till Vaxholm.",
+    ],
+    svhem: [
+      "Jo, gåtan! Hur låste man Stockholm?",
+      "Man fyllde igen vattnet.",
+      "Jo, det är sant! Den djupa vägen in mot stan heter Oxdjupet, och där lät Gustav Vasa börja sänka sten. Då fick alla ta det trånga sundet förbi Vaxholm i stället, och där väntade kanonerna. Fästningen kallades Stockholms lås.",
+      "Sen sänkte man gamla krigsskepp i Oxdjupet också. Ett av dem hette Äpplet, och hon var syster till Vasa.",
+      "Hon ligger kvar där nere. Dykarna hittade henne tjugohundratjugoett.",
+      "Så Vasa, hon sjönk av misstag. Systern sänkte man med flit.",
+      "Tack för sällskapet! Välkommen till Stockholm.",
+    ],
+    en: [
+      "Yes, the riddle! How did they lock Stockholm?",
+      "They filled up the water.",
+      "It is true! The deep way in to the city is called Oxdjupet, and there Gustav Vasa started to sink stone. So everybody had to take the narrow way past Vaxholm instead, and there the cannons were waiting. They called the fortress the Lock of Stockholm.",
+      "Then they sank old warships in Oxdjupet too. One of them was called Äpplet, the Apple, and she was the sister of the ship Vasa.",
+      "She is still down there. The divers found her in twenty twenty one.",
+      "So Vasa, she sank by mistake. Her sister, they sank on purpose.",
+      "Tack for the company! Welcome to Vaxholm.",
+    ],
+    enhem: [
+      "Yes, the riddle! How did they lock Stockholm?",
+      "They filled up the water.",
+      "It is true! The deep way in to the city is called Oxdjupet, and there Gustav Vasa started to sink stone. So everybody had to take the narrow way past Vaxholm instead, and there the cannons were waiting. They called the fortress the Lock of Stockholm.",
+      "Then they sank old warships in Oxdjupet too. One of them was called Äpplet, the Apple, and she was the sister of the ship Vasa.",
+      "She is still down there. The divers found her in twenty twenty one.",
+      "So Vasa, she sank by mistake. Her sister, they sank on purpose.",
+      "Tack for the company! Welcome to Stockholm.",
+    ],
   },
   {
     id: 'waldemar', liten: true,
@@ -35,18 +183,16 @@ export const FLER: Klipp[] = [
     lat: 59.3203, lng: 18.1135, km: 2.74, sida: 'v',
     foto: foto('7/76', 'Waldemarsudde%2C_jan_2017.jpg', 'Holger.Ellgaard', 'CC BY-SA 4.0'),
     sv: [
-      '{sida} ser du Waldemarsudde, det ljusa slottet med kvarnen bredvid.',
-      'Här bodde prins Eugen. Hans pappa var kung, men själv var han målare.',
-      'Han blev en av sin tids främsta landskapsmålare.',
-      'I sitt testamente gav han hemmet och konstsamlingen till svenska staten.',
-      'I dag är det ett museum.',
+      "Ser du kvarnen där borta {sidan}? Slottet bredvid heter Waldemarsudde.",
+      "Vad gör man om pappa är kung, men man hellre vill måla?",
+      "Prins Eugen målade ändå. Landskap. Och han blev riktigt bra.",
+      "När han dog fick staten alltihop, både huset och konsten. Så du får gå in och titta.",
     ],
     en: [
-      '{sida} is Waldemarsudde, the pale mansion with the windmill beside it.',
-      'Prince Eugen lived here. His father was king, but he himself was a painter.',
-      'He became one of the leading landscape painters of his time.',
-      'In his will he left his home and his art collection to the Swedish state.',
-      'Today it is a museum.',
+      "You see the windmill over there {sidan}? The palace next to it is called Waldemarsudde.",
+      "What do you do if your father is the king, but you want to paint?",
+      "Prince Eugen painted anyway. Landscapes. And he became really good.",
+      "When he died the state got everything, the house and the art. So you can go in and look.",
     ],
   },
   {
@@ -55,16 +201,14 @@ export const FLER: Klipp[] = [
     lat: 59.3155, lng: 18.125, km: 3.37, sida: 'h',
     foto: foto('8/8d', 'Finnboda_Mars_2014_05.jpg', 'Arild Vågen', 'CC BY-SA 3.0'),
     sv: [
-      '{sida} ligger Finnboda. Här låg ett varv i över hundra år.',
-      'Det kom hit artonhundrasjuttiofyra, för fartygen hade blivit för stora för Slussen.',
-      'Här byggdes krigsfartyg till flottan, och långt senare skrov till oljeplattformar.',
-      'Nittonhundranittioett tog det slut. I dag bor folk där varvet låg.',
+      "Husen {sidan}, där under berget, det är Finnboda.",
+      "Hit fick man flytta ut med varvet, för fartygen hade blivit så stora att de inte gick igenom Slussen.",
+      "Hundra år senare byggde de skrov till oljeplattformar. Här, mitt emot Djurgården!",
     ],
     en: [
-      '{sida} is Finnboda. There was a shipyard here for more than a hundred years.',
-      'It came here in eighteen seventy four, because ships had grown too big for the lock at Slussen.',
-      'Warships for the navy were built here, and much later hulls for oil rigs.',
-      'In nineteen ninety one it closed. Today people live where the shipyard was.',
+      "The houses {sidan}, under the hill, that is Finnboda.",
+      "They had to move a shipyard out here, because the ships got too big for the lock in town.",
+      "A hundred years later they built hulls for oil rigs. Here!",
     ],
   },
   {
@@ -73,16 +217,14 @@ export const FLER: Klipp[] = [
     lat: 59.32085, lng: 18.15269, km: 5.05, sida: 'v',
     foto: foto('6/66', 'Stora_sj%C3%B6tullen_September_2024_01.jpg', 'ArildV', 'CC BY-SA 4.0'),
     sv: [
-      '{sida} ser du ett gult hus vid vattnet. Det är Stora Sjötullen, från sjuttonhundratjugotalet.',
-      'Udden heter Blockhusudden.',
-      'På Gustav Vasas tid stod det ett blockhus här, en sorts försvarsbyggnad. Det skulle skydda vägen in till Stockholm.',
-      'Kom ihåg det. Det är en ledtråd till gåtan.',
+      "Det gula huset nere vid vattnet {sidan}, det är gamla tullen. Kom man till Stockholm med båt så var det där tullen låg.",
+      "Men långt innan dess, på Gustav Vasas tid, stod det ett blockhus på udden, för att skydda inloppet.",
+      "Så nog var man rädd för vem som kunde komma från havet. Fundera vidare på gåtan, du.",
     ],
     en: [
-      '{sida} is a yellow house by the water. It is the old sea customs house, from the seventeen twenties.',
-      'The point is called Blockhusudden.',
-      'In the days of King Gustav Vasa there was a blockhouse here, a kind of fort. It was meant to protect the way in to Stockholm.',
-      'Remember that. It is a clue to the riddle.',
+      "The yellow house by the water {sidan} is the old customs house. If you came to Stockholm by boat, this was the customs.",
+      "But long before that, in the time of King Gustav Vasa, there was a blockhouse here, to protect the way in.",
+      "So yes, they were afraid of who might come from the sea. Keep thinking about the riddle, you.",
     ],
   },
   {
@@ -91,34 +233,14 @@ export const FLER: Klipp[] = [
     lat: 59.31867, lng: 18.1599, km: 5.31, sida: 'h',
     foto: foto('f/fb', 'Gud_Fader_p%C3%A5_Himmelsb%C3%A5gen.jpg', 'OleNeitzel', 'CC BY 4.0'),
     sv: [
-      '{sida} ser du en hög båge, med en figur på toppen.',
-      'Den heter Gud Fader på Himmelsbågen.',
-      'Carl Milles skapade den nittonhundrafyrtiosex, som ett fredsmonument när Förenta nationerna hade bildats.',
-      'Själv fick han aldrig se den stå här. Kungen invigde den nittonhundranittiofem.',
+      "Och så han där uppe {sidan}, längst ut på bågen. Det är Gud, faktiskt.",
+      "Skulpturen heter Gud Fader på Himmelsbågen. Carl Milles kom på den nittonhundrafyrtiosex, som ett fredsmonument när FN hade bildats.",
+      "Den här stora gjorde hans gamla assistent, långt senare. När kungen kom och invigde den hade Milles varit död i fyrtio år.",
     ],
     en: [
-      '{sida} is a tall arc, with a figure at the top.',
-      'It is called God our Father on the Rainbow.',
-      'Carl Milles created it in nineteen forty six, as a peace monument to celebrate the founding of the United Nations.',
-      'He never got to see it standing here. The King inaugurated it in nineteen ninety five.',
-    ],
-  },
-  {
-    id: 'telegraf', liten: true,
-    namn: { sv: 'Telegrafberget', en: 'Telegrafberget' },
-    lat: 59.3422, lng: 18.23, km: 10.07, sida: 'h',
-    foto: foto('c/c9', 'Telegrafberget_June_2025_04.jpg', 'ArildV', 'CC BY-SA 4.0'),
-    sv: [
-      '{sida} ligger Telegrafberget. Leta efter de röda tegelhusen nere vid stranden.',
-      'De är från sekelskiftet nittonhundra, och hörde till en depå för fotogen och olja.',
-      'De som arbetade här hade sina bostäder intill.',
-      'Nittonhundrasjuttiotre lades depån ned.',
-    ],
-    en: [
-      '{sida} is Telegrafberget. Look for the red brick buildings down by the shore.',
-      'They date from around nineteen hundred, and belonged to a depot for kerosene and oil.',
-      'The people who worked here had their homes next to it.',
-      'In nineteen seventy three the depot closed.',
+      "And him up there {sidan}, at the end of the arc? That is God.",
+      "God our Father on the Rainbow, it is called. Carl Milles had the idea in nineteen forty six, as a peace monument, when the United Nations was new.",
+      "This big one was made by his old assistant, much later. When the King came to open it, Milles had been dead for forty years.",
     ],
   },
   {
@@ -127,16 +249,16 @@ export const FLER: Klipp[] = [
     lat: 59.3476, lng: 18.2466, km: 11.12, sida: 'h',
     foto: foto('c/cc', 'Hasseludden_01.JPG', 'Bengt Oberger', 'CC BY-SA 4.0'),
     sv: [
-      '{sida}, högst upp i skogen, ser du ett långt mörkt hus.',
-      'En japansk arkitekt ritade det, och det stod klart nittonhundrasjuttiofyra.',
-      'Men det byggdes inte som hotell. Det var fackets skola. LO lät bygga den för sina medlemmar.',
-      'Sedan nittonhundranittiosju är det ett spahotell med japansk inriktning.',
+      "Titta upp i skogen {sidan}. Det där långa, mörka huset, vad tror du det är?",
+      "Det är en japansk arkitekt som har ritat det. Men det var LO som byggde det, på sjuttiotalet, som en skola för sina medlemmar.",
+      "Så där uppe satt facket på kurs.",
+      "I dag är det ett spa.",
     ],
     en: [
-      '{sida}, high up in the forest, is a long dark building.',
-      'A Japanese architect designed it, and it was finished in nineteen seventy four.',
-      'But it was not built as a hotel. It was a trade union school. The union LO built it for its members.',
-      'Since nineteen ninety seven it has been a spa hotel in the Japanese style.',
+      "Look up in the forest {sidan}. That long, dark house, what do you think it is?",
+      "A Japanese architect drew it. But it was the Swedish trade unions who built it, in the seventies, as a school for their members.",
+      "So up there the unions went to class.",
+      "Today it is a spa.",
     ],
   },
   {
@@ -145,28 +267,19 @@ export const FLER: Klipp[] = [
     lat: 59.35686, lng: 18.23389, km: 12, sida: 'v',
     foto: foto('f/fb', 'G%C3%A5shaga_brygga.jpg', 'Udo Schröter', 'CC BY-SA 3.0'),
     sv: [
-      '{sida} ligger Gåshaga, på Lidingö.',
-      'Husen vid vattnet byggdes i början av tvåtusentalet.',
-      'Innan dess låg det varv, fabriker och oljecisterner här.',
-      'Och små stugor. På trettiotalet odlade folk sin egen potatis här, när jobben inte räckte till.',
-      'I stort sett allt det gamla är borta.',
+      "De ljusa husen vid vattnet {sidan} är Gåshaga.",
+      "Och vad gjorde man på trettiotalet om man inte hade något jobb? Jo, man åkte hit ut och odlade sin egen potatis.",
+      "Då låg det kolonistugor här, bland varven och oljecisternerna. Nu är det mesta borta.",
     ],
     en: [
-      '{sida} is Gåshaga, on the island of Lidingö.',
-      'The buildings by the water were built in the early two thousands.',
-      'Before that there were shipyards, factories and oil tanks here.',
-      'And small cottages. In the nineteen thirties people grew their own potatoes here, when there were not enough jobs.',
-      'Almost all of the old Gåshaga is gone.',
+      "The light houses by the water {sidan} are Gåshaga.",
+      "And what did you do in the thirties if you had no job? Well, you came out here and grew your own potatoes.",
+      "There were small cottages with gardens here, between the shipyards and the oil tanks. Most of it is gone now.",
     ],
   },
 ]
 
 /** Svaret på gåtan. Blockhuset: Nationalstadsparken. Skansen i Vaxholm: samma källa som historien om kastellet. */
-export const SVAR: Record<Sprak, string[]> = {
-  sv: ['På Gustav Vasas tid fick Stockholm två lås mot havet.', 'Ett blockhus längst ut på Djurgården, och en skans i Vaxholm.', 'Du har åkt förbi båda.'],
-  en: ['In the days of King Gustav Vasa, Stockholm got two locks against the sea.', 'A blockhouse at the tip of Djurgården, and a fort at Vaxholm.', 'You have passed them both.'],
-}
-
 /** Barnspåret: samma platser och samma fakta, men korta och med något att leta efter. */
 export const BARN: Record<string, Record<Sprak, string[]>> = {
   hej: {
@@ -184,6 +297,34 @@ export const BARN: Record<string, Record<Sprak, string[]>> = {
   beck: {
     sv: ['{sida} finns ett varv. Dit åker båtar när de ska lagas.', 'Förr kokade man beck på ön. Det luktade illa och brann lätt.'],
     en: ['{sida} is a shipyard. That is where boats go to be mended.', 'Long ago they boiled pitch on the island. It smelled bad and caught fire easily.'],
+  },
+  oar: {
+    sv: ["Hur många öar tror du att det finns här? Gissa först!", "Över trettiotusen."],
+    en: ["How many islands do you think there are here? Guess first!", "More than thirty thousand."],
+  },
+  semafor: {
+    sv: ["Titta efter en rund skylt längst ut på bryggan. Den heter semafor.", "Fäller man upp den kommer båten och hämtar en."],
+    en: ["Look for a round sign at the end of the jetty. It is called a semafor.", "If you turn it up, the boat comes to pick you up."],
+  },
+  stromming: {
+    sv: ["Förr rodde fiskarna hela vägen till Stockholm med sin fisk. Varje morgon!", "Orkar du ro så långt?"],
+    en: ["Long ago the fishermen rowed all the way to Stockholm with their fish. Every morning!", "Could you row that far?"],
+  },
+  orn: {
+    sv: ["Titta upp i himlen. Här bor havsörnen.", "Ser du någon? Säg ingenting. Peka bara."],
+    en: ["Look up at the sky. The sea eagle lives here.", "Do you see one? Say nothing. Just point."],
+  },
+  bad: {
+    sv: ["Förr åkte folk till Vaxholm för att bada. I gyttja!", "Skulle du våga det?"],
+    en: ["Long ago people went to Vaxholm to take a bath. In mud!", "Would you dare?"],
+  },
+  hallander: {
+    sv: ["En gång körde en racerbåt tre varv runt ångbåten, precis här ute.", "Hur många varv skulle du köra?"],
+    en: ["Once a racing boat went around the steamboat three times, right out here.", "How many times would you go around?"],
+  },
+  svar: {
+    sv: ["Minns du gåtan? Hur låste man Stockholm?", "Man fyllde vattnet med sten och gamla skepp. Då kom ingen fram den vägen!"],
+    en: ["Do you remember the riddle? How did they lock Stockholm?", "They filled the water with stone and old ships. Nobody could get in that way!"],
   },
   waldemar: {
     sv: ['{sida} ser du ett slott. Ser du kvarnen också?', 'Där bodde en prins som målade tavlor. Han hette Eugen.'],
@@ -208,10 +349,6 @@ export const BARN: Record<string, Record<Sprak, string[]>> = {
   fjader: {
     sv: ['{sida} ligger Fjäderholmarna. Leta efter de röda trähusen.', 'En gång var det förbjudet att gå i land här. Nu är det bara att kliva av, på sommaren.'],
     en: ['{sida} are the Fjäderholmarna islands. Look for the red wooden houses.', 'Once it was forbidden to go ashore here. Now you just step off, in summer.'],
-  },
-  telegraf: {
-    sv: ['{sida} finns röda tegelhus nere vid stranden. Ser du dem?', 'Där förvarade man fotogen. Det hade folk i sina lampor förr.'],
-    en: ['{sida} are red brick houses down by the shore. Can you see them?', 'They stored kerosene there. People used it in their lamps long ago.'],
   },
   hasselud: {
     sv: ['{sida} gömmer sig ett långt mörkt hus, högst upp i skogen.', 'En arkitekt från Japan ritade det. Först var det en skola för vuxna, och sedan blev det ett spa.'],
@@ -238,5 +375,5 @@ export const BARN: Record<string, Record<Sprak, string[]>> = {
 /** Stämpelns bild för varje plats. */
 export const STAMPEL = {
   kastell: 'flag', beck: 'wrench', waldemar: 'palette', finnboda: 'ship', kvarn: 'building', blockhus: 'lock', milles: 'sparkles', fjader: 'sailboat',
-  telegraf: 'fire', hasselud: 'tree', gashaga: 'home', hoggarn: 'fuel', tynningo: 'sun', vaxholm: 'castle',
+  hasselud: 'tree', gashaga: 'home', hoggarn: 'fuel', tynningo: 'sun', vaxholm: 'castle',
 } as const

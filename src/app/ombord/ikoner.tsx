@@ -6,6 +6,9 @@ export const PausIkon = () => <svg {...YTA} width="20" height="20"><rect x="6" y
 export const StoppIkon = () => <svg {...YTA} width="20" height="20"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
 export const NastaIkon = () => <svg {...YTA} width="22" height="22"><path d="M5 5.8v12.4a1 1 0 0 0 1.54.84L16 13v5a1.2 1.2 0 0 0 2.4 0V6A1.2 1.2 0 0 0 16 6v5L6.54 4.96A1 1 0 0 0 5 5.8z" /></svg>
 
+/** Säg det igen. */
+export const IgenIkon = () => <svg {...YTA} width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.7M4.5 4.2v4.5H9" /></svg>
+
 export function LjudIkon({ pa }: { pa: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

@@ -62,6 +62,20 @@ function klang(): number {
 }
 let stada: (() => void) | null = null
 
+/** Så länge väntar han på att ett samtal ska ta slut innan resan går vidare utan honom. */
+const SAMTAL_MS = 90_000
+
+/** Säg det igen: från meningens början, eller meningen innan om den nyss började. Falskt om inget spelas från fil. */
+export function bakat(nyckel: string): boolean {
+  const fil = LJUDFILER[nyckel], a = spelare
+  if (!fil || !a || a.paused || !stada) return false
+  let n = 0
+  fil.tider.forEach((t, k) => { if (a.currentTime >= t) n = k })
+  if (a.currentTime - fil.tider[n]! < 2 && n > 0) n--
+  a.currentTime = fil.tider[n]!
+  return true
+}
+
 export function tyst() {
   gang++
   stada?.()
@@ -74,7 +88,9 @@ export function tyst() {
 function valjRost(sprak: Sprak): SpeechSynthesisVoice | null | undefined {
   const alla = window.speechSynthesis.getVoices()
   if (alla.length === 0) return undefined
-  return alla.find(r => r.lang.toLowerCase().startsWith(sprak)) ?? null
+  // Thorkel är svensk. Är han inte inspelad ska han i alla fall inte låta som en britt.
+  const pa = alla.filter(r => r.lang.toLowerCase().startsWith(sprak))
+  return pa.find(r => !/gb|au|ie|za|in/i.test(r.lang.slice(3))) ?? pa[0] ?? null
 }
 
 type Uppdrag = {
@@ -112,7 +128,22 @@ export function las(o: Uppdrag) {
     const slut = () => { if (min === gang) { stada?.(); stada = null; o.klar() } }
     a.addEventListener('timeupdate', visa)
     a.addEventListener('ended', slut)
-    stada = () => { a.removeEventListener('timeupdate', visa); a.removeEventListener('ended', slut) }
+    // Ett samtal eller en annan app stoppar ljudet utan att säga till. Utan det här skulle Thorkel vara tyst resten av resan.
+    let vantar = 0
+    const avbruten = () => {
+      if (min !== gang || a.ended || vantar) return
+      const sedan = Date.now()
+      a.currentTime = Math.max(0, a.currentTime - 2)
+      vantar = window.setInterval(() => {
+        if (Date.now() - sedan > SAMTAL_MS) { window.clearInterval(vantar); slut(); return }
+        a.play().then(() => { window.clearInterval(vantar); vantar = 0 }).catch(() => {})
+      }, 1500)
+    }
+    a.addEventListener('pause', avbruten)
+    stada = () => {
+      window.clearInterval(vantar)
+      a.removeEventListener('timeupdate', visa); a.removeEventListener('ended', slut); a.removeEventListener('pause', avbruten)
+    }
     a.muted = false
     a.src = sparade.get(fil.src) ?? fil.src
     const fran = o.fran ?? 0
@@ -134,7 +165,7 @@ export function las(o: Uppdrag) {
     const rost = o.ljud && 'speechSynthesis' in window ? valjRost(o.sprak) : null
     if (rost === null) { window.setTimeout(vidare, sek * 1000); return }
     const u = new SpeechSynthesisUtterance(rad)
-    u.lang = o.sprak === 'en' ? 'en-GB' : 'sv-SE'
+    u.lang = o.sprak === 'en' ? 'en-US' : 'sv-SE'
     if (rost) u.voice = rost
     u.onend = vidare
     u.onerror = () => window.setTimeout(vidare, sek * 1000)

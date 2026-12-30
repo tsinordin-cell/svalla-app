@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { BRYGGOR, KLIPP, LANGD_KM, PLAN, RUTT } from './data'
+import { BRYGGOR, KLIPP, LANGD_KM, LJUDFILER, PLAN, RUTT } from './data'
 import { BARN, FLER, STAMPEL } from './fler'
 import { qrRutor } from './qr'
-import { hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
+import { hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, plats, rimligt, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
 
 const klipp = (id: string) => KLIPP.find(k => k.id === id)!
 
@@ -26,7 +26,7 @@ describe('Thorkel ombord', () => {
     const k = klipp('kastell')
     expect(vartTitta(k, 'sv', 'ut')).toBe('Till vänster')
     expect(vartTitta(k, 'sv', 'hem')).toBe('Till höger')
-    expect(meningar(k, 'sv', 'hem')[0]).toBe('Till höger ser du Kastellholmen. Titta efter flaggan.')
+    expect(meningar(k, 'sv', 'hem')[0]).toContain(' till höger, ')
   })
   it('har varje historia med i planen, i ordning', () => {
     for (const r of ['ut', 'hem'] as const) for (const t of ['55', '80'] as const) {
@@ -75,6 +75,30 @@ describe('Thorkel ombord', () => {
         expect(start + langd(meningar(klipp(id), 'sv', r)) / 60, `${r} ${t} ${id}`).toBeLessThan(PLAN[r][t][i + 1]![1])
       })
     }
+  })
+  it('är aldrig tyst längre än åtta minuter', () => {
+    for (const r of ['ut', 'hem'] as const) for (const t of ['55', '80'] as const) {
+      let slut = 0
+      for (const [id, start] of [...PLAN[r][t], ['mål', Number(t)] as [string, number]]) {
+        expect(start - slut, `${r} ${t} före ${id}`).toBeLessThan(8)
+        slut = id === 'mål' ? start : start + langd(meningar(klipp(id), 'sv', r)) / 60
+      }
+    }
+  })
+  it('litar inte på en position som båten inte kan ha hunnit till', () => {
+    expect(rimligt(null, 5, 0, 20)).toBe(true)
+    expect(rimligt(null, 5, 0, 900)).toBe(false)
+    expect(rimligt({ km: 5, vid: 0 }, 5.4, 60_000, 20)).toBe(true)
+    expect(rimligt({ km: 5, vid: 0 }, 8, 60_000, 20)).toBe(false)
+  })
+  it('har en inspelning till varje historia på båda språken, med en tid per mening', () => {
+    for (const k of KLIPP) for (const r of ['ut', 'hem'] as const) {
+      for (const s of ['sv', 'en'] as const) expect(LJUDFILER[`${s}-${k.id}-${r}`]?.tider.length, `${s} ${k.id} ${r}`).toBe(meningar(k, s, r).length)
+    }
+  })
+  it('skriver sidan mitt i meningen med liten bokstav', () => {
+    expect(meningar(klipp('waldemar'), 'sv', 'ut')[0]).toContain(' till vänster?')
+    expect(meningar(klipp('waldemar'), 'en', 'hem')[0]).toContain(' on your right?')
   })
   it('spelar varje ny historia på båten, åt båda hållen', () => {
     for (const r of ['ut', 'hem'] as const) for (const k of FLER) {

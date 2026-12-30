@@ -50,6 +50,17 @@ export function motLinjen(lat: number, lng: number): { km: number; bortKm: numbe
   return bast
 }
 
+/** Snabbaste båten på linjen, med marginal, i kilometer per minut. */
+const SNABBAST = 1.2
+/**
+ * Telefoner hoppar ibland flera hundra meter. Ett hopp som båten inte kan ha gjort räknas inte,
+ * annars berättar Thorkel om fel ö.
+ */
+export function rimligt(forra: { km: number; vid: number } | null, km: number, vid: number, osakerM: number): boolean {
+  if (osakerM > 400) return false
+  return !forra || Math.abs(km - forra.km) <= 0.35 + (SNABBAST * Math.max(0, vid - forra.vid)) / 60_000
+}
+
 /** Vilka klipp hör till var båten är just nu? Används när telefonens position styr. */
 export function klippHar(km: number, riktning: Riktning, klipp: Klipp): boolean {
   if (klipp.km === undefined) return true
@@ -71,7 +82,8 @@ function arHoger(k: Klipp, riktning: Riktning): boolean {
 export function meningar(k: Klipp, sprak: Sprak, riktning: Riktning, barn = false): string[] {
   const hem = sprak === 'sv' ? k.svhem : k.enhem
   const rad = (barn && BARN[k.id]?.[sprak]) || (riktning === 'hem' && hem ? hem : k[sprak])
-  return rad.map(m => m.replace('{sida}', SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']))
+  const sida = SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
+  return rad.map(m => m.replace('{sida}', sida).replace('{sidan}', sida.toLowerCase()))
 }
 
 export function vartTitta(k: Klipp, sprak: Sprak, riktning: Riktning): string {
@@ -90,15 +102,18 @@ const ARTAL: Record<string, string> = {
   sjuttonhundranitton: '1719', etthundrafemtiosex: '156', nittonhundrafyrtiosju: '1947', nittonhundranittioett: '1991',
   nittonhundrafyrtiosex: '1946', nittonhundranittiofem: '1995', nittonhundrasjuttiotre: '1973', nittonhundrasjuttiofyra: '1974',
   nittonhundranittiosju: '1997', nittonhundra: '1900', sjuttonhundratjugotalet: '1720-talet', tvåtusentalet: '2000-talet',
+  sextonhundrasextiotalet: '1660-talet', artonhundrasjuttiotalet: '1870-talet', sextonhundratalet: '1600-talet', nittonhundrasju: '1907', nittonhundrasex: '1906', sextonhundra: '1 600',
+  trettiotusen: '30 000', artonhundrasextiotalet: '1860-talet', artonhundratalet: '1800-talet', trettiotalet: '30-talet', tjugohundratjugoett: '2021',
 }
 const ARTAL_EN: Array<[RegExp, string]> = [
   [/nineteen ninety one/i, '1991'], [/nineteen ninety five/i, '1995'], [/nineteen ninety seven/i, '1997'], [/nineteen forty six/i, '1946'],
   [/nineteen seventy three/i, '1973'], [/nineteen seventy four/i, '1974'], [/nineteen thirties/i, '1930s'], [/seventeen twenties/i, '1720s'],
-  [/early two thousands/i, 'early 2000s'], [/nineteen hundred\b/i, '1900'],
+  [/early two thousands/i, 'early 2000s'], [/nineteen hundred\b/i, '1900'], [/sixteen sixties/i, '1660s'], [/eighteen sixties/i, '1860s'], [/eighteen seventies/i, '1870s'], [/twenty twenty one/i, '2021'], [/nineteen oh seven/i, '1907'],
+  [/thirty thousand/i, '30,000'], [/late eighteen hundreds/i, 'late 1800s'], [/sixteen hundreds/i, '1600s'], [/sixteen hundred/i, '1,600'],
   [/eighteen forty five/i, '1845'], [/nineteen ninety two/i, '1992'], [/nineteen ninety/i, '1990'],
   [/nineteen oh one/i, '1901'], [/nineteen oh three/i, '1903'], [/nineteen forty/i, '1940'],
   [/eighteen seventy four/i, '1874'], [/sixteen twelve/i, '1612'], [/seventeen nineteen/i, '1719'],
-  [/one hundred and fifty six/i, '156'],
+  [/(one|a) hundred and fifty six/i, '156'],
 ]
 export function skrift(mening: string, sprak: Sprak): string {
   if (sprak === 'en') return ARTAL_EN.reduce((s, [r, t]) => s.replace(r, t), mening)
