@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import PublikProfil from '@/app/u/[username]/PublikProfil'
 import { KONTON, PROV_ID, TURER, type Konto } from './konton'
 import Prov from './Prov'
+import Forslag from './Forslag'
 
 /** Den egna och den publika profilen med påhittade konton (2026-12-29). Bara förhandsversioner, aldrig på svalla.se. */
 export const metadata: Metadata = {
@@ -11,17 +12,17 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const VYER = { egen: 'Egen profil', publik: 'Publik profil' } as const
+const VYER = { kort: '1. Sjökortet', foto: '2. Fotoboken', logg: '3. Loggboken', egen: 'Som i dag', publik: 'Publik i dag' } as const
 type Vy = keyof typeof VYER
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ konto?: string; vy?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const q = await searchParams
   const konto = (q.konto && Object.hasOwn(KONTON, q.konto) ? q.konto : 'fa') as Konto
-  const vy: Vy = q.vy === 'publik' ? 'publik' : 'egen'
+  const vy: Vy = q.vy && Object.hasOwn(VYER, q.vy) ? (q.vy as Vy) : 'egen'
   return (
     <>
-      {vy === 'publik' ? <Publik konto={konto} /> : <Prov key={konto} konto={konto} />}
+      {vy === 'publik' ? <Publik konto={konto} /> : vy === 'egen' ? <Prov key={konto} konto={konto} /> : <Forslag key={vy + konto} namn={vy} konto={konto} />}
       <Val namn="Vy" val={VYER} valt={vy} lank={v => `?vy=${v}&konto=${konto}`} />
       <Val namn="Provkonton" val={KONTON} valt={konto} lank={k => `?vy=${vy}&konto=${k}`} />
       <div style={{ height: 120 }} />

@@ -18,7 +18,7 @@ const SPAR_SODER = [[59.418, 18.35], [59.36, 18.42], [59.31, 18.44], [59.25, 18.
 const FA: Trip[] = [
   tur(1, { location_name: 'Fjäderholmarna', distance: 3.48, duration: 36, started_at: '2026-11-16T14:06:00Z', route_points: SPAR }),
   tur(2, { location_name: 'Arholma, Stockholms län, Sverige', image: BILDER[0]!, started_at: '2026-08-01T13:02:00Z', pinnar_rating: 3 }),
-  tur(3, { location_name: 'Nämdö, Stockholms län, Sverige', image: BILDER[1]!, distance: 14.2, duration: 185, started_at: '2026-07-30T17:41:00Z' }),
+  tur(3, { location_name: 'Nämdö, Stockholms län, Sverige', image: BILDER[3]!, distance: 14.2, duration: 185, started_at: '2026-07-30T17:41:00Z' }),
   tur(4, { location_name: null, started_at: '2026-07-08T11:44:00Z' }),
   tur(5, { location_name: 'Tunanäs', image: BILDER[2]!, started_at: '2026-07-04T11:45:00Z' }),
 ]
