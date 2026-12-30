@@ -8,7 +8,7 @@ import { byggLjud, inspelade, ljudnyckel } from './linjetyp'
 import { KANNETECKEN } from './data'
 import { VAXHOLM_DE } from './vaxholmde'
 import { STAMPEL } from './fler'
-import { avstand, kannetecken, klippHar, kmVid, meningar, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
+import { avstand, gissaTur, kannetecken, klippHar, kmVid, meningar, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
 
 const NYA = LINJER.filter(l => l.id !== 'vaxholm').flatMap(l => l.sprak.map(s => ({ l, s, ljud: (l.id === 'sandhamn' ? LJUD16 : LJUD281)[s]! })))
 const HALL = ['ut', 'hem'] as const
@@ -191,5 +191,31 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
   it('har olika nycklar för varje linje', () => {
     expect(ljudnyckel(VAXHOLM, 'sv', 'hej', 'ut')).toBe('sv-hej-ut')
     expect(Object.keys(LJUD).length).toBe(LINJER.reduce((n, l) => n + Object.keys(l.ljud).length, 0))
+  })
+})
+
+describe('Turen ur telefonens position', () => {
+  const vid = (km: number, l = VAXHOLM) => { const [latitude, longitude] = plats(km, l); return { latitude, longitude } }
+
+  it('väljer rätt linje och håll vid varje ändkaj', () => {
+    for (const l of LINJER) {
+      expect(gissaTur(vid(0, l)), l.id).toEqual({ linje: l, riktning: 'ut' })
+      expect(gissaTur(vid(l.langdKm, l)), l.id).toEqual({ linje: l, riktning: 'hem' })
+    }
+  })
+  it('använder kursen mitt på linjen när båten rör sig', () => {
+    for (const l of LINJER) {
+      const km = l.langdKm / 2, [aLat, aLng] = plats(km - 0.3, l), [bLat, bLng] = plats(km + 0.3, l)
+      const kurs = (Math.atan2((bLng - aLng) * Math.cos((aLat * Math.PI) / 180), bLat - aLat) * 180) / Math.PI
+      expect(gissaTur({ ...vid(km, l), heading: (kurs + 360) % 360, speed: 6 }), l.id).toEqual({ linje: l, riktning: 'ut' })
+      expect(gissaTur({ ...vid(km, l), heading: (kurs + 540) % 360, speed: 6 }), l.id).toEqual({ linje: l, riktning: 'hem' })
+      // Tvärs, stillastående eller utan kurs: då frågar sidan.
+      expect(gissaTur({ ...vid(km, l), heading: (kurs + 450) % 360, speed: 6 })?.riktning, l.id).toBeNull()
+      expect(gissaTur({ ...vid(km, l), heading: (kurs + 360) % 360, speed: 0 })?.riktning, l.id).toBeNull()
+      expect(gissaTur(vid(km, l))?.riktning, l.id).toBeNull()
+    }
+  })
+  it('gissar inte långt från linjerna', () => {
+    expect(gissaTur({ latitude: 59.8586, longitude: 17.6389 })).toBeNull()
   })
 })

@@ -205,6 +205,12 @@ export const OB_CSS = `
 .ob .ob-svar h2{margin:8px 0 6px;color:inherit;font-family:var(--font-playfair,'Playfair Display'),Georgia,serif;font-size:24px}
 .ob-svar p{margin:4px 0 0;font-size:16px;line-height:1.45}
 .ob-lankknapp{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:700;color:var(--sea)}
+.ob-prov{display:flex;width:fit-content;margin:4px auto 0;padding:0 12px}
+.ob-vald{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;line-height:1.35;color:var(--txt2)}
+.ob-vald .ob-lankknapp{flex:none;padding:0 4px}
+.ob-fraga{margin:16px 0 0}
+.ob-fraga .ob-val{margin-top:12px}
+.ob-fraga+.ob-start{scroll-margin-bottom:calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 16px)}
 .ob-svar .ob-lankknapp{color:inherit;margin-top:4px}
 .ob-ihop{display:flex;gap:16px;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--sea) 8%,transparent)}
 .ob-ihop strong{font-size:16px}

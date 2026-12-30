@@ -1,6 +1,6 @@
 import { BARN } from './fler'
 import { KANNETECKEN, type Klipp, type Ord, type Riktning, type Sprak, type Tur } from './data'
-import { VAXHOLM } from './linjer'
+import { LINJER, VAXHOLM } from './linjer'
 import type { Linje } from './linjetyp'
 
 // Varje funktion tar linjen sist. Utan den gäller den första linjen, till Vaxholm.
@@ -230,3 +230,30 @@ export function iNarheten(lat: number, lng: number, kurs: number, horda: Readonl
 
 /** Den inspelning som säger rätt sida. Turens röst finns i två varianter, en per håll. */
 export const hallFor = (k: Klipp, sida: 'h' | 'v'): Riktning => (k.sida === sida ? 'ut' : 'hem')
+
+/** Så nära en kaj står man och väntar på båten, i kilometer. */
+const VID_KAJ_KM = 1.5
+/** Längre bort än så här från linjen är man inte ombord. */
+export const LANGT_BORT_KM = 1.5
+
+/**
+ * Vilken tur och vilket håll, ur en enda position. Vid en ändkaj åker man därifrån.
+ * Mitt på linjen avgör kursen, om båten rör sig. Går det inte att säga säkert lämnas svaret tomt, och sidan frågar.
+ */
+export function gissaTur(p: { latitude: number; longitude: number; heading?: number | null; speed?: number | null }): { linje: Linje; riktning: Riktning | null } | null {
+  let bast: { linje: Linje; km: number; bortKm: number } | null = null
+  for (const linje of LINJER) {
+    const har = motLinjen(p.latitude, p.longitude, linje)
+    if (har.bortKm <= LANGT_BORT_KM && (!bast || har.bortKm < bast.bortKm)) bast = { linje, ...har }
+  }
+  if (!bast) return null
+  const { linje, km } = bast
+  if (km <= VID_KAJ_KM) return { linje, riktning: 'ut' }
+  if (km >= linje.langdKm - VID_KAJ_KM) return { linje, riktning: 'hem' }
+  if (p.heading == null || Number.isNaN(p.heading) || (p.speed ?? 0) < 1.5) return { linje, riktning: null }
+  const [aLat, aLng] = plats(km - 0.3, linje), [bLat, bLng] = plats(km + 0.3, linje)
+  const kurs = Math.atan2((bLng - aLng) * Math.cos((aLat * Math.PI) / 180), bLat - aLat)
+  const med = Math.cos(kurs - (p.heading * Math.PI) / 180)
+  // Tvärs mot linjen säger inget om hållet.
+  return { linje, riktning: med > 0.5 ? 'ut' : med < -0.5 ? 'hem' : null }
+}
