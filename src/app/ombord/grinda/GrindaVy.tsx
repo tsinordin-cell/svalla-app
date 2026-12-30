@@ -66,7 +66,7 @@ export default function GrindaVy() {
             <div><h1>Välkommen till Grinda</h1><p className="ob-under">Thorkel berättar när du kliver i land</p></div>
           </div>
           <div className="ob-innehall">
-            <p className="ob-text" aria-live="polite"><span key={mening ?? 'vila'}>{skrift(GRINDA[mening ?? 1] ?? '', 'sv')}</span></p>
+            <p className="ob-text" aria-live={mening === null ? 'polite' : 'off'}><span key={mening ?? 'vila'}>{skrift(GRINDA[mening ?? 1] ?? '', 'sv')}</span></p>
             <div className="ob-strack" aria-hidden>{GRINDA.map((_, i) => <i key={i} className={mening !== null && i <= mening ? 'pa' : undefined} />)}</div>
             <button type="button" className="ob-start" onClick={lyssna}>{spelar ? <StoppIkon /> : <PlayIkon />}{spelar ? 'Stoppa' : 'Lyssna på Thorkel'}</button>
 
