@@ -18,7 +18,6 @@ const T = {
 } as const
 
 const B = 1080, H = 1350, KANT = 84
-const FARG = { bak: '#fffdf7', text: '#16242d', dov: '#4b606d', vatten: '#d3e8ef', linje: '#ffffff', far: '#ab5d2b' }
 
 type Kort = { linje: Linje; sprak: Sprak; fran: string; till: string; kmFran: number; kmTill: number; oar: string[]; lost: boolean; prov: boolean }
 
@@ -26,6 +25,9 @@ function rita(c: HTMLCanvasElement, k: Kort, thorkel: HTMLImageElement | null) {
   const g = c.getContext('2d')
   if (!g) return
   const t = T[k.sprak], stil = getComputedStyle(c)
+  // Sajtens egna färger, så att kortet följer ljust och mörkt läge.
+  const v = (namn: string) => stil.getPropertyValue(namn).trim()
+  const FARG = { bak: v('--white'), text: v('--txt'), dov: v('--txt2'), vatten: v('--ob-vatten'), linje: v('--white'), far: v('--acc') }
   const rubrik = getComputedStyle(document.querySelector('.ob h1') ?? c).fontFamily, brod = stil.fontFamily
   const text = (s: string, x: number, y: number, font: string, farg: string) => { g.font = font; g.fillStyle = farg; g.fillText(s, x, y) }
   g.fillStyle = FARG.bak
