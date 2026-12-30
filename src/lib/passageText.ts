@@ -23,6 +23,8 @@ export type PassageRad = {
   bro?: boolean
   /** En mening till på raden: två öppningar med olika höjd, en luftledning intill. Saknas i äldre svar. */
   anmarkning?: string | null
+  /** Brons namn när raden är en passage ("Sundet under Singöbron" bär Singöbron). Saknas i äldre svar. */
+  broNamn?: string | null
 }
 
 const komma = (n: number): string => String(n).replace('.', ',')
@@ -73,4 +75,49 @@ export function passageUppmaning(rader: PassageRad[]): string {
   if (hojd && djup) return var_ + 'Kontrollera att din båt tar sig igenom och går under innan du planerar efter rutten, och läs av aktuellt sjökort: djup och segelfri höjd varierar med vattenståndet.'
   if (hojd) return var_ + 'Kontrollera att din båt går under innan du planerar efter rutten, och läs av aktuellt sjökort: den segelfria höjden varierar med vattenståndet.'
   return 'Kontrollera att din båt tar sig igenom innan du planerar efter rutten, och läs av aktuellt sjökort: djupet varierar med vattenståndet.'
+}
+
+/** "A (4,3 m)", "A (4,3 m) och B (1,3 m)" eller "A (…), B (…) och C (…)". */
+function brolista(rader: PassageRad[]): string {
+  const d = rader.map(r => `${r.broNamn ?? r.namn} (${komma(r.segelfriHojdM!)} m)`)
+  return d.length <= 1 ? (d[0] ?? '') : `${d.slice(0, -1).join(', ')} och ${d[d.length - 1]}`
+}
+
+export type Hojdbesked = { ton: 'info' | 'danger'; rubrik: string; text: string }
+
+/**
+ * Beskedet om båtens höjd på ruttsidan, eller null när höjden inte spelar
+ * någon roll för rutten.
+ *
+ *   forLaga    fasta broar på den visade vägen som båten inte går under
+ *   undvikna   fasta broar på den vanliga vägen som båten inte går under,
+ *              när en annan väg visas i stället
+ *   ingenVag   vi har letat efter en annan väg och inte hittat någon
+ *   kmLangre   hur mycket längre den visade vägen är än den vanliga, i hela
+ *              kilometer så som sträckorna står på sidan. Negativt när den
+ *              är kortare: den vanliga vägen är den sökningen föredrar, inte
+ *              alltid den kortaste.
+ */
+export function hojdBesked(a: {
+  batHojdM: number; marginalM: number; forLaga: PassageRad[]; undvikna: PassageRad[]; ingenVag: boolean; kmLangre: number | null
+}): Hojdbesked | null {
+  const bat = `${komma(a.batHojdM)} m`, luft = `${komma(a.marginalM)} m`
+  if (a.forLaga.length > 0) {
+    return {
+      ton: 'danger',
+      rubrik: `Båten går inte under ${brolista(a.forLaga)}`,
+      text: `Vi räknar med en båt som är ${bat} hög och ${luft} till godo under fasta broar. `
+        + (a.ingenVag ? 'Vi hittar ingen annan väg dit.' : 'Vi har ingen annan väg uträknad för den här sträckan.'),
+    }
+  }
+  if (a.undvikna.length > 0) {
+    const km = a.kmLangre == null ? null : Math.round(a.kmLangre)
+    const langre = km == null ? '' : km >= 1 ? ` Den här vägen är ${km} km längre.` : km <= -1 ? ` Den här vägen är ${-km} km kortare.` : ' Den här vägen är ungefär lika lång.'
+    return {
+      ton: 'info',
+      rubrik: `Lagd för en båt som är ${bat} hög`,
+      text: `Den vanliga vägen går under ${brolista(a.undvikna)}, och där kommer båten inte under med ${luft} till godo.${langre}`,
+    }
+  }
+  return null
 }

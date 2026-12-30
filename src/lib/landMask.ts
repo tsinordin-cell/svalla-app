@@ -50,6 +50,7 @@ import finData from './data/land-finmask.json'
 import strandData from './data/land-strandmask.json'
 import forbudData from './data/tilltradesforbud-rutor.json'
 import grundData from './data/kanda-grund.json'
+import { STANGT } from './stangtForBygge'
 
 const R = landRaster as {
   format: string
@@ -191,6 +192,8 @@ export function tilltradesforbudLage(): { rutor: number; vatten: number } {
 // Filen är inte ett djupunderlag. Vatten utan post är inte mätt som djupt,
 // och spärren lovar bara att ingen rutt dras över ett grund som står i filen.
 const GRUNDBIT = new Uint8Array(BITS.length)
+/** Rutor som ett skript har stängt (stangtForBygge.ts), marginalen inräknad. Tom i produktion. */
+const STANGDA_RUTOR = new Set<number>()
 let GRUND_RUTOR = 0
 let GRUND_VATTEN = 0
 {
@@ -223,6 +226,19 @@ let GRUND_VATTEN = 0
     for (let o = 0; o + 8 <= bytes.length; o += 8) {
       const start = tal.getUint32(o, true), antal = tal.getUint32(o + 4, true)
       for (let i = start; i < start + antal; i++) inom.add(i)
+    }
+  }
+  // Broar som ett skript har stängt, se stangtForBygge.ts. Tom i produktion.
+  const stangda = new Set<number>()
+  for (const [lat, lng] of STANGT.punkter) {
+    const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
+    if (r >= 0 && r < R.rows && c >= 0 && c < R.cols) { inom.add(r * R.cols + c); stangda.add(r * R.cols + c) }
+  }
+  for (const i of stangda) {
+    const r = Math.floor(i / R.cols), c = i % R.cols
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const rr = r + dr, cc = c + dc
+      if (rr >= 0 && rr < R.rows && cc >= 0 && cc < R.cols) STANGDA_RUTOR.add(rr * R.cols + cc)
     }
   }
   const alla = new Set<number>()
@@ -509,7 +525,13 @@ for (const p of (passageData as unknown as { passager: Array<{ namn: string; mit
   // ralsLage visar det, och testet kräver att varje passage har sin räls.
   if (kedja) RALSAR.push({ namn: p.namn, linje, x, y, kedja })
 }
+// En mittlinje genom en ruta som ett skript har stängt (stangtForBygge.ts) bär
+// ingen rutt: annars gick sundet under den stängda bron att ta sig igenom
+// längs mittlinjen. Händer aldrig i produktion, där inget är stängt.
+const stangdRals = (rals: Rals): boolean =>
+  STANGDA_RUTOR.size > 0 && rals.kedja.some(l => STANGDA_RUTOR.has(l.ruta))
 RALSAR.forEach((rals, nr) => {
+  if (stangdRals(rals)) return
   rals.kedja.forEach((lank, i) => {
     const plats = RALSPLATS.get(lank.ruta)
     if (plats) plats.push(nr, i)
@@ -521,6 +543,7 @@ for (const [ruta, plats] of RALSPLATS) {
   for (let i = 2; i < plats.length; i += 2) if (plats[i] !== plats[0]) RALSKROCK.add(ruta)
 }
 for (const rals of RALSAR) {
+  if (stangdRals(rals)) continue
   for (let i = 0; i < rals.kedja.length; i++) {
     const a = rals.kedja[i]!.ruta
     if (RALSKROCK.has(a)) continue

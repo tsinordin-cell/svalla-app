@@ -282,7 +282,7 @@ describe('en linje och en bro', () => {
     // Fram och tillbaka under samma bro är fortfarande en rad.
     expect(broarLangsRutt([...vag, vag[0]!]).map(x => x.bro?.namn)).toEqual(['Västerbron'])
     expect(passagerLangsRutt(vag).map(tillKlient)).toEqual([
-      { namn: 'Västerbron', maxDjupM: null, skyltad: false, segelfriHojdM: 24.4, oppningsbarBro: null, broMedOkandHojd: null, bro: true, anmarkning: null },
+      { namn: 'Västerbron', maxDjupM: null, skyltad: false, segelfriHojdM: 24.4, oppningsbarBro: null, broMedOkandHojd: null, bro: true, anmarkning: null, broNamn: null },
     ])
   })
 
