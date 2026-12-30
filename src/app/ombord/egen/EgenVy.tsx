@@ -37,7 +37,7 @@ const sidan = (l: Lage, k: Klipp): 'h' | 'v' => (Math.sin(avstand(l.lat, l.lng, 
 function manus(k: Klipp, sida: 'h' | 'v'): { rader: string[]; nyckel: string } {
   const hall = hallFor(k, sida)
   const rader = meningar({ ...k, sv: k.svhem ?? k.sv }, 'sv', hall)
-  if (k.id === 'blockhus') return { rader: rader.slice(0, -1), nyckel: '' }
+  if (k.id === 'blockhus') return { rader: rader.slice(0, -1), nyckel: `sv-blockhusegen-${hall}` }
   return { rader, nyckel: k.svhem && hall === 'ut' ? '' : `sv-${k.id}-${hall}` }
 }
 
