@@ -86,6 +86,15 @@ describe('kartbilden till turkort och platskort', () => {
 })
 
 describe('utsnittForRutt med text nedtill', () => {
+  it('håller rutten mellan toppraden och texten', () => {
+    const rutt = [{ lat: 59.418, lng: 18.35 }, { lat: 59.19, lng: 18.63 }, { lat: 59.3, lng: 18.4 }]
+    const p = projektion(utsnittForRutt(rutt, 400, 380, undefined, 0.32, 0.22), 400, 380)
+    for (const { lat, lng } of rutt) {
+      const [x, y] = p(lat, lng)
+      expect(x).toBeGreaterThan(20); expect(x).toBeLessThan(380)
+      expect(y).toBeGreaterThan(380 * 0.22); expect(y).toBeLessThan(380 * 0.68)
+    }
+  })
   it('håller hela rutten ovanför texten', () => {
     const soder = [{ lat: 59.418, lng: 18.35 }, { lat: 59.31, lng: 18.44 }, { lat: 59.19, lng: 18.63 }]
     for (const [w, h] of [[720, 540], [300, 300]] as const) {

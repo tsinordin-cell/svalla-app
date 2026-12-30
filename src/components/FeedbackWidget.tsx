@@ -39,12 +39,13 @@ const TYPE_PLACEHOLDERS: Record<FeedbackType, string> = {
 // 2026-12-29 (Toms skärmbild): ruttsidan /planera/[id], knappen låg över siffrorna. Där finns "Rapportera felaktig rutt" längst ner.
 const RUTTSIDA = /^\/planera\/[0-9a-f]{8}-[0-9a-f-]{27}$/
 // 2026-12-29 (Tom): /profil, knappen låg över märkena. Inställningar behåller den.
-const UTAN_FLYTANDE_KNAPP_EXAKT = ['/', '/planera', '/upptack', '/profil']
+const UTAN_FLYTANDE_KNAPP_EXAKT = ['/', '/planera', '/upptack', '/profil', '/designforslag/profil']
 // 2026-12-23: /o/…, knappen låg ovanpå ösidans kort på telefon. Formuläret öppnas där från "Berätta för oss" längst ner.
 // 2026-12-23: /farjor, knappen täckte klockslagen i linjelistan.
 // 2026-12-23: /upptack/…, knappen täckte texten i kortet. Där står i stället vart man skriver.
 // 2026-12-25: /forum/…, knappen låg över frågorna och svaren på telefon. Formuläret öppnas från "Berätta för oss" på forumets startsida.
-const UTAN_FLYTANDE_KNAPP = ['/o', '/upptack', '/farjor', '/forum', '/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
+// 2026-12-30 (Tom): /u/…, knappen låg över turerna på den publika profilen.
+const UTAN_FLYTANDE_KNAPP = ['/o', '/u', '/upptack', '/farjor', '/forum', '/onboarding', '/logga/manuell', '/spara', '/kom-igang', '/logga-in', '/glomt-losenord', '/nytt-losenord', '/bekrafta-epost', '/guide', '/meddelanden']
 
 export default function FeedbackWidget() {
   const [open, setOpen]       = useState(false)

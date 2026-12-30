@@ -16,8 +16,11 @@ const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 
 const MANADER_LANGA = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
 type Dag = { started_at?: string | null; created_at: string }
 
-/** Så många turer syns från början: en stor och fyra små. */
-export const FORSTA_TURER = 5
+/** Dagar med minst en tur. Två turer samma dag är en dag på sjön. */
+export const antalDagar = (trips: Dag[]): number => new Set(trips.map(t => svenskDag(t).join('-'))).size
+
+/** Så många turer syns från början: en på kartan och åtta i sidled. */
+export const FORSTA_TURER = 9
 
 /** Turens dag i Sverige: [år, månad 1 till 12, dag]. */
 function svenskDag(t: Dag): [number, number, number] {
@@ -29,6 +32,21 @@ function svenskDag(t: Dag): [number, number, number] {
 export function turDatum(t: Dag, lang = false): string {
   const [ar, manad, dag] = svenskDag(t)
   return `${dag} ${(lang ? MANADER_LANGA : MANADER)[manad - 1]} ${ar}`
+}
+
+const tid = (t: Dag) => Date.parse(t.started_at ?? t.created_at)
+/** Turerna efter när de gjordes, inte när de lades in: en importerad gammal tur hamnar på sin plats. */
+export const senasteForst = <T extends Dag>(trips: T[]): T[] => [...trips].sort((a, b) => tid(b) - tid(a))
+
+/** Turerna månad för månad: "Oktober 2026". Behåller ordningen. */
+export function perManad<T extends Dag>(trips: T[]): { namn: string; turer: { tur: T; dag: number }[] }[] {
+  const ut = new Map<string, { tur: T; dag: number }[]>()
+  for (const tur of trips) {
+    const [ar, m, dag] = svenskDag(tur)
+    const manad = MANADER_LANGA[m - 1]!, namn = `${manad[0]!.toUpperCase()}${manad.slice(1)} ${ar}`
+    ut.set(namn, [...(ut.get(namn) ?? []), { tur, dag }])
+  }
+  return [...ut].map(([namn, turer]) => ({ namn, turer }))
 }
 
 export function arstid(t: Dag): 'vinter' | 'var' | 'sommar' | 'host' {
