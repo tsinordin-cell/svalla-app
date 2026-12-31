@@ -39,6 +39,7 @@ function manus(k: Klipp, sida: 'h' | 'v'): { rader: string[]; nyckel: string } {
   const hall = hallFor(k, sida)
   const rader = meningar({ ...k, sv: k.svhem ?? k.sv }, 'sv', hall)
   if (k.id === 'blockhus') return { rader: rader.slice(0, -1), nyckel: `sv-blockhusegen-${hall}` }
+  if (k.id === 'vaxholm' && hall === 'hem') return { rader, nyckel: 'sv-vaxholmegen-hem' }
   return { rader, nyckel: k.svhem && hall === 'ut' ? '' : `sv-${k.id}-${hall}` }
 }
 
