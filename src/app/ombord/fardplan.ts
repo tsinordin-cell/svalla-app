@@ -13,6 +13,9 @@ export type Program = Array<[id: string, minut: number]>
 export const TYST_MAX = 3
 /** Så här nära en ö får inget annat börja eller sluta, i minuter. */
 export const FORE_O = 40 / 60
+/** Är det tyst längre än så här före en historia ringer klockan tidigare, och första gången säger han till, i minuter. */
+export const LANG_TYST = 2
+export const KLOCKSNACK = 'snack-klocka'
 /** Skeppsklockan och en andhämtning. */
 const LUFT = 0.4
 const KLOCKA = 2 / 60
@@ -90,7 +93,7 @@ export const planFor = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false): 
 
 /** Mellansnacket i den ordning det används. Hemresan börjar med andra än resan ut. */
 export function snackFor(l: Linje, r: Riktning, s: Sprak, barn: boolean): { kvar: string[]; smaprat: string[] } {
-  const alla = (l.snack ?? []).filter(k => ljudnyckel(l, s, k.id, r) in l.ljud && !(barn && k.id === 'snack-kaffe'))
+  const alla = (l.snack ?? []).filter(k => ljudnyckel(l, s, k.id, r) in l.ljud && k.id !== KLOCKSNACK && !(barn && k.id === 'snack-kaffe'))
   const vrid = (x: string[]) => (r === 'ut' ? x : [...x.slice(x.length >> 1), ...x.slice(0, x.length >> 1)])
   return { kvar: vrid(alla.filter(k => k.kvar).map(k => k.id)), smaprat: vrid(alla.filter(k => !k.kvar).map(k => k.id)) }
 }
@@ -108,15 +111,22 @@ export function valjSnack(alla: ReturnType<typeof snackFor>, sagda: (id: string)
 /** Hela programmet med mellansnacket på fasta tider, för den som lyssnar ihop med andra eller följer tidtabellen. */
 export const medSnack = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false): Program => kom([l.id, r, t, s, barn, 'snack'].join(), () => {
   const p = planFor(l, r, t, s, barn), alla = snackFor(l, r, s, barn), stopp = bryggor(l, r, t), sagda = new Set<string>()
-  if (!alla.smaprat.length) return p
+  let klockan = ljudnyckel(l, s, KLOCKSNACK, r) in l.ljud
+  if (!alla.smaprat.length && !klockan) return p
   const nya: Program = []
   for (const h of tystnader(p, l, r, t, s, barn)) {
-    const o = arO(l, p[h.i]?.[0]), antal = Math.ceil((h.b - h.a) / (TYST_MAX - 0.25)) - 1
-    if (h.b - h.a <= TYST_MAX) continue
+    const o = arO(l, p[h.i]?.[0])
     let a = h.a
+    // Den första långa pausen börjar med att han säger att klockan ringer. Efter den sista historien ringer den inte.
+    if (klockan && p[h.i] && h.b - h.a > LANG_TYST) {
+      const langd = sek(l, s, KLOCKSNACK, r, false), x = ledig(h, h.a, langd, o ? FORE_O : LUFT, stopp)
+      if (x !== null) { klockan = false; nya.push([KLOCKSNACK, x]); a = x + langd }
+    }
+    if (h.b - a <= TYST_MAX || !alla.smaprat.length) continue
+    const antal = Math.ceil((h.b - a) / (TYST_MAX - 0.25)) - 1
     for (let n = 0; n < antal; n++) {
       const onskad = a + (h.b - a) / (antal - n + 1)
-      const id = valjSnack(alla, x => sagda.has(x), antal > 1 && n === 0, o ? h.b - onskad : null)
+      const id = valjSnack(alla, x => sagda.has(x), antal > 1 && n === 0 && a === h.a, o ? h.b - onskad : null)
       if (!id) break
       const langd = sek(l, s, id, r, false), x = ledig({ ...h, a }, onskad, langd, o ? FORE_O : LUFT, stopp)
       if (x === null) break
@@ -125,6 +135,10 @@ export const medSnack = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false):
   }
   return [...p, ...nya].sort((a, b) => a[1] - b[1])
 })
+
+/** Hur länge det har varit tyst när något i programmet börjar, i minuter. Lika på alla telefoner som lyssnar ihop. */
+export const tystFore = (p: Program, i: number, l: Linje, r: Riktning, s: Sprak, barn: boolean): number =>
+  i < 1 ? 0 : p[i]![1] - p[i - 1]![1] - sek(l, s, p[i - 1]![0], r, barn)
 
 /**
  * Följer han telefonens position kommer båten aldrig precis på minuten. Då räknas den riktiga tystnaden:

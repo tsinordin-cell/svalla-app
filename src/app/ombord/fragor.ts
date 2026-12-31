@@ -14,14 +14,14 @@ export const FRAGOR: Record<LinjeId, { ratt: number; sv: Fraga } & Partial<Recor
   sandhamn: {
     ratt: 1,
     sv: { fraga: 'Hur hittade man in i mörkret?', val: ['Man följde måsarna', 'Ett ljus i ett fönster', 'Lotsen sjöng', 'Man väntade till våren'] },
-    en: { fraga: 'How did they find their way in the dark?', val: ['They followed the gulls', 'A light in a window', 'The pilot sang', 'They waited until spring'] },
+    en: { fraga: 'How did they find their way in the dark?', val: ['They followed the gulls', 'A light in a window', 'The harbour pilot sang', 'They waited until spring'] },
     de: { fraga: 'Wie fand man im Dunkeln hinein?', val: ['Man folgte den Möwen', 'Ein Licht in einem Fenster', 'Der Lotse sang', 'Man wartete bis zum Frühling'] },
   },
   vrango: {
     ratt: 3,
     sv: { fraga: 'Vilken ö kan få hela Sverige att stanna?', val: OAR },
     en: { fraga: 'Which island could make Sweden stop?', val: OAR },
-    de: { fraga: 'Welche Insel kann Schweden anhalten?', val: OAR },
+    de: { fraga: 'Welche Insel könnte ganz Schweden stilllegen?', val: OAR },
   },
   resan1719: {
     ratt: 1,

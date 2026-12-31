@@ -234,7 +234,7 @@ function svall(km: number, r: 1 | -1, skala: number, t: number, l: Linje): GeoJS
 /** Mjuk fjäder utan översläng. Ger kameran både mjuk start och mjukt stopp. */
 class Fjader {
   v = 0
-  constructor(public x: number, private w = 1.7) {}
+  constructor(public x: number, public w = 1.7) {}
   mot(mal: number, dt: number) {
     const a = this.w * this.w * (mal - this.x) - 2 * this.w * this.v
     this.v += a * dt
@@ -501,6 +501,8 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     if (fri || haller || fryst) return
     const m = mal()
     m.b = kortaste(cam.kurs.x, m.b)
+    // Mot en ö han pekar på vrids kartan lite raskare, så att den hinner fram även när man hoppar.
+    cam.kurs.w = vy.typ === 'plats' && vy.fram ? 1.6 : 1.25
     if (lugn || !visad) {
       if (!visad && harNalar) pa = true
       cam.lng.x = m.c[0]; cam.lat.x = m.c[1]; cam.zoom.x = m.z; cam.pitch.x = m.p; cam.kurs.x = m.b; cam.topp.x = topp; cam.botten.x = botten; cam.hoger.x = hoger

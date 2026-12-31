@@ -1,5 +1,5 @@
 import type { Klipp, Ord, Riktning } from './data'
-import { FLER, SNACK, type Los } from './merljud'
+import { FLER, KLOCKAN, SNACK, type Los } from './merljud'
 import type { Linje } from './linjetyp'
 import { ljudnyckel } from './linjetyp'
 
@@ -32,6 +32,8 @@ const NAMN: Record<string, Ord> = {
 const SMAPRAT: Ord = { sv: 'Thorkel småpratar', en: 'Thorkel is chatting', de: 'Thorkel plaudert' }
 
 const los = (id: string, namn: Ord, x: Los, mer: Partial<Klipp> = {}): Klipp => ({ id, namn, sv: x.text, en: [], ...mer })
+/** Säger att skeppsklockan ringer när han är tillbaka. Sägs en gång per tur. */
+const KLOCKKLIPP: Klipp = { id: 'snack-klocka', namn: SMAPRAT, sv: KLOCKAN.sv.text, en: KLOCKAN.en.text, de: KLOCKAN.de.text }
 const HALL: Riktning[] = ['ut', 'hem']
 
 const SNACKKLIPP = Object.entries(SNACK).map(([id, x]) => los(`snack-${id}`, SMAPRAT, x, { kvar: x.kvar }))
@@ -52,5 +54,6 @@ export function medMer(l: Linje, egna: Array<[id: string, nara?: string]>, lanad
     for (const s of lanade!.fran.sprak) for (const r of HALL) ljud[ljudnyckel(l, s, id, r)] = lanade!.fran.ljud[ljudnyckel(lanade!.fran, s, id, r)]!
   }
   for (const [id, x] of Object.entries(SNACK)) if (!utanSnack.includes(id)) for (const r of HALL) ljud[ljudnyckel(l, 'sv', `snack-${id}`, r)] = x
-  return { ...l, ljud, mer, snack: SNACKKLIPP.filter(k => !utanSnack.includes(k.id.slice(6))) }
+  for (const s of l.sprak) for (const r of HALL) ljud[ljudnyckel(l, s, KLOCKKLIPP.id, r)] = KLOCKAN[s]
+  return { ...l, ljud, mer, snack: [...SNACKKLIPP.filter(k => !utanSnack.includes(k.id.slice(6))), KLOCKKLIPP] }
 }

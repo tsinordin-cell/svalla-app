@@ -29,6 +29,13 @@ describe('skeppsklockan', () => {
     expect([klockanPa(), klang(), toner.length]).toEqual([false, 0, 0])
     sattKlockan(true)
     expect(klang()).toBe(KLOCKA_MS)
+    // Telefonen vibrerar bara när klockan ringer, och bara där det går.
+    const vibrate = vi.fn()
+    vi.stubGlobal('navigator', { vibrate })
+    klang()
+    sattKlockan(false)
+    klang()
+    expect(vibrate).toHaveBeenCalledTimes(1)
   })
 })
 

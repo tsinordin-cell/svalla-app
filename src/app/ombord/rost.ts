@@ -68,6 +68,8 @@ export function vack(fil?: string) {
 
 /** Så långt före en historia slår skeppsklockan, så att man hinner titta upp. */
 export const KLOCKA_MS = 2000
+/** Efter en lång paus slår den tidigare. Då har man kanske lagt undan telefonen. */
+export const KLOCKA_LANG_MS = 10_000
 const KLOCKVAL = 'ob-klocka'
 /** Skeppsklockan är på tills man stänger av den. Valet ligger kvar i telefonen. */
 export function klockanPa(): boolean {
@@ -84,6 +86,8 @@ export const forslag = (): number => (ljudyta?.state === 'running' && klockanPa(
 export function klang(): number {
   const y = ljudyta
   if (!y || y.state !== 'running' || !klockanPa()) return 0
+  // iPhone kan inte vibrera från en webbsida. Där hörs bara klockan.
+  try { if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate(60) } catch { /* avstängt i telefonen */ }
   const nu = y.currentTime
   // Två nästan lika toner ger det långsamma svajet i en riktig klocka.
   for (const [hz, styrka, tid] of [[784, 0.11, 2.4], [786.5, 0.05, 2.4], [1568, 0.045, 1.5], [2116, 0.022, 0.9], [3136, 0.008, 0.45]] as const) {

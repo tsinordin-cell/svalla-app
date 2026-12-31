@@ -204,3 +204,17 @@ export const FLER: Record<string, Los> = {
     ],
   },
 }
+
+/** I början av den första långa pausen, när skeppsklockan är på (2026-12-31). */
+export const KLOCKAN: Record<'sv' | 'en' | 'de', Los> = {
+  sv: { src: '/ombord/mer/klocka-sv.mp3', tider: [0, 5.21], sek: 7.2, text: ["Nu är jag tyst en stund, så att du får titta ut i lugn och ro. När klockan ringer, då är jag tillbaka."] },
+  en: { src: '/ombord/mer/klocka-en.mp3', tider: [0.05, 4.14], sek: 6.1, text: ["Now I will be quiet for a while, so you can look out in peace. When the bell rings, I am back."] },
+  de: { src: '/ombord/mer/klocka-de.mp3', tider: [0.05, 4.16], sek: 6.2, text: ["Jetzt bin ich eine Weile still, damit du in Ruhe rausschauen kannst. Wenn die Glocke läutet, bin ich wieder da."] },
+}
+
+/** Vaxholm på vägen hem: kastellet ligger bakom båten. Bara det första stycket är nytt. */
+export const VAXHOLM_BAKAT: Record<'sv' | 'en' | 'de', { src: string; tider: number[]; sek: number; forst: string }> = {
+  sv: { src: '/ombord/sv/vaxholm-bakat-hem.mp3', tider: [0, 1.82, 5.02, 7.26, 11.12, 16.7, 18.8, 22.03, 27.31], sek: 30.5, forst: "Titta bakåt en stund! Stenborgen där, på en egen liten ö. Det är Vaxholms kastell." },
+  en: { src: '/ombord/en/vaxholm-bakat-hem.mp3', tider: [0.05, 1.93, 5.11, 7.46, 11.21, 16.78, 18.35, 21.48, 26.74], sek: 29.9, forst: "Look behind us for a moment! The stone fortress there, on its own little island. That is Vaxholm Fortress." },
+  de: { src: '/ombord/de/vaxholm-bakat-hem.mp3', tider: [0.05, 1.73, 5.4, 7.51, 12.32, 17.77, 19.93, 23.33, 28.83], sek: 32.2, forst: "Schau mal kurz nach hinten! Die Burg aus Stein da, auf einer eigenen kleinen Insel. Das ist die Festung von Vaxholm." },
+}

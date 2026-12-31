@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { dagsAttPrata, FORE_O, medSnack, planFor, snackFor, TYST_MAX, valjSnack } from './fardplan'
+import { dagsAttPrata, FORE_O, KLOCKSNACK, LANG_TYST, medSnack, planFor, snackFor, tystFore, TYST_MAX, valjSnack } from './fardplan'
 import { kmVid, meningar, pekarForst, turMin } from './linje'
 import { ALLA_TURER, LINJER, linjeMed } from './linjer'
 import { ljudnyckel } from './linjetyp'
@@ -43,6 +43,17 @@ describe('Turens program', () => {
         expect(klar, `${x.namn} ${y[0]}`).toBeLessThanOrEqual((nasta?.[1] ?? slut) - (arO(x, nasta?.[0]) ? FORE_O : 0) + 0.01)
         for (const b of stopp) expect(y[1] < b && klar > b, `${x.namn} ${y[0]} vid brygga ${b}`).toBe(false)
       })
+    }
+  })
+  it('säger en gång per tur att klockan ringer, först i den första pausen över två minuter', () => {
+    for (const x of resor) {
+      const p = medSnack(x.l, x.r, x.t, x.s, x.barn), utan = planFor(x.l, x.r, x.t, x.s, x.barn)
+      const langa = utan.filter((_, i) => tystFore(utan, i, x.l, x.r, x.s, x.barn) > LANG_TYST), i = p.findIndex(y => y[0] === KLOCKSNACK)
+      expect(p.filter(y => y[0] === KLOCKSNACK).length, x.namn).toBe(langa.length ? 1 : 0)
+      if (i < 0) continue
+      expect(p[i]![1] - slutar(x, p[i - 1]!), x.namn).toBeLessThan(1)
+      expect(p[i]![1], x.namn).toBeLessThan(langa[0]![1])
+      expect(langa[0]![1] - utan[0]![1], x.namn).toBeGreaterThan(0)
     }
   })
   it('lägger de lånade och de nya historierna där de finns inspelade', () => {

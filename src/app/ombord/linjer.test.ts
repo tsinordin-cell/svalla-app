@@ -12,7 +12,7 @@ import { VAXHOLM_DE } from './vaxholmde'
 import { VAXHOLM_BARN } from './vaxholmbarn'
 import { STAMPEL } from './fler'
 import { byggTakt } from './takt'
-import { avstand, BARA_OMBORD, gissaTur, hoppaOver, kannetecken, klippHar, kmVid, lagetFor, meningar, meningVid, pekarForst, pekarRatt, svaret, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
+import { avstand, BARA_OMBORD, gissaTur, hoppaOver, kannetecken, klippHar, kmVid, lagetFor, meningar, meningVid, pekarForst, pekarRatt, pilen, svaret, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
 
 const NYA = LINJER.filter(l => l.id !== 'vaxholm').flatMap(l => l.sprak.map(s => ({ l, s, ljud: (l.id === 'sandhamn' ? LJUD16 : LJUD281)[s]! })))
 const HALL = ['ut', 'hem'] as const
@@ -70,8 +70,21 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
       }
     }
   })
-  // Vaxholm ligger bakom båten på hemvägen och husen på Bratten ses bara från kajen. Där hoppas meningen över tills den är omskriven.
-  const UTAN_PEK = ['vaxholm hem vaxholm', 'vrango ut bratten', 'vrango hem bratten']
+  it('pekar inte alls där ön ligger bakom båten eller bara syns från kajen, och hoppar inte över något', () => {
+    for (const [lid, id, hall] of [['vaxholm', 'vaxholm', ['hem']], ['vrango', 'bratten', ['ut', 'hem']]] as const) {
+      const l = linjeMed(lid), k = l.klipp.find(x => x.id === id)!
+      for (const r of hall) for (const s of l.sprak) {
+        const rader = meningar(k, s, r), f = l.ljud[ljudnyckel(l, s, id, r)]!
+        expect(pekarForst(rader), `${id} ${r} ${s}`).toBe(false)
+        expect(f.tider.length, `${id} ${r} ${s}`).toBe(rader.length)
+        expect(vartTitta(k, s, r)).toBe('')
+        for (let km = 0; km < l.langdKm; km += 0.1) {
+          expect(pilen(k, km, r, l)).toBeNull()
+          expect(hoppaOver(k, rader, f.tider, km, r, l)).toBe(0)
+        }
+      }
+    }
+  })
   it('pekar bara när ön ligger tvärs, på rätt sida och nära, på alla turer och språk', () => {
     for (const l of ALLA_TURER) for (const r of HALL) for (const t of l.turer) for (const [id, start] of l.plan[r][t]!) {
       const k = l.klipp.find(x => x.id === id)!
@@ -84,9 +97,8 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
         expect(sidaFor(k, r), namn).toBe(vansterI ? 'v' : 'h')
         const f = l.ljud[ljudnyckel(l, s, `${barn ? 'barn-' : ''}${id}`, r)]!
         const km = kmVid(start + KLOCKA + f.tider[0]! / 60, t, r, l), har = lagetFor(k, km, r, l)
-        const undantag = UTAN_PEK.includes(`${l.id} ${r} ${id}`)
-        expect(pekarRatt(k, km, r, l), `${namn}: ${har.grader.toFixed(0)} grader, ${(har.km * 1000).toFixed(0)} m`).toBe(!undantag)
-        expect(hoppaOver(k, rader, f.tider, km, r, l), namn).toBe(undantag ? f.tider[1] : 0)
+        expect(pekarRatt(k, km, r, l), `${namn}: ${har.grader.toFixed(0)} grader, ${(har.km * 1000).toFixed(0)} m`).toBe(true)
+        expect(hoppaOver(k, rader, f.tider, km, r, l), namn).toBe(0)
       }
     }
   })
@@ -185,7 +197,7 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
       expect(existsSync(join(process.cwd(), 'public', f.src)), f.src).toBe(true)
       expect(f.tider.length, `${k.id} ${r}`).toBe(meningar(k, 'de', r).length)
       expect(text, k.id).not.toMatch(/[[\]{}–—]|\w-\w/)
-      if (!k.sida || (k.id === 'vaxholm' && r === 'ut')) continue
+      if (!k.sida || k.id === 'vaxholm') continue
       expect(/\blinks\b/.test(text) ? 'v' : /\brechts\b/.test(text) ? 'h' : null, `${k.id} ${r}`).toBe(sidaFor(k, r))
     }
     for (const r of HALL) for (const t of l.turer) {

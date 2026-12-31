@@ -4,11 +4,21 @@ import { SANDHAMN } from './linje16'
 import { VRANGO } from './linje281'
 import { RESAN1719 } from './linje1719'
 import { medMer } from './mer'
+import { VAXHOLM_BAKAT as BAKAT } from './merljud'
+
+/** På båten hem från Vaxholm ligger kastellet bakom båten, så där har det en egen öppning. */
+const PA_BATEN = KLIPP.map(k => k.id !== 'vaxholm' ? k : {
+  ...k, utanPek: ['hem' as const],
+  svhem: [BAKAT.sv.forst, ...k.svhem!.slice(1)], enhem: [BAKAT.en.forst, ...k.enhem!.slice(1)], dehem: [BAKAT.de.forst, ...k.dehem!.slice(1)],
+})
+const LJUD_PA_BATEN: Record<string, Ljudfil> = {
+  ...LJUDFILER, ...Object.fromEntries(Object.entries(BAKAT).map(([s, { src, tider, sek }]) => [`${s}-vaxholm-hem`, { src, tider, sek }])),
+}
 
 export const VAXHOLM: Linje = medMer({
   id: 'vaxholm', start: 'Strömkajen', mal: 'Vaxholm', hemOrt: 'Stockholm',
-  klipp: KLIPP, rutt: RUTT, langdKm: LANGD_KM, lat0: 59.36, bryggor: BRYGGOR,
-  turer: ['55', '80'], tider: { ut: TIDER, hem: TIDER }, plan: PLAN, ljud: LJUDFILER,
+  klipp: PA_BATEN, rutt: RUTT, langdKm: LANGD_KM, lat0: 59.36, bryggor: BRYGGOR,
+  turer: ['55', '80'], tider: { ut: TIDER, hem: TIDER }, plan: PLAN, ljud: LJUD_PA_BATEN,
   sprak: inspelade('vaxholm', KLIPP, LJUDFILER), barn: inspelade('vaxholm', KLIPP, LJUDFILER, 'barn-'),
   ansikten: ['kastell', 'fjader', 'hoggarn', 'tynningo', 'vaxholm'],
   svar: { id: 'svar', fran: 0, till: -1 },

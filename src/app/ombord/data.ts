@@ -29,6 +29,8 @@ export type Klipp = {
   /** Åt det här hållet säger han "snett bakom oss". Då ska ön ligga där och inte tvärs. */
   bakom?: Riktning
   sida?: 'h' | 'v'
+  /** Åt de här hållen säger han inte åt vilken sida man ska titta. Då visas ingen pil. */
+  utanPek?: Riktning[]
   /** Öns sida på svalla.se. */
   o?: string
   foto?: Foto
@@ -336,6 +338,8 @@ export const LJUDFILER: Record<string, { src: string; tider: number[]; sek: numb
   'sv-tynningo-hem': { src: '/ombord/sv/tynningo-hem.mp3', tider: [0.05, 4.19, 7.08, 13.03, 18.11, 21.41], sek: 24.1 },
   'sv-vaxholm-ut': { src: '/ombord/sv/vaxholm-ut.mp3', tider: [0.05, 3.22, 5.33, 9.19, 14.76, 16.87, 20.1, 25.38], sek: 28.6 },
   'sv-vaxholm-hem': { src: '/ombord/sv/vaxholm-hem.mp3', tider: [0.05, 2.91, 4.81, 8.67, 14.25, 16.35, 19.58, 24.86], sek: 28.1 },
+  // Den äldre inspelningen säger åt vilken sida kastellet ligger. Den används bara i egen båt.
+  'sv-vaxholmegen-hem': { src: '/ombord/sv/vaxholm-hem.mp3', tider: [0.05, 2.91, 4.81, 8.67, 14.25, 16.35, 19.58, 24.86], sek: 28.1 },
   'sv-svar-ut': { src: '/ombord/sv/svar-ut.mp3', tider: [0.05, 1.38, 3.2, 5.29, 7.17, 13.51, 18.9, 21.9, 25.09, 28.7, 30.24, 33.19, 35.91, 38.25, 39.61], sek: 41.2 },
   'sv-svar-hem': { src: '/ombord/sv/svar-hem.mp3', tider: [0.05, 1.38, 3.2, 5.29, 7.17, 13.51, 18.9, 21.9, 25.09, 28.7, 30.24, 33.19, 35.91, 38.25, 39.61], sek: 41.1 },
   'sv-blockhusegen-ut': { src: '/ombord/sv/blockhusegen-ut.mp3', tider: [0.05, 4.03, 7.58], sek: 14.0 },

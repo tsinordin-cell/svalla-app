@@ -74,9 +74,9 @@ export const LJUD281: Inspelningar = {
   },
   bratten: {
     ut: {
-      src: '/ombord/linje281/sv/bratten-ut.mp3', tider: [0.05, 1.86, 3.83, 5.72, 8.57, 12.96, 15.04, 20.64, 21.82, 23.59, 28.72, 30.26], sek: 31.1,
+      src: '/ombord/linje281/sv/bratten-bada.mp3', tider: [0.05, 3.51, 5.51, 8.36, 12.75, 14.83, 20.43, 21.61, 23.38, 28.51, 30.05], sek: 30.9,
       text: [
-        "Ser du husen där till höger? Det är Bratten, på Styrsö. Där var det fest en gång i tiden.",
+        "Bryggan här heter Bratten, och ön är Styrsö. Här var det fest en gång i tiden.",
         "Det började med en madam Öberg, sägs det. Hon hade värdshus och kägelbana, det är som bowling ungefär. Och då kom göteborgarna.",
         "Sen byggdes det hotell och badhus, och en restaurang för över femhundra gäster. Här ute!",
         "Det blev visst lite stökigt. Till slut drog kommunen in spriten, och missionsförsamlingen fick ta över alltihop.",
@@ -84,9 +84,9 @@ export const LJUD281: Inspelningar = {
       ],
     },
     hem: {
-      src: '/ombord/linje281/sv/bratten-hem.mp3', tider: [0.05, 1.97, 4.08, 6.02, 8.87, 13.26, 15.34, 20.94, 22.12, 23.89, 29.02, 30.56], sek: 31.4,
+      src: '/ombord/linje281/sv/bratten-bada.mp3', tider: [0.05, 3.51, 5.51, 8.36, 12.75, 14.83, 20.43, 21.61, 23.38, 28.51, 30.05], sek: 30.9,
       text: [
-        "Ser du husen där till vänster? Det är Bratten, på Styrsö. Där var det fest en gång i tiden.",
+        "Bryggan här heter Bratten, och ön är Styrsö. Här var det fest en gång i tiden.",
         "Det började med en madam Öberg, sägs det. Hon hade värdshus och kägelbana, det är som bowling ungefär. Och då kom göteborgarna.",
         "Sen byggdes det hotell och badhus, och en restaurang för över femhundra gäster. Här ute!",
         "Det blev visst lite stökigt. Till slut drog kommunen in spriten, och missionsförsamlingen fick ta över alltihop.",
@@ -242,9 +242,9 @@ export const LJUD281: Inspelningar = {
   },
   bratten: {
     ut: {
-      src: '/ombord/linje281/en/bratten-ut.mp3', tider: [0.05, 2.01, 4.35, 6.7, 9.53, 12.78, 15.36, 20.69, 21.85, 23.21, 28.61, 29.8], sek: 30.6,
+      src: '/ombord/linje281/en/bratten-bada.mp3', tider: [0.05, 3.78, 6.1, 8.93, 12.18, 14.76, 20.09, 21.25, 22.61, 28.01, 29.2], sek: 30.0,
       text: [
-        "You see the houses there on your right? That is Bratten, on Styrsö. There was a party here once upon a time.",
+        "This stop is called Bratten, and the island is Styrsö. There was a party here once upon a time.",
         "It started with a Madam Öberg, they say. She had an inn and a skittle alley, a bit like bowling. And then the people from Gothenburg came.",
         "Then they built hotels and bath houses, and a restaurant for more than five hundred guests. Out here!",
         "It got a bit wild. In the end the council took away the liquor, and the church people had to take over the whole thing.",
@@ -252,9 +252,9 @@ export const LJUD281: Inspelningar = {
       ],
     },
     hem: {
-      src: '/ombord/linje281/en/bratten-hem.mp3', tider: [0.05, 2.03, 4.39, 6.74, 9.57, 12.82, 15.4, 20.73, 21.89, 23.25, 28.65, 29.84], sek: 30.7,
+      src: '/ombord/linje281/en/bratten-bada.mp3', tider: [0.05, 3.78, 6.1, 8.93, 12.18, 14.76, 20.09, 21.25, 22.61, 28.01, 29.2], sek: 30.0,
       text: [
-        "You see the houses there on your left? That is Bratten, on Styrsö. There was a party here once upon a time.",
+        "This stop is called Bratten, and the island is Styrsö. There was a party here once upon a time.",
         "It started with a Madam Öberg, they say. She had an inn and a skittle alley, a bit like bowling. And then the people from Gothenburg came.",
         "Then they built hotels and bath houses, and a restaurant for more than five hundred guests. Out here!",
         "It got a bit wild. In the end the council took away the liquor, and the church people had to take over the whole thing.",
@@ -410,9 +410,9 @@ export const LJUD281: Inspelningar = {
   },
   bratten: {
     ut: {
-      src: '/ombord/linje281/de/bratten-ut.mp3', tider: [0.05, 1.67, 3.72, 5.69, 8.76, 11.29, 13.57, 18.8, 20.17, 22.18, 27.51, 28.66], sek: 29.4,
+      src: '/ombord/linje281/de/bratten-bada.mp3', tider: [0.05, 3.78, 5.83, 8.9, 11.43, 13.71, 18.94, 20.31, 22.32, 27.65, 28.8], sek: 29.5,
       text: [
-        "Siehst du die Häuser da rechts? Das ist Bratten, auf Styrsö. Hier wurde früher mal gefeiert.",
+        "Der Anleger hier heißt Bratten, und die Insel ist Styrsö. Hier wurde früher mal gefeiert.",
         "Angefangen hat es mit einer Madame Öberg, sagt man. Sie hatte ein Gasthaus und eine Kegelbahn. Und dann kamen die Leute aus Göteborg.",
         "Dann hat man Hotels und Badehäuser gebaut, und ein Restaurant für über fünfhundert Gäste. Hier draußen!",
         "Es ging wohl ein bisschen wild zu. Am Ende hat die Gemeinde den Schnaps verboten, und die Leute von der Freikirche mussten alles übernehmen.",
@@ -420,9 +420,9 @@ export const LJUD281: Inspelningar = {
       ],
     },
     hem: {
-      src: '/ombord/linje281/de/bratten-hem.mp3', tider: [0.05, 1.7, 3.84, 5.84, 8.91, 11.44, 13.72, 18.95, 20.32, 22.33, 27.66, 28.81], sek: 29.5,
+      src: '/ombord/linje281/de/bratten-bada.mp3', tider: [0.05, 3.78, 5.83, 8.9, 11.43, 13.71, 18.94, 20.31, 22.32, 27.65, 28.8], sek: 29.5,
       text: [
-        "Siehst du die Häuser da links? Das ist Bratten, auf Styrsö. Hier wurde früher mal gefeiert.",
+        "Der Anleger hier heißt Bratten, und die Insel ist Styrsö. Hier wurde früher mal gefeiert.",
         "Angefangen hat es mit einer Madame Öberg, sagt man. Sie hatte ein Gasthaus und eine Kegelbahn. Und dann kamen die Leute aus Göteborg.",
         "Dann hat man Hotels und Badehäuser gebaut, und ein Restaurant für über fünfhundert Gäste. Hier draußen!",
         "Es ging wohl ein bisschen wild zu. Am Ende hat die Gemeinde den Schnaps verboten, und die Leute von der Freikirche mussten alles übernehmen.",

@@ -29,7 +29,7 @@ const KLIPP: Klipp[] = [
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/K%C3%B6pstads%C3%B6_September_2012_02.jpg/1280px-K%C3%B6pstads%C3%B6_September_2012_02.jpg", kalla: "https://commons.wikimedia.org/wiki/File:K%C3%B6pstads%C3%B6_September_2012_02.jpg", fotograf: "Arild Vågen", licens: "CC BY-SA 3.0" },
   }),
   klipp('bratten', { sv: "Styrsö Bratten", en: "Styrsö Bratten", de: "Styrsö Bratten" }, {
-    lat: 57.6153, lng: 11.7915, km: 6.6, sida: 'h', o: "styrso",
+    lat: 57.6153, lng: 11.7915, km: 6.6, sida: 'h', utanPek: ['ut', 'hem'], o: "styrso",
     foto: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Styrs%C3%B6_seen_from_the_sea.JPG/1280px-Styrs%C3%B6_seen_from_the_sea.JPG", kalla: "https://commons.wikimedia.org/wiki/File:Styrs%C3%B6_seen_from_the_sea.JPG", fotograf: "Adbar", licens: "CC BY-SA 4.0" },
   }),
   klipp('donso', { sv: "Donsö", en: "Donsö", de: "Donsö" }, {

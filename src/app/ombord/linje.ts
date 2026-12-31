@@ -166,7 +166,7 @@ export function pekarRatt(k: Klipp, km: number, riktning: Riktning, l: Linje): b
 
 /** Vart man ska titta just nu, eller null när ön inte ligger åt något bestämt håll. */
 export function pilen(k: Klipp, km: number, riktning: Riktning, l: Linje): 'h' | 'v' | 'fram' | null {
-  if (k.lat === undefined) return null
+  if (k.lat === undefined || k.utanPek?.includes(riktning)) return null
   if (rakt(k, riktning)) return Math.abs(lagetFor(k, km, riktning, l).grader) < 45 ? 'fram' : null
   return pekarRatt(k, km, riktning, l) ? sidaFor(k, riktning) : null
 }
@@ -186,7 +186,7 @@ export function hoppaOver(k: Klipp, rader: string[], tider: number[] | undefined
 const rakt = (k: Klipp, riktning: Riktning) => (k.id === 'vaxholm' || k.id === 'sandhamn') && riktning === 'ut'
 
 export function vartTitta(k: Klipp, sprak: Sprak, riktning: Riktning): string {
-  if (!k.sida) return ''
+  if (!k.sida || k.utanPek?.includes(riktning)) return ''
   if (rakt(k, riktning)) return RAKT_FRAM[sprak]
   if (k.bakom === riktning) return `Snett bakom, ${SIDA.sv[arHoger(k, riktning) ? 'h' : 'v'].toLowerCase()}`
   return SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
