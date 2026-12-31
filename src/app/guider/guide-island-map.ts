@@ -25,6 +25,7 @@ export const GUIDE_ISLAND_MAP: Record<string, string[]> = {
   'norrtelje-guide':                  ['arholma'],
   'juni-skargarden':             ['grinda', 'moja', 'arholma'],
   'folkfria-oar-juli':                ['arholma', 'moja'],
+  'sportlov-skargarden':              ['vaxholm', 'sandhamn', 'uto', 'grinda', 'vrango', 'ven', 'hano'],
   'julbord-skargarden':               ['sandhamn', 'uto', 'vaxholm', 'fjaderholmarna', 'donso', 'marstrand'],
   'vintertrafik-skargarden':          ['moja', 'norrora', 'sandhamn', 'husaro', 'rodloga', 'ulvon'],
   'oktober-skargarden':               ['sandhamn', 'moja', 'arholma'],
