@@ -38,23 +38,28 @@ export default async function Page() {
     <div className="gd ks">
       <section>
         <h2 className="gd-h2">I närheten</h2>
-        <div className="ks-kar">
+        <div className="ks-nara">
           {nara.map(p => {
             const foto = bok.ta(p.name, stalleFoto(p.name))
             const [ord, ikon] = ORD[p.type ?? ''] ?? ['Plats', 'pin']
             return (
-              <Link key={p.id} href={`/upptack/${p.slug ?? p.id}`} className={foto ? 'ks-kort' : 'ks-kort ks-utan'} style={foto ? { backgroundImage: `url("${foto.url}")` } : undefined}>
-                {!foto && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`/ikoner/${ikon}.webp`} alt="" className="ks-ikon" />
-                )}
-                <b>{p.name}</b><span>{ord} · {km(p.km)}</span>
+              <Link key={p.id} href={`/upptack/${p.slug ?? p.id}`}>
+                <span className="ks-bild" style={foto ? { backgroundImage: `url("${foto.url}")` } : undefined}>
+                  {!foto && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={`/ikoner/${ikon}.webp`} alt="" width={40} height={40} />
+                  )}
+                </span>
+                <span className="ks-namn"><b>{p.name}</b><small>{ord}</small></span>
+                <span className="ks-km">{km(p.km)}</span>
+                <Icon name="chevronRight" size={18} stroke={2} />
               </Link>
             )
           })}
         </div>
         <p className="ks-not">Avstånd fågelvägen.</p>
       </section>
+      <div className="ks-par">
       {b.turer.length > 0 && (
         <section>
           <h2 className="gd-h2">Turer hit</h2>
@@ -81,6 +86,7 @@ export default async function Page() {
           </div>
         </section>
       )}
+      </div>
       <Link href="/o/sandhamn" className="ks-o" style={o ? { backgroundImage: `url("${o.url}")` } : undefined}>
         <span><b>Mer om Sandhamn</b><small>Båtar, boende, bad och gästhamn</small></span>
         <i aria-hidden="true"><Icon name="arrowRight" size={18} stroke={2.2} /></i>

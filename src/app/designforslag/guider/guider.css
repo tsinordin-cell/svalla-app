@@ -199,7 +199,7 @@
   .gd-a .gd-veckor{display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px}
   .gd-a .gd-veckor li{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 16px}
   .gd-a .gd-veckor li+li{border-top:0;border-left:1px solid var(--hairline)}
-  .gd-valgrid,.gd-valgrid.gd-udda{grid-template-columns:repeat(5,1fr);gap:14px}
+  .gd-valgrid,.gd-valgrid.gd-udda{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px}
   .gd-udda>:first-child{grid-column:auto}
   .gd-valkort{height:184px}
   .gd-a .gd-oar{grid-template-columns:1fr 1fr;align-items:start}
