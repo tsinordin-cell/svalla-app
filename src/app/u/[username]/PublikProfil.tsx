@@ -9,7 +9,7 @@ import Icon from '@/components/Icon'
 import ProfileMoreMenu from '@/components/ProfileMoreMenu'
 import ProfileTabs from '@/components/ProfileTabs'
 import { IconSailboat } from '@/components/icons/SvallaIcons'
-import { Manader, Marken, Medalj, Rad, Rubrik, Siffror } from '@/app/profil/ProfilDelar'
+import { Manader, Marken, Medalj, Rad, Rubrik, Siffror, Utfall } from '@/app/profil/ProfilDelar'
 import ProfilKarta from '@/app/profil/ProfilKarta'
 import Turlista from '@/app/profil/Turlista'
 import { PROFIL_STIL } from '@/app/profil/profilStil'
@@ -17,7 +17,7 @@ import { calcStreak } from '@/lib/achievements'
 import { formatForumDate } from '@/lib/forum'
 import { antalPlatser } from '@/lib/platsnamn'
 import { kartrutter, profilOmrade } from '@/lib/profilKarta'
-import { antalDagar, medLagomSpar, nationalitet, senasteForst, upplastaSenastForst } from '@/lib/profilVisning'
+import { medLagomSpar, nationalitet, senasteForst, senasteManader, upplastaSenastForst } from '@/lib/profilVisning'
 import type { Trip } from '@/lib/supabase'
 
 /**
@@ -33,8 +33,6 @@ export type PublikAnvandare = {
 }
 export type Annons = { id: string; title: string; image: string | null; price: number | null }
 export type Inlagg = { id: string; href: string; rubrik: string; text?: string; datum: string; svar?: number }
-
-const FORSTA_OAR = 8
 
 export default function PublikProfil({ user, trips: osorterade, taggade, foljare, foljer, annonser, oar, antalOar, ar, tradar, svar, pro }: {
   user: PublikAnvandare
@@ -55,7 +53,12 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
   const trips = senasteForst(osorterade)
   const karta = kartrutter(trips)
   const streak = calcStreak(trips)
+  const om = [
+    pro && 'Svalla Pro', user.vessel_name && [user.vessel_name, user.vessel_model].filter(Boolean).join(' '), user.home_port,
+    user.experience_years && `${user.experience_years} år till havs`, user.nationality && nationalitet(user.nationality),
+  ].filter(Boolean)
   const marken = upplastaSenastForst(trips, streak)
+  const harStatistik = ar !== null || senasteManader(trips).filter(m => m.antal > 0).length > 1
   const mil = trips.reduce((s, t) => s + (t.distance ?? 0), 0)
 
   return (
@@ -89,21 +92,14 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
           </div>
         </div>
         {user.bio && <p className="pv-bio">{user.bio}</p>}
+        {om.length > 0 && <p className="pv-om">{om.join(' · ')}</p>}
         {user.website && (
           <a className="pv-webb" href={user.website} target="_blank" rel="noopener noreferrer">
             <Icon name="globe" size={15} /> {user.website.replace(/^https?:\/\//, '')}
           </a>
         )}
-        <div className="pv-om">
-          {pro && <span><Icon name="star" size={15} linje /> Svalla Pro</span>}
-          {user.vessel_name && <span><IconSailboat size={15} /> {user.vessel_name}{user.vessel_model ? ` · ${user.vessel_model}` : ''}</span>}
-          {user.home_port && <span><Icon name="anchor" size={15} linje /> {user.home_port}</span>}
-          {user.experience_years && <span>{user.experience_years} år till havs</span>}
-          {user.nationality && <span>{nationalitet(user.nationality)}</span>}
-          {streak > 1 && <span className="pv-om-rad"><Icon name="fire" size={15} linje /> {streak} veckor i rad</span>}
-        </div>
 
-        {trips.length > 0 && <Siffror turer={trips.length} mil={mil} platser={antalPlatser(trips)} dagar={antalDagar(trips)} />}
+        {trips.length > 0 && <Siffror turer={trips.length} mil={mil} platser={antalPlatser(trips)} />}
 
         {/* Flikvalet ligger i ProfileTabs (klient). Servern läser INTE searchParams: det tvingar dynamisk
             rendering, och då får revalidate ingen effekt. Panelerna ritas här på servern. */}
@@ -112,31 +108,29 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
             username={user.username}
             antal={{ turer: trips.length, taggad: taggade.length, forum: tradar.length + svar.length }}
             turer={trips.length > 0
-              ? <Turlista key="turer" trips={medLagomSpar(trips)} paKartan={karta.tur?.id} />
+              ? <Turlista key="turer" trips={medLagomSpar(trips)} />
               : <div key="tomt" className="pv-kort pv-tomt"><Medalj ikon="sailboat" /><h2>Inga turer ännu</h2><p>{user.username} har inte loggat någon tur på Svalla än.</p></div>}
             taggad={<Turlista key="taggad" trips={medLagomSpar(senasteForst(taggade))} />}
             forum={<Forum key="forum" tradar={tradar} svar={svar} />}
           />
         </div>
 
-        {marken.length > 0 && (
-          <section className="pv-del" aria-labelledby="pv-marken">
-            <Rubrik id="pv-marken" antal={marken.length}>Märken</Rubrik>
-            <div className="pv-kort pv-kort--luft"><Marken marken={marken} /></div>
+        {(marken.length > 0 || oar.length > 0 || harStatistik) && (
+          <section className="pv-del pv-kort" aria-label={`Mer om ${user.username}`}>
+            {marken.length > 0 && <Utfall ikon="trophy" namn="Märken" under={`${marken.length}`}><div className="pv-fall-luft"><Marken marken={marken} /></div></Utfall>}
+            {oar.length > 0 && (
+              <Utfall ikon="map" namn="Besökta öar" under={`${oar.length} av ${antalOar}`}>
+                <div className="pv-oar pv-fall-luft">{oar.map(o => <Link key={o.slug} className="pv-o" href={`/o/${o.slug}`}>{o.name}</Link>)}</div>
+              </Utfall>
+            )}
+            {harStatistik && (
+              <Utfall ikon="barChart" namn="Statistik" under={streak > 1 ? `${streak} veckor i rad` : undefined}>
+                <Manader trips={trips} />
+                {ar !== null && <Rad href={`/wrapped/${encodeURIComponent(user.username)}/${ar}`} ikon="sparkles" namn={`${ar} på sjön`} />}
+              </Utfall>
+            )}
           </section>
         )}
-
-        {oar.length > 0 && (
-          <section className="pv-del" aria-labelledby="pv-oar">
-            <Rubrik id="pv-oar" antal={`${oar.length} av ${antalOar}`}>Besökta öar</Rubrik>
-            <div className="pv-oar">
-              {oar.slice(0, FORSTA_OAR).map(o => <Link key={o.slug} className="pv-o" href={`/o/${o.slug}`}>{o.name}</Link>)}
-              {oar.length > FORSTA_OAR && <span className="pv-o pv-o--fler">och {oar.length - FORSTA_OAR} till</span>}
-            </div>
-          </section>
-        )}
-
-        {(ar !== null || trips.length > 1) && <Statistik trips={trips} ar={ar} username={user.username} />}
 
         {annonser.length > 0 && (
           <section className="pv-del" aria-labelledby="pv-annonser">
@@ -156,20 +150,6 @@ export default function PublikProfil({ user, trips: osorterade, taggade, foljare
         )}
       </div></div>
     </div>
-  )
-}
-
-function Statistik({ trips, ar, username }: { trips: Trip[]; ar: number | null; username: string }) {
-  const diagram = Manader({ trips })
-  if (!diagram && ar === null) return null
-  return (
-    <section className="pv-del" aria-labelledby="pv-statistik">
-      <Rubrik id="pv-statistik">Statistik</Rubrik>
-      <div className="pv-kort">
-        {diagram}
-        {ar !== null && <Rad href={`/wrapped/${encodeURIComponent(username)}/${ar}`} ikon="sparkles" namn={`${ar} på sjön`} under="Året sammanfattat" />}
-      </div>
-    </section>
   )
 }
 

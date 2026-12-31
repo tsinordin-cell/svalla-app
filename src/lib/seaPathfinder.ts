@@ -10,7 +10,8 @@
  */
 
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
-import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './landMask'
+// Kartfunktionerna hämtas genom kuststrackor.ts, som väljer karta efter var rutten går.
+import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './kuststrackor'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'

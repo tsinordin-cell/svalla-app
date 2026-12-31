@@ -21,6 +21,7 @@
  * Kom man hit på annat sätt (direktlänk, utifrån) visar sidan sin vanliga
  * reservpil i stället.
  */
+import { lasLagrat, sparaLagrat } from './lagring'
 
 const LISTA = 'svalla:bakat'
 const SKROLL = 'svalla:rutt-skroll'
@@ -128,12 +129,13 @@ function sidRubrik(): string | null {
 }
 
 function lasLista(): FranRutt[] {
-  const l = JSON.parse(sessionStorage.getItem(LISTA) ?? '[]') as unknown
+  let l: unknown
+  try { l = JSON.parse(lasLagrat('session', LISTA) ?? '[]') } catch { return [] /* trasigt värde: som om inget var sparat */ }
   return Array.isArray(l) ? (l as FranRutt[]).filter(e => e && typeof e.tillbaka === 'string' && typeof e.mal === 'string') : []
 }
 
 function sparaLista(l: FranRutt[]) {
-  sessionStorage.setItem(LISTA, JSON.stringify(l.slice(-MAX_ANTAL)))
+  sparaLagrat('session', LISTA, JSON.stringify(l.slice(-MAX_ANTAL)))
 }
 
 /**
@@ -165,16 +167,29 @@ export function minnsRutten(mal: string, etikett?: string) {
  * verkligen var den man tryckte från (Tom 2026-12-14).
  */
 export function noteraSida(pathname: string) {
+  const nu = lasSidor()
+  if (nu?.path === pathname) return
+  sparaLagrat('session', SIDOR, JSON.stringify({ path: pathname, prev: nu?.path ?? null }))
+}
+
+/**
+ * Sidan som visas och sidan innan. Ett trasigt värde räknas som inget sparat,
+ * så att nästa sidbyte skriver över det. Förut låg det kvar och pilen var
+ * borta resten av besöket.
+ */
+function lasSidor(): { path: string; prev: string | null } | null {
   try {
-    const nu = JSON.parse(sessionStorage.getItem(SIDOR) ?? 'null') as { path: string; prev: string | null } | null
-    if (nu?.path === pathname) return
-    sessionStorage.setItem(SIDOR, JSON.stringify({ path: pathname, prev: nu?.path ?? null }))
-  } catch { /* privat läge */ }
+    const nu = JSON.parse(lasLagrat('session', SIDOR) ?? 'null') as { path?: unknown; prev?: unknown } | null
+    if (!nu || typeof nu.path !== 'string') return null
+    return { path: nu.path, prev: typeof nu.prev === 'string' ? nu.prev : null }
+  } catch {
+    return null
+  }
 }
 
 /** Sidan innan `pathname` i den här fliken, oavsett om sidbytet redan noterats. */
 function foregaendeSida(pathname: string): string | null {
-  const nu = JSON.parse(sessionStorage.getItem(SIDOR) ?? 'null') as { path: string; prev: string | null } | null
+  const nu = lasSidor()
   if (!nu) return null
   return decodeURI(nu.path) === decodeURI(pathname) ? nu.prev : nu.path
 }

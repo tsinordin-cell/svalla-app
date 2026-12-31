@@ -16,6 +16,7 @@ import { arLacktLosenord, LACKT_LOSENORD_TEXT } from '@/lib/lacktLosenord'
 import { sattHarKontoKaka } from '@/lib/kontoLage'
 import { vantandeTillKonto } from '@/lib/pendingAction'
 import { antalPlatser } from '@/lib/platsnamn'
+import { taBortLagrat } from '@/lib/lagring'
 
 /* ─────────────────────────────────────────────────────────────────────────────
  /kom-igang — Premium onboarding flow
@@ -240,7 +241,7 @@ function KomIgangInner() {
  }, { onConflict: 'id', ignoreDuplicates: true })
 
  if (typeof window !== 'undefined') {
- localStorage.removeItem('svalla_onboarded')
+ taBortLagrat('local', 'svalla_onboarded')
  }
 
  // Trigga välkomstmail (icke-blockerande, fail-silent).
