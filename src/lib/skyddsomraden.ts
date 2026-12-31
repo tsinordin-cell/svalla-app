@@ -12,19 +12,41 @@
  *
  * KÄLLA: Naturvårdsverket, Naturvårdsregistret, lagret Tillträdesförbud
  * (CC0). Se src/lib/data/tilltradesforbud.json och scripts/bygg-tilltradesforbud.mjs.
+ *
+ * EN FIL PER KUSTSTRÄCKA (2026-12-31). Varje sträcka har sin egen områdesfil
+ * (skyddsomraden i kuststrackor.ts), byggd med samma skript och samma urval:
+ * de områden som rör sträckans ruttunderlag. En rutt får områdena ur varje
+ * sträcka den går i eller intill. Ett område i överlappet mellan två sträckor
+ * står i båda filerna och tas med en gång (samma id i registret).
  */
-import data from './data/tilltradesforbud.json'
+import { kuststrackor } from './kuststrackor'
 import type { SkyddsomradeForKlient } from './skyddsomradeText'
 
-type Omrade = {
+export type Omrade = {
   id: string; namn: string; skydd: string; fran: string; till: string
   ram: number[]; ringar: number[][][]
 }
 
-const OMRADEN = (data as unknown as { omraden: Omrade[] }).omraden
+/** En sträckas områdesfil, som scripts/bygg-tilltradesforbud.mjs skriver den. */
+export type Omradesfil = { _meta: { hamtad: string }; omraden: Omrade[] }
 
-/** Datum då registret hämtades, ÅÅÅÅ-MM-DD. Texten i planeraren visar samma datum (REGISTRET_HAMTAT). */
-export const SKYDDSOMRADEN_HAMTADE = (data as unknown as { _meta: { hamtad: string } })._meta.hamtad
+/**
+ * Datum då registret hämtades, ÅÅÅÅ-MM-DD, för den första sträckan. Texten i
+ * planeraren visar ett datum (REGISTRET_HAMTAT), så varje sträckas fil ska
+ * vara hämtad samma dag: testerna håller dem mot varandra.
+ */
+export const SKYDDSOMRADEN_HAMTADE = kuststrackor()[0]!.skyddsomraden()._meta.hamtad
+
+/**
+ * Så långt utanför en sträckas yta söks dess områden för en rutt, i grader
+ * latitud (dubbelt i longitud): cirka 28 km. Ett område står i sträckans fil
+ * när det rör ruttunderlaget, och kan nå utanför ytan. Marginalen gör att en
+ * sträckas fil bara läses för rutter som går i eller intill sträckan.
+ * MÄTT 2026-12-31: inget område når längre än 0,10 grader utanför sin
+ * sträckas yta (0,06 i Stockholm, 0,10 söderut). Testet i
+ * strackaLandsortVastervik.test.ts håller varje sträckas fil mot marginalen.
+ */
+export const STRACKANS_MARGINAL = 0.25
 
 /**
  * Så nära ska rutten gå för att området ska visas: en kilometer. Den som
@@ -143,6 +165,27 @@ function forenklaRing(ring: number[][], tolM: number): [number, number][] {
 }
 
 /**
+ * Områdena i de sträckor som ligger i eller intill rutan (s, w, n, e), i
+ * sträckornas ordning. Ett område i överlappet mellan två sträckor står i
+ * bådas filer och tas med en gång.
+ */
+function omradenFor(s: number, w: number, n: number, e: number): Omrade[] {
+  const ut: Omrade[] = []
+  const tagna = new Set<string>()
+  for (const stracka of kuststrackor()) {
+    const y = stracka.omfang
+    if (n < y.s - STRACKANS_MARGINAL || s > y.n + STRACKANS_MARGINAL) continue
+    if (e < y.w - 2 * STRACKANS_MARGINAL || w > y.e + 2 * STRACKANS_MARGINAL) continue
+    for (const o of stracka.skyddsomraden().omraden) {
+      if (tagna.has(o.id)) continue
+      tagna.add(o.id)
+      ut.push(o)
+    }
+  }
+  return ut
+}
+
+/**
  * Områdena som vägen går förbi, närmare än SKYDDSOMRADE_NARA_M, i den ordning
  * vägen når dem. Flera ytor med samma namn, skydd och tid (Nämdöskärgårdens
  * nationalpark har tretton) blir en post med alla ytornas ringar.
@@ -171,7 +214,7 @@ export function skyddsomradenLangsRutt(
   const poster = new Map<string, SkyddsomradeForKlient & { forst: number; namnen: string[]; sedda: Set<string> }>()
   const ritade = new Map<string, string>()
   const ringnyckel = (r: number[][]) => r.map(p => `${p[0]},${p[1]}`).join(';')
-  for (const o of OMRADEN) {
+  for (const o of omradenFor(s, w, n, e)) {
     if (o.ram[2]! < s - marg || o.ram[0]! > n + marg || o.ram[3]! < w - 2 * marg || o.ram[1]! > e + 2 * marg) continue
     const d = avstandTillOmrade(path, o, gransM)
     if (d >= gransM) continue

@@ -20,7 +20,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { findSeaPathWithQuality } from '@/lib/seaPathfinder'
-import { validatePathLand } from '@/lib/landMask'
+import { validatePathLand } from '@/lib/kuststrackor'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
