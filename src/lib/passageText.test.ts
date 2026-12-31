@@ -96,10 +96,12 @@ describe('riktiga rutter', () => {
     expect(passageSammanfattning(r)).toBe('lägst 3,5 m segelfri höjd')
     expect(passageRubrik(r)).toMatch(/bro/)
   })
-  it('Birka till Flottvik: Stäketsundet är en passage, de två fasta broarna är broar', () => {
+  it('Birka till Flottvik: Stäketsundet är en passage, de två fasta broarna är broar och de två ledningarna är ledningar', () => {
     const r = rader('birka_to_flottvik')
     expect(r.filter(x => !x.bro).map(x => x.namn)).toContain('Stäketsundet')
-    expect(r.filter(x => x.bro).map(x => x.namn).sort()).toEqual(['Järnvägsbron över Stäketsundet', 'Motorvägsbron (E 18) över Stäketsundet'])
+    expect(r.filter(x => x.bro && !x.ledning).map(x => x.namn).sort()).toEqual(['Järnvägsbron över Stäketsundet', 'Motorvägsbron (E 18) över Stäketsundet'])
+    expect(r.filter(x => x.ledning).map(x => x.namn).sort()).toEqual(['Luftledningen vid Färjudden', 'Luftledningen vid Tärnsund'])
+    expect(passageRubrik(r)).toBe('1 trång passage, 2 broar och 2 luftledningar')
     // Svängbron öppnas. Den lägsta fasta bron är järnvägsbron.
     expect(passageSammanfattning(r)).toBe('lägst 15,2 m segelfri höjd · 1 öppningsbar bro (2,7 m stängd)')
     // Ingen rad på den här rutten har en djupgräns.

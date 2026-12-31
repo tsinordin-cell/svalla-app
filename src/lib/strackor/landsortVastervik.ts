@@ -94,11 +94,12 @@ export function skyddsomraden(): Omradesfil {
   return require('../data/strackor/landsort-vastervik/tilltradesforbud.json') as Omradesfil
 }
 
-/** Kartans brodelar över sträckans vatten och sträckans broregister (broar.ts). Läses först här. */
+/** Kartans brodelar över sträckans vatten, sträckans broregister och luftledningarna över vattnet (broar.ts). Läses först här. */
 export function broar(): Brofil {
   /* eslint-disable @typescript-eslint/no-require-imports */
   const karta = require('../data/strackor/landsort-vastervik/broar-i-kartan.json') as Pick<Brofil, 'karta' | 'delar'>
   const register = (require('../data/strackor/landsort-vastervik/broregister.json') as { broar: Brofil['register'] }).broar
+  const ledningar = (require('../data/strackor/landsort-vastervik/ledningar.json') as { ledningar: Brofil['ledningar'] }).ledningar
   /* eslint-enable @typescript-eslint/no-require-imports */
-  return { karta: karta.karta, delar: karta.delar, register }
+  return { karta: karta.karta, delar: karta.delar, register, ledningar }
 }

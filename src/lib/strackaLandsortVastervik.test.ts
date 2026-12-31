@@ -379,16 +379,21 @@ describe('broarna en rutt går under, per sträcka', () => {
     // MÄTT 2026-12-31: 13 delar står i båda filerna, alla i överlappet.
     expect(gemensamma.length).toBe(13)
     for (const d of gemensamma) expect(iOverlappet(d), nyckel(d)).toBe(true)
-    expect(brodelar().length).toBe(sthlm.delar.length)
-    medStrackor(BADA, () => expect(brodelar().length).toBe(sthlm.delar.length + syd.delar.length - gemensamma.length))
-    medStrackor([LANDSORT_VASTERVIK, STOCKHOLMS_KUST], () => expect(brodelar().length).toBe(sthlm.delar.length + syd.delar.length - gemensamma.length))
-    expect(brodelar().length).toBe(sthlm.delar.length)
+    // Luftledningarnas spann står i samma lista (ledningar.test.ts). Ledningen över Rumpsaxvikar står i båda filerna och tas med en gång.
+    const spann = (f: typeof sthlm): number => f.ledningar.reduce((n, l) => n + l.linjer.length, 0)
+    const iBada = sthlm.ledningar.filter(l => syd.ledningar.some(x => x.namn === l.namn))
+    expect(iBada.map(l => l.namn)).toEqual(['Luftledningen över Rumpsaxvikar'])
+    expect(brodelar().length).toBe(sthlm.delar.length + spann(sthlm))
+    const tillsammans = sthlm.delar.length + syd.delar.length - gemensamma.length + spann(sthlm) + spann(syd)
+    medStrackor(BADA, () => expect(brodelar().length).toBe(tillsammans - syd.ledningar.find(l => l.namn === iBada[0]!.namn)!.linjer.length))
+    medStrackor([LANDSORT_VASTERVIK, STOCKHOLMS_KUST], () => expect(brodelar().length).toBe(tillsammans - iBada[0]!.linjer.length))
+    expect(brodelar().length).toBe(sthlm.delar.length + spann(sthlm))
   })
 
   it('en del som är knuten till en bro i den ena filen ger den bron, i vilken ordning sträckorna än står', () => {
     const knuten = sthlm.delar.find(d => d.b !== undefined)!
     const bro = sthlm.register[knuten.b!]!
-    const kopia = { ...LANDSORT_VASTERVIK, broar: () => ({ karta: syd.karta, delar: [{ k: knuten.k, p: knuten.p }], register: [] as Bro[] }) }
+    const kopia = { ...LANDSORT_VASTERVIK, broar: () => ({ karta: syd.karta, delar: [{ k: knuten.k, p: knuten.p }], register: [] as Bro[], ledningar: [] }) }
     for (const lista of [[STOCKHOLMS_KUST, kopia], [kopia, STOCKHOLMS_KUST]]) {
       medStrackor(lista, () => {
         const traffar = brodelar().filter(d => d.p === knuten.p || d.p.join(',') === knuten.p.join(','))
@@ -409,7 +414,7 @@ describe('broarna en rutt går under, per sträcka', () => {
       expect(Math.abs(traffar[0]!.lat - (vag[0]![0] + vag[1]![0]) / 2)).toBeLessThan(0.0005)
     })
     const bro: Bro = { namn: 'Provbron', vid: [[del.p[0]!, del.p[1]!]], segelfriHojdM: 3, hojdOkand: false, kalla: 'Prov, inte en riktig bro.' }
-    const medBro = { ...LANDSORT_VASTERVIK, broar: () => ({ karta: syd.karta, delar: syd.delar.map(d => (d === del ? { ...d, b: 0 } : d)), register: [bro] }) }
+    const medBro = { ...LANDSORT_VASTERVIK, broar: () => ({ karta: syd.karta, delar: syd.delar.map(d => (d === del ? { ...d, b: 0 } : d)), register: [bro], ledningar: [] }) }
     medStrackor([STOCKHOLMS_KUST, medBro], () => {
       expect(broarLangsRutt(vag).map(t => t.bro)).toEqual([bro])
       expect(allaBroar()).toContain(bro)

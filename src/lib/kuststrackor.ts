@@ -71,8 +71,9 @@ export type Kuststracka = {
    */
   skyddsomraden(): Omradesfil
   /**
-   * Kartans brodelar över sträckans farbara vatten och sträckans broregister,
-   * för broarna en rutt går under (broar.ts). Läses första gången den behövs.
+   * Kartans brodelar över sträckans farbara vatten, sträckans broregister och
+   * luftledningarna över sträckans vatten, för broarna och ledningarna en
+   * rutt går under (broar.ts). Läses första gången den behövs.
    */
   broar(): Brofil
   /**
@@ -85,7 +86,7 @@ export type Kuststracka = {
 }
 
 const INGA_OMRADEN: Omradesfil = { _meta: { hamtad: '' }, omraden: [] }
-const INGA_BROAR: Brofil = { karta: '', delar: [], register: [] }
+const INGA_BROAR: Brofil = { karta: '', delar: [], register: [], ledningar: [] }
 
 /** Läser filen första gången, sedan samma svar. */
 function enGang<T>(las: () => T): () => T {
@@ -142,8 +143,9 @@ const STOCKHOLMS_STRACKA: Kuststracka = nyStracka(
     /* eslint-disable @typescript-eslint/no-require-imports */
     const karta = require('./data/broar-i-kartan.json') as Pick<Brofil, 'karta' | 'delar'>
     const register = (require('./data/broregister.json') as { broar: Brofil['register'] }).broar
+    const ledningar = (require('./data/ledningar.json') as { ledningar: Brofil['ledningar'] }).ledningar
     /* eslint-enable @typescript-eslint/no-require-imports */
-    return { karta: karta.karta, delar: karta.delar, register }
+    return { karta: karta.karta, delar: karta.delar, register, ledningar }
   },
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   () => (require('./data/farbara-passager.json') as { passager: Passage[] }).passager,

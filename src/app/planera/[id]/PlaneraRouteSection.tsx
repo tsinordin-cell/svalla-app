@@ -31,7 +31,7 @@ import { estimateTravelTime, marginalFor, FARTSTEG, MARGINAL, type BoatProfile }
 import { useEgenFart } from '@/lib/egenFart'
 import Icon from '@/components/Icon'
 import { REGISTRET_HAMTAT, datumText, gallerDen, idagISverige, omradeText, skyddsomradeRubrik, skyddsomradeSammanfattning, type SkyddsomradeForKlient } from '@/lib/skyddsomradeText'
-import { passageRubrik, passageSammanfattning, passageUppmaning, hojdBesked, type PassageRad, type Brouppgift } from '@/lib/passageText'
+import { passageRubrik, passageSammanfattning, passageUppmaning, okandHojdText, hojdBesked, type PassageRad, type Brouppgift } from '@/lib/passageText'
 import { FORVALD_HOJD_M, HOJDSTEG, HOJDMARGINAL_M, forLagaBroar, valjVag } from '@/lib/batHojd'
 import { useEgenHojd } from '@/lib/egenHojd'
 import { useDagsljus } from './PlaneraDagsljus'
@@ -789,7 +789,7 @@ export default function PlaneraRouteSection({
                     <Stegknapp tecken="+" namn="Högre båt" av={hojd[batt] >= HOJDSTEG[batt].max} tryck={() => sattHojd(batt, hojd[batt] + HOJDSTEG[batt].steg)} />
                   </div>
                   <div style={{ ...ETIKETT, lineHeight: 1.45 }}>
-                    Vi räknar med {komma(HOJDMARGINAL_M)} m till godo under fasta broar.{' '}
+                    Vi räknar med {komma(HOJDMARGINAL_M)} m till godo under fasta broar och luftledningar.{' '}
                     {hojd[batt] === FORVALD_HOJD_M[batt]
                       ? `Höjden är ett förval för ${BATT_NAMN[batt]}. Ställ in din egen båts, från vattenytan till högsta punkten.`
                       : 'Mät från vattenytan till båtens högsta punkt. Höjden sparas på den här enheten.'}
@@ -849,9 +849,7 @@ export default function PlaneraRouteSection({
                         {p.oppningsbarBro && (
                           <> {p.oppningsbarBro.namn} öppnas {p.oppningsbarBro.oppettider} ({p.oppningsbarBro.kontakt}).</>
                         )}
-                        {p.broMedOkandHojd && (
-                          <>: vi känner inte {p.namn.includes(p.broMedOkandHojd) ? 'brons' : `${p.broMedOkandHojd}s`} segelfria höjd. Läs av den i sjökortet innan du går under med mast.</>
-                        )}
+                        {p.broMedOkandHojd && <>{okandHojdText(p)}</>}
                         {p.anmarkning && <> {p.anmarkning}</>}
                         {forLaga.includes(p) && <strong style={{ color: 'var(--red-text)' }}> För låg för din båt ({komma(hojd[batt])} m).</strong>}
                       </div>

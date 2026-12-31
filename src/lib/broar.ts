@@ -18,6 +18,15 @@
  *
  * Det som räknas är att linjen korsar brodelen. En rutt som slutar vid en
  * brygga intill bron, eller går förbi brofästet, får ingen träff.
+ *
+ * LUFTLEDNINGAR (2026-12-31): en kraftledning över vattnet stoppar en mast
+ * på samma sätt som en fast bro. MÄTT samma dag: 564 av de 3 063
+ * färdigräknade rutterna går under en ledning, nio olika ledningar, och
+ * planeraren sa ingenting om dem. Sträckans ledningar (ledningar.json) läses
+ * därför här och räknas som fasta broar: samma träffar, samma rader, samma
+ * höjdval. De skiljs ut med fältet ledning, så att raden säger ledning och
+ * inte bro. Filen är inte komplett (se filens huvud), och ingenting här
+ * säger att en väg är fri från ledningar.
  */
 import { kuststrackor, type Kuststracka } from './kuststrackor'
 
@@ -35,14 +44,19 @@ export type Bro = {
   oppningsbarBro?: { namn: string; oppettider: string; kontakt: string }
   /** Passagen i farbara-passager.json som redan bär brons uppgifter. */
   passage?: string
+  /** En luftledning över vattnet, inte en bro. Räknas som en fast bro i allt utom orden. */
+  ledning?: true
   kalla: string
 }
+
+/** En luftledning i sträckans ledningar.json. linjer: sträckningen över vattnet, [lat, lng, lat, lng, ...] per spann. */
+export type Ledning = { namn: string; linjer: number[][]; segelfriHojdM: number | null; hojdOkand: boolean; anmarkning?: string; kalla: string }
 
 /** En brodel i kartan: k = slag, s = underslag, b = brons plats i sträckans register, p = [lat, lng, lat, lng, ...]. */
 export type Brodel = { k: string; s?: string; b?: number; p: number[] }
 
-/** En sträckas broar: kartans brodelar över sträckans vatten, och sträckans register. */
-export type Brofil = { karta: string; delar: Brodel[]; register: Bro[] }
+/** En sträckas broar och ledningar: kartans brodelar över sträckans vatten, sträckans register och luftledningarna över vattnet. */
+export type Brofil = { karta: string; delar: Brodel[]; register: Bro[]; ledningar: Ledning[] }
 
 // ─── EN FIL PER KUSTSTRÄCKA (2026-12-31) ─────────────────────────────────────
 // Varje sträcka har sina brodelar, sitt register och sina trånga sund (broar
@@ -56,7 +70,7 @@ export type Brofil = { karta: string; delar: Brodel[]; register: Bro[] }
 // i vilken av kartorna som helst, så båda filernas delar gäller. Är delen
 // knuten till en bro i den ena filen gäller den bron.
 
-type Samlat = { for: readonly Kuststracka[]; broar: Bro[]; delar: Array<{ bro: Bro | null; p: number[] }>; oppnasIPassage: Set<string> }
+type Samlat = { for: readonly Kuststracka[]; broar: Bro[]; ledningar: Bro[]; delar: Array<{ bro: Bro | null; p: number[] }>; oppnasIPassage: Set<string> }
 let _samlat: Samlat | null = null
 /** Varje sträcka av en brodel: [lat1, lng1, lat2, lng2, delens nummer]. Räknas om när listan över kuststräckor byts. */
 let strackor: Float64Array | null = null
@@ -66,6 +80,7 @@ function samlat(): Samlat {
   const lista = kuststrackor()
   if (_samlat && _samlat.for === lista) return _samlat
   const broar: Bro[] = []
+  const ledningar: Bro[] = []
   const delar: Samlat['delar'] = []
   const plats = new Map<string, number>()
   const oppnasIPassage = new Set<string>()
@@ -80,8 +95,23 @@ function samlat(): Samlat {
       if (finns === undefined) { plats.set(nyckel, delar.length); delar.push({ bro, p: d.p }) }
       else if (bro && !delar[finns]!.bro) delar[finns] = { bro, p: d.p }
     }
+    // En ledning i överlappet mellan två sträckor står i båda filerna med
+    // samma namn. Spannen över vatten är inte punkt för punkt lika där,
+    // eftersom rutnäten inte ligger kant i kant. Den första filens gäller.
+    for (const l of fil.ledningar) {
+      if (ledningar.some(x => x.namn === l.namn)) continue
+      const ledning: Bro = {
+        namn: l.namn,
+        vid: l.linjer.map(p => [(p[0]! + p[p.length - 2]!) / 2, (p[1]! + p[p.length - 1]!) / 2]),
+        segelfriHojdM: l.segelfriHojdM, hojdOkand: l.hojdOkand,
+        ...(l.anmarkning ? { anmarkning: l.anmarkning } : {}),
+        ledning: true, kalla: l.kalla,
+      }
+      ledningar.push(ledning)
+      for (const p of l.linjer) delar.push({ bro: ledning, p })
+    }
   }
-  _samlat = { for: lista, broar, delar, oppnasIPassage }
+  _samlat = { for: lista, broar, ledningar, delar, oppnasIPassage }
   strackor = null
   nat = null
   return _samlat
@@ -90,6 +120,17 @@ function samlat(): Samlat {
 /** Broarna i registret, för varje sträcka i listan som gäller nu, i listans ordning. */
 export function allaBroar(): Bro[] {
   return samlat().broar
+}
+
+/** Luftledningarna över vattnet, för varje sträcka i listan som gäller nu. Var och en i samma form som en bro, med ledning satt. */
+export function allaLedningar(): Bro[] {
+  return samlat().ledningar
+}
+
+/** Allt med en höjd som en rutt kan gå under: broarna i registret och luftledningarna. */
+export function allaHinder(): Bro[] {
+  const s = samlat()
+  return [...s.broar, ...s.ledningar]
 }
 
 /**
@@ -108,7 +149,7 @@ export function arFastBro(bro: Bro): boolean {
   return !bro.oppningsbarBro && !(bro.passage && samlat().oppnasIPassage.has(bro.passage))
 }
 
-/** Varje brodel i kartan som en linje: [lat, lng, lat, lng, ...], och bron den hör till (null om den saknas i registret). */
+/** Varje brodel i kartan och varje spann av en luftledning som en linje: [lat, lng, lat, lng, ...], och bron eller ledningen den hör till (null för en bro som saknas i registret). */
 export function brodelar(): Array<{ bro: Bro | null; p: number[] }> {
   return samlat().delar
 }
@@ -158,8 +199,9 @@ const meter = (aLat: number, aLng: number, bLat: number, bLng: number): number =
   Math.hypot((bLat - aLat) * 111_320, (bLng - aLng) * 111_320 * Math.cos((aLat * Math.PI) / 180))
 
 /**
- * Broarna rutten går under, i den ordning rutten når dem. Varje bro ur
- * registret en gång. Broar som saknas i registret en gång per ställe.
+ * Broarna och luftledningarna rutten går under, i den ordning rutten når
+ * dem. Varje bro ur registret och varje ledning en gång. Broar som saknas i
+ * registret en gång per ställe.
  */
 export function broarLangsRutt(path: Array<[number, number]> | null): Brotraff[] {
   if (!path || path.length < 2) return []
