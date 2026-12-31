@@ -85,6 +85,14 @@ Det här läses innan en hamn, en rutt eller en passage läggs in:
 1. **Bryggans läge.** Punkten ligger vid bryggan i kartan, inte på land och
    inte ute i vattnet. Spärr i bygget: `src/lib/hamnlagen.test.ts`. Körs för
    hand före PR: `node scripts/kontrollera-rutter-mot-bryggor.mjs`.
+   **Hamnar på en ny kuststräcka** (2026-12-31) står i sträckans egen
+   `hamnlagen.json` tills sträckan tas i drift, med kartobjektets id i
+   källan. Bär objektet inte platsens namn krävs en andra källa som är läst:
+   sjökortets gästhamnssymbol eller Lantmäteriets karta. En hamn som inte
+   går att belägga ställs i filens `vantar` med skälet. Vägen mellan varje
+   hamnpar söks och går igenom kontrollerna i punkt 1, 4 och 5 (med
+   `--fil=<fil>`, och för punkt 4 också `--stracka=<id>`) innan hamnarna
+   läggs in. Spärr i bygget: `src/lib/strackaHamnar.test.ts`.
 2. **Broar på vägen.** Varje bro som en rutt går under står i
    `src/lib/data/broregister.json` med läst segelfri höjd, och är bron
    öppningsbar också med kontakt och hur den öppnas (inga klockslag, de står
