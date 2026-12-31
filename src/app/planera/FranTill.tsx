@@ -8,10 +8,12 @@
  * Väljaren är telefonens egen (select under raden), så på iPhone får man
  * hjulet man är van vid.
  */
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import { DEPARTURES, hamnMedId, isLandlocked, requiresLock, sortRegions } from '@/lib/planner-client'
+import { vaderortForHamn } from '@/lib/vaderort'
+import { useSatt } from './sattKontext'
 
 const BLA = '#1e5c82'
 
@@ -50,6 +52,13 @@ export default function FranTill() {
   const a = fran ? hamnMedId(fran) : null
   const b = till ? hamnMedId(till) : null
   const klar = !!a && !!b && a.id !== b.id
+
+  // Väderraden ovanför följer starthamnen.
+  const { setVaderort } = useSatt()
+  useEffect(() => {
+    setVaderort(vaderortForHamn(a))
+    return () => setVaderort(null)
+  }, [a, setVaderort])
   const sluss = klar && requiresLock(a!, b!)
   const href = klar ? `/planera/ny?fran=${encodeURIComponent(a!.id)}&till=${encodeURIComponent(b!.id)}` : '/planera/ny'
 
