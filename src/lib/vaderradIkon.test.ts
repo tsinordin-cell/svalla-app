@@ -4,27 +4,25 @@ import { describe, expect, it } from 'vitest'
 import { smhiSymbol } from './smhiSymbol'
 import { ljusIkonSrc, ljusVaderikon } from './vaderradIkon'
 
-const lagen = [true, false].flatMap(dag => Array.from({ length: 27 }, (_, i) => ({ symbol: i + 1, dag })))
+const finns = (src: string) => existsSync(join(process.cwd(), 'public', src))
 
 describe('ljusVaderikon', () => {
-  it('har en ljus bild för varje väder, dag och natt', () => {
-    for (const { symbol, dag } of lagen) for (const val of ['ljusa', 'fler'] as const) {
-      const { icon } = smhiSymbol(symbol, dag)
-      const namn = ljusVaderikon(icon, symbol, dag, val)
-      if (!namn) { expect(icon).toBe('moon'); continue }
-      expect(existsSync(join(process.cwd(), 'public', ljusIkonSrc(namn))), `${symbol} ${namn}`).toBe(true)
+  it('har en ljus bild för varje väder, dag och natt, och för vinden', () => {
+    for (const dag of [true, false]) for (let symbol = 1; symbol <= 27; symbol++) {
+      const namn = ljusVaderikon(smhiSymbol(symbol, dag).icon, symbol, dag)
+      expect(finns(ljusIkonSrc(namn)), `${symbol} ${namn}`).toBe(true)
+    }
+    expect(finns(ljusIkonSrc('wind'))).toBe(true)
+  })
+  it('visar aldrig en sol på natten', () => {
+    for (let symbol = 1; symbol <= 27; symbol++) {
+      expect(ljusVaderikon(smhiSymbol(symbol, false).icon, symbol, false)).not.toBe('sun')
     }
   })
-  it('byter bara färg, inte väder, utan tilläggen', () => {
-    for (const { symbol, dag } of lagen) {
-      const { icon } = smhiSymbol(symbol, dag)
-      expect(ljusVaderikon(icon, symbol, dag, 'ljusa') ?? icon).toBe(icon)
+  it('visar blixt vid åska och annars samma väder som smhiSymbol på dagen', () => {
+    for (let symbol = 1; symbol <= 27; symbol++) {
+      const { icon } = smhiSymbol(symbol, true)
+      expect(ljusVaderikon(icon, symbol, true)).toBe(symbol === 11 || symbol === 21 ? 'aska' : icon)
     }
-  })
-  it('visar blixt vid åska och måne på natten med tilläggen', () => {
-    expect(ljusVaderikon('cloud', 11, true, 'fler')).toBe('aska')
-    expect(ljusVaderikon('cloud', 21, false, 'fler')).toBe('aska')
-    expect(ljusVaderikon('sun', 4, false, 'fler')).toBe('moon')
-    expect(ljusVaderikon('sun', 4, true, 'fler')).toBe('sun')
   })
 })

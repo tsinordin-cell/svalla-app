@@ -7,25 +7,22 @@
 import Icon from './Icon'
 import { weatherDesc, windDirLabel, beaufort, type CurrentWeather } from '@/lib/weatherServer'
 import { SMHI_KALLA } from '@/lib/smhiSymbol'
-import { ljusIkonSrc, ljusVaderikon, VADERIKON_PX, type Ikonval, type LjusIkon } from '@/lib/vaderradIkon'
+import { ljusIkonSrc, ljusVaderikon, type LjusIkon } from '@/lib/vaderradIkon'
 
 function LjusBild({ namn, px }: { namn: LjusIkon; px: number }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={ljusIkonSrc(namn)} width={px} height={px} alt="" aria-hidden decoding="async" style={{ flexShrink: 0, display: 'block', objectFit: 'contain' }} />
 }
 
-export default function VaderRad({ vader, plats, tone = 'onDark', ikoner = 'ljusa' }: {
+export default function VaderRad({ vader, plats, tone = 'onDark' }: {
   vader: CurrentWeather | null
   plats?: string
   tone?: 'onDark' | 'onLight'
-  /** Bara för förhandsvisningen: jämför med ikonerna som de var, eller med tilläggen. */
-  ikoner?: Ikonval
 }) {
   const mörk = tone === 'onDark'
   const färg = mörk ? 'rgba(255,255,255,0.92)' : 'var(--txt)'
   const dämpad = mörk ? 'rgba(255,255,255,0.62)' : 'var(--txt3)'
   const desc = vader ? weatherDesc(vader.weatherCode, vader.isDay) : null
-  const ljus = mörk && vader && desc ? ljusVaderikon(desc.icon, vader.weatherCode, vader.isDay, ikoner) : null
 
   return (
     <div style={{
@@ -36,11 +33,11 @@ export default function VaderRad({ vader, plats, tone = 'onDark', ikoner = 'ljus
       {vader && desc ? (
         <>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 700, flexShrink: 0 }}>
-            {ljus ? <LjusBild namn={ljus} px={VADERIKON_PX} /> : <Icon name={desc.icon} size={15} aria-hidden />}
+            {mörk ? <LjusBild namn={ljusVaderikon(desc.icon, vader.weatherCode, vader.isDay)} px={18} /> : <Icon name={desc.icon} size={15} aria-hidden />}
             {vader.tempC}°
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, flexShrink: 0 }}>
-            {mörk && ikoner === 'fler' ? <LjusBild namn="wind" px={16} /> : <Icon name="wind" size={14} aria-hidden />}
+            {mörk ? <LjusBild namn="wind" px={16} /> : <Icon name="wind" size={14} aria-hidden />}
             {vader.windMs.toLocaleString('sv-SE')} m/s {windDirLabel(vader.windDir)}
           </span>
           {/* Finns det mindre än 64 px kvar bryts beskrivningen ner till en dold rad, i stället
