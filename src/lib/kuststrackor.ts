@@ -6,44 +6,89 @@
  * egen landkarta (skapaLandmask i landMask.ts), med rutor som är 25 m på
  * sträckans egen breddgrad. Här står vilka sträckor som finns, och här väljs
  * kartan för en rutt efter var den börjar och slutar. Vägsökningen
- * (seaPathfinder.ts) hämtar sina fem kartfunktioner härifrån i stället för
- * direkt ur Stockholms karta.
+ * (seaPathfinder.ts) och höjdsökningen (hojdsokning.ts) hämtar sina
+ * kartfunktioner härifrån i stället för direkt ur Stockholms karta.
  *
- * I DAG finns bara Stockholm. Valet ger då alltid Stockholms karta, också för
- * punkter utanför den, och allt beter sig som förut.
+ * EN KARTA BYGGS NÄR DEN BEHÖVS. En byggd karta är cirka 36 MB i minnet.
+ * Stockholms karta byggs när landMask.ts läses in, som förut. En ny sträcka
+ * (latStracka) byggs första gången en rutt söks i den. Vilken sträcka som
+ * täcker en punkt avgörs av sträckans yta (omfang), utan att kartan byggs.
  *
- * ATT TÄNKA PÅ NÄR STRÄCKA TVÅ KOMMER (den oberoende granskningen 2026-12-31)
- *  - Sökningen väljer karta efter anroparens punkter, kontrollerna efter
- *    vägens första och sista punkt. Vägens ändar kan vara flyttade till
- *    närmaste vatten, så i ett överlapp kan de två valen bli olika kartor.
- *  - hojdsokning.ts stänger broar i Stockholms karta och söker sedan härigenom.
- *    Går sökningen i en annan karta är bron inte stängd där.
- *  - Ett test som byter ut ./landMask når inte vägsökningen längre: den går
- *    genom kartobjektet STOCKHOLM.
+ * EN RUTT, EN KARTA (iStracka). Sökningen väljer karta efter anroparens
+ * punkter. Kontrollerna efteråt fick förut välja själva, efter vägens första
+ * och sista punkt. De kan vara flyttade till närmaste vatten, och i ett
+ * överlapp mellan två sträckor kunde valen då bli olika kartor: vägen söktes
+ * i en karta och kontrollerades mot en annan. Vägsökningen låser därför
+ * sträckan för hela beräkningen, och varje funktion här under använder den
+ * låsta sträckan.
  *
- * INTE BYGGT ÄN
- *  - En rutt som börjar i en sträcka och slutar i en annan. Den söks i kartan
- *    som täcker starten och får ingen väg. Sträckorna ska överlappa, och
- *    sökningen ska lämna över i överlappet.
- *  - Färdigräknade rutter, farledspunkter och broregister per sträcka. De är
- *    Stockholms.
+ * BROAR STÄNGS I KARTAN SOM SÖKS (medStangt). En båt som inte går under en
+ * bro får en väg som inte går under den genom att rutorna under bron görs
+ * till land medan sökningen pågår. Förut stängdes de bara i Stockholms
+ * karta. Nu stängs de i varje karta som används medan stängningen gäller,
+ * första gången kartan används, och öppnas i alla när den är över. En karta
+ * som inte används byggs inte för stängningens skull.
+ *
+ * ATT TÄNKA PÅ
+ *  - Ett test som byter ut ./landMask når inte vägsökningen: den går genom
+ *    kartobjekten här.
+ *  - En rutt mellan två sträckor läggs ihop i skarv.ts, inte här.
  */
-import { STOCKHOLM, type Landmask } from './landMask'
+import { STOCKHOLM, type Landmask, type Omfang } from './landMask'
 
 export type Kuststracka = {
   /** Kort namn utan mellanslag, för loggar och filnamn. */
-  id: string
-  namn: string
-  karta: Landmask
+  readonly id: string
+  readonly namn: string
+  /** Sträckans yta. Norra och östra kanten hör inte till den. */
+  readonly omfang: Omfang
+  /** Kartan. En sen sträcka bygger den första gången den läses. */
+  readonly karta: Landmask
+  /** Är kartan byggd? */
+  byggd(): boolean
 }
 
-const STOCKHOLMS_STRACKA: Kuststracka = { id: 'stockholm', namn: 'Stockholms skärgård och Mälaren', karta: STOCKHOLM }
+/** En sträcka med en karta som redan är byggd. */
+export function nyStracka(id: string, namn: string, karta: Landmask): Kuststracka {
+  return { id, namn, omfang: karta.omfang, karta, byggd: () => true }
+}
+
+/**
+ * En sträcka vars karta byggs första gången den används. `omfang` ska vara
+ * kartans yta: stämmer den inte med den byggda kartan kastar första
+ * användningen ett fel, hellre än att sträckan väljs för punkter den inte har.
+ */
+export function latStracka(id: string, namn: string, omfang: Omfang, bygg: () => Landmask): Kuststracka {
+  let k: Landmask | null = null
+  return {
+    id, namn, omfang,
+    get karta(): Landmask {
+      if (k) return k
+      const ny = bygg()
+      const o = ny.omfang
+      if (o.s !== omfang.s || o.w !== omfang.w || o.n !== omfang.n || o.e !== omfang.e) {
+        throw new Error(`kuststrackor: ytan för ${id} stämmer inte med kartan: ${JSON.stringify(omfang)} mot ${JSON.stringify(o)}`)
+      }
+      k = ny
+      return k
+    },
+    byggd: () => k !== null,
+  }
+}
+
+const STOCKHOLMS_STRACKA: Kuststracka = nyStracka('stockholm', 'Stockholms skärgård och Mälaren', STOCKHOLM)
 
 /** Sträckorna i den ordning de prövas. Den första är den som gäller när ingen karta täcker rutten. */
 let STRACKOR: readonly Kuststracka[] = [STOCKHOLMS_STRACKA]
 
 export function kuststrackor(): readonly Kuststracka[] {
   return STRACKOR
+}
+
+/** Ligger punkten inom sträckans yta? Samma svar som kartans inMaskCoverage, utan att kartan byggs. */
+export function tacker(s: Kuststracka, lat: number, lng: number): boolean {
+  const o = s.omfang
+  return lat >= o.s && lat < o.n && lng >= o.w && lng < o.e
 }
 
 /**
@@ -54,7 +99,7 @@ export function kuststrackor(): readonly Kuststracka[] {
 export function strackaFor(lat1: number, lng1: number, lat2: number, lng2: number): Kuststracka {
   let start: Kuststracka | null = null, mal: Kuststracka | null = null
   for (const s of STRACKOR) {
-    const a = s.karta.inMaskCoverage(lat1, lng1), b = s.karta.inMaskCoverage(lat2, lng2)
+    const a = tacker(s, lat1, lng1), b = tacker(s, lat2, lng2)
     if (a && b) return s
     if (a && !start) start = s
     if (b && !mal) mal = s
@@ -62,11 +107,79 @@ export function strackaFor(lat1: number, lng1: number, lat2: number, lng2: numbe
   return start ?? mal ?? STRACKOR[0]!
 }
 
-/** Sträckan för en färdig väg: den som täcker dess första och sista punkt. */
+// ─── En rutt, en karta ───────────────────────────────────────────────────────
+
+let _last: Kuststracka | null = null
+
+/**
+ * Kör `gor` med sträckan låst: varje kartfunktion här under använder den, vad
+ * punkterna än är. Synkront, som medStrackor. Låsningen kan kapslas: den inre
+ * gäller tills den är klar, sedan den yttre igen.
+ */
+export function iStracka<T>(s: Kuststracka, gor: () => T): T {
+  const fore = _last
+  _last = s
+  try {
+    const svar = gor()
+    if (svar && typeof (svar as { then?: unknown }).then === 'function') throw new Error('kuststrackor: iStracka tar bara synkrona anrop')
+    return svar
+  } finally {
+    _last = fore
+  }
+}
+
+/** Den låsta sträckan, eller null. */
+export function lastStracka(): Kuststracka | null {
+  return _last
+}
+
+/** Sträckan för en färdig väg: den låsta, annars den som täcker dess första och sista punkt. */
 function strackaForVag(path: ReadonlyArray<readonly [number, number]>): Kuststracka {
+  if (_last) return _last
   const a = path[0], b = path[path.length - 1]
   if (!a || !b) return STRACKOR[0]!
   return strackaFor(a[0], a[1], b[0], b[1])
+}
+
+// ─── Broar stängda medan en väg söks ─────────────────────────────────────────
+
+type Punkter = ReadonlyArray<readonly [number, number]>
+let _stangning: { punkter: Punkter; oppna: Map<Kuststracka, () => void> } | null = null
+
+/**
+ * Kör `gor` med rutorna under punkterna stängda i varje karta som används
+ * under tiden. Se BROAR STÄNGS I KARTAN SOM SÖKS i filhuvudet. Kan inte
+ * kapslas, precis som kartans egen medStangt.
+ */
+export function medStangt<T>(punkter: Punkter, gor: () => T): T {
+  if (_stangning) throw new Error('kuststrackor: medStangt kan inte kapslas')
+  const st = { punkter, oppna: new Map<Kuststracka, () => void>() }
+  _stangning = st
+  try {
+    const svar = gor()
+    if (svar && typeof (svar as { then?: unknown }).then === 'function') throw new Error('kuststrackor: medStangt tar bara synkrona anrop')
+    return svar
+  } finally {
+    _stangning = null
+    // Varje karta öppnas, också om en av dem kastar: det första felet kastas vidare när alla är öppnade.
+    let fel: unknown = null
+    for (const oppna of st.oppna.values()) {
+      try { oppna() } catch (e) { fel ??= e }
+    }
+    if (fel) throw fel
+  }
+}
+
+/** Sträckans karta, med broarna stängda i den om en stängning gäller. Varje kartanrop här under går genom den. */
+function kartaFor(s: Kuststracka): Landmask {
+  const k = s.karta
+  if (_stangning && !_stangning.oppna.has(s)) _stangning.oppna.set(s, k.stang(_stangning.punkter))
+  return k
+}
+
+/** Släpper sökningens arbetsminne i varje byggd karta, se slappSokminne i landMask.ts. */
+export function slappSokminne(maxRutor: number): void {
+  for (const s of STRACKOR) if (s.byggd()) s.karta.slappSokminne(maxRutor)
 }
 
 // ─── Kartfunktionerna vägsökningen använder, på rätt sträckas karta ──────────
@@ -77,31 +190,31 @@ export function findRasterPath(
   endLat: number, endLng: number,
   ...resten: Landmask['findRasterPath'] extends (a: number, b: number, c: number, d: number, ...r: infer R) => unknown ? R : never
 ): Array<[number, number]> | null {
-  const vald = strackaFor(startLat, startLng, endLat, endLng)
+  const vald = _last ?? strackaFor(startLat, startLng, endLat, endLng)
   // En karta håller flera hundra MB sökminne efter en lång sökning. Det får
   // bara finnas i en karta i taget, annars räcker inte minnet när sträckorna
   // blir fler.
-  for (const s of STRACKOR) if (s !== vald) s.karta.slappSokminne(0)
-  return vald.karta.findRasterPath(startLat, startLng, endLat, endLng, ...resten)
+  for (const s of STRACKOR) if (s !== vald && s.byggd()) s.karta.slappSokminne(0)
+  return kartaFor(vald).findRasterPath(startLat, startLng, endLat, endLng, ...resten)
 }
 
 export function validatePathLand(path: Array<[number, number]>): ReturnType<Landmask['validatePathLand']> {
-  return strackaForVag(path).karta.validatePathLand(path)
+  return kartaFor(strackaForVag(path)).validatePathLand(path)
 }
 
 export function vagIRastervatten(
   path: Array<[number, number]>,
   val?: Parameters<Landmask['vagIRastervatten']>[1],
 ): ReturnType<Landmask['vagIRastervatten']> {
-  return strackaForVag(path).karta.vagIRastervatten(path, val)
+  return kartaFor(strackaForVag(path)).vagIRastervatten(path, val)
 }
 
 export function vidAvskiltVatten(lat: number, lng: number): boolean {
-  return strackaFor(lat, lng, lat, lng).karta.vidAvskiltVatten(lat, lng)
+  return kartaFor(_last ?? strackaFor(lat, lng, lat, lng)).vidAvskiltVatten(lat, lng)
 }
 
 export function andeIVatten(lat: number, lng: number, tillLat: number, tillLng: number): boolean {
-  return strackaFor(lat, lng, tillLat, tillLng).karta.andeIVatten(lat, lng, tillLat, tillLng)
+  return kartaFor(_last ?? strackaFor(lat, lng, tillLat, tillLng)).andeIVatten(lat, lng, tillLat, tillLng)
 }
 
 /**

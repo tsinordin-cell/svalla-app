@@ -8,7 +8,7 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 import { STOCKHOLM, skapaLandmask } from './landMask'
-import { kuststrackor, medStrackor, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
+import { kuststrackor, medStrackor, nyStracka, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { M_PER_GRAD, provkarta, type Punkt } from './provkarta'
 
@@ -27,7 +27,7 @@ const STHLM_A: Punkt = [59.34, 18.78], STHLM_B: Punkt = [59.36, 18.84]
 const UTANFOR: Punkt = [56.0, 16.5]
 
 const stockholm = kuststrackor()[0]!
-const vast: Kuststracka = { id: 'prov-vast', namn: 'Provsträcka väst', karta: skapaLandmask(data) }
+const vast: Kuststracka = nyStracka('prov-vast', 'Provsträcka väst', skapaLandmask(data))
 
 describe('registret över kuststräckor', () => {
   it('har Stockholm som enda sträcka i dag, med Stockholms karta', () => {
@@ -115,8 +115,8 @@ describe('kartfunktionerna går till rätt sträckas karta', () => {
 describe('bara en karta i taget håller sökminne', () => {
   it('en sökning i en sträcka släpper sökminnet i de andra, och bara i dem', () => {
     const slappA = vi.fn(), slappB = vi.fn()
-    const a: Kuststracka = { id: 'a', namn: 'A', karta: { ...stockholm.karta, slappSokminne: slappA } }
-    const b: Kuststracka = { id: 'b', namn: 'B', karta: { ...vast.karta, slappSokminne: slappB } }
+    const a: Kuststracka = nyStracka('a', 'A', { ...stockholm.karta, slappSokminne: slappA })
+    const b: Kuststracka = nyStracka('b', 'B', { ...vast.karta, slappSokminne: slappB })
     medStrackor([a, b], () => {
       findRasterPath(...VAST, ...OST)
       expect(slappA).toHaveBeenCalledWith(0)
@@ -130,7 +130,7 @@ describe('bara en karta i taget håller sökminne', () => {
 
   it('med en enda sträcka släpps ingenting', () => {
     const slapp = vi.fn()
-    medStrackor([{ id: 'a', namn: 'A', karta: { ...stockholm.karta, slappSokminne: slapp } }], () => {
+    medStrackor([nyStracka('a', 'A', { ...stockholm.karta, slappSokminne: slapp })], () => {
       findRasterPath(...STHLM_A, ...STHLM_B)
       expect(slapp).not.toHaveBeenCalled()
     })
@@ -140,7 +140,7 @@ describe('bara en karta i taget håller sökminne', () => {
 describe('omslagen skickar vidare exakt det de får', () => {
   const spion = () => {
     const sok = vi.fn(vast.karta.findRasterPath), vatten = vi.fn(vast.karta.vagIRastervatten)
-    return { sok, vatten, stracka: { id: 'spion', namn: 'Spion', karta: { ...vast.karta, findRasterPath: sok, vagIRastervatten: vatten } } as Kuststracka }
+    return { sok, vatten, stracka: nyStracka('spion', 'Spion', { ...vast.karta, findRasterPath: sok, vagIRastervatten: vatten }) }
   }
 
   it('sökningens marginal och val går vidare, och utelämnade argument förblir utelämnade', () => {
@@ -166,7 +166,7 @@ describe('omslagen skickar vidare exakt det de får', () => {
     // Inom en karta ger ändkontrollen samma svar åt båda håll i varje fall jag har hittat,
     // så ordningen prövas på anropet och inte på svaret.
     const ande = vi.fn(vast.karta.andeIVatten), avskilt = vi.fn(vast.karta.vidAvskiltVatten)
-    const stracka: Kuststracka = { id: 'spion', namn: 'Spion', karta: { ...vast.karta, andeIVatten: ande, vidAvskiltVatten: avskilt } }
+    const stracka: Kuststracka = nyStracka('spion', 'Spion', { ...vast.karta, andeIVatten: ande, vidAvskiltVatten: avskilt })
     medStrackor([stockholm, stracka], () => {
       andeIVatten(...VAST, ...OST)
       expect(ande.mock.lastCall).toEqual([...VAST, ...OST])
@@ -177,8 +177,8 @@ describe('omslagen skickar vidare exakt det de får', () => {
 
   it('sökminnet i de andra kartorna släpps före sökningen, inte efter', () => {
     const ordning: string[] = []
-    const a: Kuststracka = { id: 'a', namn: 'A', karta: { ...stockholm.karta, slappSokminne: () => { ordning.push('släpp') } } }
-    const b: Kuststracka = { id: 'b', namn: 'B', karta: { ...vast.karta, findRasterPath: (...arg) => { ordning.push('sök'); return vast.karta.findRasterPath(...arg) } } }
+    const a: Kuststracka = nyStracka('a', 'A', { ...stockholm.karta, slappSokminne: () => { ordning.push('släpp') } })
+    const b: Kuststracka = nyStracka('b', 'B', { ...vast.karta, findRasterPath: (...arg) => { ordning.push('sök'); return vast.karta.findRasterPath(...arg) } })
     medStrackor([a, b], () => { findRasterPath(...VAST, ...OST) })
     expect(ordning).toEqual(['släpp', 'sök'])
   })
@@ -219,7 +219,7 @@ describe('omslagen skickar vidare exakt det de får', () => {
     // Ett land på 5 x 5 km med en sjö på 500 x 500 m mitt i. Sjön är avskild: närmaste farbara vatten är 2 km bort.
     const sjo = (r: number, k: number) => r >= 290 && r < 310 && k >= 290 && k < 310
     const land = provkarta(S, W, N, N, (r, k) => r >= 200 && r < 400 && k >= 200 && k < 400 && !sjo(r, k))
-    const insjo: Kuststracka = { id: 'prov-sjo', namn: 'Provsträcka med sjö', karta: skapaLandmask(land) }
+    const insjo: Kuststracka = nyStracka('prov-sjo', 'Provsträcka med sjö', skapaLandmask(land))
     const ISJON = punkt(300, 300)
     expect(insjo.karta.pointOnLand(...ISJON)).toBe(false)
     expect(vidAvskiltVatten(...ISJON)).toBe(false)
@@ -233,7 +233,7 @@ describe('omslagen skickar vidare exakt det de får', () => {
 describe('två sträckor som överlappar', () => {
   // Sträckan i söder börjar 7,5 km söder om den i norr och överlappar dess södra halva. Den har ingen ö.
   const S2 = S - 300 * cellLat
-  const syd: Kuststracka = { id: 'prov-syd', namn: 'Provsträcka syd', karta: skapaLandmask(provkarta(S2, W, N, N, () => false)) }
+  const syd: Kuststracka = nyStracka('prov-syd', 'Provsträcka syd', skapaLandmask(provkarta(S2, W, N, N, () => false)))
   const nord = vast
   // I överlappet: på öns södra del (land i norr, vatten i söder) och i öppet vatten i båda.
   const PA_ON_I_OVERLAPPET = punkt(270, 300), I_OVERLAPPET = punkt(100, 200)

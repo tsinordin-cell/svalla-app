@@ -40,6 +40,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { swerefTillLatLng, ramFor, rutorFor, tillFoljder, medMarginal, MARGINAL_RUTOR } from './lib/tilltradesforbud.mjs'
+import { strackansFiler } from './lib/stracka.mjs'
 
 const ROT = join(fileURLToPath(import.meta.url), '..', '..')
 const flagga = namn => process.argv.find(a => a.startsWith(`--${namn}=`))?.slice(namn.length + 3)
@@ -50,7 +51,9 @@ if (!KALLA || !/^\d{4}-\d{2}-\d{2}$/.test(HAMTAD ?? '')) {
   process.exit(2)
 }
 
-const R = JSON.parse(readFileSync(join(ROT, 'src/lib/data/land-raster.json'), 'utf8'))
+// Stockholms filer, eller en annan kuststräckas med --stracka=<id> (scripts/lib/stracka.mjs).
+const FILER = strackansFiler(ROT)
+const R = FILER.las('land-raster.json')
 
 // ── Egenskaperna (dBase) ────────────────────────────────────────────────────
 const dbf = readFileSync(join(KALLA, 'Tilltradesforbud.dbf'))
@@ -154,7 +157,7 @@ const rutfil = {
 console.log(`poster i källan: ${antalPoster} (andra typer än ytor: ${andraTyper})`)
 console.log(`områden inom ruttunderlaget: ${omraden.length}`)
 console.log(`spärrade rutor: ${sorterade.length}, varav ${iOmraden.size} som ett område rör och ${sorterade.length - iOmraden.size} i marginalen (${MARGINAL_RUTOR} ruta), vatten i rasterfilen: ${vatten}, följder: ${foljder.length / 2}`)
-const UT1 = join(ROT, 'src/lib/data/tilltradesforbud.json'), UT2 = join(ROT, 'src/lib/data/tilltradesforbud-rutor.json')
+const UT1 = FILER.fil('tilltradesforbud.json'), UT2 = FILER.fil('tilltradesforbud-rutor.json')
 if (TORR) console.log('--torr: inget skrivet')
 else {
   // En ring per rad: filen går att läsa och en ändring syns som rader i en diff.

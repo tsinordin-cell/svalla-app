@@ -57,6 +57,13 @@
  * (se BRYGGOR i src/lib/landMask.ts).
  * Bryggor (class pier) har inga undantag.
  *
+ * HAV OCH INSJÖ (2026-12-31). Kartans vattenytor bär en klass: "ocean" för
+ * havet innanför OpenStreetMaps kustlinje, "lake", "river", "dock" och
+ * "pond" för annat vatten. vatten[] är alla klasser, som förut. Den som ber
+ * om det (val.hav) får dessutom hav[], som bara är klassen "ocean". Till för
+ * scripts/bygg-stracka-raster.mjs: en ny kuststräckas rutnät ska bara ha
+ * havet som farbart vatten, inte insjöarna innanför kusten.
+ *
  * Kartrutorna sparas per kartdatum i cachemappen (förvalt
  * node_modules/.cache/kustlinje, samma som kontrollera-rutter-mot-kustlinje.ts).
  * `pbf` och `@mapbox/vector-tile` följer med maplibre-gl.
@@ -73,6 +80,8 @@ const N = 2 ** Z
 export const FORVALD_CACHE = 'node_modules/.cache/kustlinje'
 /** Bredden på en brygga som kartan har ritat som en linje, i meter. */
 export const BRYGGA_BREDD_M = 3
+/** Vattenytans klass för hav i kartrutorna, se HAV OCH INSJÖ. */
+const HAVSKLASS = 'ocean'
 /** Så nära en brygga får en linje gå, i meter. Mot strand gäller maskernas egen marginal (5 m). */
 export const BRYGGA_MARGINAL_M = 2
 /** Vägklasser i lagret "transportation" som räknas som byggda över vatten när de inte är bro eller tunnel. Färjor och spår räknas inte. */
@@ -147,7 +156,7 @@ export async function hamtaRutor(behov, cache = FORVALD_CACHE) {
  * Rad 0 är längst i norr. tillRuta ger
  * läget i rutnätet som decimaltal: rutan är Math.floor av dem.
  */
-export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
+export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE, { hav: medHav = false } = {}) {
   const LAT0 = (s + n) / 2, LNG0 = (w + e) / 2
   const KY = 111_320, KX = 111_320 * Math.cos((LAT0 * Math.PI) / 180)
   const MINX = Math.floor((w - LNG0) * KX), MAXX = Math.ceil((e - LNG0) * KX)
@@ -163,6 +172,8 @@ export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
   const { mapp, karta } = await hamtaRutor(behov, cache)
 
   const vatten = new Uint8Array(B * H)
+  // Bara på begäran (se HAV OCH INSJÖ ovan): 1 där vattenytan är hav.
+  const hav = medHav ? new Uint8Array(B * H) : null
   const fyllt = new Uint8Array(B)
   /** Bryggor i rutnätets koordinater: [typ, delar, vag], där delar är [xs, ys] per ring eller linje och vag säger att det är en väg över vatten och ingen brygga. Läggs på sist, över alla kartrutors vatten. */
   const bryggor = []
@@ -203,6 +214,7 @@ export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
     for (let i = 0; i < lager.length; i++) {
       const f = lager.feature(i)
       if (f.type !== 3) continue
+      const arHav = hav !== null && f.properties.class === HAVSKLASS
       const kanter = []
       let minR = Infinity, maxR = -Infinity
       for (const ring of f.loadGeometry()) {
@@ -234,7 +246,7 @@ export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
           const ka = Math.max(k0, Math.ceil(skar[q] - 0.5)), kb = Math.min(k1, Math.ceil(skar[q + 1] - 0.5) - 1)
           for (let k = ka; k <= kb; k++) fyllt[k] = 1
         }
-        for (let k = k0; k <= k1; k++) if (fyllt[k]) vatten[r * B + k] = 1
+        for (let k = k0; k <= k1; k++) if (fyllt[k]) { vatten[r * B + k] = 1; if (arHav) hav[r * B + k] = 1 }
       }
     }
   }
@@ -312,7 +324,7 @@ export async function vattenraster({ s, w, n, e }, cache = FORVALD_CACHE) {
           }
       }
   }
-  return { B, H, vatten, brygga, karta, tillRuta, tillLatLng, bryggrutor }
+  return { B, H, vatten, brygga, karta, tillRuta, tillLatLng, bryggrutor, ...(hav ? { hav } : {}) }
 }
 
 /**
