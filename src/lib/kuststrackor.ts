@@ -86,7 +86,7 @@ export type Kuststracka = {
   /**
    * Är allt vatten i kartan hav? Då är en punkt med farbart vatten nära också
    * nära havet, och inlandsspärren för ruttens ändar frågar kartan
-   * (naraHavet i seaPathfinder.ts). Stockholms karta har Mälaren och andra
+   * (andenVidHavet i seaPathfinder.ts). Stockholms karta har Mälaren och andra
    * sjöar som vatten: där är svaret nej, och spärren mäter avståndet till
    * ledgrafens noder som förut.
    */
