@@ -30,6 +30,7 @@ import FeedbackWidget from '@/components/FeedbackWidget'
 import ForstaBesok from '@/components/ForstaBesok'
 import GuideKontroll from '@/components/GuideKontroll'
 import AppLankLyssnare from '@/components/AppLankLyssnare'
+import { LAGRINGSSKYDD } from '@/lib/lagring'
 // Speed Insights laddas först efter samtycke till analys (kort b03754f5, 2026-11-29).
 import SpeedInsightsSamtycke from '@/components/SpeedInsightsSamtycke'
 // Note: Leaflet CSS is imported dynamically in client components that need it, not here
@@ -114,6 +115,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="sv" suppressHydrationWarning className={playfair.variable}>
       <head>
+        {/* Lagringsskyddet ska stå först bland våra skript. Blockerar webbläsaren
+            webbplatsdata kastar localStorage och sessionStorage när man rör
+            dem, och då visade varje sida "Något gick fel" (mätt 2026-12-30).
+            Skriptet byter i så fall lagringen mot en som bara lever i minnet,
+            innan någon annan kod hinner röra den. Se lib/lagring.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: LAGRINGSSKYDD }} />
         {/* Sätt data-theme FÖRE första målningen. ThemeProvider gör samma sak
             i en useEffect, men den kör först efter hydrering — på tunga sidor
             (t.ex. /team) hann sidan visas LJUS i flera sekunder innan mörkt

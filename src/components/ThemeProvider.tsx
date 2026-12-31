@@ -1,6 +1,7 @@
 'use client'
 import { createContext, useContext, useEffect, useState } from 'react'
 import SkipLink from '@/components/SkipLink'
+import { lasLagrat, sparaLagrat } from '@/lib/lagring'
 
 export type Theme = 'auto' | 'light' | 'dark'
 export type Lang  = 'sv' | 'en'
@@ -34,8 +35,8 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
 
   // Ladda inställningar från localStorage på klienten
   useEffect(() => {
-    const t = (localStorage.getItem('svalla-theme') || 'auto') as Theme
-    const l = (localStorage.getItem('svalla-lang')  || 'sv')   as Lang
+    const t = (lasLagrat('local', 'svalla-theme') || 'auto') as Theme
+    const l = (lasLagrat('local', 'svalla-lang')  || 'sv')   as Lang
     setThemeRaw(t)
     setLangRaw(l)
     setLast(true)
@@ -57,11 +58,11 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
 
   const setTheme = (t: Theme) => {
     setThemeRaw(t)
-    localStorage.setItem('svalla-theme', t)
+    sparaLagrat('local', 'svalla-theme', t)
   }
   const setLang = (l: Lang) => {
     setLangRaw(l)
-    localStorage.setItem('svalla-lang', l)
+    sparaLagrat('local', 'svalla-lang', l)
   }
 
   return (

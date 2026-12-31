@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { COOKIE_NYCKEL } from '@/lib/forstaRutor'
+import { lasLagrat, sparaLagrat } from '@/lib/lagring'
 
 // Samma nyckel som turordningen för rutorna läser (forstaRutor.ts).
 const STORAGE_KEY = COOKIE_NYCKEL
@@ -22,7 +23,7 @@ type ConsentValue = 'accepted' | 'necessary'
  */
 export function hasAnalyticsConsent(): boolean {
   if (typeof window === 'undefined') return false
-  return window.localStorage.getItem(STORAGE_KEY) === 'accepted'
+  return lasLagrat('local', STORAGE_KEY) === 'accepted'
 }
 
 export default function CookieConsent() {
@@ -43,7 +44,7 @@ export default function CookieConsent() {
   }, [pathname])
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
+    const stored = lasLagrat('local', STORAGE_KEY)
     if (!stored) {
       // Liten delay så bannern inte poppar upp omedelbart vid varje page-load
       const t = setTimeout(() => setVisible(true), 800)
@@ -52,7 +53,7 @@ export default function CookieConsent() {
   }, [])
 
   function setConsent(value: ConsentValue) {
-    window.localStorage.setItem(STORAGE_KEY, value)
+    sparaLagrat('local', STORAGE_KEY, value)
     document.cookie = `${STORAGE_KEY}=${value}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`
     window.dispatchEvent(new CustomEvent('svalla-consent-changed', { detail: { value } }))
     setVisible(false)
