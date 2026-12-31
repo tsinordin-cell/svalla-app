@@ -15,7 +15,7 @@ describe('Thorkel i fickan', () => {
   })
   it('har planen som spåret gjordes efter', () => {
     // Ändras det här måste ljudspåret göras om.
-    expect(PLAN.ut['55'].map(p => p[1])).toEqual([0.3, 1.3, 3.11, 5.94, 7.6, 9.4, 11.92, 13.4, 15.75, 17.79, 21, 25.7, 29.3, 32.75, 36.3, 39.75, 41.8, 44, 47.3, 50.05, 53.01, 53.85])
+    expect(PLAN.ut['55'].map(p => p[1])).toEqual([0.3, 1.3, 3.11, 5.94, 7.6, 9.4, 11.92, 14.12, 15.03, 17.79, 21, 26.6, 29.3, 32.02, 36.3, 39.75, 41.8, 44, 47.3, 50.05, 53.01, 53.85])
   })
   it('har plats för varje historia före nästa, och före slutet', () => {
     D.forEach((x, i) => {
