@@ -665,12 +665,14 @@ export default function OmbordVy() {
       const p = pilen(nu, km, riktning, L)
       // Pilen ligger kvar en stund till, så länge ön fortfarande är åt det hållet.
       setPil(forra => p ?? (forra && forra !== 'fram' && kvarAtSidan(nu, km, riktning, L) ? forra : null))
-      if (p) setVriden(nu.id)
+      // En del öar kommer i rätt läge först en stund in i historien. Då ska kartan också vara färdigvriden när pilen kommer.
+      const snart = glid.current ? km : satt === 'prov' ? takt.km(m.current.sek + VRID_FORE) : ankare.current ? kmVid(tidNu() + VRID_FORE / 60, tur, riktning, L) : km
+      if (p || pilen(nu, snart, riktning, L)) setVriden(nu.id)
     }
     kolla()
     const id = window.setInterval(kolla, 250)
     return () => window.clearInterval(id)
-  }, [nu, fas, riktning, L])
+  }, [nu, fas, riktning, L, satt, takt, tidNu, tur])
   // Kartan vrids redan i tystnaden, så att ön ligger på rätt sida när han börjar peka.
   useEffect(() => {
     if (fas !== 'resa' || akt) return
@@ -678,23 +680,23 @@ export default function OmbordVy() {
       const l = m.current
       if (!l.kor || l.akt) return
       const ohord = (p: string) => !l.horda.has(p)
-      let km: number, nasta: string | undefined
+      let km: number, sen: number, nasta: string | undefined
       if (satt === 'prov') {
         const n = takt.start.find(p => ohord(p[0]))
         if (!n || n[1] - l.sek > VRID_FORE) return
-        nasta = n[0]; km = takt.km(n[1])
+        nasta = n[0]; km = takt.km(n[1]); sen = takt.km(l.sek + VRID_FORE)
       } else {
         if (!ankare.current) return
         // Efter en lång paus på båten ringer klockan tio sekunder före. Lyssnar man ihop sköter programmet klockan.
         const tystSek = (Date.now() - l.tystnade) / 1000, lang = tystSek + KLOCKA_LANG_MS / 1000 > LANG_TYST * 60
         const tid = tidNu() + (lang ? KLOCKA_LANG_MS / 1000 : VRID_FORE) / 60
-        km = kmVid(tid, tur, riktning, L)
+        km = sen = kmVid(tid, tur, riktning, L)
         nasta = gps === 'ok' ? platser.find(x => ohord(x.id) && klippHar(km, riktning, x, L))?.id : undefined
         nasta ??= plan.find(p => ohord(p[0]) && tid >= p[1] && tid < p[1] + MISSAD_EFTER && (gps !== 'ok' || hitta(p[0])?.lat === undefined))?.[0]
         if (nasta && lang && satt === 'gps' && l.ljud && !harRingt(nasta)) ringFor(nasta)
       }
       const k = nasta && hitta(nasta)
-      if (k && pilen(k, km, riktning, L)) setVriden(k.id)
+      if (k && (pilen(k, km, riktning, L) || pilen(k, sen, riktning, L))) setVriden(k.id)
     }, 200)
     return () => window.clearInterval(id)
   }, [fas, akt, satt, gps, takt, tidNu, tur, riktning, L, platser, plan, hitta, harRingt, ringFor])
