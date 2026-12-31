@@ -204,6 +204,7 @@ export const SIDODATUM: Record<string, string> = {
   "guide:snorkling-stockholm": "2026-09-28",
   "guide:solnedgang-skargarden": "2026-09-27",
   "guide:sommarlov-skargarden-barn": "2026-09-28",
+  "guide:sportlov-skargarden": "2026-12-31",
   "guide:stockholm-archipelago-trail": "2026-09-30",
   "guide:stockholm-vs-bohuslan-skargard": "2026-09-28",
   "guide:strandridning-kust": "2026-09-28",
