@@ -8,15 +8,21 @@ import Icon from '@/components/Icon'
 import ThorkelAvatar from '@/components/thorkel/ThorkelAvatar'
 import { useDragbartArk } from '@/app/planera/[id]/dragbartArk'
 import { Laddar, PlayIkon, StoppIkon } from '../ikoner'
-import { fotoUrl, skrift, storText, vykortUrl } from '../linje'
+import { Kartbild } from '../Stillbild'
+import { fotoUrl, ryms, skrift, storText, vykortUrl } from '../linje'
 import { las, tyst, vack } from '../rost'
+import { VAXHOLM } from '../linjer'
 import { OB_CSS } from '../stil'
+import { KUSTER, kustFor, type Kust } from './kust'
 import type { Berattelse } from './oar'
 
 const OmbordKarta = dynamic(() => import('../OmbordKarta'), { ssr: false, loading: () => <Laddar /> })
 
 export default function SverigeVy({ oar }: { oar: Berattelse[] }) {
   const [vald, setVald] = useState<string | null>(null)
+  /** Kusten som syns. Hela Skandinavien på en gång gör ansiktena till en klump långt från sina öar. */
+  const [kust, setKust] = useState<Kust>('stockholm')
+  const [folj, setFolj] = useState(0)
   const [mening, setMening] = useState(0)
   const [pratar, setPratar] = useState(false)
   const arkRef = useRef<HTMLDivElement>(null)
@@ -41,12 +47,16 @@ export default function SverigeVy({ oar }: { oar: Berattelse[] }) {
   }
   const valj = (id: string) => {
     if (id === vald && pratar) { stopp(); return }
+    const o = oar.find(x => x.id === id)!
     setVald(id)
+    setKust(kustFor(o))
+    setFolj(n => n + 1)
     sattArk('start')
     upp()
-    beratta(oar.find(x => x.id === id)!)
+    beratta(o)
   }
-  const alla = () => { stopp(); setVald(null); sattArk('start'); upp() }
+  const alla = () => { stopp(); setVald(null); setFolj(n => n + 1); sattArk('start'); upp() }
+  const har = oar.filter(o => kustFor(o) === kust)
 
   return (
     <div className="ob">
@@ -54,14 +64,20 @@ export default function SverigeVy({ oar }: { oar: Berattelse[] }) {
       <div className="ob-grid under-klockan">
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
+            <Kartbild id="stockholm" linje={VAXHOLM} zoom={(w, h) => ryms(oar.filter(o => kustFor(o) === 'stockholm').map(o => [o.lng, o.lat]), w, h, 60, tackt ?? 0).z} topp={60} botten={tackt ?? 0} />
             <OmbordKarta nalar={oar.map(x => ({ id: x.id, namn: x.namn, lat: x.lat, lng: x.lng, liten: x.liten, lage: x.id === vald ? 'nu' : 'vantar' }))}
-              bat={null} vy={k ? { typ: 'plats', lat: k.lat, lng: k.lng, zoom: 11.6 } : { typ: 'allt' }} tackt={tackt ?? 0}
-              luftTopp={k ? 96 : 60} luftHoger={k?.foto && window.innerWidth < 900 ? 104 : 0} onNal={valj} foljText={k ? `Visa ${k.namn}` : 'Visa alla öar'} etikett="Karta med Thorkel på öar från Koster till Arholma" />
+              bat={null} vy={k ? { typ: 'plats', lat: k.lat, lng: k.lng, zoom: 11.6 } : { typ: 'allt', bara: har.map(o => o.id) }} tackt={tackt ?? 0}
+              luftTopp={k ? 96 : 60} luftHoger={k?.foto && window.innerWidth < 900 ? 104 : 0} onNal={valj} folj={folj} foljText={k ? `Visa ${k.namn}` : `Visa ${KUSTER.find(([x]) => x === kust)![2]}`} etikett="Karta med Thorkel på öar från Koster till Arholma" />
           </div>
           <div className="ob-glas">
             {k
               ? <button type="button" className="ob-rund" aria-label="Alla öar" onClick={alla}><Icon name="x" size={18} stroke={2.4} /></button>
               : <Link href="/ombord" prefetch={false} className="ob-rund" aria-label="Till turerna"><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>}
+            {!k && (
+              <div className="ob-flikar" role="group" aria-label="Vilken kust kartan visar">
+                {KUSTER.map(([id, namn]) => <button key={id} type="button" aria-pressed={kust === id} onClick={() => { setKust(id); setFolj(n => n + 1) }}>{namn}</button>)}
+              </div>
+            )}
           </div>
           {k?.foto && (
             <figure className="ob-vykort" key={k.id}>
@@ -93,7 +109,7 @@ export default function SverigeVy({ oar }: { oar: Berattelse[] }) {
             ) : (
               <>
                 <ul className="ob-lista" style={{ marginTop: 14 }}>
-                  {oar.map(x => (
+                  {[...har, ...oar.filter(o => !har.includes(o))].map(x => (
                     <li key={x.id}>
                       <button type="button" className="ob-rad" onClick={() => valj(x.id)}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}

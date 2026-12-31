@@ -1,5 +1,7 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { ryms } from '../linje'
+import { KUSTER, kustFor } from './kust'
 import { berattelser } from './oar'
 
 describe('Thorkel på öarna', () => {
@@ -22,5 +24,10 @@ describe('Thorkel på öarna', () => {
       expect(hors.length, o.id).toBeGreaterThan(2)
       expect(hors.join(' '), o.id).not.toMatch(/vänster|höger|på din sida|samma väg som du|klev av/i)
     }
+  })
+  it('visar varje ö på en av de två kusterna, aldrig hela Skandinavien', () => {
+    const antal = KUSTER.map(([k]) => alla.filter(o => kustFor(o) === k))
+    expect(antal.map(a => a.length)).toEqual([3, 13])
+    for (const a of antal) expect(ryms(a.map(o => [o.lng, o.lat]), 375, 760, 60, 340).z).toBeGreaterThan(6)
   })
 })
