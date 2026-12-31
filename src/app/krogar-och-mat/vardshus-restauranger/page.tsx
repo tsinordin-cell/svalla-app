@@ -35,7 +35,7 @@ const ITEMS: LandingItem[] = [
     title: 'Sandhamns Värdshus',
     description: 'Ett av skärgårdens mest välkända ställen, mitt i Sandhamns by. Brygga för gästande båtar finns alldeles intill. Bokas tidigt under midsommar och Gotlandsrunt.',
     href: '/o/sandhamn',
-    meta: 'Sandhamn · Säsong: maj till sep',
+    meta: 'Sandhamn · Vinterstängt 11 jan till 25 feb 2027',
   },
   {
     icon: '🌿',

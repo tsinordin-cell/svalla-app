@@ -28,7 +28,7 @@ const POSTS: Record<string, Post> = {
 
  'basta-restaurangerna-sandhamn': {
  title: 'Restauranger på Sandhamn: lunch, middag, kafé och bar',
- excerpt: 'Var du äter på Sandhamn: Värdshusets pub som är öppen året runt, Seglarhotellet, Dykarbaren, Sands, bageriet, kaféerna och barerna: säsonger, bordsbokning och båten dit.',
+ excerpt: 'Var du äter på Sandhamn: Värdshusets pub, Seglarhotellet som har öppet året runt, Dykarbaren, Sands, bageriet, kaféerna och barerna: säsonger, bordsbokning och båten dit.',
  category: 'Mat & dryck',
  date: '2026-04-10',
  updatedAt: '2026-09-23',
@@ -36,9 +36,9 @@ const POSTS: Record<string, Post> = {
  emoji: '',
  tags: ['Sandhamn', 'Restauranger på Sandhamn', 'Lunch på Sandhamn', 'Kafé', 'Bar', 'Stockholms skärgård'],
  faqs: [
-  { q: 'Vilken restaurang på Sandhamn är öppen året runt?', a: 'Puben på Sandhamns Värdshus är öppen året runt och serverar lunchmeny, enligt värdshuset. Värdshusets restaurang har öppet varje dag från mitten av juni till mitten av september och annars främst på helger.' },
+  { q: 'Vilken restaurang på Sandhamn är öppen året runt?', a: 'Sandhamn Seglarhotell har öppet året runt. Puben på Sandhamns Värdshus är öppen större delen av året och serverar lunchmeny, men har vinterstängt 11 januari till 25 februari 2027. Värdshusets restaurang har öppet varje dag från mitten av juni till mitten av september och annars främst på helger.' },
   { q: 'Behöver man boka bord på Sandhamn?', a: 'Seglarhotellet ber gäster boka bord i Segelsalen i förväg, och Sandhamns Värdshus ber om bordsbokning. Dykarbaren tar bara bokningar för bord inomhus, eftersom uteserveringen inte går att vädersäkra.' },
-  { q: 'När har restaurangerna på Sandhamn säsong?', a: 'Dykarbaren har säsong maj till september, Värdshusets restaurang har öppet varje dag från mitten av juni till mitten av september och Sandhamnsbageriet är säsongsöppet. Värdshusets pub är öppen året runt.' },
+  { q: 'När har restaurangerna på Sandhamn säsong?', a: 'Dykarbaren har säsong maj till september, Värdshusets restaurang har öppet varje dag från mitten av juni till mitten av september och Sandhamnsbageriet är säsongsöppet. Värdshusets pub är öppen större delen av året och har vinterstängt 11 januari till 25 februari 2027.' },
   // KÄLLA: https://kund.printhuset-sthlm.se/sl/v433.pdf — "Slussen–Djurö", "Stavsnäs vinterhamn", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: Slussen–Stavsnäs vinterhamn 47–56 min alla dagtyper.
   // KÄLLA: https://kund.printhuset-sthlm.se/sl/v434.pdf — "Slussen–Överby", "Stavsnäs vinterhamn 2)", "2) Endast vissa turer.", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-13) Räknat ur tabellen: 46–53 min på de turer som stannar vid Stavsnäs vinterhamn.
   // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027 | Säsongen löper från slutet av april till slutet av september."; "Sandhamn 2 tim 30 min | Grinda 1 tim 30 min | Gällnö 1 tim 45 min" (läst 2026-12-21)
@@ -51,7 +51,7 @@ Sandhamn har fler restauranger, kaféer och barer än de flesta öar i Stockholm
 ## Restauranger på Sandhamn: lunch och middag
 
 ### [Sandhamns Värdshus](/upptack/sandhamn-sandhamns-vardshus)
-Värdshuset, anno 1672 enligt värdshuset självt, har två delar. Puben är öppen året runt och serverar lunchmeny. Restaurangen har utsikt över hamnen och öppet varje dag från mitten av juni till mitten av september, annars främst på helger. På sommaren serverar värdshusets Pentaboden skaldjurslådor och sallader vid vattnet. Bord bokas på info@sandhamns-vardshus.se eller 08-571 530 51.
+Värdshuset, anno 1672 enligt värdshuset självt, har två delar. Puben är öppen större delen av året och serverar lunchmeny, och den har vinterstängt 11 januari till 25 februari 2027. Restaurangen har utsikt över hamnen och öppet varje dag från mitten av juni till mitten av september, annars främst på helger. På sommaren serverar värdshusets Pentaboden skaldjurslådor och sallader vid vattnet. Bord bokas på info@sandhamns-vardshus.se eller 08-571 530 51.
 
 ### [Sandhamn Seglarhotell](/upptack/seglarhotellet-sandhamn): Segelsalen och Bistro
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Julbordet dukas fram från kl. 17.00." (läst 2026-12-21) -->
@@ -77,11 +77,12 @@ Upptäck Skärgården listar också [Café Strindbergsgården](/upptack/cafe-str
 - **Terassen** och **Orangeriet** på Seglarhotellet. Från Terassen ser du ut över hamnen.
 - [Dykarbaren](/upptack/dykarbaren): bar på bottenvåningen, uteservering vid strandkanten.
 - [PUB Alma](/upptack/pub-alma-sandhamn): pub, listad i Upptäck Skärgården.
-- **Värdshusets pub**: öppen året runt.
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari klockan 16.00" (läst 2026-12-31) -->
+- **Värdshusets pub**: öppen större delen av året, vinterstängd 11 januari till 25 februari 2027.
 
 ## Äta på Sandhamn utanför högsäsong
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Julbordet dukas fram från kl. 17.00." (läst 2026-12-21) -->
-Efter mitten av september har färre ställen öppet. Värdshusets pub är öppen året runt och restaurangen främst på helger. Dykarbaren har säsong till och med september, och bageriet är säsongsöppet. Julen 2026 hade Seglarhotellet julbord 26 november–24 december. Mat att laga själv finns i Tempo Westerbergs Livs, som också är ombud för Apoteket och Systembolaget.
+Efter mitten av september har färre ställen öppet. Värdshusets pub är öppen även på hösten, och restaurangen främst på helger. Från 11 januari till 25 februari 2027 är det vinterstängt. Dykarbaren har säsong till och med september, och bageriet är säsongsöppet. Julen 2026 hade Seglarhotellet julbord 26 november–24 december. Mat att laga själv finns i Tempo Westerbergs Livs, som också är ombud för Apoteket och Systembolaget.
 
 ## Boka bord på Sandhamn
 - **Segelsalen**: hotellet ber om bokning i förväg, hovmastare@sandhamn.com.
@@ -961,7 +962,7 @@ Svallas karta visar alla gästhamnar, bryggor och naturhamnar, [filtrera på ham
    { q: 'Går Waxholmsbåtarna på vintern?', a: 'Ja. Waxholmsbolaget trafikerar Stockholms skärgård varje dag året runt. Till Sandhamn går båtar året runt från Stavsnäs, till Möja från Boda brygga och till Utö från Årsta brygga. Vissa linjer, som Strömkajen till Sandhamn, går bara sommartid.' },
    // KÄLLA: svenskalivraddningssallskapet.se Isvett (PDF juni 2026): "Kärnis ska vara minst 10 cm tjock."; sjoraddning.se/sjosakerhet/issakerhet: "En 20 cm tjock is kan vara mindre hållbar än en is på 5 cm."; smhi.se/vader/vader-till-havs/is-till-havs: "havsis, som innehåller salt, har en annan karaktär och bärighet jämfört med is på sjöar"
    { q: 'Hur tjock ska isen vara för att gå på?', a: 'Svenska Livräddningssällskapet anger att kärnisen ska vara minst 10 centimeter. Sjöräddningssällskapet påpekar att en 20 centimeter tjock is kan hålla sämre än en is på 5 centimeter, beroende på kvalitet och struktur, och SMHI att havsis har en annan bärighet än is på sjöar.' },
-   { q: 'Vad har öppet i skärgården på vintern?', a: 'Enligt verksamheterna själva har bland annat STF Svartsö Skärgårdshotell & Vandrarhem öppet året runt, liksom puben på Sandhamns Värdshus, Coop i Berg på Möja och Arholma Handel. Sandhamn Seglarhotell tar emot gäster året runt.' },
+   { q: 'Vad har öppet i skärgården på vintern?', a: 'Enligt verksamheterna själva har bland annat STF Svartsö Skärgårdshotell & Vandrarhem öppet året runt, liksom Coop i Berg på Möja och Arholma Handel. Sandhamn Seglarhotell tar emot gäster året runt. Sandhamns Värdshus har vinterstängt 11 januari till 25 februari 2027.' },
  ],
  content: `
 <!-- KÄLLA (lästa 2026-09-24 om inget annat anges): waxholmsbolaget.se/om-oss ("Waxholmsbolaget, Waxholms Ångfartygs AB, grundades 1869. Allt sedan dess har vi trafikerat Stockholms skärgård varenda dag året runt."). waxholmsbolaget.se/reseplanering/resmal/sandhamn ("Ut till Sandhamn går det turer året runt."; "Du kan åka till Sandhamn med båt från Stavsnäs och då tar resan drygt en timme. Under sommaren så kan du också åka till Sandhamn från Strömkajen."; "tabell 15 (endast sommartid)"). waxholmsbolaget.se/reseplanering/resmal/moja ("Båtar går året runt från Boda brygga på Värmdö till flera bryggor på Möja."). lansstyrelsen.se Utö ("Waxholmsbåt året om till Gruvbryggan", island-data uto). lansstyrelsen.se Grinda ("Norra och södra bryggan trafikeras året om av Waxholmsbolaget och Cinderella."). skargardsstiftelsen.se/omraden/namdo/ ("Reguljär båttrafik går året runt från Stavsnäs med Waxholmsbolaget."; island-data namdo). vaxholmsfastning.se/besoksinfo/ ("med Waxholmsbolaget når du Kastellet året runt"; datafix 2026-09-23-texter-utan-kalla.sql). osteraker.se öar i Österåkers skärgård ("En bilfärja går från Östanå färjeläge året runt."). arholma.nu/resa-hit ("Härifrån går passbåten Monsun till Arholma året runt. Resan tar cirka 15 minuter."). svenskaturistforeningen.se STF Svartsö ("Välkommen ut till lugnet – öppet året runt!"), STF Möja Vandrarhem ("Öppet April - December"). sandhamn.com ("vila, fira, mötas och njuta av skärgården – året runt"; paketet "VINTER I SKÄRGÅRDEN"; "vedeldade bastuflottar vid vattnet"). sandhamns-vardshus.se (Puben "Öppet året runt."; restaurangen "Annan tid på året är restaurangen främst öppen helger."; datafix 2026-09-23-sandhamn-platser.sql). konsummoja.se (Coop i Berg "öppet året runt"; läst 2026-09-14, se cykling-moja-gallno). arholmahandel.se ("åretruntöppen butik"; island-data arholma). tjocko.se ("Sommarrestaurangen har även öppet för pubkvällar under vår, vinter och höst."; datafix 2026-09-23-vardeord-omgang2.sql). caravanclub.se/camping/bjorko-orn/ ("Allmän Camping – Året runt"; restaurang "som har öppet året om men endast på helger under vintersäsongen"; läst 2026-09-21, island-data graddo). lansstyrelsen.se Nämdöskärgårdens nationalpark (Bullerö: "en varm raststuga och vedeldad bastu som är öppna året om"; läst 2026-09-19, island-data bullero). skargardsstiftelsen.se/boka-boende/ (Hammersta, stugan Gröndal "öppet under perioden 22 januari-2 november"). skargardsstiftelsen.se/omraden/ (Björnö "ett uppskattat utflyktsmål året om"; Gålö "kombinera bad, vandring och naturupplevelser året runt"). nacka.se Saltsjöbadens friluftsbad ("separata badhus för herr- och dambad, bastu och vinterbad"; "Saltsjöbanan till station Saltsjöbaden. Därefter promenad ca 500 meter."; datafix 2026-09-22-strander-beskrivningar.sql). vaxholm.se (julmarknad i december; se vaxholm-guide). fjaderholmarna.se (Rökeriet julbord i november–december; "säsongsöppet"; island-data fjaderholmarna). smhi.se/vader/vader-till-havs/is-till-havs ("Kartan är en generell analys och isen kan se helt annorlunda ut lokalt. Gör alltid en egen bedömning av isen där du befinner dig."; "I Sveriges kustvatten och stora insjöar pågår sjöfart året runt. Fartygsrännor kan brytas upp i stort sett överallt. Information om dessa saknas i iskartan."; "havsis, som innehåller salt, har en annan karaktär och bärighet jämfört med is på sjöar"). sjoraddning.se/sjosakerhet/issakerhet ("En 20 cm tjock is kan vara mindre hållbar än en is på 5 cm. Allt beror på vilken kvalité och struktur isen har."). sjoraddning.se/artiklar/ratt-utrustning-pa-isen ("Att använda en skidstav i stället för en ispik är inte att rekommendera"; "Om piken går igenom isen och en svag ström av vatten kommer upp genom hålet, är det ett tecken på att isen är för tunn"; "Isdubbar ska sitta högt upp och utanför kragen på jackan"; "På isdubbarna ska det finnas en visselpipa av plast. Det är viktigt att det inte är en visselpipa med en kula som kan frysa fast."; "I CE-märkta räddningslinor måste linan vara minst 24 meter."; "Lägg telefonen i ett vattentätt mobilfodral"). sjoraddning.se/artiklar/sa-gor-du-om-isen-brister ("Vänd dig åt hållet du kom ifrån"; "Vid behov, ring 112."; "Åla dig istället bort från det svaga området."; "Åla dig istället bort från det svaga området."; "det är viktigt att du inte reser dig upp direkt"; "Grundregeln är att närma dig vaken från samma håll som den nödställde"; "Ta med dig något långt"; "Sträck inte fram handen"). svenskalivraddningssallskapet.se Isvett (PDF juni 2026: "Tala om vart du ska och när du tror du är tillbaka.", "Kärnis ska vara minst 10 cm tjock.", "Känn till isens svaga punkter." – Vindbrunn, Råk, Ränna, Avlopp, Bro, Grund, Utlopp, Vass, Brygga, Udde, Sund, Inlopp; "Ta med dig räddningsutrustning på isen.", "Gå aldrig ut på is om du inte är säker på att den håller.", "Ha alltid sällskap på och vid isen.", "Lägg dig på mage om du kommer ut på svag is.", "vänd dig om och ta dig upp med hjälp av isdubbarna samma väg som du kom"). Tidigare version (borttagen 2026-09-24) påstod att Vaxholms Hotell håller öppet vintertid, att Fjäderholmarna "öppnar för vinter-evenemang och julmarknader" (Fjäderholmarna har säsongsöppet; bara Rökeriet har julbord), att Utö Värdshus har vinterpaket, att isfiske är en levande skärgårdstradition och att iskartan är Länsstyrelsens (den är SMHI:s) – utan källa. Värdeord och tyckande om ljus och tystnad är borttagna. -->
@@ -988,7 +989,8 @@ Tidtabellerna skiljer sig mellan sommar och vinter. Sök resan i SL-appen eller 
 
 ## Öppet på vintern
 Enligt verksamheternas egna sidor:
-- **Sandhamn:** [Sandhamn Seglarhotell](/upptack/seglarhotellet-sandhamn) tar emot gäster året runt och har vinterpaket och vedeldade bastuflottar. Puben på [Sandhamns Värdshus](/upptack/sandhamn-sandhamns-vardshus) har öppet året runt. Restaurangen har främst öppet helger utanför sommaren.
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari klockan 16.00" (läst 2026-12-31) -->
+- **Sandhamn:** [Sandhamn Seglarhotell](/upptack/seglarhotellet-sandhamn) tar emot gäster året runt och har vinterpaket och vedeldade bastuflottar. [Sandhamns Värdshus](/upptack/sandhamn-sandhamns-vardshus) har vinterstängt 11 januari till 25 februari 2027 och öppnar igen den 26 februari. Restaurangen har främst öppet helger utanför sommaren.
 - [Svartsö](/o/svartso): STF Svartsö Skärgårdshotell & Vandrarhem har öppet året runt.
 - **Möja:** Coop i Berg har öppet året runt. STF Möja Vandrarhem har öppet april till december.
 - **Arholma:** Arholma Handel är en åretruntöppen butik.
@@ -1514,7 +1516,8 @@ Efter högsäsongen stänger en del av skärgården, men inte allt. Båtarna til
 - [Vaxholm](/o/vaxholm): en stad med liv året runt, och i december hålls Vaxholms julmarknad.
 
 ## Äta och bo efter högsäsongen
-- **Sandhamns Värdshus:** puben är öppen året runt. Restaurangen har öppet främst på helger utanför perioden mitten av juni till mitten av september, och boendet i Missionshuset har frukost.
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari klockan 16.00" (läst 2026-12-31) -->
+- **Sandhamns Värdshus:** puben är öppen även på hösten och har vinterstängt 11 januari till 25 februari 2027. Restaurangen har öppet främst på helger utanför perioden mitten av juni till mitten av september, och boendet i Missionshuset har frukost.
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Julbordet dukas fram från kl. 17.00." (läst 2026-12-21) -->
 - **Seglarhotellet på Sandhamn:** julbord 26 november–24 december 2026, på julafton från klockan 17.
 - **Möja:** Coop i Berg har öppet året runt, och STF Möja vandrarhem har öppet april till december.
@@ -1543,7 +1546,7 @@ Nämdöskärgårdens nationalpark invigdes 5 september 2025 och är Sveriges fö
      // KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "30 apr - 26 sep 2027 | Säsongen löper från slutet av april till slutet av september."; "Sandhamn 2 tim 30 min | Grinda 1 tim 30 min | Gällnö 1 tim 45 min" (läst 2026-12-21)
      { q: 'Går skärgårdsbåtarna på hösten?', a: 'Ja, till de större öarna. Waxholmsbolaget går till Sandhamn året runt via Stavsnäs, till Södra Grinda även i vinter och till Utö året om från Årsta brygga. Cinderellabåtarna till Sandhamn har säsong (2027: 30 april till 26 september).' },
      // KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Julbordet dukas fram från kl. 17.00." (läst 2026-12-21)
-     { q: 'Vad har öppet på Sandhamn på hösten?', a: 'Sandhamns Värdshus pub är öppen året runt, och restaurangen har främst öppet på helger utanför högsäsongen. Seglarhotellet hade julbord 26 november–24 december 2026, och på julafton dukades det fram från klockan 17.' },
+     { q: 'Vad har öppet på Sandhamn på hösten?', a: 'Sandhamns Värdshus pub är öppen även på hösten och har vinterstängt 11 januari till 25 februari 2027, och restaurangen har främst öppet på helger utanför högsäsongen. Seglarhotellet hade julbord 26 november–24 december 2026, och på julafton dukades det fram från klockan 17.' },
       // KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/namdoskargardens-nationalpark (Naturvårdsverket, Sveriges Nationalparker), läst 2026-09-29 — "Sveriges första marina nationalpark i Östersjön"; "Bildades 2025"; "Huvudentrén finns på ön Bullerö"; "97 procent av nationalparkens yta är hav"; "Bastun är öppen för alla och går inte att boka". KÄLLA: https://www.lansstyrelsen.se/stockholm/besoksmal/nationalparker/namdoskargardens-nationalpark.html (Länsstyrelsen Stockholm), läst 2026-09-29 — "Bullerö är nationalparkens entré"; "en varm raststuga och vedeldad bastu som är öppna året om"; "Du får endast elda på anvisade platser eller i grill på ben. Du får också använda friluftskök"; "I nationalparken finns 1 353 öar, kobbar och skär"; "Ta med egen mat och dryck – inget sådant finns att köpa i nationalparken"
      { q: 'Kan man bada bastu i skärgården på hösten?', a: 'Ja, på Bullerö i Nämdöskärgårdens nationalpark finns en bastu som är öppen för alla och inte går att boka.' },
    ],
@@ -1621,7 +1624,8 @@ Mer: [Utö guide](/blogg/uto-guide).
 - **Buss och båt:** buss 433 från Slussen till Stavsnäs, 47 till 56 minuter. Därifrån går Waxholmsbolagets linje 16 året runt och tar 55 minuter till 1 timme 05 minuter i vintertabellen 13 december 2026–11 april 2027. Stavsnäs Båttaxis Sandhamnslinje tar 30 minuter och har publicerade turlistor till och med trettonhelgen 2027 och en vinterturlista 11 januari–21 mars 2027.
 <!-- KÄLLA: https://www.stromma.com/sv-se/stockholm/cinderellabatarna/ — "Säsong: 30 apr - 26 sep 2027" (läst 2026-12-31) -->
 - **Direkt från stan:** Cinderella från Strandvägen kajplats 14 tar 2 timmar 30 minuter och går säsongen 2027, 30 april till 26 september. Waxholmsbåten från Strömkajen går bara sommartid (2026: 19 juni till 16 augusti) och tar minst 3 timmar 45 minuter.
-- **På ön:** Trouville, en strand med vit sand cirka 20 minuters promenad från hamnen, och Sandhamnsstigen på cirka 8 kilometer. Sandhamns Värdshus har pub som är öppen året runt.
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari klockan 16.00" (läst 2026-12-31) -->
+- **På ön:** Trouville, en strand med vit sand cirka 20 minuters promenad från hamnen, och Sandhamnsstigen på cirka 8 kilometer. Sandhamns Värdshus har pub som är öppen större delen av året, med vinterstängt 11 januari till 25 februari 2027.
 
 Mer: [Sandhamn guide](/blogg/sandhamn-guide-2026).
 
@@ -1645,7 +1649,7 @@ Mer: [Sandhamn guide](/blogg/sandhamn-guide-2026).
 
  'eftersasong-skargard-oktober': {
    title: 'Öppet i skärgården efter säsong: mat, båtar, bränsle och boende',
-   excerpt: 'Vad har öppet i Stockholms skärgård i oktober och vintern? Lista med källa: pub och butik som har öppet året runt, båtlinjer som går hela året, sjömackar med automat och vandrarhem som tar emot gäster efter sommaren.',
+   excerpt: 'Vad har öppet i Stockholms skärgård i oktober och vintern? Lista med källa: mat och butik som har öppet efter säsongen, båtlinjer som går hela året, sjömackar med automat och vandrarhem som tar emot gäster efter sommaren.',
    category: 'Praktiskt',
    date: '2026-07-27',
    updatedAt: '2026-09-24',
@@ -1656,8 +1660,8 @@ Mer: [Sandhamn guide](/blogg/sandhamn-guide-2026).
 <!-- KÄLLA (ordagranna citat i island-data.ts och supabase/datafix): sandhamns-vardshus.se (puben "Öppet året runt", restaurangen främst helger utanför mitten juni–mitten september); sandhamn.com (julbord 26 november–24 december); konsummoja.se (Coop Berg "öppet året runt"); svenskaturistforeningen.se (STF Gällnö vandrarhem öppet året runt; STF Möja vandrarhem april–december); explorearchipelago.com (Tempo Westerbergs Livs på Sandhamn, ombud för Apoteket och Systembolaget); waxholmsbolaget.se (Sandhamn "turer året runt"; vintertidtabell december–april); lansstyrelsen.se Utö ("Waxholmsbåt året om till Gruvbryggan"); Grinda bryggor "trafikeras året om" (datafix 2026-09-22); battaxi.se/sandhamnslinjen-2 (hösttidtabell 21/9–20/12 2026); svenskagasthamnar.se/stockholms-skargard/husaro/ ("Drivmedel kan köpas med kortautomat året runt"); kymendo.se (tankning "dygnet runt året om med kortautomat", datafix 2026-09-23); sverigesnationalparker.se (bastun på Bullerö "öppen för alla och går inte att boka"); vaxholm.se (julmarknad i december). Tidigare version (borttagen 2026-09-24) angav öppettider för Seglarhotellet, Grinda Wärdshus, "Möja Krog" och gästhamnar i oktober och vattentemperatur 12–15 grader utan källa.; battaxi.se/sandhamnslinjen-2 (läst 2026-12-14): "Höst 2 2026 (21/9-20/12)", "Jul 2026 v.52", "Nyår 2026/2027 v.53", "Trettonhelgen 2027 v1" -->
 Den här listan tar bara med det vi kan belägga: ställen där verksamheten själv eller en myndighet anger att det är öppet året runt eller efter sommaren. Öppettider ändras, så ring eller kolla deras sida innan du åker. Vill du ha inspiration för hösten: [Höst i skärgården](/blogg/host-i-skargarden-2026).
 
-## Mat och butik året runt
-- **Sandhamns Värdshus, Sandhamn:** puben är öppen året runt. Restaurangen har främst öppet på helger utanför högsommaren. [Fler ställen på Sandhamn](/blogg/basta-restaurangerna-sandhamn).
+## Mat och butik efter säsongen
+- **Sandhamns Värdshus, Sandhamn:** puben är öppen större delen av året och har vinterstängt 11 januari till 25 februari 2027. Restaurangen har främst öppet på helger utanför högsommaren. [Fler ställen på Sandhamn](/blogg/basta-restaurangerna-sandhamn).
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/julafton — "Julbordet dukas fram från kl. 17.00." (läst 2026-12-21) -->
 - **Seglarhotellet, Sandhamn:** julbord 26 november–24 december 2026, på julafton från klockan 17.
 - **Coop Berg, Möja:** öppet året runt.
@@ -1689,7 +1693,7 @@ Den här listan tar bara med det vi kan belägga: ställen där verksamheten sj�
 - **Vaxholms julmarknad** hålls i december.
    `,
    faqs: [
-     { q: 'Är Sandhamn öppet i oktober?', a: 'Ja. Båtarna via Stavsnäs går året runt, och Sandhamns Värdshus pub är öppen året runt. Restaurangen har främst öppet på helger utanför högsommaren.' },
+     { q: 'Är Sandhamn öppet i oktober?', a: 'Ja. Båtarna via Stavsnäs går året runt, och Sandhamns Värdshus pub är öppen även på hösten. Den har vinterstängt 11 januari till 25 februari 2027. Restaurangen har främst öppet på helger utanför högsommaren.' },
      { q: 'Kan man tanka båten i skärgården på hösten?', a: 'Ja, bland annat på Husarö, där drivmedel säljs med kortautomat året runt, och hos Kymendö Service, där det går att tanka dygnet runt året om med kortautomat.' },
      { q: 'Vilka vandrarhem i skärgården har öppet på vintern?', a: 'STF Gällnö vandrarhem har öppet året runt, och STF Möja vandrarhem har öppet april till december.' },
    ],
@@ -1904,7 +1908,7 @@ Alla avgångar och restider: [Båt till Sandhamn](/o/sandhamn/komma-dit).
 Sandhamnsstigen är cirka 8 kilometer och går runt hela Sandön, förbi Trouville och genom tallskogen. Det finns kortare slingor på 2,5, 3,5 och 5,5 kilometer, alla med start i byn. Sandön består till stor del av trädklädda sanddyner, i den här delen av landet finns motsvarigheten bara på Gotska Sandön och Fårö.
 
 ## Äta
-Sandhamns Värdshus har pub som är öppen året runt, och Seglarhotellet, Dykarbaren och Sands Hotell har restauranger. Sandhamnsbageriet har säsongsöppet. Alla ställen, säsonger och bordsbokning: [Restauranger på Sandhamn](/blogg/basta-restaurangerna-sandhamn).
+Sandhamns Värdshus har pub som är öppen större delen av året, med vinterstängt 11 januari till 25 februari 2027, och Seglarhotellet, Dykarbaren och Sands Hotell har restauranger. Sandhamnsbageriet har säsongsöppet. Alla ställen, säsonger och bordsbokning: [Restauranger på Sandhamn](/blogg/basta-restaurangerna-sandhamn).
 
 ## Bo
 - **Sandhamn Seglarhotell** vid gästhamnen.
