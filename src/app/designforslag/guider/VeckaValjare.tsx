@@ -46,6 +46,7 @@ export default function VeckaValjare({ fraga, veckor, delar, oar, ingress, efter
           <div className="gd-b-dagar" role="group" aria-label="Dag">
             {DAGAR.map(d => <button key={d} type="button" aria-pressed={d === dag} onClick={() => setDag(d)}>{d}</button>)}
           </div>
+          <p className="gd-skala"><b>Tid på ön</b><span><i />Kortast</span><span className="gd-skala-lang"><i />Längst</span></p>
           <ul>
             {oar.map(o => {
               const t = TIDER[o.slug]?.[dag]

@@ -42,7 +42,12 @@
 .gd-okort-pil{position:relative;flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,253,248,.18);border:1px solid rgba(255,255,255,.35);color:#fff}
 .gd-okort-kropp{padding:16px}
 .gd-okort-kropp .gd-p:last-child{margin:0}
-.gd-skala{font-size:12px;font-weight:600;color:var(--txt3);margin:0 0 8px}
+.gd-skala{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--txt2);margin:0 0 14px}
+.gd-skala b{margin-right:auto;font-weight:600}
+.gd-skala span{display:inline-flex;align-items:center;gap:6px}
+.gd-skala i{width:10px;height:10px;border-radius:3px;background:var(--sea)}
+.gd-skala-lang i{background:color-mix(in srgb,var(--sea) 42%,transparent)}
+.gd-b-jamfor .gd-skala{margin:16px 0 0}
 .gd-dagar{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .gd-dagar li{display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--txt2)}
 .gd-dag{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;color:var(--txt)}
@@ -60,7 +65,7 @@
 .gd-stallefoto{display:block;height:152px;background:#1e5c82 center/cover no-repeat}
 .gd-stallen>li>div{padding:16px}
 .gd h4{font-size:18px;line-height:1.3;font-weight:700;margin:0 0 6px;color:var(--txt)}
-.gd h4 small{display:block;font-size:14px;font-weight:500;color:var(--txt3)}
+.gd h4 small{display:block;margin-top:2px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:var(--txt3)}
 .gd h4 a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
 .gd-stallen p,.gd-rader p{margin:0;font-size:16px;line-height:1.6;color:var(--txt2)}
 .gd-rader{border-top:1px solid var(--hairline-strong)}
@@ -68,7 +73,8 @@
 
 /* Slutet */
 .gd-slut{margin-top:56px}
-.gd-faq{margin:0 -24px 24px}
+.gd-faq{margin:0 0 24px}
+.gd-faq>section{padding:24px 0 8px!important;max-width:none!important}
 .gd-fler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gd-flerkort{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:176px;padding:14px;border-radius:20px;overflow:hidden;background:#1e5c82 center/cover no-repeat;text-decoration:none}
 .gd .gd-flerkort{color:#fff}
@@ -116,7 +122,7 @@
 .gd-b-rad{display:flex;justify-content:space-between;margin-bottom:20px}
 .gd .gd-b-topp h1{color:#fff;font-size:32px;line-height:1.12;margin:0;font-weight:700}
 .gd-b-val{position:relative;margin-top:-80px;padding:20px 16px;background:var(--white);border:1px solid var(--hairline-strong);border-radius:20px;box-shadow:var(--shadow-md)}
-.gd .gd-b-val h2{font-size:20px;margin:0 0 14px}
+.gd .gd-b-val h2{font-size:20px;font-weight:700;margin:0 0 14px}
 .gd-b-knappar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .gd-b-knappar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:72px;border-radius:14px;border:1px solid var(--hairline-strong);background:var(--bg);color:var(--txt);cursor:pointer;font-family:inherit}
 .gd-b-knappar small{font-size:12px;font-weight:600}
@@ -158,11 +164,15 @@
 .gd-c .gd-text{max-width:none;margin-top:16px}
 .gd-c .gd-p,.gd-c .gd-rader p,.gd-c .gd-stallen p{font-size:18px;line-height:1.65}
 .gd-c-innehall{margin-top:24px;border-top:1px solid var(--hairline-strong);border-bottom:1px solid var(--hairline-strong)}
-.gd-c-innehall summary{min-height:52px;display:flex;align-items:center;font-size:16px;font-weight:600;cursor:pointer}
+.gd-c-innehall summary::-webkit-details-marker{display:none}
+.gd-c-innehall summary::after{content:'';width:9px;height:9px;margin-right:4px;border-right:2px solid var(--sea);border-bottom:2px solid var(--sea);transform:rotate(45deg) translate(-3px,-3px)}
+.gd-c-innehall[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.gd-c-innehall summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:16px;font-weight:600;cursor:pointer}
 .gd-c ol{margin:0 0 16px;padding-left:24px;display:grid;gap:10px;font-size:16px;line-height:1.4}
 .gd-c-avsnitt{padding-top:64px}
-.gd-c-nr{display:block;font-family:var(--font-display,'Playfair Display',Georgia,serif);font-size:44px;line-height:1;color:var(--acc-text);font-variant-numeric:lining-nums}
-.gd-c-avsnitt>h2{font-size:32px;line-height:1.12;letter-spacing:-.02em;margin:8px 0 20px;font-weight:700}
+.gd-c-avsnitt>h2{font-size:32px;line-height:1.12;letter-spacing:-.02em;margin:0 0 20px;font-weight:700}
+.gd-c-avsnitt>h2::before{content:'';display:block;width:40px;height:3px;border-radius:2px;background:var(--acc);margin-bottom:20px}
+.gd-c-tabell th small{display:block;font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.2;font-weight:600;color:var(--txt3);margin-bottom:4px}
 .gd-c-tabell{width:100%;border-collapse:collapse;margin:0 0 24px}
 .gd-c-tabell tr{border-top:1px solid var(--hairline-strong)}
 .gd-c-tabell tr:last-child{border-bottom:1px solid var(--hairline-strong)}
@@ -199,7 +209,7 @@
   .gd-b-topp{padding:24px 0 112px}
   .gd .gd-b-topp h1{font-size:44px}
   .gd-c-topp{padding:24px 32px 0}
-  .gd .gd-c-topp h1{font-size:72px;max-width:12ch}
+  .gd .gd-c-topp h1{font-size:44px}
   .gd-c-foto{height:480px;margin:0;border-radius:20px}
   .gd-c .gd-okort-foto{height:360px;margin:0;border-radius:20px}
   .gd-c-spalter{padding:24px 32px 0}
@@ -224,3 +234,26 @@
 .gd-stallekort h3 small{display:block;margin-top:2px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:var(--txt3)}
 .gd-stallekort .gd-p:last-child{margin:0}
 @media (min-width:760px){.gd-stallerad{grid-template-columns:1fr 1fr;gap:20px;align-items:start}}
+
+/* Ställen i A och B på mobil: litet foto bredvid namnet, texten under. Öarna behåller sina stora foton, så syns det vad som är huvudsaken. */
+@media (max-width:759px){
+  .gd-a .gd-stallen>li.gd-medfoto,.gd-b .gd-stallen>li.gd-medfoto{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:14px;row-gap:12px;align-items:center;padding:14px}
+  .gd-a .gd-medfoto .gd-stallefoto,.gd-b .gd-medfoto .gd-stallefoto{width:88px;height:72px;border-radius:14px}
+  .gd-a .gd-medfoto>div,.gd-b .gd-medfoto>div{display:contents}
+  .gd-a .gd-medfoto h4,.gd-b .gd-medfoto h4{margin:0}
+  .gd-a .gd-medfoto p,.gd-b .gd-medfoto p{grid-column:1/-1}
+}
+
+@media (min-width:760px){
+  .gd-a .gd-blad{flex:none;width:56px}
+  .gd-a .gd-text>.gd-p{max-width:680px}
+  /* Ställen på dator: fotot till vänster, texten till höger, så att ett ställe utan foto inte lämnar ett tomt kort. */
+  .gd-a .gd-medfoto,.gd-b .gd-medfoto{display:grid;grid-template-columns:168px minmax(0,1fr)}
+  .gd-a .gd-medfoto .gd-stallefoto,.gd-b .gd-medfoto .gd-stallefoto{height:100%;min-height:152px}
+  .gd-a .gd-stallen>li:last-child:nth-child(odd){grid-column:1/-1}
+  /* Öar: en ö utan tidtabell blir ett brett kort överst, de andra står tre i bredd. */
+  .gd-a .gd-oar:has(.gd-dagar){grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .gd-a .gd-oar:has(.gd-dagar)>.gd-okort:not(:has(.gd-dagar)){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .gd-a .gd-oar:has(.gd-dagar)>.gd-okort:not(:has(.gd-dagar)) .gd-okort-kropp{align-self:center;padding:24px}
+}
+.gd-c-sidolista ol{list-style:none;padding:0}

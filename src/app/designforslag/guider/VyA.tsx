@@ -36,7 +36,7 @@ export default function VyA({ u }: { u: Underlag }) {
         <div className="gd-text">{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>
         {veckor && forsta && <div className="gd-text">{forsta.block.filter(b => !veckorUr(b)).map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>}
         <nav aria-label="Innehåll">
-          <h2 className="gd-h2">Hitta i guiden</h2>
+          <h2 className="gd-h2">{u.hem.hitta}</h2>
           {medFoto.length > 0 && (
             <div className={medFoto.length % 2 ? 'gd-valgrid gd-udda' : 'gd-valgrid'}>
               {medFoto.map(({ a, foto }) => {
@@ -55,7 +55,7 @@ export default function VyA({ u }: { u: Underlag }) {
         {kort.map(({ a }) => (
           <section key={a.id} id={a.id} className="gd-avsnitt">
             <h2 className="gd-h2">{a.rubrik}</h2>
-            <Avsnittsvy block={a.block} bok={bok} />
+            <Avsnittsvy block={a.block} bok={bok} utanFoto={/stängt/i.test(a.rubrik)} />
           </section>
         ))}
         <Slut u={u} bok={bok} />

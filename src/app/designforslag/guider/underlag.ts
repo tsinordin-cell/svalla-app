@@ -38,6 +38,15 @@ export function guideFoto(slug: string): Foto | null {
     const f = toppbild(o) ?? franObild(o)
     if (f) return f
   }
+  // Utan egen koppling: ön eller landskapet som står i guidens titel, annars den första ö som guiden länkar till.
+  const g = GUIDES.find(x => x.slug === slug)
+  const titel = (g?.title ?? '').toLowerCase()
+  const ord = ALL_ISLANDS.filter(o => o.name.length > 3 && titel.includes(o.name.toLowerCase())).map(o => o.slug)
+  const lankad = [...getGuideContent(slug).matchAll(/href="\/o\/([a-z0-9-]+)"/g)].map(m => m[1] ?? '')
+  for (const o of [...(titel.includes('gotland') ? ['gotland', 'visby'] : []), ...ord, ...lankad]) {
+    const f = o ? oFoto(o) : null
+    if (f) return f
+  }
   return null
 }
 
@@ -118,7 +127,7 @@ export function hamtaUnderlag(slug: string) {
   const relaterade: Fler[] = lika.map(g => ({ href: `/guider/${g.slug}`, titel: g.title.split(':')[0] ?? g.title, readTime: g.readTime, emoji: g.emoji, foto: guideFoto(g.slug) }))
   return {
     guide: { slug: guide.slug, title: guide.title, excerpt: guide.excerpt, category: guide.category, readTime: guide.readTime } as Huvud,
-    hem: { href: '/guider', text: 'Guider', fler: 'Fler guider' },
+    hem: { href: '/guider', text: 'Guider', fler: 'Fler guider', hitta: 'Hitta i guiden' },
     topp: guideFoto(slug),
     ingress, avsnitt, relaterade,
     rubrik: huvud ?? guide.title,

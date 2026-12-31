@@ -27,18 +27,17 @@ export default function VyC({ u }: { u: Underlag }) {
         <div className="gd-c-spalt">
           <div className="gd-text">{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>
           <details className="gd-c-innehall"><summary>I guiden</summary>{lista}</details>
-          {u.avsnitt.map((a, n) => {
+          {u.avsnitt.map(a => {
             const veckor = a.block.map(veckorUr).find(Boolean)
             return (
               <section key={a.id} id={a.id} className="gd-c-avsnitt">
-                <span className="gd-c-nr" aria-hidden="true">{n + 1}</span>
                 <h2>{a.rubrik}</h2>
                 {veckor && (
                   <table className="gd-c-tabell"><tbody>
-                    {veckor.map(v => <tr key={v.nr}><th scope="row">{v.nr}</th><td><b>{v.datum}</b><Html h={v.kommuner} /></td></tr>)}
+                    {veckor.map(v => <tr key={v.nr}><th scope="row"><small>Vecka</small>{v.nr}</th><td><b>{v.datum}</b><Html h={v.kommuner} /></td></tr>)}
                   </tbody></table>
                 )}
-                <Avsnittsvy block={veckor ? a.block.filter(b => !veckorUr(b)) : a.block} bok={bok} stor />
+                <Avsnittsvy block={veckor ? a.block.filter(b => !veckorUr(b)) : a.block} bok={bok} stor utanFoto={/stängt/i.test(a.rubrik)} />
               </section>
             )
           })}

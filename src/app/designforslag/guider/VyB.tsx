@@ -12,7 +12,7 @@ export default function VyB({ u }: { u: Underlag }) {
   const veckor = forsta?.block.map(veckorUr).find(Boolean) ?? []
   const delar = u.avsnitt.filter(a => a !== forsta || !veckor.length).map(a => ({
     id: a.id, rubrik: a.rubrik, veckor: rubrikVeckor(a.rubrik),
-    nod: <Avsnittsvy block={a.block} bok={bok} />,
+    nod: <Avsnittsvy block={a.block} bok={bok} utanFoto={/stängt/i.test(a.rubrik)} />,
   }))
   const oar = Object.keys(TID_PA_ON).filter(s => u.oar.some(o => o.slug === s)).map(s => ({
     slug: s, namn: u.oar.find(o => o.slug === s)?.name ?? s, foto: bok.ta(u.oar.find(o => o.slug === s)?.name ?? s, oFoto(s))?.url ?? null,

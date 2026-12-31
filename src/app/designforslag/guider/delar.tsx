@@ -10,6 +10,8 @@ import { type Bildbok, TID_PA_ON, lanknamn, oFoto, stalleFoto, veckorUr, type Fo
 export function Html({ h, klass }: { h: string; klass?: string }) {
   return <span className={klass} dangerouslySetInnerHTML={{ __html: h }} />
 }
+/** Stor begynnelsebokstav, men aldrig på en mejladress. */
+const stor = (t: string) => (/^\S+@/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1))
 export const bakgrund = (f: Foto | null) => (f ? { backgroundImage: `url("${f.url}")` } : undefined)
 
 /** Lovveckorna som kalenderblad: numret stort, datum och kommuner bredvid. */
@@ -35,6 +37,11 @@ export function Stapel({ tid }: { tid: [number, number] }) {
       {kort !== lang && <b style={{ width: `${(kort / 8) * 100}%` }} />}
     </span>
   )
+}
+
+/** Förklaringen till stapeln: en mörk och en ljus prick med ord. */
+export function Skala() {
+  return <p className="gd-skala"><b>Tid på ön</b><span><i />Kortast</span><span className="gd-skala-lang"><i />Längst</span></p>
 }
 
 const RADIKON: Record<string, 'phone' | 'utensils'> = { 'Beställ': 'phone', 'Mat': 'utensils' }
@@ -70,12 +77,12 @@ export function OKort({ slug, rubrik, block, bok, stor }: { slug: string; rubrik
           const praktiskt = b.punkter.filter(p => RADIKON[p.ren])
           return (
             <div key={i}>
-              {Object.keys(tider).length > 0 && <p className="gd-skala">Tid på ön</p>}
+              {Object.keys(tider).length > 0 && <Skala />}
               <ul className="gd-dagar">{dagar.map((p, j) => <DagRad key={j} p={p} tid={tider[p.ren]} />)}</ul>
               {praktiskt.length > 0 && (
                 <ul className="gd-prakt">
                   {praktiskt.map((p, j) => (
-                    <li key={j}><Icon name={RADIKON[p.ren] ?? 'info'} size={20} stroke={1.8} /><span><b>{p.ren}: </b><Html h={p.text} /></span></li>
+                    <li key={j}><Icon name={RADIKON[p.ren] ?? 'info'} size={20} stroke={1.8} linje /><span><b>{p.ren}: </b><Html h={p.text} /></span></li>
                   ))}
                 </ul>
               )}
@@ -88,8 +95,9 @@ export function OKort({ slug, rubrik, block, bok, stor }: { slug: string; rubrik
 }
 
 /** Listor där varje punkt börjar med ett namn. Ställen med eget foto får bild, övriga blir rena rader. */
-function Namnlista({ punkter, bok }: { punkter: Punkt[]; bok: Bildbok }) {
+function Namnlista({ punkter, bok, utanFoto }: { punkter: Punkt[]; bok: Bildbok; utanFoto?: boolean }) {
   const foton = punkter.map(p => {
+    if (utanFoto) return null
     const namn = p.ren.split(',')[0] ?? p.ren
     if (p.lank?.startsWith('/o/')) return bok.ta(namn, oFoto(p.lank.slice(3)))
     if (bok.stallen.has(namn)) return null
@@ -107,7 +115,7 @@ function Namnlista({ punkter, bok }: { punkter: Punkt[]; bok: Bildbok }) {
             {f && <span className="gd-stallefoto" style={bakgrund(f)} />}
             <div>
               <h4>{p.lank ? <Link href={p.lank}>{namn}</Link> : namn}{plats.length > 0 && <small>{plats.join(', ')}</small>}</h4>
-              <p><Html h={p.text.charAt(0).toUpperCase() + p.text.slice(1)} /></p>
+              <p><Html h={stor(p.text)} /></p>
             </div>
           </li>
         )
@@ -116,13 +124,13 @@ function Namnlista({ punkter, bok }: { punkter: Punkt[]; bok: Bildbok }) {
   )
 }
 
-export function BlockVy({ b, bok }: { b: Block; bok: Bildbok }) {
+export function BlockVy({ b, bok, utanFoto }: { b: Block; bok: Bildbok; utanFoto?: boolean }) {
   if (b.typ === 'p') return <p className="gd-p"><Html h={b.html} /></p>
   if (b.typ === 'h3') return <h3 className="gd-h3"><Html h={b.html} /></h3>
   if (b.typ === 'ra') return <div className="gd-ra" dangerouslySetInnerHTML={{ __html: b.html }} />
   const veckor = veckorUr(b)
   if (veckor) return <Veckor veckor={veckor} />
-  if (b.punkter.every(p => p.titel)) return <Namnlista punkter={b.punkter} bok={bok} />
+  if (b.punkter.every(p => p.titel)) return <Namnlista punkter={b.punkter} bok={bok} utanFoto={utanFoto} />
   return <ul className="gd-lista">{b.punkter.map((p, i) => <li key={i}>{p.titel && <b>{p.ren}: </b>}<Html h={p.text} /></li>)}</ul>
 }
 
@@ -144,7 +152,7 @@ function Stallekort({ b, block, bok }: { b: Extract<Block, { typ: 'h3' }>; block
 }
 
 /** Avsnittets block, där varje ö-rubrik med sina rader blir ett ökort. Öar i följd ligger i samma rutnät. */
-export function Avsnittsvy({ block, bok, stor }: { block: Block[]; bok: Bildbok; stor?: boolean }) {
+export function Avsnittsvy({ block, bok, stor, utanFoto }: { block: Block[]; bok: Bildbok; stor?: boolean; utanFoto?: boolean }) {
   const ut: React.ReactNode[] = []
   let oar: React.ReactNode[] = []
   let stallen: React.ReactNode[] = []
@@ -167,7 +175,7 @@ export function Avsnittsvy({ block, bok, stor }: { block: Block[]; bok: Bildbok;
       continue
     }
     tom(i)
-    ut.push(<BlockVy key={i} b={b} bok={bok} />)
+    ut.push(<BlockVy key={i} b={b} bok={bok} utanFoto={utanFoto} />)
   }
   tom(block.length)
   return <>{ut}</>

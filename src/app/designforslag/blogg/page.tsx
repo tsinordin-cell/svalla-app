@@ -54,7 +54,7 @@ function hamtaInlagg(): Underlag | null {
   const { ingress, avsnitt } = delaGuide(tillHtml(utanHtmlKommentarer(kalla.slice(c + 10, kalla.indexOf('`', c + 10)))))
   return {
     guide: { slug: SLUG, title: titel, excerpt: falt('excerpt'), category: falt('category'), readTime: falt('readTime') },
-    hem: { href: '/blogg', text: 'Bloggen', fler: 'Läs mer i bloggen' },
+    hem: { href: '/blogg', text: 'Bloggen', fler: 'Läs mer i bloggen', hitta: 'Hitta i inlägget' },
     topp: oFoto('sandhamn'),
     ingress, avsnitt,
     relaterade: getRelatedPosts(SLUG, 4).map(p => ({
