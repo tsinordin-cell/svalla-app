@@ -1,0 +1,197 @@
+import Link from 'next/link'
+import Icon from '@/components/Icon'
+import { emojiToIcon } from '@/lib/iconMap'
+import FAQSection from '@/components/FAQSection'
+import EmailSignup from '@/components/EmailSignup'
+import BilderOchFotografer from '@/components/BilderOchFotografer'
+import type { Block, Punkt } from './delaGuide'
+import { type Bildbok, TID_PA_ON, lanknamn, oFoto, stalleFoto, veckorUr, type Foto, type Underlag, type Vecka } from './underlag'
+
+export function Html({ h, klass }: { h: string; klass?: string }) {
+  return <span className={klass} dangerouslySetInnerHTML={{ __html: h }} />
+}
+export const bakgrund = (f: Foto | null) => (f ? { backgroundImage: `url("${f.url}")` } : undefined)
+
+/** Lovveckorna som kalenderblad: numret stort, datum och kommuner bredvid. */
+export function Veckor({ veckor }: { veckor: Vecka[] }) {
+  return (
+    <ul className="gd-veckor">
+      {veckor.map(v => (
+        <li key={v.nr}>
+          <span className="gd-blad"><small>Vecka</small><b>{v.nr}</b></span>
+          <span className="gd-veckotext"><b>{v.datum}</b><Html h={v.kommuner} /></span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Stapeln: mörk del är kortaste besöket, ljus del är hur länge man kan stanna. Skalan är 0 till 8 timmar. */
+export function Stapel({ tid }: { tid: [number, number] }) {
+  const [kort, lang] = tid
+  return (
+    <span className="gd-stapel" aria-hidden="true">
+      <i style={{ width: `${(lang / 8) * 100}%` }} />
+      {kort !== lang && <b style={{ width: `${(kort / 8) * 100}%` }} />}
+    </span>
+  )
+}
+
+const RADIKON: Record<string, 'phone' | 'utensils'> = { 'Beställ': 'phone', 'Mat': 'utensils' }
+
+function DagRad({ p, tid }: { p: Punkt; tid?: [number, number] }) {
+  const bast = /\s*Passar bäst\.\s*$/.test(p.text)
+  const text = p.text.replace(/\s*Passar bäst\.\s*$/, '')
+  return (
+    <li>
+      <span className="gd-dag"><b>{p.ren}</b>{bast && <em>Passar bäst</em>}</span>
+      {tid && <Stapel tid={tid} />}
+      <Html h={text.charAt(0).toUpperCase() + text.slice(1)} />
+    </li>
+  )
+}
+
+/** Ett ökort: foto, namn, varifrån båten går, tiden på ön dag för dag, och sist beställning och mat. */
+export function OKort({ slug, rubrik, block, bok, stor }: { slug: string; rubrik: string; block: Block[]; bok: Bildbok; stor?: boolean }) {
+  const [namn, ...rest] = rubrik.split(': ')
+  const foto = bok.ta(namn ?? rubrik, oFoto(slug))
+  const under = rest.join(': ')
+  const tider = TID_PA_ON[slug] ?? {}
+  return (
+    <article className={stor ? 'gd-okort gd-okort-stor' : 'gd-okort'}>
+      <Link href={`/o/${slug}`} className="gd-okort-foto" style={bakgrund(foto)}>
+        <h3><span>{namn}</span>{under && <small>{under.charAt(0).toUpperCase() + under.slice(1)}</small>}</h3>
+        <span className="gd-okort-pil" aria-hidden="true"><Icon name="arrowRight" size={18} stroke={2.2} /></span>
+      </Link>
+      <div className="gd-okort-kropp">
+        {block.map((b, i) => {
+          if (b.typ !== 'lista') return <BlockVy key={i} b={b} bok={bok} />
+          const dagar = b.punkter.filter(p => !RADIKON[p.ren])
+          const praktiskt = b.punkter.filter(p => RADIKON[p.ren])
+          return (
+            <div key={i}>
+              {Object.keys(tider).length > 0 && <p className="gd-skala">Tid på ön</p>}
+              <ul className="gd-dagar">{dagar.map((p, j) => <DagRad key={j} p={p} tid={tider[p.ren]} />)}</ul>
+              {praktiskt.length > 0 && (
+                <ul className="gd-prakt">
+                  {praktiskt.map((p, j) => (
+                    <li key={j}><Icon name={RADIKON[p.ren] ?? 'info'} size={20} stroke={1.8} /><span><b>{p.ren}: </b><Html h={p.text} /></span></li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </article>
+  )
+}
+
+/** Listor där varje punkt börjar med ett namn. Ställen med eget foto får bild, övriga blir rena rader. */
+function Namnlista({ punkter, bok }: { punkter: Punkt[]; bok: Bildbok }) {
+  const foton = punkter.map(p => {
+    const namn = p.ren.split(',')[0] ?? p.ren
+    if (p.lank?.startsWith('/o/')) return bok.ta(namn, oFoto(p.lank.slice(3)))
+    if (bok.stallen.has(namn)) return null
+    bok.stallen.add(namn)
+    return bok.ta(namn, stalleFoto(namn))
+  })
+  const medFoto = foton.some(Boolean)
+  return (
+    <ul className={medFoto ? 'gd-stallen' : 'gd-rader'}>
+      {punkter.map((p, i) => {
+        const [namn, ...plats] = p.ren.split(', ')
+        const f = foton[i]
+        return (
+          <li key={i} className={f ? 'gd-medfoto' : undefined}>
+            {f && <span className="gd-stallefoto" style={bakgrund(f)} />}
+            <div>
+              <h4>{p.lank ? <Link href={p.lank}>{namn}</Link> : namn}{plats.length > 0 && <small>{plats.join(', ')}</small>}</h4>
+              <p><Html h={p.text.charAt(0).toUpperCase() + p.text.slice(1)} /></p>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+export function BlockVy({ b, bok }: { b: Block; bok: Bildbok }) {
+  if (b.typ === 'p') return <p className="gd-p"><Html h={b.html} /></p>
+  if (b.typ === 'h3') return <h3 className="gd-h3"><Html h={b.html} /></h3>
+  if (b.typ === 'ra') return <div className="gd-ra" dangerouslySetInnerHTML={{ __html: b.html }} />
+  const veckor = veckorUr(b)
+  if (veckor) return <Veckor veckor={veckor} />
+  if (b.punkter.every(p => p.titel)) return <Namnlista punkter={b.punkter} bok={bok} />
+  return <ul className="gd-lista">{b.punkter.map((p, i) => <li key={i}>{p.titel && <b>{p.ren}: </b>}<Html h={p.text} /></li>)}</ul>
+}
+
+/** Ett krog- eller ställekort: foto när sajten har ett exakt, namnet som länk, och hela texten under. */
+function Stallekort({ b, block, bok }: { b: Extract<Block, { typ: 'h3' }>; block: Block[]; bok: Bildbok }) {
+  const namn = lanknamn(b.html)
+  const rest = b.ren.replace(namn, '').replace(/^[:,\s]+/, '')
+  bok.stallen.add(namn)
+  const foto = bok.ta(namn, stalleFoto(namn))
+  return (
+    <article className="gd-stallekort">
+      {foto && <Link href={b.lank ?? '#'} className="gd-stallefoto" style={bakgrund(foto)} aria-label={namn} tabIndex={-1} />}
+      <div>
+        <h3><Link href={b.lank ?? '#'}>{namn}</Link>{rest && <small>{rest.charAt(0).toUpperCase() + rest.slice(1)}</small>}</h3>
+        {block.map((x, i) => <BlockVy key={i} b={x} bok={bok} />)}
+      </div>
+    </article>
+  )
+}
+
+/** Avsnittets block, där varje ö-rubrik med sina rader blir ett ökort. Öar i följd ligger i samma rutnät. */
+export function Avsnittsvy({ block, bok, stor }: { block: Block[]; bok: Bildbok; stor?: boolean }) {
+  const ut: React.ReactNode[] = []
+  let oar: React.ReactNode[] = []
+  let stallen: React.ReactNode[] = []
+  const tom = (k: number) => { if (stallen.length) { ut.push(<div className="gd-stallerad" key={`s${k}`}>{stallen}</div>); stallen = [] } if (oar.length) { ut.push(<div className="gd-oar" key={`o${k}`}>{oar}</div>); oar = [] } }
+  for (let i = 0; i < block.length; i++) {
+    const b = block[i]
+    if (!b) continue
+    if (b.typ === 'h3' && b.lank?.startsWith('/o/') && !b.lank.slice(3).includes('/')) {
+      let j = i + 1
+      while (j < block.length && block[j]?.typ !== 'h3') j++
+      oar.push(<OKort key={i} slug={b.lank.slice(3)} rubrik={b.ren} block={block.slice(i + 1, j)} bok={bok} stor={stor} />)
+      i = j - 1
+      continue
+    }
+    if (b.typ === 'h3' && b.lank?.startsWith('/upptack/') && b.html.trim().startsWith('<a')) {
+      let j = i + 1
+      while (j < block.length && block[j]?.typ !== 'h3') j++
+      stallen.push(<Stallekort key={i} b={b} block={block.slice(i + 1, j)} bok={bok} />)
+      i = j - 1
+      continue
+    }
+    tom(i)
+    ut.push(<BlockVy key={i} b={b} bok={bok} />)
+  }
+  tom(block.length)
+  return <>{ut}</>
+}
+
+/** Sidans slut är lika i alla förslag: frågor, fler guider med foto, nyhetsbrevet i sidan, och fotograferna. */
+export function Slut({ u, bok }: { u: Underlag; bok: Bildbok }) {
+  for (const r of u.relaterade) bok.ta(r.titel, r.foto)
+  return (
+    <div className="gd-slut">
+      {u.faq.length > 0 && <div className="gd-faq"><FAQSection items={u.faq} includeSchema={false} /></div>}
+      <h2 className="gd-h2">{u.hem.fler}</h2>
+      <div className="gd-fler">
+        {u.relaterade.map(r => (
+          <Link key={r.href} href={r.href} className={r.foto ? 'gd-flerkort' : 'gd-flerkort gd-flerkort-ljus'} style={bakgrund(r.foto)}>
+            {!r.foto && <Icon name={emojiToIcon(r.emoji)} size={28} />}
+            <b>{r.titel}</b><small>{r.readTime}</small>
+          </Link>
+        ))}
+      </div>
+      <div className="gd-brev">
+        <EmailSignup source="designforslag" variant="inline" title="Få nya guider som denna i inkorgen" description="Nya guider om skärgårdsöar och insidertips du inte hittar på TripAdvisor. Gratis." buttonLabel="Skriv upp mig" />
+      </div>
+      <BilderOchFotografer bilder={bok.rader} ort="skärgården" />
+    </div>
+  )
+}
