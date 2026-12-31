@@ -571,13 +571,24 @@ describe('en rutt från Stockholms skärgård till den södra sträckan (riktiga
     })
   }, 240_000)
 
-  it('en punkt till havs långt från varje hamn och farled ger ingen rutt, som i en sträcka', () => {
+  it('en punkt till havs långt från varje hamn och farled: varje sträcka svarar efter sin egen regel', () => {
+    // Till 2026-12-31 fick punkten söderut ingen rutt: spärren mätte 5 km till närmaste nod i ledgrafen i båda
+    // sträckorna, och den är gles söderut. Nu svarar söderns karta, som bara har hav (andenVidHavet i
+    // seaPathfinder.ts). Stockholms karta har sjöar som vatten, så där gäller 5 km-regeln kvar.
     medStrackor(BADA, () => {
-      // Öppet hav 40 km sydost om Landsort. Samma spärr som i en sträcka: ingen hamn, ankarplats eller färjelinje inom 5 km.
-      expect(STOCKHOLMS_KUST.karta.pointOnLand(58.45, 18.2) || LANDSORT_VASTERVIK.karta.pointOnLand(58.45, 18.2)).toBe(false)
-      expect(findSeaPathWithQuality(UTO[0], UTO[1], 58.45, 18.2, { utanFardiga: true })).toEqual({ path: null, quality: 'unavailable' })
+      // Öppet hav 40 km sydost om Landsort, bara i den södra sträckan.
+      expect(tacker(STOCKHOLMS_KUST, 58.45, 18.2)).toBe(false)
+      expect(LANDSORT_VASTERVIK.karta.pointOnLand(58.45, 18.2)).toBe(false)
+      const soderut = findSeaPathWithQuality(UTO[0], UTO[1], 58.45, 18.2, { utanFardiga: true })
+      expect(soderut.quality).toBe('grid')
+      expect(soderut.path![soderut.path!.length - 1]).toEqual([58.45, 18.2])
+      expect(validatePathLand(soderut.path!).ok).toBe(true)
+      // Öppet hav 65 km öster om Utö, bara i Stockholms sträcka: ingen hamn, ankarplats eller färjelinje inom 5 km.
+      expect(tacker(LANDSORT_VASTERVIK, 59.0, 19.45)).toBe(false)
+      expect(STOCKHOLMS_KUST.karta.pointOnLand(59.0, 19.45)).toBe(false)
+      expect(findSeaPathWithQuality(UTO[0], UTO[1], 59.0, 19.45, { utanFardiga: true })).toEqual({ path: null, quality: 'unavailable' })
     })
-  })
+  }, 60_000)
 
   it('utan den södra sträckan i listan är svaret som förut: ingen rutt', () => {
     expect(findSeaPathWithQuality(UTO[0], UTO[1], BRAVIKEN[0], BRAVIKEN[1], { utanFardiga: true }).path).toBeNull()
