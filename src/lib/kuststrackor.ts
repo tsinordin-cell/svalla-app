@@ -12,6 +12,15 @@
  * I DAG finns bara Stockholm. Valet ger då alltid Stockholms karta, också för
  * punkter utanför den, och allt beter sig som förut.
  *
+ * ATT TÄNKA PÅ NÄR STRÄCKA TVÅ KOMMER (den oberoende granskningen 2026-12-31)
+ *  - Sökningen väljer karta efter anroparens punkter, kontrollerna efter
+ *    vägens första och sista punkt. Vägens ändar kan vara flyttade till
+ *    närmaste vatten, så i ett överlapp kan de två valen bli olika kartor.
+ *  - hojdsokning.ts stänger broar i Stockholms karta och söker sedan härigenom.
+ *    Går sökningen i en annan karta är bron inte stängd där.
+ *  - Ett test som byter ut ./landMask når inte vägsökningen längre: den går
+ *    genom kartobjektet STOCKHOLM.
+ *
  * INTE BYGGT ÄN
  *  - En rutt som börjar i en sträcka och slutar i en annan. Den söks i kartan
  *    som täcker starten och får ingen väg. Sträckorna ska överlappa, och
@@ -97,15 +106,19 @@ export function andeIVatten(lat: number, lng: number, tillLat: number, tillLng: 
 
 /**
  * Kör `gor` med en annan lista sträckor. Bara för tester och mätningar: i
- * drift finns en lista, den här filens. Anropet är synkront, och listan är
- * återställd när det är klart också om `gor` kastar.
+ * drift finns en lista, den här filens. Anropet ska vara synkront: ett `gor`
+ * som svarar med ett löfte ger ett fel. Listan är återställd till den som gällde
+ * före anropet också om `gor` kastar.
  */
 export function medStrackor<T>(strackor: readonly Kuststracka[], gor: () => T): T {
   if (strackor.length === 0) throw new Error('kuststrackor: minst en sträcka krävs')
   const fore = STRACKOR
   STRACKOR = strackor
   try {
-    return gor()
+    const svar = gor()
+    // Listan byts tillbaka när gor har svarat. Ett löfte svarar direkt och arbetar sedan med fel lista.
+    if (svar && typeof (svar as { then?: unknown }).then === 'function') throw new Error('kuststrackor: medStrackor tar bara synkrona anrop')
+    return svar
   } finally {
     STRACKOR = fore
   }
