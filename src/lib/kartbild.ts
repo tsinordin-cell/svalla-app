@@ -11,8 +11,8 @@
 /** Höj när utseendet ändras: bilderna ligger annars kvar i cachen i ett år. */
 export const KARTBILD_VERSION = 1
 
-/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek; 0 = miniatyr med bara vatten och land. 2560x540 är turens stora karta på dator, 400x380 profilens topp på telefon. */
-export const KARTBILD_STORLEKAR = { '78x78': 0, '300x300': 19, '400x380': 17, '600x262': 19, '600x300': 19, '720x540': 20, '2560x540': 20, '640x188': 13 } as const
+/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek; 0 = miniatyr med bara vatten och land. 2560x540 är turens stora karta på dator, 400x300 och 2560x400 profilens topp. */
+export const KARTBILD_STORLEKAR = { '78x78': 0, '300x300': 19, '400x300': 0, '2560x400': 0, '600x262': 19, '600x300': 19, '720x540': 20, '2560x540': 20, '640x188': 13 } as const
 export type KartbildStorlek = keyof typeof KARTBILD_STORLEKAR
 export type KartbildTema = 'ljus' | 'mork'
 export type Utsnitt = { lat: number; lng: number; z: number }

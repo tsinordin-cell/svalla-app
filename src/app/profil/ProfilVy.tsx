@@ -9,8 +9,8 @@ import { calcStreak, markenAttVisa } from '@/lib/achievements'
 import { antalPlatser } from '@/lib/platsnamn'
 import { isProEnabled } from '@/lib/pro'
 import { kartrutter, profilOmrade } from '@/lib/profilKarta'
-import { antalDagar, nationalitet, narmasteMarke, upplastaSenastForst } from '@/lib/profilVisning'
-import { Manader, Marken, Medalj, Rad, Rubrik, Siffror } from './ProfilDelar'
+import { nationalitet, narmasteMarke, upplastaSenastForst } from '@/lib/profilVisning'
+import { Manader, Marken, Medalj, Rad, Rubrik, Siffror, Utfall } from './ProfilDelar'
 import ProfilKarta from './ProfilKarta'
 import Turlista from './Turlista'
 import type { Trip, User } from '@/lib/supabase'
@@ -19,11 +19,9 @@ import { PROFIL_STIL } from './profilStil'
 /**
  * Den egna profilen (2026-12-29, Tom: "premium känsla, kvalité och användarvänlighet").
  * Utseendet "Sjökortet" valde Tom 2026-12-30: rutterna på kartan överst, resten på ett ark.
- * "Logga en tur" direkt under siffrorna, sedan turerna, öar, märken, det sparade och statistik. Meddelanden ligger bara i toppraden.
+ * 2026-12-31 (Tom, "superrörigt"): en lugn karta, en rad om båten, tre siffror, en knapp och tre turer. Allt annat är stängda rader. Meddelanden ligger bara i toppraden.
  * Här finns ingen hämtning: ProfilKlient hämtar, och /designforslag/profil visar provkonton.
  */
-
-const FORSTA_MARKEN = 3
 
 const SPARAT: { href: string; ikon: IconName; namn: string }[] = [
   { href: '/sparade', ikon: 'heart', namn: 'Sparade platser' },
@@ -46,7 +44,6 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
   onRedigera: () => void
   tradar?: ReactNode
 }) {
-  const [allaMarken, setAllaMarken] = useState(false)
   const u = user as ProfilUser
 
   const mil = trips.reduce((s, t) => s + (t.distance ?? 0), 0)
@@ -58,6 +55,9 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
   const nasta = narmasteMarke(trips, streak)
   // Det närmaste visas för sig med förlopp, så det upprepas inte i listan.
   const lasta = marken.filter(a => !upplasta.includes(a) && a.id !== nasta?.marke.id)
+
+  const bat = u.vessel_name ? [u.vessel_name, u.vessel_model].filter(Boolean).join(' ') : u.vessel_type
+  const om = [bat, u.home_port, u.nationality && nationalitet(u.nationality)].filter(Boolean)
 
   const ar = new Date().getFullYear()
   // Årssidan filtrerar på started_at och ger 404 utan turer i år.
@@ -85,37 +85,27 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
               <FollowListButton rad userId={user.id} mode="following" count={foljer} dark={false} />
             </div>
           </div>
+          <button type="button" className="pv-rund" onClick={onRedigera} aria-label="Redigera profilen"><Icon name="edit" size={18} /></button>
         </div>
         {u.bio && <p className="pv-bio">{u.bio}</p>}
+        {om.length > 0 && <p className="pv-om">{om.join(' · ')}</p>}
         {u.website && (
           <a className="pv-webb" href={u.website} target="_blank" rel="noopener noreferrer">
             <Icon name="globe" size={15} /> {u.website.replace(/^https?:\/\//, '')}
           </a>
         )}
-        <div className="pv-om">
-          {u.vessel_name
-            ? <span><IconSailboat size={15} /> {u.vessel_name}{u.vessel_model ? ` · ${u.vessel_model}` : ''}</span>
-            : u.vessel_type && <span><IconSailboat size={15} /> {u.vessel_type}</span>}
-          {u.home_port && <span><Icon name="anchor" size={15} linje /> {u.home_port}</span>}
-          {u.nationality && <span>{nationalitet(u.nationality)}</span>}
-          {streak > 1 && <span className="pv-om-rad"><Icon name="fire" size={15} linje /> {streak} veckor i rad</span>}
-        </div>
-        <div className="pv-knappar">
-          <button type="button" className="pv-knapp" onClick={onRedigera}><Icon name="edit" size={15} /> Redigera</button>
-          {user.username && <Link className="pv-knapp" href={`/u/${encodeURIComponent(user.username)}`} aria-label="Se profilen som andra ser den">Visa profil</Link>}
-        </div>
 
         {trips.length > 0 && (
           <>
-            <Siffror turer={trips.length} mil={mil} platser={platser} dagar={antalDagar(trips)} />
+            <Siffror turer={trips.length} mil={mil} platser={platser} />
             <Link className="pv-huvudknapp" href="/logga"><Icon name="plus" size={18} /> Logga en tur</Link>
           </>
         )}
 
         {trips.length > 0 ? (
           <section className="pv-del" aria-labelledby="pv-turer">
-            <Rubrik id="pv-turer" antal={trips.length}>Mina turer</Rubrik>
-            <Turlista trips={trips} paKartan={karta.tur?.id} />
+            <Rubrik id="pv-turer">Mina turer</Rubrik>
+            <Turlista trips={trips} />
           </section>
         ) : (
           <section className="pv-del pv-kort pv-tomt">
@@ -127,64 +117,52 @@ export default function ProfilVy({ user, trips, foljare, foljer, besoktaOar, spa
           </section>
         )}
 
-        <section className="pv-del pv-kort">
+        <section className="pv-del pv-kort" aria-label="Ditt båtliv">
           <Rad href="/min-skargard" ikon="map" namn="Min skärgård" under={oarText(besoktaOar, sparadeOar)} />
-        </section>
-
-        <section className="pv-del" aria-labelledby="pv-marken">
-          <Rubrik id="pv-marken" antal={`${upplasta.length} av ${marken.length}`}>Märken</Rubrik>
-          <div className="pv-kort pv-kort--luft">
-            {upplasta.length > 0 && <Marken marken={allaMarken ? upplasta : upplasta.slice(0, FORSTA_MARKEN)} />}
-            {nasta && (
-              <div className="pv-nasta">
-                <Medalj ikon={nasta.marke.icon} last />
-                <div className="pv-nasta-text">
-                  <div className="pv-nasta-topp"><span>Närmast: {nasta.marke.label}</span><span>{nasta.text}</span></div>
-                  <div className="pv-stapel" aria-hidden><div style={{ width: `${Math.round(nasta.andel * 100)}%` }} /></div>
+          <Utfall ikon="trophy" namn="Märken" under={`${upplasta.length} av ${marken.length}`}>
+            <div className="pv-fall-luft">
+              {upplasta.length > 0 && <Marken marken={upplasta} />}
+              {nasta && (
+                <div className="pv-nasta">
+                  <Medalj ikon={nasta.marke.icon} last />
+                  <div className="pv-nasta-text">
+                    <div className="pv-nasta-topp"><span>Närmast: {nasta.marke.label}</span><span>{nasta.text}</span></div>
+                    <div className="pv-stapel" aria-hidden><div style={{ width: `${Math.round(nasta.andel * 100)}%` }} /></div>
+                  </div>
                 </div>
-              </div>
-            )}
-            {allaMarken && lasta.length > 0 && (
-              <ul className="pv-lista">
-                {lasta.map(a => (
-                  <li key={a.id}>
-                    <Medalj ikon={a.icon} last />
-                    <div><strong>{a.label}</strong><span>{a.desc}</span></div>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <button type="button" className="pv-bred" aria-expanded={allaMarken} onClick={() => setAllaMarken(v => !v)}>
-              {allaMarken ? 'Visa färre' : `Visa alla ${marken.length} märken`}
-            </button>
-          </div>
-        </section>
-
-        <section className="pv-del" aria-labelledby="pv-sparat">
-          <Rubrik id="pv-sparat">Sparat</Rubrik>
-          <div className="pv-rutor">
-            {SPARAT.map(l => <Link key={l.href} href={l.href}><Icon name={l.ikon} size={22} linje />{l.namn}</Link>)}
-          </div>
-        </section>
-
-        {trips.length > 0 && (
-          <section className="pv-del" aria-labelledby="pv-statistik">
-            <Rubrik id="pv-statistik">Statistik</Rubrik>
-            <div className="pv-kort">
-              <Manader trips={trips} />
-              <Rad href="/insikter" ikon="barChart" namn="Insikter" under="Sträcka, tid och trender" />
-              {harAret && user.username && <Rad href={`/wrapped/${user.username}/${ar}`} ikon="sparkles" namn={`Ditt ${ar} på sjön`} under="Året sammanfattat, att spara eller dela" />}
-              <Rad href="/topplista" ikon="trophy" namn="Topplista" />
+              )}
+              {lasta.length > 0 && (
+                <ul className="pv-lista">
+                  {lasta.map(a => (
+                    <li key={a.id}>
+                      <Medalj ikon={a.icon} last />
+                      <div><strong>{a.label}</strong><span>{a.desc}</span></div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          </section>
-        )}
+          </Utfall>
+          {trips.length > 0 && (
+            <Utfall ikon="barChart" namn="Statistik" under={streak > 1 ? `${streak} veckor i rad` : undefined}>
+              <Manader trips={trips} />
+              <Rad href="/insikter" ikon="trendingUp" namn="Insikter" under="Sträcka, tid och trender" />
+              {harAret && user.username && <Rad href={`/wrapped/${user.username}/${ar}`} ikon="sparkles" namn={`Ditt ${ar} på sjön`} />}
+              <Rad href="/topplista" ikon="users" namn="Topplista" />
+            </Utfall>
+          )}
+          <Utfall ikon="bookmark" namn="Sparat">
+            {SPARAT.map(l => <Rad key={l.href} href={l.href} ikon={l.ikon} namn={l.namn} />)}
+          </Utfall>
+        </section>
 
         {tradar}
 
         <section className="pv-del pv-kort" aria-label="Mer">
           {isProEnabled() && <Rad href="/pro" ikon="star" namn="Svalla Pro" />}
-          <Rad href="/importera" ikon="navigation" namn="Importera turer" under="GPX-fil från plotter eller annan app" />
-          <Rad href="/profil/installningar" ikon="settings" namn="Inställningar" under="Tema, språk, konto och Logga ut" />
+          {user.username && <Rad href={`/u/${encodeURIComponent(user.username)}`} ikon="user" namn="Se profilen som andra ser den" />}
+          <Rad href="/importera" ikon="navigation" namn="Importera turer" />
+          <Rad href="/profil/installningar" ikon="settings" namn="Inställningar" />
         </section>
       </div></div>
     </div>

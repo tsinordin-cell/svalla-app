@@ -14,12 +14,11 @@ import type { Trip } from '@/lib/supabase'
 /** Texten ligger över kartans nedre del, så rutten läggs i den övre. */
 const KARTANS_NEDERLUFT = 0.34
 
-export function Siffror({ turer, mil, platser, dagar }: { turer: number; mil: number; platser: number; dagar: number }) {
+export function Siffror({ turer, mil, platser }: { turer: number; mil: number; platser: number }) {
   return (
     <dl className="pv-siffror">
       <div><dt>{turer === 1 ? 'tur' : 'turer'}</dt><dd>{turer}</dd></div>
       {mil >= 1 && <div><dt>nautiska mil</dt><dd>{Math.round(mil).toLocaleString('sv-SE')}</dd></div>}
-      {turer > 1 && <div><dt>{dagar === 1 ? 'dag på sjön' : 'dagar på sjön'}</dt><dd>{dagar}</dd></div>}
       <div><dt>{platser === 1 ? 'plats' : 'platser'}</dt><dd>{platser}</dd></div>
     </dl>
   )
@@ -44,6 +43,23 @@ export function Rad({ href, ikon, namn, under }: { href: string; ikon: IconName;
       </span>
       <Icon className="pv-pil" name="chevronRight" size={18} />
     </Link>
+  )
+}
+
+/** Rad som fälls ut på sidan, så att det mesta är stängt från början. */
+export function Utfall({ ikon, namn, under, children }: { ikon: IconName; namn: string; under?: string; children: ReactNode }) {
+  return (
+    <details className="pv-fall">
+      <summary className="pv-rad">
+        <span className="pv-rad-ikon"><Icon name={ikon} size={21} linje /></span>
+        <span className="pv-rad-text">
+          <span className="pv-rad-namn">{namn}</span>
+          {under && <span className="pv-rad-under">{under}</span>}
+        </span>
+        <Icon className="pv-pil" name="chevronRight" size={18} />
+      </summary>
+      {children}
+    </details>
   )
 }
 
