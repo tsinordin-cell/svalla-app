@@ -34,7 +34,7 @@
  *
  * Bara för servern: modulen laddar rastret.
  */
-import { arFastBro, brodelar, broarLangsRutt, BROAR, type Bro } from './broar'
+import { allaBroar, arFastBro, brodelar, broarLangsRutt, type Bro } from './broar'
 import { gaarUnder } from './batHojd'
 import { medStangt, slappSokminne, validatePathLand } from './kuststrackor'
 import { findSeaPathWithQuality } from './seaPathfinder'
@@ -87,7 +87,7 @@ export function okandaPaVagen(vag: Punkt[]): number {
  * stänger samma broar ger samma vägar. Tom sträng när ingen bro är stängd.
  */
 export function stangningsNyckel(batHojdM: number): string {
-  return BROAR.filter(b => stangdFor(b, batHojdM)).map(b => b.namn).sort().join('|')
+  return allaBroar().filter(b => stangdFor(b, batHojdM)).map(b => b.namn).sort().join('|')
 }
 
 /** Sökrutans marginal i rutor (25 m) när den vanliga sökningen inte hittar någon väg: 30 km, sedan 60 km. */

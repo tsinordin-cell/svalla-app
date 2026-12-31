@@ -38,9 +38,13 @@
  * utanför registret läser landMask eller kartans datafiler direkt
  * (strackaLandsortVastervik.test.ts).
  *
- * KVAR INNAN EN ANDRA STRÄCKA TAS I DRIFT: broarna en rutt går under
- * (broar.ts) och raderna om trånga sund (farbaraPassager.ts) läses ur filer
- * som bara gäller Stockholms karta. Samma test håller listan.
+ * Varje sträcka bär också kartans brodelar över sitt vatten och sitt
+ * broregister (broar.ts slår ihop dem).
+ *
+ * KVAR INNAN EN ANDRA STRÄCKA TAS I DRIFT: passagefilen gäller bara
+ * Stockholms karta. Ur den kommer raderna om trånga sund
+ * (farbaraPassager.ts) och uppgiften om att en bro över en passage öppnas
+ * (arFastBro i broar.ts). Samma test håller listan.
  *
  * ATT TÄNKA PÅ
  *  - Ett test som byter ut ./landMask når inte vägsökningen eller API-lagret:
@@ -50,6 +54,7 @@
 import { STOCKHOLM, skapaLandmask, type Landmask, type Omfang } from './landMask'
 import * as landsortVastervik from './strackor/landsortVastervik'
 import type { Omradesfil } from './skyddsomraden'
+import type { Brofil } from './broar'
 
 export type Kuststracka = {
   /** Kort namn utan mellanslag, för loggar och filnamn. */
@@ -67,9 +72,15 @@ export type Kuststracka = {
    * rutor. Läses första gången den behövs.
    */
   skyddsomraden(): Omradesfil
+  /**
+   * Kartans brodelar över sträckans farbara vatten och sträckans broregister,
+   * för broarna en rutt går under (broar.ts). Läses första gången den behövs.
+   */
+  broar(): Brofil
 }
 
 const INGA_OMRADEN: Omradesfil = { _meta: { hamtad: '' }, omraden: [] }
+const INGA_BROAR: Brofil = { karta: '', delar: [], register: [] }
 
 /** Läser filen första gången, sedan samma svar. */
 function enGang<T>(las: () => T): () => T {
@@ -78,8 +89,12 @@ function enGang<T>(las: () => T): () => T {
 }
 
 /** En sträcka med en karta som redan är byggd. */
-export function nyStracka(id: string, namn: string, karta: Landmask, skyddsomraden: () => Omradesfil = () => INGA_OMRADEN): Kuststracka {
-  return { id, namn, omfang: karta.omfang, karta, byggd: () => true, skyddsomraden: enGang(skyddsomraden) }
+export function nyStracka(
+  id: string, namn: string, karta: Landmask,
+  skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
+  broar: () => Brofil = () => INGA_BROAR,
+): Kuststracka {
+  return { id, namn, omfang: karta.omfang, karta, byggd: () => true, skyddsomraden: enGang(skyddsomraden), broar: enGang(broar) }
 }
 
 /**
@@ -90,6 +105,7 @@ export function nyStracka(id: string, namn: string, karta: Landmask, skyddsomrad
 export function latStracka(
   id: string, namn: string, omfang: Omfang, bygg: () => Landmask,
   skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
+  broar: () => Brofil = () => INGA_BROAR,
 ): Kuststracka {
   let k: Landmask | null = null
   return {
@@ -106,6 +122,7 @@ export function latStracka(
     },
     byggd: () => k !== null,
     skyddsomraden: enGang(skyddsomraden),
+    broar: enGang(broar),
   }
 }
 
@@ -113,6 +130,13 @@ const STOCKHOLMS_STRACKA: Kuststracka = nyStracka(
   'stockholm', 'Stockholms skärgård och Mälaren', STOCKHOLM,
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   () => require('./data/tilltradesforbud.json') as Omradesfil,
+  () => {
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const karta = require('./data/broar-i-kartan.json') as Pick<Brofil, 'karta' | 'delar'>
+    const register = (require('./data/broregister.json') as { broar: Brofil['register'] }).broar
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    return { karta: karta.karta, delar: karta.delar, register }
+  },
 )
 
 /**
@@ -125,10 +149,14 @@ export const LANDSORT_VASTERVIK: Kuststracka = latStracka(
   landsortVastervik.ID, landsortVastervik.NAMN, landsortVastervik.OMFANG,
   () => skapaLandmask(landsortVastervik.underlag()),
   landsortVastervik.skyddsomraden,
+  landsortVastervik.broar,
 )
 
 /** Stockholms sträcka, för tester och skript som sätter ihop en egen lista med medStrackor. */
 export const STOCKHOLMS_KUST: Kuststracka = STOCKHOLMS_STRACKA
+
+/** Varje sträcka som har underlag, i drift eller inte, i den ordning de ska stå i listan. För byggskript och tester. */
+export const KANDA_STRACKOR: readonly Kuststracka[] = [STOCKHOLMS_STRACKA, LANDSORT_VASTERVIK]
 
 /** Sträckorna i den ordning de prövas. Den första är den som gäller när ingen karta täcker rutten. */
 let STRACKOR: readonly Kuststracka[] = [STOCKHOLMS_STRACKA]
