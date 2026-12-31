@@ -3,8 +3,9 @@ import { decimal } from '@/lib/gps'
 import { useEffect, useState } from 'react'
 import {
   fetchWeatherAt, fetchPlaceName, weatherDesc, windDirLabel,
-  STANDARD_VADERPUNKT, type WeatherPoint,
+  STANDARD_VADERPUNKT, inomSmhi, type WeatherPoint,
 } from '@/lib/weatherGrid'
+import { noteraPosition } from '@/lib/delatPosition'
 import { emojiToIcon } from '@/lib/iconMap'
 import Icon from '@/components/Icon'
 import { SMHI_KALLA } from '@/lib/smhiSymbol'
@@ -16,10 +17,7 @@ const FALLBACK_LNG = STANDARD_VADERPUNKT.lng
 
 // SMHI:s punktprognos (/api/vader) täcker bara Norden, lat 54–72 och lng 4–32.
 // En position utanför (t.ex. någon i USA med GPS på) fick 400 och raden
-// försvann helt. Då används standardpunkten i stället, som utan GPS.
-function inomSmhi(lat: number, lng: number): boolean {
-  return lat >= 54 && lat <= 72 && lng >= 4 && lng <= 32
-}
+// försvann helt. Då används standardpunkten i stället, som utan GPS (inomSmhi).
 
 export default function FeedWeatherRow({ position }: {
   /** Bara för förhandsvisning: tvinga en position i stället för GPS. */
@@ -45,7 +43,10 @@ export default function FeedWeatherRow({ position }: {
       load(position.lat, position.lng)
     } else if (typeof navigator !== 'undefined' && navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        pos => load(pos.coords.latitude, pos.coords.longitude),
+        pos => {
+          noteraPosition(pos.coords.latitude, pos.coords.longitude)
+          load(pos.coords.latitude, pos.coords.longitude)
+        },
         ()  => load(FALLBACK_LAT, FALLBACK_LNG),
         { timeout: 5000, maximumAge: 300_000 },
       )

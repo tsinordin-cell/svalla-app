@@ -1,4 +1,4 @@
-import { kortOrtnamn } from './vaderOrtnamn'
+import { kortOrtnamnGemener } from './vaderOrtnamn'
 import { smhiSymbol, type VaderIkon } from './smhiSymbol'
 // Väder-/vindlayer för Upptäck-kartan.
 // Hämtar aktuell vind + temperatur (från SMHI sedan 2026-12-05) i ett zoom-adaptivt rutnät
@@ -22,6 +22,11 @@ export interface WeatherPoint {
 // "VÄRMDÖ". Samma namn med olika siffror såg ut som ett fel. Nu används samma
 // punkt på båda ställena: mitten av Utforska-kartans startvy.
 export const STANDARD_VADERPUNKT = { lat: 59.35, lng: 18.95 } as const
+
+// SMHI:s punktprognos (/api/vader) täcker bara Norden, lat 54–72 och lng 4–32.
+export function inomSmhi(lat: number, lng: number): boolean {
+ return lat >= 54 && lat <= 72 && lng >= 4 && lng <= 32
+}
 
 // ── Grid-storlek per zoomnivå ────────────────────────────────────────────────
 // Tätt där användaren zoomar in, glest när man ser hela landet.
@@ -281,19 +286,37 @@ export async function fetchWeatherAt(
 // ── Reverse-geocode via Nominatim (gratis, OSM) ──────────────────────────────
 // Returnerar kort, svenskt platsnamn för visning i pill.
 // Prioritet: suburb > village > town > island > municipality > county.
-const placeCache = new Map<string, { name: string; expires: number }>()
+type Ortsvar = { name: string; baraLan: boolean }
+const placeCache = new Map<string, Ortsvar & { expires: number }>()
 const PLACE_TTL = 30 * 60 * 1000 // platsnamn byts sällan — 30 min
 const PLACE_BACKOFF_MS = 1500 // Nominatim kräver ≤1 req/s
 
 let lastPlaceCall = 0
 
+/** Ortnamnet i versaler (Flöde och Utforska). */
 export async function fetchPlaceName(
  lat: number, lng: number,
  signal?: AbortSignal,
 ): Promise<string | null> {
+ return (await slaUppOrt(lat, lng, signal))?.name.toUpperCase() ?? null
+}
+
+/** Ortnamnet med gemener. Känner Nominatim bara till länet ges null: ett län är ingen ort. */
+export async function fetchOrtnamn(
+ lat: number, lng: number,
+ signal?: AbortSignal,
+): Promise<string | null> {
+ const ort = await slaUppOrt(lat, lng, signal)
+ return ort && !ort.baraLan ? ort.name : null
+}
+
+async function slaUppOrt(
+ lat: number, lng: number,
+ signal?: AbortSignal,
+): Promise<Ortsvar | null> {
  const key = `${lat.toFixed(2)},${lng.toFixed(2)}`
  const entry = placeCache.get(key)
- if (entry && entry.expires > Date.now()) return entry.name
+ if (entry && entry.expires > Date.now()) return entry
 
  // Respektera Nominatim rate-limit: vänta om senaste anrop var < 1.5 s sedan
  const wait = Math.max(0, PLACE_BACKOFF_MS - (Date.now() - lastPlaceCall))
@@ -316,16 +339,17 @@ export async function fetchPlaceName(
  if (!res.ok) return null
  const data = await res.json()
  const a = data?.address ?? {}
- const name: string | null =
+ const ort: string | null =
  a.island || a.suburb || a.village || a.town || a.hamlet ||
- a.municipality || a.city || a.county || data?.name || null
+ a.municipality || a.city || null
+ const name: string | null = ort || a.county || data?.name || null
  if (!name) return null
 
  // Nominatim returnerar ibland långa namn i genitiv ("Kungälvs kommun") — korta ner
- const clean = kortOrtnamn(name)
+ const svar: Ortsvar = { name: kortOrtnamnGemener(name), baraLan: !ort }
 
- placeCache.set(key, { name: clean, expires: Date.now() + PLACE_TTL })
- return clean
+ placeCache.set(key, { ...svar, expires: Date.now() + PLACE_TTL })
+ return svar
  } catch (e) {
  if ((e as Error).name === 'AbortError') throw e
  return null
