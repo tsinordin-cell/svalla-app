@@ -1,4 +1,5 @@
-import { GUIDES } from '@/app/guider/guides-data'
+import { GUIDES, GUIDER_UTAN_INNEHALL } from '@/app/guider/guides-data'
+import { grannarISasongen } from '@/app/guider/sasongskedja'
 import { getGuideContent } from '@/app/guider/[slug]/guide-content'
 import { GUIDE_ISLAND_MAP } from '@/app/guider/guide-island-map'
 import { utanHtmlKommentarer } from '@/lib/htmlKommentarer'
@@ -52,13 +53,17 @@ export function guideFoto(slug: string): Foto | null {
 
 export const oFoto = (slug: string): Foto | null => toppbild(slug) ?? franObild(slug)
 
+const plan = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+/** Ett ord som "Sandstränder" kan stå på flera öar. Fotot räknas bara när ställets namn också står i filnamnet. */
+const filenVisar = (fil: string, namn: string) => plan(namn).split(/[^a-z0-9]+/).some(o => o.length > 3 && plan(fil).includes(o))
+
 /** Foto på ett namngivet ställe. Bara exakta bilder: ett foto "från ön" räknas inte som en bild på stället. */
 export function stalleFoto(rentNamn: string): Foto | null {
   const namn = (rentNamn.split(',')[0] ?? '').trim()
-  if (namn.length < 4) return null
+  if (namn.length < 4 || /^(kajak|vandring|raukar|cykling|bad|bastu|sandstränder|klippbad)$/i.test(namn)) return null
   for (const o of ALL_ISLANDS) {
     const f = platsbild(o.slug, namn)
-    if (f && !f.ovrig) return f
+    if (f && !f.ovrig && filenVisar(f.fil, namn)) return f
   }
   return null
 }
@@ -96,8 +101,21 @@ export function veckorUr(b: Block): Vecka[] | null {
 export const lanknamn = (h: string) => /<a\b[^>]*>([\s\S]*?)<\/a>/.exec(h)?.[1]?.replace(/<[^>]+>/g, '').trim() ?? ''
 
 /** Foto till ett avsnitt: första ö eller ställe som nämns i det. */
-const ORTFOTO: [RegExp, string][] = [[/gotland/i, 'gotland'], [/luleå/i, 'sandon-lulea'], [/stockholms skärgård/i, 'sandhamn'], [/göteborg/i, 'vrango']]
+const ORTFOTO: [RegExp, string][] = [[/^gotland/i, 'gotland'], [/^luleå/i, 'sandon-lulea'], [/^stockholms skärgård/i, 'sandhamn'], [/^göteborg/i, 'vrango']]
+/** Rubriken som gör en ö till ett kort: antingen är den en länk till ön, eller så länkar stycket under till samma ö. */
+export function oRubrik(b: Block | undefined, nasta: Block | undefined): string | null {
+  if (b?.typ !== 'h3') return null
+  const egen = /^\/o\/([a-z0-9-]+)$/.exec(b.lank ?? '')?.[1]
+  if (egen) return egen
+  if (b.lank || nasta?.typ !== 'p') return null
+  for (const m of nasta.html.matchAll(/<a\b[^>]*href="\/o\/([a-z0-9-]+)"[^>]*>([^<]+)<\/a>/g)) {
+    if (m[1] && m[2] && b.ren.startsWith(m[2].trim())) return m[1]
+  }
+  return null
+}
+
 export function avsnittsfoto(a: Avsnitt): Foto | null {
+  for (let i = 0; i < a.block.length; i++) { const o = oRubrik(a.block[i], a.block[i + 1]); if (o) return oFoto(o) }
   for (const [re, slug] of ORTFOTO) if (re.test(a.rubrik) && !/biljett/i.test(a.rubrik)) return oFoto(slug)
   for (const b of a.block) {
     const slug = b.typ === 'h3' ? b.lank : null
@@ -111,7 +129,10 @@ export function avsnittsfoto(a: Avsnitt): Foto | null {
   return null
 }
 
-export type Huvud = { slug: string; title: string; excerpt: string; category: string; readTime: string }
+export type Huvud = { slug: string; title: string; excerpt: string; category: string; readTime: string; datum?: string }
+/** Knapparna till öarna och grannguiderna i säsongen finns på dagens sida och ska finnas kvar. */
+export type Vidare = { href: string; text: string; foto: Foto | null }
+export type Granne = { href: string; etikett: string; titel: string }
 export type Fler = { href: string; titel: string; readTime: string; emoji: string; foto: Foto | null }
 
 export function hamtaUnderlag(slug: string) {
@@ -125,6 +146,12 @@ export function hamtaUnderlag(slug: string) {
     ...GUIDES.filter(g => g.slug !== slug && g.category === guide.category && !g.topics?.some(t => topic.includes(t))),
   ].slice(0, 4)
   const relaterade: Fler[] = lika.map(g => ({ href: `/guider/${g.slug}`, titel: g.title.split(':')[0] ?? g.title, readTime: g.readTime, emoji: g.emoji, foto: guideFoto(g.slug) }))
+  const g = grannarISasongen(slug)
+  const granne = (x: { slug: string; kort: string } | null | undefined, etikett: string): Granne[] => {
+    const titel = x && !GUIDER_UTAN_INNEHALL.has(x.slug) ? GUIDES.find(y => y.slug === x.slug)?.title : undefined
+    return x && titel ? [{ href: `/guider/${x.slug}`, etikett: `${etikett}: ${x.kort}`, titel }] : []
+  }
+  const oar = (GUIDE_ISLAND_MAP[slug] ?? []).map(s => ALL_ISLANDS.find(o => o.slug === s)).filter((o): o is NonNullable<typeof o> => !!o)
   return {
     guide: { slug: guide.slug, title: guide.title, excerpt: guide.excerpt, category: guide.category, readTime: guide.readTime } as Huvud,
     hem: { href: '/guider', text: 'Guider', fler: 'Fler guider', hitta: 'Hitta i guiden' },
@@ -132,7 +159,8 @@ export function hamtaUnderlag(slug: string) {
     ingress, avsnitt, relaterade,
     rubrik: huvud ?? guide.title,
     underrubrik: rest.join(': '),
-    oar: (GUIDE_ISLAND_MAP[slug] ?? []).map(s => ALL_ISLANDS.find(o => o.slug === s)).filter((o): o is NonNullable<typeof o> => !!o),
+    oar, grannar: [...granne(g?.fore, 'Före'), ...granne(g?.efter, 'Sedan')],
+    vidare: { rubrik: 'Utforska öarna', lankar: oar.map((o): Vidare => ({ href: `/o/${o.slug}`, text: o.name, foto: oFoto(o.slug) })) },
     faq: (guide.faqs ?? []).map(f => ({ q: losDatumbyten(f.q), a: losDatumbyten(f.a) })),
   }
 }

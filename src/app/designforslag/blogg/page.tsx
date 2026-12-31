@@ -53,7 +53,7 @@ function hamtaInlagg(): Underlag | null {
   const [rubrik, ...rest] = titel.split(': ')
   const { ingress, avsnitt } = delaGuide(tillHtml(utanHtmlKommentarer(kalla.slice(c + 10, kalla.indexOf('`', c + 10)))))
   return {
-    guide: { slug: SLUG, title: titel, excerpt: falt('excerpt'), category: falt('category'), readTime: falt('readTime') },
+    guide: { slug: SLUG, title: titel, excerpt: falt('excerpt'), category: falt('category'), readTime: falt('readTime'), datum: new Date(falt('date')).toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' }) },
     hem: { href: '/blogg', text: 'Bloggen', fler: 'Läs mer i bloggen', hitta: 'Hitta i inlägget' },
     topp: oFoto('sandhamn'),
     ingress, avsnitt,
@@ -61,7 +61,12 @@ function hamtaInlagg(): Underlag | null {
       href: `/blogg/${p.slug}`, titel: p.title.split(':')[0] ?? p.title, readTime: p.readTime, emoji: '',
       foto: p.slug.includes('vaxholm') ? oFoto('vaxholm') : p.slug.includes('sandhamn') ? oFoto('gronskar') : p.slug.includes('uto') ? oFoto('uto') : p.slug.includes('bad') ? oFoto('grinda') : null,
     })),
-    rubrik: rubrik ?? titel, underrubrik: rest.join(': '), oar: [],
+    rubrik: rubrik ?? titel, underrubrik: rest.join(': '), oar: [], grannar: [],
+    vidare: { rubrik: 'Utforska mer', lankar: [
+      { href: '/o/sandhamn', text: 'Sandhamn: ön', foto: oFoto('sandhamn') },
+      { href: '/o/sandhamn/komma-dit', text: 'Båt till Sandhamn', foto: null },
+      { href: '/stockholms-skargard', text: 'Stockholms skärgård', foto: null },
+    ] },
     faq: [...huvud.matchAll(/\{ q: '((?:[^'\\]|\\.)*)', a: '((?:[^'\\]|\\.)*)' \}/g)].map(m => ({ q: m[1] ?? '', a: m[2] ?? '' })),
   }
 }

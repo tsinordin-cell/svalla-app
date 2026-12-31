@@ -5,7 +5,7 @@ import FAQSection from '@/components/FAQSection'
 import EmailSignup from '@/components/EmailSignup'
 import BilderOchFotografer from '@/components/BilderOchFotografer'
 import type { Block, Punkt } from './delaGuide'
-import { type Bildbok, TID_PA_ON, lanknamn, oFoto, stalleFoto, veckorUr, type Foto, type Underlag, type Vecka } from './underlag'
+import { type Bildbok, TID_PA_ON, lanknamn, oFoto, oRubrik, stalleFoto, veckorUr, type Foto, type Underlag, type Vecka } from './underlag'
 
 export function Html({ h, klass }: { h: string; klass?: string }) {
   return <span className={klass} dangerouslySetInnerHTML={{ __html: h }} />
@@ -104,12 +104,16 @@ function Namnlista({ punkter, bok, utanFoto }: { punkter: Punkt[]; bok: Bildbok;
     bok.stallen.add(namn)
     return bok.ta(namn, stalleFoto(namn))
   })
-  const medFoto = foton.some(Boolean)
+  // Minst hälften ska ha foto, annars blir det ett ensamt foto bland tomma kort.
+  const medFoto = foton.filter(Boolean).length * 2 >= punkter.length
   return (
     <ul className={medFoto ? 'gd-stallen' : 'gd-rader'}>
       {punkter.map((p, i) => {
-        const [namn, ...plats] = p.ren.split(', ')
-        const f = foton[i]
+        // Det efter kommat är en ort bara när det börjar med stor bokstav: "Havets Hus, Lysekil".
+        const m = /^(.+?), (\p{Lu}.*)$/u.exec(p.ren)
+        const namn = m?.[1] ?? p.ren
+        const plats = m?.[2] ? [m[2]] : []
+        const f = medFoto ? foton[i] : null
         return (
           <li key={i} className={f ? 'gd-medfoto' : undefined}>
             {f && <span className="gd-stallefoto" style={bakgrund(f)} />}
@@ -160,10 +164,11 @@ export function Avsnittsvy({ block, bok, stor, utanFoto }: { block: Block[]; bok
   for (let i = 0; i < block.length; i++) {
     const b = block[i]
     if (!b) continue
-    if (b.typ === 'h3' && b.lank?.startsWith('/o/') && !b.lank.slice(3).includes('/')) {
+    const oslug = oRubrik(b, block[i + 1])
+    if (b.typ === 'h3' && oslug) {
       let j = i + 1
       while (j < block.length && block[j]?.typ !== 'h3') j++
-      oar.push(<OKort key={i} slug={b.lank.slice(3)} rubrik={b.ren} block={block.slice(i + 1, j)} bok={bok} stor={stor} />)
+      oar.push(<OKort key={i} slug={oslug} rubrik={b.ren} block={block.slice(i + 1, j)} bok={bok} stor={stor} />)
       i = j - 1
       continue
     }
@@ -186,7 +191,20 @@ export function Slut({ u, bok }: { u: Underlag; bok: Bildbok }) {
   for (const r of u.relaterade) bok.ta(r.titel, r.foto)
   return (
     <div className="gd-slut">
+      {u.grannar.length > 0 && (
+        <nav aria-label="Genom säsongen" className="gd-grannar">
+          {u.grannar.map(l => <Link key={l.href} href={l.href}><small>{l.etikett}</small><b>{l.titel}</b></Link>)}
+        </nav>
+      )}
       {u.faq.length > 0 && <div className="gd-faq"><FAQSection items={u.faq} includeSchema={false} /></div>}
+      {u.vidare.lankar.length > 0 && (
+        <>
+          <h2 className="gd-h2">{u.vidare.rubrik}</h2>
+          <div className="gd-vidare">
+            {u.vidare.lankar.map(l => <Link key={l.href} href={l.href}>{l.foto && <i style={bakgrund(bok.ta(l.text, l.foto))} />}{l.text}</Link>)}
+          </div>
+        </>
+      )}
       <h2 className="gd-h2">{u.hem.fler}</h2>
       <div className="gd-fler">
         {u.relaterade.map(r => (

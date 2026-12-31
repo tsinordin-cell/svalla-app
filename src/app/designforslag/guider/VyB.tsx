@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ShareButton from '@/components/ShareButton'
+import GuideUppskattning from '@/components/GuideUppskattning'
 import { Avsnittsvy, BlockVy, Slut } from './delar'
 import { Bildbok, TID_PA_ON, oFoto, rubrikVeckor, veckorUr, type Underlag } from './underlag'
 import VeckaValjare from './VeckaValjare'
@@ -33,7 +34,7 @@ export default function VyB({ u }: { u: Underlag }) {
           fraga={veckor.length ? 'Vilken vecka har ni lov?' : ''}
           veckor={veckor} delar={delar} oar={oar}
           efter={<>{(forsta && veckor.length ? forsta.block.filter(b => !veckorUr(b)) : []).map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</>}
-          ingress={<><p className="gd-p">{u.guide.excerpt}</p>{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</>}
+          ingress={<><p className="gd-p">{u.guide.excerpt}</p><GuideUppskattning slug={u.guide.slug} />{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</>}
         />
         <Slut u={u} bok={bok} />
       </div>

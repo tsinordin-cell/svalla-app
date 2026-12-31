@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ShareButton from '@/components/ShareButton'
+import GuideUppskattning from '@/components/GuideUppskattning'
 import { Avsnittsvy, BlockVy, Html, Slut } from './delar'
 import { Bildbok, veckorUr, type Underlag } from './underlag'
 
@@ -25,7 +26,7 @@ export default function VyC({ u }: { u: Underlag }) {
       <div className="gd-c-spalter">
         <nav className="gd-c-sidolista" aria-label="Innehåll"><b>I guiden</b>{lista}</nav>
         <div className="gd-c-spalt">
-          <div className="gd-text">{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>
+          <div className="gd-text"><GuideUppskattning slug={u.guide.slug} />{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>
           <details className="gd-c-innehall"><summary>I guiden</summary>{lista}</details>
           {u.avsnitt.map(a => {
             const veckor = a.block.map(veckorUr).find(Boolean)

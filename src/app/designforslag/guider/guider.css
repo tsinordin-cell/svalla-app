@@ -9,7 +9,9 @@
 .gd .gd-h3{font-size:20px;line-height:1.3;font-weight:700;margin:32px 0 12px}
 .gd-text{margin:24px 0 0;max-width:680px}
 .gd-lista{margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.65;color:var(--txt2)}
+.gd-lista{list-style:disc}
 .gd-lista li{margin-bottom:8px}
+.gd-lista li::marker{color:var(--sea)}
 .gd a:focus-visible,.gd button:focus-visible,.gd summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .gd-glas{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px 0 10px;border-radius:999px;background:rgba(0,30,45,.52);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:600;text-decoration:none}
 .gd .gd-glas{color:#fff}
@@ -257,3 +259,14 @@
   .gd-a .gd-oar:has(.gd-dagar)>.gd-okort:not(:has(.gd-dagar)) .gd-okort-kropp{align-self:center;padding:24px}
 }
 .gd-c-sidolista ol{list-style:none;padding:0}
+
+/* Vidare: grannguiderna i säsongen och öarna, samma länkar som sidan har i dag. */
+.gd-grannar{display:grid;gap:12px;margin:0 0 24px}
+.gd-grannar a{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:20px;background:var(--white);border:1px solid var(--hairline-strong);text-decoration:none}
+.gd-grannar small{font-size:14px;color:var(--txt3)}
+.gd-grannar b{font-size:16px;line-height:1.35;font-weight:600;color:var(--txt)}
+.gd-vidare{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.gd-vidare a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 16px;border-radius:999px;background:var(--white);border:1px solid var(--hairline-strong);font-size:14px;font-weight:600;text-decoration:none}
+.gd .gd-vidare a{color:var(--txt)}
+.gd-vidare i{width:32px;height:32px;margin-left:-10px;border-radius:50%;background:#1e5c82 center/cover no-repeat}
+@media (min-width:760px){.gd-grannar{grid-template-columns:1fr 1fr}}

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import ShareButton from '@/components/ShareButton'
+import GuideUppskattning from '@/components/GuideUppskattning'
 import { Avsnittsvy, BlockVy, Slut, Veckor, bakgrund } from './delar'
 import { Bildbok, avsnittsfoto, rubrikVeckor, veckorUr, type Underlag } from './underlag'
 
@@ -11,7 +12,10 @@ export default function VyA({ u }: { u: Underlag }) {
   const forsta = u.avsnitt[0]
   const veckor = forsta?.block.map(veckorUr).find(Boolean) ?? null
   const kort = u.avsnitt.filter(a => a !== forsta || !veckor).map(a => ({ a, foto: avsnittsfoto(a) }))
-  const medFoto = kort.filter(k => k.foto).slice(0, 6)
+  // Varje foto en gång: samma bild på tre kort säger ingenting om vart man kommer.
+  const sedda = new Set<string>()
+  const unika = kort.filter(k => k.foto && !sedda.has(k.foto.url) && !!sedda.add(k.foto.url)).slice(0, 6)
+  const medFoto = unika.length > 1 ? unika : []
   const utan = kort.filter(k => !medFoto.includes(k))
   return (
     <div className="gd gd-a">
@@ -21,7 +25,7 @@ export default function VyA({ u }: { u: Underlag }) {
           <ShareButton title={u.guide.title} description={u.guide.excerpt} surface="designforslag" variant="bild" />
         </div>
         <div className="gd-a-text">
-          <p className="gd-a-meta">{u.guide.category} · {u.guide.readTime}</p>
+          <p className="gd-a-meta">{u.guide.category} · {u.guide.readTime}{u.guide.datum && ` · ${u.guide.datum}`}</p>
           <h1>{u.rubrik}{u.underrubrik && <small>{u.underrubrik.charAt(0).toUpperCase() + u.underrubrik.slice(1)}</small>}</h1>
           <p className="gd-a-ingress">{u.guide.excerpt}</p>
         </div>
@@ -33,7 +37,7 @@ export default function VyA({ u }: { u: Underlag }) {
             <Veckor veckor={veckor} />
           </section>
         )}
-        <div className="gd-text">{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>
+        <div className="gd-text"><GuideUppskattning slug={u.guide.slug} />{u.ingress.map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>
         {veckor && forsta && <div className="gd-text">{forsta.block.filter(b => !veckorUr(b)).map((b, i) => <BlockVy key={i} b={b} bok={bok} />)}</div>}
         <nav aria-label="Innehåll">
           <h2 className="gd-h2">{u.hem.hitta}</h2>
