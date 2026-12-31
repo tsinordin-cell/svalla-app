@@ -149,6 +149,8 @@ function valjRost(sprak: Sprak): SpeechSynthesisVoice | null | undefined {
 
 type Uppdrag = {
   nyckel: string
+  /** Inspelningen, när den inte hör till någon tur. */
+  fil?: Pick<(typeof LJUD)[string], 'src' | 'tider' | 'sek'>
   rader: string[]
   sprak: Sprak
   ljud: boolean
@@ -189,7 +191,7 @@ export function las(o: Uppdrag) {
     window.setTimeout(() => { if (min === gang) las({ ...o, klocka: false, vanta: 0 }) }, vanta)
     return
   }
-  const fil = LJUD[o.nyckel]
+  const fil = o.fil ?? LJUD[o.nyckel]
   if (!o.ljud && fil) {
     // Utan ljud går texten på samma tider som rösten.
     let noll = performance.now() - (o.fran ?? 0) * 1000

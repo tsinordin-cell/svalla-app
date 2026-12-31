@@ -823,6 +823,10 @@ export default function OmbordVy() {
                   <span>{t.egenFraga}</span>
                   <Link href="/ombord/egen" prefetch={false} className="ob-start ob-start-ljus" style={{ textDecoration: 'none' }}><Icon name="sailboat" size={18} stroke={2.2} linje />{t.egen}</Link>
                 </div>
+                {sprak === 'sv' && <div className="ob-egenruta">
+                  <span>Inte på båten?</span>
+                  <Link href="/ombord/sverige" prefetch={false} className="ob-start ob-start-ljus" style={{ textDecoration: 'none' }}><Icon name="island" size={18} stroke={2.2} linje />Hör om öarna</Link>
+                </div>}
                 <div className="ob-vald">
                   <span>{startNamn} → {malNamn}, {slutMin} min</span>
                   <button type="button" className="ob-lankknapp" aria-expanded={andra} onClick={() => setAndra(v => !v)}>{t.andra}</button>

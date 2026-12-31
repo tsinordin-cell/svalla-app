@@ -288,7 +288,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const solen = () => sol(new Date(), start.center[1], start.center[0]).riktning
   const forsta = await hamtaStil(ljus, solen())
   const map = new ML.Map({
-    container: ruta, style: forsta, ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 9, maxZoom: 16,
+    container: ruta, style: forsta, ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: o.bat ? 9 : 4, maxZoom: 16,
     attributionControl: false, canvasContextAttributes: { antialias: (window.devicePixelRatio || 1) < 2 }, fadeDuration: 200,
     // Tre gånger skärpa syns inte på en karta, men kostar telefonen mer än dubbelt så mycket att rita. På en stor skärm räcker det med mindre.
     pixelRatio: Math.min(2, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(MEST_PIXLAR / Math.max(1, ruta.clientWidth * ruta.clientHeight)))),
@@ -505,6 +505,11 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       if (!visad && harNalar) pa = true
       cam.lng.x = m.c[0]; cam.lat.x = m.c[1]; cam.zoom.x = m.z; cam.pitch.x = m.p; cam.kurs.x = m.b; cam.topp.x = topp; cam.botten.x = botten; cam.hoger.x = hoger
     } else {
+      // Från kust till kust klipper vi. En lång flygning visar bara tom karta och tar längre tid än historiens början.
+      if (!o.bat && Math.hypot(m.c[0] - cam.lng.x, (m.c[1] - cam.lat.x) * 2) > 1.5) {
+        cam.lng.x = m.c[0]; cam.lat.x = m.c[1]; cam.zoom.x = m.z + (vy.typ === 'allt' ? 0.8 : -1.2)
+        for (const f of [cam.lng, cam.lat, cam.zoom]) f.v = 0
+      }
       // Små steg, så att fjädern är lika lugn och lika snabb på en långsam telefon.
       const n = Math.max(1, Math.ceil(dt / 0.02)), h = dt / n
       for (let i = 0; i < n; i++) {
