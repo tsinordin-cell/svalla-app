@@ -124,13 +124,18 @@ function arHoger(k: Klipp, riktning: Riktning): boolean {
 
 /** Var kameran står när hela linjen ska synas i en ruta som är w gånger h pixlar, med luft upptill och en panel nedtill. */
 export function oversikt(l: Linje, w: number, h: number, topp: number, botten: number): { c: [number, number]; z: number } {
-  const p = [...l.rutt.map(r => [r[1], r[0]]), ...l.klipp.filter(k => k.lat !== undefined).map(k => [k.lng!, k.lat!])]
-  const lng = p.map(x => x[0]!), lat = p.map(x => x[1]!)
+  const { c, z } = ryms([...l.rutt.map(r => [r[1], r[0]] as [number, number]), ...l.klipp.filter(k => k.lat !== undefined).map(k => [k.lng!, k.lat!] as [number, number])], w, h, topp, botten)
+  return { c, z: Math.max(9, z) }
+}
+
+/** Så nära det går, men alla punkter ska synas. Punkterna är [lng, lat]. */
+export function ryms(p: Array<[lng: number, lat: number]>, w: number, h: number, topp: number, botten: number): { c: [number, number]; z: number } {
+  const lng = p.map(x => x[0]), lat = p.map(x => x[1])
   const v = Math.min(...lng), o = Math.max(...lng), s = Math.min(...lat), n = Math.max(...lat)
   const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
-  const zx = Math.log2((Math.max(120, w - 120) * 360) / (512 * (o - v)))
-  const zy = Math.log2((Math.max(120, h - topp - botten - 130) * 2 * Math.PI) / (512 * (y(n) - y(s))))
-  return { c: [(v + o) / 2, (s + n) / 2], z: Math.max(9, Math.min(12.5, zx, zy + 0.1)) }
+  const zx = Math.log2((Math.max(120, w - 120) * 360) / (512 * Math.max(0.01, o - v)))
+  const zy = Math.log2((Math.max(120, h - topp - botten - 130) * 2 * Math.PI) / (512 * Math.max(0.0002, y(n) - y(s))))
+  return { c: [(v + o) / 2, (s + n) / 2], z: Math.min(12.5, zx, zy + 0.1) }
 }
 
 /** Manusets stycken, med rätt sida ifylld. */
@@ -334,6 +339,22 @@ export function iNarheten(lat: number, lng: number, kurs: number, horda: Readonl
   return bast
 }
 
+/** Under den här farten är telefonens egen kurs inte att lita på, i meter per sekund. */
+const KURS_FART = 1.5
+export type KursMinne = { fran: { lat: number; lng: number } | null; kurs: number | null }
+/**
+ * Vart en egen båt är på väg, i radianer. Telefonens egen kurs gäller när båten rör sig. Finns den inte räknas kursen mellan två
+ * platser, och ju sämre position desto längre emellan. Annars blir några meters fel i positionen till fel sida.
+ */
+export function egenKurs(m: KursMinne, p: { latitude: number; longitude: number; accuracy?: number | null; heading?: number | null; speed?: number | null }): number | null {
+  const har = { lat: p.latitude, lng: p.longitude }
+  if (typeof p.heading === 'number' && Number.isFinite(p.heading) && (p.speed ?? 0) >= KURS_FART) { m.kurs = p.heading * RAD; m.fran = har; return m.kurs }
+  m.fran ??= har
+  const a = avstand(m.fran.lat, m.fran.lng, har.lat, har.lng)
+  if (a.km >= Math.max(0.06, (5 * (p.accuracy ?? 10)) / 1000)) { m.kurs = a.kurs; m.fran = har }
+  return m.kurs
+}
+
 /** Den inspelning som säger rätt sida. Turens röst finns i två varianter, en per håll. */
 export const hallFor = (k: Klipp, sida: 'h' | 'v'): Riktning => (k.sida === sida ? 'ut' : 'hem')
 
@@ -354,14 +375,14 @@ export function gissaTur(p: { latitude: number; longitude: number; heading?: num
   }
   if (!bast) return null
   const { linje, km } = bast
-  if (km <= VID_KAJ_KM) return { linje, riktning: 'ut' }
-  if (km >= linje.langdKm - VID_KAJ_KM) return { linje, riktning: 'hem' }
-  if (p.heading == null || Number.isNaN(p.heading) || (p.speed ?? 0) < 1.5) return { linje, riktning: null }
+  const vidKaj: Riktning | null = km <= VID_KAJ_KM ? 'ut' : km >= linje.langdKm - VID_KAJ_KM ? 'hem' : null
+  // Ligger båten still vid en kaj ska den ut. Åker den säger kursen mer: många startar strax före framkomsten.
+  if (p.heading == null || Number.isNaN(p.heading) || (p.speed ?? 0) < 3) return { linje, riktning: vidKaj }
   const [aLat, aLng] = plats(km - 0.3, linje), [bLat, bLng] = plats(km + 0.3, linje)
   const kurs = Math.atan2((bLng - aLng) * Math.cos((aLat * Math.PI) / 180), bLat - aLat)
   const med = Math.cos(kurs - (p.heading * Math.PI) / 180)
   // Tvärs mot linjen säger inget om hållet.
-  return { linje, riktning: med > 0.5 ? 'ut' : med < -0.5 ? 'hem' : null }
+  return { linje, riktning: med > 0.5 ? 'ut' : med < -0.5 ? 'hem' : vidKaj }
 }
 
 /** Så långt åt fel håll ska båten ha åkt innan vi är säkra, i kilometer. */

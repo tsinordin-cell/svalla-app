@@ -12,6 +12,8 @@ const NAMN: Record<Sprak, Record<Flik, string>> = {
 
 /** Förslagets fyra delar. Överst på varje sida, så att allt går att nå från en länk. */
 export default function Flikar({ vald, sprak = 'sv' }: { vald: Flik; sprak?: Sprak }) {
+  // Den som åker båt behöver inte se förslagets andra delar. De nås från sidan om idén, för möten.
+  if (vald === 'ombord') return null
   return (
     <nav className="ob-flikar" aria-label="Thorkel ombord">
       {FLIKAR.map(([id, href]) => <Link key={id} href={href} prefetch={false} aria-current={id === vald ? 'page' : undefined}>{NAMN[sprak][id]}</Link>)}

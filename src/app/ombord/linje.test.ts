@@ -3,7 +3,7 @@ import { BRYGGOR, KLIPP, LANGD_KM, LJUDFILER, PLAN, RUTT } from './data'
 import { BARN, FLER, STAMPEL } from './fler'
 import { VAXHOLM_BARN } from './vaxholmbarn'
 import { qrRutor } from './qr'
-import { hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, omTid, plats, rimligt, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
+import { egenKurs, hallFor, iNarheten, klippHar, kmVid, langd, meningar, minutVid, mjukKurs, mjukPlats, motLinjen, omTid, plats, rimligt, sidaFor, skrift, tillPunkt, vartTitta } from './linje'
 
 const klipp = (id: string) => KLIPP.find(k => k.id === id)!
 
@@ -144,5 +144,21 @@ describe('Thorkel ombord', () => {
   it('vet vilken sida ön ligger på', () => {
     expect(sidaFor(klipp('fjader'), 'ut')).toBe('v')
     expect(sidaFor(klipp('fjader'), 'hem')).toBe('h')
+  })
+})
+
+describe('kursen i egen båt', () => {
+  const norrut = (m: number) => ({ latitude: 59 + m / 111_195, longitude: 18.5 })
+  it('litar på telefonens kurs när båten rör sig, men inte när den ligger still', () => {
+    const m = { fran: null, kurs: null }
+    expect(egenKurs(m, { ...norrut(0), heading: 90, speed: 0.2, accuracy: 5 })).toBeNull()
+    expect(egenKurs(m, { ...norrut(1), heading: 90, speed: 5, accuracy: 5 })).toBeCloseTo(Math.PI / 2)
+  })
+  it('väntar längre med att räkna kursen när positionen är dålig', () => {
+    const bra = { fran: null, kurs: null }, dalig = { fran: null, kurs: null }
+    egenKurs(bra, { ...norrut(0), accuracy: 5 }); egenKurs(dalig, { ...norrut(0), accuracy: 40 })
+    expect(egenKurs(bra, { ...norrut(80), accuracy: 5 })).toBeCloseTo(0)
+    expect(egenKurs(dalig, { ...norrut(80), accuracy: 40 })).toBeNull()
+    expect(egenKurs(dalig, { ...norrut(210), accuracy: 40 })).toBeCloseTo(0)
   })
 })

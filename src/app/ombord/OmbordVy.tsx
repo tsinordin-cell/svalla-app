@@ -26,6 +26,8 @@ import Resekort from './Resekort'
 import Samling from './Samling'
 import Skargardspass, { PASS_CSS } from './Skargardspass'
 import Ficklank from './Ficklank'
+import { avbrutenResa, glomResa, nyligenHort, sparaHort, sparaResa, type Resa } from './minne'
+import { ljusUte } from './ljus'
 import Stamplar, { SerDen, useStamplar } from './Stamplar'
 import { BARA_OMBORD, fotoUrl, gissaTur, hoppaOver, kannetecken, kvarAtSidan, LANGT_BORT_KM, borjan, dagsFor, efterKlockan, felHall, klippHar, klivitAv, kmVid, meningar, meningVid, minutVid, motLinjen, omTid, ord, pilen, rimligt, SAKER_SEK, sidaFor, skrift, storText, svaret, turMin, vartTitta, vykortUrl } from './linje'
 import { byggTakt } from './takt'
@@ -43,6 +45,11 @@ const OmbordKarta = dynamic(() => import('./OmbordKarta'), { ssr: false, loading
 
 /** Provturen: så här snabbt åker båten till historien man har valt, i millisekunder. */
 const GLID_MS = 1300
+const RESAN = {
+  sv: { mitt: 'Du var mitt i en resa.', fortsatt: 'Fortsätt resan', hort: 'Du hörde historierna på vägen ut', igen: 'Hör dem igen', lugnt: 'Bara kartan', morkt: 'Det är mörkt ute nu. Titta på kartan, så ser du var öarna ligger.' },
+  en: { mitt: 'You were in the middle of a trip.', fortsatt: 'Continue the trip', hort: 'You heard the stories on the way out', igen: 'Hear them again', lugnt: 'Just the map', morkt: 'It is dark outside now. Look at the map to see where the islands are.' },
+  de: { mitt: 'Du warst mitten in einer Fahrt.', fortsatt: 'Fahrt fortsetzen', hort: 'Du hast die Geschichten schon auf dem Hinweg gehört', igen: 'Noch einmal hören', lugnt: 'Nur die Karte', morkt: 'Es ist jetzt dunkel draußen. Auf der Karte siehst du, wo die Inseln liegen.' },
+} as const
 /** När han märker att något inte stämmer med resan. */
 const VILA = {
   sv: { fraga: 'Har du klivit av?', ja: 'Ja, avsluta', nej: 'Nej, fortsätt', bytt: 'Vi åker visst mot' },
@@ -148,9 +155,9 @@ export default function OmbordVy() {
   const [andra, setAndra] = useState(false)
   const [letar, setLetar] = useState(false)
   /** Det positionen inte räckte till för att svara på. */
-  const [fraga, setFraga] = useState<'tur' | 'hall' | 'bat' | null>(null)
+  const [fraga, setFraga] = useState<'hall' | 'bat' | null>(null)
   /** Startar så fort den gissade turen har ritats. */
-  const [startaNu, setStartaNu] = useState<'gps' | 'prov' | null>(null)
+  const [startaNu, setStartaNu] = useState<Satt | null>(null)
   /** Är telefonen nära någon av linjerna? null: det vet vi inte förrän någon har tryckt. */
   const [nara, setNara] = useState<boolean | null>(null)
   /** Thorkelansiktet man har tryckt på, utan att åka. */
@@ -168,6 +175,13 @@ export default function OmbordVy() {
   const nollaVila = useRef(false)
   /** Han märkte att båten åker åt andra hållet. */
   const [bytt, setBytt] = useState(false)
+  /** Resan man var mitt i när sidan laddades om. */
+  const [avbruten, setAvbruten] = useState<Resa | null>(null)
+  const fortsatt = useRef<Resa | null>(null)
+  /** Hem utan historier: man har redan hört dem på vägen ut. */
+  const [lugnt, setLugnt] = useState(false)
+  /** Det är mörkt ute. Då syns inte det han pekar på. */
+  const [morkt, setMorkt] = useState(false)
   const [lank, setLank] = useState('')
   const [delad, setDelad] = useState(false)
   const [senasteId, setSenasteId] = useState<string | null>(null)
@@ -186,6 +200,8 @@ export default function OmbordVy() {
   const slutMin = turMin(tur, riktning, L)
   const hitta = useCallback((id: string) => [...L.klipp, ...L.mer ?? [], ...L.snack ?? []].find(k => k.id === id), [L])
   const platser = useMemo(() => L.klipp.filter(k => k.lat !== undefined), [L])
+  /** Det man hörde på vägen ut de senaste dagarna. */
+  const hort = useMemo(() => (fas === 'start' && riktning === 'hem' ? nyligenHort(bas.id) : []), [fas, riktning, bas.id])
   const svar = useMemo(() => svaret(L, sprak, riktning, barn), [L, sprak, riktning, barn])
   const t = T[sprak]
   /** Ansiktena på startsidans karta. Grinda är bara inspelad på svenska. */
@@ -199,6 +215,8 @@ export default function OmbordVy() {
   const m = useRef({ tid: 0, sek: 0, akt: null as string | null, horda: new Set<string>(), kor: false, ljud: true, ringt: '', ringtVid: 0, tystnade: 0 })
   /** Båten är på väg till en historia som någon har valt. */
   const glid = useRef<{ fran: number; vid: number; km: number } | null>(null)
+  /** När resan började, i millisekunder. */
+  const avgick = useRef(0)
   /** När man kom med på turen, i minuter. null tills positionen är känd. */
   const franMin = useRef<number | null>(null)
   /** Senast kända läge i minuter på turen. Härifrån räknar tidtabellen när positionen saknas. */
@@ -227,6 +245,8 @@ export default function OmbordVy() {
   // Vilken kod man skannade, och om någon har bjudit in till att lyssna ihop.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
+    // Visningsläget för scenen är en egen sida, så att det inte tynger den här.
+    if (q.get('visa') === '1') { window.location.replace(`/ombord/visa${q.get('ljus') ? `?ljus=${q.get('ljus')}` : ''}`); return }
     const plats = q.get('q')
     if (plats && /^[a-z]{2,12}$/.test(plats)) trackEvent('ombord_kod', { plats })
     const l = linjeMed(q.get('l'))
@@ -297,7 +317,11 @@ export default function OmbordVy() {
   /** Har klockan redan ringt för den här historien ska den inte ringa igen. */
   const harRingt = useCallback((id: string) => m.current.ringt === id && Date.now() - m.current.ringtVid < 2 * KLOCKA_LANG_MS, [])
   const ringFor = useCallback((id: string) => { m.current.ringt = id; m.current.ringtVid = Date.now(); klang() }, [])
-  const sluta = useCallback((till: Fas) => { tystna(); sattKor(false); setFas(till) }, [sattKor, tystna])
+  const sluta = useCallback((till: Fas) => {
+    tystna(); sattKor(false); setFas(till); glomResa()
+    // På vägen hem ska han inte dra samma historier en gång till utan att fråga.
+    if (satt !== 'prov' && riktning === 'ut' && m.current.horda.size > 3) sparaHort(L.variantAv ?? L.id, [...m.current.horda])
+  }, [sattKor, tystna, satt, riktning, L])
 
   /** Han pausar själv. Resan finns kvar, och den som bara låg still trycker på Fortsätt. */
   const vila = useCallback(() => {
@@ -342,7 +366,14 @@ export default function OmbordVy() {
 
   const borja = (s: Satt, fran = Date.now()) => {
     setSamling(null); setGissning(null); setVriden(null); setVilar(false); setBytt(false)
-    m.current.horda = new Set(); m.current.ringt = ''
+    const forra = fortsatt.current
+    // Valet gäller bara linjen man har hört. En fortsatt resa där allt räknas som sagt var redan tyst.
+    const tyst_ = riktning === 'hem' && s === 'gps' && (forra ? plan.every(p => forra.horda.includes(p[0])) : lugnt && nyligenHort(bas.id).length > 3)
+    setLugnt(tyst_)
+    fortsatt.current = null; setAvbruten(null)
+    // Fortsätter man, eller åker hem i lugn och ro, räknas det redan hörda som sagt.
+    m.current.horda = new Set<string>(forra ? forra.horda : tyst_ ? [...plan.map(p => p[0]), KLOCKSNACK] : []); m.current.ringt = ''
+    avgick.current = fran
     ankare.current = s === 'ihop' ? { tid: 0, vid: fran } : null
     tillTid(s === 'ihop' ? Math.min(slutMin, Math.max(0, (Date.now() - fran) / 60_000)) : 0)
     franMin.current = s === 'gps' ? null : m.current.tid
@@ -361,30 +392,13 @@ export default function OmbordVy() {
       if (alla) for (const k of linje.klipp) if (k.foto) new Image().src = vykortUrl(k.foto.url)
     }).catch(() => {})
     rort.current = true; setFraga(null)
-    setHorda([]); setGps('vantar'); setSatt(s); setFas('resa'); sattKor(true)
+    setHorda([...m.current.horda]); setGps('vantar'); setSatt(s); setFas('resa'); sattKor(true)
     tillToppen()
     // Direkt i trycket: iPhone släpper bara fram ljud som startas av ett finger.
-    if (s !== 'ihop') beratta(hitta('hej')!)
+    if (s !== 'ihop' && !forra && !tyst_) beratta(hitta('hej')!)
   }
 
   const valj = () => { rort.current = true; setSjalv(true) }
-  /** Ett tryck: positionen väljer tur och håll, och Thorkel börjar. Bara det den inte kan svara på frågas. */
-  const ombord = () => {
-    if (letar) return
-    rort.current = true
-    if (sjalv || !('geolocation' in navigator)) { borja('gps'); return }
-    // I trycket, annars är ljudet stängt på iPhone när positionen har kommit.
-    vack(L.ljud[ljudnyckel(L, sprak, 'hej', riktning)]?.src)
-    setLetar(true)
-    const osaker = (vad: 'tur' | 'hall') => { setLetar(false); setFraga(vad); setSjalv(true) }
-    navigator.geolocation.getCurrentPosition(p => {
-      const g = gissaTur(p.coords)
-      if (!g) { osaker('tur'); return }
-      taLinje(g.linje.id)
-      if (!g.riktning) { osaker('hall'); return }
-      setRiktning(g.riktning); setLetar(false); setStartaNu('gps')
-    }, () => osaker('tur'), { enableHighAccuracy: true, maximumAge: 30_000, timeout: 8000 })
-  }
   /** Ett tryck till Thorkels första ord. Nära linjen följer han båten, annars börjar provturen. Ingen ska sitta hemma och vänta i riktig tid. */
   const lyssnaSjalv = () => {
     if (letar) return
@@ -406,12 +420,11 @@ export default function OmbordVy() {
       setStartaNu('gps')
     }, () => { setLetar(false); setFraga('bat') }, { enableHighAccuracy: true, maximumAge: 30_000, timeout: 8000 })
   }
-  // Frågan om turen tar plats. Rulla så att både den och knappen syns.
-  useEffect(() => { if (fraga === 'tur') knappRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [fraga])
   useEffect(() => {
     if (!startaNu) return
     setStartaNu(null)
-    borja(startaNu)
+    if (startaNu === 'ihop') borja('ihop', fortsatt.current?.fran)
+    else borja(startaNu)
   // Turen och hållet är redan ritade när det här körs.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startaNu])
@@ -579,9 +592,20 @@ export default function OmbordVy() {
     return () => { borta = true; window.clearInterval(klocka); if (id !== null) navigator.geolocation.clearWatch(id) }
   }, [fas, satt, L, tur, riktning])
 
+  // Telefonen kan stänga sidan till havs. Då går det att fortsätta där man var.
+  useEffect(() => { setAvbruten(avbrutenResa()) }, [])
+  useEffect(() => {
+    if (fas !== 'resa' || satt === 'prov') return
+    const spara = () => sparaResa({ l: L.id, r: riktning, t: tur, s: sprak, barn, satt, fran: avgick.current, horda: [...m.current.horda] })
+    spara()
+    const id = window.setInterval(spara, 30_000)
+    return () => window.clearInterval(id)
+  }, [fas, satt, L, riktning, tur, sprak, barn, horda])
+  useEffect(() => { setMorkt(ljusUte(new Date(), L.lat0, L.rutt[0]![1]) === 'kvall') }, [L])
+
   // Han får aldrig verka trasig. Blir det tyst för länge på båten säger han något kort.
   useEffect(() => {
-    if (fas !== 'resa' || satt !== 'gps') return
+    if (fas !== 'resa' || satt !== 'gps' || (lugnt && riktning === 'hem')) return
     const alla = snackFor(L, riktning, sprak, barn), sagtVid = new Map<string, number>()
     let sagt = 0
     const id = window.setInterval(() => {
@@ -608,7 +632,7 @@ export default function OmbordVy() {
       beratta(hitta(snack)!, { klocka: l.horda.has(KLOCKSNACK) })
     }, 1000)
     return () => window.clearInterval(id)
-  }, [fas, satt, L, riktning, sprak, barn, plan, slutMin, hitta, beratta])
+  }, [fas, satt, L, riktning, sprak, barn, plan, slutMin, hitta, beratta, lugnt])
   const ladeUt = () => { ankare.current = { tid: 0, vid: Date.now() }; setGps('tabell') }
 
   // Skärmen ska inte slockna mitt i en historia.
@@ -871,7 +895,7 @@ export default function OmbordVy() {
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
             {still && <Stillbild linje={L} topp={60} botten={tackt ?? 0} />}
-            <OmbordKarta linje={L} nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={o && window.innerWidth < 900 ? 280 : nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
+            <OmbordKarta sprak={sprak} linje={L} nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={o && window.innerWidth < 900 ? 280 : nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
               onNal={vidNal} onKlar={() => setBilder(true)} sankt={sankt} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">
@@ -938,6 +962,23 @@ export default function OmbordVy() {
                     {variant && variant.sprak.includes(sprak) && <Val kort namn="Vilken berättelse?" varde={L.id} satt={v => { valj(); setLinjeId(v) }} val={[[bas.id, 'I dag', 'Dagens tur'], [variant.id, '1719, 12+', 'Resan 1719, från 12 år']]} />}
                   </div>
                 </div>
+                {avbruten && inbjudan === null && (
+                  <div className="ob-bjuden" role="status">
+                    <p>{RESAN[sprak].mitt}</p>
+                    <button type="button" className="ob-start" onClick={() => {
+                      const r = avbruten
+                      vack(L.ljud[ljudnyckel(L, sprak, 'hej', riktning)]?.src)
+                      rort.current = true; fortsatt.current = r
+                      setLinjeId(r.l); setRiktning(r.r); setTur(r.t); setSprak(r.s); setBarn(r.barn); setStartaNu(r.satt)
+                    }}><PlayIkon />{RESAN[sprak].fortsatt}</button>
+                  </div>
+                )}
+                {hort.length > 3 && (
+                  <div className="ob-hort"><Val namn={RESAN[sprak].hort} varde={L.variantAv ? 'variant' : lugnt ? 'lugnt' : 'igen'}
+                    satt={v => { valj(); setLugnt(v === 'lugnt'); setLinjeId(v === 'variant' && variant ? variant.id : bas.id) }}
+                    val={[['igen', RESAN[sprak].igen], ...(variant?.sprak.includes(sprak) ? [['variant', 'Resan 1719'] as ['variant', string]] : []), ['lugnt', RESAN[sprak].lugnt]]} /></div>
+                )}
+                {morkt && <p className="ob-under">{RESAN[sprak].morkt}</p>}
                 {fraga === 'hall' ? (
                   <div className="ob-bjuden" role="status">
                     <p>{t.fragaHall}</p>
@@ -964,21 +1005,14 @@ export default function OmbordVy() {
                     </div>
                   </>
                 )}
-                {fraga === 'tur' && (
-                  <div className="ob-ruta ob-fraga">
-                    <span role="status">{t.fragaTur}</span>
-                    <div className="ob-val">{valjHall}</div>
-                  </div>
-                )}
-                {fraga !== 'bat' && <div className="ob-smala">
-                    <button type="button" className="ob-lankknapp" onClick={ombord}>{t.ombord}</button>
-                    {nara !== false && <button type="button" className="ob-lankknapp" onClick={() => borja('prov')}>{t.hemma}</button>}
+                {fraga !== 'bat' && nara !== false && <div className="ob-smala">
+                    <button type="button" className="ob-lankknapp" onClick={() => borja('prov')}>{t.hemma}</button>
                   </div>}
                 {/* På datorn finns ingen ficka. */}
                 {nara !== false && <Ficklank linje={L} riktning={riktning} tur={tur} sprak={sprak} barn={barn} />}
                 <div className="ob-egenruta">
                   <span>{t.egenFraga}</span>
-                  <Link href="/ombord/egen" prefetch={false} className="ob-start ob-start-ljus" style={{ textDecoration: 'none' }}><Icon name="sailboat" size={18} stroke={2.2} linje />{t.egen}</Link>
+                  <Link href={`/ombord/egen?s=${sprak}`} prefetch={false} className="ob-start ob-start-ljus" style={{ textDecoration: 'none' }}><Icon name="sailboat" size={18} stroke={2.2} linje />{t.egen}</Link>
                 </div>
                 {sprak === 'sv' && <div className="ob-egenruta">
                   <span>Inte på båten?</span>

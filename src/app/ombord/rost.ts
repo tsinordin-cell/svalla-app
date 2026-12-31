@@ -60,7 +60,7 @@ export function vack(fil?: string) {
     void ljudyta.resume()
   } catch { /* äldre webbläsare får vara utan klocka */ }
   if (!fil || spelare) return
-  const a = new Audio(fil)
+  const a = new Audio(sparade.get(fil) ?? fil)
   spelare = a
   a.muted = true
   a.play().then(() => { if (a.muted) { a.pause(); a.currentTime = 0 } }).catch(() => {}).finally(() => { a.muted = false })

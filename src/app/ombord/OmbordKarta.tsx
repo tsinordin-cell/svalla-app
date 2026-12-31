@@ -14,6 +14,7 @@ import { hamtaRutor, skapaScen, varmUpp, type Nal, type Sankt, type Scen, type V
 import { Farja } from './ikoner'
 import { ljusUte, valtLjus } from './ljus'
 import type { Bat } from './typer'
+import type { Sprak } from './data'
 import { VAXHOLM } from './linjer'
 import type { Linje } from './linjetyp'
 
@@ -42,11 +43,20 @@ type Props = {
   /** Det som sjunker i vattnet medan svaret berättas. */
   sankt?: Sankt | null
   etikett: string
+  sprak?: Sprak
+  /** Fylls med en fråga till kartan: är allt som syns just nu hämtat? */
+  laddad?: MutableRefObject<(() => boolean) | null>
   /** Kartan syns. Då är nätet ledigt för resten. */
   onKlar?: () => void
 }
 
-export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, sankt = null, etikett, onKlar }: Props) {
+const UTAN_KARTA = {
+  sv: 'Den här webbläsaren saknar stöd för kartgrafik. Thorkel går att lyssna på ändå.',
+  en: 'This browser cannot draw the map. You can still listen to Thorkel.',
+  de: 'Dieser Browser kann die Karte nicht zeichnen. Thorkel kannst du trotzdem hören.',
+} as const
+
+export default function OmbordKarta({ sprak = 'sv', nalar, bat, linje = VAXHOLM, vy, tackt, luftTopp = 60, luftHoger = 0, onNal, foljText, folj, egen, sankt = null, etikett, laddad, onKlar }: Props) {
   const ruta = useRef<HTMLDivElement>(null)
   const scen = useRef<Scen | null>(null)
   const nu = useRef({ nalar, vy, tackt, luftTopp, luftHoger, onNal, onKlar })
@@ -122,10 +132,11 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
   const sankNyckel = sankt && JSON.stringify(sankt)
   useEffect(() => { scen.current?.sank(sankNyckel ? JSON.parse(sankNyckel) as Sankt : null) }, [sankNyckel, nr])
   useEffect(() => { scen.current?.folj() }, [folj])
+  useEffect(() => { if (laddad) laddad.current = () => scen.current?.laddad() ?? false }, [laddad])
   useEffect(() => { if (egen) scen.current?.egen(egen.lat, egen.lng, egen.kurs) }, [egen, nr])
   useEffect(() => { scen.current?.luft(luftTopp, tackt, luftHoger) }, [luftTopp, tackt, luftHoger])
 
-  if (fel) return <div className="ob-yta"><KartaUtanWebGL text="Den här webbläsaren saknar stöd för kartgrafik. Thorkel går att lyssna på ändå." /></div>
+  if (fel) return <div className="ob-yta"><KartaUtanWebGL text={UTAN_KARTA[sprak]} /></div>
   return (
     <div className={klar ? 'ob-scen ob-scen-klar' : 'ob-scen'} data-ljus={ljus} data-eld={linje.mork || undefined}>
       <div ref={ruta} className="ob-yta" role="region" aria-label={etikett} />

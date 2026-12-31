@@ -9,14 +9,15 @@ import type * as MapLibre from 'maplibre-gl'
 import type { Bat } from './typer'
 import type { Linje } from './linjetyp'
 import { LINJER } from './linjer'
-import { mjukKurs, mjukPlats, oversikt, tillPunkt } from './linje'
+import { mjukKurs, mjukPlats, oversikt, ryms, tillPunkt } from './linje'
 import { ljusUte, sol, valtLjus, type Ljus } from './ljus'
 import { krockar, sarade, stangTill, type Huvud } from './figurer'
 
 export type Lage = 'vantar' | 'nasta' | 'nu' | 'klar'
 export type Nal = { id: string; namn: string; lat: number; lng: number; lage: Lage; liten?: boolean }
 export type Vy =
-  | { typ: 'allt' }
+  /** Hela turen eller alla nålar. Med `bara` ryms just de nålarna. */
+  | { typ: 'allt'; bara?: string[] }
   | { typ: 'bat'; sida: 'h' | 'v' }
   /** Framme: ett lugnt varv runt färjan. */
   | { typ: 'runt' }
@@ -255,6 +256,8 @@ export type Scen = {
   nalar(lista: Nal[]): void
   /** behallFri: den som har dragit i kartan får stå kvar där. */
   vy(v: Vy, behallFri?: boolean): void
+  /** Allt som syns just nu är hämtat och ritat. */
+  laddad(): boolean
   luft(topp: number, botten: number, hoger: number): void
   folj(): void
   /** Egen båt, utan linje: färjan ligger där telefonen är. */
@@ -430,14 +433,9 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     if (vy.typ === 'allt') {
       const s = map.getContainer()
       if (o.bat) return { ...oversikt(L, s.clientWidth, s.clientHeight, topp, botten), p: 34, b: 0 }
-      const pts = nal.map(n => [n.lng, n.lat] as Punkt)
+      const bara = vy.bara, pts = nal.filter(n => !bara || bara.includes(n.id)).map(n => [n.lng, n.lat] as Punkt)
       if (pts.length === 0) return { c: start.center, z: start.zoom, p: 0, b: 0 }
-      const g = pts.reduce((a, p) => a.extend(p), new ML.LngLatBounds(pts[0]!, pts[0]!))
-      const w = Math.max(120, s.clientWidth - 120), h = Math.max(120, s.clientHeight - topp - botten - 130)
-      const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
-      const zx = Math.log2((w * 360) / (512 * Math.max(0.01, g.getEast() - g.getWest())))
-      const zy = Math.log2((h * 2 * Math.PI) / (512 * Math.max(0.0002, y(g.getNorth()) - y(g.getSouth()))))
-      return { c: [g.getCenter().lng, g.getCenter().lat], z: Math.min(12.5, zx, zy + 0.1), p: 34, b: 0 }
+      return { ...ryms(pts, s.clientWidth, s.clientHeight, topp, botten), p: 34, b: 0 }
     }
     const kurs = o.bat ? (mjukKurs(o.bat.current.km, L) * 180) / Math.PI + (o.bat.current.riktning === 'hem' ? 180 : 0) : 0
     // Kameran står på andra sidan båten än ön, så att ön alltid ligger bakom färjan.
@@ -588,6 +586,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     folj: taTillbaka,
     egen(lat, lng, kurs) { egen = { lat, lng, kurs }; if (!skepp) byggSkepp() },
     frys() { fryst = true; ruta.inert = true },
+    laddad: () => visad && !slut && map.areTilesLoaded(),
     sank(v) {
       if (!v) {
         const b = sankt
