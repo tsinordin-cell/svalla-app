@@ -2201,7 +2201,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "barnvanliga-batresor-skargarden",
     title: "Båttur med barn i Stockholms skärgård: biljetter och barnvagn",
     excerpt: "Båt med barn i Stockholm: vad barn betalar på Waxholmsbolaget, SL och Cinderellabåtarna, barnvagn ombord och båttur med barn till Vaxholm och Grinda.",
-    category: "Transport", emoji: "⛴", readTime: "8 min", fullContent: true,
+    category: "Transport", emoji: "⛴", readTime: "8 min", fullContent: true, topics: ['barn'],
     faqs: [
       // KÄLLA: https://sl.se/reseplanering/var-trafik/pendelbatarna — "Djurgårdsfärjan går mellan Räntmästartrappan/Slussen och Allmänna gränd på Djurgården, via Skeppsholmen."; https://sl.se/aktuellt/puls/upptack-stockholm-med-pendelbat — "Väljer du att hoppa av vid Allmänna gränd ligger ett flertal kända besöksmål bara några hundra meter bort, exempelvis Gröna Lund, Abbamuseet, Skansen och Vasamuseet."; https://www.waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme"; https://sl.se/reseplanering/att-resa-med-sl/barns-resor-och-res-med-barn — "Du som är över 18 år och har en SL-biljett får ta med dig sex barn som fyllt 7 men inte 12 år utan kostnad alla dagar i veckan året om." (läst 2026-12-21)
       { q: "Vilken båttur i Stockholm passar med barn?", a: "För en kort första tur: SL:s pendelbåtar med vanlig SL-biljett, till exempel Djurgårdsfärjan från Slussen till Allmänna gränd, där Gröna Lund, Skansen och Vasamuseet ligger några hundra meter bort. Vill ni längre ut i skärgården tar Waxholmsbolagets båt från Strömkajen till Vaxholm en timme, och med SL-biljett får den som är över 18 år ta med sex barn mellan 7 och 11 år utan kostnad, alla dagar året om." },
@@ -5175,8 +5175,8 @@ export const GUIDES: GuideMeta[] = [
   {
     slug: "sportlov-skargarden",
     title: "Sportlov 2027 i skärgården: veckor, båtar och vad som har öppet",
-    excerpt: "Sportlov 2027 i skärgården: vecka 7 i Göteborg, vecka 8 i Strömstad och Helsingborg, vecka 9 i Stockholm och vecka 10 i Umeå. Öar du hinner till på en dag och ställen med program för barn.",
-    category: "Säsong", emoji: "⛸️", readTime: "7 min", fullContent: true, topics: ['familj'],
+    excerpt: "Vecka 7 i Göteborg, vecka 8 i Strömstad och Helsingborg, vecka 9 i Stockholm. Se sportlovets veckor vid kusten, öar ni hinner till på en dag och vad som har öppet för barn.",
+    category: "Säsong", emoji: "⛸️", readTime: "7 min", fullContent: true, topics: ['barn'],
     faqs: [
       // KÄLLA: goteborg.se — "Sportlov den 15 – 19 februari (vecka 7)"; https://www.stromstad.se/barnochutbildning/lasarstiderledigheterlovschema.4.fc6ae6c153c5fdf8ad12a8f.html — "v 8 måndag 22 februari - fredag 26 februari (Sportlov)"; grundskola.stockholm — "Sportlov, vecka 9: 1–5 mars"; https://www.umea.se/forskolaskolaochutbildning/grundskola/lasarstiderochlov.4.27a2de8b172da059ace1ee0.html — "Sportlov: Vecka 10, 2027-03-08–2027-03-12" (läst 2026-12-31)
       { q: "Vilken vecka är sportlovet 2027?", a: "Det skiljer mellan kommunerna. Göteborg, Öckerö och Tjörn {{fran:2027-03-13|har|hade}} vecka 7 (15 till 19 februari), Strömstad, Lysekil, Orust, Helsingborg, Trelleborg, Karlshamn, Kalmar och Västervik vecka 8 (22 till 26 februari), Stockholm, Värmdö, Vaxholm, Haninge, Norrtälje, Gotland och Luleå vecka 9 (1 till 5 mars) och Umeå och Örnsköldsvik vecka 10 (8 till 12 mars). Fristående skolor kan ha andra datum." },
@@ -5416,7 +5416,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "barnfamilj-stockholms-skargard",
     title: "Bästa öarna i Stockholms skärgård med barn? Bad, båt och boende",
     excerpt: "Öarna i Stockholms skärgård med barn: Fjäderholmarna, Vaxholm, Grinda och Arholma, sandstränder nära Stockholm och vad som gäller för barnbiljett och barnvagn.",
-    category: "Praktisk", emoji: "👨‍👩‍👧", readTime: "7 min", fullContent: true,
+    category: "Praktisk", emoji: "👨‍👩‍👧", readTime: "7 min", fullContent: true, topics: ['barn'],
     faqs: [
       // KÄLLA: https://www.explorearchipelago.com/sv/sthlm/mellersta-skargarden/fjaderholmarna — "Badar gör du från klippor med utsikt över Stockholms inlopp och vid de små sandstränderna."; https://www.waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme"; https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/grinda.html — "Grinda har fina barnvänliga bad både vid den södra och norra ångbåtsbryggan." Restiden ändrad 2026-11-18 till rederiernas egna uppgifter: Fjäderholmsguiden 2026 (Kungliga Djurgårdsförvaltningen) — "Under den 25 minuter långa båtresan"; stromma.com — "Turens längd: 30 min".
       // KÄLLA: https://www.kungligaslotten.se/download/18.16d82aa19d24cb639bac92/1774540689906/Fjaderholmsguiden_KDF_2026.pdf — "Take the boat from Slussen or Nybroplan to these historic islands | During the 25-minute boat trip"; https://fjaderholmarna.se/ — "Fjäderholmarna har nu säsongsöppet till och med 13 september." (läst 2026-12-21)
