@@ -521,8 +521,8 @@ export type SokVal = {
 /**
  * Så länge prövar en levande sökning mellan två kuststräckor nya portar när
  * en väg redan finns. Den port som uppskattas ge kortast väg prövas först.
- * MÄTT 2026-12-31 utan färdiga ben: Sandhamn till Västervik (223 km) tar 21 s
- * med alla tolv portar prövade, Grisslehamn till Västervik (315 km) 73 s.
+ * MÄTT 2026-12-31 utan färdiga ben: Sandhamn till Västervik (222 km) tar 31 s
+ * med alla 17 portar prövade, Grisslehamn till Västervik (315 km) 107 s.
  * Hamn till hamn svarar därför ur färdigräknade ben (skarvben.ts) och når
  * aldrig gränsen.
  */

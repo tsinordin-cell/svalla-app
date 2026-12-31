@@ -6,8 +6,9 @@
  * fågelvägen: portarna närmast den ligger ofta innanför land. MÄTT
  * 2026-12-31 med portarna prövade i fågelvägens ordning och åtta sekunders
  * gräns: Strömkajen till Västervik blev 8,2 km längre än den bästa vägen och
- * Grisslehamn till Västervik 11,6 km längre. Med alla tolv portar prövade tog
- * samma rutter 48 och 73 s.
+ * Grisslehamn till Västervik 11,6 km längre (mätt med de tolv portar som
+ * fanns då). Med alla 17 portar sökta på nytt tar samma rutter 57 och 107 s
+ * (scripts/kontrollera-skarv.ts).
  *
  * Därför räknas benet från varje hamn till varje port i förväg
  * (scripts/bygg-skarvben.ts, filen data/strackor/skarvben.json). En rutt
