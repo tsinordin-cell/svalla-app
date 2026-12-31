@@ -1,0 +1,4 @@
+{
+  "_kommentar": "Broregistret för kuststräckan Landsort till Västervik: varje bro som en rutt går under, med läst segelfri höjd. Samma fält och samma regler som src/lib/data/broregister.json (docs/ARBETSREGLER.md, Ny hamn, rutt eller passage). Broar i överlappet mot Stockholms sträcka (norr om 58,70 N och öster om 17,20 O) står i Stockholms register, inte här. En bro som saknas här får raden om en bro som saknas i registret, med okänd höjd.",
+  "broar": []
+}

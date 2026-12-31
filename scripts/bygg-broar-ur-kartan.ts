@@ -37,8 +37,15 @@
  * brons namn. Planeraren säger då rätt sak om stället (en bro, och vad vi vet
  * om höjden), men namnet kan vara grannens.
  *
- *   npx tsx scripts/bygg-broar-ur-kartan.ts            skriver filen
- *   npx tsx scripts/bygg-broar-ur-kartan.ts --kontroll jämför med filen som finns
+ * EN FIL PER KUSTSTRÄCKA (2026-12-31). Utan --stracka gäller Stockholms
+ * karta, register och fil, som förut. Med --stracka=<id> gäller sträckans
+ * karta (KANDA_STRACKOR i src/lib/kuststrackor.ts) och filerna med samma namn
+ * under src/lib/data/strackor/<id>/. I överlappet mellan två sträckor står en
+ * brodel i bådas filer. En bro där står i den första sträckans register.
+ *
+ *   npx tsx scripts/bygg-broar-ur-kartan.ts                     skriver Stockholms fil
+ *   npx tsx scripts/bygg-broar-ur-kartan.ts --stracka=<id>      skriver sträckans fil
+ *   npx tsx scripts/bygg-broar-ur-kartan.ts [--stracka=<id>] --kontroll   jämför med filen som finns
  *
  * Kräver nätet första gången (kartrutorna sparas i node_modules/.cache/kustlinje).
  */
@@ -46,11 +53,16 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import Pbf from 'pbf'
 import { VectorTile } from '@mapbox/vector-tile'
-import { pointOnLand, inMaskCoverage, iPassagezon } from '../src/lib/landMask'
+import { KANDA_STRACKOR } from '../src/lib/kuststrackor'
 import { hamtaRutor } from './lib/kartvatten.mjs'
-import register from '../src/lib/data/broregister.json'
+import { strackansFiler } from './lib/stracka.mjs'
 
-const UT = 'src/lib/data/broar-i-kartan.json'
+const FILER = strackansFiler(process.cwd())
+const STRACKA = KANDA_STRACKOR.find(s => s.id === (FILER.id ?? 'stockholm'))
+if (!STRACKA) { console.error(`okänd sträcka: ${FILER.id}. Kända: ${KANDA_STRACKOR.map(s => s.id).join(', ')}`); process.exit(1) }
+const { pointOnLand, inMaskCoverage, iPassagezon } = STRACKA.karta
+const register = FILER.las('broregister.json') as { broar: Array<{ namn: string; vid: number[][] }> }
+const UT = FILER.id ? `src/lib/data/strackor/${FILER.id}/broar-i-kartan.json` : 'src/lib/data/broar-i-kartan.json'
 const Z = 14, N = 2 ** Z
 /** Så långt från en vid-punkt får en brodel ligga för att knytas till bron, i meter. */
 const VID_M = 15
@@ -60,8 +72,13 @@ const INTILL_M = 25
 const LANGST_M = 900
 /** Prov per kartruta åt varje håll när rutorna med vatten och land letas upp. */
 const PROV = 64
-/** Rastrets utbredning, med marginal. Rutor utanför rastret faller bort i provet. */
-const OMRADE = { s: 57, n: 61.5, w: 15.5, e: 20.5 }
+/**
+ * Sträckans yta, med marginal. Rutor utanför rastret faller bort i provet.
+ * Stockholms ruta står kvar som den var, så att filen blir densamma.
+ */
+const OMRADE = FILER.id
+  ? { s: STRACKA.omfang.s - 0.1, n: STRACKA.omfang.n + 0.1, w: STRACKA.omfang.w - 0.2, e: STRACKA.omfang.e + 0.2 }
+  : { s: 57, n: 61.5, w: 15.5, e: 20.5 }
 
 const rutaX = (lng: number) => Math.floor(((lng + 180) / 360) * N)
 const rutaY = (lat: number) => Math.floor(((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * N)
@@ -179,7 +196,7 @@ async function bygg(): Promise<{ karta: string; rutor: number; delar: Del[] }> {
   delar.sort((a, b) => a.p[0]![0]! - b.p[0]![0]! || a.p[0]![1]! - b.p[0]![1]! || a.k.localeCompare(b.k) || a.p.length - b.p.length)
 
   // Knyt delarna till broregistret.
-  const broar = (register as { broar: Array<{ namn: string; vid: number[][] }> }).broar
+  const broar = register.broar
   for (const d of delar) {
     let bast = VID_M, vem = -1
     broar.forEach((bro, i) => {

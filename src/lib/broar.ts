@@ -8,9 +8,10 @@
  * eller Lidingöbron utan ett ord.
  *
  * HUR: ruttens linje korsas med kartans brodelar
- * (src/lib/data/broar-i-kartan.json, byggd av scripts/bygg-broar-ur-kartan.ts
- * för allt vatten i rastret där en bro kan finnas). En del som är knuten till
- * en bro i src/lib/data/broregister.json ger den bron. En del som inte är
+ * (broar-i-kartan.json för varje kuststräcka, byggd av
+ * scripts/bygg-broar-ur-kartan.ts för allt vatten i sträckans raster där en
+ * bro kan finnas). En del som är knuten till en bro i sträckans
+ * broregister.json ger den bron. En del som inte är
  * knuten ger en träff utan bro: planeraren säger då att bron saknas i
  * registret och att höjden inte är känd. Så syns också en bro som ingen har
  * lagt in, på vilken rutt som helst.
@@ -18,8 +19,7 @@
  * Det som räknas är att linjen korsar brodelen. En rutt som slutar vid en
  * brygga intill bron, eller går förbi brofästet, får ingen träff.
  */
-import karta from './data/broar-i-kartan.json'
-import register from './data/broregister.json'
+import { kuststrackor, type Kuststracka } from './kuststrackor'
 import passager from './data/farbara-passager.json'
 
 export type Bro = {
@@ -39,7 +39,63 @@ export type Bro = {
   kalla: string
 }
 
-export const BROAR: Bro[] = (register as { broar: Bro[] }).broar
+/** En brodel i kartan: k = slag, s = underslag, b = brons plats i sträckans register, p = [lat, lng, lat, lng, ...]. */
+export type Brodel = { k: string; s?: string; b?: number; p: number[] }
+
+/** En sträckas broar: kartans brodelar över sträckans vatten, och sträckans register. */
+export type Brofil = { karta: string; delar: Brodel[]; register: Bro[] }
+
+// ─── EN FIL PER KUSTSTRÄCKA (2026-12-31) ─────────────────────────────────────
+// Varje sträcka har sina brodelar och sitt register (broar i kuststrackor.ts),
+// byggda med scripts/bygg-broar-ur-kartan.ts ur samma kartrutor. Här slås de
+// ihop för sträckorna i listan. I överlappet mellan två sträckor står samma
+// brodel i båda filerna, punkt för punkt lika, och tas med en gång. De två
+// filerna är inte lika där: en del tas med när den ligger intill vatten i
+// sträckans raster, och rutnäten ligger inte kant i kant (MÄTT 2026-12-31:
+// 13 delar i båda, 13 bara söderut, 1 bara i Stockholms). En rutt kan sökas
+// i vilken av kartorna som helst, så båda filernas delar gäller. Är delen
+// knuten till en bro i den ena filen gäller den bron.
+
+type Samlat = { for: readonly Kuststracka[]; broar: Bro[]; delar: Array<{ bro: Bro | null; p: number[] }> }
+let _samlat: Samlat | null = null
+/** Varje sträcka av en brodel: [lat1, lng1, lat2, lng2, delens nummer]. Räknas om när listan över kuststräckor byts. */
+let strackor: Float64Array | null = null
+let nat: Map<number, number[]> | null = null
+
+function samlat(): Samlat {
+  const lista = kuststrackor()
+  if (_samlat && _samlat.for === lista) return _samlat
+  const broar: Bro[] = []
+  const delar: Samlat['delar'] = []
+  const plats = new Map<string, number>()
+  for (const s of lista) {
+    const fil = s.broar()
+    broar.push(...fil.register)
+    for (const d of fil.delar) {
+      const bro = d.b === undefined ? null : fil.register[d.b]!
+      const nyckel = `${d.k}|${d.p.join(',')}`
+      const finns = plats.get(nyckel)
+      if (finns === undefined) { plats.set(nyckel, delar.length); delar.push({ bro, p: d.p }) }
+      else if (bro && !delar[finns]!.bro) delar[finns] = { bro, p: d.p }
+    }
+  }
+  _samlat = { for: lista, broar, delar }
+  strackor = null
+  nat = null
+  return _samlat
+}
+
+/** Broarna i registret, för varje sträcka i listan som gäller nu, i listans ordning. */
+export function allaBroar(): Bro[] {
+  return samlat().broar
+}
+
+/**
+ * Broarna i registret för sträckorna i drift, som listan såg ut när filen
+ * lästes in. Kod som ska följa en lista satt med medStrackor använder
+ * allaBroar().
+ */
+export const BROAR: Bro[] = allaBroar()
 
 const OPPNAS_I_PASSAGE = new Set(
   (passager as unknown as { passager: Array<{ namn: string; oppningsbarBro?: unknown }> }).passager
@@ -57,7 +113,7 @@ export function arFastBro(bro: Bro): boolean {
 
 /** Varje brodel i kartan som en linje: [lat, lng, lat, lng, ...], och bron den hör till (null om den saknas i registret). */
 export function brodelar(): Array<{ bro: Bro | null; p: number[] }> {
-  return DELAR.map(d => ({ bro: d.b === undefined ? null : BROAR[d.b]!, p: d.p }))
+  return samlat().delar
 }
 
 export type Brotraff = {
@@ -68,21 +124,16 @@ export type Brotraff = {
   lng: number
 }
 
-type Del = { k: string; s?: string; b?: number; p: number[] }
-const DELAR = (karta as { delar: Del[] }).delar
-
 /** Rutnätets storlek i grader. En ruta är cirka 1,1 km gånger 0,6 km. */
 const NAT = 0.01
 /** Träffar på okända broar närmare varandra än så här räknas som samma bro, i meter. */
 const SAMMA_BRO_M = 150
 
-/** Varje sträcka av en brodel: [lat1, lng1, lat2, lng2, delens nummer]. */
-let strackor: Float64Array | null = null
-let nat: Map<number, number[]> | null = null
 const nyckel = (gx: number, gy: number): number => gx * 100_000 + gy
 
-function index(): { strackor: Float64Array; nat: Map<number, number[]> } {
-  if (strackor && nat) return { strackor, nat }
+function index(): { strackor: Float64Array; nat: Map<number, number[]>; delar: Samlat['delar'] } {
+  const DELAR = samlat().delar
+  if (strackor && nat) return { strackor, nat, delar: DELAR }
   let antal = 0
   for (const d of DELAR) antal += d.p.length / 2 - 1
   const s = new Float64Array(antal * 5), n = new Map<number, number[]>()
@@ -103,7 +154,7 @@ function index(): { strackor: Float64Array; nat: Map<number, number[]> } {
   })
   strackor = s
   nat = n
-  return { strackor: s, nat: n }
+  return { strackor: s, nat: n, delar: DELAR }
 }
 
 const meter = (aLat: number, aLng: number, bLat: number, bLng: number): number =>
@@ -115,7 +166,7 @@ const meter = (aLat: number, aLng: number, bLat: number, bLng: number): number =
  */
 export function broarLangsRutt(path: Array<[number, number]> | null): Brotraff[] {
   if (!path || path.length < 2) return []
-  const { strackor: s, nat: n } = index()
+  const { strackor: s, nat: n, delar } = index()
   const traffar: Brotraff[] = []
   for (let i = 0; i + 1 < path.length; i++) {
     const [aLat, aLng] = path[i]!, [bLat, bLng] = path[i + 1]!
@@ -140,8 +191,7 @@ export function broarLangsRutt(path: Array<[number, number]> | null): Brotraff[]
     }
     pa.sort((x, y) => x.t - y.t)
     for (const { t, del } of pa) {
-      const b = DELAR[del]!.b
-      const bro = b === undefined ? null : BROAR[b]!
+      const bro = delar[del]!.bro
       const lat = aLat + (bLat - aLat) * t, lng = aLng + (bLng - aLng) * t
       const finns = bro
         ? traffar.some(x => x.bro === bro)

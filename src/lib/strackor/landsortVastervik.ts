@@ -22,12 +22,17 @@
  * är det Stockholms hamnar i överlappet. Bara havet är farbart: insjöar, åar
  * och hamnbassänger är land i rastret.
  *
+ * Kartans brodelar över sträckans vatten finns också (broar-i-kartan.json),
+ * så att en rutt under en bro alltid får en rad om den. Broregistret
+ * (broregister.json) fylls på med lästa höjder, bro för bro.
+ *
  * VAD SOM INTE FINNS ÄN, och som läggs in tillsammans med sträckans egna
  * hamnar: öppnade passager med mittlinjer, och kända grund. Djup finns inte
  * i någon sträcka.
  */
 import type { LandmaskData, Omfang } from '../landMask'
 import type { Omradesfil } from '../skyddsomraden'
+import type { Brofil } from '../broar'
 
 export const ID = 'landsort-vastervik'
 export const NAMN = 'Landsort till Västervik'
@@ -72,4 +77,13 @@ export function underlag(): LandmaskData {
 export function skyddsomraden(): Omradesfil {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   return require('../data/strackor/landsort-vastervik/tilltradesforbud.json') as Omradesfil
+}
+
+/** Kartans brodelar över sträckans vatten och sträckans broregister (broar.ts). Läses först här. */
+export function broar(): Brofil {
+  /* eslint-disable @typescript-eslint/no-require-imports */
+  const karta = require('../data/strackor/landsort-vastervik/broar-i-kartan.json') as Pick<Brofil, 'karta' | 'delar'>
+  const register = (require('../data/strackor/landsort-vastervik/broregister.json') as { broar: Brofil['register'] }).broar
+  /* eslint-enable @typescript-eslint/no-require-imports */
+  return { karta: karta.karta, delar: karta.delar, register }
 }

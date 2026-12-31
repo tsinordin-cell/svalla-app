@@ -16,6 +16,9 @@ import { kontrolleraUnderlag, STOCKHOLM } from './landMask'
 import { LANDSORT_VASTERVIK, STOCKHOLMS_KUST, kuststrackor, medStrackor, strackaFor, tacker } from './kuststrackor'
 import { OMFANG, underlag } from './strackor/landsortVastervik'
 import { STRACKANS_MARGINAL, skyddsomradenLangsRutt } from './skyddsomraden'
+import { allaBroar, broarLangsRutt, brodelar, type Bro } from './broar'
+import { stangningsNyckel } from './hojdsokning'
+import fardiga from './data/precomputed-routes.json'
 import { REGISTRET_HAMTAT } from './skyddsomradeText'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { DEPARTURES } from './planner-client'
@@ -191,12 +194,12 @@ describe('sträckan är inte i drift än', () => {
     expect(lasare(/data\/(land-raster|land-finmask|land-strandmask|passagezoner|tilltradesforbud|tilltradesforbud-rutor|kanda-grund)\.json|data\/strackor\/[a-z-]+\//)).toEqual([])
   })
 
-  it('en andra sträcka tas inte i drift förrän broar och passager längs en rutt finns per sträcka', () => {
-    // Broarna en rutt går under hittas i kartans brodelar (broar.ts), och
-    // raderna om trånga sund i passagefilen (farbaraPassager.ts). Båda filerna
-    // gäller Stockholms karta. En rutt i en annan sträcka hade gått under en
-    // bro utan att planeraren sa något. Läggs en sträcka till i STRACKOR ska
-    // listan här vara tom först.
+  it('en andra sträcka tas inte i drift förrän raderna om trånga sund finns per sträcka', () => {
+    // Raderna om trånga sund kommer ur passagefilen (farbaraPassager.ts), som
+    // gäller Stockholms karta. Detsamma gällde broarna (broar.ts) till
+    // 2026-12-31: en rutt i en annan sträcka hade gått under en bro utan att
+    // planeraren sa något. Ingen fil utanför registret får läsa någon av
+    // filerna direkt. Läggs en sträcka till i STRACKOR ska listan vara tom först.
     const filer: string[] = []
     const ga = (mapp: string): void => {
       for (const post of readdirSync(mapp, { withFileTypes: true })) {
@@ -207,10 +210,15 @@ describe('sträckan är inte i drift än', () => {
     }
     ga(join(process.cwd(), 'src'))
     const far = /src\/lib\/(kuststrackor|landMask)\.ts$|src\/lib\/strackor\//
-    const kvar = filer
-      .filter(f => !far.test(f) && readFileSync(f, 'utf8').split('\n').some(rad => /^import |require\(/.test(rad) && /data\/(broar-i-kartan|farbara-passager)\.json/.test(rad)))
+    const lasare = (data: RegExp): string[] => filer
+      .filter(f => !far.test(f) && readFileSync(f, 'utf8').split('\n').some(rad => /^import |require\(/.test(rad) && data.test(rad)))
       .map(f => f.slice(process.cwd().length + 1)).sort()
+    expect(lasare(/data\/(broar-i-kartan|broregister)\.json/)).toEqual([])
+    const kvar = lasare(/data\/farbara-passager\.json/)
     if (kuststrackor().length > 1) expect(kvar).toEqual([])
+    // Brodelarna och broregistret läses per sträcka sedan 2026-12-31. Kvar är
+    // passagefilen: raderna om trånga sund (farbaraPassager.ts), och uppgiften
+    // om att en bro över en passage öppnas (arFastBro i broar.ts).
     else expect(kvar).toEqual(['src/lib/broar.ts', 'src/lib/farbaraPassager.ts'])
   })
 
@@ -293,6 +301,110 @@ describe('skyddsområdena som planeraren visar, per sträcka', () => {
       expect(last).toBe(0)
       skyddsomradenLangsRutt([[58.6, 17.2], [58.5, 17.0]])
       expect(last).toBe(1)
+    })
+  })
+})
+
+describe('broarna en rutt går under, per sträcka', () => {
+  // VARFÖR: till 2026-12-31 fanns kartans brodelar bara för Stockholm. En
+  // rutt söderut hade gått under en bro utan att planeraren sa något.
+  const BADA = [STOCKHOLMS_KUST, LANDSORT_VASTERVIK]
+  const syd = LANDSORT_VASTERVIK.broar(), sthlm = STOCKHOLMS_KUST.broar()
+  const nyckel = (d: { k: string; p: number[] }) => `${d.k}|${d.p.join(',')}`
+  const iOverlappet = (d: { p: number[] }) => tacker(STOCKHOLMS_KUST, d.p[0]!, d.p[1]!)
+  // En bilväg över vatten vid Sankt Anna, långt söder om Stockholms karta.
+  const del = syd.delar.find(d => d.k === 'tertiary' && d.p[0]! > 58.02 && d.p[0]! < 58.04)!
+  /** En kort linje tvärs över delens mitt. */
+  const tvars = (d: { p: number[] }): Punkt[] => {
+    const i = Math.floor(d.p.length / 4) * 2
+    const [la1, ln1, la2, ln2] = [d.p[i - 2]!, d.p[i - 1]!, d.p[i]!, d.p[i + 1]!]
+    const mLat = (la1 + la2) / 2, mLng = (ln1 + ln2) / 2
+    const dLat = la2 - la1, dLng = (ln2 - ln1) * Math.cos((mLat * Math.PI) / 180)
+    const l = Math.hypot(dLat, dLng), k = 0.0005
+    return [[mLat - (dLng / l) * k, mLng + ((dLat / l) * k) / Math.cos((mLat * Math.PI) / 180)], [mLat + (dLng / l) * k, mLng - ((dLat / l) * k) / Math.cos((mLat * Math.PI) / 180)]]
+  }
+
+  it('sträckans brodelar är lästa ur samma kartversion som Stockholms och ligger i sträckans yta', () => {
+    // Faller testet: kör scripts/bygg-broar-ur-kartan.ts --stracka=landsort-vastervik.
+    expect(syd.karta).toBe(sthlm.karta)
+    expect(syd.delar.length).toBe(104)
+    for (const d of syd.delar) {
+      expect(d.p.length % 2).toBe(0)
+      let inne = false
+      for (let i = 0; i < d.p.length; i += 2) if (tacker(LANDSORT_VASTERVIK, d.p[i]!, d.p[i + 1]!)) inne = true
+      expect(inne, nyckel(d)).toBe(true)
+      if (d.b !== undefined) expect(syd.register[d.b], nyckel(d)).toBeDefined()
+    }
+  })
+
+  it('registrets broar har läst höjd, ligger utanför Stockholms yta och sitter på en brodel', () => {
+    for (const b of syd.register) {
+      expect(b.namn.length, b.namn).toBeGreaterThan(2)
+      expect(b.kalla.length, b.namn).toBeGreaterThan(20)
+      // Ingen bro står utan höjd: går talet inte att läsa stannar bron utanför registret, och raden säger att höjden är okänd.
+      expect(b.hojdOkand, b.namn).toBe(false)
+      expect(typeof b.segelfriHojdM, b.namn).toBe('number')
+      for (const q of b.vid) expect(tacker(STOCKHOLMS_KUST, q[0]!, q[1]!), b.namn).toBe(false)
+      expect(syd.delar.some(d => d.b === syd.register.indexOf(b)), b.namn).toBe(true)
+    }
+    expect(new Set([...sthlm.register, ...syd.register].map(b => b.namn)).size).toBe(sthlm.register.length + syd.register.length)
+  })
+
+  it('i överlappet tas en brodel som står i båda filerna med en gång', () => {
+    const iSthlm = new Set(sthlm.delar.map(nyckel))
+    const gemensamma = syd.delar.filter(d => iSthlm.has(nyckel(d)))
+    // MÄTT 2026-12-31: 13 delar står i båda filerna, alla i överlappet.
+    expect(gemensamma.length).toBe(13)
+    for (const d of gemensamma) expect(iOverlappet(d), nyckel(d)).toBe(true)
+    expect(brodelar().length).toBe(sthlm.delar.length)
+    medStrackor(BADA, () => expect(brodelar().length).toBe(sthlm.delar.length + syd.delar.length - gemensamma.length))
+    medStrackor([LANDSORT_VASTERVIK, STOCKHOLMS_KUST], () => expect(brodelar().length).toBe(sthlm.delar.length + syd.delar.length - gemensamma.length))
+    expect(brodelar().length).toBe(sthlm.delar.length)
+  })
+
+  it('en del som är knuten till en bro i den ena filen ger den bron, i vilken ordning sträckorna än står', () => {
+    const knuten = sthlm.delar.find(d => d.b !== undefined)!
+    const bro = sthlm.register[knuten.b!]!
+    const kopia = { ...LANDSORT_VASTERVIK, broar: () => ({ karta: syd.karta, delar: [{ k: knuten.k, p: knuten.p }], register: [] as Bro[] }) }
+    for (const lista of [[STOCKHOLMS_KUST, kopia], [kopia, STOCKHOLMS_KUST]]) {
+      medStrackor(lista, () => {
+        const traffar = brodelar().filter(d => d.p === knuten.p || d.p.join(',') === knuten.p.join(','))
+        expect(traffar.length).toBe(1)
+        expect(traffar[0]!.bro).toBe(bro)
+      })
+    }
+  })
+
+  it('en rutt under en bro söderut får en rad först när sträckan står i listan, och bron ur registret när den finns där', () => {
+    const vag = tvars(del)
+    expect(broarLangsRutt(vag)).toEqual([])
+    medStrackor(BADA, () => {
+      const traffar = broarLangsRutt(vag)
+      expect(traffar.length).toBe(1)
+      // Registret är tomt för bron: raden säger att bron saknas och att höjden inte är känd.
+      expect(traffar[0]!.bro).toBeNull()
+      expect(Math.abs(traffar[0]!.lat - (vag[0]![0] + vag[1]![0]) / 2)).toBeLessThan(0.0005)
+    })
+    const bro: Bro = { namn: 'Provbron', vid: [[del.p[0]!, del.p[1]!]], segelfriHojdM: 3, hojdOkand: false, kalla: 'Prov, inte en riktig bro.' }
+    const medBro = { ...LANDSORT_VASTERVIK, broar: () => ({ karta: syd.karta, delar: syd.delar.map(d => (d === del ? { ...d, b: 0 } : d)), register: [bro] }) }
+    medStrackor([STOCKHOLMS_KUST, medBro], () => {
+      expect(broarLangsRutt(vag).map(t => t.bro)).toEqual([bro])
+      expect(allaBroar()).toContain(bro)
+      expect(allaBroar().length).toBe(sthlm.register.length + 1)
+      // Höjdvalet följer samma lista: en båt på 5 m går inte under provbron på 3 m.
+      expect(stangningsNyckel(5).split('|')).toContain('Provbron')
+    })
+    expect(allaBroar()).not.toContain(bro)
+    expect(stangningsNyckel(5).split('|')).not.toContain('Provbron')
+    expect(broarLangsRutt(vag)).toEqual([])
+  })
+
+  it('Stockholms rutter får samma broar med sträckan i listan som utan', () => {
+    const rutter = (fardiga as unknown as { routes: Array<{ id: string; waypoints: Punkt[] }> }).routes.filter(r => r.waypoints?.length > 1)
+    const utan = rutter.map(r => broarLangsRutt(r.waypoints))
+    expect(utan.filter(t => t.length > 0).length).toBeGreaterThan(1000)
+    medStrackor(BADA, () => {
+      rutter.forEach((r, i) => expect(broarLangsRutt(r.waypoints), r.id).toEqual(utan[i]))
     })
   })
 })
