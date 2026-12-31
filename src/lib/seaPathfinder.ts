@@ -11,7 +11,9 @@
 
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
 // Kartfunktionerna hämtas genom kuststrackor.ts, som väljer karta efter var rutten går.
-import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './kuststrackor'
+import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten, iStracka, strackaFor, type Kuststracka } from './kuststrackor'
+import { overgangFor, sokOverSkarv, type Overgang } from './skarv'
+import { fardigtBen, uppskattaBen } from './skarvben'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
@@ -506,7 +508,23 @@ export type SokVal = {
    * (src/lib/hojdsokning.ts). Produktionens vanliga sökning sätter den aldrig.
    */
   baraRaster?: boolean
+  /**
+   * Bara för en rutt mellan två kuststräckor: klockslaget (Date.now()) då
+   * inga fler portar prövas om en väg redan finns. Utan värde gäller
+   * SKARV_TID_MS från sökningens början. Skript som räknar färdiga rutter
+   * sätter Infinity, så att varje port prövas.
+   */
+  skarvSlutMs?: number
 }
+
+/**
+ * Så länge prövar en levande sökning mellan två kuststräckor nya portar. Den
+ * port som ligger närmast fågelvägen prövas först och alltid klart. MÄTT
+ * 2026-12-31: Sandhamn till Västervik (223 km) tar 21 s med alla tolv portar
+ * prövade, Grisslehamn till Västervik (315 km) 73 s. Hamn till hamn ska
+ * därför svara ur färdigräknade ben, som inom en sträcka.
+ */
+const SKARV_TID_MS = 8000
 
 /**
  * Som findSeaPath men returnerar även vilken algoritm-tier som producerade rutten.
@@ -576,6 +594,81 @@ export function findSeaPathWithQuality(
   endLat: number,
   endLng: number,
   val: SokVal = {},
+): { path: Array<[number, number]> | null; quality: RouteQuality } {
+  // 2026-12-31: en rutt mellan två kuststräckor läggs ihop i skarven (skarv.ts).
+  // Annars söks och kontrolleras hela rutten i en och samma sträckas karta.
+  const o = overgangFor(startLat, startLng, endLat, endLng)
+  if (o) return sokMellanStrackor(o, startLat, startLng, endLat, endLng, val)
+  return iStracka(
+    strackaFor(startLat, startLng, endLat, endLng),
+    () => sokInomStracka(startLat, startLng, endLat, endLng, val),
+  )
+}
+
+/**
+ * En rutt mellan två kuststräckor: två ben som möts i en port i överlappet
+ * (skarv.ts). Varje ben söks i rutnätet i sin sträckas karta och kontrolleras
+ * mot land där. Ledgrafen, hamnskarvningen och den raka linjen används inte:
+ * de känner inte rastret, och en port ligger i öppet vatten långt från
+ * närmaste nod.
+ */
+function sokMellanStrackor(
+  o: Overgang,
+  startLat: number,
+  startLng: number,
+  endLat: number,
+  endLng: number,
+  val: SokVal,
+): { path: Array<[number, number]> | null; quality: RouteQuality } {
+  const INGEN = { path: null, quality: 'unavailable' as const }
+  const fardig = val.utanFardiga ? null : lookupPrecomputed(startLat, startLng, endLat, endLng)
+  if (fardig) return { path: fardig, quality: 'precomputed' }
+  // Samma spärrar för ruttens två ändar som i en sträcka (steg 0 och 0b i sokSjovag).
+  const [sStart, sMal] = o.borjarI === 'a' ? [o.a, o.b] : [o.b, o.a]
+  if (iStracka(sStart, () => vidAvskiltVatten(startLat, startLng)) || iStracka(sMal, () => vidAvskiltVatten(endLat, endLng))) return INGEN
+  if (
+    (!isNearShore(startLat, startLng) && !isKnownSeaHarbour(startLat, startLng)) ||
+    (!isNearShore(endLat, endLng) && !isKnownSeaHarbour(endLat, endLng))
+  ) return INGEN
+  const ben = (s: Kuststracka, a: [number, number], b: [number, number]): Array<[number, number]> | null => {
+    // Ett färdigräknat ben mellan en hamn och en port, om det finns (skarvben.ts).
+    if (!val.utanFardiga && val.marginal === undefined) {
+      const fardigt = fardigtBen(o, s, a, b)
+      if (fardigt) return fardigt
+    }
+    return sokSkarvben(s, a, b, val.marginal)
+  }
+  const path = sokOverSkarv(o, [startLat, startLng], [endLat, endLng], ben, {
+    slutMs: val.skarvSlutMs ?? Date.now() + SKARV_TID_MS,
+    uppskatta: (sida, punkt, port) => uppskattaBen(o, sida, punkt, port),
+  })
+  return path ? { path, quality: 'grid' } : INGEN
+}
+
+/**
+ * Ett ben av en rutt mellan två kuststräckor: rutnätets väg mellan två
+ * punkter i sträckans karta, kontrollerad mot land där. Null när ingen väg
+ * finns. Också för scripts/bygg-skarvben.ts, som räknar de färdiga benen.
+ */
+export function sokSkarvben(s: Kuststracka, a: [number, number], b: [number, number], marginal?: number): Array<[number, number]> | null {
+  return iStracka(s, () => {
+    const vag = findPathViaGrid(a[0], a[1], b[0], b[1], marginal)
+    if (!vag) return null
+    if (!validatePathLand(vag).ok) {
+      logger.info('seaPathfinder', `ben i ${s.id} underkänt av landkontrollen, porten ger ingen väg`)
+      return null
+    }
+    return vag
+  })
+}
+
+/** Sökningen i en sträcka, med sträckan låst (iStracka): varje kartanrop går i samma karta. */
+function sokInomStracka(
+  startLat: number,
+  startLng: number,
+  endLat: number,
+  endLng: number,
+  val: SokVal,
 ): { path: Array<[number, number]> | null; quality: RouteQuality } {
   // 2026-12-24 (kort de47716f): landkontrollen sitter HÄR, i biblioteket, och
   // gäller varje steg. Förut validerade bara waypoint-steget sin egen väg.

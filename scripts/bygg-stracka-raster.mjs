@@ -35,7 +35,7 @@
  * --ut skriver filen i en annan mapp, för provkörningar.
  * Kartrutorna hämtas från tiles.openfreemap.org och sparas i cachemappen.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync } from 'node:fs'
 import { fork } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'

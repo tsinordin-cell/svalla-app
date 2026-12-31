@@ -68,7 +68,7 @@
  * node_modules/.cache/kustlinje, samma som kontrollera-rutter-mot-kustlinje.ts).
  * `pbf` och `@mapbox/vector-tile` följer med maplibre-gl.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import Pbf from 'pbf'
 import { VectorTile } from '@mapbox/vector-tile'
@@ -141,7 +141,14 @@ export async function hamtaRutor(behov, cache = FORVALD_CACHE) {
     const url = rutmall.replace('{z}', String(Z)).replace('{x}', x).replace('{y}', y)
     const r = await fetch(url, { headers: { 'User-Agent': KLIENT } })
     if (!r.ok) throw new Error(`kartrutan ${url} gav HTTP ${r.status}`)
-    writeFileSync(fil, new Uint8Array(await r.arrayBuffer()))
+    // Skrivs under ett eget namn och byter sedan namn i ett steg. Byggskripten
+    // kör flera processer mot samma cache, och en process som såg en halvskriven
+    // ruta läste den som tom: allt i rutan blev land. MÄTT 2026-12-31: en
+    // körning som hämtade 4 689 rutor med tre processer gav 68 612 spärrade
+    // rutor i finmasken, mot 65 213 i två körningar med fylld cache.
+    const tillfallig = `${fil}.${process.pid}.tmp`
+    writeFileSync(tillfallig, new Uint8Array(await r.arrayBuffer()))
+    renameSync(tillfallig, fil)
   }
   return { mapp, karta }
 }

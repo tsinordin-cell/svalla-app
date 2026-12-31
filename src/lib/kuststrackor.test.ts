@@ -8,7 +8,7 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 import { STOCKHOLM, skapaLandmask } from './landMask'
-import { kuststrackor, medStrackor, nyStracka, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
+import { iStracka, lastStracka, latStracka, medStangt, slappSokminne, tacker, kuststrackor, medStrackor, nyStracka, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { M_PER_GRAD, provkarta, type Punkt } from './provkarta'
 
@@ -299,5 +299,165 @@ describe('medStrackor', () => {
   it('vägrar ett anrop som svarar med ett löfte, och återställer listan', () => {
     expect(() => medStrackor([stockholm, vast], async () => 1)).toThrow(/synkrona/)
     expect(kuststrackor()).toEqual([stockholm])
+  })
+})
+
+// ─── En karta byggs när den behövs, en rutt har en karta, broar stängs i kartan som söks (2026-12-31) ───
+
+describe('en sen sträcka', () => {
+  const S2 = 55.3, W2 = 13.0
+  const data2 = provkarta(S2, W2, 200, 200, () => false)
+  const yta = { s: data2.raster.bbox.s, w: data2.raster.bbox.w, n: data2.raster.bbox.n, e: data2.raster.bbox.e }
+
+  it('bygger kartan först när den läses, och bara en gång', () => {
+    const bygg = vi.fn(() => skapaLandmask(data2))
+    const sen = latStracka('sen', 'Sen', yta, bygg)
+    expect(sen.byggd()).toBe(false)
+    // Täckningen avgörs av ytan, utan att kartan byggs.
+    expect(tacker(sen, S2 + 0.01, W2 + 0.01)).toBe(true)
+    expect(tacker(sen, S2 - 0.01, W2 + 0.01)).toBe(false)
+    medStrackor([stockholm, sen], () => {
+      expect(strackaFor(S2 + 0.01, W2 + 0.01, S2 + 0.02, W2 + 0.02)).toBe(sen)
+      // Sökminnet släpps bara i byggda kartor: en obyggd karta byggs inte för det.
+      slappSokminne(0)
+      findRasterPath(59.3, 18.9, 59.31, 18.95)
+    })
+    expect(bygg).not.toHaveBeenCalled()
+    expect(sen.karta).toBe(sen.karta)
+    expect(bygg).toHaveBeenCalledTimes(1)
+    expect(sen.byggd()).toBe(true)
+  })
+
+  it('täckningen från ytan är samma svar som kartans egen', () => {
+    const sen = latStracka('sen', 'Sen', yta, () => skapaLandmask(data2))
+    for (const [lat, lng] of [[yta.s, yta.w], [yta.n, yta.w], [yta.s, yta.e], [yta.n - 1e-9, yta.e - 1e-9], [yta.s - 1e-9, yta.w], [(yta.s + yta.n) / 2, (yta.w + yta.e) / 2]] as Punkt[]) {
+      expect(tacker(sen, lat, lng), `${lat}, ${lng}`).toBe(sen.karta.inMaskCoverage(lat, lng))
+    }
+  })
+
+  it('en yta som inte är kartans ger ett fel när kartan byggs', () => {
+    const fel = latStracka('fel', 'Fel', { ...yta, n: yta.n + 0.1 }, () => skapaLandmask(data2))
+    expect(() => fel.karta).toThrow(/ytan för fel stämmer inte/)
+    expect(fel.byggd()).toBe(false)
+  })
+})
+
+describe('iStracka låser sträckan för en rutt', () => {
+  it('varje kartanrop går i den låsta sträckan, vad punkterna än är', () => {
+    const spion = { ...vast.karta, findRasterPath: vi.fn(vast.karta.findRasterPath), validatePathLand: vi.fn(vast.karta.validatePathLand), vagIRastervatten: vi.fn(vast.karta.vagIRastervatten), vidAvskiltVatten: vi.fn(vast.karta.vidAvskiltVatten), andeIVatten: vi.fn(vast.karta.andeIVatten) }
+    const last = nyStracka('last', 'Låst', spion)
+    medStrackor([stockholm, last], () => {
+      // Punkterna ligger i Stockholm. Utan lås väljs Stockholm, med lås den låsta.
+      iStracka(last, () => {
+        expect(lastStracka()).toBe(last)
+        findRasterPath(59.3, 18.9, 59.31, 18.95)
+        validatePathLand([[59.3, 18.9], [59.31, 18.95]])
+        vagIRastervatten([[59.3, 18.9], [59.31, 18.95]])
+        vidAvskiltVatten(59.3, 18.9)
+        andeIVatten(59.3, 18.9, 59.31, 18.95)
+      })
+      for (const f of [spion.findRasterPath, spion.validatePathLand, spion.vagIRastervatten, spion.vidAvskiltVatten, spion.andeIVatten]) expect(f).toHaveBeenCalledTimes(1)
+      expect(lastStracka()).toBeNull()
+      vidAvskiltVatten(59.3, 18.9)
+      expect(spion.vidAvskiltVatten).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  it('kan kapslas, är återställd efter ett fel, och tar inte ett löfte', () => {
+    iStracka(stockholm, () => {
+      iStracka(vast, () => expect(lastStracka()).toBe(vast))
+      expect(lastStracka()).toBe(stockholm)
+      expect(() => iStracka(vast, () => { throw new Error('pang') })).toThrow('pang')
+      expect(lastStracka()).toBe(stockholm)
+    })
+    expect(lastStracka()).toBeNull()
+    expect(() => iStracka(vast, () => Promise.resolve(1))).toThrow(/synkrona/)
+    expect(lastStracka()).toBeNull()
+  })
+
+  it('en väg som söks i en karta kontrolleras i samma karta', () => {
+    // Två kartor över samma yta: i den ena ligger en ö mitt i, i den andra inte.
+    const medO = nyStracka('med-o', 'Med ö', skapaLandmask(provkarta(S, W, N, N, (r, k) => r >= 180 && r < 220 && k >= 100 && k < 300)))
+    const utanO = nyStracka('utan-o', 'Utan ö', skapaLandmask(provkarta(S, W, N, N, () => false)))
+    const a = punkt(200, 50), b = punkt(200, 350)
+    medStrackor([medO, utanO], () => {
+      // Utan lås väljs den första kartan, med ön: den raka linjen är land.
+      expect(validatePathLand([a, b]).ok).toBe(false)
+      // Låst till kartan utan ö söks och kontrolleras vägen där: rak och godkänd.
+      const r = iStracka(utanO, () => ({ vag: findRasterPath(a[0], a[1], b[0], b[1])!, ok: validatePathLand([a, b]).ok }))
+      expect(r.ok).toBe(true)
+      expect(r.vag.length).toBe(2)
+    })
+  })
+})
+
+describe('medStangt stänger broar i kartan som söks', () => {
+  const sund = (): ReturnType<typeof skapaLandmask> => skapaLandmask(provkarta(S, W, N, N, (r, k) => r >= 190 && r < 210 && !(k >= 195 && k < 205)))
+  const bro: Punkt[] = Array.from({ length: 12 }, (_, i) => punkt(200, 194 + i))
+
+  it('stänger i den karta som används, öppnar efteråt, och rör inte en karta som inte används', () => {
+    const a = nyStracka('a', 'A', sund())
+    const bKarta = sund()
+    const stangB = vi.fn(bKarta.stang)
+    const b = nyStracka('b', 'B', { ...bKarta, stang: stangB })
+    const fore = a.karta.tillstandsavtryck()
+    const syd = punkt(100, 200), nord = punkt(300, 200)
+    medStrackor([a, b], () => {
+      expect(findRasterPath(syd[0], syd[1], nord[0], nord[1])).not.toBeNull()
+      medStangt(bro, () => {
+        // Sundet är enda vägen: med bron stängd finns ingen.
+        expect(findRasterPath(syd[0], syd[1], nord[0], nord[1])).toBeNull()
+        expect(a.karta.tillstandsavtryck()).not.toBe(fore)
+      })
+      expect(a.karta.tillstandsavtryck()).toBe(fore)
+      expect(findRasterPath(syd[0], syd[1], nord[0], nord[1])).not.toBeNull()
+    })
+    expect(stangB).not.toHaveBeenCalled()
+  })
+
+  it('stänger i varje karta som används under tiden, en gång var', () => {
+    const ka = sund(), kb = sund()
+    const sa = vi.fn(ka.stang), sb = vi.fn(kb.stang)
+    const a = nyStracka('a', 'A', { ...ka, stang: sa }), b = nyStracka('b', 'B', { ...kb, stang: sb })
+    const syd = punkt(100, 200), nord = punkt(300, 200)
+    medStangt(bro, () => {
+      for (const s of [a, b, a, b]) expect(iStracka(s, () => findRasterPath(syd[0], syd[1], nord[0], nord[1]))).toBeNull()
+    })
+    expect(sa).toHaveBeenCalledTimes(1)
+    expect(sb).toHaveBeenCalledTimes(1)
+    for (const s of [a, b]) expect(iStracka(s, () => findRasterPath(syd[0], syd[1], nord[0], nord[1]))).not.toBeNull()
+  })
+
+  it('en sen sträcka som byggs under stängningen får bron stängd', () => {
+    const data = provkarta(S, W, N, N, (r, k) => r >= 190 && r < 210 && !(k >= 195 && k < 205))
+    const sen = latStracka('sen', 'Sen', data.raster.bbox, () => skapaLandmask(data))
+    const syd = punkt(100, 200), nord = punkt(300, 200)
+    medStangt(bro, () => {
+      expect(sen.byggd()).toBe(false)
+      expect(iStracka(sen, () => findRasterPath(syd[0], syd[1], nord[0], nord[1]))).toBeNull()
+    })
+    expect(iStracka(sen, () => findRasterPath(syd[0], syd[1], nord[0], nord[1]))).not.toBeNull()
+  })
+
+  it('kan inte kapslas, öppnar efter ett fel, och tar inte ett löfte', () => {
+    const a = nyStracka('a', 'A', sund())
+    const fore = a.karta.tillstandsavtryck()
+    medStrackor([a], () => {
+      expect(() => medStangt(bro, () => medStangt(bro, () => 1))).toThrow(/kan inte kapslas/)
+      expect(() => medStangt(bro, () => { vidAvskiltVatten(S + 0.001, W + 0.001); throw new Error('pang') })).toThrow('pang')
+      expect(a.karta.tillstandsavtryck()).toBe(fore)
+      expect(() => medStangt(bro, () => Promise.resolve(1))).toThrow(/synkrona/)
+      // Efter felen går det att stänga igen.
+      expect(medStangt(bro, () => 7)).toBe(7)
+    })
+  })
+
+  it('Stockholms karta är orörd efter en stängning genom registret', () => {
+    const fore = STOCKHOLM.tillstandsavtryck()
+    medStangt([[59.3128, 18.1637], [59.3129, 18.1640]], () => {
+      findRasterPath(59.32, 18.1, 59.3, 18.3)
+      expect(STOCKHOLM.tillstandsavtryck()).not.toBe(fore)
+    })
+    expect(STOCKHOLM.tillstandsavtryck()).toBe(fore)
   })
 })

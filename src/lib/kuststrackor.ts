@@ -34,7 +34,8 @@
  *    kartobjekten här.
  *  - En rutt mellan två sträckor läggs ihop i skarv.ts, inte här.
  */
-import { STOCKHOLM, type Landmask, type Omfang } from './landMask'
+import { STOCKHOLM, skapaLandmask, type Landmask, type Omfang } from './landMask'
+import * as landsortVastervik from './strackor/landsortVastervik'
 
 export type Kuststracka = {
   /** Kort namn utan mellanslag, för loggar och filnamn. */
@@ -77,6 +78,20 @@ export function latStracka(id: string, namn: string, omfang: Omfang, bygg: () =>
 }
 
 const STOCKHOLMS_STRACKA: Kuststracka = nyStracka('stockholm', 'Stockholms skärgård och Mälaren', STOCKHOLM)
+
+/**
+ * Landsort till Västervik. Underlaget finns, men sträckan är INTE med i
+ * listan här under än: den läggs till när dess hamnar, broar och färdiga
+ * rutter är inlagda och Tom har sett förhandsvisningen. Tester och skript når
+ * den med medStrackor.
+ */
+export const LANDSORT_VASTERVIK: Kuststracka = latStracka(
+  landsortVastervik.ID, landsortVastervik.NAMN, landsortVastervik.OMFANG,
+  () => skapaLandmask(landsortVastervik.underlag()),
+)
+
+/** Stockholms sträcka, för tester och skript som sätter ihop en egen lista med medStrackor. */
+export const STOCKHOLMS_KUST: Kuststracka = STOCKHOLMS_STRACKA
 
 /** Sträckorna i den ordning de prövas. Den första är den som gäller när ingen karta täcker rutten. */
 let STRACKOR: readonly Kuststracka[] = [STOCKHOLMS_STRACKA]
@@ -155,19 +170,28 @@ export function medStangt<T>(punkter: Punkter, gor: () => T): T {
   if (_stangning) throw new Error('kuststrackor: medStangt kan inte kapslas')
   const st = { punkter, oppna: new Map<Kuststracka, () => void>() }
   _stangning = st
+  let svar: T
   try {
-    const svar = gor()
+    svar = gor()
     if (svar && typeof (svar as { then?: unknown }).then === 'function') throw new Error('kuststrackor: medStangt tar bara synkrona anrop')
-    return svar
-  } finally {
-    _stangning = null
-    // Varje karta öppnas, också om en av dem kastar: det första felet kastas vidare när alla är öppnade.
-    let fel: unknown = null
-    for (const oppna of st.oppna.values()) {
-      try { oppna() } catch (e) { fel ??= e }
-    }
-    if (fel) throw fel
+  } catch (fel) {
+    // Kartorna öppnas innan felet kastas vidare. Felet från `gor` går före ett fel från öppningen.
+    oppnaAlla(st.oppna)
+    throw fel
   }
+  const fel = oppnaAlla(st.oppna)
+  if (fel) throw fel.fel
+  return svar
+}
+
+/** Öppnar varje karta, också om en av dem kastar, och släpper stängningen. Svarar med det första felet, om något. */
+function oppnaAlla(oppna: Map<Kuststracka, () => void>): { fel: unknown } | null {
+  _stangning = null
+  let forsta: { fel: unknown } | null = null
+  for (const f of oppna.values()) {
+    try { f() } catch (e) { forsta ??= { fel: e } }
+  }
+  return forsta
 }
 
 /** Sträckans karta, med broarna stängda i den om en stängning gäller. Varje kartanrop här under går genom den. */

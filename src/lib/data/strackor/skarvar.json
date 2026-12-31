@@ -1,0 +1,120 @@
+{
+ "_meta": {
+  "beskrivning": "Portarna där en rutt lämnas över mellan två kuststräckor. Se scripts/bygg-skarv.ts och src/lib/skarv.ts.",
+  "byggd": "2026-12-31",
+  "portAvstandM": 4000,
+  "portNaraM": 1000,
+  "raster": "raster.a och raster.b är de första 16 tecknen av sha256 över sträckornas rasterfiler när portarna räknades."
+ },
+ "skarvar": [
+  {
+   "id": "stockholm--landsort-vastervik",
+   "a": "stockholm",
+   "b": "landsort-vastervik",
+   "overlapp": {
+    "s": 58.7,
+    "w": 17.2,
+    "n": 58.9500179662235,
+    "e": 18.05002638247645
+   },
+   "snitt": [
+    [
+     58.9502,
+     17.1998
+    ],
+    [
+     58.6998,
+     18.0502
+    ]
+   ],
+   "provpunkter": {
+    "a": [
+     59.05,
+     18.45
+    ],
+    "b": [
+     58.55,
+     17.6
+    ]
+   },
+   "raster": {
+    "a": "57d6df01422e4c48",
+    "b": "74105fa835e4da8e"
+   },
+   "portar": [
+    {
+     "lat": 58.8631,
+     "lng": 17.49562,
+     "styckeM": 2220,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.85735,
+     "lng": 17.51513,
+     "styckeM": 10,
+     "frittRutor": 1
+    },
+    {
+     "lat": 58.83567,
+     "lng": 17.58878,
+     "styckeM": 1060,
+     "frittRutor": 8
+    },
+    {
+     "lat": 58.83054,
+     "lng": 17.60617,
+     "styckeM": 780,
+     "frittRutor": 7
+    },
+    {
+     "lat": 58.8244,
+     "lng": 17.62704,
+     "styckeM": 430,
+     "frittRutor": 2
+    },
+    {
+     "lat": 58.80071,
+     "lng": 17.7075,
+     "styckeM": 80,
+     "frittRutor": 1
+    },
+    {
+     "lat": 58.79296,
+     "lng": 17.73381,
+     "styckeM": 10049,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.77809,
+     "lng": 17.78433,
+     "styckeM": 10049,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.76317,
+     "lng": 17.83499,
+     "styckeM": 10049,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.74411,
+     "lng": 17.89972,
+     "styckeM": 11879,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.72647,
+     "lng": 17.95961,
+     "styckeM": 11879,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.70884,
+     "lng": 18.0195,
+     "styckeM": 11879,
+     "frittRutor": 12
+    }
+   ]
+  }
+ ]
+}
