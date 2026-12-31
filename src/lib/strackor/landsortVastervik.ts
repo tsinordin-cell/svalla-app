@@ -27,9 +27,14 @@
  * (broregister.json) har de tio broar som har segelfri höjd i sjökortet,
  * lästa 2026-12-31.
  *
- * VAD SOM INTE FINNS ÄN, och som läggs in tillsammans med sträckans egna
- * hamnar: öppnade passager med mittlinjer, och kända grund. Djup finns inte
- * i någon sträcka.
+ * Sträckans egna hamnar står i hamnlagen.json, 26 stycken, med källa,
+ * kartobjektets punkt och läge (src/lib/strackaHamnar.test.ts). De står inte
+ * i planerarens lista (DEPARTURES) förrän sträckan tas i drift, och så länge
+ * räknas de inte in i Stockholms strandmask ("iDrift" i filens _meta).
+ * Strandmasken här är byggd kring dem.
+ *
+ * VAD SOM INTE FINNS ÄN: öppnade passager med mittlinjer, och kända grund.
+ * Djup finns inte i någon sträcka.
  */
 import type { LandmaskData, Omfang } from '../landMask'
 import type { Omradesfil } from '../skyddsomraden'

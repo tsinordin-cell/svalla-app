@@ -32,6 +32,12 @@ export function strackansFiler(rot, argv = process.argv) {
      * En hamn i överlappet mellan två sträckor ligger i bådas kartor och ska
      * ha vatten vid bryggan i båda, vilken sträckas fil den än står i.
      * Samma id i två filer är ett fel.
+     *
+     * En sträcka som inte är i drift ("iDrift": false i filens _meta) ändrar
+     * inte en annan sträckas underlag: dess hamnar räknas bara när det är
+     * sträckans egna filer som byggs. När sträckan tas i drift sätts iDrift
+     * till true, och då ska grannsträckans strandmask byggas om
+     * (src/lib/strackaHamnar.test.ts håller i det).
      */
     hamnarInom(bbox) {
       const filer = [join(rot, 'src/lib/data/hamnlagen.json')]
@@ -39,7 +45,9 @@ export function strackansFiler(rot, argv = process.argv) {
       if (existsSync(strackor)) {
         for (const d of readdirSync(strackor).sort()) {
           const f = join(strackor, d, 'hamnlagen.json')
-          if (existsSync(f)) filer.push(f)
+          if (!existsSync(f)) continue
+          if (d !== id && JSON.parse(readFileSync(f, 'utf8'))._meta?.iDrift !== true) continue
+          filer.push(f)
         }
       }
       const ut = {}
