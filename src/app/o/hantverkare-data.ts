@@ -202,21 +202,7 @@ export type Hantverkare = {
 }
 
 export const HANTVERKARE: Hantverkare[] = [
-  {
-    slug: 'ljustero-snickarn',
-    namn: "Ljusterö-Snickar'n Sören Larsson AB",
-    ort: 'Ljusterö',
-    yrken: ['snickare'],
-    telefon: '070 747 23 80',
-    epost: 'soren@ljusterosnickarn.se',
-    webb: 'https://ljusterosnickarn.se',
-    orgnr: '556971-5906',
-    oar: ['ljustero'],
-    bas: 'Ljusterö',
-    kalla: { niva: 'egen-sajt', url: 'https://ljusterosnickarn.se', last: '2026-09-14' },
-    verifierad: false,
-    noteringar: 'Litet företag. Fråga om kapacitet innan vi listar dem som förstahandsval.',
-  },
+  // Ett snickeri på Ljusterö borttaget 2026-12-31 på företagets egen begäran. Lägg inte tillbaka det utan företagets ja.
   {
     slug: 'oct-entreprenad',
     namn: 'OCT-Entreprenad Trä & Betong AB',
