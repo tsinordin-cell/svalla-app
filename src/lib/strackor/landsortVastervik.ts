@@ -4,20 +4,27 @@
  *
  * Underlaget ligger i src/lib/data/strackor/landsort-vastervik/ och byggs i
  * den här ordningen:
- *   node scripts/bygg-stracka-raster.mjs --id=landsort-vastervik --s=57.55 --w=16.15 --n=58.95 --e=18.05
+ *   node scripts/bygg-stracka-raster.mjs --id=landsort-vastervik --s=57.55 --w=16.15 --n=58.95 --e=18.45
  *   node scripts/bygg-finmask.mjs --stracka=landsort-vastervik
  *   node scripts/bygg-tilltradesforbud.mjs --stracka=landsort-vastervik --kalla=<mapp> --hamtad=ÅÅÅÅ-MM-DD
+ *   node scripts/bygg-strandmask.mjs --stracka=landsort-vastervik
+ *   npx tsx scripts/bygg-skarv.ts && npx tsx scripts/bygg-skarvben.ts   (se skriptens huvuden)
  *
  * Sträckan överlappar Stockholms mellan 58,70 och 58,95° N, 17,20 och
- * 18,05° O. En rutt mellan de två sträckorna läggs ihop där (src/lib/skarv.ts).
+ * 18,45° O. En rutt mellan de två sträckorna läggs ihop där (src/lib/skarv.ts).
+ * Östkanten ligger så långt ut att en rutt från Stockholms ytterskärgård mot
+ * sydväst korsar 58,70° N inne i kartan: fågelvägen från Svenska Högarna
+ * till Västervik gör det vid 18,25° O.
  *
  * VAD SOM FINNS: land och hav i rutor om 25 m ur kartan Svalla visar, bryggor
- * som hinder, och områdena med tillträdesförbud. Bara havet är farbart:
- * insjöar, åar och hamnbassänger är land i rastret.
+ * som hinder, områdena med tillträdesförbud, och strandmasken (vatten i
+ * landrutor intill en hamn) för de hamnar som ligger i sträckans yta. I dag
+ * är det Stockholms hamnar i överlappet. Bara havet är farbart: insjöar, åar
+ * och hamnbassänger är land i rastret.
  *
- * VAD SOM INTE FINNS ÄN, och som läggs in tillsammans med sträckans hamnar:
- * strandmasken (vatten i landrutor intill en hamn), öppnade passager med
- * mittlinjer, och kända grund. Djup finns inte i någon sträcka.
+ * VAD SOM INTE FINNS ÄN, och som läggs in tillsammans med sträckans egna
+ * hamnar: öppnade passager med mittlinjer, och kända grund. Djup finns inte
+ * i någon sträcka.
  */
 import type { LandmaskData, Omfang } from '../landMask'
 
@@ -30,7 +37,7 @@ export const NAMN = 'Landsort till Västervik'
  * med rastret kastar registret när kartan byggs, och
  * strackaLandsortVastervik.test.ts fäller bygget.
  */
-export const OMFANG: Omfang = { s: 57.55, w: 16.15, n: 58.9500179662235, e: 18.05002638247645 }
+export const OMFANG: Omfang = { s: 57.55, w: 16.15, n: 58.9500179662235, e: 18.45034640645734 }
 
 /**
  * Underlaget till skapaLandmask. De lager som inte finns än är tomma, i
@@ -47,14 +54,14 @@ export function underlag(): LandmaskData {
   const raster = require('../data/strackor/landsort-vastervik/land-raster.json') as LandmaskData['raster']
   const finmask = require('../data/strackor/landsort-vastervik/land-finmask.json') as LandmaskData['finmask']
   const forbud = require('../data/strackor/landsort-vastervik/tilltradesforbud-rutor.json') as LandmaskData['forbud']
+  const strandmask = require('../data/strackor/landsort-vastervik/land-strandmask.json') as LandmaskData['strandmask']
   /* eslint-enable @typescript-eslint/no-require-imports */
-  const tomt = { rows: raster.rows, cols: raster.cols, data: '' }
   return {
     raster,
     passager: { passager: [] },
     zoner: { land: [], vatten: [] },
     finmask,
-    strandmask: tomt,
+    strandmask,
     forbud,
     grund: { grund: [] },
   }

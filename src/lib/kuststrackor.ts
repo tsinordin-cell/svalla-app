@@ -156,6 +156,29 @@ function strackaForVag(path: ReadonlyArray<readonly [number, number]>): Kuststra
   return strackaFor(a[0], a[1], b[0], b[1])
 }
 
+// ─── En väg som går i två sträckor ───────────────────────────────────────────
+// En rutt över en skarv (skarv.ts) börjar i en sträcka och slutar i nästa.
+// Ingen enskild karta täcker den. Den kontrolleras därför delsträcka för
+// delsträcka: varje delsträcka ska hålla i en karta som täcker båda dess
+// punkter. I överlappet finns två sådana kartor, och de skiljer sig i
+// strandrutorna, eftersom rutnäten inte ligger kant i kant (MÄTT 2026-12-31:
+// 1,2 % av överlappets rutor). Det räcker att en av dem godkänner: båda är
+// byggda ur samma karta, och den bit av vägen som söktes i den ena kartan ska
+// inte fällas av den andra.
+
+/** Gäller kontrollen delsträcka för delsträcka? Bara utan lås, med flera sträckor, och när ingen sträcka täcker vägens båda ändar. */
+function overFleraStrackor(path: ReadonlyArray<readonly [number, number]>): boolean {
+  if (_last || STRACKOR.length < 2 || path.length < 2) return false
+  const a = path[0]!, b = path[path.length - 1]!
+  return !STRACKOR.some(s => tacker(s, a[0], a[1]) && tacker(s, b[0], b[1]))
+}
+
+/** Sträckorna som täcker delsträckans båda punkter, i listans ordning. */
+function strackorForBit(bit: ReadonlyArray<readonly [number, number]>): Kuststracka[] {
+  const [p, q] = [bit[0]!, bit[1]!]
+  return STRACKOR.filter(s => tacker(s, p[0], p[1]) && tacker(s, q[0], q[1]))
+}
+
 // ─── Broar stängda medan en väg söks ─────────────────────────────────────────
 
 type Punkter = ReadonlyArray<readonly [number, number]>
@@ -223,14 +246,38 @@ export function findRasterPath(
 }
 
 export function validatePathLand(path: Array<[number, number]>): ReturnType<Landmask['validatePathLand']> {
-  return kartaFor(strackaForVag(path)).validatePathLand(path)
+  if (!overFleraStrackor(path)) return kartaFor(strackaForVag(path)).validatePathLand(path)
+  let full = true
+  for (let i = 0; i + 1 < path.length; i++) {
+    const bit: Array<[number, number]> = [path[i]!, path[i + 1]!]
+    let svar: ReturnType<Landmask['validatePathLand']> | null = null
+    for (const s of strackorForBit(bit)) {
+      svar = kartaFor(s).validatePathLand(bit)
+      if (svar.ok) break
+    }
+    if (!svar) return { ok: false, coverage: 'partial', crossesAt: `segment ${i}-${i + 1}: ingen kuststräcka täcker båda punkterna` }
+    if (!svar.ok) return { ...svar, crossesAt: `segment ${i}-${i + 1}: ${svar.crossesAt ?? ''}` }
+    if (svar.coverage !== 'full') full = false
+  }
+  return { ok: true, coverage: full ? 'full' : 'partial' }
 }
 
 export function vagIRastervatten(
   path: Array<[number, number]>,
   val?: Parameters<Landmask['vagIRastervatten']>[1],
 ): ReturnType<Landmask['vagIRastervatten']> {
-  return kartaFor(strackaForVag(path)).vagIRastervatten(path, val)
+  if (!overFleraStrackor(path)) return kartaFor(strackaForVag(path)).vagIRastervatten(path, val)
+  for (let i = 0; i + 1 < path.length; i++) {
+    const bit: Array<[number, number]> = [path[i]!, path[i + 1]!]
+    let svar: ReturnType<Landmask['vagIRastervatten']> | null = null
+    for (const s of strackorForBit(bit)) {
+      svar = kartaFor(s).vagIRastervatten(bit, val)
+      if (svar.ok) break
+    }
+    if (!svar) return { ok: false, landVid: `punkt ${i}: ingen kuststräcka täcker sträckan till nästa punkt` }
+    if (!svar.ok) return svar
+  }
+  return { ok: true }
 }
 
 export function vidAvskiltVatten(lat: number, lng: number): boolean {

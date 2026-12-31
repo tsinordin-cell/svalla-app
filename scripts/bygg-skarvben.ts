@@ -12,7 +12,7 @@
  * seaPathfinder.ts). En hamn som inte når en port får inget ben till den.
  *
  * KÖR
- *   npx tsx scripts/bygg-skarvben.ts                 allt i en process (långsamt: cirka 1 200 sökningar)
+ *   npx tsx scripts/bygg-skarvben.ts                 allt i en process (långsamt: en sökning per hamn och port)
  *   npx tsx scripts/bygg-skarvben.ts --del=0/3       en tredjedel, till node_modules/.cache/skarvben/
  *   npx tsx scripts/bygg-skarvben.ts --samla=3       lägger ihop delarna och skriver filen
  * Kör om när en sträckas raster, masker eller portar har ändrats.
@@ -58,7 +58,8 @@ if (samla) {
   const utan: string[] = []
   for (let i = 0; i < n; i++) {
     const del = JSON.parse(readFileSync(join(CACHE, `del-${i}-${n}.json`), 'utf8')) as { ben: Ben[]; utan: string[]; antal: number }
-    ben.push(...del.ben); utan.push(...del.utan)
+    // Längden räknas här, ur vägen, så att den alltid följer måttet i skarv.ts.
+    ben.push(...del.ben.map(b => ({ ...b, m: Math.round(vagMeter(b.vag as Punkt[])) }))); utan.push(...del.utan)
   }
   if (ben.length + utan.length !== uppgifter.length) throw new Error(`delarna har ${ben.length + utan.length} ben, väntat ${uppgifter.length}`)
   const ordning = new Map(uppgifter.map((u, i) => [`${u.skarv}|${u.sida}|${u.hamn}|${u.port}`, i]))

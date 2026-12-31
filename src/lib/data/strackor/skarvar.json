@@ -4,7 +4,7 @@
   "byggd": "2026-12-31",
   "portAvstandM": 4000,
   "portNaraM": 1000,
-  "raster": "raster.a och raster.b är de första 16 tecknen av sha256 över sträckornas rasterfiler när portarna räknades."
+  "kartor": "kartor.a och kartor.b är de två kartornas avtryck (tillstandsavtryck i landMask.ts) när portarna räknades."
  },
  "skarvar": [
   {
@@ -15,7 +15,7 @@
     "s": 58.7,
     "w": 17.2,
     "n": 58.9500179662235,
-    "e": 18.05002638247645
+    "e": 18.45034640645734
    },
    "snitt": [
     [
@@ -24,7 +24,7 @@
     ],
     [
      58.6998,
-     18.0502
+     18.4506
     ]
    ],
    "provpunkter": {
@@ -37,81 +37,111 @@
      17.6
     ]
    },
-   "raster": {
-    "a": "57d6df01422e4c48",
-    "b": "74105fa835e4da8e"
+   "kartor": {
+    "a": "b275593a",
+    "b": "864f2abc"
    },
    "portar": [
     {
-     "lat": 58.8631,
-     "lng": 17.49562,
-     "styckeM": 2220,
-     "frittRutor": 12
+     "lat": 58.87931,
+     "lng": 17.5539,
+     "styckeM": 180,
+     "frittRutor": 3
     },
     {
-     "lat": 58.85735,
-     "lng": 17.51513,
+     "lat": 58.87434,
+     "lng": 17.57874,
      "styckeM": 10,
      "frittRutor": 1
     },
     {
-     "lat": 58.83567,
-     "lng": 17.58878,
-     "styckeM": 1060,
-     "frittRutor": 8
-    },
-    {
-     "lat": 58.83054,
-     "lng": 17.60617,
-     "styckeM": 780,
-     "frittRutor": 7
-    },
-    {
-     "lat": 58.8244,
-     "lng": 17.62704,
-     "styckeM": 430,
-     "frittRutor": 2
-    },
-    {
-     "lat": 58.80071,
-     "lng": 17.7075,
-     "styckeM": 80,
-     "frittRutor": 1
-    },
-    {
-     "lat": 58.79296,
-     "lng": 17.73381,
-     "styckeM": 10049,
+     "lat": 58.86833,
+     "lng": 17.60878,
+     "styckeM": 3230,
      "frittRutor": 12
     },
     {
-     "lat": 58.77809,
-     "lng": 17.78433,
-     "styckeM": 10049,
+     "lat": 58.85887,
+     "lng": 17.65602,
+     "styckeM": 4280,
      "frittRutor": 12
     },
     {
-     "lat": 58.76317,
-     "lng": 17.83499,
-     "styckeM": 10049,
+     "lat": 58.85191,
+     "lng": 17.69077,
+     "styckeM": 4280,
      "frittRutor": 12
     },
     {
-     "lat": 58.74411,
-     "lng": 17.89972,
-     "styckeM": 11879,
+     "lat": 58.84161,
+     "lng": 17.74224,
+     "styckeM": 2550,
      "frittRutor": 12
     },
     {
-     "lat": 58.72647,
-     "lng": 17.95961,
-     "styckeM": 11879,
+     "lat": 58.83209,
+     "lng": 17.78981,
+     "styckeM": 3250,
      "frittRutor": 12
     },
     {
-     "lat": 58.70884,
-     "lng": 18.0195,
-     "styckeM": 11879,
+     "lat": 58.81132,
+     "lng": 17.89355,
+     "styckeM": 3110,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.79965,
+     "lng": 17.95184,
+     "styckeM": 6570,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.78895,
+     "lng": 18.00525,
+     "styckeM": 6570,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.77592,
+     "lng": 18.07036,
+     "styckeM": 25149,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.76425,
+     "lng": 18.12865,
+     "styckeM": 25149,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.75258,
+     "lng": 18.18693,
+     "styckeM": 25149,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.74092,
+     "lng": 18.24522,
+     "styckeM": 25149,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.72921,
+     "lng": 18.30367,
+     "styckeM": 25149,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.71755,
+     "lng": 18.36195,
+     "styckeM": 25149,
+     "frittRutor": 12
+    },
+    {
+     "lat": 58.70588,
+     "lng": 18.42024,
+     "styckeM": 25149,
      "frittRutor": 12
     }
    ]

@@ -9,6 +9,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { STOCKHOLM, skapaLandmask } from './landMask'
 import { iStracka, lastStracka, latStracka, medStangt, slappSokminne, tacker, kuststrackor, medStrackor, nyStracka, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
+import { LANDSORT_VASTERVIK } from './kuststrackor'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { M_PER_GRAD, provkarta, type Punkt } from './provkarta'
 
@@ -104,7 +105,7 @@ describe('kartfunktionerna går till rätt sträckas karta', () => {
     expect(medStrackor([vast, stockholm], () => findSeaPathWithQuality(...STHLM_A, ...STHLM_B))).toEqual(ensam)
   })
 
-  it('en rutt från en sträcka till en annan får ingen väg (inte byggt än), och ingen linje över land', () => {
+  it('en rutt mellan två sträckor utan skarv (de möts inte) får ingen väg, och ingen linje över land', () => {
     medStrackor([stockholm, vast], () => {
       expect(findRasterPath(...VAST, ...STHLM_A)).toBeNull()
       expect(findRasterPath(...STHLM_A, ...VAST)).toBeNull()
@@ -459,5 +460,71 @@ describe('medStangt stänger broar i kartan som söks', () => {
       expect(STOCKHOLM.tillstandsavtryck()).not.toBe(fore)
     })
     expect(STOCKHOLM.tillstandsavtryck()).toBe(fore)
+  })
+})
+
+describe('en väg som går i två sträckor kontrolleras delsträcka för delsträcka', () => {
+  // Samma två sträckor som ovan: den norra har ön (rad 250 till 350), den södra
+  // börjar 7,5 km längre söderut, har ingen ö och överlappar den norras södra halva.
+  const S2 = S - 300 * cellLat
+  const syd: Kuststracka = nyStracka('prov-syd', 'Provsträcka syd', skapaLandmask(provkarta(S2, W, N, N, () => false)))
+  const nord = vast
+  const sydpunkt = (k: number): Punkt => [S - 100 * cellLat, W + (k + 0.5) * cellLng]
+
+  it('en väg i vatten håller, i den ordning sträckorna än står', () => {
+    const vag = [punkt(500, 200), punkt(150, 200), sydpunkt(200)]
+    for (const lista of [[nord, syd], [syd, nord]]) {
+      medStrackor(lista, () => {
+        expect(validatePathLand(vag)).toEqual({ ok: true, coverage: 'full' })
+        expect(vagIRastervatten(vag).ok).toBe(true)
+        expect(validatePathLand(vag.slice().reverse()).ok).toBe(true)
+      })
+    }
+  })
+
+  it('en delsträcka över ön fälls, fast vägens ändar ligger i var sin sträcka', () => {
+    // Förut valdes en karta efter vägens ändar. Den södra täcker inte ön, och den norra inte målet.
+    const vag = [punkt(500, 300), punkt(360, 300), punkt(240, 300), punkt(150, 300), sydpunkt(300)]
+    medStrackor([nord, syd], () => {
+      const land = validatePathLand(vag)
+      expect(land.ok).toBe(false)
+      expect(land.crossesAt).toContain('segment 1-2')
+      expect(vagIRastervatten(vag).ok).toBe(false)
+    })
+  })
+
+  it('en delsträcka som ingen sträcka täcker i sin helhet fälls', () => {
+    const vag = [punkt(500, 200), sydpunkt(200)]
+    medStrackor([nord, syd], () => {
+      const land = validatePathLand(vag)
+      expect(land.ok).toBe(false)
+      expect(land.crossesAt).toContain('ingen kuststräcka täcker båda punkterna')
+      expect(vagIRastervatten(vag).ok).toBe(false)
+    })
+  })
+
+  it('i överlappet räcker det att en av kartorna har vatten: biten söktes i en av dem', () => {
+    // Rad 290 ligger på öns södra del i den norra kartan. Den södra har hav där.
+    const vag = [punkt(500, 200), punkt(290, 200), punkt(290, 400), punkt(100, 400), sydpunkt(400)]
+    expect(nord.karta.validatePathLand([punkt(290, 200), punkt(290, 400)]).ok).toBe(false)
+    medStrackor([nord, syd], () => {
+      expect(validatePathLand(vag).ok).toBe(true)
+      expect(vagIRastervatten(vag).ok).toBe(true)
+    })
+  })
+
+  it('en väg som en sträcka täcker i båda ändar kontrolleras i den, som förut', () => {
+    const over = [punkt(290, 200), punkt(290, 400)]
+    medStrackor([nord, syd], () => expect(validatePathLand(over).ok).toBe(false))
+    medStrackor([syd, nord], () => expect(validatePathLand(over).ok).toBe(true))
+  })
+})
+
+describe('en sträcka som inte används kostar inget', () => {
+  it('en rutt i Stockholm bygger inte den södra sträckans karta, fast den står i listan', () => {
+    medStrackor([stockholm, LANDSORT_VASTERVIK], () => {
+      expect(findSeaPathWithQuality(...STHLM_A, ...STHLM_B, { utanFardiga: true }).path).not.toBeNull()
+      expect(LANDSORT_VASTERVIK.byggd()).toBe(false)
+    })
   })
 })

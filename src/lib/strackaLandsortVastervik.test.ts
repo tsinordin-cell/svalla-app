@@ -4,17 +4,19 @@
  * hittar väg i den (2026-12-31).
  */
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import raster from './data/strackor/landsort-vastervik/land-raster.json'
 import finmask from './data/strackor/landsort-vastervik/land-finmask.json'
 import forbudsrutor from './data/strackor/landsort-vastervik/tilltradesforbud-rutor.json'
+import strandmask from './data/strackor/landsort-vastervik/land-strandmask.json'
 import omraden from './data/strackor/landsort-vastervik/tilltradesforbud.json'
 import { kontrolleraUnderlag, STOCKHOLM } from './landMask'
 import { LANDSORT_VASTERVIK, STOCKHOLMS_KUST, kuststrackor, medStrackor, strackaFor, tacker } from './kuststrackor'
 import { OMFANG, underlag } from './strackor/landsortVastervik'
 import { findSeaPathWithQuality } from './seaPathfinder'
+import { DEPARTURES } from './planner-client'
 
 const karta = LANDSORT_VASTERVIK.karta
 type Punkt = [number, number]
@@ -44,7 +46,6 @@ describe('underlaget för Landsort till Västervik', () => {
   it('sträckans yta är rastrets, och kartan byggs med den', () => {
     expect(OMFANG).toEqual(raster.bbox)
     expect(karta.omfang).toEqual(raster.bbox)
-    expect(LANDSORT_VASTERVIK.byggd()).toBe(true)
   })
 
   it('finmasken är räknad på det här rastret, utan passagezoner', () => {
@@ -54,6 +55,28 @@ describe('underlaget för Landsort till Västervik', () => {
     expect(meta.zoner).toBe(avtryck(''))
     expect(finmask.rows).toBe(raster.rows)
     expect(finmask.cols).toBe(raster.cols)
+  })
+
+  it('strandmasken är räknad på det här rastret, för de hamnar som ligger i sträckans yta', () => {
+    const avtryck = (s: string): string => createHash('sha256').update(s).digest('hex').slice(0, 16)
+    const meta = (strandmask as unknown as { _meta: { raster: string; rutor: number } })._meta
+    expect(meta.raster).toBe(avtryck(raster.bits))
+    expect(strandmask.rows).toBe(raster.rows)
+    expect(strandmask.cols).toBe(raster.cols)
+    expect(meta.rutor).toBeGreaterThan(100)
+  })
+
+  it('Stockholms hamnar i överlappet har vatten vid bryggan också i den här kartan', () => {
+    // En rutt från en hamn i överlappet söderut söks i den här kartan. Utan
+    // strandmask var hamnrutan land här för Ankarudden och Landsort, och
+    // rutten började en bit ut i stället för vid bryggan.
+    const iYtan = DEPARTURES.filter(d => d.water !== 'insjo' && tacker(LANDSORT_VASTERVIK, d.lat, d.lng))
+    expect(iYtan.map(d => d.id).sort()).toEqual(['ankarudden', 'landsort', 'nattaro', 'nynashamn', 'trosa'])
+    for (const d of iYtan) {
+      expect(karta.pointOnLand(d.lat, d.lng), d.id).toBe(false)
+      expect(karta.ruttensAndpunkt(d.lat, d.lng), d.id).toEqual([d.lat, d.lng])
+      expect(STOCKHOLM.ruttensAndpunkt(d.lat, d.lng), d.id).toEqual([d.lat, d.lng])
+    }
   })
 
   it('förbudens rutor hör till rastret, och områdena har namn och gränser', () => {
@@ -82,15 +105,15 @@ describe('kartan stämmer med kända platser', () => {
   })
 
   it('stämmer med Stockholms karta i överlappet', () => {
-    // MÄTT 2026-12-31 över alla 2,2 miljoner rutor i överlappet: 98,81 % lika.
+    // MÄTT 2026-12-31 över alla 3,26 miljoner rutor i överlappet: 99,14 % lika.
     // Skillnaderna är strandrutor: de två rutnäten ligger inte kant i kant.
     let lika = 0, alla = 0
-    for (let lat = 58.705; lat < 58.945; lat += 0.0011) for (let lng = 17.205; lng < 18.045; lng += 0.0021) {
+    for (let lat = 58.705; lat < 58.945; lat += 0.0011) for (let lng = 17.205; lng < 18.445; lng += 0.0021) {
       alla++
       if (karta.pointOnLand(lat, lng) === STOCKHOLM.pointOnLand(lat, lng)) lika++
     }
-    expect(alla).toBeGreaterThan(80_000)
-    expect(lika / alla).toBeGreaterThan(0.98)
+    expect(alla).toBeGreaterThan(120_000)
+    expect(lika / alla).toBeGreaterThan(0.985)
   })
 })
 
@@ -136,6 +159,36 @@ describe('sträckan är inte i drift än', () => {
       const importer = kod.split('\n').filter(rad => /^import .*strackor\/.*\.json'/.test(rad))
       expect(importer.filter(rad => !rad.includes('strackor/skarvar.json')), fil).toEqual([])
     }
+  })
+
+  it('en andra sträcka tas inte i drift förrän varje fil väljer karta genom registret', () => {
+    // De här filerna läser Stockholms karta direkt ur landMask. Med en sträcka
+    // är det samma sak som registret. Med två skulle en väg i den nya
+    // sträckan kontrolleras mot Stockholms karta. Läggs en sträcka till i
+    // STRACKOR ska listan här vara tom först.
+    const filer: string[] = []
+    const ga = (mapp: string): void => {
+      for (const post of readdirSync(mapp, { withFileTypes: true })) {
+        const full = join(mapp, post.name)
+        if (post.isDirectory()) ga(full)
+        else if (/\.tsx?$/.test(post.name) && !/\.test\.tsx?$/.test(post.name)) filer.push(full)
+      }
+    }
+    ga(join(process.cwd(), 'src'))
+    // Registret, sträckornas egna moduler och kartan själv får läsa landMask.
+    const far = /src\/lib\/(kuststrackor|landMask|provkarta)\.ts$|src\/lib\/strackor\//
+    const direkt = filer.filter(f => !far.test(f) && readFileSync(f, 'utf8').split('\n').some(rad => /^import (?!type ).*from '(@\/lib|\.|\.\.)\/landMask'/.test(rad)))
+    const namn = direkt.map(f => f.slice(process.cwd().length + 1)).sort()
+    if (kuststrackor().length > 1) expect(namn).toEqual([])
+    // Listan i dag, så att den som gör filerna sträckmedvetna ser när den är tom.
+    else expect(namn).toEqual([
+      'src/app/api/og/planera/[id]/route.tsx',
+      'src/app/api/route/calculate/route.ts',
+      'src/app/api/route/via/route.ts',
+      'src/app/planera/ruttkort.ts',
+      'src/lib/islandsAlongRoute.ts',
+      'src/lib/turLinje.ts',
+    ])
   })
 
   it('produktionens lista har bara Stockholm', () => {

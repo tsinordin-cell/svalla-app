@@ -11,12 +11,15 @@
  *
  * SNITTET
  *
- * Portarna ligger längs ett snitt genom överlappet: en linje som skiljer de
- * två sträckornas egna vatten åt. Skriptet BEVISAR att snittet skiljer dem:
- * med snittets rutor stängda finns ingen väg genom vatten, i någon av de två
- * kartorna, från överlappets kanter mot den ena sträckan till kanterna mot
- * den andra. Då korsar varje rutt mellan sträckorna snittet, och det räcker
- * att söka genom portarna.
+ * Portarna ligger längs ett snitt genom överlappet: en rak linje från
+ * överlappets ena hörn till det motsatta. En rutt mellan sträckorna kommer in
+ * i överlappet över de två kanter som vetter mot den ena sträckan och lämnar
+ * det över de två andra, och linjen mellan hörnen skiljer de kanterna åt. Då
+ * korsar varje rutt mellan sträckorna snittet, och det räcker att söka genom
+ * portarna. Skriptet PRÖVAR dessutom snittet i båda rasterfilerna: med
+ * snittets rutor stängda ska ingen väg genom vatten finnas från kanterna mot
+ * den ena sträckan till kanterna mot den andra. Läcker det är snittet fel
+ * ritat, och skriptet stannar.
  *
  * PORTARNA
  *
@@ -24,7 +27,9 @@
  * minst en port: där avståndet till land är störst. Ett brett stycke får en
  * port var PORT_AVSTAND_M meter. Var rutten korsar stycket mellan två portar
  * avgör sökningen själv: skarv.ts söker om biten kring porten mellan vägens
- * egna brytpunkter, så porten blir aldrig en krok i rutten.
+ * egna brytpunkter, så att porten inte blir en krok i rutten. Var styckena
+ * är vatten läses i de byggda kartorna, med strandmask, passager, förbud och
+ * grund, inte i rasterfilerna.
  *
  * En port som någon av sträckorna inte når från sitt eget vatten tas bort (en
  * vik utan utlopp åt det hållet). Det prövas med sträckornas vägsökning mot en
@@ -33,11 +38,11 @@
  *
  * KÖR
  *   npx tsx scripts/bygg-skarv.ts [--torr]
- * Efter en ändring i någon av de två sträckornas raster: kör om. Testet
- * src/lib/skarv.test.ts faller om filens fingeravtryck inte stämmer.
+ * Efter en ändring i någon av de två sträckornas underlag (raster, masker,
+ * passager, förbud, grund): kör om, och sedan scripts/bygg-skarvben.ts.
+ * Testet src/lib/skarv.test.ts faller om kartornas avtryck inte stämmer.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { STOCKHOLMS_KUST, LANDSORT_VASTERVIK, tacker, type Kuststracka } from '../src/lib/kuststrackor'
@@ -71,11 +76,10 @@ const SKARVAR: Skarvdef[] = [{
   // Från överlappets nordvästra hörn till det sydöstra: norr och öster om
   // linjen ligger Stockholms eget vatten, söder och väster om den den södra
   // sträckans.
-  snitt: [[58.9502, 17.1998], [58.6998, 18.0502]],
+  snitt: [[58.9502, 17.1998], [58.6998, 18.4506]],
 }]
 
 const meter = (a: Punkt, b: Punkt): number => Math.hypot((b[0] - a[0]) * 111_320, (b[1] - a[1]) * 111_320 * Math.cos((a[0] * Math.PI) / 180))
-const avtryck = (fil: string): string => createHash('sha256').update(readFileSync(join(ROT, fil))).digest('hex').slice(0, 16)
 
 type Raster = { bbox: { s: number; w: number; n: number; e: number }; cellLat: number; cellLng: number; rows: number; cols: number; bits: string }
 
@@ -208,7 +212,7 @@ for (const d of SKARVAR) {
     overlapp: o,
     snitt: d.snitt,
     provpunkter: { a: d.a.prov, b: d.b.prov },
-    raster: { a: avtryck(d.a.rasterfil), b: avtryck(d.b.rasterfil) },
+    kartor: { a: A.karta.tillstandsavtryck(), b: B.karta.tillstandsavtryck() },
     portar,
   })
   console.log(`  portar: ${portar.length} av ${kandidater.length}`)
@@ -220,7 +224,7 @@ const fil = {
     byggd: new Date().toISOString().slice(0, 10),
     portAvstandM: PORT_AVSTAND_M,
     portNaraM: PORT_NARA_M,
-    raster: 'raster.a och raster.b är de första 16 tecknen av sha256 över sträckornas rasterfiler när portarna räknades.',
+    kartor: 'kartor.a och kartor.b är de två kartornas avtryck (tillstandsavtryck i landMask.ts) när portarna räknades.',
   },
   skarvar,
 }

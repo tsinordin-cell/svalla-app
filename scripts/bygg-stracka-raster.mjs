@@ -67,9 +67,11 @@ if (process.send) {
           const [kb, ra] = nat.tillRuta(R.bbox.s + (r + 1) * R.cellLat, R.bbox.w + (c + 1) * R.cellLng)
           const x0 = Math.floor(ka) - KANT_M, x1 = Math.ceil(kb) - 1 + KANT_M, y0 = Math.floor(ra) - KANT_M, y1 = Math.ceil(rb) - 1 + KANT_M
           if (x0 < 0 || y0 < 0 || x1 >= nat.B || y1 >= nat.H) throw new Error(`blocket täcker inte rutan ${r},${c}`)
+          // hav: varje meter är hav. vatten: varje meter är vatten av något slag (insjö, å, hamnbassäng eller hav).
           let hav = true, vatten = true
-          for (let y = y0; y <= y1 && hav; y++) for (let x = x0; x <= x1; x++) {
-            if (!nat.hav[y * nat.B + x]) { hav = false; if (!nat.vatten[y * nat.B + x]) vatten = false; break }
+          for (let y = y0; y <= y1 && vatten; y++) for (let x = x0; x <= x1; x++) {
+            if (!nat.hav[y * nat.B + x]) hav = false
+            if (!nat.vatten[y * nat.B + x]) { vatten = false; break }
           }
           if (!hav) { land.push(r * R.cols + c); if (vatten) insjo++ }
         }
@@ -117,7 +119,8 @@ if (process.send) {
       if (gjorda % 50 === 0) console.log(`  ${gjorda} av ${block.length} block, ${Math.round((Date.now() - start) / 1000)} s`)
     })
     barn.on('error', fel)
-    barn.on('exit', kod => { if (kod) fel(new Error(`barnprocessen slutade med kod ${kod}`)) })
+    // Också en process som dödas av en signal (kod null) ska fälla körningen. Efter `klar` gör felet ingenting.
+    barn.on('exit', (kod, signal) => { if (kod !== 0) fel(new Error(`barnprocessen slutade med kod ${kod}${signal ? ` (${signal})` : ''}`)) })
     barn.send({ R, block: block.filter((_, i) => i % PROCESSER === p), cache })
   })))
 

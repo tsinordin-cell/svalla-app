@@ -11,9 +11,10 @@
  *
  * Därför räknas benet från varje hamn till varje port i förväg
  * (scripts/bygg-skarvben.ts, filen data/strackor/skarvben.json). En rutt
- * mellan två hamnar behöver då ingen lång sökning alls. För en punkt som inte
- * är en hamn ger närmaste hamns ben en uppskattning, så att den port som
- * troligen är bäst prövas först.
+ * mellan två hamnar som båda har ben behöver då ingen lång sökning alls. För
+ * en punkt som inte är en hamn ger närmaste hamns ben en uppskattning, så
+ * att den port som troligen är bäst prövas först. I dag har Stockholms
+ * hamnar ben. Den södra sträckans hamnar får sina när de läggs in.
  *
  * Ett ben lämnas bara ut om varje ruta det går genom är vatten i sträckans
  * karta just nu (samma spärr som för de färdigräknade rutterna i

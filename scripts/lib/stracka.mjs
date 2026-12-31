@@ -5,7 +5,7 @@
  * Med --stracka=<id> gäller filerna med samma namn under
  * src/lib/data/strackor/<id>/. Se scripts/bygg-stracka-raster.mjs.
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 export function strackansFiler(rot, argv = process.argv) {
@@ -26,6 +26,33 @@ export function strackansFiler(rot, argv = process.argv) {
     las(namn, annars) {
       if (id && annars !== undefined && !existsSync(fil(namn))) return annars
       return JSON.parse(readFileSync(fil(namn), 'utf8'))
+    },
+    /**
+     * Hamnarna inom ytan, ur varje sträckas hamnlagen.json: { id: { lage, … } }.
+     * En hamn i överlappet mellan två sträckor ligger i bådas kartor och ska
+     * ha vatten vid bryggan i båda, vilken sträckas fil den än står i.
+     * Samma id i två filer är ett fel.
+     */
+    hamnarInom(bbox) {
+      const filer = [join(rot, 'src/lib/data/hamnlagen.json')]
+      const strackor = join(rot, 'src/lib/data/strackor')
+      if (existsSync(strackor)) {
+        for (const d of readdirSync(strackor).sort()) {
+          const f = join(strackor, d, 'hamnlagen.json')
+          if (existsSync(f)) filer.push(f)
+        }
+      }
+      const ut = {}
+      for (const f of filer) {
+        const hamnar = JSON.parse(readFileSync(f, 'utf8')).hamnar
+        for (const hid of Object.keys(hamnar)) {
+          const [lat, lng] = hamnar[hid].lage
+          if (lat < bbox.s || lat >= bbox.n || lng < bbox.w || lng >= bbox.e) continue
+          if (ut[hid]) throw new Error(`hamnen ${hid} står i två hamnlagen.json`)
+          ut[hid] = hamnar[hid]
+        }
+      }
+      return ut
     },
   }
 }

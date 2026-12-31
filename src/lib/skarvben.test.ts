@@ -3,7 +3,7 @@
  * (data/strackor/skarvben.json) hålls mot kartorna, portarna och hamnarna
  * som finns nu (2026-12-31).
  */
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import bendata from './data/strackor/skarvben.json'
 import skarvdata from './data/strackor/skarvar.json'
 import { LANDSORT_VASTERVIK, STOCKHOLMS_KUST, medStrackor, tacker } from './kuststrackor'
@@ -54,15 +54,20 @@ describe('skarvben.json', () => {
   })
 
   it('ett ben är samma väg som sökningen ger nu', () => {
-    // Fem ben spridda över filen. Alla 876 räknas om av skriptet, inte här: det tar åtta minuter.
+    // Två korta ben: det kortaste i filen och det i mitten av de 50 kortaste.
+    // Alla räknas om av scripts/bygg-skarvben.ts, och rutter över skarven
+    // hålls mot facit av scripts/kontrollera-skarv.ts. Det tar minuter och
+    // görs inte här.
+    const korta = BEN.slice().sort((x, y) => x.m - y.m || x.hamn.localeCompare(y.hamn))
     medStrackor(BADA, () => {
-      for (const i of [0, 211, 437, 650, 875]) {
-        const b = BEN[i]!
+      for (const b of [korta[0]!, korta[25]!]) {
         expect(sokSkarvben(STOCKHOLMS_KUST, b.lage, b.port), `${b.hamn} till ${b.port}`).toEqual(b.vag)
       }
     })
   }, 120_000)
 })
+
+afterEach(() => { vi.restoreAllMocks() })
 
 describe('uppslagningen', () => {
   const SANDHAMN: Punkt = [59.29012, 18.91222]
@@ -99,13 +104,30 @@ describe('uppslagningen', () => {
     })
   })
 
-  it('en rutt från en hamn över skarven är samma väg med de färdiga benen som utan dem', () => {
-    // MÄTT 2026-12-31 på sju rutter: identiska punkt för punkt, på 2 till 9 s mot 12 till 75 s.
+  it('ett ben som inte längre går i vatten i kartan lämnas inte ut', () => {
     medStrackor(BADA, () => {
-      const med = findSeaPathWithQuality(59.12937, 18.40514, 58.6, 16.85, { skarvSlutMs: Infinity })
-      const utan = findSeaPathWithQuality(59.12937, 18.40514, 58.6, 16.85, { utanFardiga: true, skarvSlutMs: Infinity })
+      const fram = fardigtBen(o(), STOCKHOLMS_KUST, SANDHAMN, PORTAR[6]!)!
+      // Rutorna mitt på benet stängs, som om kartan hade ändrats efter att benet räknades.
+      const mitt = fram[Math.floor(fram.length / 2)]!
+      const stangt = STOCKHOLMS_KUST.karta.medStangt([mitt], () => fardigtBen(o(), STOCKHOLMS_KUST, SANDHAMN, PORTAR[6]!))
+      expect(stangt).toBeNull()
+      expect(fardigtBen(o(), STOCKHOLMS_KUST, SANDHAMN, PORTAR[6]!)).toEqual(fram)
+    })
+  })
+
+  it('en rutt från en hamn över skarven tar benen ur filen: ingen sökning från hamnen i Stockholms karta', () => {
+    // Att vägen är densamma med och utan de färdiga benen mäts av
+    // scripts/kontrollera-skarv.ts (2026-12-31: nio rutter, punkt för punkt lika).
+    const DALARO: Punkt = [59.12937, 18.40514]
+    medStrackor(BADA, () => {
+      const spion = vi.spyOn(STOCKHOLMS_KUST.karta, 'findRasterPath')
+      const med = findSeaPathWithQuality(DALARO[0], DALARO[1], 58.6, 16.85, { skarvSlutMs: Infinity })
       expect(med.quality).toBe('grid')
-      expect(med.path).toEqual(utan.path)
+      expect(med.path![0]).toEqual(DALARO)
+      const franHamnen = spion.mock.calls.filter(c => c[0] === DALARO[0] && c[1] === DALARO[1])
+      expect(franHamnen).toEqual([])
+      // Det som söks i Stockholms karta är bara bitarna kring porten: några få korta sökningar, inte en per port.
+      expect(spion.mock.calls.length).toBeLessThan(PORTAR.length)
     })
   }, 240_000)
 })

@@ -12,7 +12,7 @@
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
 // Kartfunktionerna hämtas genom kuststrackor.ts, som väljer karta efter var rutten går.
 import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten, iStracka, strackaFor, type Kuststracka } from './kuststrackor'
-import { overgangFor, sokOverSkarv, type Overgang } from './skarv'
+import { fortata, overgangFor, sokOverSkarv, type Overgang } from './skarv'
 import { fardigtBen, uppskattaBen } from './skarvben'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
@@ -511,20 +511,27 @@ export type SokVal = {
   /**
    * Bara för en rutt mellan två kuststräckor: klockslaget (Date.now()) då
    * inga fler portar prövas om en väg redan finns. Utan värde gäller
-   * SKARV_TID_MS från sökningens början. Skript som räknar färdiga rutter
-   * sätter Infinity, så att varje port prövas.
+   * SKARV_TID_MS från sökningens början, och SKARV_SISTA_MS efter det som
+   * sista gräns. Skript som räknar färdiga rutter sätter Infinity, så att
+   * varje port prövas.
    */
   skarvSlutMs?: number
 }
 
 /**
- * Så länge prövar en levande sökning mellan två kuststräckor nya portar. Den
- * port som ligger närmast fågelvägen prövas först och alltid klart. MÄTT
- * 2026-12-31: Sandhamn till Västervik (223 km) tar 21 s med alla tolv portar
- * prövade, Grisslehamn till Västervik (315 km) 73 s. Hamn till hamn ska
- * därför svara ur färdigräknade ben, som inom en sträcka.
+ * Så länge prövar en levande sökning mellan två kuststräckor nya portar när
+ * en väg redan finns. Den port som uppskattas ge kortast väg prövas först.
+ * MÄTT 2026-12-31 utan färdiga ben: Sandhamn till Västervik (223 km) tar 21 s
+ * med alla tolv portar prövade, Grisslehamn till Västervik (315 km) 73 s.
+ * Hamn till hamn svarar därför ur färdigräknade ben (skarvben.ts) och når
+ * aldrig gränsen.
  */
 const SKARV_TID_MS = 8000
+/**
+ * Så länge till prövas portar när ingen väg har hittats. Sedan är svaret
+ * ingen rutt, hellre än att frågan tar funktionens hela tid.
+ */
+const SKARV_SISTA_MS = 12_000
 
 /**
  * Som findSeaPath men returnerar även vilken algoritm-tier som producerade rutten.
@@ -630,19 +637,40 @@ function sokMellanStrackor(
     (!isNearShore(startLat, startLng) && !isKnownSeaHarbour(startLat, startLng)) ||
     (!isNearShore(endLat, endLng) && !isKnownSeaHarbour(endLat, endLng))
   ) return INGEN
+  // Sökningens ruta: `marginal` är rutans marginal delad med hela ruttens
+  // avstånd i rutor (sokIStorreRuta i hojdsokning.ts). Ett ben är kortare än
+  // rutten, så talet räknas om per ben. Marginalen i rutor blir densamma.
+  const rutor = (p: [number, number], q: [number, number]): number =>
+    Math.max(1, Math.abs(p[0] - q[0]) * 111_320 / 25, Math.abs(p[1] - q[1]) * 111_320 * Math.cos((p[0] * Math.PI) / 180) / 25)
+  const marginalRutor = val.marginal === undefined ? undefined : val.marginal * rutor([startLat, startLng], [endLat, endLng])
   const ben = (s: Kuststracka, a: [number, number], b: [number, number]): Array<[number, number]> | null => {
     // Ett färdigräknat ben mellan en hamn och en port, om det finns (skarvben.ts).
-    if (!val.utanFardiga && val.marginal === undefined) {
+    if (!val.utanFardiga && marginalRutor === undefined) {
       const fardigt = fardigtBen(o, s, a, b)
       if (fardigt) return fardigt
     }
-    return sokSkarvben(s, a, b, val.marginal)
+    return sokSkarvben(s, a, b, marginalRutor === undefined ? undefined : marginalRutor / rutor(a, b))
   }
-  const path = sokOverSkarv(o, [startLat, startLng], [endLat, endLng], ben, {
-    slutMs: val.skarvSlutMs ?? Date.now() + SKARV_TID_MS,
+  const slutMs = val.skarvSlutMs ?? Date.now() + SKARV_TID_MS
+  const fogad = sokOverSkarv(o, [startLat, startLng], [endLat, endLng], ben, {
+    slutMs,
+    sistaMs: slutMs + SKARV_SISTA_MS,
     uppskatta: (sida, punkt, port) => uppskattaBen(o, sida, punkt, port),
   })
-  return path ? { path, quality: 'grid' } : INGEN
+  if (!fogad) return INGEN
+  // Långa ben delas, så att strecket kartan ritar följer linjen som är
+  // kontrollerad (DET SOM RITAS ÄR DET SOM KONTROLLERATS i skarv.ts).
+  const path = fortata(fogad)
+  // Hela vägen mot land, som den lämnas ut, delsträcka för delsträcka i en
+  // karta som täcker den (validatePathLand i kuststrackor.ts). Varje bit är
+  // redan kontrollerad i kartan den söktes i, så det här ska aldrig slå
+  // till: det är en sista spärr, som för de färdigräknade rutterna.
+  const hel = validatePathLand(path)
+  if (!hel.ok) {
+    logger.warn('seaPathfinder', `väg över skarven ${o.id} underkänd av landkontrollen (${hel.crossesAt ?? ''}), ingen rutt lämnas ut`)
+    return INGEN
+  }
+  return { path, quality: 'grid' }
 }
 
 /**
@@ -728,7 +756,7 @@ function sokInomStracka(
 }
 
 /**
- * Själva sökningen, steg för steg. Anropas bara av findSeaPathWithQuality, som
+ * Själva sökningen, steg för steg. Anropas bara av sokInomStracka, som
  * kontrollerar svaret mot land. skarvad = vägen är räta linjer mellan närmaste
  * noder (steg 4 och 5), inte en väg längs farledsgrafen eller rutnätet.
  */
