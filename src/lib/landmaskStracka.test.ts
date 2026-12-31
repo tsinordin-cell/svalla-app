@@ -108,13 +108,16 @@ describe('en landkarta per kuststräcka', () => {
 
   // Ordningen spelar roll: delat sökminne syns bara när kartan utan ö har sökt först.
   it.each([
-    ['kartan med ön söker först', true],
-    ['kartan utan ö i vägen söker först', false],
-  ])('två kartor delar inte sökminne: %s', (_namn, onForst) => {
+    ['kartan med ön söker först', true, 296],
+    ['kartan utan ö i vägen söker först', false, 304],
+  ])('två kartor delar inte sökminne: %s', (_namn, onForst, rad) => {
     const fore = tillstandsavtryck()
     // Kartan utan ö i vägen har land på annat håll: annars byggs inget minne över fritt vatten att dela.
     const medOn = skapaLandmask(data), utan = skapaLandmask(onINorr)
-    const sok = (k: typeof medOn) => k.findRasterPath(...VAST, ...OST)
+    // Egna ändpunkter per fall: sökningens minne är knutet till sökrutan, och en ruta som ett
+    // tidigare test redan har sökt i skulle dölja att minnet delas.
+    const fran = punkt(rad, 200), till = punkt(rad, 400)
+    const sok = (k: typeof medOn) => k.findRasterPath(...fran, ...till)
     const forst = onForst ? [sok(medOn), sok(utan)] : [sok(utan), sok(medOn)].reverse()
     const [runt, rak] = forst as [Punkt[] | null, Punkt[] | null]
     expect(runt).not.toBeNull()
