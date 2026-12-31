@@ -8207,9 +8207,6 @@ export const ISLANDS: Island[] = [
     tips: [
       // KÄLLA: https://roslagen.se/oar/yxlan/ (Destination Roslagen), läst 2026-09-28: "Service på platsen: Skola, livsmedelsbutik, kiosk" och "Bygdegården finns tillgänglig för uthyrning"
       'På Yxlan finns livsmedelsbutik och kiosk. Bygdegården går att hyra.',
-      // Not: Arrangörens egen sida finns bara på Facebook, och Norrtälje kommuns sidor om 2024 och 2025 är borttagna. Datumen för 2026 har bara hittats i en tidning och står därför inte här.
-      // KÄLLA: https://www.studiotandava.com/post/konstrundan-p%C3%A5-yxlan-2025 (utställarens egen sida) — "Konstrundan på Yxlan 2025", "Du 2 au 3 août 2025", "Vagnsunda Byväg" (läst 2026-12-31); https://www.ingelaparrhenius.com/archives/konstrundan (utställarens egen sida) — "Very welcome to the yearly corona-safe open gallery tour!" (läst 2026-12-31)
-      'Konstrundan på Yxlan är en årlig konstrunda där konstnärer på ön öppnar för besökare. 2025 hölls den 2 och 3 augusti, med utställning bland annat i Vagnsunda. Datumet för 2027 är inte publicerat.',
       'Båda vägfärjorna (Furusund till Yxlan och Yxlan till Blidö) är avgiftsfria och tar fyra minuter.',
       'Buss 632 från Norrtälje åker ända till Vagnsunda: vandrar du ledens etapp åt ett håll, planera efter när bussen går tillbaka.',
       // KÄLLA: https://kund.printhuset-sthlm.se/wa/h24.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026", "24A STOCKHOLM – VAXHOLM – BLIDÖSUNDET", "Stämmarsund (Blidö)", "Norrsund (Blidö)" (läst 2026-11-17)

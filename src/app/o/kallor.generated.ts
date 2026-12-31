@@ -6676,13 +6676,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
-      "url": "https://www.ingelaparrhenius.com/archives/konstrundan",
-      "org": "ingelaparrhenius.com",
-      "vad": "Very welcome to the yearly corona-safe open gallery tour!",
-      "last": "2026-12-31",
-      "myndighet": false
-    },
-    {
       "url": "https://roslagen.se/oar/yxlan/",
       "org": "roslagen.se",
       "vad": "",
@@ -6722,13 +6715,6 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "stockholmarchipelagotrail.com",
       "vad": "offering a 24 km hike close to the sea, The lake Träsket, the lighthouse and Stortallen, an old pine tree are all worth a visit in their own right., it follows the local printed tourist map, Plan your hike based on when you can catch the bus back from the furthest southern point you reach.",
       "last": "2026-09-27",
-      "myndighet": false
-    },
-    {
-      "url": "https://www.studiotandava.com/post/konstrundan-p%C3%A5-yxlan-2025",
-      "org": "studiotandava.com",
-      "vad": "Konstrundan på Yxlan 2025, Du 2 au 3 août 2025, Vagnsunda Byväg",
-      "last": "2026-12-31",
       "myndighet": false
     },
     {
