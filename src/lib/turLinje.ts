@@ -18,7 +18,7 @@
  */
 import { hamnMedId } from '@/lib/planner-client'
 import { findSeaPathWithQuality } from '@/lib/seaPathfinder'
-import { validatePathLand } from '@/lib/landMask'
+import { validatePathLand } from '@/lib/kuststrackor'
 import { beraknaViaRutt, haversineKm, type Punkt } from '@/lib/viaRutt'
 import { okandaPaVagen, strackbok, vagEfterHojd, type Hojdval } from '@/lib/hojdsokning'
 import { FORVALD_HOJD_M, HOJDSTEG, kravdHojdM, valjVag } from '@/lib/batHojd'

@@ -15,6 +15,8 @@ import omraden from './data/strackor/landsort-vastervik/tilltradesforbud.json'
 import { kontrolleraUnderlag, STOCKHOLM } from './landMask'
 import { LANDSORT_VASTERVIK, STOCKHOLMS_KUST, kuststrackor, medStrackor, strackaFor, tacker } from './kuststrackor'
 import { OMFANG, underlag } from './strackor/landsortVastervik'
+import { STRACKANS_MARGINAL, skyddsomradenLangsRutt } from './skyddsomraden'
+import { REGISTRET_HAMTAT } from './skyddsomradeText'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { DEPARTURES } from './planner-client'
 
@@ -179,16 +181,37 @@ describe('sträckan är inte i drift än', () => {
     const far = /src\/lib\/(kuststrackor|landMask|provkarta)\.ts$|src\/lib\/strackor\//
     const direkt = filer.filter(f => !far.test(f) && readFileSync(f, 'utf8').split('\n').some(rad => /^import (?!type ).*from '(@\/lib|\.|\.\.)\/landMask'/.test(rad)))
     const namn = direkt.map(f => f.slice(process.cwd().length + 1)).sort()
-    if (kuststrackor().length > 1) expect(namn).toEqual([])
-    // Listan i dag, så att den som gör filerna sträckmedvetna ser när den är tom.
-    else expect(namn).toEqual([
-      'src/app/api/og/planera/[id]/route.tsx',
-      'src/app/api/route/calculate/route.ts',
-      'src/app/api/route/via/route.ts',
-      'src/app/planera/ruttkort.ts',
-      'src/lib/islandsAlongRoute.ts',
-      'src/lib/turLinje.ts',
-    ])
+    // Tom sedan 2026-12-31: API-lagret hämtar kartfunktionerna ur registret.
+    expect(namn).toEqual([])
+    // Samma sak för kartans datafiler: bara kartan, registret och sträckornas
+    // moduler läser dem. Annars får en rutt i en annan sträcka Stockholms data.
+    const lasare = (data: RegExp): string[] => filer
+      .filter(f => !far.test(f) && readFileSync(f, 'utf8').split('\n').some(rad => /^import |require\(/.test(rad) && data.test(rad)))
+      .map(f => f.slice(process.cwd().length + 1)).sort()
+    expect(lasare(/data\/(land-raster|land-finmask|land-strandmask|passagezoner|tilltradesforbud|tilltradesforbud-rutor|kanda-grund)\.json|data\/strackor\/[a-z-]+\//)).toEqual([])
+  })
+
+  it('en andra sträcka tas inte i drift förrän broar och passager längs en rutt finns per sträcka', () => {
+    // Broarna en rutt går under hittas i kartans brodelar (broar.ts), och
+    // raderna om trånga sund i passagefilen (farbaraPassager.ts). Båda filerna
+    // gäller Stockholms karta. En rutt i en annan sträcka hade gått under en
+    // bro utan att planeraren sa något. Läggs en sträcka till i STRACKOR ska
+    // listan här vara tom först.
+    const filer: string[] = []
+    const ga = (mapp: string): void => {
+      for (const post of readdirSync(mapp, { withFileTypes: true })) {
+        const full = join(mapp, post.name)
+        if (post.isDirectory()) ga(full)
+        else if (/\.tsx?$/.test(post.name) && !/\.test\.tsx?$/.test(post.name)) filer.push(full)
+      }
+    }
+    ga(join(process.cwd(), 'src'))
+    const far = /src\/lib\/(kuststrackor|landMask)\.ts$|src\/lib\/strackor\//
+    const kvar = filer
+      .filter(f => !far.test(f) && readFileSync(f, 'utf8').split('\n').some(rad => /^import |require\(/.test(rad) && /data\/(broar-i-kartan|farbara-passager)\.json/.test(rad)))
+      .map(f => f.slice(process.cwd().length + 1)).sort()
+    if (kuststrackor().length > 1) expect(kvar).toEqual([])
+    else expect(kvar).toEqual(['src/lib/broar.ts', 'src/lib/farbaraPassager.ts'])
   })
 
   it('produktionens lista har bara Stockholm', () => {
@@ -203,6 +226,70 @@ describe('sträckan är inte i drift än', () => {
       expect(tacker(LANDSORT_VASTERVIK, 58.78, 17.72) && tacker(STOCKHOLMS_KUST, 58.78, 17.72)).toBe(true)
       const r = findSeaPathWithQuality(58.6, 16.85, 58.44, 16.62, { utanFardiga: true })
       expect(r.quality).toBe('grid')
+    })
+  })
+})
+
+describe('skyddsområdena som planeraren visar, per sträcka', () => {
+  // VARFÖR: till 2026-12-31 lästes områdena bara ur Stockholms fil. En rutt
+  // söderut hade rundat ett fågelskyddsområde utan att planeraren sa varför.
+  const fil = LANDSORT_VASTERVIK.skyddsomraden()
+  const sthlm = STOCKHOLMS_KUST.skyddsomraden()
+
+  it('sträckan har sina områden med gränser, hämtade samma dag som planeraren säger', () => {
+    expect(fil.omraden.length).toBe(231)
+    expect(fil._meta.hamtad).toBe(REGISTRET_HAMTAT)
+    expect(sthlm._meta.hamtad).toBe(REGISTRET_HAMTAT)
+    // Filen med gränser och filen med spärrade rutor är byggda ur samma områden, samma dag.
+    const rutor = (underlag().forbud as unknown as { _meta: { antal_omraden: number; hamtad: string } })._meta
+    expect(rutor.antal_omraden).toBe(fil.omraden.length)
+    expect(rutor.hamtad).toBe(fil._meta.hamtad)
+  })
+
+  it('inget område når längre utanför sin sträckas yta än marginalen som avgör när filen läses', () => {
+    for (const s of [STOCKHOLMS_KUST, LANDSORT_VASTERVIK]) {
+      const y = s.omfang
+      for (const o of s.skyddsomraden().omraden) {
+        const ut = Math.max(y.s - o.ram[0]!, o.ram[2]! - y.n, (y.w - o.ram[1]!) / 2, (o.ram[3]! - y.e) / 2)
+        expect(ut, `${s.id}: ${o.namn}`).toBeLessThan(STRACKANS_MARGINAL / 2)
+      }
+    }
+  })
+
+  it('områdena i överlappet står likadant i båda filerna, och visas en gång', () => {
+    const iSthlm = new Map(sthlm.omraden.map(o => [o.id, o]))
+    const bada = fil.omraden.filter(o => iSthlm.has(o.id))
+    expect(bada.length).toBe(20)
+    for (const o of bada) expect(o, o.namn).toEqual(iSthlm.get(o.id))
+    // En väg förbi Nåttarö, i överlappet: samma svar med en sträcka som med två.
+    const vag: Punkt[] = [[58.86, 18.05], [58.9, 18.16], [58.94, 18.2]]
+    const ensam = skyddsomradenLangsRutt(vag)
+    expect(ensam.length).toBeGreaterThan(0)
+    expect(medStrackor([STOCKHOLMS_KUST, LANDSORT_VASTERVIK], () => skyddsomradenLangsRutt(vag))).toEqual(ensam)
+    expect(medStrackor([LANDSORT_VASTERVIK, STOCKHOLMS_KUST], () => skyddsomradenLangsRutt(vag))).toEqual(ensam)
+    // Det är registrets id som avgör att det är samma område, inte att raderna
+    // råkar vara lika: samma id med ett annat namn i den andra filen ger ingen ny rad.
+    const andraNamn = { ...LANDSORT_VASTERVIK, skyddsomraden: () => ({ _meta: fil._meta, omraden: bada.map(o => ({ ...o, namn: `${o.namn} (söder)` })) }) }
+    expect(medStrackor([STOCKHOLMS_KUST, andraNamn], () => skyddsomradenLangsRutt(vag))).toEqual(ensam)
+  })
+
+  it('en väg genom ett område söder om Stockholms karta får det först när sträckan står i listan', () => {
+    const o = fil.omraden.find(x => !sthlm.omraden.some(y => y.id === x.id) && x.ram[2]! < 58.6)!
+    const lat = (o.ram[0]! + o.ram[2]!) / 2
+    const vag: Punkt[] = [[lat, o.ram[1]! - 0.01], [lat, o.ram[3]! + 0.01]]
+    expect(skyddsomradenLangsRutt(vag).map(x => x.namn)).not.toContain(o.namn)
+    const med = medStrackor([STOCKHOLMS_KUST, LANDSORT_VASTERVIK], () => skyddsomradenLangsRutt(vag))
+    expect(med.some(x => x.namn.split(' och ').includes(o.namn))).toBe(true)
+  })
+
+  it('en väg långt från sträckan läser inte dess fil', () => {
+    let last = 0
+    const prov = { ...LANDSORT_VASTERVIK, skyddsomraden: () => { last++; return fil } }
+    medStrackor([STOCKHOLMS_KUST, prov], () => {
+      skyddsomradenLangsRutt([[59.9, 18.9], [60.1, 19.0]])
+      expect(last).toBe(0)
+      skyddsomradenLangsRutt([[58.6, 17.2], [58.5, 17.0]])
+      expect(last).toBe(1)
     })
   })
 })

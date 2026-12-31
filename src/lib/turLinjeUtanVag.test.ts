@@ -51,7 +51,7 @@ describe('turens vägar: höjden vägen runt räknas för, och kontrollen mot he
   // och tog bort kontrollen av den skarvade vägen, och inget test föll.
   afterEach(() => {
     vi.doUnmock('./hojdsokning')
-    vi.doUnmock('./landMask')
+    vi.doUnmock('./kuststrackor')
     vi.resetModules()
   })
 
@@ -77,8 +77,9 @@ describe('turens vägar: höjden vägen runt räknas för, och kontrollen mot he
     // delvis: kartan täcker inte hela vägen. Vägen går då inte över land så
     // långt vi vet (ok), men den är inte kontrollerad hela sträckan.
     const lage = { delvis: false }
-    vi.doMock('./landMask', async () => {
-      const riktig = await vi.importActual<typeof import('./landMask')>('./landMask')
+    // turLinje.ts hämtar kontrollen ur registret över kuststräckor.
+    vi.doMock('./kuststrackor', async () => {
+      const riktig = await vi.importActual<typeof import('./kuststrackor')>('./kuststrackor')
       return {
         ...riktig,
         validatePathLand: (...a: Parameters<typeof riktig.validatePathLand>) => {

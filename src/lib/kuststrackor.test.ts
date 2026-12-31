@@ -8,10 +8,12 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 import { STOCKHOLM, skapaLandmask } from './landMask'
-import { iStracka, lastStracka, latStracka, medStangt, slappSokminne, tacker, kuststrackor, medStrackor, nyStracka, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
+import { hasNavigableWaterNear, inMaskCoverage, ruttensAndpunkt, sparadForeVagsokningen, sparadVagHaller, iStracka, lastStracka, latStracka, medStangt, slappSokminne, tacker, kuststrackor, medStrackor, nyStracka, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
 import { LANDSORT_VASTERVIK } from './kuststrackor'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { M_PER_GRAD, provkarta, type Punkt } from './provkarta'
+import { DEPARTURES } from './planner-client'
+import pre from './data/precomputed-routes.json'
 
 // 15 x 15 km utanför Göteborg med en ö mitt i, 2,5 km från söder till norr och 1 km bred.
 const S = 57.6, W = 11.6, N = 600
@@ -526,5 +528,82 @@ describe('en sträcka som inte används kostar inget', () => {
       expect(findSeaPathWithQuality(...STHLM_A, ...STHLM_B, { utanFardiga: true }).path).not.toBeNull()
       expect(LANDSORT_VASTERVIK.byggd()).toBe(false)
     })
+  })
+})
+
+describe('kartfunktionerna API-lagret använder', () => {
+  // VARFÖR: till 2026-12-31 läste API-lagret Stockholms karta direkt ur
+  // landMask. Med en sträcka till hade en rutt där fått sina svar ur fel karta.
+  it('med bara Stockholm svarar de som Stockholms karta, för varje hamn i planeraren', () => {
+    for (const h of DEPARTURES) {
+      expect(inMaskCoverage(h.lat, h.lng), h.id).toBe(STOCKHOLM.inMaskCoverage(h.lat, h.lng))
+      expect(hasNavigableWaterNear(h.lat, h.lng), h.id).toBe(STOCKHOLM.hasNavigableWaterNear(h.lat, h.lng))
+      expect(vidAvskiltVatten(h.lat, h.lng), h.id).toBe(STOCKHOLM.vidAvskiltVatten(h.lat, h.lng))
+      expect(ruttensAndpunkt(h.lat, h.lng), h.id).toEqual(STOCKHOLM.ruttensAndpunkt(h.lat, h.lng))
+    }
+    expect(inMaskCoverage(...UTANFOR)).toBe(false)
+  })
+
+  it('en sparad väg prövas mot sunden som i Stockholms karta', () => {
+    const rutter = (pre as unknown as { routes: Array<{ id: string; waypoints: Punkt[] }> }).routes.filter(r => r.waypoints?.length > 1)
+    for (const r of rutter.slice(0, 200)) expect(sparadVagHaller(r.waypoints), r.id).toBe(STOCKHOLM.sparadVagHaller(r.waypoints))
+    // En väg rakt över Värmdö faller i sunden, i båda.
+    const overLand: Punkt[] = [[59.42, 18.33], [59.40, 18.36]]
+    expect(sparadVagHaller(overLand)).toBe(STOCKHOLM.sparadVagHaller(overLand))
+  })
+
+  it('tidpunkten för dagens vägsökning är kartans', () => {
+    for (const t of [null, undefined, '', 'inget datum', '2020-01-01T00:00:00Z', '2999-01-01T00:00:00Z', STOCKHOLM.VAGSOKNING_FRAN]) {
+      expect(sparadForeVagsokningen(t)).toBe(STOCKHOLM.sparadForeVagsokningen(t))
+    }
+    expect(sparadForeVagsokningen('2020-01-01T00:00:00Z')).toBe(true)
+    expect(sparadForeVagsokningen('2999-01-01T00:00:00Z')).toBe(false)
+  })
+
+  it('med en sträcka till ligger dess punkter i täckningen, och frågan om en punkt går till sträckan som täcker den', () => {
+    medStrackor([stockholm, vast], () => {
+      expect(inMaskCoverage(...VAST)).toBe(true)
+      expect(inMaskCoverage(...STHLM_A)).toBe(true)
+      expect(inMaskCoverage(...UTANFOR)).toBe(false)
+      // I den västra kartan är punkten öppet vatten. I Stockholms ligger den utanför.
+      expect(ruttensAndpunkt(...VAST)).toEqual(vast.karta.ruttensAndpunkt(...VAST))
+      expect(ruttensAndpunkt(...VAST)).not.toBeNull()
+      expect(hasNavigableWaterNear(...VAST)).toBe(true)
+      expect(hasNavigableWaterNear(...PA_ON)).toBe(vast.karta.hasNavigableWaterNear(...PA_ON))
+    })
+    // Utan den västra sträckan finns ingen karta för punkten: Stockholms svarar, och den har inget vatten där.
+    expect(inMaskCoverage(...VAST)).toBe(false)
+    expect(hasNavigableWaterNear(...VAST)).toBe(STOCKHOLM.hasNavigableWaterNear(...VAST))
+  })
+
+  it('en låst sträcka svarar, vad punkten än är', () => {
+    const spion = { ...vast.karta, hasNavigableWaterNear: vi.fn(vast.karta.hasNavigableWaterNear), ruttensAndpunkt: vi.fn(vast.karta.ruttensAndpunkt) }
+    const last = nyStracka('last', 'Låst', spion)
+    medStrackor([stockholm, last], () => {
+      iStracka(last, () => { hasNavigableWaterNear(...STHLM_A); ruttensAndpunkt(...STHLM_A) })
+      expect(spion.hasNavigableWaterNear).toHaveBeenCalledTimes(1)
+      expect(spion.ruttensAndpunkt).toHaveBeenCalledTimes(1)
+      hasNavigableWaterNear(...STHLM_A); ruttensAndpunkt(...STHLM_A)
+      expect(spion.hasNavigableWaterNear).toHaveBeenCalledTimes(1)
+      expect(spion.ruttensAndpunkt).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  it('en sparad väg i en annan sträcka prövas i den sträckans karta', () => {
+    const spion = { ...vast.karta, vagIRastervatten: vi.fn(vast.karta.vagIRastervatten) }
+    const med = nyStracka('prov-vast', 'Provsträcka väst', spion)
+    medStrackor([stockholm, med], () => {
+      expect(sparadVagHaller([VAST, punkt(200, 200)])).toBe(true)
+      expect(spion.vagIRastervatten).toHaveBeenCalledWith([VAST, punkt(200, 200)], { baraSunden: true })
+    })
+  })
+
+  it('en sträcka utan egen områdesfil har inga skyddsområden, och filen läses en gång', () => {
+    expect(vast.skyddsomraden().omraden).toEqual([])
+    const las = vi.fn(() => ({ _meta: { hamtad: '2026-12-28' }, omraden: [] }))
+    const s = nyStracka('prov', 'Prov', vast.karta, las)
+    expect(las).not.toHaveBeenCalled()
+    expect(s.skyddsomraden()).toBe(s.skyddsomraden())
+    expect(las).toHaveBeenCalledTimes(1)
   })
 })
