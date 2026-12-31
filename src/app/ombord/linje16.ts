@@ -139,5 +139,7 @@ export const SANDHAMN: Linje = {
     ekno: { sv: 'Skylten Eknö och det vita sjömärket vid bryggan', en: 'The Eknö sign and the white marker by the jetty', de: 'Das Schild Eknö und das weiße Seezeichen am Anleger' },
     sandhamn: { sv: 'Det stora gula huset med svart tak', en: 'The big yellow house with a black roof', de: 'Das große gelbe Haus mit schwarzem Dach' },
   },
+  // Samma sida som för Vaxholm. Linje 16 är Waxholmsbolagets.
+  tidtabell: { bolag: 'Waxholmsbolaget', url: 'https://waxholmsbolaget.se/reseplanering/tidtabeller' },
   vidare: [['sandhamn', 'Sandhamn', 'sandhamn'], ['runmaro', 'Runmarö', 'runmaro'], ['ekno', 'Eknö', 'ekno']],
 }

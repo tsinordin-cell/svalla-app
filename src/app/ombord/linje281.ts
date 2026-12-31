@@ -137,5 +137,7 @@ export const VRANGO: Linje = {
     donso: { sv: 'Hamnen med fartygen, och husen med röda tak', en: 'The harbour with the ships, and the houses with red roofs', de: 'Der Hafen mit den Schiffen und die Häuser mit roten Dächern' },
     vrango: { sv: 'Den långa bryggan med den röda boden', en: 'The long jetty with the red shed', de: 'Der lange Anleger mit dem roten Schuppen' },
   },
+  // Läst 2026-12-31: "Vinterttidtabell L 281-282 20261213-20270606". Bolaget byter tabell tre gånger om året.
+  tidtabell: { bolag: 'Styrsöbolaget', url: 'https://styrsobolaget.se/tidtabeller/' },
   vidare: [['vrango', 'Vrångö', 'vrango'], ['styrso', 'Styrsö', 'bratten'], ['donso', 'Donsö', 'donso']],
 }

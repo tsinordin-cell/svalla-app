@@ -170,6 +170,8 @@ type Uppdrag = {
   takt?: () => number
   vidMening: (i: number) => void
   klar: () => void
+  /** Någon tog ur hörlurarna eller tryckte på paus i telefonen. Då ska han vara tyst tills man själv sätter i gång honom. */
+  stoppad?: () => void
 }
 
 /** Vart ljudet ska hoppa om det är inne i en bit som inte ska höras. null när det är rätt som det är. */
@@ -240,10 +242,22 @@ export function las(o: Uppdrag) {
     const avbruten = () => {
       if (min !== gang || a.ended || vantar) return
       const sedan = Date.now()
+      let samtal = false
       a.currentTime = Math.max(0, a.currentTime - 2)
       vantar = window.setInterval(() => {
         if (Date.now() - sedan > SAMTAL_MS) { window.clearInterval(vantar); slut(); return }
-        a.play().then(() => { window.clearInterval(vantar); vantar = 0 }).catch(() => {})
+        // Under ett samtal säger telefonen nej. Går det att spela direkt var det hörlurarna som åkte ur, eller någon som tryckte
+        // på paus. Då får han inte börja prata högt i högtalaren, så första försöket görs utan ljud.
+        samtal ||= (ljudyta?.state as string | undefined) === 'interrupted'
+        const prov = !samtal
+        a.muted = prov
+        a.play().then(() => {
+          window.clearInterval(vantar); vantar = 0
+          if (!prov || min !== gang) return
+          stada?.(); stada = null; vidare = null
+          a.pause(); a.muted = false
+          ;(o.stoppad ?? o.klar)()
+        }).catch(() => { samtal = true; a.muted = false })
       }, 1500)
     }
     a.addEventListener('pause', avbruten)

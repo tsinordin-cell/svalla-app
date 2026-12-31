@@ -363,3 +363,30 @@ export function gissaTur(p: { latitude: number; longitude: number; heading?: num
   // Tvärs mot linjen säger inget om hållet.
   return { linje, riktning: med > 0.5 ? 'ut' : med < -0.5 ? 'hem' : null }
 }
+
+/** Så långt åt fel håll ska båten ha åkt innan vi är säkra, i kilometer. */
+const FEL_HALL_KM = 0.35
+/** Så länge ska det se fel ut innan han byter, i sekunder. Telefonen kan hoppa. */
+export const SAKER_SEK = 25
+/** Så här kort in på resan räknas läget som början, i minuter kvar till slutet. */
+const VID_SLUTET = 1.5
+/**
+ * Har man valt fel håll? Antingen står man vid kajen man ska till, eller så åker båten bakåt. `forst` är den första
+ * positionen på resan. Utan det här säger han "välkommen fram" när man lägger ut, och pekar åt fel håll hela vägen.
+ */
+export function felHall(forst: number, km: number, tur: Tur, riktning: Riktning, l: Linje): boolean {
+  const fram = (km - forst) * (riktning === 'ut' ? 1 : -1)
+  if (l.vandplatser && Math.abs(fram) < 1 && fram > -1) return turMin(tur, riktning, l) - minutVid(forst, tur, riktning, l) < VID_SLUTET && fram > -0.05 && fram < 0.05
+  return fram < -FEL_HALL_KM || turMin(tur, riktning, l) - minutVid(forst, tur, riktning, l) < VID_SLUTET
+}
+
+/** Var resan började: mitten av de fem första positionerna. Den allra första kan ligga hundratals meter fel. */
+export const borjan = (km: number[]): number | null => (km.length < 5 ? null : km.slice(0, 5).sort((a, b) => a - b)[2]!)
+
+/** Så länge får telefonen ligga stilla, eller vara långt från linjen, innan han undrar om man har klivit av. I minuter. */
+export const STILLA_MIN = 12, BORTA_MIN = 3
+/** Ligger båten still vid startkajen väntar man på avgång. Då är det inget konstigt. */
+export function klivitAv(o: { stillaMin: number; bortaMin: number; km: number; riktning: Riktning; l: Linje }): boolean {
+  const start = o.riktning === 'ut' ? o.km : o.l.langdKm - o.km
+  return o.bortaMin >= BORTA_MIN || (o.stillaMin >= STILLA_MIN && start > 0.4)
+}

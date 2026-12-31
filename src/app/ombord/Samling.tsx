@@ -11,9 +11,9 @@ import Kod from './Kod'
 import { slag } from './rost'
 
 const T = {
-  sv: { vard: 'Låt de andra skanna koden', kod: 'Kod för att lyssna ihop', rakna: 'Räkna in', igen: 'Räkna in igen', hur: 'Räkna högt. Alla trycker på Nu samtidigt, du också.', gast: 'Du är bjuden att lyssna ihop', gastHur: 'Vänta tills den som bjöd in räknar in. Tryck på Nu samtidigt som de andra.', nu: 'Nu!', avbryt: 'Avbryt', dela: 'Dela länken', delad: 'Länken är kopierad' },
-  en: { vard: 'Let the others scan the code', kod: 'Code for listening together', rakna: 'Count in', igen: 'Count in again', hur: 'Count out loud. Everybody taps Now at the same time, you too.', gast: 'You are invited to listen together', gastHur: 'Wait until your host counts in. Tap Now at the same time as the others.', nu: 'Now!', avbryt: 'Cancel', dela: 'Share the link', delad: 'Link copied' },
-  de: { vard: 'Lass die anderen den Code scannen', kod: 'Code zum gemeinsamen Hören', rakna: 'Einzählen', igen: 'Noch einmal einzählen', hur: 'Zähl laut. Alle tippen gleichzeitig auf Jetzt, du auch.', gast: 'Du bist eingeladen, zusammen zu hören', gastHur: 'Warte, bis der Gastgeber einzählt. Tippe gleichzeitig mit den anderen auf Jetzt.', nu: 'Jetzt!', avbryt: 'Abbrechen', dela: 'Link teilen', delad: 'Link kopiert' },
+  sv: { vard: 'Låt de andra skanna koden', kod: 'Kod för att lyssna ihop', rakna: 'Räkna in', igen: 'Räkna in igen', hur: 'Vänta tills båten lägger ut. Räkna sedan högt, så trycker alla på Nu samtidigt, du också.', gast: 'Du är bjuden att lyssna ihop', gastHur: 'Vänta tills den som bjöd in räknar in. Tryck på Nu samtidigt som de andra.', nu: 'Nu!', avbryt: 'Avbryt', dela: 'Dela länken', delad: 'Länken är kopierad' },
+  en: { vard: 'Let the others scan the code', kod: 'Code for listening together', rakna: 'Count in', igen: 'Count in again', hur: 'Wait until the boat leaves. Then count out loud, and everybody taps Now at the same time, you too.', gast: 'You are invited to listen together', gastHur: 'Wait until your host counts in. Tap Now at the same time as the others.', nu: 'Now!', avbryt: 'Cancel', dela: 'Share the link', delad: 'Link copied' },
+  de: { vard: 'Lass die anderen den Code scannen', kod: 'Code zum gemeinsamen Hören', rakna: 'Einzählen', igen: 'Noch einmal einzählen', hur: 'Warte, bis das Schiff ablegt. Dann zähl laut, und alle tippen gleichzeitig auf Jetzt, du auch.', gast: 'Du bist eingeladen, zusammen zu hören', gastHur: 'Warte, bis der Gastgeber einzählt. Tippe gleichzeitig mit den anderen auf Jetzt.', nu: 'Jetzt!', avbryt: 'Abbrechen', dela: 'Link teilen', delad: 'Link kopiert' },
 } as const
 
 export default function Samling({ roll, sprak, tur, lank, vack, nu, avbryt, dela, delad }: {
@@ -32,6 +32,8 @@ export default function Samling({ roll, sprak, tur, lank, vack, nu, avbryt, dela
   const vard = roll === 'vard'
   const rubrik = useRef<HTMLHeadingElement>(null)
   useEffect(() => { rubrik.current?.focus() }, [])
+  // Frågan om positionen kommer medan man väntar, aldrig när man räknar in. Säger alla ja följer Thorkel båten, annars klockan.
+  useEffect(() => { navigator.geolocation?.getCurrentPosition(() => {}, () => {}, { maximumAge: 60_000, timeout: 20_000 }) }, [])
   return (
     <section className="ob-samling" role="dialog" aria-modal="true" aria-label={vard ? t.vard : t.gast}>
       <h2 ref={rubrik} tabIndex={-1}>{vard ? t.vard : t.gast}</h2>

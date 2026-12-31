@@ -154,3 +154,26 @@ export const tystFore = (p: Program, i: number, l: Linje, r: Riktning, s: Sprak,
  */
 export const dagsAttPrata = (tyst: number, kvar: number): boolean =>
   kvar >= FORE_O + 0.25 && tyst + kvar > TYST_MAX && (tyst >= TYST_MAX - 0.4 || (kvar <= FORE_O + 0.45 && tyst > 0.6))
+
+/** Det man måste ha hört för att resten ska gå att förstå: gåtan, och på resan 1719 vad kriget handlar om. */
+const GRUND = ['gata', 'krig']
+/** Så långt ska det vara kvar för att det ska löna sig, i minuter. */
+const GRUND_KVAR = 8
+/** Den som kliver på halvvägs får grunden först. Annars kommer svaret på en gåta man aldrig har hört. */
+export function grundForst(plan: Program, hord: (id: string) => boolean, tid: number, slut: number, efter: number): string | undefined {
+  if (slut - tid < GRUND_KVAR) return undefined
+  return plan.find(([id, start]) => GRUND.includes(id) && !hord(id) && tid >= start + efter)?.[0]
+}
+
+/**
+ * Lyssna ihop, när båten är någon annanstans än klockan: så många hela minuter ska alla telefoner flytta tiden. Varje telefon
+ * räknar själv ur sin egen position. Hela minuter, och aldrig nära en halv, gör att alla kommer fram till samma svar.
+ */
+export function flyttaIhop(skillnadMin: number): number {
+  const hel = Math.round(skillnadMin)
+  return Math.abs(skillnadMin) < 1.5 || Math.abs(skillnadMin - hel) > 0.35 ? 0 : hel
+}
+/** Telefonerna räknar på samma gång, så här ofta efter att alla tryckte på Nu. I sekunder. */
+export const IHOP_VARV = 20
+/** Mitten av skillnaderna under ett varv. En position som ligger fel får inte flytta tiden för en enda telefon. */
+export const mitten = (x: number[]): number => [...x].sort((a, b) => a - b)[x.length >> 1] ?? 0

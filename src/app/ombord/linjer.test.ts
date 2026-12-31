@@ -312,3 +312,9 @@ describe('fyra val före svaret', () => {
     }
   })
 })
+
+describe('vägen hem', () => {
+  it('har en länk till sista båten på varje tur, annars kan man bli kvar på ön', () => {
+    for (const l of ALLA_TURER) expect(l.tidtabell?.url, l.id).toMatch(/^https:/)
+  })
+})
