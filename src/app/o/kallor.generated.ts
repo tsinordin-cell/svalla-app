@@ -285,17 +285,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://sandhamns-vardshus.se/english/",
-      "org": "sandhamns-vardshus.se",
-      "vad": "We will be closed for renovations on January 12th and welcome you back on March 6th! (utan år)",
-      "last": "2026-11-17",
-      "myndighet": false
-    },
-    {
       "url": "https://sandhamns-vardshus.se/ppettider-i-jul/",
       "org": "sandhamns-vardshus.se",
       "vad": "Öppettider puben 2026/2027; Mellan 11 januari – 25 februari har vi vinterstängt.; Vi välkomnar våra gäster igen fredagen 26 februari",
       "last": "2026-12-31",
+      "myndighet": false
+    },
+    {
+      "url": "https://sandhamns-vardshus.se/english/",
+      "org": "sandhamns-vardshus.se",
+      "vad": "We will be closed for renovations on January 12th and welcome you back on March 6th! (utan år)",
+      "last": "2026-11-17",
       "myndighet": false
     },
     {
