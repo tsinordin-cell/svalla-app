@@ -16,37 +16,7 @@ import {
   iTilltradesforbud, iGrundsparr, iPassagezon, ralsLage, type LandmaskData,
 } from './landMask'
 
-const M_PER_GRAD = 111_320
-type Punkt = [number, number]
-
-/** Åtta byte per post: två tal om 32 bitar, minsta byten först. Så packar skripten under `scripts/` lagren. */
-function packa(poster: Array<[number, number]>): string {
-  const b = Buffer.alloc(poster.length * 8)
-  poster.forEach(([x, y], i) => { b.writeUInt32LE(x, i * 8); b.writeUInt32LE(y, i * 8 + 4) })
-  return b.toString('base64')
-}
-
-/** En karta om `rader` x `kolumner` rutor à 25 m med sydvästra hörnet i (s, w), och land där `land` svarar ja. */
-function provkarta(s: number, w: number, rader: number, kolumner: number, land: (r: number, k: number) => boolean): LandmaskData {
-  const cellLat = 25 / M_PER_GRAD
-  const cellLng = 25 / (M_PER_GRAD * Math.cos(((s + (rader * cellLat) / 2) * Math.PI) / 180))
-  const bitar = new Uint8Array(Math.ceil((rader * kolumner) / 8))
-  for (let r = 0; r < rader; r++) {
-    for (let k = 0; k < kolumner; k++) {
-      if (land(r, k)) { const i = r * kolumner + k; bitar[i >> 3] = bitar[i >> 3]! | (1 << (i & 7)) }
-    }
-  }
-  const tomt = { rows: rader, cols: kolumner, data: '' }
-  return {
-    raster: { format: 'land-raster-v1', bbox: { s, w, n: s + rader * cellLat, e: w + kolumner * cellLng }, cellLat, cellLng, rows: rader, cols: kolumner, bits: Buffer.from(bitar).toString('base64') },
-    passager: { passager: [] },
-    zoner: { land: [], vatten: [] },
-    finmask: tomt,
-    strandmask: tomt,
-    forbud: tomt,
-    grund: { grund: [] },
-  }
-}
+import { M_PER_GRAD, packa, provkarta, type Punkt } from './provkarta'
 
 // 15 x 15 km utanför Göteborg. Ön mitt i är 2,5 km från söder till norr och 1 km bred.
 const S = 57.6, W = 11.6, N = 600
