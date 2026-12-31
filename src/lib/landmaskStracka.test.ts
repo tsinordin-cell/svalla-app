@@ -53,6 +53,8 @@ const S = 57.6, W = 11.6, N = 600
 const medO = (r: number, k: number) => r >= 250 && r < 350 && k >= 280 && k < 320
 const data = provkarta(S, W, N, N, medO)
 const oppet = provkarta(S, W, N, N, () => false)
+// Samma hav, men ön ligger längre norrut och inte i vägen mellan VAST och OST.
+const onINorr = provkarta(S, W, N, N, (r, k) => r >= 420 && r < 520 && k >= 280 && k < 320)
 const { cellLat, cellLng } = data.raster
 const punkt = (r: number, k: number): Punkt => [S + (r + 0.5) * cellLat, W + (k + 0.5) * cellLng]
 const nr = (r: number, k: number) => r * N + k
@@ -107,10 +109,11 @@ describe('en landkarta per kuststräcka', () => {
   // Ordningen spelar roll: delat sökminne syns bara när kartan utan ö har sökt först.
   it.each([
     ['kartan med ön söker först', true],
-    ['kartan utan ö söker först', false],
+    ['kartan utan ö i vägen söker först', false],
   ])('två kartor delar inte sökminne: %s', (_namn, onForst) => {
     const fore = tillstandsavtryck()
-    const medOn = skapaLandmask(data), utan = skapaLandmask(oppet)
+    // Kartan utan ö i vägen har land på annat håll: annars byggs inget minne över fritt vatten att dela.
+    const medOn = skapaLandmask(data), utan = skapaLandmask(onINorr)
     const sok = (k: typeof medOn) => k.findRasterPath(...VAST, ...OST)
     const forst = onForst ? [sok(medOn), sok(utan)] : [sok(utan), sok(medOn)].reverse()
     const [runt, rak] = forst as [Punkt[] | null, Punkt[] | null]
@@ -140,6 +143,9 @@ describe('en landkarta per kuststräcka', () => {
       expect(b.tillstandsavtryck()).toBe(foreB)
       expect(b.findRasterPath(...VAST, ...OST)).toEqual(rak)
       expect(tillstandsavtryck()).toBe(foreSthlm)
+      // Spärren mot att stänga broar inne i en stängning är kartans egen: b får stänga medan a har stängt.
+      expect(b.medStangt([punkt(10, 10)], () => 'gick')).toBe('gick')
+      expect(() => a.medStangt([punkt(10, 10)], () => 'gick')).toThrow()
     })
     expect(a.tillstandsavtryck()).toBe(foreA)
     expect(b.tillstandsavtryck()).toBe(foreB)
@@ -213,6 +219,12 @@ describe('lagren ovanpå rastret är kartans egna', () => {
     expect(vag).not.toBeNull()
     expect(langd(vag!)).toBeLessThan(RAKT + 50)
     expect(med.validatePathLand(vag!).ok).toBe(true)
+    // Mittlinjen är 2 m bred åt varje håll, mätt i meter: 1,5 m norr om den är farbart, 2,6 m är land.
+    const mitt = punkt(300, 300), norrut = (m: number): Punkt => [mitt[0] + m / M_PER_GRAD, mitt[1]]
+    expect(med.pointOnLand(...mitt)).toBe(false)
+    expect(med.pointOnLand(...norrut(1.5))).toBe(false)
+    expect(med.pointOnLand(...norrut(2.6))).toBe(true)
+    expect(utan.pointOnLand(...mitt)).toBe(true)
     // Stockholms passager är Stockholms, och provkartans är dess egna.
     expect(ralsLage().map(l => l.namn)).not.toContain('Provsundet')
     expect(ralsLage().length).toBeGreaterThan(0)
@@ -221,21 +233,28 @@ describe('lagren ovanpå rastret är kartans egna', () => {
 
 describe('rutans mått är kartans egna', () => {
   it('en mittlinje i Bottenviken ligger rätt, fast en grad där är 23 % smalare än i Stockholm', () => {
-    // 65,7 N. Med Stockholms gradsteg skulle rutan vara 20 m bred här, och mittlinjen hamna i fel rutor.
+    // 65,7 N. Med Stockholms gradsteg skulle rutan vara 20 m bred här.
     const s = 65.7, w = 22.0
-    const nord = provkarta(s, w, N, N, (_r, k) => k === 300 || k === 301)
+    // En landremsa från väst till öst, två rutor hög. Mittlinjen går från söder till norr genom den.
+    const nord = provkarta(s, w, N, N, (r) => r === 300 || r === 301)
     const { cellLat: la, cellLng: lo } = nord.raster
     expect(lo).toBeGreaterThan(cellLng * 1.25)
     expect(lo * M_PER_GRAD * Math.cos(((s + (N * la) / 2) * Math.PI) / 180)).toBeCloseTo(25, 6)
     const p = (r: number, k: number): Punkt => [s + (r + 0.5) * la, w + (k + 0.5) * lo]
-    const karta = skapaLandmask({ ...nord, passager: { passager: [{ namn: 'Norrsundet', mittlinje: [p(300, 296), p(300, 306)] }] } })
+    const karta = skapaLandmask({ ...nord, passager: { passager: [{ namn: 'Norrsundet', mittlinje: [p(296, 300), p(306, 300)] }] } })
     expect(karta.ralsLage()[0]).toMatchObject({ landrutor: 2, borjarIVatten: true, slutarIVatten: true })
-    const a = p(300, 200), b = p(300, 400)
+    const a = p(200, 300), b = p(400, 300)
     const vag = karta.findRasterPath(...a, ...b)
     expect(vag).not.toBeNull()
     // 200 rutor à 25 m är 5 km, också här.
     expect(langd(vag!)).toBeGreaterThan(4990)
     expect(langd(vag!)).toBeLessThan(5060)
+    // Mittlinjens bredd mäts i meter på kartans egen breddgrad: 1,5 m öster om den är farbart, 2,3 m är land.
+    // Med Stockholms gradsteg skulle 2,3 m räknas som 1,9 m och släppas igenom.
+    const mitt = p(300, 300), osterut = (m: number): Punkt => [mitt[0], mitt[1] + m / (M_PER_GRAD * Math.cos((mitt[0] * Math.PI) / 180))]
+    expect(karta.pointOnLand(...mitt)).toBe(false)
+    expect(karta.pointOnLand(...osterut(1.5))).toBe(false)
+    expect(karta.pointOnLand(...osterut(2.3))).toBe(true)
   })
 })
 
