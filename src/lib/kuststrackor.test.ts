@@ -1,0 +1,303 @@
+/**
+ * Valet av karta för en rutt (2026-12-31).
+ *
+ * Testet lägger en påhittad sträcka utanför Göteborg bredvid Stockholms och
+ * prövar att vägsökningen (seaPathfinder.ts) söker i rätt karta, att
+ * Stockholms rutter är orörda av att en sträcka till finns, och att bara en
+ * karta i taget håller sökminne.
+ */
+import { describe, expect, it, vi } from 'vitest'
+import { STOCKHOLM, skapaLandmask } from './landMask'
+import { kuststrackor, medStrackor, strackaFor, validatePathLand, vagIRastervatten, vidAvskiltVatten, andeIVatten, findRasterPath, type Kuststracka } from './kuststrackor'
+import { findSeaPathWithQuality } from './seaPathfinder'
+import { M_PER_GRAD, provkarta, type Punkt } from './provkarta'
+
+// 15 x 15 km utanför Göteborg med en ö mitt i, 2,5 km från söder till norr och 1 km bred.
+const S = 57.6, W = 11.6, N = 600
+const data = provkarta(S, W, N, N, (r, k) => r >= 250 && r < 350 && k >= 280 && k < 320)
+const { cellLat, cellLng } = data.raster
+const punkt = (r: number, k: number): Punkt => [S + (r + 0.5) * cellLat, W + (k + 0.5) * cellLng]
+const meter = (a: Punkt, b: Punkt) =>
+  Math.hypot((b[0] - a[0]) * M_PER_GRAD, (b[1] - a[1]) * M_PER_GRAD * Math.cos((a[0] * Math.PI) / 180))
+const langd = (v: Punkt[]) => v.slice(1).reduce((m, p, i) => m + meter(v[i]!, p), 0)
+
+const VAST = punkt(300, 200), OST = punkt(300, 400), PA_ON = punkt(300, 300)
+// Två punkter i Stockholms karta, i öppet vatten på Kanholmsfjärden.
+const STHLM_A: Punkt = [59.34, 18.78], STHLM_B: Punkt = [59.36, 18.84]
+const UTANFOR: Punkt = [56.0, 16.5]
+
+const stockholm = kuststrackor()[0]!
+const vast: Kuststracka = { id: 'prov-vast', namn: 'Provsträcka väst', karta: skapaLandmask(data) }
+
+describe('registret över kuststräckor', () => {
+  it('har Stockholm som enda sträcka i dag, med Stockholms karta', () => {
+    expect(kuststrackor().map(s => s.id)).toEqual(['stockholm'])
+    expect(stockholm.karta).toBe(STOCKHOLM)
+  })
+
+  it('väljer Stockholm för allt när ingen annan sträcka finns, också utanför kartan', () => {
+    expect(strackaFor(...STHLM_A, ...STHLM_B)).toBe(stockholm)
+    expect(strackaFor(...VAST, ...OST)).toBe(stockholm)
+    expect(strackaFor(...UTANFOR, ...UTANFOR)).toBe(stockholm)
+  })
+
+  it('väljer sträckan som täcker båda ändarna, annars starten, annars målet, annars den första', () => {
+    medStrackor([stockholm, vast], () => {
+      expect(strackaFor(...VAST, ...OST)).toBe(vast)
+      expect(strackaFor(...STHLM_A, ...STHLM_B)).toBe(stockholm)
+      expect(strackaFor(...VAST, ...STHLM_A)).toBe(vast)
+      expect(strackaFor(...STHLM_A, ...VAST)).toBe(stockholm)
+      expect(strackaFor(...UTANFOR, ...VAST)).toBe(vast)
+      expect(strackaFor(...UTANFOR, ...STHLM_A)).toBe(stockholm)
+      expect(strackaFor(...UTANFOR, ...UTANFOR)).toBe(stockholm)
+    })
+    // Ordningen i listan avgör bara när ingen karta täcker rutten.
+    medStrackor([vast, stockholm], () => {
+      expect(strackaFor(...UTANFOR, ...UTANFOR)).toBe(vast)
+      expect(strackaFor(...STHLM_A, ...STHLM_B)).toBe(stockholm)
+    })
+  })
+
+  it('listan är återställd efter medStrackor, också när anropet kastar', () => {
+    expect(() => medStrackor([vast], () => { throw new Error('prov') })).toThrow('prov')
+    expect(kuststrackor()).toEqual([stockholm])
+    expect(medStrackor([stockholm, vast], () => kuststrackor().length)).toBe(2)
+    expect(kuststrackor()).toEqual([stockholm])
+    expect(() => medStrackor([], () => 0)).toThrow(/minst en/)
+  })
+})
+
+describe('kartfunktionerna går till rätt sträckas karta', () => {
+  it('utan den nya sträckan vet ingen karta om ön, med den gör rätt karta det', () => {
+    expect(validatePathLand([VAST, OST])).toEqual({ ok: true, coverage: 'none' })
+    medStrackor([stockholm, vast], () => {
+      expect(validatePathLand([VAST, OST]).ok).toBe(false)
+      expect(validatePathLand([VAST, punkt(300, 250)])).toEqual({ ok: true, coverage: 'full' })
+      expect(vagIRastervatten([VAST, OST]).ok).toBe(false)
+      // En väg väljer karta efter både första och sista punkten: den här börjar utanför alla kartor.
+      expect(validatePathLand([UTANFOR, VAST, OST]).ok).toBe(false)
+      expect(vagIRastervatten([VAST, punkt(300, 250)]).ok).toBe(true)
+      expect(andeIVatten(...VAST, ...punkt(300, 210))).toBe(true)
+      expect(andeIVatten(...PA_ON, ...punkt(300, 305))).toBe(false)
+      expect(vidAvskiltVatten(...VAST)).toBe(false)
+    })
+  })
+
+  it('vägsökningen hittar vägen runt ön i den nya sträckan', () => {
+    expect(findSeaPathWithQuality(...VAST, ...OST).path).toBeNull()
+    medStrackor([stockholm, vast], () => {
+      const svar = findSeaPathWithQuality(...VAST, ...OST)
+      expect(svar.quality).toBe('grid')
+      expect(svar.path).not.toBeNull()
+      for (const p of svar.path!) expect(vast.karta.pointOnLand(...p)).toBe(false)
+      expect(vast.karta.validatePathLand(svar.path!)).toEqual({ ok: true, coverage: 'full' })
+      expect(langd(svar.path!)).toBeGreaterThan(meter(VAST, OST) + 300)
+      expect(langd(svar.path!)).toBeLessThan(meter(VAST, OST) + 2500)
+    })
+  })
+
+  it('en väg i Stockholm är densamma med och utan en sträcka till, vilken ordning de än står i', () => {
+    const ensam = findSeaPathWithQuality(...STHLM_A, ...STHLM_B)
+    expect(ensam.path).not.toBeNull()
+    expect(ensam.quality).toBe('grid')
+    expect(medStrackor([stockholm, vast], () => findSeaPathWithQuality(...STHLM_A, ...STHLM_B))).toEqual(ensam)
+    expect(medStrackor([vast, stockholm], () => findSeaPathWithQuality(...STHLM_A, ...STHLM_B))).toEqual(ensam)
+  })
+
+  it('en rutt från en sträcka till en annan får ingen väg (inte byggt än), och ingen linje över land', () => {
+    medStrackor([stockholm, vast], () => {
+      expect(findRasterPath(...VAST, ...STHLM_A)).toBeNull()
+      expect(findRasterPath(...STHLM_A, ...VAST)).toBeNull()
+    })
+  })
+})
+
+describe('bara en karta i taget håller sökminne', () => {
+  it('en sökning i en sträcka släpper sökminnet i de andra, och bara i dem', () => {
+    const slappA = vi.fn(), slappB = vi.fn()
+    const a: Kuststracka = { id: 'a', namn: 'A', karta: { ...stockholm.karta, slappSokminne: slappA } }
+    const b: Kuststracka = { id: 'b', namn: 'B', karta: { ...vast.karta, slappSokminne: slappB } }
+    medStrackor([a, b], () => {
+      findRasterPath(...VAST, ...OST)
+      expect(slappA).toHaveBeenCalledWith(0)
+      expect(slappB).not.toHaveBeenCalled()
+      slappA.mockClear()
+      findRasterPath(...STHLM_A, ...STHLM_B)
+      expect(slappB).toHaveBeenCalledWith(0)
+      expect(slappA).not.toHaveBeenCalled()
+    })
+  })
+
+  it('med en enda sträcka släpps ingenting', () => {
+    const slapp = vi.fn()
+    medStrackor([{ id: 'a', namn: 'A', karta: { ...stockholm.karta, slappSokminne: slapp } }], () => {
+      findRasterPath(...STHLM_A, ...STHLM_B)
+      expect(slapp).not.toHaveBeenCalled()
+    })
+  })
+})
+
+describe('omslagen skickar vidare exakt det de får', () => {
+  const spion = () => {
+    const sok = vi.fn(vast.karta.findRasterPath), vatten = vi.fn(vast.karta.vagIRastervatten)
+    return { sok, vatten, stracka: { id: 'spion', namn: 'Spion', karta: { ...vast.karta, findRasterPath: sok, vagIRastervatten: vatten } } as Kuststracka }
+  }
+
+  it('sökningens marginal och val går vidare, och utelämnade argument förblir utelämnade', () => {
+    const { sok, stracka } = spion()
+    medStrackor([stockholm, stracka], () => {
+      findRasterPath(...VAST, ...OST)
+      expect(sok).toHaveBeenLastCalledWith(...VAST, ...OST)
+      expect(sok.mock.lastCall).toHaveLength(4)
+      findRasterPath(...VAST, ...OST, 3, { exaktaAndar: true })
+      expect(sok).toHaveBeenLastCalledWith(...VAST, ...OST, 3, { exaktaAndar: true })
+    })
+  })
+
+  it('vattenkontrollens val går vidare', () => {
+    const { vatten, stracka } = spion()
+    medStrackor([stockholm, stracka], () => {
+      vagIRastervatten([VAST, punkt(300, 250)], { baraSunden: true })
+      expect(vatten).toHaveBeenLastCalledWith([VAST, punkt(300, 250)], { baraSunden: true })
+    })
+  })
+
+  it('ändkontrollen och insjökontrollen får punkterna i den ordning de gavs', () => {
+    // Inom en karta ger ändkontrollen samma svar åt båda håll i varje fall jag har hittat,
+    // så ordningen prövas på anropet och inte på svaret.
+    const ande = vi.fn(vast.karta.andeIVatten), avskilt = vi.fn(vast.karta.vidAvskiltVatten)
+    const stracka: Kuststracka = { id: 'spion', namn: 'Spion', karta: { ...vast.karta, andeIVatten: ande, vidAvskiltVatten: avskilt } }
+    medStrackor([stockholm, stracka], () => {
+      andeIVatten(...VAST, ...OST)
+      expect(ande.mock.lastCall).toEqual([...VAST, ...OST])
+      vidAvskiltVatten(...OST)
+      expect(avskilt.mock.lastCall).toEqual([...OST])
+    })
+  })
+
+  it('sökminnet i de andra kartorna släpps före sökningen, inte efter', () => {
+    const ordning: string[] = []
+    const a: Kuststracka = { id: 'a', namn: 'A', karta: { ...stockholm.karta, slappSokminne: () => { ordning.push('släpp') } } }
+    const b: Kuststracka = { id: 'b', namn: 'B', karta: { ...vast.karta, findRasterPath: (...arg) => { ordning.push('sök'); return vast.karta.findRasterPath(...arg) } } }
+    medStrackor([a, b], () => { findRasterPath(...VAST, ...OST) })
+    expect(ordning).toEqual(['släpp', 'sök'])
+  })
+
+  it('en tom väg och en väg med en punkt kastar inte', () => {
+    expect(validatePathLand([])).toEqual({ ok: true, coverage: 'none' })
+    expect(vagIRastervatten([]).ok).toBe(true)
+    medStrackor([stockholm, vast], () => {
+      expect(validatePathLand([])).toEqual({ ok: true, coverage: 'none' })
+      expect(vagIRastervatten([VAST]).ok).toBe(true)
+    })
+  })
+
+  it('en väg väljer karta efter både första och sista punkten, hur lång den än är', () => {
+    medStrackor([stockholm, vast], () => {
+      // Börjar i sträckan och slutar utanför alla kartor.
+      expect(validatePathLand([VAST, OST, UTANFOR]).ok).toBe(false)
+      // Sökningens egen väg, många punkter: kontrollen ska gå i samma karta som sökningen.
+      const vag = findRasterPath(...VAST, ...OST)!
+      expect(vag.length).toBeGreaterThan(3)
+      expect(validatePathLand(vag)).toEqual({ ok: true, coverage: 'full' })
+      expect(vagIRastervatten(vag).ok).toBe(true)
+    })
+  })
+
+  it('ändkontrollen prövar den första punkten, inte den andra', () => {
+    // Sergels torg ligger på land i Stockholms karta. UTE är öppet vatten i provsträckan, norr om ön,
+    // så att linjen mot Stockholm inte går över den.
+    const TORGET: Punkt = [59.3326, 18.0649], UTE = punkt(450, 100)
+    expect(STOCKHOLM.pointOnLand(...TORGET)).toBe(true)
+    medStrackor([stockholm, vast], () => {
+      expect(andeIVatten(...TORGET, ...UTE)).toBe(false)
+      expect(andeIVatten(...UTE, ...TORGET)).toBe(true)
+    })
+  })
+
+  it('en insjö utan väg ut känns igen i sin egen sträcka', () => {
+    // Ett land på 5 x 5 km med en sjö på 500 x 500 m mitt i. Sjön är avskild: närmaste farbara vatten är 2 km bort.
+    const sjo = (r: number, k: number) => r >= 290 && r < 310 && k >= 290 && k < 310
+    const land = provkarta(S, W, N, N, (r, k) => r >= 200 && r < 400 && k >= 200 && k < 400 && !sjo(r, k))
+    const insjo: Kuststracka = { id: 'prov-sjo', namn: 'Provsträcka med sjö', karta: skapaLandmask(land) }
+    const ISJON = punkt(300, 300)
+    expect(insjo.karta.pointOnLand(...ISJON)).toBe(false)
+    expect(vidAvskiltVatten(...ISJON)).toBe(false)
+    medStrackor([stockholm, insjo], () => {
+      expect(vidAvskiltVatten(...ISJON)).toBe(true)
+      expect(vidAvskiltVatten(...VAST)).toBe(false)
+    })
+  })
+})
+
+describe('två sträckor som överlappar', () => {
+  // Sträckan i söder börjar 7,5 km söder om den i norr och överlappar dess södra halva. Den har ingen ö.
+  const S2 = S - 300 * cellLat
+  const syd: Kuststracka = { id: 'prov-syd', namn: 'Provsträcka syd', karta: skapaLandmask(provkarta(S2, W, N, N, () => false)) }
+  const nord = vast
+  // I överlappet: på öns södra del (land i norr, vatten i söder) och i öppet vatten i båda.
+  const PA_ON_I_OVERLAPPET = punkt(270, 300), I_OVERLAPPET = punkt(100, 200)
+  const BARA_SYD: Punkt = [S - 100 * cellLat, I_OVERLAPPET[1]], BARA_NORD = punkt(500, 200)
+
+  it('fixturen är som den ska', () => {
+    for (const p of [PA_ON_I_OVERLAPPET, I_OVERLAPPET]) {
+      expect(nord.karta.inMaskCoverage(...p)).toBe(true)
+      expect(syd.karta.inMaskCoverage(...p)).toBe(true)
+    }
+    expect(nord.karta.inMaskCoverage(...BARA_SYD)).toBe(false)
+    expect(syd.karta.inMaskCoverage(...BARA_NORD)).toBe(false)
+    expect(nord.karta.pointOnLand(...PA_ON_I_OVERLAPPET)).toBe(true)
+    expect(syd.karta.pointOnLand(...PA_ON_I_OVERLAPPET)).toBe(false)
+  })
+
+  it('sträckan som täcker båda ändarna går före den som står först', () => {
+    medStrackor([nord, syd], () => {
+      expect(strackaFor(...I_OVERLAPPET, ...BARA_SYD)).toBe(syd)
+      expect(strackaFor(...BARA_SYD, ...I_OVERLAPPET)).toBe(syd)
+      expect(strackaFor(...I_OVERLAPPET, ...BARA_NORD)).toBe(nord)
+    })
+    medStrackor([syd, nord], () => {
+      expect(strackaFor(...I_OVERLAPPET, ...BARA_NORD)).toBe(nord)
+      expect(strackaFor(...I_OVERLAPPET, ...BARA_SYD)).toBe(syd)
+    })
+  })
+
+  it('täcker flera sträckor båda ändarna, eller bara den ena, gäller den som står först', () => {
+    medStrackor([nord, syd], () => {
+      expect(strackaFor(...I_OVERLAPPET, ...PA_ON_I_OVERLAPPET)).toBe(nord)
+      expect(strackaFor(...I_OVERLAPPET, ...UTANFOR)).toBe(nord)
+      expect(strackaFor(...UTANFOR, ...I_OVERLAPPET)).toBe(nord)
+    })
+    medStrackor([syd, nord], () => {
+      expect(strackaFor(...I_OVERLAPPET, ...PA_ON_I_OVERLAPPET)).toBe(syd)
+      expect(strackaFor(...I_OVERLAPPET, ...UTANFOR)).toBe(syd)
+      expect(strackaFor(...UTANFOR, ...I_OVERLAPPET)).toBe(syd)
+    })
+  })
+
+  it('sökningen och ändkontrollen väljer karta efter båda punkterna', () => {
+    medStrackor([nord, syd], () => {
+      // Från överlappet till en punkt som bara sträckan i söder täcker: vägen finns bara i den.
+      expect(findRasterPath(...I_OVERLAPPET, ...BARA_SYD)).not.toBeNull()
+      expect(findRasterPath(...BARA_SYD, ...I_OVERLAPPET)).not.toBeNull()
+      // Punkten är land i norr och vatten i söder. Mot ett mål i söder gäller söderns karta.
+      expect(andeIVatten(...PA_ON_I_OVERLAPPET, ...BARA_SYD)).toBe(true)
+      expect(andeIVatten(...PA_ON_I_OVERLAPPET, ...BARA_NORD)).toBe(false)
+    })
+  })
+})
+
+describe('medStrackor', () => {
+  it('kapslade anrop återställer till listan som gällde närmast före', () => {
+    medStrackor([stockholm, vast], () => {
+      medStrackor([vast], () => { expect(kuststrackor()).toEqual([vast]) })
+      expect(kuststrackor()).toEqual([stockholm, vast])
+    })
+    expect(kuststrackor()).toEqual([stockholm])
+  })
+
+  it('vägrar ett anrop som svarar med ett löfte, och återställer listan', () => {
+    expect(() => medStrackor([stockholm, vast], async () => 1)).toThrow(/synkrona/)
+    expect(kuststrackor()).toEqual([stockholm])
+  })
+})

@@ -3917,7 +3917,7 @@ return {
 export type Landmask = ReturnType<typeof skapaLandmask>
 
 /** Stockholms skärgård och Mälaren: den första kuststräckan, och den som funktionerna här under gäller. */
-const STOCKHOLM: Landmask = skapaLandmask({
+export const STOCKHOLM: Landmask = skapaLandmask({
   raster: stockholmRaster,
   passager: stockholmPassager,
   zoner: stockholmZoner,
