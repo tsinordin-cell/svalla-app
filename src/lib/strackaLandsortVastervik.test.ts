@@ -288,6 +288,9 @@ describe('skyddsområdena som planeraren visar, per sträcka', () => {
     medStrackor([STOCKHOLMS_KUST, prov], () => {
       skyddsomradenLangsRutt([[59.9, 18.9], [60.1, 19.0]])
       expect(last).toBe(0)
+      // På sträckans breddgrad men långt öster om den, mot Gotland.
+      skyddsomradenLangsRutt([[58.6, 19.2], [58.5, 19.4]])
+      expect(last).toBe(0)
       skyddsomradenLangsRutt([[58.6, 17.2], [58.5, 17.0]])
       expect(last).toBe(1)
     })
