@@ -71,8 +71,8 @@ export type LandmaskData = {
     bits: string
   }
   /** Farbara passager med mittlinje, `farbara-passager.json`. */
-  passager: { passager: ReadonlyArray<{ namn: string; mittlinje?: number[][] }> }
-  /** Rutor i zonen kring passagerna, `passagezoner.json`. */
+  passager: { passager: ReadonlyArray<{ namn: string; mittlinje: number[][] }> }
+  /** Rutor i zonen kring passagerna, `passagezoner.json`. Rutnummer i rastret: rad * kolumner + kolumn. */
   zoner: { land: number[]; vatten: number[] }
   finmask: Lager
   strandmask: Lager
@@ -109,6 +109,73 @@ export type PathLandValidation = {
   coverage: 'full' | 'partial' | 'none'
 }
 
+/** Rutans sida i meter. Sökningens avstånd i antal rutor förutsätter den. */
+const RUTA_M = 25
+/** Så mycket får rutans bredd avvika från RUTA_M mitt i kartan, och i dess norra och södra kant. */
+const RUTA_TOL_MITT = 0.02
+const RUTA_TOL_KANT = 0.05
+
+function avkoda(data: string): Uint8Array {
+  return typeof Buffer !== 'undefined'
+    ? new Uint8Array(Buffer.from(data, 'base64'))
+    : Uint8Array.from(atob(data), c => c.charCodeAt(0))
+}
+
+/**
+ * Prövar ett underlag innan en karta byggs ur det (2026-12-31).
+ *
+ * VARFÖR. Koden i skapaLandmask litar på sitt underlag: ett raster med för få
+ * bitar läses som vatten där bitarna saknas, och en ruta utanför rastret i ett
+ * lager tas emot utan ett ord. Med en enda karta, byggd av skripten i
+ * `scripts/`, har det aldrig hänt. Med en karta per kuststräcka ska ett
+ * trasigt underlag stoppa bygget, inte ge en rutt över land.
+ */
+export function kontrolleraUnderlag(u: LandmaskData): void {
+  const fel = (vad: string): never => { throw new Error(`landMask: underlaget håller inte: ${vad}`) }
+  const R = u.raster
+  if (!Number.isInteger(R.rows) || !Number.isInteger(R.cols) || R.rows < 1 || R.cols < 1) fel('rastret saknar rader eller kolumner')
+  const antal = R.rows * R.cols
+  if (avkoda(R.bits).length !== Math.ceil(antal / 8)) fel(`rastret har ${avkoda(R.bits).length} byte, ${R.rows} x ${R.cols} rutor kräver ${Math.ceil(antal / 8)}`)
+
+  // Rutan ska vara 25 m åt båda håll, och hörnen ska stämma med rader och kolumner.
+  if (!(R.cellLat > 0) || !(R.cellLng > 0)) fel('rutans gradsteg saknas')
+  if (Math.abs(R.bbox.s + R.rows * R.cellLat - R.bbox.n) > R.cellLat) fel('rastrets norra kant stämmer inte med antalet rader')
+  if (Math.abs(R.bbox.w + R.cols * R.cellLng - R.bbox.e) > R.cellLng) fel('rastrets östra kant stämmer inte med antalet kolumner')
+  const hojd = R.cellLat * 111_320
+  const bredd = (lat: number): number => R.cellLng * 111_320 * Math.cos((lat * Math.PI) / 180)
+  const avviker = (m: number, tol: number): boolean => !(Math.abs(m / RUTA_M - 1) <= tol)
+  if (avviker(hojd, RUTA_TOL_MITT)) fel(`rutan är ${hojd.toFixed(1)} m hög, ska vara ${RUTA_M}`)
+  if (avviker(bredd((R.bbox.s + R.bbox.n) / 2), RUTA_TOL_MITT)) fel(`rutan är ${bredd((R.bbox.s + R.bbox.n) / 2).toFixed(1)} m bred mitt i kartan, ska vara ${RUTA_M}`)
+  if (avviker(bredd(R.bbox.s), RUTA_TOL_KANT) || avviker(bredd(R.bbox.n), RUTA_TOL_KANT)) {
+    fel(`rutan är ${bredd(R.bbox.s).toFixed(1)} m bred i söder och ${bredd(R.bbox.n).toFixed(1)} m i norr: kartan spänner över för många breddgrader`)
+  }
+
+  const iRastret = (i: number): boolean => Number.isInteger(i) && i >= 0 && i < antal
+  // Lagren: samma mått som rastret, och varje ruta de nämner ska finnas i det.
+  const lager = (namn: string, l: { rows: number; cols: number; data: string }, lopp: boolean): void => {
+    if (l.rows !== R.rows || l.cols !== R.cols) fel(`${namn} hör till ett annat raster`)
+    const b = avkoda(l.data)
+    if (b.length % 8 !== 0) fel(`${namn} har ${b.length} byte, ska vara jämna åttor`)
+    const tal = new DataView(b.buffer, b.byteOffset, b.byteLength)
+    for (let o = 0; o < b.length; o += 8) {
+      const i = tal.getUint32(o, true)
+      // Ett lopp är första rutan och antalet rutor. Annars är det en ruta och dess mask.
+      const sist = lopp ? i + Math.max(1, tal.getUint32(o + 4, true)) - 1 : i
+      if (!iRastret(i) || !iRastret(sist)) fel(`${namn} nämner en ruta utanför rastret`)
+    }
+  }
+  lager('tillträdesförbuden', u.forbud, true)
+  lager('finmasken', u.finmask, false)
+  lager('strandmasken', u.strandmask, false)
+  if (u.grund.rutor) lager('grundens rutor', u.grund.rutor, true)
+  for (const i of u.zoner.land) if (!iRastret(i)) fel('passagezonerna nämner en ruta utanför rastret')
+  for (const i of u.zoner.vatten) if (!iRastret(i)) fel('passagezonerna nämner en ruta utanför rastret')
+  for (const p of u.passager.passager) {
+    if (!Array.isArray(p.mittlinje) || p.mittlinje.length < 2) fel(`passagen ${p.namn} saknar mittlinje`)
+    for (const q of p.mittlinje) if (!Number.isFinite(q[0]) || !Number.isFinite(q[1])) fel(`passagen ${p.namn} har en punkt utan koordinater`)
+  }
+}
+
 /**
  * Bygger landkartan för en kuststräcka (2026-12-31).
  *
@@ -122,6 +189,11 @@ export type PathLandValidation = {
  * båda håll. Det är den på sträckans egen breddgrad. I ett gemensamt rutnät
  * vore rutan 28 m bred i Skåne och 20 m i Haparanda (mätt 2026-12-31).
  *
+ * Underlaget prövas innan något byggs (kontrolleraUnderlag): ett raster med
+ * fel antal bitar, en ruta som inte är 25 m eller ett lager med rutor utanför
+ * rastret ger ett fel i stället för en karta som svarar "vatten" där det är
+ * land.
+ *
  * INTE BYGGT ÄN: bara Stockholm finns som karta. En rutt som går från en
  * sträcka till nästa kräver att kartorna överlappar och att sökningen lämnar
  * över i överlappet. Det hör till den första nya sträckan, inte hit.
@@ -130,6 +202,7 @@ export type PathLandValidation = {
  * inte indragen, så att historiken per rad finns kvar.
  */
 export function skapaLandmask(underlag: LandmaskData) {
+kontrolleraUnderlag(underlag)
 const landRaster = underlag.raster
 const passageData = underlag.passager
 const zonData = underlag.zoner
@@ -152,7 +225,7 @@ if (R.format !== 'land-raster-v1') {
   throw new Error(`landMask: oväntat rasterformat "${R.format}", kör scripts/build-land-raster.mjs`)
 }
 
-// Avkoda base64 → bitfält en gång vid modul-load (~1 MB).
+// Avkoda base64 → bitfält en gång per karta (5,3 MB för Stockholm).
 const BITS: Uint8Array = typeof Buffer !== 'undefined'
   ? new Uint8Array(Buffer.from(R.bits, 'base64'))
   : Uint8Array.from(atob(R.bits), c => c.charCodeAt(0))
