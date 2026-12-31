@@ -29,7 +29,7 @@ export default function RouteMapSVG({
   /** Fler rutter på samma karta, tunnare och under den första. */
   fler?: { lat: number; lng: number }[][]
   w?: 78 | 300 | 400 | 600 | 720
-  h?: 78 | 262 | 300 | 380 | 540
+  h?: 78 | 262 | 300 | 400 | 540
   /** Ramen går från kant till kant (tursidan). På en bred skärm hämtas då en bredare karta. */
   helBredd?: boolean
   /** Del av höjden som täcks av text nedtill. Rutten läggs ovanför. */
@@ -39,7 +39,7 @@ export default function RouteMapSVG({
 }) {
   const uid = useId().replace(/:/g, '')
   const morkt = useMorktTema()
-  const bred = useSyncExternalStore(lyssna, () => window.matchMedia(BRED).matches, () => false) && helBredd && h === 540 // bara den höjden har en bred karta
+  const bred = useSyncExternalStore(lyssna, () => window.matchMedia(BRED).matches, () => false) && helBredd && h >= 400 // bara de höjderna har en bred karta
   if (!points || points.length < 2) return null
 
   const utsnitt = utsnittForRutt([points, ...fler].flat(), w, h, undefined, nederluft, overluft)
