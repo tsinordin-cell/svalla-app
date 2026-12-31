@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import { track } from '@/lib/analytics-events'
+import { lasLagrat, sparaLagrat } from '@/lib/lagring'
 import Icon from '@/components/Icon'
 
 const PROFIL = 'svalla_profil'
@@ -87,7 +88,7 @@ export default function ForstaBesok() {
         // Vänta tills cookiebannern är besvarad, så att två rutor aldrig ligger ovanpå varandra
         const visa = () => {
           if (avbruten) return
-          if (!localStorage.getItem('svalla_cookie_consent')) { timer = setTimeout(visa, 5000); return }
+          if (!lasLagrat('local', 'svalla_cookie_consent')) { timer = setTimeout(visa, 5000); return }
           // Tom 2026-11-22: rutan ska inte möta besökaren direkt. Den visas först när man
           // skrollat ner en bit (en halv skärmhöjd) och har haft sidan öppen en stund.
           if (window.scrollY < window.innerHeight * 0.5) {
@@ -98,7 +99,7 @@ export default function ForstaBesok() {
             taBort = () => window.removeEventListener('scroll', vidSkroll)
             return
           }
-          sessionStorage.setItem(VISAD_SESSION, '1')
+          sparaLagrat('session', VISAD_SESSION, '1')
           setLiten(window.matchMedia('(max-width:600px)').matches)
           const p = lasProfil()
           if (p) { setSvar(p); setLage('tillbaka') } else setLage('halsning')
