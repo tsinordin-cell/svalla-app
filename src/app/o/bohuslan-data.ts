@@ -71,8 +71,9 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
       // KÄLLA: https://www.vastsverige.com/en/kungalv/products/marstrand/ — "is spread over the two islands of Koön and Marstrandsön", "small alleys, the spectacular fortress and sea views at every turn" (läst 2026-09-27)
       // KÄLLA: https://www.vastsverige.com/kungalv/marstrand/ — "Sveriges största gästhamn" (läst 2026-10-19)
       character: 'Kuststad på Koön och Marstrandsön med fästning, gränder och Sveriges största gästhamn',
-      // KÄLLA: https://carlsten.se/oppettider-och-priser/ — "3 april – 31 maj 2026", "1 juni – 30 juni 2026", "September 2026" (läst 2026-09-27)
-      season: 'Året runt; Carlstens fästning har öppet april till september (alla dagar juni till augusti)',
+      // Not: Enligt samma sida förbokas guidade turer utanför 1 juni till 22 augusti, och 25 och 26 juni 2027 går inga ordinarie turer.
+      // KÄLLA: https://carlsten.se/oppettider-och-priser/ — "26 mars – 31 maj 2027", "Öppet helger", "1 juni – 30 juni 2027", "1 juli – 8 augusti 2027", "9 – 22 augusti 2027", "Öppet alla dagar", "23 – 31 augusti 2027", "Öppet", "September 2027", "Helger" (läst 2026-12-31)
+      season: 'Året runt; Carlstens fästning har 2027 öppet från 26 mars till och med september',
       // KÄLLA: https://www.vastsverige.com/en/kungalv/products/marstrand/ — "walk around the whole of Marstrandsön", "Skallens lighthouse" (läst 2026-09-27)
       // KÄLLA: https://carlsten.se/oppettider-och-priser/ — "Guidade turer på svenska varje dag kl 12, 14, 15" (läst 2026-09-27)
       best_for: 'Segling, guidad tur på Carlstens fästning, promenad runt Marstrandsön',
@@ -86,7 +87,9 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     activities: [
       // KÄLLA: Statens fastighetsverk, Carlstens fästning Marstrand — bekräftar namnet, att anläggningen är statligt byggnadsminne och att SFV förvaltar den sedan 1993 — https://www.sfv.se/vara-fastigheter/sverige/vastra-gotalands-lan/carlstens-fastning-marstrand (läst 2026-09-16)
       // KÄLLA: https://carlsten.se/oppettider-och-priser/ — "3 april – 31 maj 2026", "Öppet helger:", "1 juni – 30 juni 2026", "Öppet alla dagar:", "Ordinarie guidade turer nedan ges på svenska och ingår i", "En guidad tur tar ca 45 minuter", "Alla hundar är välkomna och har fri entré på fästningen" (läst 2026-09-27)
-      { icon: '🏰', name: 'Carlstens fästning', desc: 'Statligt byggnadsminne, förvaltat av Statens fastighetsverk sedan 1993. 2026 öppet helger i april till maj och september och alla dagar juni till augusti. Guidade turer på svenska (cirka 45 minuter) ingår i entrén; hundar får följa med kopplade.' },
+      // Not: Enligt samma sida förbokas guidade turer utanför 1 juni till 22 augusti, och 25 och 26 juni 2027 går inga ordinarie turer.
+      // KÄLLA: https://carlsten.se/oppettider-och-priser/ — "26 mars – 31 maj 2027", "Öppet helger", "1 juni – 30 juni 2027", "1 juli – 8 augusti 2027", "9 – 22 augusti 2027", "Öppet alla dagar", "23 – 31 augusti 2027", "Öppet", "September 2027", "Helger" (läst 2026-12-31)
+      { icon: '🏰', name: 'Carlstens fästning', desc: 'Statligt byggnadsminne, förvaltat av Statens fastighetsverk sedan 1993. 2027 är det öppet på helger 26 mars till 31 maj och i september, alla dagar 1 juni till 22 augusti och även 23 till 31 augusti. Guidade turer på svenska (cirka 45 minuter) ingår i entrén 1 juni till 22 augusti, utom 25 och 26 juni. Övrig tid bokas de i förväg. Hundar får följa med kopplade.' },
       // KÄLLA: Turistrådet Västsverige (vastsverige.com), Marstrand — bekräftar GKSS Match Cup Sweden första veckan i juli och Marstrand som landets segelcentrum då — https://www.vastsverige.com/kungalv/marstrand/ (läst 2026-09-16)
       // KÄLLA: https://gkss.se/sv/nyheter/gkss-match-cup-sweden-2026 — "GKSS Match Cup Sweden seglas 29 juni till 4 juli på Marstrand" (läst 2026-09-27)
       // Rättad 2026-10-19: ordet "Marstrand" stod i texten, och mallarna för /bad och /med-barn letar efter "strand". Därför visades seglingstävlingen som bad och barnaktivitet. Samma sak sagd utan ortnamnet.
@@ -169,10 +172,11 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     tags: ['fästning', 'segling', 'restauranger', 'sommardestination', 'lyx'],
     // KÄLLA: Statens fastighetsverk, Carlstens fästning Marstrand — bekräftar världens första roterande fyr 1781, högst 232 fångar, Lasse-Maja dit 1813 och att de sista fångarna flyttades 1858 — https://www.sfv.se/vara-fastigheter/sverige/vastra-gotalands-lan/carlstens-fastning-marstrand (läst 2026-09-16)
     did_you_know: 'Världens första roterande fyr installerades i Carlstens torn 1781. Fästningen var också fängelse, som mest 232 fångar, bland dem Lasse-Maja som fördes hit 1813, och de sista fångarna flyttades bort 1858.',
-    // KÄLLA: https://carlsten.se/oppettider-och-priser/ — "3 april – 31 maj 2026", "September 2026", "1 juli – 9 augusti 2026" (läst 2026-09-27)
     // KÄLLA: https://www.marstrandsgasthamn.se/sv/Kontakt — "Högsäsong (15 juni - 30 juni och 1 augusti - 15 augusti)", "Högsäsong (1 juli - 31 juli)" (läst 2026-09-27)
     seasonal: {
-      open: 'Året runt: Carlstens fästning april till september',
+      // Not: Enligt samma sida förbokas guidade turer utanför 1 juni till 22 augusti, och 25 och 26 juni 2027 går inga ordinarie turer.
+      // KÄLLA: https://carlsten.se/oppettider-och-priser/ — "26 mars – 31 maj 2027", "Öppet helger", "1 juni – 30 juni 2027", "1 juli – 8 augusti 2027", "9 – 22 augusti 2027", "Öppet alla dagar", "23 – 31 augusti 2027", "Öppet", "September 2027", "Helger" (läst 2026-12-31)
+      open: 'Året runt: Carlstens fästning 26 mars till och med september 2027',
       peak: 'Mitten av juni till mitten av augusti',
       best: 'Juni eller september',
       // KÄLLA: https://gkss.se/sv/nyheter/gkss-match-cup-sweden-2026 — "GKSS Match Cup Sweden seglas 29 juni till 4 juli på Marstrand" (läst 2026-09-27)
@@ -666,7 +670,8 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     harbors: [
       // KÄLLA: https://www.vastsverige.com/en/tanum/accomodation/marinas/ — "Grebbestad Bryggan Guest Harbour", "160 guest berths. Washing machine, dryer, toilet, shower, and shore power.", "Operated by Gästhamnsbolaget. Harbour office open during summer." (läst 2026-09-27)
       // Rättad 2026-11-30 (f110-grebbestad-026). KÄLLA: https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/grebbestad-guest-harbour/ — "Grebbestad Guest Harbour has around 150 berths and stays open all year." (läst 2026-11-30)
-      { name: 'Grebbestad Bryggan', desc: 'Gästhamn med cirka 150 gästplatser, driven av Gästhamnsbolaget och öppen året runt. Tvättmaskin, torktumlare, toalett, dusch och landström. Hamnkontor öppet sommartid.', spots: 150, fuel: false, service: ['El', 'Dusch', 'WC', 'Tvätt'] },
+      // KÄLLA: https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/grebbestad-guest-harbour/ — "Bookable berths open on 1 June 2027. Until then, the harbour is open for drop-in visits." (läst 2026-12-31)
+      { name: 'Grebbestad Bryggan', desc: 'Gästhamn med cirka 150 gästplatser, driven av Gästhamnsbolaget och öppen året runt. De bokningsbara platserna öppnar 1 juni 2027, och fram till dess är hamnen öppen för drop-in. Tvättmaskin, torktumlare, toalett, dusch och landström. Hamnkontor öppet sommartid.', spots: 150, fuel: false, service: ['El', 'Dusch', 'WC', 'Tvätt'] },
       // KÄLLA: https://www.vastsverige.com/en/tanum/accomodation/marinas/ — "Grebbestad Seaport Guest Harbour", "30 berths. WC, shower, waste disposal, water and fuel refill." (läst 2026-09-27)
       { name: 'Grebbestad Seaport', desc: 'Gästhamn med 30 platser i Grebbestad: toalett, dusch, avfallshantering, vatten och bränsle.', spots: 30, fuel: true, service: ['Vatten', 'Dusch', 'WC'] },
       // KÄLLA: https://tanumstrand.se/gasthamn/ — "Strax söder om Grebbestad ligger vår gästhamn med 250 båtplatser vid bryggan i direkt anslutning till hotellområdet.", "Här finns fräscha toaletter, duschar, tvättmaskiner och torktumlare. Du har också tillgång till landström och WiFi.", "Hamnservicen är bemannad 19+20+21 juni samt 26 juni till 9 augusti kl 09.00 till kl 17.00 år 2026.", "Under perioden sommarperioden kan du boka din båtplats via Dockspot" (läst 2026-09-27)
@@ -1024,7 +1029,8 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     ],
     harbors: [
       // KÄLLA: https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/hamburgsund-guest-harbour/ — "one on the mainland south of the ferry between the fishing harbor and the marina, and one on Hamburgö right by the ferry landing", "There are also guest berths at Hjalmars Kaj", "on the mainland side there is a laundry room" ; https://www.vastsverige.com/en/tanum/accomodation/marinas/ — "50 berths in Hamburgsund and on Hamburgö in the strait. Toilet, shower, washing machine, dryer, and shore power", "Operated by Gästhamnsbolaget" (läst 2026-09-27)
-      { name: 'Hamburgsunds Gästhamn', desc: 'Gästhamn med ett femtiotal platser vid sundet: en gästbrygga på fastlandet söder om färjan och en på Hamburgö vid färjeläget, samt platser vid Hjalmars kaj. Drivs av Gästhamnsbolaget.', fuel: false, service: ['El', 'Dusch', 'Toalett', 'Tvättmaskin', 'Torktumlare'] },
+      // KÄLLA: https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/hamburgsund-guest-harbour/ — "Bookable berths open on 1 June 2027. Until then, the harbour is open for drop-in visits." (läst 2026-12-31)
+      { name: 'Hamburgsunds Gästhamn', desc: 'Gästhamn med ett femtiotal platser vid sundet: en gästbrygga på fastlandet söder om färjan och en på Hamburgö vid färjeläget, samt platser vid Hjalmars kaj. Drivs av Gästhamnsbolaget. De bokningsbara platserna öppnar 1 juni 2027, och fram till dess är hamnen öppen för drop-in.', fuel: false, service: ['El', 'Dusch', 'Toalett', 'Tvättmaskin', 'Torktumlare'] },
     ],
     restaurants: [
       // KÄLLA: https://www.hjalmars.se/ — "Välkommen till Hjalmars i Hamburgsund", "Med en fantastisk utsikt över sundet", "Smaker från havet i en oslagbar miljö", "Strandvägen 8, 457 45 Hamburgsund", "sista öppetdagen sön 27 sept" ; https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/hamburgsund-guest-harbour/ — "There are also guest berths at Hjalmars Kaj" (läst 2026-09-27)
@@ -3427,7 +3433,8 @@ export const BOHUSLAN_ISLANDS: BohuslanIsland[] = [
     ],
     accommodation: [
       // KÄLLA: https://boforscamping.se/boende — "Husbil, husvagn eller tält. Hos oss finner ni campingplatser både med och utan el" ; https://boforscamping.se/info — "Campingen har öppet 1 maj- 15 september.", "På campingen hittar ni fyra servicehus. Alla servicehus har toalett, dusch och diskutrymmen.", "I våra två större servicehus har ni också matlagnings möjligheter och tvättmaskin" ; https://boforscamping.se/ — "Välkomna från 1:a maj 2027!", "Bokningen för 2027 öppnar 1:a februari." ; https://boforscamping.se/att-göra — "båtplatser som går att hyra" (läst 2026-12-29)
-      { name: 'Bofors Camping', type: 'Camping', desc: 'Camping vid havet för tält, husvagn och husbil, med och utan el. Fyra servicehus har toalett och dusch, och i de två största kan du laga mat och tvätta. Båtplats går att hyra. Säsongen är 1 maj till 15 september.', websiteUrl: 'https://boforscamping.se/' },
+      // KÄLLA: https://boforscamping.se/ — "Välkomna från 1:a maj 2027! Bokningen för 2027 öppnar 1:a februari." (läst 2026-12-31)
+      { name: 'Bofors Camping', type: 'Camping', desc: 'Camping vid havet för tält, husvagn och husbil, med och utan el. Fyra servicehus har toalett och dusch, och i de två största kan du laga mat och tvätta. Båtplats går att hyra. Säsongen är 1 maj till 15 september, och bokningen för 2027 öppnar 1 februari.', websiteUrl: 'https://boforscamping.se/' },
       // KÄLLA: https://boforscamping.se/stugor — "I stuga 1-4 finns det plats för 6 personer (dessa tillåter även husdjur) och i stuga 5-7 finns det plats för 4 personer (ej husdjur).", "Köken i stugorna är utrustade med micro, kyl, kokplattor", "Toalett och dusch finner ni i närliggande nyrenoverat(!) servicehus." ; https://boforscamping.se/info — "Alla våra stugor är utrustade med sängar, täcken och kuddar, pentry" (läst 2026-12-29)
       { name: 'Stugorna på Bofors Camping', type: 'Stugor', desc: 'Sju stugor med pentry och uteplats. Fyra har plats för sex personer och tar emot husdjur, tre har plats för fyra. Toalett och dusch finns i servicehuset intill.', websiteUrl: 'https://boforscamping.se/stugor' },
       // KÄLLA: https://boforscamping.se/boende — "I Vita Villan finns 8 bäddar fördelat på 3 sovrum. I huset finns även kök, toalett, dusch och parkering precis utanför.", "Vita Villan kan man nämligen hyra året runt", "Här har ni alla bekvämligheter ni kan behöva med eget kök, badrum och toalett samt två sovrum med plats för totalt 6 personer.", "I Gårdshuset är det tillåtet att ha med husdjur.", "Går att hyra 1 maj-15 september." (läst 2026-12-29)
