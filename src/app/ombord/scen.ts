@@ -561,9 +561,15 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     for (const f of [cam.lng, cam.lat, cam.zoom, cam.pitch, cam.kurs]) f.v = 0
     o.vidFri(false)
   }
+  let vantarTand = false
   const tand = () => {
+    if (slut) return
     const k = map.getSource('ob-ljus') as MapLibre.GeoJSONSource | undefined
-    if (!k) { map.once('style.load', () => setTimeout(tand, 0)); return }
+    if (!k) {
+      // Kartan kan hinna tas bort innan stilen är framme, och då ska ingenting ligga kvar och vänta.
+      if (!vantarTand) { vantarTand = true; map.once('style.load', () => setTimeout(() => { vantarTand = false; tand() }, 0)) }
+      return
+    }
     const n = nal.find(x => x.lage === 'nu')
     k.setData(samling(n ? [cirkel(n.lat, n.lng, o.bat ? 560 : 560 * Math.pow(2, 13.5 - ((vy.typ === 'plats' && vy.zoom) || 13.5)))] : []))
   }
