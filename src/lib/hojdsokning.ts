@@ -5,7 +5,8 @@
  * src/lib/data/hojdvarianter.json (se hojdvarianter.ts). En väg med egna
  * stopp, eller mellan två punkter som inte är ett färdigräknat hamnpar, finns
  * inte där. Den räknas här, med de fasta broar båten inte går under stängda
- * medan sökningen pågår (medStangt i landMask.ts). Det är samma stängning som
+ * medan sökningen pågår (medStangt i kuststrackor.ts, som stänger dem i den
+ * karta sökningen går i). Det är samma stängning som
  * scripts/bygg-hojdvarianter.ts räknar filens vägar med.
  *
  * Fyra regler håller svaret ärligt. Alla fyra kommer ur en oberoende
@@ -35,7 +36,7 @@
  */
 import { arFastBro, brodelar, broarLangsRutt, BROAR, type Bro } from './broar'
 import { gaarUnder } from './batHojd'
-import { medStangt, slappSokminne, validatePathLand } from './landMask'
+import { medStangt, slappSokminne, validatePathLand } from './kuststrackor'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { beraknaViaRutt, haversineKm, type Punkt, type Sjovag, type ViaKvalitet } from './viaRutt'
 

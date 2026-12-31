@@ -564,7 +564,9 @@ const ALLA_RESETIPS: Trip[] = [
         type: 'kultur',
         // KÄLLA: Sjöfartsverket — Arholma båk 1768, Pehr Ridderstad, 12,5 m, optisk telegraf 1809 (2026-08-24)
         desc: 'En av Roslagens mest kända sjömärken, en båk (inte fyr) byggd 1768 av Pehr Ridderstad. 12,5 meter hög och har bland annat tjänat som optisk telegraf. Klättra upp för havsutsikt.',
-        tip: 'Öppen för besökare under sommaren, verifiera tider via lokala turistbyråer.',
+        // Not: Inget evenemang för 2027 låg på arholma.nu/evenemang den 31 december 2026.
+        // KÄLLA: https://www.arholma.nu/evenemang/arholma-bak-2026 — "Arholma Båk sommaren 2026"; "Öppet alla dagar 1 juli - 15 augusti"; "(stängt vid åska)"; "Fri entre"; "Utställning och försäljning av lokalt hantverk."; "Arholma Byalags Samfällighetsförening" (läst 2026-12-31)
+        tip: 'Sommaren 2026 var båken öppen alla dagar 1 juli till 15 augusti med fri entré. Den håller stängt vid åska, och datumen för 2027 är inte publicerade.',
       },
       {
         name: 'Klippbad på norra udden',
@@ -1529,7 +1531,8 @@ const ALLA_RESETIPS: Trip[] = [
     // Rättad 2026-11-09 (P0 21): Waxholmsbolaget har ingen tabell med Huvudskär och båten gick inte från Nynäshamn. "Lång resväg men en unik upplevelse" är struket (obelagd restid och värdeord).
     // KÄLLA: https://www.dalarosjotransporter.se/kontakt/ — "Under sommaren 2026 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 14 juni-16 augusti i samband med att vandrarhemmet byter gäster." (läst 2026-11-09)
     // KÄLLA: https://skargardsstiftelsen.se/omraden/huvudskar/ — "Hit tar du dig med egen båt eller taxibåt. Under sommaren finns även vissa säsongsanpassade båtturer från Dalarö." (läst 2026-11-09)
-    description: 'Huvudskär är en liten ö med ett imponerande fyrtorn i ytterskärgården söder om Stockholm. Sommaren 2026 gick Dalarö Sjötransporters båt från Dalarö till Huvudskär på torsdagar och söndagar mellan 14 juni och 16 augusti; annars tar man sig hit med egen båt eller taxibåt.',
+    // KÄLLA: https://www.dalarosjotransporter.se/kontakt/ — "Under sommaren 2027 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 20 juni - 22 augusti i samband med att vandrarhemmet byter gäster."; "Vi kommer även att trafikera Huvudskär:" 27/8, 29/8, 3/9, 5/9, 9/9 och 12/9 (läst 2026-12-31)
+    description: 'Huvudskär är en liten ö med ett imponerande fyrtorn i ytterskärgården söder om Stockholm. Sommaren 2027 går Dalarö Sjötransporters båt från Dalarö till Huvudskär på torsdagar och söndagar mellan 20 juni och 22 augusti; annars tar man sig hit med egen båt eller taxibåt.',
     stops: [
       {
         // Rättad 2026-11-09 (P0 21): båten till Huvudskär gick från Dalarö, inte från Nynäshamn, och Waxholmsbolaget har ingen tabell med Huvudskär.
@@ -1539,7 +1542,8 @@ const ALLA_RESETIPS: Trip[] = [
         // KÄLLA: https://www.dalarosjotransporter.se/kontakt/ — "Under sommaren 2026 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 14 juni-16 augusti i samband med att vandrarhemmet byter gäster.", "Avg från Dalarö Hotellbrygga" (läst 2026-11-09)
         // KÄLLA: https://kund.printhuset-sthlm.se/sl/v839.pdf — "Handens station–Dalarö (–Smådalarö)", "Giltig 13 december 2026–20 juni 2027 samt 16 augusti–11 december 2027" (läst 2026-12-08)
         // KÄLLA: https://skargardsstiftelsen.se/omraden/huvudskar/ — "Hit tar du dig med egen båt eller taxibåt. Under sommaren finns även vissa säsongsanpassade båtturer från Dalarö." (läst 2026-11-09)
-        desc: 'Sommaren 2026 körde Dalarö Sjötransporter båt från Dalarö Hotellbrygga till Huvudskär på torsdagar och söndagar mellan 14 juni och 16 augusti. Till Dalarö går SL:s buss 839. Utanför båtens säsong tar du dig hit med egen båt eller taxibåt.',
+        // KÄLLA: https://www.dalarosjotransporter.se/kontakt/ — "Under sommaren 2027 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 20 juni - 22 augusti i samband med att vandrarhemmet byter gäster."; "Vi kommer även att trafikera Huvudskär:" 27/8, 29/8, 3/9, 5/9, 9/9 och 12/9 (läst 2026-12-31)
+        desc: 'Sommaren 2027 kör Dalarö Sjötransporter båt från Dalarö Hotellbrygga till Huvudskär på torsdagar och söndagar mellan 20 juni och 22 augusti. Till Dalarö går SL:s buss 839. Utanför båtens säsong tar du dig hit med egen båt eller taxibåt.',
         // KÄLLA: https://www.dalarosjotransporter.se/kontakt/ — "Under sommaren 2026 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 14 juni-16 augusti i samband med att vandrarhemmet byter gäster.", "Bokningen är ej giltig förrän betalning erlagts.", "Om rederiet ställer in turen pga av hårda vindar/haveri" (läst 2026-11-09)
         tip: 'Båten gick bara två dagar i veckan, platserna bokades och betalades i förväg, och turen kunde ställas in vid hård vind. Kontrollera Dalarö Sjötransporters sida inför nästa säsong.',
         bookingUrl: 'https://www.dalarosjotransporter.se/kontakt/',

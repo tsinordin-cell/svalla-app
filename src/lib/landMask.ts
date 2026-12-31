@@ -3813,7 +3813,13 @@ function sokVag(
 // sina vägar genom den här funktionen.
 let _stangt = false
 
-function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, gor: () => T): T {
+/**
+ * Stänger rutorna under punkterna och svarar med funktionen som öppnar dem
+ * igen. Till för kuststrackor.ts, som stänger broar i den karta en sökning
+ * går i och öppnar dem när sökningen är klar. Den som kan ska använda
+ * medStangt: där kan öppningen inte glömmas.
+ */
+function stang(punkter: ReadonlyArray<readonly [number, number]>): () => void {
   if (_stangt) throw new Error('landMask: medStangt kan inte kapslas')
   const alla = new Set<number>()
   for (const [lat, lng] of punkter) {
@@ -3824,9 +3830,22 @@ function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, gor: ()
       if (rr >= 0 && rr < R.rows && cc >= 0 && cc < R.cols) alla.add(rr * R.cols + cc)
     }
   }
-  if (alla.size === 0) return gor()
+  if (alla.size === 0) return () => {}
   const land: number[] = [], grund: number[] = []
   const strand = new Map<number, number>(), fin = new Map<number, number>()
+  let oppnad = false
+  const oppna = (): void => {
+    if (oppnad) return
+    oppnad = true
+    for (const i of land) BITS[i >> 3]! &= ~(1 << (i & 7))
+    for (const i of grund) GRUNDBIT[i >> 3]! &= ~(1 << (i & 7))
+    for (const [i, v] of strand) STRAND.set(i, v)
+    for (const [i, v] of fin) { FIN.set(i, v); FINBIT[i >> 3]! |= 1 << (i & 7) }
+    byggRals(() => false)
+    byggHinder()
+    _friRuta = ''
+    _stangt = false
+  }
   _stangt = true
   try {
     for (const i of alla) {
@@ -3841,16 +3860,19 @@ function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, gor: ()
     byggRals(rals => rals.kedja.some(l => alla.has(l.ruta)))
     byggHinder()
     _friRuta = ''
+  } catch (e) {
+    oppna()
+    throw e
+  }
+  return oppna
+}
+
+function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, gor: () => T): T {
+  const oppna = stang(punkter)
+  try {
     return gor()
   } finally {
-    for (const i of land) BITS[i >> 3]! &= ~(1 << (i & 7))
-    for (const i of grund) GRUNDBIT[i >> 3]! &= ~(1 << (i & 7))
-    for (const [i, v] of strand) STRAND.set(i, v)
-    for (const [i, v] of fin) { FIN.set(i, v); FINBIT[i >> 3]! |= 1 << (i & 7) }
-    byggRals(() => false)
-    byggHinder()
-    _friRuta = ''
-    _stangt = false
+    oppna()
   }
 }
 
@@ -3909,12 +3931,18 @@ return {
   sokProv,
   findRasterPath,
   medStangt,
+  stang,
   slappSokminne,
   tillstandsavtryck,
+  /** Kartans yta: sydvästra och nordöstra hörnet. */
+  omfang: { s: R.bbox.s, w: R.bbox.w, n: R.bbox.n, e: R.bbox.e } as Omfang,
 }
 }
 
 export type Landmask = ReturnType<typeof skapaLandmask>
+
+/** En kartas yta i grader. Norra och östra kanten hör inte till ytan. */
+export type Omfang = { readonly s: number; readonly w: number; readonly n: number; readonly e: number }
 
 /** Stockholms skärgård och Mälaren: den första kuststräckan, och den som funktionerna här under gäller. */
 export const STOCKHOLM: Landmask = skapaLandmask({
