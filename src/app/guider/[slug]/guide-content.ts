@@ -4054,6 +4054,7 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 </ul>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Svalla har också en äldre bloggtext om <a href="/blogg/vinter-skargard">vinter i skärgården</a>.</p>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Hur båtarna går när isen lägger sig, med istabeller, svävare, vinterhamnar och isvägar: <a href="/guider/vintertrafik-skargarden">Vintertrafiken i skärgården</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Är ni lediga på sportlovet står veckorna för 2027, öarna ni hinner till på en dag och ställen med program för barn i <a href="/guider/sportlov-skargarden">Sportlov i skärgården</a>.</p>
 `,
 
     'fiske-i-skargarden': `
@@ -15009,6 +15010,161 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Mer för höstlovsveckan</h2>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Fler öar, öppettider och båtlinjer för oktober finns i <a href="/guider/oktober-skargarden">Skärgården i oktober</a>. För Stockholm finns också <a href="/guider/host-stockholms-skargard">Höst i Stockholms skärgård</a>, och för västkusten <a href="/guider/host-bohuslan">Höst i Bohuslän</a>. Vill ni plocka något på vägen: <a href="/guider/svampplockning-skargarden">svampplockning</a> och <a href="/guider/barplockning-skargarden">bärplockning</a> i skärgården.</p>
+`,
+
+  'sportlov-skargarden': `
+<!-- SKRIVEN 2026-12-31 (kort 9241a00d). Lovveckorna är lästa hos varje kommun, programmen på varje ställes egen sida och båtarna i Waxholmsbolagets vintertabeller. Malmö står som förslag: bara nämndens förslag gick att läsa. Vaxholms Fästnings Museum hade inte publicerat något program för sportlovet 2027 den 31 december 2026. Kontrolleras om i början av februari. -->
+<p style="font-size:17px;line-height:1.8;color:var(--txt2)">Sportlovet 2027 i skärgården ${fran('2027-03-13', 'ligger', 'låg')} vecka 7, 8, 9 eller 10, beroende på i vilken kommun barnen går i skolan. Göteborg har vecka 7, Strömstad, Helsingborg och Kalmar vecka 8, Stockholm vecka 9 och Umeå vecka 10. Här står veckorna kommun för kommun, vad som har program för barn och vilka öar ni hinner till på en dag.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">När är sportlovet 2027?</h2>
+<!-- KÄLLA: goteborg.se, läsårstider 2026/2027 — "Sportlov den 15 – 19 februari (vecka 7)" (läst 2026-11-27, samma källa som i src/lib/skargardsdatum.ts); https://www.ockero.se/barn-och-utbildning/lasarstider-och-lov — "Sportlov: 15-19 februari"; https://www.tjorn.se/utbildning-och-barnomsorg/lasarstider — "Vårterminen 2027", "Sportlov 15 – 19 februari" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.stromstad.se/barnochutbildning/lasarstiderledigheterlovschema.4.fc6ae6c153c5fdf8ad12a8f.html — "v 8 måndag 22 februari - fredag 26 februari (Sportlov)"; https://lysekil.se/forskola-skola-och-utbildning/grundskola/lasarstider-och-lov — "Vecka 8 Sportlov 22-26 februari"; https://www.orust.se/utbildning-och-barnomsorg/lov-och-ledigheter — "Sportlov (vecka 8)", "22 till 26 februari" (läst 2026-12-31) -->
+<!-- KÄLLA: https://helsingborg.se/forskola-och-utbildning/helsingborgs-stads-skolor/lasarstider-och-lov/ — "sportlov måndag 22 februari – fredag 26 februari (vecka 8)"; https://www.trelleborg.se/barn-utbildning/grundskola-och-forskoleklass/lov-ledighet-och-terminstider-for-grundskolan/ — "2027-02-22 – 2027-02-26 (sportlov)"; https://www.karlshamn.se/forskola-och-skola/grundskola-6-16-ar/lasarstider/ — "22-26 februari (vecka 8)" (läst 2026-12-31) -->
+<!-- KÄLLA: https://kalmar.se/utbildning-och-barnomsorg/grundskola-och-fritidshem/grundskolor-i-kalmar-kommun/funkaboskolan/information-till-dig-som-har-barn-pa-funkaboskolan.html — "22-26 februari - sportlov"; https://www.vastervik.se/Forskola-skola-och-utbildning/Grundskola/Lasarstider-ledigheter/lasarstider-2025-20262/ — "Sportlov vecka 8, 2027-02-22 - 2027-02-26" (läst 2026-12-31) -->
+<!-- KÄLLA: grundskola.stockholm — "Sportlov, vecka 9: 1–5 mars"; https://www.varmdo.se/barnochutbildning/skolbarn/lovledigheter.4.5108a8bb16e40e092a3e966a.html — "Sportlov (v.9) 1–7 mars"; https://www.norrtalje.se/info/barn-och-skola/grundskola/terminer-ledighet-grundskola/ — "1–5 mars 2027 | Sportlov, vecka 9" (läst 2026-11-27) -->
+<!-- KÄLLA: https://www.haninge.se/skola-och-forskola/grundskola/terminstider-och-skollov/ — "Måndag 1 mars – fredag 5 mars (vecka 9)"; https://www.vaxholm.se/barn--utbildning/grundskola-och-fritidshem/kommunala-grundskolor/kronangsskolan/lov-och-ledigheter — "Sportlov: 1–5 mars (vecka 9)"; https://gotland.se/forskola-skola-och-utbildning/grundskola/lasarstider-och-lov — "Vecka 9 – sportlov: 1 mars–5 mars 2027"; https://skolor.lulea.se/utbildning--forskola/lov-lasar-ledigheter.html — "Observera att sportlovet 2027 är vecka 9." (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.umea.se/forskolaskolaochutbildning/grundskola/lasarstiderochlov.4.27a2de8b172da059ace1ee0.html — "Sportlov: Vecka 10, 2027-03-08–2027-03-12"; https://www.ornskoldsvik.se/utbildning-och-barnomsorg/skolelever/lasarstider-och-ledighet-i-grundskola-och-anpassad-grundskola — "Vecka 10 vinterlov, 8 mars–12 mars" (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Vecka 7, 15 till 19 februari:</strong> Göteborg, Öckerö och Tjörn.</li>
+<li style="margin-bottom:8px"><strong>Vecka 8, 22 till 26 februari:</strong> Strömstad, Lysekil, Orust, Helsingborg, Trelleborg, Karlshamn, Kalmar och Västervik.</li>
+<li style="margin-bottom:8px"><strong>Vecka 9, 1 till 5 mars:</strong> Stockholm, Värmdö, Vaxholm, Haninge, Norrtälje, Gotland och Luleå.</li>
+<li style="margin-bottom:8px"><strong>Vecka 10, 8 till 12 mars:</strong> Umeå och Örnsköldsvik.</li>
+</ul>
+<!-- KÄLLA: https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/grundskolenamnden/mote-2025-05-26/agenda/forslag-pa-lasarsdagar-for-gr-och-anpassad-gr-lasaret-2627-och-de-darpa-kommande-lasarenpdf?downloadMode=open — Malmö stad, grundskolenämnden 2025-05-26, "Förslag på läsårsdagar för grundskolan respektive anpassad grundskola 2026/2027": lovdagar "Vårterminen 2027-02-22 – 2027-02-26" (läst 2026-12-31). Beslutet och malmo.se gick inte att läsa, därför skrivs det som förslag. -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">För Malmö har vi läst förslaget till grundskolenämnden i maj 2025, men inte beslutet. Där är lovdagarna 22 till 26 februari, alltså vecka 8. Kolla kommunens läsårstider innan ni bokar.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">Datumen gäller kommunernas egna grundskolor. Fristående skolor kan ha andra dagar, så kolla skolans kalender innan ni bokar något. Fler datum för året finns i <a href="/skargardsdatum" style="color:var(--sea);font-weight:600">Skärgårdens datum</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Göteborg och Bohuslän, vecka 7 och 8</h2>
+<!-- KÄLLA: https://www.havetshus.se/besok-oss/oppettider/ — "Öppet dagligen 2/1 till 30/12"; https://www.havetshus.se/att-gora/kalendarium/ — "15/2 – 7/3 Sportlovsaktiviteter". Kalendariet har kvar rubriken 2026, men sportlovsprogrammet 2026 gick 9/2 till 1/3, och 15/2 är en måndag och 7/3 en söndag 2027 men inte 2026, så datumen är vecka 7 till 9 år 2027 (RESONERAT); https://www.havetshus.se/besok-oss/oppettider/ — "Barn under åtta år har med sig vuxet sällskap." (läst 2026-12-31) -->
+<!-- KÄLLA: https://nordensark.se/besok-oss/oppettider-och-priser/ — "Sportlovsöppet 18 - 28 feb"; nästa öppna period "20 mars" till "27 juni" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.akvarellmuseet.org/program/sportlovsverkstad2027 — "Expedition Vintergatan" 16–21 februari, pass på 45 minuter, "Fri entré", "begränsat antal platser", "Hämta din biljett i museets reception samma dag"; https://www.akvarellmuseet.org/besok/oppettider-och-entre — "27 september 2026–11 april 2027", "måndag stängt", "Under 26 år fri entré" (läst 2026-12-31) -->
+<!-- KÄLLA: https://tanumstrand.se/paket/sportlovspaket/ — "Du bokar årets sportlovspaket under perioden 12 feb till 28 feb 2027."; familjebadet Stora Blå ingår; lekrummet öppet vecka 7 och 8; hoppborgar "19–27 februari" (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Havets Hus, Lysekil:</strong> akvariet har öppet dagligen, och kalendariet anger sportlovsaktiviteter 15 februari till 7 mars. Själva programmet för 2027 var inte publicerat den 31 december 2026. Barn under åtta år ska ha en vuxen med sig.</li>
+<li style="margin-bottom:8px"><strong>Nordens Ark, Hunnebostrand:</strong> sportlovsöppet 18 till 28 februari. Sedan är djurparken stängd till 20 mars, så vecka 9 går bort.</li>
+<li style="margin-bottom:8px"><strong>Nordiska Akvarellmuseet, Skärhamn på Tjörn:</strong> verkstaden Expedition Vintergatan 16 till 21 februari, i pass på 45 minuter. Verkstaden är gratis men har ett begränsat antal platser, och biljetten hämtar ni i receptionen samma dag.</li>
+<li style="margin-bottom:8px"><strong>TanumStrand, Grebbestad:</strong> hotellets sportlovspaket går att boka 12 till 28 februari, med familjebadet inräknat. Lekrummet är öppet vecka 7 och 8 och hoppborgarna 19 till 27 februari.</li>
+</ul>
+<!-- KÄLLA: https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "består av fyra linjer"; "vissa turer från Stenpiren i centrum" (läst 2026-12-21); vintertabellen gäller 13 december 2026–6 juni 2027 -->
+<!-- KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vrangoskargarden-vrango-arkipelagen.html — "Ta dig förbi Brevik, Bingen och Vättnena i norr, via de lummiga busk- och skogspartierna längs en markerad promenadslinga."; "Det finns en fin sandstrand söder om färjeläget"; "På reservatets södra skär syns knubbsälar" (läst 2026-09-29) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">Från Göteborg behövs ingen bil. Båtarna till den södra skärgården går hela vintern från Saltholmen, och några turer går från Stenpiren i centrum. På <a href="/o/vrango" style="color:var(--sea);font-weight:600">Vrångö</a> finns en markerad promenadslinga och en sandstrand söder om färjeläget, och på reservatets södra skär syns knubbsälar. Mer om västkusten så här års står i <a href="/guider/vinter-bohuslan" style="color:var(--sea);font-weight:600">Vinter i Bohuslän</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Skåne och Blekinge, vecka 8</h2>
+<!-- KÄLLA: https://www.marinmuseum.se/besok/oppettider — "Under skollov (sportlov, påsklov, höstlov och jullov) har vi extra öppet på måndagar"; bland datumen för 2027 står 22 februari; oktober till april tisdag–söndag; "Barn: Fri entré (0–18 år)" (läst 2026-12-31) -->
+<!-- KÄLLA: https://ventrafiken.se/tidtabell/ — "Överfarten tar cirka 30 minuter"; "Gäller fr.o.m. 2022-01-01 t.o.m. 2027-12-31" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/ — "Mellan Nogersund och Hanö finns skärgårdstrafik året runt. Gå ombord på M/F Vitaskär i Nogersund och 25 minuter senare befinner du dig på sköna Hanö." (läst 2026-09-28) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Marinmuseum, Karlskrona:</strong> öppet tisdag till söndag och dessutom extra öppet måndag 22 februari. Gratis för alla upp till 18 år.</li>
+<li style="margin-bottom:8px"><strong><a href="/o/ven" style="color:var(--sea);font-weight:600">Ven</a>:</strong> båten från Landskrona går hela året och tar ungefär 30 minuter.</li>
+<li style="margin-bottom:8px"><strong><a href="/o/hano" style="color:var(--sea);font-weight:600">Hanö</a>:</strong> båten från Nogersund går året runt och tar 25 minuter.</li>
+</ul>
+<!-- KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/solvesborg-skargard/ — "Mellan den 1 september och 31 maj körs trafiken mellan Nogersund och Hanö som en båtpendel." (läst 2026-12-21) -->
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Stockholms skärgård, vecka 9: öarna ni hinner till på en dag</h2>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf, https://kund.printhuset-sthlm.se/wa/w16.pdf och https://kund.printhuset-sthlm.se/wa/w21.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027" (lästa 2026-12-31). Tiden på ön är uträknad ur tabellerna: ankomst ut minus avgång hem. -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till Vaxholm, Sandhamn och Utö kan ni åka fram och tillbaka samma dag hela lovet. Till Grinda passar fredag till söndag bäst. Det som skiljer är hur länge ni blir kvar på ön innan båten går hem. Tiderna är uträknade ur Waxholmsbolagets vintertabeller, som gäller 13 december 2026 till 11 april 2027.</p>
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/vaxholm">Vaxholm</a>: en timme från Strömkajen</h3>
+<!-- KÄLLA: https://www.waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme och under sommaren går det turer många gånger om dagen, och övrig tid på året går det flera per dag."; "skulle det inte passa med en båt hem, går SL:s bussar från Vaxholm till Tekniska högskolan." (läst 2026-09-27) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Flera båtar går om dagen. Passar inte båten hem tar ni SL:s buss till Tekniska högskolan. Det gör Vaxholm till det säkraste valet med små barn.</p>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/sandhamn">Sandhamn</a>: båt från Stavsnäs</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf — linje 16 från Stavsnäs till Sandhamn: vardag framme 10.45b, hem 13.30 eller 17.00; lördag framme 10.50b, hem 12.00 eller 17.35; söndag framme 11.45, hem 13.20 eller 16.50 (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.sandhamn.com/sv/kalender/sportlov — "Restaurangen serverar lunch och middag varje dag." (läst 2026-12-31) -->
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari" (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Måndag till fredag:</strong> knappt tre timmar på ön, eller drygt sex med den senare båten hem. Passar bäst.</li>
+<li style="margin-bottom:8px"><strong>Lördag:</strong> drygt en timme, eller nästan sju.</li>
+<li style="margin-bottom:8px"><strong>Söndag:</strong> en och en halv timme, eller fem.</li>
+<li style="margin-bottom:8px"><strong>Beställ:</strong> förmiddagsbåten ut måndag till lördag stannar bara vid Sandhamn om ni har beställt.</li>
+<li style="margin-bottom:8px"><strong>Mat:</strong> Seglarhotellets restaurang serverar lunch och middag varje dag under lovet. Sandhamns Värdshus öppnar igen 26 februari efter vinterstängningen.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/uto">Utö</a>: båt från Årsta brygga i Haninge</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w21.pdf — linje 21 från Årsta brygga till Gruvbryggan på Utö: vardag framme 09.35 eller 11.55b, hem 14.35 eller 16.45; lördag framme 11.15 och söndag 11.15b, hem 14.35 eller 17.35 (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027." (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Måndag till fredag:</strong> drygt två och en halv timme på ön med den senare förmiddagsbåten. Med den tidiga båten blir det fem timmar, eller drygt sju.</li>
+<li style="margin-bottom:8px"><strong>Lördag och söndag:</strong> drygt tre timmar, eller drygt sex.</li>
+<li style="margin-bottom:8px"><strong>Beställ:</strong> den senare förmiddagsbåten ut på vardagar, och förmiddagsbåten ut på söndagen.</li>
+<li style="margin-bottom:8px"><strong>Mat:</strong> värdshusets restaurang öppnar först 16 april, så ta med matsäck.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/grinda">Grinda</a>: båt från Strömkajen</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — linje 11 från Strömkajen till Södra Grinda: fredag framme 11.00, hem 17.20; lördag framme 10.50, hem 17.10; söndag framme 11.25, hem 13.55 eller 18.20; onsdag från Vaxholm framme 09.50, hem 16.25; måndag ingen båt hem (läst 2026-12-31) -->
+<!-- KÄLLA: https://grinda.se/oppettider/ — kalendrarna för wärdshuset, stugbyn, Framfickan, Sea Lodge, lanthandeln och caféet, bageriet och gästhamnen är markerade "Stängt" alla dagar i februari och mars 2027 (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Söndag:</strong> två och en halv timme på ön, eller nästan sju. Passar bäst.</li>
+<li style="margin-bottom:8px"><strong>Fredag och lördag:</strong> drygt sex timmar.</li>
+<li style="margin-bottom:8px"><strong>Onsdag:</strong> båten går ut från Vaxholm, och ni får drygt sex och en halv timme.</li>
+<li style="margin-bottom:8px"><strong>Måndag:</strong> ingen båt hem.</li>
+<li style="margin-bottom:8px"><strong>Beställ:</strong> båten hem på fredagen.</li>
+<li style="margin-bottom:8px"><strong>Mat:</strong> värdshuset, lanthandeln och caféet är stängda hela februari och mars. Ta med matsäck och något varmt att dricka.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Så beställer ni båten</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf och https://kund.printhuset-sthlm.se/wa/w11.pdf — vissa turer måste beställas senast en timme före avgång i SL-appen, på webben eller på telefon 08-600 10 00 (läst 2026-12-31); https://www.waxholmsbolaget.se/tidtabeller — "Fartygen kan ändras med kort varsel." (läst 2026-09-29) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Turer som måste beställas bokar ni senast en timme innan, i SL-appen eller på 08-600 10 00. De är märkta i tabellen. Ligger det is kan tiderna vara andra, så sök både dit och hem samma morgon. I <a href="/utflykt" style="color:var(--sea);font-weight:600">dagsplaneraren</a> väljer ni dag och ser båtarna för varje ö, och <a href="/guider/vintertrafik-skargarden" style="color:var(--sea);font-weight:600">guiden om vintertrafiken</a> förklarar vad som händer när isen lägger sig.</p>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Lovprogram och inomhus</h3>
+<!-- KÄLLA: https://www.sandhamn.com/sv/kalender/sportlov — fredag 26 februari till söndag 7 mars 2027; paketpriset gäller söndag 28 februari till torsdag 4 mars; "Barn under 12 bor gratis i föräldrarnas rum."; fri spatillgång för hela familjen; fågelholksbygge, filmkväll, vinterdopp; "Restaurangen serverar lunch och middag varje dag."; "Anmälan till lovets aktiviteter gör ni i receptionen när ni har checkat in." (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.djuronaset.com/evenemang/familj/sportlov-med-spa/ — "Datum 2027-03-01"; "Slutdatum 2027-03-07"; "cirka 300 kvm stort lekrum"; "varje kväll under sportlovsveckan bjuder vi in till barndisco"; "Utomhus väntar tipspromenad i skogen" (läst 2026-12-31) -->
+<!-- KÄLLA: https://artipelag.se/besok-artipelag/ — "Tisdag–söndag", måndag stängt; https://artipelag.se/besok-artipelag/ett-barnvanligt-besoksmal/ — "Under skolloven hålls särskilda kurser i måleri och skulptur." (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.vaxholmsfastning.se/ — "Under vinterhalvåret håller vi endast öppet i samband med särskilda evenemang och lovaktiviteter."; "Barn 0-12 år har dessutom fri entré"; https://www.vaxholmsfastning.se/vfmny/vmf/program/index.html — "Sportlovsöppet med Kalle Kanonkula" 24/2–27/2 2026 (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Sandhamn Seglarhotell:</strong> lovprogram 26 februari till 7 mars för den som bor där, bland annat fågelholksbygge, filmkväll och vinterdopp. Lovpaketet med spa för hela familjen gäller 28 februari till 4 mars. Barn under 12 år bor gratis i föräldrarnas rum.</li>
+<li style="margin-bottom:8px"><strong>Djurönäset, Värmdö:</strong> sportlovspaket 1 till 7 mars med ett lekrum på ungefär 300 kvadratmeter, barndisco varje kväll och tipspromenad i skogen.</li>
+<li style="margin-bottom:8px"><strong>Artipelag, Värmdö:</strong> konsthallen har öppet tisdag till söndag och skriver att den håller kurser i måleri och skulptur under skolloven. Fråga vad som gäller för sportlovet.</li>
+<li style="margin-bottom:8px"><strong>Vaxholms Fästnings Museum:</strong> har bara öppet vid evenemang och lov på vintern, och barn upp till 12 år går in gratis. Sportlovet 2026 var det öppet fyra dagar. Dagarna för 2027 var inte publicerade 31 december 2026, så kolla museets program innan ni åker.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Fler båtar från Strandvägen</h3>
+<!-- KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/boat-trip-to-vaxholm-from-stockholm/ — "February 13 – March 24: Saturday–Sunday"; 1 h 30 min; https://www.stromma.com/en-se/stockholm/sightseeing/sightseeing-by-boat/archipelago-tour-with-guide/ — "January 7–March 29: Thursday–Sunday"; "M/S Östanå I: 2,5 hours" (en tabellrubrik på samma sida säger 2h) (läst 2026-12-31) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Vill ni se skärgården utan att gå i land går Strömmas guidade rundtur från Strandvägen torsdag till söndag, till och med 29 mars. Den tar ungefär två och en halv timme. Strömma kör också båt till Vaxholm på lördagar och söndagar 13 februari till 24 mars, och den resan tar en och en halv timme.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Gotland, vecka 9</h2>
+<!-- KÄLLA: https://www.gotlandsmuseum.se/ — "Öppet dagligen kl. 11–16."; (läst 2026-12-21); "Fri entré för medlemmar och barn."; "För barnen är den lekfulla utställningen Skepp & skoj en favorit." (läst 2026-09-27) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Gotlands Museum i Visby har öppet varje dag, barn går in gratis och utställningen Skepp &amp; skoj är gjord för barn. Fler tips för årstiden finns i <a href="/guider/vinter-gotland" style="color:var(--sea);font-weight:600">Vinter på Gotland</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Luleå och Höga Kusten, vecka 9 och 10</h2>
+<!-- KÄLLA: https://www.lulea.se/uppleva--gora/friluftsliv-och-natur/isbanan-lulea-centrum.html — "Drygt 10 kilometer från Norra hamn till Södra hamn."; "Tisdag 29 december 2026: Isbanan har öppnat för säsongen 2026/2027."; "Till en början lämpar sig banan främst för promenader till fots."; "Det finns även sparkar att låna gratis"; "När det är sparkföre på isen"; stänger normalt "i mars eller april" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.lulea.se/uppleva--gora/evenemang/lulea-on-ice.html — "26 februari - 28 februari 2027"; https://www.lulea.se/boende--gator/gator-och-trafik/isvagar.html — "I regel öppnas vägarna i slutet av januari eller i början av februari."; bland annat till Sandön, Junkön och Hindersön (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Isbanan, Luleå:</strong> drygt en mil isbana mellan Norra och Södra hamn. Den öppnade 29 december 2026, i början mest för promenader, och brukar stänga i mars eller april. När det är sparkföre finns sparkar att låna gratis.</li>
+<li style="margin-bottom:8px"><strong>Luleå on Ice:</strong> 26 till 28 februari, helgen precis före lovet.</li>
+<li style="margin-bottom:8px"><strong>Isvägarna i Luleå skärgård:</strong> till bland annat Sandön, <a href="/o/junkon" style="color:var(--sea);font-weight:600">Junkön</a> och <a href="/o/hinderson" style="color:var(--sea);font-weight:600">Hindersön</a>. De brukar öppna i slutet av januari eller början av februari. Kolla på kommunens sida att de är öppna samma dag.</li>
+</ul>
+<!-- KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/skuleskogens-nationalpark/att-gora-i-parken/sevardheter/naturum-hoga-kusten — naturum har öppet från påsk till oktober (läst 2026-12-31) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">Vid Höga Kusten är naturum stängt till påsk. Vad som går att göra ändå står i <a href="/guider/hoga-kusten-vinter" style="color:var(--sea);font-weight:600">Höga Kusten på vintern</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Barnens biljetter i Stockholms skärgård</h2>
+<!-- KÄLLA: https://www.waxholmsbolaget.se/biljetter-och-priser/rabatterat-pris — "Barn som är under 7 år gamla reser utan avgift med annan betalande resenär." (läst 2026-09-27) -->
+<!-- KÄLLA: https://sl.se/reseplanering/att-resa-med-sl/barns-resor-och-res-med-barn — "Du som är över 18 år och har en SL-biljett får ta med dig sex barn som fyllt 7 men inte 12 år utan kostnad alla dagar i veckan året om." (läst 2026-09-27) -->
+<!-- KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/sa-galler-sl-biljetten-pa-baten — "Lågsäsong: Vissa SL-biljetter gäller i hela trafiken 14 september–29 april"; "Under lågsäsong kan du resa med Waxholmsbolaget med SL:s periodbiljetter som gäller för 30 dagar eller längre." (läst 2026-09-26) -->
+<!-- KÄLLA: https://www.waxholmsbolaget.se/att-resa-med-oss/vad-du-far-ta-med — "Du som reser med barn under 7 år får ta med barnvagn utan kostnad." (läst 2026-09-27) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Under 7 år:</strong> gratis på Waxholmsbolagets båtar med en betalande vuxen, och barnvagnen följer med utan kostnad.</li>
+<li style="margin-bottom:8px"><strong>7 till 11 år:</strong> åker gratis med en vuxen som reser på SL-biljett, upp till sex barn. På Waxholmsbolagets egen biljett gäller det inte.</li>
+<li style="margin-bottom:8px"><strong>SL-biljett för 30 dagar eller längre:</strong> gäller i hela Waxholmsbolagets trafik 14 september till 29 april, alltså under hela sportlovet.</li>
+</ul>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Innan ni går ut på isen</h2>
+<!-- KÄLLA: https://www.issakerhet.se/barn-pa-is/ — "Barn på isen skall ha sällskap av minst en vuxen person!"; "Kärnis ska vara minst 10 cm tjock"; "Ha alltid med dig isdubbar"; "Tänk på att ny is, våris, snötäckt is och havsis kan vara svag" (läst 2026-12-31) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Issäkerhetsrådet skriver att barn på isen alltid ska ha med sig minst en vuxen, att kärnisen ska vara minst 10 centimeter tjock och att isdubbarna alltid ska vara med. Ny is, våris, snötäckt is och havsis kan vara svag. Mer om att åka på havet står i <a href="/guider/skridskor-havet" style="color:var(--sea);font-weight:600">Skridskor på havet</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Stängt under sportlovet</h2>
+<!-- KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/fjaderholmarna/ — "Från maj 2027"; "1 maj – 17 juni" (läst 2026-12-21) -->
+<!-- KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/sevardheter/naturum-kosterhavet — "Naturum är stängt för säsongen och beräknas öppna igen i slutet av februari 2027." (läst 2026-12-31); https://www.kullabergsnatur.se/besok-oss-2/ — "öppnar igen våren 2027" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/naturum-stendorren.html — "öppnar igen den 1 maj 2027"; reservatet "alltid öppet" (läst 2026-12-31); https://carlsten.se/oppettider-och-priser/ — "26 mars – 31 maj 2027 Öppet helger" (läst 2026-12-21) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong><a href="/o/fjaderholmarna" style="color:var(--sea);font-weight:600">Fjäderholmarna</a>:</strong> Strömmas båt från Strandvägen börjar gå 1 maj 2027.</li>
+<li style="margin-bottom:8px"><strong>Naturum Stendörren, Sörmland:</strong> öppnar 1 maj 2027. Naturreservatet runt om är alltid öppet.</li>
+<li style="margin-bottom:8px"><strong>Naturum Kosterhavet:</strong> stängt, och beräknas öppna i slutet av februari 2027. Räkna inte med det vecka 8.</li>
+<li style="margin-bottom:8px"><strong>Naturum Kullaberg:</strong> öppnar till våren 2027.</li>
+<li style="margin-bottom:8px"><strong>Carlstens fästning, Marstrand:</strong> öppnar 26 mars 2027, på helger.</li>
+</ul>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Mer för lovet</h2>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">För Stockholm finns <a href="/guider/barnfamilj-stockholms-skargard" style="color:var(--sea);font-weight:600">Stockholms skärgård med barn</a> och <a href="/guider/barnvanliga-batresor-skargarden" style="color:var(--sea);font-weight:600">barnvänliga båtresor</a>. Hela årstiden står i <a href="/guider/vinter-i-skargarden" style="color:var(--sea);font-weight:600">Vinter i skärgården</a>. Nästa lov är påsken, och den har <a href="/guider/pask-skargarden" style="color:var(--sea);font-weight:600">en egen guide</a>.</p>
 `,
 
   'julbord-skargarden': `

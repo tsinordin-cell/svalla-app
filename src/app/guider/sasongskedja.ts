@@ -15,6 +15,7 @@ export const SASONGSKEDJA: ReadonlyArray<{ slug: string; kort: string }> = [
   { slug: 'jul-skargarden', kort: 'Jul' },
   { slug: 'nyar-skargarden', kort: 'Nyår' },
   { slug: 'vinter-i-skargarden', kort: 'Vintern' },
+  { slug: 'sportlov-skargarden', kort: 'Sportlov' },
   { slug: 'pask-skargarden', kort: 'Påsk' },
   { slug: 'valborg-skargarden', kort: 'Valborg' },
   { slug: 'var-stockholms-skargard', kort: 'Våren' },
