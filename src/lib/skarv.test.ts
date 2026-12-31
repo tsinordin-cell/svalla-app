@@ -7,8 +7,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import skarvdata from './data/strackor/skarvar.json'
 import { skapaLandmask } from './landMask'
-import { LANDSORT_VASTERVIK, STOCKHOLMS_KUST, medStangt, medStrackor, nyStracka, tacker, validatePathLand, vagIRastervatten, type Kuststracka } from './kuststrackor'
-import { FONSTER_M, FONSTER_TAK_M, LANGSTA_BEN_M, fagelvag, fogaIhop, fortata, meter, overgangFor, sokOverSkarv, vagMeter, type Overgang, type Punkt } from './skarv'
+import { LANDSORT_VASTERVIK, STOCKHOLMS_KUST, lastStracka, medStangt, medStrackor, nyStracka, tacker, validatePathLand, vagIRastervatten, type Kuststracka } from './kuststrackor'
+import { FONSTER_M, FONSTER_TAK_M, LANGSTA_BEN_M, andarnasStrackor, fagelvag, fogaIhop, fortata, meter, overgangFor, sokOverSkarv, vagMeter, vidRuttensAndar, type Overgang, type Punkt } from './skarv'
 import { findSeaPathWithQuality } from './seaPathfinder'
 import { provkarta } from './provkarta'
 
@@ -196,6 +196,45 @@ const rakt = (omvag: Map<Punkt, number> = new Map()) => vi.fn((_s: Kuststracka, 
   return [fran, [mitt[0], Number((mitt[1] + ut / (M * Math.cos((S0 * Math.PI) / 180))).toFixed(6))], till]
 })
 const genom = (vag: Punkt[], p: Punkt, inomM = 1): boolean => vag.some(x => meter(x, p) < inomM)
+
+describe('ruttens två sträckor (andarnasStrackor och vidRuttensAndar)', () => {
+  // API-lagret frågar kartan om ruttens ändar. Svaret ska komma ur samma
+  // karta som sökningen använder för den änden.
+  const id = (lat1: number, lng1: number, lat2: number, lng2: number) => andarnasStrackor(lat1, lng1, lat2, lng2).map(s => s.id)
+  const last = (lat1: number, lng1: number, lat2: number, lng2: number) => vidRuttensAndar(lat1, lng1, lat2, lng2, () => lastStracka()?.id)
+
+  it('med bara Stockholm är det Stockholm för båda ändar, också utanför kartan', () => {
+    expect(id(59.13, 18.4, 59.3, 18.9)).toEqual(['stockholm', 'stockholm'])
+    expect(id(59.13, 18.4, 57.757, 16.648)).toEqual(['stockholm', 'stockholm'])
+    expect(last(59.13, 18.4, 57.757, 16.648)).toEqual(['stockholm', 'stockholm'])
+  })
+
+  it('över skarven har varje ände sin sträcka, åt båda håll', () => {
+    medStrackor(BADA, () => {
+      expect(id(59.13, 18.4, 57.757, 16.648)).toEqual(['stockholm', 'landsort-vastervik'])
+      expect(id(57.757, 16.648, 59.13, 18.4)).toEqual(['landsort-vastervik', 'stockholm'])
+      expect(last(59.13, 18.4, 57.757, 16.648)).toEqual(['stockholm', 'landsort-vastervik'])
+      expect(last(57.757, 16.648, 59.13, 18.4)).toEqual(['landsort-vastervik', 'stockholm'])
+    })
+  })
+
+  it('en rutt i en sträcka har den sträckan för båda ändar, som sökningen', () => {
+    medStrackor(BADA, () => {
+      expect(id(59.13, 18.4, 59.3, 18.9)).toEqual(['stockholm', 'stockholm'])
+      expect(id(58.45, 17.1, 57.75, 17.0)).toEqual(['landsort-vastervik', 'landsort-vastervik'])
+      // Nynäshamn ligger i överlappet: en rutt söderut söks i den södra kartan, en norrut i Stockholms.
+      expect(id(58.9, 17.95, 57.75, 17.0)).toEqual(['landsort-vastervik', 'landsort-vastervik'])
+      expect(id(58.9, 17.95, 59.3, 18.9)).toEqual(['stockholm', 'stockholm'])
+    })
+  })
+
+  it('frågan ställs med ändens egna koordinater, och låset släpps efteråt', () => {
+    medStrackor(BADA, () => {
+      expect(vidRuttensAndar(59.13, 18.4, 57.757, 16.648, (lat, lng) => [lat, lng])).toEqual([[59.13, 18.4], [57.757, 16.648]])
+      expect(lastStracka()).toBeNull()
+    })
+  })
+})
 
 describe('sokOverSkarv väljer port', () => {
   it('den port som ger kortast väg vinner', () => {

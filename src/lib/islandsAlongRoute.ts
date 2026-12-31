@@ -4,7 +4,7 @@ import { crossTrack, haversineKm } from './planner'
 import { crossTrackDistanceToPath, findSeaPath } from './seaPathfinder'
 import { hamnIPunkten, planeraHamnForO } from './planner-client'
 import { MAX_STOPP_KM } from './stoppNara'
-import { sparadVagHaller } from './landMask'
+import { sparadVagHaller } from './kuststrackor'
 import oarnasStrand from './data/oarnas-strand.json'
 import { chipsFor, type IslandChip } from './islandChips'
 

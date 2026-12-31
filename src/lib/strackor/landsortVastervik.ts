@@ -27,6 +27,7 @@
  * i någon sträcka.
  */
 import type { LandmaskData, Omfang } from '../landMask'
+import type { Omradesfil } from '../skyddsomraden'
 
 export const ID = 'landsort-vastervik'
 export const NAMN = 'Landsort till Västervik'
@@ -65,4 +66,10 @@ export function underlag(): LandmaskData {
     forbud,
     grund: { grund: [] },
   }
+}
+
+/** Områdena med tillträdesförbud, med gränser, för det planeraren ritar (skyddsomraden.ts). Läses först här. */
+export function skyddsomraden(): Omradesfil {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require('../data/strackor/landsort-vastervik/tilltradesforbud.json') as Omradesfil
 }

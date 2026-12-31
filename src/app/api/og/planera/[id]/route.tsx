@@ -2,7 +2,7 @@ import { createPublicSupabaseClient } from '@/lib/supabase-server'
 import { naraLeden } from '@/lib/stoppNara'
 import { haversineKm } from '@/lib/planner'
 import type { Punkt } from '@/lib/dela-klistermarken'
-import { sparadVagHaller } from '@/lib/landMask'
+import { sparadVagHaller } from '@/lib/kuststrackor'
 import { ritaOgKort, OgRutt, OgStartMal, type OgTal } from '../../_mall/kort'
 
 export const runtime = 'nodejs'
