@@ -8,7 +8,8 @@
 import type * as MapLibre from 'maplibre-gl'
 import type { Bat } from './typer'
 import type { Linje } from './linjetyp'
-import { mjukKurs, mjukPlats, tillPunkt } from './linje'
+import { LINJER } from './linjer'
+import { mjukKurs, mjukPlats, oversikt, tillPunkt } from './linje'
 import { ljusUte, sol, valtLjus, type Ljus } from './ljus'
 import { krockar, sarade, stangTill, type Huvud } from './figurer'
 
@@ -50,6 +51,36 @@ export function varmUpp() {
   // Innan linjen är känd räcker Stockholm: ljuset skiljer några minuter till Vrångö.
   lasIn(stilUrl((valtLjus(window.location.search) ?? ljusUte(new Date(), 59.33, 18.07)) === 'kvall')).catch(() => {})
   lasIn(RUTOR).catch(() => {})
+}
+
+/** Rutan i kartans rutnät där en punkt ligger. */
+const rutan = (lng: number, lat: number, z: number): [number, number] => {
+  const n = 2 ** z, s = Math.sin((lat * Math.PI) / 180)
+  return [((lng + 180) / 360) * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]
+}
+
+/**
+ * Hämtar kartans rutor i förväg, en i taget och sist i kön: översikten för alla turer och vägen för den valda.
+ * Då är kartan färdig direkt när man byter tur eller åker iväg. Webbläsaren sparar rutorna.
+ */
+export async function hamtaRutor(vald: Linje, w: number, h: number, topp: number, botten: number, avbryt: AbortSignal) {
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return
+  const mall = (JSON.parse(await lasIn(RUTOR)) as { tiles: string[] }).tiles[0]!
+  const lista = new Set<string>()
+  const lagg = (z: number, x: number, y: number) => lista.add(mall.replace('{z}', `${z}`).replace('{x}', `${Math.floor(x)}`).replace('{y}', `${Math.floor(y)}`))
+  for (const l of [vald, ...LINJER.filter(x => x.id !== vald.id)]) {
+    const { c, z } = oversikt(l, w, h, topp, botten), rz = Math.floor(z), [x, y] = rutan(c[0], c[1], rz), px = 512 * 2 ** (z - rz)
+    // Kartan lutar, så det syns längre bort uppåt än nedåt.
+    for (let i = Math.floor(x - (w * 0.6) / px); i <= x + (w * 0.6) / px; i++) for (let j = Math.floor(y - (h * 0.6) / px); j <= y + (h * 0.5) / px; j++) lagg(rz, i, j)
+  }
+  for (const z of [11, 12]) for (const [lat, lng] of vald.rutt) {
+    const [x, y] = rutan(lng, lat, z)
+    for (const dx of [-0.4, 0.4]) for (const dy of [-0.4, 0.4]) lagg(z, x + dx, y + dy)
+  }
+  for (const url of lista) {
+    if (avbryt.aborted) return
+    await fetch(url, { signal: avbryt, priority: 'low' }).then(r => r.arrayBuffer())
+  }
 }
 
 /** Kartans ytor när solen står lågt: varmt land och dovt vatten. Namnen är kvar i mörkt på ljust. */
@@ -215,8 +246,8 @@ const kortaste = (fran: number, till: number) => fran + ((((till - fran) % 360) 
 /** Fler pixlar än så gör inte kartan vackrare, bara långsammare. */
 const MEST_PIXLAR = 2_400_000
 
-/** Så långt ut hämtas den första kartrutan. Där räcker en enda, så kartan syns fort även på ett långsamt nät. */
-const UTIFRAN = 7.9
+/** Så länge väntar kartan som mest på att bli helt ritad, i millisekunder. */
+const VANTAR_MS = 10_000
 
 export type Sankt = { lat: number; lng: number; skepp: boolean }
 
@@ -228,8 +259,8 @@ export type Scen = {
   folj(): void
   /** Egen båt, utan linje: färjan ligger där telefonen är. */
   egen(lat: number, lng: number, kurs: number): void
-  /** Ljuset ute har ändrats. */
-  ljus(l: Ljus): void
+  /** En ny karta är på väg. Den här står still och visas tills den är färdig. */
+  frys(): void
   /** Sten och gamla skepp sjunker i vattnet där svaret säger att de ligger. null plockar bort dem. */
   sank(v: Sankt | null): void
   bort(): void
@@ -244,7 +275,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   ljus: Ljus
   vidNal: (id: string) => void
   vidFri: (fri: boolean) => void
-  /** Första bilden är ritad. */
+  /** Kartan är helt ritad, med alla rutor. */
   vidKlar: () => void
 }): Promise<Scen> {
   const lugn = window.matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -252,13 +283,10 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const RAK = L.rutt.map(p => [p[1], p[0]] as Punkt)
   let nal: Nal[] = [], vy = o.vy, topp = o.topp, botten = o.botten, hoger = 0, fri = false, haller = false, slut = false, raf = 0
 
-  const start = o.bat ? { center: (L.id === 'vaxholm' ? [18.22, 59.362] : [L.rutt[L.rutt.length >> 1]![1], L.lat0]) as Punkt, zoom: UTIFRAN } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
-  let ljus = o.ljus, mork = ljus === 'kvall'
+  const start = o.bat ? { center: (L.id === 'vaxholm' ? [18.22, 59.362] : [L.rutt[L.rutt.length >> 1]![1], L.lat0]) as Punkt, zoom: 9 } : vy.typ === 'plats' ? { center: [vy.lng, vy.lat] as Punkt, zoom: 10.8 } : { center: [18.7, 59.35] as Punkt, zoom: 7.6 }
+  const ljus = o.ljus, mork = ljus === 'kvall'
   const solen = () => sol(new Date(), start.center[1], start.center[0]).riktning
   const forsta = await hamtaStil(ljus, solen())
-  // Namnen kommer strax efter kartan. Annars väntar första bilden på tre typsnitt.
-  const namnlager = forsta.layers.filter(l => l.type === 'symbol')
-  for (const l of namnlager) l.layout = { ...l.layout, visibility: 'none' }
   const map = new ML.Map({
     container: ruta, style: forsta, ...start, pitch: 0, bearing: 0, maxPitch: 72, minZoom: 9, maxZoom: 16,
     attributionControl: false, canvasContextAttributes: { antialias: (window.devicePixelRatio || 1) < 2 }, fadeDuration: 200,
@@ -295,21 +323,17 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   /** Öns namn står redan på Thorkels skylt när han berättar. Då tonas kartans egna önamn ned. */
   const namnen = () => { if (map.getLayer('label_other')) map.setPaintProperty('label_other', 'text-opacity', vy.typ === 'plats' ? 0 : ljus === 'solnedgang' ? 1 : 0.7) }
   map.on('style.load', () => { egnaLager(); namnen() })
-  // Kameran står still tills första bilden är ritad. Annars missar man inflygningen.
-  let visad = false
+  // Kameran står på sin plats från början, och kartan visas först när alla rutor där är ritade.
+  let visad = false, pa = false, harNalar = false
   const visa = () => {
     if (visad || slut) return
     visad = true
-    for (const l of namnlager) if (map.getLayer(l.id)) map.setLayoutProperty(l.id, 'visibility', 'visible')
-    // Direkt till inflygningens början. Flög kameran hela vägen hämtades fyra rutor till som ingen hann se.
-    if (o.bat) cam.zoom.x = 9
-    o.vidKlar()
+    // Namnen tonar in på 200 millisekunder.
+    window.setTimeout(() => { if (!slut) o.vidKlar() }, 240)
   }
-  map.once('load', visa)
-  // Rutorna räcker. 'load' väntar dessutom på allt runt omkring.
-  const kolla = () => { if (visad || slut || (map.getSource('openmaptiles') && map.isSourceLoaded('openmaptiles'))) { map.off('render', kolla); visa() } }
+  const kolla = () => { if (visad || slut || (pa && map.getSource('openmaptiles') && map.isSourceLoaded('openmaptiles') && map.areTilesLoaded())) { map.off('render', kolla); visa() } }
   map.on('render', kolla)
-  window.setTimeout(visa, 4500)
+  window.setTimeout(visa, VANTAR_MS)
   // Färjan från heron.
   let skepp: MapLibre.Marker | null = null, vand: HTMLElement | null = null
   let egen: { lat: number; lng: number; kurs: number } | null = null
@@ -404,10 +428,12 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
   const mal = (): { c: Punkt; z: number; p: number; b: number } => {
     const b = o.bat ? mjukPlats(o.bat.current.km, L) : null
     if (vy.typ === 'allt') {
-      const pts = [...(o.bat ? RAK : []), ...nal.map(n => [n.lng, n.lat] as Punkt)]
+      const s = map.getContainer()
+      if (o.bat) return { ...oversikt(L, s.clientWidth, s.clientHeight, topp, botten), p: 34, b: 0 }
+      const pts = nal.map(n => [n.lng, n.lat] as Punkt)
       if (pts.length === 0) return { c: start.center, z: start.zoom, p: 0, b: 0 }
       const g = pts.reduce((a, p) => a.extend(p), new ML.LngLatBounds(pts[0]!, pts[0]!))
-      const s = map.getContainer(), w = Math.max(120, s.clientWidth - 120), h = Math.max(120, s.clientHeight - topp - botten - 130)
+      const w = Math.max(120, s.clientWidth - 120), h = Math.max(120, s.clientHeight - topp - botten - 130)
       const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
       const zx = Math.log2((w * 360) / (512 * Math.max(0.01, g.getEast() - g.getWest())))
       const zy = Math.log2((h * 2 * Math.PI) / (512 * Math.max(0.0002, y(g.getNorth()) - y(g.getSouth()))))
@@ -472,10 +498,11 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       vand.style.transform = `scale(.8) scaleX(${Math.abs(b) < 0.28 ? 0.28 * (Math.sign(b) || 1) : b})`
     }
     if (nu - senSpread > 120) { senSpread = nu; spridUt() }
-    if (fri || haller || !visad) return
+    if (fri || haller || fryst) return
     const m = mal()
     m.b = kortaste(cam.kurs.x, m.b)
-    if (lugn) {
+    if (lugn || !visad) {
+      if (!visad && harNalar) pa = true
       cam.lng.x = m.c[0]; cam.lat.x = m.c[1]; cam.zoom.x = m.z; cam.pitch.x = m.p; cam.kurs.x = m.b; cam.topp.x = topp; cam.botten.x = botten; cam.hoger.x = hoger
     } else {
       // Små steg, så att fjädern är lika lugn och lika snabb på en långsam telefon.
@@ -491,13 +518,13 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     })
   }
   // När någon rör kartan pausas all pynt, så att bara kartan ritas. Den kommer tillbaka när kartan står still.
-  let ror = false, lugnt = 0
+  let ror = false, lugnt = 0, fryst = false
   const pynt = (pa: boolean) => {
     for (const [id, vad] of PYNT) {
       const l = map.getLayer(id) ? forsta.layers.find(x => x.id === id) : undefined
       if (l) map.setPaintProperty(id, vad, pa ? (id === 'ob-glitter' ? (mork ? 0.32 : 0.8) : (l.paint as Record<string, number>)[vad]) : 0)
     }
-    ruta.parentElement?.classList.toggle('ob-ror', !pa)
+    ruta.closest('.ob-scen')?.classList.toggle('ob-ror', !pa)
   }
   const rort = () => {
     window.clearTimeout(lugnt)
@@ -536,7 +563,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     k.setData(samling(n ? [cirkel(n.lat, n.lng, o.bat ? 560 : 560 * Math.pow(2, 13.5 - ((vy.typ === 'plats' && vy.zoom) || 13.5)))] : []))
   }
   return {
-    nalar(lista) { nal = lista; ritaNalar(); spridUt(); tand() },
+    nalar(lista) { harNalar = true; nal = lista; ritaNalar(); spridUt(); tand() },
     vy(v, behallFri = false) {
       if (v.typ !== vy.typ) snurr = 0
       vy = v
@@ -547,11 +574,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     luft(t, b, h) { topp = t; botten = b; hoger = h },
     folj: taTillbaka,
     egen(lat, lng, kurs) { egen = { lat, lng, kurs }; if (!skepp) byggSkepp() },
-    ljus(l) {
-      if (l === ljus) return
-      ljus = l; mork = l === 'kvall'
-      hamtaStil(l, solen()).then(s => { if (!slut && l === ljus) map.setStyle(s, { diff: false }) }).catch(() => {})
-    },
+    frys() { fryst = true; ruta.inert = true },
     sank(v) {
       if (!v) {
         const b = sankt

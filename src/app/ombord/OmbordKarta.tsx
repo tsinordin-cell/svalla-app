@@ -10,12 +10,15 @@ import { hamtaMaplibre } from '@/app/upptack/maplibre'
 import { webglFinns } from '@/lib/kartskydd'
 import { BASKARTA_ATTR } from '@/lib/baskarta'
 import KartaUtanWebGL from '@/components/KartaUtanWebGL'
-import { skapaScen, varmUpp, type Nal, type Sankt, type Scen, type Vy } from './scen'
+import { hamtaRutor, skapaScen, varmUpp, type Nal, type Sankt, type Scen, type Vy } from './scen'
 import { Farja } from './ikoner'
 import { ljusUte, valtLjus } from './ljus'
 import type { Bat } from './typer'
 import { VAXHOLM } from './linjer'
 import type { Linje } from './linjetyp'
+
+/** Så lång är övergången mellan två kartor. Samma tid står i stil.ts. */
+const TONA_MS = 350
 
 // Kartmotorn och kartstilen börjar laddas redan här, före den första ritningen.
 if (typeof window !== 'undefined') { hamtaMaplibre().catch(() => {}); varmUpp() }
@@ -23,7 +26,6 @@ if (typeof window !== 'undefined') { hamtaMaplibre().catch(() => {}); varmUpp() 
 type Props = {
   nalar: Nal[]
   bat: MutableRefObject<Bat> | null
-  /** Byts linjen måste kartan få en ny key: scenen byggs en gång. */
   linje?: Linje
   vy: Vy
   /** Så mycket av kartans nederkant panelen täcker, i pixlar. */
@@ -52,35 +54,65 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
   const [fri, setFri] = useState(false)
   const [fel, setFel] = useState(false)
   const [klar, setKlar] = useState(false)
+  /** Kartan som syns. Den ligger kvar tills nästa är helt ritad. */
+  const synlig = useRef<{ s: Scen; lager: HTMLElement } | null>(null)
+  /** Räknas upp när en ny scen tar över, så att den får veta allt som gäller. */
+  const [nr, setNr] = useState(0)
   // Klockan och platsen avgör, inte sajtens tema. Kollas varje minut, så att solen kan gå ned under resan.
-  const plats = useRef<[number, number]>([linje.lat0, linje.rutt[linje.rutt.length >> 1]![1]])
-  if (egen) plats.current = [egen.lat, egen.lng]
-  const ute = () => valtLjus(window.location.search) ?? ljusUte(new Date(), ...plats.current)
-  const [ljus, setLjus] = useState(ute)
-  useEffect(() => { const id = window.setInterval(() => setLjus(ute()), 60_000); return () => window.clearInterval(id) }, [])
-  useEffect(() => { scen.current?.ljus(ljus) }, [ljus, klar])
+  const [, setKoll] = useState(0)
+  useEffect(() => { const id = window.setInterval(() => setKoll(n => n + 1), 60_000); return () => window.clearInterval(id) }, [])
+  const ljus = valtLjus(window.location.search) ?? (egen ? ljusUte(new Date(), egen.lat, egen.lng) : ljusUte(new Date(), linje.lat0, linje.rutt[linje.rutt.length >> 1]![1]))
 
+  // Byts tur eller ljus byggs en ny karta ovanpå den gamla. Den tonas in när den är färdig, så det blir aldrig tomt.
   useEffect(() => {
-    let borta = false
+    let borta = false, s: Scen | null = null
     if (!webglFinns()) { setFel(true); return }
+    const lager = document.createElement('div')
+    lager.className = 'ob-lager'
+    ruta.current!.append(lager)
+    synlig.current?.s.frys()
+    setFri(false)
     hamtaMaplibre()
       .then(async ML => {
         if (borta || !ruta.current) return
-        const s = await skapaScen(ML, ruta.current, {
+        s = await skapaScen(ML, lager, {
           bat, linje, vy: nu.current.vy, topp: nu.current.luftTopp, botten: nu.current.tackt, ljus,
-          vidNal: id => nu.current.onNal(id), vidFri: setFri, vidKlar: () => { setKlar(true); nu.current.onKlar?.() },
+          vidNal: id => nu.current.onNal(id), vidFri: setFri, vidKlar: () => {
+            if (borta || !s) return
+            const forra = synlig.current
+            synlig.current = { s, lager }
+            lager.classList.add('ob-lager-pa')
+            // Den gamla tas bort först när den nya täcker helt, även på en telefon som hackar.
+            const stada = () => { if (+getComputedStyle(lager).opacity < 1 && lager.isConnected) { window.setTimeout(stada, 100); return } forra?.s.bort(); forra?.lager.remove() }
+            window.setTimeout(stada, TONA_MS)
+            setKlar(true); nu.current.onKlar?.()
+          },
         })
         if (borta) { s.bort(); return }
         scen.current = s
         s.nalar(nu.current.nalar)
         s.vy(nu.current.vy)
         s.luft(nu.current.luftTopp, nu.current.tackt, nu.current.luftHoger)
+        setNr(n => n + 1)
       })
-      .catch(e => { console.warn('[ombord] kartan gick inte att visa', e); if (!borta) setFel(true) })
-    return () => { borta = true; scen.current?.bort(); scen.current = null }
-  // Scenen byggs en gång. Allt som ändras skickas in nedan.
+      .catch(e => { console.warn('[ombord] kartan gick inte att visa', e); if (!borta && !synlig.current) setFel(true) })
+    return () => {
+      borta = true
+      scen.current = null
+      if (synlig.current?.lager !== lager) { s?.bort(); lager.remove() }
+    }
+  // Allt annat som ändras skickas in nedan.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [linje.id, ljus])
+  useEffect(() => () => { synlig.current?.s.bort(); synlig.current?.lager.remove(); synlig.current = null }, [])
+
+  // När sidan är lugn hämtas rutorna för de andra turerna och för vägen framåt.
+  useEffect(() => {
+    if (!klar || !bat) return
+    const a = new AbortController(), r = ruta.current!
+    const id = window.setTimeout(() => { hamtaRutor(linje, r.clientWidth, r.clientHeight, nu.current.luftTopp, nu.current.tackt, a.signal).catch(() => {}) }, 2500)
+    return () => { window.clearTimeout(id); a.abort() }
+  }, [klar, bat, linje])
 
   const nalNyckel = nalar.map(n => `${n.id}${n.lage}${n.namn}`).join()
   useEffect(() => { scen.current?.nalar(nu.current.nalar) }, [nalNyckel])
@@ -88,15 +120,14 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
   const egenFolj = folj !== undefined
   useEffect(() => { scen.current?.vy(nu.current.vy, egenFolj) }, [vyNyckel, egenFolj])
   const sankNyckel = sankt && JSON.stringify(sankt)
-  useEffect(() => { scen.current?.sank(sankNyckel ? JSON.parse(sankNyckel) as Sankt : null) }, [sankNyckel, klar])
+  useEffect(() => { scen.current?.sank(sankNyckel ? JSON.parse(sankNyckel) as Sankt : null) }, [sankNyckel, nr])
   useEffect(() => { scen.current?.folj() }, [folj])
-  useEffect(() => { if (egen) scen.current?.egen(egen.lat, egen.lng, egen.kurs) }, [egen, klar])
+  useEffect(() => { if (egen) scen.current?.egen(egen.lat, egen.lng, egen.kurs) }, [egen, nr])
   useEffect(() => { scen.current?.luft(luftTopp, tackt, luftHoger) }, [luftTopp, tackt, luftHoger])
 
   if (fel) return <div className="ob-yta"><KartaUtanWebGL text="Den här webbläsaren saknar stöd för kartgrafik. Thorkel går att lyssna på ändå." /></div>
   return (
     <div className={klar ? 'ob-scen ob-scen-klar' : 'ob-scen'} data-ljus={ljus}>
-      {/* Klassen här får inte ändras: kartmotorn lägger sina egna på samma ruta. */}
       <div ref={ruta} className="ob-yta" role="region" aria-label={etikett} />
       <div className="ob-himmel" aria-hidden>
         <span className="ob-moln" /><span className="ob-moln ob-moln-2" />

@@ -105,6 +105,17 @@ function arHoger(k: Klipp, riktning: Riktning): boolean {
   return (k.sida === 'h') === (riktning === 'ut')
 }
 
+/** Var kameran står när hela linjen ska synas i en ruta som är w gånger h pixlar, med luft upptill och en panel nedtill. */
+export function oversikt(l: Linje, w: number, h: number, topp: number, botten: number): { c: [number, number]; z: number } {
+  const p = [...l.rutt.map(r => [r[1], r[0]]), ...l.klipp.filter(k => k.lat !== undefined).map(k => [k.lng!, k.lat!])]
+  const lng = p.map(x => x[0]!), lat = p.map(x => x[1]!)
+  const v = Math.min(...lng), o = Math.max(...lng), s = Math.min(...lat), n = Math.max(...lat)
+  const y = (la: number) => Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360))
+  const zx = Math.log2((Math.max(120, w - 120) * 360) / (512 * (o - v)))
+  const zy = Math.log2((Math.max(120, h - topp - botten - 130) * 2 * Math.PI) / (512 * (y(n) - y(s))))
+  return { c: [(v + o) / 2, (s + n) / 2], z: Math.max(9, Math.min(12.5, zx, zy + 0.1)) }
+}
+
 /** Manusets stycken, med rätt sida ifylld. */
 function stycken(k: Klipp, sprak: Sprak, riktning: Riktning, barn: boolean): string[] {
   const hem = { sv: k.svhem, en: k.enhem, de: k.dehem }[sprak]

@@ -27,6 +27,7 @@ import Samling from './Samling'
 import Stamplar, { SerDen, useStamplar } from './Stamplar'
 import { fotoUrl, gissaTur, hoppaOver, kannetecken, kvarAtSidan, LANGT_BORT_KM, klippHar, kmVid, meningar, meningVid, minutVid, motLinjen, omTid, ord, pilen, rimligt, sidaFor, skrift, storText, svaret, turMin, vartTitta, vykortUrl } from './linje'
 import { byggTakt } from './takt'
+import Stillbild from './Stillbild'
 import { bakat, forbered, forslag, klang, KLOCKA_MS, laget, las, tyst, vack } from './rost'
 import { OB_CSS } from './stil'
 import { IgenIkon, Laddar, LjudIkon, NastaIkon, PausIkon, PlayIkon } from './ikoner'
@@ -46,7 +47,7 @@ const POSITION_GAMMAL_MS = 20_000
 const T = {
   sv: {
     ingress: 'Thorkel berättar när båten åker förbi',
-    starta: 'Starta provturen', ombord: 'Jag är på båten nu', riktning: 'Vart ska du?', bat: 'Hur lång är turen?', sprak: 'Språk',
+    linjebat: 'Åker du med linjebåten?', sjalv: 'Lyssna själv', hemma: 'Provlyssna hemma', sallskap: 'Kul för sällskap', egenFraga: 'Har du egen båt?', arDu: 'Är du på båten nu?', ja: 'Ja, ombord', nej: 'Nej, hemma', ombord: 'Jag är på båten nu', riktning: 'Vart ska du?', bat: 'Hur lång är turen?', sprak: 'Språk',
     valjTur: 'Vilken tur?', andra: 'Ändra', fragaTur: 'Jag ser inte vilken båt du är på. Välj tur och håll, och tryck igen.', fragaHall: 'Vart är du på väg?', baraSvenska: 'Den här turen finns bara på svenska än så länge.', langs: 'Längs vägen', tystRubrik: 'Tyst en stund', harnast: 'Härnäst', kvar: 'min kvar', nasta: 'Nästa brygga', framme: 'Framme',
     paus: 'Pausa', spela: 'Fortsätt', hoppa: 'Nästa historia', igenSag: 'Säg det igen', ljudAv: 'Stäng av ljudet', ljudPa: 'Sätt på ljudet', avsluta: 'Avsluta', stang: 'Stäng',
     folj: 'Följ båten', hela: 'Visa hela turen', nu: 'Berättar nu', hort: 'Hörd', lyssna: 'Lyssna', omMin: 'min in på turen',
@@ -64,7 +65,7 @@ const T = {
   },
   en: {
     ingress: 'Thorkel tells the story as the boat passes',
-    starta: 'Start the demo trip', ombord: 'I am on the boat now', riktning: 'Where are you going?', bat: 'How long is the trip?', sprak: 'Language',
+    linjebat: 'Are you taking the ferry?', sjalv: 'Listen alone', hemma: 'Try it at home', sallskap: 'Fun with company', egenFraga: 'Do you have your own boat?', arDu: 'Are you on the boat now?', ja: 'Yes, on board', nej: 'No, at home', ombord: 'I am on the boat now', riktning: 'Where are you going?', bat: 'How long is the trip?', sprak: 'Language',
     valjTur: 'Which trip?', andra: 'Change', fragaTur: 'I cannot see which boat you are on. Choose trip and direction, and tap again.', fragaHall: 'Where are you heading?', baraSvenska: 'This trip is only in Swedish so far.', langs: 'Along the way', tystRubrik: 'Quiet for a while', harnast: 'Next', kvar: 'min left', nasta: 'Next stop', framme: 'Arrived',
     paus: 'Pause', spela: 'Resume', hoppa: 'Next story', igenSag: 'Say that again', ljudAv: 'Turn sound off', ljudPa: 'Turn sound on', avsluta: 'End', stang: 'Close',
     folj: 'Follow the boat', hela: 'Show the whole trip', nu: 'Playing now', hort: 'Heard', lyssna: 'Listen', omMin: 'min into the trip',
@@ -82,7 +83,7 @@ const T = {
   },
   de: {
     ingress: 'Thorkel erzählt, wenn das Boot vorbeifährt',
-    starta: 'Probefahrt starten', ombord: 'Ich bin jetzt auf dem Boot', riktning: 'Wohin fährst du?', bat: 'Wie lang ist die Fahrt?', sprak: 'Sprache',
+    linjebat: 'Fährst du mit der Fähre?', sjalv: 'Allein hören', hemma: 'Zu Hause testen', sallskap: 'Schön zu zweit', egenFraga: 'Hast du ein eigenes Boot?', arDu: 'Bist du gerade auf dem Boot?', ja: 'Ja, an Bord', nej: 'Nein, zu Hause', ombord: 'Ich bin jetzt auf dem Boot', riktning: 'Wohin fährst du?', bat: 'Wie lang ist die Fahrt?', sprak: 'Sprache',
     valjTur: 'Welche Fahrt?', andra: 'Ändern', fragaTur: 'Ich sehe nicht, auf welchem Boot du bist. Wähle Fahrt und Richtung und tippe noch einmal.', fragaHall: 'Wohin fährst du gerade?', baraSvenska: 'Diese Fahrt gibt es bisher nur auf Schwedisch.', langs: 'Unterwegs', tystRubrik: 'Kurz still', harnast: 'Als Nächstes', kvar: 'Min übrig', nasta: 'Nächster Anleger', framme: 'Angekommen',
     paus: 'Pause', spela: 'Weiter', hoppa: 'Nächste Geschichte', igenSag: 'Noch einmal', ljudAv: 'Ton aus', ljudPa: 'Ton an', avsluta: 'Beenden', stang: 'Schließen',
     folj: 'Dem Boot folgen', hela: 'Ganze Fahrt zeigen', nu: 'Erzählt gerade', hort: 'Gehört', lyssna: 'Anhören', omMin: 'Min nach Abfahrt',
@@ -125,15 +126,19 @@ export default function OmbordVy() {
   const [sparat, setSparat] = useState(false)
   /** Småfotona väntar tills kartan syns. På ett långsamt nät stod de annars i vägen för startknappen. */
   const [bilder, setBilder] = useState(false)
+  /** Linjen är vald ur adressen. Först då är det rätt bild av kartan som hämtas. */
+  const [still, setStill] = useState(false)
   const [folj, setFolj] = useState(0)
   /** Turen och hållet är valda för hand eller genom en kod vid bryggan. Då gissar vi inte. */
   const [sjalv, setSjalv] = useState(false)
   const [andra, setAndra] = useState(false)
   const [letar, setLetar] = useState(false)
   /** Det positionen inte räckte till för att svara på. */
-  const [fraga, setFraga] = useState<'tur' | 'hall' | null>(null)
+  const [fraga, setFraga] = useState<'tur' | 'hall' | 'bat' | null>(null)
   /** Startar så fort den gissade turen har ritats. */
-  const [startaNu, setStartaNu] = useState(false)
+  const [startaNu, setStartaNu] = useState<'gps' | 'prov' | null>(null)
+  /** Är telefonen nära någon av linjerna? null: det vet vi inte förrän någon har tryckt. */
+  const [nara, setNara] = useState<boolean | null>(null)
   /** Thorkelansiktet man har tryckt på, utan att åka. */
   const [o, setO] = useState<{ id: string; mening: number; pratar: boolean } | null>(null)
   const [valtBarn, setBarn] = useState(false)
@@ -198,6 +203,7 @@ export default function OmbordVy() {
     if (plats && /^[a-z]{2,12}$/.test(plats)) trackEvent('ombord_kod', { plats })
     const l = linjeMed(q.get('l'))
     setLinjeId(l.id)
+    setStill(true)
     if (q.get('l')) setSjalv(true)
     // Telefonens språk. Har den varken svenska, engelska eller tyska blir det engelska.
     const tele = (navigator.languages ?? [navigator.language]).map(x => x.slice(0, 2).toLowerCase())
@@ -213,14 +219,19 @@ export default function OmbordVy() {
   }, [])
 
   // Har telefonen redan sagt ja till positionen väljs turen direkt. Annars frågar den först vid trycket.
+  // En dator utan position står hemma på bordet. Där börjar provturen direkt.
   useEffect(() => {
-    if (!('geolocation' in navigator) || !navigator.permissions || new URLSearchParams(window.location.search).has('l')) return
+    const dator = window.matchMedia('(hover:hover) and (pointer:fine)').matches, valdILanken = new URLSearchParams(window.location.search).has('l')
+    if (dator) setNara(false)
+    if (!('geolocation' in navigator) || !navigator.permissions) return
     let borta = false
     navigator.permissions.query({ name: 'geolocation' }).then(r => {
       if (r.state !== 'granted' || borta) return
       navigator.geolocation.getCurrentPosition(p => {
-        const g = borta ? null : gissaTur(p.coords)
-        if (!g) return
+        if (borta) return
+        const g = gissaTur(p.coords)
+        setNara(g !== null)
+        if (!g || valdILanken) return
         setLinjeId(nu => (rort.current ? nu : g.linje.id))
         if (g.riktning) { const r2 = g.riktning; setRiktning(nu => (rort.current ? nu : r2)) }
       }, () => {}, { enableHighAccuracy: true, maximumAge: 30_000, timeout: 8000 })
@@ -320,15 +331,36 @@ export default function OmbordVy() {
       if (!g) { osaker('tur'); return }
       setLinjeId(g.linje.id)
       if (!g.riktning) { osaker('hall'); return }
-      setRiktning(g.riktning); setLetar(false); setStartaNu(true)
+      setRiktning(g.riktning); setLetar(false); setStartaNu('gps')
     }, () => osaker('tur'), { enableHighAccuracy: true, maximumAge: 30_000, timeout: 8000 })
+  }
+  /** Ett tryck till Thorkels första ord. Nära linjen följer han båten, annars börjar provturen. Ingen ska sitta hemma och vänta i riktig tid. */
+  const lyssnaSjalv = () => {
+    if (letar) return
+    if (nara === false) { borja('prov'); return }
+    rort.current = true
+    if (!('geolocation' in navigator)) { setFraga('bat'); return }
+    // I trycket, annars är ljudet stängt på iPhone när positionen har kommit.
+    vack(L.ljud[ljudnyckel(L, sprak, 'hej', riktning)]?.src)
+    setLetar(true)
+    navigator.geolocation.getCurrentPosition(p => {
+      const g = gissaTur(p.coords)
+      setNara(g !== null); setLetar(false)
+      if (!g) { setStartaNu('prov'); return }
+      // Den som själv har valt en annan tur än båten hen sitter på vill prova den.
+      if (sjalv && g.linje.id !== L.id) { setStartaNu('prov'); return }
+      setLinjeId(g.linje.id)
+      if (g.riktning) setRiktning(g.riktning)
+      else if (!sjalv) { setFraga('hall'); setSjalv(true); return }
+      setStartaNu('gps')
+    }, () => { setLetar(false); setFraga('bat') }, { enableHighAccuracy: true, maximumAge: 30_000, timeout: 8000 })
   }
   // Frågan om turen tar plats. Rulla så att både den och knappen syns.
   useEffect(() => { if (fraga === 'tur') knappRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [fraga])
   useEffect(() => {
     if (!startaNu) return
-    setStartaNu(false)
-    borja('gps')
+    setStartaNu(null)
+    borja(startaNu)
   // Turen och hållet är redan ritade när det här körs.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startaNu])
@@ -633,16 +665,16 @@ export default function OmbordVy() {
   const passerade = ordnade.filter(k => (riktning === 'ut' ? k.km! >= kmFran - 0.5 && k.km! <= km + 0.3 : k.km! <= kmFran + 0.5 && k.km! >= km - 0.3))
   const vart = nu && pil ? vartTitta(nu, sprak, riktning) : ''
 
-  const valjTur = <Val namn={t.valjTur} varde={L.id} satt={v => { valj(); setLinjeId(v) }} val={LINJER.map(l => [l.id, l.mal])} />
   const valjHall = <Val namn={t.riktning} varde={riktning} satt={v => { valj(); setRiktning(v) }} val={[['ut', L.mal], ['hem', L.hemOrt]]} />
 
   return (
-    <div className="ob" lang={sprak}>
+    <div className="ob" lang={sprak} data-fas={fas}>
       <style>{OB_CSS}</style>
       <div className="ob-grid under-klockan">
         <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
           <div className="ob-kartyta">
-            <OmbordKarta key={L.id} linje={L} nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={o && window.innerWidth < 900 ? 280 : nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
+            {still && <Stillbild linje={L} topp={60} botten={tackt ?? 0} />}
+            <OmbordKarta linje={L} nalar={nalar} bat={bat} vy={vy} tackt={tackt ?? 0} luftTopp={o && window.innerWidth < 900 ? 280 : nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
               onNal={vidNal} onKlar={() => setBilder(true)} sankt={sankt} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
           <div className="ob-glas">
@@ -699,52 +731,67 @@ export default function OmbordVy() {
                     <button type="button" className="ob-start" onClick={() => borja('ihop', inbjudan)}><PlayIkon />{t.hang}</button>
                   </div>
                 )}
+                <div className="ob-snabb">
+                  <Val kort namn={t.valjTur} varde={L.id} satt={v => { valj(); setLinjeId(v) }} val={LINJER.map(l => [l.id, l.mal])} />
+                  <div className={L.barn.includes(sprak) ? 'ob-tva' : undefined}>
+                    {L.sprak.length > 1
+                      ? <Val kort namn={t.sprak} varde={sprak} satt={setSprak} val={SPRAK.filter(([x]) => L.sprak.includes(x)).map(([x, namn]) => [x, L.barn.includes(sprak) ? x.toUpperCase() : namn, namn])} />
+                      : <p className="ob-ruta" style={{ margin: 0, fontWeight: 400 }} lang={valtSprak}>{T[valtSprak].baraSvenska}</p>}
+                    {L.barn.includes(sprak) && <Val kort namn={t.vem} varde={barn ? 'barn' : 'vuxna'} satt={v => setBarn(v === 'barn')} val={[['vuxna', t.vuxna], ['barn', t.barnen]]} />}
+                  </div>
+                </div>
                 {fraga === 'hall' ? (
                   <div className="ob-bjuden" role="status">
                     <p>{t.fragaHall}</p>
                     <div className="ob-tva">
                       {([['ut', L.mal], ['hem', L.hemOrt]] as const).map(([r, namn]) => (
-                        <button key={r} type="button" className="ob-start" onClick={() => { vack(L.ljud[ljudnyckel(L, sprak, 'hej', r)]?.src); setRiktning(r); setStartaNu(true) }}>{namn}</button>
+                        <button key={r} type="button" className="ob-start" onClick={() => { vack(L.ljud[ljudnyckel(L, sprak, 'hej', r)]?.src); setRiktning(r); setStartaNu('gps') }}>{namn}</button>
                       ))}
+                    </div>
+                  </div>
+                ) : fraga === 'bat' ? (
+                  <div className="ob-bjuden" role="status">
+                    <p>{t.arDu}</p>
+                    <div className="ob-tva">
+                      <button type="button" className="ob-start" onClick={() => borja('gps')}>{t.ja}</button>
+                      <button type="button" className="ob-start" onClick={() => borja('prov')}>{t.nej}</button>
                     </div>
                   </div>
                 ) : (
                   <>
-                    {fraga === 'tur' && (
-                      <div className="ob-ruta ob-fraga">
-                        <span role="status">{t.fragaTur}</span>
-                        <div className="ob-val">{valjTur}{valjHall}</div>
-                      </div>
-                    )}
-                    <button type="button" className={inbjudan === null ? 'ob-start' : 'ob-start ob-start-ljus'} ref={knappRef} aria-busy={letar} onClick={ombord}>
-                      <Icon name="navigation" size={18} stroke={2.2} linje />{letar ? t.vantar : t.ombord}
-                    </button>
+                    <h2 className="ob-h2-start">{t.linjebat}</h2>
+                    <div className="ob-tva ob-tva-start">
+                      <button type="button" className={inbjudan === null ? 'ob-start' : 'ob-start ob-start-ljus'} ref={knappRef} aria-busy={letar} onClick={lyssnaSjalv}>{letar ? t.vantar : nara === false ? t.hemma : t.sjalv}</button>
+                      <button type="button" className="ob-start ob-start-ljus" onClick={samlas}><span>{t.ihop}<small>{t.sallskap}</small></span></button>
+                    </div>
                   </>
                 )}
-                <button type="button" className="ob-lankknapp ob-prov" onClick={() => borja('prov')}>{t.starta}</button>
-                <div className="ob-val ob-val-topp">
-                  {fraga !== 'tur' && valjTur}
-                  {L.sprak.length > 1
-                    ? <Val namn={t.sprak} varde={sprak} satt={setSprak} val={SPRAK.filter(([s]) => L.sprak.includes(s))} />
-                    : <p className="ob-ruta" style={{ margin: 0, fontWeight: 400 }} lang={valtSprak}>{T[valtSprak].baraSvenska}</p>}
+                {fraga === 'tur' && (
+                  <div className="ob-ruta ob-fraga">
+                    <span role="status">{t.fragaTur}</span>
+                    <div className="ob-val">{valjHall}</div>
+                  </div>
+                )}
+                {fraga !== 'bat' && <div className="ob-smala">
+                    <button type="button" className="ob-lankknapp" onClick={ombord}>{t.ombord}</button>
+                    {nara !== false && <button type="button" className="ob-lankknapp" onClick={() => borja('prov')}>{t.hemma}</button>}
+                  </div>}
+                <div className="ob-egenruta">
+                  <span>{t.egenFraga}</span>
+                  <Link href="/ombord/egen" prefetch={false} className="ob-start ob-start-ljus" style={{ textDecoration: 'none' }}><Icon name="sailboat" size={18} stroke={2.2} linje />{t.egen}</Link>
                 </div>
                 <div className="ob-vald">
-                  <span>{startNamn} → {malNamn}, {slutMin} min{L.barn.includes(sprak) && `, ${barn ? t.barnen : t.vuxna}`}</span>
+                  <span>{startNamn} → {malNamn}, {slutMin} min</span>
                   <button type="button" className="ob-lankknapp" aria-expanded={andra} onClick={() => setAndra(v => !v)}>{t.andra}</button>
                 </div>
                 {andra && (
                   <div className="ob-val ob-val-topp">
-                    {L.barn.includes(sprak) && <Val namn={t.vem} varde={barn ? 'barn' : 'vuxna'} satt={v => setBarn(v === 'barn')} val={[['vuxna', t.vuxna], ['barn', t.barnen]]} />}
                     {valjHall}
                     <Val namn={t.bat} varde={tur} satt={setTur} val={L.turer.map(x => [x, `${turMin(x, riktning, L)} min`])} />
                     <Klockval sprak={sprak} />
                   </div>
                 )}
                 <p className="ob-sparat"><Icon name="music" size={15} stroke={2.2} />{t.horlurar}</p>
-                <div className="ob-tva">
-                  <button type="button" className="ob-start ob-start-ljus" onClick={samlas}><Icon name="users" size={18} stroke={2.2} linje />{t.ihop}</button>
-                  <Link href="/ombord/egen" prefetch={false} className="ob-start ob-start-ljus" style={{ textDecoration: 'none' }}><Icon name="sailboat" size={18} stroke={2.2} linje />{t.egen}</Link>
-                </div>
               </>
             )}
 
@@ -761,6 +808,7 @@ export default function OmbordVy() {
                 {!nu && !fragar && sparat && <p className="ob-sparat ob-klart" role="status"><Icon name="check" size={15} stroke={2.8} />{t.sparat}</p>}
                 {nu && <div className="ob-strack" aria-hidden>{rader.map((_, i) => <i key={i} className={i <= mening ? 'pa' : undefined} />)}</div>}
                 {gpsText && gps !== 'vantar' && <button type="button" className="ob-start" onClick={ladeUt}><Icon name="ship" size={24} />{t.ladeUt}</button>}
+                {gpsText && gps !== 'vantar' && <button type="button" className="ob-lankknapp ob-prov" onClick={() => borja('prov')}>{t.hemma}</button>}
                 {missad && !fragar && (
                   <button type="button" className="ob-missad" onClick={() => till(missad.id)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -875,12 +923,12 @@ function Resa({ linje, platser, km, riktning, horda }: { linje: Linje; platser: 
   )
 }
 
-function Val<V extends string>({ namn, varde, satt, val }: { namn: string; varde: V; satt: (v: V) => void; val: Array<[V, string]> }) {
+function Val<V extends string>({ namn, varde, satt, val, kort }: { namn: string; varde: V; satt: (v: V) => void; val: Array<[varde: V, text: string, namn?: string]>; kort?: boolean }) {
   return (
     <div role="group" aria-label={namn}>
-      <p>{namn}</p>
+      {!kort && <p>{namn}</p>}
       <div className="ob-seg">
-        {val.map(([v, text]) => <button key={v} type="button" aria-pressed={v === varde} onClick={() => satt(v)}>{text}</button>)}
+        {val.map(([v, text, helt]) => <button key={v} type="button" aria-pressed={v === varde} aria-label={helt} onClick={() => satt(v)}>{text}</button>)}
       </div>
     </div>
   )

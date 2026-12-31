@@ -107,7 +107,14 @@ export const OB_CSS = `
 .ob-missad b{display:block;font-size:16px}
 .ob-missad svg{color:var(--ob-acc)}
 .ob-scen{position:relative}
-.ob-scen .ob-yta{opacity:0;transition:opacity 1.1s ease}
+.ob-scen .ob-yta{position:relative;overflow:hidden}
+.ob-yta .ob-lager{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+.ob-yta .ob-lager-pa{opacity:1}
+.ob-still{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .15s}
+.ob-still-inne{opacity:1}
+.ob-still img{position:absolute;max-width:none}
+.ob-still-inne~.ob-scen,.ob-still-inne~.ob-scen .ob-yta{background:none}
+.ob-still-inne~.ob-scen .ob-laddar{display:none}
 .ob-scen{--ob-vatten:#aad3df;background:var(--ob-vatten)}
 .ob-missad.ob-hem{margin:0 0 14px;padding:12px 14px}
 .ob-sankt{pointer-events:none}
@@ -140,7 +147,6 @@ export const OB_CSS = `
 @keyframes ob-moln{to{transform:translateX(280%)}}
 @keyframes ob-masar{0%{opacity:0;transform:translate(-100px,60px)}2%{opacity:.95}34%{opacity:.95;transform:translate(110vw,-90px)}35%,100%{opacity:0;transform:translate(110vw,-90px)}}
 @keyframes ob-vinge{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
-.ob-scen-klar .ob-yta{opacity:1}
 .ob-flikar{display:flex;gap:2px;border-radius:999px;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);pointer-events:auto}
 .ob-flikar a{min-height:44px;min-width:44px;box-sizing:border-box;justify-content:center;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:var(--txt2);text-decoration:none;white-space:nowrap}
 .ob-flikar a[aria-current]{background:var(--ob-knapp);color:white}
@@ -249,6 +255,16 @@ export const OB_CSS = `
 .ob-klockval[aria-checked="true"] i{background:var(--ob-knapp)}
 .ob-klockval[aria-checked="true"] i::before{transform:translateX(18px)}
 .ob-prov{display:flex;width:fit-content;margin:4px auto 0;padding:0 12px}
+.ob[data-fas="start"]{--ark-topp:max(34svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 340px))}
+.ob-snabb{display:grid;gap:8px;margin-top:14px}
+.ob .ob-innehall .ob-h2-start{margin:16px 0 10px;font-size:16px;line-height:22px}
+.ob-tva-start{grid-template-columns:1.3fr 1fr}
+.ob-tva-start .ob-start{margin:0;min-height:62px;padding:0 10px;text-align:center;line-height:1.2}
+.ob-tva-start small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--txt2)}
+.ob-smala{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:4px}
+.ob-smala .ob-lankknapp{font-size:14px}
+.ob-egenruta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 10px 10px 16px;border-radius:16px;background:color-mix(in srgb,var(--sea) 7%,transparent);font-size:16px;font-weight:700}
+.ob-egenruta .ob-start{width:auto;flex:none;margin:0;min-height:48px;padding:0 18px;background:var(--white)}
 .ob-vald{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;line-height:1.35;color:var(--txt2)}
 .ob-vald .ob-lankknapp{flex:none;padding:0 4px}
 .ob-fraga{margin:16px 0 0}
