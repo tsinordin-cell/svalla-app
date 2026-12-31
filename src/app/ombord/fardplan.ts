@@ -5,7 +5,7 @@ import { turMin } from './linje'
 
 /**
  * Turens program. Öarna har sina fasta tider i linjens plan. Historierna utan plats läggs där det är som tystast,
- * olika för varje språk, för allt är inte inspelat på alla. Det som ändå blir tyst längre än tre minuter fylls med mellansnack.
+ * efter hur långa klippen är på varje språk. Det som ändå blir tyst längre än tre minuter fylls med mellansnack.
  */
 export type Program = Array<[id: string, minut: number]>
 

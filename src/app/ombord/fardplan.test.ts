@@ -17,8 +17,8 @@ const slutar = (x: Resa, [id, start]: [string, number]) => start + (2 + fil(x, i
 const arO = (x: Resa, id?: string) => x.l.klipp.some(k => k.id === id && k.lat !== undefined)
 
 describe('Turens program', () => {
-  it('är aldrig tyst längre än tre minuter på svenska, varken för vuxna eller barn', () => {
-    for (const x of resor.filter(y => y.s === 'sv')) {
+  it('är aldrig tyst längre än tre minuter på något språk, varken för vuxna eller barn', () => {
+    for (const x of resor) {
       let forra = 0
       for (const p of [...medSnack(x.l, x.r, x.t, x.s, x.barn), ['slut', turMin(x.t, x.r, x.l)] as [string, number]]) {
         expect(p[1] - forra, `${x.namn} före ${p[0]}`).toBeLessThanOrEqual(TYST_MAX + 0.01)
@@ -58,19 +58,18 @@ describe('Turens program', () => {
   })
   it('lägger de lånade och de nya historierna där de finns inspelade', () => {
     const l = linjeMed('sandhamn'), ids = (s: 'sv' | 'en' | 'de') => planFor(l, 'ut', '60', s).map(p => p[0])
-    for (const s of ['sv', 'en', 'de'] as const) expect(ids(s)).toEqual(expect.arrayContaining(['oar', 'semafor', 'orn']))
-    expect(ids('sv')).toEqual(expect.arrayContaining(['transtromer', 'sopbaten', 'isen', 'spriten']))
-    expect(ids('en')).not.toContain('isen')
-    for (const r of HALL) for (const t of l.turer) {
-      const p = planFor(l, r, t, 'sv'), m = (id: string) => p.find(y => y[0] === id)![1]
+    for (const s of ['sv', 'en', 'de'] as const) expect(ids(s)).toEqual(expect.arrayContaining(['oar', 'semafor', 'orn', 'transtromer', 'sopbaten', 'isen', 'spriten']))
+    for (const s of ['sv', 'en', 'de'] as const) for (const r of HALL) for (const t of l.turer) {
+      const p = planFor(l, r, t, s), m = (id: string) => p.find(y => y[0] === id)![1]
       expect(Math.abs(m('transtromer') - m('runmaro')), `${r} ${t}`).toBeLessThan(5)
     }
     const v = linjeMed('vrango')
-    expect(planFor(v, 'hem', '35', 'sv').map(p => p[0])).toEqual(expect.arrayContaining(v.mer!.map(k => k.id)))
+    for (const s of ['sv', 'en', 'de'] as const) expect(planFor(v, 'hem', '35', s).map(p => p[0])).toEqual(expect.arrayContaining(v.mer!.map(k => k.id)))
   })
   it('har en tid per mening, en fil på disk och inget som pekar', () => {
     for (const l of LINJER) for (const k of [...l.mer!, ...l.snack!]) for (const s of l.sprak) for (const r of HALL) {
       const f = l.ljud[ljudnyckel(l, s, k.id, r)]
+      expect(f, `${l.id} ${s} ${k.id}`).toBeDefined()
       if (!f) continue
       const rader = meningar(k, s, r)
       expect(f.tider.length, `${l.id} ${s} ${k.id}`).toBe(rader.length)
@@ -91,7 +90,7 @@ describe('Turens program', () => {
 
 describe('Mellansnack när telefonens position styr', () => {
   it('fyller tystnaden också när båten är sen eller tidig', () => {
-    for (const x of resor.filter(y => y.s === 'sv')) for (const takt of [0.85, 1, 1.1]) {
+    for (const x of resor) for (const takt of [0.85, 1, 1.1]) {
       const p = planFor(x.l, x.r, x.t, x.s, x.barn).map(([id, m]): [string, number] => [id, m * takt]), slut = turMin(x.t, x.r, x.l) * takt
       const alla = snackFor(x.l, x.r, x.s, x.barn), sagda = new Set<string>()
       let upptagen = 0, i = 0, langst = 0
@@ -115,6 +114,6 @@ describe('Mellansnack när telefonens position styr', () => {
     expect(valjSnack(alla, andra, true, 4)).toBe('snack-tyst2')
     expect(valjSnack(alla, andra, true, null)).toBeUndefined()
     expect(valjSnack(alla, andra, true, 1)).toBeUndefined()
-    expect(snackFor(linjeMed('vaxholm'), 'ut', 'en', false).smaprat).toEqual([])
+    for (const s of ['en', 'de'] as const) expect(snackFor(linjeMed('vaxholm'), 'ut', s, false)).toEqual(alla)
   })
 })
