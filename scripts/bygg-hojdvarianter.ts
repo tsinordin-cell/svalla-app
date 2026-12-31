@@ -15,7 +15,8 @@
  *   För varje nivå räknas de rutter om vars väg (den vanliga, eller varianten
  *   från en lägre nivå) går under en bro som nu är stängd. Sökningen är
  *   produktionens egen (findSeaPathWithQuality med utanFardiga), med broarna
- *   stängda genom medStangt i src/lib/landMask.ts. Det är samma funktion som
+ *   stängda genom medStangt i src/lib/kuststrackor.ts, som stänger dem i den
+ *   karta som söks. Det är samma funktion som
  *   produktionen använder när en väg räknas för en båts höjd vid anropet
  *   (src/lib/hojdsokning.ts). Nivåerna körs i egna processer för fartens skull.
  *
@@ -53,7 +54,7 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { medStangt } from '../src/lib/landMask'
+import { medStangt } from '../src/lib/kuststrackor'
 import { BROAR, arFastBro, broarLangsRutt, type Bro } from '../src/lib/broar'
 import { sokIStorreRuta, stangdaPunkter } from '../src/lib/hojdsokning'
 import { HOJDSTEG, kravdHojdM } from '../src/lib/batHojd'
@@ -103,7 +104,7 @@ function oregistreradePa(vag: Vag): string[] {
 }
 
 // ── ARBETAREN: en nivå, en del av rutterna, i en egen process ─────────────
-/** Punkterna som stänger de fasta broar som är för låga på nivån, för medStangt i landMask.ts. */
+/** Punkterna som stänger de fasta broar som är för låga på nivån, för medStangt i kuststrackor.ts. */
 export function punkterPaNiva(niva: number): Array<[number, number]> {
   return stangdaPunkter(bro => stangdPa(bro, niva))
 }
