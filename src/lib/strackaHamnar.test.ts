@@ -21,7 +21,7 @@ import stockholm from './data/hamnlagen.json'
 import { LANDSORT_VASTERVIK, kuststrackor } from './kuststrackor'
 import { DEPARTURES } from './planner-client'
 
-type Hamn = { namn: string; region: string; kalla: string; vid: [number, number]; lage: [number, number]; osaker?: boolean; not?: string }
+type Hamn = { namn: string; region: string; kalla: string; gasthamnssymbol?: boolean; vid: [number, number]; lage: [number, number]; osaker?: boolean; not?: string }
 const FIL = soder as unknown as { _meta: { iDrift: boolean; vantar: Record<string, string> }; hamnar: Record<string, Hamn> }
 const HAMNAR = FIL.hamnar
 const karta = LANDSORT_VASTERVIK.karta
@@ -29,21 +29,21 @@ const meter = (a: readonly number[], b: readonly number[]): number =>
   Math.hypot((a[0]! - b[0]!) * 111_320, (a[1]! - b[1]!) * 111_320 * Math.cos((a[0]! * Math.PI) / 180))
 const avtryck = (s: string): string => createHash('sha256').update(s).digest('hex').slice(0, 16)
 
-/** Så långt från sitt objekt får en hamn ligga utan att skälet står i "not", i meter. MÄTT 2026-12-31: 21 av 25 ligger inom 20 m. */
+/** Så långt från sitt objekt får en hamn ligga utan att skälet står i "not", i meter. MÄTT 2026-12-31: 21 av 26 ligger inom 20 m. */
 const NARA_M = 20
 /** Längsta avståndet över huvud taget. MÄTT 2026-12-31: Stegeborg 74 m, Oxelösund 72 m. */
 const LANGST_M = 80
 
 describe('hamnarna på sträckan Landsort till Västervik', () => {
-  it('filen har 25 hamnar, var och en med namn, region, källa, objektets punkt och läge', () => {
+  it('filen har 26 hamnar, var och en med namn, region, källa, objektets punkt och läge', () => {
     // Låst antal: en hamn läggs till eller tas bort med flit, och då läses allt om den först (docs/ARBETSREGLER.md).
-    expect(Object.keys(HAMNAR).length).toBe(25)
+    expect(Object.keys(HAMNAR).length).toBe(26)
     for (const [id, h] of Object.entries(HAMNAR)) {
       expect(id, id).toMatch(/^[a-z0-9-]+$/)
       expect(h.namn.length, id).toBeGreaterThan(2)
       expect(['Sörmland', 'Bråviken', 'Östergötland', 'Tjust'], id).toContain(h.region)
       // Källan pekar ut objektet i kartan, med dess id, så att läget går att kontrollera i efterhand.
-      expect(h.kalla, id).toMatch(/^Kartans (gästhamn|färjebrygga|brygga) .*\((way|node|relation) \d+\)/)
+      expect(h.kalla, id).toMatch(/^Kartans (småbåtshamn|gästhamn|färjebrygga|brygga) .*\((way|node|relation) \d+\)/)
       expect(h.vid.length, id).toBe(2)
       expect(h.lage.length, id).toBe(2)
       expect(LANDSORT_VASTERVIK.omfang.s < h.lage[0] && h.lage[0] < LANDSORT_VASTERVIK.omfang.n, id).toBe(true)
@@ -53,15 +53,38 @@ describe('hamnarna på sträckan Landsort till Västervik', () => {
 
   it('en hamn vars objekt inte bär platsens namn har en andra källa som är läst', () => {
     // Oxelösund (kartan säger Fiskehamn), Nyköping och Valdemarsvik (inget namn i kartan), Nävekvarn (en brygga
-    // utan namn), Aspöja (kartan säger Gräsmarö). Gräsmarö är läst för att två bryggor bar samma namn, och
-    // Stegeborg och Ämtö för att rutten slutar en bit från objektet.
-    const medAndraKalla = Object.entries(HAMNAR).filter(([, h]) => /läst \d{4}-\d{2}-\d{2}/.test(h.kalla)).map(([id]) => id).sort()
-    expect(medAndraKalla).toEqual(['amto', 'aspoja', 'grasmaro', 'navekvarn', 'nykoping', 'oxelosund', 'stegeborg', 'valdemarsvik'])
-    for (const id of medAndraKalla) expect(HAMNAR[id]!.kalla, id).toMatch(/Sjöfartsverkets sjökort i kartvisaren Fyren|Lantmäteriets karta i visaren Min karta/)
+    // utan namn): sjökortets gästhamnssymbol. Aspöja (kartan säger Gräsmarö), Gräsmarö (två bryggor bar samma
+    // namn) och Ämtö (rutten slutar en bit från bryggan): Lantmäteriets karta.
+    for (const id of ['oxelosund', 'nykoping', 'valdemarsvik', 'navekvarn']) {
+      expect(HAMNAR[id]!.kalla, id).toMatch(/Sjöfartsverkets sjökort i kartvisaren Fyren .*läst \d{4}-\d{2}-\d{2}: gästhamnssymbol/)
+      expect(HAMNAR[id]!.gasthamnssymbol, id).toBe(true)
+    }
+    const lantmateriet = Object.entries(HAMNAR).filter(([, h]) => /Lantmäteriets karta i visaren Min karta .*läst \d{4}-\d{2}-\d{2}/.test(h.kalla)).map(([id]) => id).sort()
+    expect(lantmateriet).toEqual(['amto', 'aspoja', 'grasmaro'])
     // En bedömning sägs som en bedömning, med skälet.
     const osakra = Object.entries(HAMNAR).filter(([, h]) => h.osaker).map(([id]) => id).sort()
     expect(osakra).toEqual(['aspoja', 'valdemarsvik'])
     for (const id of osakra) expect(HAMNAR[id]!.not?.length ?? 0, id).toBeGreaterThan(20)
+  })
+
+  it('filen påstår inte gästplatser som ingen har läst: sjökortet är läst vid varje småbåtshamn, och utfallet står i filen', () => {
+    // Kartans småbåtshamn kan vara en klubbs hamn. Om den tar emot gäster säger kartan inte. Därför är sjökortet
+    // läst vid var och en, och fältet säger om det har en gästhamnssymbol där. Färjebryggorna har inget fält:
+    // där är gästplatser inte lästa alls, och det står i filens _meta.
+    const med: string[] = [], utan: string[] = []
+    for (const [id, h] of Object.entries(HAMNAR)) {
+      const farjebrygga = h.kalla.startsWith('Kartans färjebrygga')
+      if (farjebrygga) { expect(h.gasthamnssymbol, id).toBeUndefined(); continue }
+      expect(typeof h.gasthamnssymbol, id).toBe('boolean')
+      expect(h.kalla, id).toMatch(/Sjöfartsverkets sjökort i kartvisaren Fyren .*läst \d{4}-\d{2}-\d{2}/)
+      expect(h.kalla, id).toMatch(h.gasthamnssymbol ? /: (två )?gästhamnssymbol/ : /: ingen gästhamnssymbol/)
+      ;(h.gasthamnssymbol ? med : utan).push(id)
+      // Ordet gästhamn står bara där objektets eget namn säger det.
+      if (/^Kartans gästhamn/.test(h.kalla)) expect(h.kalla, id).toMatch(/^Kartans gästhamn [^(]*gästhamn/)
+    }
+    expect(med.sort()).toEqual(['arkosund', 'lindo-norrkoping', 'navekvarn', 'nykoping', 'oxelosund', 'stegeborg', 'valdemarsvik'])
+    expect(utan.sort()).toEqual(['broken', 'kolmarden', 'kvarsebo', 'uvmaro'])
+    expect((FIL._meta as unknown as { gastplatser: string }).gastplatser).toMatch(/inte att den tar emot gäster/)
   })
 
   it('varje hamn ligger vid sitt objekt i kartan, och längre bort bara med skälet utskrivet', () => {
@@ -77,7 +100,7 @@ describe('hamnarna på sträckan Landsort till Västervik', () => {
         expect(Math.abs(sagt - m), id).toBeLessThan(2)
       }
     }
-    expect(langtBort.sort()).toEqual(['amto', 'oxelosund', 'stegeborg', 'valdemarsvik'])
+    expect(langtBort.sort()).toEqual(['amto', 'kolmarden', 'oxelosund', 'stegeborg', 'valdemarsvik'])
   })
 
   it('en rutt får börja i hamnens egen punkt: i vatten, inte i avskilt vatten, och utan att flyttas', () => {
@@ -138,7 +161,7 @@ describe('hamnarna på sträckan Landsort till Västervik', () => {
 
   it('hamnar som väntar står inte i listan, och var och en har sitt skäl', () => {
     const vantar = FIL._meta.vantar
-    expect(Object.keys(vantar).sort()).toEqual(['kolmarden', 'lammskar', 'loftahammar', 'visby'])
+    expect(Object.keys(vantar).sort()).toEqual(['lammskar', 'loftahammar', 'visby'])
     for (const [id, skal] of Object.entries(vantar)) {
       expect(HAMNAR[id], id).toBeUndefined()
       expect(skal.length, id).toBeGreaterThan(40)

@@ -88,8 +88,11 @@ Det här läses innan en hamn, en rutt eller en passage läggs in:
    **Hamnar på en ny kuststräcka** (2026-12-31) står i sträckans egen
    `hamnlagen.json` tills sträckan tas i drift, med kartobjektets id i
    källan. Bär objektet inte platsens namn krävs en andra källa som är läst:
-   sjökortets gästhamnssymbol eller Lantmäteriets karta. En hamn som inte
-   går att belägga ställs i filens `vantar` med skälet. Vägen mellan varje
+   sjökortets gästhamnssymbol eller Lantmäteriets karta. Kartans
+   småbåtshamn kan vara en klubbs hamn: sjökortet läses vid var och en, och
+   fältet `gasthamnssymbol` säger om det har en gästhamnssymbol där. Filen
+   påstår aldrig gästplatser som ingen har läst. En hamn som inte går att
+   belägga ställs i filens `vantar` med skälet. Vägen mellan varje
    hamnpar söks och går igenom kontrollerna i punkt 1, 4 och 5 (med
    `--fil=<fil>`, och för punkt 4 också `--stracka=<id>`) innan hamnarna
    läggs in. Spärr i bygget: `src/lib/strackaHamnar.test.ts`.

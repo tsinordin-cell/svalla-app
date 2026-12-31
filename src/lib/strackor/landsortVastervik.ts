@@ -27,7 +27,7 @@
  * (broregister.json) har de tio broar som har segelfri höjd i sjökortet,
  * lästa 2026-12-31.
  *
- * Sträckans egna hamnar står i hamnlagen.json, 25 stycken, med källa,
+ * Sträckans egna hamnar står i hamnlagen.json, 26 stycken, med källa,
  * kartobjektets punkt och läge (src/lib/strackaHamnar.test.ts). De står inte
  * i planerarens lista (DEPARTURES) förrän sträckan tas i drift, och så länge
  * räknas de inte in i Stockholms strandmask ("iDrift" i filens _meta).
