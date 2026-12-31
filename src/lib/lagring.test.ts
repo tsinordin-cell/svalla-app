@@ -175,8 +175,13 @@ describe('lasLagrat, sparaLagrat och taBortLagrat', () => {
 describe('layouten', () => {
   const layout = readFileSync('src/app/layout.tsx', 'utf8')
 
-  it('kör lagringsskyddet, och före temat som läser lagringen', () => {
-    const skydd = layout.indexOf('__html: LAGRINGSSKYDD')
+  it('kör lagringsskyddet som ett vanligt skript, och före temat som läser lagringen', () => {
+    // Ett vanligt skript i sidhuvudet körs när webbläsaren läser det. Ett
+    // Script från next/script eller ett skript med annan typ gör inte det.
+    const tagg = '<script dangerouslySetInnerHTML={{ __html: LAGRINGSSKYDD }} />'
+    expect(layout.split(tagg)).toHaveLength(2)
+    expect(layout).toContain("import { LAGRINGSSKYDD } from '@/lib/lagring'")
+    const skydd = layout.indexOf(tagg)
     const tema = layout.indexOf("localStorage.getItem('svalla-theme')")
     expect(skydd).toBeGreaterThan(0)
     expect(tema).toBeGreaterThan(skydd)

@@ -17,6 +17,24 @@
 
 export type Las = <R>(namn: string, vantaMs: number, fn: () => Promise<R>) => Promise<R>
 
+type Miljo = { window?: unknown; document?: unknown; navigator?: { locks?: unknown } | null }
+
+/**
+ * Inställningen som databasklienten ska få: låset med reserv i en webbläsare
+ * som har lås, annars ingenting, och då väljer biblioteket själv som förut.
+ *
+ * Villkoret är bibliotekets eget, alla tre delarna. Det räcker inte att fråga
+ * efter `navigator.locks`: MÄTT 2026-12-31 har Node 24, som servern kör i
+ * produktion, `navigator.locks` utan att vara en webbläsare. Utan fönster och
+ * dokument tar biblioteket inget lås, och då ska vi inte heller ge det ett,
+ * för annars köar alla serverns sidvisningar på samma lås.
+ */
+export function inloggningslas(las: Las, miljo: Miljo = globalThis as Miljo): { auth: { lock: Las } } | undefined {
+  const webblasare = typeof miljo.window !== 'undefined' && typeof miljo.document !== 'undefined'
+  if (!webblasare || !miljo.navigator?.locks) return undefined
+  return { auth: { lock: lasMedReserv(las) } }
+}
+
 export function lasMedReserv(las: Las): Las {
   return async (namn, vantaMs, fn) => {
     let borjad = false

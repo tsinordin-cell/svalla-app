@@ -14,7 +14,17 @@
  * `src/lib/lagring.ts`.
  *
  * Ett try runt en funktion som körs senare (en återanropsfunktion, en
- * effekt, ett löfte) skyddar inte, och räknas därför inte.
+ * effekt, ett löfte) skyddar inte, och räknas därför inte. Ett try utan catch
+ * skyddar inte heller.
+ *
+ * Också `typeof localStorage` räknas. MÄTT 2026-12-31 i Chromium med
+ * webbplatsdata blockerad: det kastar, precis som en vanlig läsning.
+ *
+ * Spärren ser de vanliga skrivsätten: `localStorage`, `window.localStorage`,
+ * `window['localStorage']`, `(window as any).localStorage`, `window!` och
+ * `const { localStorage } = window`. Den ser inte ett fönster under annat
+ * namn (`const w = window; w.localStorage`). Skyddet i `<head>` täcker
+ * läsningarna också där.
  *
  * UNDANTAG står i listan här under, med skäl. Talet är det högsta antal
  * oskyddade åtkomster filen får ha. Sänk det när filen rättas, höj det aldrig.
@@ -36,6 +46,18 @@ const UNDANTAG = {
 const NAMN = new Set(['localStorage', 'sessionStorage'])
 const FONSTER = /^(window|globalThis|self)$/
 
+/** Skalar bort parenteser, `as`, `satisfies` och `!`, så att `(window as any)` blir `window`. */
+function skala(n) {
+  let a = n
+  while (ts.isParenthesizedExpression(a) || ts.isAsExpression(a) || ts.isNonNullExpression(a) || ts.isSatisfiesExpression(a) || ts.isTypeAssertionExpression(a)) a = a.expression
+  return a
+}
+
+function arFonster(n) {
+  const a = skala(n)
+  return ts.isIdentifier(a) && FONSTER.test(a.text)
+}
+
 function filer(mapp, ut = []) {
   for (const e of readdirSync(mapp, { withFileTypes: true })) {
     const p = join(mapp, e.name)
@@ -45,26 +67,33 @@ function filer(mapp, ut = []) {
   return ut
 }
 
-/** Är identifieraren en verklig åtkomst till lagringen, och inte ett fältnamn eller ett typeof-prov? */
+/** Är identifieraren en verklig åtkomst till lagringen, och inte ett fältnamn eller en typ? */
 function arAtkomst(n) {
   const p = n.parent
   if (ts.isPropertyAssignment(p) && p.name === n) return false
-  if (ts.isPropertySignature(p) || ts.isBindingElement(p) || ts.isShorthandPropertyAssignment(p)) return false
-  if (ts.isTypeOfExpression(p)) return false
+  if (ts.isPropertySignature(p) || ts.isShorthandPropertyAssignment(p)) return false
+  // `type T = typeof localStorage` är en typ och körs aldrig.
+  if (ts.isTypeQueryNode(p)) return false
+  if (ts.isBindingElement(p)) {
+    // const { localStorage } = window, och const { localStorage: ls } = window.
+    const kalla = p.parent.parent
+    const urFonster = ts.isObjectBindingPattern(p.parent) && ts.isVariableDeclaration(kalla) && !!kalla.initializer && arFonster(kalla.initializer)
+    if (!urFonster) return false
+    return (p.propertyName ?? p.name) === n
+  }
   if (ts.isPropertyAccessExpression(p) && p.name === n) {
     // window.localStorage räknas, annatObjekt.localStorage gör det inte.
-    if (!FONSTER.test(p.expression.getText())) return false
-    if (ts.isTypeOfExpression(p.parent)) return false
+    return arFonster(p.expression)
   }
   return true
 }
 
-/** Ligger noden i ett try-block i samma funktion? */
+/** Ligger noden i ett try-block med catch, i samma funktion? */
 function skyddad(n) {
   let a = n
   while (a.parent) {
     const f = a.parent
-    if (ts.isTryStatement(f) && f.tryBlock === a) return true
+    if (ts.isTryStatement(f) && f.tryBlock === a && f.catchClause) return true
     if (ts.isFunctionLike(f)) return false
     a = f
   }
@@ -76,7 +105,10 @@ export function oskyddade(fil, kalla) {
   const sf = ts.createSourceFile(fil, kalla, ts.ScriptTarget.Latest, true, fil.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const ut = []
   const besok = n => {
-    if (ts.isIdentifier(n) && NAMN.has(n.text) && arAtkomst(n) && !skyddad(n)) {
+    const namngiven = ts.isIdentifier(n) && NAMN.has(n.text) && arAtkomst(n)
+    // window['localStorage']
+    const medText = ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression) && NAMN.has(n.argumentExpression.text) && arFonster(n.expression)
+    if ((namngiven || medText) && !skyddad(n)) {
       ut.push(sf.getLineAndCharacterOfPosition(n.getStart()).line + 1)
     }
     ts.forEachChild(n, besok)

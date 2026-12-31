@@ -9,9 +9,12 @@
  * inte att läsa gäller förvalet, går den inte att skriva glöms valet.
  *
  * Två skydd, och båda behövs:
- *  1. `LAGRINGSSKYDD` körs först av allt i `<head>` (layout.tsx). Går lagringen
- *     inte att läsa byts den mot en som bara lever i minnet. Det skyddar också
- *     kod vi inte äger, som databasklienten.
+ *  1. `LAGRINGSSKYDD` står först bland våra egna skript i `<head>` (layout.tsx).
+ *     Går lagringen inte att läsa byts den mot en som bara lever i minnet. Det
+ *     skyddar också kod vi inte äger, som databasklienten. Det är ingen
+ *     garanti att det hinner först: Next lägger sina egna skript före i
+ *     HTML:en, och de laddas vid sidan av. Sidans komponenter körs först när
+ *     hela sidan har lästs in, och då har skriptet körts.
  *  2. Funktionerna här under. De fångar också det skyddet inte ser: att
  *     skrivningen kastar för att lagringen är full.
  *
@@ -61,7 +64,7 @@ export function taBortLagrat(slag: Lagring, nyckel: string): void {
 }
 
 /**
- * Skriptet som körs i `<head>` före allt annat. Skrivet för hand i gammal
+ * Skriptet som körs i `<head>`, före våra andra skript. Skrivet för hand i gammal
  * JavaScript och som en sträng, så att exakt den text som testas är den som
  * skickas till webbläsaren.
  *

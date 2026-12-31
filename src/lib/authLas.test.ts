@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { lasMedReserv, type Las } from './authLas'
+import { inloggningslas, lasMedReserv, type Las } from './authLas'
 
 const nekat = () => new DOMException('The request was denied.', 'SecurityError')
 
@@ -52,12 +52,42 @@ describe('lasMedReserv', () => {
   })
 })
 
+describe('inloggningslas', () => {
+  const las: Las = async (_n, _v, fn) => await fn()
+  const locks = { request: () => undefined }
+
+  it('en webbläsare med lås får låset, och det är låset med reserv', async () => {
+    const val = inloggningslas(async () => { throw nekat() }, { window: {}, document: {}, navigator: { locks } })
+    expect(val).toBeDefined()
+    // Reserven sitter på: ett nekat lås kör frågan ändå.
+    await expect(val!.auth.lock('lock:a', 0, async () => 'svar')).resolves.toBe('svar')
+  })
+
+  it('servern får inget, också när den har navigator.locks som Node 24', () => {
+    expect(inloggningslas(las, { navigator: { locks } })).toBeUndefined()
+    expect(inloggningslas(las, { window: {}, navigator: { locks } })).toBeUndefined()
+    expect(inloggningslas(las, { document: {}, navigator: { locks } })).toBeUndefined()
+  })
+
+  it('en webbläsare utan lås får inget', () => {
+    expect(inloggningslas(las, { window: {}, document: {} })).toBeUndefined()
+    expect(inloggningslas(las, { window: {}, document: {}, navigator: {} })).toBeUndefined()
+    expect(inloggningslas(las, { window: {}, document: {}, navigator: null })).toBeUndefined()
+  })
+
+  it('utan angiven miljö gäller den verkliga, och testet kör på en server', () => {
+    expect(typeof window).toBe('undefined')
+    expect(inloggningslas(las)).toBeUndefined()
+  })
+})
+
 describe('databasklienten i webbläsaren', () => {
   const kalla = readFileSync('src/lib/supabase.ts', 'utf8')
 
-  it('ger inloggningen låset med reserv, och bara där webbläsaren har lås', () => {
-    expect(kalla).toContain('lasMedReserv(navigatorLock)')
-    expect(kalla).toMatch(/harLas\s*\?\s*\{ auth: \{ lock: lasMedReserv\(navigatorLock\) \} \}\s*:\s*undefined/)
-    expect(kalla).toContain("typeof navigator !== 'undefined' && !!navigator.locks")
+  it('ger inloggningen bibliotekets eget lås genom inloggningslas', () => {
+    expect(kalla).toContain("import { navigatorLock } from '@supabase/supabase-js'")
+    expect(kalla).toContain("import { inloggningslas } from '@/lib/authLas'")
+    expect(kalla).toMatch(/placeholder-anon-key',\n {4}inloggningslas\(navigatorLock\),\n {2}\)/)
+    expect(kalla.match(/createBrowserClient\(/g)).toHaveLength(1)
   })
 })

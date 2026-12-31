@@ -115,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="sv" suppressHydrationWarning className={playfair.variable}>
       <head>
-        {/* Lagringsskyddet ska stå först av allt. Blockerar webbläsaren
+        {/* Lagringsskyddet ska stå först bland våra skript. Blockerar webbläsaren
             webbplatsdata kastar localStorage och sessionStorage när man rör
             dem, och då visade varje sida "Något gick fel" (mätt 2026-12-30).
             Skriptet byter i så fall lagringen mot en som bara lever i minnet,

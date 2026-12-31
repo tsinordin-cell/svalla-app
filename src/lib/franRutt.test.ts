@@ -108,6 +108,15 @@ describe('tillbaka till rutten', () => {
     expect(lasFranRutt('/o/ingaro')).toBeNull()
   })
 
+  it('ett trasigt sparat värde räknas som inget sparat, och nästa tryck fungerar', () => {
+    window.sessionStorage.setItem('svalla:bakat', '{inte json')
+    window.sessionStorage.setItem('svalla:sidor', 'inte heller')
+    expect(lasFranRutt('/o/fjaderholmarna')).toBeNull()
+    expect(harRuttKnapp('/o/fjaderholmarna')).toBe(false)
+    tryck('/o/fjaderholmarna')
+    expect(lasFranRutt('/o/fjaderholmarna')?.tillbaka).toBe('/planera/abc?via=1,2')
+  })
+
   it('ingen pil när man öppnar ön direkt', () => {
     noteraSida('/feed')
     expect(harRuttKnapp('/o/ingaro')).toBe(false)
