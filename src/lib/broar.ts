@@ -20,7 +20,6 @@
  * brygga intill bron, eller går förbi brofästet, får ingen träff.
  */
 import { kuststrackor, type Kuststracka } from './kuststrackor'
-import passager from './data/farbara-passager.json'
 
 export type Bro = {
   namn: string
@@ -46,7 +45,8 @@ export type Brodel = { k: string; s?: string; b?: number; p: number[] }
 export type Brofil = { karta: string; delar: Brodel[]; register: Bro[] }
 
 // ─── EN FIL PER KUSTSTRÄCKA (2026-12-31) ─────────────────────────────────────
-// Varje sträcka har sina brodelar och sitt register (broar i kuststrackor.ts),
+// Varje sträcka har sina brodelar, sitt register och sina trånga sund (broar
+// och passager i kuststrackor.ts). Brodelarna och registret är
 // byggda med scripts/bygg-broar-ur-kartan.ts ur samma kartrutor. Här slås de
 // ihop för sträckorna i listan. I överlappet mellan två sträckor står samma
 // brodel i båda filerna, punkt för punkt lika, och tas med en gång. De två
@@ -56,7 +56,7 @@ export type Brofil = { karta: string; delar: Brodel[]; register: Bro[] }
 // i vilken av kartorna som helst, så båda filernas delar gäller. Är delen
 // knuten till en bro i den ena filen gäller den bron.
 
-type Samlat = { for: readonly Kuststracka[]; broar: Bro[]; delar: Array<{ bro: Bro | null; p: number[] }> }
+type Samlat = { for: readonly Kuststracka[]; broar: Bro[]; delar: Array<{ bro: Bro | null; p: number[] }>; oppnasIPassage: Set<string> }
 let _samlat: Samlat | null = null
 /** Varje sträcka av en brodel: [lat1, lng1, lat2, lng2, delens nummer]. Räknas om när listan över kuststräckor byts. */
 let strackor: Float64Array | null = null
@@ -68,7 +68,9 @@ function samlat(): Samlat {
   const broar: Bro[] = []
   const delar: Samlat['delar'] = []
   const plats = new Map<string, number>()
+  const oppnasIPassage = new Set<string>()
   for (const s of lista) {
+    for (const p of s.passager()) if (p.oppningsbarBro) oppnasIPassage.add(p.namn)
     const fil = s.broar()
     broar.push(...fil.register)
     for (const d of fil.delar) {
@@ -79,7 +81,7 @@ function samlat(): Samlat {
       else if (bro && !delar[finns]!.bro) delar[finns] = { bro, p: d.p }
     }
   }
-  _samlat = { for: lista, broar, delar }
+  _samlat = { for: lista, broar, delar, oppnasIPassage }
   strackor = null
   nat = null
   return _samlat
@@ -97,18 +99,13 @@ export function allaBroar(): Bro[] {
  */
 export const BROAR: Bro[] = allaBroar()
 
-const OPPNAS_I_PASSAGE = new Set(
-  (passager as unknown as { passager: Array<{ namn: string; oppningsbarBro?: unknown }> }).passager
-    .filter(p => p.oppningsbarBro).map(p => p.namn),
-)
-
 /**
  * En fast bro: den öppnas inte, så en båt som är högre än bron kommer inte
  * förbi. En bro som öppnas stoppar ingen, och stängs därför aldrig för en rutt.
  * Uppgiften om att bron öppnas står på bron eller på passagen som bär den.
  */
 export function arFastBro(bro: Bro): boolean {
-  return !bro.oppningsbarBro && !(bro.passage && OPPNAS_I_PASSAGE.has(bro.passage))
+  return !bro.oppningsbarBro && !(bro.passage && samlat().oppnasIPassage.has(bro.passage))
 }
 
 /** Varje brodel i kartan som en linje: [lat, lng, lat, lng, ...], och bron den hör till (null om den saknas i registret). */

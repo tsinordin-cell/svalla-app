@@ -39,12 +39,9 @@
  * (strackaLandsortVastervik.test.ts).
  *
  * Varje sträcka bär också kartans brodelar över sitt vatten och sitt
- * broregister (broar.ts slår ihop dem).
- *
- * KVAR INNAN EN ANDRA STRÄCKA TAS I DRIFT: passagefilen gäller bara
- * Stockholms karta. Ur den kommer raderna om trånga sund
- * (farbaraPassager.ts) och uppgiften om att en bro över en passage öppnas
- * (arFastBro i broar.ts). Samma test håller listan.
+ * broregister (broar.ts slår ihop dem), och sina trånga sund
+ * (farbaraPassager.ts slår ihop dem). Samma test håller att ingen fil
+ * utanför registret läser någon av de filerna direkt.
  *
  * ATT TÄNKA PÅ
  *  - Ett test som byter ut ./landMask når inte vägsökningen eller API-lagret:
@@ -55,6 +52,7 @@ import { STOCKHOLM, skapaLandmask, type Landmask, type Omfang } from './landMask
 import * as landsortVastervik from './strackor/landsortVastervik'
 import type { Omradesfil } from './skyddsomraden'
 import type { Brofil } from './broar'
+import type { Passage } from './farbaraPassager'
 
 export type Kuststracka = {
   /** Kort namn utan mellanslag, för loggar och filnamn. */
@@ -77,6 +75,13 @@ export type Kuststracka = {
    * för broarna en rutt går under (broar.ts). Läses första gången den behövs.
    */
   broar(): Brofil
+  /**
+   * Sträckans trånga sund med kända begränsningar, för raderna en rutt får
+   * (farbaraPassager.ts) och för uppgiften om att en bro över ett sund
+   * öppnas (arFastBro i broar.ts). Samma rader som sträckans karta är byggd
+   * med. Ett namn står bara i en sträcka.
+   */
+  passager(): Passage[]
 }
 
 const INGA_OMRADEN: Omradesfil = { _meta: { hamtad: '' }, omraden: [] }
@@ -93,8 +98,9 @@ export function nyStracka(
   id: string, namn: string, karta: Landmask,
   skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
   broar: () => Brofil = () => INGA_BROAR,
+  passager: () => Passage[] = () => [],
 ): Kuststracka {
-  return { id, namn, omfang: karta.omfang, karta, byggd: () => true, skyddsomraden: enGang(skyddsomraden), broar: enGang(broar) }
+  return { id, namn, omfang: karta.omfang, karta, byggd: () => true, skyddsomraden: enGang(skyddsomraden), broar: enGang(broar), passager: enGang(passager) }
 }
 
 /**
@@ -106,6 +112,7 @@ export function latStracka(
   id: string, namn: string, omfang: Omfang, bygg: () => Landmask,
   skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
   broar: () => Brofil = () => INGA_BROAR,
+  passager: () => Passage[] = () => [],
 ): Kuststracka {
   let k: Landmask | null = null
   return {
@@ -123,6 +130,7 @@ export function latStracka(
     byggd: () => k !== null,
     skyddsomraden: enGang(skyddsomraden),
     broar: enGang(broar),
+    passager: enGang(passager),
   }
 }
 
@@ -137,6 +145,8 @@ const STOCKHOLMS_STRACKA: Kuststracka = nyStracka(
     /* eslint-enable @typescript-eslint/no-require-imports */
     return { karta: karta.karta, delar: karta.delar, register }
   },
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  () => (require('./data/farbara-passager.json') as { passager: Passage[] }).passager,
 )
 
 /**
@@ -150,6 +160,7 @@ export const LANDSORT_VASTERVIK: Kuststracka = latStracka(
   () => skapaLandmask(landsortVastervik.underlag()),
   landsortVastervik.skyddsomraden,
   landsortVastervik.broar,
+  landsortVastervik.passager,
 )
 
 /** Stockholms sträcka, för tester och skript som sätter ihop en egen lista med medStrackor. */

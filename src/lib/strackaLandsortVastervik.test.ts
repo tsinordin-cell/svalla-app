@@ -16,8 +16,9 @@ import { kontrolleraUnderlag, STOCKHOLM } from './landMask'
 import { LANDSORT_VASTERVIK, STOCKHOLMS_KUST, kuststrackor, medStrackor, strackaFor, tacker } from './kuststrackor'
 import { OMFANG, underlag } from './strackor/landsortVastervik'
 import { STRACKANS_MARGINAL, skyddsomradenLangsRutt } from './skyddsomraden'
-import { allaBroar, broarLangsRutt, brodelar, type Bro } from './broar'
+import { allaBroar, arFastBro, broarLangsRutt, brodelar, type Bro } from './broar'
 import { stangningsNyckel } from './hojdsokning'
+import { allaPassager, broarSomPassager, passagerLangsRutt, tillKlient, type Passage } from './farbaraPassager'
 import fardiga from './data/precomputed-routes.json'
 import { REGISTRET_HAMTAT } from './skyddsomradeText'
 import { findSeaPathWithQuality } from './seaPathfinder'
@@ -194,12 +195,11 @@ describe('sträckan är inte i drift än', () => {
     expect(lasare(/data\/(land-raster|land-finmask|land-strandmask|passagezoner|tilltradesforbud|tilltradesforbud-rutor|kanda-grund)\.json|data\/strackor\/[a-z-]+\//)).toEqual([])
   })
 
-  it('en andra sträcka tas inte i drift förrän raderna om trånga sund finns per sträcka', () => {
-    // Raderna om trånga sund kommer ur passagefilen (farbaraPassager.ts), som
-    // gäller Stockholms karta. Detsamma gällde broarna (broar.ts) till
-    // 2026-12-31: en rutt i en annan sträcka hade gått under en bro utan att
-    // planeraren sa något. Ingen fil utanför registret får läsa någon av
-    // filerna direkt. Läggs en sträcka till i STRACKOR ska listan vara tom först.
+  it('broar och trånga sund längs en rutt läses bara genom registret, så att ingen sträcka blir utan', () => {
+    // Till 2026-12-31 lästes brodelarna, broregistret och passagefilen direkt,
+    // och de gällde bara Stockholms karta: en rutt i en annan sträcka hade
+    // gått under en bro, eller genom ett trångt sund, utan att planeraren sa
+    // något. Ingen fil utanför registret får läsa någon av filerna direkt.
     const filer: string[] = []
     const ga = (mapp: string): void => {
       for (const post of readdirSync(mapp, { withFileTypes: true })) {
@@ -213,13 +213,8 @@ describe('sträckan är inte i drift än', () => {
     const lasare = (data: RegExp): string[] => filer
       .filter(f => !far.test(f) && readFileSync(f, 'utf8').split('\n').some(rad => /^import |require\(/.test(rad) && data.test(rad)))
       .map(f => f.slice(process.cwd().length + 1)).sort()
-    expect(lasare(/data\/(broar-i-kartan|broregister)\.json/)).toEqual([])
-    const kvar = lasare(/data\/farbara-passager\.json/)
-    if (kuststrackor().length > 1) expect(kvar).toEqual([])
-    // Brodelarna och broregistret läses per sträcka sedan 2026-12-31. Kvar är
-    // passagefilen: raderna om trånga sund (farbaraPassager.ts), och uppgiften
-    // om att en bro över en passage öppnas (arFastBro i broar.ts).
-    else expect(kvar).toEqual(['src/lib/broar.ts', 'src/lib/farbaraPassager.ts'])
+    expect(filer.length).toBeGreaterThan(500)
+    expect(lasare(/data\/(broar-i-kartan|broregister|farbara-passager)\.json/)).toEqual([])
   })
 
   it('produktionens lista har bara Stockholm', () => {
@@ -312,8 +307,9 @@ describe('broarna en rutt går under, per sträcka', () => {
   const syd = LANDSORT_VASTERVIK.broar(), sthlm = STOCKHOLMS_KUST.broar()
   const nyckel = (d: { k: string; p: number[] }) => `${d.k}|${d.p.join(',')}`
   const iOverlappet = (d: { p: number[] }) => tacker(STOCKHOLMS_KUST, d.p[0]!, d.p[1]!)
-  // En bilväg över vatten vid Sankt Anna, långt söder om Stockholms karta.
-  const del = syd.delar.find(d => d.k === 'tertiary' && d.p[0]! > 58.02 && d.p[0]! < 58.04)!
+  // En bro långt söder om Stockholms karta som inte står i registret: sjökortet
+  // har brosymbolen vid Långholmen (58,6266 N, 17,0181 O) men inget tal.
+  const del = syd.delar.find(d => d.k === 'track' && d.p[0]! > 58.62 && d.p[0]! < 58.63 && d.p[1]! > 17.01)!
   /** En kort linje tvärs över delens mitt. */
   const tvars = (d: { p: number[] }): Punkt[] => {
     const i = Math.floor(d.p.length / 4) * 2
@@ -338,7 +334,34 @@ describe('broarna en rutt går under, per sträcka', () => {
   })
 
   it('registrets broar har läst höjd, ligger utanför Stockholms yta och sitter på en brodel', () => {
+    // LÄST 2026-12-31 i Sjöfartsverkets sjökort (kartvisaren Fyren) och på
+    // Sjöfartsverkets brosidor. Ett tal här ändras bara av den som har läst
+    // källan igen: citatet och läsdatumet står i brons kalla.
+    expect(Object.fromEntries(syd.register.map(b => [b.namn, b.segelfriHojdM]))).toEqual({
+      'Kardonbron': 2.9,
+      'Händelöbron': 2.5,
+      'Bron mellan Djursö och Yxnö': 3.6,
+      'Bron över Lagnöströmmen': 15.7,
+      'Bron vid Finnkroken': 4.5,
+      'Bron mellan Ängelholm och Torrön': 5,
+      'Bron vid Skeppsgården': 3,
+      'Bron över Askösundet': 2.5,
+      'Bjursundsbron': 15,
+      'Klaffbron över Stegeholms kanal': 1.8,
+    })
+    // De två som öppnas är klaffbroarna hos Sjöfartsverket. Inga klockslag: de står hos kommunen.
+    expect(syd.register.filter(b => b.oppningsbarBro).map(b => b.namn)).toEqual(['Händelöbron', 'Klaffbron över Stegeholms kanal'])
+    expect(syd.register.filter(b => !arFastBro(b)).map(b => b.namn)).toEqual(['Händelöbron', 'Klaffbron över Stegeholms kanal'])
+    for (const b of syd.register.filter(x => x.oppningsbarBro)) {
+      expect(`${b.oppningsbarBro!.oppettider} ${b.oppningsbarBro!.kontakt}`, b.namn).not.toMatch(/\d{1,2}[.:]\d{2}/)
+      expect(b.kalla, b.namn).toMatch(/sjofartsverket\.se\/sv\/tjanster\/kanaler-slussar-broar\//)
+    }
+    // MÄTT 2026-12-31: 20 av kartans 104 brodelar hör till de tio broarna.
+    expect(syd.delar.filter(d => d.b !== undefined).length).toBe(20)
     for (const b of syd.register) {
+      expect(b.kalla, b.namn).toMatch(/läst 2026-\d\d-\d\d/)
+      expect(b.kalla, b.namn).toMatch(new RegExp(`"\\(${String(b.segelfriHojdM).replace('.', '\\.')}\\)"`))
+      if (b.anmarkning) expect(b.anmarkning, b.namn).toMatch(/^[A-ZÅÄÖ].*\.$/)
       expect(b.namn.length, b.namn).toBeGreaterThan(2)
       expect(b.kalla.length, b.namn).toBeGreaterThan(20)
       // Ingen bro står utan höjd: går talet inte att läsa stannar bron utanför registret, och raden säger att höjden är okänd.
@@ -381,7 +404,7 @@ describe('broarna en rutt går under, per sträcka', () => {
     medStrackor(BADA, () => {
       const traffar = broarLangsRutt(vag)
       expect(traffar.length).toBe(1)
-      // Registret är tomt för bron: raden säger att bron saknas och att höjden inte är känd.
+      // Bron står inte i registret: raden säger att bron saknas och att höjden inte är känd.
       expect(traffar[0]!.bro).toBeNull()
       expect(Math.abs(traffar[0]!.lat - (vag[0]![0] + vag[1]![0]) / 2)).toBeLessThan(0.0005)
     })
@@ -391,12 +414,30 @@ describe('broarna en rutt går under, per sträcka', () => {
       expect(broarLangsRutt(vag).map(t => t.bro)).toEqual([bro])
       expect(allaBroar()).toContain(bro)
       expect(allaBroar().length).toBe(sthlm.register.length + 1)
+      expect(arFastBro(bro)).toBe(true)
       // Höjdvalet följer samma lista: en båt på 5 m går inte under provbron på 3 m.
       expect(stangningsNyckel(5).split('|')).toContain('Provbron')
     })
     expect(allaBroar()).not.toContain(bro)
     expect(stangningsNyckel(5).split('|')).not.toContain('Provbron')
     expect(broarLangsRutt(vag)).toEqual([])
+  })
+
+  it('en rutt under Bjursundsbron får bron med sin lästa höjd, och höjdvalet stänger den för en högre båt', () => {
+    const bjursund = syd.register.find(b => b.namn === 'Bjursundsbron')!
+    for (const d of syd.delar.filter(x => x.b === syd.register.indexOf(bjursund))) {
+      const vag = tvars(d)
+      expect(broarLangsRutt(vag)).toEqual([])
+      medStrackor(BADA, () => expect(broarLangsRutt(vag).map(t => t.bro)).toEqual([bjursund]))
+    }
+    medStrackor(BADA, () => {
+      // 15 m: en båt på 14 m går under, en på 16 m gör det inte. Klaffbroarna stängs aldrig för en rutt.
+      expect(stangningsNyckel(14).split('|')).not.toContain('Bjursundsbron')
+      expect(stangningsNyckel(16).split('|')).toContain('Bjursundsbron')
+      expect(stangningsNyckel(16).split('|')).toContain('Bron över Lagnöströmmen')
+      expect(stangningsNyckel(30)).not.toMatch(/Händelöbron|Stegeholms kanal/)
+    })
+    expect(stangningsNyckel(16)).not.toMatch(/Bjursundsbron/)
   })
 
   it('Stockholms rutter får samma broar med sträckan i listan som utan', () => {
@@ -406,5 +447,68 @@ describe('broarna en rutt går under, per sträcka', () => {
     medStrackor(BADA, () => {
       rutter.forEach((r, i) => expect(broarLangsRutt(r.waypoints), r.id).toEqual(utan[i]))
     })
+  })
+})
+
+describe('trånga sund längs en rutt, per sträcka', () => {
+  const BADA = [STOCKHOLMS_KUST, LANDSORT_VASTERVIK]
+  // Ett påhittat sund söderut, bara för provet: en skyltad begränsning och en bro som öppnas.
+  const sund: Passage = {
+    namn: 'Provsundet', kalla: 'Prov, inte ett riktigt sund.', maxDjupM: 1.5, segelfriHojdM: 3,
+    oppningsbarBro: { namn: 'Provbron', oppettider: 'efter anmälan', kontakt: 'brovakten' },
+    mittlinje: [[58.2, 17.0995], [58.2, 17.1005]],
+  }
+  const provbro: Bro = { namn: 'Provbron', vid: [[58.2, 17.1]], segelfriHojdM: 3, hojdOkand: false, passage: 'Provsundet', kalla: 'Prov, inte en riktig bro.' }
+  const medSund = { ...LANDSORT_VASTERVIK, passager: () => [sund], broar: () => ({ ...LANDSORT_VASTERVIK.broar(), register: [...LANDSORT_VASTERVIK.broar().register, provbro] }) }
+  // Öppet vatten utan någon bro i kartan, så att bara sundets rad kommer.
+  const vag: Punkt[] = [[58.1997, 17.1], [58.2003, 17.1]]
+
+  it('Stockholms passager är desamma med sträckan i listan, och sträckan har inga egna än', () => {
+    const utan = allaPassager()
+    // MÄTT 2026-12-31: åtta passager i Stockholms fil.
+    expect(utan.length).toBe(8)
+    expect(utan).toEqual(STOCKHOLMS_KUST.passager())
+    utan.forEach((x, i) => expect(x).toBe(STOCKHOLMS_KUST.passager()[i]))
+    // En passage läggs bara in när någon som känner vattnen har bekräftat den.
+    expect(LANDSORT_VASTERVIK.passager()).toEqual([])
+    medStrackor(BADA, () => expect(allaPassager()).toEqual(utan))
+    expect(new Set(utan.map(p => p.namn)).size).toBe(utan.length)
+  })
+
+  it('ett sund söderut ger sin rad först när sträckan står i listan', () => {
+    expect(passagerLangsRutt(vag)).toEqual([])
+    medStrackor([STOCKHOLMS_KUST, medSund], () => {
+      expect(allaPassager()).toContain(sund)
+      expect(passagerLangsRutt(vag)).toEqual([sund])
+      expect(tillKlient(sund).broNamn).toBe('Provbron')
+      // Bron över sundet öppnas enligt sundets rad: den stängs inte för en hög båt.
+      expect(arFastBro(provbro)).toBe(false)
+      expect(stangningsNyckel(10).split('|')).not.toContain('Provbron')
+    })
+    expect(allaPassager()).not.toContain(sund)
+    expect(passagerLangsRutt(vag)).toEqual([])
+    expect(tillKlient(sund).broNamn).toBeNull()
+    // Utan sundets rad i listan finns ingen uppgift om att bron öppnas.
+    expect(arFastBro(provbro)).toBe(true)
+  })
+
+  it('en rutt under en bro söderut får brons rad med läst höjd och hur den öppnas', () => {
+    const syd = LANDSORT_VASTERVIK.broar()
+    const rad = (namn: string) => {
+      const b = syd.register.find(x => x.namn === namn)!
+      const d = syd.delar.find(x => x.b === syd.register.indexOf(b) && x.k !== 'bridge')!
+      const i = Math.floor(d.p.length / 4) * 2
+      const [la1, ln1, la2, ln2] = [d.p[i - 2]!, d.p[i - 1]!, d.p[i]!, d.p[i + 1]!]
+      const mLat = (la1 + la2) / 2, mLng = (ln1 + ln2) / 2, k = 0.0004
+      const dLat = la2 - la1, dLng = (ln2 - ln1) * Math.cos((mLat * Math.PI) / 180), l = Math.hypot(dLat, dLng)
+      const tvars: Punkt[] = [[mLat - (dLng / l) * k, mLng + ((dLat / l) * k) / Math.cos((mLat * Math.PI) / 180)], [mLat + (dLng / l) * k, mLng - ((dLat / l) * k) / Math.cos((mLat * Math.PI) / 180)]]
+      return medStrackor(BADA, () => broarSomPassager(tvars, []).map(tillKlient))
+    }
+    expect(rad('Bjursundsbron')).toEqual([expect.objectContaining({ namn: 'Bjursundsbron', segelfriHojdM: 15, bro: true, oppningsbarBro: null, broMedOkandHojd: null })])
+    expect(rad('Bron mellan Djursö och Yxnö')).toEqual([expect.objectContaining({ segelfriHojdM: 3.6, anmarkning: 'Fri bredd 4,5 m enligt sjökortet.' })])
+    const handelo = rad('Händelöbron')
+    expect(handelo).toEqual([expect.objectContaining({ namn: 'Händelöbron', segelfriHojdM: 2.5 })])
+    expect(handelo[0]!.oppningsbarBro).toEqual({ namn: 'Händelöbron', oppettider: 'för fritidsbåtar på tider som står på Norrköpings kommuns webbplats', kontakt: 'brovakten 0730-499 500, dygnet runt' })
+    expect(handelo[0]!.anmarkning).toMatch(/5,0 m segelfri höjd och 11 m fri bredd/)
   })
 })
