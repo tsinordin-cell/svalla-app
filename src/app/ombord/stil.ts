@@ -336,7 +336,6 @@ export const OB_CSS = `
   .ob-iden-text{padding:36px 40px 60px}
   .ob-iden-kort{grid-template-columns:repeat(3,1fr)}
   .ob-koder{grid-template-columns:repeat(4,1fr)}
-  .ob-stamplar{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ob-glas{padding:20px 24px 0}
   .ob-vykort{width:300px;right:24px;top:84px;padding:8px 8px 0}
   .ob-okort{left:24px;top:84px}
