@@ -1,2 +1,0 @@
-/** Inspelningarnas längd i sekunder: Vaxholm, svenska, på väg ut. */
-export const LANGDER: Record<string, number> = { hej: 12.9, gata: 18.0, kastell: 28.2, beck: 20.6, waldemar: 19.0, finnboda: 14.9, kvarn: 33.7, blockhus: 20.0, milles: 22.9, fjader: 32.3, oar: 11.0, hasselud: 17.1, semafor: 14.2, gashaga: 17.4, stromming: 19.5, hoggarn: 28.2, orn: 9.7, hallander: 48.2, bad: 18.5, tynningo: 22.6, vaxholm: 28.6, svar: 41.2 }
