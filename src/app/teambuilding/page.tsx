@@ -59,7 +59,9 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Kan man ordna teambuilding i skärgården på vintern?',
-    a: 'Ja, men utbudet minskar. Fjäderholmarnas Krog och Vaxholm Hotell har konferenslokaler öppna hela året. Vinteraktiviteter som isfiske, vinterbastu och skärgårdsboule är tillgängliga hos vissa leverantörer. Sommarsäsong (maj till september) ger störst utbud.',
+    // KÄLLA: https://www.waxholmshotell.se/konferens — "Fyra mötesrum, en lounge och hotellets restauranger.", "rymmer upp till 60 deltagare" (läst 2026-12-31); https://www.waxholmshotell.se/matochdryck — "Öppettider från januari 2027", tider för måndag till söndag (läst 2026-12-31)
+    // KÄLLA: https://www.fjaderholmarnaskrog.se/konferens-magasinet — "We offer conference facilities at Magasinet for groups between 60 to 200 people." (läst 2026-12-31); sidan säger inget om vintern. https://www.fjaderholmarna.se/ — "säsongsöppet till och med 13 september" (läst 2026-12-31)
+    a: 'Ja, men utbudet minskar. Waxholms Hotell i Vaxholm har fyra mötesrum, det största för upp till 60 personer, och hotellets restaurang Verandan har öppet alla dagar i veckan från januari 2027. På Fjäderholmarna finns festvåningen Magasinet för konferenser med 60 till 200 personer, men ön har säsongsöppet, så fråga dem vad som gäller på vintern. Vinteraktiviteter som isfiske, vinterbastu och skärgårdsboule är tillgängliga hos vissa leverantörer. Sommarsäsong (maj till september) ger störst utbud.',
   },
   {
     q: 'Behöver man anlita en eventbyrå för teambuilding i skärgården?',
