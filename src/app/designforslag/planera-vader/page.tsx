@@ -5,6 +5,8 @@ import { ISLAND_COORDS } from '@/lib/islandCoords'
 import { kollektivaMal } from '@/lib/kollektivaMal'
 import PlaneraVy from '@/app/planera/PlaneraVy'
 import PlaneraVaderServer from '@/app/planera/PlaneraVaderServer'
+import VaderRad from '@/components/VaderRad'
+import type { Ikonval } from '@/lib/vaderradIkon'
 import { hamtaFardigaTurer } from '@/app/planera/fardigaTurer'
 import { simulera } from './simulera'
 
@@ -18,6 +20,8 @@ import { simulera } from './simulera'
  *  ?fore=1 visar raden som den är på svalla.se i dag.
  *  ?ram=390 visar sidan i en ram med den bredden (telefon).
  *  ?matt=1 visar vad raden har gjort: visade orter, platsfrågor, väderanrop, höjd.
+ *  ?symbol=19 låtsas ett väder (SMHI:s symbol 1–27), &natt=1 på natten,
+ *  &ikoner=forut | ljusa | fler väljer ikonerna (2026-12-31, ljusa väderikoner).
  *  ?satt=farja öppnar Färja och buss.
  */
 export const metadata: Metadata = {
@@ -33,6 +37,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   if (process.env.VERCEL_ENV === 'production') notFound()
   const p = await searchParams
   const ram = Number(p.ram)
+  const symbol = Number(p.symbol)
+  const latsas = symbol >= 1 && symbol <= 27
   if (ram >= 280 && ram <= 900) {
     const q = new URLSearchParams(Object.entries(p).filter((e): e is [string, string] => !!e[1] && e[0] !== 'ram'))
     return (
@@ -50,7 +56,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         turer={await hamtaFardigaTurer()}
         kollektivaMal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn, destStopId: m.destStopId, originStopId: m.originStopId }))}
         satt={p.satt === 'farja' ? 'farja' : 'bat'}
-        vader={p.fore === '1'
+        vader={latsas
+          ? <div className="planera-vader" data-vader="klar">
+              <VaderRad plats={p.ort ?? 'Sandhamn'} ikoner={(['forut', 'fler'].includes(p.ikoner ?? '') ? p.ikoner : 'ljusa') as Ikonval}
+                vader={{ tempC: 4, windMs: 5.7, windDir: 225, weatherCode: symbol, isDay: p.natt !== '1' }} />
+            </div>
+          : p.fore === '1'
           ? <WeatherPillServer lat={VAXHOLM.lat} lng={VAXHOLM.lng} plats={VAXHOLM.name} variant="rad" />
           : <PlaneraVaderServer />}
       />
