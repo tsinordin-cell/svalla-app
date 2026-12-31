@@ -108,6 +108,14 @@ export function valjSnack(alla: ReturnType<typeof snackFor>, sagda: (id: string)
   return a.find(fri) ?? b.find(fri)
 }
 
+/** Det som går att säga en gång till när båten är mycket sen och allt annat är sagt. */
+const IGEN = ['snack-tyst4', 'snack-kvar', 'snack-tyst3']
+/** Så länge måste det ha gått sedan sist, i minuter. */
+export const IGEN_EFTER = 12
+/** Hellre att han säger att han är kvar en gång till än att det låter trasigt. `sedan` är minuter sedan han sa det, eller null. */
+export const sagIgenOm = (alla: ReturnType<typeof snackFor>, sedan: (id: string) => number | null): string | undefined =>
+  IGEN.filter(id => alla.kvar.includes(id)).sort((a, b) => (sedan(b) ?? Infinity) - (sedan(a) ?? Infinity)).find(id => (sedan(id) ?? Infinity) >= IGEN_EFTER)
+
 /** Hela programmet med mellansnacket på fasta tider, för den som lyssnar ihop med andra eller följer tidtabellen. */
 export const medSnack = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false): Program => kom([l.id, r, t, s, barn, 'snack'].join(), () => {
   const p = planFor(l, r, t, s, barn), alla = snackFor(l, r, s, barn), stopp = bryggor(l, r, t), sagda = new Set<string>()

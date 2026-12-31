@@ -91,6 +91,23 @@ export function klippHar(km: number, riktning: Riktning, klipp: Klipp, l: Linje 
   return riktning === 'ut' ? km >= borjar - 0.05 && km <= klipp.km + 0.6 : km <= borjar + 0.05 && km >= (klipp.kmHem ?? klipp.km) - 0.6
 }
 
+/** Så långt hinner båten medan skeppsklockan klingar ut, i kilometer. */
+const UNDER_KLOCKAN = 0.012
+/** Var båten är när han börjar tala, om klockan ringer nu. */
+export const efterKlockan = (km: number, riktning: Riktning): number => km + (riktning === 'ut' ? 1 : -1) * UNDER_KLOCKAN
+/**
+ * Ska han börja nu? På båten kommer positionen lite före eller efter planen. Pekar han åt ett håll väntar han tills ön ligger där,
+ * annars skulle han behöva hoppa över sin första mening. Kommer den aldrig dit, för att man klev på sent, börjar han ändå.
+ */
+export function dagsFor(k: Klipp, rader: string[], km: number, riktning: Riktning, l: Linje): boolean {
+  if (!klippHar(km, riktning, k, l)) return false
+  if (!pekarForst(rader) || k.lat === undefined) return true
+  const fram = riktning === 'ut' ? 1 : -1, da = efterKlockan(km, riktning)
+  if (pekarRatt(k, da, riktning, l)) return true
+  for (let x = da; klippHar(x, riktning, k, l) && x >= 0 && x <= l.langdKm; x += fram * 0.02) if (pekarRatt(k, x, riktning, l)) return false
+  return true
+}
+
 const SIDA: Record<Sprak, { h: string; v: string }> = {
   sv: { h: 'Till höger', v: 'Till vänster' },
   en: { h: 'On your right', v: 'On your left' },

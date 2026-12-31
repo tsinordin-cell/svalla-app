@@ -25,9 +25,9 @@ import Klockval from './Klockval'
 import Resekort from './Resekort'
 import Samling from './Samling'
 import Stamplar, { SerDen, useStamplar } from './Stamplar'
-import { BARA_OMBORD, fotoUrl, gissaTur, hoppaOver, kannetecken, kvarAtSidan, LANGT_BORT_KM, klippHar, kmVid, meningar, meningVid, minutVid, motLinjen, omTid, ord, pilen, rimligt, sidaFor, skrift, storText, svaret, turMin, vartTitta, vykortUrl } from './linje'
+import { BARA_OMBORD, fotoUrl, gissaTur, hoppaOver, kannetecken, kvarAtSidan, LANGT_BORT_KM, dagsFor, efterKlockan, klippHar, kmVid, meningar, meningVid, minutVid, motLinjen, omTid, ord, pilen, rimligt, sidaFor, skrift, storText, svaret, turMin, vartTitta, vykortUrl } from './linje'
 import { byggTakt } from './takt'
-import { dagsAttPrata, FORE_O, KLOCKSNACK, LANG_TYST, medSnack, planFor, snackFor, tystFore, valjSnack } from './fardplan'
+import { dagsAttPrata, FORE_O, KLOCKSNACK, LANG_TYST, medSnack, planFor, sagIgenOm, snackFor, tystFore, valjSnack } from './fardplan'
 import Nedrakning from './Nedrakning'
 import Stillbild from './Stillbild'
 import { bakat, forbered, forslag, klang, KLOCKA_LANG_MS, KLOCKA_MS, klockanPa, laget, las, tyst, vack } from './rost'
@@ -431,7 +431,11 @@ export default function OmbordVy() {
     // Den som har valt fel håll står redan vid slutet. Resan är över först när båten har åkt en bit.
     const framme = (tid: number) => {
       forsta ??= tid
-      if (tid >= slutMin - 0.2 && tid - forsta > 3) sluta('klar')
+      if (tid < slutMin - 0.2 || tid - forsta <= 3) return
+      // Det sista han säger ligger precis vid bryggan. Positionen kan vara framme före klockan.
+      const sista = plan.at(-1)![0]
+      if (m.current.horda.has(sista)) sluta('klar')
+      else beratta(hitta(sista)!)
     }
     const id = ihop ? null : 'geolocation' in navigator ? navigator.geolocation.watchPosition(p => {
       const har = motLinjen(p.coords.latitude, p.coords.longitude, L, bra?.km)
@@ -448,12 +452,12 @@ export default function OmbordVy() {
       bat.current = { km: har.km, riktning }
       setMinut(tid)
       if (!m.current.kor || m.current.akt) return
-      const k = platser.find(x => !m.current.horda.has(x.id) && klippHar(har.km, riktning, x, L))
+      const k = platser.find(x => !m.current.horda.has(x.id) && dagsFor(x, meningar(x, sprak, riktning, barn), har.km, riktning, L))
       const emellan = mellan.find(x => {
         const start = plan.find(q => q[0] === x.id)![1]
         return !m.current.horda.has(x.id) && tid >= start && tid < start + MISSAD_EFTER
       })
-      if (k ?? emellan) beratta((k ?? emellan)!, { klocka: !harRingt((k ?? emellan)!.id) })
+      if (k ?? emellan) beratta((k ?? emellan)!, { klocka: !harRingt((k ?? emellan)!.id), km: efterKlockan(har.km, riktning) })
       else framme(tid)
     }, () => { if (!ankare.current) setGps('nekad') }, { enableHighAccuracy: true, maximumAge: 5000 }) : null
     if (id === null) setGps(ihop ? 'tabell' : 'nekad')
@@ -493,7 +497,7 @@ export default function OmbordVy() {
   // Han får aldrig verka trasig. Blir det tyst för länge på båten säger han något kort.
   useEffect(() => {
     if (fas !== 'resa' || satt !== 'gps') return
-    const alla = snackFor(L, riktning, sprak, barn)
+    const alla = snackFor(L, riktning, sprak, barn), sagtVid = new Map<string, number>()
     let sagt = 0
     const id = window.setInterval(() => {
       const l = m.current, a = ankare.current
@@ -508,11 +512,13 @@ export default function OmbordVy() {
         if (forsta) { beratta(hitta(forsta)!); return }
       }
       if (!alla.smaprat.length || !dagsAttPrata(tystMin, kvarMin)) return
+      const nyss = (id: string) => { const v = sagtVid.get(id); return v === undefined ? null : (Date.now() - v) / 60_000 }
       // Det första efter en historia, när det är långt kvar, säger att han är kvar.
       const har = plan.filter(p => l.horda.has(p[0])).length, forst = sagt !== har && kvarMin > 3
-      const snack = valjSnack(alla, x => l.horda.has(x), forst, nasta && hitta(nasta[0])?.lat !== undefined ? kvarMin : null)
+      const snack = valjSnack(alla, x => l.horda.has(x), forst, nasta && hitta(nasta[0])?.lat !== undefined ? kvarMin : null) ?? sagIgenOm(alla, nyss)
       if (!snack) return
       sagt = har
+      sagtVid.set(snack, Date.now())
       // Har han lovat att klockan ringer gör den det före allt han säger.
       beratta(hitta(snack)!, { klocka: l.horda.has(KLOCKSNACK) })
     }, 1000)
