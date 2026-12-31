@@ -159,7 +159,7 @@ describe('ruttmotorn i de trånga sunden', () => {
     { namn: 'Baggensstäket', a: [59.29749, 18.26978], b: [59.30602, 18.30484], passager: ['Baggensstäket, västra passagen', 'Knapens hål'] },
     { namn: 'Stäketsundet', a: [59.45537, 17.79403], b: [59.49152, 17.78959], passager: ['Stäketsundet'], broar: ['Järnvägsbron över Stäketsundet', 'Motorvägsbron (E 18) över Stäketsundet'] },
     { namn: 'Skurusundet', a: [59.29996, 18.22584], b: [59.3341, 18.21608], passager: ['Skurusundet'] },
-    { namn: 'Farstaviken', a: [59.31905, 18.34744], b: [59.32646, 18.36786], passager: ['Farstaviken, inloppet'], broar: ['Farstabron'] },
+    { namn: 'Farstaviken', a: [59.31905, 18.34744], b: [59.32646, 18.36786], passager: ['Farstaviken, inloppet'], broar: ['Farstabron', 'Luftledningen vid Farstabron'] },
     { namn: 'Danvikskanalen', a: [59.31905, 18.11489], b: [59.30692, 18.0998], passager: ['Danvikskanalen'] },
     // 2026-12-27: från Tappströmsfjärden i väster till Fiskarfjärden i öster, under Tappströmsbron.
     { namn: 'Tappströmskanalen', a: [59.2948, 17.803], b: [59.2904, 17.8275], passager: ['Tappströmskanalen'] },
@@ -351,6 +351,8 @@ describe('valet mellan ett sund och öppet vatten', () => {
   // sundet ska bron bort ur listorna här. Skurusundets två broar bärs av
   // passagen Skurusundet och ger ingen egen rad.
   const SKARPO = 'Bron på Skarpövägen mellan Rindö och Skarpö'
+  // Vägen genom Baggensstäket går genom Lännerstasundet, under luftledningen vid Mårtens holme (30 m).
+  const MARTENS_HOLME = 'Luftledningen vid Mårtens holme'
   const VAL: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[]; broar: string[]; maxKm: number }> = [
     // MÄTT 2026-12-29, sedan linjen håller avstånd till land (AVSTÅND TILL
     // LAND i landMask.ts): samma sund som förut för alla sex, och linjerna är
@@ -362,10 +364,10 @@ describe('valet mellan ett sund och öppet vatten', () => {
     { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], broar: [SKARPO], maxKm: 52.65 },
     { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], broar: [SKARPO, 'Bron på Sollenkrokavägen vid Djurö'], maxKm: 44.2 },
     // Baggensstäket är kortast. MÄTT 59,27 och 107,07 km (förut 58,30 och 105,82. Runt Värmdö 63,7 och 110,8).
-    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, broar: [], maxKm: 59.6 },
-    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, broar: [], maxKm: 107.6 },
+    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, broar: [MARTENS_HOLME], maxKm: 59.6 },
+    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, broar: [MARTENS_HOLME], maxKm: 107.6 },
     // Klart kortast genom sunden, och enda vägen som inte går runt hela Värmdö. MÄTT 16,11 km (förut 15,85).
-    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, broar: [], maxKm: 16.2 },
+    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, broar: [MARTENS_HOLME], maxKm: 16.2 },
   ]
   for (const v of VAL) {
     for (const [fran, till, hall] of [[v.a, v.b, 'fram'], [v.b, v.a, 'åter']] as const) {

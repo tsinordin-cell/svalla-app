@@ -95,6 +95,8 @@ export type Passage = {
   varningspunkter?: Array<[number, number]>
   /** Raden är en bro rutten går under (broarSomPassager), inte en passage ur filen. */
   arBro?: boolean
+  /** Raden gäller en luftledning över vattnet (arBro är också satt). Styr radens ord. */
+  arLedning?: boolean
   /** En mening till på raden, ur broregistret: två öppningar med olika höjd, en luftledning intill. */
   anmarkning?: string
   mittlinje: Array<[number, number]>
@@ -171,6 +173,8 @@ export function passagerLangsRutt(
  *    registret är sådan i dag, och broar.test.ts håller det så.
  *  - En bro i kartan som saknas i registret ger också det beskedet, med läget
  *    i stället för namnet.
+ *  - En luftledning över vattnet ger en rad som en fast bro, med ledningens
+ *    höjd, eller beskedet att höjden inte är känd (2026-12-31).
  *
  * redan: passagerna som reglerna i passagerLangsRutt redan har hittat, så att
  * ingen passage kommer två gånger. Exporterad för testerna.
@@ -196,6 +200,7 @@ export function broarSomPassager(path: Array<[number, number]>, redan: Passage[]
       ...(bro.oppningsbarBro ? { oppningsbarBro: bro.oppningsbarBro } : {}),
       ...(bro.anmarkning ? { anmarkning: bro.anmarkning } : {}),
       arBro: true,
+      ...(bro.ledning ? { arLedning: true } : {}),
       mittlinje: [],
     })
   }
@@ -243,8 +248,10 @@ export type PassageForKlient = {
   oppningsbarBro: OppningsbarBro | null
   /** Namnet på en bro vars segelfria höjd inte är känd, annars null. */
   broMedOkandHojd: string | null
-  /** En bro rutten går under, inte en trång passage. Styr radens rubrik (src/lib/passageText.ts). */
+  /** En bro eller luftledning rutten går under, inte en trång passage. Styr radens rubrik (src/lib/passageText.ts). */
   bro: boolean
+  /** Raden gäller en luftledning över vattnet, inte en bro. */
+  ledning: boolean
   /** En mening till på raden, annars null. */
   anmarkning: string | null
   /** Brons namn när raden är en passage som bär en bros uppgifter, annars null. Används i beskedet om båtens höjd. */
@@ -263,6 +270,7 @@ export function tillKlient(p: Passage): PassageForKlient {
     oppningsbarBro: p.oppningsbarBro ?? null,
     broMedOkandHojd: p.broMedOkandHojd ?? null,
     bro: p.arBro ?? false,
+    ledning: p.arLedning ?? false,
     anmarkning: p.anmarkning ?? null,
     broNamn: broIPassage(p.namn),
   }

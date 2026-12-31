@@ -34,7 +34,7 @@
  *
  * Bara för servern: modulen laddar rastret.
  */
-import { allaBroar, arFastBro, brodelar, broarLangsRutt, type Bro } from './broar'
+import { allaHinder, arFastBro, brodelar, broarLangsRutt, type Bro } from './broar'
 import { gaarUnder } from './batHojd'
 import { medStangt, slappSokminne, validatePathLand } from './kuststrackor'
 import { findSeaPathWithQuality } from './seaPathfinder'
@@ -43,7 +43,8 @@ import { beraknaViaRutt, haversineKm, type Punkt, type Sjovag, type ViaKvalitet 
 /**
  * Är bron stängd för en båt med höjden? En fast bro med läst höjd som båten
  * inte går under med marginalen kvar. En bro som öppnas stängs aldrig (samma
- * regel som forLagaBroar i batHojd.ts).
+ * regel som forLagaBroar i batHojd.ts). En luftledning räknas som en fast bro
+ * (broar.ts).
  */
 export function stangdFor(bro: Bro, batHojdM: number): boolean {
   return arFastBro(bro) && bro.segelfriHojdM != null && !gaarUnder(bro.segelfriHojdM, batHojdM)
@@ -77,9 +78,13 @@ export function forLagaPaVagen(vag: Punkt[], batHojdM: number): Bro[] {
   return ut
 }
 
-/** Så många broar på vägen saknas i registret: deras höjd är inte känd. */
+/**
+ * Så många ställen på vägen där höjden inte är känd: en bro som saknas i
+ * registret, eller en fast bro eller luftledning som ingen källa anger höjden
+ * för. En bro som öppnas räknas inte.
+ */
 export function okandaPaVagen(vag: Punkt[]): number {
-  return broarLangsRutt(vag).filter(t => t.bro === null).length
+  return broarLangsRutt(vag).filter(t => t.bro === null || (arFastBro(t.bro) && t.bro.segelfriHojdM == null)).length
 }
 
 /**
@@ -87,7 +92,7 @@ export function okandaPaVagen(vag: Punkt[]): number {
  * stänger samma broar ger samma vägar. Tom sträng när ingen bro är stängd.
  */
 export function stangningsNyckel(batHojdM: number): string {
-  return allaBroar().filter(b => stangdFor(b, batHojdM)).map(b => b.namn).sort().join('|')
+  return allaHinder().filter(b => stangdFor(b, batHojdM)).map(b => b.namn).sort().join('|')
 }
 
 /** Sökrutans marginal i rutor (25 m) när den vanliga sökningen inte hittar någon väg: 30 km, sedan 60 km. */
@@ -228,7 +233,7 @@ export type HojdSvar =
   | null
   | { batHojdM: number; ingenVag: true }
   | { batHojdM: number; ejRaknad: true }
-  /** okandaBroar: så många broar på den omlagda vägen saknas i registret. */
+  /** okandaBroar: så många broar och luftledningar på den omlagda vägen har okänd höjd (okandaPaVagen). */
   | { batHojdM: number; undvikna: Array<{ namn: string; segelfriHojdM: number | null }>; vanligKm: number; okandaBroar: number }
 
 /** Nyckeln för en sträcka i en sträckbok (se strackbok). */

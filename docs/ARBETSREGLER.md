@@ -100,6 +100,14 @@ Det här läses innan en hamn, en rutt eller en passage läggs in:
    köras ändå. Handkontrollerna i punkt 1, 4 och 5 körs också på de vägarna:
    `npx tsx scripts/bygg-hojdvarianter.ts --som-rutter=<fil>` och sedan
    vart och ett av de tre kontrollskripten med `--fil=<fil>`.
+   **Luftledningar räknas som fasta broar** (2026-12-31). Varje kraftledning
+   över vattnet står i sträckans `ledningar.json` med läget ur kartdatan och
+   höjden läst i sjökortet. Ritar sjökortet ledningen utan tal är höjden
+   okänd, och det sägs på raden. En ledning i kartdatan stryks bara när en
+   källa visar sjökabel, med skälet i filen. Sjökortet läses längs hela den
+   nya vägen efter ledningar som kartdatan saknar: de förs in i `saknarLage`
+   med sitt tal tills läget är inlagt, och en kuststräcka tas inte i drift
+   med en sådan rad kvar. Spärr i bygget: `src/lib/ledningar.test.ts`.
 3. **Trånga sund.** Står i `src/lib/data/farbara-passager.json`, bekräftade av
    någon som känner vattnen (regeln står överst i filen). Spärr i bygget:
    `src/lib/passagezoner.test.ts`.

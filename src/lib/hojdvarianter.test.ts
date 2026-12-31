@@ -84,8 +84,11 @@ describe('ruttens andra vägar', () => {
     expect(meta.nivaer).toEqual(nivaer())
   })
 
-  it('nivåerna är de fasta broarnas höjder, och en bro som öppnas stänger aldrig en rutt', () => {
-    expect(nivaer()).toEqual([1.3, 1.6, 3.5, 4.3, 7.4, 7.5, 11.2, 15.2, 17.5, 18.8, 22, 24.4, 25.2, 25.6])
+  it('nivåerna är de fasta broarnas och luftledningarnas höjder, och en bro som öppnas stänger aldrig en rutt', () => {
+    const broarna = [1.3, 1.6, 3.5, 4.3, 7.4, 7.5, 11.2, 15.2, 17.5, 18.8, 22, 24.4, 25.2, 25.6]
+    // Ledningarnas höjder under 28,5 m (ledningar.json). 22 m har både Farstabron och ledningen vid Sjöhagen.
+    const ledningarna = [2, 6, 7, 8, 11, 12, 12.7, 15, 16, 20, 22, 23.5, 24, 25, 26.5]
+    expect(nivaer()).toEqual([...new Set([...broarna, ...ledningarna])].sort((a, b) => a - b))
     for (const namn of ['Nockebybron', 'Erikssundsbron', 'Tappströmsbron', 'Danviksbron', 'Svängbron på Enköpingsvägen över Stäketsundet']) {
       expect(arFastBro(BROAR.find(b => b.namn === namn)!), namn).toBe(false)
     }
@@ -218,7 +221,7 @@ describe('beskedet om höjden', () => {
     const b = hojdBesked({ batHojdM: 15, marginalM: 0.5, forLaga: [rad('Järnvägsbron över Stäketsundet', 15.2)], undvikna: [], ingenVag: true, kmLangre: null })!
     expect(b.ton).toBe('danger')
     expect(b.rubrik).toBe('Båten går inte under Järnvägsbron över Stäketsundet (15,2 m)')
-    expect(b.text).toBe('Vi räknar med en båt som är 15 m hög och 0,5 m till godo under fasta broar. Vi hittar ingen annan väg dit.')
+    expect(b.text).toBe('Vi räknar med en båt som är 15 m hög och 0,5 m till godo under fasta broar och luftledningar. Vi hittar ingen annan väg dit.')
     const c = hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [rad('A', 4.3), rad('B', 1.3)], undvikna: [], ingenVag: false, kmLangre: null })!
     expect(c.rubrik).toBe('Båten går inte under A (4,3 m) och B (1,3 m)')
     expect(c.text).toContain('Vi har ingen annan väg uträknad för den här sträckan.')
@@ -251,8 +254,8 @@ describe('beskedet om höjden', () => {
     const b = hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('Lidingöbroarna', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 1 })!
     expect(b.ton).toBe('danger')
     expect(b.rubrik).toBe('Lagd runt Lidingöbroarna (4,3 m)')
-    expect(b.text).toBe('Där kommer en båt som är 14 m hög inte under med 0,5 m till godo. Den här vägen är 4 km längre. Vägen går ändå under en bro som saknas i vårt register. Höjden där är inte känd.')
-    expect(hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('A', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 2 })!.text).toContain('under 2 broar som saknas i vårt register')
+    expect(b.text).toBe('Där kommer en båt som är 14 m hög inte under med 0,5 m till godo. Den här vägen är 4 km längre. Vägen går ändå under en bro eller luftledning där vi inte känner höjden.')
+    expect(hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('A', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 2 })!.text).toContain('under 2 broar eller luftledningar där vi inte känner höjden')
     expect(hojdBesked({ batHojdM: 14, marginalM: 0.5, forLaga: [], undvikna: [rad('A', 4.3)], ingenVag: false, kmLangre: 4, okandaBroar: 0 })!.rubrik).toBe('Lagd för en båt som är 14 m hög')
   })
   it('säger att det är stoppen som inte går att nå, när vägen har stopp', () => {

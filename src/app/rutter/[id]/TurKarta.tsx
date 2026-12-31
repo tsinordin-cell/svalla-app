@@ -22,7 +22,7 @@ import type { BoatProfile } from '@/lib/routeTime'
 import { FORVALD_HOJD_M, HOJDMARGINAL_M, HOJDSTEG } from '@/lib/batHojd'
 import { useEgenHojd } from '@/lib/egenHojd'
 import { useEgenBattyp } from '@/lib/egenBattyp'
-import { passageRubrik, passageUppmaning } from '@/lib/passageText'
+import { passageRubrik, passageUppmaning, okandHojdText } from '@/lib/passageText'
 import { turForBat, valdBat, type TurBat, type TurLinjer } from '@/lib/turBat'
 
 const komma = (n: number): string => String(n).replace('.', ',')
@@ -97,7 +97,7 @@ export default function TurKarta({ stopp, linjer, batar }: { stopp: TourWaypoint
           <div style={{ marginTop: 4 }}>
             {visas.besked
               ? <><strong style={{ color: farlig ? 'var(--red-text)' : 'var(--txt)' }}>{visas.besked.rubrik}.</strong> {visas.besked.text}</>
-              : <>Räknat för en båt som är {komma(batHojd)} m hög, med {komma(HOJDMARGINAL_M)} m till godo under fasta broar.</>}
+              : <>Räknat för en båt som är {komma(batHojd)} m hög, med {komma(HOJDMARGINAL_M)} m till godo under fasta broar och luftledningar.</>}
           </div>
           {/* Egen rad, 44 px hög: knappen ska gå att träffa med tummen. */}
           <button type="button" className="turbat-knapp" onClick={() => setAndrar(o => !o)} aria-expanded={andrar} style={{
@@ -142,7 +142,7 @@ export default function TurKarta({ stopp, linjer, batar }: { stopp: TourWaypoint
                 <strong style={{ color: 'var(--txt)' }}>{p.namn}</strong>
                 {bitar.length > 0 && <>: {bitar.join(', ')}.</>}
                 {p.oppningsbarBro && <> {p.oppningsbarBro.namn} öppnas {p.oppningsbarBro.oppettider} ({p.oppningsbarBro.kontakt}).</>}
-                {p.broMedOkandHojd && <>: vi känner inte {p.namn.includes(p.broMedOkandHojd) ? 'brons' : `${p.broMedOkandHojd}s`} segelfria höjd. Läs av den i sjökortet innan du går under med mast.</>}
+                {p.broMedOkandHojd && <>{okandHojdText(p)}</>}
                 {p.anmarkning && <> {p.anmarkning}</>}
                 {visas.forLaga.includes(p) && <strong style={{ color: 'var(--red-text)' }}> För låg för din båt ({komma(batHojd)} m).</strong>}
               </div>

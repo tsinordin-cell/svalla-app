@@ -230,9 +230,12 @@ describe('de färdigräknade rutterna och broarna', () => {
     expect(rader).toBeGreaterThan(1400)
   })
 
-  it('broarna kommer i den ordning rutten når dem', () => {
+  it('broarna och luftledningarna kommer i den ordning rutten når dem', () => {
     const vag = RUTTER.find(r => r.id === 'birka_to_flottvik')!.waypoints
-    const ordning = ['Svängbron på Enköpingsvägen över Stäketsundet', 'Järnvägsbron över Stäketsundet', 'Motorvägsbron (E 18) över Stäketsundet']
+    const ordning = [
+      'Luftledningen vid Färjudden', 'Svängbron på Enköpingsvägen över Stäketsundet', 'Järnvägsbron över Stäketsundet',
+      'Motorvägsbron (E 18) över Stäketsundet', 'Luftledningen vid Tärnsund',
+    ]
     expect(broarLangsRutt(vag).map(x => x.bro!.namn)).toEqual(ordning)
     expect(broarLangsRutt([...vag].reverse()).map(x => x.bro!.namn)).toEqual([...ordning].reverse())
   })
@@ -255,7 +258,10 @@ describe('de färdigräknade rutterna och broarna', () => {
 
   it('Stäketsundets tre broar: svängbron bärs av passagen, de två fasta sägs var för sig', () => {
     const r = RUTTER.find(x => x.id === 'birka_to_flottvik')!
-    const svar = passagerLangsRutt(r.waypoints).map(tillKlient)
+    const alla = passagerLangsRutt(r.waypoints).map(tillKlient)
+    // Rutten går också under två luftledningar, som har egna rader (ledningar.test.ts).
+    expect(alla.filter(p => p.ledning).map(p => [p.namn, p.segelfriHojdM])).toEqual([['Luftledningen vid Färjudden', 16], ['Luftledningen vid Tärnsund', 26.5]])
+    const svar = alla.filter(p => !p.ledning)
     expect(svar.map(p => p.namn).sort()).toEqual(['Järnvägsbron över Stäketsundet', 'Motorvägsbron (E 18) över Stäketsundet', 'Stäketsundet'])
     expect(svar.find(p => p.namn === 'Stäketsundet')).toMatchObject({ segelfriHojdM: 2.7, broMedOkandHojd: null })
     expect(svar.find(p => p.namn === 'Stäketsundet')!.oppningsbarBro).not.toBeNull()
@@ -282,7 +288,7 @@ describe('en linje och en bro', () => {
     // Fram och tillbaka under samma bro är fortfarande en rad.
     expect(broarLangsRutt([...vag, vag[0]!]).map(x => x.bro?.namn)).toEqual(['Västerbron'])
     expect(passagerLangsRutt(vag).map(tillKlient)).toEqual([
-      { namn: 'Västerbron', maxDjupM: null, skyltad: false, segelfriHojdM: 24.4, oppningsbarBro: null, broMedOkandHojd: null, bro: true, anmarkning: null, broNamn: null },
+      { namn: 'Västerbron', maxDjupM: null, skyltad: false, segelfriHojdM: 24.4, oppningsbarBro: null, broMedOkandHojd: null, bro: true, ledning: false, anmarkning: null, broNamn: null },
     ])
   })
 
