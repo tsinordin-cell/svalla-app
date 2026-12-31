@@ -52,7 +52,7 @@ const BATVAG: Record<string, Batvag> = {
   'gotska-sandon': { satt: 'tur', kort: 'Turbåt från Nynäshamn eller Fårösund', turer: GOTSKA, hem: { kort: 'Kolla vilken dag båten går hem', mer: 'Den går bara vissa veckodagar. Biljetten köper du i förväg.' } },
   'hallands-vadero': { satt: 'tur', kort: 'Turbåt från Torekov och Båstad på sommaren, annars beställd båt' },
   hogbonden: { satt: 'tur', kort: 'Turbåt från Bönhamn eller Barsta på sommaren', turer: 'https://www.hkship.se/' },
-  huvudskar: { satt: 'tur', kort: 'Sommarbåt från Dalarö, annars egen båt eller taxibåt', turer: 'https://www.dalarosjotransporter.se/kontakt/', hem: { kort: 'Välj söndag för en dagstur', mer: 'Sommaren 2026 låg båten kvar ca tre timmar på söndagar. På torsdagar vände den direkt.' } },
+  huvudskar: { satt: 'tur', kort: 'Sommarbåt från Dalarö, annars egen båt eller taxibåt', turer: 'https://www.dalarosjotransporter.se/kontakt/', hem: { kort: 'Välj söndag för en dagstur', mer: 'Båten ligger kvar ca tre timmar på söndagar. På torsdagar vänder den direkt.' } },
   junkon: { satt: 'tur', kort: 'Turbåt från Södra hamnplan i Luleå på sommaren', turer: LULEA },
   kluntarna: { satt: 'tur', kort: 'Turbåt från Södra hamnplan i Luleå på sommaren', turer: LULEA },
   kopparholmarna: { satt: 'tur', kort: 'Turbåt från Arkösund på sommaren' },

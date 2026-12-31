@@ -68,7 +68,7 @@ const ITEMS: LandingItem[] = [
  {
  icon: 'sailboat',
   title: 'Sandhamn',
- description: 'Längst ut av de sex. Buss 433 från Slussen till Stavsnäs tar 47 till 56 minuter, sedan båt på 30 till 65 minuter. Sommartid direkt från city: Cinderellabåten från Strandvägen på 2 tim 30 min (30 april till 27 september) eller Waxholmsbåten från Strömkajen på 3 tim 45 min eller mer (19 juni till 16 augusti).',
+ description: 'Längst ut av de sex. Buss 433 från Slussen till Stavsnäs tar 47 till 56 minuter, sedan båt på 30 till 65 minuter. Sommartid direkt från city: Cinderellabåten från Strandvägen på 2 tim 30 min (30 april till 26 september 2027) eller Waxholmsbåten från Strömkajen på 3 tim 45 min eller mer (2026: 19 juni till 16 augusti).',
  href: '/o/sandhamn',
  meta: '1,5 tim via Stavsnäs',
  },
@@ -96,7 +96,7 @@ export default function DagsturerPage() {
  {
  '@type': 'Question',
  name: 'Hur länge tar dagstur till Sandhamn från Stockholm?',
- acceptedAnswer: { '@type': 'Answer', text: 'Buss 433 från Slussen till Stavsnäs vinterhamn tar 47 till 56 minuter, och sedan båt, Sandhamnslinjen på 30 minuter eller Waxholmsbolagets linje 16 på 40 till 65. Sommartid direkt från city: Cinderellabåten från Strandvägen på 2 tim 30 min (30 april till 27 september) eller Waxholmsbåten från Strömkajen på 3 tim 45 min till knappt 5 timmar (19 juni till 16 augusti).' },
+ acceptedAnswer: { '@type': 'Answer', text: 'Buss 433 från Slussen till Stavsnäs vinterhamn tar 47 till 56 minuter, och sedan båt, Sandhamnslinjen på 30 minuter eller Waxholmsbolagets linje 16 på 40 till 65. Sommartid direkt från city: Cinderellabåten från Strandvägen på 2 tim 30 min (30 april till 26 september 2027) eller Waxholmsbåten från Strömkajen på 3 tim 45 min till knappt 5 timmar (2026: 19 juni till 16 augusti).' },
  },
  {
  '@type': 'Question',
@@ -164,7 +164,7 @@ export default function DagsturerPage() {
  Hur länge tar dagstur till Sandhamn?
  </h3>
  <p>
- Med kollektivtrafik tar du buss 433 från Slussen till Stavsnäs vinterhamn, 47 till 56 minuter, och sedan båt: <strong>Sandhamnslinjen</strong> på 30 minuter eller Waxholmsbolagets <strong>linje 16</strong> på 40 till 65 minuter beroende på antal bryggor. Sommartid går det direkt från city: <strong>Cinderellabåten</strong> från Strandvägen kajplats 14 på 2 tim 30 min, 30 april till 27 september, eller Waxholmsbåtens <strong>linje 15</strong> från Strömkajen på 3 tim 45 min till knappt 5 timmar, 19 juni till 16 augusti. Med två till tre timmar på ön blir det en hel dag; många stannar en natt.
+ Med kollektivtrafik tar du buss 433 från Slussen till Stavsnäs vinterhamn, 47 till 56 minuter, och sedan båt: <strong>Sandhamnslinjen</strong> på 30 minuter eller Waxholmsbolagets <strong>linje 16</strong> på 40 till 65 minuter beroende på antal bryggor. Sommartid går det direkt från city: <strong>Cinderellabåten</strong> från Strandvägen kajplats 14 på 2 tim 30 min, 30 april till 26 september 2027, eller Waxholmsbåtens <strong>linje 15</strong> från Strömkajen på 3 tim 45 min till knappt 5 timmar, 2026 från 19 juni till 16 augusti. Med två till tre timmar på ön blir det en hel dag; många stannar en natt.
  </p>
 
  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--txt)', margin: '20px 0 8px' }}>

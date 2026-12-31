@@ -204,7 +204,14 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.ksss.se/hamnar/sandhamn/aktuellt",
       "org": "ksss.se",
       "vad": "Vatten på bryggorna och servicehusen med dusch, toalett och tvättstuga är endast öppna maj till september., Service under lågsäsong och vinter, I nuläget finns ström endast tillgängigt på brygga A (Längst västerut), Här på Sandhamn har vi en enorm vattenbrist., Vi har satt en maxgräns på 100L vatten per båt för att se till att våra tankar inte ska ta slut.",
-      "last": "2026-11-17",
+      "last": "2026-12-31",
+      "myndighet": false
+    },
+    {
+      "url": "https://www.ksss.se/nyheter/nyheter/2026/gotland-runt-fyller-90-ar-2027/",
+      "org": "ksss.se",
+      "vad": "Starten går den 4 juli i Sandhamn och anmälan är öppen.",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -282,6 +289,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "org": "sandhamns-vardshus.se",
       "vad": "We will be closed for renovations on January 12th and welcome you back on March 6th! (utan år)",
       "last": "2026-11-17",
+      "myndighet": false
+    },
+    {
+      "url": "https://sandhamns-vardshus.se/ppettider-i-jul/",
+      "org": "sandhamns-vardshus.se",
+      "vad": "Öppettider puben 2026/2027; Mellan 11 januari – 25 februari har vi vinterstängt.; Vi välkomnar våra gäster igen fredagen 26 februari",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -369,10 +383,10 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
-      "url": "https://www.stromma.com/globalassets/sweden/stockholm/product_timetables/02_excursions/cinderella/2026/cinderella_stockholm_sandhamn_2026.pdf",
+      "url": "https://www.stromma.com/sv-se/stockholm/cinderellabatarna/",
       "org": "stromma.com",
-      "vad": "M/S CINDERELLA II, 30/4 - 4/6 a, 7/9 - 27/9; perioderna i tabellen följer på varandra från 30/4 till 27/9",
-      "last": "2026-11-16",
+      "vad": "Säsong: 30 apr - 26 sep 2027",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -2566,8 +2580,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://blidosundsbolaget.se/norra-batlinjen/",
       "org": "blidosundsbolaget.se",
-      "vad": "I sommar erbjuder vi dagliga avgångar mellan den 6 juli och 9 augusti; … Norrtälje, längst bort på Norrtälje hamnpromenad, vid bron Havslänken; M/S Rex",
-      "last": "2026-09-27",
+      "vad": "Under sommaren 2027 kommer vi att erbjuda vi dagliga avgångar mellan den 12 juli och 15 augusti.; Biljettsläpp sker under tidig vår 2027.; med M/S Rex mellan den 12 juli och 1 augusti – sju dagar i veckan",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -3219,7 +3233,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.blidorestaurang.se/",
       "org": "blidorestaurang.se",
       "vad": "Från början av juni till mitten av augusti har vi öppet för lunch och middag, Onsdagar förgyller vi med trubadur, Man kan inte boka bord hos oss, Vi har nu stängt för säsongen ; adress Stämmarsundsbacken 7 enligt",
-      "last": "2026-11-29",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -3374,8 +3388,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://gallno.se/oppettider/",
       "org": "gallno.se",
-      "vad": "Öppettider 2026, 14 maj - 17 maj (Kristi him), 27 JUNI - 9 augusti, 18 AUGUSTI - 23 AUGUSTI . Handskrivna öppettider borttagna.",
-      "last": "2026-09-27",
+      "vad": "Öppettider på Gällnö 2027; 6–9 maj (Kristi himmelsfärd); 12–24 juni; 27 juni–8 augusti; 10–15 augusti; 17–25 augusti, Öppet vid fint väder. Begränsad meny.",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -3410,7 +3424,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.stromma.com/sv-se/stockholm/cinderellabatarna/",
       "org": "stromma.com",
       "vad": "Med Cinderella tar resan till Gällnö ca 1 tim och 45 min., Kliv ombord vid Strandvägen, Säsongen löper från slutet av april till slutet av september.",
-      "last": "2026-09-27",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -4813,7 +4827,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://lidovardshus.com/",
       "org": "lidovardshus.com",
       "vad": "Vi har nu öppet för grupper, konferenser, fester och bröllop, Boende & restaurang öppnar åter till midsommar 2027 den 25 juni",
-      "last": "2026-09-27",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -6435,7 +6449,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.trafikverket.se/om-oss/nyheter/lansnyheter/stockholm/20262/2026-04/vi-bygger-om-och-forbattrar-tottnasbron/",
       "org": "Trafikverket",
       "vad": "Tottnäsbron är en vridbro över Tottnässundet på väg 528 mellan Södertörn och Oxnö där vägtrafiken går i en riktning i taget; Mellan den 1 september till 31 december arbetar vi med installationer av teknisk utrustning på bron; hastigheten över bron att sänkas från 50 km/h till 30 km/h",
-      "last": "2026-09-27",
+      "last": "2026-12-31",
       "myndighet": true
     },
     {
@@ -7742,7 +7756,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://www.dalarosjotransporter.se/kontakt/",
       "org": "dalarosjotransporter.se",
       "vad": "Under sommaren 2026 kommer vi återigen att trafikera Dalarö - Huvudskär på torsdagar och söndagar mellan 14 juni-16 augusti i samband med att vandrarhemmet byter gäster.; På söndagar ligger båten kvar c:a tre timmar Huvudskär, på torsdagar vänder båten direkt åter mot Dalarö.; Avg från Dalarö Hotellbrygga tors/sön; Boka via mail; samtidigt som ni betalar via swish.; Om rederiet ställer in turen pga av hårda vindar",
-      "last": "2026-11-17",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -8412,6 +8426,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": true
     },
     {
+      "url": "https://www.trafikverket.se/om-oss/nyheter/lansnyheter/gotland/2026/2026-11/uppdaterad-tidtabell-for-farjetrafiken-till-och-fran-gotland-fran-den-1-februari-2027/",
+      "org": "Trafikverket",
+      "vad": "har uppdaterat tidtabellen för Gotlandstrafiken från den 1 februari 2027",
+      "last": "2026-12-31",
+      "myndighet": true
+    },
+    {
       "url": "https://www.destinationgotland.se/",
       "org": "destinationgotland.se",
       "vad": "Gotland Taste Festival den 25–27 september; Gotlands tryffelmånad 10 okt–16 nov",
@@ -8675,8 +8696,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://www.borgholmsslott.se/oppettider/",
       "org": "borgholmsslott.se",
-      "vad": "28 mars – 30 april: Dagligen …, 1 oktober – 1 november: Dagligen …, Hundar är välkomna till Borgholms Slott.",
-      "last": "2026-09-27",
+      "vad": "Öppettider 2027; 20 mars – 30 april: Dagligen; 1 maj – 31 aug: Dagligen; 1 – 30 september: Dagligen; 1 oktober – 7 november: Dagligen",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -8766,10 +8787,17 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://boattrips.se/arskalender/",
+      "org": "boattrips.se",
+      "vad": "Årskalender 2027; 17 April, Första turen till Vinga Fyr och därefter lördagar under våren; 28 Juni – 5 September, Dagliga turer med sälsafari och Vinga, hela veckan; 11 – 26 September, Vinga varje lördag",
+      "last": "2026-12-31",
+      "myndighet": false
+    },
+    {
       "url": "https://www.stromma.com/sv-se/goteborg/utflykter/guidad-batutflykt-till-vinga/",
       "org": "Strömma",
       "vad": "Fyrön Vinga ligger i den yttre skärgården i Kattegatt och är Göteborgs västligaste punkt.",
-      "last": "2026-12-14",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -8797,7 +8825,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://vinga.nu/",
       "org": "Winga Vänner",
       "vad": "Vår och hösthelger 2026; 17 april – 21 juni och 24 aug – 15 okt; Kiosken öppen lördag och söndag; Sommarsäsong 2026; 22 juni – 23 augusti; Kiosken öppen varje dag",
-      "last": "2026-10-19",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -8889,8 +8917,15 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://brannovardshus.se/oppettider",
       "org": "brannovardshus.se",
-      "vad": "14 Februari – 31 maj 2026, 1 JUNI – 23 JUNI 2026, Onsdag …/20, 24 JUNI – 9 AUGUSTI 2026, Öppet alla dagar …, 10 AUGUSTI – 13 DECEMBER 2026, Rumsuthyrning på Pensionat Baggen och Värdshusets Gästrum är möjlig året runt . 1–23 juni är restaurangen öppen även onsdagar, så den tidigare texten (torsdag–söndag utanför högsäsongen) var inte helt rätt; klockslag struket (sidan anger att stängningstiden varierar).",
-      "last": "2026-11-17",
+      "vad": "Jul & Nyårsstängt från och med den 14 december. Vi öppnar åter fredagen den 29 januari … 2027.; 30 JANUARI – 31 maj 2027; 1 JUNI – 22 JUNI 2027; 23 JUNI – 8 AUGUSTI 2027; Öppet alla dagar; 9 AUGUSTI – 12 DECEMBER 2027; Måndag-onsdag öppet endast för förbokade större sällskap och konferenser; Rumsuthyrning på Pensionat Baggen och Värdshusets Gästrum är möjlig året runt",
+      "last": "2026-12-31",
+      "myndighet": false
+    },
+    {
+      "url": "https://brannovardshus.se/en/oppettider",
+      "org": "brannovardshus.se",
+      "vad": "closed for maintenance and refurbishment from 14/12 2026",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -10002,6 +10037,13 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "myndighet": false
     },
     {
+      "url": "https://www.birkavikingastaden.se/",
+      "org": "birkavikingastaden.se",
+      "vad": "Birka Vikingastaden öppnar igen 5 maj 2027!",
+      "last": "2026-12-31",
+      "myndighet": false
+    },
+    {
       "url": "https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/birka-vikingastaden/",
       "org": "stromma.com",
       "vad": "Parkeringsplatser finns vid Hembyggdsgården. Gångavstånd till avgångsplats är minst 15 minuter på grusväg genom en kohage. Rekommenderas ej för personer med rörelsehinder.; sedan är det ca 10 minuters bilresa ner till Hovgårdens Hembyggdsgård.; Resa från/till Hovgården måste alltid förbokas; Välj avgång från Hovgården om du vill ha en kort båtresa till Birka (ca 15 min).",
@@ -11008,7 +11050,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://trysundavandrarhem.se/",
       "org": "trysundavandrarhem.se",
       "vad": "Säsong öppet, 8 Maj - 13 Sept 2026, I butiken kan du köpa allt, från enklare basvaror till glass",
-      "last": "2026-09-27",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -11627,7 +11669,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://tjaro.com/farjeavgangar/",
       "org": "tjaro.com",
       "vad": "Tjärö håller öppet den 30 april - 12 september 2027 / \"Just nu finns det ingen aktuell avgång. Ordinarie avgång börjar gå den 30 april - 12 september 2027.\" (tjaro.com) | \"Färjan går inte att förboka och åker fram och tillbaka tills alla kommit över.\" / \"Biljett köpes på Tjärö och visas upp på hemvägen.\" / \"Färjan tar 15 minuter enkel väg.\" (farjeavgangar)",
-      "last": "2026-11-29",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -11661,8 +11703,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://tjaro.com/restaurang-cafe-2/",
       "org": "tjaro.com",
-      "vad": "I vår restaurang nere vid vattenbrynet serveras frukost, lunch och på kvällen buffé eller à la carte., är restaurangen helt öppen för frukost, lunch och middag., Det går enbart att boka bord på kvällen hos oss på Tjärö.",
-      "last": "2026-11-30",
+      "vad": "Vårt café har följande öppettider 2027:; Den 18/6 – 22/8 är vårt café öppet varje dag, måndag-söndag; Den 15/5 – 17/6 är vårt café öppet varje lördag och söndag; Den 23/8 – 12/9 är vårt café öppet varje lördag och söndag; 30/4 – 2/5; 6/5 – 9/5",
+      "last": "2026-12-31",
       "myndighet": false
     }
   ],
@@ -22268,7 +22310,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://carlsten.se/oppettider-och-priser/",
       "org": "carlsten.se",
       "vad": "3 april – 31 maj 2026, Öppet helger:, 1 juni – 30 juni 2026, Öppet alla dagar:, Ordinarie guidade turer nedan ges på svenska och ingår i, En guidad tur tar ca 45 minuter, Alla hundar är välkomna och har fri entré på fästningen",
-      "last": "2026-09-27",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -23080,8 +23122,8 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
     {
       "url": "https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/grebbestad-guest-harbour/",
       "org": "gasthamnsbolaget.se",
-      "vad": "Grebbestad Guest Harbour has around 150 berths and stays open all year.",
-      "last": "2026-11-30",
+      "vad": "Bookable berths open on 1 June 2027. Until then, the harbour is open for drop-in visits.",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -23542,7 +23584,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://gasthamnsbolaget.se/en/guest-harbours-in-bohuslan/hamburgsund-guest-harbour/",
       "org": "gasthamnsbolaget.se",
       "vad": "one on the mainland south of the ferry between the fishing harbor and the marina, and one on Hamburgö right by the ferry landing, There are also guest berths at Hjalmars Kaj, on the mainland side there is a laundry room",
-      "last": "2026-09-27",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
@@ -26813,7 +26855,7 @@ export const KALLOR_PER_O: Record<string, Kalla[]> = {
       "url": "https://boforscamping.se/",
       "org": "boforscamping.se",
       "vad": "ÖPPEN STORHELGER PÅ VÅREN OCH FRÅN MIDSOMMAR-8 AUGUSTI!, Fullständiga rättigheter!",
-      "last": "2026-12-29",
+      "last": "2026-12-31",
       "myndighet": false
     },
     {
