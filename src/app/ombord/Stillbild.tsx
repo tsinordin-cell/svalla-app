@@ -19,13 +19,13 @@ export default function Stillbild({ linje, topp, botten }: { linje: Linje; topp:
     o.observe(r)
     return () => o.disconnect()
   }, [])
-  const still = STILL[linje.id]
+  const still = STILL[linje.variantAv ?? linje.id]
   let bild: { src: string; style: CSSProperties } | null = null
   if (matt && still && matt.w > 0) {
     const { z } = oversikt(linje, matt.w, matt.h, topp, botten)
     const px = STILL_PX * 2 ** (z - still.z)
     bild = {
-      src: stillUrl(linje.id, valtLjus(window.location.search) ?? ljusUte(new Date(), linje.lat0, linje.rutt[linje.rutt.length >> 1]![1])),
+      src: stillUrl(linje.variantAv ?? linje.id, valtLjus(window.location.search) ?? (linje.mork ? 'kvall' :  ljusUte(new Date(), linje.lat0, linje.rutt[linje.rutt.length >> 1]![1]))),
       style: { width: px, height: px, left: matt.w / 2 - px / 2, top: topp + (matt.h - topp - botten) / 2 - px / 2 },
     }
   }

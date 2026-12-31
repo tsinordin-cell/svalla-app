@@ -24,6 +24,10 @@ export type Klipp = {
   lat?: number
   lng?: number
   km?: number
+  /** På vägen hem, när historien kommer på ett annat ställe än på väg ut. */
+  kmHem?: number
+  /** Åt det här hållet säger han "snett bakom oss". Då ska ön ligga där och inte tvärs. */
+  bakom?: Riktning
   sida?: 'h' | 'v'
   /** Öns sida på svalla.se. */
   o?: string
@@ -36,6 +40,10 @@ export type Klipp = {
   dehem?: string[]
   /** Visas som en prick när kartan är långt ute, så att figurerna inte trängs. */
   liten?: boolean
+  /** Hör hemma i närheten av den här ön, fast den inte pekar på något. */
+  nara?: string
+  /** Mellansnack som säger att han är kvar. Det används först i en lång lucka. */
+  kvar?: boolean
 }
 
 const FORSTA: Klipp[] = [
@@ -391,6 +399,10 @@ export const GRINDA: string[] = ([
   "Och så tre tips från våra partner. Du kan hyra kajak, följa med på en guidad tur, eller basta på en flotte. Det bokar du här på skärmen.",
   "Ha det så bra!",
 ]).flatMap(dela)
+
+/** Ansiktet på kartan: utan hälsningen till den som klev av, och utan partnertipsen som hör till skärmen på bryggan. */
+export const GRINDA_FRAN = GRINDA.findIndex(r => r.startsWith('Här har det funnits'))
+export const GRINDA_TILL = GRINDA.findIndex(r => r.startsWith('Och så tre tips'))
 
 /**
  * Fördjupningen för den som vill veta mer. Samma mall för varje ö: siffror, tidslinje och källor.

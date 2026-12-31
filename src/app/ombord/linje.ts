@@ -88,7 +88,7 @@ export function klippHar(km: number, riktning: Riktning, klipp: Klipp, l: Linje 
   const start = l.plan[riktning][l.turer[0]]!.find(p => p[0] === klipp.id)?.[1]
   if (start === undefined) return false
   const borjar = kmVid(start, l.turer[0], riktning, l)
-  return riktning === 'ut' ? km >= borjar - 0.05 && km <= klipp.km + 0.6 : km <= borjar + 0.05 && km >= klipp.km - 0.6
+  return riktning === 'ut' ? km >= borjar - 0.05 && km <= klipp.km + 0.6 : km <= borjar + 0.05 && km >= (klipp.kmHem ?? klipp.km) - 0.6
 }
 
 const SIDA: Record<Sprak, { h: string; v: string }> = {
@@ -142,6 +142,9 @@ const PEKAR = /vänster|höger|on (your|the) (left|right)|\blinks\b|\brechts\b/i
 /** Börjar han med att peka åt vänster eller höger? Den meningen sägs bara när ön ligger där. */
 export const pekarForst = (rader: string[]): boolean => PEKAR.test(rader[0] ?? '')
 
+/** Säger att man åker samma väg. Det stämmer bara ombord och inte på kartans ansikten. */
+export const BARA_OMBORD = /samma väg som du|same way as you|same trip as you|denselben Weg gefahren wie du/i
+
 /** Så många grader från fören ön ligger, räknat åt den sida han pekar, och hur långt bort. */
 export function lagetFor(k: Klipp, km: number, riktning: Riktning, l: Linje): { grader: number; km: number } {
   const [lat, lng] = mjukPlats(km, l), a = avstand(lat, lng, k.lat!, k.lng!)
@@ -151,10 +154,14 @@ export function lagetFor(k: Klipp, km: number, riktning: Riktning, l: Linje): { 
 
 /** Ön måste ligga ungefär tvärs och nära när han säger vänster eller höger (Max 2026-12-30). */
 export const TVARS: [fran: number, till: number] = [45, 110]
+/** Snett bakom båten. */
+const BAKOM: typeof TVARS = [100, 165]
+/** En stor ö syns länge efter att man har åkt förbi, i kilometer. */
+const BAKOM_KM = 5
 export function pekarRatt(k: Klipp, km: number, riktning: Riktning, l: Linje): boolean {
   if (k.lat === undefined || k.lng === undefined) return false
-  const h = lagetFor(k, km, riktning, l), narmast = motLinjen(k.lat, k.lng, l).bortKm
-  return h.grader >= TVARS[0] && h.grader <= TVARS[1] && h.km <= Math.max(narmast * 2, narmast + 0.25)
+  const h = lagetFor(k, km, riktning, l), narmast = motLinjen(k.lat, k.lng, l).bortKm, [fran, till] = k.bakom === riktning ? BAKOM : TVARS
+  return h.grader >= fran && h.grader <= till && h.km <= (k.bakom === riktning ? BAKOM_KM : Math.max(narmast * 2, narmast + 0.25))
 }
 
 /** Vart man ska titta just nu, eller null när ön inte ligger åt något bestämt håll. */
@@ -181,6 +188,7 @@ const rakt = (k: Klipp, riktning: Riktning) => (k.id === 'vaxholm' || k.id === '
 export function vartTitta(k: Klipp, sprak: Sprak, riktning: Riktning): string {
   if (!k.sida) return ''
   if (rakt(k, riktning)) return RAKT_FRAM[sprak]
+  if (k.bakom === riktning) return `Snett bakom, ${SIDA.sv[arHoger(k, riktning) ? 'h' : 'v'].toLowerCase()}`
   return SIDA[sprak][arHoger(k, riktning) ? 'h' : 'v']
 }
 

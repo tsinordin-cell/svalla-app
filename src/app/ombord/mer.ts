@@ -1,0 +1,56 @@
+import type { Klipp, Ord, Riktning } from './data'
+import { FLER, SNACK, type Los } from './merljud'
+import type { Linje } from './linjetyp'
+import { ljudnyckel } from './linjetyp'
+
+/**
+ * Historierna utan plats på de längre turerna, och mellansnacket (2026-12-31). Ingen säger vänster eller höger.
+ *
+ * KÄLLA sopbåten: Österåkers kommunala bolag 2024 ("Totalt hämtas restavfallet från 139 öar").
+ * KÄLLA isen: Transdev 2018 ("klarar av att gå i is som är 25cm tjock").
+ * KÄLLA spriten: Stadsmuseet i Stockholm, foto F 82148 ("mer än 20000 liter sprit", mars 1930).
+ * KÄLLA Tranströmer: nobelprize.org.
+ * KÄLLA Melkorka: Laxdalingarnas saga, kapitel 12 och 13.
+ * KÄLLA kungarna, lotsarna och husen: Brännö värdshus.
+ * KÄLLA teet: Göteborgs hamn (132 expeditioner).
+ * KÄLLA sälen: Länsstyrelsen Västra Götaland.
+ * Bremer: tidningsuppgifter, därför "berättas det".
+ */
+const NAMN: Record<string, Ord> = {
+  sopbaten: { sv: 'Sopbåten', en: 'The rubbish boat', de: 'Das Müllboot' },
+  isen: { sv: 'Isen', en: 'The ice', de: 'Das Eis' },
+  spriten: { sv: 'Smuggelspriten', en: 'The smuggled spirits', de: 'Der Schmuggelschnaps' },
+  transtromer: { sv: 'Pojken på Runmarö', en: 'The boy on Runmarö', de: 'Der Junge auf Runmarö' },
+  melkorka: { sv: 'Melkorka', en: 'Melkorka', de: 'Melkorka' },
+  kungarna: { sv: 'De två kungarna', en: 'The two kings', de: 'Die zwei Könige' },
+  lotsracet: { sv: 'Lotsarnas kapplöpning', en: "The pilots' race", de: 'Das Rennen der Lotsen' },
+  bremer: { sv: 'Smugglarkungen', en: 'The king of the smugglers', de: 'Der Schmugglerkönig' },
+  teet: { sv: 'Teet från Kina', en: 'Tea from China', de: 'Tee aus China' },
+  huset: { sv: 'Husen som åkte båt', en: 'The houses that went by boat', de: 'Die Häuser, die Boot fuhren' },
+  salen: { sv: 'Sälarna', en: 'The seals', de: 'Die Robben' },
+}
+const SMAPRAT: Ord = { sv: 'Thorkel småpratar', en: 'Thorkel is chatting', de: 'Thorkel plaudert' }
+
+const los = (id: string, namn: Ord, x: Los, mer: Partial<Klipp> = {}): Klipp => ({ id, namn, sv: x.text, en: [], ...mer })
+const HALL: Riktning[] = ['ut', 'hem']
+
+const SNACKKLIPP = Object.entries(SNACK).map(([id, x]) => los(`snack-${id}`, SMAPRAT, x, { kvar: x.kvar }))
+
+/**
+ * Lägger till historierna och mellansnacket på en linje. `lanade` är historier från en annan linje som
+ * inte har någon plats. De följer med på alla språk där de är inspelade.
+ * `utanSnack` är mellansnack som inte passar berättelsen.
+ */
+export function medMer(l: Linje, egna: Array<[id: string, nara?: string]>, lanade?: { fran: Linje; id: string[] }, utanSnack: string[] = []): Linje {
+  const ljud = { ...l.ljud }, mer: Klipp[] = []
+  for (const [id, nara] of egna) {
+    mer.push(los(id, NAMN[id]!, FLER[id]!, { nara }))
+    for (const r of HALL) ljud[ljudnyckel(l, 'sv', id, r)] = FLER[id]!
+  }
+  for (const id of lanade?.id ?? []) {
+    mer.push(lanade!.fran.klipp.find(k => k.id === id)!)
+    for (const s of lanade!.fran.sprak) for (const r of HALL) ljud[ljudnyckel(l, s, id, r)] = lanade!.fran.ljud[ljudnyckel(lanade!.fran, s, id, r)]!
+  }
+  for (const [id, x] of Object.entries(SNACK)) if (!utanSnack.includes(id)) for (const r of HALL) ljud[ljudnyckel(l, 'sv', `snack-${id}`, r)] = x
+  return { ...l, ljud, mer, snack: SNACKKLIPP.filter(k => !utanSnack.includes(k.id.slice(6))) }
+}

@@ -1,0 +1,134 @@
+import type { Riktning, Sprak, Tur } from './data'
+import type { Linje } from './linjetyp'
+import { ljudnyckel } from './linjetyp'
+import { turMin } from './linje'
+
+/**
+ * Turens program. Öarna har sina fasta tider i linjens plan. Historierna utan plats läggs där det är som tystast,
+ * olika för varje språk, för allt är inte inspelat på alla. Det som ändå blir tyst längre än tre minuter fylls med mellansnack.
+ */
+export type Program = Array<[id: string, minut: number]>
+
+/** Så länge får det vara helt tyst, i minuter. */
+export const TYST_MAX = 3
+/** Så här nära en ö får inget annat börja eller sluta, i minuter. */
+export const FORE_O = 40 / 60
+/** Skeppsklockan och en andhämtning. */
+const LUFT = 0.4
+const KLOCKA = 2 / 60
+
+type Hal = { a: number; b: number; i: number }
+
+const sek = (l: Linje, s: Sprak, id: string, r: Riktning, barn: boolean): number =>
+  (l.ljud[ljudnyckel(l, s, `${barn ? 'barn-' : ''}${id}`, r)] ?? l.ljud[ljudnyckel(l, s, id, r)])!.sek / 60 + KLOCKA
+
+const arO = (l: Linje, id: string | undefined): boolean => l.klipp.some(k => k.id === id && k.lat !== undefined)
+
+/** När båten lägger till, i minuter från avgång. Då berättar han inget nytt. */
+function bryggor(l: Linje, r: Riktning, t: Tur): number[] {
+  const slut = turMin(t, r, l)
+  return l.bryggor.slice(1, -1).flatMap(b => {
+    const m = l.tider[r][t]?.find(x => x[0] === b.km)?.[1]
+    return m === undefined ? [] : [r === 'ut' ? m : slut - m]
+  })
+}
+
+/** Tystnaderna i ett program, med platsen i listan där något nytt kan läggas in. */
+function tystnader(p: Program, l: Linje, r: Riktning, t: Tur, s: Sprak, barn: boolean): Hal[] {
+  const ut: Hal[] = []
+  let a = 0
+  p.forEach(([id, start], i) => { ut.push({ a, b: start, i }); a = start + sek(l, s, id, r, barn) })
+  ut.push({ a, b: turMin(t, r, l), i: p.length })
+  return ut
+}
+
+/** Den tillåtna tiden närmast den önskade. null när det inte får plats. */
+function ledig(h: Hal, onskad: number, langd: number, fore: number, stopp: number[]): number | null {
+  let bast: number | null = null
+  for (let x = h.a + LUFT; x + langd <= h.b - fore; x += 0.05) {
+    if (stopp.some(b => x < b + 0.05 && x + langd > b - 0.05)) continue
+    if (bast === null || Math.abs(x - onskad) < Math.abs(bast - onskad)) bast = x
+  }
+  return bast === null ? null : Math.round(bast * 100) / 100
+}
+
+const minne = new Map<string, Program>()
+const kom = (nyckel: string, bygg: () => Program): Program => {
+  const har = minne.get(nyckel) ?? bygg()
+  minne.set(nyckel, har)
+  return har
+}
+
+/** Öarna och alla historier som finns på språket. */
+export const planFor = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false): Program => kom([l.id, r, t, s, barn].join(), () => {
+  const p = [...l.plan[r][t]!], mer = barn ? [] : (l.mer ?? []).filter(k => ljudnyckel(l, s, k.id, r) in l.ljud)
+  if (!mer.length) return l.plan[r][t]!
+  const stopp = bryggor(l, r, t), langst = Math.max(...mer.map(k => sek(l, s, k.id, r, false)))
+  const platser: number[] = []
+  for (const _ of mer) {
+    const hal = tystnader(p, l, r, t, s, false).sort((x, y) => y.b - y.a - (x.b - x.a))
+    for (const h of hal) {
+      const x = ledig(h, (h.a + h.b - langst) / 2, langst, arO(l, p[h.i]?.[0]) ? FORE_O : LUFT, stopp)
+      if (x === null) continue
+      // Tills alla platser är valda står den längsta historien där.
+      p.splice(h.i, 0, [mer.find(k => sek(l, s, k.id, r, false) === langst)!.id, x])
+      platser.push(x)
+      break
+    }
+  }
+  platser.sort((a, b) => a - b)
+  const val = new Map<number, string>(), fria = [...platser]
+  for (const k of mer.filter(x => x.nara)) {
+    const o = l.plan[r][t]!.find(x => x[0] === k.nara)![1]
+    const x = fria.sort((a, b) => Math.abs(a - o) - Math.abs(b - o)).shift()
+    if (x !== undefined) val.set(x, k.id)
+  }
+  fria.sort((a, b) => a - b)
+  mer.filter(x => !x.nara).forEach((k, i) => { if (fria[i] !== undefined) val.set(fria[i]!, k.id) })
+  return [...l.plan[r][t]!, ...[...val].map(([x, id]): [string, number] => [id, x])].sort((a, b) => a[1] - b[1])
+})
+
+/** Mellansnacket i den ordning det används. Hemresan börjar med andra än resan ut. */
+export function snackFor(l: Linje, r: Riktning, s: Sprak, barn: boolean): { kvar: string[]; smaprat: string[] } {
+  const alla = (l.snack ?? []).filter(k => ljudnyckel(l, s, k.id, r) in l.ljud && !(barn && k.id === 'snack-kaffe'))
+  const vrid = (x: string[]) => (r === 'ut' ? x : [...x.slice(x.length >> 1), ...x.slice(0, x.length >> 1)])
+  return { kvar: vrid(alla.filter(k => k.kvar).map(k => k.id)), smaprat: vrid(alla.filter(k => !k.kvar).map(k => k.id)) }
+}
+
+/** Lovar en ö om några minuter. Det måste stämma. */
+const LOVAR_O = 'snack-tyst2'
+
+/** Nästa snack som inte redan har sagts. `forst` är det första i en lång lucka: då säger han att han är kvar. */
+export function valjSnack(alla: ReturnType<typeof snackFor>, sagda: (id: string) => boolean, forst: boolean, tillO: number | null): string | undefined {
+  const fri = (id: string) => !sagda(id) && (id !== LOVAR_O || (tillO !== null && tillO >= 2))
+  const [a, b] = forst ? [alla.kvar, alla.smaprat] : [alla.smaprat, alla.kvar]
+  return a.find(fri) ?? b.find(fri)
+}
+
+/** Hela programmet med mellansnacket på fasta tider, för den som lyssnar ihop med andra eller följer tidtabellen. */
+export const medSnack = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false): Program => kom([l.id, r, t, s, barn, 'snack'].join(), () => {
+  const p = planFor(l, r, t, s, barn), alla = snackFor(l, r, s, barn), stopp = bryggor(l, r, t), sagda = new Set<string>()
+  if (!alla.smaprat.length) return p
+  const nya: Program = []
+  for (const h of tystnader(p, l, r, t, s, barn)) {
+    const o = arO(l, p[h.i]?.[0]), antal = Math.ceil((h.b - h.a) / (TYST_MAX - 0.25)) - 1
+    if (h.b - h.a <= TYST_MAX) continue
+    let a = h.a
+    for (let n = 0; n < antal; n++) {
+      const onskad = a + (h.b - a) / (antal - n + 1)
+      const id = valjSnack(alla, x => sagda.has(x), antal > 1 && n === 0, o ? h.b - onskad : null)
+      if (!id) break
+      const langd = sek(l, s, id, r, false), x = ledig({ ...h, a }, onskad, langd, o ? FORE_O : LUFT, stopp)
+      if (x === null) break
+      sagda.add(id); nya.push([id, x]); a = x + langd
+    }
+  }
+  return [...p, ...nya].sort((a, b) => a[1] - b[1])
+})
+
+/**
+ * Följer han telefonens position kommer båten aldrig precis på minuten. Då räknas den riktiga tystnaden:
+ * `tyst` är minuter sedan han sa något, `kvar` minuter till nästa historia. Svaret är om det är dags att säga något.
+ */
+export const dagsAttPrata = (tyst: number, kvar: number): boolean =>
+  kvar >= FORE_O + 0.25 && tyst + kvar > TYST_MAX && (tyst >= TYST_MAX - 0.4 || (kvar <= FORE_O + 0.45 && tyst > 0.6))

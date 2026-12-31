@@ -2,16 +2,17 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { FRAGA_FORE, FRAGOR } from './fragor'
-import { LINJER, VAXHOLM, LJUD, linjeMed } from './linjer'
+import { ALLA_TURER, LINJER, VAXHOLM, LJUD, linjeMed } from './linjer'
 import { LJUD16 } from './linje16ljud'
 import { LJUD281 } from './linje281ljud'
 import { byggLjud, inspelade, ljudnyckel } from './linjetyp'
-import { KANNETECKEN } from './data'
+import { GRINDA, GRINDA_FRAN, GRINDA_TILL, KANNETECKEN } from './data'
+import { hoppaTill } from './rost'
 import { VAXHOLM_DE } from './vaxholmde'
 import { VAXHOLM_BARN } from './vaxholmbarn'
 import { STAMPEL } from './fler'
 import { byggTakt } from './takt'
-import { avstand, gissaTur, hoppaOver, kannetecken, klippHar, kmVid, lagetFor, meningar, meningVid, pekarForst, pekarRatt, svaret, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
+import { avstand, BARA_OMBORD, gissaTur, hoppaOver, kannetecken, klippHar, kmVid, lagetFor, meningar, meningVid, pekarForst, pekarRatt, svaret, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
 
 const NYA = LINJER.filter(l => l.id !== 'vaxholm').flatMap(l => l.sprak.map(s => ({ l, s, ljud: (l.id === 'sandhamn' ? LJUD16 : LJUD281)[s]! })))
 const HALL = ['ut', 'hem'] as const
@@ -72,7 +73,7 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
   // Vaxholm ligger bakom båten på hemvägen och husen på Bratten ses bara från kajen. Där hoppas meningen över tills den är omskriven.
   const UTAN_PEK = ['vaxholm hem vaxholm', 'vrango ut bratten', 'vrango hem bratten']
   it('pekar bara när ön ligger tvärs, på rätt sida och nära, på alla turer och språk', () => {
-    for (const l of LINJER) for (const r of HALL) for (const t of l.turer) for (const [id, start] of l.plan[r][t]!) {
+    for (const l of ALLA_TURER) for (const r of HALL) for (const t of l.turer) for (const [id, start] of l.plan[r][t]!) {
       const k = l.klipp.find(x => x.id === id)!
       for (const [s, barn] of [...l.sprak.map(x => [x, false] as const), ...l.barn.map(x => [x, true] as const)]) {
         const rader = meningar(k, s, r, barn), namn = `${l.id} ${r} ${t} ${id} ${s}${barn ? ' barn' : ''}`
@@ -90,7 +91,7 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
     }
   })
   it('har en färdplan där båten glider hela tiden och är framme när historien börjar', () => {
-    for (const l of LINJER) for (const r of HALL) for (const t of l.turer) {
+    for (const l of ALLA_TURER) for (const r of HALL) for (const t of l.turer) {
       const f = byggTakt(l, t, r, id => l.ljud[ljudnyckel(l, 'sv', id, r)]!.sek), namn = `${l.id} ${r} ${t}`
       f.start.forEach(([id, sek], i) => {
         if (i) expect(f.km(sek), `${namn} ${id}`).toBeCloseTo(kmVid(l.plan[r][t]![i]![1], t, r, l), 5)
@@ -197,7 +198,7 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
   })
   it('har olika nycklar för varje linje', () => {
     expect(ljudnyckel(VAXHOLM, 'sv', 'hej', 'ut')).toBe('sv-hej-ut')
-    expect(Object.keys(LJUD).length).toBe(LINJER.reduce((n, l) => n + Object.keys(l.ljud).length, 0))
+    expect(Object.keys(LJUD).length).toBe(ALLA_TURER.reduce((n, l) => n + Object.keys(l.ljud).length, 0))
   })
 })
 
@@ -263,18 +264,36 @@ describe('Thorkelansiktena', () => {
   })
 })
 
+describe('Ansiktena utan båt', () => {
+  it('hoppar över det som bara stämmer ombord', () => {
+    for (const s of VAXHOLM.sprak) expect(meningar(VAXHOLM.klipp.find(k => k.id === 'fjader')!, s, 'ut').filter(r => BARA_OMBORD.test(r)), s).toHaveLength(1)
+    expect(GRINDA[GRINDA_FRAN]).toBe('Här har det funnits gårdar sedan början av sextonhundratalet.')
+    expect(GRINDA.slice(GRINDA_FRAN, GRINDA_TILL).join(' ')).not.toMatch(/partner|klev av/)
+    expect([hoppaTill(1, [[2, 4]]), hoppaTill(2, [[2, 4]]), hoppaTill(4, [[2, 4]]), hoppaTill(9, [[8, Infinity]])]).toEqual([null, 4, null, Infinity])
+  })
+})
+
 describe('fyra val före svaret', () => {
   it('har fyra olika val på alla språk, och rätt svar är det Thorkel säger', () => {
     for (const l of LINJER) for (const s of ['sv', 'en', 'de'] as const) {
-      const f = FRAGOR[l.id]
+      const f = FRAGOR[l.id] as Required<(typeof FRAGOR)['vaxholm']>
       expect(new Set(f[s].val).size).toBe(4)
       expect(f[s].val[f.ratt]).toBeTruthy()
       expect([f[s].fraga, ...f[s].val].join(' ')).not.toMatch(/[-–—]/)
     }
     expect(FRAGOR.vrango.sv.val[FRAGOR.vrango.ratt]).toBe('Donsö')
   })
+  it('har fyra val till Resan 1719, bara på svenska', () => {
+    const f = FRAGOR.resan1719, l = linjeMed('resan1719')
+    expect(f.sv.val[f.ratt]).toBe('Den ligger vid Vaxholm')
+    expect(svaret(l, 'sv', 'ut', false).text[0]).toBe('Den låg vid Vaxholm.')
+    expect(l.sprak).toEqual(['sv'])
+    expect(gissaTur({ latitude: 59.28631, longitude: 18.70476 })?.linje.id).toBe('sandhamn')
+    expect(vartTitta(l.klipp.find(k => k.id === 'runmaro')!, 'sv', 'ut')).toBe('Snett bakom, till höger')
+    expect(vartTitta(l.klipp.find(k => k.id === 'runmaro')!, 'sv', 'hem')).toBe('Till vänster')
+  })
   it('hinner visas i tystnaden före svaret på varje tur', () => {
-    for (const l of LINJER) for (const r of ['ut', 'hem'] as const) for (const t of l.turer) {
+    for (const l of ALLA_TURER) for (const r of ['ut', 'hem'] as const) for (const t of l.turer) {
       const p = l.plan[r][t]!, i = p.findIndex(x => x[0] === l.svar.id), svar = p[i]![1]
       const langst = Math.max(...p.slice(0, i).map((x, k) => p[k + 1]![1] - Math.max(svar - FRAGA_FORE, x[1] + 0.75)))
       expect(langst, `${l.id} ${r} ${t}`).toBeGreaterThan(0.4)

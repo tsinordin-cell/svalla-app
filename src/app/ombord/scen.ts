@@ -453,11 +453,11 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       const cos = Math.cos((b[0] * Math.PI) / 180)
       const meter = Math.hypot((vy.lng - b[1]) * cos, vy.lat - b[0]) * 111_320
       // En missad historia ligger långt bakom båten. Då går kameran ett varv runt ön i stället.
-      if (meter > 2600) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13.3, p: 58, b: 20 + snurr * 3.2 }
+      if (meter > 2600 && !pekar) return { c: [vy.lng, vy.lat], z: vy.zoom ?? 13.3, p: 58, b: 20 + snurr * 3.2 }
       const plats = (map.getContainer().clientWidth - hoger) * 0.4
       const z = Math.log2((plats * 40_075_016 * cos) / (512 * Math.max(200, meter)))
       const f = z < 13.5 ? 0.5 : 0.42
-      return { c: [b[1] + (vy.lng - b[1]) * f, b[0] + (vy.lat - b[0]) * f], z: Math.min(13.5, Math.max(12, z)), p: 60, b: kurs + sida }
+      return { c: [b[1] + (vy.lng - b[1]) * f, b[0] + (vy.lat - b[0]) * f], z: Math.min(13.5, Math.max(pekar ? 10.8 : 12, z)), p: 60, b: kurs + sida }
     }
     return { c: b ? [b[1], b[0]] : start.center, z: 12.9, p: 58, b: kurs + sida }
   }

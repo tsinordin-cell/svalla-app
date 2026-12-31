@@ -2,8 +2,10 @@ import { BRYGGOR, KLIPP, LANGD_KM, LJUDFILER, PLAN, RUTT, TIDER } from './data'
 import { inspelade, type Linje, type Ljudfil } from './linjetyp'
 import { SANDHAMN } from './linje16'
 import { VRANGO } from './linje281'
+import { RESAN1719 } from './linje1719'
+import { medMer } from './mer'
 
-export const VAXHOLM: Linje = {
+export const VAXHOLM: Linje = medMer({
   id: 'vaxholm', start: 'Strömkajen', mal: 'Vaxholm', hemOrt: 'Stockholm',
   klipp: KLIPP, rutt: RUTT, langdKm: LANGD_KM, lat0: 59.36, bryggor: BRYGGOR,
   turer: ['55', '80'], tider: { ut: TIDER, hem: TIDER }, plan: PLAN, ljud: LJUDFILER,
@@ -15,10 +17,17 @@ export const VAXHOLM: Linje = {
   // Läst 2026-12-30: "Waxholmsbolaget byter tidtabell fyra gånger om året".
   tidtabell: { bolag: 'Waxholmsbolaget', url: 'https://waxholmsbolaget.se/reseplanering/tidtabeller' },
   vidare: [['vaxholm', 'Vaxholm', 'vaxholm'], ['grinda', 'Grinda', 'grinda'], ['fjaderholmarna', 'Fjäderholmarna', 'fjader']],
-}
+}, [])
 
-export const LINJER: Linje[] = [VAXHOLM, SANDHAMN, VRANGO]
-export const linjeMed = (id: string | null): Linje => LINJER.find(l => l.id === id) ?? VAXHOLM
+export const LINJER: Linje[] = [
+  VAXHOLM,
+  medMer(SANDHAMN, [['transtromer', 'runmaro'], ['sopbaten'], ['isen'], ['spriten']], { fran: VAXHOLM, id: ['oar', 'semafor', 'orn'] }),
+  medMer(VRANGO, [['melkorka'], ['kungarna'], ['lotsracet'], ['bremer'], ['teet'], ['huset'], ['salen']]),
+]
+/** En annan berättelse på en av båtarna. Kaffe och flaggstänger hör inte hemma på flykt från ryssarna. */
+export const VARIANTER: Linje[] = [medMer(RESAN1719, [], undefined, ['kaffe', 'hus', 'flaggstang'])]
+export const ALLA_TURER: Linje[] = [...LINJER, ...VARIANTER]
+export const linjeMed = (id: string | null): Linje => ALLA_TURER.find(l => l.id === id) ?? VAXHOLM
 
 /** Alla inspelningar, för spelaren i rost.ts. */
-export const LJUD: Record<string, Ljudfil> = Object.assign({}, ...LINJER.map(l => l.ljud))
+export const LJUD: Record<string, Ljudfil> = Object.assign({}, ...ALLA_TURER.map(l => l.ljud))

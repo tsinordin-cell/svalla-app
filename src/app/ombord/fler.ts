@@ -354,6 +354,6 @@ export const BARN: Record<string, { en: string[] }> = {
 export const STAMPEL = {
   kastell: 'flag', beck: 'wrench', waldemar: 'palette', finnboda: 'ship', kvarn: 'building', blockhus: 'lock', milles: 'sparkles', fjader: 'sailboat',
   hasselud: 'tree', gashaga: 'home', hoggarn: 'fuel', tynningo: 'sun', vaxholm: 'castle',
-  berghamn: 'compass', runmaro: 'tree', ekno: 'binoculars', sandhamn: 'home',
+  berghamn: 'compass', fjard: 'ship', runmaro: 'tree', ekno: 'binoculars', sandhamn: 'home',
   aspero: 'island', kopstadso: 'ship', bratten: 'sparkles', donso: 'fuel', vrango: 'flag',
 } as const

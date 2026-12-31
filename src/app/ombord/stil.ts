@@ -71,6 +71,8 @@ export const OB_CSS = `
 .ob-lista{list-style:none;margin:8px 0 0;padding:0}
 .ob-lista li+li{border-top:1px solid var(--ob-linje)}
 .ob-rad{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;padding:11px 0;min-height:72px}
+.ob-rad-ikon{width:76px;height:56px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--ob-linje);color:var(--txt2)}
+.ob-missad .ob-rad-ikon{width:52px;height:44px;border-radius:8px}
 .ob-rad img{width:76px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:var(--ob-linje)}
 .ob-rad-namn{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.25;color:var(--txt)}
 .ob-rad small{display:block;font-size:14px;font-weight:400;color:var(--txt3);margin-top:2px}
@@ -117,6 +119,7 @@ export const OB_CSS = `
 .ob-still-inne~.ob-scen .ob-laddar{display:none}
 .ob-scen{--ob-vatten:#aad3df;background:var(--ob-vatten)}
 .ob-missad.ob-hem{margin:0 0 14px;padding:12px 14px}
+.ob-scen[data-eld] .ob-himmel{background:linear-gradient(color-mix(in srgb,orangered 26%,transparent),transparent 46%)}
 .ob-sankt{pointer-events:none}
 .ob-sankt>div{position:relative;width:180px;height:96px;opacity:0;transition:opacity .8s}
 .ob-sankt>.ob-sankt-pa{opacity:1}
@@ -155,6 +158,11 @@ export const OB_CSS = `
 .ob-pratar>span+span{opacity:1;transform:none}
 .ob-figur>span+span i{width:2.5px;height:11px;border-radius:2px;background:white;animation:ob-stapel .9s ease-in-out infinite;transform-origin:50% 50%}
 .ob-figur i:nth-child(2){animation-delay:-.55s!important}.ob-figur i:nth-child(3){animation-delay:-.25s!important}.ob-figur i:nth-child(4){animation-delay:-.7s!important}
+.ob-figur::after{content:'z z';position:absolute;right:-8px;top:-9px;font:800 15px/1 inherit;font-family:inherit;color:var(--txt2);opacity:0;pointer-events:none}
+.ob-slumrar>span:first-child{animation:ob-slumra 4.8s ease-in-out infinite;transform-origin:50% 90%}
+.ob-slumrar::after{animation:ob-zz 4.8s ease-out infinite}
+@keyframes ob-slumra{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(1.5px)}}
+@keyframes ob-zz{0%,15%{opacity:0;transform:translate(-6px,8px) scale(.7)}45%{opacity:.95}85%,100%{opacity:0;transform:translate(6px,-6px) scale(1.1)}}
 @keyframes ob-stapel{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .ob-resa{position:relative;height:30px;margin:12px 22px 0}
 .ob-resa::before,.ob-resa-gjord{content:'';position:absolute;left:0;bottom:4px;height:4px;border-radius:2px;width:100%;background:var(--ob-linje)}
@@ -256,6 +264,7 @@ export const OB_CSS = `
 .ob-klockval[aria-checked="true"] i::before{transform:translateX(18px)}
 .ob-prov{display:flex;width:fit-content;margin:4px auto 0;padding:0 12px}
 .ob[data-fas="start"]{--ark-topp:max(34svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 340px))}
+.ob-snabb .ob-seg button{white-space:nowrap;padding-left:4px;padding-right:4px}
 .ob-snabb{display:grid;gap:8px;margin-top:14px}
 .ob .ob-innehall .ob-h2-start{margin:16px 0 10px;font-size:16px;line-height:22px}
 .ob-tva-start{grid-template-columns:1.3fr 1fr}
@@ -315,7 +324,7 @@ export const OB_CSS = `
 .ob-langt .ob-nal.ob-nal-liten:not(.ob-nal-nu) .ob-pin{width:14px;height:14px;border-width:2.5px;background:var(--ob-knapp)}
 .ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-pin u,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-stang,.ob-langt .ob-nal-liten:not(.ob-nal-nu) .ob-fot{display:none}
 .ob-langt .ob-nal-liten.ob-nal-klar .ob-pin{background:var(--acc)}
-@media (prefers-reduced-motion:reduce){.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-pil,.ob-text span,.ob-ser,.ob-stampel,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ob-slumrar::after{opacity:.9}.ob-slumrar>span:first-child,.ob-slumrar::after,.ob-ark,.ob-innehall{transition:none}.ob-vykort,.ob-pil,.ob-text span,.ob-ser,.ob-stampel,.ob-gung,.ob-gung b,.ob-resa img,.ob-nal-nu .ob-pin,.ob-figur i,.ob-moln,.ob-masar,.ob-masar svg,.ob-hav-bat,.ob-hav-sol{animation:none!important}}
 @media (max-width:350px){.ob-glas{padding-left:12px;padding-right:12px;gap:6px}.ob-flikar{gap:0}.ob-flikar a{padding:0 6px}.ob-kallor{left:12px;right:12px;white-space:normal}}
 @media (min-width:900px){
   .ob-grid{display:grid;grid-template-columns:minmax(0,1fr) 460px;height:100vh}

@@ -61,7 +61,7 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
   // Klockan och platsen avgör, inte sajtens tema. Kollas varje minut, så att solen kan gå ned under resan.
   const [, setKoll] = useState(0)
   useEffect(() => { const id = window.setInterval(() => setKoll(n => n + 1), 60_000); return () => window.clearInterval(id) }, [])
-  const ljus = valtLjus(window.location.search) ?? (egen ? ljusUte(new Date(), egen.lat, egen.lng) : ljusUte(new Date(), linje.lat0, linje.rutt[linje.rutt.length >> 1]![1]))
+  const ljus = valtLjus(window.location.search) ?? (egen ? ljusUte(new Date(), egen.lat, egen.lng) : linje.mork ? 'kvall' : ljusUte(new Date(), linje.lat0, linje.rutt[linje.rutt.length >> 1]![1]))
 
   // Byts tur eller ljus byggs en ny karta ovanpå den gamla. Den tonas in när den är färdig, så det blir aldrig tomt.
   useEffect(() => {
@@ -103,7 +103,7 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
     }
   // Allt annat som ändras skickas in nedan.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [linje.id, ljus])
+  }, [linje.variantAv ?? linje.id, ljus])
   useEffect(() => () => { synlig.current?.s.bort(); synlig.current?.lager.remove(); synlig.current = null }, [])
 
   // När sidan är lugn hämtas rutorna för de andra turerna och för vägen framåt.
@@ -127,7 +127,7 @@ export default function OmbordKarta({ nalar, bat, linje = VAXHOLM, vy, tackt, lu
 
   if (fel) return <div className="ob-yta"><KartaUtanWebGL text="Den här webbläsaren saknar stöd för kartgrafik. Thorkel går att lyssna på ändå." /></div>
   return (
-    <div className={klar ? 'ob-scen ob-scen-klar' : 'ob-scen'} data-ljus={ljus}>
+    <div className={klar ? 'ob-scen ob-scen-klar' : 'ob-scen'} data-ljus={ljus} data-eld={linje.mork || undefined}>
       <div ref={ruta} className="ob-yta" role="region" aria-label={etikett} />
       <div className="ob-himmel" aria-hidden>
         <span className="ob-moln" /><span className="ob-moln ob-moln-2" />

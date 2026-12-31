@@ -22,8 +22,8 @@ const TYST_SVAR = 14
 /** Lagom fart på kartan, i kilometer per sekund. */
 const LAGOM = 0.075
 
-export function byggTakt(l: Linje, tur: Tur, riktning: Riktning, langd: (id: string) => number): Takt {
-  const plan = l.plan[riktning][tur]!, slutMin = turMin(tur, riktning, l)
+export function byggTakt(l: Linje, tur: Tur, riktning: Riktning, langd: (id: string) => number, plan: Array<[string, number]> = l.plan[riktning][tur]!): Takt {
+  const slutMin = turMin(tur, riktning, l)
   const x = [0], y = [kmVid(0, tur, riktning, l)], start: Takt['start'] = []
   plan.forEach(([id], i) => {
     const w = x.at(-1)!, sek = langd(id), nasta = plan[i + 1]

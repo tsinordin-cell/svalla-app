@@ -6,7 +6,7 @@
  */
 import Icon from '@/components/Icon'
 import type { Sprak } from './data'
-import { FRAGOR } from './fragor'
+import { fragaFor, FRAGOR } from './fragor'
 import type { LinjeId } from './linjetyp'
 
 const T = {
@@ -16,7 +16,7 @@ const T = {
 } as const
 
 export default function Fragan({ linje, sprak, vald, valj }: { linje: LinjeId; sprak: Sprak; vald: number | null; valj: (i: number) => void }) {
-  const f = FRAGOR[linje][sprak]
+  const f = fragaFor(linje, sprak)
   return (
     <div className="ob-gissa" role="group" aria-label={f.fraga}>
       <strong>{f.fraga}</strong>
@@ -29,6 +29,6 @@ export default function Fragan({ linje, sprak, vald, valj }: { linje: LinjeId; s
 /** Efter svaret: hur gick det? Den som inte gissade ser ingenting. */
 export function Facit({ linje, sprak, vald }: { linje: LinjeId; sprak: Sprak; vald: number | null }) {
   if (vald === null) return null
-  const f = FRAGOR[linje], ratt = vald === f.ratt
-  return <p className="ob-facit"><Icon name={ratt ? 'check' : 'info'} size={16} stroke={2.6} />{ratt ? T[sprak].ratt : `${T[sprak].fel}: ${f[sprak].val[vald]}`}</p>
+  const ratt = vald === FRAGOR[linje].ratt
+  return <p className="ob-facit"><Icon name={ratt ? 'check' : 'info'} size={16} stroke={2.6} />{ratt ? T[sprak].ratt : `${T[sprak].fel}: ${fragaFor(linje, sprak).val[vald]}`}</p>
 }

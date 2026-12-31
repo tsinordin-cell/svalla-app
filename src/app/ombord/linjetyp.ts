@@ -1,13 +1,17 @@
 import { SPRAK, type Klipp, type Ord, type Riktning, type Sprak, type Tur } from './data'
 import type { Inspelningar } from './linje16ljud'
 
-export type LinjeId = 'vaxholm' | 'sandhamn' | 'vrango'
+export type LinjeId = 'vaxholm' | 'sandhamn' | 'vrango' | 'resan1719'
 /** `tider` är när varje mening börjar och `sek` hur lång filen är, i sekunder. */
 export type Ljudfil = { src: string; tider: number[]; sek: number }
 
 /** Allt som skiljer en båtlinje från en annan. Sidan, kartan och räkningen är desamma. */
 export type Linje = {
   id: LinjeId
+  /** En annan berättelse på samma båt. Den väljs under den linjen, och positionen gissar aldrig på den. */
+  variantAv?: LinjeId
+  /** Kartan är i kvällsljus hela resan, för berättelsens skull. */
+  mork?: boolean
   start: string
   mal: string
   /** Det korta namnet på vägen hem, i valet "Vart ska du?". */
@@ -30,6 +34,10 @@ export type Linje = {
   /** När varje historia börjar, i minuter från avgång. */
   plan: Record<Riktning, Partial<Record<Tur, Array<[string, number]>>>>
   ljud: Record<string, Ljudfil>
+  /** Historier utan plats som läggs in där det är som tystast, se fardplan.ts. De behöver inte finnas på alla språk. */
+  mer?: Klipp[]
+  /** Det korta mellan historierna, när det annars blir tyst för länge. */
+  snack?: Klipp[]
   /** Räknas fram ur inspelningarna, se `inspelade`. Andra språk går inte att välja, så att telefonens röst aldrig tar över i smyg. */
   sprak: Sprak[]
   /** Språk där hela barnspåret är inspelat. */

@@ -158,11 +158,17 @@ type Uppdrag = {
   vanta?: number
   /** Hoppa in så här många sekunder in i historien, så att flera telefoner spelar samtidigt. */
   fran?: number
+  /** Bitar som hoppas över, i sekunder. Den sista kan gå till slutet, `Infinity`. */
+  hopp?: Array<[fran: number, till: number]>
   /** Var i historien man ska vara just nu, i sekunder. Telefoner är olika snabba att börja spela, så läget rättas en gång. */
   takt?: () => number
   vidMening: (i: number) => void
   klar: () => void
 }
+
+/** Vart ljudet ska hoppa om det är inne i en bit som inte ska höras. null när det är rätt som det är. */
+export const hoppaTill = (sek: number, hopp: Array<[number, number]> = []): number | null =>
+  hopp.find(([fran, till]) => sek >= fran - 0.03 && sek < till - 0.01)?.[1] ?? null
 
 /** Meningen som sägs. Den byts en aning före, så att ögat hinner med. */
 export function meningNu(tider: number[], sek: number): number {
@@ -186,12 +192,14 @@ export function las(o: Uppdrag) {
   const fil = LJUD[o.nyckel]
   if (!o.ljud && fil) {
     // Utan ljud går texten på samma tider som rösten.
-    const noll = performance.now() - (o.fran ?? 0) * 1000
+    let noll = performance.now() - (o.fran ?? 0) * 1000
     const nu = () => (performance.now() - noll) / 1000
     vidare = nu
     let i = -1
     const visa = () => {
-      const n = meningNu(fil.tider, nu())
+      const till = hoppaTill(nu(), o.hopp)
+      if (till !== null) noll -= (Math.min(till, fil.sek) - nu()) * 1000
+      const n = till === Infinity ? i : meningNu(fil.tider, nu())
       if (n !== i) { i = n; o.vidMening(n) }
       if (nu() >= fil.sek) { if (min === gang) { stada?.(); stada = null; vidare = null; o.klar() } }
     }
@@ -207,7 +215,10 @@ export function las(o: Uppdrag) {
     let bild = 0, borjat = false
     vidare = () => (borjat ? a.currentTime : o.fran ?? 0)
     const visa = () => {
-      if (!borjat) return
+      if (!borjat || min !== gang) return
+      const till = hoppaTill(a.currentTime, o.hopp)
+      if (till === Infinity) { slut(); if (min === gang) a.pause(); return }
+      if (till !== null) { a.currentTime = till; return }
       const n = meningNu(fil.tider, a.currentTime)
       if (n !== i) { i = n; o.vidMening(n) }
     }
