@@ -45,6 +45,7 @@
  * KÖR
  *   node scripts/bygg-finmask.mjs --cache=<mapp>     skriver filen
  *   node scripts/bygg-finmask.mjs --torr             räknar, skriver inget
+ *   node scripts/bygg-finmask.mjs --stracka=<id>     en annan kuststräcka än Stockholm
  * Kartrutorna hämtas från tiles.openfreemap.org och sparas i cachemappen.
  * Hela rastret är cirka 16 800 kartrutor. Med fylld cache tar körningen ett
  * par minuter på fyra kärnor.
@@ -56,9 +57,12 @@ import { fileURLToPath } from 'node:url'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { vattenraster, maskfonster, FORVALD_CACHE, BRYGGA_MARGINAL_M, MASKFONSTER_RUTOR } from './lib/kartvatten.mjs'
+import { strackansFiler } from './lib/stracka.mjs'
 
 const ROT = fileURLToPath(new URL('..', import.meta.url))
-const UT = join(ROT, 'src/lib/data/land-finmask.json')
+// Stockholms filer, eller en annan kuststräckas med --stracka=<id> (scripts/lib/stracka.mjs).
+const FILER = strackansFiler(ROT)
+const UT = FILER.fil('land-finmask.json')
 /** Så nära land enligt kartan får en linje gå, i meter. En koordinat med fem decimaler är cirka 1 m grov. */
 const MARGINAL_M = 5
 const DEL = 5 // delrutor per sida
@@ -69,10 +73,11 @@ const flagga = namn => process.argv.find(a => a.startsWith(`--${namn}=`))?.slice
 const cache = flagga('cache') ?? FORVALD_CACHE
 const TORR = process.argv.includes('--torr')
 
-const R = JSON.parse(readFileSync(join(ROT, 'src/lib/data/land-raster.json'), 'utf8'))
+const R = FILER.las('land-raster.json')
 const BITS = Buffer.from(R.bits, 'base64')
 const land = i => (BITS[i >> 3] & (1 << (i & 7))) !== 0
-const zon = JSON.parse(readFileSync(join(ROT, 'src/lib/data/passagezoner.json'), 'utf8'))
+// En ny sträcka har inga passagezoner förrän en passage har öppnats i den.
+const zon = FILER.las('passagezoner.json', { land: [], vatten: [] })
 const ZON = new Set([...zon.land, ...zon.vatten])
 const { s: S, w: W } = R.bbox
 
@@ -163,7 +168,7 @@ if (process.env.FINMASK_BARN) {
 const mapp = mkdtempSync(join(tmpdir(), 'finmask-'))
 try {
   await Promise.all(Array.from({ length: PROCESSER }, (_, nr) => new Promise((klar, fel) => {
-    const barn = fork(fileURLToPath(import.meta.url), [`--cache=${cache}`], {
+    const barn = fork(fileURLToPath(import.meta.url), [`--cache=${cache}`, ...FILER.flagga], {
       env: { ...process.env, FINMASK_BARN: `${nr}|${join(mapp, `del-${nr}.jsonl`)}` },
     })
     barn.on('exit', kod => (kod === 0 ? klar() : fel(new Error(`delprocess ${nr} slutade med kod ${kod}`))))
