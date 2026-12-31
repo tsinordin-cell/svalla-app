@@ -45,6 +45,13 @@ export const ID = 'landsort-vastervik'
 export const NAMN = 'Landsort till Västervik'
 
 /**
+ * Allt vatten i rastret är hav: insjöar, åar och kanaler är land. Därför kan
+ * inlandsspärren för ruttens ändar fråga kartan (baraHav i kuststrackor.ts).
+ * strackaLandsortVastervik.test.ts håller i det med Glan och Yxningen.
+ */
+export const BARA_HAV = true
+
+/**
  * Sträckans yta: rastrets egen (bbox i land-raster.json). Står här som tal,
  * så att sträckan kan väljas utan att underlaget läses. Stämmer talen inte
  * med rastret kastar registret när kartan byggs, och

@@ -83,6 +83,14 @@ export type Kuststracka = {
    * med. Ett namn står bara i en sträcka.
    */
   passager(): Passage[]
+  /**
+   * Är allt vatten i kartan hav? Då är en punkt med farbart vatten nära också
+   * nära havet, och inlandsspärren för ruttens ändar frågar kartan
+   * (andenVidHavet i seaPathfinder.ts). Stockholms karta har Mälaren och andra
+   * sjöar som vatten: där är svaret nej, och spärren mäter avståndet till
+   * ledgrafens noder som förut.
+   */
+  readonly baraHav: boolean
 }
 
 const INGA_OMRADEN: Omradesfil = { _meta: { hamtad: '' }, omraden: [] }
@@ -100,8 +108,9 @@ export function nyStracka(
   skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
   broar: () => Brofil = () => INGA_BROAR,
   passager: () => Passage[] = () => [],
+  baraHav = false,
 ): Kuststracka {
-  return { id, namn, omfang: karta.omfang, karta, byggd: () => true, skyddsomraden: enGang(skyddsomraden), broar: enGang(broar), passager: enGang(passager) }
+  return { id, namn, omfang: karta.omfang, karta, byggd: () => true, skyddsomraden: enGang(skyddsomraden), broar: enGang(broar), passager: enGang(passager), baraHav }
 }
 
 /**
@@ -114,10 +123,11 @@ export function latStracka(
   skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
   broar: () => Brofil = () => INGA_BROAR,
   passager: () => Passage[] = () => [],
+  baraHav = false,
 ): Kuststracka {
   let k: Landmask | null = null
   return {
-    id, namn, omfang,
+    id, namn, omfang, baraHav,
     get karta(): Landmask {
       if (k) return k
       const ny = bygg()
@@ -163,6 +173,7 @@ export const LANDSORT_VASTERVIK: Kuststracka = latStracka(
   landsortVastervik.skyddsomraden,
   landsortVastervik.broar,
   landsortVastervik.passager,
+  landsortVastervik.BARA_HAV,
 )
 
 /** Stockholms sträcka, för tester och skript som sätter ihop en egen lista med medStrackor. */

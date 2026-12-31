@@ -517,3 +517,69 @@ describe('trånga sund längs en rutt, per sträcka', () => {
     expect(handelo[0]!.anmarkning).toMatch(/5,0 m segelfri höjd och 11 m fri bredd/)
   })
 })
+
+describe('inlandsspärren för ruttens ändar, per sträcka', () => {
+  // VARFÖR (2026-12-31): spärren mätte avståndet till närmaste nod i
+  // ledgrafen. Den är tät i Stockholm och gles söderut. MÄTT: en punkt i
+  // öppet hav utanför Arkösund fick ingen rutt, fast den ligger i vatten.
+  // I en sträcka där kartan bara har hav svarar kartan i stället: rutten ska
+  // börja inom 500 m från punkten (andenVidHavet i seaPathfinder.ts).
+  const BADA = [STOCKHOLMS_KUST, LANDSORT_VASTERVIK]
+  const HAVET: Punkt = [58.45, 17.1]
+  const BRAVIKEN: Punkt = [58.6, 16.85]
+  const sok = (a: Punkt, b: Punkt) => findSeaPathWithQuality(a[0], a[1], b[0], b[1], { utanFardiga: true })
+
+  it('Stockholm mäter mot ledgrafen som förut, och söderns karta har bara hav', () => {
+    expect(STOCKHOLMS_KUST.baraHav).toBe(false)
+    expect(LANDSORT_VASTERVIK.baraHav).toBe(true)
+    // Det som gör att kartan kan svara: sjöarna är land i den.
+    for (const [namn, lat, lng] of INSJO) expect(karta.pointOnLand(lat, lng), namn).toBe(true)
+  })
+
+  it('en punkt i öppet hav långt från ledgrafens noder får en rutt, åt båda håll', () => {
+    medStrackor(BADA, () => {
+      for (const [a, b] of [[HAVET, BRAVIKEN], [BRAVIKEN, HAVET]] as const) {
+        const r = sok(a, b)
+        expect(r.quality).toBe('grid')
+        expect(r.path![0]).toEqual(a)
+        expect(r.path![r.path!.length - 1]).toEqual(b)
+      }
+    })
+  })
+
+  it('en punkt på kajen intill vattnet får en rutt, som börjar i vattnet nära den', () => {
+    // Oxelösunds hamnbassäng är land i rastret: bassängens mitt ligger 72 m från där rutten börjar.
+    const kaj: Punkt = [58.65781, 17.11195]
+    medStrackor(BADA, () => {
+      expect(karta.pointOnLand(kaj[0], kaj[1])).toBe(true)
+      const r = sok(kaj, HAVET)
+      expect(r.quality).toBe('grid')
+      const m = Math.hypot((r.path![0]![0] - kaj[0]) * 111_320, (r.path![0]![1] - kaj[1]) * 111_320 * Math.cos((kaj[0] * Math.PI) / 180))
+      expect(m).toBeLessThan(500)
+    })
+  })
+
+  it('en insjö, en stad vid en å och en punkt i inlandet får ingen rutt, varken som start eller mål', () => {
+    const INLAND: Array<[string, number, number]> = [
+      ['Glan', 58.63, 16.165], ['Yxningen', 58.33, 16.3], ['Söderköping', 58.48, 16.32], ['Norrköpings centrum', 58.5877, 16.1924], ['Vikbolandet', 58.53, 16.7],
+    ]
+    medStrackor(BADA, () => {
+      for (const [namn, lat, lng] of INLAND) {
+        expect(sok([lat, lng], BRAVIKEN).quality, `${namn} som start`).toBe('unavailable')
+        expect(sok(BRAVIKEN, [lat, lng]).quality, `${namn} som mål`).toBe('unavailable')
+      }
+    })
+  })
+
+  it('över skarven gäller varje sträckas egen regel för sin ände', () => {
+    const sandhamn = DEPARTURES.find(d => d.id === 'sandhamn')!
+    medStrackor(BADA, () => {
+      // Stockholms ände är en hamn i listan, söderns en punkt i öppet hav.
+      const r = sok([sandhamn.lat, sandhamn.lng], HAVET)
+      expect(r.path).not.toBeNull()
+      expect(r.path![r.path!.length - 1]).toEqual(HAVET)
+      // Söderns ände i en insjö stoppas, fast Stockholms ände är en hamn.
+      expect(sok([sandhamn.lat, sandhamn.lng], [58.63, 16.165]).quality).toBe('unavailable')
+    })
+  })
+})
