@@ -15005,7 +15005,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 `,
 
   'sportlov-skargarden': `
-<!-- SKRIVEN 2026-12-31 (kort 9241a00d). Lovveckorna är lästa hos varje kommun, programmen på varje ställes egen sida och båtarna i Waxholmsbolagets vintertabeller. Malmö är utelämnat: kommunens sida gick inte att läsa. Vaxholms Fästnings Museum hade inte publicerat något program för sportlovet 2027 den 31 december 2026. Kontrolleras om i början av februari. -->
+<!-- SKRIVEN 2026-12-31 (kort 9241a00d). Lovveckorna är lästa hos varje kommun, programmen på varje ställes egen sida och båtarna i Waxholmsbolagets vintertabeller. Malmö står som förslag: bara nämndens förslag gick att läsa. Vaxholms Fästnings Museum hade inte publicerat något program för sportlovet 2027 den 31 december 2026. Kontrolleras om i början av februari. -->
 <p style="font-size:17px;line-height:1.8;color:var(--txt2)">Sportlovet 2027 i skärgården ${fran('2027-03-13', 'ligger', 'låg')} vecka 7, 8, 9 eller 10, beroende på i vilken kommun barnen går i skolan. Göteborg har vecka 7, Strömstad, Helsingborg och Kalmar vecka 8, Stockholm vecka 9 och Umeå vecka 10. Här står veckorna kommun för kommun, vad som har program för barn och vilka öar ni hinner till på en dag.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">När är sportlovet 2027?</h2>
@@ -15022,6 +15022,8 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <li><strong>Vecka 9, 1 till 5 mars:</strong> Stockholm, Värmdö, Vaxholm, Haninge, Norrtälje, Gotland och Luleå.</li>
 <li><strong>Vecka 10, 8 till 12 mars:</strong> Umeå och Örnsköldsvik.</li>
 </ul>
+<!-- KÄLLA: https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/grundskolenamnden/mote-2025-05-26/agenda/forslag-pa-lasarsdagar-for-gr-och-anpassad-gr-lasaret-2627-och-de-darpa-kommande-lasarenpdf?downloadMode=open — Malmö stad, grundskolenämnden 2025-05-26, "Förslag på läsårsdagar för grundskolan respektive anpassad grundskola 2026/2027": lovdagar "Vårterminen 2027-02-22 – 2027-02-26" (läst 2026-12-31). Beslutet och malmo.se gick inte att läsa, därför skrivs det som förslag. -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">För Malmö har vi läst förslaget till grundskolenämnden i maj 2025, men inte beslutet. Där är lovdagarna 22 till 26 februari, alltså vecka 8. Kolla kommunens läsårstider innan ni bokar.</p>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Datumen gäller kommunernas egna grundskolor. Fristående skolor kan ha andra dagar, så kolla skolans kalender innan ni bokar något. Fler datum för året finns i <a href="/skargardsdatum">Skärgårdens datum</a>.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Göteborg och Bohuslän, vecka 7 och 8</h2>
@@ -15052,21 +15054,48 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Stockholms skärgård, vecka 9: öarna ni hinner till på en dag</h2>
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf, https://kund.printhuset-sthlm.se/wa/w16.pdf och https://kund.printhuset-sthlm.se/wa/w21.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027" (lästa 2026-12-31). Tiden på ön är uträknad ur tabellerna: ankomst ut minus avgång hem. -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till Vaxholm, Sandhamn och Utö kan ni åka fram och tillbaka samma dag hela lovet. Till Grinda passar fredag till söndag bäst. Det som skiljer är hur länge ni blir kvar på ön innan nästa båt går hem, och det märks i mars med små barn. Tiderna nedan är uträknade ur Waxholmsbolagets vintertabeller.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till Vaxholm, Sandhamn och Utö kan ni åka fram och tillbaka samma dag hela lovet. Till Grinda passar fredag till söndag bäst. Det som skiljer är hur länge ni blir kvar på ön innan båten går hem. Tiderna är uträknade ur Waxholmsbolagets vintertabeller, som gäller 13 december 2026 till 11 april 2027.</p>
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/vaxholm">Vaxholm</a>: en timme från Strömkajen</h3>
 <!-- KÄLLA: https://www.waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme och under sommaren går det turer många gånger om dagen, och övrig tid på året går det flera per dag."; "skulle det inte passa med en båt hem, går SL:s bussar från Vaxholm till Tekniska högskolan." (läst 2026-09-27) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Flera båtar går om dagen. Passar inte båten hem tar ni SL:s buss till Tekniska högskolan. Det gör Vaxholm till det säkraste valet med små barn.</p>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/sandhamn">Sandhamn</a>: båt från Stavsnäs</h3>
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf — linje 16 från Stavsnäs till Sandhamn: vardag framme 10.45b, hem 13.30 eller 17.00; lördag framme 10.50b, hem 12.00 eller 17.35; söndag framme 11.45, hem 13.20 eller 16.50 (läst 2026-12-31) -->
-<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w21.pdf — linje 21 från Årsta brygga till Gruvbryggan på Utö: vardag framme 09.35 eller 11.55b, hem 14.35 eller 16.45; lördag framme 11.15 och söndag 11.15b, hem 14.35 eller 17.35 (läst 2026-12-31) -->
-<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — linje 11 från Strömkajen till Södra Grinda: fredag framme 11.00, hem 17.20; lördag framme 10.50, hem 17.10; söndag framme 11.25, hem 13.55 eller 18.20; onsdag från Vaxholm framme 09.50, hem 16.25; måndag ingen båt hem (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.sandhamn.com/sv/kalender/sportlov — "Restaurangen serverar lunch och middag varje dag." (läst 2026-12-31) -->
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari" (läst 2026-12-31) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong><a href="/o/vaxholm">Vaxholm</a>:</strong> en timme från Strömkajen och flera båtar om dagen. Passar inte båten hem tar ni SL:s buss till Tekniska högskolan. Därför det säkraste valet med små barn.</li>
-<li><strong><a href="/o/sandhamn">Sandhamn</a>:</strong> båt från Stavsnäs. Vardagar passar bäst: då får ni knappt tre timmar på ön, eller drygt sex med den senare båten hem. På lördagen blir det drygt en timme eller nästan sju, på söndagen en och en halv eller fem. Förmiddagsbåten ut måndag till lördag stannar bara vid Sandhamn om ni har beställt.</li>
-<li><strong><a href="/o/uto">Utö</a>:</strong> båt från Årsta brygga i Haninge. På vardagar går en förmiddagsbåt som ger drygt två och en halv timme på ön, men den måste beställas. Med den tidigare båten blir det fem timmar eller drygt sju, och på helgen drygt tre eller drygt sex. Även söndagens förmiddagsbåt måste beställas.</li>
-<li><strong><a href="/o/grinda">Grinda</a>:</strong> båt från Strömkajen. Välj söndagen, då går en båt hem efter två och en halv timme. Fredag och lördag blir det drygt sex timmar, och fredagens båt hem måste beställas. På onsdagen går båten ut från Vaxholm, och på måndagen går ingen båt hem.</li>
+<li><strong>Måndag till fredag:</strong> knappt tre timmar på ön, eller drygt sex med den senare båten hem. Passar bäst.</li>
+<li><strong>Lördag:</strong> drygt en timme, eller nästan sju.</li>
+<li><strong>Söndag:</strong> en och en halv timme, eller fem.</li>
+<li><strong>Beställ:</strong> förmiddagsbåten ut måndag till lördag stannar bara vid Sandhamn om ni har beställt.</li>
+<li><strong>Mat:</strong> Seglarhotellets restaurang serverar lunch och middag varje dag under lovet. Sandhamns Värdshus öppnar igen 26 februari efter vinterstängningen.</li>
 </ul>
-<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf och https://kund.printhuset-sthlm.se/wa/w11.pdf — vissa turer måste beställas senast en timme före avgång i SL-appen, på webben eller på telefon 08-600 10 00 (läst 2026-12-31); https://www.waxholmsbolaget.se/tidtabeller — "Fartygen kan ändras med kort varsel." (läst 2026-09-29) -->
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/uto">Utö</a>: båt från Årsta brygga i Haninge</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w21.pdf — linje 21 från Årsta brygga till Gruvbryggan på Utö: vardag framme 09.35 eller 11.55b, hem 14.35 eller 16.45; lördag framme 11.15 och söndag 11.15b, hem 14.35 eller 17.35 (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027." (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li><strong>Måndag till fredag:</strong> drygt två och en halv timme på ön med den senare förmiddagsbåten. Med den tidiga båten blir det fem timmar, eller drygt sju.</li>
+<li><strong>Lördag och söndag:</strong> drygt tre timmar, eller drygt sex.</li>
+<li><strong>Beställ:</strong> den senare förmiddagsbåten ut på vardagar, och förmiddagsbåten ut på söndagen.</li>
+<li><strong>Mat:</strong> värdshusets restaurang öppnar först 16 april, så ta med matsäck.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/grinda">Grinda</a>: båt från Strömkajen</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — linje 11 från Strömkajen till Södra Grinda: fredag framme 11.00, hem 17.20; lördag framme 10.50, hem 17.10; söndag framme 11.25, hem 13.55 eller 18.20; onsdag från Vaxholm framme 09.50, hem 16.25; måndag ingen båt hem (läst 2026-12-31) -->
 <!-- KÄLLA: https://grinda.se/oppettider/ — kalendrarna för wärdshuset, stugbyn, Framfickan, Sea Lodge, lanthandeln och caféet, bageriet och gästhamnen är markerade "Stängt" alla dagar i februari och mars 2027 (läst 2026-12-31) -->
-<!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027."; https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari" (läst 2026-12-31) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Ta med matsäck och något varmt att dricka till Grinda och Utö. På Grinda är värdshuset, lanthandeln och caféet stängda hela februari och mars, och Utö Värdshus restaurang öppnar först 16 april. På Sandhamn öppnar Sandhamns Värdshus igen 26 februari efter vinterstängningen, och Seglarhotellets restaurang serverar lunch och middag varje dag under lovet. Turer som måste beställas bokar ni senast en timme innan, i SL-appen eller på 08-600 10 00. De är märkta i tabellen. Ligger det is kan tiderna vara andra. Sök därför både dit och hem samma morgon. I <a href="/utflykt">dagsplaneraren</a> väljer ni dag och ser båtarna för varje ö, och <a href="/guider/vintertrafik-skargarden">guiden om vintertrafiken</a> förklarar vad som händer när isen lägger sig.</p>
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li><strong>Söndag:</strong> två och en halv timme på ön, eller nästan sju. Passar bäst.</li>
+<li><strong>Fredag och lördag:</strong> drygt sex timmar.</li>
+<li><strong>Onsdag:</strong> båten går ut från Vaxholm, och ni får drygt sex och en halv timme.</li>
+<li><strong>Måndag:</strong> ingen båt hem.</li>
+<li><strong>Beställ:</strong> båten hem på fredagen.</li>
+<li><strong>Mat:</strong> värdshuset, lanthandeln och caféet är stängda hela februari och mars. Ta med matsäck och något varmt att dricka.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Så beställer ni båten</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf och https://kund.printhuset-sthlm.se/wa/w11.pdf — vissa turer måste beställas senast en timme före avgång i SL-appen, på webben eller på telefon 08-600 10 00 (läst 2026-12-31); https://www.waxholmsbolaget.se/tidtabeller — "Fartygen kan ändras med kort varsel." (läst 2026-09-29) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Turer som måste beställas bokar ni senast en timme innan, i SL-appen eller på 08-600 10 00. De är märkta i tabellen. Ligger det is kan tiderna vara andra, så sök både dit och hem samma morgon. I <a href="/utflykt">dagsplaneraren</a> väljer ni dag och ser båtarna för varje ö, och <a href="/guider/vintertrafik-skargarden">guiden om vintertrafiken</a> förklarar vad som händer när isen lägger sig.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Lovprogram och inomhus</h3>
 <!-- KÄLLA: https://www.sandhamn.com/sv/kalender/sportlov — fredag 26 februari till söndag 7 mars 2027; paketpriset gäller söndag 28 februari till torsdag 4 mars; "Barn under 12 bor gratis i föräldrarnas rum."; fri spatillgång för hela familjen; fågelholksbygge, filmkväll, vinterdopp; "Restaurangen serverar lunch och middag varje dag."; "Anmälan till lovets aktiviteter gör ni i receptionen när ni har checkat in." (läst 2026-12-31) -->
