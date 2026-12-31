@@ -66,7 +66,7 @@ export default function EgenVy() {
     m.current.pratar = true
     setHorda([...m.current.horda])
     setNu({ klipp, sida, rader }); setSenaste(klipp); setMening(0)
-    las({ nyckel, rader, sprak: 'sv', ljud: true, klocka, vidMening: setMening, klar: () => { m.current.pratar = false; setNu(null) } })
+    las({ nyckel, rader, sprak: 'sv', ljud: true, klocka, vidMening: setMening, klar: () => { m.current.pratar = false; setNu(null) }, stoppad: () => { m.current.pratar = false; m.current.kor = false; setNu(null); setKor(false) } })
   }, [])
   const flytta = useCallback((l: Lage) => {
     setLage(l)
