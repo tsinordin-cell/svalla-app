@@ -43,13 +43,100 @@
  *    men deras form är avrundad uppåt. Följ alltid sjökort.
  */
 
-import landRaster from './data/land-raster.json'
-import passageData from './data/farbara-passager.json'
-import zonData from './data/passagezoner.json'
-import finData from './data/land-finmask.json'
-import strandData from './data/land-strandmask.json'
-import forbudData from './data/tilltradesforbud-rutor.json'
-import grundData from './data/kanda-grund.json'
+import stockholmRaster from './data/land-raster.json'
+import stockholmPassager from './data/farbara-passager.json'
+import stockholmZoner from './data/passagezoner.json'
+import stockholmFinmask from './data/land-finmask.json'
+import stockholmStrandmask from './data/land-strandmask.json'
+import stockholmForbud from './data/tilltradesforbud-rutor.json'
+import stockholmGrund from './data/kanda-grund.json'
+
+/** Ett lager ovanpå rastret, packat. `rows` och `cols` ska vara rastrets, annars vägrar kartan byggas. */
+type Lager = { rows: number; cols: number; data: string }
+
+/**
+ * Underlaget till en kuststräckas landkarta: rastret och det som ligger ovanpå.
+ * Formaten är de som skripten under `scripts/` skriver. Ett lager utan innehåll
+ * har tom `data`.
+ */
+export type LandmaskData = {
+  /** `scripts/build-land-raster.mjs`. En bit per ruta, 1 är land, rad för rad från söder. */
+  raster: {
+    format: string
+    bbox: { s: number; w: number; n: number; e: number }
+    cellLat: number
+    cellLng: number
+    rows: number
+    cols: number
+    bits: string
+  }
+  /** Farbara passager med mittlinje, `farbara-passager.json`. */
+  passager: { passager: ReadonlyArray<{ namn: string; mittlinje?: number[][] }> }
+  /** Rutor i zonen kring passagerna, `passagezoner.json`. */
+  zoner: { land: number[]; vatten: number[] }
+  finmask: Lager
+  strandmask: Lager
+  forbud: Lager
+  grund: { grund: ReadonlyArray<{ lat: number; lng: number; radie_m: number }>; rutor?: Lager }
+}
+
+export type RalsLage = {
+  namn: string
+  /** Antal rutor på kedjan, och hur många av dem som är land i filen. */
+  rutor: number
+  landrutor: number
+  /** Landrutor som delas med en annan mittlinje och därför är stängda. Ska vara 0. */
+  krockar: number
+  /**
+   * Landrutor som kedjan går igenom mer än en gång. Ska vara 0: annars slutar
+   * ett stycke och börjar nästa i samma landruta, med en sträcka mellan två
+   * punkter på mittlinjen som ingen kontroll prövar.
+   */
+  dubblaLandrutor: number
+  /** Ligger kedjans första och sista ruta i vatten? Annars når rälsen inte ut. */
+  borjarIVatten: boolean
+  slutarIVatten: boolean
+}
+
+export type PathLandValidation = {
+  ok: boolean
+  crossesAt?: string
+  /**
+   * 'full'    = hela vägen inom rastrets täckning — ok betyder verifierad.
+   * 'partial' = delar utanför täckning — ok betyder bara "inget KÄNT landfel".
+   * 'none'    = helt utanför täckning — ok är vakuöst, INTE en verifiering.
+   */
+  coverage: 'full' | 'partial' | 'none'
+}
+
+/**
+ * Bygger landkartan för en kuststräcka (2026-12-31).
+ *
+ * VARFÖR. Svalla ska täcka hela Sveriges kust, inte bara Stockholm. Förut låg
+ * rastret och allt som räknas ur det som modulens egna variabler, så det kunde
+ * bara finnas en karta i taget. Nu är allt det en funktions inre, och varje
+ * anrop ger en egen karta med eget rutnät, egna masker och eget sökminne.
+ *
+ * En karta per sträcka, inte ett rutnät över hela landet: säkerhetsavstånden
+ * i sökningen räknas i antal rutor, och de stämmer bara när rutan är 25 m åt
+ * båda håll. Det är den på sträckans egen breddgrad. I ett gemensamt rutnät
+ * vore rutan 28 m bred i Skåne och 20 m i Haparanda (mätt 2026-12-31).
+ *
+ * INTE BYGGT ÄN: bara Stockholm finns som karta. En rutt som går från en
+ * sträcka till nästa kräver att kartorna överlappar och att sökningen lämnar
+ * över i överlappet. Det hör till den första nya sträckan, inte hit.
+ *
+ * Koden här under är oförändrad sedan den låg i modulen. Den är med avsikt
+ * inte indragen, så att historiken per rad finns kvar.
+ */
+export function skapaLandmask(underlag: LandmaskData) {
+const landRaster = underlag.raster
+const passageData = underlag.passager
+const zonData = underlag.zoner
+const finData = underlag.finmask
+const strandData = underlag.strandmask
+const forbudData = underlag.forbud
+const grundData = underlag.grund
 
 const R = landRaster as {
   format: string
@@ -161,14 +248,14 @@ let FORBUD_VATTEN = 0
 const iForbud = (i: number): boolean => (FORBUDBIT[i >> 3]! & (1 << (i & 7))) !== 0
 
 /** Ligger punkten i en ruta som ett område med tillträdesförbud rör, eller i rutan intill en sådan (marginalen)? Utanför rastret: nej. */
-export function iTilltradesforbud(lat: number, lng: number): boolean {
+function iTilltradesforbud(lat: number, lng: number): boolean {
   const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
   if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
   return iForbud(r * R.cols + c)
 }
 
 /** Läget för testerna: hur många rutor förbuden spärrar med marginalen inräknad, och hur många av dem som var vatten i rasterfilen. */
-export function tilltradesforbudLage(): { rutor: number; vatten: number } {
+function tilltradesforbudLage(): { rutor: number; vatten: number } {
   return { rutor: FORBUD_RUTOR, vatten: FORBUD_VATTEN }
 }
 
@@ -245,14 +332,14 @@ let GRUND_VATTEN = 0
 const iGrund = (i: number): boolean => (GRUNDBIT[i >> 3]! & (1 << (i & 7))) !== 0
 
 /** Ligger punkten i en ruta som är spärrad för ett känt grund, marginalen inräknad? Utanför rastret: nej. */
-export function iGrundsparr(lat: number, lng: number): boolean {
+function iGrundsparr(lat: number, lng: number): boolean {
   const r = Math.floor((lat - R.bbox.s) / R.cellLat), c = Math.floor((lng - R.bbox.w) / R.cellLng)
   if (r < 0 || r >= R.rows || c < 0 || c >= R.cols) return false
   return iGrund(r * R.cols + c)
 }
 
 /** Läget för testerna: hur många rutor de kända grunden spärrar med marginalen inräknad, och hur många av dem som var farbara före spärren. */
-export function kandaGrundLage(): { rutor: number; vatten: number } {
+function kandaGrundLage(): { rutor: number; vatten: number } {
   return { rutor: GRUND_RUTOR, vatten: GRUND_VATTEN }
 }
 
@@ -333,7 +420,7 @@ let FIN_STANGDA = 0
 const finMask = (i: number): number => ((FINBIT[i >> 3] ?? 0) & (1 << (i & 7))) !== 0 ? FIN.get(i)! : 0
 
 /** Läget för testerna: hur många rutor finmasken har delrutor i, och hur många den gör till land. */
-export function finmaskLage(): { rutor: number; stangda: number } {
+function finmaskLage(): { rutor: number; stangda: number } {
   return { rutor: FIN.size, stangda: FIN_STANGDA }
 }
 
@@ -389,7 +476,7 @@ function strandFri(x: number, y: number): boolean {
 }
 
 /** Läget för testerna: hur många landrutor strandmasken har fria delrutor i. */
-export function strandmaskLage(): { rutor: number } {
+function strandmaskLage(): { rutor: number } {
   return { rutor: STRAND.size }
 }
 
@@ -560,7 +647,7 @@ const paRals = (i: number): boolean => (RALSBIT[i >> 3]! & (1 << (i & 7))) !== 0
 const ZONRUTOR = new Set<number>([...zonData.land, ...zonData.vatten])
 
 /** Ligger punkten i en passagezon, alltså inom zonM meter från en mittlinje? */
-export function iPassagezon(lat: number, lng: number): boolean {
+function iPassagezon(lat: number, lng: number): boolean {
   if (!inMaskCoverage(lat, lng)) return false
   return ZONRUTOR.has(Math.floor(tillY(lat)) * R.cols + Math.floor(tillX(lng)))
 }
@@ -674,26 +761,9 @@ function lagePaRals(rals: Rals, lank: number, x: number, y: number, lat: number)
   return bastD <= RALS_TOL_M ? bast : null
 }
 
-export type RalsLage = {
-  namn: string
-  /** Antal rutor på kedjan, och hur många av dem som är land i filen. */
-  rutor: number
-  landrutor: number
-  /** Landrutor som delas med en annan mittlinje och därför är stängda. Ska vara 0. */
-  krockar: number
-  /**
-   * Landrutor som kedjan går igenom mer än en gång. Ska vara 0: annars slutar
-   * ett stycke och börjar nästa i samma landruta, med en sträcka mellan två
-   * punkter på mittlinjen som ingen kontroll prövar.
-   */
-  dubblaLandrutor: number
-  /** Ligger kedjans första och sista ruta i vatten? Annars når rälsen inte ut. */
-  borjarIVatten: boolean
-  slutarIVatten: boolean
-}
 
 /** Läget för varje passage i farbara-passager.json. En passage utan räls har rutor 0. */
-export function ralsLage(): RalsLage[] {
+function ralsLage(): RalsLage[] {
   return (passageData as unknown as { passager: Array<{ namn: string }> }).passager.map(p => {
     const rals = RALSAR.find(q => q.namn === p.namn)
     if (!rals) return { namn: p.namn, rutor: 0, landrutor: 0, krockar: 0, dubblaLandrutor: 0, borjarIVatten: false, slutarIVatten: false }
@@ -718,7 +788,7 @@ export function ralsLage(): RalsLage[] {
 }
 
 /** Ligger punkten inom rastrets täckningsområde? */
-export function inMaskCoverage(lat: number, lng: number): boolean {
+function inMaskCoverage(lat: number, lng: number): boolean {
   return lat >= R.bbox.s && lat < R.bbox.n && lng >= R.bbox.w && lng < R.bbox.e
 }
 
@@ -728,7 +798,7 @@ export function inMaskCoverage(lat: number, lng: number): boolean {
  * har fri (se STRANDMASKEN ovan).
  * false utanför täckning = OKÄNT, inte "vatten". Se inMaskCoverage.
  */
-export function pointOnLand(lat: number, lng: number): boolean {
+function pointOnLand(lat: number, lng: number): boolean {
   if (!inMaskCoverage(lat, lng)) return false
   if (!filLand(Math.floor(tillY(lat)), Math.floor(tillX(lng)))) return false
   // Vatten enligt kartan inne i en landruta nära en hamn (se STRANDMASKEN).
@@ -758,7 +828,7 @@ function landRutor(r: number, c: number, tak: number): number {
 }
 
 /** Samma avstånd för en punkt, för mätningar och tester. Utanför rastret: tak. */
-export function landavstandRutor(lat: number, lng: number, tak = 12): number {
+function landavstandRutor(lat: number, lng: number, tak = 12): number {
   if (!inMaskCoverage(lat, lng)) return tak
   return landRutor(Math.floor(tillY(lat)), Math.floor(tillX(lng)), tak)
 }
@@ -784,7 +854,7 @@ export function landavstandRutor(lat: number, lng: number, tak = 12): number {
  */
 const DEEP_LAND_RADIUS = 3
 
-export function pointDeepOnLand(lat: number, lng: number): boolean {
+function pointDeepOnLand(lat: number, lng: number): boolean {
   if (!inMaskCoverage(lat, lng)) return false
   const r = Math.floor((lat - R.bbox.s) / R.cellLat)
   const c = Math.floor((lng - R.bbox.w) / R.cellLng)
@@ -800,7 +870,7 @@ export function pointDeepOnLand(lat: number, lng: number): boolean {
  */
 const SAMPLES_PER_SEGMENT = 20
 
-export function segmentCrossesLand(lat1: number, lng1: number, lat2: number, lng2: number): boolean {
+function segmentCrossesLand(lat1: number, lng1: number, lat2: number, lng2: number): boolean {
   for (let i = 1; i < SAMPLES_PER_SEGMENT; i++) {
     const t = i / SAMPLES_PER_SEGMENT
     if (pointOnLand(lat1 + (lat2 - lat1) * t, lng1 + (lng2 - lng1) * t)) return true
@@ -808,16 +878,6 @@ export function segmentCrossesLand(lat1: number, lng1: number, lat2: number, lng
   return false
 }
 
-export type PathLandValidation = {
-  ok: boolean
-  crossesAt?: string
-  /**
-   * 'full'    = hela vägen inom rastrets täckning — ok betyder verifierad.
-   * 'partial' = delar utanför täckning — ok betyder bara "inget KÄNT landfel".
-   * 'none'    = helt utanför täckning — ok är vakuöst, INTE en verifiering.
-   */
-  coverage: 'full' | 'partial' | 'none'
-}
 
 /** Största avstånd mellan två prov längs en delsträcka i validatePathLand: en rastercell. */
 const PROVSTEG_M = 25
@@ -827,7 +887,7 @@ const PROVSTEG_M = 25
  * ok=false ⇒ ett VERKLIGT landfel (>50 m in i land) hittades.
  * ok=true  ⇒ tolka ALLTID tillsammans med coverage (se typen ovan).
  */
-export function validatePathLand(path: Array<[number, number]>): PathLandValidation {
+function validatePathLand(path: Array<[number, number]>): PathLandValidation {
   let inne = 0
   let totalt = 0
 
@@ -906,7 +966,7 @@ export function validatePathLand(path: Array<[number, number]>): PathLandValidat
  *     ingen rutt finns. 8 av 35 680 konstruerade fall, 0 av 84 000 med
  *     ändpunkten 0,1 mm till 1 m från en landrutas kant.
  */
-export function vagIRastervatten(
+function vagIRastervatten(
   path: Array<[number, number]>,
   val: { baraSunden?: boolean } = {},
 ): { ok: boolean; landVid?: string } {
@@ -973,16 +1033,16 @@ export function vagIRastervatten(
  * rutten öppnas, fram till tidpunkten. Det kostar en sökning, linjen blir
  * densamma.
  */
-export const VAGSOKNING_FRAN = '2026-12-30T23:00:00Z'
+const VAGSOKNING_FRAN = '2026-12-30T23:00:00Z'
 
 /** Är en sparad väg räknad före dagens vägsökning? Då räknas den om nästa gång rutten öppnas. */
-export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
+function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
   if (!sparadVid) return false
   const t = Date.parse(sparadVid)
   return Number.isFinite(t) && t < Date.parse(VAGSOKNING_FRAN)
 }
 
-export function sparadVagHaller(path: Array<[number, number]>): boolean {
+function sparadVagHaller(path: Array<[number, number]>): boolean {
   return vagIRastervatten(path, { baraSunden: true }).ok
 }
 
@@ -1065,7 +1125,7 @@ function strackaIVatten(la1: number, ln1: number, la2: number, ln2: number, zon:
 }
 
 /** Legacy-wrapper för bakåtkompatibilitet */
-export function isLineCrossingLand(p1: [number, number], p2: [number, number]): boolean {
+function isLineCrossingLand(p1: [number, number], p2: [number, number]): boolean {
   return segmentCrossesLand(p1[0], p1[1], p2[0], p2[1])
 }
 
@@ -1256,7 +1316,7 @@ function isNavigableWater(r: number, c: number): boolean {
  * ligger fel" från "det finns ingen väg mellan hamnarna" när en rutt
  * misslyckas — två helt olika besked till användaren.
  */
-export function hasNavigableWaterNear(lat: number, lng: number): boolean {
+function hasNavigableWaterNear(lat: number, lng: number): boolean {
   return snapToWaterCell(lat, lng) !== null
 }
 
@@ -1315,7 +1375,7 @@ function vattenytaCeller(r: number, c: number, tak: number): number {
  * och närmaste farbara vatten ligger så långt bort att en beräknad linje
  * skulle sluta på fel ställe. Se kommentaren ovan.
  */
-export function vidAvskiltVatten(lat: number, lng: number): boolean {
+function vidAvskiltVatten(lat: number, lng: number): boolean {
   if (!inMaskCoverage(lat, lng)) return false
   const farbar = snapToWaterCell(lat, lng)
   if (!farbar) return false // hanteras som harbour_not_in_water
@@ -1360,7 +1420,7 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
  * (2026-12-16: Hammarby Sjöstad fick en ny slutpunkt när Danvikskanalen
  * öppnades, men fyra rutter låg kvar med den gamla vägen i cachen).
  */
-export function ruttensAndpunkt(lat: number, lng: number): [number, number] | null {
+function ruttensAndpunkt(lat: number, lng: number): [number, number] | null {
   if (!inMaskCoverage(lat, lng)) return null
   const cell = snapToWaterCell(lat, lng)
   if (!cell) return null
@@ -1382,7 +1442,7 @@ export function ruttensAndpunkt(lat: number, lng: number): [number, number] | nu
  * och ruttensAndpunkt. Svarar de olika räknas en sparad väg om varje gång
  * den öppnas (se inaktuellCacheVag i /api/route/calculate).
  */
-export function andeIVatten(lat: number, lng: number, tillLat: number, tillLng: number): boolean {
+function andeIVatten(lat: number, lng: number, tillLat: number, tillLng: number): boolean {
   if (pointOnLand(lat, lng)) return false
   if (!vagIRastervatten([[lat, lng], [tillLat, tillLng]]).ok) return false
   const x0 = tillX(lng), y0 = tillY(lat), x1 = tillX(tillLng), y1 = tillY(tillLat)
@@ -1773,7 +1833,7 @@ function landRaknat(r: number, c: number): number {
  *   - utanför bandet, i resten av sökrutan: varje ruta där kartan över fritt
  *     vatten ger snabbsvaret "inget land inom räckvidden".
  */
-export function landkartaProv(): { rutor: number; utanforBandet: number; fel: number } {
+function landkartaProv(): { rutor: number; utanforBandet: number; fel: number } {
   let rutor = 0, utanforBandet = 0, fel = 0
   for (let fr = 0; fr < _friH; fr++) {
     const iBandet = fr >= _landR0 && fr <= _landR1
@@ -3005,7 +3065,7 @@ let _behall: Int32Array | null = null
  * sträcka mot land ruta för ruta och räknar avståndet till land på stället,
  * och linjen ska bli densamma.
  */
-export const sokProv = {
+const sokProv = {
   utanGallring: false, utanFritt: false, utanUppskattning: false, utanKorridor: false, baraKorridor: false, korridor: 0,
   matUtanfor: false, utanSnabbsvar: false,
   kostnad: [-1, -1] as [number, number], kostnadAvst: [-1, -1] as [number, number], utanfor: [-1, -1] as [number, number],
@@ -3197,7 +3257,7 @@ function fyllLand(rutor: number[]): void {
  * Vanliga steg går bara mellan rutor som är vatten i filen. Genom ett trångt
  * sund går sökningen längs mittlinjens kedja (se RÄLSEN ovan).
  */
-export function findRasterPath(
+function findRasterPath(
   startLat: number, startLng: number,
   endLat: number, endLng: number,
   marginMultiplier: number = SUBGRID_MARGIN,
@@ -3680,7 +3740,7 @@ function sokVag(
 // sina vägar genom den här funktionen.
 let _stangt = false
 
-export function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, gor: () => T): T {
+function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, gor: () => T): T {
   if (_stangt) throw new Error('landMask: medStangt kan inte kapslas')
   const alla = new Set<number>()
   for (const [lat, lng] of punkter) {
@@ -3734,11 +3794,11 @@ export function medStangt<T>(punkter: ReadonlyArray<readonly [number, number]>, 
  * Kartan över fritt vatten (_fri, _land) släpps inte: den läses också mellan
  * sökningar, och är en fjärdedel så stor.
  */
-export function slappSokminne(maxRutor: number): void {
+function slappSokminne(maxRutor: number): void {
   if (_bufCells > maxRutor) { _g = null; _from = null; _korr = null; _bufCells = 0 }
 }
 
-export function tillstandsavtryck(): string {
+function tillstandsavtryck(): string {
   let h = 2166136261
   const tal = (n: number): void => { h = Math.imul(h ^ (n & 0xffff), 16777619); h = Math.imul(h ^ (n >>> 16), 16777619) }
   for (const a of [BITS, GRUNDBIT, FINBIT, RALSBIT, HINDERBIT]) { for (let i = 0; i < a.length; i++) h = Math.imul(h ^ a[i]!, 16777619); tal(a.length) }
@@ -3747,3 +3807,81 @@ export function tillstandsavtryck(): string {
   for (const k of [...RALSKROCK].sort((x, y) => x - y)) tal(k)
   return (h >>> 0).toString(16)
 }
+
+return {
+  iTilltradesforbud,
+  tilltradesforbudLage,
+  iGrundsparr,
+  kandaGrundLage,
+  finmaskLage,
+  strandmaskLage,
+  iPassagezon,
+  ralsLage,
+  inMaskCoverage,
+  pointOnLand,
+  landavstandRutor,
+  pointDeepOnLand,
+  segmentCrossesLand,
+  validatePathLand,
+  vagIRastervatten,
+  VAGSOKNING_FRAN,
+  sparadForeVagsokningen,
+  sparadVagHaller,
+  isLineCrossingLand,
+  hasNavigableWaterNear,
+  vidAvskiltVatten,
+  ruttensAndpunkt,
+  andeIVatten,
+  landkartaProv,
+  sokProv,
+  findRasterPath,
+  medStangt,
+  slappSokminne,
+  tillstandsavtryck,
+}
+}
+
+export type Landmask = ReturnType<typeof skapaLandmask>
+
+/** Stockholms skärgård och Mälaren: den första kuststräckan, och den som funktionerna här under gäller. */
+const STOCKHOLM: Landmask = skapaLandmask({
+  raster: stockholmRaster,
+  passager: stockholmPassager,
+  zoner: stockholmZoner,
+  finmask: stockholmFinmask,
+  strandmask: stockholmStrandmask,
+  forbud: stockholmForbud,
+  grund: stockholmGrund,
+})
+
+export const {
+  iTilltradesforbud,
+  tilltradesforbudLage,
+  iGrundsparr,
+  kandaGrundLage,
+  finmaskLage,
+  strandmaskLage,
+  iPassagezon,
+  ralsLage,
+  inMaskCoverage,
+  pointOnLand,
+  landavstandRutor,
+  pointDeepOnLand,
+  segmentCrossesLand,
+  validatePathLand,
+  vagIRastervatten,
+  VAGSOKNING_FRAN,
+  sparadForeVagsokningen,
+  sparadVagHaller,
+  isLineCrossingLand,
+  hasNavigableWaterNear,
+  vidAvskiltVatten,
+  ruttensAndpunkt,
+  andeIVatten,
+  landkartaProv,
+  sokProv,
+  findRasterPath,
+  medStangt,
+  slappSokminne,
+  tillstandsavtryck,
+} = STOCKHOLM
