@@ -6,15 +6,17 @@
  */
 import { useEffect, useRef } from 'react'
 import Icon from '@/components/Icon'
+import { trackEvent } from '@/lib/analytics'
 import { THORKEL } from '@/lib/thorkel/persona'
 import type { Sprak } from './data'
 import { plats } from './linje'
+import { fragaFor } from './fragor'
 import type { Linje } from './linjetyp'
 
 const T = {
-  sv: { titel: 'Ditt resekort', forbi: 'Vi åkte förbi', prov: 'Provtur', lost: 'Löste gåtan', spara: 'Spara eller dela kortet', sparas: 'Bilden finns bara i din telefon.', datum: 'sv-SE', med: 'Med Thorkel ombord' },
-  en: { titel: 'Your travel card', forbi: 'We passed', prov: 'Demo trip', lost: 'Solved the riddle', spara: 'Save or share the card', sparas: 'The picture is only on your phone.', datum: 'en-GB', med: 'With Thorkel on board' },
-  de: { titel: 'Deine Reisekarte', forbi: 'Wir fuhren vorbei an', prov: 'Probefahrt', lost: 'Rätsel gelöst', spara: 'Karte speichern oder teilen', sparas: 'Das Bild ist nur in deinem Telefon.', datum: 'de-DE', med: 'Mit Thorkel an Bord' },
+  sv: { titel: 'Ditt resekort', forbi: 'Vi åkte förbi', prov: 'Provtur', lost: 'Löste gåtan', spara: 'Spara eller dela kortet', sparas: 'Bilden finns bara i din telefon.', datum: 'sv-SE', med: 'Med Thorkel ombord', utmana: 'Vet du svaret? Skicka gåtan till någon.' },
+  en: { titel: 'Your travel card', forbi: 'We passed', prov: 'Demo trip', lost: 'Solved the riddle', spara: 'Save or share the card', sparas: 'The picture is only on your phone.', datum: 'en-GB', med: 'With Thorkel on board', utmana: 'Do you know the answer? Send the riddle to a friend.' },
+  de: { titel: 'Deine Reisekarte', forbi: 'Wir fuhren vorbei an', prov: 'Probefahrt', lost: 'Rätsel gelöst', spara: 'Karte speichern oder teilen', sparas: 'Das Bild ist nur in deinem Telefon.', datum: 'de-DE', med: 'Mit Thorkel an Bord', utmana: 'Weißt du die Antwort? Schick das Rätsel weiter.' },
 } as const
 
 const B = 1080, H = 1350, KANT = 84
@@ -99,6 +101,10 @@ export default function Resekort(k: Kort) {
     if (!b) return
     const fil = new File([b], 'thorkel-ombord.png', { type: 'image/png' })
     try {
+      trackEvent('ombord_dela', { linje: k.linje.id, sprak: k.sprak })
+      // Gåtan följer med, utan svaret. Den som får kortet ska vilja veta.
+      const text = `${fragaFor(k.linje.id, k.sprak).fraga} ${window.location.origin}/ombord`, allt = { files: [fil], text }
+      if (navigator.canShare?.(allt)) { await navigator.share(allt); return }
       if (navigator.canShare?.({ files: [fil] })) { await navigator.share({ files: [fil] }); return }
     } catch { return /* avbruten delning */ }
     const a = document.createElement('a')
@@ -108,6 +114,7 @@ export default function Resekort(k: Kort) {
   return (
     <section className="ob-resekort" aria-label={t.titel}>
       <h2>{t.titel}</h2>
+      <p className="ob-under">{fragaFor(k.linje.id, k.sprak).fraga} {t.utmana}</p>
       <canvas ref={duk} width={B} height={H} role="img" aria-label={`${k.fran} → ${k.till}. ${t.forbi} ${k.oar.join(', ')}.${k.lost ? ` ${t.lost}.` : ''}`} />
       <button type="button" className="ob-start ob-start-ljus" onClick={spara}><Icon name="send" size={18} stroke={2.2} />{t.spara}</button>
       <p className="ob-under">{t.sparas}</p>

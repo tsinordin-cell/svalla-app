@@ -276,6 +276,9 @@ export const OB_CSS = `
 .ob-smala .ob-lankknapp{font-size:14px}
 .ob-tva-start .ob-start:not(.ob-start-ljus) small{color:inherit}
 .ob .ob-plats{margin-top:8px}
+.ob-betyg{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.ob-betyg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid var(--ob-linje);display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--txt2)}
+.ob .ob-betyg-tack{margin-top:12px;text-align:center}
 .ob-fler{margin-top:16px;border-top:1px solid var(--ob-linje)}
 .ob-fler summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--sea)}
 .ob-fler summary::-webkit-details-marker{display:none}

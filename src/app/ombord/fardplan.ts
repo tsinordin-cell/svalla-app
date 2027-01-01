@@ -177,3 +177,11 @@ export function flyttaIhop(skillnadMin: number): number {
 export const IHOP_VARV = 20
 /** Mitten av skillnaderna under ett varv. En position som ligger fel får inte flytta tiden för en enda telefon. */
 export const mitten = (x: number[]): number => [...x].sort((a, b) => a - b)[x.length >> 1] ?? 0
+
+const FORA = new WeakMap<Program, Program>()
+/** För den som vill ha det lugnare: välkomsten, gåtan, öarna och svaret. Samma lista varje gång, så att resan inte räknas om. */
+export function baraOarna(p: Program, l: Linje): Program {
+  const har = FORA.get(p) ?? p.filter(([id]) => arO(l, id) || id === 'hej' || id === 'gata' || id === 'slut' || id === l.svar.id)
+  FORA.set(p, har)
+  return har
+}

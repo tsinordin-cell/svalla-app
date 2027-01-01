@@ -41,3 +41,18 @@ export function nyligenHort(l: LinjeId, nu = Date.now()): string[] {
   const x = (las(HORT) as Hort | null)?.[l]
   return x && typeof x.vid === 'number' && nu - x.vid < HORT_DAGAR * 86_400_000 && lista(x.id) ? x.id : []
 }
+
+/** Resan som ett enda ljud, se ficka/FickaVy.tsx: klockslaget då båten lade ut, och vilken tur det är. */
+export const FICKMINNE = 'ob-ficka'
+/** Om en sådan resa pågår. Då ska startsidan visa vägen tillbaka. */
+export function fickaPagar(nu = Date.now()): boolean {
+  try {
+    const [nar, vilken] = (localStorage.getItem(FICKMINNE) ?? '').split(' '), [, l, , t] = (vilken ?? '').split('-'), min = (nu - Number(nar)) / 60_000
+    return ALLA_TURER.some(x => x.id === l && x.turer.includes(t as Tur)) && min >= 0 && min < Number(t)
+  } catch { return false }
+}
+
+const FA = 'ob-bara-oar'
+/** Om han bara ska berätta om öarna. */
+export const baraPa = (): boolean => las(FA) === true
+export const sattBara = (pa: boolean) => skriv(FA, pa)
