@@ -14824,7 +14824,7 @@ Läs mer i <a href="/guider/ostronstangning-bohuslan">guiden om ostron i Bohusl�
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Midsommarafton fredag 19 juni: trafiken går som en lördag" (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Midsommardagen lördag 20 juni: trafiken går som en söndag" (läst 2026-09-26) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Vid storhelger går båtarna enligt en annan veckodags tidtabell. I juni 2026 gick trafiken på nationaldagen lördag 6 juni som en söndag, torsdag 18 juni som en fredag, midsommarafton fredag 19 juni som en lördag
-och midsommardagen lördag 20 juni som en söndag.</p>
+och midsommardagen lördag 20 juni 2026 som en söndag.</p>
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Så går båtarna vid storhelger och röda dagar"; "Här kan du se vilken tabell du ska titta i." (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Samma sak gäller varje år. Waxholmsbolagets sida om helgtrafik listar vilken veckodags tabell som gäller vid storhelger och röda dagar, så kolla den inför nästa juni.</p>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/moja — "Under sommaren går även Nord/Sydlinjen via bryggorna Långvik, Ramsmora och Berg." (läst 2026-09-26) -->
@@ -14837,7 +14837,7 @@ och midsommardagen lördag 20 juni som en söndag.</p>
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Midsommardagen lördag 20 juni: trafiken går som en söndag" (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Enligt lagen om allmänna helgdagar är midsommardagen den lördag som infaller under perioden 20 till 26 juni, och midsommarafton är dagen före.
 År 2026 var midsommarafton fredag 19 juni
-och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar-skargarden">guiden till midsommar i skärgården</a>.</p>
+och midsommardagen lördag 20 juni 2026. Mer om firandet i <a href="/guider/midsommar-skargarden">guiden till midsommar i skärgården</a>.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Kan man bada i skärgården i juni?</h2>
 <!-- KÄLLA: https://www.havochvatten.se/badplatser-och-badvatten.html — "Här redovisas vattenkvalitet, temperatur, algblomning, klassificering och annan information om din specifika badplats. Kommunerna står för provtagning och insamling av data som ligger till grund för informationen." (läst 2026-09-27) -->
