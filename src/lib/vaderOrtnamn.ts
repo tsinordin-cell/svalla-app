@@ -311,6 +311,11 @@ export function arKommun(namn: string): boolean {
 
 /** Rått namn från Nominatim → kort namn i versaler för väderrutan. */
 export function kortOrtnamn(ratt: string): string {
+  return kortOrtnamnGemener(ratt).toUpperCase()
+}
+
+/** Samma korta namn med vanliga gemener, för väderraden på Planera. */
+export function kortOrtnamnGemener(ratt: string): string {
   let namn = ratt.trim()
   const varKommun = /\s+(kommun|stad)$/i.test(namn)
   namn = namn.replace(/\s+(kommun|stad)$/i, '').replace(/\s+län$/i, '').trim()
@@ -318,5 +323,5 @@ export function kortOrtnamn(ratt: string): string {
     const utanS = namn.slice(0, -1)
     if (KOMMUNER.has(utanS)) namn = utanS
   }
-  return namn.toUpperCase()
+  return namn
 }

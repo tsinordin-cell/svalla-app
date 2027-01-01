@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import SvallaLogo from '@/components/SvallaLogo'
 import Icon from '@/components/Icon'
+import { lasLagrat } from '@/lib/lagring'
 import RoadmapView, { type Milestone, type RoadmapMerits, type RoadmapTraffic } from './RoadmapView'
 import type { KpiValues, KpiMal } from './roadmap-config'
 
@@ -1509,7 +1510,7 @@ function TasksBoard({ tasks, projects, projectById, memberById, teamMembers, cur
   // läser man den direkt i useState blir serverns HTML och klientens första
   // rendering olika och React kastar ett hydreringsfel.
   const [doneOpen, setDoneOpen] = useState(false)
-  useEffect(() => { setDoneOpen(localStorage.getItem('svt-klart-oppen') === '1') }, [])
+  useEffect(() => { setDoneOpen(lasLagrat('local', 'svt-klart-oppen') === '1') }, [])
   const toggleDone = useCallback(() => {
     setDoneOpen(v => {
       try { localStorage.setItem('svt-klart-oppen', v ? '0' : '1') } catch { /* privat läge */ }

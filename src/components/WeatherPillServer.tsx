@@ -8,6 +8,7 @@
  * än en som snurrar.
  */
 import Icon from './Icon'
+import VaderRad from './VaderRad'
 import {
   fetchCurrentWeather, weatherDesc, windDirLabel, beaufort,
 } from '@/lib/weatherServer'
@@ -31,35 +32,12 @@ export default async function WeatherPillServer({
 }) {
   const v = await fetchCurrentWeather(lat, lng)
   if (!v) return null
+  if (variant === 'rad') return <VaderRad vader={v} plats={plats} tone={tone} />
 
   const { icon, text } = weatherDesc(v.weatherCode, v.isDay)
   const mörk = tone === 'onDark'
   const färg = mörk ? 'rgba(255,255,255,0.92)' : 'var(--txt)'
   const dämpad = mörk ? 'rgba(255,255,255,0.62)' : 'var(--txt3)'
-
-  if (variant === 'rad') {
-    return (
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: 8, maxWidth: '100%', minWidth: 0,
-        fontSize: 13, color: färg, whiteSpace: 'nowrap',
-      }}>
-        {plats && <span style={{ fontWeight: 700, flexShrink: 0 }}>{plats}</span>}
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 700, flexShrink: 0 }}>
-          <Icon name={icon} size={15} aria-hidden />
-          {v.tempC}°
-        </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, flexShrink: 0 }}>
-          <Icon name="wind" size={14} aria-hidden />
-          {v.windMs.toLocaleString('sv-SE')} m/s {windDirLabel(v.windDir)}
-        </span>
-        <span style={{ color: dämpad, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {beaufort(v.windMs)} · {text}
-        </span>
-        {/* Källa: SMHI:s villkor kräver att SMHI anges (src/lib/smhi.ts). */}
-        <span title="Källa: SMHI" style={{ color: dämpad, fontSize: 11, flexShrink: 0 }}>{SMHI_KALLA}</span>
-      </div>
-    )
-  }
 
   return (
     <div style={{

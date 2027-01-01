@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { efterCookievalOchTid, paRutsida } from '@/lib/forstaRutor'
 import { useForstaRuta } from '@/lib/useForstaRuta'
 import { createClient } from '@/lib/supabase'
+import { lasLagrat } from '@/lib/lagring'
 
 
 const VAPID_PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''
@@ -29,7 +30,7 @@ export default function PushPrompt() {
     if (typeof window === 'undefined') return
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) return
     if (Notification.permission !== 'default') return
-    if (sessionStorage.getItem('svalla-push-dismissed')) return
+    if (lasLagrat('session', 'svalla-push-dismissed')) return
     if (!VAPID_PUBLIC) return
 
     // Bara för inloggade: /api/push/subscribe svarar 401 utan konto, så en

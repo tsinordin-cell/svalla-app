@@ -15,6 +15,7 @@ import Link from 'next/link'
 import { PIN_META, type KartnalKategori } from '@/lib/kartnal'
 import { CHIP_LABEL, type IslandChip } from '@/lib/islandChips'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
+import { noteraPosition } from '@/lib/delatPosition'
 import type { TripLeg, TripSummary } from '@/lib/trafiklab'
 import { BYTESMARGINAL_MIN, benSlag, framVid, dagEtikett, fmtMin, kommandeDagar, kortHamn, rensaHallplats, startEtikett, tidPaOn, type BenSlag, type ResaSvar } from '@/lib/kollektivResa'
 
@@ -58,7 +59,10 @@ export default function KollektivResa({ mal, startDag, franPosition, franSlug = 
     if (!franPosition) return
     if (!('geolocation' in navigator)) { setPlatsLage('nekad'); return }
     navigator.geolocation.getCurrentPosition(
-      p => { setPlats({ lat: p.coords.latitude, lng: p.coords.longitude }); setPlatsLage('klar') },
+      p => {
+        noteraPosition(p.coords.latitude, p.coords.longitude)
+        setPlats({ lat: p.coords.latitude, lng: p.coords.longitude }); setPlatsLage('klar')
+      },
       () => setPlatsLage('nekad'),
       { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
     )

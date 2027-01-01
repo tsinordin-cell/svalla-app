@@ -51,14 +51,13 @@
  *   node scripts/bygg-strandmask.mjs --cache=<mapp>     skriver filen
  *   node scripts/bygg-strandmask.mjs --torr             räknar, skriver inget
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { join } from 'node:path'
 import { vattenraster, maskfonster, maskfonsterFor, FORVALD_CACHE, BRYGGA_MARGINAL_M } from './lib/kartvatten.mjs'
+import { strackansFiler } from './lib/stracka.mjs'
 
 const ROT = fileURLToPath(new URL('..', import.meta.url))
-const UT = join(ROT, 'src/lib/data/land-strandmask.json')
 /** Samma marginal som finmasken: så nära land enligt kartan får en delruta ligga och ändå vara fri, i meter. */
 const MARGINAL_M = 5
 const DEL = 5
@@ -71,12 +70,16 @@ const flagga = namn => process.argv.find(a => a.startsWith(`--${namn}=`))?.slice
 const cache = flagga('cache') ?? FORVALD_CACHE
 const TORR = process.argv.includes('--torr')
 
-const R = JSON.parse(readFileSync(join(ROT, 'src/lib/data/land-raster.json'), 'utf8'))
+// Stockholms filer, eller en annan kuststräckas med --stracka=<id> (scripts/lib/stracka.mjs).
+const FILER = strackansFiler(ROT)
+const R = FILER.las('land-raster.json')
 const BITS = Buffer.from(R.bits, 'base64')
 const land = i => (BITS[i >> 3] & (1 << (i & 7))) !== 0
-const hamnar = JSON.parse(readFileSync(join(ROT, 'src/lib/data/hamnlagen.json'), 'utf8')).hamnar
+// Varje hamn inom sträckans yta, också de som står i en annan sträckas hamnlagen.json (hamnarInom i scripts/lib/stracka.mjs).
+const hamnar = FILER.hamnarInom(R.bbox)
 // Finmasken, för vattenrutorna med spärrad mitt: se FINMASKEN OCH STRANDMASKEN I SAMMA RUTA i filhuvudet.
-const finfil = JSON.parse(readFileSync(join(ROT, 'src/lib/data/land-finmask.json'), 'utf8'))
+const finfil = FILER.las('land-finmask.json')
+const UT = FILER.fil('land-strandmask.json')
 const FIN = new Map()
 {
   const b = Buffer.from(finfil.data, 'base64')

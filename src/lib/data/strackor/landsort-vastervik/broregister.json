@@ -1,0 +1,177 @@
+{
+  "_kommentar": "Broregistret för kuststräckan Landsort till Västervik: varje bro som en rutt går under, med läst segelfri höjd. Samma fält och samma regler som src/lib/data/broregister.json (docs/ARBETSREGLER.md, Ny hamn, rutt eller passage). Broar i överlappet mot Stockholms sträcka (norr om 58,70 N och öster om 17,20 O) står i Stockholms register, inte här. En bro som saknas här får raden om en bro som saknas i registret, med okänd höjd. LÄST 2026-12-31: av kartans 49 broställen söder om överlappet är tio broar med tal i sjökortet, och de står här. Bron vid Långholmen (58,6266 N, 17,0181 O) har brosymbol i sjökortet men inget tal, och står därför inte här. Övriga är bryggor, spänger och gångbroar utan tal i sjökortet. Luftledningarnas tal i sjökortet (blixtsymbolen) hör inte till broarna och står inte här.",
+  "broar": [
+    {
+      "namn": "Kardonbron",
+      "vid": [
+        [
+          58.627913,
+          16.212205
+        ],
+        [
+          58.627997,
+          16.212628
+        ],
+        [
+          58.627944,
+          16.212484
+        ],
+        [
+          58.627346,
+          16.212698
+        ],
+        [
+          58.627296,
+          16.212902
+        ]
+      ],
+      "segelfriHojdM": 2.9,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid bron mellan fastlandet och Händelö, öster om Kardonholmen, står segelfri höjd \"(2.9)\" på Händelö sydost om brons södra fäste. Det är det enda talet för en bro där. Luftledningen väster om bron har sitt eget tal, \"(8)\", vid ledningens västra ände. Namnet LÄST 2026-12-31 i OpenStreetMap via Nominatim: relation 13330739, man_made=bridge, name=Kardonbron."
+    },
+    {
+      "namn": "Händelöbron",
+      "vid": [
+        [
+          58.610264,
+          16.206937
+        ],
+        [
+          58.61029,
+          16.206867
+        ],
+        [
+          58.610223,
+          16.207076
+        ],
+        [
+          58.609328,
+          16.205998
+        ]
+      ],
+      "segelfriHojdM": 2.5,
+      "hojdOkand": false,
+      "anmarkning": "Sjöfartsverket anger 5,0 m segelfri höjd och 11 m fri bredd för klaffbron. Sjökortet har också talen 2,5 m och 30 m fri bredd vid bron. Vi visar det lägre.",
+      "oppningsbarBro": {
+        "namn": "Händelöbron",
+        "oppettider": "för fritidsbåtar på tider som står på Norrköpings kommuns webbplats",
+        "kontakt": "brovakten 0730-499 500, dygnet runt"
+      },
+      "kalla": "Sjöfartsverket, Kanaler, slussar och broar, Händelöbron (sjofartsverket.se/sv/tjanster/kanaler-slussar-broar/handelobron, senast uppdaterad 2026-07-20, läst 2026-12-31): \"Klaffbro Segelfri höjd: 5,0 m Fri bredd: 11 m\", \"Nyttotrafik ska alltid anmäla sin ankomst minst 1 timme i förväg till brovakten på telefonnummer 0730-499 500. Brovakten (beställning av broöppning) nås dygnet runt.\", \"För öppningstider för fritidsbåtar, vänligen besök Norrköpings kommuns webbplats.\" och \"Norrköpings kommun är ansvarig/ägare till bron.\" Sidan säger också att bron är i uppfällt läge tills vidare. Det är ett tillfälligt läge och står inte här. Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid bron över Lindökanalen står två par tal, \"(5)\" med \"|11|\" norr om farleden och \"(2.5)\" med \"|30|\" söder om den. Namnet LÄST 2026-12-31 i OpenStreetMap via Nominatim: way 501363440, man_made=bridge, name=Händelöbron."
+    },
+    {
+      "namn": "Bron mellan Djursö och Yxnö",
+      "vid": [
+        [
+          58.396424,
+          16.807693
+        ]
+      ],
+      "segelfriHojdM": 3.6,
+      "hojdOkand": false,
+      "anmarkning": "Fri bredd 4,5 m enligt sjökortet.",
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid vägbron mellan Djursö och Yxnö står segelfri höjd \"(3.6)\" och fri bredd \"|4.5|\". Luftledningen strax norr om bron har sitt eget tal, \"(11)\". Bron har inget namn i sjökortet eller i OpenStreetMap (way 76237180, LÄST 2026-12-31 via Nominatim), så namnet här säger var den ligger."
+    },
+    {
+      "namn": "Bron över Lagnöströmmen",
+      "vid": [
+        [
+          58.36172,
+          16.795338
+        ]
+      ],
+      "segelfriHojdM": 15.7,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid vägbron över Lagnöströmmen står segelfri höjd \"(15.7)\" och fri bredd \"|35|\". Bron har inget namn i sjökortet. I OpenStreetMap är den väg 210 (way 41589901, bridge=yes, LÄST 2026-12-31 via Nominatim), så namnet här säger var den ligger."
+    },
+    {
+      "namn": "Bron vid Finnkroken",
+      "vid": [
+        [
+          58.30509,
+          16.828769
+        ]
+      ],
+      "segelfriHojdM": 4.5,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid vägbron vid Finnkroken, norr om Äspö, står segelfri höjd \"(4.5)\". Bron har inget namn i sjökortet eller i OpenStreetMap (way 56034541, bridge=yes, LÄST 2026-12-31 via Nominatim), så namnet här säger var den ligger."
+    },
+    {
+      "namn": "Bron mellan Ängelholm och Torrön",
+      "vid": [
+        [
+          58.276561,
+          16.807886
+        ]
+      ],
+      "segelfriHojdM": 5,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid bron mellan Ängelholm och Torrön står segelfri höjd \"(5)\". Luftledningen strax väster om bron har sitt eget tal, också \"(5)\". Bron har inget namn i sjökortet eller i OpenStreetMap (way 508800891, LÄST 2026-12-31 via Nominatim), så namnet här säger var den ligger."
+    },
+    {
+      "namn": "Bron vid Skeppsgården",
+      "vid": [
+        [
+          58.030242,
+          16.664919
+        ]
+      ],
+      "segelfriHojdM": 3,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid vägbron mellan Skeppsgården och Åsvik, söder om Edsviken, står segelfri höjd \"(3)\". Luftledningen norr om bron har sitt eget tal, \"(11)\". Bron har inget namn i sjökortet eller i OpenStreetMap (way 171605722, bridge=yes, LÄST 2026-12-31 via Nominatim), så namnet här säger var den ligger."
+    },
+    {
+      "namn": "Bron över Askösundet",
+      "vid": [
+        [
+          57.986011,
+          16.751543
+        ]
+      ],
+      "segelfriHojdM": 2.5,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid vägbron över Askösundet, mellan Lilla Askö och Stora Askö, står segelfri höjd \"(2.5)\". Luftledningen söder om bron har sitt eget tal, \"(11)\". Bron har inget namn i sjökortet. I OpenStreetMap är den Flatvarpsvägen (way 38835585, bridge=yes, LÄST 2026-12-31 via Nominatim), så namnet här säger var den ligger."
+    },
+    {
+      "namn": "Bjursundsbron",
+      "vid": [
+        [
+          57.919184,
+          16.591372
+        ],
+        [
+          57.919862,
+          16.588905
+        ]
+      ],
+      "segelfriHojdM": 15,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid vägbron över Bjursundsström står segelfri höjd \"(15)\" och fri bredd \"|22|\". Namnet LÄST 2026-12-31 i OpenStreetMap via Nominatim: way 38775696, bridge=yes, name=Bjursundsbron."
+    },
+    {
+      "namn": "Klaffbron över Stegeholms kanal",
+      "vid": [
+        [
+          57.761356,
+          16.642855
+        ],
+        [
+          57.761382,
+          16.642769
+        ],
+        [
+          57.761033,
+          16.642356
+        ]
+      ],
+      "segelfriHojdM": 1.8,
+      "hojdOkand": false,
+      "oppningsbarBro": {
+        "namn": "Klaffbron över Stegeholms kanal",
+        "oppettider": "1 maj–30 september, för fritidsbåtar på tider som står på Västerviks kommuns webbplats, och hålls stängd för all sjötrafik 15 november–1 april",
+        "kontakt": "nyttotrafik bokar öppning på 0490-25 49 50"
+      },
+      "kalla": "Sjöfartsverket, Kanaler, slussar och broar, Stegeholms kanal (sjofartsverket.se/sv/tjanster/kanaler-slussar-broar/stegeholms-kanal, senast uppdaterad 2024-08-02, läst 2026-12-31): \"Västervik/Gamleby. Stegeholms kanal (Stora Strömmen).\", \"Klaffbro Segelfri höjd vid stängd bro: 1,8 meter\", \"Fartyg i nyttotrafik som önskar broöppning kan boka öppning på telefon 0490-25 49 50 (vardagar 09:00 - 12:00, 13:00-16:00) senast 12 timmar före beräknad passage.\", \"Öppningstider för fritidsbåtstrafik finns på Västerviks kommuns webbplats.\", \"Bron hålls stängd för all sjötrafik mellan den 15 november - 1 april.\" och \"Västerviks kommun är ansvarig ägare till bron.\" Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: vid bron över Stegeholms kanal står \"(1.8)\" och \"|18|\". Bron har inget namn hos Sjöfartsverket eller i OpenStreetMap (way 1075314764, man_made=bridge, LÄST 2026-12-31 via Nominatim), så namnet här säger var den ligger."
+    }
+  ]
+}

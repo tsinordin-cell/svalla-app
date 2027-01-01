@@ -46,6 +46,23 @@ export function Rad({ href, ikon, namn, under }: { href: string; ikon: IconName;
   )
 }
 
+/** Rad som fälls ut på sidan, så att det mesta är stängt från början. */
+export function Utfall({ ikon, namn, under, children }: { ikon: IconName; namn: string; under?: string; children: ReactNode }) {
+  return (
+    <details className="pv-fall">
+      <summary className="pv-rad">
+        <span className="pv-rad-ikon"><Icon name={ikon} size={21} linje /></span>
+        <span className="pv-rad-text">
+          <span className="pv-rad-namn">{namn}</span>
+          {under && <span className="pv-rad-under">{under}</span>}
+        </span>
+        <Icon className="pv-pil" name="chevronRight" size={18} />
+      </summary>
+      {children}
+    </details>
+  )
+}
+
 /** Alla märken har linjeikoner (Tom 2026-12-29): målade och tecknade ikoner blandades i samma rad. */
 export function Medalj({ ikon, last = false }: { ikon: IconName; last?: boolean }) {
   return (

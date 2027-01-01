@@ -10,7 +10,10 @@
  */
 
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
-import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten } from './landMask'
+// Kartfunktionerna hämtas genom kuststrackor.ts, som väljer karta efter var rutten går.
+import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten, iStracka, strackaFor, lastStracka, ruttensAndpunkt, type Kuststracka } from './kuststrackor'
+import { fortata, overgangFor, sokOverSkarv, type Overgang } from './skarv'
+import { fardigtBen, uppskattaBen } from './skarvben'
 import { logger } from './logger'
 import { DEPARTURES } from './planner-client'
 import precomputedRoutesData from './data/precomputed-routes.json'
@@ -103,12 +106,13 @@ function findPathViaGrid(
   startLng: number,
   endLat: number,
   endLng: number,
+  marginal?: number,
 ): Array<[number, number]> | null {
   // 2026-08-04: det gamla 550 m-gridet (generateWaterGrid/buildGridEdges/aStar)
   // ersattes av A* direkt på 50 m-rastret. Gridet byggde aldrig en enda kant
   // (parseFloat-nycklar matchade aldrig toFixed-nycklar) och var för grovt
   // för skärgårdens sund (~300 m).
-  const raster = findRasterPath(startLat, startLng, endLat, endLng, undefined, { exaktaAndar: true })
+  const raster = findRasterPath(startLat, startLng, endLat, endLng, marginal, { exaktaAndar: true })
   if (!raster || raster.length < 2) return null
 
   // Anroparens punkter läggs till som ändpunkter BARA om de ligger i vatten.
@@ -488,7 +492,46 @@ export function qualityToConfidence(q: RouteQuality): number {
  * inte längre räkningen. Tester av vägsökningen och skripten som fyller filen
  * sätter därför utanFardiga. Produktionen gör det aldrig.
  */
-export type SokVal = { utanFardiga?: boolean }
+export type SokVal = {
+  utanFardiga?: boolean
+  /**
+   * Sökrutans marginal (marginMultiplier i findRasterPath). Bara för
+   * scripts/bygg-hojdvarianter.ts: med en bro stängd kan vägen mellan två
+   * hamnar nära varandra gå långt utanför den vanliga rutan. Produktionen
+   * sätter den aldrig.
+   */
+  marginal?: number
+  /**
+   * Bara rastersökningen: hittar den ingen väg är svaret "ingen väg", utan
+   * försök med ledgrafen, hamnskarvning eller rak linje. De känner inte
+   * rastret, och därmed inte en bro som är stängd för sökningen
+   * (src/lib/hojdsokning.ts). Produktionens vanliga sökning sätter den aldrig.
+   */
+  baraRaster?: boolean
+  /**
+   * Bara för en rutt mellan två kuststräckor: klockslaget (Date.now()) då
+   * inga fler portar prövas om en väg redan finns. Utan värde gäller
+   * SKARV_TID_MS från sökningens början, och SKARV_SISTA_MS efter det som
+   * sista gräns. Skript som räknar färdiga rutter sätter Infinity, så att
+   * varje port prövas.
+   */
+  skarvSlutMs?: number
+}
+
+/**
+ * Så länge prövar en levande sökning mellan två kuststräckor nya portar när
+ * en väg redan finns. Den port som uppskattas ge kortast väg prövas först.
+ * MÄTT 2026-12-31 utan färdiga ben: Sandhamn till Västervik (222 km) tar 31 s
+ * med alla 17 portar prövade, Grisslehamn till Västervik (315 km) 107 s.
+ * Hamn till hamn svarar därför ur färdigräknade ben (skarvben.ts) och når
+ * aldrig gränsen.
+ */
+const SKARV_TID_MS = 8000
+/**
+ * Så länge till prövas portar när ingen väg har hittats. Sedan är svaret
+ * ingen rutt, hellre än att frågan tar funktionens hela tid.
+ */
+const SKARV_SISTA_MS = 12_000
 
 /**
  * Som findSeaPath men returnerar även vilken algoritm-tier som producerade rutten.
@@ -552,12 +595,133 @@ function isNearShore(lat: number, lng: number): boolean {
   return false
 }
 
+/**
+ * Så långt från punkten får en rutt börja i en sträcka där kartan bara har
+ * hav, i meter. Samma gräns som AVSKILT_MIN_SNAP_M i landMask.ts: en linje
+ * som slutar längre bort än så från nålen är värre än ingen linje.
+ */
+const MAX_TILL_HAVET_M = 500
+
+/**
+ * Inlandsspärren för en av ruttens ändar, i den låsta sträckan (2026-12-31).
+ *
+ * Stockholm: som förut. Punkten ligger inom 5 km från en nod i ledgrafen,
+ * eller är en hamn i vår lista som inte ligger i en insjö. Kartan kan inte
+ * svara där, för Mälaren och andra sjöar är vatten i den.
+ *
+ * En sträcka där kartan bara har hav (baraHav): kartan svarar. Rutten ska
+ * börja inom 500 m från punkten. MÄTT 2026-12-31 söder om Landsort: ledgrafen
+ * är gles där, och en punkt i öppet hav utanför Arkösund stoppades av
+ * 5 km-regeln fast den ligger i vatten. Med kartan går den igenom, och
+ * Söderköping, Glan och Norrköpings centrum stoppas.
+ */
+function andenVidHavet(lat: number, lng: number): boolean {
+  if (lastStracka()?.baraHav) {
+    const p = ruttensAndpunkt(lat, lng)
+    return p !== null && haversineKm(lat, lng, p[0], p[1]) * 1000 <= MAX_TILL_HAVET_M
+  }
+  return isNearShore(lat, lng) || isKnownSeaHarbour(lat, lng)
+}
+
 export function findSeaPathWithQuality(
   startLat: number,
   startLng: number,
   endLat: number,
   endLng: number,
   val: SokVal = {},
+): { path: Array<[number, number]> | null; quality: RouteQuality } {
+  // 2026-12-31: en rutt mellan två kuststräckor läggs ihop i skarven (skarv.ts).
+  // Annars söks och kontrolleras hela rutten i en och samma sträckas karta.
+  const o = overgangFor(startLat, startLng, endLat, endLng)
+  if (o) return sokMellanStrackor(o, startLat, startLng, endLat, endLng, val)
+  return iStracka(
+    strackaFor(startLat, startLng, endLat, endLng),
+    () => sokInomStracka(startLat, startLng, endLat, endLng, val),
+  )
+}
+
+/**
+ * En rutt mellan två kuststräckor: två ben som möts i en port i överlappet
+ * (skarv.ts). Varje ben söks i rutnätet i sin sträckas karta och kontrolleras
+ * mot land där. Ledgrafen, hamnskarvningen och den raka linjen används inte:
+ * de känner inte rastret, och en port ligger i öppet vatten långt från
+ * närmaste nod.
+ */
+function sokMellanStrackor(
+  o: Overgang,
+  startLat: number,
+  startLng: number,
+  endLat: number,
+  endLng: number,
+  val: SokVal,
+): { path: Array<[number, number]> | null; quality: RouteQuality } {
+  const INGEN = { path: null, quality: 'unavailable' as const }
+  const fardig = val.utanFardiga ? null : lookupPrecomputed(startLat, startLng, endLat, endLng)
+  if (fardig) return { path: fardig, quality: 'precomputed' }
+  // Samma spärrar för ruttens två ändar som i en sträcka (steg 0 och 0b i sokSjovag).
+  const [sStart, sMal] = o.borjarI === 'a' ? [o.a, o.b] : [o.b, o.a]
+  if (iStracka(sStart, () => vidAvskiltVatten(startLat, startLng)) || iStracka(sMal, () => vidAvskiltVatten(endLat, endLng))) return INGEN
+  if (!iStracka(sStart, () => andenVidHavet(startLat, startLng)) || !iStracka(sMal, () => andenVidHavet(endLat, endLng))) return INGEN
+  // Sökningens ruta: `marginal` är rutans marginal delad med hela ruttens
+  // avstånd i rutor (sokIStorreRuta i hojdsokning.ts). Ett ben är kortare än
+  // rutten, så talet räknas om per ben. Marginalen i rutor blir densamma.
+  const rutor = (p: [number, number], q: [number, number]): number =>
+    Math.max(1, Math.abs(p[0] - q[0]) * 111_320 / 25, Math.abs(p[1] - q[1]) * 111_320 * Math.cos((p[0] * Math.PI) / 180) / 25)
+  const marginalRutor = val.marginal === undefined ? undefined : val.marginal * rutor([startLat, startLng], [endLat, endLng])
+  const ben = (s: Kuststracka, a: [number, number], b: [number, number]): Array<[number, number]> | null => {
+    // Ett färdigräknat ben mellan en hamn och en port, om det finns (skarvben.ts).
+    if (!val.utanFardiga && marginalRutor === undefined) {
+      const fardigt = fardigtBen(o, s, a, b)
+      if (fardigt) return fardigt
+    }
+    return sokSkarvben(s, a, b, marginalRutor === undefined ? undefined : marginalRutor / rutor(a, b))
+  }
+  const slutMs = val.skarvSlutMs ?? Date.now() + SKARV_TID_MS
+  const fogad = sokOverSkarv(o, [startLat, startLng], [endLat, endLng], ben, {
+    slutMs,
+    sistaMs: slutMs + SKARV_SISTA_MS,
+    uppskatta: (sida, punkt, port) => uppskattaBen(o, sida, punkt, port),
+  })
+  if (!fogad) return INGEN
+  // Långa ben delas, så att strecket kartan ritar följer linjen som är
+  // kontrollerad (DET SOM RITAS ÄR DET SOM KONTROLLERATS i skarv.ts).
+  const path = fortata(fogad)
+  // Hela vägen mot land, som den lämnas ut, delsträcka för delsträcka i en
+  // karta som täcker den (validatePathLand i kuststrackor.ts). Varje bit är
+  // redan kontrollerad i kartan den söktes i, så det här ska aldrig slå
+  // till: det är en sista spärr, som för de färdigräknade rutterna.
+  const hel = validatePathLand(path)
+  if (!hel.ok) {
+    logger.warn('seaPathfinder', `väg över skarven ${o.id} underkänd av landkontrollen (${hel.crossesAt ?? ''}), ingen rutt lämnas ut`)
+    return INGEN
+  }
+  return { path, quality: 'grid' }
+}
+
+/**
+ * Ett ben av en rutt mellan två kuststräckor: rutnätets väg mellan två
+ * punkter i sträckans karta, kontrollerad mot land där. Null när ingen väg
+ * finns. Också för scripts/bygg-skarvben.ts, som räknar de färdiga benen.
+ */
+export function sokSkarvben(s: Kuststracka, a: [number, number], b: [number, number], marginal?: number): Array<[number, number]> | null {
+  return iStracka(s, () => {
+    const vag = findPathViaGrid(a[0], a[1], b[0], b[1], marginal)
+    if (!vag) return null
+    if (!validatePathLand(vag).ok) {
+      logger.info('seaPathfinder', `ben i ${s.id} underkänt av landkontrollen, porten ger ingen väg`)
+      return null
+    }
+    return vag
+  })
+}
+
+/** Sökningen i en sträcka, med sträckan låst (iStracka): varje kartanrop går i samma karta. */
+function sokInomStracka(
+  startLat: number,
+  startLng: number,
+  endLat: number,
+  endLng: number,
+  val: SokVal,
 ): { path: Array<[number, number]> | null; quality: RouteQuality } {
   // 2026-12-24 (kort de47716f): landkontrollen sitter HÄR, i biblioteket, och
   // gäller varje steg. Förut validerade bara waypoint-steget sin egen väg.
@@ -617,7 +781,7 @@ export function findSeaPathWithQuality(
 }
 
 /**
- * Själva sökningen, steg för steg. Anropas bara av findSeaPathWithQuality, som
+ * Själva sökningen, steg för steg. Anropas bara av sokInomStracka, som
  * kontrollerar svaret mot land. skarvad = vägen är räta linjer mellan närmaste
  * noder (steg 4 och 5), inte en väg längs farledsgrafen eller rutnätet.
  */
@@ -657,16 +821,14 @@ function sokSjovag(
     return { path: null, quality: 'unavailable' }
   }
 
-  if (
-    (!isNearShore(startLat, startLng) && !isKnownSeaHarbour(startLat, startLng)) ||
-    (!isNearShore(endLat, endLng) && !isKnownSeaHarbour(endLat, endLng))
-  ) {
+  if (!andenVidHavet(startLat, startLng) || !andenVidHavet(endLat, endLng)) {
     return { path: null, quality: 'unavailable' }
   }
 
   // 2. Grid-A* med land-mask
-  let path = findPathViaGrid(startLat, startLng, endLat, endLng)
+  let path = findPathViaGrid(startLat, startLng, endLat, endLng, val.marginal)
   if (path) return { path, quality: 'grid' }
+  if (val.baraRaster) return { path: null, quality: 'unavailable' }
 
   // 3. Waypoint-Dijkstra över hela OSM-grafen (30K noder + 41K edges)
   path = findPathViaWaypoints(startLat, startLng, endLat, endLng)

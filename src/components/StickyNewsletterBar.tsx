@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import { lasLagrat, sparaLagrat } from '@/lib/lagring'
 
 /**
  * Dyker upp efter 60% scroll på sidan.
@@ -13,7 +14,7 @@ export default function StickyNewsletterBar() {
 
   useEffect(() => {
     // Visa inte om användaren redan stängt den under sessionen
-    if (sessionStorage.getItem('nl-bar-dismissed')) {
+    if (lasLagrat('session', 'nl-bar-dismissed')) {
       setDismissed(true)
       return
     }
@@ -33,7 +34,7 @@ export default function StickyNewsletterBar() {
   function dismiss() {
     setDismissed(true)
     setVisible(false)
-    sessionStorage.setItem('nl-bar-dismissed', '1')
+    sparaLagrat('session', 'nl-bar-dismissed', '1')
   }
 
   if (dismissed || !visible) return null

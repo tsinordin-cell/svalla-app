@@ -16,6 +16,7 @@ import { ACTIVITY_LIST } from '../aktivitet/activity-data'
 import { valjOar, aktivitetMatchar, hashtagMatchar, delaOrd, ordFilter } from '@/lib/sok-traff'
 import { utf8TillBas64url } from '@/lib/bas64url'
 import { turTitel } from '@/lib/turTitel'
+import { sparaLagrat, taBortLagrat } from '@/lib/lagring'
 
 /** Lägger ett or-filter per sökord på frågan, så att alla ord måste träffa (2026-11-23). */
 function medOrd<Q extends { or: (filters: string) => Q }>(q: Q, kolumner: readonly string[], ord: readonly string[]): Q {
@@ -91,10 +92,10 @@ function loadRecent(): string[] {
 }
 function saveRecent(term: string) {
  const prev = loadRecent().filter(s => s !== term)
- localStorage.setItem(RECENT_KEY, JSON.stringify([term, ...prev].slice(0, MAX_RECENT)))
+ sparaLagrat('local', RECENT_KEY, JSON.stringify([term, ...prev].slice(0, MAX_RECENT)))
 }
 function removeRecent(term: string) {
- localStorage.setItem(RECENT_KEY, JSON.stringify(loadRecent().filter(s => s !== term)))
+ sparaLagrat('local', RECENT_KEY, JSON.stringify(loadRecent().filter(s => s !== term)))
 }
 
 function SokPageInner() {
@@ -504,7 +505,7 @@ function SokPageInner() {
  Senaste sökningar
  </div>
  <button
- onClick={() => { localStorage.removeItem(RECENT_KEY); setRecentSearches([]) }}
+ onClick={() => { taBortLagrat('local', RECENT_KEY); setRecentSearches([]) }}
  style={{ background: 'none', border: 'none', fontSize: 11, color: 'var(--txt3)', cursor: 'pointer', padding: '2px 4px' }}
  >
  Rensa

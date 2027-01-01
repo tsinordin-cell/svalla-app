@@ -19,6 +19,8 @@ import Icon from '@/components/Icon'
 import { MAX_TRANSIT_DAYS_AHEAD } from '@/lib/transitDate'
 import { dagEtikett, kommandeDagar, kortHamn } from '@/lib/kollektivResa'
 import { avgangsplats, FRAN_POSITION, FRAN_VANLIG, grupperadeAvgangsplatser, kollektivResaHref } from '@/lib/avgangsplatser'
+import { vaderortForKollektivt } from '@/lib/vaderort'
+import { useSatt } from './sattKontext'
 import FranValjare from './FranValjare'
 
 const BLA = '#1e5c82'
@@ -64,6 +66,13 @@ export default function KollektivFranTill({ mal }: { mal: MalIVal[] }) {
     if (fran === 'hamn' || fran === 'position') return
     if (!valdPlats || !knutpunkter.some(g => g.platser.some(p => p.slug === fran))) setFran('hamn')
   }, [fran, valdPlats, knutpunkter])
+  // Väderraden ovanför följer startpunkten som står i Från.
+  const { setVaderort } = useSatt()
+  const startStopId = valt?.originStopId ?? null
+  useEffect(() => {
+    setVaderort(vaderortForKollektivt(fran, startStopId))
+    return () => setVaderort(null)
+  }, [fran, startStopId, setVaderort])
   // Startpunkten är den Svalla räknar båttiderna från: en kaj (Strömkajen) eller en
   // station (Stockholm C) där resan med buss eller tåg och båt börjar.
   const franText = fran === 'position'

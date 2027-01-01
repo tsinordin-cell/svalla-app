@@ -26,7 +26,8 @@ describe('egna titlar för komma-dit-sidorna', () => {
 
     it(`${slug}: behåller "hur tar man sig dit" och året`, () => {
       expect(titel.toLowerCase()).toContain('hur tar man sig dit')
-      expect(titel).toContain(String(aktuelltAr()))
+      // Året byts när titeln visas, så testet läser den titeln och inte den råa texten.
+      expect(kommaDitTitel(slug, o!.name)).toContain(String(aktuelltAr()))
     })
   }
 

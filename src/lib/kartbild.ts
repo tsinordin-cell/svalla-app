@@ -11,8 +11,8 @@
 /** Höj när utseendet ändras: bilderna ligger annars kvar i cachen i ett år. */
 export const KARTBILD_VERSION = 1
 
-/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek; 0 = miniatyr med bara vatten och land. 2560x540 är turens stora karta på dator. */
-export const KARTBILD_STORLEKAR = { '78x78': 0, '300x300': 19, '600x262': 19, '600x300': 19, '720x540': 20, '2560x540': 20, '640x188': 13 } as const
+/** De enda storlekarna servern ritar (så att ingen kan beställa hur många varianter som helst). Talet är ortnamnens storlek; 0 = miniatyr med bara vatten och land. 2560x540 är turens stora karta på dator, 400x300 och 2560x400 profilens topp. */
+export const KARTBILD_STORLEKAR = { '78x78': 0, '300x300': 19, '400x300': 0, '2560x400': 0, '600x262': 19, '600x300': 19, '720x540': 20, '2560x540': 20, '640x188': 13 } as const
 export type KartbildStorlek = keyof typeof KARTBILD_STORLEKAR
 export type KartbildTema = 'ljus' | 'mork'
 export type Utsnitt = { lat: number; lng: number; z: number }
@@ -40,17 +40,18 @@ export function grovMitt(lat: number, lng: number, z: number, steg: number): Uts
 }
 
 /** Utsnitt där hela rutten syns med luft omkring. nederluft: hur stor del av kartans höjd som täcks av text nedtill;
- *  rutten läggs då i den fria ytan ovanför. */
-export function utsnittForRutt(punkter: { lat: number; lng: number }[], w: number, h: number, maxZ = MAX_Z, nederluft = 0): Utsnitt {
-  const fri = h * (1 - nederluft)
+ *  rutten läggs då i den fria ytan ovanför. overluft: samma sak upptill, under en genomskinlig topprad. */
+export function utsnittForRutt(punkter: { lat: number; lng: number }[], w: number, h: number, maxZ = MAX_Z, nederluft = 0, overluft = 0): Utsnitt {
+  const fri = h * (1 - nederluft - overluft)
   let s = 90, n = -90, v = 180, o = -180
   for (const p of punkter) { s = Math.min(s, p.lat); n = Math.max(n, p.lat); v = Math.min(v, p.lng); o = Math.max(o, p.lng) }
   const steg = Math.min(w, h) < 100 ? 4 : 16 // rutnätet i grovMitt; rutten ska få plats även när mitten flyttas
+  const fyll = overluft ? 0.95 : 0.66 // är båda kanterna täckta finns luften redan där
   let z = maxZ
-  while (z > MIN_Z && (varldX(o, z) - varldX(v, z) > w * 0.74 - steg || varldY(s, z) - varldY(n, z) > fri * 0.66 - steg)) z -= STEG
+  while (z > MIN_Z && (varldX(o, z) - varldX(v, z) > w * 0.74 - steg || varldY(s, z) - varldY(n, z) > fri * fyll - steg)) z -= STEG
   // Mitten räknas i kartans projektion, annars hamnar långa rutter snett i höjdled.
   const lat = latVidY((varldY(s, 0) + varldY(n, 0)) / 2, 0)
-  return grovMitt(nederluft ? latVidY(varldY(lat, z) + (h - fri) / 2, z) : lat, (v + o) / 2, z, steg)
+  return grovMitt(nederluft || overluft ? latVidY(varldY(lat, z) + (h * (nederluft - overluft)) / 2, z) : lat, (v + o) / 2, z, steg)
 }
 
 /** Från lat/lng till bildpunkt i kartbilden. Samma räkning som när servern ritar. */

@@ -3,9 +3,8 @@ import { createServerSupabaseClient as createClient } from '@/lib/supabase-serve
 import PlaneraVy from './PlaneraVy'
 import { battFranProfil, tillRuttKort, type PlannedRoute, type RuttRad } from './ruttkort'
 import type { BoatProfile } from '@/lib/routeTime'
-import WeatherPillServer from '@/components/WeatherPillServer'
+import PlaneraVaderServer from './PlaneraVaderServer'
 import { ogSida } from '@/lib/og-standard'
-import { ISLAND_COORDS } from '@/lib/islandCoords'
 import { getViewerId } from '@/lib/authClaims'
 import { hamtaFardigaTurer, type FardigTur } from './fardigaTurer'
 import { kollektivaMal } from '@/lib/kollektivaMal'
@@ -23,13 +22,6 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = 'force-dynamic'
-
-/**
- * Vädret på Planera gällde förut en punkt utan namn (59.32, 18.20). Nu en
- * namngiven ort ur islandCoords, så man vet var vädret gäller. Vaxholm är
- * porten till innerskärgården, dit de flesta rutter börjar.
- */
-const VADERORT = ISLAND_COORDS.find(o => o.slug === 'vaxholm') ?? { name: 'Vaxholm', lat: 59.4022, lng: 18.3520 }
 
 export default async function PlaneraPage({ searchParams }: { searchParams: Promise<{ satt?: string }> }) {
   const { satt } = await searchParams
@@ -66,7 +58,7 @@ export default async function PlaneraPage({ searchParams }: { searchParams: Prom
       turer={turer}
       kollektivaMal={kollektivaMal().map(m => ({ slug: m.slug, namn: m.namn, region: m.region, avgangshamn: m.avgangshamn, destStopId: m.destStopId, originStopId: m.originStopId }))}
       satt={satt === 'farja' ? 'farja' : 'bat'}
-      vader={<WeatherPillServer lat={VADERORT.lat} lng={VADERORT.lng} plats={VADERORT.name} variant="rad" />}
+      vader={<PlaneraVaderServer />}
     />
   )
 }

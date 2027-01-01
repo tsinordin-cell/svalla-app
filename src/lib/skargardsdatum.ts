@@ -123,14 +123,14 @@ export const SKARGARDSDATUM: Skargardsdatum[] = [
     iso: '2027-02-15', slut: '2027-02-19', nar: '15 till 19 februari 2027', vad: 'Sportlov i Göteborgs Stads grundskolor (vecka 7)',
     kort: 'Sportlov i Göteborg',
     regel: 'Fristående skolor kan ha andra datum.',
-    lank: { href: '/sasong/vinter', text: 'Skärgården på vintern' },
+    lank: { href: '/guider/sportlov-skargarden', text: 'Sportlov i skärgården' },
   },
   // KÄLLA: grundskola.stockholm — "Sportlov, vecka 9: 1–5 mars"; https://www.varmdo.se/barnochutbildning/skolbarn/lovledigheter.4.5108a8bb16e40e092a3e966a.html — "Sportlov (v.9) 1–7 mars"; https://www.norrtalje.se/info/barn-och-skola/grundskola/terminer-ledighet-grundskola/ — "1–5 mars 2027 | Sportlov, vecka 9" (läst 2026-11-27)
   {
     iso: '2027-03-01', slut: '2027-03-05', nar: '1 till 5 mars 2027', vad: 'Sportlov i kommunala grundskolor i Stockholm, Värmdö och Norrtälje (vecka 9)',
     kort: 'Sportlov i Stockholm, Värmdö och Norrtälje',
     regel: 'Fristående skolor kan ha andra datum.',
-    lank: { href: '/sasong/vinter', text: 'Skärgården på vintern' },
+    lank: { href: '/guider/sportlov-skargarden', text: 'Sportlov i skärgården' },
   },
   // Befintlig rad: guides-data.ts hund-skargarden (jordbruksverket.se, lansstyrelsen.se Stockholm)
   {

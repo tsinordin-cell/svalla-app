@@ -1048,7 +1048,7 @@ export function getGuideContent(slug: string): string {
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Sandhamns Värdshus, Sandhamn</h3>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Sandhamns Värdshus Anno 1672"; "Öppet året runt. Här serveras våra klassiska rätter"; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger."; "ät goda skaldjurslådor/platåer"; "Boende och frukost i Missionshuset" (läst 2026-09-28) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sandhamns Värdshus har årtalet 1672 i sitt namn. Värdshuset har öppet året runt, men restaurangen har öppet varje dag från mitten av juni till mitten av september och resten av året främst på helger. Här serveras bland annat skaldjurslådor och skaldjursplatåer, och värdshuset hyr ut rum med frukost i Missionshuset mitt i byn. Mer om ön finns i <a href="/guider/sandhamn-komplett-guide">guiden till Sandhamn</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sandhamns Värdshus har årtalet 1672 i sitt namn. Värdshuset har öppet större delen av året och vinterstängt 11 januari till 25 februari 2027. Restaurangen har öppet varje dag från mitten av juni till mitten av september och resten av året främst på helger. Här serveras bland annat skaldjurslådor och skaldjursplatåer, och värdshuset hyr ut rum med frukost i Missionshuset mitt i byn. Mer om ön finns i <a href="/guider/sandhamn-komplett-guide">guiden till Sandhamn</a>.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Grinda Wärdshus, Grinda</h3>
 <!-- KÄLLA: https://grinda.se/mat-fest/wardshuset/ — "Det anrika huset har blickat ut över Saxarfjärden sedan 1906 och är idag ett legendariskt riktmärke för seglare och  skärgårdsgäster." (läst 2026-09-28) -->
@@ -1128,7 +1128,8 @@ export function getGuideContent(slug: string): string {
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Annan tid på året är restaurangen främst öppen helger." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.petersonskrog.se/ — "Vår säsong sträcker sig från påsk till jul varje år" (läst 2026-09-28) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong>Främst helger utanför sommaren:</strong> restaurangen på Sandhamns Värdshus.</li>
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari klockan 16.00" (läst 2026-12-31) -->
+<li><strong>Främst helger utanför sommaren:</strong> restaurangen på Sandhamns Värdshus, som har vinterstängt 11 januari till 25 februari 2027.</li>
 <li><strong>Påsk till jul:</strong> Petersons Krog på Käringön.</li>
 </ul>
 <!-- KÄLLA: https://fjaderholmarnaskrog.se/ — "FÖR KOMMANDE SOMMAREN ÖPPNAR VI UPP DEN 1 MAJ 2027." (läst 2026-09-28) -->
@@ -2209,7 +2210,9 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 <!-- KÄLLA: https://www.norrtalje.se/info/jobb-och-foretag/besoksnaringsstrategi/norra-batlinjen/ — "Under sommarmånaderna tar du dig enkelt ut i skärgården med Norra Båtlinjen, Nord/Sydlinjen och S/S Blidösund."; "Vid resa med Norra båtlinjen och Nord/Sydlinjen finns möjlighet att parkera vid Roslagsskolan på Bältartorpsgatan 7 i Norrtälje kostnadsfritt. Parkeringstillstånd krävs och finns att hämta på Norrtälje turistbyrå, Lilla torget 1 eller vid Åtellet, Sjötullsgatan 10." (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Under sommarmånaderna går Norra båtlinjen, Nord/Sydlinjen och S/S Blidösund från Norrtälje hamn. Reser du med Norra båtlinjen eller Nord/Sydlinjen kan du parkera gratis vid Roslagsskolan på Bältartorpsgatan 7. Du behöver ett parkeringstillstånd, som du hämtar på Norrtälje turistbyrå vid Lilla torget eller vid Åtellet på Sjötullsgatan.</p>
 <!-- KÄLLA: https://blidosundsbolaget.se/norra-batlinjen/ — "Upplev norra skärgården med Norra båtlinjen – en heldagsresa från Norrtälje hamn till vackra Lidö eller Arholma."; "I sommar erbjuder vi dagliga avgångar mellan den 6 juli och 9 augusti."; "Norrtälje, längst bort på Norrtälje hamnpromenad, vid bron Havslänken"; "Ombord på M/S Rex finns ett café" (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Norra båtlinjen drivs av Blidösundsbolaget och går med M/S Rex från Norrtälje hamn till Lidö och Arholma som heldagsutflykt. Sommaren 2026 gick båten dagligen mellan den 6 juli och 9 augusti, enligt Blidösundsbolagets sida. Båten avgår längst bort på hamnpromenaden i Norrtälje, vid bron Havslänken, och har café ombord.</p>
+<!-- Not: Rederiets sida anger två olika slutdatum, 1 augusti och 15 augusti, därför står båda i texten. -->
+<!-- KÄLLA: https://blidosundsbolaget.se/norra-batlinjen/ — "Under sommaren 2027 kommer vi att erbjuda vi dagliga avgångar mellan den 12 juli och 15 augusti."; "Biljettsläpp sker under tidig vår 2027."; "med M/S Rex mellan den 12 juli och 1 augusti – sju dagar i veckan" (läst 2026-12-31) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Norra båtlinjen drivs av Blidösundsbolaget och går med M/S Rex från Norrtälje hamn till Lidö och Arholma som heldagsutflykt. Sommaren 2027 går båten dagligen från den 12 juli. Blidösundsbolagets sida anger två slutdatum, 1 augusti och 15 augusti, så kontrollera datumet där om du reser i augusti. Biljetterna släpps tidigt på våren 2027. Båten avgår längst bort på hamnpromenaden i Norrtälje, vid bron Havslänken, och har café ombord.</p>
 <!-- KÄLLA: https://www.norrtalje.se/info/trafik-gator-parker/resa-parkera-och-ladda/kollektivtrafik/ — "På öar där det finns fastboende finns året runt trafik. Under sommarhalvåret när många besöker Norrtälje kommuns skärgård finns ytterligare fler linjer och som endast trafikerar under denna period. Mer information och tidtabeller finns på Waxholmsbolagets webbsida."; "Inom Norrtälje kommun finns kollektivtrafik till sjöss som tar resenärer mellan öar och till fastlandet." (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Inom kommunen finns också kollektivtrafik till sjöss mellan öarna och fastlandet, med tider hos Waxholmsbolaget. Öar med fastboende har trafik året runt, och under sommarhalvåret går fler linjer. Tider finns hos Waxholmsbolaget.</p>
 <!-- KÄLLA: https://www.norrtalje.se/info/kultur-och-fritid/idrott-motion-friluftsliv/batar-och-hamnar/ — "Norrtälje gästhamn erbjuder båtplatser för gästande båtar vid södra kajen och havspiren. Norrtälje gästhamn ägs av Norrtälje kommun och drivs av Norrtälje Sjömack." (läst 2026-09-27) -->
@@ -3952,7 +3955,7 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 <!-- KÄLLA: https://sandhamns-vardshus.se/ — "Sandhamns Värdshus anno 1672"; "Öppet året runt. Här serveras våra klassiska rätter"; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger." (läst 2026-09-26) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
 <li><strong>Sandhamn Seglarhotell:</strong> Bistro, Segelsalen, Seglarbaren, Orangeriet och Terassen. Hamnbaren har öppet på sommaren.</li>
-<li><strong>Sandhamns Värdshus:</strong> enligt värdshusets sida i september 2026 har puben öppet året runt. Restaurangen har öppet varje dag från mitten av juni till mitten av september och annars främst på helger.</li>
+<li><strong>Sandhamns Värdshus:</strong> puben har öppet större delen av året och vinterstängt 11 januari till 25 februari 2027. Restaurangen har öppet varje dag från mitten av juni till mitten av september och annars främst på helger.</li>
 </ul>
 <!-- KÄLLA: https://www.dykarbaren.se/ — "VÄLKOMMEN TILL DYKARBAREN SANDHAMN"; "säsong maj – september" (läst 2026-09-26) -->
 <!-- KÄLLA: https://www.sandhamnsbageriet.com/ — "Kanelbulle, Kardemummabulle, Seglarbulle"; "Vetesurdegsbröd"; "SISTA HELGEN -26" (läst 2026-09-26) -->
@@ -4052,6 +4055,7 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 </ul>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Svalla har också en äldre bloggtext om <a href="/blogg/vinter-skargard">vinter i skärgården</a>.</p>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Hur båtarna går när isen lägger sig, med istabeller, svävare, vinterhamnar och isvägar: <a href="/guider/vintertrafik-skargarden">Vintertrafiken i skärgården</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Är ni lediga på sportlovet står veckorna för 2027, öarna ni hinner till på en dag och ställen med program för barn i <a href="/guider/sportlov-skargarden">Sportlov i skärgården</a>.</p>
 `,
 
     'fiske-i-skargarden': `
@@ -4886,7 +4890,7 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 <!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Stängt för säsongen. Öppnar Midsommar 2027." (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027."; "Stängt för säsongen. Öppnar Midsommar 2027." (läst 2026-12-21) -->
 <!-- KÄLLA: https://www.sandhamn.com/ — "öppet året runt på Sandhamn" (läst 2026-12-21) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">En skärgårdsweekend behöver inte ligga på sommaren. Sandhamn Seglarhotell har öppet året runt, och Sandhamns Värdshus skrev i september 2026 att det har öppet året runt. Andra ställen stänger efter sommaren: Utö Värdshus restaurang är stängd för säsongen och öppnar igen 16 april 2027, och Seglarbaren på Utö öppnar igen till midsommar 2027, så kolla öppettiderna på respektive sida. Fler tips finns i <a href="/guider/weekend-i-skargarden">Weekend i skärgården</a> och <a href="/guider/romantisk-skargard">Romantisk skärgård</a>.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">En skärgårdsweekend behöver inte ligga på sommaren. Sandhamn Seglarhotell har öppet året runt, och Sandhamns Värdshus har öppet större delen av året men vinterstängt 11 januari till 25 februari 2027. Andra ställen stänger efter sommaren: Utö Värdshus restaurang är stängd för säsongen och öppnar igen 16 april 2027, och Seglarbaren på Utö öppnar igen till midsommar 2027, så kolla öppettiderna på respektive sida. Fler tips finns i <a href="/guider/weekend-i-skargarden">Weekend i skärgården</a> och <a href="/guider/romantisk-skargard">Romantisk skärgård</a>.</p>
 `,
 
     'svampplockning-skargarden': `
@@ -4973,7 +4977,7 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 <!-- KÄLLA: https://waxholmsbolaget.linjetidtabeller.se/ — "Alla gäller 2026-12-13 till 2027-04-11 om inget annat anges." (läst 2026-12-21) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till <a href="/guider/sandhamn-komplett-guide">Sandhamn</a> går det båt året runt från Stavsnäs, och resan tar drygt en timme. Waxholmsbolaget skriver att det går båt från Strömkajen till Sandhamn under sommaren, och bolagets tabeller för våren och sommaren 2027 var inte publicerade 21 december 2026. Strömmas Cinderellabåtar går från Strandvägen till Sandhamn under säsongen 30 april till 26 september 2027. Reser du med Waxholmsbolaget kring pingst får du räkna med att åka från Stavsnäs. Vårtidtabellen för linjen är tabell 16.</p>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Öppet året runt. Här serveras våra klassiska rätter"; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger." (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Enligt Sandhamns Värdshus sida i september 2026 har puben öppet året runt. Restaurangen har öppet varje dag från mitten av juni till mitten av september, och resten av året främst på helger.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Puben på Sandhamns Värdshus har öppet större delen av året och vinterstängt 11 januari till 25 februari 2027. Restaurangen har öppet varje dag från mitten av juni till mitten av september, och resten av året främst på helger.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Utö</h3>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/uto — "Under sommaren finns det turer med båt hela vägen från Stockholm. Men från Årsta brygga i Haninge går det att resa till Utö sju till åtta gånger om dagen sommartid, lite mer sällan övrig tid på året."; "Till Årsta brygga kommer du med pendeltåg och sedan buss."; "Den mest trafikerade är Gruvbryggan"; "titta i tabell 21" (läst 2026-09-27) -->
@@ -5900,6 +5904,9 @@ Västtrafiks buss 860 går Smögen, Kungshamn, Uddevalla, Trollhättan. Tidtabel
 <li>Under andra världskriget fanns en signalstation i båken, med en stridsledningscentral i berget under.</li>
 <li>I dag är båken öppen för allmänheten på sommaren, som utställningslokal för konst och som utsiktstorn.</li>
 </ul>
+<!-- KÄLLA: https://www.arholma.nu/evenemang/arholma-bak-2026 — "Arholma Båk sommaren 2026"; "Öppet alla dagar 1 juli - 15 augusti"; "(stängt vid åska)"; "Fri entre"; "Utställning och försäljning av lokalt hantverk."; "Arholma Byalags Samfällighetsförening" (läst 2026-12-31) -->
+<!-- KÄLLA: arholmabåk.se, sidan från Arholma båk HB som drev utställningen från 1997 — "Vi har givit ut tre böcker"; "Boken om båken Slutsåld!" (läst 2026-12-31). Länka inte dit: sidan har fått reklam för nätkasinon. -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sommaren 2026 var båken öppen alla dagar 1 juli till 15 augusti, med fri entré och med utställning och försäljning av lokalt hantverk. Den håller stängt när det åskar. Arholma Byalags Samfällighetsförening står som arrangör, och datumen för 2027 är inte publicerade. Vill du läsa mer om tornets historia finns <em>Boken om båken</em>. Den är slutsåld hos utgivaren, så leta på bibliotek och antikvariat.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Zipline på Arholma</h2>
 <!-- KÄLLA: https://arholmanord.se/aktiviteter — "Kasta dig ut i ziplinebanan efter en svettig klättring upp på kanontornet."; "På tornet finns det två olika leder som varierar i svårighetsgrad, och en stege för den som föredrar det."; "Väl uppe färdas du i ungefär 40 km/h innan du bromsas in på andra sidan dalen."; "Säsong: 20 juni – 9 augusti"; "Antal: Max 10 p/tur"; "20 – 100 kg" (läst 2026-09-28) -->
@@ -7752,7 +7759,7 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:24px 0 12px">Sandhamn: Värdshuset och Seglarhotellet</h3>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Sandhamns Värdshus Anno 1672"; "Här är hjärtat på Värdshuset!"; "Med en magisk utsikt över hamnen."; "Här finns det bästa solläget vid vattnet!"; "Sommar 2027 fortsätter succèn igen!"; "Öppet året runt. Här serveras våra klassiska rätter"; "Kom och drick bubbel i solen och ät goda skaldjurslådor/platåer samt fina sallader!" (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sandhamns Värdshus har anor från 1672. Puben har öppet året runt, och restaurangen med utsikt över hamnen har öppet varje dag på sommaren. I Pentaboden vid vattnet serveras sommartid skaldjurslådor och skaldjursplatåer.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sandhamns Värdshus har anor från 1672. Puben har öppet större delen av året och vinterstängt 11 januari till 25 februari 2027, och restaurangen med utsikt över hamnen har öppet varje dag på sommaren. I Pentaboden vid vattnet serveras sommartid skaldjurslådor och skaldjursplatåer.</p>
 <!-- KÄLLA: https://sandhamn.com/sv/matdryck — "Segelsalen"; "Varje dag serverar vi dagens lunch."; "Välkommen till Bistron – hotellets hjärta och vardagsrum"; "Under sommaren flyttar Vinbaren in och förvandlar Orangeriet till en livfull mötesplats" (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sandhamn Seglarhotell har restaurangen Segelsalen, som serverar dagens lunch varje dag, och Bistron. På sommaren flyttar Vinbaren in i Orangeriet. Resan och resten av ön finns i <a href="/guider/sandhamn-komplett-guide">Sandhamn-guiden</a>.</p>
 
@@ -10499,7 +10506,8 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Solliden ligger strax söder om Borgholm, nära Borgholms slott. Slottet byggdes som sommarbostad åt blivande drottning Victoria och stod färdigt 1906. Det var Gustaf V som öppnade parken för allmänheten, och i dag är Solliden kungafamiljens sommarresidens.</p>
 <!-- KÄLLA: https://www.sollidensslott.se/ — "Öppet dagligen 7 maj - 27 september 2026" (läst 2026-09-28) -->
 <!-- KÄLLA: https://sollidensslott.se/besok/hitta-till-sollidens-slott/ — "Buss 101 tar dig till hållplatsen Borgholms Slottsruin på väg 136. Härifrån promenerar du ca 1,4 km över alvaret till Sollidens entré." (läst 2026-09-28) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sollidens slott hade öppet dagligen 7 maj till 27 september 2026. Utan bil tar du buss 101 till hållplatsen Borgholms Slottsruin och går sedan ungefär 1,4 km över alvaret till entrén.</p>
+<!-- KÄLLA: https://sollidensslott.se/besok/oppettider/ — "Öppettider Sollidens Slottspark 2027", "Öppet dagligen 13 maj – 3 oktober" (läst 2026-11-29) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sollidens slottspark har öppet dagligen 13 maj till 3 oktober 2027. Utan bil tar du buss 101 till hållplatsen Borgholms Slottsruin och går sedan ungefär 1,4 km över alvaret till entrén.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Fler sevärdheter i Borgholm</h3>
 <!-- KÄLLA: https://www.oland.se/borgholm-stad — "Borgholms Stadsmuseum är en av Borgholms vackraste gårdar med rötter i tidigt 1800-tal."; "Missa inte Borgholms charmiga gula kyrka mitt i centrum."; "Kallbadhuset i hamnen har öppet sommartid och badhuset vid Kapelludden har öppet året runt." (läst 2026-09-28) -->
@@ -10954,7 +10962,7 @@ Nästa år, 2027, blir den första onsdagen i augusti den 4 augusti. Tänk på a
 </ul>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Öppet året runt. Här serveras våra klassiska rätter"; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger." (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027." (läst 2026-12-21) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Mat och boende utanför sommarsäsongen: puben på Sandhamns Värdshus har öppet året runt, medan restaurangen annan tid än sommaren främst har öppet helger. Utö Värdshus restaurang är enligt värdshusets egen sida stängd för säsongen och öppnar igen 16 april 2027, alltså efter påskhelgen 2027. Kolla öppettiderna för påskhelgen direkt hos dem.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Mat och boende utanför sommarsäsongen: puben på Sandhamns Värdshus öppnar igen 26 februari 2027 efter vinterstängningen, medan restaurangen annan tid än sommaren främst har öppet helger. Utö Värdshus restaurang är enligt värdshusets egen sida stängd för säsongen och öppnar igen 16 april 2027, alltså efter påskhelgen 2027. Kolla öppettiderna för påskhelgen direkt hos dem.</p>
 <!-- KÄLLA: https://fjaderholmarnaskrog.se/ — "FÖR KOMMANDE SOMMAREN ÖPPNAR VI UPP DEN 1 MAJ 2027." (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Alla krogar har inte öppnat till påsk. Fjäderholmarnas Krog skriver till exempel att den öppnar för sommaren den 1 maj 2027, alltså efter påsk. Läs mer om <a href="/guider/fjaderholmarna-guide">Fjäderholmarna</a>.</p>
 
@@ -14816,7 +14824,7 @@ Läs mer i <a href="/guider/ostronstangning-bohuslan">guiden om ostron i Bohusl�
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Midsommarafton fredag 19 juni: trafiken går som en lördag" (läst 2026-09-26) -->
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Midsommardagen lördag 20 juni: trafiken går som en söndag" (läst 2026-09-26) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Vid storhelger går båtarna enligt en annan veckodags tidtabell. I juni 2026 gick trafiken på nationaldagen lördag 6 juni som en söndag, torsdag 18 juni som en fredag, midsommarafton fredag 19 juni som en lördag
-och midsommardagen lördag 20 juni som en söndag.</p>
+och midsommardagen lördag 20 juni 2026 som en söndag.</p>
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Så går båtarna vid storhelger och röda dagar"; "Här kan du se vilken tabell du ska titta i." (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Samma sak gäller varje år. Waxholmsbolagets sida om helgtrafik listar vilken veckodags tabell som gäller vid storhelger och röda dagar, så kolla den inför nästa juni.</p>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/moja — "Under sommaren går även Nord/Sydlinjen via bryggorna Långvik, Ramsmora och Berg." (läst 2026-09-26) -->
@@ -14829,7 +14837,7 @@ och midsommardagen lördag 20 juni som en söndag.</p>
 <!-- KÄLLA: https://waxholmsbolaget.se/artikel/helgtrafik — "Midsommardagen lördag 20 juni: trafiken går som en söndag" (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Enligt lagen om allmänna helgdagar är midsommardagen den lördag som infaller under perioden 20 till 26 juni, och midsommarafton är dagen före.
 År 2026 var midsommarafton fredag 19 juni
-och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar-skargarden">guiden till midsommar i skärgården</a>.</p>
+och midsommardagen lördag 20 juni 2026. Mer om firandet i <a href="/guider/midsommar-skargarden">guiden till midsommar i skärgården</a>.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Kan man bada i skärgården i juni?</h2>
 <!-- KÄLLA: https://www.havochvatten.se/badplatser-och-badvatten.html — "Här redovisas vattenkvalitet, temperatur, algblomning, klassificering och annan information om din specifika badplats. Kommunerna står för provtagning och insamling av data som ligger till grund för informationen." (läst 2026-09-27) -->
@@ -14993,14 +15001,171 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
 <li><strong>Grinda Stugby</strong> har öppet till tredje helgen i oktober, alltså stängt under höstlovet. Båten till Grinda går ändå.</li>
 <li><strong><a href="/o/fjaderholmarna">Fjäderholmarna</a></strong> hade säsongsöppet till och med 13 september 2026, och Fjäderholmarnas Krog öppnade igen för julbord 20 november till 20 december 2026. Strömmas båt från Strandvägen går igen från 1 maj 2027.</li>
-<li><strong>Carlstens fästning</strong> på Marstrand har bara publicerat öppettider till och med september 2026. Ring 0303-611 67 innan du åker.</li>
+<!-- Not: Enligt samma sida förbokas guidade turer utanför 1 juni till 22 augusti, och 25 och 26 juni 2027 går inga ordinarie turer. -->
+<!-- KÄLLA: https://carlsten.se/oppettider-och-priser/ — "26 mars – 31 maj 2027", "Öppet helger", "1 juni – 30 juni 2027", "1 juli – 8 augusti 2027", "9 – 22 augusti 2027", "Öppet alla dagar", "23 – 31 augusti 2027", "Öppet", "September 2027", "Helger" (läst 2026-12-31) -->
+<li><strong>Carlstens fästning</strong> på Marstrand anger inga öppettider för höstlovet. Säsongen 2027 är 26 mars till och med september. Ring 0303-611 67 innan du åker.</li>
 </ul>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Öppet året runt."; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.konsummoja.se/ — "Den stora butiken på Möja och som har öppet året runt." (läst 2026-09-28) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Det som har öppet: på Sandhamn har Sandhamns Värdshus puben öppen året runt, men restaurangen är utanför sommaren främst öppen på helger. På Möja har Coop öppet året runt.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Det som har öppet: på Sandhamn har Sandhamns Värdshus puben öppen även på hösten, med vinterstängt 11 januari till 25 februari 2027, men restaurangen är utanför sommaren främst öppen på helger. På Möja har Coop öppet året runt.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Mer för höstlovsveckan</h2>
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Fler öar, öppettider och båtlinjer för oktober finns i <a href="/guider/oktober-skargarden">Skärgården i oktober</a>. För Stockholm finns också <a href="/guider/host-stockholms-skargard">Höst i Stockholms skärgård</a>, och för västkusten <a href="/guider/host-bohuslan">Höst i Bohuslän</a>. Vill ni plocka något på vägen: <a href="/guider/svampplockning-skargarden">svampplockning</a> och <a href="/guider/barplockning-skargarden">bärplockning</a> i skärgården.</p>
+`,
+
+  'sportlov-skargarden': `
+<!-- SKRIVEN 2026-12-31 (kort 9241a00d). Lovveckorna är lästa hos varje kommun, programmen på varje ställes egen sida och båtarna i Waxholmsbolagets vintertabeller. Malmö står som förslag: bara nämndens förslag gick att läsa. Vaxholms Fästnings Museum hade inte publicerat något program för sportlovet 2027 den 31 december 2026. Kontrolleras om i början av februari. -->
+<p style="font-size:17px;line-height:1.8;color:var(--txt2)">Sportlovet 2027 i skärgården ${fran('2027-03-13', 'ligger', 'låg')} vecka 7, 8, 9 eller 10, beroende på i vilken kommun barnen går i skolan. Göteborg har vecka 7, Strömstad, Helsingborg och Kalmar vecka 8, Stockholm vecka 9 och Umeå vecka 10. Här står veckorna kommun för kommun, vad som har program för barn och vilka öar ni hinner till på en dag.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">När är sportlovet 2027?</h2>
+<!-- KÄLLA: goteborg.se, läsårstider 2026/2027 — "Sportlov den 15 – 19 februari (vecka 7)" (läst 2026-11-27, samma källa som i src/lib/skargardsdatum.ts); https://www.ockero.se/barn-och-utbildning/lasarstider-och-lov — "Sportlov: 15-19 februari"; https://www.tjorn.se/utbildning-och-barnomsorg/lasarstider — "Vårterminen 2027", "Sportlov 15 – 19 februari" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.stromstad.se/barnochutbildning/lasarstiderledigheterlovschema.4.fc6ae6c153c5fdf8ad12a8f.html — "v 8 måndag 22 februari - fredag 26 februari (Sportlov)"; https://lysekil.se/forskola-skola-och-utbildning/grundskola/lasarstider-och-lov — "Vecka 8 Sportlov 22-26 februari"; https://www.orust.se/utbildning-och-barnomsorg/lov-och-ledigheter — "Sportlov (vecka 8)", "22 till 26 februari" (läst 2026-12-31) -->
+<!-- KÄLLA: https://helsingborg.se/forskola-och-utbildning/helsingborgs-stads-skolor/lasarstider-och-lov/ — "sportlov måndag 22 februari – fredag 26 februari (vecka 8)"; https://www.trelleborg.se/barn-utbildning/grundskola-och-forskoleklass/lov-ledighet-och-terminstider-for-grundskolan/ — "2027-02-22 – 2027-02-26 (sportlov)"; https://www.karlshamn.se/forskola-och-skola/grundskola-6-16-ar/lasarstider/ — "22-26 februari (vecka 8)" (läst 2026-12-31) -->
+<!-- KÄLLA: https://kalmar.se/utbildning-och-barnomsorg/grundskola-och-fritidshem/grundskolor-i-kalmar-kommun/funkaboskolan/information-till-dig-som-har-barn-pa-funkaboskolan.html — "22-26 februari - sportlov"; https://www.vastervik.se/Forskola-skola-och-utbildning/Grundskola/Lasarstider-ledigheter/lasarstider-2025-20262/ — "Sportlov vecka 8, 2027-02-22 - 2027-02-26" (läst 2026-12-31) -->
+<!-- KÄLLA: grundskola.stockholm — "Sportlov, vecka 9: 1–5 mars"; https://www.varmdo.se/barnochutbildning/skolbarn/lovledigheter.4.5108a8bb16e40e092a3e966a.html — "Sportlov (v.9) 1–7 mars"; https://www.norrtalje.se/info/barn-och-skola/grundskola/terminer-ledighet-grundskola/ — "1–5 mars 2027 | Sportlov, vecka 9" (läst 2026-11-27) -->
+<!-- KÄLLA: https://www.haninge.se/skola-och-forskola/grundskola/terminstider-och-skollov/ — "Måndag 1 mars – fredag 5 mars (vecka 9)"; https://www.vaxholm.se/barn--utbildning/grundskola-och-fritidshem/kommunala-grundskolor/kronangsskolan/lov-och-ledigheter — "Sportlov: 1–5 mars (vecka 9)"; https://gotland.se/forskola-skola-och-utbildning/grundskola/lasarstider-och-lov — "Vecka 9 – sportlov: 1 mars–5 mars 2027"; https://skolor.lulea.se/utbildning--forskola/lov-lasar-ledigheter.html — "Observera att sportlovet 2027 är vecka 9." (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.umea.se/forskolaskolaochutbildning/grundskola/lasarstiderochlov.4.27a2de8b172da059ace1ee0.html — "Sportlov: Vecka 10, 2027-03-08–2027-03-12"; https://www.ornskoldsvik.se/utbildning-och-barnomsorg/skolelever/lasarstider-och-ledighet-i-grundskola-och-anpassad-grundskola — "Vecka 10 vinterlov, 8 mars–12 mars" (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Vecka 7, 15 till 19 februari:</strong> Göteborg, Öckerö och Tjörn.</li>
+<li style="margin-bottom:8px"><strong>Vecka 8, 22 till 26 februari:</strong> Strömstad, Lysekil, Orust, Helsingborg, Trelleborg, Karlshamn, Kalmar och Västervik.</li>
+<li style="margin-bottom:8px"><strong>Vecka 9, 1 till 5 mars:</strong> Stockholm, Värmdö, Vaxholm, Haninge, Norrtälje, Gotland och Luleå.</li>
+<li style="margin-bottom:8px"><strong>Vecka 10, 8 till 12 mars:</strong> Umeå och Örnsköldsvik.</li>
+</ul>
+<!-- KÄLLA: https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/grundskolenamnden/mote-2025-05-26/agenda/forslag-pa-lasarsdagar-for-gr-och-anpassad-gr-lasaret-2627-och-de-darpa-kommande-lasarenpdf?downloadMode=open — Malmö stad, grundskolenämnden 2025-05-26, "Förslag på läsårsdagar för grundskolan respektive anpassad grundskola 2026/2027": lovdagar "Vårterminen 2027-02-22 – 2027-02-26" (läst 2026-12-31). Beslutet och malmo.se gick inte att läsa, därför skrivs det som förslag. -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">För Malmö har vi läst förslaget till grundskolenämnden i maj 2025, men inte beslutet. Där är lovdagarna 22 till 26 februari, alltså vecka 8. Kolla kommunens läsårstider innan ni bokar.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">Datumen gäller kommunernas egna grundskolor. Fristående skolor kan ha andra dagar, så kolla skolans kalender innan ni bokar något. Fler datum för året finns i <a href="/skargardsdatum" style="color:var(--sea);font-weight:600">Skärgårdens datum</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Göteborg och Bohuslän, vecka 7 och 8</h2>
+<!-- KÄLLA: https://www.havetshus.se/besok-oss/oppettider/ — "Öppet dagligen 2/1 till 30/12"; https://www.havetshus.se/att-gora/kalendarium/ — "15/2 – 7/3 Sportlovsaktiviteter". Kalendariet har kvar rubriken 2026, men sportlovsprogrammet 2026 gick 9/2 till 1/3, och 15/2 är en måndag och 7/3 en söndag 2027 men inte 2026, så datumen är vecka 7 till 9 år 2027 (RESONERAT); https://www.havetshus.se/besok-oss/oppettider/ — "Barn under åtta år har med sig vuxet sällskap." (läst 2026-12-31) -->
+<!-- KÄLLA: https://nordensark.se/besok-oss/oppettider-och-priser/ — "Sportlovsöppet 18 - 28 feb"; nästa öppna period "20 mars" till "27 juni" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.akvarellmuseet.org/program/sportlovsverkstad2027 — "Expedition Vintergatan" 16–21 februari, pass på 45 minuter, "Fri entré", "begränsat antal platser", "Hämta din biljett i museets reception samma dag"; https://www.akvarellmuseet.org/besok/oppettider-och-entre — "27 september 2026–11 april 2027", "måndag stängt", "Under 26 år fri entré" (läst 2026-12-31) -->
+<!-- KÄLLA: https://tanumstrand.se/paket/sportlovspaket/ — "Du bokar årets sportlovspaket under perioden 12 feb till 28 feb 2027."; familjebadet Stora Blå ingår; lekrummet öppet vecka 7 och 8; hoppborgar "19–27 februari" (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Havets Hus, Lysekil:</strong> akvariet har öppet dagligen, och kalendariet anger sportlovsaktiviteter 15 februari till 7 mars. Själva programmet för 2027 var inte publicerat den 31 december 2026. Barn under åtta år ska ha en vuxen med sig.</li>
+<li style="margin-bottom:8px"><strong>Nordens Ark, Hunnebostrand:</strong> sportlovsöppet 18 till 28 februari. Sedan är djurparken stängd till 20 mars, så vecka 9 går bort.</li>
+<li style="margin-bottom:8px"><strong>Nordiska Akvarellmuseet, Skärhamn på Tjörn:</strong> verkstaden Expedition Vintergatan 16 till 21 februari, i pass på 45 minuter. Verkstaden är gratis men har ett begränsat antal platser, och biljetten hämtar ni i receptionen samma dag.</li>
+<li style="margin-bottom:8px"><strong>TanumStrand, Grebbestad:</strong> hotellets sportlovspaket går att boka 12 till 28 februari, med familjebadet inräknat. Lekrummet är öppet vecka 7 och 8 och hoppborgarna 19 till 27 februari.</li>
+</ul>
+<!-- KÄLLA: https://styrsobolaget.se/kollektivtrafik-till-sjoss-med-vasttrafik/ — "består av fyra linjer"; "vissa turer från Stenpiren i centrum" (läst 2026-12-21); vintertabellen gäller 13 december 2026–6 juni 2027 -->
+<!-- KÄLLA: https://www.lansstyrelsen.se/vastra-gotaland/besoksmal/naturreservat/vrangoskargarden-vrango-arkipelagen.html — "Ta dig förbi Brevik, Bingen och Vättnena i norr, via de lummiga busk- och skogspartierna längs en markerad promenadslinga."; "Det finns en fin sandstrand söder om färjeläget"; "På reservatets södra skär syns knubbsälar" (läst 2026-09-29) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">Från Göteborg behövs ingen bil. Båtarna till den södra skärgården går hela vintern från Saltholmen, och några turer går från Stenpiren i centrum. På <a href="/o/vrango" style="color:var(--sea);font-weight:600">Vrångö</a> finns en markerad promenadslinga och en sandstrand söder om färjeläget, och på reservatets södra skär syns knubbsälar. Mer om västkusten så här års står i <a href="/guider/vinter-bohuslan" style="color:var(--sea);font-weight:600">Vinter i Bohuslän</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Skåne och Blekinge, vecka 8</h2>
+<!-- KÄLLA: https://www.marinmuseum.se/besok/oppettider — "Under skollov (sportlov, påsklov, höstlov och jullov) har vi extra öppet på måndagar"; bland datumen för 2027 står 22 februari; oktober till april tisdag–söndag; "Barn: Fri entré (0–18 år)" (läst 2026-12-31) -->
+<!-- KÄLLA: https://ventrafiken.se/tidtabell/ — "Överfarten tar cirka 30 minuter"; "Gäller fr.o.m. 2022-01-01 t.o.m. 2027-12-31" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/ — "Mellan Nogersund och Hanö finns skärgårdstrafik året runt. Gå ombord på M/F Vitaskär i Nogersund och 25 minuter senare befinner du dig på sköna Hanö." (läst 2026-09-28) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Marinmuseum, Karlskrona:</strong> öppet tisdag till söndag och dessutom extra öppet måndag 22 februari. Gratis för alla upp till 18 år.</li>
+<li style="margin-bottom:8px"><strong><a href="/o/ven" style="color:var(--sea);font-weight:600">Ven</a>:</strong> båten från Landskrona går hela året och tar ungefär 30 minuter.</li>
+<li style="margin-bottom:8px"><strong><a href="/o/hano" style="color:var(--sea);font-weight:600">Hanö</a>:</strong> båten från Nogersund går året runt och tar 25 minuter.</li>
+</ul>
+<!-- KÄLLA: https://www.blekingetrafiken.se/reseinformation/skargardstrafik/solvesborg-skargard/ — "Mellan den 1 september och 31 maj körs trafiken mellan Nogersund och Hanö som en båtpendel." (läst 2026-12-21) -->
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Stockholms skärgård, vecka 9: öarna ni hinner till på en dag</h2>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf, https://kund.printhuset-sthlm.se/wa/w16.pdf och https://kund.printhuset-sthlm.se/wa/w21.pdf — "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027" (lästa 2026-12-31). Tiden på ön är uträknad ur tabellerna: ankomst ut minus avgång hem. -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Till Vaxholm, Sandhamn och Utö kan ni åka fram och tillbaka samma dag hela lovet. Till Grinda passar fredag till söndag bäst. Det som skiljer är hur länge ni blir kvar på ön innan båten går hem. Tiderna är uträknade ur Waxholmsbolagets vintertabeller, som gäller 13 december 2026 till 11 april 2027.</p>
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/vaxholm">Vaxholm</a>: en timme från Strömkajen</h3>
+<!-- KÄLLA: https://www.waxholmsbolaget.se/reseplanering/resmal/vaxholm — "Båtresan från Strömkajen tar bara en timme och under sommaren går det turer många gånger om dagen, och övrig tid på året går det flera per dag."; "skulle det inte passa med en båt hem, går SL:s bussar från Vaxholm till Tekniska högskolan." (läst 2026-09-27) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Flera båtar går om dagen. Passar inte båten hem tar ni SL:s buss till Tekniska högskolan. Det gör Vaxholm till det säkraste valet med små barn.</p>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/sandhamn">Sandhamn</a>: båt från Stavsnäs</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf — linje 16 från Stavsnäs till Sandhamn: vardag framme 10.45b, hem 13.30 eller 17.00; lördag framme 10.50b, hem 12.00 eller 17.35; söndag framme 11.45, hem 13.20 eller 16.50 (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.sandhamn.com/sv/kalender/sportlov — "Restaurangen serverar lunch och middag varje dag." (läst 2026-12-31) -->
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari" (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Måndag till fredag:</strong> knappt tre timmar på ön, eller drygt sex med den senare båten hem. Passar bäst.</li>
+<li style="margin-bottom:8px"><strong>Lördag:</strong> drygt en timme, eller nästan sju.</li>
+<li style="margin-bottom:8px"><strong>Söndag:</strong> en och en halv timme, eller fem.</li>
+<li style="margin-bottom:8px"><strong>Beställ:</strong> förmiddagsbåten ut måndag till lördag stannar bara vid Sandhamn om ni har beställt.</li>
+<li style="margin-bottom:8px"><strong>Mat:</strong> Seglarhotellets restaurang serverar lunch och middag varje dag under lovet. Sandhamns Värdshus öppnar igen 26 februari efter vinterstängningen.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/uto">Utö</a>: båt från Årsta brygga i Haninge</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w21.pdf — linje 21 från Årsta brygga till Gruvbryggan på Utö: vardag framme 09.35 eller 11.55b, hem 14.35 eller 16.45; lördag framme 11.15 och söndag 11.15b, hem 14.35 eller 17.35 (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027." (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Måndag till fredag:</strong> drygt två och en halv timme på ön med den senare förmiddagsbåten. Med den tidiga båten blir det fem timmar, eller drygt sju.</li>
+<li style="margin-bottom:8px"><strong>Lördag och söndag:</strong> drygt tre timmar, eller drygt sex.</li>
+<li style="margin-bottom:8px"><strong>Beställ:</strong> den senare förmiddagsbåten ut på vardagar, och förmiddagsbåten ut på söndagen.</li>
+<li style="margin-bottom:8px"><strong>Mat:</strong> värdshusets restaurang öppnar först 16 april, så ta med matsäck.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px"><a href="/o/grinda">Grinda</a>: båt från Strömkajen</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w11.pdf — linje 11 från Strömkajen till Södra Grinda: fredag framme 11.00, hem 17.20; lördag framme 10.50, hem 17.10; söndag framme 11.25, hem 13.55 eller 18.20; onsdag från Vaxholm framme 09.50, hem 16.25; måndag ingen båt hem (läst 2026-12-31) -->
+<!-- KÄLLA: https://grinda.se/oppettider/ — kalendrarna för wärdshuset, stugbyn, Framfickan, Sea Lodge, lanthandeln och caféet, bageriet och gästhamnen är markerade "Stängt" alla dagar i februari och mars 2027 (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Söndag:</strong> två och en halv timme på ön, eller nästan sju. Passar bäst.</li>
+<li style="margin-bottom:8px"><strong>Fredag och lördag:</strong> drygt sex timmar.</li>
+<li style="margin-bottom:8px"><strong>Onsdag:</strong> båten går ut från Vaxholm, och ni får drygt sex och en halv timme.</li>
+<li style="margin-bottom:8px"><strong>Måndag:</strong> ingen båt hem.</li>
+<li style="margin-bottom:8px"><strong>Beställ:</strong> båten hem på fredagen.</li>
+<li style="margin-bottom:8px"><strong>Mat:</strong> värdshuset, lanthandeln och caféet är stängda hela februari och mars. Ta med matsäck och något varmt att dricka.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Så beställer ni båten</h3>
+<!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf och https://kund.printhuset-sthlm.se/wa/w11.pdf — vissa turer måste beställas senast en timme före avgång i SL-appen, på webben eller på telefon 08-600 10 00 (läst 2026-12-31); https://www.waxholmsbolaget.se/tidtabeller — "Fartygen kan ändras med kort varsel." (läst 2026-09-29) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Turer som måste beställas bokar ni senast en timme innan, i SL-appen eller på 08-600 10 00. De är märkta i tabellen. Ligger det is kan tiderna vara andra, så sök både dit och hem samma morgon. I <a href="/utflykt" style="color:var(--sea);font-weight:600">dagsplaneraren</a> väljer ni dag och ser båtarna för varje ö, och <a href="/guider/vintertrafik-skargarden" style="color:var(--sea);font-weight:600">guiden om vintertrafiken</a> förklarar vad som händer när isen lägger sig.</p>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Lovprogram och inomhus</h3>
+<!-- KÄLLA: https://www.sandhamn.com/sv/kalender/sportlov — fredag 26 februari till söndag 7 mars 2027; paketpriset gäller söndag 28 februari till torsdag 4 mars; "Barn under 12 bor gratis i föräldrarnas rum."; fri spatillgång för hela familjen; fågelholksbygge, filmkväll, vinterdopp; "Restaurangen serverar lunch och middag varje dag."; "Anmälan till lovets aktiviteter gör ni i receptionen när ni har checkat in." (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.djuronaset.com/evenemang/familj/sportlov-med-spa/ — "Datum 2027-03-01"; "Slutdatum 2027-03-07"; "cirka 300 kvm stort lekrum"; "varje kväll under sportlovsveckan bjuder vi in till barndisco"; "Utomhus väntar tipspromenad i skogen" (läst 2026-12-31) -->
+<!-- KÄLLA: https://artipelag.se/besok-artipelag/ — "Tisdag–söndag", måndag stängt; https://artipelag.se/besok-artipelag/ett-barnvanligt-besoksmal/ — "Under skolloven hålls särskilda kurser i måleri och skulptur." (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.vaxholmsfastning.se/ — "Under vinterhalvåret håller vi endast öppet i samband med särskilda evenemang och lovaktiviteter."; "Barn 0-12 år har dessutom fri entré"; https://www.vaxholmsfastning.se/vfmny/vmf/program/index.html — "Sportlovsöppet med Kalle Kanonkula" 24/2–27/2 2026 (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Sandhamn Seglarhotell:</strong> lovprogram 26 februari till 7 mars för den som bor där, bland annat fågelholksbygge, filmkväll och vinterdopp. Lovpaketet med spa för hela familjen gäller 28 februari till 4 mars. Barn under 12 år bor gratis i föräldrarnas rum.</li>
+<li style="margin-bottom:8px"><strong>Djurönäset, Värmdö:</strong> sportlovspaket 1 till 7 mars med ett lekrum på ungefär 300 kvadratmeter, barndisco varje kväll och tipspromenad i skogen.</li>
+<li style="margin-bottom:8px"><strong>Artipelag, Värmdö:</strong> konsthallen har öppet tisdag till söndag och skriver att den håller kurser i måleri och skulptur under skolloven. Fråga vad som gäller för sportlovet.</li>
+<li style="margin-bottom:8px"><strong>Vaxholms Fästnings Museum:</strong> har bara öppet vid evenemang och lov på vintern, och barn upp till 12 år går in gratis. Sportlovet 2026 var det öppet fyra dagar. Dagarna för 2027 var inte publicerade 31 december 2026, så kolla museets program innan ni åker.</li>
+</ul>
+
+<h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Fler båtar från Strandvägen</h3>
+<!-- KÄLLA: https://www.stromma.com/en-se/stockholm/excursions/day-trips/boat-trip-to-vaxholm-from-stockholm/ — "February 13 – March 24: Saturday–Sunday"; 1 h 30 min; https://www.stromma.com/en-se/stockholm/sightseeing/sightseeing-by-boat/archipelago-tour-with-guide/ — "January 7–March 29: Thursday–Sunday"; "M/S Östanå I: 2,5 hours" (en tabellrubrik på samma sida säger 2h) (läst 2026-12-31) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Vill ni se skärgården utan att gå i land går Strömmas guidade rundtur från Strandvägen torsdag till söndag, till och med 29 mars. Den tar ungefär två och en halv timme. Strömma kör också båt till Vaxholm på lördagar och söndagar 13 februari till 24 mars, och den resan tar en och en halv timme.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Gotland, vecka 9</h2>
+<!-- KÄLLA: https://www.gotlandsmuseum.se/ — "Öppet dagligen kl. 11–16."; (läst 2026-12-21); "Fri entré för medlemmar och barn."; "För barnen är den lekfulla utställningen Skepp & skoj en favorit." (läst 2026-09-27) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Gotlands Museum i Visby har öppet varje dag, barn går in gratis och utställningen Skepp &amp; skoj är gjord för barn. Fler tips för årstiden finns i <a href="/guider/vinter-gotland" style="color:var(--sea);font-weight:600">Vinter på Gotland</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Luleå och Höga Kusten, vecka 9 och 10</h2>
+<!-- KÄLLA: https://www.lulea.se/uppleva--gora/friluftsliv-och-natur/isbanan-lulea-centrum.html — "Drygt 10 kilometer från Norra hamn till Södra hamn."; "Tisdag 29 december 2026: Isbanan har öppnat för säsongen 2026/2027."; "Till en början lämpar sig banan främst för promenader till fots."; "Det finns även sparkar att låna gratis"; "När det är sparkföre på isen"; stänger normalt "i mars eller april" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.lulea.se/uppleva--gora/evenemang/lulea-on-ice.html — "26 februari - 28 februari 2027"; https://www.lulea.se/boende--gator/gator-och-trafik/isvagar.html — "I regel öppnas vägarna i slutet av januari eller i början av februari."; bland annat till Sandön, Junkön och Hindersön (läst 2026-12-31) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Isbanan, Luleå:</strong> drygt en mil isbana mellan Norra och Södra hamn. Den öppnade 29 december 2026, i början mest för promenader, och brukar stänga i mars eller april. När det är sparkföre finns sparkar att låna gratis.</li>
+<li style="margin-bottom:8px"><strong>Luleå on Ice:</strong> 26 till 28 februari, helgen precis före lovet.</li>
+<li style="margin-bottom:8px"><strong>Isvägarna i Luleå skärgård:</strong> till bland annat Sandön, <a href="/o/junkon" style="color:var(--sea);font-weight:600">Junkön</a> och <a href="/o/hinderson" style="color:var(--sea);font-weight:600">Hindersön</a>. De brukar öppna i slutet av januari eller början av februari. Kolla på kommunens sida att de är öppna samma dag.</li>
+</ul>
+<!-- KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/skuleskogens-nationalpark/att-gora-i-parken/sevardheter/naturum-hoga-kusten — naturum har öppet från påsk till oktober (läst 2026-12-31) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2);margin-top:14px">Vid Höga Kusten är naturum stängt till påsk. Vad som går att göra ändå står i <a href="/guider/hoga-kusten-vinter" style="color:var(--sea);font-weight:600">Höga Kusten på vintern</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Barnens biljetter i Stockholms skärgård</h2>
+<!-- KÄLLA: https://www.waxholmsbolaget.se/biljetter-och-priser/rabatterat-pris — "Barn som är under 7 år gamla reser utan avgift med annan betalande resenär." (läst 2026-09-27) -->
+<!-- KÄLLA: https://sl.se/reseplanering/att-resa-med-sl/barns-resor-och-res-med-barn — "Du som är över 18 år och har en SL-biljett får ta med dig sex barn som fyllt 7 men inte 12 år utan kostnad alla dagar i veckan året om." (läst 2026-09-27) -->
+<!-- KÄLLA: https://waxholmsbolaget.se/biljetter-och-priser/mer-om-biljetter/sa-galler-sl-biljetten-pa-baten — "Lågsäsong: Vissa SL-biljetter gäller i hela trafiken 14 september–29 april"; "Under lågsäsong kan du resa med Waxholmsbolaget med SL:s periodbiljetter som gäller för 30 dagar eller längre." (läst 2026-09-26) -->
+<!-- KÄLLA: https://www.waxholmsbolaget.se/att-resa-med-oss/vad-du-far-ta-med — "Du som reser med barn under 7 år får ta med barnvagn utan kostnad." (läst 2026-09-27) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong>Under 7 år:</strong> gratis på Waxholmsbolagets båtar med en betalande vuxen, och barnvagnen följer med utan kostnad.</li>
+<li style="margin-bottom:8px"><strong>7 till 11 år:</strong> åker gratis med en vuxen som reser på SL-biljett, upp till sex barn. På Waxholmsbolagets egen biljett gäller det inte.</li>
+<li style="margin-bottom:8px"><strong>SL-biljett för 30 dagar eller längre:</strong> gäller i hela Waxholmsbolagets trafik 14 september till 29 april, alltså under hela sportlovet.</li>
+</ul>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Innan ni går ut på isen</h2>
+<!-- KÄLLA: https://www.issakerhet.se/barn-pa-is/ — "Barn på isen skall ha sällskap av minst en vuxen person!"; "Kärnis ska vara minst 10 cm tjock"; "Ha alltid med dig isdubbar"; "Tänk på att ny is, våris, snötäckt is och havsis kan vara svag" (läst 2026-12-31) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Issäkerhetsrådet skriver att barn på isen alltid ska ha med sig minst en vuxen, att kärnisen ska vara minst 10 centimeter tjock och att isdubbarna alltid ska vara med. Ny is, våris, snötäckt is och havsis kan vara svag. Mer om att åka på havet står i <a href="/guider/skridskor-havet" style="color:var(--sea);font-weight:600">Skridskor på havet</a>.</p>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Stängt under sportlovet</h2>
+<!-- KÄLLA: https://www.stromma.com/sv-se/stockholm/utflykter/dagsutflykter/fjaderholmarna/ — "Från maj 2027"; "1 maj – 17 juni" (läst 2026-12-21) -->
+<!-- KÄLLA: https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/kosterhavets-nationalpark/att-gora-i-parken/sevardheter/naturum-kosterhavet — "Naturum är stängt för säsongen och beräknas öppna igen i slutet av februari 2027." (läst 2026-12-31); https://www.kullabergsnatur.se/besok-oss-2/ — "öppnar igen våren 2027" (läst 2026-12-31) -->
+<!-- KÄLLA: https://www.lansstyrelsen.se/sodermanland/besoksmal/naturum-stendorren.html — "öppnar igen den 1 maj 2027"; reservatet "alltid öppet" (läst 2026-12-31); https://carlsten.se/oppettider-och-priser/ — "26 mars – 31 maj 2027 Öppet helger" (läst 2026-12-21) -->
+<ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
+<li style="margin-bottom:8px"><strong><a href="/o/fjaderholmarna" style="color:var(--sea);font-weight:600">Fjäderholmarna</a>:</strong> Strömmas båt från Strandvägen börjar gå 1 maj 2027.</li>
+<li style="margin-bottom:8px"><strong>Naturum Stendörren, Sörmland:</strong> öppnar 1 maj 2027. Naturreservatet runt om är alltid öppet.</li>
+<li style="margin-bottom:8px"><strong>Naturum Kosterhavet:</strong> stängt, och beräknas öppna i slutet av februari 2027. Räkna inte med det vecka 8.</li>
+<li style="margin-bottom:8px"><strong>Naturum Kullaberg:</strong> öppnar till våren 2027.</li>
+<li style="margin-bottom:8px"><strong>Carlstens fästning, Marstrand:</strong> öppnar 26 mars 2027, på helger.</li>
+</ul>
+
+<h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Mer för lovet</h2>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">För Stockholm finns <a href="/guider/barnfamilj-stockholms-skargard" style="color:var(--sea);font-weight:600">Stockholms skärgård med barn</a> och <a href="/guider/barnvanliga-batresor-skargarden" style="color:var(--sea);font-weight:600">barnvänliga båtresor</a>. Hela årstiden står i <a href="/guider/vinter-i-skargarden" style="color:var(--sea);font-weight:600">Vinter i skärgården</a>. Nästa lov är påsken, och den har <a href="/guider/pask-skargarden" style="color:var(--sea);font-weight:600">en egen guide</a>.</p>
 `,
 
   'julbord-skargarden': `
@@ -15222,7 +15387,8 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://www.kungligaslotten.se/vara-besoksmal/kungl.-nationalstadsparken/fjaderholmarna.html — "Fjäderholmarna har nu säsongsöppet till och med 13 september." (läst 2026-09-30) -->
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/h27.pdf — "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 1 NOVEMBER 2026"; turerna 2721 och 2771 till Arholma har anmärkning I "Går under perioden 2 april - 18 juni." (övriga turer slutar vid Gräskö); https://kund.printhuset-sthlm.se/wa/h30.pdf — Simpnäs–Arholma "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-09-30) -->
 <ul style="font-size:16px;line-height:1.9;color:var(--txt2);padding-left:20px">
-<li><strong>Sandhamn:</strong> Seglarhotellet har öppet året runt. Spaet och gymmet har öppet varje dag 08.00 till 20.00, och gäster som inte bor på hotellet är välkomna i mån av plats. På Sandhamns Värdshus är puben öppen året runt, medan restaurangen utanför säsong främst har öppet på helger.</li>
+<!-- KÄLLA: https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari klockan 16.00" (läst 2026-12-31) -->
+<li><strong>Sandhamn:</strong> Seglarhotellet har öppet året runt. Spaet och gymmet har öppet varje dag 08.00 till 20.00, och gäster som inte bor på hotellet är välkomna i mån av plats. På Sandhamns Värdshus är puben öppen även i november och har vinterstängt 11 januari till 25 februari 2027, medan restaurangen utanför säsong främst har öppet på helger.</li>
 <!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027."; https://www.utovardshus.se/oppettider/ — "Stängt för säsongen. Öppnar Midsommar 2027." (läst 2026-12-21) -->
 <li><strong>Utö:</strong> Skärgårdsstiftelsen skriver att Utö Värdshus har öppet året runt, men enligt värdshusets egen sida är restaurangen stängd för säsongen och öppnar igen 16 april 2027, och Seglarbaren öppnar till midsommar 2027. Ring innan du åker.</li>
 <!-- KÄLLA: https://grinda.se/en/the-heart-of-the-archipelago-is-set-to-receivesome-love-in-return/ — "In May 2027, we expect to be able to unveil our gem ... Our hotel annexes and the rest of the island remain open as always" (läst 2026-12-21) -->
@@ -15661,7 +15827,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://www.grindawardshus.se/ — "Tredje helgen i oktober har vi vårt återkommande tema och event Eld!"; "Runt om i skärgården tänds det eldar och vi firar in mörkrets årstid."; "lyser upp höstmörkret med fackeltåg, stor höst brasa och eldshow!"; "Lördagen den 24 oktober fylls ön av öl, umpa-umpa-musik och klassiska Oktoberfestdelikatesser." (läst 2026-09-28) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Grinda:</strong> Hösten 2026 hade Grinda Stugby öppet till tredje helgen i oktober. Samma helg hade Grinda Wärdshus sitt återkommande event Eld, med eldar, fackeltåg och eldshow. Lördag 24 oktober 2026 hade värdshuset Oktoberfest.</p>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Öppet året runt."; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger." (läst 2026-09-28) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Sandhamn:</strong> Sandhamns Värdshus har puben öppen året runt. Restaurangen har öppet varje dag bara från mitten av juni till mitten av september och resten av året främst på helger.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Sandhamn:</strong> Sandhamns Värdshus har puben öppen även på hösten och vinterstängt 11 januari till 25 februari 2027. Restaurangen har öppet varje dag bara från mitten av juni till mitten av september och resten av året främst på helger.</p>
 <!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "UTÖ VÄRDSHUS RESTAURANG OCH BAR"; "BOKA BORD HÄR"; "Stängt för säsongen. Öppnar Midsommar 2027." (läst 2026-09-28) -->
 <!-- KÄLLA: https://www.utovardshus.se/oppettider/ — "Vår restaurang är stängd för säsongen och öppnar åter 16 april 2027."; https://www.utovardshus.se/oppettider/ — "Stängt för säsongen. Öppnar Midsommar 2027." (läst 2026-12-21) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Utö:</strong> Utö Värdshus restaurang är stängd för säsongen och öppnar igen 16 april 2027. Öppettider och bordsbokning finns på utovardshus.se. Seglarbaren är stängd för säsongen och öppnar igen till midsommar 2027.</p>
@@ -16284,7 +16450,8 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">Borgholms slott är en ruin som har stått på klippkanten ovanför Kalmarsund i 900 år. Slottet har barnaktiviteter som följer årstiden, bland annat ett sommaräventyr för barnfamiljer. Vid busshållplatsen Borgholms Slottsruin vid väg 136 stannar bussarna både från norra Öland och från Kalmar, och sommartid kör Slottståget från Borgholms torg.</p>
 <!-- KÄLLA: https://www.borgholmsslott.se/ — "I 900 år har Borgholms slott stått på sin klippkant och blickat ut över Kalmarsund." (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.sollidensslott.se/ — "Skattjakt, hemliga kojor, inte-nudda-marken-väg, och käpphästbana - Det finns mycket för barnen att upptäcka och uppleva inne i Sollidens slottspark!"; "Öppet dagligen 7 maj - 27 september 2026" (läst 2026-09-27) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">I Sollidens slottspark strax intill finns Barnens Solliden med skattjakt, hemliga kojor, en inte-nudda-marken-väg och en käpphästbana. Parken hade öppet dagligen 7 maj till 27 september 2026.</p>
+<!-- KÄLLA: https://sollidensslott.se/besok/oppettider/ — "Öppettider Sollidens Slottspark 2027", "Öppet dagligen 13 maj – 3 oktober" (läst 2026-11-29) -->
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">I Sollidens slottspark strax intill finns Barnens Solliden med skattjakt, hemliga kojor, en inte-nudda-marken-väg och en käpphästbana. Säsongen 2027 har parken öppet dagligen 13 maj till 3 oktober.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Eketorps borg: järnålder för barn</h3>
 <!-- KÄLLA: https://eketorpsborg.se/ — "Eketorps borg är Sveriges enda helt undersökta och återuppbyggda fornborg, med hus från både järnålder och medeltid."; "Våra yngre besökare kan på ett lekfullt sätt lära sig mer om vår skandinaviska järnålder, genom att delta i våra aktiviteter som brödbak, bågskytte och olika kamplekar." (läst 2026-09-27) -->
@@ -19383,7 +19550,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://stockholmarchipelagotrail.com/sv/news/lag-sasong-i-stockholms-skargard/ — "Restaurangerna Seglarhotellet och Sandhamns Värdshus är öppna året runt."; "Toalett och vatten finns tillgängliga året runt på södra sidan av grusvägen, i den röda servicebyggnaden mitt i gästhamnen."; "Camping är inte tillåten." (läst 2026-09-27) -->
 <!-- KÄLLA: https://www.sandhamn.com/ — "öppet året runt på Sandhamn" (läst 2026-12-21) -->
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — puben "Öppet året runt."; restaurangen "Öppet varje dag från mitten av juni till mitten på september."; "Annan tid på året är restaurangen främst öppen helger." (läst 2026-11-17, samma citat som i guiden sandhamn-vaxholm-grinda-host) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Enligt ledens höstsida är Sandhamn det resmål längs leden som har öppet året runt: restaurangerna på Seglarhotellet och Sandhamns Värdshus har öppet hela året, och toalett och vatten finns året runt i den röda servicebyggnaden i gästhamnen. Seglarhotellet skriver själv att det har öppet året runt, och Sandhamns Värdshus skriver att puben har öppet året runt medan restaurangen utanför sommaren främst har öppet helger. Camping är inte tillåten.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Enligt ledens höstsida är Sandhamn det resmål längs leden som har öppet året runt: restaurangerna på Seglarhotellet och Sandhamns Värdshus har öppet hela året, och toalett och vatten finns året runt i den röda servicebyggnaden i gästhamnen. Seglarhotellet skriver själv att det har öppet året runt, medan Sandhamns Värdshus har vinterstängt 11 januari till 25 februari 2027 och utanför sommaren främst har restaurangen öppen på helger. Camping är inte tillåten.</p>
 
 <h3 style="font-size:18px;font-weight:700;color:var(--sea);margin:20px 0 10px">Utö: 18,4 km, utmanande</h3>
 <!-- KÄLLA: https://stockholmarchipelagotrail.com/sv/section/etapp-uto/ — "Etapp Utö är en utmanande etapp som har allt. Denna 18,4 km långa etapp är som hela Stockholm Archipelago Trail nerkokad till en etapp."; "Du åker till Utö från Årsta Brygga året om." (läst 2026-09-27) -->
@@ -21317,7 +21484,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Sandhamns Värdshus, Sandhamn</h2>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Med en magisk utsikt över hamnen."; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger."; "Här är hjärtat på Värdshuset!"; "Öppet året runt." (läst 2026-09-26) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Värdshusets restaurang har utsikt över hamnen i Sandhamn. Den har öppet varje dag från mitten av juni till mitten av september och resten av året främst på helger. Puben i samma hus har öppet året runt.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Värdshusets restaurang har utsikt över hamnen i Sandhamn. Den har öppet varje dag från mitten av juni till mitten av september och resten av året främst på helger. Puben i samma hus har öppet större delen av året och vinterstängt 11 januari till 25 februari 2027.</p>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Här finns det bästa solläget vid vattnet!"; "Kom och drick bubbel i solen och ät goda skaldjurslådor/platåer samt fina sallader!" (läst 2026-09-26) -->
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Sommar 2027 fortsätter succèn igen!" (läst 2026-09-26) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)">På sommaren har värdshuset också Pentaboden vid vattnet, med skaldjur och sallader.</p>
@@ -21542,7 +21709,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Vad har öppet på Sandhamn på hösten?</h2>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/sandhamn — "Byn Sandhamn ligger på ön Sandö."; "Bästa sättet att utforska Sandön är en lång promenad. Över hela ön finns ett fint nät av stigar som tar dig till havet och de långa vita sandstränderna." (läst 2026-09-26) -->
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — "Öppet året runt."; "Öppet varje dag från mitten av juni till mitten på september. Annan tid på året är restaurangen främst öppen helger."; "Boende och frukost i Missionshuset" (läst 2026-09-26) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sandhamn ligger på Sandön, som har ett nät av stigar ut till havet och sandstränderna. Puben på Sandhamns Värdshus har öppet året runt. Värdshusets restaurang har öppet varje dag från mitten av juni till mitten av september och resten av året främst på helger. Värdshuset har också boende med frukost i Missionshuset.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)">Sandhamn ligger på Sandön, som har ett nät av stigar ut till havet och sandstränderna. Puben på Sandhamns Värdshus har öppet även på hösten och vinterstängt 11 januari till 25 februari 2027. Värdshusets restaurang har öppet varje dag från mitten av juni till mitten av september och resten av året främst på helger. Värdshuset har också boende med frukost i Missionshuset.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Grinda</h2>
 <!-- KÄLLA: https://waxholmsbolaget.se/reseplanering/resmal/grinda — "Du kan till exempel promenera längs med Grindastigen som tar dig förbi Klubbudden, öns högsta punkt. Stigen är ungefär 2,5 kilometer lång." (läst 2026-09-26) -->
@@ -21806,7 +21973,7 @@ och midsommardagen lördag 20 juni. Mer om firandet i <a href="/guider/midsommar
 <!-- KÄLLA: https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/badplatserivarmdo/trouvillesandhamn.4.18c983316e0536cb189a2d4.html — "Den långsträckta stranden i Trouville" (läst 2026-09-27); https://stockholmslansmuseum.se/besoksmal/sandhamn/ — "Sandhamn har sedan 1700-talet varit lots- och tullstation och är nu en seglarmetropol", "ålderdomliga tull- och lotsstugor och sommarvillor från sekelskiftet 1900" (läst 2026-09-27); https://www.ksss.se/hamnar/sandhamn/aktuellt — "servicehusen med dusch, toalett och tvättstuga är endast öppna maj till september" (läst 2026-09-27) -->
 <p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Vad du gör:</strong> Gå ut till Trouville, den långsträckta strand som Värmdö kommun listar som badplats, och tillbaka genom byn med tull- och lotsstugorna och sekelskiftesvillorna som Stockholms läns museum beskriver. Kommer du med egen båt: KSSS servicehus med dusch, toalett och tvättstuga är öppna bara maj till september.</p>
 <!-- KÄLLA: https://www.sandhamns-vardshus.se/ — puben "Öppet året runt."; köket "Måndag - Torsdag 11.00 -14.00  17.00 - 20.00", "Fredag - Lördag 11.00 - 21.00", "Söndag 11.00 - 20.00"; restaurangen "Öppet varje dag från mitten av juni till mitten på september."; "Annan tid på året är restaurangen främst öppen helger."; "Fredag 17.00 - 21.00", "Lördag 12.00 - 21.00", "Söndag 12.00 - 15.00"; "Boka gärna bord." (läst 2026-11-17); https://www.sandhamn.com/sv/om-oss — "Vi håller öppet året runt" (läst 2026-09-27); https://www.sandhamn.com/sv/kalender/skordefest — "12 september 2026"; "Exakt datum sätts när säsongen är på plats."; "Rotfrukter som nyss kommit upp, kål, svamp från skogen, årets sista tomater, äpplen, plommon och nypressad must." (läst 2026-11-17) -->
-<p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Var du äter:</strong> Sandhamns Värdshus har restaurangen öppen varje dag från mitten av juni till mitten av september; övrig tid är den främst öppen helger, fredag 17 till 21, lördag 12 till 21 och söndag 12 till 15. Puben har öppet året runt med kök vardagar 11 till 14 och 17 till 20, fredag och lördag 11 till 21 och söndag 11 till 20. Värdshuset ber dig boka bord. Sandhamn Seglarhotell håller öppet året runt och har en skördefest i september, 2026 satt till den 12 september, med rotfrukter, svamp, äpplen och nypressad must på menyn.</p>
+<p style="font-size:16px;line-height:1.8;color:var(--txt2)"><strong>Var du äter:</strong> Sandhamns Värdshus har restaurangen öppen varje dag från mitten av juni till mitten av september; övrig tid är den främst öppen helger, fredag 17 till 21, lördag 12 till 21 och söndag 12 till 15. Puben har vinterstängt 11 januari till 25 februari 2027 och är annars öppen även utanför sommaren, med kök vardagar 11 till 14 och 17 till 20, fredag och lördag 11 till 21 och söndag 11 till 20. Värdshuset ber dig boka bord. Sandhamn Seglarhotell håller öppet året runt och har en skördefest i september, 2026 satt till den 12 september, med rotfrukter, svamp, äpplen och nypressad must på menyn.</p>
 
 <h2 style="font-size:22px;font-weight:800;color:var(--sea);margin:32px 0 16px">Vaxholm på hösten</h2>
 <!-- KÄLLA: https://kund.printhuset-sthlm.se/wa/h11.pdf — linje 11, Strömkajen → Vaxholm 55–82 min, "GÄLLER 2 APRIL 2026 – 18 JUNI 2026 OCH 17 AUGUSTI 2026 – 12 DECEMBER 2026" (läst 2026-09-27); https://kund.printhuset-sthlm.se/wa/w11.pdf — linje 11, Strömkajen → Vaxholm 63–93 min, "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027" (läst 2026-12-08); https://kund.printhuset-sthlm.se/sl/v670_670x.pdf — "Stockholm–Vaxholm", "Giltig 13 december 2026–20 juni 2027" (läst 2026-12-13) Räknat ur tabellen: Tekniska högskolan–Västerhamnsplan 45–60 min; https://assets.ctfassets.net/4l7cjdaypzcu/1WCfe56Z2KZwgDq26t7IO3/9320e22bd9562098960f572bc7b3615f/SLomradet-2026-04-02.pdf — "SL-biljett gäller alltid för resor med Waxholmsbolaget mellan dessa bryggor", listan omfattar Strömkajen och Vaxholm (läst 2026-09-27) -->

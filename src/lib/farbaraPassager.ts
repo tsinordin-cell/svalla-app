@@ -2,7 +2,9 @@
  * Verifierade farbara passager: smala sund som rutten går igenom längs sin
  * mittlinje därför att de är smalare än rastrets rutor.
  *
- * Datat ligger i src/lib/data/farbara-passager.json och läses av TRE håll:
+ * Datat ligger i src/lib/data/farbara-passager.json för Stockholms sträcka,
+ * och varje annan kuststräcka bär sina egna passager (passager i
+ * src/lib/kuststrackor.ts). Det läses av TRE håll:
  *   src/lib/landMask.ts                   rutten följer mittlinjen genom sundet
  *   scripts/oppna-passager-i-raster.mjs   provar mittlinjen mot kartan
  *   den här filen                         visar begränsningarna för användaren
@@ -19,7 +21,8 @@
  * något är inte samma sak som att säga något sant. Se _maxDjupM i
  * data/farbara-passager.json.
  */
-import data from './data/farbara-passager.json'
+import { allaBroar, broarLangsRutt } from './broar'
+import { kuststrackor, type Kuststracka } from './kuststrackor'
 
 /**
  * Öppningsbar bro över passagen.
@@ -90,10 +93,33 @@ export type Passage = {
    * beskedet. Att stycket är det trånga är valt för hand, mot kartan.
    */
   varningspunkter?: Array<[number, number]>
+  /** Raden är en bro rutten går under (broarSomPassager), inte en passage ur filen. */
+  arBro?: boolean
+  /** Raden gäller en luftledning över vattnet (arBro är också satt). Styr radens ord. */
+  arLedning?: boolean
+  /** En mening till på raden, ur broregistret: två öppningar med olika höjd, en luftledning intill. */
+  anmarkning?: string
   mittlinje: Array<[number, number]>
 }
 
-export const PASSAGER: Passage[] = (data.passager as Passage[])
+// ─── EN FIL PER KUSTSTRÄCKA (2026-12-31) ─────────────────────────────────────
+// Varje sträcka bär sina passager (passager i kuststrackor.ts), samma rader
+// som sträckans karta är byggd med. Här slås de ihop för sträckorna i listan.
+// Ett namn står bara i en sträcka: broregistrets fält passage pekar på namnet.
+let _alla: { for: readonly Kuststracka[]; passager: Passage[] } | null = null
+
+/** Passagerna för varje sträcka i listan som gäller nu, i listans ordning. */
+export function allaPassager(): Passage[] {
+  const lista = kuststrackor()
+  if (!_alla || _alla.for !== lista) _alla = { for: lista, passager: lista.flatMap(s => s.passager()) }
+  return _alla.passager
+}
+
+/**
+ * Passagerna för sträckorna i drift, som listan såg ut när filen lästes in.
+ * Kod som ska följa en lista satt med medStrackor använder allaPassager().
+ */
+export const PASSAGER: Passage[] = allaPassager()
 
 /** Meter mellan två punkter. */
 function meter(aLat: number, aLng: number, bLat: number, bLng: number): number {
@@ -105,7 +131,8 @@ function meter(aLat: number, aLng: number, bLat: number, bLng: number): number {
 }
 
 /**
- * Vilka passager med kända begränsningar passerar rutten?
+ * Vilka passager med kända begränsningar passerar rutten, och vilka broar
+ * går den under (se broarSomPassager)?
  *
  * Tröskeln 250 m är generös med flit: hellre visa en varning för en rutt som
  * går strax förbi, än att tiga om en som går rakt igenom. Passager utan
@@ -121,7 +148,7 @@ export function passagerLangsRutt(
   if (!path || path.length < 2) return []
   const TROSKEL_M = 250
   const traffar: Passage[] = []
-  for (const p of PASSAGER) {
+  for (const p of allaPassager()) {
     if (p.maxDjupM == null && p.segelfriHojdM == null && !p.broMedOkandHojd) continue
     const nara = p.varningspunkter
       ? p.varningspunkter.some(([mLat, mLng]) => meterTillVag(mLat, mLng, path) < VARNING_INNE_M)
@@ -129,8 +156,59 @@ export function passagerLangsRutt(
         path.some(([lat, lng]) => meter(lat, lng, mLat, mLng) < TROSKEL_M))
     if (nara) traffar.push(p)
   }
-  return traffar
+  return [...traffar, ...broarSomPassager(path, traffar)]
 }
+
+/**
+ * Broarna rutten går under, i samma form som passagerna (2026-12-29).
+ *
+ * Förut kom en bro bara med om den låg över en passage i filen. Rutter under
+ * Västerbron, Lidingöbron eller Farstabron fick ingen rad alls. Nu korsas
+ * ruttens linje med kartans broar (se src/lib/broar.ts):
+ *
+ *  - En bro vars uppgifter redan står i en passage (Stäketbron, Tappströmsbron)
+ *    ger den passagens rad, också när passagen inte träffades av reglerna ovan.
+ *  - En bro med läst höjd ger höjden.
+ *  - En bro utan läst höjd ger beskedet att höjden inte är känd. Ingen bro i
+ *    registret är sådan i dag, och broar.test.ts håller det så.
+ *  - En bro i kartan som saknas i registret ger också det beskedet, med läget
+ *    i stället för namnet.
+ *  - En luftledning över vattnet ger en rad som en fast bro, med ledningens
+ *    höjd, eller beskedet att höjden inte är känd (2026-12-31).
+ *
+ * redan: passagerna som reglerna i passagerLangsRutt redan har hittat, så att
+ * ingen passage kommer två gånger. Exporterad för testerna.
+ */
+export function broarSomPassager(path: Array<[number, number]>, redan: Passage[]): Passage[] {
+  const ut: Passage[] = []
+  for (const t of broarLangsRutt(path)) {
+    const bro = t.bro
+    if (!bro) {
+      const namn = `Bro som saknas i vårt register (${komma(t.lat)}° N, ${komma(t.lng)}° O)`
+      ut.push({ namn, kalla: 'Kartans brodel, se src/lib/broar.ts.', maxDjupM: null, segelfriHojdM: null, broMedOkandHojd: namn, arBro: true, mittlinje: [] })
+      continue
+    }
+    const passage = bro.passage ? allaPassager().find(p => p.namn === bro.passage) : undefined
+    if (passage) {
+      if (!redan.includes(passage) && !ut.includes(passage)) ut.push(passage)
+      continue
+    }
+    ut.push({
+      namn: bro.namn, kalla: bro.kalla, maxDjupM: null,
+      segelfriHojdM: bro.segelfriHojdM,
+      ...(bro.hojdOkand ? { broMedOkandHojd: bro.namn } : {}),
+      ...(bro.oppningsbarBro ? { oppningsbarBro: bro.oppningsbarBro } : {}),
+      ...(bro.anmarkning ? { anmarkning: bro.anmarkning } : {}),
+      arBro: true,
+      ...(bro.ledning ? { arLedning: true } : {}),
+      mittlinje: [],
+    })
+  }
+  return ut
+}
+
+/** Tre decimaler med kommatecken, cirka 100 m: nog för att hitta bron i sjökortet. */
+const komma = (x: number): string => x.toFixed(3).replace('.', ',')
 
 /**
  * Tröskel för varningspunkter. De ligger mitt i passagen, så en rutt som går
@@ -170,7 +248,18 @@ export type PassageForKlient = {
   oppningsbarBro: OppningsbarBro | null
   /** Namnet på en bro vars segelfria höjd inte är känd, annars null. */
   broMedOkandHojd: string | null
+  /** En bro eller luftledning rutten går under, inte en trång passage. Styr radens rubrik (src/lib/passageText.ts). */
+  bro: boolean
+  /** Raden gäller en luftledning över vattnet, inte en bro. */
+  ledning: boolean
+  /** En mening till på raden, annars null. */
+  anmarkning: string | null
+  /** Brons namn när raden är en passage som bär en bros uppgifter, annars null. Används i beskedet om båtens höjd. */
+  broNamn: string | null
 }
+
+/** Bron som en passage bär uppgifterna för (broregistrets fält passage). */
+const broIPassage = (namn: string): string | null => allaBroar().find(b => b.passage === namn)?.namn ?? null
 
 export function tillKlient(p: Passage): PassageForKlient {
   return {
@@ -180,5 +269,9 @@ export function tillKlient(p: Passage): PassageForKlient {
     segelfriHojdM: p.segelfriHojdM,
     oppningsbarBro: p.oppningsbarBro ?? null,
     broMedOkandHojd: p.broMedOkandHojd ?? null,
+    bro: p.arBro ?? false,
+    ledning: p.arLedning ?? false,
+    anmarkning: p.anmarkning ?? null,
+    broNamn: broIPassage(p.namn),
   }
 }

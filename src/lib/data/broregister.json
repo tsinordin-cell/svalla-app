@@ -1,0 +1,578 @@
+{
+  "_kommentar": "Broregistret: varje bro som en rutt i planeraren går under. Läses av src/lib/broar.ts, som svarar på vilka broar en rutt korsar, och av scripts/bygg-broar-ur-kartan.ts, som knyter kartans brodelar (src/lib/data/broar-i-kartan.json) till broarna här. vid: punkter på brodelarna i kartan som hör till bron. segelfriHojdM: läst segelfri höjd i meter. hojdOkand: true bara när ingen källa för höjden är läst, och då säger planeraren rakt ut att höjden inte är känd. anmarkning: en mening som visas på brons rad, till exempel att bron har två öppningar med olika höjd. oppningsbarBro: namn, öppningstider och kontakt för en bro som öppnas; höjden gäller då stängd bro. passage: namnet på den passage i farbara-passager.json som redan bär brons uppgifter (höjd, öppningstider); då visas passagens rad och ingen egen. REGLER (Tom 2026-12-29: höjder och annan viktig info ska vara läst innan något nytt läggs in): en höjd skrivs bara in när den är läst i Sjöfartsverkets sjökort (kartvisaren Fyren), hos Sjöfartsverket eller i sjökortstaggen (seamark:bridge:clearance_height), aldrig ur maxheight, och källan med citat och läsdatum ska stå i kalla. Har sjökortet flera tal vid en bro används det lägsta och de andra står i anmarkning. Testet src/lib/broar.test.ts fäller bygget om en färdigräknad rutt går under en bro som saknas här eller som saknar läst höjd: en ny hamn kan alltså inte få färdigräknade rutter förrän broarna på vägen är lästa. En rutt som räknas vid anropet och går under en bro som saknas här får raden om en bro som saknas i registret. Klockslag för broöppning skrivs inte in (docs/ARBETSREGLER.md: aldrig öppettider i datafilerna): raden hänvisar till Sjöfartsverkets sida. Ny bro: läs höjden, lägg in bron här med vid-punkter och kör scripts/bygg-broar-ur-kartan.ts.",
+  "broar": [
+    {
+      "namn": "Tappströmsbron",
+      "vid": [
+        [
+          59.29301,
+          17.81024
+        ],
+        [
+          59.29301,
+          17.81021
+        ],
+        [
+          59.29304,
+          17.81008
+        ]
+      ],
+      "segelfriHojdM": 6,
+      "hojdOkand": false,
+      "passage": "Tappströmskanalen",
+      "kalla": "LÄST 2026-12-29 i OpenStreetMap via Nominatim: way 1321662058, man_made=bridge, name=Tappströmsbron. Brons höjd och öppning står i passagen Tappströmskanalen i farbara-passager.json."
+    },
+    {
+      "namn": "Bron på Sollenkrokavägen vid Djurö",
+      "vid": [
+        [
+          59.29429,
+          18.66781
+        ],
+        [
+          59.29429,
+          18.66788
+        ]
+      ],
+      "segelfriHojdM": 18.8,
+      "hojdOkand": false,
+      "kalla": "LÄST 2026-12-29 i OpenStreetMap via Nominatim: way 1117095601, highway=secondary, name=Sollenkrokavägen, layer=2, seamark:type=bridge, seamark:bridge:category=fixed, seamark:bridge:clearance_height=18.8. Höjden är sjökortstaggens. Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron står också \"(18.8)\"."
+    },
+    {
+      "namn": "Lullehovsbron",
+      "vid": [
+        [
+          59.30389,
+          17.78256
+        ],
+        [
+          59.30392,
+          17.78264
+        ]
+      ],
+      "segelfriHojdM": 1.6,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron står segelfri höjd \"(1,6)\" och fri bredd \"|8|\"."
+    },
+    {
+      "namn": "Skurubroarna",
+      "vid": [
+        [
+          59.31416,
+          18.22174
+        ],
+        [
+          59.31421,
+          18.22174
+        ],
+        [
+          59.31424,
+          18.22174
+        ],
+        [
+          59.31429,
+          18.22175
+        ],
+        [
+          59.31377,
+          18.2217
+        ],
+        [
+          59.31383,
+          18.22171
+        ],
+        [
+          59.3139,
+          18.22172
+        ]
+      ],
+      "segelfriHojdM": 29,
+      "hojdOkand": false,
+      "passage": "Skurusundet",
+      "kalla": "LÄST 2026-12-29 i OpenStreetMap via Nominatim: way 953173428, man_made=bridge, name=Gamla Skurubron, seamark:bridge:category=fixed, seamark:bridge:clearance_height=29. Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid Skurusundets broar står ett tal, \"(30)\". Trafikverkets projektsida trafikverket.se/skurubron (läst 2026-12-29) uppger \"Segelfri höjd: 32 meter\" för den nya motorvägsbron, och Trafikverkets faktablad från december 2019 \"Segelfri höjd: 30 m\". Det lägsta talet, 29, gäller för båda broarna och står i passagen Skurusundet i farbara-passager.json."
+    },
+    {
+      "namn": "Gröndalsbron",
+      "vid": [
+        [
+          59.31845,
+          17.99808
+        ],
+        [
+          59.31846,
+          17.9981
+        ],
+        [
+          59.31699,
+          17.99989
+        ],
+        [
+          59.31967,
+          17.9965
+        ],
+        [
+          59.31853,
+          17.99837
+        ],
+        [
+          59.31856,
+          17.99848
+        ],
+        [
+          59.31859,
+          17.9986
+        ],
+        [
+          59.31862,
+          17.99874
+        ],
+        [
+          59.31718,
+          18.00048
+        ],
+        [
+          59.31991,
+          17.99731
+        ],
+        [
+          59.3193,
+          17.99767
+        ],
+        [
+          59.3193,
+          17.99738
+        ]
+      ],
+      "segelfriHojdM": 25.2,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid dubbelbron mellan Stora Essingen och Gröndal står \"Gröndalsbron\", segelfri höjd \"(25.2)\" och fri bredd \"|51|\". Sjöfartsverket, Stockholmsleden (lotsområde Södertälje, hamn- och farledsinformation, läst 2026-12-29): \"Gröndalsbron med 25,2 m segelfri höjd\". Sjökortet ritar spårvägsbron och Essingeledens motorvägsbro som en bro med ett tal, så de bär samma rad här. Essingeledens broar norr om Stora Essingen har egna rader: Essingebron och Fredhällsbron."
+    },
+    {
+      "namn": "Farstabron",
+      "vid": [
+        [
+          59.32028,
+          18.34759
+        ],
+        [
+          59.32039,
+          18.34743
+        ]
+      ],
+      "segelfriHojdM": 22,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron står segelfri höjd \"(22)\" och fri bredd \"|30|\". Intill bron, på sydöstra sidan, står \"(24)\" vid tecknet för luftledning."
+    },
+    {
+      "namn": "Drottningholmsbron",
+      "vid": [
+        [
+          59.32376,
+          17.89402
+        ],
+        [
+          59.32381,
+          17.89406
+        ],
+        [
+          59.32383,
+          17.89408
+        ]
+      ],
+      "segelfriHojdM": 1.3,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron står segelfri höjd \"(1,3)\" och fri bredd \"|29|\". Intill bron står \"Works in progress (2025)\" i sjökortet."
+    },
+    {
+      "namn": "Västerbron",
+      "vid": [
+        [
+          59.32401,
+          18.02757
+        ],
+        [
+          59.32401,
+          18.02769
+        ],
+        [
+          59.32402,
+          18.02779
+        ],
+        [
+          59.32403,
+          18.02801
+        ],
+        [
+          59.32247,
+          18.02974
+        ],
+        [
+          59.32536,
+          18.02625
+        ],
+        [
+          59.3266,
+          18.02474
+        ]
+      ],
+      "segelfriHojdM": 24.4,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron över Riddarfjärden står \"Västerbron\", segelfri höjd \"(24.4)\" och fri bredd \"|50|\". Brons del över Pålsundet har en egen rad."
+    },
+    {
+      "namn": "Nockebybron",
+      "vid": [
+        [
+          59.32734,
+          17.90854
+        ],
+        [
+          59.32736,
+          17.90846
+        ],
+        [
+          59.32737,
+          17.90845
+        ],
+        [
+          59.3274,
+          17.90833
+        ],
+        [
+          59.32634,
+          17.90488
+        ],
+        [
+          59.32804,
+          17.91112
+        ],
+        [
+          59.32871,
+          17.91363
+        ]
+      ],
+      "segelfriHojdM": 12,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverket, Kanaler, slussar och broar, Nockebybron (sjofartsverket.se/sv/tjanster/kanaler-slussar-broar/nockebybron, senast uppdaterad 2026-10-26, läst 2026-12-29): \"Svängbro Segelfri höjd: 12 m Fri bredd: 24 m\", och \"Nockebybron kan öppnas för sjötrafik under ungefär 10 minuter på följande klockslag, efter att föranmälan gjorts till brovakt minst fyra (4) timmar före aktuellt öppningstillfälle\", \"Telefonnummer för föranmälan: 0706-22 49 68. VHF-kanal 14 (fritidsbåtar)\". Klockslagen skiljer sig mellan säsong och veckodag och ändras av Trafikverket, så de står inte här: raden hänvisar till Sjöfartsverkets sida. Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: \"(12)\" och \"|23.8|\". Sjöfartsverket, lotsområde Södertälje, hamn- och farledsinformation, Hässelbyverket (läst 2026-12-29): \"Nockebybrons segelfria höjd är 12,0 m\".",
+      "oppningsbarBro": {
+        "namn": "Nockebybron",
+        "oppettider": "efter föranmälan minst fyra timmar före, på fasta klockslag som står på Sjöfartsverkets sida om bron",
+        "kontakt": "brovakten 0706-22 49 68 eller VHF kanal 14"
+      }
+    },
+    {
+      "namn": "Lidingöbroarna",
+      "vid": [
+        [
+          59.35774,
+          18.10513
+        ],
+        [
+          59.35862,
+          18.1068
+        ],
+        [
+          59.35936,
+          18.10835
+        ],
+        [
+          59.36011,
+          18.1099
+        ],
+        [
+          59.36086,
+          18.11144
+        ],
+        [
+          59.36161,
+          18.11304
+        ],
+        [
+          59.36254,
+          18.1142
+        ],
+        [
+          59.36353,
+          18.11514
+        ],
+        [
+          59.36295,
+          18.11722
+        ],
+        [
+          59.35889,
+          18.10459
+        ],
+        [
+          59.35965,
+          18.10616
+        ],
+        [
+          59.3604,
+          18.10772
+        ],
+        [
+          59.36115,
+          18.10928
+        ],
+        [
+          59.36191,
+          18.11084
+        ]
+      ],
+      "segelfriHojdM": 4.3,
+      "hojdOkand": false,
+      "anmarkning": "Sjökortet anger två tal vid broarna: 4,3 m (fri bredd 18,7 m) och 5,2 m (fri bredd 22 m). Vi visar det lägre.",
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid namnet \"Lidingöbroarna\" står två tal, \"(4,3)\" med fri bredd \"|18.7|\" vid Ropsten och \"(5,2)\" med fri bredd \"|22|\" i vattnet sydöst om den södra bron. Sjökortet säger inte vilket tal som hör till Lidingöbron (vägbron) och vilket till Lilla Lidingöbron (spårväg, gång och cykel), och inte var under broarna talen gäller, så båda broarna bär samma rad och det lägre talet. OSÄKERT: kartbilden kan vara äldre än Lilla Lidingöbron (Ufs 17304, 2022, \"Ny bro\") och rivningen av Gamla Lidingöbron (Ufs 19174, 2025); ingen av notiserna anger höjd. Lidingö stad uppges i en sökträff ange 7,0 m för Lilla Lidingöbron efter rivningen, men sidan gick inte att läsa 2026-12-29 (404), så det talet är inte infört. Läs om när sjökortet eller Lidingö stad ger besked per bro."
+    },
+    {
+      "namn": "Bron på Skarpövägen mellan Rindö och Skarpö",
+      "vid": [
+        [
+          59.40778,
+          18.36903
+        ]
+      ],
+      "segelfriHojdM": 3.5,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron över sundet mellan Rindö och Skarpö står segelfri höjd \"(3,5)\". Ingen fri bredd står i sjökortet."
+    },
+    {
+      "namn": "Svängbron på Enköpingsvägen över Stäketsundet",
+      "vid": [
+        [
+          59.47249,
+          17.79172
+        ],
+        [
+          59.47254,
+          17.79174
+        ]
+      ],
+      "segelfriHojdM": 2.7,
+      "hojdOkand": false,
+      "passage": "Stäketsundet",
+      "kalla": "LÄST 2026-12-29 i OpenStreetMap via Nominatim: way 15405649, highway=tertiary, name=Enköpingsvägen, bridge=movable, bridge:movable=swing, seamark:bridge:category=swing, seamark:bridge:clearance_height_closed=2.7, seamark:bridge:clearance_width=8.7. Höjden och öppningstiderna står i passagen Stäketsundet i farbara-passager.json."
+    },
+    {
+      "namn": "Järnvägsbron över Stäketsundet",
+      "vid": [
+        [
+          59.47465,
+          17.79247
+        ],
+        [
+          59.47467,
+          17.79248
+        ]
+      ],
+      "segelfriHojdM": 15.2,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid järnvägsbron står två tal, \"(15.2)\" med fri bredd \"|32|\" mellan farledens linjer och \"(17.1)\" med fri bredd \"|12|\" vid västra fästet. Sjökortet visar inte om talen gäller två öppningar i samma bro.",
+      "anmarkning": "Sjökortet anger två tal vid bron: 15,2 m (fri bredd 32 m) där farleden går och 17,1 m (fri bredd 12 m) vid västra fästet. Vi visar det lägre."
+    },
+    {
+      "namn": "Motorvägsbron (E 18) över Stäketsundet",
+      "vid": [
+        [
+          59.47745,
+          17.79356
+        ],
+        [
+          59.47752,
+          17.79359
+        ],
+        [
+          59.47759,
+          17.79361
+        ]
+      ],
+      "segelfriHojdM": 25.6,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid motorvägsbron står två tal, \"(25.6)\" i väster och \"(26.5)\" i öster. Det lägre används."
+    },
+    {
+      "namn": "Erikssundsbron",
+      "vid": [
+        [
+          59.64053,
+          17.60974
+        ],
+        [
+          59.64056,
+          17.60981
+        ],
+        [
+          59.64056,
+          17.60983
+        ]
+      ],
+      "segelfriHojdM": 2.7,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverket, Kanaler, slussar och broar, Erikssundsbron (sjofartsverket.se/sv/tjanster/kanaler-slussar-broar/erikssundsbron, senast uppdaterad 2023-10-03, läst 2026-12-29): \"Svängbro Segelfri höjd vid stängd bro: 2,7 m. Fri bredd 12,4 m.\", och \"Den 1 maj - 15 oktober via VHF kanal 14 eller tel: 0700- 914617 (brovakt) enligt följande: 1. Bron öppnas efter anmälan på fasta tider - varje hel timme mellan 0900 - 2200.\", \"Den 16 oktober - 30 april Bron öppnas efter förhandsbeställning.\" Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: \"(2.7)\" och \"|12.4|\".",
+      "oppningsbarBro": {
+        "namn": "Erikssundsbron",
+        "oppettider": "efter anmälan på fasta tider under säsongen 1 maj–15 oktober, övrig tid efter förhandsbeställning. Tiderna står på Sjöfartsverkets sida om bron",
+        "kontakt": "brovakten VHF kanal 14 eller 0700-91 46 17"
+      }
+    },
+    {
+      "namn": "Singöbron",
+      "vid": [
+        [
+          60.14793,
+          18.78446
+        ]
+      ],
+      "segelfriHojdM": 7.4,
+      "hojdOkand": false,
+      "passage": "Sundet under Singöbron",
+      "kalla": "LÄST 2026-12-29 i OpenStreetMap via Nominatim: way 376836368, highway=tertiary, name=Singöbron, bridge=yes. HÖJD: Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid Singöbron står segelfri höjd \"(7,4)\" och fri bredd \"|12|\". Samma höjd står i passagen Sundet under Singöbron i farbara-passager.json."
+    },
+    {
+      "namn": "Danviksbron",
+      "vid": [
+        [
+          59.313392,
+          18.105246
+        ],
+        [
+          59.313555,
+          18.105329
+        ],
+        [
+          59.313536,
+          18.105399
+        ],
+        [
+          59.313473,
+          18.105289
+        ],
+        [
+          59.313595,
+          18.105456
+        ],
+        [
+          59.313631,
+          18.104388
+        ],
+        [
+          59.313782,
+          18.105195
+        ],
+        [
+          59.313703,
+          18.104481
+        ],
+        [
+          59.313959,
+          18.104492
+        ]
+      ],
+      "segelfriHojdM": 11.8,
+      "hojdOkand": false,
+      "passage": "Danvikskanalen",
+      "kalla": "Kartans brodelar (väg, cykelbana och broyta) vid 59.3136, 18.1053 ligger över Danvikskanalens mittlinje, MÄTT 2026-12-29: en rutt genom kanalen korsar dem. Brons namn, höjd och öppningstider står i passagen Danvikskanalen i farbara-passager.json. Brons namn är inte läst ur kartan för sig."
+    },
+    {
+      "namn": "Essingebron",
+      "vid": [
+        [
+          59.32267,
+          17.99785
+        ],
+        [
+          59.32339,
+          17.99901
+        ],
+        [
+          59.32361,
+          17.9986
+        ],
+        [
+          59.32274,
+          17.99763
+        ],
+        [
+          59.32334,
+          17.9991
+        ],
+        [
+          59.32411,
+          18.00024
+        ],
+        [
+          59.32351,
+          17.99886
+        ],
+        [
+          59.3242,
+          18.00005
+        ],
+        [
+          59.32114,
+          17.99675
+        ],
+        [
+          59.32538,
+          18.00188
+        ],
+        [
+          59.3212,
+          17.99652
+        ]
+      ],
+      "segelfriHojdM": 17.5,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron mellan Stora Essingen och Lilla Essingen står \"Essingebron\", segelfri höjd \"(17.5)\" och fri bredd \"|30|\"."
+    },
+    {
+      "namn": "Fredhällsbron",
+      "vid": [
+        [
+          59.32642,
+          18.00579
+        ],
+        [
+          59.32614,
+          18.00566
+        ],
+        [
+          59.3264,
+          18.00597
+        ]
+      ],
+      "segelfriHojdM": 7.5,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: vid bron mellan Lilla Essingen och Kungsholmen står \"Fredhällsbron\", segelfri höjd \"(7.5)\" och fri bredd \"|20|\"."
+    },
+    {
+      "namn": "Västerbron över Pålsundet",
+      "vid": [
+        [
+          59.31979,
+          18.03164
+        ],
+        [
+          59.31974,
+          18.0318
+        ],
+        [
+          59.31973,
+          18.03138
+        ],
+        [
+          59.31978,
+          18.03149
+        ],
+        [
+          59.31982,
+          18.03178
+        ]
+      ],
+      "segelfriHojdM": 11.2,
+      "hojdOkand": false,
+      "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-29: där Västerbron går över Pålsundet står \"Västerbron\", segelfri höjd \"(11.2)\" och fri bredd \"|10|\"."
+    }
+  ]
+}

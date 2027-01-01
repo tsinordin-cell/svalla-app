@@ -153,11 +153,13 @@ describe('ruttmotorn i de trånga sunden', () => {
    * (Stäketsundet), 21,5 m (Skurusundet), 9,8 m (Farstaviken, vid
    * Gustavsbergs kaj) och 10,1 m (Danvikskanalen).
    */
-  const GENOM: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[] }> = [
+  // broar (2026-12-29): broarna rutten går under som inte redan står i en
+  // passage, se src/lib/broar.ts. Förut sa planeraren ingenting om dem.
+  const GENOM: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[]; broar?: string[] }> = [
     { namn: 'Baggensstäket', a: [59.29749, 18.26978], b: [59.30602, 18.30484], passager: ['Baggensstäket, västra passagen', 'Knapens hål'] },
-    { namn: 'Stäketsundet', a: [59.45537, 17.79403], b: [59.49152, 17.78959], passager: ['Stäketsundet'] },
+    { namn: 'Stäketsundet', a: [59.45537, 17.79403], b: [59.49152, 17.78959], passager: ['Stäketsundet'], broar: ['Järnvägsbron över Stäketsundet', 'Motorvägsbron (E 18) över Stäketsundet'] },
     { namn: 'Skurusundet', a: [59.29996, 18.22584], b: [59.3341, 18.21608], passager: ['Skurusundet'] },
-    { namn: 'Farstaviken', a: [59.31905, 18.34744], b: [59.32646, 18.36786], passager: ['Farstaviken, inloppet'] },
+    { namn: 'Farstaviken', a: [59.31905, 18.34744], b: [59.32646, 18.36786], passager: ['Farstaviken, inloppet'], broar: ['Farstabron', 'Luftledningen vid Farstabron'] },
     { namn: 'Danvikskanalen', a: [59.31905, 18.11489], b: [59.30692, 18.0998], passager: ['Danvikskanalen'] },
     // 2026-12-27: från Tappströmsfjärden i väster till Fiskarfjärden i öster, under Tappströmsbron.
     { namn: 'Tappströmskanalen', a: [59.2948, 17.803], b: [59.2904, 17.8275], passager: ['Tappströmskanalen'] },
@@ -205,7 +207,7 @@ describe('ruttmotorn i de trånga sunden', () => {
           const p = PASSAGER.find(q => q.namn === namn)!
           return p.maxDjupM != null || p.segelfriHojdM != null || !!p.broMedOkandHojd
         })
-        expect(passagerLangsRutt(vag!).map(p => p.namn).sort()).toEqual(medGrans.sort())
+        expect(passagerLangsRutt(vag!).map(p => p.namn).sort()).toEqual([...medGrans, ...(g.broar ?? [])].sort())
       })
     })
   }
@@ -220,15 +222,16 @@ describe('ruttmotorn i de trånga sunden', () => {
   })
 })
 
-describe('en bro utan känd höjd sägs rakt ut', () => {
+describe('bron över ett sund sägs rakt ut, med höjden eller med att den är okänd', () => {
   // Tom 2026-12-27, Singöbron: utan beskedet får en segelbåt en rutt under
   // bron utan ett ord, för null i segelfriHojdM betyder "ingen känd gräns".
-  it('en rutt under Singöbron får beskedet, med brons namn', () => {
+  it('en rutt under Singöbron får beskedet, med brons höjd', () => {
     const vag = findRasterPath(60.14864, 18.78193, 60.14617, 18.78814, undefined, { exaktaAndar: true })
     expect(vag).not.toBeNull()
     const p = passagerLangsRutt(vag!)
     expect(p.map(x => x.namn)).toEqual(['Sundet under Singöbron'])
-    expect(tillKlient(p[0]!)).toMatchObject({ segelfriHojdM: null, broMedOkandHojd: 'Singöbron' })
+    // Höjden är läst i sjökortet 2026-12-29: 7,4 m. Fram till dess stod den som okänd.
+    expect(tillKlient(p[0]!)).toMatchObject({ segelfriHojdM: 7.4, broMedOkandHojd: null })
   })
 
   it('ingen passage har både en höjd och en bro med okänd höjd', () => {
@@ -249,17 +252,19 @@ describe('besked om djupgående och broar', () => {
    * om 2 m djupgående eller om bron. MÄTT 2026-12-26: utan varningspunkter
    * fick de tre första rutterna här beskedet ändå.
    */
-  const FORBI: Array<{ namn: string; a: Punkt; b: Punkt; inom: number; mittlinje: string }> = [
+  const FORBI: Array<{ namn: string; a: Punkt; b: Punkt; inom: number; mittlinje: string; broar?: string[] }> = [
     { namn: 'Baggensfjärden förbi Knapens håls mynning', a: [59.30932, 18.30115], b: [59.30411, 18.30115], inom: 200, mittlinje: 'Knapens hål' },
     { namn: 'Lännerstasundet förbi Baggensstäkets västra mynning', a: [59.29749, 18.26978], b: [59.29839, 18.27777], inom: 50, mittlinje: 'Baggensstäket, västra passagen' },
     { namn: 'Görväln förbi Stäketsundets södra mynning', a: [59.4665, 17.793], b: [59.4665, 17.799], inom: 150, mittlinje: 'Stäketsundet' },
-    { namn: 'norr om Stäketbron, norrut', a: [59.476, 17.7925], b: [59.48502, 17.79314], inom: 250, mittlinje: 'Stäketsundet' },
+    // Rutten börjar norr om svängbron och går under motorvägsbron 170 m längre norrut. Den bron
+    // ska sägas (2026-12-29), men svängbrons besked om 2,7 m och öppningstider gäller inte här.
+    { namn: 'norr om Stäketbron, norrut', a: [59.476, 17.7925], b: [59.48502, 17.79314], inom: 250, mittlinje: 'Stäketsundet', broar: ['Motorvägsbron (E 18) över Stäketsundet'] },
     // Gästbryggan vid Ekerö centrum ligger 220 m öster om Tappströmsbron. Österut går rutten aldrig under bron.
     { namn: 'Ekerö centrum österut, inte under Tappströmsbron', a: [59.292121, 17.814238], b: [59.2904, 17.8275], inom: 10, mittlinje: 'Tappströmskanalen' },
   ]
 
   for (const f of FORBI) {
-    it(`${f.namn}: inget besked`, () => {
+    it(`${f.namn}: inget besked om sundet`, () => {
       expect(pointOnLand(f.a[0], f.a[1])).toBe(false)
       expect(pointOnLand(f.b[0], f.b[1])).toBe(false)
       const vag = findRasterPath(f.a[0], f.a[1], f.b[0], f.b[1], undefined, { exaktaAndar: true })
@@ -267,7 +272,7 @@ describe('besked om djupgående och broar', () => {
       // Rutten går verkligen nära mittlinjens ände, annars prövar testet ingenting.
       const linje = PASSAGER.find(p => p.namn === f.mittlinje)!.mittlinje
       expect(Math.min(...linje.map(m => meterTillVag(m, vag!)))).toBeLessThan(f.inom)
-      expect(passagerLangsRutt(vag!).map(p => p.namn)).toEqual([])
+      expect(passagerLangsRutt(vag!).map(p => p.namn)).toEqual(f.broar ?? [])
     })
   }
 })
@@ -339,28 +344,37 @@ describe('valet mellan ett sund och öppet vatten', () => {
   // maxKm är den mätta längden med cirka en halv procents marginal. Längden är densamma åt
   // båda håll sedan 2026-12-26 (se sammaVag.test.ts). Förut skilde hållen:
   // Sandhamn till Frihamnen 54,96 km, andra hållet 56,56.
-  const VAL: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[]; maxKm: number }> = [
+  // broar (2026-12-29): broarna rutten går under, se src/lib/broar.ts. Den
+  // öppna leden går i dag genom sundet mellan Rindö och Skarpö, under bron på
+  // Skarpövägen. Höjden är läst i sjökortet: 3,5 m, så en segelbåt går inte
+  // under, och sundet är inte bekräftat av någon som känner vattnet. Stängs
+  // sundet ska bron bort ur listorna här. Skurusundets två broar bärs av
+  // passagen Skurusundet och ger ingen egen rad.
+  const SKARPO = 'Bron på Skarpövägen mellan Rindö och Skarpö'
+  // Vägen genom Baggensstäket går genom Lännerstasundet, under luftledningen vid Mårtens holme (30 m).
+  const MARTENS_HOLME = 'Luftledningen vid Mårtens holme'
+  const VAL: Array<{ namn: string; a: Punkt; b: Punkt; passager: string[]; broar: string[]; maxKm: number }> = [
     // MÄTT 2026-12-29, sedan linjen håller avstånd till land (AVSTÅND TILL
     // LAND i landMask.ts): samma sund som förut för alla sex, och linjerna är
     // 0,25 till 1,23 km längre. Gränserna är flyttade efter de nya längderna
     // och ligger kvar under den andra vägens längd, som mättes före ändringen.
     //
     // Öppna leden är kortast. MÄTT 55,87, 52,39 och 43,98 km (förut 55,00, 51,65 och 43,15. Genom sunden 58,5, 54,4 och 45,9).
-    { namn: 'Frihamnen och Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], passager: [], maxKm: 56.1 },
-    { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], maxKm: 52.65 },
-    { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], maxKm: 44.2 },
+    { namn: 'Frihamnen och Sandhamn', a: [59.3434, 18.119], b: [59.2879, 18.9108], passager: [], broar: [SKARPO], maxKm: 56.1 },
+    { namn: 'Fjäderholmarna och Sandhamn', a: [59.3295, 18.176], b: [59.2879, 18.9108], passager: [], broar: [SKARPO], maxKm: 52.65 },
+    { namn: 'Fjäderholmarna och Stavsnäs', a: [59.3295, 18.176], b: [59.2912, 18.6905], passager: [], broar: [SKARPO, 'Bron på Sollenkrokavägen vid Djurö'], maxKm: 44.2 },
     // Baggensstäket är kortast. MÄTT 59,27 och 107,07 km (förut 58,30 och 105,82. Runt Värmdö 63,7 och 110,8).
-    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, maxKm: 59.6 },
-    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, maxKm: 107.6 },
+    { namn: 'Resarö och Fjärdlång', a: RESARO, b: FJARDLANG, passager: GENOM_BAGGENSSTAKET, broar: [MARTENS_HOLME], maxKm: 59.6 },
+    { namn: 'Saltsjöbaden och Norrtälje', a: [59.2787, 18.3111], b: NORRTALJE, passager: GENOM_BAGGENSSTAKET, broar: [MARTENS_HOLME], maxKm: 107.6 },
     // Klart kortast genom sunden, och enda vägen som inte går runt hela Värmdö. MÄTT 16,11 km (förut 15,85).
-    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, maxKm: 16.2 },
+    { namn: 'Värtahamnen och Boo', a: [59.352, 18.118], b: [59.3307, 18.2867], passager: GENOM_BAGGENSSTAKET, broar: [MARTENS_HOLME], maxKm: 16.2 },
   ]
   for (const v of VAL) {
     for (const [fran, till, hall] of [[v.a, v.b, 'fram'], [v.b, v.a, 'åter']] as const) {
       it(`${v.namn}, ${hall}: ${v.passager.length > 0 ? 'genom Baggensstäket' : 'öppna leden'}`, () => {
         const r = findSeaPathWithQuality(fran[0], fran[1], till[0], till[1], { utanFardiga: true }) // räkna, läs inte filen
         expect(r.path).not.toBeNull()
-        expect(passagerLangsRutt(r.path!).map(p => p.namn).sort()).toEqual([...v.passager].sort())
+        expect(passagerLangsRutt(r.path!).map(p => p.namn).sort()).toEqual([...v.passager, ...v.broar].sort())
         expect(calculatePathDistance(r.path!)).toBeLessThan(v.maxKm)
         expect(vagIRastervatten(r.path!).ok).toBe(true)
       }, 30_000)

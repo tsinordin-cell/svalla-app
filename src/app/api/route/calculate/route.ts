@@ -22,10 +22,14 @@ export const maxDuration = 150 // sekunder. Sänkt från 300 2026-08-12:
 import { NextRequest, NextResponse, after } from 'next/server'
 import { DEPARTURES, requiresLock, isLandlocked, slussMellanHamnar, hamnensLagen } from '@/lib/planner-client'
 import { findSeaPathWithQuality, qualityToConfidence, type RouteQuality } from '@/lib/seaPathfinder'
-import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, sparadForeVagsokningen, vagIRastervatten } from '@/lib/landMask'
+// Kartfunktionerna hämtas ur registret över kuststräckor, inte ur landMask:
+// de svarar då ur den sträckas karta som rutten söks i (kuststrackor.ts).
+import { validatePathLand, inMaskCoverage, hasNavigableWaterNear, vidAvskiltVatten, ruttensAndpunkt, sparadVagHaller, sparadForeVagsokningen, vagIRastervatten } from '@/lib/kuststrackor'
+import { vidRuttensAndar } from '@/lib/skarv'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
 import { passagerLangsRutt, tillKlient } from '@/lib/farbaraPassager'
+import { hojdstegFor } from '@/lib/hojdvarianter'
 import { skyddsomradenLangsRutt } from '@/lib/skyddsomraden'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { ruttCacheNyckel, dbCacheGaller, UUID_RE } from '@/lib/ruttCache'
@@ -170,13 +174,13 @@ function avgorSkal(
       return 'landlocked'
     }
   }
-  if (!hasNavigableWaterNear(startLat, startLng) || !hasNavigableWaterNear(endLat, endLng)) {
+  if (vidRuttensAndar(startLat, startLng, endLat, endLng, hasNavigableWaterNear).includes(false)) {
     return 'harbour_not_in_water'
   }
   if (harbourLockConflict(startLat, startLng, endLat, endLng)) {
     return 'lock_required'
   }
-  if (vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)) {
+  if (avskiltVidNagonAnde(startLat, startLng, endLat, endLng)) {
     return 'disconnected_water'
   }
   return 'no_sea_route'
@@ -193,7 +197,15 @@ function avskildCacheVag(
   quality: RouteQuality, startLat: number, startLng: number, endLat: number, endLng: number,
 ): boolean {
   if (quality === 'precomputed' || quality === 'unavailable') return false
-  return vidAvskiltVatten(startLat, startLng) || vidAvskiltVatten(endLat, endLng)
+  return avskiltVidNagonAnde(startLat, startLng, endLat, endLng)
+}
+
+/**
+ * Ligger ruttens start eller mål vid avskilt vatten? Varje ände frågas i den
+ * sträckas karta där den söks (vidRuttensAndar i skarv.ts), som i sökningen.
+ */
+function avskiltVidNagonAnde(startLat: number, startLng: number, endLat: number, endLng: number): boolean {
+  return vidRuttensAndar(startLat, startLng, endLat, endLng, vidAvskiltVatten).includes(true)
 }
 
 /**
@@ -255,8 +267,7 @@ function inaktuellCacheVag(
     const dLng = (b[1] - a[1]) * 111_320 * Math.cos(a[0] * Math.PI / 180)
     return Math.hypot(dLat, dLng)
   }
-  const s = ruttensAndpunkt(startLat, startLng)
-  const e = ruttensAndpunkt(endLat, endLng)
+  const [s, e] = vidRuttensAndar(startLat, startLng, endLat, endLng, ruttensAndpunkt)
   if (!s || !e) return false
   return ar(path[0]!, s) > INAKTUELL_M || ar(path[path.length - 1]!, e) > INAKTUELL_M
 }
@@ -376,6 +387,8 @@ export async function POST(req: NextRequest) {
         crossesAt: cached.crossesAt,
         source: 'cache',
         passager: passagerLangsRutt(cached.path).map(tillKlient),
+        // Andra vägar för båtar som inte går under en bro på den här (hojdvarianter.ts).
+        hojdsteg: hojdstegFor(cached.path),
         // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
         skyddsomraden: skyddsomradenLangsRutt(cached.path),
         // Cachen bär inte skälet, men skälet är deterministiskt och billigt.
@@ -435,6 +448,8 @@ export async function POST(req: NextRequest) {
                 crossesAt: null,
                 source: 'db-cache',
                 passager: passagerLangsRutt(dbPath).map(tillKlient),
+                // Andra vägar för båtar som inte går under en bro på den här (hojdvarianter.ts).
+                hojdsteg: hojdstegFor(dbPath),
                 // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
                 skyddsomraden: skyddsomradenLangsRutt(dbPath),
                 // Samma sak som mem-cachen: skälet räknas om, annars tappas det.
@@ -581,6 +596,8 @@ export async function POST(req: NextRequest) {
       // Berakas fran path vid varje svar, aldrig fran cachen - annars saknar
       // gamla cacheposter faltet.
       passager: passagerLangsRutt(finalPath).map(tillKlient),
+      // Andra vägar för båtar som inte går under en bro på den här (hojdvarianter.ts).
+      hojdsteg: hojdstegFor(finalPath),
       // Områden med tillträdesförbud inom en kilometer från vägen (skyddsomraden.ts).
       skyddsomraden: skyddsomradenLangsRutt(finalPath),
       ms,

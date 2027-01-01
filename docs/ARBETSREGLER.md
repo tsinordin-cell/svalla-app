@@ -64,6 +64,78 @@ Varför: en fråga utan rekommendation lämnar hela bedömningen till den som sk
 svara, fast det är den som frågar som har läst koden och mätt. Regeln fick
 sägas tre gånger under samma arbetspass innan den skrevs ner här.
 
+## Ny hamn, rutt eller passage: läs allt innan den läggs in (Tom 2026-12-29)
+
+Tom: "Det ska alltid kollas upp innan någonting adderas, så vi slipper detta
+dubbelarbete." Och: "alla höjder och djup och annan viktig info ska finnas
+med framöver när vi adderar något nytt."
+
+Varför: broarnas höjder lästes först i efterhand. MÄTT 2026-12-29: 1 062
+färdigräknade rutter gick under en bro, och för 15 av 20 broar hade vi ingen
+höjd, fast talen stod i sjökortet hela tiden.
+
+Regeln: varje uppgift i listan är **läst ur källa**, med citat och läsdatum i
+datafilen. Går en uppgift inte att läsa någonstans är den **uttryckligen
+markerad som okänd**, med skälet, och visas så för användaren. Tyst utelämnad
+får den aldrig vara. En bro utan läst höjd kräver en rad i listan `UNDANTAG` i
+`src/lib/broar.test.ts`, med vad som är läst och varför talet saknas.
+
+Det här läses innan en hamn, en rutt eller en passage läggs in:
+
+1. **Bryggans läge.** Punkten ligger vid bryggan i kartan, inte på land och
+   inte ute i vattnet. Spärr i bygget: `src/lib/hamnlagen.test.ts`. Körs för
+   hand före PR: `node scripts/kontrollera-rutter-mot-bryggor.mjs`.
+   **Hamnar på en ny kuststräcka** (2026-12-31) står i sträckans egen
+   `hamnlagen.json` tills sträckan tas i drift, med kartobjektets id i
+   källan. Bär objektet inte platsens namn krävs en andra källa som är läst:
+   sjökortets gästhamnssymbol eller Lantmäteriets karta. Kartans
+   småbåtshamn kan vara en klubbs hamn: sjökortet läses vid var och en, och
+   fältet `gasthamnssymbol` säger om det har en gästhamnssymbol där. Filen
+   påstår aldrig gästplatser som ingen har läst. En hamn som inte går att
+   belägga ställs i filens `vantar` med skälet. Vägen mellan varje
+   hamnpar söks och går igenom kontrollerna i punkt 1, 4 och 5 (med
+   `--fil=<fil>`, och för punkt 4 också `--stracka=<id>`) innan hamnarna
+   läggs in. Spärr i bygget: `src/lib/strackaHamnar.test.ts`.
+2. **Broar på vägen.** Varje bro som en rutt går under står i
+   `src/lib/data/broregister.json` med läst segelfri höjd, och är bron
+   öppningsbar också med kontakt och hur den öppnas (inga klockslag, de står
+   hos Sjöfartsverket). Spärr i bygget: `src/lib/broar.test.ts` fäller bygget
+   om en färdigräknad rutt går under en bro som saknas i registret eller
+   saknar läst höjd utan att stå i `UNDANTAG`.
+   Ändras rutterna, broarna eller något i ruttunderlaget (raster, masker,
+   passager, zoner, tillträdesförbud, kända grund) ska vägarna för höga båtar
+   räknas om: `npx tsx scripts/bygg-hojdvarianter.ts` (cirka tio minuter).
+   Skriptet stannar om en sådan väg går under en bro som saknas i registret,
+   och `src/lib/hojdvarianter.test.ts` fäller bygget om filen är inaktuell.
+   Vägsökningens kod ingår inte i fingeravtrycket: ändras den ska skriptet
+   köras ändå. Handkontrollerna i punkt 1, 4 och 5 körs också på de vägarna:
+   `npx tsx scripts/bygg-hojdvarianter.ts --som-rutter=<fil>` och sedan
+   vart och ett av de tre kontrollskripten med `--fil=<fil>`.
+   **Luftledningar räknas som fasta broar** (2026-12-31). Varje kraftledning
+   över vattnet står i sträckans `ledningar.json` med läget ur kartdatan och
+   höjden läst i sjökortet. Ritar sjökortet ledningen utan tal är höjden
+   okänd, och det sägs på raden. En ledning i kartdatan stryks bara när en
+   källa visar sjökabel, med skälet i filen. Sjökortet läses längs hela den
+   nya vägen efter ledningar som kartdatan saknar: de förs in i `saknarLage`
+   med sitt tal tills läget är inlagt, och en kuststräcka tas inte i drift
+   med en sådan rad kvar. Spärr i bygget: `src/lib/ledningar.test.ts`.
+3. **Trånga sund.** Står i `src/lib/data/farbara-passager.json`, bekräftade av
+   någon som känner vattnen (regeln står överst i filen). Spärr i bygget:
+   `src/lib/passagezoner.test.ts`.
+4. **Skyddsområden.** Ingen rutt genom fågel- eller sälskyddsområde. Körs för
+   hand före PR: `node scripts/kontrollera-rutter-mot-tilltradesforbud.mjs`.
+5. **Land.** Ingen rutt över land. Körs för hand före PR:
+   `npx tsx scripts/kontrollera-rutter-mot-kustlinje.ts`.
+6. **Djup.** Svalla har ingen källa för vattendjup än. Ett djupgående skrivs
+   bara in där det är läst (skyltat eller hos Sjöfartsverket), och planeraren
+   hänvisar till sjökortet. Påstå aldrig ett djup som ingen har läst.
+
+Sjöfartsverkets sjökort läses i kartvisaren Fyren
+(geokatalog.sjofartsverket.se/kartvisarefyren). Kartbilderna är skyddade av
+upphovsrätt: spara dem aldrig i repot och publicera dem aldrig. Bara det
+avlästa talet och källhänvisningen förs in. Tjänsten bakom visaren kräver
+licens och anropas inte direkt.
+
 ## Verifieringsordning
 
 Bevis kontrolleras i den ordning som gäller för sakens natur, tyngst sist:

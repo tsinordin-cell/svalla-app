@@ -1974,8 +1974,13 @@
   "horn": 2,
   "farg": 0
  },
+ "src/components/VaderRad.tsx": {
+  "text": 2,
+  "horn": 0,
+  "farg": 0
+ },
  "src/components/WeatherPillServer.tsx": {
-  "text": 3,
+  "text": 1,
   "horn": 0,
   "farg": 0
  },
