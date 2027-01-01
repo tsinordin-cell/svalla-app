@@ -1146,7 +1146,7 @@ export default function OmbordVy() {
 
             <p className="ob-fin">
               {L.id === 'vaxholm' ? t.fin : t.finNy}{L.variantAv && ' Källor till Resan 1719: 1719.se och Stockholms läns museum.'}<br />{t.foton}
-              {platser.map((k, i) => k.foto && (
+              {platser.filter(k => k.foto).map((k, i) => k.foto && (
                 <span key={k.id}>{i > 0 && ', '}<a href={k.foto.kalla} target="_blank" rel="noopener noreferrer">{ord(k.namn, sprak)}</a> {k.foto.fotograf} ({k.foto.licens})</span>
               ))}{fas === 'klar' && L.id === 'vaxholm' && <>, <a href="https://commons.wikimedia.org/wiki/File:Grinda_V%C3%A4rdshuset.jpg" target="_blank" rel="noopener noreferrer">Grinda</a> Brion VIBBER (CC BY 2.5)</>}.
             </p>
