@@ -1,5 +1,5 @@
 import type { Riktning, Sprak, Tur } from '../data'
-import { LANG_TYST, medSnack, tystFore } from '../fardplan'
+import { baraOarna, LANG_TYST, medSnack, planFor, tystFore } from '../fardplan'
 import { turMin } from '../linje'
 import { ljudnyckel, type Linje } from '../linjetyp'
 
@@ -21,15 +21,17 @@ const INGANG = 1105 / 44_100
 export type Stygn = { id: string | null; src: string; sek: number; langd: number }
 
 /** Var allt ligger på turen, efter tidtabellen. `klocka` är hur långt skeppsklockans ljud är, i sekunder. */
-export function monster(l: Linje, r: Riktning, t: Tur, s: Sprak, barn: boolean, ringer: boolean, klocka = 2.4): { stygn: Stygn[]; langd: number } {
-  const p = medSnack(l, r, t, s, barn), stygn: Stygn[] = []
+export function monster(l: Linje, r: Riktning, t: Tur, s: Sprak, barn: boolean, ringer: boolean, klocka = 2.4, bara = false): { stygn: Stygn[]; langd: number } {
+  const p = bara && !barn ? baraOarna(planFor(l, r, t, s), l) : medSnack(l, r, t, s, barn), stygn: Stygn[] = []
   let fritt = 0
   p.forEach(([id, minut], i) => {
     const egen = barn ? ljudnyckel(l, s, `barn-${id}`, r) : '', f = l.ljud[egen] ?? l.ljud[ljudnyckel(l, s, id, r)]!
     // Utan klocka stämmer inte löftet att den ringer.
     if (id === 'snack-klocka' && !ringer) return
     const start = Math.max(minut * 60, fritt), snack = id.startsWith('snack-')
-    const fore = !snack && tystFore(p, i, l, r, s, barn) > LANG_TYST ? 10 : 2
+    // Före en ö ringer den tio sekunder innan. Då hinner man väcka skärmen, och telefonen hinner hitta båten.
+    const o = l.klipp.some(k => k.id === id && k.lat !== undefined), lang = !snack && (o || tystFore(p, i, l, r, s, barn) > LANG_TYST)
+    const fore = lang && start - 10 >= fritt ? 10 : 2
     if (ringer && i > 0 && !snack && start - fore >= fritt) stygn.push({ id: null, src: KLOCKLJUD, sek: start - fore, langd: Math.min(klocka, fore) })
     stygn.push({ id, src: f.src, sek: start, langd: f.sek })
     fritt = start + f.sek

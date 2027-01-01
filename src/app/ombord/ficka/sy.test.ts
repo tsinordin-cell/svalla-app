@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ALLA_TURER } from '../linjer'
-import { delar, efterAvbrott, rattaTill, SLARV } from './spar'
+import { delar, efterAvbrott, rattaTill, SLARV, SLARV_PLATS } from './spar'
 import { KLOCKLJUD, monster, RAM_SEK, ramar, sy, TYSTNAD } from './sy'
 
 const lasIn = (src: string) => new Uint8Array(readFileSync(`public${src}`))
@@ -50,5 +50,21 @@ describe('Thorkel i fickan, hopsydd i telefonen', () => {
   it('går vidare till där båten är efter ett samtal, men aldrig bakåt', () => {
     expect(efterAvbrott(m.langd - 30, 100, D, m.langd)).toBeGreaterThan(100)
     expect(efterAvbrott(100, 150, D, m.langd)).toBeNull()
+  })
+  it.each([['i tid', 1, 0], ['tio procent långsammare', 0.9, 0], ['snabbare', 1.1, 0], ['stannar åtta minuter', 1, 480]])('ringer inte om och om igen när båten är %s', (_, fart, stopp) => {
+    // En sekund i taget. Båten är på plats `bat`, räknat i spårets tid, med några sekunders fel.
+    let nu = 0
+    const ringt = new Map<string, number>(), sagt: string[] = []
+    for (let s = 0; s < 3 * 3600 && nu < m.langd - 2; s++) {
+      const x = s * fart, stod = stopp ? Math.max(0, Math.min(stopp, x - 1500)) : 0, bat = x - stod + ((s * 7) % 5) - 2
+      const till = rattaTill(bat, nu, D, m.langd, SLARV_PLATS), forr = till ?? nu
+      nu = forr + 1
+      for (const e of D) {
+        if (e.talar > e.fran && forr <= e.fran && nu > e.fran) ringt.set(e.id, (ringt.get(e.id) ?? 0) + 1)
+        if (forr <= e.talar && nu > e.talar) sagt.push(e.id)
+      }
+    }
+    expect(Math.max(...ringt.values()), JSON.stringify([...ringt])).toBeLessThanOrEqual(2)
+    expect(new Set(sagt).size).toBe(sagt.length)
   })
 })
