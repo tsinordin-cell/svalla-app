@@ -265,15 +265,23 @@ export const OB_CSS = `
 .ob-klockval[aria-checked="true"] i{background:var(--ob-knapp)}
 .ob-klockval[aria-checked="true"] i::before{transform:translateX(18px)}
 .ob-prov{display:flex;width:fit-content;margin:4px auto 0;padding:0 12px}
-.ob[data-fas="start"]{--ark-topp:max(34svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 340px))}
+.ob[data-fas="start"]{--ark-topp:max(34svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 372px))}
 .ob-snabb .ob-seg button{white-space:nowrap;padding-left:4px;padding-right:4px}
 .ob-snabb{display:grid;gap:8px;margin-top:14px}
 .ob .ob-innehall .ob-h2-start{margin:16px 0 10px;font-size:16px;line-height:22px}
-.ob-tva-start{grid-template-columns:1.3fr 1fr}
-.ob-tva-start .ob-start{margin:0;min-height:62px;padding:0 10px;text-align:center;line-height:1.2}
+.ob-tva-start{grid-template-columns:1fr 1fr}
+.ob-tva-start .ob-start{margin:0;min-height:62px;padding:6px 10px;text-align:center;line-height:1.2}
 .ob-tva-start small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--txt2)}
 .ob-smala{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:4px}
 .ob-smala .ob-lankknapp{font-size:14px}
+.ob-tva-start .ob-start:not(.ob-start-ljus) small{color:inherit}
+.ob .ob-plats{margin-top:8px}
+.ob-fler{margin-top:16px;border-top:1px solid var(--ob-linje)}
+.ob-fler summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--sea)}
+.ob-fler summary::-webkit-details-marker{display:none}
+.ob-fler summary svg{transition:transform .2s}
+.ob-fler[open] summary svg{transform:rotate(90deg)}
+.ob-fler .ob-egenruta:first-of-type{margin-top:0}
 .ob-egenruta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 10px 10px 16px;border-radius:16px;background:color-mix(in srgb,var(--sea) 7%,transparent);font-size:16px;font-weight:700}
 .ob-egenruta .ob-start{width:auto;flex:none;margin:0;min-height:48px;padding:0 18px;background:var(--white)}
 .ob-vald{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;line-height:1.35;color:var(--txt2)}
