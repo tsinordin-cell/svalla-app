@@ -270,6 +270,10 @@ export const OB_CSS = `
 .ob[data-fas="start"]{--ark-topp:max(34svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 372px))}
 .ob-snabb .ob-seg button{white-space:nowrap;padding-left:4px;padding-right:4px}
 .ob-snabb{display:grid;gap:8px;margin-top:14px}
+.ob-seg button small,.ob-start small{display:block;font-size:12px;font-weight:500;line-height:1.3;color:var(--txt2)}
+.ob-start small{color:inherit}
+.ob-galler{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.ob-galler svg{flex:none;margin-top:1px}
 .ob .ob-innehall .ob-h2-start{margin:16px 0 10px;font-size:16px;line-height:22px}
 .ob-tva-start{grid-template-columns:1fr 1fr}
 .ob-tva-start .ob-start{margin:0;min-height:62px;padding:6px 10px;text-align:center;line-height:1.2}

@@ -117,8 +117,11 @@ export const sagIgenOm = (alla: ReturnType<typeof snackFor>, sedan: (id: string)
   IGEN.filter(id => alla.kvar.includes(id)).sort((a, b) => (sedan(b) ?? Infinity) - (sedan(a) ?? Infinity)).find(id => (sedan(id) ?? Infinity) >= IGEN_EFTER)
 
 /** Hela programmet med mellansnacket på fasta tider, för den som lyssnar ihop med andra eller följer tidtabellen. */
-export const medSnack = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false): Program => kom([l.id, r, t, s, barn, 'snack'].join(), () => {
-  const p = planFor(l, r, t, s, barn), alla = snackFor(l, r, s, barn), stopp = bryggor(l, r, t), sagda = new Set<string>()
+/** Så tyst får det bli när man bara vill höra det man missade, i minuter. */
+const BARA_TYST = 6
+/** `bara` är de historier som ska vara med, när man bara vill höra det man missade. Pauserna fylls efter det. */
+export const medSnack = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false, bara?: string[]): Program => kom([l.id, r, t, s, barn, 'snack', ...(bara ?? [])].join(), () => {
+  const hela = planFor(l, r, t, s, barn), p = bara ? hela.filter(([id]) => id === 'hej' || id === 'slut' || bara.includes(id)) : hela, alla = snackFor(l, r, s, barn), stopp = bryggor(l, r, t), sagda = new Set<string>()
   let klockan = ljudnyckel(l, s, KLOCKSNACK, r) in l.ljud
   if (!alla.smaprat.length && !klockan) return p
   const nya: Program = []
@@ -141,7 +144,13 @@ export const medSnack = (l: Linje, r: Riktning, t: Tur, s: Sprak, barn = false):
       sagda.add(id); nya.push([id, x]); a = x + langd
     }
   }
-  return [...p, ...nya].sort((a, b) => a[1] - b[1])
+  const ut: Program = [...p, ...nya].sort((a, b) => a[1] - b[1])
+  if (!bara) return ut
+  // Räcker inte småpratet får han berätta något man redan har hört, hellre än att vara borta en kvart.
+  const langst = tystnader(ut, l, r, t, s, barn).reduce((a, b) => (b.b - b.a > a.b - a.a ? b : a))
+  const igen = langst.b - langst.a <= BARA_TYST ? undefined : hela.filter(([id, x]) => !p.some(y => y[0] === id) && id !== 'gata' && id !== l.svar.id && x > langst.a && x < langst.b)
+    .sort((a, b) => Math.abs(a[1] - (langst.a + langst.b) / 2) - Math.abs(b[1] - (langst.a + langst.b) / 2))[0]?.[0]
+  return igen ? medSnack(l, r, t, s, barn, [...bara, igen]) : ut
 })
 
 /** Hur länge det har varit tyst när något i programmet börjar, i minuter. Lika på alla telefoner som lyssnar ihop. */
