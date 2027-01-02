@@ -308,6 +308,7 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
   const ejGissad = sport.filter(k => k.id !== GATA || klar(spel, GATA)), { poang, max } = stallning(spel, ejGissad)
   const egna: Rad1[] = spel.namn.map((n, i) => ({ id: `${spel.rid}${i}`, namn: n.trim() || t.du, poang: poang[i]!, max }))
   const grupp = useGrupp(turId, egna, Object.keys(spel.svar).filter(id => klar(spel, id)), lade)
+  const bjudIn = !!grupp.kod && grupp.vard
   const gruppStart = !pa && !framme ? avgick(grupp.andra, turId, langd, Date.now()) : null
   /** Facit väntar en liten stund på de andra, så att ingen kan titta på grannens skärm. Den som är borta väntar vi inte på. */
   const [svarade, setSvarade] = useState<{ id: string; vid: number } | null>(null)
@@ -470,6 +471,8 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
                 <button type="button" aria-pressed={!!val.nya} onClick={() => byt({ ...val, nya: missade })}>{t.bara} ({missade.length})</button>
               </div>
             )}
+            {/* Den som just har skapat gruppen ska bjuda in först. Sedan kommer knappen för att lägga ut. */}
+            {bruten === null && bjudIn && <Rum g={grupp} sprak={sprak} namn={spel.namn} namnge={namnge} lank={k => `${window.location.origin}/ombord/ficka?l=${L.id}&h=${riktning}&t=${tur}&s=${sprak}${barn ? '&b=1' : ''}&g=${k}`} />}
             {gruppStart !== null && bruten === null && sparad && <button type="button" className="ob-start" onClick={() => borja(gruppStart)}><Icon name="ship" size={20} />{t.hang}</button>}
             {bruten !== null && sparad && (
               <>
@@ -483,7 +486,7 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
                   {bruten === null && <button type="button" className="ob-start ob-start-ljus" onClick={redan}>{t.redan}</button>}
                 </>
               : <button type="button" className="ob-start" disabled={andel !== null} onClick={() => void spara(false)}>{andel === null ? t.spara : `${t.sparar}, ${Math.round(andel * 100)} %`}</button>}
-            {bruten === null && <Rum g={grupp} sprak={sprak} namn={spel.namn} namnge={namnge} lank={k => `${window.location.origin}/ombord/ficka?l=${L.id}&h=${riktning}&t=${tur}&s=${sprak}${barn ? '&b=1' : ''}&g=${k}`} />}
+            {bruten === null && !bjudIn && <Rum g={grupp} sprak={sprak} namn={spel.namn} namnge={namnge} lank={k => `${window.location.origin}/ombord/ficka?l=${L.id}&h=${riktning}&t=${tur}&s=${sprak}${barn ? '&b=1' : ''}&g=${k}`} />}
             {bruten === null && !grupp.kod && <Lag spel={spel} sprak={sprak} namnge={namnge} />}
             {sparad && <p className="ob-sparat ob-klart" role="status"><Icon name="check" size={15} stroke={2.8} />{t.klart}</p>}
           </>
