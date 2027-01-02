@@ -8,14 +8,14 @@ import Tangentbord from './Tangentbord'
  * testwebbläsaren inte kan bli smalare än 500 px. Sidor under /designforslag/ och
  * appsidorna med bottenmenyn (2026-12-16, för att testa glaskapseln). `ned` och `upp`
  * skrollar sidan i ramen (px). `tangentbord` (px) gör ramen till en pekskärm och krymper den när man trycker
- * i ett skrivfält, så som telefonens tangentbord gör (2026-12-26). `tangentbord=0` är pekskärm utan krympning. Bara förhandsversioner, aldrig på svalla.se (2026-12-15).
+ * i ett skrivfält, så som telefonens tangentbord gör (2026-12-26). `tangentbord=0` är pekskärm utan krympning. `mork=1` visar sidan i mörkt tema. Bara förhandsversioner, aldrig på svalla.se (2026-12-15).
  */
 export const metadata: Metadata = {
   title: 'Förhandsvisning i telefonram',
   robots: { index: false, follow: false },
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ sida?: string; w?: string; h?: string; ned?: string; upp?: string; tangentbord?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ sida?: string; w?: string; h?: string; ned?: string; upp?: string; tangentbord?: string; mork?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const sp = await searchParams
   const sida = sp.sida ?? ''
@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
       <div style={{ width: w, height: h, background: '#000', overflow: 'hidden', borderRadius: 18 }}>
         <iframe data-ram title="Förhandsvisning" src={sida} style={{ width: w, height: h, border: 0, display: 'block' }} />
       </div>
-      <Skroll ned={ned} upp={upp} />
+      <Skroll ned={ned} upp={upp} mork={sp.mork === '1'} />
       {sp.tangentbord !== undefined && <Tangentbord px={tangentbord} h={h} />}
     </div>
   )

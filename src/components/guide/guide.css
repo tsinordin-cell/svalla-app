@@ -1,0 +1,235 @@
+/* Guidesidorna i ösidans stil (Toms val 2027-01-02). Bara klasser som börjar med gd, så inget annat på sajten påverkas. */
+.gd{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:96px;font-family:Inter,system-ui,sans-serif}
+.gd h1,.gd h2,.gd h3{font-family:var(--font-display,'Playfair Display',Georgia,serif);letter-spacing:-.01em;color:var(--txt)}
+.gd a{color:var(--sea);text-underline-offset:3px}
+.gd a.bild-knapp{color:#fff}
+.gd section,.gd details{scroll-margin-top:88px}
+.gd-h2{font-size:24px;line-height:1.2;font-weight:700;margin:0 0 16px}
+.gd-p{font-size:16px;line-height:1.65;color:var(--txt2);margin:0 0 16px}
+.gd-p a,.gd-lista a,.gd-rader p a,.gd-stallen p a,.gd-dagar a,.gd-prakt a{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.gd .gd-h3{font-size:20px;line-height:1.3;font-weight:700;margin:32px 0 12px}
+.gd-text{margin:24px 0 0;max-width:680px}
+.gd-lista{margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.65;color:var(--txt2)}
+.gd-lista{list-style:disc}
+.gd-lista li{margin-bottom:8px}
+.gd-lista li::marker{color:var(--sea)}
+.gd a:focus-visible,.gd button:focus-visible,.gd summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* Lovveckorna */
+.gd-veckor{list-style:none;margin:0;padding:4px 16px;background:var(--white);border:1px solid var(--hairline-strong);border-radius:20px}
+.gd-veckor li{display:flex;align-items:center;gap:16px;padding:12px 0}
+.gd-veckor li+li{border-top:1px solid var(--hairline)}
+.gd-blad{flex:0 0 56px;height:56px;border-radius:14px;background:var(--sea-10);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--sea)}
+.gd-blad small{font-size:12px;line-height:1;font-weight:600}
+.gd-blad b{font-family:var(--font-display,'Playfair Display',Georgia,serif);font-size:24px;line-height:1.1;font-variant-numeric:lining-nums}
+.gd-veckotext{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.45;color:var(--txt2)}
+.gd-veckotext>b{font-size:16px;font-weight:600;color:var(--txt)}
+
+/* Stapeln */
+.gd-stapel{position:relative;display:block;height:8px;border-radius:999px;background:var(--sea-08);overflow:hidden}
+.gd-stapel i,.gd-stapel b{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.gd-stapel i{background:color-mix(in srgb,var(--sea) 42%,transparent)}
+.gd-stapel b,.gd-stapel i:only-child{background:var(--sea)}
+
+/* Ökorten */
+.gd-oar{display:grid;gap:20px;margin:24px 0}
+.gd-okort{background:var(--white);border:1px solid var(--hairline-strong);border-radius:20px;overflow:hidden}
+.gd-okort-foto{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:184px;padding:16px;background:#1e5c82;text-decoration:none}
+.gd-okort-foto::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,0) 30%,rgba(8,24,38,.82) 100%)}
+.gd-okort-foto h3{position:relative;margin:0;display:flex;flex-direction:column;gap:2px}
+.gd .gd-okort-foto h3{color:#fff}
+.gd-okort-foto h3 span{font-size:24px;line-height:1.15;font-weight:700}
+.gd-okort-foto h3 small{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:0}
+.gd-okort-pil{position:relative;flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,253,248,.18);border:1px solid rgba(255,255,255,.35);color:#fff}
+.gd-okort-kropp{padding:16px}
+.gd-okort-kropp .gd-p:last-child{margin:0}
+.gd-skala{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--txt2);margin:0 0 14px}
+.gd-skala b{margin-right:auto;font-weight:600}
+.gd-skala span{display:inline-flex;align-items:center;gap:6px}
+.gd-skala i{width:10px;height:10px;border-radius:3px;background:var(--sea)}
+.gd-skala-lang i{background:color-mix(in srgb,var(--sea) 42%,transparent)}
+.gd-dagar{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.gd-dagar li{display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--txt2)}
+.gd-dag{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;color:var(--txt)}
+.gd-dag b{font-weight:600}
+.gd-dag em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px}
+.gd-prakt{list-style:none;margin:16px -16px -16px;padding:16px;display:grid;gap:12px;background:var(--sea-04);border-top:1px solid var(--hairline);font-size:14px;line-height:1.5;color:var(--txt2)}
+.gd-prakt li{display:flex;gap:12px}
+.gd-prakt svg{flex-shrink:0;color:var(--sea)}
+.gd-prakt b{color:var(--txt)}
+
+/* Ställen och rader */
+.gd-stallen,.gd-rader{list-style:none;margin:0 0 24px;padding:0}
+.gd-stallen{display:grid;gap:12px}
+.gd-stallen>li{background:var(--white);border:1px solid var(--hairline-strong);border-radius:20px;overflow:hidden}
+.gd-stallefoto{display:block;height:152px;background:#1e5c82}
+.gd-stallen>li>div{padding:16px}
+.gd .gd-namn{font-family:var(--font-display,'Playfair Display',Georgia,serif);font-size:18px;line-height:1.3;font-weight:700;margin:0 0 6px;color:var(--txt)}
+.gd .gd-namn small{display:block;margin-top:2px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:var(--txt3)}
+.gd .gd-namn a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.gd-stallen p,.gd-rader p{margin:0;font-size:16px;line-height:1.6;color:var(--txt2)}
+.gd-rader{border-top:1px solid var(--hairline-strong)}
+.gd-rader>li{padding:16px 0;border-bottom:1px solid var(--hairline-strong)}
+
+/* Slutet */
+.gd-slut{margin-top:56px}
+.gd-faq{margin:0 0 24px}
+.gd-faq>section{padding:24px 0 8px!important;max-width:none!important}
+.gd .gd-faq h2{font-size:24px!important;line-height:1.2!important;margin:0 0 16px!important}
+@media (min-width:760px){.gd .gd-faq h2{font-size:32px!important}}
+.gd-fler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gd-flerkort{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:176px;padding:14px;border-radius:20px;overflow:hidden;background:#1e5c82;text-decoration:none}
+.gd .gd-flerkort{color:#fff}
+.gd-flerkort::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,.05) 20%,rgba(8,24,38,.88) 100%)}
+.gd-flerkort b,.gd-flerkort small{position:relative}
+.gd-flerkort b{font-size:16px;line-height:1.3;font-weight:600}
+.gd-flerkort small{font-size:12px}
+.gd-flerkort-ljus{background:var(--sea-08);border:1px solid var(--hairline-strong)}
+.gd .gd-flerkort-ljus{color:var(--txt)}
+.gd-flerkort-ljus::before{display:none}
+.gd-flerkort-ljus svg{position:absolute;top:16px;left:14px;color:var(--sea)}
+.gd-brev{margin-top:40px;padding-top:32px;border-top:1px solid var(--hairline-strong)}
+
+/* Toppen och innehållet */
+.gd-topp{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(420px,56svh,600px);padding:16px 16px 56px;background:#143f5c}
+.gd-topp::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,.12) 0%,rgba(8,24,38,.3) 30%,rgba(8,24,38,.78) 66%,rgba(8,24,38,.92) 100%)}
+.gd-topp.gd-utanfoto{min-height:0}
+.gd-topprad,.gd-topptext{position:relative;width:100%;max-width:1080px;margin:0 auto}
+.gd-topprad{display:flex;justify-content:space-between;align-items:center}
+.gd-topptext{margin-top:64px;text-shadow:0 1px 14px rgba(8,24,38,.5)}
+.gd-meta{margin:0 0 8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.88)}
+.gd .gd-topptext h1{color:#fff;font-size:32px;line-height:1.12;margin:0 0 12px;font-weight:700}
+.gd h1 small{display:block;font-size:20px;line-height:1.3;font-weight:600;margin-top:6px}
+.gd-ingress{margin:0;max-width:56ch;font-size:16px;line-height:1.5;color:rgba(255,255,255,.94)}
+.gd-ark{position:relative;margin-top:-28px;padding:28px 16px 0;background:var(--bg);border-radius:28px 28px 0 0}
+.gd-ark>*{max-width:1080px;margin-left:auto;margin-right:auto}
+.gd-hitta{margin-top:40px}
+.gd-valgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gd-udda>:first-child{grid-column:1/-1}
+.gd-valkort{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:148px;padding:14px;border-radius:20px;overflow:hidden;background:#1e5c82;text-decoration:none}
+.gd .gd-valkort{color:#fff}
+.gd-valkort::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,0) 25%,rgba(8,24,38,.84) 100%)}
+.gd-valkort b,.gd-valkort span{position:relative}
+.gd-valkort b{font-family:var(--font-display,'Playfair Display',Georgia,serif);font-size:18px;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.gd-valkort span{font-size:14px;font-weight:500}
+.gd-piller{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gd-piller a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:20px;background:var(--white);border:1px solid var(--hairline-strong);font-size:14px;line-height:1.35;font-weight:600;text-decoration:none}
+.gd .gd-piller a{color:var(--txt)}
+.gd-avsnitt{padding-top:48px}
+.gd .gd-avsnitt>.gd-p,.gd .gd-avsnitt>.gd-lista{max-width:680px}
+/* En guide med ett enda avsnitt har redan rubriken överst. */
+.gd-ensam{padding-top:24px}
+.gd h1,.gd-h2{text-wrap:balance}
+
+@media (min-width:760px){
+  .gd-h2{font-size:32px}
+  .gd-topp{padding:24px 32px 72px}
+  .gd .gd-topptext h1{font-size:44px}
+  .gd h1 small{font-size:24px}
+  .gd-ark{padding:40px 32px 0}
+  .gd .gd-veckor{display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px}
+  .gd .gd-veckor li{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 16px}
+  .gd .gd-veckor li+li{border-top:0;border-left:1px solid var(--hairline)}
+  .gd-valgrid,.gd-valgrid.gd-udda{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px}
+  .gd-udda>:first-child{grid-column:auto}
+  .gd-valkort{height:184px}
+  .gd .gd-oar{grid-template-columns:1fr 1fr;align-items:start}
+  .gd .gd-stallen{grid-template-columns:1fr 1fr;gap:20px}
+  .gd .gd-rader{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .gd-stallefoto{height:200px}
+  .gd-fler{grid-template-columns:repeat(4,1fr);gap:16px}
+  .gd-flerkort{height:208px}
+}
+/* På mobil börjar texten högre upp i fotot, så toningen gör det också. */
+@media (max-width:759px){.gd-topp::before{background:linear-gradient(180deg,rgba(8,24,38,.14) 0%,rgba(8,24,38,.2) 22%,rgba(8,24,38,.56) 42%,rgba(8,24,38,.8) 64%,rgba(8,24,38,.93) 100%)}}
+@media (prefers-reduced-motion:reduce){.gd *{transition:none!important}}
+
+/* Krogar och ställen under egen rubrik */
+.gd-stallerad{display:grid;gap:16px;margin:0 0 24px}
+.gd-stallekort{background:var(--white);border:1px solid var(--hairline-strong);border-radius:20px;overflow:hidden}
+.gd-stallekort>div{padding:16px}
+.gd-stallekort h3{font-size:20px;line-height:1.25;font-weight:700;margin:0 0 8px}
+.gd-stallekort h3 a{color:inherit;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.gd-stallekort h3 small{display:block;margin-top:2px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:var(--txt3)}
+.gd-stallekort .gd-p:last-child{margin:0}
+@media (min-width:760px){.gd-stallerad{grid-template-columns:1fr 1fr;gap:20px;align-items:start}}
+
+/* Ställen på mobil: litet foto bredvid namnet, texten under. Öarna behåller sina stora foton, så syns det vad som är huvudsaken. */
+@media (max-width:759px){
+  .gd .gd-stallen>li.gd-medfoto{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:14px;row-gap:12px;align-items:center;padding:14px}
+  .gd .gd-medfoto .gd-stallefoto{width:88px;height:72px;border-radius:14px}
+  .gd .gd-medfoto>div{display:contents}
+  .gd .gd-medfoto .gd-namn{margin:0}
+  .gd .gd-medfoto p{grid-column:1/-1}
+}
+
+@media (min-width:760px){
+  .gd .gd-blad{flex:none;width:56px}
+  .gd .gd-text>.gd-p{max-width:680px}
+  /* Ställen på dator: fotot till vänster, texten till höger, så att ett ställe utan foto inte lämnar ett tomt kort. */
+  .gd .gd-medfoto{display:grid;grid-template-columns:168px minmax(0,1fr)}
+  .gd .gd-medfoto .gd-stallefoto{height:100%;min-height:152px}
+  .gd .gd-stallen>li:last-child:nth-child(odd){grid-column:1/-1}
+  /* En ensam ö följer textens bredd. */
+  .gd .gd-oar>.gd-okort:only-child{grid-column:1/-1;max-width:680px}
+  /* Öar: en ö utan tidtabell blir ett brett kort överst, de andra står tre i bredd. */
+  .gd .gd-oar:has(.gd-dagar){grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .gd .gd-oar:has(.gd-dagar)>.gd-okort:not(:has(.gd-dagar)){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .gd .gd-oar:has(.gd-dagar)>.gd-okort:not(:has(.gd-dagar)) .gd-okort-kropp{align-self:center;padding:24px}
+}
+
+/* Vidare: grannguiderna i säsongen och öarna, samma länkar som sidan har i dag. */
+.gd-grannar{display:grid;gap:12px;margin:0 0 24px}
+.gd-grannar a{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:20px;background:var(--white);border:1px solid var(--hairline-strong);text-decoration:none}
+.gd-grannar small{font-size:14px;color:var(--txt3)}
+.gd-grannar b{font-size:16px;line-height:1.35;font-weight:600;color:var(--txt)}
+.gd-vidare{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.gd-vidare a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 16px;border-radius:999px;background:var(--white);border:1px solid var(--hairline-strong);font-size:14px;font-weight:600;text-decoration:none}
+.gd .gd-vidare a{color:var(--txt)}
+.gd-vidare i{width:32px;height:32px;margin-left:-10px;border-radius:50%;background:#1e5c82}
+@media (min-width:760px){.gd-grannar{grid-template-columns:1fr 1fr}}
+
+/* Fotona är riktiga bilder som fyller sin ruta. Mörkblått syns tills de har laddats. */
+.gd-foto{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.gd-topp,.gd-stallefoto,.gd-vidare i{overflow:hidden}
+/* Fotot ligger underst i sin egen ruta, så att den mörka toningen och texten alltid hamnar ovanpå. */
+.gd-topp,.gd-okort-foto,.gd-flerkort,.gd-valkort,.gd-sidokort,.gd-stallefoto,.gd-vidare i{isolation:isolate}
+.gd-stallefoto,.gd-vidare i{position:relative}
+.gd-dolt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Rubriker som inte får plats bland knapparna */
+.gd-fleravsnitt{margin-top:4px}
+.gd-fleravsnitt summary{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--sea);cursor:pointer}
+
+/* Alla guider och dela, sist i texten */
+.gd-knappar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.gd-knappar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--white);border:1px solid var(--hairline-strong);font-size:14px;font-weight:600;text-decoration:none}
+
+/* Tabeller, citat och rutor som guiden har formgett själv. Måtten står i texten, så de ersätts här för att sidan ska hålla ihop. */
+.gd-ra{font-size:16px;line-height:1.65;color:var(--txt2);margin:0 0 24px;overflow-x:auto}
+.gd-ra>p,.gd-ra>ul,.gd-ra>ol,.gd-ra>blockquote,.gd-ra>div[style*="border-left"]{max-width:680px}
+.gd .gd-ra p,.gd .gd-ra ul,.gd .gd-ra ol{font-size:16px!important;line-height:1.65!important;color:var(--txt2)!important;margin:0 0 16px!important}
+.gd .gd-ra ul{list-style:disc}
+.gd .gd-ra ol{list-style:decimal}
+.gd .gd-ra li{margin-bottom:8px}
+.gd .gd-ra li::marker{color:var(--sea)}
+.gd .gd-ra h3{font-size:20px!important;line-height:1.3;font-weight:700;color:var(--txt)!important;margin:32px 0 12px!important}
+.gd .gd-ra>:first-child{margin-top:0!important}
+.gd .gd-ra a:not([style*="inline-flex"]){font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.gd .gd-ra blockquote{font-size:16px!important;line-height:1.65!important;margin:0 0 16px!important;padding:16px 20px!important;border:0!important;border-radius:20px;background:var(--sea-04);color:var(--txt)!important}
+.gd .gd-ra>div[style*="border-left"]{margin:0 0 12px!important;padding:16px 20px!important;background:var(--white)!important;border:1px solid var(--hairline-strong)!important;border-radius:20px!important}
+.gd .gd-ra>div[style*="border-left"]>strong:first-child{display:block;font-size:18px;line-height:1.3;color:var(--txt)!important}
+.gd .gd-ra>div[style*="border-left"]>:is(p,ul,ol){margin:8px 0 0!important}
+.gd .gd-ra td{border-bottom-color:var(--hairline)!important}
+
+/* Textavsnitt med ett foto: på dator till höger om texten, på mobil under den. */
+.gd-bredvid{display:grid;gap:8px}
+.gd-sidokort{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:168px;padding:16px;border-radius:20px;overflow:hidden;background:#1e5c82;text-decoration:none}
+.gd .gd-sidokort{color:#fff}
+.gd-sidokort::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,38,0) 35%,rgba(8,24,38,.84) 100%)}
+.gd-sidokort b{position:relative;font-size:16px;line-height:1.3;font-weight:600}
+.gd-sidokort svg{position:relative;flex-shrink:0;margin-bottom:2px}
+@media (min-width:960px){
+  .gd-bredvid{grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:56px;align-items:start}
+  .gd-sidokort{height:232px;margin-top:4px}
+}

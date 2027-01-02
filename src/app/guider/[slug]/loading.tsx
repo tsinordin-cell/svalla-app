@@ -1,31 +1,21 @@
-/** Guidesidor renderas per besok. */
+/** Platshållare i samma mått som guidesidan: toppfotot, den första texten och knapparna. */
 const sk = { background: 'rgba(30,92,130,0.09)', borderRadius: 8 } as const
 
 export default function GuideLoading() {
   return (
     <div style={{ minHeight: '100dvh', background: 'var(--bg)' }}>
-      <div style={{ maxWidth: 720, margin: '0 auto', padding: '20px 16px', paddingBottom: 'calc(var(--nav-h, 60px) + 16px)' }}>
-        <div style={{ width: '45%', height: 26, marginBottom: 8, ...sk }} className="sk" />
-        <div style={{ width: '65%', height: 13, marginBottom: 24, ...sk }} className="sk" />
-
-        <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-          {[90, 110, 80].map((w, i) => (
-            <div key={i} style={{ width: w, height: 32, ...sk, borderRadius: 20 }} className="sk" />
+      <div style={{ height: 'clamp(420px, 56svh, 600px)', background: 'var(--sea-fylld)' }} />
+      <div style={{ position: 'relative', marginTop: -28, padding: '28px 16px calc(var(--nav-h, 60px) + 16px)', background: 'var(--bg)', borderRadius: '28px 28px 0 0' }}>
+        <div style={{ maxWidth: 1080, margin: '0 auto' }}>
+          {[92, 100, 96, 64].map((w, i) => (
+            <div key={i} style={{ width: `${w}%`, maxWidth: 680, height: 14, marginBottom: 12, ...sk }} className="sk" />
           ))}
-        </div>
-
-        {[1, 2, 3, 4, 5].map(i => (
-          <div key={i} style={{ display: 'flex', gap: 12, background: 'var(--white)', borderRadius: 18, padding: '14px 16px', marginBottom: 10, boxShadow: '0 1px 6px rgba(0,30,50,0.06)' }}>
-            <div style={{ width: 44, height: 44, flexShrink: 0, ...sk, borderRadius: 12 }} className="sk" />
-            <div style={{ flex: 1 }}>
-              <div style={{ width: '55%', height: 13, marginBottom: 8, ...sk }} className="sk" />
-              <div style={{ width: '80%', height: 10, marginBottom: 6, ...sk }} className="sk" />
-              <div style={{ width: '35%', height: 10, ...sk }} className="sk" />
-            </div>
+          <div style={{ width: 180, height: 26, margin: '40px 0 16px', ...sk }} className="sk" />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            {[1, 2, 3, 4].map(i => <div key={i} style={{ height: 148, ...sk, borderRadius: 20 }} className="sk" />)}
           </div>
-        ))}
+        </div>
       </div>
-
       <style>{`
         .sk { animation: sk-pulse 1.6s ease-in-out infinite; }
         @keyframes sk-pulse { 0%,100%{opacity:1} 50%{opacity:.45} }
