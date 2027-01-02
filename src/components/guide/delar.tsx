@@ -4,15 +4,16 @@ import { emojiToIcon } from '@/lib/iconMap'
 import FAQSection from '@/components/FAQSection'
 import EmailSignup from '@/components/EmailSignup'
 import BilderOchFotografer from '@/components/BilderOchFotografer'
-import type { Block, Punkt } from './delaGuide'
-import { type Bildbok, TID_PA_ON, lanknamn, oFoto, oRubrik, stalleFoto, veckorUr, type Foto, type Underlag, type Vecka } from './underlag'
+import ShareButton from '@/components/ShareButton'
+import Foto from './Foto'
+import type { Block, Punkt } from '@/lib/guide/delaGuide'
+import { type Bildbok, TID_PA_ON, lanknamn, oFoto, oRubrik, stalleFoto, veckorUr, type Underlag, type Vecka } from '@/lib/guide/underlag'
 
 export function Html({ h, klass }: { h: string; klass?: string }) {
   return <span className={klass} dangerouslySetInnerHTML={{ __html: h }} />
 }
 /** Stor begynnelsebokstav, men aldrig på en mejladress. */
 const stor = (t: string) => (/^\S+@/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1))
-export const bakgrund = (f: Foto | null) => (f ? { backgroundImage: `url("${f.url}")` } : undefined)
 
 /** Lovveckorna som kalenderblad: numret stort, datum och kommuner bredvid. */
 export function Veckor({ veckor }: { veckor: Vecka[] }) {
@@ -59,20 +60,21 @@ function DagRad({ p, tid }: { p: Punkt; tid?: [number, number] }) {
 }
 
 /** Ett ökort: foto, namn, varifrån båten går, tiden på ön dag för dag, och sist beställning och mat. */
-export function OKort({ slug, rubrik, block, bok, stor }: { slug: string; rubrik: string; block: Block[]; bok: Bildbok; stor?: boolean }) {
+export function OKort({ slug, rubrik, block, bok, guide }: { slug: string; rubrik: string; block: Block[]; bok: Bildbok; guide: string }) {
   const [namn, ...rest] = rubrik.split(': ')
   const foto = bok.ta(namn ?? rubrik, oFoto(slug))
   const under = rest.join(': ')
-  const tider = TID_PA_ON[slug] ?? {}
+  const tider = TID_PA_ON[guide]?.[slug] ?? {}
   return (
-    <article className={stor ? 'gd-okort gd-okort-stor' : 'gd-okort'}>
-      <Link href={`/o/${slug}`} className="gd-okort-foto" style={bakgrund(foto)}>
-        <h3><span>{namn}</span>{under && <small>{under.charAt(0).toUpperCase() + under.slice(1)}</small>}</h3>
+    <article className="gd-okort">
+      <Link href={`/o/${slug}`} className="gd-okort-foto">
+        <Foto bild={foto} />
+        <h3><span>{namn}</span>{under && <><i className="gd-dolt">: </i><small>{under.charAt(0).toUpperCase() + under.slice(1)}</small></>}</h3>
         <span className="gd-okort-pil" aria-hidden="true"><Icon name="arrowRight" size={18} stroke={2.2} /></span>
       </Link>
       <div className="gd-okort-kropp">
         {block.map((b, i) => {
-          if (b.typ !== 'lista') return <BlockVy key={i} b={b} bok={bok} />
+          if (b.typ !== 'lista' || !b.punkter.every(p => p.titel)) return <BlockVy key={i} b={b} bok={bok} niva={4} />
           const dagar = b.punkter.filter(p => !RADIKON[p.ren])
           const praktiskt = b.punkter.filter(p => RADIKON[p.ren])
           return (
@@ -95,7 +97,8 @@ export function OKort({ slug, rubrik, block, bok, stor }: { slug: string; rubrik
 }
 
 /** Listor där varje punkt börjar med ett namn. Ställen med eget foto får bild, övriga blir rena rader. */
-function Namnlista({ punkter, bok, utanFoto }: { punkter: Punkt[]; bok: Bildbok; utanFoto?: boolean }) {
+function Namnlista({ punkter, bok, utanFoto, niva }: { punkter: Punkt[]; bok: Bildbok; utanFoto?: boolean; niva: Niva }) {
+  const Rubrik = niva === 3 ? 'h3' : 'h4'
   const foton = punkter.map(p => {
     if (utanFoto) return null
     const namn = p.ren.split(',')[0] ?? p.ren
@@ -116,9 +119,9 @@ function Namnlista({ punkter, bok, utanFoto }: { punkter: Punkt[]; bok: Bildbok;
         const f = medFoto ? foton[i] : null
         return (
           <li key={i} className={f ? 'gd-medfoto' : undefined}>
-            {f && <span className="gd-stallefoto" style={bakgrund(f)} />}
+            {f && <span className="gd-stallefoto"><Foto bild={f} /></span>}
             <div>
-              <h4>{p.lank ? <Link href={p.lank}>{namn}</Link> : namn}{plats.length > 0 && <small>{plats.join(', ')}</small>}</h4>
+              <Rubrik className="gd-namn">{p.lank ? <Link href={p.lank}>{namn}</Link> : namn}{plats.length > 0 && <><i className="gd-dolt">, </i><small>{plats.join(', ')}</small></>}</Rubrik>
               <p><Html h={stor(p.text)} /></p>
             </div>
           </li>
@@ -128,13 +131,15 @@ function Namnlista({ punkter, bok, utanFoto }: { punkter: Punkt[]; bok: Bildbok;
   )
 }
 
-export function BlockVy({ b, bok, utanFoto }: { b: Block; bok: Bildbok; utanFoto?: boolean }) {
+/** Rubriknivån på namnen i en lista: h3 direkt under avsnittets h2, h4 under en egen h3. */
+type Niva = 3 | 4
+export function BlockVy({ b, bok, utanFoto, niva = 3 }: { b: Block; bok: Bildbok; utanFoto?: boolean; niva?: Niva }) {
   if (b.typ === 'p') return <p className="gd-p"><Html h={b.html} /></p>
   if (b.typ === 'h3') return <h3 className="gd-h3"><Html h={b.html} /></h3>
   if (b.typ === 'ra') return <div className="gd-ra" dangerouslySetInnerHTML={{ __html: b.html }} />
   const veckor = veckorUr(b)
   if (veckor) return <Veckor veckor={veckor} />
-  if (b.punkter.every(p => p.titel)) return <Namnlista punkter={b.punkter} bok={bok} utanFoto={utanFoto} />
+  if (b.punkter.every(p => p.titel)) return <Namnlista punkter={b.punkter} bok={bok} utanFoto={utanFoto} niva={niva} />
   return <ul className="gd-lista">{b.punkter.map((p, i) => <li key={i}>{p.titel && <b>{p.ren}: </b>}<Html h={p.text} /></li>)}</ul>
 }
 
@@ -146,17 +151,18 @@ function Stallekort({ b, block, bok }: { b: Extract<Block, { typ: 'h3' }>; block
   const foto = bok.ta(namn, stalleFoto(namn))
   return (
     <article className="gd-stallekort">
-      {foto && <Link href={b.lank ?? '#'} className="gd-stallefoto" style={bakgrund(foto)} aria-label={namn} tabIndex={-1} />}
+      {foto && <Link href={b.lank ?? '#'} className="gd-stallefoto" aria-hidden="true" tabIndex={-1}><Foto bild={foto} /></Link>}
       <div>
         <h3><Link href={b.lank ?? '#'}>{namn}</Link>{rest && <small>{rest.charAt(0).toUpperCase() + rest.slice(1)}</small>}</h3>
-        {block.map((x, i) => <BlockVy key={i} b={x} bok={bok} />)}
+        {block.map((x, i) => <BlockVy key={i} b={x} bok={bok} niva={4} />)}
       </div>
     </article>
   )
 }
 
 /** Avsnittets block, där varje ö-rubrik med sina rader blir ett ökort. Öar i följd ligger i samma rutnät. */
-export function Avsnittsvy({ block, bok, stor, utanFoto }: { block: Block[]; bok: Bildbok; stor?: boolean; utanFoto?: boolean }) {
+export function Avsnittsvy({ block, bok, guide, utanFoto }: { block: Block[]; bok: Bildbok; guide: string; utanFoto?: boolean }) {
+  let niva: Niva = 3
   const ut: React.ReactNode[] = []
   let oar: React.ReactNode[] = []
   let stallen: React.ReactNode[] = []
@@ -168,7 +174,7 @@ export function Avsnittsvy({ block, bok, stor, utanFoto }: { block: Block[]; bok
     if (b.typ === 'h3' && oslug) {
       let j = i + 1
       while (j < block.length && block[j]?.typ !== 'h3') j++
-      oar.push(<OKort key={i} slug={oslug} rubrik={b.ren} block={block.slice(i + 1, j)} bok={bok} stor={stor} />)
+      oar.push(<OKort key={i} slug={oslug} rubrik={b.ren} block={block.slice(i + 1, j)} bok={bok} guide={guide} />)
       i = j - 1
       continue
     }
@@ -180,13 +186,14 @@ export function Avsnittsvy({ block, bok, stor, utanFoto }: { block: Block[]; bok
       continue
     }
     tom(i)
-    ut.push(<BlockVy key={i} b={b} bok={bok} utanFoto={utanFoto} />)
+    if (b.typ === 'h3') niva = 4
+    ut.push(<BlockVy key={i} b={b} bok={bok} utanFoto={utanFoto} niva={niva} />)
   }
   tom(block.length)
   return <>{ut}</>
 }
 
-/** Sidans slut är lika i alla förslag: frågor, fler guider med foto, nyhetsbrevet i sidan, och fotograferna. */
+/** Sidans slut: grannguider i säsongen, frågor, öarna, fler guider med foto, dela, nyhetsbrevet och fotograferna. */
 export function Slut({ u, bok }: { u: Underlag; bok: Bildbok }) {
   for (const r of u.relaterade) bok.ta(r.titel, r.foto)
   return (
@@ -196,26 +203,30 @@ export function Slut({ u, bok }: { u: Underlag; bok: Bildbok }) {
           {u.grannar.map(l => <Link key={l.href} href={l.href}><small>{l.etikett}</small><b>{l.titel}</b></Link>)}
         </nav>
       )}
-      {u.faq.length > 0 && <div className="gd-faq"><FAQSection items={u.faq} includeSchema={false} /></div>}
+      {u.faq.length > 0 && <div className="gd-faq"><FAQSection items={u.faq} schemaUrl={u.adress} /></div>}
       {u.vidare.lankar.length > 0 && (
         <>
           <h2 className="gd-h2">{u.vidare.rubrik}</h2>
           <div className="gd-vidare">
-            {u.vidare.lankar.map(l => <Link key={l.href} href={l.href}>{l.foto && <i style={bakgrund(bok.ta(l.text, l.foto))} />}{l.text}</Link>)}
+            {u.vidare.lankar.map(l => <Link key={l.href} href={l.href}>{l.foto && <i><Foto bild={bok.ta(l.text, l.foto)} storlek="liten" /></i>}{l.text}</Link>)}
           </div>
         </>
       )}
       <h2 className="gd-h2">{u.hem.fler}</h2>
       <div className="gd-fler">
         {u.relaterade.map(r => (
-          <Link key={r.href} href={r.href} className={r.foto ? 'gd-flerkort' : 'gd-flerkort gd-flerkort-ljus'} style={bakgrund(r.foto)}>
-            {!r.foto && <Icon name={emojiToIcon(r.emoji)} size={28} />}
+          <Link key={r.href} href={r.href} className={r.foto ? 'gd-flerkort' : 'gd-flerkort gd-flerkort-ljus'}>
+            {r.foto ? <Foto bild={r.foto} /> : <Icon name={emojiToIcon(r.emoji)} size={28} />}
             <b>{r.titel}</b><small>{r.readTime}</small>
           </Link>
         ))}
       </div>
+      <div className="gd-knappar">
+        <Link href={u.hem.href}>{u.hem.alla}</Link>
+        <ShareButton title={u.guide.title} description={u.guide.excerpt} url={u.adress} surface="guide-page" entityId={u.guide.slug} variant="ljus" etikett={u.hem.dela} />
+      </div>
       <div className="gd-brev">
-        <EmailSignup source="designforslag" variant="inline" title="Få nya guider som denna i inkorgen" description="Nya guider om skärgårdsöar och insidertips du inte hittar på TripAdvisor. Gratis." buttonLabel="Skriv upp mig" />
+        <EmailSignup source={`guide-${u.guide.slug}-bottom`} variant="inline" title="Få nya guider som denna i inkorgen" description="Nya guider om skärgårdsöar och insidertips du inte hittar på TripAdvisor. Gratis." buttonLabel="Skriv upp mig" />
       </div>
       <BilderOchFotografer bilder={bok.rader} ort="skärgården" />
     </div>

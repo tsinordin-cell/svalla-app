@@ -2253,6 +2253,11 @@ function bild(i: number | null | undefined, bredd: 960 | 1920, ovrig = false): B
   if (ovrig) b.ovrig = true
   return b
 }
+const FILINDEX = new Map(F.map((r, i) => [r[0], i] as const))
+/** Ett bestämt foto, valt på filnamnet. Används av guidernas handvalda toppfoton (src/lib/guide/toppfoto.ts). */
+export function filbild(fil: string): Bild | undefined {
+  return bild(FILINDEX.get(fil), 1920)
+}
 /** Öns toppbild, 1920 px bred när filen räcker till. */
 export function toppbild(slug: string): Bild | undefined {
   return bild(D[slug]?.[0], 1920)

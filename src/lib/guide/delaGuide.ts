@@ -1,6 +1,6 @@
 /**
  * Delar en guides HTML i avsnitt och block, så att samma text kan visas som kort,
- * veckorutor och listor utan att skrivas om (designförslag 2026-12-31).
+ * veckorutor och listor utan att skrivas om (2027-01-02).
  *
  * Texten ändras aldrig. Går ett avsnitt inte att dela säkert (tabeller, egna rutor)
  * blir det blocket 'ra' och visas precis som i dag, med sin egen formgivning.
@@ -55,7 +55,9 @@ export function delaGuide(html: string): { ingress: Block[]; avsnitt: Avsnitt[] 
   const avsnitt: Avsnitt[] = []
   for (let i = 1; i < delar.length; i += 2) {
     const rubrik = renText(delar[i] ?? '')
-    avsnitt.push({ id: ankare(rubrik), rubrik, block: delaBlock(delar[i + 1] ?? '') })
+    const bas = ankare(rubrik) || 'avsnitt'
+    const lika = avsnitt.filter(a => a.id === bas || a.id.startsWith(`${bas}-nr-`)).length
+    avsnitt.push({ id: lika ? `${bas}-nr-${lika + 1}` : bas, rubrik, block: delaBlock(delar[i + 1] ?? '') })
   }
   return { ingress: delaBlock(delar[0] ?? ''), avsnitt }
 }

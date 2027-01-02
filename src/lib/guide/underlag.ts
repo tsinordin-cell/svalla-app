@@ -1,4 +1,4 @@
-import { GUIDES, GUIDER_UTAN_INNEHALL } from '@/app/guider/guides-data'
+import { GUIDES, GUIDER_UTAN_INNEHALL, PUBLICERADE_GUIDER as GUIDER } from '@/app/guider/guides-data'
 import { grannarISasongen } from '@/app/guider/sasongskedja'
 import { getGuideContent } from '@/app/guider/[slug]/guide-content'
 import { GUIDE_ISLAND_MAP } from '@/app/guider/guide-island-map'
@@ -6,7 +6,8 @@ import { utanHtmlKommentarer } from '@/lib/htmlKommentarer'
 import { losDatumbyten } from '@/lib/datumbyte'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { OBILDER } from '@/app/o/obilder.generated'
-import { toppbild, platsbild } from '@/lib/platsbilder'
+import { toppbild, platsbild, filbild } from '@/lib/platsbilder'
+import { TOPPFOTO } from './toppfoto'
 import { delaGuide, type Avsnitt, type Block } from './delaGuide'
 
 /** Underlaget är guidens egen text och sajtens egna, redan licensierade foton. Inget skrivs om. */
@@ -30,11 +31,10 @@ const franObild = (slug: string): Foto | null => {
   return b ? { url: b.url, fotograf: b.fotograf, licens: b.licens, kalla: b.kalla, licensUrl: b.licensUrl ?? undefined } : null
 }
 
-/** Säsongsguider får ett foto från rätt årstid när sajten har ett. Vaxholm är fotat i februari 2013. */
-const TOPPFOTO: Record<string, Foto | null> = { 'sportlov-skargarden': franObild('vaxholm'), 'vinter-i-skargarden': franObild('vaxholm') }
-
+/** Fotot överst på guiden: det handvalda först, annars öns eget toppfoto. */
 export function guideFoto(slug: string): Foto | null {
-  if (TOPPFOTO[slug]) return TOPPFOTO[slug] ?? null
+  const vald = TOPPFOTO[slug]
+  if (vald) { const f = filbild(vald); if (f) return f }
   for (const o of GUIDE_ISLAND_MAP[slug] ?? []) {
     const f = toppbild(o) ?? franObild(o)
     if (f) return f
@@ -69,16 +69,18 @@ export function stalleFoto(rentNamn: string): Foto | null {
 }
 
 /**
- * Hur länge man hinner vara på ön, i timmar: [kortaste, längsta].
+ * Hur länge man hinner vara på ön, i timmar: [kortaste, längsta]. Guidens slug först, sedan ön, sedan dagen.
  * Samma tider som guiden skriver i ord ("knappt tre timmar", "drygt sex"), här som siffror till stapeln.
  * KÄLLA: https://kund.printhuset-sthlm.se/wa/w16.pdf, https://kund.printhuset-sthlm.se/wa/w21.pdf och
  * https://kund.printhuset-sthlm.se/wa/w11.pdf, "GÄLLER 13 DECEMBER 2026 – 11 APRIL 2027" (lästa 2026-12-31 av
  * den som skrev guiden). Räknat: båten hem minus ankomst ut.
  */
-export const TID_PA_ON: Record<string, Record<string, [number, number]>> = {
-  sandhamn: { 'Måndag till fredag': [2.75, 6.25], 'Lördag': [1.17, 6.75], 'Söndag': [1.58, 5.08] },
-  uto: { 'Måndag till fredag': [2.67, 7.17], 'Lördag och söndag': [3.33, 6.33] },
-  grinda: { 'Söndag': [2.5, 6.92], 'Fredag och lördag': [6.33, 6.33], 'Onsdag': [6.58, 6.58] },
+export const TID_PA_ON: Record<string, Record<string, Record<string, [number, number]>>> = {
+  'sportlov-skargarden': {
+    sandhamn: { 'Måndag till fredag': [2.75, 6.25], 'Lördag': [1.17, 6.75], 'Söndag': [1.58, 5.08] },
+    uto: { 'Måndag till fredag': [2.67, 7.17], 'Lördag och söndag': [3.33, 6.33] },
+    grinda: { 'Söndag': [2.5, 6.92], 'Fredag och lördag': [6.33, 6.33], 'Onsdag': [6.58, 6.58] },
+  },
 }
 
 /** Rubrikens veckor: "Göteborg och Bohuslän, vecka 7 och 8" ger [7, 8]. */
@@ -142,8 +144,8 @@ export function hamtaUnderlag(slug: string) {
   const [huvud, ...rest] = guide.title.split(': ')
   const topic = (guide.topics ?? [])
   const lika = [
-    ...GUIDES.filter(g => g.slug !== slug && g.topics?.some(t => topic.includes(t))).slice(0, 3),
-    ...GUIDES.filter(g => g.slug !== slug && g.category === guide.category && !g.topics?.some(t => topic.includes(t))),
+    ...GUIDER.filter(g => g.slug !== slug && g.topics?.some(t => topic.includes(t))).slice(0, 3),
+    ...GUIDER.filter(g => g.slug !== slug && g.category === guide.category && !g.topics?.some(t => topic.includes(t))),
   ].slice(0, 4)
   const relaterade: Fler[] = lika.map(g => ({ href: `/guider/${g.slug}`, titel: g.title.split(':')[0] ?? g.title, readTime: g.readTime, emoji: g.emoji, foto: guideFoto(g.slug) }))
   const g = grannarISasongen(slug)
@@ -154,7 +156,8 @@ export function hamtaUnderlag(slug: string) {
   const oar = (GUIDE_ISLAND_MAP[slug] ?? []).map(s => ALL_ISLANDS.find(o => o.slug === s)).filter((o): o is NonNullable<typeof o> => !!o)
   return {
     guide: { slug: guide.slug, title: guide.title, excerpt: guide.excerpt, category: guide.category, readTime: guide.readTime } as Huvud,
-    hem: { href: '/guider', text: 'Guider', fler: 'Fler guider', hitta: 'Hitta i guiden' },
+    adress: `https://svalla.se/guider/${guide.slug}`,
+    hem: { href: '/guider', text: 'Guider', fler: 'Fler guider', hitta: 'Hitta i guiden', alla: 'Alla guider', dela: 'Dela guiden' },
     topp: guideFoto(slug),
     ingress, avsnitt, relaterade,
     rubrik: huvud ?? guide.title,
