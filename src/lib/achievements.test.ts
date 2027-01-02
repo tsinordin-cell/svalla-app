@@ -71,7 +71,10 @@ describe('calcStreak', () => {
   describe('över årsskiftet', () => {
     afterEach(() => { vi.useRealTimers() })
     // 2027-01-02: serien tog slut vid nyår, och testet ovan stoppade alla byggen.
-    for (const dag of ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-04', '2027-01-08', '2028-01-01', '2029-01-01']) {
+    for (const dag of [
+      '2026-12-31', ...[1, 2, 3, 4, 5, 6, 7, 8].map(d => `2027-01-0${d}`),
+      '2027-12-31', ...[1, 2, 3, 4, 5, 6, 7, 8].map(d => `2028-01-0${d}`), '2029-01-01',
+    ]) {
       it(`fyra veckor i rad är fyra den ${dag}`, () => {
         vi.useFakeTimers(); vi.setSystemTime(new Date(`${dag}T12:00:00Z`))
         expect(calcStreak([0, 1, 2, 3].flatMap(n => tripsOnDate(weekAgo(n))))).toBe(4)

@@ -79,7 +79,7 @@ function isSummer2026(iso: string | null | undefined): boolean {
 
 // ── Streak — antal veckor i rad med minst en tur ──────────────────────────────
 /** Veckans löpnummer, måndag till söndag. Räknas i dagar sedan 1970, så att årsskiftet inte bryter serien. */
-function veckoNr(d: Date): number {
+export function veckoNr(d: Date): number {
   const dag = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000
   return Math.floor((dag + 3) / 7) // 1970-01-01 var en torsdag
 }

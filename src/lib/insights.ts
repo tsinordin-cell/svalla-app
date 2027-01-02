@@ -2,6 +2,7 @@
  * Svalla Wrapped — personliga insights beräknade från en användares turer.
  * Allt körs client-side från en lista trips + ev. tags/check-ins.
  */
+import { veckoNr } from './achievements'
 import { arGryningstur, arNattur } from './dygnetsTurer'
 import { platsnamn, platsnyckel } from './platsnamn'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -53,30 +54,16 @@ function monthLabel(key: string): string {
   return `${MONTHS_SV[Number(m) - 1]} ${y}`
 }
 
-function isoWeekKey(d: Date): string {
-  const jan1 = new Date(d.getFullYear(), 0, 1)
-  const week = Math.ceil((((d.getTime() - jan1.getTime()) / 86_400_000) + jan1.getDay() + 1) / 7)
-  return `${d.getFullYear()}-W${String(week).padStart(2, '0')}`
-}
-
 function longestStreakWeeks(trips: InsightTrip[]): number {
-  if (trips.length === 0) return 0
-  const weeks = new Set(trips.map(t => isoWeekKey(new Date(t.created_at))))
-  const sorted = [...weeks].sort()
-  let best = 1, cur = 1
-  for (let i = 1; i < sorted.length; i++) {
-    // räkna om veckan direkt innan finns
-    const wParts = sorted[i]!.split('-W')
-    const y = Number(wParts[0]), w = Number(wParts[1])
-    const prevDate = new Date(y, 0, 1 + (w - 1) * 7 - 7)
-    if (weeks.has(isoWeekKey(prevDate))) {
-      cur++
-      if (cur > best) best = cur
-    } else {
-      cur = 1
-    }
+  const veckor = new Set(trips.map(t => veckoNr(new Date(t.created_at))))
+  let langst = 0
+  for (const start of veckor) {
+    if (veckor.has(start - 1)) continue // mitt i en svit
+    let slut = start
+    while (veckor.has(slut + 1)) slut++
+    langst = Math.max(langst, slut - start + 1)
   }
-  return best
+  return langst
 }
 
 export async function computeInsights(

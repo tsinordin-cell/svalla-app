@@ -297,6 +297,20 @@ describe('computeInsights: longest_streak_weeks', () => {
     const r = await computeInsights(mockSupa(trips), 'u1')
     expect(r.longest_streak_weeks).toBe(3)
   })
+
+  // Veckorna runt årsskiftet fick två nycklar, så sviten bröts vid nyår.
+  for (const [namn, dagar, svit] of [
+    ['2026/2027, fyra veckor', ['2026-12-16', '2026-12-23', '2026-12-30', '2027-01-06'], 4],
+    ['2027/2028, fyra veckor', ['2027-12-22', '2027-12-29', '2028-01-05', '2028-01-12'], 4],
+    ['båda sidor om nyår i samma vecka', ['2026-12-31', '2027-01-01', '2027-01-03'], 1],
+    ['lucka i veckan med nyår', ['2026-12-23', '2027-01-06'], 1],
+    ['söndag och måndag är två veckor', ['2027-01-03', '2027-01-04'], 2],
+  ] as const) {
+    it(`över årsskiftet: ${namn}`, async () => {
+      const r = await computeInsights(mockSupa(dagar.map(d => trip({ created_at: `${d}T10:00:00Z` }))), 'u1')
+      expect(r.longest_streak_weeks).toBe(svit)
+    })
+  }
 })
 
 // ── unique_boat_types ─────────────────────────────────────────────────────────
