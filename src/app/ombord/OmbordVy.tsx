@@ -61,6 +61,7 @@ const RESAN = {
 const START = {
   sv: {
     rubrik: 'Hör historierna om öarna du åker förbi', under: 'Thorkel berättar medan båten går',
+    sport: 'Frågesport på vägen', sportText: 'Thorkel frågar efter historierna. Samla poäng själv, eller tävla mot varandra på var sin telefon.', tavla: 'Tävla mot sällskapet',
     starta: 'Starta', last2: 'Fungerar även när telefonen är låst.', karta: 'Stor karta', kartaText: 'Vill du bara titta på kartan?',
     plats: 'Telefonen frågar var du är, så att Thorkel vet vilken ö ni passerar.', smak: 'Hör hur han låter', stopp: 'Stoppa', las: 'Läs utan ljud', fler: 'Fler sätt att lyssna',
     last: 'Skärmen var släckt, och då hör du inte Thorkel. Vill du låsa telefonen? Byt här.', behall: 'Nej, jag har skärmen tänd', mangd: 'Hur mycket ska han berätta?', allt: 'Allt', oar: 'Bara öarna', annan: 'Åker du en annan båt?', onska: 'Önska den',
@@ -68,6 +69,7 @@ const START = {
   },
   en: {
     rubrik: 'Hear the stories of the islands you pass', under: 'Thorkel tells them while the boat is moving',
+    sport: 'Quiz on the way', sportText: 'Thorkel asks questions after the stories. Collect points on your own, or compete, each on your own phone.', tavla: 'Compete with your group',
     starta: 'Start', last2: 'Works with your phone locked too.', karta: 'Big map', kartaText: 'Just want to watch the map?',
     plats: 'Your phone asks where you are, so that Thorkel knows which island you are passing.', smak: 'Hear his voice', stopp: 'Stop', las: 'Read without sound', fler: 'More ways to listen',
     last: 'The screen was off, and then you do not hear Thorkel. Do you want to lock your phone? Switch here.', behall: 'No, I keep the screen on', mangd: 'How much should he tell?', allt: 'Everything', oar: 'Just the islands', annan: 'Are you on another boat?', onska: 'Ask for it',
@@ -75,6 +77,7 @@ const START = {
   },
   de: {
     rubrik: 'Hör die Geschichten der Inseln am Weg', under: 'Thorkel erzählt, während das Boot fährt',
+    sport: 'Quiz unterwegs', sportText: 'Thorkel stellt nach den Geschichten Fragen. Sammle allein Punkte, oder spielt gegeneinander, jeder auf dem eigenen Telefon.', tavla: 'Gegeneinander spielen',
     starta: 'Start', last2: 'Funktioniert auch mit gesperrtem Telefon.', karta: 'Große Karte', kartaText: 'Nur auf die Karte schauen?',
     plats: 'Dein Telefon fragt, wo du bist, damit Thorkel weiß, an welcher Insel ihr vorbeifahrt.', smak: 'Hör seine Stimme', stopp: 'Stopp', las: 'Ohne Ton lesen', fler: 'Mehr Möglichkeiten',
     last: 'Der Bildschirm war aus, dann hörst du Thorkel nicht. Willst du das Telefon sperren? Wechsle hier.', behall: 'Nein, der Bildschirm bleibt an', mangd: 'Wie viel soll er erzählen?', allt: 'Alles', oar: 'Nur die Inseln', annan: 'Fährst du mit einem anderen Boot?', onska: 'Wünsch es dir',
@@ -102,7 +105,7 @@ const POSITION_GAMMAL_MS = 20_000
 
 const T = {
   sv: {
-    linjebat: 'Åker du med linjebåten?', hemma: 'Provlyssna hemma', sallskap: 'Era telefoner spelar samtidigt', egenFraga: 'Har du egen båt?', arDu: 'Är du på båten nu?', ja: 'Ja, ombord', nej: 'Nej, hemma', ombord: 'Jag är på båten nu', riktning: 'Vart ska du?', bat: 'Hur lång är turen?', sprak: 'Språk',
+    linjebat: 'Åker du med linjebåten?', hemma: 'Provlyssna hemma', sallskap: 'Har ni inget nät?', egenFraga: 'Har du egen båt?', arDu: 'Är du på båten nu?', ja: 'Ja, ombord', nej: 'Nej, hemma', ombord: 'Jag är på båten nu', riktning: 'Vart ska du?', bat: 'Hur lång är turen?', sprak: 'Språk',
     valjTur: 'Vilken tur?', fran: 'från', till: 'till', ratt: (a: string, b: string) => `Gäller båten från ${a} till ${b}. Går din båt från en annan brygga kommer historierna vid fel öar.`, provtur: 'Provtur', annan: (a: string, b: string) => `Du är inte vid båten mellan ${a} och ${b}. Åker du en annan väg passar inte historierna, men du kan provlyssna.`, andra: 'Ändra', fragaTur: 'Jag ser inte vilken båt du är på. Välj tur och håll, och tryck igen.', fragaHall: 'Vart är du på väg?', baraSvenska: 'Den här turen finns bara på svenska än så länge.', langs: 'Längs vägen', tystRubrik: 'Tyst en stund', harnast: 'Härnäst', kvar: 'min kvar', nasta: 'Nästa brygga', framme: 'Framme',
     paus: 'Pausa', spela: 'Fortsätt', hoppa: 'Nästa historia', igenSag: 'Säg det igen', ljudAv: 'Stäng av ljudet', ljudPa: 'Sätt på ljudet', avsluta: 'Avsluta', stang: 'Stäng',
     folj: 'Följ båten', hela: 'Visa hela turen', nu: 'Berättar nu', hort: 'Hörd', lyssna: 'Lyssna', omMin: 'min in på turen',
@@ -119,7 +122,7 @@ const T = {
     finNy: 'Förslag från Svalla, inte ett samarbete med något båtbolag. Thorkels röst är gjord med AI. Båtens väg är ritad efter kartan och inte provåkt än. Provturen går snabbare än båten. Din position stannar i telefonen.',
   },
   en: {
-    linjebat: 'Are you taking the ferry?', hemma: 'Try it at home', sallskap: 'Your phones play at the same time', egenFraga: 'Do you have your own boat?', arDu: 'Are you on the boat now?', ja: 'Yes, on board', nej: 'No, at home', ombord: 'I am on the boat now', riktning: 'Where are you going?', bat: 'How long is the trip?', sprak: 'Language',
+    linjebat: 'Are you taking the ferry?', hemma: 'Try it at home', sallskap: 'No network?', egenFraga: 'Do you have your own boat?', arDu: 'Are you on the boat now?', ja: 'Yes, on board', nej: 'No, at home', ombord: 'I am on the boat now', riktning: 'Where are you going?', bat: 'How long is the trip?', sprak: 'Language',
     valjTur: 'Which trip?', fran: 'from', till: 'to', ratt: (a: string, b: string) => `For the boat from ${a} to ${b}. If your boat leaves from another jetty, the stories come at the wrong islands.`, provtur: 'Trial trip', annan: (a: string, b: string) => `You are not near the boat between ${a} and ${b}. On another route the stories do not fit, but you can try them.`, andra: 'Change', fragaTur: 'I cannot see which boat you are on. Choose trip and direction, and tap again.', fragaHall: 'Where are you heading?', baraSvenska: 'This trip is only in Swedish so far.', langs: 'Along the way', tystRubrik: 'Quiet for a while', harnast: 'Next', kvar: 'min left', nasta: 'Next stop', framme: 'Arrived',
     paus: 'Pause', spela: 'Resume', hoppa: 'Next story', igenSag: 'Say that again', ljudAv: 'Turn sound off', ljudPa: 'Turn sound on', avsluta: 'End', stang: 'Close',
     folj: 'Follow the boat', hela: 'Show the whole trip', nu: 'Playing now', hort: 'Heard', lyssna: 'Listen', omMin: 'min into the trip',
@@ -136,7 +139,7 @@ const T = {
     finNy: 'A proposal from Svalla, not a partnership with any boat company. The voice of Thorkel is made with AI. The route is drawn from the map and has not been tested on board yet. The demo trip runs faster than the boat. Your position stays on your phone.',
   },
   de: {
-    linjebat: 'Fährst du mit der Fähre?', hemma: 'Zu Hause testen', sallskap: 'Eure Telefone spielen gleichzeitig', egenFraga: 'Hast du ein eigenes Boot?', arDu: 'Bist du gerade auf dem Boot?', ja: 'Ja, an Bord', nej: 'Nein, zu Hause', ombord: 'Ich bin jetzt auf dem Boot', riktning: 'Wohin fährst du?', bat: 'Wie lang ist die Fahrt?', sprak: 'Sprache',
+    linjebat: 'Fährst du mit der Fähre?', hemma: 'Zu Hause testen', sallskap: 'Kein Netz?', egenFraga: 'Hast du ein eigenes Boot?', arDu: 'Bist du gerade auf dem Boot?', ja: 'Ja, an Bord', nej: 'Nein, zu Hause', ombord: 'Ich bin jetzt auf dem Boot', riktning: 'Wohin fährst du?', bat: 'Wie lang ist die Fahrt?', sprak: 'Sprache',
     valjTur: 'Welche Fahrt?', fran: 'ab', till: 'nach', ratt: (a: string, b: string) => `Gilt für das Schiff von ${a} nach ${b}. Legt dein Schiff woanders ab, kommen die Geschichten bei den falschen Inseln.`, provtur: 'Probefahrt', annan: (a: string, b: string) => `Du bist nicht beim Schiff zwischen ${a} und ${b}. Auf einer anderen Strecke passen die Geschichten nicht, aber du kannst sie testen.`, andra: 'Ändern', fragaTur: 'Ich sehe nicht, auf welchem Boot du bist. Wähle Fahrt und Richtung und tippe noch einmal.', fragaHall: 'Wohin fährst du gerade?', baraSvenska: 'Diese Fahrt gibt es bisher nur auf Schwedisch.', langs: 'Unterwegs', tystRubrik: 'Kurz still', harnast: 'Als Nächstes', kvar: 'Min übrig', nasta: 'Nächster Anleger', framme: 'Angekommen',
     paus: 'Pause', spela: 'Weiter', hoppa: 'Nächste Geschichte', igenSag: 'Noch einmal', ljudAv: 'Ton aus', ljudPa: 'Ton an', avsluta: 'Beenden', stang: 'Schließen',
     folj: 'Dem Boot folgen', hela: 'Ganze Fahrt zeigen', nu: 'Erzählt gerade', hort: 'Gehört', lyssna: 'Anhören', omMin: 'Min nach Abfahrt',
@@ -1155,6 +1158,15 @@ export default function OmbordVy() {
                       <button type="button" className="ob-lankknapp" onClick={() => { tyst(); setSmakar(false); sattLjud(false); vill.current = 'karta'; lyssnaSjalv() }}>{START[sprak].las}</button>
                     </div>
                   </>
+                )}
+                {inbjudan === null && !fraga && (
+                  <div className="ob-sportkort">
+                    <h2><Icon name="trophy" size={20} stroke={2.2} />{START[sprak].sport}</h2>
+                    <p>{START[sprak].sportText}</p>
+                    <Link href={`${fickvag(L, riktning, tur, sprak, barn)}&spara=1&grupp=ny`} prefetch={false} className="ob-start ob-start-ljus" onClick={() => { tyst(); setSmakar(false) }}>
+                      <Icon name="users" size={20} stroke={2.2} /><span>{START[sprak].tavla}<small>{startNamn} → {malNamn}</small></span>
+                    </Link>
+                  </div>
                 )}
                 <div className="ob-vald">
                   <span>{startNamn} → {malNamn}, {slutMin} min</span>

@@ -39,9 +39,13 @@ export function useGrupp(tur: string, egna: Rad1[], svarat: string[], start: num
       if (!far()) return
       if (!GRUPP_VIA_NATET) sparaLagrat('session', 'ob-grupprov', '1')
       setFinns(true)
-      const bjuden = new URLSearchParams(window.location.search).get('g'), forut = sparadGrupp(tur)
+      const u = new URL(window.location.href), bjuden = u.searchParams.get('g'), forut = sparadGrupp(tur), ny = u.searchParams.get('grupp') === 'ny'
       if (forut && (!bjuden || bjuden === forut.kod)) ga(forut.kod, forut.vard, forut.tel)
       else if (arKod(bjuden)) ga(bjuden, false)
+      // Från knappen på startsidan. Gruppen sparas, så en omladdning ger samma grupp och inte en ny.
+      else if (ny) { ga(nyKod(), true); trackEvent('ombord_grupp', { tur, roll: 'vard' }) }
+      // Ligger det kvar i adressen får den som lämnar gruppen och laddar om en ny.
+      if (ny) { u.searchParams.delete('grupp'); window.history.replaceState(window.history.state, '', u) }
     } catch { /* privat läge */ }
   }, [tur, ga])
 

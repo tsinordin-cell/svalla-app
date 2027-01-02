@@ -267,7 +267,7 @@ export const OB_CSS = `
 .ob-klockval[aria-checked="true"] i{background:var(--ob-knapp)}
 .ob-klockval[aria-checked="true"] i::before{transform:translateX(18px)}
 .ob-prov{display:flex;width:fit-content;margin:4px auto 0;padding:0 12px}
-.ob[data-fas="start"]{--ark-topp:max(34svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 372px))}
+.ob[data-fas="start"]{--ark-topp:max(26svh,calc(100svh - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 432px))}
 .ob-snabb .ob-seg button{white-space:nowrap;padding-left:4px;padding-right:4px}
 .ob-snabb{display:grid;gap:8px;margin-top:14px}
 .ob-seg button small,.ob-start small{display:block;font-size:12px;font-weight:500;line-height:1.3;color:var(--txt2)}
@@ -285,6 +285,11 @@ export const OB_CSS = `
 .ob-betyg{display:flex;justify-content:center;gap:8px;margin-top:12px}
 .ob-betyg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid var(--ob-linje);display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--txt2)}
 .ob .ob-betyg-tack{margin-top:12px;text-align:center}
+.ob-sportkort{margin-top:16px;padding:14px 16px 16px;border-radius:20px;background:color-mix(in srgb,var(--sea) 7%,transparent)}
+.ob .ob-sportkort h2{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;line-height:24px}
+.ob-sportkort h2 svg{flex:none;color:var(--ob-acc)}
+.ob-sportkort p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--txt2)}
+.ob-sportkort .ob-start{margin-top:12px;background:var(--white);text-decoration:none}
 .ob-fler{margin-top:16px;border-top:1px solid var(--ob-linje)}
 .ob-fler summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--sea)}
 .ob-fler summary::-webkit-details-marker{display:none}

@@ -19,10 +19,13 @@ export function sol(nu: Date, lat: number, lng: number): { hojd: number; riktnin
   return { hojd: hojd / RAD, riktning: (riktning / RAD + 360) % 360 }
 }
 
-/** Solnedgång räknas från att solen står lågt tills det har skymt. Samma ljus på morgonen. */
+/**
+ * Dag tills det har skymt, sedan mörk karta. De varma kvällsfärgerna väljs inte längre av sig själva (Max 2027-01-02):
+ * på vintern står solen så lågt att kartan blev orange och grå mitt på dagen. De går att se med ?ljus=solnedgang.
+ */
 export function ljusUte(nu: Date, lat: number, lng: number): Ljus {
   const { hojd } = sol(nu, lat, lng)
-  return hojd > 3 ? 'dag' : hojd > -5 ? 'solnedgang' : 'kvall'
+  return hojd > -5 ? 'dag' : 'kvall'
 }
 
 /** Med ?ljus=dag, solnedgang eller kvall i länken går det att titta på lägena när som helst. */
