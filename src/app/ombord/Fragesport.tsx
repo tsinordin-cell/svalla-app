@@ -215,6 +215,7 @@ export const SPORT_CSS = `
 .ob-fraga-karta .ob-sport>div{gap:6px;margin-top:6px}
 .ob-fraga-karta .ob-sport>div[data-tre="true"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ob-fraga-karta .ob-sport>div button{min-height:48px;padding:4px 2px;gap:4px;font-size:14px;hyphens:auto;overflow-wrap:anywhere}
+.ob-fraga-karta .ob-sport>div button{position:relative}.ob-fraga-karta .ob-sport>div button svg{position:absolute;top:3px;right:3px;width:14px;height:14px}
 .ob-fraga-karta .ob-sport p{min-height:0;margin:4px 0 0}
 .ob-fraga-karta .ob-sport p:empty{display:none}
 .ob-fraga-karta .ob-sport-tur{margin:0;padding-right:40px}

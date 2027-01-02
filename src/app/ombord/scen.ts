@@ -296,6 +296,9 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
     // Tre gånger skärpa syns inte på en karta, men kostar telefonen mer än dubbelt så mycket att rita. På en stor skärm räcker det med mindre.
     pixelRatio: Math.min(2, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(MEST_PIXLAR / Math.max(1, ruta.clientWidth * ruta.clientHeight)))),
   })
+  // MapLibre hoppar över sitt första mätvärde. Växer rutan just då, när båten lägger ut, blir det en tom remsa längst ner.
+  const matt = new ResizeObserver(() => { const c = map.getCanvas(); if (Math.abs(c.clientHeight - ruta.clientHeight) > 1 || Math.abs(c.clientWidth - ruta.clientWidth) > 1) map.resize() })
+  matt.observe(ruta)
   // Färre rutor borta vid horisonten. Där syns ingen skillnad, men varje ruta är full av strand.
   map.on('style.load', () => map.setSourceTileLodParams(5, 1.6, 'openmaptiles'))
   map.on('styleimagemissing', e => { if (e.id === 'ob-glitter' && !map.hasImage('ob-glitter')) map.addImage('ob-glitter', glitter(ljus === 'solnedgang', () => ror), { pixelRatio: 2 }) })
@@ -611,7 +614,7 @@ export async function skapaScen(ML: typeof MapLibre, ruta: HTMLElement, o: {
       window.clearTimeout(lugnt)
       window.removeEventListener('pointerup', upp)
       window.removeEventListener('pointercancel', upp)
-      cancelAnimationFrame(raf); map.remove()
+      cancelAnimationFrame(raf); matt.disconnect(); map.remove()
     },
   }
 }
