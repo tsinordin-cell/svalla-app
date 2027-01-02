@@ -11,7 +11,7 @@
 
 import { buildSeaGraph, buildWaypointMap, getAllWaypoints, SeaWaypoint } from './seaWaypoints'
 // Kartfunktionerna hämtas genom kuststrackor.ts, som väljer karta efter var rutten går.
-import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten, iStracka, strackaFor, type Kuststracka } from './kuststrackor'
+import { andeIVatten, validatePathLand, findRasterPath, vidAvskiltVatten, vagIRastervatten, iStracka, strackaFor, lastStracka, ruttensAndpunkt, type Kuststracka } from './kuststrackor'
 import { fortata, overgangFor, sokOverSkarv, type Overgang } from './skarv'
 import { fardigtBen, uppskattaBen } from './skarvben'
 import { logger } from './logger'
@@ -595,6 +595,34 @@ function isNearShore(lat: number, lng: number): boolean {
   return false
 }
 
+/**
+ * Så långt från punkten får en rutt börja i en sträcka där kartan bara har
+ * hav, i meter. Samma gräns som AVSKILT_MIN_SNAP_M i landMask.ts: en linje
+ * som slutar längre bort än så från nålen är värre än ingen linje.
+ */
+const MAX_TILL_HAVET_M = 500
+
+/**
+ * Inlandsspärren för en av ruttens ändar, i den låsta sträckan (2026-12-31).
+ *
+ * Stockholm: som förut. Punkten ligger inom 5 km från en nod i ledgrafen,
+ * eller är en hamn i vår lista som inte ligger i en insjö. Kartan kan inte
+ * svara där, för Mälaren och andra sjöar är vatten i den.
+ *
+ * En sträcka där kartan bara har hav (baraHav): kartan svarar. Rutten ska
+ * börja inom 500 m från punkten. MÄTT 2026-12-31 söder om Landsort: ledgrafen
+ * är gles där, och en punkt i öppet hav utanför Arkösund stoppades av
+ * 5 km-regeln fast den ligger i vatten. Med kartan går den igenom, och
+ * Söderköping, Glan och Norrköpings centrum stoppas.
+ */
+function andenVidHavet(lat: number, lng: number): boolean {
+  if (lastStracka()?.baraHav) {
+    const p = ruttensAndpunkt(lat, lng)
+    return p !== null && haversineKm(lat, lng, p[0], p[1]) * 1000 <= MAX_TILL_HAVET_M
+  }
+  return isNearShore(lat, lng) || isKnownSeaHarbour(lat, lng)
+}
+
 export function findSeaPathWithQuality(
   startLat: number,
   startLng: number,
@@ -633,10 +661,7 @@ function sokMellanStrackor(
   // Samma spärrar för ruttens två ändar som i en sträcka (steg 0 och 0b i sokSjovag).
   const [sStart, sMal] = o.borjarI === 'a' ? [o.a, o.b] : [o.b, o.a]
   if (iStracka(sStart, () => vidAvskiltVatten(startLat, startLng)) || iStracka(sMal, () => vidAvskiltVatten(endLat, endLng))) return INGEN
-  if (
-    (!isNearShore(startLat, startLng) && !isKnownSeaHarbour(startLat, startLng)) ||
-    (!isNearShore(endLat, endLng) && !isKnownSeaHarbour(endLat, endLng))
-  ) return INGEN
+  if (!iStracka(sStart, () => andenVidHavet(startLat, startLng)) || !iStracka(sMal, () => andenVidHavet(endLat, endLng))) return INGEN
   // Sökningens ruta: `marginal` är rutans marginal delad med hela ruttens
   // avstånd i rutor (sokIStorreRuta i hojdsokning.ts). Ett ben är kortare än
   // rutten, så talet räknas om per ben. Marginalen i rutor blir densamma.
@@ -796,10 +821,7 @@ function sokSjovag(
     return { path: null, quality: 'unavailable' }
   }
 
-  if (
-    (!isNearShore(startLat, startLng) && !isKnownSeaHarbour(startLat, startLng)) ||
-    (!isNearShore(endLat, endLng) && !isKnownSeaHarbour(endLat, endLng))
-  ) {
+  if (!andenVidHavet(startLat, startLng) || !andenVidHavet(endLat, endLng)) {
     return { path: null, quality: 'unavailable' }
   }
 

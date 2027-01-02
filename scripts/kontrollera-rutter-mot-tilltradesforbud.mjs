@@ -7,7 +7,7 @@
  * 25 m, och den här kontrollen läser gränserna i src/lib/data/tilltradesforbud.json
  * direkt, utan rutor. Stämmer de två inte överens syns det här.
  *
- *   node scripts/kontrollera-rutter-mot-tilltradesforbud.mjs [--fil=<ruttfil>] [--visa=20]
+ *   node scripts/kontrollera-rutter-mot-tilltradesforbud.mjs [--fil=<ruttfil>] [--visa=20] [--stracka=<id>]
  *
  * Hamnarnas egna lägen kontrolleras också: en hamn i ett område kan aldrig få
  * en rutt som håller.
@@ -21,6 +21,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { iOmrade, MARGINAL_GOLV_M } from './lib/tilltradesforbud.mjs'
+import { strackansFiler } from './lib/stracka.mjs'
 
 const ROT = join(fileURLToPath(import.meta.url), '..', '..')
 const flagga = namn => process.argv.find(a => a.startsWith(`--${namn}=`))?.slice(namn.length + 3)
@@ -28,9 +29,11 @@ const FIL = flagga('fil') ?? join(ROT, 'src/lib/data/precomputed-routes.json')
 const VISA = Number(flagga('visa') ?? 20)
 const STEG_M = 5
 
-const { omraden } = JSON.parse(readFileSync(join(ROT, 'src/lib/data/tilltradesforbud.json'), 'utf8'))
+// Stockholms filer, eller en annan kuststräckas med --stracka=<id> (scripts/lib/stracka.mjs).
+const FILER = strackansFiler(ROT)
+const { omraden } = FILER.las('tilltradesforbud.json')
 const rutter = JSON.parse(readFileSync(FIL, 'utf8')).routes
-const hamnar = JSON.parse(readFileSync(join(ROT, 'src/lib/data/hamnlagen.json'), 'utf8')).hamnar
+const hamnar = FILER.las('hamnlagen.json', { hamnar: {} }).hamnar
 
 // Områdena i ett grovt rutnät, så att varje provpunkt bara ställs mot dem som ligger nära.
 const NAT = 0.02

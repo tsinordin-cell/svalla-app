@@ -1,0 +1,224 @@
+{
+ "_kommentar": "Luftledningar över farbart vatten: varje kraftledning i kartdatan som går över vatten i kuststräckans raster. Läses av src/lib/broar.ts och räknas som en fast bro: rutten får en rad med höjden, och höjdvalet lägger vägen runt en ledning som är för låg för båten. linjer: ledningens sträckning över vattnet, [lat, lng, lat, lng, ...], 30 m in över land i varje ände. segelfriHojdM: talet i sjökortet vid ledningen. hojdOkand: true när ingen källa anger höjden, och då säger planeraren det rakt ut. KÄLLOR: läget ur OpenStreetMap (© OpenStreetMaps bidragsgivare, ODbL), läst ur Overture Maps utgåva 2026-12-16.0, lagret base/infrastructure. Höjden ur Sjöfartsverkets sjökort i kartvisaren Fyren. REGLER: en ledning i kartdatan stryks bara när en källa visar att den går i sjökabel (sjökortets tecken för sjökabel, eller att ledningen i Lantmäteriets karta slutar vid stranden); skälet står i strukna. Ritar sjökortet ledningen utan tal, eller har bara Lantmäteriet den, är höjden okänd. Kartdatan är inte komplett: MÄTT 2026-12-31 saknades två av fem ledningar som sjökortet har söder om Landsort. Filen säger därför aldrig att en väg är fri från ledningar. saknarLage: ledningar som sjökortet har och kartdatan saknar. De ska in med läge ur Lantmäteriets ledningsdata innan sträckan tas i drift; src/lib/ledningar.test.ts fäller bygget annars.",
+ "ledningar": [
+  {
+   "namn": "Luftledningen vid Händelö",
+   "linjer": [
+    [
+     58.632138,
+     16.182941,
+     58.630804,
+     16.187137
+    ]
+   ],
+   "segelfriHojdM": 25,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(25)\" vid ledningen över rännan. Läget ur OpenStreetMap (väg 123593694)."
+  },
+  {
+   "namn": "Luftledningen vid Kardonholmen",
+   "linjer": [
+    [
+     58.628298,
+     16.205917,
+     58.629279,
+     16.209284,
+     58.629281,
+     16.209286
+    ],
+    [
+     58.629352,
+     16.209374,
+     58.630442,
+     16.210722
+    ],
+    [
+     58.630475,
+     16.210763,
+     58.631228,
+     16.211694
+    ]
+   ],
+   "segelfriHojdM": 8,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(8)\" vid ledningens sydvästra fäste. Ledningen går över Kardonholmen och Saltsäcken till banken vid Kardonbron. Läget ur OpenStreetMap (väg 123593694)."
+  },
+  {
+   "namn": "Luftledningen mellan Lilla Järö och Håmudden",
+   "linjer": [
+    [
+     57.613528,
+     16.652105,
+     57.612911,
+     16.653055
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: sjökortet ritar ledningen men anger ingen höjd. Ledningen går över holmarna mellan L Järö och Håmudden. Läget ur OpenStreetMap (väg 136695192)."
+  },
+  {
+   "namn": "Luftledningen norr om Stomsö",
+   "linjer": [
+    [
+     57.684323,
+     16.71597,
+     57.683523,
+     16.716416
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: ledningen går över den lilla viken norr om Stomsö, intill bron, utan eget tal. Samma ledning har \"(17)\" söder om Stomsö. Läget ur OpenStreetMap (väg 858075386)."
+  },
+  {
+   "namn": "Luftledningen vid Askö by",
+   "linjer": [
+    [
+     57.98219,
+     16.754396,
+     57.982063,
+     16.752141
+    ]
+   ],
+   "segelfriHojdM": 11,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(11)\" vid ledningen över det smala sundet vid Askö. Läget ur OpenStreetMap (väg 939743995)."
+  },
+  {
+   "namn": "Luftledningen vid Bredvassa",
+   "linjer": [
+    [
+     57.973976,
+     16.738595,
+     57.973238,
+     16.737361
+    ]
+   ],
+   "segelfriHojdM": 13,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(13)\" vid ledningen över den lilla viken. Läget ur OpenStreetMap (väg 939743995)."
+  },
+  {
+   "namn": "Luftledningen vid Lilla Risö",
+   "linjer": [
+    [
+     58.398468,
+     16.8699,
+     58.399137,
+     16.870599
+    ]
+   ],
+   "segelfriHojdM": 13,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(13)\" vid ledningens nordöstra fäste, över sundet mot holmen. Läget ur OpenStreetMap (väg 618338605)."
+  },
+  {
+   "namn": "Luftledningen vid bron mellan Ängelholm och Torrön",
+   "linjer": [
+    [
+     58.276561,
+     16.802942,
+     58.276445,
+     16.804282
+    ]
+   ],
+   "segelfriHojdM": 5,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(5)\" vid bron, där ledningen går över sundet intill bron. Läget ur OpenStreetMap (väg 76237214)."
+  },
+  {
+   "namn": "Luftledningen vid Översö",
+   "linjer": [
+    [
+     57.997782,
+     16.799063,
+     57.998496,
+     16.799166
+    ]
+   ],
+   "segelfriHojdM": 10,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(10)\" vid ledningen över sundet söder om Översö. Läget ur OpenStreetMap (väg 939743996)."
+  },
+  {
+   "namn": "Luftledningen över Rumpsaxvikar",
+   "linjer": [
+    [
+     58.869404,
+     17.888325,
+     58.869398,
+     17.888328,
+     58.8685,
+     17.887886
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Lantmäteriets karta i visaren Min karta (minkarta.lantmateriet.se), läst 2026-12-31: en kraftledning går över vikens östra kant. Sjökortet (Fyren, läst 2026-12-31) har ingen ledning och inget tal här. Läget ur OpenStreetMap (väg 225024786)."
+  }
+ ],
+ "strukna": [],
+ "saknarLage": [
+  {
+   "plats": "strax norr om bron mellan Djursö och Yxnö",
+   "segelfriHojdM": 11.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(11)\" vid en luftledning strax norr om bron mellan Djursö och Yxnö."
+  },
+  {
+   "plats": "norr om bron vid Skeppsgården",
+   "segelfriHojdM": 11.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(11)\" vid en luftledning norr om bron vid Skeppsgården."
+  },
+  {
+   "plats": "vid Stora Rimmö, nordost om Djursö",
+   "segelfriHojdM": 7.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(7)\" vid en luftledning vid Stora Rimmö, nordost om Djursö."
+  },
+  {
+   "plats": "vid Stora Marön och Äspö, söder om Finnkroken",
+   "segelfriHojdM": 5.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(5)\" vid en luftledning vid Stora Marön och Äspö, söder om Finnkroken."
+  },
+  {
+   "plats": "vid Stora Marön och Äspö, söder om Finnkroken (andra ledningen)",
+   "segelfriHojdM": 5.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(5)\" vid en luftledning vid Stora Marön och Äspö, söder om Finnkroken (andra ledningen)."
+  },
+  {
+   "plats": "vid Stora Marön och Äspö, söder om Finnkroken (tredje ledningen)",
+   "segelfriHojdM": 7.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(7)\" vid en luftledning vid Stora Marön och Äspö, söder om Finnkroken (tredje ledningen)."
+  },
+  {
+   "plats": "vid Mörkö och Ängelholm",
+   "segelfriHojdM": 7.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(7)\" vid en luftledning vid Mörkö och Ängelholm."
+  },
+  {
+   "plats": "öster om Lagnöströmmen",
+   "segelfriHojdM": 5.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(5)\" vid en luftledning öster om Lagnöströmmen."
+  },
+  {
+   "plats": "sydväst om bron mellan Ängelholm och Torrön",
+   "segelfriHojdM": 5.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(5)\" vid en luftledning sydväst om bron mellan Ängelholm och Torrön."
+  },
+  {
+   "plats": "söder om Stomsö, över sundet mot Öudden",
+   "segelfriHojdM": 17.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(17)\" vid en luftledning söder om Stomsö, över sundet mot Öudden."
+  },
+  {
+   "plats": "vid Lilla Risö, mellan de två öarna väster om ledningen som finns i filen",
+   "segelfriHojdM": 8.0,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(8)\" vid en luftledning vid Lilla Risö, mellan de två öarna väster om ledningen som finns i filen."
+  },
+  {
+   "plats": "vid Lilla Risö, från västra stranden till den lilla ön (talet är inte läst)",
+   "segelfriHojdM": null,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: en luftledning vid Lilla Risö, från västra stranden till den lilla ön (talet är inte läst)."
+  }
+ ]
+}

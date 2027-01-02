@@ -10,7 +10,7 @@ import { naraLeden } from '@/lib/stoppNara'
 import { islandsAlongRoute, sjoledFor } from '@/lib/islandsAlongRoute'
 import { ruttPath, ruttStartSlut } from '@/lib/dela-klistermarken'
 import { BILDTOLERANS, forenklaVag, vagensUtstrackningM } from '@/lib/forenklaLinje'
-import { sparadVagHaller } from '@/lib/landMask'
+import { sparadVagHaller } from '@/lib/kuststrackor'
 import type { BoatProfile } from '@/lib/routeTime'
 
 export type PlannedRoute = {

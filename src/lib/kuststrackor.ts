@@ -29,13 +29,30 @@
  * första gången kartan används, och öppnas i alla när den är över. En karta
  * som inte används byggs inte för stängningens skull.
  *
+ * API-LAGRET FRÅGAR HÄR, INTE I landMask. Det som svarar på en rutt
+ * (/api/route/calculate och /api/route/via, ruttkorten, delningsbilden,
+ * turernas linjer) hämtar varje kartfunktion härifrån. Frågor om ruttens
+ * ändar ställs i den sträcka där änden söks (vidRuttensAndar i skarv.ts).
+ * Varje sträcka bär också sin fil med skyddsområdenas gränser, för det
+ * planeraren ritar (skyddsomraden.ts). Ett test fäller bygget om en fil
+ * utanför registret läser landMask eller kartans datafiler direkt
+ * (strackaLandsortVastervik.test.ts).
+ *
+ * Varje sträcka bär också kartans brodelar över sitt vatten och sitt
+ * broregister (broar.ts slår ihop dem), och sina trånga sund
+ * (farbaraPassager.ts slår ihop dem). Samma test håller att ingen fil
+ * utanför registret läser någon av de filerna direkt.
+ *
  * ATT TÄNKA PÅ
- *  - Ett test som byter ut ./landMask når inte vägsökningen: den går genom
- *    kartobjekten här.
+ *  - Ett test som byter ut ./landMask når inte vägsökningen eller API-lagret:
+ *    de går genom kartobjekten här. Byt ut ./kuststrackor i stället.
  *  - En rutt mellan två sträckor läggs ihop i skarv.ts, inte här.
  */
 import { STOCKHOLM, skapaLandmask, type Landmask, type Omfang } from './landMask'
 import * as landsortVastervik from './strackor/landsortVastervik'
+import type { Omradesfil } from './skyddsomraden'
+import type { Brofil } from './broar'
+import type { Passage } from './farbaraPassager'
 
 export type Kuststracka = {
   /** Kort namn utan mellanslag, för loggar och filnamn. */
@@ -47,11 +64,53 @@ export type Kuststracka = {
   readonly karta: Landmask
   /** Är kartan byggd? */
   byggd(): boolean
+  /**
+   * Områdena med tillträdesförbud i sträckan, med gränser, för det planeraren
+   * ritar och skriver ut (skyddsomraden.ts). Kartan spärrar samma områden som
+   * rutor. Läses första gången den behövs.
+   */
+  skyddsomraden(): Omradesfil
+  /**
+   * Kartans brodelar över sträckans farbara vatten, sträckans broregister och
+   * luftledningarna över sträckans vatten, för broarna och ledningarna en
+   * rutt går under (broar.ts). Läses första gången den behövs.
+   */
+  broar(): Brofil
+  /**
+   * Sträckans trånga sund med kända begränsningar, för raderna en rutt får
+   * (farbaraPassager.ts) och för uppgiften om att en bro över ett sund
+   * öppnas (arFastBro i broar.ts). Samma rader som sträckans karta är byggd
+   * med. Ett namn står bara i en sträcka.
+   */
+  passager(): Passage[]
+  /**
+   * Är allt vatten i kartan hav? Då är en punkt med farbart vatten nära också
+   * nära havet, och inlandsspärren för ruttens ändar frågar kartan
+   * (andenVidHavet i seaPathfinder.ts). Stockholms karta har Mälaren och andra
+   * sjöar som vatten: där är svaret nej, och spärren mäter avståndet till
+   * ledgrafens noder som förut.
+   */
+  readonly baraHav: boolean
+}
+
+const INGA_OMRADEN: Omradesfil = { _meta: { hamtad: '' }, omraden: [] }
+const INGA_BROAR: Brofil = { karta: '', delar: [], register: [], ledningar: [] }
+
+/** Läser filen första gången, sedan samma svar. */
+function enGang<T>(las: () => T): () => T {
+  let v: { varde: T } | null = null
+  return () => (v ??= { varde: las() }).varde
 }
 
 /** En sträcka med en karta som redan är byggd. */
-export function nyStracka(id: string, namn: string, karta: Landmask): Kuststracka {
-  return { id, namn, omfang: karta.omfang, karta, byggd: () => true }
+export function nyStracka(
+  id: string, namn: string, karta: Landmask,
+  skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
+  broar: () => Brofil = () => INGA_BROAR,
+  passager: () => Passage[] = () => [],
+  baraHav = false,
+): Kuststracka {
+  return { id, namn, omfang: karta.omfang, karta, byggd: () => true, skyddsomraden: enGang(skyddsomraden), broar: enGang(broar), passager: enGang(passager), baraHav }
 }
 
 /**
@@ -59,10 +118,16 @@ export function nyStracka(id: string, namn: string, karta: Landmask): Kuststrack
  * kartans yta: stämmer den inte med den byggda kartan kastar första
  * användningen ett fel, hellre än att sträckan väljs för punkter den inte har.
  */
-export function latStracka(id: string, namn: string, omfang: Omfang, bygg: () => Landmask): Kuststracka {
+export function latStracka(
+  id: string, namn: string, omfang: Omfang, bygg: () => Landmask,
+  skyddsomraden: () => Omradesfil = () => INGA_OMRADEN,
+  broar: () => Brofil = () => INGA_BROAR,
+  passager: () => Passage[] = () => [],
+  baraHav = false,
+): Kuststracka {
   let k: Landmask | null = null
   return {
-    id, namn, omfang,
+    id, namn, omfang, baraHav,
     get karta(): Landmask {
       if (k) return k
       const ny = bygg()
@@ -74,10 +139,27 @@ export function latStracka(id: string, namn: string, omfang: Omfang, bygg: () =>
       return k
     },
     byggd: () => k !== null,
+    skyddsomraden: enGang(skyddsomraden),
+    broar: enGang(broar),
+    passager: enGang(passager),
   }
 }
 
-const STOCKHOLMS_STRACKA: Kuststracka = nyStracka('stockholm', 'Stockholms skärgård och Mälaren', STOCKHOLM)
+const STOCKHOLMS_STRACKA: Kuststracka = nyStracka(
+  'stockholm', 'Stockholms skärgård och Mälaren', STOCKHOLM,
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  () => require('./data/tilltradesforbud.json') as Omradesfil,
+  () => {
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const karta = require('./data/broar-i-kartan.json') as Pick<Brofil, 'karta' | 'delar'>
+    const register = (require('./data/broregister.json') as { broar: Brofil['register'] }).broar
+    const ledningar = (require('./data/ledningar.json') as { ledningar: Brofil['ledningar'] }).ledningar
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    return { karta: karta.karta, delar: karta.delar, register, ledningar }
+  },
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  () => (require('./data/farbara-passager.json') as { passager: Passage[] }).passager,
+)
 
 /**
  * Landsort till Västervik. Underlaget finns, men sträckan är INTE med i
@@ -88,10 +170,17 @@ const STOCKHOLMS_STRACKA: Kuststracka = nyStracka('stockholm', 'Stockholms skär
 export const LANDSORT_VASTERVIK: Kuststracka = latStracka(
   landsortVastervik.ID, landsortVastervik.NAMN, landsortVastervik.OMFANG,
   () => skapaLandmask(landsortVastervik.underlag()),
+  landsortVastervik.skyddsomraden,
+  landsortVastervik.broar,
+  landsortVastervik.passager,
+  landsortVastervik.BARA_HAV,
 )
 
 /** Stockholms sträcka, för tester och skript som sätter ihop en egen lista med medStrackor. */
 export const STOCKHOLMS_KUST: Kuststracka = STOCKHOLMS_STRACKA
+
+/** Varje sträcka som har underlag, i drift eller inte, i den ordning de ska stå i listan. För byggskript och tester. */
+export const KANDA_STRACKOR: readonly Kuststracka[] = [STOCKHOLMS_STRACKA, LANDSORT_VASTERVIK]
 
 /** Sträckorna i den ordning de prövas. Den första är den som gäller när ingen karta täcker rutten. */
 let STRACKOR: readonly Kuststracka[] = [STOCKHOLMS_STRACKA]
@@ -286,6 +375,43 @@ export function vidAvskiltVatten(lat: number, lng: number): boolean {
 
 export function andeIVatten(lat: number, lng: number, tillLat: number, tillLng: number): boolean {
   return kartaFor(_last ?? strackaFor(lat, lng, tillLat, tillLng)).andeIVatten(lat, lng, tillLat, tillLng)
+}
+
+// ─── Kartfunktionerna API-lagret använder ────────────────────────────────────
+// Frågorna om en punkt (hasNavigableWaterNear, ruttensAndpunkt och
+// vidAvskiltVatten här ovanför) besvaras i den låsta sträckan, annars i den
+// första som täcker punkten. Den som frågar om en rutts ände ska låsa
+// sträckan där änden söks: vidRuttensAndar i skarv.ts gör det.
+
+/** Ligger punkten i någon kuststräckas yta? */
+export function inMaskCoverage(lat: number, lng: number): boolean {
+  return STRACKOR.some(s => tacker(s, lat, lng))
+}
+
+export function hasNavigableWaterNear(lat: number, lng: number): boolean {
+  return kartaFor(_last ?? strackaFor(lat, lng, lat, lng)).hasNavigableWaterNear(lat, lng)
+}
+
+export function ruttensAndpunkt(lat: number, lng: number): ReturnType<Landmask['ruttensAndpunkt']> {
+  return kartaFor(_last ?? strackaFor(lat, lng, lat, lng)).ruttensAndpunkt(lat, lng)
+}
+
+/**
+ * Håller en sparad väg mot land i de trånga sunden? Samma fråga som kartans
+ * sparadVagHaller, ställd delsträcka för delsträcka när vägen går i två
+ * sträckor (vagIRastervatten här ovanför).
+ */
+export function sparadVagHaller(path: Array<[number, number]>): boolean {
+  return vagIRastervatten(path, { baraSunden: true }).ok
+}
+
+/**
+ * Är en sparad väg räknad före dagens vägsökning? Tidpunkten hör till
+ * sökningens kod, inte till en karta: den är densamma i varje sträcka
+ * (VAGSOKNING_FRAN i landMask.ts).
+ */
+export function sparadForeVagsokningen(sparadVid: string | null | undefined): boolean {
+  return STRACKOR[0]!.karta.sparadForeVagsokningen(sparadVid)
 }
 
 /**

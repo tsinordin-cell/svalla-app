@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   if (process.env.VERCEL_ENV === 'production') notFound()
   const sp = await searchParams
   const sida = sp.sida ?? ''
-  const appsida = ['/upptack', '/feed', '/planera', '/rutter', '/plats/', '/forum', '/topplista', '/profil', '/guide/', '/guider/', '/o/', '/blogg/'].some(p => sida === p || sida.startsWith(p.endsWith('/') ? p : p + '/') || sida.startsWith(p + '?'))
+  const appsida = ['/upptack', '/feed', '/planera', '/rutter', '/plats/', '/forum', '/topplista', '/profil', '/guide/', '/guider/'].some(p => sida === p || sida.startsWith(p.endsWith('/') ? p : p + '/') || sida.startsWith(p + '?'))
   if (sida.startsWith('//') || sida.includes('://')) notFound()
   if (!(sida.startsWith('/designforslag/') || appsida) || sida.startsWith('/designforslag/telefonram')) notFound()
   const w = Math.min(Math.max(Number(sp.w) || 390, 320), 500)

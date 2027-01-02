@@ -44,7 +44,7 @@
  * ruttfil: kör dem med --fil=<fil> så prövas varianterna mot bryggor,
  * tillträdesförbud och kartans kustlinje på samma sätt som de vanliga rutterna.
  *
- * Filen ska räknas om när rutterna, broregistret, brokartan eller något i
+ * Filen ska räknas om när rutterna, broregistret, brokartan, luftledningarna eller något i
  * ruttunderlaget ändras. Testet i src/lib/hojdvarianter.test.ts fäller bygget
  * annars.
  */
@@ -55,7 +55,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { medStangt } from '../src/lib/kuststrackor'
-import { BROAR, arFastBro, broarLangsRutt, type Bro } from '../src/lib/broar'
+import { allaHinder, arFastBro, broarLangsRutt, type Bro } from '../src/lib/broar'
 import { sokIStorreRuta, stangdaPunkter } from '../src/lib/hojdsokning'
 import { HOJDSTEG, kravdHojdM } from '../src/lib/batHojd'
 import { ruttunderlag } from './ruttunderlag'
@@ -78,15 +78,16 @@ export function hojdunderlag(): Record<string, string> {
     ...ruttunderlag(),
     'broregister.json': hash('broregister.json'),
     'broar-i-kartan.json': hash('broar-i-kartan.json'),
+    'ledningar.json': hash('ledningar.json'),
     'precomputed-routes.json (routes)': createHash('sha256').update(JSON.stringify(rutter)).digest('hex'),
   }
 }
 
-/** De fasta broarnas höjder, stigande och utan dubbletter. */
+/** De fasta broarnas och luftledningarnas höjder, stigande och utan dubbletter. */
 export function nivaer(): number[] {
   // En bro som den högsta valbara båten går under behöver aldrig stängas.
   const hogst = kravdHojdM(Math.max(...Object.values(HOJDSTEG).map(s => s.max)))
-  return [...new Set(BROAR.filter(b => arFastBro(b) && b.segelfriHojdM != null && b.segelfriHojdM < hogst).map(b => b.segelfriHojdM!))].sort((a, b) => a - b)
+  return [...new Set(allaHinder().filter(b => arFastBro(b) && b.segelfriHojdM != null && b.segelfriHojdM < hogst).map(b => b.segelfriHojdM!))].sort((a, b) => a - b)
 }
 
 const stangdPa = (bro: Bro, niva: number): boolean =>

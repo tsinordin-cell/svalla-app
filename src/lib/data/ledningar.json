@@ -1,0 +1,793 @@
+{
+ "_kommentar": "Luftledningar över farbart vatten: varje kraftledning i kartdatan som går över vatten i kuststräckans raster. Läses av src/lib/broar.ts och räknas som en fast bro: rutten får en rad med höjden, och höjdvalet lägger vägen runt en ledning som är för låg för båten. linjer: ledningens sträckning över vattnet, [lat, lng, lat, lng, ...], 30 m in över land i varje ände. segelfriHojdM: talet i sjökortet vid ledningen. hojdOkand: true när ingen källa anger höjden, och då säger planeraren det rakt ut. KÄLLOR: läget ur OpenStreetMap (© OpenStreetMaps bidragsgivare, ODbL), läst ur Overture Maps utgåva 2026-12-16.0, lagret base/infrastructure. Höjden ur Sjöfartsverkets sjökort i kartvisaren Fyren. REGLER: en ledning i kartdatan stryks bara när en källa visar att den går i sjökabel (sjökortets tecken för sjökabel, eller att ledningen i Lantmäteriets karta slutar vid stranden); skälet står i strukna. Ritar sjökortet ledningen utan tal, eller har bara Lantmäteriet den, är höjden okänd. Kartdatan är inte komplett: MÄTT 2026-12-31 saknades två av fem ledningar som sjökortet har söder om Landsort. Filen säger därför aldrig att en väg är fri från ledningar.",
+ "ledningar": [
+  {
+   "namn": "Luftledningen norr om Fläsklösa",
+   "linjer": [
+    [
+     59.132094,
+     17.677984,
+     59.133717,
+     17.686408
+    ]
+   ],
+   "segelfriHojdM": 50,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(50)\" vid ledningen över fjärden norr om Fläsklösa. Läget ur OpenStreetMap (väg 38087816)."
+  },
+  {
+   "namn": "Luftledningen över Frösundaviken",
+   "linjer": [
+    [
+     59.535354,
+     17.520994,
+     59.534071,
+     17.522919
+    ],
+    [
+     59.534287,
+     17.522595,
+     59.533645,
+     17.523559
+    ]
+   ],
+   "segelfriHojdM": 20,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(20)\" vid ledningen över Frösundavikens mynning. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Luftledningen vid Toresta",
+   "linjer": [
+    [
+     59.533292,
+     17.524098,
+     59.52977,
+     17.529585
+    ]
+   ],
+   "segelfriHojdM": 35,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(35)\" vid Toresta, där ledningen går över sundet från Frösundaviken. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Norra luftledningen vid Smidö",
+   "linjer": [
+    [
+     59.476806,
+     17.563121,
+     59.476305,
+     17.563711
+    ],
+    [
+     59.476577,
+     17.563391,
+     59.475924,
+     17.564162
+    ],
+    [
+     59.476119,
+     17.563931,
+     59.475543,
+     17.564612
+    ],
+    [
+     59.47589,
+     17.564202,
+     59.473445,
+     17.56709
+    ]
+   ],
+   "segelfriHojdM": 15,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(15)\" vid ledningens norra fäste, över viken norr om Smidö. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Södra luftledningen vid Smidö",
+   "linjer": [
+    [
+     59.473372,
+     17.567176,
+     59.473333,
+     17.567222,
+     59.470171,
+     17.571731
+    ]
+   ],
+   "segelfriHojdM": 25,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(25)\" vid ledningens södra fäste, över sundet vid Smidö. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Luftledningen vid Färjudden",
+   "linjer": [
+    [
+     59.453363,
+     17.582447,
+     59.449829,
+     17.584053
+    ]
+   ],
+   "segelfriHojdM": 16,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(16)\" vid ledningen över Ormsundet vid Färjudden. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Luftledningen mellan Skeppsbacka och Göholmen",
+   "linjer": [
+    [
+     59.432558,
+     17.595932,
+     59.427866,
+     17.589399
+    ]
+   ],
+   "segelfriHojdM": 30,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(30)\" vid Skeppsbacka, där ledningen går över till Göholmen. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Luftledningen mellan Göholmen och Löten",
+   "linjer": [
+    [
+     59.427323,
+     17.588628,
+     59.423611,
+     17.583153
+    ]
+   ],
+   "segelfriHojdM": 35,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(35)\" vid Löten, där ledningen går över från Göholmen. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Luftledningen vid Sjöängen",
+   "linjer": [
+    [
+     59.288621,
+     17.662041,
+     59.287058,
+     17.663333
+    ]
+   ],
+   "segelfriHojdM": 15,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(15)\" vid ledningen över den smala viken. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Västra luftledningen vid Helgö",
+   "linjer": [
+    [
+     59.274709,
+     17.672754,
+     59.272222,
+     17.674472
+    ]
+   ],
+   "segelfriHojdM": 35,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(35)\" vid den västra av två ledningar över sundet söder om Helgö. Läget ur OpenStreetMap (väg 71892564)."
+  },
+  {
+   "namn": "Östra luftledningen vid Helgö",
+   "linjer": [
+    [
+     59.274041,
+     17.680769,
+     59.271759,
+     17.679173
+    ]
+   ],
+   "segelfriHojdM": 35,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(35)\" vid den östra av två ledningar över sundet söder om Helgö. Läget ur OpenStreetMap (väg 83821290)."
+  },
+  {
+   "namn": "Luftledningen vid Vattenverksvägen, östra spannet",
+   "linjer": [
+    [
+     59.417137,
+     17.763264,
+     59.417072,
+     17.76178
+    ]
+   ],
+   "segelfriHojdM": 2,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(2)\" vid spannet mellan holmen och östra stranden. Västra spannet har \"(6)\". Läget ur OpenStreetMap (väg 916384482)."
+  },
+  {
+   "namn": "Luftledningen vid Vattenverksvägen, västra spannet",
+   "linjer": [
+    [
+     59.417066,
+     17.761552,
+     59.417088,
+     17.760493
+    ]
+   ],
+   "segelfriHojdM": 6,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(6)\" vid spannet mellan västra stranden och holmen. Östra spannet har \"(2)\". Läget ur OpenStreetMap (väg 916384482)."
+  },
+  {
+   "namn": "Luftledningen vid Lurudden",
+   "linjer": [
+    [
+     59.285278,
+     17.688203,
+     59.282529,
+     17.686687,
+     59.282527,
+     17.686686
+    ]
+   ],
+   "segelfriHojdM": 8,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(8)\" på båda sidor om viken, vid ledningen. Läget ur OpenStreetMap (väg 83821290)."
+  },
+  {
+   "namn": "Luftledningen till Sundbyholme",
+   "linjer": [
+    [
+     59.275606,
+     17.723595,
+     59.275001,
+     17.723015
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Lantmäteriets karta i visaren Min karta (minkarta.lantmateriet.se), läst 2026-12-31: en kraftledning går från land över det smala vattnet till Sundbyholme. Sjökortet (Fyren, läst 2026-12-31) har ingen ledning och inget tal här. Läget ur OpenStreetMap (väg 660604228)."
+  },
+  {
+   "namn": "Luftledningen vid Igelstakajen",
+   "linjer": [
+    [
+     59.173331,
+     17.665984,
+     59.172554,
+     17.660166
+    ]
+   ],
+   "segelfriHojdM": 42,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(42)\" vid ledningen mellan Oljekajen norra och Igelstakajen. Läget ur OpenStreetMap (väg 1026297108)."
+  },
+  {
+   "namn": "Luftledningen öster om Kiholmen",
+   "linjer": [
+    [
+     59.232164,
+     17.60567,
+     59.231162,
+     17.602562
+    ]
+   ],
+   "segelfriHojdM": 40.5,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(40.5)\" vid ledningen över farleden öster om Kiholmen. Läget ur OpenStreetMap (väg 90482107)."
+  },
+  {
+   "namn": "Luftledningen väster om Kiholmen",
+   "linjer": [
+    [
+     59.230151,
+     17.599386,
+     59.229611,
+     17.597675
+    ]
+   ],
+   "segelfriHojdM": 23.5,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(23.5)\" vid ledningen över vattnet väster om Kiholmen. Läget ur OpenStreetMap (väg 90482107)."
+  },
+  {
+   "namn": "Luftledningen över Rumpsaxvikar",
+   "linjer": [
+    [
+     58.869362,
+     17.88831,
+     58.868415,
+     17.887844
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Lantmäteriets karta i visaren Min karta (minkarta.lantmateriet.se), läst 2026-12-31: en kraftledning går över vikens östra kant. Sjökortet (Fyren, läst 2026-12-31) har ingen ledning och inget tal här. Läget ur OpenStreetMap (väg 225024786)."
+  },
+  {
+   "namn": "Luftledningen vid Lugnet",
+   "linjer": [
+    [
+     59.645117,
+     17.508871,
+     59.644634,
+     17.512469
+    ],
+    [
+     59.645366,
+     17.508856,
+     59.644888,
+     17.512447
+    ],
+    [
+     59.644894,
+     17.508869,
+     59.644416,
+     17.51247
+    ],
+    [
+     59.64428,
+     17.507496,
+     59.643636,
+     17.511539
+    ],
+    [
+     59.643916,
+     17.512001,
+     59.644427,
+     17.508788
+    ]
+   ],
+   "segelfriHojdM": 12.7,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(12.7)\" vid ledningen över sundet. Kartdatan har fem linjer i bredd här, sjökortet ritar en. Läget ur OpenStreetMap (väg 150685268, väg 150690587, väg 209175131, väg 307398783, väg 41983392)."
+  },
+  {
+   "namn": "Luftledningen vid Sjöhagen",
+   "linjer": [
+    [
+     59.645286,
+     17.593256,
+     59.647497,
+     17.599373
+    ],
+    [
+     59.647737,
+     17.598954,
+     59.645537,
+     17.592804
+    ]
+   ],
+   "segelfriHojdM": 22,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(22)\" vid Sjöhagen, vid ledningen över sundet. Läget ur OpenStreetMap (väg 307398783, väg 41983392)."
+  },
+  {
+   "namn": "Luftledningen vid Getholmen i Upplands-Bro",
+   "linjer": [
+    [
+     59.618943,
+     17.66956,
+     59.616343,
+     17.666144
+    ],
+    [
+     59.615794,
+     17.665413,
+     59.614728,
+     17.663965
+    ]
+   ],
+   "segelfriHojdM": 24,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(24)\" vid ledningen som går över sundet och över Getholmen. Läget ur OpenStreetMap (väg 58572943)."
+  },
+  {
+   "namn": "Luftledningen vid Tärnsund",
+   "linjer": [
+    [
+     59.523254,
+     17.815956,
+     59.522893,
+     17.817755
+    ],
+    [
+     59.523902,
+     17.815071,
+     59.523655,
+     17.816305
+    ],
+    [
+     59.523804,
+     17.815563,
+     59.523359,
+     17.817781
+    ],
+    [
+     59.523106,
+     17.817807,
+     59.523578,
+     17.815513
+    ]
+   ],
+   "segelfriHojdM": 26.5,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(26.5)\" vid Tärnsund, vid ledningen över Stäketsundet. Läget ur OpenStreetMap (väg 24354860, väg 26190015, väg 32627327)."
+  },
+  {
+   "namn": "Luftledningen söder om Munkholmen",
+   "linjer": [
+    [
+     59.51948,
+     17.821533,
+     59.518823,
+     17.822093,
+     59.517033,
+     17.823686
+    ],
+    [
+     59.519789,
+     17.822466,
+     59.518712,
+     17.823326,
+     59.518586,
+     17.823423
+    ],
+    [
+     59.518797,
+     17.823258,
+     59.518712,
+     17.823326,
+     59.517217,
+     17.824474
+    ],
+    [
+     59.517073,
+     17.824156,
+     59.51864,
+     17.822925,
+     59.518808,
+     17.822792
+    ],
+    [
+     59.518597,
+     17.822959,
+     59.51864,
+     17.822925,
+     59.51972,
+     17.822071
+    ]
+   ],
+   "segelfriHojdM": 8,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(8)\" vid Munkholmens sydspets, där ledningen går över holmarna söderut. Läget ur OpenStreetMap (väg 24354860, väg 26190015, väg 32627327)."
+  },
+  {
+   "namn": "Luftledningarna vid Forsmarks kärnkraftverk",
+   "linjer": [
+    [
+     60.401107,
+     18.172466,
+     60.40039,
+     18.170613
+    ],
+    [
+     60.402902,
+     18.170336,
+     60.402003,
+     18.167976
+    ],
+    [
+     60.402536,
+     18.170541,
+     60.401902,
+     18.1689
+    ],
+    [
+     60.40131,
+     18.172107,
+     60.40081,
+     18.170496
+    ],
+    [
+     60.401056,
+     18.169879,
+     60.401675,
+     18.171879
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "OpenStreetMap har fem kraftledningar över kylvattenkanalen. Sjökortet (Fyren, läst 2026-12-31) visar land här, och Lantmäteriets karta (Min karta, läst 2026-12-31) ritar inga ledningar inom verkets område. Ingen källa anger höjden. Läget ur OpenStreetMap (väg 198979558, väg 198979559, väg 198979561, väg 198979565, väg 198979569)."
+  },
+  {
+   "namn": "Luftledningen vid Mårtens holme",
+   "linjer": [
+    [
+     59.296246,
+     18.239571,
+     59.298291,
+     18.240387
+    ],
+    [
+     59.29872,
+     18.240554,
+     59.300776,
+     18.241346
+    ]
+   ],
+   "segelfriHojdM": 30,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(30)\" vid ledningen över Lännerstasundet, som går över Mårtens holme. Läget ur OpenStreetMap (väg 1544388441)."
+  },
+  {
+   "namn": "Luftledningen vid Farstabron",
+   "linjer": [
+    [
+     59.320122,
+     18.349812,
+     59.321336,
+     18.347244
+    ]
+   ],
+   "segelfriHojdM": 24,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(24)\" vid tecknet för luftledning intill Farstabron, på sydöstra sidan. Läget ur OpenStreetMap (väg 175720977)."
+  },
+  {
+   "namn": "Luftledningen över Kilsvikens mynning",
+   "linjer": [
+    [
+     59.330721,
+     18.309893,
+     59.330191,
+     18.307764
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: sjökortet ritar ledningen men anger ingen höjd. Lantmäteriets karta (Min karta, läst 2026-12-31) har kraftledningen över vikens mynning vid Fiskartorpet. Läget ur OpenStreetMap (väg 209669302)."
+  },
+  {
+   "namn": "Luftledningen över Skeppsdalsström",
+   "linjer": [
+    [
+     59.296047,
+     18.472818,
+     59.295615,
+     18.470146
+    ]
+   ],
+   "segelfriHojdM": 25,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(25)\" vid ledningen över rännan. Läget ur OpenStreetMap (väg 27444405)."
+  },
+  {
+   "namn": "Luftledningen vid Lagnöhuvud",
+   "linjer": [
+    [
+     59.295603,
+     18.441788,
+     59.295758,
+     18.439978
+    ]
+   ],
+   "segelfriHojdM": 25,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(25)\" vid Lagnöhuvud, vid ledningen över sundet. Läget ur OpenStreetMap (väg 27444405)."
+  },
+  {
+   "namn": "Luftledningen mellan Getholmen och Storholmen",
+   "linjer": [
+    [
+     59.296998,
+     18.428088,
+     59.298889,
+     18.423656
+    ],
+    [
+     59.299146,
+     18.423054,
+     59.300414,
+     18.42009
+    ]
+   ],
+   "segelfriHojdM": 15,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(15)\" vid ledningens nordvästra fäste. Ledningen går över Getholmen till Storholmen och har ett tal. Läget ur OpenStreetMap (väg 27444405)."
+  },
+  {
+   "namn": "Luftledningen vid Roparören",
+   "linjer": [
+    [
+     60.279017,
+     18.356965,
+     60.280264,
+     18.358577
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: sjökortet ritar ledningen men anger ingen höjd. Lantmäteriets karta (Min karta, läst 2026-12-31) har kraftledningen över viken vid Roparören. Läget ur OpenStreetMap (väg 1262317789)."
+  },
+  {
+   "namn": "Luftledningen i Hallstaviks hamn",
+   "linjer": [
+    [
+     60.059842,
+     18.589154,
+     60.059576,
+     18.587724
+    ]
+   ],
+   "segelfriHojdM": 40,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(40)\" vid ledningen över hamnbassängen. Läget ur OpenStreetMap (väg 169024910)."
+  },
+  {
+   "namn": "Luftledningen vid Granlund",
+   "linjer": [
+    [
+     60.078774,
+     18.581969,
+     60.079268,
+     18.588704
+    ]
+   ],
+   "segelfriHojdM": 41,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(41)\" vid ledningen över rännan norr om Hallstavik. Läget ur OpenStreetMap (väg 168908160)."
+  },
+  {
+   "namn": "Södra luftledningen vid Edslösa",
+   "linjer": [
+    [
+     59.382284,
+     18.486774,
+     59.382945,
+     18.48625
+    ]
+   ],
+   "segelfriHojdM": 16,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(16)\" vid ledningen över det smala näset i viken. Läget ur OpenStreetMap (väg 160452549)."
+  },
+  {
+   "namn": "Norra luftledningen vid Edslösa",
+   "linjer": [
+    [
+     59.387182,
+     18.480363,
+     59.387559,
+     18.47917
+    ]
+   ],
+   "segelfriHojdM": 12,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(12)\" vid ledningen över den smala viken. Läget ur OpenStreetMap (väg 160452549)."
+  },
+  {
+   "namn": "Luftledningen söder om Klykskär",
+   "linjer": [
+    [
+     60.290095,
+     18.544963,
+     60.290566,
+     18.543929
+    ],
+    [
+     60.291579,
+     18.543012,
+     60.292151,
+     18.543447,
+     60.292285,
+     18.543539
+    ],
+    [
+     60.293039,
+     18.544458,
+     60.293039,
+     18.544458,
+     60.293796,
+     18.543891,
+     60.293841,
+     18.543876
+    ],
+    [
+     60.293794,
+     18.543892,
+     60.293796,
+     18.543891,
+     60.294501,
+     18.543649
+    ],
+    [
+     60.296076,
+     18.542028,
+     60.296148,
+     18.541907,
+     60.296117,
+     18.540654
+    ]
+   ],
+   "segelfriHojdM": 7,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(7)\" vid Klykskär, där ledningen går över holmarna söderut. Läget ur OpenStreetMap (väg 273054584)."
+  },
+  {
+   "namn": "Luftledningen vid Bergängen",
+   "linjer": [
+    [
+     59.912551,
+     18.925902,
+     59.912535,
+     18.927324
+    ]
+   ],
+   "segelfriHojdM": null,
+   "hojdOkand": true,
+   "kalla": "Lantmäteriets karta i visaren Min karta (minkarta.lantmateriet.se), läst 2026-12-31: en kraftledning går tvärs över sundet mellan Byfjärden och Södersundet, vid Bergängen. Sjökortet (Fyren, läst 2026-12-31) har ingen ledning och inget tal här. Läget ur OpenStreetMap (väg 1214141267)."
+  },
+  {
+   "namn": "Luftledningen mellan Norra och Södra Lönnskär",
+   "linjer": [
+    [
+     59.763598,
+     19.146815,
+     59.764309,
+     19.146677
+    ]
+   ],
+   "segelfriHojdM": 11,
+   "hojdOkand": false,
+   "kalla": "Sjöfartsverkets sjökort i kartvisaren Fyren (geokatalog.sjofartsverket.se/kartvisarefyren, lagret Sjökortsbakgrund), läst 2026-12-31: \"(11)\" vid ledningen över sundet mellan Norra och Södra Lönnskär. Läget ur OpenStreetMap (väg 292969767)."
+  }
+ ],
+ "strukna": [
+  {
+   "vid": [
+    59.4325,
+    17.611
+   ],
+   "plats": "Skeppsbackasundet",
+   "osm": "väg 83821306",
+   "skal": "Läst 2026-12-31: sjökortet har sjökabel här, och Lantmäteriets karta har ingen ledning över sundet."
+  },
+  {
+   "vid": [
+    59.4094,
+    18.2946
+   ],
+   "plats": "mellan Broknäs och Kullö",
+   "osm": "väg 83705073",
+   "skal": "Läst 2026-12-31: sjökortet har sjökablar här, och Lantmäteriets ledningar slutar vid stränderna."
+  },
+  {
+   "vid": [
+    59.1617,
+    18.3966
+   ],
+   "plats": "Vinåkersviken",
+   "osm": "väg 83810733",
+   "skal": "Läst 2026-12-31: sjökortet har ingen luftledning, och Lantmäteriets ledning slutar vid stranden."
+  },
+  {
+   "vid": [
+    59.2918,
+    18.4767
+   ],
+   "plats": "Nykvarn på Värmdö",
+   "osm": "väg 335454555",
+   "skal": "Läst 2026-12-31: sjökortet har sjökabel här, och Lantmäteriets ledning slutar vid stranden."
+  },
+  {
+   "vid": [
+    59.7595,
+    19.1235
+   ],
+   "plats": "Tjocköfjärden",
+   "osm": "väg 292969758",
+   "skal": "Läst 2026-12-31: sjökortet har ingen luftledning, och Lantmäteriets karta har ingen ledning över fjärden."
+  },
+  {
+   "vid": [
+    59.7584,
+    19.1433
+   ],
+   "plats": "Södra Lönnskär",
+   "osm": "väg 292969767",
+   "skal": "Läst 2026-12-31: sjökortet har en sjökabel som går i land här, och Lantmäteriets ledning slutar vid stranden."
+  }
+ ]
+}

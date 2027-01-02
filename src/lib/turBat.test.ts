@@ -4,7 +4,7 @@ import type { PassageForKlient } from './farbaraPassager'
 
 const bro = (namn: string, hojd: number | null, mer: Partial<PassageForKlient> = {}): PassageForKlient => ({
   namn, maxDjupM: null, skyltad: false, segelfriHojdM: hojd, oppningsbarBro: null,
-  broMedOkandHojd: null, bro: true, anmarkning: null, broNamn: null, ...mer,
+  broMedOkandHojd: null, bro: true, ledning: false, anmarkning: null, broNamn: null, ...mer,
 })
 
 const KORT: [number, number][] = [[59.3, 18.1], [59.4, 18.3]]
@@ -113,7 +113,7 @@ describe('turForBat', () => {
     }
     const v = turForBat(okand, 14)
     expect(v.besked?.ton).toBe('danger')
-    expect(v.besked?.text).toContain('saknas i vårt register')
+    expect(v.besked?.text).toContain('Vägen går ändå under en bro eller luftledning där vi inte känner höjden.')
   })
 
   it('en tur utan låga broar har inga steg och inget besked', () => {

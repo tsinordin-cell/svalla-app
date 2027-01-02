@@ -6,6 +6,7 @@ import strandmask from './data/land-strandmask.json'
 import finmask from './data/land-finmask.json'
 import zoner from './data/passagezoner.json'
 import hamnlagen from './data/hamnlagen.json'
+import soderHamnlagen from './data/strackor/landsort-vastervik/hamnlagen.json'
 import fardiga from './data/precomputed-routes.json'
 import { findRasterPath, strandmaskLage, vagIRastervatten } from './landMask'
 import { DEPARTURES } from './planner-client'
@@ -18,7 +19,7 @@ import { DEPARTURES } from './planner-client'
  * meter. De använder inte vägsökningens egen kontroll, så ett fel i den syns här.
  */
 
-const R = raster as { bbox: { s: number; w: number }; cellLat: number; cellLng: number; rows: number; cols: number; bits: string }
+const R = raster as { bbox: { s: number; w: number; n: number; e: number }; cellLat: number; cellLng: number; rows: number; cols: number; bits: string }
 const F = strandmask as { _meta: { marginalM: number; radieRutor: number; rutor: number; raster: string; hamnar: string }; rows: number; cols: number; data: string }
 const BITS = Buffer.from(R.bits, 'base64')
 const filLand = (i: number): boolean => (BITS[i >> 3]! & (1 << (i & 7))) !== 0
@@ -103,7 +104,17 @@ describe('land-strandmask.json hör ihop med land-raster.json och hamnarna', () 
     // Fingeravtrycken skrivs av scripts/bygg-strandmask.mjs. Faller det här har
     // rastret ändrats eller en hamn flyttats utan att strandmasken byggts om.
     // Kör: node scripts/bygg-strandmask.mjs, och räkna sedan om rutterna.
-    const h = (hamnlagen as unknown as { hamnar: Record<string, { lage: [number, number] }> }).hamnar
+    const h: Record<string, { lage: [number, number] }> = { ...(hamnlagen as unknown as { hamnar: Record<string, { lage: [number, number] }> }).hamnar }
+    // En grannsträcka i drift har hamnar i överlappet, och de ska ha vatten vid bryggan också i den här kartan
+    // (hamnarInom i scripts/lib/stracka.mjs). En sträcka som inte är i drift rör inte det här underlaget.
+    const granne = soderHamnlagen as unknown as { _meta: { iDrift: boolean }; hamnar: Record<string, { lage: [number, number] }> }
+    if (granne._meta.iDrift === true) {
+      for (const [id, x] of Object.entries(granne.hamnar)) {
+        if (x.lage[0] < R.bbox.s || x.lage[0] >= R.bbox.n || x.lage[1] < R.bbox.w || x.lage[1] >= R.bbox.e) continue
+        expect(h[id], `${id} står i två hamnlagen.json`).toBeUndefined()
+        h[id] = x
+      }
+    }
     const lagen = Object.keys(h).sort().map(id => `${id}:${h[id]!.lage[0]},${h[id]!.lage[1]}`).join('|')
     expect(F._meta.raster).toBe(avtryck(R.bits))
     expect(F._meta.hamnar).toBe(avtryck(lagen))

@@ -70,7 +70,7 @@
  * post, vilket håll rutten än frågas åt, och vägen vänds sist.
  */
 import skarvdata from './data/strackor/skarvar.json'
-import { kuststrackor, tacker, type Kuststracka } from './kuststrackor'
+import { iStracka, kuststrackor, strackaFor, tacker, type Kuststracka } from './kuststrackor'
 
 export type Punkt = [number, number]
 
@@ -164,6 +164,28 @@ export function overgangFor(lat1: number, lng1: number, lat2: number, lng2: numb
     }
   }
   return null
+}
+
+/**
+ * Sträckan där ruttens start söks och den där målet söks. Samma sträcka två
+ * gånger när rutten går i en sträcka. API-lagret frågar kartan om ruttens
+ * ändar (vatten intill, avskilt vatten, var rutten börjar), och svaret ska
+ * komma ur samma karta som sökningen använder för den änden.
+ */
+export function andarnasStrackor(lat1: number, lng1: number, lat2: number, lng2: number): [Kuststracka, Kuststracka] {
+  const o = overgangFor(lat1, lng1, lat2, lng2)
+  if (o) return o.borjarI === 'a' ? [o.a, o.b] : [o.b, o.a]
+  const s = strackaFor(lat1, lng1, lat2, lng2)
+  return [s, s]
+}
+
+/** Ställer frågan om ruttens start och om dess mål, var och en i sin sträckas karta (andarnasStrackor). */
+export function vidRuttensAndar<T>(
+  lat1: number, lng1: number, lat2: number, lng2: number,
+  fraga: (lat: number, lng: number) => T,
+): [T, T] {
+  const [s1, s2] = andarnasStrackor(lat1, lng1, lat2, lng2)
+  return [iStracka(s1, () => fraga(lat1, lng1)), iStracka(s2, () => fraga(lat2, lng2))]
 }
 
 /** Ligger punkten i sträckan, med plats för en sökning runt om? */

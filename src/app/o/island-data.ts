@@ -375,8 +375,8 @@ export const ISLANDS: Island[] = [
     restaurants: [
       // KÄLLA: https://www.sandhamn.com/sv/restauranger-och-barer/segelsalen — "Vi serverar en särskilt framtagen meny med fokus på säsongens råvaror", "Boka gärna bord i förväg" (läst 2026-09-27)
       { name: 'Segelsalen, Sandhamn Seglarhotell', type: 'Restaurang', desc: 'Seglarhotellets matsal med säsongsmeny. Boka gärna bord i förväg.', websiteUrl: 'https://www.sandhamn.com/sv/restauranger-och-barer/segelsalen' },
-      // KÄLLA: https://sandhamns-vardshus.se/ — "Sandhamns Värdshus anno 1672", "Puben Här är hjärtat på Värdshuset! Öppet året runt.", "Restaurangen Med en magisk utsikt över hamnen" (läst 2026-09-27)
-      { name: 'Sandhamns Värdshus', type: 'Restaurang', desc: 'Värdshus anno 1672 med pub öppen året runt och restaurang med utsikt över hamnen.', websiteUrl: 'https://sandhamns-vardshus.se' },
+      // KÄLLA: https://sandhamns-vardshus.se/ — "Sandhamns Värdshus anno 1672", "Puben Här är hjärtat på Värdshuset! Öppet året runt.", "Restaurangen Med en magisk utsikt över hamnen" (läst 2026-09-27); https://sandhamns-vardshus.se/ppettider-i-jul/ — "Mellan 11 januari – 25 februari har vi vinterstängt."; "Vi välkomnar våra gäster igen fredagen 26 februari klockan 16.00" (läst 2026-12-31)
+      { name: 'Sandhamns Värdshus', type: 'Restaurang', desc: 'Värdshus anno 1672 med pub som är öppen större delen av året och restaurang med utsikt över hamnen. Det är vinterstängt 11 januari till 25 februari 2027, och värdshuset öppnar igen den 26 februari.', websiteUrl: 'https://sandhamns-vardshus.se' },
       // Sands Bistro är struken: sandshotell.se nämner ingen bistro för allmänheten 2026, och namnet kom från bokningssajter (förbjudna källor).
       // Rättad 2026-11-25 (runda 12, ub01-k014): säsongen står med året, som sidan anger den; «Säsong maj till september» lät som en stående säsong.
       // KÄLLA: https://www.dykarbaren.se/ — "DYKARBAREN SANDHAMN", "Vi erbjuder endast bordsbokning inomhus då vår uteservering inte helt går att vädersäkra", "Öppet 2026", "säsong maj – september" (läst 2026-11-25)
