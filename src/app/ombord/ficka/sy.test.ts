@@ -1,3 +1,4 @@
+import { VAXHOLM } from '../linjer'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ALLA_TURER } from '../linjer'
@@ -47,6 +48,17 @@ describe('Thorkel i fickan, hopsydd i telefonen', () => {
     const nu = d('hasselud').fran - 0.5
     expect(rattaTill(d('fjader').fran, nu, D, m.langd) ?? nu).toBeGreaterThanOrEqual(d('fjader').till)
   })
+  it('hoppar inte över en kort historia när båten är tjugo sekunder före', () => {
+    for (const e of D.filter(x => !x.id.startsWith('snack-') && x.talar - x.fran >= 10 && x.till - x.talar < 15)) {
+      // Klockan ringer: han får fortsätta. I tystnaden före: han hoppar till just före historien.
+      expect(rattaTill(e.till + 5, e.fran + 2, D, m.langd, SLARV_PLATS), e.id).toBeNull()
+      expect(rattaTill(e.till + 5, e.fran - 20, D, m.langd, SLARV_PLATS) ?? e.fran, e.id).toBeLessThanOrEqual(e.talar)
+    }
+  })
+  it('säger inte något en gång till bara för att man lyssnade om på något äldre', () => {
+    const b = D.find(d => d.id === 'hasselud')!, a = d('fjader')
+    expect(rattaTill(b.till + 5, a.till + 1, D, m.langd, SLARV_PLATS, b.till)).toBeCloseTo(b.till + 5)
+  })
   it('går vidare till där båten är efter ett samtal, men aldrig bakåt', () => {
     expect(efterAvbrott(m.langd - 30, 100, D, m.langd)).toBeGreaterThan(100)
     expect(efterAvbrott(100, 150, D, m.langd)).toBeNull()
@@ -66,5 +78,12 @@ describe('Thorkel i fickan, hopsydd i telefonen', () => {
     }
     expect(Math.max(...ringt.values()), JSON.stringify([...ringt])).toBeLessThanOrEqual(2)
     expect(new Set(sagt).size).toBe(sagt.length)
+  })
+})
+
+describe('bara det man missade', () => {
+  it('har hälsningen och de valda historierna, i ordning och utan småprat', () => {
+    const m = monster(VAXHOLM, 'hem', '55', 'sv', false, true, undefined, false, ['fjader', 'kvarn'])
+    expect(m.stygn.filter(s => s.id !== null).map(s => s.id)).toEqual(['hej', 'fjader', 'kvarn'])
   })
 })

@@ -21,8 +21,9 @@ const INGANG = 1105 / 44_100
 export type Stygn = { id: string | null; src: string; sek: number; langd: number }
 
 /** Var allt ligger på turen, efter tidtabellen. `klocka` är hur långt skeppsklockans ljud är, i sekunder. */
-export function monster(l: Linje, r: Riktning, t: Tur, s: Sprak, barn: boolean, ringer: boolean, klocka = 2.4, bara = false): { stygn: Stygn[]; langd: number } {
-  const p = bara && !barn ? baraOarna(planFor(l, r, t, s), l) : medSnack(l, r, t, s, barn), stygn: Stygn[] = []
+export function monster(l: Linje, r: Riktning, t: Tur, s: Sprak, barn: boolean, ringer: boolean, klocka = 2.4, bara = false, nya?: string[]): { stygn: Stygn[]; langd: number } {
+  const hela = bara && !barn ? baraOarna(planFor(l, r, t, s), l) : medSnack(l, r, t, s, barn)
+  const p = nya ? hela.filter(([id]) => id === 'hej' || id === 'slut' || nya.includes(id)) : hela, stygn: Stygn[] = []
   let fritt = 0
   p.forEach(([id, minut], i) => {
     const egen = barn ? ljudnyckel(l, s, `barn-${id}`, r) : '', f = l.ljud[egen] ?? l.ljud[ljudnyckel(l, s, id, r)]!
