@@ -4,7 +4,7 @@ import ShareButton from '@/components/ShareButton'
 import GuideUppskattning from '@/components/GuideUppskattning'
 import Foto from './Foto'
 import { Avsnittsvy, BlockVy, Slut, Veckor } from './delar'
-import { Bildbok, avsnittsfoto, rubrikVeckor, veckorUr, type Underlag } from '@/lib/guide/underlag'
+import { Bildbok, avsnittsfoto, rubrikVeckor, sidokort, veckorUr, type Underlag } from '@/lib/guide/underlag'
 import './guide.css'
 
 /** Så många rubriker visas som knappar direkt. Resten ligger bakom "Visa fler rubriker". */
@@ -26,6 +26,13 @@ export default function GuideVy({ u }: { u: Underlag }) {
   const medFoto = unika.length > 1 ? unika : []
   const utan = kort.filter(k => !medFoto.includes(k))
   const piller = (rad: typeof utan) => <div className="gd-piller">{rad.map(({ a }) => <a key={a.id} href={`#${a.id}`}>{a.rubrik}</a>)}</div>
+  // Textavsnitten får ett foto var, aldrig samma två gånger och aldrig ett som kommer under "Fler guider".
+  const visade = new Set([topp, ...medFoto.map(k => k.foto), ...u.relaterade.map(r => r.foto)].flatMap(f => (f ? [f.url] : [])))
+  const bredvid = new Map(kort.map(({ a }) => {
+    const k = sidokort(a, u.guide.slug, visade)
+    if (k) visade.add(k.foto.url)
+    return [a.id, k] as const
+  }))
   return (
     <div className="gd">
       <header className={topp ? 'gd-topp' : 'gd-topp gd-utanfoto'}>
@@ -71,12 +78,21 @@ export default function GuideVy({ u }: { u: Underlag }) {
             )}
           </nav>
         )}
-        {kort.map(({ a }) => (
-          <section key={a.id} id={a.id} className="gd-avsnitt">
-            <h2 className="gd-h2">{a.rubrik}</h2>
-            <Avsnittsvy block={a.block} bok={bok} guide={u.guide.slug} utanFoto={/stängt/i.test(a.rubrik)} />
-          </section>
-        ))}
+        {kort.map(({ a }) => {
+          const sida = bredvid.get(a.id)
+          const text = <Avsnittsvy block={a.block} bok={bok} guide={u.guide.slug} utanFoto={/stängt/i.test(a.rubrik)} />
+          return (
+            <section key={a.id} id={a.id} className="gd-avsnitt">
+              <h2 className="gd-h2">{a.rubrik}</h2>
+              {sida ? (
+                <div className="gd-bredvid">
+                  <div>{text}</div>
+                  <Link href={sida.href} className="gd-sidokort"><Foto bild={bok.ta(sida.text, sida.foto)} /><b>{sida.text}</b><Icon name="arrowRight" size={18} stroke={2.2} /></Link>
+                </div>
+              ) : text}
+            </section>
+          )
+        })}
         <Slut u={u} bok={bok} />
       </div>
     </div>

@@ -1958,6 +1958,11 @@ const F: [string, string, number, number, number][] = [
 ["Ängsö kyrka, Ängsön 2.jpg","da",8,436,0],
 ["Ängsö slott sett från parken.jpg","c7",6,437,0],
 ["Gudhjem harbour.jpg","30",10,438,1],
+["Gamla brandstationen Vaxholm January 2026 02.jpg","10",8,16,0],
+["Vaxholm January 2026 03.jpg","3f",8,16,0],
+["Badholmen, Vaxholm in winter - panoramio.jpg","7a",2,22,0],
+["Winter in Vaxholm - panoramio (1).jpg","5c",2,22,0],
+["Winter in Vaxholm - panoramio (9).jpg","be",2,22,0],
 ]
 type Rad = [number | null, (number | null)[], Record<string, number>, (number | null)[], Record<string, number>]
 const D: Record<string, Rad> = {

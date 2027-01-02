@@ -5,7 +5,7 @@ import { utanHtmlKommentarer } from '@/lib/htmlKommentarer'
 import { filbild } from '@/lib/platsbilder'
 import { allText, delaGuide, renText } from './delaGuide'
 import { TOPPFOTO } from './toppfoto'
-import { TID_PA_ON, guideFoto, hamtaUnderlag } from './underlag'
+import { TID_PA_ON, guideFoto, hamtaUnderlag, oFoto, sidokort } from './underlag'
 
 // Mellanslag och kolon räknas inte: delningen sätter ihop namn och text på nytt.
 const jamfor = (t: string) => t.replace(/[\s:]+/g, '')
@@ -59,6 +59,22 @@ describe('staplarna med tid på ön', () => {
     for (const [slug, oar] of Object.entries(TID_PA_ON)) {
       const text = getGuideContent(slug)
       for (const dagar of Object.values(oar)) for (const dag of Object.keys(dagar)) expect(text, dag).toContain(dag)
+    }
+  })
+})
+
+describe('fotot bredvid textavsnitten', () => {
+  it('länkar till en guide eller ö som finns, och visas aldrig två gånger', () => {
+    const guider = new Set(PUBLICERADE_GUIDER.map(g => `/guider/${g.slug}`))
+    for (const g of PUBLICERADE_GUIDER) {
+      const visade = new Set<string>()
+      for (const a of hamtaUnderlag(g.slug)?.avsnitt ?? []) {
+        const k = sidokort(a, g.slug, visade)
+        if (!k) continue
+        expect(visade.has(k.foto.url), `${g.slug}: ${a.rubrik}`).toBe(false)
+        expect(guider.has(k.href) || (k.href.startsWith('/o/') && !!oFoto(k.href.slice(3))), k.href).toBe(true)
+        visade.add(k.foto.url)
+      }
     }
   })
 })

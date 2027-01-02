@@ -131,6 +131,36 @@ export function avsnittsfoto(a: Avsnitt): Foto | null {
   return null
 }
 
+/** Kortet bredvid ett textavsnitt: fotot visar guiden eller ön som avsnittet själv länkar till. */
+export type Sidokort = { href: string; text: string; foto: Foto }
+
+/**
+ * Ett avsnitt med bara text får ett foto, så att långa guider inte blir en vägg av text.
+ * Fotot hämtas från den första guide eller ö som avsnittet länkar till och som inte redan har visats.
+ * Annars från ön som står i rubriken. Avsnitt med egna kort, listor eller tabeller får inget.
+ */
+export function sidokort(a: Avsnitt, guide: string, visade: Set<string>): Sidokort | null {
+  if (!a.block.some(b => b.typ === 'p') || /stängt/i.test(a.rubrik)) return null
+  for (let i = 0; i < a.block.length; i++) {
+    const b = a.block[i]
+    if (b?.typ === 'ra' || (b?.typ === 'lista' && b.punkter.every(p => p.titel))) return null
+    if (b?.typ === 'h3' && (oRubrik(b, a.block[i + 1]) || b.lank?.startsWith('/upptack/'))) return null
+  }
+  const ny = (href: string, text: string, foto: Foto | null): Sidokort | null => (foto && !visade.has(foto.url) ? { href, text, foto } : null)
+  const stycken = a.block.map(b => (b.typ === 'lista' ? b.punkter.map(p => p.text).join(' ') : b.typ === 'ra' ? '' : b.html)).join(' ')
+  for (const m of stycken.matchAll(/<a\b[^>]*href="\/(guider|o)\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const [, del, slug = '', html = ''] = m
+    const text = html.replace(/<[^>]+>/g, '').trim()
+    const g = del === 'guider' ? GUIDER.find(x => x.slug === slug && x.slug !== guide) : undefined
+    const o = del === 'o' ? ALL_ISLANDS.find(x => x.slug === slug) : undefined
+    const k = g ? ny(`/guider/${slug}`, g.title.split(':')[0] ?? text, guideFoto(slug)) : o ? ny(`/o/${slug}`, o.name, oFoto(slug)) : null
+    if (k) return k
+  }
+  const ord = a.rubrik.split(/[^\p{L}]+/u)
+  const o = ALL_ISLANDS.find(x => x.name.length > 3 && ord.includes(x.name))
+  return o ? ny(`/o/${o.slug}`, o.name, oFoto(o.slug)) : null
+}
+
 export type Huvud = { slug: string; title: string; excerpt: string; category: string; readTime: string; datum?: string }
 /** Knapparna till öarna och grannguiderna i säsongen finns på dagens sida och ska finnas kvar. */
 export type Vidare = { href: string; text: string; foto: Foto | null }
