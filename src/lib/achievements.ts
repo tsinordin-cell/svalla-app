@@ -78,39 +78,19 @@ function isSummer2026(iso: string | null | undefined): boolean {
 }
 
 // ── Streak — antal veckor i rad med minst en tur ──────────────────────────────
-function isoWeekKey(d: Date): string {
-  const jan1 = new Date(d.getFullYear(), 0, 1)
-  const week = Math.ceil((((d.getTime() - jan1.getTime()) / 86_400_000) + jan1.getDay() + 1) / 7)
-  return `${d.getFullYear()}-W${String(week).padStart(2, '0')}`
+/** Veckans löpnummer, måndag till söndag. Räknas i dagar sedan 1970, så att årsskiftet inte bryter serien. */
+function veckoNr(d: Date): number {
+  const dag = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000
+  return Math.floor((dag + 3) / 7) // 1970-01-01 var en torsdag
 }
 
 export function calcStreak(trips: TripForAch[]): number {
-  if (trips.length === 0) return 0
-  const weeks = new Set(trips.map(t => isoWeekKey(new Date(t.created_at))))
-  const sorted = [...weeks].sort((a, b) => b.localeCompare(a))
-
-  const now         = new Date()
-  const currentWeek = isoWeekKey(now)
-  const prevWeekDate = new Date(now); prevWeekDate.setDate(prevWeekDate.getDate() - 7)
-  const prevWeek    = isoWeekKey(prevWeekDate)
-
-  if (!weeks.has(currentWeek) && !weeks.has(prevWeek)) return 0
-
+  const veckor = new Set(trips.map(t => veckoNr(new Date(t.created_at))))
+  const nu = veckoNr(new Date())
+  // Har du inte varit ute än den här veckan lever serien från förra veckan.
+  let vecka = veckor.has(nu) ? nu : nu - 1
   let streak = 0
-  let check  = weeks.has(currentWeek) ? currentWeek : prevWeek
-
-  for (const week of sorted) {
-    if (week === check) {
-      streak++
-      // Step back one week
-      const parts = check.split('-W')
-      const yr = Number(parts[0]), wk = Number(parts[1])
-      const d = new Date(yr, 0, 1 + (wk - 1) * 7 - 7)
-      check = isoWeekKey(d)
-    } else {
-      break
-    }
-  }
+  while (veckor.has(vecka)) { streak++; vecka-- }
   return streak
 }
 
