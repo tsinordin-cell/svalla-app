@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, it, expect } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import { ACHIEVEMENTS, calcStreak, computeUnlocked, markenAttVisa, totalDistanceNM, type TripForAch } from './achievements'
 
 const IKON_KALLA = readFileSync(join(__dirname, '../components/Icon.tsx'), 'utf8')
@@ -66,6 +66,19 @@ describe('calcStreak', () => {
       ...tripsOnDate(weekAgo(1)),
     ]
     expect(calcStreak(trips)).toBeGreaterThanOrEqual(2)
+  })
+
+  describe('över årsskiftet', () => {
+    afterEach(() => { vi.useRealTimers() })
+    // 2027-01-02: serien tog slut vid nyår, och testet ovan stoppade alla byggen.
+    for (const dag of ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-04', '2027-01-08', '2028-01-01', '2029-01-01']) {
+      it(`fyra veckor i rad är fyra den ${dag}`, () => {
+        vi.useFakeTimers(); vi.setSystemTime(new Date(`${dag}T12:00:00Z`))
+        expect(calcStreak([0, 1, 2, 3].flatMap(n => tripsOnDate(weekAgo(n))))).toBe(4)
+        expect(calcStreak([1, 2].flatMap(n => tripsOnDate(weekAgo(n))))).toBe(2)
+        expect(calcStreak([0, 2].flatMap(n => tripsOnDate(weekAgo(n))))).toBe(1)
+      })
+    }
   })
 
   it('stops streak at gap week', () => {

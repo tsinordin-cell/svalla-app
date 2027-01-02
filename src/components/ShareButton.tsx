@@ -31,8 +31,9 @@ interface Props {
    * vit på vit botten på alla plats- och guidesidor och syntes inte.
    * 'bild': bara ikon, rund knapp i samma stil som övriga knappar på en bild
    * (klassen .bild-knapp). Revision 2026-11-23 (Tom).
+   * 'bildtext': samma knapp med etiketten synlig, för guidernas toppfoto.
    */
-  variant?: 'mork' | 'ljus' | 'bild'
+  variant?: 'mork' | 'ljus' | 'bild' | 'bildtext'
   /** Text på knappen. Standard "Dela". */
   etikett?: string
 }
@@ -95,16 +96,17 @@ export default function ShareButton({ title, description, url, surface = 'place'
 
   return (
     <>
-      {variant === 'bild' ? (
+      {variant === 'bild' || variant === 'bildtext' ? (
         <button
           type="button"
           onClick={handleShare}
           aria-label={`Dela ${title}`}
           title="Dela"
-          className="bild-knapp"
+          className={variant === 'bildtext' ? 'bild-knapp bild-knapp-text' : 'bild-knapp'}
           style={{ opacity: pressed ? 0.75 : 1 }}
         >
           {ikon}
+          {variant === 'bildtext' && etikett}
         </button>
       ) : (
       <button
