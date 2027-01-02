@@ -16,7 +16,7 @@ export function lasVal(sok: string): Val {
   } catch { /* privat läge */ }
   const l = linjeMed(q.get('l')), s = SPRAK.find(([x]) => x === q.get('s'))?.[0] ?? 'sv', sprak = l.sprak.includes(s) ? s : 'sv'
   const barn = q.get('b') === '1' && l.barn.includes(sprak)
-  return { l, r: q.get('h') === 'hem' ? 'hem' : 'ut', t: l.turer.find(x => x === q.get('t')) ?? l.turer[0], s: sprak, barn, ringer: klockanPa(), bara: !barn && baraPa() }
+  return { l, r: q.get('h') === 'hem' ? 'hem' : 'ut', t: l.turer.find(x => x === q.get('t')) ?? l.turer[0], s: sprak, barn, ringer: klockanPa(), bara: !barn && !q.has('g') && baraPa() }
 }
 /** Var allt ligger på turen, för just de här valen. */
 export const planForVal = (v: Val) => monster(v.l, v.r, v.t, v.s, v.barn, v.ringer, undefined, v.bara, v.nya)

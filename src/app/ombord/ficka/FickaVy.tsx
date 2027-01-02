@@ -4,7 +4,7 @@
  * Thorkel med telefonen i fickan, för alla turer (2026-12-31). Hela turen är ett enda ljud som telefonen syr ihop
  * och sparar före avgång. Klockan styr. Positionen rättar tiden, men bara när skärmen är tänd: släckt får sidan ingen.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
@@ -15,7 +15,13 @@ import { LJUD } from '../linjer'
 import { ljudnyckel } from '../linjetyp'
 import { Laddar, PausIkon, PlayIkon } from '../ikoner'
 import Betyg from '../Betyg'
-import Fragan, { Facit } from '../Fragan'
+import { Facit } from '../Fragan'
+import { FragaKort, FragaPaKartan, Lag, Resultat, SPORT_CSS, Stallning, useSpel } from '../Fragesport'
+import { GATA, klar, kortFor, type Kort, type Rad1, stallning } from '../sport'
+import { GRUPP_CSS, PaKartan, Rum, useGrupp, Vantar } from '../Grupp'
+import DagensBat, { DAGENS_CSS } from '../DagensBat'
+import { DAGENS_PA } from '../dagens'
+import { avgick, gemensam, VANTA, vantarPa } from '../sallskap'
 import { FRAGA_FORE, FRAGOR } from '../fragor'
 import Resekort from '../Resekort'
 import Skargardspass, { PASS_CSS } from '../Skargardspass'
@@ -44,30 +50,30 @@ const tid = (sek: number) => (sek < 60 ? `${Math.round(sek)} s` : `${Math.round(
 const T = {
   sv: {
     titel: 'Thorkel ombord', tillbaka: 'Till startsidan', hur: 'Tryck när båten lägger ut. Sedan kan du följa med på kartan eller låsa telefonen. Du hör Thorkel ändå.', redan: 'Båten har redan lagt ut', karta: 'Karta över båtturen', folj: 'Följ båten',
-    stangdes: 'Sidan stängdes mitt i turen.', fortsatt: 'Fortsätt där båten är', nu: 'Vi lägger ut nu', spara: 'Spara turen i telefonen', sparar: 'Sparar', klart: 'Klart, du behöver inget nät', av: 'av',
+    stangdes: 'Sidan stängdes mitt i turen.', fortsatt: 'Fortsätt där båten är', galler: (a: string) => `Båten ska gå från ${a}. Annars kommer historierna vid fel öar.`, nu: 'Vi lägger ut nu', spara: 'Spara turen i telefonen', sparar: 'Sparar', klart: 'Klart, du behöver inget nät', av: 'av',
     framme: 'Framme', harnast: 'Härnäst', las: 'Du kan låsa telefonen. Titta på skärmen när klockan ringer, så pekar han rätt.', lasUtan: 'Du kan låsa telefonen.', tack: 'Tack för sällskapet!', hemat: 'Ska du hem igen? Kolla sista båten i tid.', paus: 'Pausa', ratta: 'Rätta tiden efter var jag är',
-    gps: { letar: 'Letar efter båten.', med: 'Tiden följer båten när skärmen är tänd.', borta: 'Du är inte vid linjen. Klockan styr.', nej: 'Ingen position. Klockan styr.' },
+    gps: { letar: 'Letar efter båten.', med: 'Tiden följer båten när skärmen är tänd.', borta: 'Du är inte på den här båtlinjen, så öarna kan komma fel. Klockan styr.', nej: 'Ingen position. Klockan styr.' },
     vantar: 'Båten är inte framme vid nästa ö än. Thorkel väntar och klockan ringer när det är dags.',
     hoppa: 'Hoppa till nästa historia', sluta: 'Avsluta', natfel: 'Det gick inte att spara. Kolla nätet och försök igen.', ljudfel: 'Telefonen släppte inte fram ljudet. Tryck en gång till.',
-    fin: 'Ha sidan öppen i Safari eller Chrome och lås telefonen med knappen på sidan. Thorkels röst är gjord med AI.', lyssnar: 'Thorkel tittar på vattnet', smaprat: 'Thorkel småpratar', barn: 'för barn', igen: 'Hör igen', missad: 'Den missade du', hinnsInte: 'Hinns inte före nästa', hemresan: 'Vad vill du höra på hemresan?', allt: 'Allt igen', bara: 'Det du missade',
+    fin: 'Ha sidan öppen i Safari eller Chrome och lås telefonen med knappen på sidan. Thorkels röst är gjord med AI.', du: 'Du', hang: 'Båten har lagt ut. Häng med', lyssnar: 'Thorkel tittar på vattnet', smaprat: 'Thorkel småpratar', barn: 'för barn', igen: 'Hör igen', missad: 'Den missade du', hinnsInte: 'Hinns inte före nästa', hemresan: 'Vad vill du höra på hemresan?', allt: 'Allt igen', bara: 'Det du missade',
   },
   en: {
     titel: 'Thorkel on board', tillbaka: 'To the start page', hur: 'Tap when the boat leaves. Then follow along on the map or lock your phone. You hear Thorkel either way.', redan: 'The boat has already left', karta: 'Map of the boat trip', folj: 'Follow the boat',
-    stangdes: 'The page was closed during the trip.', fortsatt: 'Continue where the boat is', nu: 'We are leaving now', spara: 'Save the trip on my phone', sparar: 'Saving', klart: 'Done, you do not need a connection', av: 'of',
+    stangdes: 'The page was closed during the trip.', fortsatt: 'Continue where the boat is', galler: (a: string) => `The boat must leave from ${a}. Otherwise the stories come at the wrong islands.`, nu: 'We are leaving now', spara: 'Save the trip on my phone', sparar: 'Saving', klart: 'Done, you do not need a connection', av: 'of',
     framme: 'We have arrived', harnast: 'Next', las: 'You can lock the phone. Look at the screen when the bell rings, and he points the right way.', lasUtan: 'You can lock the phone.', tack: 'Thank you for the company!', hemat: 'Going back? Check the last boat in good time.', paus: 'Pause', ratta: 'Adjust the time to where I am',
-    gps: { letar: 'Looking for the boat.', med: 'The time follows the boat when the screen is on.', borta: 'You are not on the route. The clock decides.', nej: 'No position. The clock decides.' },
+    gps: { letar: 'Looking for the boat.', med: 'The time follows the boat when the screen is on.', borta: 'You are not on this boat line, so the islands may come at the wrong time. The clock decides.', nej: 'No position. The clock decides.' },
     vantar: 'The boat has not reached the next island yet. Thorkel is waiting, and the bell rings when it is time.',
     hoppa: 'Skip to the next story', sluta: 'End the trip', natfel: 'It could not be saved. Check your connection and try again.', ljudfel: 'The phone did not let the sound through. Tap once more.',
-    fin: 'Keep the page open in Safari or Chrome and lock the phone with the side button. Thorkel has an AI voice.', lyssnar: 'Thorkel is looking at the water', smaprat: 'Thorkel is chatting', barn: 'for children', igen: 'Hear it again', missad: 'You missed this one', hinnsInte: 'No time before the next one', hemresan: 'What do you want to hear on the way back?', allt: 'Everything', bara: 'What you missed',
+    fin: 'Keep the page open in Safari or Chrome and lock the phone with the side button. Thorkel has an AI voice.', du: 'You', hang: 'The boat has left. Join in', lyssnar: 'Thorkel is looking at the water', smaprat: 'Thorkel is chatting', barn: 'for children', igen: 'Hear it again', missad: 'You missed this one', hinnsInte: 'No time before the next one', hemresan: 'What do you want to hear on the way back?', allt: 'Everything', bara: 'What you missed',
   },
   de: {
     titel: 'Thorkel an Bord', tillbaka: 'Zur Startseite', hur: 'Tippe, wenn das Schiff ablegt. Dann kannst du auf der Karte mitfahren oder das Telefon sperren. Thorkel hörst du trotzdem.', redan: 'Das Schiff hat schon abgelegt', karta: 'Karte der Bootsfahrt', folj: 'Dem Boot folgen',
-    stangdes: 'Die Seite wurde während der Fahrt geschlossen.', fortsatt: 'Weiter, wo das Schiff ist', nu: 'Wir legen jetzt ab', spara: 'Fahrt im Telefon speichern', sparar: 'Speichert', klart: 'Fertig, du brauchst kein Netz', av: 'von',
+    stangdes: 'Die Seite wurde während der Fahrt geschlossen.', fortsatt: 'Weiter, wo das Schiff ist', galler: (a: string) => `Das Schiff muss ab ${a} fahren. Sonst kommen die Geschichten bei den falschen Inseln.`, nu: 'Wir legen jetzt ab', spara: 'Fahrt im Telefon speichern', sparar: 'Speichert', klart: 'Fertig, du brauchst kein Netz', av: 'von',
     framme: 'Angekommen', harnast: 'Als Nächstes', las: 'Du kannst das Telefon sperren. Schau auf den Bildschirm, wenn die Glocke läutet, dann zeigt er richtig.', lasUtan: 'Du kannst das Telefon sperren.', tack: 'Danke für die Gesellschaft!', hemat: 'Fährst du zurück? Schau rechtzeitig nach dem letzten Boot.', paus: 'Pause', ratta: 'Zeit an meinen Standort anpassen',
-    gps: { letar: 'Sucht das Schiff.', med: 'Die Zeit folgt dem Schiff, solange der Bildschirm an ist.', borta: 'Du bist nicht auf der Strecke. Die Uhr entscheidet.', nej: 'Kein Standort. Die Uhr entscheidet.' },
+    gps: { letar: 'Sucht das Schiff.', med: 'Die Zeit folgt dem Schiff, solange der Bildschirm an ist.', borta: 'Du bist nicht auf dieser Linie, die Inseln können also falsch kommen. Die Uhr entscheidet.', nej: 'Kein Standort. Die Uhr entscheidet.' },
     vantar: 'Das Schiff ist noch nicht an der nächsten Insel. Thorkel wartet, und die Glocke läutet, wenn es so weit ist.',
     hoppa: 'Zur nächsten Geschichte', sluta: 'Beenden', natfel: 'Speichern ging nicht. Prüf die Verbindung und versuch es noch mal.', ljudfel: 'Das Telefon hat den Ton nicht freigegeben. Tippe noch einmal.',
-    fin: 'Lass die Seite in Safari oder Chrome offen und sperr das Telefon mit der Seitentaste. Thorkels Stimme ist mit KI gemacht.', lyssnar: 'Thorkel schaut aufs Wasser', smaprat: 'Thorkel plaudert', barn: 'für Kinder', igen: 'Noch einmal hören', missad: 'Die hast du verpasst', hinnsInte: 'Keine Zeit vor der nächsten', hemresan: 'Was möchtest du auf der Rückfahrt hören?', allt: 'Alles', bara: 'Verpasste',
+    fin: 'Lass die Seite in Safari oder Chrome offen und sperr das Telefon mit der Seitentaste. Thorkels Stimme ist mit KI gemacht.', du: 'Du', hang: 'Das Schiff hat abgelegt. Mitfahren', lyssnar: 'Thorkel schaut aufs Wasser', smaprat: 'Thorkel plaudert', barn: 'für Kinder', igen: 'Noch einmal hören', missad: 'Die hast du verpasst', hinnsInte: 'Keine Zeit vor der nächsten', hemresan: 'Was möchtest du auf der Rückfahrt hören?', allt: 'Alles', bara: 'Verpasste',
   },
 } as const
 
@@ -126,7 +132,8 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
   const [vantar, setVantar] = useState(false)
   const vantat = useRef(0)
   const [logg, setLogg] = useState<string[]>([])
-  const [gissning, setGissning] = useState<number | null>(null)
+  const { spel, svar, namnge, omigen: nyttLag } = useSpel(`${L.id}-${riktning}${barn ? '-barn' : ''}`)
+  const flera = spel.namn.length > 1, gissning = spel.svar[GATA]?.[0] ?? null
   const { har: stamplar, ge: geStampel, vand: vandStampel } = useStamplar()
   const bat = useRef<Bat>({ km: riktning === 'ut' ? 0 : L.langdKm, riktning })
   const ljud = useRef<HTMLAudioElement | null>(null)
@@ -153,7 +160,8 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
   // Ligger turen redan i telefonen behöver den inte hämtas igen. Pågick en tur har telefonen stängt sidan.
   useEffect(() => {
     // Från startsidan är valet redan gjort. Då sparas turen på en gång.
-    void spara(new URLSearchParams(window.location.search).get('spara') !== '1')
+    const q = new URLSearchParams(window.location.search)
+    void spara(q.get('spara') !== '1' && !q.has('g'))
     // Kommer man hit mitt i en resa vet länken när båten lade ut, i sekunder. Då är det bara att spara och fortsätta.
     const avgick = parseInt(new URLSearchParams(window.location.search).get('n') ?? '', 36) * 1000
     if (avgick && Date.now() - avgick > 0 && Date.now() - avgick < plan.langd * 1000) { setBruten(avgick); setMitt(true); return }
@@ -289,8 +297,31 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
   }, [framme])
   const hort = useMemo(() => (riktning === 'hem' ? nyligenHort(L.variantAv ?? L.id) : []), [riktning, L])
   const missade = useMemo(() => (hort.length > 3 ? planFor(L, riktning, tur, sprak, barn).map(p => p[0]).filter(id => id !== 'hej' && id !== 'gata' && id !== 'slut' && id !== L.svar.id && !hort.includes(id)) : []), [hort, L, riktning, tur, sprak, barn])
+  const kortTill = (id: string) => kortFor(L.id, id, sprak, barn)
+  /** Frågorna om det man har hört, i ordning, och gåtan sist. */
+  const sport = [...hittills.filter(d => !forbi.includes(d.id)).map(d => kortTill(d.id)), kortTill(GATA)].filter((k): k is Kort => k !== null)
+  const gatkort = kortTill(GATA)!
+  // Res tillsammans. Telefonen berättar om sig själv, och visar de andras poäng på kartan.
+  const [tackt, setTackt] = useState(0)
+  const turId = `${L.id}-${riktning}${barn ? '-barn' : ''}`
+  const [lade, setLade] = useState<number | null>(null)
+  const ejGissad = sport.filter(k => k.id !== GATA || klar(spel, GATA)), { poang, max } = stallning(spel, ejGissad)
+  const egna: Rad1[] = spel.namn.map((n, i) => ({ id: `${spel.rid}${i}`, namn: n.trim() || t.du, poang: poang[i]!, max }))
+  const grupp = useGrupp(turId, egna, Object.keys(spel.svar).filter(id => klar(spel, id)), lade)
+  const gruppStart = !pa && !framme ? avgick(grupp.andra, turId, langd, Date.now()) : null
+  /** Facit väntar en liten stund på de andra, så att ingen kan titta på grannens skärm. Den som är borta väntar vi inte på. */
+  const [svarade, setSvarade] = useState<{ id: string; vid: number } | null>(null)
+  const [, tick] = useState(0)
+  useEffect(() => {
+    if (!svarade) return
+    const id = window.setTimeout(() => tick(n => n + 1), VANTA + 100)
+    return () => window.clearTimeout(id)
+  }, [svarade])
+  const vantaPa = (id: string) => (svarade?.id === id && Date.now() - svarade.vid < VANTA ? vantarPa(grupp.andra, id, Date.now()) : [])
+  const svaraGrupp = (id: string, v: number) => { if (grupp.kod) setSvarade({ id, vid: Date.now() }); svar(id, v) }
   const svarFran = DELAR.find(d => d.id === L.svar.id)?.fran ?? Infinity
   const fragar = pa && !del && nu >= svarFran - FRAGA_FORE * 60 && nu < svarFran
+  const nyss = senaste && !fragar ? kortTill(senaste) : null
   const nalar: Nal[] = platser.map(k => ({
     id: k.id, namn: ord(k.namn, sprak), lat: k.lat!, lng: k.lng!, liten: k.liten,
     lage: pa && k.id === del?.id ? 'nu' : hordaId.includes(k.id) ? 'klar' : pa && k.id === nasta?.id && !(k.id === L.svar.id && fragar) ? 'nasta' : 'vantar',
@@ -314,12 +345,15 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
     if (!a || !sparad) return
     start.current = nar ?? Date.now()
     hogst.current = 0
+    setLade(start.current)
     takt.current = nyKlocka(Date.now(), nar === null ? 0 : (Date.now() - nar) / 1000)
     trackEvent('ombord_ficka', { linje: L.id, riktning, sprak, barn, fortsatt: nar !== null })
     minns()
     // Från och med nu gäller tiden i minnet. Den flyttas när positionen rättar, det gör inte länkens.
     window.history.replaceState(null, '', `/ombord/ficka?l=${L.id}&h=${riktning}&t=${tur}&s=${sprak}${barn ? '&b=1' : ''}`)
-    setLogg([]); setFel(''); setBruten(null); setPa(true); setFramme(false); setGissning(null); setForbi([])
+    setLogg([]); setFel(''); setBruten(null); setPa(true); setFramme(false); setForbi([])
+    // En ny resa börjar på noll, även för den som hänger med en grupp som redan har lagt ut.
+    if (nar === null || (nar === gruppStart && bruten === null)) nyttLag()
     fragaPlats()
     a.src = sparad
     const vid = nar === null ? 0 : efterAvbrott((Date.now() - nar) / 1000, 0, DELAR, langd) ?? 0
@@ -331,7 +365,7 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
   const redan = () => { borja(null); takt.current.osaker = Infinity; setGps('letar') }
   const sluta = () => {
     ljud.current?.pause()
-    glom(); setPa(false); setGps('av'); setNu(0)
+    glom(); setPa(false); setGps('av'); setNu(0); setLade(null)
   }
   /** För provet hemma: strax före nästa historia. */
   const hoppa = () => {
@@ -377,16 +411,24 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
 
   return (
     <div className="ob">
-      <style>{OB_CSS + PASS_CSS + CSS}</style>
+      <style>{OB_CSS + PASS_CSS + SPORT_CSS + GRUPP_CSS + DAGENS_CSS + CSS}</style>
       <main className="ob-ficka">
-        <Link href={`/ombord?l=${L.id}&h=${riktning}&t=${tur}&s=${sprak}${barn ? '&b=1' : ''}`} prefetch={false} className="ob-rund" aria-label={t.tillbaka}><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>
-        <div className="ob-topp">
+        <div className="ob-ficka-topp">
+          <Link href={`/ombord?l=${L.id}&h=${riktning}&t=${tur}&s=${sprak}${barn ? '&b=1' : ''}`} prefetch={false} className="ob-rund" aria-label={t.tillbaka}><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>
+          {/* Under resan behöver kartan platsen. */}
+          {pa && <><span className={del && spelar ? 'ob-figur ob-pratar' : 'ob-figur'}><ThorkelAvatar size={44} talking={!!del && spelar} priority /><span aria-hidden><i /><i /><i /><i /></span></span><h1>{fran} → {till}</h1></>}
+        </div>
+        {!pa && <div className="ob-topp">
           <span className={del && spelar ? 'ob-figur ob-pratar' : 'ob-figur'}><ThorkelAvatar size={60} talking={!!del && spelar} priority /><span aria-hidden><i /><i /><i /><i /></span></span>
           <div><h1>{t.titel}</h1><p className="ob-under">{fran} → {till}, {Math.round(langd / 60)} min{barn ? `, ${t.barn}` : ''}</p></div>
-        </div>
+        </div>}
 
-        <div className="ob-ficka-karta">
-          <OmbordKarta sprak={sprak} linje={L} bat={bat} nalar={nalar} vy={vy} tackt={0} luftTopp={56} onNal={() => {}} foljText={t.folj} etikett={t.karta} />
+        <div className="ob-ficka-karta" data-resa={pa} style={{ '--lyft': '0px' } as CSSProperties}>
+          <OmbordKarta sprak={sprak} linje={L} bat={bat} nalar={nalar} vy={vy} tackt={tackt ? tackt + 24 : 0} luftTopp={tackt ? 28 : 56} onNal={() => {}} foljText={t.folj} etikett={t.karta} />
+          {/* Frågan ligger på kartan, så att man kan följa båten medan man svarar. */}
+          {pa && fragar && <FragaPaKartan key="gatan" kort={gatkort} spel={spel} sprak={sprak} svar={svar} dold hojd={setTackt} />}
+          {pa && nyss && <FragaPaKartan key={nyss.id} kort={nyss} spel={spel} sprak={sprak} svar={svaraGrupp} dold={vantaPa(nyss.id).length > 0} vantar={<Vantar vem={vantaPa(nyss.id)} sprak={sprak} />} hojd={setTackt} />}
+          <PaKartan g={grupp} egna={egna} sprak={sprak} />
           {nuKlipp?.foto && (
             <figure className="ob-vykort" key={nuKlipp.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -401,7 +443,10 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
             <p className="ob-text">{t.tack}</p>
             {L.tidtabell && riktning === 'ut' && <a className="ob-missad ob-hem" href={L.tidtabell.url} target="_blank" rel="noopener noreferrer"><Icon name="ship" size={22} /><span>{t.hemat}<b>{L.tidtabell.bolag}</b></span><Icon name="chevronRight" size={18} stroke={2.2} /></a>}
             {riktning === 'ut' && <Landat slug={L.vidare[0]![0]} sprak={sprak} />}
-            <Facit linje={L.id} sprak={sprak} vald={gissning} />
+            {!flera && <Facit linje={L.id} sprak={sprak} vald={gissning} />}
+            <Resultat spel={spel} kort={sport} sprak={sprak} svar={svar} namnge={namnge} grupp={grupp.kod && grupp.andra.length ? gemensam(egna, grupp.andra) : undefined} />
+            {/* Bara den som har varit med på riktigt räknas, inte den som har hoppat sig fram hemma. */}
+            {DAGENS_PA && max >= 3 && ejGissad.every(k => klar(spel, k.id)) && lade !== null && Date.now() - lade > langd * 600 && <DagensBat linje={L.id} sprak={sprak} poang={poang} max={max} />}
             <h2>{t.igen}</h2>
             <ul className="ob-lista">
               {DELAR.filter(d => berattelse(d.id)).map(d => (
@@ -417,13 +462,15 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
         )}
         {!pa && !framme && (
           <>
-            <p className="ob-text">{t.hur}</p>
+            <p className="ob-text ob-text-lag">{t.hur}</p>
+            <p className="ob-under ob-galler"><Icon name="info" size={16} stroke={2.2} /><span>{t.galler(fran)}</span></p>
             {missade.length > 0 && bruten === null && (
               <div className="ob-seg" role="group" aria-label={t.hemresan} style={{ marginTop: 14 }}>
                 <button type="button" aria-pressed={!val.nya} onClick={() => byt({ ...val, nya: undefined })}>{t.allt}</button>
                 <button type="button" aria-pressed={!!val.nya} onClick={() => byt({ ...val, nya: missade })}>{t.bara} ({missade.length})</button>
               </div>
             )}
+            {gruppStart !== null && bruten === null && sparad && <button type="button" className="ob-start" onClick={() => borja(gruppStart)}><Icon name="ship" size={20} />{t.hang}</button>}
             {bruten !== null && sparad && (
               <>
                 {!mitt && <div className="ob-ruta" role="status">{t.stangdes}</div>}
@@ -432,10 +479,12 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
             )}
             {sparad
               ? <>
-                  <button type="button" className={bruten !== null ? 'ob-start ob-start-ljus' : 'ob-start'} onClick={() => borja(null)}><Icon name="ship" size={20} />{t.nu}</button>
+                  <button type="button" className={bruten !== null || gruppStart !== null ? 'ob-start ob-start-ljus' : 'ob-start'} onClick={() => borja(null)}><Icon name="ship" size={20} />{t.nu}</button>
                   {bruten === null && <button type="button" className="ob-start ob-start-ljus" onClick={redan}>{t.redan}</button>}
                 </>
               : <button type="button" className="ob-start" disabled={andel !== null} onClick={() => void spara(false)}>{andel === null ? t.spara : `${t.sparar}, ${Math.round(andel * 100)} %`}</button>}
+            {bruten === null && <Rum g={grupp} sprak={sprak} namn={spel.namn} namnge={namnge} lank={k => `${window.location.origin}/ombord/ficka?l=${L.id}&h=${riktning}&t=${tur}&s=${sprak}${barn ? '&b=1' : ''}&g=${k}`} />}
+            {bruten === null && !grupp.kod && <Lag spel={spel} sprak={sprak} namnge={namnge} />}
             {sparad && <p className="ob-sparat ob-klart" role="status"><Icon name="check" size={15} stroke={2.8} />{t.klart}</p>}
           </>
         )}
@@ -445,14 +494,14 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
             <p className="ob-ficka-tid"><b>{klocka(nu)}</b> {t.av} {klocka(Math.round(langd))}</p>
             <h2>{del ? namn(del.id) : nasta ? omTid((nasta.talar - nu) / 60, sprak) : t.framme}</h2>
             {vart && nuKlipp && <p className="ob-under"><b>{vart}.</b> {kannetecken(nuKlipp, sprak, L)}</p>}
-            {fragar && <Fragan linje={L.id} sprak={sprak} vald={gissning} valj={setGissning} />}
             <p className={rad ? storText(rad) : 'ob-text'} aria-live={rad && spelar ? 'off' : 'polite'}><span key={rad}>{rad || (vantar && !del && nasta ? t.vantar : nasta ? `${t.harnast}: ${namn(nasta.id)}. ${val.ringer ? t.las : t.lasUtan}` : t.tack)}</span></p>
             <div className="ob-knappar">
               <button type="button" className="ob-play" onClick={() => { const a = ljud.current; if (a) { if (a.paused) a.play().catch(() => {}); else a.pause() } }}>{spelar ? <PausIkon /> : <PlayIkon />}{spelar ? t.paus : t.fortsatt}</button>
             </div>
-            {!del && hordaId.includes(L.svar.id) && <Facit linje={L.id} sprak={sprak} vald={gissning} />}
+            {!del && hordaId.includes(L.svar.id) && (!flera ? <Facit linje={L.id} sprak={sprak} vald={gissning} /> : klar(spel, GATA) && <FragaKort kort={gatkort} spel={spel} sprak={sprak} svar={svar} />)}
+            {!del && <Stallning spel={spel} kort={sport} sprak={sprak} />}
             {senasteO && <SerDen key={senasteO.id} klipp={senasteO} sprak={sprak} har={stamplar.includes(senasteO.id)} ge={geStampel} />}
-            {senaste && <Betyg key={`betyg-${senaste}`} linje={L.id} klipp={senaste} plats={platser.some(k => k.id === senaste)} sprak={sprak} satt="ficka" />}
+            {senaste && (!nyss || klar(spel, nyss.id)) && <Betyg key={`betyg-${senaste}`} linje={L.id} klipp={senaste} plats={platser.some(k => k.id === senaste)} sprak={sprak} satt="ficka" />}
             {gps === 'av' && <button type="button" className="ob-start ob-start-ljus" onClick={() => setGps('letar')}>{t.ratta}</button>}
             {gps !== 'av' && <p className="ob-under" role="status">{t.gps[gps]}</p>}
             {hittills.length > 0 && !del && (
@@ -492,7 +541,12 @@ const CSS = `
 .ob-ficka{max-width:480px;margin:0 auto;box-sizing:border-box;padding:calc(10px + env(safe-area-inset-top,0px)) 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px)}
 .ob-ficka .ob-topp{margin-top:12px}
 .ob-ficka-karta{position:relative;z-index:0;--karta-h:min(300px,38svh);height:var(--karta-h);margin:14px 0 0;border-radius:20px;overflow:hidden}
+.ob-ficka-karta[data-resa="true"]{--karta-h:min(420px,46svh)}
 .ob-ficka-karta .ob-laddar{top:50%}
+.ob-ficka-karta .ob-kallor{left:8px;right:0;white-space:normal}
+@media (max-width:359px){.ob-ficka-karta .ob-fraga-karta{bottom:36px}}
+.ob-ficka-topp{display:flex;align-items:center;gap:10px}
+.ob .ob-ficka-topp h1{font-size:18px}
 .ob-ficka .ob-ruta{margin:16px 0 0}
 .ob-ficka .ob-start:disabled{opacity:.7;cursor:default}
 .ob-ficka .ob-klart{margin-top:12px}

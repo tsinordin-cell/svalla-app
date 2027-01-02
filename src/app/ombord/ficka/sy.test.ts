@@ -82,8 +82,11 @@ describe('Thorkel i fickan, hopsydd i telefonen', () => {
 })
 
 describe('bara det man missade', () => {
-  it('har hälsningen och de valda historierna, i ordning och utan småprat', () => {
-    const m = monster(VAXHOLM, 'hem', '55', 'sv', false, true, undefined, false, ['fjader', 'kvarn'])
-    expect(m.stygn.filter(s => s.id !== null).map(s => s.id)).toEqual(['hej', 'fjader', 'kvarn'])
+  it('har de valda historierna, och är aldrig tyst mer än sex minuter', () => {
+    const m = monster(VAXHOLM, 'hem', '55', 'sv', false, true, undefined, false, ['fjader', 'kvarn']), sagt = m.stygn.filter(s => s.id !== null)
+    expect(sagt[0]!.id).toBe('hej')
+    expect(sagt.some(s => s.id === 'fjader')).toBe(true)
+    expect(sagt.some(s => s.id === 'kvarn')).toBe(true)
+    sagt.forEach((s, i) => { if (i) expect(s.sek - sagt[i - 1]!.sek - sagt[i - 1]!.langd).toBeLessThan(6 * 60 + 5) })
   })
 })
