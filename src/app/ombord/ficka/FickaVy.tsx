@@ -16,7 +16,7 @@ import { ljudnyckel } from '../linjetyp'
 import { Laddar, PausIkon, PlayIkon } from '../ikoner'
 import Betyg from '../Betyg'
 import { Facit } from '../Fragan'
-import { FragaKort, FragaPaKartan, Lag, Resultat, SPORT_CSS, Stallning, useSpel } from '../Fragesport'
+import { FragaKort, FragaPaKartan, Lag, Resultat, SPORT_CSS, Stallning, useKvar, useSpel } from '../Fragesport'
 import { GATA, klar, kortFor, type Kort, type Rad1, stallning } from '../sport'
 import { GRUPP_CSS, PaKartan, Rum, useGrupp, Vantar } from '../Grupp'
 import DagensBat, { DAGENS_CSS } from '../DagensBat'
@@ -323,6 +323,7 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
   const svarFran = DELAR.find(d => d.id === L.svar.id)?.fran ?? Infinity
   const fragar = pa && !del && nu >= svarFran - FRAGA_FORE * 60 && nu < svarFran
   const nyss = senaste && !fragar ? kortTill(senaste) : null
+  const pakarta = useKvar(nyss, pa && !fragar)
   const nalar: Nal[] = platser.map(k => ({
     id: k.id, namn: ord(k.namn, sprak), lat: k.lat!, lng: k.lng!, liten: k.liten,
     lage: pa && k.id === del?.id ? 'nu' : hordaId.includes(k.id) ? 'klar' : pa && k.id === nasta?.id && !(k.id === L.svar.id && fragar) ? 'nasta' : 'vantar',
@@ -428,7 +429,7 @@ function Ficka({ val, byt }: { val: Val; byt: (v: Val) => void }) {
           <OmbordKarta sprak={sprak} linje={L} bat={bat} nalar={nalar} vy={vy} tackt={tackt ? tackt + 24 : 0} luftTopp={tackt ? 28 : 56} onNal={() => {}} foljText={t.folj} etikett={t.karta} />
           {/* Frågan ligger på kartan, så att man kan följa båten medan man svarar. */}
           {pa && fragar && <FragaPaKartan key="gatan" kort={gatkort} spel={spel} sprak={sprak} svar={svar} dold hojd={setTackt} />}
-          {pa && nyss && <FragaPaKartan key={nyss.id} kort={nyss} spel={spel} sprak={sprak} svar={svaraGrupp} dold={vantaPa(nyss.id).length > 0} vantar={<Vantar vem={vantaPa(nyss.id)} sprak={sprak} />} hojd={setTackt} />}
+          {pakarta && <FragaPaKartan key={pakarta.id} kort={pakarta} spel={spel} sprak={sprak} svar={svaraGrupp} dold={vantaPa(pakarta.id).length > 0} vantar={<Vantar vem={vantaPa(pakarta.id)} sprak={sprak} />} hojd={setTackt} />}
           <PaKartan g={grupp} egna={egna} sprak={sprak} />
           {nuKlipp?.foto && (
             <figure className="ob-vykort" key={nuKlipp.id}>
