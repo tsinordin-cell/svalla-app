@@ -81,9 +81,11 @@ export default function GuideVy({ u }: { u: Underlag }) {
         {kort.map(({ a }) => {
           const sida = bredvid.get(a.id)
           const text = <Avsnittsvy block={a.block} bok={bok} guide={u.guide.slug} utanFoto={/stängt/i.test(a.rubrik)} />
+          // Ett enda avsnitt med samma namn som guiden: rubriken står redan i fotot, så den visas bara för skärmläsare.
+          const samma = kort.length === 1 && a.rubrik.trim().toLowerCase() === u.rubrik.trim().toLowerCase()
           return (
-            <section key={a.id} id={a.id} className="gd-avsnitt">
-              <h2 className="gd-h2">{a.rubrik}</h2>
+            <section key={a.id} id={a.id} className={samma ? 'gd-avsnitt gd-ensam' : 'gd-avsnitt'}>
+              <h2 className={samma ? 'gd-dolt' : 'gd-h2'}>{a.rubrik}</h2>
               {sida ? (
                 <div className="gd-bredvid">
                   <div>{text}</div>

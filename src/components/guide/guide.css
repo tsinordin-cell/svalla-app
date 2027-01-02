@@ -75,6 +75,8 @@
 .gd-slut{margin-top:56px}
 .gd-faq{margin:0 0 24px}
 .gd-faq>section{padding:24px 0 8px!important;max-width:none!important}
+.gd .gd-faq h2{font-size:24px!important;line-height:1.2!important;margin:0 0 16px!important}
+@media (min-width:760px){.gd .gd-faq h2{font-size:32px!important}}
 .gd-fler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gd-flerkort{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:176px;padding:14px;border-radius:20px;overflow:hidden;background:#1e5c82;text-decoration:none}
 .gd .gd-flerkort{color:#fff}
@@ -114,7 +116,10 @@
 .gd-piller a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--white);border:1px solid var(--hairline-strong);font-size:14px;font-weight:600;text-decoration:none}
 .gd .gd-piller a{color:var(--txt)}
 .gd-avsnitt{padding-top:48px}
-.gd .gd-avsnitt>.gd-p{max-width:680px}
+.gd .gd-avsnitt>.gd-p,.gd .gd-avsnitt>.gd-lista{max-width:680px}
+/* En guide med ett enda avsnitt har redan rubriken överst. */
+.gd-ensam{padding-top:24px}
+.gd h1,.gd-h2{text-wrap:balance}
 
 @media (min-width:760px){
   .gd-h2{font-size:32px}
@@ -196,11 +201,22 @@
 .gd-knappar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
 .gd-knappar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--white);border:1px solid var(--hairline-strong);font-size:14px;font-weight:600;text-decoration:none}
 
-/* Tabeller och rutor som guiden har formgett själv visas som de är skrivna. */
+/* Tabeller, citat och rutor som guiden har formgett själv. Måtten står i texten, så de ersätts här för att sidan ska hålla ihop. */
 .gd-ra{font-size:16px;line-height:1.65;color:var(--txt2);margin:0 0 24px;overflow-x:auto}
-.gd-ra>:first-child{margin-top:0}
-.gd-ra>p,.gd-ra>ul,.gd-ra>ol,.gd-ra>blockquote{max-width:680px}
-.gd .gd-ra h3{font-size:20px;line-height:1.3;font-weight:700;margin:24px 0 8px}
+.gd-ra>p,.gd-ra>ul,.gd-ra>ol,.gd-ra>blockquote,.gd-ra>div[style*="border-left"]{max-width:680px}
+.gd .gd-ra p,.gd .gd-ra ul,.gd .gd-ra ol{font-size:16px!important;line-height:1.65!important;color:var(--txt2)!important;margin:0 0 16px!important}
+.gd .gd-ra ul{list-style:disc}
+.gd .gd-ra ol{list-style:decimal}
+.gd .gd-ra li{margin-bottom:8px}
+.gd .gd-ra li::marker{color:var(--sea)}
+.gd .gd-ra h3{font-size:20px!important;line-height:1.3;font-weight:700;color:var(--txt)!important;margin:32px 0 12px!important}
+.gd .gd-ra>:first-child{margin-top:0!important}
+.gd .gd-ra a:not([style*="inline-flex"]){font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.gd .gd-ra blockquote{font-size:16px!important;line-height:1.65!important;margin:0 0 16px!important;padding:16px 20px!important;border:0!important;border-radius:20px;background:var(--sea-04);color:var(--txt)!important}
+.gd .gd-ra>div[style*="border-left"]{margin:0 0 12px!important;padding:16px 20px!important;background:var(--white)!important;border:1px solid var(--hairline-strong)!important;border-radius:20px!important}
+.gd .gd-ra>div[style*="border-left"]>strong:first-child{display:block;font-size:18px;line-height:1.3;color:var(--txt)!important}
+.gd .gd-ra>div[style*="border-left"]>:is(p,ul,ol){margin:8px 0 0!important}
+.gd .gd-ra td{border-bottom-color:var(--hairline)!important}
 
 /* Textavsnitt med ett foto: på dator till höger om texten, på mobil under den. */
 .gd-bredvid{display:grid;gap:8px}

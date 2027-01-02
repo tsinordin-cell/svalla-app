@@ -216,6 +216,12 @@ export const TOPPFOTO: Record<string, string> = {
   'uto-komplett-guide': "Utö gruvbyn 20260709 16.jpg",
   'visby-sommar-guide': "20180707 Visby hamnen 0325 (49772987227).jpg",
   'host-skane-kusten': "Backafall, Ven.jpg",
-  'bo-pa-fyr': "1272Pater Noster.jpg",
+  'pendelbat-guide': "Djurgårdsfärja.jpg",
+  'bo-pa-fyr': "Berguddens fyr.jpg",
   'sportlov-skargarden': "Gamla brandstationen Vaxholm January 2026 02.jpg",
+}
+
+/** Var i fotot motivet sitter, när det viktiga annars hamnar utanför bild. Samma skrivsätt som object-position i CSS. */
+export const TOPPLAGE: Record<string, string> = {
+  'bo-pa-fyr': '70% 25%',
 }

@@ -7,11 +7,11 @@ import { losDatumbyten } from '@/lib/datumbyte'
 import { ALL_ISLANDS } from '@/app/o/island-data'
 import { OBILDER } from '@/app/o/obilder.generated'
 import { toppbild, platsbild, filbild } from '@/lib/platsbilder'
-import { TOPPFOTO } from './toppfoto'
+import { TOPPFOTO, TOPPLAGE } from './toppfoto'
 import { delaGuide, type Avsnitt, type Block } from './delaGuide'
 
 /** Underlaget är guidens egen text och sajtens egna, redan licensierade foton. Inget skrivs om. */
-export type Foto = { url: string; fotograf: string; licens: string; kalla?: string; licensUrl?: string }
+export type Foto = { url: string; fotograf: string; licens: string; kalla?: string; licensUrl?: string; lage?: string }
 export type Bildrad = { kort: string; bild: Foto }
 
 /** Samlar alla foton som visas, så att "Bilder och fotografer" blir rätt av sig självt. */
@@ -34,7 +34,7 @@ const franObild = (slug: string): Foto | null => {
 /** Fotot överst på guiden: det handvalda först, annars öns eget toppfoto. */
 export function guideFoto(slug: string): Foto | null {
   const vald = TOPPFOTO[slug]
-  if (vald) { const f = filbild(vald); if (f) return f }
+  if (vald) { const f = filbild(vald); if (f) return TOPPLAGE[slug] ? { ...f, lage: TOPPLAGE[slug] } : f }
   for (const o of GUIDE_ISLAND_MAP[slug] ?? []) {
     const f = toppbild(o) ?? franObild(o)
     if (f) return f

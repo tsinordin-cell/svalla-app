@@ -24,6 +24,7 @@ export default function Foto({ bild, storlek = 'kort' }: { bild: FotoTyp | null 
     <img
       className="gd-foto"
       alt=""
+      style={bild.lage ? { objectPosition: bild.lage } : undefined}
       src={adress(bild.url, bredder[0] ?? 828)}
       srcSet={topp ? bredder.map(w => `${adress(bild.url, w)} ${w}w`).join(', ') : undefined}
       sizes={topp ? '(max-width: 759px) 90vw, 100vw' : undefined}

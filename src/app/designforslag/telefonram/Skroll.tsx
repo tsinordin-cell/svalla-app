@@ -5,14 +5,16 @@ import { useEffect } from 'react'
  * Skrollar sidan i ramen: först `ned` px nedåt, sedan `upp` px uppåt, så att
  * bottenmenyns krympta och hela läge kan fotograferas (2026-12-16). Bara förhandsversioner.
  */
-export default function Skroll({ ned, upp }: { ned: number; upp: number }) {
+export default function Skroll({ ned, upp, mork }: { ned: number; upp: number; mork?: boolean }) {
   useEffect(() => {
-    if (!ned) return
+    if (!ned && !mork) return
     const ram = document.querySelector<HTMLIFrameElement>('iframe[data-ram]')
     if (!ram) return
     const kor = () => {
       const w = ram.contentWindow
       if (!w) return
+      if (mork) ram.contentDocument?.documentElement.setAttribute('data-theme', 'dark')
+      if (!ned) return
       let steg = 0
       const t = window.setInterval(() => {
         steg++
@@ -25,6 +27,6 @@ export default function Skroll({ ned, upp }: { ned: number; upp: number }) {
     }
     if (ram.contentDocument?.readyState === 'complete') window.setTimeout(kor, 1500)
     else ram.addEventListener('load', () => window.setTimeout(kor, 1500))
-  }, [ned, upp])
+  }, [ned, upp, mork])
   return null
 }
