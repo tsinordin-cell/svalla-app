@@ -14,9 +14,10 @@ export const OB_CSS = `
 .ob-glas{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0}
 .ob-rund{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);color:var(--txt);display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;flex:none}
 .ob-pill{min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--white);box-shadow:0 2px 10px rgba(0,30,50,.18);color:var(--txt);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}
-.ob-pil{position:absolute;z-index:3;bottom:calc(var(--lyft,0px) + 44px);margin:0;display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;padding:0 20px 0 12px;border-radius:999px;background:var(--ob-knapp);color:white;font-size:18px;line-height:22px;box-shadow:0 8px 28px rgba(0,30,50,.28);animation:ob-in .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.ob-pil{position:absolute;z-index:3;bottom:calc(var(--lyft,0px) + var(--fraga,0px) + 44px);margin:0;display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;padding:0 20px 0 12px;border-radius:999px;background:var(--ob-knapp);color:white;font-size:18px;line-height:22px;box-shadow:0 8px 28px rgba(0,30,50,.28);animation:ob-in .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .ob-pil[data-hall="v"]{left:16px}.ob-pil[data-hall="v"] svg{transform:rotate(180deg)}
 .ob-pil[data-hall="h"]{right:16px;flex-direction:row-reverse;padding:0 12px 0 20px}
+.ob-pil[data-trang]{min-height:36px;gap:6px;font-size:16px;line-height:20px}.ob-pil[data-trang] svg{width:20px;height:20px}
 .ob-pil[data-hall="fram"]{left:50%;translate:-50%}.ob-pil[data-hall="fram"] svg{transform:rotate(-90deg)}
 .ob-vykort{position:absolute;z-index:2;right:16px;top:calc(66px + env(safe-area-inset-top,0px));width:128px;margin:0;padding:5px;background:var(--white);color:var(--txt);border-radius:8px;box-shadow:0 8px 28px rgba(0,30,50,.28);transform:rotate(2deg);animation:ob-in .5s cubic-bezier(.22,1,.36,1)}
 .ob-vykort img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--ob-linje) center/cover}
@@ -285,11 +286,10 @@ export const OB_CSS = `
 .ob-betyg{display:flex;justify-content:center;gap:8px;margin-top:12px}
 .ob-betyg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid var(--ob-linje);display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--txt2)}
 .ob .ob-betyg-tack{margin-top:12px;text-align:center}
-.ob-sportkort{margin-top:16px;padding:14px 16px 16px;border-radius:20px;background:color-mix(in srgb,var(--sea) 7%,transparent)}
-.ob .ob-sportkort h2{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;line-height:24px}
-.ob-sportkort h2 svg{flex:none;color:var(--ob-acc)}
-.ob-sportkort p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--txt2)}
-.ob-sportkort .ob-start{margin-top:12px;background:var(--white);text-decoration:none}
+.ob-sportkort{margin-top:16px;padding:12px 16px 4px;border-radius:20px;background:color-mix(in srgb,var(--sea) 7%,transparent)}
+.ob-sportkort p{display:flex;gap:10px;margin:0;font-size:16px;line-height:1.4;color:var(--txt)}
+.ob-sportkort p svg{flex:none;margin-top:1px;color:var(--ob-acc)}
+.ob-sportkort .ob-lankknapp{font-size:14px;text-decoration:none}
 .ob-fler{margin-top:16px;border-top:1px solid var(--ob-linje)}
 .ob-fler summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--sea)}
 .ob-fler summary::-webkit-details-marker{display:none}

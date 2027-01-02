@@ -16,14 +16,14 @@ export const LJUD16: Inspelningar = {
       src: '/ombord/linje16/sv/hej-ut.mp3', tider: [0.05, 3.05, 4.42, 6.8], sek: 12.1,
       text: [
         "Hej och hjärtligt välkommen ombord! Thorkel heter jag.",
-        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgården i lugn och ro.",
+        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgårn i lugn och ro.",
       ],
     },
     hem: {
       src: '/ombord/linje16/sv/hej-ut.mp3', tider: [0.05, 3.05, 4.42, 6.8], sek: 12.1,
       text: [
         "Hej och hjärtligt välkommen ombord! Thorkel heter jag.",
-        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgården i lugn och ro.",
+        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgårn i lugn och ro.",
       ],
     },
   },

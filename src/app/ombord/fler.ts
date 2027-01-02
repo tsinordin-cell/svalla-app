@@ -203,7 +203,7 @@ export const FLER: Klipp[] = [
     sv: [
       "Husen {sidan}, där under berget, det är Finnboda.",
       "Hit fick man flytta ut med varvet, för fartygen hade blivit så stora att de inte gick igenom Slussen.",
-      "Hundra år senare byggde de skrov till oljeplattformar. Här, mitt emot Djurgården!",
+      "Hundra år senare byggde de skrov till oljeplattformar. Här, mitt emot Djurgårn!",
     ],
     en: [
       "The houses {sidan}, under the hill, that is Finnboda.",

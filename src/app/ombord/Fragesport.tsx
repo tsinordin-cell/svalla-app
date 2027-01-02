@@ -58,9 +58,24 @@ export function FragaKort({ kort, spel, sprak, svar, dold }: { kort: Kort; spel:
 
 /** Så länge står facit kvar på kartan, i millisekunder. */
 const FACIT = 6000
+/** Så länge står en obesvarad fråga kvar när nästa historia har börjat. */
+const KVAR = 40_000
+
+/** Frågan på kartan. Den försvinner inte i samma stund som Thorkel börjar prata igen, för då hinner ingen svara (Max 2027-01-02). */
+export function useKvar(kort: Kort | null, pa: boolean): Kort | null {
+  const [kvar, setKvar] = useState<Kort | null>(null), senast = useRef(kort), id = kort?.id
+  if (kort) senast.current = kort
+  useEffect(() => {
+    if (!pa) { setKvar(null); return }
+    if (id) { setKvar(senast.current); return }
+    const t = window.setTimeout(() => setKvar(null), KVAR)
+    return () => window.clearTimeout(t)
+  }, [id, pa])
+  return pa ? kort ?? kvar : null
+}
 
 /** Frågan längst ner på kartan (Max 2027-01-02), så att man kan följa båten medan man svarar. Ett kryss gömmer den, då kommer den efter resan. */
-export function FragaPaKartan({ kort, spel, sprak, svar, dold, vantar, hojd }: { kort: Kort; spel: Spel; sprak: Sprak; svar: (id: string, val: number) => void; dold?: boolean; vantar?: ReactNode; /** Så mycket av kartan som täcks, i punkter. Kameran flyttar upp båten lika mycket. */ hojd: (px: number) => void }) {
+export function FragaPaKartan({ kort, spel, sprak, svar, dold, vantar, hojd, gomd }: { /** När någon trycker på krysset. */ gomd?: () => void; kort: Kort; spel: Spel; sprak: Sprak; svar: (id: string, val: number) => void; dold?: boolean; vantar?: ReactNode; /** Så mycket av kartan som täcks, i punkter. Kameran flyttar upp båten lika mycket. */ hojd: (px: number) => void }) {
   const [borta, setBorta] = useState(false), ruta = useRef<HTMLDivElement>(null), fardig = klar(spel, kort.id)
   // Var den redan besvarad när rutan kom upp behöver den inte visas igen.
   const fore = useRef(fardig)
@@ -83,7 +98,7 @@ export function FragaPaKartan({ kort, spel, sprak, svar, dold, vantar, hojd }: {
     <div className="ob-fraga-karta" ref={ruta}>
       <FragaKort kort={kort} spel={spel} sprak={sprak} svar={svar} dold={dold} />
       {vantar}
-      <button type="button" className="ob-fraga-bort" aria-label={SPORT_T[sprak].gom} onClick={() => setBorta(true)}><Icon name="x" size={18} stroke={2.4} /></button>
+      <button type="button" className="ob-fraga-bort" aria-label={SPORT_T[sprak].gom} onClick={() => { setBorta(true); gomd?.() }}><Icon name="x" size={18} stroke={2.4} /></button>
     </div>
   )
 }

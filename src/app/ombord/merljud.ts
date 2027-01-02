@@ -120,7 +120,7 @@ export const FLER: Record<string, Los> = {
     src: '/ombord/mer/fler-sopbaten.mp3', tider: [0.05, 1.81, 4.49, 9.43, 14.81, 19.25], sek: 21.0,
     text: [
       "Vem hämtar soporna på en ö utan vägar? Jo, sopbåten!",
-      "I en enda kommun här i skärgården åker de runt till över hundra öar. Först med en liten båt till bryggan, sen över till en större.",
+      "I en enda kommun här i skärgårn åker de runt till över hundra öar. Först med en liten båt till bryggan, sen över till en större.",
       "Och en soppåse kan få lyftas för hand tre gånger innan den är ombord. Så släng inte för mycket.",
     ],
   },
@@ -135,7 +135,7 @@ export const FLER: Record<string, Los> = {
   spriten: {
     src: '/ombord/mer/fler-spriten.mp3', tider: [0.05, 5.64, 9.41, 11.84, 14.29], sek: 15.7,
     text: [
-      "En natt i mars, nittonhundratrettio, slog tull och polis till ute i skärgården.",
+      "En natt i mars, nittonhundratrettio, slog tull och polis till ute i skärgårn.",
       "De hittade över tjugotusen liter smuggelsprit! Det är hundra fulla badkar.",
       "Den fick åka båt in till Stockholm ändå. Fast till polisen.",
     ],
@@ -144,7 +144,7 @@ export const FLER: Record<string, Los> = {
     src: '/ombord/mer/fler-transtromer.mp3', tider: [0.05, 3.72, 5.62, 9.43, 11.73, 14.96], sek: 16.8,
     text: [
       "En pojke som hette Tomas var på Runmarö varje sommar. Hans morfar var lots där.",
-      "Han samlade på insekter, och sen började han skriva dikter. Flera av dem handlar om skärgården här.",
+      "Han samlade på insekter, och sen började han skriva dikter. Flera av dem handlar om skärgårn här.",
       "Tjugohundraelva fick han Nobelpriset. Tomas Tranströmer hette han.",
     ],
   },

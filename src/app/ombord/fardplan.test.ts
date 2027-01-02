@@ -76,7 +76,7 @@ describe('Turens program', () => {
       expect(existsSync(join(process.cwd(), 'public', f.src)), f.src).toBe(true)
       // Styrbord och babord är en förklaring, inget han pekar på.
       if (k.id !== 'snack-styrbord') expect(pekarForst(rader), k.id).toBe(false)
-      expect(rader.join(' ')).not.toMatch(/[[\]{}–—]|skärgårn/)
+      expect(rader.join(' ')).not.toMatch(/[[\]{}–—]|skärgården/)
     }
   })
   it('har en provtur där båten glider hela tiden, med alla historier', () => {

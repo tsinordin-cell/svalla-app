@@ -31,14 +31,14 @@ export const LJUD1719: Inspelningar = {
       src: '/ombord/mer/1719-eldar-ut.mp3', tider: [0.05, 2.84, 6.28, 11.91, 14.81], sek: 15.8,
       text: [
         "Titta bakåt, mot Stavsnäs. Folk som bor där har vetat om det här i tre dagar. När fienden syntes ute till havs tände man stora eldar på öarna, en efter en.",
-        "Så gick larmet genom hela skärgården. Med eld.",
+        "Så gick larmet genom hela skärgårn. Med eld.",
       ],
     },
     hem: {
       src: '/ombord/mer/1719-eldar-hem.mp3', tider: [0.05, 3.27, 9.06, 11.96], sek: 12.9,
       text: [
         "Folk här ute har vetat om det i tre dagar. När fienden syntes ute till havs tände man stora eldar på öarna, en efter en.",
-        "Så gick larmet genom hela skärgården. Med eld.",
+        "Så gick larmet genom hela skärgårn. Med eld.",
       ],
     },
   },
@@ -48,7 +48,7 @@ export const LJUD1719: Inspelningar = {
       text: [
         "Så här är det. Sverige har krigat i nästan tjugo år. Karl den tolfte ville aldrig ge sig, inte ens när ryssarna slog honom vid Poltava.",
         "Men förra året dog han, i kriget mot Norge. Nu är det hans syster som är drottning, och tsar Peter vill ha fred.",
-        "Fast på sitt eget sätt. Han tänker bränna skärgården tills Sverige skriver på.",
+        "Fast på sitt eget sätt. Han tänker bränna skärgårn tills Sverige skriver på.",
       ],
     },
     hem: {
@@ -56,7 +56,7 @@ export const LJUD1719: Inspelningar = {
       text: [
         "Så här är det. Sverige har krigat i nästan tjugo år. Karl den tolfte ville aldrig ge sig, inte ens när ryssarna slog honom vid Poltava.",
         "Men förra året dog han, i kriget mot Norge. Nu är det hans syster som är drottning, och tsar Peter vill ha fred.",
-        "Fast på sitt eget sätt. Han tänker bränna skärgården tills Sverige skriver på.",
+        "Fast på sitt eget sätt. Han tänker bränna skärgårn tills Sverige skriver på.",
       ],
     },
   },
@@ -96,14 +96,14 @@ export const LJUD1719: Inspelningar = {
     ut: {
       src: '/ombord/mer/1719-fjard-ut.mp3', tider: [0.05, 3.15, 7.51, 11.05, 12.71], sek: 17.0,
       text: [
-        "Titta ut till vänster, över det öppna vattnet. Det är Kanholmsfjärden, och där kommer de, tidigt på morgonen. Över tvåhundra fartyg har de med sig till skärgården.",
+        "Titta ut till vänster, över det öppna vattnet. Det är Kanholmsfjärden, och där kommer de, tidigt på morgonen. Över tvåhundra fartyg har de med sig till skärgårn.",
         "Galärer heter de. Långa, låga båtar som kan ro in där stora skepp går på grund.",
       ],
     },
     hem: {
       src: '/ombord/mer/1719-fjard-hem.mp3', tider: [0.05, 3.0, 7.36, 10.9, 12.56], sek: 16.8,
       text: [
-        "Titta ut till höger, över det öppna vattnet. Det är Kanholmsfjärden, och där kommer de, tidigt på morgonen. Över tvåhundra fartyg har de med sig till skärgården.",
+        "Titta ut till höger, över det öppna vattnet. Det är Kanholmsfjärden, och där kommer de, tidigt på morgonen. Över tvåhundra fartyg har de med sig till skärgårn.",
         "Galärer heter de. Långa, låga båtar som kan ro in där stora skepp går på grund.",
       ],
     },
@@ -220,7 +220,7 @@ export const LJUD1719: Inspelningar = {
       src: '/ombord/mer/1719-svar-ut.mp3', tider: [0.05, 2.51, 3.94, 4.99, 9.73, 14.74, 17.73, 21.26, 23.26, 27.81, 29.68, 32.24], sek: 34.4,
       text: [
         "Så, var höll flottan hus?",
-        "Den låg vid Vaxholm. Hela tiden. Man såg till att ingen kom in till Stockholm, och skärgården fick klara sig själv.",
+        "Den låg vid Vaxholm. Hela tiden. Man såg till att ingen kom in till Stockholm, och skärgårn fick klara sig själv.",
         "Han som bestämde lär ha sagt så här: Det ska fan fara utom Vaxholm.",
         "Tusentals människor stod utan hus. De fick några års skattefrihet, och så fick de börja om.",
         "Prästen skrev till drottningen. Han hade inga kläder, inget hus och inte en bok kvar att läsa ur. Det brevet finns bevarat.",
@@ -231,7 +231,7 @@ export const LJUD1719: Inspelningar = {
       src: '/ombord/mer/1719-svar-ut.mp3', tider: [0.05, 2.51, 3.94, 4.99, 9.73, 14.74, 17.73, 21.26, 23.26, 27.81, 29.68, 32.24], sek: 34.4,
       text: [
         "Så, var höll flottan hus?",
-        "Den låg vid Vaxholm. Hela tiden. Man såg till att ingen kom in till Stockholm, och skärgården fick klara sig själv.",
+        "Den låg vid Vaxholm. Hela tiden. Man såg till att ingen kom in till Stockholm, och skärgårn fick klara sig själv.",
         "Han som bestämde lär ha sagt så här: Det ska fan fara utom Vaxholm.",
         "Tusentals människor stod utan hus. De fick några års skattefrihet, och så fick de börja om.",
         "Prästen skrev till drottningen. Han hade inga kläder, inget hus och inte en bok kvar att läsa ur. Det brevet finns bevarat.",

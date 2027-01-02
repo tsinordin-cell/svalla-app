@@ -26,6 +26,13 @@ describe('frågorna', () => {
   it('barnen får bara frågor som barnspåret svarar på', () => {
     expect(kortFor('vaxholm', 'milles', 'sv', true)).not.toBeNull()
     expect(kortFor('vaxholm', 'kastell', 'sv', true)).toBeNull()
+    expect(kortFor('vaxholm', 'waldemar', 'sv', true)!.fraga === kortFor('vaxholm', 'waldemar', 'sv', false)!.fraga).toBe(false)
+  })
+  it('har svar som får plats tre i bredd på kartan', () => {
+    for (const [, fragor] of alla) for (const f of Object.values(fragor)) for (const s of ['sv', 'en', 'de'] as const) for (const v of f[s]?.slice(1) ?? []) {
+      expect(v.length).toBeLessThan(28)
+      for (const ord of v.split(' ')) expect(ord.length).toBeLessThan(15)
+    }
   })
 })
 describe('poängen', () => {

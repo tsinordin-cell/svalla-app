@@ -21,7 +21,7 @@ import { LINJER, linjeMed, LJUD, VARIANTER } from './linjer'
 import { ljudnyckel, type Linje, type LinjeId } from './linjetyp'
 import Kod from './Kod'
 import { Facit } from './Fragan'
-import { FragaKort, FragaPaKartan, Resultat, SPORT_CSS, Stallning, useSpel } from './Fragesport'
+import { FragaKort, FragaPaKartan, Resultat, SPORT_CSS, Stallning, useKvar, useSpel } from './Fragesport'
 import { GATA, klar as besvarad, kortFor, type Kort } from './sport'
 import { FRAGA_FORE, FRAGOR } from './fragor'
 import Klockval from './Klockval'
@@ -61,7 +61,7 @@ const RESAN = {
 const START = {
   sv: {
     rubrik: 'Hör historierna om öarna du åker förbi', under: 'Thorkel berättar medan båten går',
-    sport: 'Frågesport på vägen', sportText: 'Thorkel frågar efter historierna. Samla poäng själv, eller tävla mot varandra på var sin telefon.', tavla: 'Tävla mot sällskapet',
+    sport: 'Lyssna noga! Thorkel ställer frågor på vägen, och du samlar poäng.', tavla: 'Är ni flera? Tävla mot varandra',
     starta: 'Starta', last2: 'Fungerar även när telefonen är låst.', karta: 'Stor karta', kartaText: 'Vill du bara titta på kartan?',
     plats: 'Telefonen frågar var du är, så att Thorkel vet vilken ö ni passerar.', smak: 'Hör hur han låter', stopp: 'Stoppa', las: 'Läs utan ljud', fler: 'Fler sätt att lyssna',
     last: 'Skärmen var släckt, och då hör du inte Thorkel. Vill du låsa telefonen? Byt här.', behall: 'Nej, jag har skärmen tänd', mangd: 'Hur mycket ska han berätta?', allt: 'Allt', oar: 'Bara öarna', annan: 'Åker du en annan båt?', onska: 'Önska den',
@@ -69,7 +69,7 @@ const START = {
   },
   en: {
     rubrik: 'Hear the stories of the islands you pass', under: 'Thorkel tells them while the boat is moving',
-    sport: 'Quiz on the way', sportText: 'Thorkel asks questions after the stories. Collect points on your own, or compete, each on your own phone.', tavla: 'Compete with your group',
+    sport: 'Listen carefully! Thorkel asks questions on the way, and you collect points.', tavla: 'More than one? Compete',
     starta: 'Start', last2: 'Works with your phone locked too.', karta: 'Big map', kartaText: 'Just want to watch the map?',
     plats: 'Your phone asks where you are, so that Thorkel knows which island you are passing.', smak: 'Hear his voice', stopp: 'Stop', las: 'Read without sound', fler: 'More ways to listen',
     last: 'The screen was off, and then you do not hear Thorkel. Do you want to lock your phone? Switch here.', behall: 'No, I keep the screen on', mangd: 'How much should he tell?', allt: 'Everything', oar: 'Just the islands', annan: 'Are you on another boat?', onska: 'Ask for it',
@@ -77,7 +77,7 @@ const START = {
   },
   de: {
     rubrik: 'Hör die Geschichten der Inseln am Weg', under: 'Thorkel erzählt, während das Boot fährt',
-    sport: 'Quiz unterwegs', sportText: 'Thorkel stellt nach den Geschichten Fragen. Sammle allein Punkte, oder spielt gegeneinander, jeder auf dem eigenen Telefon.', tavla: 'Gegeneinander spielen',
+    sport: 'Hör gut zu! Thorkel stellt unterwegs Fragen, und du sammelst Punkte.', tavla: 'Seid ihr mehrere? Spielt gegeneinander',
     starta: 'Start', last2: 'Funktioniert auch mit gesperrtem Telefon.', karta: 'Große Karte', kartaText: 'Nur auf die Karte schauen?',
     plats: 'Dein Telefon fragt, wo du bist, damit Thorkel weiß, an welcher Insel ihr vorbeifahrt.', smak: 'Hör seine Stimme', stopp: 'Stopp', las: 'Ohne Ton lesen', fler: 'Mehr Möglichkeiten',
     last: 'Der Bildschirm war aus, dann hörst du Thorkel nicht. Willst du das Telefon sperren? Wechsle hier.', behall: 'Nein, der Bildschirm bleibt an', mangd: 'Wie viel soll er erzählen?', allt: 'Alles', oar: 'Nur die Inseln', annan: 'Fährst du mit einem anderen Boot?', onska: 'Wünsch es dir',
@@ -163,6 +163,8 @@ type Fas = 'start' | 'resa' | 'klar'
 /** Så många sekunder före en plats börjar kartan vridas. Den kortaste tystnaden på provturen är tre. */
 const VRID_FORE = 4
 type Satt = 'prov' | 'gps' | 'ihop'
+/** Betänketiden på provturen, och hur länge facit syns innan han fortsätter. I millisekunder. */
+const SVARSTID = 20_000, FACIT_PROV = 2500
 type Lyssna = { klocka?: boolean; fran?: number; takt?: () => number; vanta?: number; km?: number }
 /** Står i länken i stället för en starttid tills alla är samlade. */
 const SAMLAS = 'samlas'
@@ -240,6 +242,10 @@ export default function OmbordVy() {
   const [smakar, setSmakar] = useState(false)
   /** Skärmen var släckt mitt i resan. Då är det bättre att ha telefonen i fickan. */
   const [varLast, setVarLast] = useState(false)
+  /** Så länge väntar provturen på svaret, räknat som performance.now(). */
+  const svarstid = useRef(0)
+  /** Frågorna som provturen har väntat på. Gåtan kommer i flera pauser, men en väntan räcker. */
+  const vantat = useRef(new Set<string>())
   /** Historien som nyss tog slut. */
   const [senaste, setSenaste] = useState<string | null>(null)
   const [lank, setLank] = useState('')
@@ -553,7 +559,8 @@ export default function OmbordVy() {
       const har = i >= 0 ? laget() : null, forst = i >= 0 ? over(hitta(l.akt!)!, takt.km(takt.start[i]![1])) : 0
       // Hör man något en gång till sackar båten av i stället för att backa.
       const fart = har === null ? 1 : Math.min(3, Math.max(0.15, 1 + (takt.start[i]![1] + har - forst - l.sek) * 0.6))
-      const stopp = nasta && l.akt ? nasta[1] - forslag() / 1000 : takt.slut
+      const vantar = !l.akt && nu < svarstid.current
+      const stopp = nasta && (l.akt || vantar) ? nasta[1] - forslag() / 1000 : takt.slut
       l.sek = Math.max(l.sek, Math.min(stopp, l.sek + dt * fart))
       let km = takt.km(l.sek)
       const g = glid.current
@@ -566,7 +573,7 @@ export default function OmbordVy() {
       bat.current = { km, riktning }
       const hel = Math.ceil(slutMin - l.tid)
       if (hel !== visad) { visad = hel; setMinut(l.tid) }
-      if (l.akt) return
+      if (l.akt || vantar) return
       if (nasta && l.sek >= nasta[1] - forslag() / 1000) beratta(hitta(nasta[0])!, { klocka: true, km: takt.km(nasta[1]) })
       else if (!nasta && l.sek >= takt.slut) sluta('klar')
     }
@@ -1004,6 +1011,15 @@ export default function OmbordVy() {
   const fragar = fas === 'resa' && !nu && !gpsText && !horda.includes(L.svar.id) && minut >= svarStart - FRAGA_FORE && minut < svarStart + 1
   const [fragehojd, setFragehojd] = useState(0)
   const nyss = fas === 'resa' && !nu && senaste && !fragar ? kortTill(senaste) : null
+  const pakarta = useKvar(nyss, fas === 'resa' && !fragar)
+  // Provturen har bara några sekunder mellan historierna. Där väntar båten på svaret, en stund.
+  const fragaId = fragar ? GATA : nyss?.id, besvaradNu = !!fragaId && besvarad(spel, fragaId)
+  useEffect(() => {
+    if (!fragaId) svarstid.current = 0
+    else if (besvaradNu) svarstid.current = Math.min(svarstid.current, performance.now() + FACIT_PROV)
+    else if (!vantat.current.has(fragaId)) { vantat.current.add(fragaId); svarstid.current = performance.now() + SVARSTID }
+  }, [fragaId, besvaradNu])
+  useEffect(() => { if (fas !== 'resa') vantat.current.clear() }, [fas])
   useEffect(() => { if (fas === 'resa' && !gpsText && gps !== 'vantar') franMin.current ??= minut }, [fas, gpsText, gps, minut])
   /** Platserna man har åkt förbi hittills. De går att stämpla i efterhand. */
   const kmFran = kmVid(franMin.current ?? 0, tur, riktning, L)
@@ -1018,14 +1034,14 @@ export default function OmbordVy() {
     <div className="ob" lang={sprak} data-fas={fas}>
       <style>{OB_CSS + PASS_CSS + SPORT_CSS}</style>
       <div className="ob-grid under-klockan">
-        <div className="ob-karta" style={tackt === null ? undefined : { '--lyft': `${tackt}px` } as CSSProperties}>
+        <div className="ob-karta" style={{ ...(tackt === null ? {} : { '--lyft': `${tackt}px` }), '--fraga': `${fragehojd ? fragehojd - 12 : 0}px` } as CSSProperties}>
           <div className="ob-kartyta">
             {still && <Stillbild linje={L} topp={60} botten={tackt ?? 0} />}
             <OmbordKarta sprak={sprak} linje={L} nalar={nalar} bat={bat} vy={vy} tackt={(tackt ?? 0) + (fragehojd ? fragehojd + 46 : 0)} luftTopp={o && window.innerWidth < 900 ? 280 : nu?.foto ? 96 : 60} luftHoger={nu?.foto && window.innerWidth < 900 ? 104 : 0}
               onNal={vidNal} onKlar={() => setBilder(true)} sankt={sankt} folj={folj} foljText={fas === 'resa' ? t.folj : t.hela} etikett={t.karta} />
           </div>
-          {fragar && <FragaPaKartan key="gatan" kort={kortTill(GATA)!} spel={spel} sprak={sprak} svar={svaraFraga} dold hojd={setFragehojd} />}
-          {nyss && <FragaPaKartan key={nyss.id} kort={nyss} spel={spel} sprak={sprak} svar={svaraFraga} hojd={setFragehojd} />}
+          {fragar && <FragaPaKartan key="gatan" kort={kortTill(GATA)!} spel={spel} sprak={sprak} svar={svaraFraga} dold hojd={setFragehojd} gomd={() => { svarstid.current = 0 }} />}
+          {pakarta && <FragaPaKartan key={pakarta.id} kort={pakarta} spel={spel} sprak={sprak} svar={svaraFraga} hojd={setFragehojd} gomd={() => { svarstid.current = 0 }} />}
           <div className="ob-glas">
             {fas === 'start'
               ? <Link href="/" prefetch={false} className="ob-rund" aria-label={t.tillbaka}><Icon name="chevronLeft" size={18} stroke={2.4} /></Link>
@@ -1042,7 +1058,7 @@ export default function OmbordVy() {
             </section>
           )}
           {vart && (
-            <p className="ob-pil" data-hall={pil} key={`${akt}${pil}`} aria-hidden><Icon name="arrowRight" size={26} stroke={2.6} /><b>{vart}</b></p>
+            <p className="ob-pil" data-hall={pil} data-trang={fragehojd > 0 || undefined} key={`${akt}${pil}`} aria-hidden><Icon name="arrowRight" size={26} stroke={2.6} /><b>{vart}</b></p>
           )}
           {nu?.foto && (
             <figure className="ob-vykort" key={nu.id}>
@@ -1161,10 +1177,9 @@ export default function OmbordVy() {
                 )}
                 {inbjudan === null && !fraga && (
                   <div className="ob-sportkort">
-                    <h2><Icon name="trophy" size={20} stroke={2.2} />{START[sprak].sport}</h2>
-                    <p>{START[sprak].sportText}</p>
-                    <Link href={`${fickvag(L, riktning, tur, sprak, barn)}&spara=1&grupp=ny`} prefetch={false} className="ob-start ob-start-ljus" onClick={() => { tyst(); setSmakar(false) }}>
-                      <Icon name="users" size={20} stroke={2.2} /><span>{START[sprak].tavla}<small>{startNamn} → {malNamn}</small></span>
+                    <p><Icon name="trophy" size={20} stroke={2.2} />{START[sprak].sport}</p>
+                    <Link href={`${fickvag(L, riktning, tur, sprak, barn)}&spara=1&grupp=ny`} prefetch={false} className="ob-lankknapp" onClick={() => { tyst(); setSmakar(false) }}>
+                      <Icon name="users" size={18} stroke={2.2} />{START[sprak].tavla}
                     </Link>
                   </div>
                 )}

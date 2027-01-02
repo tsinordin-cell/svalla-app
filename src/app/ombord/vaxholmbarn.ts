@@ -182,14 +182,14 @@ export const VAXHOLM_BARN: Record<string, Record<Riktning, Inspelat>> = {
     ut: {
       src: '/ombord/sv-barn/oar-ut.mp3', tider: [0.05, 2.83, 4.36, 6.15], sek: 12.1,
       text: [
-        "Gissa hur många öar det finns i skärgården. Säg en siffra högt!",
+        "Gissa hur många öar det finns i skärgårn. Säg en siffra högt!",
         "Över trettiotusen! Räknar du en ö i sekunden, utan att äta eller sova, så är du klar om mer än åtta timmar.",
       ],
     },
     hem: {
       src: '/ombord/sv-barn/oar-ut.mp3', tider: [0.05, 2.83, 4.36, 6.15], sek: 12.1,
       text: [
-        "Gissa hur många öar det finns i skärgården. Säg en siffra högt!",
+        "Gissa hur många öar det finns i skärgårn. Säg en siffra högt!",
         "Över trettiotusen! Räknar du en ö i sekunden, utan att äta eller sova, så är du klar om mer än åtta timmar.",
       ],
     },

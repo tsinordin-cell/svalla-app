@@ -11,14 +11,14 @@ export const LJUD281: Inspelningar = {
       src: '/ombord/linje281/sv/hej-ut.mp3', tider: [0.05, 3.05, 4.41, 6.92], sek: 12.6,
       text: [
         "Hej och hjärtligt välkommen ombord! Thorkel heter jag.",
-        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgården i lugn och ro.",
+        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgårn i lugn och ro.",
       ],
     },
     hem: {
       src: '/ombord/linje281/sv/hej-ut.mp3', tider: [0.05, 3.05, 4.41, 6.92], sek: 12.6,
       text: [
         "Hej och hjärtligt välkommen ombord! Thorkel heter jag.",
-        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgården i lugn och ro.",
+        "Jag säger till när det finns något att titta på. Däremellan är jag tyst, så att du får njuta och speja ut över skärgårn i lugn och ro.",
       ],
     },
   },
