@@ -10,8 +10,8 @@ export type Resultat = { spelare: string; poang: number; max: number }
 export type Plats = { namn: string; poang: number; max: number; jag: boolean }
 export type Dagens = { jag: Array<{ namn: string; poang: number; max: number; battre: number }>; antal: number; period: 'dag' | 'vecka'; topp: Plats[] }
 
-/** Syns först när tabellen ombord_dagens finns i databasen. Byt till true då. */
-export const DAGENS_PA: boolean = false
+/** Av och på för jämförelsen efter resan. Tabellen ombord_dagens skapades 2027-01-02. */
+export const DAGENS_PA: boolean = true
 /** Färre än så här i dag säger inget. Då jämförs man med de senaste sju dagarna. */
 export const FOR_FA = 5
 /** Så länge sparas en rad, i dagar. */
