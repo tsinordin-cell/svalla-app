@@ -176,7 +176,7 @@ export const TOPPFOTO: Record<string, string> = {
   'skargard-vs-fjall': "Stockholm Archipelago as seen from viewing platform in Björnö nature reserve 2.jpg",
   'bohuslan-vs-hoga-kusten': "Stångehuvud panorama.jpg",
   'gotland-vs-bornholm': "Aurbraust Fårö July 2025 01.jpg",
-  'bornholm-guide': "20180707 Visby hamnen 0325 (49772987227).jpg",
+  'bornholm-guide': "Gudhjem harbour.jpg",
   'varmdo-guide': "Gustavsbergs hamn 2015.jpg",
   'nacka-skargard-guide': "Southern Vaxholm viewed from top of Kastellet - panoramio.jpg",
   'fagelskadning-skargarden': "Silvertärnan vid Styrsö Bratten.JPG",
