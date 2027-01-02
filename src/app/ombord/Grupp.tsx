@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
 import { trackEvent } from '@/lib/analytics'
 import type { Sprak } from './data'
+import { lasLagrat, sparaLagrat } from '@/lib/lagring'
 import { arKod, fick, gemensam, GRUPP_VIA_NATET, type Hen, koppla, type Ledning, type Medlem, nyKod, nyTelefon, sparadGrupp, sparaGrupp, taEmot } from './sallskap'
 import Kod from './Kod'
 import { NAMN_LANGD, placering, type Rad1 } from './sport'
@@ -19,7 +20,7 @@ const T = {
 const LIVSTECKEN = 25_000
 
 /** Syns inte förrän det får gå via nätet. `grupp=prov` i adressen visar det i flikar på samma dator. */
-const far = () => GRUPP_VIA_NATET || /[?&]grupp=prov\b/.test(window.location.search) || sessionStorage.getItem('ob-grupprov') === '1'
+const far = () => GRUPP_VIA_NATET || /[?&]grupp=prov\b/.test(window.location.search) || lasLagrat('session', 'ob-grupprov') === '1'
 
 export function useGrupp(tur: string, egna: Rad1[], svarat: string[], start: number | null) {
   const [finns, setFinns] = useState(false)
@@ -36,7 +37,7 @@ export function useGrupp(tur: string, egna: Rad1[], svarat: string[], start: num
   useEffect(() => {
     try {
       if (!far()) return
-      if (!GRUPP_VIA_NATET) sessionStorage.setItem('ob-grupprov', '1')
+      if (!GRUPP_VIA_NATET) sparaLagrat('session', 'ob-grupprov', '1')
       setFinns(true)
       const bjuden = new URLSearchParams(window.location.search).get('g'), forut = sparadGrupp(tur)
       if (forut && (!bjuden || bjuden === forut.kod)) ga(forut.kod, forut.vard, forut.tel)
