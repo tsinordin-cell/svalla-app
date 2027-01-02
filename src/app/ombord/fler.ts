@@ -105,12 +105,12 @@ export const FLER: Klipp[] = [
     id: 'bad',
     namn: { sv: "Badgästerna", en: "The bathers", de: 'Die Badegäste' },
     sv: [
-      "På artonhundrasextiotalet började stockholmarna åka till Vaxholm för att få frisk luft. Det behövdes, för stan stank och ingen hämtade soporna.",
+      "På artonhundrasextiotalet började stockholmarna åka till Vaxholm för att få frisk luft.",
       "I Vaxholm kunde man bada kallt och varmt, i salt, i malt, i ånga och i gyttja.",
       "I gyttja, alltså. På semestern.",
     ],
     en: [
-      "In the eighteen sixties the people of Stockholm started to go to Vaxholm for fresh air. They needed it. The city smelled bad, and nobody picked up the garbage.",
+      "In the eighteen sixties the people of Stockholm started to go to Vaxholm for fresh air.",
       "In Vaxholm you could take a cold bath or a warm bath, in salt, in malt, in steam and in mud.",
       "In mud. On your holiday.",
     ],

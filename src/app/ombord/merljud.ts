@@ -157,10 +157,9 @@ export const FLER: Record<string, Los> = {
     ],
   },
   kungarna: {
-    src: '/ombord/mer/fler-kungarna.mp3', tider: [0.05, 1.86, 6.7, 8.78, 10.49, 14.2], sek: 15.6,
+    src: '/ombord/mer/fler-kungarna2.mp3', tider: [0.05, 1.86, 6.7, 10.41], sek: 11.9,
     text: [
       "Hur stoppar man ett krig? För nästan tusen år sen stod två kungar här vid kusten med var sin armé.",
-      "Den ene var inte ens arton. Den andre var tolv!",
       "De fick träffas på Brännö och lova att vara vänner, sägs det. Så gick det också.",
     ],
   },
@@ -487,10 +486,9 @@ export const FLER_SPRAK: Record<'en' | 'de', Record<string, Los>> = {
       ],
     },
     kungarna: {
-      src: '/ombord/mer/en-fler-kungarna.mp3', tider: [0.05, 1.9, 7.06, 9.05, 10.8, 14.7], sek: 15.7,
+      src: '/ombord/mer/en-fler-kungarna2.mp3', tider: [0.05, 1.9, 7.05, 10.95], sek: 11.9,
       text: [
         "How do you stop a war? Almost a thousand years ago two kings stood here on the coast, with one army each.",
-        "One of them was not even eighteen. The other one was twelve!",
         "They got to meet on Brännö and promise to be friends, they say. And so they were.",
       ],
     },
@@ -576,10 +574,9 @@ export const FLER_SPRAK: Record<'en' | 'de', Record<string, Los>> = {
       ],
     },
     kungarna: {
-      src: '/ombord/mer/de-fler-kungarna.mp3', tider: [0.05, 1.99, 7.16, 9.31, 11.18, 16.02], sek: 17.1,
+      src: '/ombord/mer/de-fler-kungarna2.mp3', tider: [0.05, 1.99, 7.16, 12], sek: 13.1,
       text: [
         "Wie hält man einen Krieg auf? Vor fast tausend Jahren standen zwei Könige hier an der Küste, jeder mit seiner Armee.",
-        "Der eine war noch nicht mal achtzehn. Der andere war zwölf!",
         "Sie durften sich auf Brännö treffen und versprechen, Freunde zu sein, sagt man. Und so kam es auch.",
       ],
     },

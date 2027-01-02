@@ -52,6 +52,14 @@ export function fickaPagar(nu = Date.now()): boolean {
   } catch { return false }
 }
 
+/**
+ * Har telefonen nyss lämnat ut positionen? iPhone svarar inte ja på den frågan ens när man har tillåtit det, och då rättades
+ * aldrig tiden i fickan. Bara ja eller nej sparas, aldrig platsen.
+ */
+const PLATS = 'ob-plats'
+export const platsPa = (): boolean => las(PLATS) === true
+export const sattPlats = (pa: boolean) => { if (pa) skriv(PLATS, true); else glomNyckel(PLATS) }
+
 const FA = 'ob-bara-oar'
 /** Om han bara ska berätta om öarna. */
 export const baraPa = (): boolean => las(FA) === true

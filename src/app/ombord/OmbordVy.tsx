@@ -29,10 +29,12 @@ import Skargardspass, { PASS_CSS } from './Skargardspass'
 import Betyg from './Betyg'
 import Landat from './Landat'
 import Ficklank, { fickvag } from './Ficklank'
-import { avbrutenResa, fickaPagar, glomResa, nyligenHort, sparaHort, sparaResa, baraPa, sattBara, type Resa } from './minne'
+import { hamtaIForvag } from './ficka/lager'
+import { nyckelFor, planForVal, type Val as FickVal } from './ficka/val'
+import { avbrutenResa, fickaPagar, glomResa, nyligenHort, sparaHort, sparaResa, baraPa, sattBara, sattPlats, type Resa } from './minne'
 import { ljusUte } from './ljus'
 import Stamplar, { SerDen, useStamplar } from './Stamplar'
-import { BARA_OMBORD, fotoUrl, gissaTur, hoppaOver, kannetecken, kvarAtSidan, LANGT_BORT_KM, borjan, dagsFor, efterKlockan, felHall, klippHar, klivitAv, kmVid, meningar, meningVid, minutVid, motLinjen, omTid, ord, pilen, rimligt, SAKER_SEK, sidaFor, skrift, storText, svaret, turMin, vartTitta, vykortUrl } from './linje'
+import { BARA_OMBORD, fotoUrl, gissaTur, hoppaOver, kannetecken, kvarAtSidan, LANGT_BORT_KM, borjan, dagsFor, efterKlockan, felHall, klippHar, klivitAv, kmVid, meningar, meningVid, minutVid, motLinjen, omTid, ord, pilen, rimligt, SAKER_SEK, sidaFor, skrift, storText, framat, svaret, turMin, vartTitta, vykortUrl } from './linje'
 import { byggTakt } from './takt'
 import { dagsAttPrata, FORE_O, KLOCKSNACK, LANG_TYST, medSnack, baraOarna, planFor, flyttaIhop, grundForst, IHOP_VARV, mitten, sagIgenOm, snackFor, tystFore, valjSnack } from './fardplan'
 import Nedrakning from './Nedrakning'
@@ -199,7 +201,7 @@ export default function OmbordVy() {
   const [andra, setAndra] = useState(false)
   const [letar, setLetar] = useState(false)
   /** Det positionen inte räckte till för att svara på. */
-  const [fraga, setFraga] = useState<'hall' | 'bat' | null>(null)
+  const [fraga, setFraga] = useState<'hall' | 'mal' | 'bat' | null>(null)
   /** Startar så fort den gissade turen har ritats. */
   const [startaNu, setStartaNu] = useState<Satt | null>(null)
   /** Är telefonen nära någon av linjerna? null: det vet vi inte förrän någon har tryckt. */
@@ -462,6 +464,12 @@ export default function OmbordVy() {
   }
 
   const valj = () => { rort.current = true; setSjalv(true) }
+  // Medan telefonen letar efter båten hinner turen ofta bli klar. Väljer positionen en annan tur hämtas den i stället.
+  useEffect(() => {
+    if (fas !== 'start' || vill.current !== 'ficka' || !(letar || (nara && sjalv))) return
+    const v: FickVal = { l: L, r: riktning, t: tur, s: sprak, barn: barn && L.barn.includes(sprak), ringer: klockanPa(), bara: !barn && bara }
+    hamtaIForvag(nyckelFor(v), planForVal(v))
+  }, [fas, letar, nara, sjalv, L, riktning, tur, sprak, barn, bara])
   /** Gåtan, med hans egen röst. Den som undrar vad det här är hör det på en gång. */
   const smaka = () => {
     if (smakar) { tyst(); setSmakar(false); return }
@@ -495,6 +503,7 @@ export default function OmbordVy() {
     setLetar(true)
     navigator.geolocation.getCurrentPosition(p => {
       const g = gissaTur(p.coords)
+      sattPlats(true)
       setNara(g !== null); setLetar(false)
       if (!g) { setStartaNu('prov'); return }
       // Den som själv har valt en annan tur än båten hen sitter på vill prova den.
@@ -505,7 +514,7 @@ export default function OmbordVy() {
       if (g.riktning) setRiktning(g.riktning)
       raknaGatt(g.riktning ?? riktning)
       setStartaNu('gps')
-    }, () => { setLetar(false); setFraga('bat') }, { enableHighAccuracy: true, maximumAge: 30_000, timeout: 8000 })
+    }, e => { if (e.code === 1) sattPlats(false); setLetar(false); setFraga('bat') }, { enableHighAccuracy: true, maximumAge: 30_000, timeout: 8000 })
   }
   useEffect(() => {
     if (!startaNu) return
@@ -576,7 +585,7 @@ export default function OmbordVy() {
       else beratta(hitta(sista)!)
     }
     const id = ihop ? null : 'geolocation' in navigator ? navigator.geolocation.watchPosition(p => {
-      const har = motLinjen(p.coords.latitude, p.coords.longitude, L, bra?.km)
+      const har = motLinjen(p.coords.latitude, p.coords.longitude, L, bra ? framat(bra.km, riktning) : undefined)
       // Ett hopp räknas inte förrän det har kommit fyra gånger i rad. Då är det båten som är där, inte telefonen som gissar.
       const vid = Date.now()
       if (!rimligt(bra, har.km, vid, p.coords.accuracy) && ++konstiga < 4) { if (!ankare.current && konstiga > 2) setGps('borta'); return }
@@ -665,7 +674,7 @@ export default function OmbordVy() {
     navigator.permissions.query({ name: 'geolocation' }).then(r => {
       if (borta || r.state !== 'granted') return
       id = navigator.geolocation.watchPosition(p => {
-        const vid = Date.now(), har = motLinjen(p.coords.latitude, p.coords.longitude, L, bra?.km), a = ankare.current
+        const vid = Date.now(), har = motLinjen(p.coords.latitude, p.coords.longitude, L, bra ? framat(bra.km, riktning) : undefined), a = ankare.current
         if (har.bortKm > LANGT_BORT_KM || !rimligt(bra, har.km, vid, p.coords.accuracy)) return
         bra = { km: har.km, vid }
         if (a) matt.push(minutVid(har.km, tur, riktning, L) - (a.tid + (vid - a.vid) / 60_000))
@@ -1096,11 +1105,21 @@ export default function OmbordVy() {
                       ))}
                     </div>
                   </div>
+                ) : fraga === 'mal' ? (
+                  <div className="ob-bjuden" role="status">
+                    <p>{t.fragaHall}</p>
+                    {/* Utan position vet ingen vilken linje det är. Då får man välja bland alla målen. */}
+                    <div className="ob-tva">
+                      {LINJER.flatMap(l => ([['ut', l.mal], ['hem', l.hemOrt]] as const).map(([r, namn]) => (
+                        <button key={l.id + r} type="button" className="ob-start" onClick={() => { taLinje(l.id); setRiktning(r); setStartaNu('gps') }}>{namn}</button>
+                      )))}
+                    </div>
+                  </div>
                 ) : fraga === 'bat' ? (
                   <div className="ob-bjuden" role="status">
                     <p>{t.arDu}</p>
                     <div className="ob-tva">
-                      <button type="button" className="ob-start" onClick={() => { if (vill.current === 'karta') borja('gps'); else setFraga('hall') }}>{t.ja}</button>
+                      <button type="button" className="ob-start" onClick={() => { if (vill.current === 'karta') borja('gps'); else setFraga(sjalv ? 'hall' : 'mal') }}>{t.ja}</button>
                       <button type="button" className="ob-start" onClick={() => borja('prov')}>{t.nej}</button>
                     </div>
                   </div>

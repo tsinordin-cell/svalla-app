@@ -356,17 +356,17 @@ export const VAXHOLM_DE: Record<string, Record<Riktning, Inspelat>> = {
   },
   bad: {
     ut: {
-      src: '/ombord/de/bad-ut.mp3', tider: [0.05, 5.19, 6.6, 10.46, 17.13, 18.65], sek: 19.6,
+      src: '/ombord/de/bad2-ut.mp3', tider: [0.05, 5.32, 11.99, 13.51], sek: 14.4,
       text: [
-        "In den achtzehnhundertsechziger Jahren sind die Stockholmer nach Vaxholm gefahren, wegen der frischen Luft. Das war auch nötig. Die Stadt hat gestunken, und keiner hat den Müll abgeholt.",
+        "In den achtzehnhundertsechziger Jahren sind die Stockholmer nach Vaxholm gefahren, wegen der frischen Luft.",
         "In Vaxholm konnte man kalt und warm baden, in Salz, in Malz, in Dampf und in Schlamm.",
         "In Schlamm, ja. Im Urlaub.",
       ],
     },
     hem: {
-      src: '/ombord/de/bad-ut.mp3', tider: [0.05, 5.19, 6.6, 10.46, 17.13, 18.65], sek: 19.6,
+      src: '/ombord/de/bad2-ut.mp3', tider: [0.05, 5.32, 11.99, 13.51], sek: 14.4,
       text: [
-        "In den achtzehnhundertsechziger Jahren sind die Stockholmer nach Vaxholm gefahren, wegen der frischen Luft. Das war auch nötig. Die Stadt hat gestunken, und keiner hat den Müll abgeholt.",
+        "In den achtzehnhundertsechziger Jahren sind die Stockholmer nach Vaxholm gefahren, wegen der frischen Luft.",
         "In Vaxholm konnte man kalt und warm baden, in Salz, in Malz, in Dampf und in Schlamm.",
         "In Schlamm, ja. Im Urlaub.",
       ],

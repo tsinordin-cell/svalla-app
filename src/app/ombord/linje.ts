@@ -54,6 +54,12 @@ export function plats(km: number, l: Linje = VAXHOLM): [number, number] {
  * Närmaste punkt på linjen från telefonens position. Där båten vänder vid en brygga ligger vägen in och vägen ut
  * bredvid varandra. Då väljs den som är närmast förra läget.
  */
+/**
+ * Där båten bör vara vid nästa position. Vid några bryggor går båten ut samma väg som den kom in, så platsen passar på två
+ * ställen på linjen. Utgick man bara från förra platsen kunde den fastna på fel ben, och då gick turen baklänges.
+ */
+export const framat = (km: number, riktning: Riktning): number => km + (riktning === 'ut' ? 0.03 : -0.03)
+
 export function motLinjen(lat: number, lng: number, l: Linje = VAXHOLM, forraKm?: number): { km: number; bortKm: number } {
   const RUTT = l.rutt, nara = l.vandplatser && forraKm !== undefined ? forraKm : null
   const poang = (km: number, d: number) => d + (nara === null ? 0 : 0.08 * Math.min(1, Math.abs(km - nara)))

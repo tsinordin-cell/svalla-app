@@ -27,6 +27,8 @@ export const OB_CSS = `
 .ob-okort p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--txt2)}
 .ob-okort .ob-rund{margin:-4px -4px 0 -6px;box-shadow:none;background:transparent}
 @keyframes ob-in{from{opacity:0;transform:translateY(-14px) rotate(-3deg) scale(.94)}}
+/* Första besöket: kakrutan låg på startknappen i mobilen. Här ligger den över kartan i stället. */
+@media (max-width:899px){body .kakruta{top:calc(env(safe-area-inset-top,0px) + 62px)!important;bottom:auto!important}}
 .ob-ark{position:relative;z-index:2;margin-top:calc(var(--ark-topp) - 100lvh);min-height:100svh;transition:transform .32s cubic-bezier(.22,1,.36,1);border-radius:28px 28px 0 0;background:var(--white);padding:29px 20px calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 32px);box-shadow:0 -6px 24px rgba(0,30,50,.08)}
 .ob-handtag{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:-10px;left:50%;width:96px;height:44px;margin-left:-48px;-webkit-tap-highlight-color:transparent}
 .ob-handtag::before{content:'';position:absolute;top:20px;left:29px;width:38px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--txt) 18%,transparent)}

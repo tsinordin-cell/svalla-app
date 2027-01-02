@@ -12,7 +12,7 @@ import { VAXHOLM_DE } from './vaxholmde'
 import { VAXHOLM_BARN } from './vaxholmbarn'
 import { STAMPEL } from './fler'
 import { byggTakt } from './takt'
-import { avstand, BARA_OMBORD, gissaTur, hoppaOver, kannetecken, klippHar, kmVid, lagetFor, meningar, meningVid, pekarForst, pekarRatt, pilen, svaret, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta } from './linje'
+import { avstand, BARA_OMBORD, gissaTur, hoppaOver, kannetecken, klippHar, kmVid, lagetFor, meningar, meningVid, pekarForst, pekarRatt, pilen, svaret, mjukKurs, mjukPlats, motLinjen, plats, sidaFor, skrift, turMin, vartTitta, framat } from './linje'
 
 const NYA = LINJER.filter(l => l.id !== 'vaxholm').flatMap(l => l.sprak.map(s => ({ l, s, ljud: (l.id === 'sandhamn' ? LJUD16 : LJUD281)[s]! })))
 const HALL = ['ut', 'hem'] as const
@@ -133,6 +133,17 @@ describe('Linjerna till Sandhamn och Vrångö', () => {
       for (let km = 0; km <= l.langdKm; km += 0.1) {
         const [lat, lng] = plats(km, l), h = motLinjen(lat, lng, l, forra)
         expect(Math.abs(h.km - km), `${l.id} ${km.toFixed(1)}`).toBeLessThan(0.3)
+        forra = h.km
+      }
+    }
+  })
+  it('fastnar inte på fel ben där båten går ut samma väg som den kom in', () => {
+    for (const { l } of NYA) for (const r of HALL) {
+      let forra = r === 'ut' ? 0 : l.langdKm
+      for (let gatt = 0; gatt <= l.langdKm; gatt += 0.005) {
+        const km = r === 'ut' ? gatt : l.langdKm - gatt, [lat, lng] = plats(km, l)
+        const h = motLinjen(lat + Math.sin(gatt * 900) * 0.0001, lng, l, framat(forra, r))
+        expect(Math.abs(h.km - km), `${l.id} ${r} ${km.toFixed(2)}`).toBeLessThan(0.15)
         forra = h.km
       }
     }

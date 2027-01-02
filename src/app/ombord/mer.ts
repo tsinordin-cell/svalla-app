@@ -11,7 +11,7 @@ import { ljudnyckel } from './linjetyp'
  * KÄLLA spriten: Stadsmuseet i Stockholm, foto F 82148 ("mer än 20000 liter sprit", mars 1930).
  * KÄLLA Tranströmer: nobelprize.org.
  * KÄLLA Melkorka: Laxdalingarnas saga, kapitel 12 och 13.
- * KÄLLA kungarna, lotsarna och husen: Brännö värdshus.
+ * KÄLLA kungarna, lotsarna och husen: Brännö värdshus. Mötet 1038: snl.no, Hardeknud ("forliksmøte på Brennøyene"). Åldrarna är strukna, de stämde inte med snl.no.
  * KÄLLA teet: Göteborgs hamn (132 expeditioner).
  * KÄLLA sälen: Länsstyrelsen Västra Götaland.
  * Bremer: tidningsuppgifter, därför "berättas det".
